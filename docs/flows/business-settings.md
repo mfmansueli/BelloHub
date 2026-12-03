@@ -438,7 +438,7 @@ Next step shown: Allow (when not asked yet, NotificationSettings/NotificationSet
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | server pushes (bookings, cancellations: `setNotificationPrefs`); local alerts (check-ins, follow-ups) | yes | 🔧 b07b872 + 782fa3b | The app sends the choices with `setNotificationPrefs` and the server's pushes follow them (`pushDelivery` in `firebase/functions/src/lib/notificationPrefs.ts`; Client check-ins off makes a check-in push silent, D67) (SET-02, 782fa3bf) |
-| Birthdays (87), Daily summary (89), Records to complete (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
+| Birthdays (87), Daily summary (89), Records to finish (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
 | Quiet hours + from / until (100-115) | local notifications; server pushes arrive passive (no sound) | yes | 🔧 b07b872 + 782fa3b | The server knows them too: a push inside quiet hours arrives passive, a visit today still rings (`inQuietHours`, SET-02, 782fa3bf) |
 | Reminders sent to clients + time (123-127) | "Reminders ready" list | yes | 🟡 | The app never sends by itself (Models/Agenda/RemindersReady.swift:8-10): she opens each chat |
 | Open Privacy and security (136) | 7.7 | out of scope | | |

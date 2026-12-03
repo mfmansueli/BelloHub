@@ -928,7 +928,7 @@ client address of §1 (de *Sie / Ihre*, id *Anda*, tr *siz*).
 `scripts/check-strings.py` checks the hi and ar words and the fr spaces of LANG-39, the French spaces, the closed link and the source (LANG-38). It also checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
 form screens, *internet* in tr, the Spanish article (app, web and message templates), hi *संस्करण*, and Before and After in tr and hi. No native person has reviewed these texts; every one stays `needs_review`.
 
-### 4.14 Phone, Home and registering a visit (LANG-40 to LANG-43, translator, decided 2026-12-04)
+### 4.14 Phone, Home and registering a visit (LANG-40 to LANG-44, translator, decided 2026-12-04)
 
 **LANG-40: the country and its codes.**
 
@@ -955,20 +955,36 @@ form screens, *internet* in tr, the Spanish article (app, web and message templa
 - **The title** in ar is *مهام للإنجاز*, the words of a to-do list.
 
 **LANG-42: one verb for registering a visit** (glossary "register (a visit)"; the words of every key are in
-`docs/plans/words-register.md`, not applied yet).
+`docs/plans/words-register.md`; applied 2026-12-04).
 
 - **fr *Enregistrer*.** *Noter* alone, beside a client's name, reads as rating the client. *Noter* stays for a reaction or a note.
 - **de *Erfassen*.** *Eintragen* stays for a value in a field and for a booking made by hand; *festhalten* for a reaction.
 - The verb is also Save in fr and tr, to record a sound in it, to note in id and to sign up in ar. So the form's title keeps the noun
   there (*Enregistrer la visite, Ziyareti kaydet, Registra visita, Catat kunjungan, تسجيل الزيارة*), and in de and hi. A round button
   or a chip has the verb alone, with the full name for VoiceOver.
+- A visit with no day of its own is *registered that day*, and the word agrees with the visit (es *Registrada*, fr *Enregistrée*).
 - A thing not finished has one adjective: de *unfertig*, hi *अधूरा*, ar *غير مكتمل*, for a record and for a draft.
 
 **LANG-43: small rules.** hi *अपॉइंटमेंट* is feminine (glossary): *नई अपॉइंटमेंट*. de writes a capital after a colon before a whole sentence.
 de *verlassen* needs its object (*Seite verlassen*). es "as you write them" is *tal como las escribes* (*como las escribas* means any way).
 
-`scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later and es *cita* in Visit to close. No native person
-has reviewed these texts; every one stays `needs_review`.
+**LANG-44: the words of the client record (D161).**
+
+- **A visit with no day of its own was registered, not written**, in every language (`clientRecord.visit.writtenOn`, `writtenThatDay`),
+  and the word agrees with the visit (LANG-42). it says *Registrata in data %@*: *il* changes before 8 and 11. hi uses *दर्ज* alone, which
+  agrees with nothing, and *इस दिन* for the date it stands beside.
+- **The health form's review.** The line names the form as the row under it does (de *Anamnesebogen*) and uses the words of the chip: fr *à
+  revoir depuis le*, id *perlu ditinjau sejak*. hi is *होनी थी*, because *देय* is an amount to pay. tr *gözden geçirme tarihi geçti (%@)* stays.
+- **A photo that did not open.** de *Ladefehler*: *lesbar* is said of handwriting and *nicht geöffnet* reads as not opened yet. ar *تعذّر
+  الفتح*, as in every other failure.
+- **Book (id).** The round button is *Booking* and a wider one *Buat janji*, never *Pesan*, the word of Message beside it.
+- **Good to remember** is a title of the Remember family: pt-PT *Para lembrar*. pt-BR *Bom lembrar* is the owner's drawing.
+- **The patch test keeps its whole name** in a sentence (*prueba de alergia, uji alergi, Allergietest*); *tes* in id is trying a form (LANG-34).
+  pt-BR *testes* is the owner's drawing.
+- ar *المستندات المحفوظة* stays: *المحفوظات* alone means archives.
+
+`scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later, es *cita* in Visit to close and
+the verb of LANG-42 (pt, fr, de), and of LANG-44 the registered visit, *Pesan* (id) and *देय* (hi). No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
 

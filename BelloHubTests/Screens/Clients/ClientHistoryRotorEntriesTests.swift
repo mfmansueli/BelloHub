@@ -33,7 +33,7 @@ struct ClientHistoryRotorEntriesTests {
         let lines = ClientHistoryRotorEntries.lines(shown, formatters: formatters, now: TestClock.now)
         #expect(lines.map(\.id) == shown.map(\.id))
         #expect(lines.count == 3)
-        #expect(lines[0].label.hasSuffix("Peel, Record pending"))
+        #expect(lines[0].label.hasSuffix("Peel, Visit with no record"))
         #expect(lines[1].label.hasSuffix("Brows, Canceled booking"))
         #expect(lines[2].label.contains("Deep Cleansing"))
     }

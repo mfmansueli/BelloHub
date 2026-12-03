@@ -9,7 +9,7 @@ import Foundation
 struct RecordTimelineItem: Identifiable, Equatable, Sendable {
     enum Content: Equatable, Sendable {
         case visit(VisitSummary)
-        /// A completed booking with no record yet, with "Fill in".
+        /// A completed booking with no record yet, with "Register".
         case pendingRecord(Appointment)
         /// A cancelled booking or a no-show: never looks like a visit.
         case notHeld(Appointment)

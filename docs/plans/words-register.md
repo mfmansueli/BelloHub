@@ -1,6 +1,6 @@
 # One word for each thing: registering a visit (copywriter, 2026-12-04)
 
-Decided here, **not applied yet**. No key is renamed. The change that applies it writes all fourteen localizations.
+Decided here, **applied on 2026-12-04** in all fourteen localizations. No key was renamed.
 The approved boards (`design/prototype/inicio-2026-12`, `formularios-r2-2026-12`) win: they say "Registrar",
 "Continuar registro" and "Registro para terminar".
 
@@ -57,7 +57,7 @@ The approved boards (`design/prototype/inicio-2026-12`, `formularios-r2-2026-12`
 
 ## The verb in each language (translator, 2026-12-04, LANG-42)
 
-**Decided, not applied.** One verb for each meaning. es-419 and en-GB are derived.
+**Applied.** One verb for each meaning. es-419 and en-GB are derived.
 
 | Meaning | pt-BR | pt-PT | es-MX, es | it | fr | de | tr | id | hi | ar |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -100,9 +100,12 @@ Same change, one language only:
 | `clientRecord.unlinked.message` | fr | Enregistrées avant que leur visite soit saisie. | Ajoutées avant l’enregistrement de leur visite. |
 | `visitDay.intro` | fr | le jour où vous l’avez notée | le jour où vous l’avez enregistrée |
 
-## When it is applied
+## Applied on 2026-12-04, with
 
-- `beforeVisit.noteThatDay` shows a pencil in `AppointmentBeforeVisitSection`. It starts a record, so D167 asks for `Icon.register`.
-- Update the Swift `defaultValue` of `notification.recordsToWrite.title` and `DESIGN.md` ("Records to complete").
+- `beforeVisit.noteThatDay` had a pencil in `AppointmentBeforeVisitSection`. It starts a record, so it is `Icon.register` now (D167).
+- The Swift `defaultValue` of `notification.recordsToWrite.title` and `notification.closeDay.body`, and `DESIGN.md`.
+- `clientRecord.visit.writtenOn` follows the verb too (LANG-44): en *Registered %@ · visit day not noted*; pt-BR already did.
+- The same verb in the listed sentences: en *register* (was *record*) in four of them, fr *enregistrer* in
+  `notification.closeDay.body`, it and de *registrata / erfasst* in `visitDay.intro`.
 - The verbs are chosen above (LANG-42). fr *Enregistrer* (11 letters) replaces *Noter* under a 54 pt circle: run the `RoundActionRow` snapshots.
-- Then add a `check-strings.py` rule: fr *Noter* never in `clientRecord.action.register`, de *eintrag-* never in the visit keys above.
+- `check-strings.py` fails on the old verbs of pt, fr and de in the visit keys (`VISIT_VERB_KEYS`).

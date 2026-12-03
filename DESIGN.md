@@ -623,7 +623,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 ### Row text layout (ROW-1, D110, 2026-11-28)
 
 The owner's screenshot: "Primeira visita" beside a long client name broke into one syllable per line. The same
-happened wherever a word shared a row with a title (status chips, "Today", "Tell", "Fill in", "Move", "Offer") and
+happened wherever a word shared a row with a title (status chips, "Today", "Tell", "Register", "Move", "Offer") and
 wherever a label and a value split the width ("Região do negócio" beside "Itália", "Fuso horário do negócio" beside
 its zone). One rule for every row and card, in every language and at every text size:
 
@@ -853,7 +853,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                (sheets through `AgendaSheet`: NewAppointment, Reschedule, BlockTime, Cancel,
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
-    │                Records to complete → visit form (fullScreenCover)
+    │                Records to finish → visit form (fullScreenCover)
     └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms → a form's page → Answers · Answer review · Links; Archived; builder and test (full-screen covers), send (sheet), Tags, Personalization), Messages (Quick replies; S5),
                      Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
@@ -1803,7 +1803,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   else the linked booking's start, else "written on"), service, a short summary, photo thumbnails and the state chip
   (Draft only; Finalized and Locked appear in the details). The newest visit is highlighted. Bookings that did not
   happen (cancelled, no-show) are thin rows, never treatment cards; a completed booking with nothing written is
-  "Record pending" with a Fill action. Everything is grouped by stored links, never by date; photos with no visit
+  "Visit with no record" with a Register action. Everything is grouped by stored links, never by date; photos with no visit
   wait in an "Organize" card.
 - **Visit details** (W8 order, as on the boards): the service and day with the state chips under the title (Finalized
   and Editable until, or Locked; Draft), "What was done" and "Result and reaction" as list cards (`VisitFieldsCard` with
@@ -1858,7 +1858,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   record; with nothing written it asks "Register now" or "Later".
 - **Home and Alerts**: "Visits to close" (Alerts every one; Home one line, D162) lists past
   visits of the last 30 days still booked or confirmed (`VisitsToClose`), each with Mark completed, No-show (sheet)
-  and Cancel appointment (sheet). The record line of Home's "To sort out" and "Records to complete" (Alerts,
+  and Cancel appointment (sheet). The record line of Home's "To sort out" and "Records to finish" (Alerts,
   every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit.
 - **Visit form, booking link**: opened without a booking (profile, Home, Alerts), the form links itself to the one
   booking of that client that has started today or starts within the hour ("Linked to the booking at 15:00 · Glow",

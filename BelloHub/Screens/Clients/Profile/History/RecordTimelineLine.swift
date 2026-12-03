@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// One line of the record's single History (D128, H2). Every kind reads the same way (`RecordTimelineRow`): its day,
-/// the dot of its area, what it is, then what it says; a visit has its photos, a booking with no record its "Fill in".
+/// the dot of its area, what it is, then what it says; a visit has its photos, a booking with no record its "Register".
 struct RecordTimelineLine: View {
     let item: RecordTimelineItem
     let formatters: Formatters
