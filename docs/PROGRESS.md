@@ -1,19 +1,21 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-03 23:40).** Everything of the two big prompts is built. The owner approved the new look today (D158 to D167) and asked to build all of it. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
+**RESUME HERE (2026-12-04 01:00).** The owner approved the new look (D158 to D168) and asked to build all of it. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
 | Work | Branch, worktree | State |
 |---|---|---|
-| Version for tomorrow morning: colors, initials, lists, points line, first part of phones, animated opening (D165) | flow/phone, w6-photos | 548 unit tests passed on 2026-12-03 23:18 (before the opening was merged); screen tests running |
-| Client record (D161) | flow/record, w8-records | Cover, History, Photos committed; About in progress, Documents next |
-| Home (D162) | flow/home, w6-post | Built in 26e7a686; its tests in progress |
-| Phones I2 and I4 | flow/phone-links, w5-camera | Both committed; report to come |
-| Register, saved, visit (D163, delivery 1), then forms (delivery 2) | not started | Plan docs/plans/register-forms-line.md. A second audit comes first: controls the plan forgets, boards picture by picture, older messages |
-| The new look in the rest of the app and the site (D166, D167) | not started | Plan docs/plans/new-look-everywhere.md, after D161 to D163 are merged |
-| Prototype captures | flow/w8-int, w8-onboarding | Committed in caaafa8e. Retake CL-26, FT-29, FT-30; publish once, after the next install |
+| Everything together: colors, initials, lists, opening, phones, Home, client record, register | flow/all 39a76f27, w8-records | Unit run 00:45: 5152 tests, 14 suites failed (layout at large text, Arabic measuring, one contrast, TreatmentFlowLine). Screen tests running |
+| Fixes of that run, plus the register words and the unit singulars | flow/fix, w6-post | Agent a8b87546f5a23a161 running |
+| Forms (D163, delivery 2) | flow/register, w5-camera | Agent a72b7439a06199201 running |
+| Words: record, register, phones | flow/words 22575869, w9-launch | Copy and native passes done, merged in flow/fix |
+| Yesterday's version, the fallback for the morning | flow/phone 614149bd, w6-photos | 150 tests passed; 4 failures fixed in flow/all, not in flow/phone |
+| Booking site and server, phone floor 7 | flow/all | web quick and 1155 server unit tests passed at 00:43 |
+| The new look in the rest of the app and the site (D166, D167) | not started | docs/plans/new-look-everywhere.md, after the forms |
+| Prototype captures | flow/w8-int caaafa8e (w8-onboarding is now detached at flow/all) | Retake CL-26, FT-29, FT-30 and every screen of the new look; publish once, after the next install |
 
 **Nothing is pushed.** On the three iPhones: ce012c99.
-**Order left:** screen tests > install on the three iPhones (the owner was promised 2026-12-04 in the morning) > publish the prototype once > phones: floor 8 to 7 in one commit, copy pass, translator pass, review, fix batch > D161, D162 merged and installed > D163 > the rest of the app > one copy pass and one translator pass over all lists (new-look-everywhere.md, Words) > the long tests once, only after the owner's ok > M5 on the wired 15 Pro > layout-tweaks and the PR to main (the owner merges).
-**The Mac:** 16 GB. Two simulators at once with three agents fills the memory (no test ended in 16 minutes): one simulator per run while agents work.
+**Order left:** merge flow/fix, run the failed suites and the screen tests again > install on the three iPhones (the owner was promised 2026-12-04 in the morning) > compare each new screen with the last approved canvas > publish the prototype once > forms merged, tested, installed > the rest of the app > one copy and native pass over the last lists > the long tests once, after the owner's ok > Pull request layout-tweaks to main (the owner merges).
+**The Mac:** 16 GB. One simulator per run while agents work.
+**Known after the phone review:** 12 defects fixed (docs/plans/phone/review-2026-12-04.md); the engine's time and the app's size on a real iPhone are not measured; web Playwright phone.spec.ts not run after the fixes.
 **Rows still open:** F13.1, F13.3, F13.8, F13.9, F13.10, M5; human only: F12.3, JA-A, JA-O.
 **Later, not with this delivery (the prompts withhold it):** deploy of the booking pages (4F, Spanish times at one o'clock) and of anything in firebase/.
 **Waiting for the owner:** what they see on the iPhones; the ok for the long tests; then turn the Face ID lock and Auto-Lock on again.
