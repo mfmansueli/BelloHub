@@ -62,7 +62,7 @@ struct FormSendContentView<NewForm: View>: View {
         }
         .systemSheet(isPresented: sharing) {
             if let request = viewModel.sharing {
-                FormLinkShareSheet(url: request.url) { channel in viewModel.didShare(via: channel) }
+                FormLinkShareSheet(message: request.message) { channel in viewModel.didShare(via: channel) }
                     .presentationDetents([.medium, .large])
             }
         }

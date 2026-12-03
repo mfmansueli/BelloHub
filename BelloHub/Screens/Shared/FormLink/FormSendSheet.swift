@@ -36,7 +36,7 @@ struct FormSendSheet<NewForm: View>: View {
         FormSendContentView(
             viewModel: FormSendViewModel(
                 clientID: clientID, linkID: linkID, formID: formID, links: links, vault: vault, forms: links.forms,
-                professions: profile?.profile?.professions ?? [], locale: locale
+                profile: profile?.profile, locale: locale
             ),
             offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
         )

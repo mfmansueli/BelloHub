@@ -113,8 +113,8 @@ struct EmptyState: View {
             switch action.kind {
             case .perform(let run):
                 Button(action: run) { label(action) }
-            case .share(let url):
-                ShareLink(item: url) { label(action) }
+            case .share(let text):
+                ShareLink(item: text) { label(action) }
             }
         }
         .buttonStyle(style(action.level))

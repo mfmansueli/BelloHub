@@ -208,7 +208,7 @@ struct ShareLinkView: View {
 
     private func actions(link: BookingLink, texts: ShareTexts) -> some View {
         VStack(spacing: Spacing.row) {
-            ShareLink(item: link.url, message: Text(verbatim: texts.shareMessage)) {
+            ClientLinkShareButton(message: ClientLinkMessage(sentence: texts.shareMessage, url: link.url)) {
                 Label { Text("shareLink.share") } icon: { Image(icon: .share) }
             }
             // Until the page is online, Go online above is the one main step; sharing a link that does not work yet

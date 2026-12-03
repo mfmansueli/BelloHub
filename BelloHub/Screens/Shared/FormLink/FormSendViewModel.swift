@@ -83,13 +83,17 @@ final class FormSendViewModel {
     let clipboard: any ClipboardWriting
     private let professions: [ProfessionID]
     private let localization: AppLocalization
+    /// Who the link's message is from, and the language her messages are in.
+    let professionalName: String
+    let messageLocalization: AppLocalization
     let now: @Sendable () -> Date
     private let clientReader: @MainActor (VaultService, UUID) async throws -> Client?
 
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, links: FormLinkService, vault: VaultService,
-        forms: (any FormVersionProviding)?, professions: [ProfessionID] = [], locale: Locale = InterfaceLocale.current,
-        clipboard: any ClipboardWriting = SystemClipboard(), now: @escaping @Sendable () -> Date = { Date() },
+        forms: (any FormVersionProviding)?, profile: ProfessionalProfile? = nil,
+        locale: Locale = InterfaceLocale.current, clipboard: any ClipboardWriting = SystemClipboard(),
+        now: @escaping @Sendable () -> Date = { Date() },
         clientReader: @escaping @MainActor (VaultService, UUID) async throws -> Client? = { vault, id in
             guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
             return try await repository.client(id: id)
@@ -99,8 +103,10 @@ final class FormSendViewModel {
         self.links = links
         self.vault = vault
         self.forms = forms
-        self.professions = professions
+        professions = profile?.professions ?? []
         localization = AppLocalization(locale: locale)
+        professionalName = profile?.displayName ?? ""
+        messageLocalization = profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? localization
         self.clipboard = clipboard
         self.now = now
         self.clientReader = clientReader

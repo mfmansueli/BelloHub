@@ -19,8 +19,8 @@ struct EmptyStateAction: Identifiable {
 
     enum Kind {
         case perform(() -> Void)
-        /// The system share sheet with this link (the Clients tab's "Share your booking link").
-        case share(URL)
+        /// The system share sheet with this text (the Clients tab's "Share your booking link").
+        case share(String)
     }
 
     let level: Level
@@ -59,8 +59,8 @@ struct EmptyStateAction: Identifiable {
         EmptyStateAction(level: .tertiary, title: title, icon: icon, identifier: id, kind: .perform(action))
     }
 
-    /// A tertiary action that shares `url` through the system sheet.
-    static func share(_ title: Text, url: URL, id: String) -> EmptyStateAction {
-        EmptyStateAction(level: .tertiary, title: title, icon: .share, identifier: id, kind: .share(url))
+    /// A tertiary action that shares `text` through the system sheet.
+    static func share(_ title: Text, text: String, id: String) -> EmptyStateAction {
+        EmptyStateAction(level: .tertiary, title: title, icon: .share, identifier: id, kind: .share(text))
     }
 }

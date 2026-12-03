@@ -89,8 +89,8 @@ struct ClientProfileHero: View {
         }
     }
 
-    /// The form link's status, opened with a tap: a row as wide as the card's content, the form over its state, so a long
-    /// title wraps inside the card and the row's own edge says where it ends.
+    /// The form link's status, opened with a tap: a row as wide as the card's content, the form over its state, so a
+    /// long title wraps inside the card and the row's own edge says where it ends.
     private func linkRow(_ link: ClientFormLinkStatus) -> some View {
         let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
         return Button { onOpenLink?() } label: {

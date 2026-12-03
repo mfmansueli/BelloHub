@@ -8,14 +8,14 @@ import UIKit
 
 /// The system share sheet for a form link. `ShareLink` cannot say whether she shared or where, and the link's status
 /// says "Shared on WhatsApp" only when she did (D132), so the sheet is wrapped here (UIKit only through a
-/// representable). Only the link goes: she writes her own words in the chat.
+/// representable). The link goes with its sentence, as one text (`ClientLinkMessage`).
 struct FormLinkShareSheet: UIViewControllerRepresentable {
-    let url: URL
+    let message: ClientLinkMessage
     /// Called once when the sheet closes: the channel she used, nil when she closed it without sharing.
     let onFinish: (_ channel: FormLinkChannel?) -> Void
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        let controller = UIActivityViewController(activityItems: [message.text], applicationActivities: nil)
         // A link to a client's form never belongs in a reading list or a contact card.
         controller.excludedActivityTypes = [.addToReadingList, .assignToContact, .saveToCameraRoll]
         controller.completionWithItemsHandler = { activity, completed, _, _ in

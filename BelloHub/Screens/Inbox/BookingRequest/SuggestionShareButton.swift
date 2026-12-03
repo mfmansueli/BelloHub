@@ -14,24 +14,24 @@ struct SuggestionShareButton: View {
     let title: LocalizedStringKey
     let identifier: String
 
-    @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {
-        ShareLink(item: url, message: Text(shareMessage)) {
+        ClientLinkShareButton(message: ClientLinkMessage(sentence: sentence, url: url)) {
             Label { Text(title) } icon: { Image(icon: .share) }
         }
         .buttonStyle(.belloPrimary)
         .accessibilityIdentifier(identifier)
     }
 
-    /// "Hi Ana! That time does not work for me. Could you come at this one instead?"
-    private var shareMessage: LocalizedStringResource {
-        LocalizedStringResource(
+    /// "Hi Ana! That time does not work for me. Could you come at this one instead?", in the language of her messages.
+    private var sentence: String {
+        let localization = profile?.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
+        let name = localization.isRightToLeft ? BidiIsolate.wrap(firstName) : firstName
+        return LocalizedStringResource(
             "bookingRequest.suggest.shareMessage",
-            defaultValue: """
-            Hi \(BidiIsolate.wrap(firstName))! That time does not work for me. Could you come at this one instead?
-            """
-        ).localized(in: locale)
+            defaultValue: "Hi \(name)! That time does not work for me. Could you come at this one instead?"
+        ).resolved(in: localization.locale)
     }
 
     private var firstName: String {

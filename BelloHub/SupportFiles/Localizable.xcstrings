@@ -138181,6 +138181,96 @@
         }
       }
     },
+    "formLink.copy.label" : {
+      "comment" : "VoiceOver label of Copy on a form link: it copies the message and the link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar mensagem e link"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar mensagem e link"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy message and link"
+          }
+        }
+      }
+    },
     "formLink.ending.message" : {
       "comment" : "Notice: the request to turn the link off is on its way to the server",
       "extractionState" : "manual",
@@ -138897,6 +138987,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Yalnızca %@ için: tek yanıt, müşteri dosyasına kaydedilir."
+          }
+        }
+      }
+    },
+    "formLink.message.form" : {
+      "comment" : "The message that goes with a form link to the client (chat), in the business language: from the professional to their client. Client first name, professional first name, the form title as written. Ends with a colon: the link comes on the next line. Opens in the browser (no app); the answers are sealed to the professional.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oi, %1$@! Aqui é %2$@. Este é o formulário “%3$@” para você responder. Ele abre no navegador e só eu vejo as suas respostas:"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oi, %1$@! Aqui é %2$@. Este é o formulário “%3$@” para você responder. Ele abre no navegador e só eu vejo as suas respostas:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+          }
+        }
+      }
+    },
+    "formLink.message.health" : {
+      "comment" : "The message that goes with the health form link to the client (chat), in the business language: from the professional to their client. Client first name, professional first name. Ends with a colon: the link comes on the next line.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oi, %1$@! Aqui é %2$@. Esta é a ficha de saúde para você preencher. Ela abre no navegador e só eu vejo as suas respostas:"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oi, %1$@! Aqui é %2$@. Esta é a ficha de saúde para você preencher. Ela abre no navegador e só eu vejo as suas respostas:"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
           }
         }
       }

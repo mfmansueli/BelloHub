@@ -122,7 +122,11 @@ struct ClientsView: View {
         ]
         // New clients also come from the link: sharing it is the other way to fill this list.
         if let link = bookingSetup?.setup.slug.map({ BookingLink(slug: $0) }) {
-            actions.append(.share(Text("clients.empty.shareLink"), url: link.url, id: "clients.empty.shareLinkButton"))
+            let sentence = ShareTexts(profile: profile.profile, link: link).shareMessage
+            actions.append(.share(
+                Text("clients.empty.shareLink"), text: ClientLinkMessage(sentence: sentence, url: link.url).text,
+                id: "clients.empty.shareLinkButton"
+            ))
         }
         return actions
     }

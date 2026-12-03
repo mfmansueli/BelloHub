@@ -90,40 +90,56 @@ struct FormLinkStatusView: View {
         }
     }
 
-    /// The address in full (it is what she sends) and Copy. While the server answers, a quiet placeholder.
+    /// What she sends: the sentence that tells the client what it is, the address in full, and Copy for both.
     private var addressCard: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(spacing: Spacing.row) {
-                Group {
-                    if let address = viewModel.address {
-                        Text(verbatim: address.url.absoluteString)
-                            .font(Typography.callout)
-                            .monospaced()
-                            .foregroundStyle(Palette.ink)
-                            .textSelection(.enabled)
-                            .environment(\.layoutDirection, .leftToRight)
-                    } else if viewModel.isLoadingAddress {
-                        ProgressView().accessibilityLabel(Text("formLink.address.loading"))
-                    } else {
-                        Button { viewModel.loadAddress() } label: { Text("formLink.address.retry") }
-                            .buttonStyle(.belloLink)
-                            .accessibilityIdentifier("formLink.address.retry")
-                    }
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                if let message = viewModel.message {
+                    Text(verbatim: message.sentence)
+                        .font(Typography.callout)
+                        .foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .textSelection(.enabled)
+                        .accessibilityIdentifier("formLink.message")
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Button { viewModel.copy() } label: { Text("formLink.copy") }
-                    .buttonStyle(.belloLink)
-                    .disabled(viewModel.address == nil)
-                    .accessibilityLabel(Text("shareLink.copy"))
-                    .accessibilityIdentifier("formLink.copyButton")
+                addressRow
             }
             .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .belloCard()
             // .contain keeps Copy its own identifier: on a plain container the card's id would replace it.
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("formLink.address")
             Text(individualNote)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
+        }
+    }
+
+    /// The address, or a quiet placeholder while the server answers.
+    private var addressRow: some View {
+        HStack(spacing: Spacing.row) {
+            Group {
+                if let address = viewModel.address {
+                    Text(verbatim: address.url.absoluteString)
+                        .font(Typography.callout)
+                        .monospaced()
+                        .foregroundStyle(Palette.ink2)
+                        .textSelection(.enabled)
+                        .environment(\.layoutDirection, .leftToRight)
+                } else if viewModel.isLoadingAddress {
+                    ProgressView().accessibilityLabel(Text("formLink.address.loading"))
+                } else {
+                    Button { viewModel.loadAddress() } label: { Text("formLink.address.retry") }
+                        .buttonStyle(.belloLink)
+                        .accessibilityIdentifier("formLink.address.retry")
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Button { viewModel.copy() } label: { Text("formLink.copy") }
+                .buttonStyle(.belloLink)
+                .disabled(viewModel.message == nil)
+                .accessibilityLabel(Text("formLink.copy.label"))
+                .accessibilityIdentifier("formLink.copyButton")
         }
     }
 
@@ -138,7 +154,7 @@ struct FormLinkStatusView: View {
                     } icon: { Image(icon: .share) }
                 }
                 .buttonStyle(.belloPrimary)
-                .disabled(viewModel.address == nil)
+                .disabled(viewModel.message == nil)
                 .accessibilityIdentifier("formLink.shareButton")
                 Button(role: .destructive) { confirmsCancel = true } label: { Text("formLink.cancel") }
                     .buttonStyle(.belloDestructive)

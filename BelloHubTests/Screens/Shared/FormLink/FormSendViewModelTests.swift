@@ -81,7 +81,10 @@ struct FormSendViewModelTests {
         viewModel.didShare(via: nil)
         #expect(viewModel.linkState == .created, "closing the share sheet sends nothing")
         viewModel.copy()
-        #expect(rig.clipboard.written == [viewModel.address?.url.absoluteString])
+        let address = try #require(viewModel.address?.url.absoluteString)
+        let message = try #require(viewModel.message)
+        #expect(message.sentence.contains("Ana") && message.sentence.contains("Skin follow-up"))
+        #expect(rig.clipboard.written == ["\(message.sentence)\n\(address)"], "the link never goes alone")
         #expect(await Wait.untilMain { viewModel.linkState == .copied })
     }
 

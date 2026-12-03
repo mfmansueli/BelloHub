@@ -47,10 +47,8 @@ struct CalendarLinkCard: View {
     @ViewBuilder
     private func action(_ link: BookingLink?) -> some View {
         if let link {
-            ShareLink(
-                item: link.url,
-                message: Text(verbatim: ShareTexts(profile: profile.profile, link: link).shareMessage)
-            ) {
+            let sentence = ShareTexts(profile: profile.profile, link: link).shareMessage
+            ClientLinkShareButton(message: ClientLinkMessage(sentence: sentence, url: link.url)) {
                 Text("calendar.linkCard.send")
             }
             .buttonStyle(.belloSecondary)

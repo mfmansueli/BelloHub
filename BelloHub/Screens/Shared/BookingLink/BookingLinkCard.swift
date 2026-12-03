@@ -75,7 +75,7 @@ struct BookingLinkCard<Destination: View>: View {
                 // The hero is dark in both appearances: a secondary here is the hero's own level (BTN-1).
                 .buttonStyle(.belloOnHero)
                 .accessibilityIdentifier("bookingSettings.copyButton")
-                ShareLink(item: link.url, message: Text(verbatim: shareMessage)) {
+                ClientLinkShareButton(message: ClientLinkMessage(sentence: shareMessage, url: link.url)) {
                     Label { Text("bookingSettings.link.share") } icon: { Image(icon: .share) }
                 }
                 .buttonStyle(.belloOnHero)

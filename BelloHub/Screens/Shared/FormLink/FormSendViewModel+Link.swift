@@ -30,16 +30,27 @@ extension FormSendViewModel {
         }
     }
 
+    /// The address with the sentence that tells the client what it is; what Share and Copy send.
+    var message: ClientLinkMessage? {
+        guard let link, let address, let client else { return nil }
+        return FormLinkMessage.message(
+            FormLinkMessage.Input(
+                clientName: client.name, professionalName: professionalName, formTitle: link.title,
+                isHealth: link.target.isHealth, link: address.url
+            ), localization: messageLocalization
+        )
+    }
+
     func copy() {
-        guard let link, let address else { return }
-        clipboard.write(address.url.absoluteString)
+        guard let link, let message else { return }
+        clipboard.write(message.text)
         copiedAt = now()
         Task { await links.markShared(link, via: .copy) }
     }
 
     func share() {
-        guard let address else { return }
-        sharing = FormLinkShareRequest(url: address.url)
+        guard let message else { return }
+        sharing = FormLinkShareRequest(message: message)
     }
 
     /// The share sheet closed: recorded only when she really shared (`channel` non-nil).
