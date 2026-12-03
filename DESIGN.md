@@ -707,8 +707,8 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, D121/D122/D131): Create form (Pro), her forms, templates of her professions with Use, the health form row, "send from a client's record" line | `Screens/Forms/FormsLibraryView` (+ `Rows/`, `Sheets/NewFormSheet`, `Sheets/FormsProSheet`, `Sheets/FormPreviewSheet`) | `FormsLibraryViewModel`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPreview.*` |
-| 6.14a Form builder (pushed; read-only with Edit → Pro sheet when Pro ended) + question editor and indicator editor sheets (the kit's sheet: ✕ + title, one primary at the bottom) | `Screens/Forms/Builder/`, `Questions/`, `Indicators/` | `FormBuilderViewModel`, `FormBuilderRules` (pure); rules in `Models/Forms/CustomFormRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8): + menu (Blank, a template), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formResponses.*`, `formLinks.*` |
+| 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; the kit's client header with Important to know, title block with the plan chip, notices one at a time, "Before you start" section, last visit with what she wrote, main action pinned; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
@@ -716,7 +716,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Rows/VisitChangeRow`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitFormFieldView`, `Form/VisitFieldLabel`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Rows/SavedStepRow`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
-| 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133) + Update field sheet (KIT-1 `ChangeConfirmSheet`) | `Screens/Forms/Review/` (`Cards/FormResultCard`, `FormComparisonCard`, `FormAnswersCard`, `Sheets/FormFieldUpdateSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
+| 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133, wave 8) + Where the points come from, Compare and Remember always sheets | `Screens/Forms/Review/` (`FormReviewHeader`, `FormReviewResults`, `Cards/`, `Sheets/FormRememberSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`, `account.socialHandleField`) |
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
@@ -764,7 +764,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to complete → visit form (fullScreenCover)
     └── More      → MoreTab → MoreView: Business (Services → Categories, Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
-                     Clients (Record fields → Services sheet, Forms, Tags, Personalization), Messages (Quick replies; S5),
+                     Clients (Record fields → Services sheet, Forms → a form's page → Answers · Answer review · Links; Archived; builder and test (full-screen covers), send (sheet), Tags, Personalization), Messages (Quick replies; S5),
                      Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
                      AI assistant, Help; S10), Account (profile card or row → Account → Language and region,
                      Delete account sheet → Export all; Sign out; S10), Lock now
@@ -1040,27 +1040,41 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Her own forms (FORMS-A, D131)
 
-- **Library** (6.14): ScreenIntro, the one primary "+ Create form" (a neutral **Pro** `LabelBadge` inside it without a
-  plan), "Your forms" (`FormLibraryRow`: peach document tile, "5 questions · with points", a neutral responses badge
-  under the title), "Templates for your profession" (`FormTemplateRow`: the whole row is the button, "Use" in rose
-  and the Pro badge under the title, never at the end), the footer "You edit a copy", "Before the first visit" (the
-  free health form, sage shield), and a level 1 `StatusLine` saying sending starts from a client's record. Empty:
-  a centered card "No forms of your own yet". Load error: `ErrorNotice` with Try again (level 3).
-- **Without Pro** (D121): Create, Use and Edit open `FormsProSheet` (document tile, serif title, one line, "See
-  plans" primary → Plan sheet, "Not now" tertiary); her forms open read-only with a lock `StatusLine` (level 1).
-- **Builder**: title and description fields, Questions (`ListRowContent` "1. text" with "One choice · Required ·
-  adds points"; "+ Add question"), Result by points (`ToggleRow`, then indicators with their ranges and "up to N
-  pts"; "+ Add indicator"), Version card (current version, responses, and "Saving makes version N" when the edit
-  changes a sent version), "View as client" secondary, Save pinned at the bottom (`sheetPrimaryAction`). Cancel
-  replaces Back while there are changes and asks first (`DiscardChangesDialog`). What to fix shows only after a
-  Save that could not go (coral lines).
+- **Library** (6.14, boards 1C, 1E, 1F, 5H, 12B): intro line, then her forms and drafts in one list. The + in the
+  bar is a native menu: Blank, then the templates of her profession. A form's row opens its page; "To see" shows on the
+  row of a form with new answers. A draft's row says where it stopped and opens the builder there; a long press
+  offers Continue and Discard draft (the only one that asks). Below: the free health form and "See archived". With no
+  form of her own the templates show in full, with one primary "Create form". A count that could not be read is never
+  a zero: the count goes and a notice with Try again says so.
+- **A form's page** (5E, 12C): name, "5 questions · adds points · version 2", the primary "Send to a client", then its
+  answers (`FormAnswersList`: To see / All, up to three, then "See all"), its links, Test and Edit; the ⋯ menu has
+  Duplicate and Archive (or Restore). Opening a list marks nothing as seen.
+- **Links** (3A to 3I): waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
+  Expired, Turning off, Turned off. Turning a link off asks first, says "Turning off" until the server answers, and
+  stays in the list as ended. An answer that came in first is kept and said.
+- **Archive** (11E to 11G): asks, deletes nothing (answers, versions and links stay), leaves the library and the send
+  list; Restore brings it back.
+- **Without Pro** (D121, 12A to 12E): create, edit and send open `FormsProSheet`, which comes back to the same place;
+  reading, reviewing, notes and testing stay. "Your Pro ended" is one notice with See plans.
+- **Builder** (1H to 1L, 1U to 1W, 11B to 11D): a full-screen cover with close, "Draft saved" and Save at the top. What
+  she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
+  closing never asks and loses nothing. Sections: title and description, questions ("Reorder" opens a sheet with
+  native drag; a long press has Move up, Move down, Duplicate and Delete, also as VoiceOver actions), points, Test.
+  A form with no question says what is missing with the button to fix it; a used form says what saving makes (the next
+  version, with how many answers and open links stay as they are).
 - **Question editor**: question (note field), answer type (`SegmentedChoiceRow`, five types, the menu row when the
-  words do not fit), Required, answers as cards (`InlineTextField`, trash 44 pt, `FormPointsField`: number field
-  + system `Stepper`, label over the controls when they do not fit), Delete (`removalDialog`).
-- **Indicator editor**: name, ranges as cards ("4–7 points" header, glass - and + to move the start, trash, name and
-  a private note); the help line gives the most the answers reach today.
-- **Preview**: built from `PublicForm` only, so no value, indicator or result can show; radio / checkbox icons
-  (`Icon.radio`, `Icon.checkbox`), level 1 lines for "nothing is sent" and "clients never see points".
+  words do not fit), answers as cards (`FormOptionCard`: text, `FormPointsField`, drag handle, delete 44 pt), Required,
+  Delete (`removalDialog`).
+- **Indicator editor**: name, ranges as cards ("4 to 7 points" header, - and + to move the start, name and a private
+  note); a range nobody can reach says so on its own card, with the highest start that works.
+- **Test** (1N to 1P): one question per page as the client gets it (built from `PublicForm`, the same checks), then the
+  result with the points and where they came from. Nothing is sent or kept: the answers live in memory and go on
+  closing, locking or signing out.
+- **Form saved** (1Q): after the first save, "Send to a client" or "Send later", which opens the page.
+- **Send** (1R to 1T, 1X, 1Y, 2A to 2F, 12D): who, which form, Create link, then the link and its history. From the
+  record the client comes filled in; from the form she is asked who, with the clients that already have an open link
+  marked. An open link is shown again instead of making a second one, and the notice says so. Offline, the same link
+  is tried again. What is missing (page not online, no health form) has the button to fix it.
 
 ### Changes from D60 (health forms are her own papers too)
 
@@ -1599,7 +1613,7 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   `IconTile` column (visit sage calendar, pending peach compose, not held neutral, reaction rose, check-in peach
   chat, health form sage shield, answer rose document, link neutral link; the column goes at accessibility sizes)
   and the card (visit cards and booking rows as before; `RecordEventCard` for the rest: "Kind · day", a chip To
-  see / To review / Reviewed, the title, the detail).
+  see / Reviewed, the title, the detail).
 - **Photos** (D143j, `camera-2026-12`): the kind filter, Compare, the "First and last photo" card (two or more photos)
   or the one-photo notice; then one card per visit (`ClientPhotoVisitCard`): service and day (opens the visit), its
   before and after side by side (171 x 200 proportion; one under the other at the accessibility sizes), the rest of its
@@ -1616,36 +1630,32 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   you choose to share it. It isn't saved to the camera roll."
 - **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
   Details, Next booking, Treatment plans, Habits.
-- **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
+- **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To see, "+ Send form",
   the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
   only she sees each photo until she shares it; a signed photo consent is mentioned as information only, D143m).
-- **Clients list:** "To review N" chip first while anyone has news (footnote under the list when on); the row's word
+- **Clients list:** "To see N" chip first while anyone has news (footnote under the list when on); the row's word
   says what arrived (coral dot, `roseDeepText`).
 
 ### Answer review (FORMS-C, 2026-11-30, D133)
 
 From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title "Answer", one primary at the bottom
-(`sheetPrimaryAction`): "Finish review" while new, "Save note" once reviewed (with a toast; the screen goes back).
+(`sheetPrimaryAction`): "Finish review" while new, "Save note" once reviewed (with a toast; the screen stays).
 
-- **Header:** "<client> · answered today, 18:47" (meta, ink2), the form's title (`Typography.title`), chips To review
+- **Header:** "<client> · answered today, 18:47" (meta, ink2), the form's title (`Typography.title`), chips To see
   (attention) or Reviewed (completed) and "Version N" (place), "Saved with the questions of version N." (footnote).
-- **Result by your rules** (points forms only): lock footnote "Your own ranges, not a diagnosis. Only you see this.";
-  one card per indicator (`FormResultCard`): the indicator's name when there are several, "Result: <her range> · 7 of
-  12 points" (subtitle serif), her text for the range on `sunken`, a `ProgressView` in `action` whatever the range
-  (no color for good or bad), "Your ranges: …", a hairline, "Answers that counted" with "+N" in `roseText`.
-- **Compare with the previous answer** (`FormComparisonCard`): the previous answer's date and version with Reviewed,
-  "Counting only the N of M questions in both versions." when partial, a card per indicator "3 → 6 points" and her
-  range names then → now (← in Arabic), today's total when a newer version added questions, then each shared
-  question "before → now" (semibold) or "Same: …".
+- **Result by your rules** (points forms only): her range and points, one look whatever the range (no color for good or
+  bad), her text for the range. "Where the points come from" opens a sheet with the whole sum ("1 + 2 + 1 + 2 = 6").
+- **Compare with the previous answer**: a row that opens a sheet, the changes first; partial says how many questions
+  both versions share and why the rest does not compare; with nothing to compare the row says the reason instead.
 - **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
-  ink2.
+  ink2. "Remember always" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
+  does not take the answer is grey, with the reason), see what it says now and what it will say, confirm. No field
+  yet: "Create field" right there. The field and its trail are written together or not at all; a field changed
+  meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About".
 - **Your note:** `BelloNoteField` (sensitive), sealed with the answer.
-- **After the review:** two `ChoiceCard`s (Keep in history only / Update a record field); the second shows "Choose a
-  field and check it" (secondary), which opens the Update field sheet: chips of her client fields (`ChoiceChips`),
-  the visit form's control for the field (`TreatmentFieldInput`), before → after, "Where it came from" (the client's
-  answers), primary "Update <field>". Each update leaves an info notice "<field> updated: from … to …".
-- **States:** skeletons while loading; `ErrorNotice` with Try again when the answer or its version cannot be read;
-  a save failure is an alert that keeps what she wrote.
+- **States:** skeletons while loading; `ErrorNotice` with Try again when the answer or its version cannot be read; a
+  failed save says so on the screen and keeps what she wrote; "Finish review" stays on the answer and shows Reviewed
+  everywhere at once (`FormResponseService` is the one owner).
 
 ### Client record and agenda (2026-10-12, `docs/agent-notes/client-records.md`)
 
