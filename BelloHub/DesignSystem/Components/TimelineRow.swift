@@ -9,7 +9,8 @@ import SwiftUI
 /// and what happened. The words are the caller's. At the accessibility sizes it is one column: the date, in the area's
 /// color, above the words, with a divider under it, because the date column would leave the words no room.
 ///
-/// Rows stand in a stack with no spacing between them, so the line is unbroken.
+/// Rows stand in a stack with no spacing between them, so the line is unbroken. VoiceOver reads the date first when the
+/// caller combines the row.
 struct TimelineRow<Content: View>: View {
     /// "3", and "Dec" under it; nil for a moment with no day.
     let day: String?
@@ -45,7 +46,9 @@ struct TimelineRow<Content: View>: View {
             .lineLimit(1)
             .fixedSize()
             .frame(minWidth: dateWidth)
-            .accessibilityHidden(true)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: date))
+            .accessibilityHidden(date.isEmpty)
             marker
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -81,7 +84,6 @@ struct TimelineRow<Content: View>: View {
                 Text(verbatim: date)
                     .font(Typography.metaStrong)
                     .foregroundStyle(dot.color)
-                    .accessibilityHidden(true)
             }
             content
             if !isLast {

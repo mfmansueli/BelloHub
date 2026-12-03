@@ -47,6 +47,38 @@
    "تسجيل"
   ],
   [
+   "clientRecord.timeline.checkin.title",
+   "Timeline: title of a check-in line. %1$@ is the word Check-in, %2$@ what the client answered (all good, a little irritated).",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@ : %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@",
+   "%1$@: %2$@"
+  ],
+  [
+   "clientRecord.timeline.noDay",
+   "Timeline: header over the lines that have no date (an old health form)",
+   "No date",
+   "Sem data",
+   "Sem data",
+   "Sin fecha",
+   "Sin fecha",
+   "Senza data",
+   "Sans date",
+   "Ohne Datum",
+   "Tarihsiz",
+   "Tanpa tanggal",
+   "बिना तारीख",
+   "بلا تاريخ"
+  ],
+  [
    "clientRecord.visit.writtenThatDay",
    "Timeline: second line of a visit that was written with no visit day of its own; the date shown is the day it was written",
    "Written that day, no visit date",

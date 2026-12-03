@@ -38,8 +38,12 @@ struct ClientRecordSnapshotTests {
             lockedAt: TestClock.days(-2), needsFollowUp: true, symptoms: "Redness on the cheeks", area: nil,
             actionTaken: nil, followUp: nil
         )
+        let undated = VisitSummary(
+            record: record, visitDate: RecordVisitDate(date: TestClock.days(-90), source: .writtenOnly), photos: [],
+            incidents: [], state: .locked, summary: "Extraction, LED"
+        )
         let contents: [RecordTimelineItem.Content] = [
-            .visit(visit), .visit(draft), .pendingRecord(booking), .incident(reaction),
+            .visit(visit), .visit(draft), .visit(undated), .pendingRecord(booking), .incident(reaction),
             .waitingCheckin(id: "a", feeling: .irritated, note: "A little red in the evening", sentAt: TestClock.now)
         ]
         return contents.map { RecordTimelineItem(content: $0, isNew: false, date: TestClock.days(-3)) }
@@ -49,7 +53,11 @@ struct ClientRecordSnapshotTests {
     func historyLines() async {
         await ComponentSnapshot("RecordTimelineRow")
             .state("every kind of line") { context in
-                ListCard {
+                VStack(spacing: 0) {
+                    NextBookingRow(
+                        appointment: makeAppointment(clientID: UUID(), daysFromNow: 4, status: .confirmed),
+                        formatters: context.formatters, now: TestClock.now
+                    )
                     ForEach(Self.lines) { item in
                         RecordTimelineLine(
                             item: item, formatters: context.formatters, now: TestClock.now,
@@ -85,7 +93,7 @@ struct ClientRecordSnapshotTests {
     }
 
     private static func changeLine(_ change: RecordChange, context: SnapshotContext) -> some View {
-        ListCard {
+        VStack(spacing: 0) {
             RecordTimelineLine(
                 item: RecordTimelineItem(
                     content: .change(change, firstName: "Marina"), isNew: false, date: change.to.date

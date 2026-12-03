@@ -5,17 +5,21 @@
 
 import SwiftUI
 
-/// How every line of a client's History reads (14B): the kind's tile, the day and the word for what it is in bold, and
-/// under them what it is about, all of it, never cut. A line that opens something is one button.
+/// How every line of a client's History reads (H1): her day and the dot of its area on the timeline, what it is in
+/// bold, and under it what it says, all of it, never cut. A line that opens something is one button.
 struct RecordTimelineRow<Details: View, Badges: View>: View {
-    let icon: Icon
-    let area: IconTile.Area
-    /// "Dec 2 · Visit".
-    let heading: String
-    var headingColor = Palette.ink
+    /// Nil for a line with no day (a health form that says none).
+    let date: Date?
+    let dot: TimelineDot
+    /// The service, the form, or what it is when it has no name of its own.
+    let title: String
+    var titleColor = Palette.ink
+    let formatters: Formatters
+    let now: Date
+    var isLast = false
     let identifier: String
     var hint: LocalizedStringKey?
-    /// What VoiceOver reads; nil reads the words of the row.
+    /// What VoiceOver reads; nil reads the words of the row, the day first.
     var label: Text?
     /// Nil: the line opens nothing.
     let onOpen: (() -> Void)?
@@ -39,13 +43,23 @@ struct RecordTimelineRow<Details: View, Badges: View>: View {
     }
 
     private var content: some View {
-        ListRowContent(
-            title: Text(verbatim: heading), titleColor: headingColor, accessories: onOpen == nil ? [] : [.chevron],
-            leading: { IconTile(icon: icon, area: area) }, details: { details }, badges: { badges }
-        )
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+        TimelineRow(
+            day: date.map(formatters.dayNumber), month: date.map(formatters.monthShort),
+            date: date.map { formatters.recentDate($0, now: now) } ?? "", dot: dot, isLast: isLast
+        ) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(verbatim: title)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(titleColor)
+                Group { details }
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                FlowLayout { badges }
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(minHeight: Spacing.touchTarget, alignment: .top)
         .contentShape(Rectangle())
     }
 
@@ -58,21 +72,21 @@ struct RecordTimelineRow<Details: View, Badges: View>: View {
     }
 }
 
+#if DEBUG
 #Preview {
-    ListCard {
+    let formatters = Formatters(locale: Locale(identifier: "pt_BR"), timeZone: .current, currencyCode: "BRL")
+    VStack(spacing: 0) {
         RecordTimelineRow(
-            icon: .calendar, area: .clients, heading: "2 de dez. · Atendimento", identifier: "preview.visit",
-            onOpen: {},
-            details: {
-                Text(verbatim: "Limpeza de pele profunda")
-                Text(verbatim: "Ácido mandélico, Niacinamida · Leve ardência")
-            }, badges: {}
+            date: .now, dot: .area(.clients), title: "Limpeza de pele profunda", formatters: formatters, now: .now,
+            identifier: "preview.visit", onOpen: {},
+            details: { Text(verbatim: "Ácido mandélico, Niacinamida · Leve ardência") }, badges: {}
         )
         RecordTimelineRow(
-            icon: .close, area: .agenda, heading: "12 de nov. · Falta", headingColor: Palette.neutralText,
-            identifier: "preview.notHeld", onOpen: nil, details: { Text(verbatim: "Glow Facial") }, badges: {}
+            date: .now, dot: .quiet, title: "Glow Facial", titleColor: Palette.ink2, formatters: formatters, now: .now,
+            isLast: true, identifier: "preview.notHeld", onOpen: nil, details: { Text(verbatim: "Falta") }, badges: {}
         )
     }
     .padding()
     .background(Palette.bg)
 }
+#endif

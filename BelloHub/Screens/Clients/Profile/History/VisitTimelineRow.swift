@@ -5,24 +5,25 @@
 
 import SwiftUI
 
-/// One visit on the client's History (14B): the day, the service, what she noted, its photos and, when it matters, the
-/// record's state. The edit history is not here: it lives at the end of the visit's details, so the line tells what
-/// happened to the client and not to the record. Tapping opens the details.
+/// One visit on the client's History (H1): its day, the service, what she noted, its photos and, when it matters, the
+/// record's state. A visit with no day of its own stands on the day it was written, with a hollow dot, and says so
+/// (H2). The edit history is not here: it lives at the end of the visit's details, so the line tells what happened to
+/// the client and not to the record. Tapping opens the details.
 struct VisitTimelineRow: View {
-    let icon: Icon
-    let area: IconTile.Area
     let visit: VisitSummary
     let formatters: Formatters
     let now: Date
+    var isLast = false
     let loadThumbnail: (Photo) async -> Data?
     let onOpen: () -> Void
     @Environment(\.locale) private var locale
 
-    private static let photoSide: CGFloat = 44
+    private static let photoSide: CGFloat = 52
 
     var body: some View {
         RecordTimelineRow(
-            icon: icon, area: area, heading: dayAndKind,
+            date: visit.visitDate.date, dot: visit.visitDate.isVisitDay ? .area(.clients) : .hollow,
+            title: visit.record.serviceName, formatters: formatters, now: now, isLast: isLast,
             identifier: "clientRecord.visit.\(visit.id.uuidString)", hint: "clientRecord.visit.openHint",
             label: accessibilityText, onOpen: onOpen, details: { details }, badges: {
                 if visit.state == .draft { VisitStateChip(state: visit.state) }
@@ -32,7 +33,7 @@ struct VisitTimelineRow: View {
 
     @ViewBuilder
     private var details: some View {
-        Text(verbatim: visit.record.serviceName)
+        if !visit.visitDate.isVisitDay { Text("clientRecord.visit.writtenThatDay") }
         if let addOns { Text(verbatim: addOns) }
         if let summary = visit.summary {
             Text(verbatim: summary)

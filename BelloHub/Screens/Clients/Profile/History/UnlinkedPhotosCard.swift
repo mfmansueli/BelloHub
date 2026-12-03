@@ -15,6 +15,7 @@ struct UnlinkedPhotosCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
+            VisitPhotoStrip(photos: photos, load: loadThumbnail)
             Text(LocalizedStringResource(
                 "clientRecord.unlinked.title", defaultValue: "\(photos.count) photos without a visit"
             ).localized(in: locale))
@@ -23,11 +24,10 @@ struct UnlinkedPhotosCard: View {
             Text("clientRecord.unlinked.message")
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)
-            VisitPhotoStrip(photos: photos, load: loadThumbnail)
             Button(action: onOrganize) {
-                Label { Text("clientRecord.unlinked.organize") } icon: { Image(icon: .photoStack) }
+                Text("clientRecord.unlinked.organize")
             }
-            .buttonStyle(.belloSecondary)
+            .buttonStyle(.belloLink)
             .accessibilityIdentifier("clientRecord.unlinked.organize")
         }
         .padding(Spacing.md)
