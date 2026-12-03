@@ -3,62 +3,84 @@
 Ordered by the owner on 2026-12-03 (prompt: `docs/plans/international-phone-input-Claude-Code-prompt.md`, kept in the owner's
 checkout). Maps: `map-ios.md`, `map-web-server.md`. Engine study: `engine.md`. Nothing here is deployed or published.
 
+**When a map or engine.md disagrees, this plan wins.** The maps' answers to their questions (Q) count unless the plan says
+otherwise. A second reader attacked this plan on 2026-12-03 (`plan-review.md`); its fixes are in.
+
 ## 1. Decisions
 
 | # | Decision | Why |
 |---|---|---|
-| A | One engine for iPhone, web and server tests: libphonenumber-js 1.13.17 with Google metadata 9.0.44, plus our strict layer in the same file. The iPhone runs it in Apple's JavaScriptCore, in one Manager behind a protocol. | The only option where the three answer the same. PhoneNumberKit read +999… as a Brazilian number and does not compile in Swift 6 mode; an own engine would have to be kept equal twice. |
-| B | New input must be **valid** for its country. Stored numbers and links need only the right **shape** (plus, assigned code, 7 to 15 digits). | An update of the metadata never disables an old contact. |
-| C | Floor from 8 to 7 digits, everywhere in the same change (server schemas, Swift copy, web, links). The ten 6-digit Austrian patterns stay refused. | Valid AT, DE and LU fixed lines have 7 digits. Needs the server deployed before an app that accepts 7 is released. |
-| D | The server checks shape and assigned code, not numbering plans, and only for **new public input** (booking, waitlist, filling a missing phone). Owner functions keep today's rule. | Old clients must still be deleted, stopped and marked. App, web and server update at different times. |
-| E | 00 and 011 are read by the country's own international prefix; 00 is also read as + (today's habit) unless the two readings give two valid numbers: then it asks for +country. | 345 of 599,025 checks changed the number without this. |
-| F | Accepted: fixed, mobile, VoIP, personal. Refused with a reason: premium, toll-free, shared cost, pager, company, voicemail, non-geographic codes, emergency and short codes. South African mobile needs 9 digits. | The contacts of clients and of her business. |
-| G | A shared code keeps the country she chose (+1, +7, +44, +39, +61, +358, +212). | The code alone does not name the country. |
-| H | One country control per form; the confirmation uses it unless its text starts with +. | Decided in the prompt. |
-| I | Country list: a searchable sheet (iPhone: the app's choice list; web: the existing dialog sheet), all metadata countries, the suggested one first. | No 200-row menu on each screen. |
-| J | iPhone text view: try SwiftUI `TextField(text:selection:)` against a fixed list; a small UITextField wrapper only for the items it fails, named in the file. | CLAUDE.md section 1. |
-| K | Web: engine + data of the 24 markets (with every country that shares their codes) in one lazy chunk; the rest of the world in a second one, loaded only when a foreign country appears. Limit set in check-size. | 52 KB at once is too much for a phone field; measured before and after. |
-| L | No old number is rewritten. A number stored wrong before stays; a new booking can then make a second client, which she can merge. | Prompt section 7. |
-| M | The booking draft keeps the canonical number; proofTarget uses it. The sealed request is cached under a key made of its real content. | Fixes the lost proof, the old number coming back and the double request. |
+| A | One engine for iPhone, web and the shared fixtures: libphonenumber-js 1.13.17 with Google metadata 9.0.44, plus our strict layer in the same file. The iPhone runs it in Apple's JavaScriptCore, in one Manager behind a protocol. Measured on the Release app before I2 to I6 are merged (P5.0e): first answer 100 ms, a key 5 ms, 1,000 rows 100 ms, 25 MB of memory. Over a limit: generated Swift data instead. (D154) | The only option where iPhone and web answer the same. PhoneNumberKit read +999… as a Brazilian number and does not compile in Swift 6 mode. |
+| B | New input must be **valid** for its country. Stored numbers and links need only the right **shape**: plus, assigned code, 7 to 15 ASCII digits. | An update of the metadata does not disable an old contact. A number whose code does not exist (+999) loses its link: wanted by the prompt. |
+| C | Floor from 8 to 7 digits in every copy, in one commit by the coordinator after I2, W1 and S1. The ten 6-digit Austrian patterns are refused with a clear error; the owner is told. Order of a later release: server, web, app. | Valid AT, DE and LU fixed lines have 7 digits. |
+| D | The server checks shape. For **public input** (booking, waitlist, filling a missing phone) also the assigned code. Owner functions use the shape only. | Old clients must still be deleted, stopped and marked. The three parts update at different times. |
+| E | 00 counts as + only where the chosen country's own international prefix is 00. Brazil (00 + carrier): only 0055. 011, 010, 0011 the same way, each for its country. Every other form, and two valid readings, ask for + and the country code. Own code with no plus (55 11 …) is taken only when the national reading is impossible. (D155) | An extra zero in Brazil could become a French number (37 of 201 made-up numbers). |
+| F | Clients: fixed, mobile, VoIP, personal. Her own "WhatsApp for clients": also company, shared-cost and toll-free numbers. Refused with a reason: premium, pager, voicemail, satellite and other non-geographic codes (new input only), emergency and short codes. South African mobile needs 9 digits (a hand rule, with a fixture). | Business WhatsApp lines can be company numbers. |
+| G | A shared code keeps the country she chose (+1, +7, +44, +39, +61, +358, +212, +262, +590, +599). Nothing chosen and no sure answer: the control shows the code with no country name; never the US by default. | The code alone does not name the country. |
+| H | One country control per form. The confirmation uses it unless its text gives a country in any supported way (+, fullwidth plus, hidden marks, tel:+, the country's own prefix). | Prompt 4. |
+| I | Country list: a searchable sheet, the suggested country first, then all metadata countries. A written exception to D108 (a code control beside a field keeps the form and the keyboard where they are; kept before for Sign in). Enter in the search box never sends the form. (D156) | No 200-row menu on each screen. |
+| J | iPhone text view: at most one hour on SwiftUI `TextField(text:selection:)` with the list of map-ios section 5 (end typing, middle insert, both deletes at a separator, replace, paste, undo/redo, composition, autofill, RTL). Anything it fails goes to a small UITextField wrapper, named in the file. | CLAUDE.md section 1. |
+| K | Web: the engine in one lazy chunk (about 17 KB gzip) and one small data file per calling code, loaded for the chosen country and when a foreign code is typed. Same data as the iPhone, so the same answers. Limits in check-size: engine 25 KB, a phone screen 30 KB. If the split fails its tests, one file with a 60 KB limit. | 52 KB at once is too much for one field. |
+| L | No old number is rewritten. Cost, told to the owner: a number stored wrong before (Japan, Canada…) will not match a new booking, so a second client can appear, use a free place, and not carry the stop or no-show mark; deleting one leaves the other's server rows; a data request can say the numbers differ. | Prompt 7: no repair, no merge. |
+| M | The booking draft keeps the canonical number; proofTarget uses it. The sealed request is kept under a key of its real content, checked when read. No engine: "try again", text kept. | Fixes the lost proof, the old number coming back and the double request. |
+| N | Mailbox compare: formatted international text still agrees. Text with no plus or with extra words does not, and nothing is filed or sent. (D157, note to D82) | Safer; a phone is a hint. |
+| O | Imports: the first mobile with an extension or text keeps the row visible as "needs a look"; a plainly bad number moves to the next valid one, as today. After a comma or semicolon, fewer than 5 digits is an extension. Scientific notation is refused with its own reason. | Nothing is joined or dropped in silence. |
+| P | Two clients that share a phone can both be edited while the phone is not touched. | Prompt 7. |
+| Q | Text over 64 UTF-16 units is refused with its own error and stays in the field. | Bounded paste. |
+| R | The license texts are shown in Help on the iPhone and on a page of the web. | MIT and Apache 2.0. |
+| S | E1 owns web/package.json, the lock file and every generated copy. The coordinator owns strings, DESIGN.md, decisions and PROGRESS. RegionPreset's length tables stay as unused business data until nothing reads them; RegionCatalogTests does not change. | One writer per file. |
 
 ## 2. Interface (fixed before the slices start)
 
-The engine file exposes, in JS, and `PhoneParsing` mirrors in Swift:
+Plain rules: every call is synchronous and never throws. Every index is a UTF-16 unit of the text given.
 
 ```
-parse(text, country | null) -> { ok: true, e164, country, callingCode, kind, national, international }
-                             | { ok: false, reason }
-format(e164) -> { country, national, international } | null          // structure is enough; falls back to groups
-typing(text, country | null) -> { text, country | null, isInternational }   // the mask; same digits in and out
-edit(text, start, end, replacement, country) -> { text, caret, country }     // used by both fields
-countries() -> [{ country, callingCode, example }]
-example(country, 'mobile' | 'fixed') -> national text | null
-isCanonical(text) -> Bool                                             // the structure check (no metadata beyond codes)
-reasons: empty, incomplete, inputTooLong, unsupportedText, extension, multiplePlus, multipleNumbers, unknownCallingCode,
-         tooShort, tooLong, invalidForCountry, notAContactType, nonGeographic, ambiguousPrefix, noCountry
+parse(text, country|null, purpose)  -> { ok: true, e164, country|null, metadataCountry, callingCode, kind, national, international }
+                                     | { ok: false, reason, callingCode? }
+same(aText, aCountry, bText, bCountry, purpose) -> 'same' | 'different' | 'unreadableFirst' | 'unreadableSecond'
+format(e164)            -> { country|null, callingCode, national, international } | null   // no hidden marks; null for '' or a bad shape
+edit({ text, start, end, replacement, action, country, chosen })
+                        -> { text, start, end, country|null, chosen, isInternational }
+   action: insert | backspace | deleteForward | paste | autofill | cut | replaceAll
+countries()             -> [{ country, callingCode }]
+example(country, 'mobile'|'fixed') -> national text | null
+isCanonical(text)       -> Bool     // plus, 1-9, ASCII digits, 7 to 15, assigned code by longest match (800… 979 count as assigned)
+versions()              -> { engine, metadata, rules }
+kind: fixed | mobile | fixedOrMobile | voip | personal | business
+purpose: client | business
+reasons: empty, incomplete, tooShort, tooLong, inputTooLong, unsupportedText, extension, multiplePlus, multipleNumbers,
+         unknownCallingCode, nonGeographic, noCountry, ambiguousPrefix, invalidForCountry, notAContactType,
+         needsData (web: this code's data is not here yet), engineUnavailable
 ```
 
-`isCanonical` is also plain Swift and TypeScript with the generated list of assigned codes: links, Models and the server need no engine.
+- **edit:** backspace with no selection removes the digit before the caret; deleteForward the one after; on a separator, the next digit in that direction. Bad characters stay in the text. Nothing is dropped. While a keyboard composes, edit is not called; then replaceAll. Undo gives back the old text and caret as they were.
+- **country / chosen:** `chosen` is true after the person picked it or a stored number set it. A typed + changes the country only when the code has one country, or the area digits name one for sure, and the chosen one does not fit. After a complete paste with +, the code moves to the control and the field shows the national digits; an unfinished + stays in the field. A code not in the list becomes null, never another country.
+- **Swift:** `protocol PhoneParsing: Sendable` in Models/Phone; `JSPhoneEngine` in Managers/Phone (one JSContext, one lock per number, made off the main thread at launch); PhoneNormalizer and PhoneFormatter take a PhoneParsing in init. I1 changes all 16 call sites in one commit before I2 to I6 start. A fake lives in BelloHubTests/Fakes. `PhoneShape.isCanonical` is plain Swift with the generated code list, for Models, links and display when the engine is missing. PhoneFormatter keeps a small cache.
+- **Web:** each load has a number; a result is used only if text and country are still the same. Submit waits once, with a busy button. A failed load is tried again at submit; then "try again", text kept.
+- **Saved state:** OnboardingDraft gets an optional phone country (an old draft uses the country saved in it, once). The web draft stays v:1 with an optional phoneE164; missing means back to the "you" step with the text.
+- **Untouched stored number:** a flag, false at the first edit; it skips parse and compare.
+- **Words:** one owner per side (PhoneFailureText; one web helper). Reason groups: plan-review.md section 3. Never two phone errors at once: first a bad number, then a mismatch.
 
-## 3. Slices (one writer per file)
+## 3. Slices (one writer per file; each starts with tests that fail)
 
 | Slice | What | Files | Depends on |
 |---|---|---|---|
-| E1 | Engine: strict layer, typing, edit, data packs, generator, pinned XML, fixtures, sync script with --check, licenses | web/phone-engine/, generated copies, scripts/sync-phone-engine.sh, NOTICE | - |
-| I1 | Swift models and the JavaScriptCore manager; PhoneNormalizer and PhoneFormatter become thin callers | Models/Phone, Managers/Phone, Models/Locale/Phone*, Managers/Locale/PhoneFormatter+Bundle | interface; E1 file |
-| I2 | Links, comparisons, display, copy | map-ios section 7, S2 | I1 |
-| I3 | Field, country sheet, error words owner | map-ios section 7, S3 | I1 |
-| I4 | Imports | map-ios section 7, S4 | I1 |
-| I5 | Client form | map-ios section 7, S5 | I3 |
-| I6 | Setup, WhatsApp settings, hidden sign-in | map-ios section 7, S6 | I3 |
-| W1 | Web wrapper, countries, links, check-size, lazy packs | map-web section 7, A without the engine | E1 |
-| W2 | Web PhoneField, confirm field, country sheet, caret | map-web section 7, B | W1 |
-| W3 | Web screens, draft, proof, sealed envelope, mock server, e2e | map-web section 7, C | W2 |
-| S1 | Server NewPhone, floor 7, docs, tests | map-web section 7, D | E1 codes |
-| copy | Copywriter (English first), then translator, 14 localizations | strings JSON, web catalogs | all keys listed by the slices |
+| E1 | Engine: strict layer, edit, data, generator with the pinned XML, fixtures (with purpose, and all 67 Brazilian area codes after 00), sync script with --check run by test.sh and test-web.sh, licenses | web/phone-engine/ (added to tsconfig, vitest, check-privacy), generated copies, scripts/sync-phone-engine.sh, NOTICE, web/package.json | - |
+| I1 | Swift models, JavaScriptCore manager, shape check; PhoneNormalizer and PhoneFormatter on PhoneParsing; all call sites; measurements | Models/Phone, Managers/Phone, Models/Locale/Phone*, the 16 call sites | E1 |
+| S1 | Server: public input checks the assigned code; tests; API.md | firebase/functions | E1 code list |
+| I2 | Links, comparisons, display, copy, export; plus the files of plan-review section 4 marked I2 | map-ios S2 | I1 |
+| I3 | Field, country sheet, error words, snapshots | map-ios S3 | I1 |
+| W1 | Web wrapper, countries, links, data files, check-size, license page | map-web A without the engine | E1 |
+| W2 | Web field, confirm field, country sheet, caret | map-web B | W1 |
+| I4 | Imports | map-ios S4 + review | I1 |
+| I5 | Client form | map-ios S5 + review | I3 |
+| I6 | Setup, WhatsApp settings, hidden sign-in, license row in Help | map-ios S6 + review | I3 |
+| W3 | Web screens, draft, proof, sealed envelope, mock server, e2e | map-web C | W2 |
+| floor | 8 to 7 in every copy | coordinator | I2, W1, S1 |
+| copy | Copywriter (English first), then translator, 14 localizations | strings, web catalogs, es-419 overrides | all keys |
 | review | Someone who did not write it, against section 4; other number fields | - | all |
 
-Order: E1 + I1 + S1 together (interface above) > I2, I3, W1/W2 > I4, I5, I6, W3 > copy and language > review > one fix batch > runs.
+Order: E1 > I1 + S1 + W1 > I2 + I3 + W2 > I4 + I5 + I6 + W3 > floor > copy and language > review > one fix batch > runs.
 Three writers at a time, one worktree each, one xcodebuild on the Mac.
 
 ## 4. Every requirement of the prompt
@@ -71,7 +93,7 @@ Three writers at a time, one worktree each, one xcodebuild on the Mac.
 | P1.4 | WhatsApp stays a manual link, reviewed and sent by the person | I2, W3 | MessageLinksTests, whatsapp.spec | open |
 | P1.5 | Required confirmation kept; no new step; no compulsory DDD or extension field | I3, I5, W2 | form tests | open |
 | P1.6 | No deploy, data migration, publishing, provider or market change | all | final report | open |
-| P2.1 | Coverage checklist of every producer and consumer | plan | map-ios.md, map-web-server.md | open |
+| P2.1 | Every producer and consumer has a line with its slice and its test, with the files of plan-review section 4 added | plan | grep list compared with the maps: no file left | open |
 | P2.2 | Search for other phone keyboards, tel inputs, digit filters, URL builders | review | grep list in the final report | open |
 | P2.3 | Business region, currency and locale data stay apart from phone-country data | E1, I1 | RegionCatalogTests unchanged | open |
 | P3.1 | BR "(11) 3123-4567 ramal 9" is refused, text kept | E1 (fixture ext), then every surface | shared fixtures in Swift, web, server | open |
@@ -90,7 +112,7 @@ Three writers at a time, one worktree each, one xcodebuild on the Mac.
 | P3.14 | Setup: changing the business country never rewrites or drops a typed number | I6 | OnboardingWhatsAppTests | open |
 | P3.15 | Copy from the record gives plain text; pasted marks never change the number | I2, E1 | ClientInfo copy test, fixtures | open |
 | P3.16 | Confirmation never passes for two different numbers with the same digits (+1… vs BR) | I5, W3 | ClientFormRulesTests, booking-machine.test | open |
-| P3.17 | BR 0011912345678 never becomes a US number | E1 | fixture | open |
+| P3.17 | BR 00 + any area code + a mobile or fixed line is never read as a foreign number | E1 | fixtures made from all 67 area codes, checked with plan-review's idd_check.py | open |
 | P3.18 | WhatsApp settings opens empty, not with "+" | I6 | ClientWhatsAppViewModelTests | open |
 | P4.1 | One field on iOS, one on web: compact accessible country + one national number; +55 (11) 91234-5678 and (11) 3123-4567 | I3, W2 | snapshots, e2e | open |
 | P4.2 | Progressive format of the chosen country; incomplete number stays editable, no error per key | E1, I3, W2 | fixtures asYouType, UI tests | open |
@@ -111,7 +133,7 @@ Three writers at a time, one worktree each, one xcodebuild on the Mac.
 | P5.2 | Trunk and national prefixes by metadata (US/CA 1, IT zero, AR 15/9); nothing guessed, no ninth digit added | E1 | fixtures | open |
 | P5.3 | Whole-input strict: scripts, fullwidth plus, marks; refuse text, two pluses, URLs, two numbers, post-dial, vanity | E1 | fixtures | open |
 | P5.4 | Plain tel:+ accepted; parameters and extensions refused with an actionable hint; row kept | E1, I4 | fixtures, import tests | open |
-| P5.5 | IDD policy explicit: 00/011/carrier only when metadata is unambiguous; else ask for +country | E1 | fixtures, D155 | open |
+| P5.5 | 00 counts as + only where the chosen country's own prefix is 00. Every other 00, 011 or carrier form asks for +country. Two valid readings also ask | E1 | fixtures, D155 | open |
 | P5.6 | Fixed lines accepted; type is not proof; small tested policy for special and non-geographic numbers | E1 | fixtures | open |
 | P5.7 | Caret and selection by digit: middle insert, separators, replace, paste, clear, undo/redo, hardware, composition, autofill; nothing cut; big paste bounded; late data never restores old text | I3, W2 | PhoneEditingTests, caret tests, UI tests | open |
 | P5.8 | One comparison contract, shared fixtures, pinned metadata, update notes, license kept; generated files through the generator | E1 | sync script --check | open |
@@ -142,9 +164,31 @@ Three writers at a time, one worktree each, one xcodebuild on the Mac.
 | P9.6 | Metadata load failure and out-of-order work never send old data nor erase the text | W2, W3 | e2e | open |
 | P9.7 | Non-phone numeric tests still pass; e-mail flow and manual links work with mocks | all | full runs | open |
 | P9.8 | Runs: fast, Full, web full, firebase demo, snapshots, strings, privacy, contrast, contracts, warnings, audit at the wave end | end | results table | open |
-| P10.1 | DESIGN.md, 07-LOCALIZATION, 10-WEB-BOOKING, data contract, decisions, PROGRESS updated | end | docs | open |
-| P10.2 | Final report: surfaces, countries, files, metadata choice and version, bundle effect, tests really run, blockers | end | report | open |
+| P10.1 | DESIGN.md, 04-ARCHITECTURE, 07-LOCALIZATION, 10-WEB-BOOKING, 13-TESTING, 16-MARKETS, API.md, decisions, flow map rows, prototype captures, PROGRESS updated | end | docs, check-prototype-rows.py | open |
+| P10.2 | Final report as before, plus: real reachability and real-device accessibility were not tested (unless they were); no SMS or Meta is needed, and why | end | report | open |
 | P10.3 | Owner test route: +55 mobile, foreign paste, confirm in another format, edit a saved contact, import an extension, web booking by e-mail | end | report | open |
+| P2.4 | Unrelated and uncommitted changes are kept; the maps are checked again at the start of each slice | all | git diff per slice shows only its own files | open |
+| P4.7b | The confirmation has its own country when its text gives one in any supported way: +, fullwidth plus, hidden marks, tel:+, a clear international prefix | I5, W3 | fixtures "equal" in ClientFormRulesTests and booking-machine.test | open |
+| P4.9b | Never two phone errors at once: first a bad number, then a mismatch | I5, W2, W3 | form tests and e2e: one visible alert | open |
+| P5.0d | One engine, made once as shared infrastructure, given through init; tests can pass a fake; Views and ViewModels never make one | I1 | review, PhoneParsing fake in BelloHubTests/Fakes | open |
+| P5.0e | iPhone measured on the Release app: app size before and after, memory, time to first answer, time per key, 1,000 rows formatted. If any is over the limit written in D154, use generated Swift data | I1 | table in engine.md | open |
+| P5.1b | 6-digit Austrian lines: supported, or refused with a clear error; the choice is in the owner report | E1, S1 | fixture, final report | open |
+| P5.5b | Own code typed with no plus (55 11 ...) is accepted only when the national reading is not possible; else asked | E1 | fixtures for BR 55, DE 49, AT 43, IT 39 | open |
+| P5.7b | Input over 64 UTF-16 units is refused with its own error and stays in the field | E1, I3, W2 | fixture, paste tests | open |
+| P5.8b | The license texts are shown to people: a place in Help on the iPhone and a page on the web | I6, W3, copy | UI test, e2e | open |
+| P5.8c | Phone data version and engine version are readable from every copy, and a test fails when two copies differ | E1 | sync script --check in scripts/test.sh and test-web.sh | open |
+| P5.8d | The server proves the shape and assigned-code fixtures only; plan fixtures run in Swift and web | S1 | contracts.test | open |
+| P6.1b | CO 8-digit category: regulator read, choice written. SA and AE shown in RTL. IN typed in Devanagari | E1, I3, W2 | D155, fixtures, snapshots | open |
+| P7.1b | Clear, remove, save, cancel, undo and archive work as before on every phone surface | I5, I6, W3 | existing tests plus one test per button | open |
+| P7.2b | CSV and data export write the stored number byte for byte | I2 | ExportBundleBuilderTests, CSVTableTests | open |
+| P7.4b | A stored WhatsApp number that fails the new shape check is never removed in silence: she sees it and why it is not on the page; nothing is sent again and again | I2, I6 | PublishWhatsAppPayloadTests, ClientWhatsAppViewModelTests | open |
+| P7.5b | Saved queue actions keep their phone text byte for byte; none is read again through the parser | I2 | OutboundQueue test with an old odd number | open |
+| P7.6b | Two clients with the same phone can both be edited while the phone is not touched | I5 | ClientEditViewModelTests | open |
+| P7.7b | Mailbox compare: formatted international text still agrees; text with no plus, or extra words, does not agree and nothing is filed or sent | I2 | MailboxClientMatcherTests, MailboxAlertsTests, D-row | open |
+| P7.8b | One-use codes and trusted devices stay as they are | W3 | verify-fallback.test, booking-machine.test | open |
+| P9.0 | Each slice starts with tests that fail, then the code | all | commit order | open |
+| P9.9 | No request leaves our own site while a phone is typed, pasted or searched | W2, W3 | Playwright request list | open |
+| P2.5 | Files of plan-review section 4 are looked at by their slice | I2, I4, I5, I6, W3 | final grep | open |
 
 ## 5. Needed later, not with this delivery
 
