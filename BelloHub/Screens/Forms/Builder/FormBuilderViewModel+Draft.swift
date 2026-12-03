@@ -17,7 +17,11 @@ extension FormBuilderViewModel {
             return
         }
         resumed = nil
-        guard !isReadOnly else { return }
+        guard !isReadOnly else {
+            // Without Pro nothing opens, and what was half written stays in the draft.
+            (openQuestion, openIndicator) = (kept.openQuestion, kept.openIndicator)
+            return
+        }
         if let open = kept.openQuestion {
             openQuestion = open
             let original = draft.question(open.question.id)
@@ -33,9 +37,10 @@ extension FormBuilderViewModel {
 
     // MARK: - Draft
 
-    /// Called after every change on the form: keeps it a moment later.
+    /// Called after every change on the form: keeps it a moment later. Also when Pro ends meanwhile: what she wrote is
+    /// hers.
     func changed() {
-        guard !isReadOnly, !isFinished else { return }
+        guard !isFinished else { return }
         autosave = .saving
         autosaveTask?.cancel()
         let delay = autosaveDelay
@@ -66,7 +71,7 @@ extension FormBuilderViewModel {
     @discardableResult
     func keepNow() async -> Bool {
         autosaveTask?.cancel()
-        guard !isReadOnly, !isFinished else { return true }
+        guard !isFinished, !isReadOnly || hasUnkept else { return true }
         // One write at a time, in the order asked: the later one lands last.
         while let running = runningKeep {
             _ = await running.value
@@ -89,7 +94,7 @@ extension FormBuilderViewModel {
 
     /// The sheet was swept away: the same as closing it, said on the screen beneath.
     func disappeared() {
-        guard !didClose, !isFinished, !isReadOnly else { return }
+        guard !didClose, !isFinished, !isReadOnly || hasUnkept else { return }
         Task {
             guard await keepNow(), hasDraft else { return }
             toasts?.show(Self.keptMessage)
@@ -101,6 +106,9 @@ extension FormBuilderViewModel {
     private static var keptMessage: String {
         String(interface: LocalizedStringResource("formBuilder.draft.kept"))
     }
+
+    /// Something she wrote has not reached the vault yet.
+    private var hasUnkept: Bool { autosave == .saving || autosave == .failed }
 
     private var hasDraft: Bool { forms.draft(for: draft.formID) != nil }
 

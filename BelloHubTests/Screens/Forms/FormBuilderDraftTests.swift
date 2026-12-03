@@ -12,6 +12,12 @@ import Testing
 @MainActor
 @Suite("Form builder draft")
 struct FormBuilderDraftTests {
+    /// Her plan, which the test ends.
+    @MainActor
+    private final class Plan {
+        var isActive = true
+    }
+
     private let repository = InMemoryClientRecordRepository()
 
     private func makeService(hasPro: Bool = true) -> FormsService {
@@ -171,6 +177,44 @@ struct FormBuilderDraftTests {
         #expect(await builder.keepNow())
         await builder.saveNow()
         #expect(builder.showsPro && forms.forms.isEmpty && forms.draft(for: makeID(1)) != nil)
+    }
+
+    @Test("Pro ends while a saved form is being edited: closing still keeps what she wrote")
+    func proEndsMeanwhile() async throws {
+        let plan = Plan()
+        let forms = FormsService(
+            repository: repository, access: { FormsAccess(hasPro: plan.isActive) }, now: { formsNow }
+        )
+        try await forms.save(makeSkinForm())
+        let builder = FormBuilderViewModel(
+            draft: makeSkinForm(), forms: forms, autosaveDelay: .seconds(600), now: { formsNow }
+        )
+        builder.draft.title = "Skin check"
+        builder.changed()
+        plan.isActive = false
+        #expect(builder.isReadOnly)
+        #expect(await builder.close())
+        #expect(await repository.customFormDrafts().map(\.form.title) == ["Skin check"])
+    }
+
+    @Test("Opening a draft without Pro changes nothing of it, not even the question half written")
+    func readOnlyKeepsTheDraft() async throws {
+        let forms = makeService()
+        try await forms.save(makeSkinForm())
+        let builder = makeBuilder(makeSkinForm(), forms: forms)
+        var question = makeQuestion(95)
+        question.text = "How has your sk"
+        builder.questionDraftChanged(question, number: nil)
+        await builder.keepNow()
+        let kept = await repository.customFormDrafts()
+
+        let ended = makeService(hasPro: false)
+        try await ended.load()
+        let reading = makeBuilder(makeSkinForm(), forms: ended)
+        reading.resume()
+        #expect(reading.isReadOnly && reading.editedQuestion == nil)
+        #expect(await reading.close())
+        #expect(await repository.customFormDrafts() == kept)
     }
 
     @Test("A form with no question cannot be saved or tested, and a template fills it without losing her title")
