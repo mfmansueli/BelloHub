@@ -11,5 +11,43 @@ Every canvas shown to the owner is kept here, so that one complete prototype, fa
 | `clientes-2026-11/` | Clients, record, visit, forms | https://claude.ai/artifact/DA3Pcuk6yLE8tmpbXB4oWA | 2026-11-29 | Approved, built |
 | `camera-2026-12/` | Camera, before/after photos, posts | https://claude.ai/artifact/6VWPKPKCJcHREze5cKhipr | 2026-12-01 | Approved; built in docs/plans/camera-photos-posts-2026-12.md |
 | `forms-2026-12/` | Records and forms, first canvas: the names, a map of 13 paths, 123 screens with a code each, every item of the brief and where it is | https://claude.ai/artifact/US96HuHajRDpxE7EVpLSsZ | 2026-12-02 | Replaced by the proposals of `app/proposals/forms-2026-12/` (Antes / Depois / Quase nunca, 186 drawn screens), which wait for the owner; nothing built |
-| `app/` | **The standard prototype, clickable** (ordered by the owner, 2026-12-02): one phone that answers to taps, with every screen of the app and of the client's web pages (547 codes, 544 real pictures, 5,381 tap areas, each opens a screen or says what it does), the app's motion (docs/09-MOTION.md), the iPhone's own screens (SY-01 to SY-22) and the proposals in the place of the screen they change (switch "App de hoje / Com propostas"). One command captures and rebuilds it: `scripts/prototype.sh`; `scripts/prototype.sh test` taps everything | https://claude.ai/artifact/2Jdm6pvEaSGNKZFTRDGZ57 | 2026-12-02 | Living page; improvements of the app start from it. The canvases above stay as history |
+| `app/` | **The standard prototype, clickable** (ordered by the owner, 2026-12-02): one phone that answers to taps, with every screen of the app and of the client's web pages (479 screens, 476 of them with a real picture, 5,097 tap areas, each opens a screen or says what it does; 68 older codes of a lower part open the same screen at that part). A screen that scrolls in the app scrolls here, to its end (91 so far; the other 112 wait for the final capture below), the app's motion (docs/09-MOTION.md), the iPhone's own screens (SY-01 to SY-22) and the proposals in the place of the screen they change (switch "App de hoje / Com propostas"). One command captures and rebuilds it: `scripts/prototype.sh`; `scripts/prototype.sh test` taps everything, scrolls every screen to its end and walks the onboarding | https://claude.ai/artifact/2Jdm6pvEaSGNKZFTRDGZ57 | 2026-12-02 | Living page; improvements of the app start from it. The canvases above stay as history |
 | `app/proposals/onboarding-2026-12/` | **Onboarding: your services** (path 15, codes 15A to 15N, 15BR1 to 15BR9, 15US1 to 15US9), a working flow inside `app/`: where, what she does, her services (six suggestions for each profession), ready; Portuguese · Brazil and English · United States. Texts and lists are in its `data.json`; `flow.py`, `flow.js` and `flow.css` draw it and `check.cjs` walks it (part of `scripts/prototype.sh test`) | With `app/` | 2026-12-02 | Waits for the owner; nothing built |
+
+## The final capture of `app/`
+
+Run it once, when the new app is ready. It holds the Mac-wide xcodebuild lock all the time.
+
+```
+scripts/prototype.sh all     # web pages (about 1 min), then every area of the app, then the page
+scripts/prototype.sh test    # about 3 min: every tap, every scroll in both modes, the onboarding
+```
+
+One area at a time: `scripts/prototype.sh app testHome`. Only the screens of that run are replaced. The whole run takes
+about 2 h 30 min to 3 h.
+
+| Test | Screens | Minutes |
+|---|---|---|
+| `testAccount` | EN (account) | 4, measured |
+| `testAlerts` | AL | 8, measured |
+| `testAppointments` | AD | 16, measured |
+| `testCalendar` | AG | 9, measured |
+| `testCameraAndPosts` | FT | 6, guess |
+| `testClientRecord` | FC | 25, guess |
+| `testClients` | CL | 12, guess |
+| `testEntry` | EN (entry) | 6, guess |
+| `testForms` | FO | 6, guess |
+| `testHome` | IN | 8, guess |
+| `testMoreBookingPage` | MA (booking page) | 10, guess |
+| `testMoreBusiness` | MA (business) | 20, guess |
+| `testMoreClients` | MA (clients) | 9, guess |
+| `testMoreSettings` | MA (settings) | 16, guess |
+| `testOtherClients` | CL, FC (other clients) | 3, guess |
+| `testVisitForm` | RA | 16, guess |
+
+A guess is the time before the scrolling, times 2 to 3 (what the four measured ones took).
+
+After it: read the warnings of the import and look at every `captures/*.long.jpg` (a warning about pixels on a list with
+a hard top bar is not a fault by itself). A screen whose app has more below and that does not scroll here makes the test
+fail: capture it again, or write why in `app/still.json` (`{"CODE": "reason"}`). A part that answers nothing is an error
+of `build.py`: give it a target under `links` in `app/catalog.json`.
