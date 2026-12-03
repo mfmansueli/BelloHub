@@ -157,7 +157,9 @@ final class BoardsFormsUITests: XCTestCase {
         // A new title alone keeps the version: a question makes the next one.
         app.scrollUntilHittable(app.buttons["formBuilder.addQuestion"])
         app.addFormQuestion()
-        app.scrollToTop()
+        // A long swipe at the top would close the sheet, so it stops as soon as the notice shows.
+        let notice = app.element("formBuilder.newVersion")
+        for _ in 0..<5 where !(notice.exists && notice.isHittable) { app.swipeDown(velocity: .slow) }
         shot(app, "11C", "formBuilder.newVersion")
         app.tapButton("formBuilder.save")
         shot(app, "11D", "formPage.header")

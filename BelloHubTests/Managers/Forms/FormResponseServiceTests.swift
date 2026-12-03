@@ -10,7 +10,19 @@ import Testing
 @MainActor
 @Suite("FormResponseService")
 struct FormResponseServiceTests {
+    /// A vault the test opens and closes while the service holds it.
+    @MainActor
+    private final class Vault {
+        var isOpen: Bool
+
+        init(isOpen: Bool) { self.isOpen = isOpen }
+    }
+
     private let repository = InMemoryClientRecordRepository()
+
+    private func makeService(_ vault: Vault) -> FormResponseService {
+        FormResponseService(source: { [repository] in vault.isOpen ? repository : nil }, now: { formsNow })
+    }
 
     private func makeService() -> FormResponseService {
         FormResponseService(source: { [repository] in repository }, now: { formsNow })
@@ -31,26 +43,26 @@ struct FormResponseServiceTests {
 
     @Test("Answers that could not be counted are unknown, never zero, and reading again works")
     func unknownCounts() async {
-        var isOpen = false
-        let service = FormResponseService(source: { [repository] in isOpen ? repository : nil }, now: { formsNow })
+        let vault = Vault(isOpen: false)
+        let service = makeService(vault)
         _ = await repository.importFormResponse(makeFormResponse())
         await service.load()
         #expect(service.countsFailed)
         #expect(service.count(for: makeID(1)) == nil)
         #expect(!service.hasLoaded)
 
-        isOpen = true
+        vault.isOpen = true
         await service.load()
         #expect(!service.countsFailed && service.count(for: makeID(1)) == 1)
     }
 
     @Test("A failed second reading keeps the numbers shown and says they may be old")
     func failureKeepsShown() async {
-        var isOpen = true
-        let service = FormResponseService(source: { [repository] in isOpen ? repository : nil }, now: { formsNow })
+        let vault = Vault(isOpen: true)
+        let service = makeService(vault)
         _ = await repository.importFormResponse(makeFormResponse())
         await service.load()
-        isOpen = false
+        vault.isOpen = false
         await service.load()
         #expect(service.count(for: makeID(1)) == 1 && service.newResponses.count == 1)
         #expect(service.countsFailed)
