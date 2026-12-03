@@ -36,7 +36,13 @@ extension BoardsRecordsUITests {
             // Not waited still: the sheet says it is saving, and closes in three seconds.
             keepScreenshot(screen.app, named: "board-14J")
             _ = screen.app.element("clientRecord.fillField.save").waitToVanish(timeout: 10)
-            board("14M", screen, "toast.message.done")
+            // The toast of the new field is held too: this one is about the value.
+            if !screen.app.staticTexts["Salvo em Sobre"].firstMatch.waitToExist(timeout: 10) {
+                screen.miss("board 14M: no saved message")
+            }
+            board("14M", screen, bringing: screen.app.button(
+                prefix: "clientProfile.knowledge.field.", containing: "Durante o atendimento"
+            ))
         }
         walkNewField(shots: false, more: ["-uiVaultWrites", "failClient"]) { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")

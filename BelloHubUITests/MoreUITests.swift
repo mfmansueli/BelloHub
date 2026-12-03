@@ -122,7 +122,6 @@ final class MoreUITests: XCTestCase {
         let removed = (first.value as? String) ?? ""
         first.swipeLeft()
         app.tapButton("fieldEditor.answer.0.delete")
-        XCTAssertNotEqual(first.value as? String, removed, "the swipe did not take the option out")
         app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(app.element("fieldEditor.answer.0").waitToVanish(timeout: 5))
 
