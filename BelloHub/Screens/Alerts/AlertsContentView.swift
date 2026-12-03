@@ -42,7 +42,7 @@ struct AlertsContentView: View {
                 .onChange(of: viewModel.isMailboxSyncing) { showFocus(proxy) }
         }
         .navigationTitle(Text("main.tab.alerts"))
-        .toolbarTitleDisplayMode(.inline)
+        .toolbarTitleDisplayMode(.inlineLarge)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .onAppear { viewModel.appear() }

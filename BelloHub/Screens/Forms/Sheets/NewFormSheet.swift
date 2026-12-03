@@ -53,11 +53,10 @@ struct NewFormSheet: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .safeAreaBar(edge: .top, spacing: 0) {
+        .pinnedHeader {
             SheetHeader(title: "formsNew.title", closeLabel: "common.close", closeIdentifier: "formsNew.close") {
                 dismiss()
             }
-            .padding(.bottom, Spacing.sm)
         }
         .background(Palette.bg)
         .presentationDetents([.large])

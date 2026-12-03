@@ -259,7 +259,7 @@ Nothing at the top while a page is at its top. Once content goes under the navig
 system's soft edge (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`) and the
 bar gets its veil (`BarVeil`, installed once): the page's own ground at 92 %, fading out under the title. No box and no
 line (the hard edge of D139d had both), and the title stays readable over the dark hero cards
-(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `safeAreaBar`, so the same edge applies. No
+(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
 screen sets a scroll edge or a bar background by hand.
 
 ## Motion
@@ -1473,9 +1473,11 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 
 ### Navigation titles and long text (S11, localization)
 
-- **Large titles only where they fit in all fourteen localizations** on the smallest supported iPhone (34 pt bold within
-  343 pt). Calendar keeps its large title; Clients, Alerts and More have the **inline** title the approved prototype draws
-  (1B, 5C, 5G, 2026-12), as do settings-like pushed screens (Booking page, Cancellations and changes, No-show
+- **Large title = main tab; small centered title = inner screen or sheet (owner, 2026-12-03, D153).** Calendar, Clients,
+  Alerts and More have the large title at the leading edge, on the row of the bar's buttons (`inlineLarge`), so it costs
+  no height; Home has none (its greeting is the title). It must fit in all fourteen localizations on the smallest
+  supported iPhone (34 pt bold within 343 pt, less the two buttons on Clients). Settings-like pushed screens (Booking
+  page, Cancellations and changes, No-show
   protection, Credentials, Privacy and security, Recovery key, Export all, Help), the request screens (2.10, 2.11) and
   long sheet titles use **inline** titles, as iOS Settings does. The prototype shows large titles; the German, French,
   Italian and Portuguese titles of these screens did not fit ("Pedido de agendamen…"). `NavigationTitleFitTests`

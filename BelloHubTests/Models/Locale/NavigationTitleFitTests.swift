@@ -18,15 +18,16 @@ import UIKit
 struct NavigationTitleFitTests {
     static let largeTitleWidth: CGFloat = 343
     static let inlineTitleWidth: CGFloat = 250
+    /// What + and the magnifying glass leave of the row a tab's large title shares with them (Clients).
+    static let besideTwoButtonsWidth: CGFloat = 343 - 92 - 12
 
     /// Screens whose title is large (explicitly, or by default in their navigation stack).
     static let largeTitleKeys = [
-        "home.title", "main.tab.calendar"
+        "home.title", "main.tab.calendar", "main.tab.alerts", "main.tab.more"
     ]
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
-        "main.tab.alerts", "main.tab.more",
         "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
         "photoPost.title", "photoPost.handle.add",
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title", "formReview.title",
@@ -73,7 +74,9 @@ struct NavigationTitleFitTests {
         // The Clients tab and screen are titled with the word she chose for the people she serves.
         for term in ClientTerm.allCases {
             let text = term.titlePlural(in: localization.locale)
-            #expect(Self.width(text, font) <= Self.largeTitleWidth, "\(term) in \(localization.rawValue): \(text)")
+            #expect(
+                Self.width(text, font) <= Self.besideTwoButtonsWidth, "\(term) in \(localization.rawValue): \(text)"
+            )
         }
     }
 

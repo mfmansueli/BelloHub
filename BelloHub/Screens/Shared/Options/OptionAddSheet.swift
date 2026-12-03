@@ -38,11 +38,10 @@ struct OptionAddSheet: View {
             .padding(.vertical, Spacing.md)
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaBar(edge: .top, spacing: 0) {
+        .pinnedHeader {
             SheetHeader(title: "optionAdd.chip", closeLabel: "common.cancel", closeIdentifier: "optionAdd.cancel") {
                 dismiss()
             }
-            .padding(.bottom, Spacing.sm)
         }
         .sheetPrimaryAction(
             Text("optionAdd.add"), identifier: "optionAdd.confirm", isEnabled: OptionNameRules.isValid(text),

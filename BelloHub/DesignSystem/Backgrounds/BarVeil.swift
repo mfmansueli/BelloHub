@@ -17,6 +17,18 @@ enum BarVeil {
     /// Where the fade starts, from the bar's top (status bar included): under the title's last line.
     static let fadeStart: CGFloat = 0.84
 
+    /// The same veil for a header a sheet pins itself (`pinnedHeader`), which no navigation bar draws.
+    static var gradient: LinearGradient {
+        let ground = Palette.bg.opacity(opacity)
+        return LinearGradient(
+            stops: [
+                .init(color: ground, location: 0), .init(color: ground, location: fadeStart),
+                .init(color: Palette.bg.opacity(0), location: 1)
+            ],
+            startPoint: .top, endPoint: .bottom
+        )
+    }
+
     @MainActor
     static func install() {
         let scrolled = UINavigationBarAppearance()
