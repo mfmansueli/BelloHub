@@ -44,8 +44,6 @@ struct HomeContrastTests {
     ]
 
     private static let parts: [ContrastPair] = [
-        ContrastPair(name: "more of a follow-up: ink2 on neutralWash", foreground: Palette.ink2,
-                     background: Palette.neutralWash, minimum: 3),
         ContrastPair(name: "failed page offer's mark: coralText on coralBg", foreground: Palette.coralText,
                      background: Palette.coralBg, minimum: 3),
         ContrastPair(name: "chevrons: ink3 on the surface", foreground: Palette.ink3,

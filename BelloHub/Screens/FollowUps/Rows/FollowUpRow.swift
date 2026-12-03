@@ -23,6 +23,8 @@ struct FollowUpRow: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    private static let wordsInset = PersonRowMetrics.picture + PersonRowMetrics.gap
+
     private var text: FollowUpReasonText { FollowUpReasonText(formatters: formatters) }
 
     var body: some View {
@@ -40,7 +42,7 @@ struct FollowUpRow: View {
                 }
             }
             // Under the words, as the name is; at the accessibility sizes the picture is over them.
-            .padding(.leading, dynamicTypeSize.isAccessibilitySize ? 0 : PersonRowMetrics.picture + PersonRowMetrics.gap)
+            .padding(.leading, dynamicTypeSize.isAccessibilitySize ? 0 : Self.wordsInset)
             .padding(.bottom, Spacing.md)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -115,9 +117,7 @@ struct FollowUpRow: View {
                 Image(icon: .more)
                     .iconFont(20, weight: .regular)
                     .foregroundStyle(Palette.ink2)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                    .background(Palette.neutralWash, in: Circle())
-            }
+                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)            }
             .accessibilityLabel(Text("followUpQueue.action.more"))
             // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
             .accessibilityInputLabels([Text("followUpQueue.action.more"), Text("voiceControl.more")])

@@ -12,7 +12,7 @@ import SwiftUI
 /// 1. **Primary** (`.belloPrimary`): prominent glass (`.glassProminent`) in `Palette.action` with the `onAction` label.
 ///    At most one per screen or sheet.
 /// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
-///    border. The hero's one main button (`.belloOnHeroPrimary`, Home's Open) is the primary level in white (9A).
+///    border. The hero's one main button (`.belloOnHeroPrimary`, no screen now) is the primary level in white (9A).
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
 ///    text only in `roseText`, for light actions (See all, Skip, Not now, links); red with `role: .destructive`, where
 ///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.

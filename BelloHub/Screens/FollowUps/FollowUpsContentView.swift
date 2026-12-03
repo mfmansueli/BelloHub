@@ -5,10 +5,11 @@
 
 import SwiftUI
 
-/// The body of the follow-up queue (routine-a items 5, 6 and 12): booking requests kept apart with the way to Alerts,
-/// the filter (`FilterMenu`, in the bar), one row per client under the family of her most urgent reason, what she set aside, and a footer that
-/// says where the suggestions come from and that she decides. Every message opens as a sheet with the text ready;
-/// nothing is sent by the app (D14). Empty, loading and error states are `ScreenStateView`'s.
+/// The body of the follow-up queue (routine-a items 5, 6 and 12), on the mist: booking requests kept apart with the way
+/// to Alerts, the filter in the bar (`FilterMenu`), one row per client under the family of her most urgent reason, what
+/// she set aside, and a footer that says where the suggestions come from and that she decides. Every message opens as a
+/// sheet with the text ready; nothing is sent by the app (D14). Empty, loading and error states are
+/// `ScreenStateView`'s.
 struct FollowUpsContentView: View {
     @State private var viewModel: FollowUpsViewModel
     @State private var agendaSheet: AgendaSheet?

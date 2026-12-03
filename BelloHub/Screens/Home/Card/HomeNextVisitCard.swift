@@ -7,8 +7,8 @@ import SwiftUI
 
 /// The one hero card of Home (D162): the visit that is happening or comes next. When, the time, who and what, chips
 /// only when there is something to say, and what to read before it. A tap opens the visit; what she does next is in
-/// the round actions under it (`HomeActionRow`). At the accessibility sizes there is no card: the words stand on the mist,
-/// without the face, because the card's insets take the width a long word needs.
+/// the round actions under it (`HomeActionRow`). At the accessibility sizes there is no card and no face: the words
+/// stand on the mist, because the card's insets take the width a long word needs.
 struct HomeNextVisitCard: View {
     let moment: HomeMoment
     let visit: AgendaDigest.Visit

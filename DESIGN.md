@@ -719,9 +719,10 @@ Home (D162) is on the mist (`MistBackdrop`, `isOnMist`), with no card around the
 2. `HomeNoticeLine`: one notice, the one that weighs most, "+2" for the others.
 3. The page offer, while her page is not online yet (`HomePageOffer`).
 4. `HomeNextVisitCard`, the hero: "Next up · in 31 min", "Happening now", "Tomorrow, Friday" or the day; the time on its
-   own line; face, name, service and length; chips only when something is not normal (not confirmed, at the client's)
+   own line (`moment`, 40 pt); face, name, service and length; chips only when something is not normal (not confirmed, at the client's)
    and "until 17:30" while it runs; allergies and sensitivities (`HomeNextVisitSummary`), and "Last time" with a bar in
-   the clients' color in the ten minutes before. The whole card opens the visit. On a clear day, an `EmptyState`.
+   the clients' color in the ten minutes before. The whole card opens the visit. At the accessibility sizes there is no
+   card and no face: the words stand on the mist with a line under them. On a clear day, an `EmptyState`.
 5. `HomeActionRow`, on `RoundActionRow`: Open, Book, Register, Late. The order never changes; Open needs a visit, Late a
    visit of today whose client is in her list. Orange follows the moment (`HomePrimaryAction`): Open before, Register
    during, Book with nothing left today. Register during a visit writes down that visit, otherwise it asks for whom.
@@ -734,7 +735,7 @@ Home (D162) is on the mist (`MistBackdrop`, `isOnMist`), with no card around the
    reach out to, birthdays. Icon in the area's color, the count at the end. One visit to close opens in place
    (`HomeVisitToCloseRow`, open at once when it is the only line); one record opens its form; several open Alerts there.
 8. One other offer (`HomeOffer`): new clients held or free registrations, else the page, else notifications. All are
-   `HomeOfferCard`: tile, title, line, `.belloLink` buttons.
+   `HomeOfferCard`: tile, title, line, a `.belloLink` and, when there is a second choice, a `.belloQuietLink` (ink).
 9. `HomeWeekRow`, with a line above it and no card.
 
 Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContrastTests`. The chevron of the week row is
@@ -765,7 +766,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 2.1 Home | `Screens/Home/HomeView` -> `HomeContentView` (`Header/`, `Card/`, `Today/`, `ToSortOut/`, `Offers/`, `Week/`, `States/`) | `HomeViewModel` (reads `AgendaDigestService`, `FollowUpQueueService`, `FormResponseService`; `HomeMoment`, `HomePrimaryAction`, `HomeToSort`, `HomeOffer`) | `home.*` (`docs/plans/home-card-map.md`) |
 | Choose client (sheet, from "Register visit") | `Screens/Shared/ClientRecord/ClientPickerSheet` | none (filters `AgendaDigestService.clients` with `ClientSearch`) | `clientPicker.list`, `clientPicker.client.<uuid>`, `clientPicker.empty`, `clientPicker.cancelButton` |
 | Time-zone notice (one row with a menu, Home and Calendar; D125 retired Home's card) | `Screens/Shared/TimeZoneNotice/` (`TimeZoneNoticeView` -> `TimeZoneNoticeContent`, `TimeZoneNoticeRow`, `Support/TimeZoneNoticeText`) | `TimeZoneNoticeViewModel` (reads `TimeZoneNoticeService`, whose `mismatch(businessZoneID:now:)` also tells Home and Calendar whether it shows, `ProfileService`, `BookingSetupService`; rule `Models/Business/TimeZoneMismatch`) | `home.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]`, `calendar.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]` |
-| 2.7 To reach out (2.8 Win back is its "Not back" filter) | `Screens/FollowUps/` (`FollowUpRowCard`) | `FollowUpsViewModel` (`FollowUpQueue`, `FollowUpAction`) | `followUps.*` (`followUps.filter.<filter>`, `followUps.row.<client>`, `followUps.reason.<occurrence>`, `followUps.action.<occurrence>`) |
+| 2.7 To reach out (2.8 Win back is its "Not back" filter) | `Screens/FollowUps/` (`FollowUpRow`) | `FollowUpsViewModel` (`FollowUpQueue`, `FollowUpAction`) | `followUps.*` (`followUps.filter.<filter>`, `followUps.row.<client>`, `followUps.reason.<occurrence>`, `followUps.action.<occurrence>`) |
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filter.<chip>`, `clients.addButton`, `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
@@ -1618,9 +1619,10 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   saved after every change and the setup resumes on the same step after a relaunch.
 - **Home (item 4).** Replaced by D162 (see "Home (D162)" above).
 - **Follow-up queue (items 5, 6, 12).** 2.7 is now "To reach out" (`FollowUpsView`, large title): a subtitle, booking
-  requests kept apart in one labelled row that opens Alerts, one `FilterMenu` at the trailing end (D162; All, Reminders, After visits, Returns, Not
-  back, Birthdays, each with its count), one `FollowUpRowCard` per client with every reason (the plain sentence of
-  `FollowUpReasonText`, the message state line, the main action, "I sent it" once a chat was opened, "Book" for returns
+  requests kept apart in one labelled row that opens Alerts, one `FilterMenu` in the bar (D162; All, Reminders, After
+  visits, Returns, Not back, Birthdays, each with its count), one `FollowUpRow` per client on the mist, under the family
+  of her most urgent reason, with every reason (the plain sentence of `FollowUpReasonText`, the message state line once
+  she opened the chat, the main action, "I sent it" once a chat was opened, "Book" for returns
   and not back, and a native menu with "Later (one week)" and "Dismiss"), a collapsible "Set aside" section with "Bring
   back", and a footer that says where the suggestions come from. 2.8 Win back is the queue on "Not back". Message
   states: "Ready to send", "Conversation opened … Opening WhatsApp does not confirm the message was sent.", "Marked
@@ -2492,13 +2494,14 @@ states, Personalization has an empty line per list and an error alert for a dupl
 - **Free registrations (FT-12)**: a compact line at the top of Clients ("7 of 10 free registrations used" with "See
   plans", `.belloTertiary`; `clients.registrationLine`) from the first registration until there is a plan; a Home card
   (`HomeRegistrationCard`, `home.registrationCard`) when 3 or fewer are left ("2 free registrations left") and when
-  all are used, with See plans and Not now (`.belloLink`, D162). Not now puts it away for that count; the used-up card
+  all are used, with See plans and Not now (`.belloQuietLink`, D162). Not now puts it away for that count; the used-up card
   comes back after 30 days. Both open Plan as a sheet. Nothing shows with a plan or before the plan is known.
 - **New clients waiting for the plan (D61, owner 2026-11-29)**: once all free registrations are used and new clients
   who booked online wait for her approval, Home's card is `HomeHeldClientsCard` (`home.heldClientsCard`) in the place
   of the used-up card: the count as its title (`home.heldClients.title`, plural), what the visits are worth in her
   currency (`home.heldClients.message.value`; `.message` with no known price), See plans (opens
-  Plan), See requests (the one request, or Alerts) and Not now, all `.belloLink` (D162). Not now keeps it away until a request that was not there arrives; the used-up card does not step in. The
+  Plan), See requests (the one request, or Alerts) and Not now (`.belloLink` and `.belloQuietLink`, D162). Not now keeps it away
+  until a request that was not there arrives; the used-up card does not step in. The
   count and the sum come from one pure rule (`HeldNewClients`); never a client's name. Same card surface and text
   tokens as the registration card (`ink` / `ink2` on `belloCard`), so no new contrast pair. The words use her own
   term (`ClientTerm`: one key per term, `HeldClientsTexts`, like Plan's caption and the 2.10 plan notice); See
