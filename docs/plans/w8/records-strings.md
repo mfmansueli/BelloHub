@@ -19,7 +19,8 @@ language, waiting for review.
 
 ## Words to decide
 
-- **About / Sobre**: the tab and the sheet. it Info, de Infos, hi जानकारी and ar المعلومات keep the word they had.
+- **About / Sobre**: the tab and the sheet. settled (docs/07 §4.13, LANG-34): it Info, de Infos, hi जानकारी and ar المعلومات keep
+  the word they had, and fr says Infos too.
 - **Saved options / Opções salvas** for her own ready words, never "answers": an answer is what a client sends.
 - **Visit / Atendimento** in "Visit · Dec 2" and in History.
 - `importantToKnow.field` ("label: value") is used for a remembered line: check that it reads well in every language.

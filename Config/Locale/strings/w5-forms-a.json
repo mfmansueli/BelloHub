@@ -164,12 +164,12 @@
     "other": "%lld जवाब"
    },
    {
-    "zero": "لا ردود",
-    "one": "رد واحد",
-    "two": "ردّان",
-    "few": "%lld ردود",
-    "many": "%lld ردًّا",
-    "other": "%lld رد"
+    "zero": "لا إجابات",
+    "one": "إجابة واحدة",
+    "two": "إجابتان",
+    "few": "%lld إجابات",
+    "many": "%lld إجابة",
+    "other": "%lld إجابة"
    }
   ],
   [
@@ -273,12 +273,12 @@
    "Row: the health form (free); glossary term \"health form\", same as clientRecord.documents.healthForm",
    "Health form",
    "Formulário de saúde",
-   "Ficha de saúde",
-   "Ficha de salud",
-   "Ficha de salud",
-   "Scheda sanitaria",
-   "Fiche santé",
-   "Gesundheitsfragebogen",
+   "Questionário de saúde",
+   "Cuestionario de salud",
+   "Cuestionario de salud",
+   "Questionario salute",
+   "Questionnaire santé",
+   "Anamnesebogen",
    "Sağlık formu",
    "Formulir kesehatan",
    "स्वास्थ्य फ़ॉर्म",
@@ -403,10 +403,10 @@
    "Montar",
    "Montar",
    "Armar formulario",
-   "Crear formulario",
-   "Crea modulo",
-   "Créer le formulaire",
-   "Formular bauen",
+   "Preparar formulario",
+   "Prepara modulo",
+   "Composer le formulaire",
+   "Formular gestalten",
    "Form hazırla",
    "Susun formulir",
    "फ़ॉर्म बनाएँ",
@@ -682,7 +682,7 @@
    "%lld. sürüm olarak kaydedildi. Önceki yanıtlar değişmez.",
    "Tersimpan sebagai versi %lld. Jawaban sebelumnya tidak berubah.",
    "वर्ज़न %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।",
-   "تم الحفظ كإصدار %lld، ولا تتغير الردود السابقة."
+   "تم الحفظ كإصدار %lld، ولا تتغير الإجابات السابقة."
   ],
   [
    "formBuilder.issue.noTitle",
@@ -730,7 +730,7 @@
    "Yanıtlar ve sonuçlar erişilebilir kalır. Gönderilmiş bağlantılar süreleri dolana kadar çalışır.",
    "Jawaban dan hasil tetap bisa dibuka. Tautan yang sudah dikirim berlaku sampai kedaluwarsa.",
    "जवाब और नतीजे उपलब्ध रहते हैं। भेजे जा चुके लिंक अपनी अवधि खत्म होने तक काम करते हैं।",
-   "تبقى الردود والنتائج متاحة، وتعمل الروابط المُرسلة حتى انتهاء صلاحيتها."
+   "تبقى الإجابات والنتائج متاحة، وتعمل الروابط المُرسلة حتى انتهاء صلاحيتها."
   ],
   [
    "formBuilder.edit",
@@ -1078,7 +1078,7 @@
    "El cliente solo ve las respuestas, nunca los puntos.",
    "Il cliente vede solo le risposte, mai i punti.",
    "Le client ne voit que les réponses, jamais les points.",
-   "Die Kundschaft sieht nur die Antworten, nie die Punkte.",
+   "Deine Kundschaft sieht nur die Antworten, nie die Punkte.",
    "Müşteri yalnızca yanıtları görür, puanları asla.",
    "Klien hanya melihat jawaban, bukan poinnya.",
    "क्लाइंट सिर्फ़ जवाब देखते हैं, अंक कभी नहीं।",
@@ -1754,12 +1754,12 @@
    "Pro sheet body: nothing she has gets locked (D121); the health form stays free",
    "What you already have stays open. The health form is free.",
    "O que você já tem continua disponível. O formulário de saúde é grátis.",
-   "O que já tem continua disponível. A ficha de saúde é gratuita.",
-   "Lo que ya tienes sigue disponible. La ficha de salud es gratis.",
-   "Lo que ya tienes sigue disponible. La ficha de salud es gratuita.",
-   "Ciò che hai già resta disponibile. La scheda sanitaria è gratuita.",
-   "Ce que vous avez déjà reste accessible. La fiche santé est gratuite.",
-   "Was du schon hast, bleibt verfügbar. Der Gesundheitsfragebogen ist kostenlos.",
+   "O que já tem continua disponível. O questionário de saúde é gratuito.",
+   "Lo que ya tienes sigue disponible. El cuestionario de salud es gratis.",
+   "Lo que ya tienes sigue disponible. El cuestionario de salud es gratuito.",
+   "Ciò che hai già resta disponibile. Il questionario salute è gratuito.",
+   "Ce que vous avez déjà reste accessible. Le questionnaire santé est gratuit.",
+   "Was du schon hast, bleibt verfügbar. Der Anamnesebogen ist kostenlos.",
    "Mevcut her şey erişilebilir kalır. Sağlık formu ücretsizdir.",
    "Yang sudah kamu punya tetap bisa dibuka. Formulir kesehatan gratis.",
    "जो आपके पास है, वह उपलब्ध रहता है। स्वास्थ्य फ़ॉर्म मुफ़्त है।",

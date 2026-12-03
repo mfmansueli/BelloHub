@@ -5,8 +5,9 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 ## Words settled by the copywriter (2026-12-03)
 
 - pt-BR "Formulário de saúde" everywhere in the app and on the web, as the boards say ("ficha" is only the client
-  record). The published legal texts and docs/store keep "ficha de saúde" until their next version. pt-PT, es, it and
-  fr keep their word: the translator decides.
+  record). The published legal texts and docs/store keep "ficha de saúde" until their next version. The other languages were
+  settled by the translator (docs/07 §4.13, LANG-33): pt-PT questionário de saúde, es cuestionario de salud, it
+  questionario salute, fr questionnaire santé, de Anamnesebogen.
 - More and the screen it opens share one name: "What to record" / "O que anotar" (more.row.recordFields =
   recordField.screen.title), "Saved options" / "Opções salvas".
 - Keeping something about a client is "Always remember" / "Lembrar sempre" in both streams; the place is "About <name>"
@@ -150,7 +151,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formTest.again` | Test, last screen | Test again | Testar de novo |
 | `formTest.backAndSave` | Test opened from the builder, last screen: closes the test and saves the form | Go back and save | Voltar e salvar |
 | `formTest.continue` | Test: next question | Continue | Continuar |
-| `formTest.end.message` | Test, last screen: what the client sees at the end, and that the rest is hers | Clients see "Answers sent". Only you see the rest. | O cliente vê "Respostas enviadas". O resto só você vê. |
+| `formTest.end.message` | Test, last screen: what the client sees at the end, and that the rest is hers | Clients see “Answers sent”. Only you see the rest. | O cliente vê “Respostas enviadas”. O resto só você vê. |
 | `formTest.end.noPoints` | Test, last screen of a form that adds no points | This form doesn't add up points. | Este formulário não soma pontos. |
 | `formTest.end.result` | Test, last screen: over the result | With these answers | Com estas respostas |
 | `formTest.end.title` | Test: the last screen | End of the test | Fim do teste |

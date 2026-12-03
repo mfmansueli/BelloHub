@@ -105,8 +105,8 @@ cliente" for everything they keep about a client; *prontuário* is the clinical 
 - **registro** = what she writes about one visit (the treatment record, its fields, drafts, lock and history:
   "Campos do registro", "Este registro está bloqueado"), and a log entry ("registro de consentimento").
 - **formulário de saúde** is the health form (the approved wave 8 boards, 2026-12-03; it was *ficha de saúde*): a form
-  is *formulário* in the app and on the web, and *ficha* is only the client record. pt-PT, es, it and fr keep their own
-  word. The published legal texts keep *ficha de saúde* until their next version.
+  is *formulário* in the app and on the web, and *ficha* is only the client record. The other languages: LANG-33,
+  §4.13. The published legal texts keep *ficha de saúde* until their next version.
 - Never *prontuário*; sealed is *selado*, never *lacrado*.
 
 `check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente", "ficha do atendimento" and *ficha de saúde*
@@ -151,11 +151,11 @@ writes about one visit (glossary "treatment record"); the two never swap, and ne
 |---|---|---|---|
 | en | record ("the client's record") | record / treatment record | form |
 | pt-BR | ficha (§4.2) | registro | formulário (*formulário de saúde* = health form) |
-| pt-PT | ficha | registo | formulário |
-| es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*ficha de salud* = health form) |
-| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*scheda sanitaria* = health form) |
-| fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*fiche santé* = health form) |
-| de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen |
+| pt-PT | ficha | registo | formulário (*questionário de saúde* = health form) |
+| es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*cuestionario de salud* = health form) |
+| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*questionario salute* = health form) |
+| fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*questionnaire santé* = health form) |
+| de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen (*Anamnesebogen* = health form) |
 | tr | müşteri dosyası | uygulama kaydı / kayıt | form |
 | id | **berkas klien** (never *rekam*, a calque of *rekam medis*) | catatan perawatan / catatan | formulir |
 | hi | क्लाइंट का रिकॉर्ड | ट्रीटमेंट रिकॉर्ड | फ़ॉर्म |
@@ -291,8 +291,7 @@ screen said "approvals" for consents. Now *Sağlık ve onamlar, Onamlar, Uygulam
 Onam ekle, onam vermek*. A `CONTEXT_RULES` rule fails on *onay* where the English says consent(s).
 
 **LANG-02, health form (decided 2026-11-26):** a text about a form is never written with the client record's bare
-word: pt-BR *formulário de saúde* (since 2026-12-03, §4.2), pt-PT *ficha de saúde*, es, es-MX *ficha de salud*, it
-*scheda sanitaria* ("Este formulário de saúde não tem data", "Ficha de salud rellenada para un menor", "No se ha podido abrir una ficha de salud"); the form templates are
+word: pt-BR *formulário de saúde* (since 2026-12-03, §4.2), the others as in LANG-33 (§4.13); the form templates are
 *formulários*. A `CONTEXT_RULES` rule fails on bare *ficha* / *scheda* where the English says form and not record.
 it *schede* alone is the client records, so the visit records are *schede trattamento* in lists too.
 
@@ -433,7 +432,7 @@ placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts w
 
 **LANG-27 (decided 2026-11-30, translator w5-appt, D127): marking a booking done.** The appointment's button is never a bare *Concluir* (in iOS it only closes a screen; the prototype's words table): pt-BR *Marcar como concluído* / *Marcado como concluído* / undo *Marcar como não concluído* (D135a, owner 2026-11-30, replacing the prototype's *feito*); pt-PT *Marcar como concluída* / *Marcada como concluída* / undo *Anular conclusão* (never *feita*: *fazer uma marcação* is booking it); es and es-MX undo *Marcar como no completada*, fr *Marquer comme non terminé*. pt-BR and pt-PT never use *desmarcar* for an undo: it reads as cancelling the appointment. en *Mark as completed* / *Marked as completed* (the glossary's "Mark as"; *Done* closes screens). The status chip keeps *Concluído* / *Concluída*. **D135a:** in pt-BR (and pt-PT) the completion state of an appointment or of a plan session is always *concluído/concluída* (*Sessões já concluídas*, *3 de 6 concluídas*, chip *Concluída*), never *feito/feita*; *feito* stays only where it means done in general or booked (*O que foi feito*, *agendamentos já feitos*).
 
-**LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys, to become the glossary term (health form) and replace every other de use.
+**LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys; since 2026-12-03 it is the glossary term and every de use (LANG-33, §4.13).
 
 **LANG-25 (decided 2026-11-29, translator w5-snap): no word wider than its line at the largest text size.** SwiftUI
 cannot hyphenate (it ignores soft hyphens), so at accessibility3 on the 375 pt iPhone SE a word wider than its column
@@ -449,7 +448,7 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
 - **de the health form is *Fragebogen* (10) in a record or list line** (the record's History kind label and card title,
   its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
   her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
-  already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
+  already says; also the form list of Send form. Everywhere else it is *Anamnesebogen* (LANG-28, LANG-33).
 - **de health history is *Anamnese*** (onb.record.intake.healthHistory, 8; translator MORE-1, 2026-11-30): what Kosmetik,
   nail and PMU studios call the health questions before a first treatment (*Anamnesebogen*); *Gesundheitsanamnese* (19)
   broke letter by letter in the bold toggle title at AX3 on the SE. The export's *Gesundheitsverlauf* is another thing
@@ -529,7 +528,7 @@ two lines (docs/plans/toasts.md), so the noun is never cut to save width.
   Erledigte Sitzungen*.
 
 **de: the booking form's key is the *Formularschlüssel*** (glossary "form" = *Formular*; *Bogen* is the health form,
-*Gesundheitsfragebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
+*Anamnesebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
 *Formularschlüssel {keyId}*, so the code she reads in the app and the one the client's page prints have one name.
 
 **E-mails are client texts (COPY-01 and every client rule).** firebase/functions/test/unit/emailLanguage.test.ts sends every
@@ -840,6 +839,49 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 
 `scripts/check-professions.sh` checks the country words, *detox*, the gendered names, *diagnostic*, and the tr, id and ar words.
 No native person has reviewed the names; every file stays `needs_review`.
+
+### 4.13 Forms and Records, wave 8 (LANG-33 to LANG-35, translator, decided 2026-12-03)
+
+**LANG-33: the health form has one word per language, in the app and on the web.** *Ficha*, *scheda* and *fiche* are the
+client's record or the visit's record, so a form never uses them:
+
+| pt-BR | pt-PT | es, es-MX, es-419 | it | fr | de | ar |
+|---|---|---|---|---|---|---|
+| formulário de saúde | questionário de saúde | cuestionario de salud | questionario salute | questionnaire santé | Anamnesebogen | الاستمارة الصحية |
+
+- These are the words on the forms salons, institutes and studios hand out before a first visit. They are all masculine
+  (ar feminine), so what agrees with them is too: *recebido, llenado, inviato, rempli*.
+- it *questionario salute* is two nouns side by side, like *scheda cliente*; *scheda sanitaria* sounds medical.
+- de finishes LANG-28. *Fragebogen* stays only in the short list lines (LANG-25).
+- tr *sağlık formu*, id *formulir kesehatan*, hi *स्वास्थ्य फ़ॉर्म* do not change.
+- Published legal texts and docs/store keep the old word until their next version.
+
+**LANG-34: one word for each thing on these screens.**
+
+- **Answer (ar).** All a client sends through a form is *إجابة / الإجابات*: the whole form and each question. *رد* is only the
+  check-in (*رد بعد الزيارة*) and her own replies. This replaces the ar part of LANG-27.
+- **To see.** The chip and filter for what she has not opened: de *Ungelesen*, tr *Okunmamış*, ar *للاطلاع*. They were *Neu /
+  Yeni / جديدة*, the same word as the New-client filter beside them. ar is a verbal noun, so it has no gender or number.
+- **About.** fr *Infos*, *Infos sur %@*: *À propos* is "about this app" in iOS and needs *d'* before a vowel. hi *%@ की
+  जानकारी*, ar *معلومات %@*, de *Infos zu %@*, it *Info su %@* stay. tr quotes the label inside a sentence, so no suffix
+  follows the name: *“%@ hakkında” bölümünde*.
+- **Turn off a link.** tr *kapat*, hi *बंद करें*, ar *إيقاف* stay (§4.8). In tr *bağlantı* is the link on these screens, so the
+  connection is *internet*. A link that still works is never just "open" in a calque: de *lässt sich öffnen*, ar *يعمل*.
+- **Test.** One word per language: tr *test et*, *Yeniden test et*; id *Tes*, *Tes lagi*; hi *टेस्ट करें*; ar *تجربة*; it, es, fr, de and
+  pt keep theirs.
+- **Always remember.** The button names the action: it *Ricorda sempre*, tr *Her zaman hatırla*, ar *التذكّر دائمًا*.
+- **What to record.** fr *Que noter*, ar *ما يُدوَّن* (row and screen title).
+
+**LANG-35: nobody is ordered or given a gender.**
+
+- ar: no *لديه* and no masculine verb after a client's name; the sentence is about the link or the answer (*يوجد رابط…*,
+  *وصلت إجابة %@*).
+- "Test it as a client" is *como um cliente, como un cliente, come un cliente, comme un client*, the generic of LANG-01.
+- A state line after the lapse says what renewing gives, not what is forbidden (*Renouvelez pour envoyer à nouveau*).
+- it *Scadenza: %@* instead of *fino al %@*: *al* changes before 8 and 11. The "since" lines keep *Dal %@*, the app's older form.
+
+`scripts/check-strings.py` checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
+form screens and *internet* in tr. No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
 

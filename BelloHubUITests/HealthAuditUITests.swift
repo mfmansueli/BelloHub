@@ -97,7 +97,7 @@ final class HealthAuditUITests: XCTestCase {
 
     /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`). Also left: the
     /// title of a sheet, which wraps in the space left by the close button and grows with the text size; a long single
-    /// word ("Gesundheitsfragebogen") is reported at the default size although it fits on one line.
+    /// word ("Anamnesebogen") is reported at the default size although it fits on one line.
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         var options = AuditOptions()
         options.exceptions.clipped = ["sheetHeader."]
