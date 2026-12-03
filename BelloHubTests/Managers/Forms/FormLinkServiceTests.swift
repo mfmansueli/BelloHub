@@ -105,7 +105,7 @@ struct FormLinkServiceTests {
         await rig.inbox.setWriteFailure(nil)
         await rig.queue.flushAsync()
         let service = rig.service
-        #expect(await Wait.until { service.link(id: link.id)?.cancelledAt != nil })
+        #expect(await Wait.untilMain { service.link(id: link.id)?.cancelledAt != nil })
         #expect(rig.service.links.count == 1, "kept in the list as ended")
         #expect(try await rig.vault.repository?.formLinks().first?.cancelledAt == formsNow)
     }
@@ -176,7 +176,8 @@ struct FormLinkServiceTests {
         await rig.service.load()
         #expect(try await rig.vault.repository?.formLinks().isEmpty == true)
         let inbox = rig.inbox
-        #expect(await Wait.until { await inbox.writes.contains("cancelFormLink:\(attempt.wireID)") })
+        let asked = "cancelFormLink:\(attempt.wireID)"
+        #expect(await Wait.until { await inbox.writes.contains(asked) })
     }
 
     @Test("A server that refuses leaves nothing on her phone")
