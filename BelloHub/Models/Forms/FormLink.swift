@@ -24,11 +24,23 @@ struct FormLink: Identifiable, Hashable, Codable, Sendable {
     var answeredAt: Date?
     /// The answer it brought (`FormResponse.id`, or the health form's id).
     var answerID: UUID?
+    /// The description as published with the link. The server keeps the form as it was first sent and refuses another
+    /// one under the same id, so a title or description corrected later must not change what the link asks for.
+    /// Nil for a link made before this was kept.
+    var publishedDetails: String?
+    /// Set while the server has not confirmed the link: the id is kept before the request, so a timeout, a retry or a
+    /// relaunch asks for the same link again instead of making a second one. Nil once confirmed.
+    var pendingSince: Date?
+    /// She asked to turn the link off. Until `cancelledAt` the server may still open it.
+    var cancelRequestedAt: Date?
+    /// The server confirmed the link no longer opens. The link stays in her list as ended.
+    var cancelledAt: Date?
 
     init(
         id: UUID = UUID(), clientID: UUID, target: FormLinkTarget, title: String, questionCount: Int, createdAt: Date,
         expiresAt: Date, sharedAt: Date? = nil, sharedVia: FormLinkChannel? = nil, answeredAt: Date? = nil,
-        answerID: UUID? = nil
+        answerID: UUID? = nil, publishedDetails: String? = nil, pendingSince: Date? = nil,
+        cancelRequestedAt: Date? = nil, cancelledAt: Date? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -41,8 +53,15 @@ struct FormLink: Identifiable, Hashable, Codable, Sendable {
         self.sharedVia = sharedVia
         self.answeredAt = answeredAt
         self.answerID = answerID
+        self.publishedDetails = publishedDetails
+        self.pendingSince = pendingSince
+        self.cancelRequestedAt = cancelRequestedAt
+        self.cancelledAt = cancelledAt
     }
 
     /// The id as the server and the sealed payload write it.
     var wireID: String { id.uuidString.lowercased() }
+
+    /// Asked for, never confirmed: it is not a link yet and no screen shows it.
+    var isPending: Bool { pendingSince != nil }
 }

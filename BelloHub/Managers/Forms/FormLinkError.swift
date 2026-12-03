@@ -15,4 +15,10 @@ enum FormLinkError: Error, Equatable, Sendable {
     case vaultUnavailable
     /// The server could not be reached or refused; the words come from `BookingSyncService.text(for:)`.
     case server(BookingRepositoryError)
+
+    /// No answer came, or the server was busy: the link may exist there, so the same id is asked for again.
+    var isWorthRetrying: Bool {
+        guard case .server(let error) = self else { return false }
+        return error == .unreachable || error == .busy
+    }
 }

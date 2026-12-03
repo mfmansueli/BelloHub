@@ -50,7 +50,7 @@ enum FormReviewUITestSeeding {
         )
         _ = try? await repository.importFormResponse(old)
         _ = try? await repository.importFormResponse(new)
-        await dependencies.inbox.formLinks.load()
+        await dependencies.inbox.loadForms()
     }
 
     private static func form(version: Int, createdAt: Date) -> CustomForm {

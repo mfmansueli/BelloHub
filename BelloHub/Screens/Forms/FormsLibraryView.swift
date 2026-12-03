@@ -11,12 +11,14 @@ struct FormsLibraryView: View {
     @Environment(FormsService.self) private var forms
     @Environment(ProfileService.self) private var profile
     @Environment(VaultService.self) private var vault: VaultService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(\.locale) private var locale
 
     var body: some View {
         FormsLibraryContentView(viewModel: FormsLibraryViewModel(
             forms: forms, professions: { [profile] in profile.profile?.professions ?? [] },
-            localization: AppLocalization(locale: locale), health: vault?.repository
+            localization: AppLocalization(locale: locale), health: vault?.repository,
+            responses: responses
         ))
     }
 }

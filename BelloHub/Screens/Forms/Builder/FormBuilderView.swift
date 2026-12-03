@@ -10,13 +10,18 @@ import SwiftUI
 /// with the form she just made.
 struct FormBuilderView: View {
     let draft: CustomForm
+    /// The client whose send waits for this form: the builder says she goes back to it.
+    var returnsTo: String?
     var onSaved: ((CustomForm) -> Void)?
     @Environment(FormsService.self) private var forms
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         FormBuilderContentView(
-            viewModel: FormBuilderViewModel(draft: draft, forms: forms, toasts: toasts, onSaved: onSaved)
+            viewModel: FormBuilderViewModel(
+                draft: draft, forms: forms, responses: responses, toasts: toasts, onSaved: onSaved
+            )
         )
     }
 }

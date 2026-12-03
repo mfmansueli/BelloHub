@@ -9,7 +9,8 @@ import SwiftUI
 /// of responses as a badge under the title (ListRowContent keeps every word whole).
 struct FormLibraryRow: View {
     let form: CustomForm
-    let responses: Int
+    /// Nil when unknown: the row then says nothing about answers.
+    let responses: Int?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -18,7 +19,7 @@ struct FormLibraryRow: View {
         } details: {
             Text(verbatim: FormsWording.formSummary(form, locale: locale))
         } badges: {
-            if responses > 0 {
+            if let responses, responses > 0 {
                 LabelBadge(text: Text(FormsWording.responses(responses)), tint: .neutral)
             }
         }

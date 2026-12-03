@@ -10,33 +10,22 @@ import Testing
 @MainActor
 @Suite("FormsService")
 struct FormsServiceTests {
-    private struct Counts: FormResponseCounting {
-        let counts: [UUID: Int]
-        func responseCounts() async throws -> [UUID: Int] { counts }
-    }
-
     private func makeService(
         repository: InMemoryClientRecordRepository = InMemoryClientRecordRepository(),
-        hasPro: Bool = true, counts: [UUID: Int] = [:]
+        hasPro: Bool = true
     ) -> FormsService {
-        FormsService(
-            repository: repository, responses: Counts(counts: counts), access: { FormsAccess(hasPro: hasPro) },
-            now: { formsNow }
-        )
+        FormsService(repository: repository, access: { FormsAccess(hasPro: hasPro) }, now: { formsNow })
     }
 
-    @Test("A new form is saved as version 1 and listed with its answer count")
+    @Test("A new form is saved as version 1 and listed")
     func create() async throws {
-        let service = makeService(counts: [makeID(1): 3])
+        let service = makeService()
         try await service.load()
         #expect(service.hasLoaded)
         #expect(service.forms.isEmpty)
         let outcome = try await service.save(makeSkinForm())
         #expect(outcome == .created(makeSkinForm()))
         #expect(service.forms.map(\.formID) == [makeID(1)])
-        try await service.load()
-        #expect(service.responseCount(for: makeID(1)) == 3)
-        #expect(service.responseCount(for: makeID(2)) == 0)
     }
 
     @Test("Saving needs Pro; reading does not")

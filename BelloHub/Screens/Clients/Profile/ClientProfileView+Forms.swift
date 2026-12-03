@@ -26,8 +26,8 @@ extension ClientProfileView {
     }
 
     /// Changes whenever an answer arrives or is reviewed, so the record reads the vault again.
-    var newResponseIDs: [UUID] {
-        formLinkService?.newResponses.map(\.id) ?? []
+    var answersRevision: Int {
+        formResponseService?.revision ?? 0
     }
 
     func openAnswer(_ responseID: UUID) {

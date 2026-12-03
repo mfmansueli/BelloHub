@@ -43,11 +43,12 @@ final class FormBuilderViewModel {
 
     private let initial: CustomForm
     private let forms: FormsService
+    private let responses: FormResponseService?
     private let toasts: ToastService?
     private let onSaved: ((CustomForm) -> Void)?
 
     init(
-        draft: CustomForm, forms: FormsService, toasts: ToastService? = nil,
+        draft: CustomForm, forms: FormsService, responses: FormResponseService? = nil, toasts: ToastService? = nil,
         onSaved: ((CustomForm) -> Void)? = nil
     ) {
         let stored = forms.form(draft.formID)
@@ -55,6 +56,7 @@ final class FormBuilderViewModel {
         self.stored = stored
         initial = stored ?? draft
         self.forms = forms
+        self.responses = responses
         self.toasts = toasts
         self.onSaved = onSaved
     }
@@ -67,7 +69,8 @@ final class FormBuilderViewModel {
     var hasChanges: Bool { FormBuilderRules.differs(draft, from: stored ?? initial) }
     var createsVersion: Bool { stored.map { CustomFormRules.editCreatesVersion($0, to: draft) } ?? false }
     var nextVersion: Int { (stored?.version ?? 0) + 1 }
-    var responseCount: Int { forms.responseCount(for: draft.formID) }
+    /// Nil when the answers could not be counted.
+    var responseCount: Int? { responses?.count(for: draft.formID) }
     var canAddQuestion: Bool { draft.questions.count < CustomFormRules.maxQuestions }
     var canAddIndicator: Bool { draft.indicators.count < CustomFormRules.maxIndicators }
     var canRemoveIndicator: Bool { CustomFormRules.canRemoveIndicator(from: draft) }

@@ -9,6 +9,7 @@ import SwiftUI
 /// has stays open and the health form is free, "See plans" (the Plan screen over it) and "Not now". No pressure, no
 /// countdown. A plan bought from here closes both sheets, and she taps again.
 struct FormsProSheet: View {
+    var reason = FormsProReason.create
     @State private var showsPlans = false
     @Environment(\.dismiss) private var dismiss
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
@@ -17,7 +18,7 @@ struct FormsProSheet: View {
         ScrollView {
             VStack(spacing: Spacing.md) {
                 IconTile(icon: .document, tint: .peach)
-                Text("formsPro.title")
+                Text(reason.title)
                     .font(Typography.title)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)

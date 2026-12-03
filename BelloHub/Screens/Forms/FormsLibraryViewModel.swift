@@ -32,6 +32,7 @@ final class FormsLibraryViewModel {
     private let professions: @MainActor () -> [ProfessionID]
     private let localization: AppLocalization
     private let health: (any HealthRepository)?
+    private let responses: FormResponseService?
     private let catalogProvider: any HealthFormCatalogProviding
     private let now: @Sendable () -> Date
 
@@ -40,6 +41,7 @@ final class FormsLibraryViewModel {
         professions: @escaping @MainActor () -> [ProfessionID],
         localization: AppLocalization,
         health: (any HealthRepository)? = nil,
+        responses: FormResponseService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -47,6 +49,7 @@ final class FormsLibraryViewModel {
         self.professions = professions
         self.localization = localization
         self.health = health
+        self.responses = responses
         self.catalogProvider = catalogProvider
         self.now = now
     }
@@ -60,8 +63,9 @@ final class FormsLibraryViewModel {
     /// The first read, with nothing on screen yet; a refresh keeps the list.
     var isLoading: Bool { forms.isLoading && !forms.hasLoaded }
 
-    func responses(for form: CustomForm) -> Int {
-        forms.responseCount(for: form.formID)
+    /// Answers received, nil when they could not be counted.
+    func responses(for form: CustomForm) -> Int? {
+        responses?.count(for: form.formID)
     }
 
     // MARK: - Loading
@@ -77,6 +81,7 @@ final class FormsLibraryViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.load"))
         }
+        await responses?.load()
         await loadHealthVersion()
     }
 

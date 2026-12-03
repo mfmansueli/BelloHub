@@ -35,15 +35,12 @@ final class FormsService {
     private(set) var versions: [CustomForm] = []
     /// The current version of each form, in the order the forms were first made (the library's order).
     private(set) var forms: [CustomForm] = []
-    /// Answers received per form (`FormResponseCounting`, FORMS-B). Missing means none.
-    private(set) var responseCounts: [UUID: Int] = [:]
     /// Whether `load` has read the vault at least once, so a screen can tell "not read yet" from "no forms".
     private(set) var hasLoaded = false
     private(set) var isLoading = false
 
     /// Looked up on each use, because the vault may be unavailable (nil) when the store could not be opened.
     private let source: @MainActor () -> (any CustomFormRepository)?
-    private let responses: (any FormResponseCounting)?
     private let templateProvider: any FormTemplateLibraryProviding
     private let access: @MainActor () -> FormsAccess
     private let now: @Sendable () -> Date
@@ -53,27 +50,25 @@ final class FormsService {
         vault: VaultService,
         subscription: SubscriptionService,
         templates: any FormTemplateLibraryProviding = BundleFormTemplateLibraryProvider(),
-        responses: (any FormResponseCounting)? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         source = { vault.repository }
-        access = { [weak subscription] in FormsAccess(hasPro: subscription?.hasActivePlan ?? false) }
+        access = { [weak subscription] in
+            FormsAccess(hasPro: subscription?.hasActivePlan ?? false, isKnown: subscription?.knowsPlan ?? false)
+        }
         templateProvider = templates
-        self.responses = responses
         self.now = now
     }
 
     init(
         repository: any CustomFormRepository,
         templates: any FormTemplateLibraryProviding = BundleFormTemplateLibraryProvider(),
-        responses: (any FormResponseCounting)? = nil,
         access: @escaping @MainActor () -> FormsAccess = { FormsAccess(hasPro: true) },
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         source = { repository }
         self.access = access
         templateProvider = templates
-        self.responses = responses
         self.now = now
     }
 
@@ -82,15 +77,14 @@ final class FormsService {
 
     // MARK: - Reading
 
-    /// Reads every version and the answer counts. A failure throws and keeps what was shown: a locked vault must not
-    /// blank a library that is already on screen. A count that cannot be read shows none rather than failing.
+    /// Reads every version. A failure throws and keeps what was shown: a locked vault must not blank a library that is
+    /// already on screen. How many answers each form received is `FormResponseService`'s.
     func load() async throws {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
         let repository = try requireRepository()
         apply(try await repository.customForms())
-        responseCounts = (try? await responses?.responseCounts()) ?? responseCounts
         hasLoaded = true
     }
 
@@ -107,10 +101,6 @@ final class FormsService {
     /// The version an answer was given on, to read and score it against its own questions.
     func version(_ version: Int, of formID: UUID) -> CustomForm? {
         CustomFormRules.version(version, of: formID, in: versions)
-    }
-
-    func responseCount(for formID: UUID) -> Int {
-        responseCounts[formID] ?? 0
     }
 
     // MARK: - Templates

@@ -14,14 +14,14 @@ struct FormResponseReviewView: View {
     @Environment(VaultService.self) private var vault
     @Environment(FormsService.self) private var forms
     @Environment(ProfileService.self) private var profile
-    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         FormResponseReviewContentView(
             viewModel: FormResponseReviewViewModel(
                 clientID: clientID, responseID: responseID, vault: vault, forms: forms, profile: profile,
-                formLinks: formLinks, toasts: toasts
+                responses: responses, toasts: toasts
             )
         )
     }

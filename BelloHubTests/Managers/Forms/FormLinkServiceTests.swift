@@ -86,7 +86,7 @@ struct FormLinkServiceTests {
         }
     }
 
-    @Test("Sharing records her channel; cancelling removes the link and asks the server to stop it")
+    @Test("Sharing records her channel; turning it off keeps it as ending until the server confirms, then ended")
     func shareAndCancel() async throws {
         let rig = try await makeRig()
         defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
@@ -95,24 +95,113 @@ struct FormLinkServiceTests {
         await rig.service.markShared(link, via: .whatsApp)
         let shared = try #require(rig.service.link(id: link.id))
         #expect(rig.service.state(of: shared) == .shared)
-        #expect(rig.service.status(for: client).waitingState == .shared)
 
+        await rig.inbox.setWriteFailure(.unreachable)
         try await rig.service.cancel(shared)
-        #expect(rig.service.links.isEmpty)
-        #expect(try await rig.vault.repository?.formLinks().isEmpty == true)
-        let inbox = rig.inbox
-        #expect(await Wait.until { await inbox.writes.contains("cancelFormLink:\(link.wireID)") })
+        let ending = try #require(rig.service.link(id: link.id))
+        #expect(rig.service.state(of: ending) == .ending, "offline, the link still opens and the app says so")
+        #expect(rig.service.openLink(for: client, target: skin) == nil, "it is not offered again")
+
+        await rig.inbox.setWriteFailure(nil)
+        await rig.queue.flushAsync()
+        let service = rig.service
+        #expect(await Wait.until { service.link(id: link.id)?.cancelledAt != nil })
+        #expect(rig.service.links.count == 1, "kept in the list as ended")
+        #expect(try await rig.vault.repository?.formLinks().first?.cancelledAt == formsNow)
     }
 
-    @Test("A server that refuses leaves nothing on her phone")
-    func serverFailure() async throws {
+    @Test("A request to turn a link off that was lost is sent again at the next load, once")
+    func cancelSurvivesRelaunch() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        var ending = makeFormLink(clientID: client)
+        ending.cancelRequestedAt = formsNow
+        try await rig.vault.repository?.save(ending)
+        await rig.inbox.setWriteFailure(.unreachable)
+
+        await rig.service.load()
+        await rig.service.load()
+        #expect(rig.queue.pending.map(\.kind) == [.cancelFormLink(linkId: ending.wireID)])
+    }
+
+    @Test("An answer that raced the request to turn it off is kept on the link")
+    func answerRacesCancel() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        let link = try await rig.service.create(for: client, target: skin)
+        // The mailbox filed the answer; this screen still holds the link as it was.
+        try await rig.vault.repository?.save(FormLinkRules.answered(link, answerID: makeID(7), at: formsNow))
+        try await rig.service.cancel(link)
+        await rig.service.load()
+
+        let kept = try #require(rig.service.link(id: link.id))
+        #expect(rig.service.state(of: kept) == .answered && kept.answerID == makeID(7))
+    }
+
+    @Test("No answer from the server: the retry asks for the same link, also after a relaunch, and it is one link")
+    func retryIsTheSameLink() async throws {
         let rig = try await makeRig()
         defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
         await rig.inbox.setWriteFailure(.unreachable)
-        await #expect(throws: FormLinkError.server(.unreachable)) {
+        for _ in 0..<2 {
+            await #expect(throws: FormLinkError.server(.unreachable)) {
+                try await rig.service.create(for: client, target: skin)
+            }
+        }
+        #expect(rig.service.links.isEmpty, "not a link until the server confirms")
+        let attempts = try #require(try await rig.vault.repository?.formLinks())
+        #expect(attempts.count == 1 && attempts.first?.isPending == true)
+
+        // Relaunch: another Service over the same vault, online again.
+        await rig.inbox.setWriteFailure(nil)
+        let relaunched = FormLinkService(vault: rig.vault, inbox: rig.inbox, queue: rig.queue, now: { formsNow })
+        relaunched.forms = rig.forms
+        await relaunched.load()
+        #expect(relaunched.links.isEmpty)
+        let made = try await relaunched.create(for: client, target: skin)
+
+        #expect(made.id == attempts.first?.id)
+        #expect(!made.isPending)
+        #expect(Set(await rig.inbox.publishedForms.keys) == [made.wireID], "one link on the server")
+        #expect(try await rig.vault.repository?.formLinks() == [made])
+    }
+
+    @Test("Never confirmed for a day: the server is asked to forget it and nothing stays")
+    func staleAttempt() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        var attempt = makeFormLink(clientID: client, createdAt: formsNow.addingTimeInterval(-90_000))
+        attempt.pendingSince = attempt.createdAt
+        try await rig.vault.repository?.save(attempt)
+        await rig.service.load()
+        #expect(try await rig.vault.repository?.formLinks().isEmpty == true)
+        let inbox = rig.inbox
+        #expect(await Wait.until { await inbox.writes.contains("cancelFormLink:\(attempt.wireID)") })
+    }
+
+    @Test("A server that refuses leaves nothing on her phone")
+    func serverRefusal() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        await rig.inbox.setWriteFailure(.rejected)
+        await #expect(throws: FormLinkError.server(.rejected)) {
             try await rig.service.create(for: client, target: skin)
         }
         #expect(rig.service.links.isEmpty)
         #expect(try await rig.vault.repository?.formLinks().isEmpty == true)
+    }
+
+    @Test("Correcting a sent form's title keeps asking the server for what the link was made with")
+    func correctedTitleKeepsTheLink() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        let link = try await rig.service.create(for: client, target: skin)
+        let published = try #require(await rig.inbox.publishedForms[link.wireID] ?? nil)
+
+        rig.forms.stored[0].title = "Skin follow-up, corrected"
+        rig.forms.stored[0].details = "Corrected"
+        _ = try await rig.service.address(of: link)
+
+        #expect(await rig.inbox.publishedForms[link.wireID] == published)
     }
 }

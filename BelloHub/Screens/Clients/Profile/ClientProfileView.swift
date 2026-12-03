@@ -37,6 +37,7 @@ struct ClientProfileView: View {
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     /// Her form links and the answers not reviewed yet (FORMS-B/C); nil in previews.
     @Environment(FormLinkService.self) var formLinkService: FormLinkService?
+    @Environment(FormResponseService.self) var formResponseService: FormResponseService?
     /// Her forms' versions, to read each answer against its own (FORMS-C); nil in previews.
     @Environment(FormsService.self) var formsService: FormsService?
     @Environment(\.locale) var locale
@@ -68,7 +69,7 @@ struct ClientProfileView: View {
                 }
             }
             .task { viewModel.startListening() }
-            .onChange(of: newResponseIDs) { viewModel.refresh() }
+            .onChange(of: answersRevision) { viewModel.refresh() }
             .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))

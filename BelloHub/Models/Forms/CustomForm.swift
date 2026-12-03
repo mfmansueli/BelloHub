@@ -37,17 +37,21 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
     /// When this version was first used (the first link for it). Set once, never cleared: from then on the version is
     /// locked (`CustomFormRules.merged`).
     var usedAt: Date?
+    /// When she archived the form (kept on its current version). An archived form is not offered for sending and
+    /// leaves the list; nothing of it is deleted, and Restore brings it back.
+    var archivedAt: Date?
 
     /// Derived from the form and the version, so two phones that both save version 3 write the same record.
     var id: UUID { Self.id(formID: formID, version: version) }
 
     var isUsed: Bool { usedAt != nil }
+    var isArchived: Bool { archivedAt != nil }
 
     init(
         formID: UUID = UUID(), version: Int = 1, title: String, details: String = "",
         questions: [CustomFormQuestion] = [], scoresPoints: Bool = false, indicators: [FormIndicator] = [],
         templateKey: String? = nil, firstCreatedAt: Date? = nil, createdAt: Date, updatedAt: Date? = nil,
-        usedAt: Date? = nil
+        usedAt: Date? = nil, archivedAt: Date? = nil
     ) {
         self.formID = formID
         self.version = version
@@ -61,6 +65,7 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
         self.usedAt = usedAt
+        self.archivedAt = archivedAt
     }
 
     /// The form's id with the version folded into its last four bytes: stable, and distinct per version.

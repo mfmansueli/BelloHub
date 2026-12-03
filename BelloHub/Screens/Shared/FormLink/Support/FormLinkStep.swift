@@ -10,24 +10,39 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
     enum Kind: Hashable, Sendable {
         case created
         case shared(FormLinkChannel)
+        /// Made and not sent yet: what is missing is hers.
+        case notSent
         case waiting
         case answered
         case expired
+        /// She asked to turn it off.
+        case cancelRequested
+        /// The request has not reached the server: the link may still open.
+        case waitingToEnd
+        /// The server confirmed that it no longer opens.
+        case ended
     }
 
     let kind: Kind
-    /// When it happened; nil for "waiting", which has not.
+    /// When it happened; nil for what has not.
     let date: Date?
 
     var id: String {
         switch kind {
         case .created: "created"
         case .shared: "shared"
+        case .notSent: "notSent"
         case .waiting: "waiting"
         case .answered: "answered"
         case .expired: "expired"
+        case .cancelRequested: "cancelRequested"
+        case .waitingToEnd: "waitingToEnd"
+        case .ended: "ended"
         }
     }
+
+    /// Something that has not happened yet.
+    var isAhead: Bool { kind == .notSent || kind == .waiting || kind == .waitingToEnd }
 
     /// The honest history of a link (the prototype's states): what she did and what came back, nothing the app cannot
     /// know (delivered, read).
@@ -37,10 +52,30 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
             steps.append(FormLinkStep(kind: .shared(link.sharedVia ?? .shareSheet), date: sharedAt))
         }
         switch FormLinkRules.state(of: link, now: now) {
-        case .answered: steps.append(FormLinkStep(kind: .answered, date: link.answeredAt))
-        case .expired: steps.append(FormLinkStep(kind: .expired, date: link.expiresAt))
-        case .created, .shared: steps.append(FormLinkStep(kind: .waiting, date: nil))
+        case .created:
+            steps += [FormLinkStep(kind: .notSent, date: nil), FormLinkStep(kind: .waiting, date: nil)]
+        case .copied, .shared:
+            steps.append(FormLinkStep(kind: .waiting, date: nil))
+        case .answered:
+            return answeredSteps(link, before: steps)
+        case .expired:
+            steps.append(FormLinkStep(kind: .expired, date: link.expiresAt))
+        case .ending:
+            return [
+                FormLinkStep(kind: .cancelRequested, date: link.cancelRequestedAt),
+                FormLinkStep(kind: .waitingToEnd, date: nil)
+            ]
+        case .ended:
+            steps.append(FormLinkStep(kind: .ended, date: link.cancelledAt))
         }
         return steps
+    }
+
+    /// The answer, and when she had asked to turn the link off, what happened around it.
+    private static func answeredSteps(_ link: FormLink, before steps: [FormLinkStep]) -> [FormLinkStep] {
+        let answered = FormLinkStep(kind: .answered, date: link.answeredAt)
+        guard let asked = link.cancelRequestedAt else { return steps + [answered] }
+        let ended = link.cancelledAt.map { [FormLinkStep(kind: .ended, date: $0)] } ?? []
+        return [FormLinkStep(kind: .cancelRequested, date: asked), answered] + ended
     }
 }

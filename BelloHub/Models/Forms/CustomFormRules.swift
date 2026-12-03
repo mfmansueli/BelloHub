@@ -247,7 +247,7 @@ enum CustomFormRules {
             formID: current.formID, version: current.version + 1, title: cleanedDraft.title,
             details: cleanedDraft.details, questions: cleanedDraft.questions, scoresPoints: cleanedDraft.scoresPoints,
             indicators: cleanedDraft.indicators, templateKey: current.templateKey,
-            firstCreatedAt: current.firstCreatedAt, createdAt: now
+            firstCreatedAt: current.firstCreatedAt, createdAt: now, archivedAt: current.archivedAt
         )
     }
 

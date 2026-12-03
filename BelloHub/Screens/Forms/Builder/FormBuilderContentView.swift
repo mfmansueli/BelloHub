@@ -125,7 +125,7 @@ struct FormBuilderContentView: View {
     private var responses: some View {
         let count = viewModel.responseCount
         Group {
-            if count > 0 {
+            if let count, count > 0 {
                 Text(verbatim: [
                     FormsWording.responses(count).resolved(in: locale),
                     LocalizedStringResource("formBuilder.responses.where").resolved(in: locale)

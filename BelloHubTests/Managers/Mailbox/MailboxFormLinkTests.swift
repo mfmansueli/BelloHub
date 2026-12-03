@@ -63,6 +63,26 @@ struct MailboxFormLinkTests {
         #expect(!alert.body.contains("Ana") && !alert.body.contains("Skin"), "the alert names the event only")
     }
 
+    @Test("An answer that raced the request to turn the link off is filed, new, and the link says answered")
+    func answerToALinkBeingTurnedOff() async throws {
+        let rig = try await MailboxRig.make(withVisit: false)
+        defer { rig.cleanUp() }
+        let forms = FakeFormVersions()
+        rig.mailbox.forms = forms
+        defer { withExtendedLifetime(forms) {} }
+        let made = try await link(rig)
+        try await rig.vaultRepository().save(FormLinkRules.cancelRequested(made, now: TestClock.now))
+        let sealed = try rig.keys.seal(answers(linkID: made.wireID), kind: .form, itemId: itemID)
+        await rig.repository.setMailbox([item(sealed, kind: .form, linkID: made.wireID)])
+        await rig.start()
+
+        let stored = try await rig.vaultRepository().formResponses(for: rig.clientID)
+        #expect(stored.count == 1 && stored.first?.isNew == true)
+        let kept = try #require(try await rig.vaultRepository().formLinks().first)
+        #expect(FormLinkRules.state(of: kept, now: TestClock.now) == .answered)
+        #expect(kept.answerID == stored.first?.id && kept.cancelRequestedAt != nil)
+    }
+
     @Test("An envelope naming another link than the one the server tied it to is never filed")
     func forgedLinkIsUnmatched() async throws {
         let rig = try await MailboxRig.make(withVisit: false)
