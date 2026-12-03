@@ -28,6 +28,8 @@ final class ClientProfileViewModel {
     var timelineFilter: RecordTimelineFilter = .all
     /// She came from "Para ver" with several new things: History shows them first until she picks a chip.
     private(set) var showsNewFirst = false
+    /// Grows each time she asks for the new things, so the record scrolls to History again.
+    private(set) var newFirstRequests = 0
     private(set) var isLoading = true
     /// She was merged into another profile or deleted while this screen was open.
     private(set) var isMissing = false
@@ -169,6 +171,7 @@ final class ClientProfileViewModel {
         section = .history
         timelineFilter = .all
         showsNewFirst = true
+        newFirstRequests += 1
     }
 
     /// She picked a chip herself: the usual order again.

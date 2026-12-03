@@ -42,6 +42,8 @@ struct ClientProfileView: View {
     @Environment(FormsService.self) var formsService: FormsService?
     @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    private static let sectionsID = "clientProfile.sections"
 
     init(
         clientID: UUID, section: ClientRecordSection = .history, vault: VaultService, profile: ProfileService,
@@ -72,7 +74,11 @@ struct ClientProfileView: View {
                 }
             }
             .task { viewModel.startListening() }
-            .onAppear { if let section = navigation?.takeClientsSection() { viewModel.section = section } }
+            .onAppear {
+                guard let asked = navigation?.takeClientsSection() else { return }
+                viewModel.section = asked.section
+                viewModel.highlightedField = asked.fieldKey
+            }
             .onChange(of: answersRevision) { viewModel.refresh() }
             .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
@@ -136,31 +142,39 @@ struct ClientProfileView: View {
     private func overview(_ snapshot: ClientProfileSnapshot) -> some View {
         let now = Date()
         let client = snapshot.client
-        return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                ClientProfileHero(
-                    client: client, chips: viewModel.chips, canCall: viewModel.canCall,
-                    canMessage: viewModel.canMessage, onCall: viewModel.call,
-                    onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
-                    onEdit: { onOpen(.edit(clientID: client.id)) },
-                    visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
-                    onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
-                )
-                beforeVisit(client, now: now)
-                if let line = ClientNews.line(news) {
-                    ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
+        return ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) {
+                    ClientProfileHero(
+                        client: client, chips: viewModel.chips, canCall: viewModel.canCall,
+                        canMessage: viewModel.canMessage, onCall: viewModel.call,
+                        onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
+                        onEdit: { onOpen(.edit(clientID: client.id)) },
+                        visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
+                        onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
+                    )
+                    beforeVisit(client, now: now)
+                    if let line = ClientNews.line(news) {
+                        ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
+                    }
+                    nextStep(snapshot)
+                    ClientRecordSectionPicker(selection: $viewModel.section)
+                        .padding(.top, Spacing.sm)
+                        .id(Self.sectionsID)
+                    section(snapshot, now: now)
                 }
-                nextStep(snapshot)
-                ClientRecordSectionPicker(selection: $viewModel.section)
-                    .padding(.top, Spacing.sm)
-                section(snapshot, now: now)
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.top, Spacing.sm)
+                .padding(.bottom, Spacing.xl)
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.sm)
-            .padding(.bottom, Spacing.xl)
+            .refreshable { await viewModel.refreshAsync() }
+            .accessibilityIdentifier("clientProfile.overview")
+            .onChange(of: viewModel.newFirstRequests) { _, _ in
+                withAnimation(reduceMotion ? nil : Motion.ease(Motion.Duration.fade)) {
+                    proxy.scrollTo(Self.sectionsID, anchor: .top)
+                }
+            }
         }
-        .refreshable { await viewModel.refreshAsync() }
-        .accessibilityIdentifier("clientProfile.overview")
     }
 
     @ViewBuilder

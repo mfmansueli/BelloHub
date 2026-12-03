@@ -187,6 +187,77 @@ When this file disagrees with the prototype or with another document, **this fil
 | D143p | **A post opens on Square (owner, 2026-12-03; changes the order in D143j).** The formats are listed Square, Feed, Story, and Square is the one chosen when the editor opens. The Story template still switches to Story and gives her shape back when she leaves it. The stored names stay. In a square, a Progress post of three sessions now puts the photos side by side: before, the third was so wide that it showed only a quarter of its photo. |
 | D143q | **Create post in one tap, with the date of each photo (owner, 2026-12-03).** In the record's Photos, "Create post" sits beside "Compare", with the same rank. It opens the editor with her newest After and the newest Before of the same visit, or taken no later than it. Every photo counts, with a visit or not, whatever the filter shows. Without such a pair, or while she picks photos to compare, there is no button. The post's title is the service only when both visits are of the same one; otherwise it is empty, because one service did not make both (`PhotoPostRequestRules.latest`). Every post shows the date of each photo under its word ("BEFORE", "Aug 12, 2026"): in the language of the post, in her time zone, with the year, never in capitals. The "Dates" switch is on each time the editor opens, like the other switches of that card, and is not remembered. What she previews, shares and saves is the same picture. |
 | D143r | **An imported photo keeps the day it was taken (2026-12-03, decided by reason).** The app dated every photo with the moment it arrived, so a picture from the library showed the wrong day in the record and on a post. The date the picture itself carries (EXIF) is read once, before its metadata is dropped; a picture without one, or with a day to come, belongs to its visit (now while the visit is today's). Nothing else of the metadata is read or kept, and nothing leaves the iPhone. Photos already imported keep the date they have: nothing says the right one. |
+| D144 to D146 | **Prototype to app (wave 8, 2026-12-03; the owner approved the prototype and left every choice to the build).** D144-n = draft n of docs/plans/w8/forms.md, D145-n = R-Dn of records.md, D146-n = D-ONB-n of onboarding.md; boards and proof are there. All reversible. |
+| D144-1 | Updating a client's field from an answer saves the field and its history together, or saves nothing. If the field changed meanwhile, she is told and nothing is overwritten. |
+| D144-2 | If the same answer was reviewed on two iPhones, both notes are kept. A review is never undone by an older copy. |
+| D144-3 | One part of the app (FormResponseService) owns "new" and "reviewed", so every screen shows the same thing. |
+| D144-4 | A count that could not be read shows as unknown, never as zero. |
+| D144-5 | A link is kept on the iPhone before it is made on the server, with a fixed id. Trying again within 24 hours uses that same link. After that, the old try is cancelled. |
+| D144-6 | A link keeps the title and description it was published with. |
+| D144-7 | Turning a link off with no connection says "turning off" until the server confirms. If the client answers first, the answer is kept and shown. "Copied" and "shared" are different states. |
+| D144-8 | Archiving hides a form and deletes nothing. A copy gets new ids, the title gets "2", and it starts as a draft. |
+| D144-9 | A form being built is saved by itself on the iPhone (after 0.8 seconds, when the app leaves the screen and on close). It is never sent and never listed as a form. It leaves memory on sign-out. |
+| D144-10 | A range that no answer can reach is an error. A form with no question stays a draft. Test mode lives in memory only. |
+| D144-11 | "See answer" and the screens that fix a problem open inside the send sheet, so she does not lose her place. Tapping a Pro form opens the Pro sheet. |
+| D144-12 | Questions are reordered in a "Reorder" sheet: drag, or use the menu and the VoiceOver actions. The answers of a question are dragged in their own list, with no sheet. |
+| D144-13 | The description field stays, although the boards leave it out. A notice replaces the version block. |
+| D144-14 | When an answer is added to a free-text field, the old text is kept. A multiple-choice field is never greyed out. |
+| D144-15 | A form's page shows up to 3 answers, then "See all". |
+| D144-16 | Her choice about an answer is saved by itself. After Finish she stays on the answer. |
+| D144-17 | Tapping a notification for an answer already filed opens the client's record. |
+| D144-18 | Without Pro she can still read the links row and the archived page, and Test stays open. |
+| D144-19 | On the web page, a failed send scrolls into view on both form pages. This needs a web deploy later. |
+| D144-20 | Without Pro, "Send to a client" stays on the form's page with a lock. Tapping it opens the Pro sheet. |
+| D144-21 | If she tapped a Pro form and then subscribed, that form is chosen when she comes back. |
+| D144-22 | The answer type of a question is five chips, the same as a record field's type. |
+| D144-23 | Dates in the forms screens say "Today", "Yesterday" or the day, then the time. They follow the business time zone. |
+| D144-24 | A title she wrote gets smaller at very large text, so no word is split. |
+| D144-25 | In "Remember always", a field that does not take the answer shows its reason in readable amber text. A failed save scrolls to its notice. |
+| D144-26 | "Download all data" holds her forms (every version and the drafts, with options, points and ranges), the links (client, form, state and dates, never the address) and the answers with her result and note, as spreadsheets (`forms.csv`, `form_questions.csv`, `form_ranges.csv`, `form_links.csv`, `form_answers.csv`, `form_results.csv`). The coordinator decided it (M2, 2026-12-03). |
+| D144-27 | A change is shown in two boxes everywhere (what it says, an arrow, what it will say), one above the other when a word would not fit. One component: `BeforeAfterView`. |
+| D144-28 | A new field made from an answer takes the question as its name (up to the last whole word that fits in 40 characters), its type and its answers. She changes what she likes. |
+| D144-29 | The stepper of a range moves where it starts. The first range always starts at 0, so its stepper moves where it ends. |
+| D144-30 | Her forms are read when the app opens, with the links and answers. Before, a client opened first showed no answers in History until the forms library was opened (also on main). |
+| D144-31 | Deleting an answer of a question does not ask: closing the sheet without saving undoes it. |
+| D145-1 | Remembered lines are a new optional list on the client (`rememberedLines`), next to the Observation text, which is never rewritten. Why: No loss and no migration: old stores open as they are; the old text reads as one line with no date. |
+| D145-2 | One new-field sheet for every door; the door fixes the place (about the client or each visit) and gets the created field back. Why: Boards 8E, 8F, 7C, 10I and 14G are the same sheet; a second version would drift. |
+| D145-3 | Toasts never carry a client's name: "Salvo em Sobre Marina" reads "Salvo em Sobre". Why: Rule of docs/06 and the coordinator's limits. |
+| D145-4 | The Add button of the new field sheet sits in the toolbar. In edit, the options stay a list inside the sheet. Why: Native place; it stays reachable above the keyboard. |
+| D145-5 | A line remembered from a visit is dated on the visit day, not on the day of the tap. Why: It says since when it is true. |
+| D145-6 | The tab is "About" / "Sobre". Italian, German, Hindi and Arabic keep the words they had for Information. Why: Those words already mean this, and fit the tab. |
+| D145-7 | "Appears in": all services on is stored as no limit. None on cannot be confirmed; the sheet says to switch the field off. Why: A field that shows nowhere is a field switched off. |
+| D145-8 | Summary before the visit: allergies and sensitivities are always whole. Of the rest, two lines each, then "See N more in About". The newest dated line comes first. Why: Safety first, ten seconds to read (9D). |
+| D145-9 | The top of the record does not repeat what to remember today. Why: The record already has the About tab; the top stays short (14A). |
+| D145-10 | A completed booking newer than the last written visit, with nothing written, shows as "Last time"; the last written one follows as "Last record". Why: Nothing is invented and nothing is lost (9F). |
+| D145-11 | "Last time" has at most three lines; photos are one tap away. Why: Ten seconds to read. |
+| D145-12 | On a first visit the health form is offered once, in the summary. Why: One step only (9E). |
+| D145-13 | Options to remember come from the reaction, the result, the products and her own fields: short, single lines, eight at most, never what About already says. The line keeps the field name ("Reaction: Mild stinging"). Why: A bare "Mild stinging" says nothing months later. |
+| D145-14 | On "Visit saved" the confirmation is a line in the card with Undo. From the details it is a toast with Undo when the sheet closes. Why: The card is still on screen in the first case, gone in the second. |
+| D145-15 | The note has its own sheet, line by line. The lists editor no longer edits it. Why: One place per thing; a dated line is never rewritten by a text box. |
+| D145-16 | The lists editor reads the client again before saving. Why: A line kept meanwhile (another device, another screen) is not overwritten. |
+| D145-17 | Removing a line of the note is done at once, with Undo. Corrections wait for Save. Why: Board 14F asks for no question before. |
+| D145-18 | History lines read "date, then the word for what it is" for every kind of line. Why: Board 14B; one form for all. |
+| D145-19 | "Visit saved" offers booking once. The check visit after a reaction is booked inside the reaction note. Why: There were two rows with almost the same name: one booked the return, the other a check visit (10Q). |
+| D145-20 | "Finalized" is green with a check, "Locked" is neutral with a lock (changes D140b for these two chips). Why: The boards draw them so (10Q, 10V, 14O): a finished visit is good news. |
+| D145-21 | "Mark as completed" is the title and "16:00 appointment" is under it (changes D135). It shows only when the visit time has come. Why: Board 10Q. A visit that has not started is not completed. |
+| D145-22 | The visit page follows the board: title, chips, What was done, Result and reaction, Add or correct, photos, next steps. "How did it go?" is a row only when she answered it. Why: Boards 10V and 14O; an empty answer is not shown as an answer. |
+| D145-23 | About is a table: label, then the value in bold. One column at the accessibility sizes, or when a word would not fit in its column. Why: Boards 14C and 14H; no word is cut or split. |
+| D145-24 | In History every kind of line is the same row of one card. Why: Board 14B; nothing is cut with "…". |
+| D145-25 | The options of a field are list rows written in place, with no box and no drag handle. Swipe (or the accessibility action) deletes. Why: Boards 8E, 8F, 8G, 10I and 14G. |
+| D145-26 | The saved state is the subtitle under the title. Only a save that failed takes a line in the form, with Try again. Why: Boards 10B, 10C, 10N, 10O and 10P; she must be able to act on a failure. |
+| D145-27 | The notes of a client are rows of one card. "Write another" is a link under it. Why: Board 14E. |
+| D146-1 | **Suggestions by country.** The suggested services follow the business country (membership, order, minutes, preselected ones); the words follow the app language. 24 countries x 9 professions x 6 services. Data: `BelloHub/Resources/Services`. |
+| D146-2 | **One key per technique.** 153 research ids are 93 keys of ours. Keys that meant the same thing stay (`hair.cut`, `nail.gel`, `lash.lift`); a key whose meaning went away is retired and never used again. `makeup.social` is an alias of `makeup.event`; it keeps its own words and 60 minutes for a draft from before where Event Makeup is not offered or she had chosen both. A chosen service from before keeps the minutes she saw. |
+| D146-3 | **Follow-up and photos.** Only the services that existed before keep their follow-up weeks and photo reminder. Every new one starts with none and off. Aftercare stays off on suggestions, as today. |
+| D146-4 | **What starts chosen.** United States and Brazil: the signed lists of the prototype. Other countries, by the same reasoning: two basic services per profession, one for Tattoo/PMU and Other. |
+| D146-5 | **First service.** The list on screen is the order of the saved services: hers on top, then the suggestions in profession order. A draft from before keeps its first service first. |
+| D146-6 | **Names that repeat.** Hair and Barber both offer a haircut. With both chosen, the barber row takes its own wording (`sharedNames`), never a sentence cut in pieces. |
+| D146-7 | **Country changed.** What she created, or edited and left on, stays with its name and time; prices go only when the currency changes. Suggestions nobody touched become the new country's preselected ones; touched picks stay when still offered, and a line on the step names the ones that no longer are. Otherwise a toast says once that the list changed. It names no country, because toasts take no text (D76); the line under the title names it. The picks on that line are chosen again when she moves to a country that has them. |
+| D146-8 | **Profession turned off.** Its untouched picks go (toast with Undo); a suggestion she edited stays as her own service. |
+| D146-9 | **Own services.** Newest on top. A tap switches one off without deleting it; delete is inside the sheet, with Undo and no question first. |
+| D146-10 | **Wording of Account, Profession.** The line said it changes the suggested services; after the setup it does not (services are hers). The words now say what really changes. |
+| D146-11 | **The names of tests.** UI tests seed fixed services (Glow Facial, Deep Cleansing) that no longer come from the catalog, so a change of the catalog never breaks a hundred tests. |
+| D146-12 | **Unknown country.** A draft whose country the catalog does not know reads the closest country by language, then the United States. |
 
 ## Still open (a human decides; you proceed with the default)
 

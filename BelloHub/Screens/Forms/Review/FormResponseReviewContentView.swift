@@ -14,9 +14,10 @@ struct FormResponseReviewContentView: View {
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.dismiss) private var dismiss
-    private let onSeeAbout: (() -> Void)?
+    /// "See in About", with the key of the field she kept.
+    private let onSeeAbout: ((String) -> Void)?
 
-    init(viewModel: @autoclosure () -> FormResponseReviewViewModel, onSeeAbout: (() -> Void)? = nil) {
+    init(viewModel: @autoclosure () -> FormResponseReviewViewModel, onSeeAbout: ((String) -> Void)? = nil) {
         _viewModel = State(initialValue: viewModel())
         self.onSeeAbout = onSeeAbout
     }
@@ -177,7 +178,7 @@ struct FormResponseReviewContentView: View {
                     title: Text(LocalizedStringResource(
                         "formRemember.kept.see", defaultValue: "See in About \(firstName)"
                     )),
-                    identifier: "formReview.seeAbout", perform: open
+                    identifier: "formReview.seeAbout", perform: { open(entry.key) }
                 )
             }
         )

@@ -28,8 +28,8 @@ struct FormResponseReviewView: View {
         )
     }
 
-    private var seeAbout: (() -> Void)? {
+    private var seeAbout: ((String) -> Void)? {
         guard offersAbout, let navigation else { return nil }
-        return { navigation.openClientAbout(clientID) }
+        return { key in navigation.openClientAbout(clientID, fieldKey: key) }
     }
 }

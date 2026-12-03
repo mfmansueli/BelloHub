@@ -34,6 +34,8 @@ final class MainNavigation {
     var clientsRecordSheet: RecordSheet?
     /// The part of a client's record to show first (`openClientAbout`); the record takes it.
     private var clientsSection: ClientRecordSection?
+    /// The field of About to mark there; taken with the section.
+    private var clientsFieldKey: String?
 
     init(selection: MainTab = .home) {
         self.selection = selection
@@ -93,8 +95,9 @@ final class MainNavigation {
 
     /// The client's record on the Clients tab, on About ("See in About", from an answer). The record takes it when it
     /// shows.
-    func openClientAbout(_ clientID: UUID) {
+    func openClientAbout(_ clientID: UUID, fieldKey: String? = nil) {
         clientsSection = .info
+        clientsFieldKey = fieldKey
         var path = NavigationPath()
         path.append(ClientsRoute.profile(clientID: clientID))
         clientsPath = path
@@ -102,9 +105,12 @@ final class MainNavigation {
     }
 
     /// The part of the record asked for, once.
-    func takeClientsSection() -> ClientRecordSection? {
-        defer { clientsSection = nil }
-        return clientsSection
+    func takeClientsSection() -> (section: ClientRecordSection, fieldKey: String?)? {
+        defer {
+            clientsSection = nil
+            clientsFieldKey = nil
+        }
+        return clientsSection.map { ($0, clientsFieldKey) }
     }
 
     func reset() {
@@ -118,5 +124,6 @@ final class MainNavigation {
         calendarDay = nil
         clientsRecordSheet = nil
         clientsSection = nil
+        clientsFieldKey = nil
     }
 }

@@ -52,8 +52,11 @@ struct ClientProfileViewModelTests {
 
         model.showNewFirst()
         #expect(model.section == .history && model.timelineFilter == .all && model.showsNewFirst)
+        #expect(model.newFirstRequests == 1)
         model.chooseFilter(.checkins)
         #expect(model.timelineFilter == .checkins && !model.showsNewFirst)
+        model.showNewFirst()
+        #expect(model.newFirstRequests == 2, "asking again scrolls again")
     }
 
     @Test("A client field answer is kept on the client, and an emptied one is removed (D128)")
