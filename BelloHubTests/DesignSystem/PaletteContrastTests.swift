@@ -35,6 +35,7 @@ struct PaletteContrastTests {
         text("roseText on roseWash", Palette.roseText, on: Palette.roseWash),
         text("roseText on bg", Palette.roseText, on: Palette.bg),
         text("roseText on surface", Palette.roseText, on: Palette.surface),
+        text("roseText on sunken (an unchosen card that is hers)", Palette.roseText, on: Palette.sunken),
         text("accent on bg", Palette.accent, on: Palette.bg),
         text("accent on surface", Palette.accent, on: Palette.surface),
         text("roseDeepText on roseWash", Palette.roseDeepText, on: Palette.roseWash),
