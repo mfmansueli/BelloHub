@@ -323,7 +323,7 @@ States: as above. Copy issues: "Bello" brand (see 5.5).
 ### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
 Reached from: Finalize.
 Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
-Next step shown: the first step of "What now" has the orange dot (`SavedNextSteps.current`); the recap is folded; the bar has Open and Done (D163, S1) - ✅
+Next step shown: the first step of "What's next" has the orange dot (`SavedNextSteps.current`); the recap is folded; the bar has Open and Done (D163, S1) - ✅
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|

@@ -404,7 +404,17 @@ KEY_RULES = [
     # LANG-44 hi: देय is an amount to pay.
     (r"^(health\.review\.wasDueOn|clientRecord\.documents\.reviewDue)$", ("hi",), r"देय", False,
      "LANG-44 hi: a review होनी थी; देय is an amount to pay"),
+    # LANG-45 (docs/07 §4.15): in pt-PT a reaction is anotada; registar is for a visit only.
+    (r"^(alerts\.mailbox\.checkin\.logReaction|clientProfile\.record\.incident|incident\.(title|saved\.title)"
+     r"|visitDetail\.incidents\.add|clientRecord\.visit\.incidents|toast\.visitForm\.reactionFailed"
+     r"|treatmentFlow\.saved\.reaction\.message|preVisit\.patch\.reaction|scheduling\.warning\.patchReaction\.title)$",
+     ("pt-PT",), r"(?i)regist", False, "LANG-45 pt-PT: a reaction is anotada; registar is for a visit"),
+    # LANG-45: the form reads a product's amount back by its last word, so a unit is one word.
+    (r"^productUnit\.", tuple(lib.LOCALIZATIONS), r"\s", False, "LANG-45: a product's unit is one word"),
 ]
+
+# LANG-45: keys that say the same thing, so every localization has the same words in both.
+SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required")]
 
 
 def swift_files(*roots):
@@ -653,6 +663,12 @@ def check_style(catalog, errors):
                     if bool(match) != must:
                         found = match.group(0) if match else text
                         errors.append(f"style: {key} [{code}] \"{found}\": {why}")
+    for first, second in SAME_WORDS:
+        for code in lib.LOCALIZATIONS:
+            words = [lib.entry_values(catalog["strings"].get(key, {}).get("localizations", {}).get(code))
+                     for key in (first, second)]
+            if words[0] != words[1]:
+                errors.append(f"style: {second} [{code}] must have the words of {first} (LANG-45)")
 
 
 # LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,

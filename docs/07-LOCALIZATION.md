@@ -986,6 +986,25 @@ de *verlassen* needs its object (*Seite verlassen*). es "as you write them" is *
 `scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later, es *cita* in Visit to close and
 the verb of LANG-42 (pt, fr, de), and of LANG-44 the registered visit, *Pesan* (id) and *देय* (hi). No native person has reviewed these texts; every one stays `needs_review`.
 
+### 4.15 Register, Saved and the visit (LANG-45, translator, decided 2026-12-04)
+
+**LANG-45: the words of the new visit screens (D163).**
+
+- **pt-PT *Anotar uma reação*.** LANG-42 already said it: *registar* is for a visit only. Same verb in every key about a reaction.
+- **Needed to finalize** has the same words in `visitForm.required`, `visitForm.row.needed` and `fieldEditor.required`. It uses the verb of
+  the Finalize button: pt-PT *finalizar*, never *concluir* (glossary "mark as": *concluída* is an appointment).
+- **Next and Previous** name the field, so they agree with it: it *Successivo / Precedente*, de *Nächstes / Vorheriges* (*das Feld*). de
+  *Weiter / Zurück* would read as leaving the page.
+- **Write more** is not translated word by word: fr *Préciser*, de *Ergänzen*, tr *Ayrıntı yaz*, id *Tambah keterangan*.
+- **Repeated from a day.** it *Ripetuto dalla visita: %@* (*dal* changes before 8 and 11). id *Diulang dari kunjungan %@*: *dari* right
+  before a date reads as "since".
+- **Return booked (tr)** *Dönüş randevusu verildi*: *randevu vermek* is what the salon does, and the button says *Dönüş randevusu ver*.
+- **Units of a product** are one word. The number 1 has its own plain key (`productUnit.drops.one`, `productUnit.units.one`). de, tr, id, hi
+  and ar have the same word in both. ar stays singular after any number (*قطرة, وحدة*), as on a label.
+
+`scripts/check-strings.py` checks the pt-PT verb, the same words of Needed to finalize and the one-word units. No native person has reviewed
+these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, the category of its services, suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

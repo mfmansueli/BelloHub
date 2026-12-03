@@ -82,7 +82,7 @@ enum TreatmentToast {
     static var reactionFailed: String {
         String(interface: LocalizedStringResource(
             "toast.visitForm.reactionFailed",
-            defaultValue: "Visit saved. The reaction was not: report it from the visit."
+            defaultValue: "Visit saved, but not the reaction. Log it from the visit."
         ))
     }
 
