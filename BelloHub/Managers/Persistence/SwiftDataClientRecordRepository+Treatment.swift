@@ -29,6 +29,9 @@ extension SwiftDataClientRecordRepository {
     }
 
     func save(_ record: TreatmentRecord) throws {
+        #if DEBUG
+        try VaultWriteTestHook.beforeSavingRecord()
+        #endif
         // The lock and draft rules live in one place for both repositories.
         let stored = try TreatmentRecordSaveRule.stored(record, existing: try self.record(id: record.id), now: clock())
         try upsert(stored)
