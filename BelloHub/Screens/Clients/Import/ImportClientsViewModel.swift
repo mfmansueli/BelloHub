@@ -48,15 +48,15 @@ final class ImportClientsViewModel {
     private let registrar: any ClientRegistering
     private let settings: any SettingsOpening
     private let region: RegionPreset
-    private let regions: RegionCatalog
     private let phones: PhoneNormalizer
+    private let formatter: PhoneFormatter
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
 
     init(
         registrar: any ClientRegistering,
         region: RegionPreset,
-        regions: RegionCatalog,
+        phones: any PhoneParsing = JSPhoneEngine.shared,
         contacts: any ContactsImporting = SystemContactsImporter(),
         files: any ImportFileReading = SystemImportFileReader(),
         settings: any SettingsOpening = SystemSettingsOpener(),
@@ -65,8 +65,8 @@ final class ImportClientsViewModel {
     ) {
         self.registrar = registrar
         self.region = region
-        self.regions = regions
-        self.phones = PhoneNormalizer(catalog: regions)
+        self.phones = PhoneNormalizer(phones: phones)
+        self.formatter = PhoneFormatter(phones: phones)
         self.contacts = contacts
         self.files = files
         self.settings = settings
@@ -317,10 +317,10 @@ final class ImportClientsViewModel {
 
     // MARK: - Display
 
-    /// The phone of a ready entry as people write it (`+55 11 98123-4410`), kept left-to-right inside Arabic text.
+    /// The phone of a ready entry as people write it (`+55 11 98123 4410`), kept left-to-right inside Arabic text.
     func phoneText(for entry: ImportEntry) -> String? {
         guard let phone = entry.client?.phoneE164 else { return nil }
-        return BidiIsolate.wrapLeftToRight(PhoneFormatter(catalog: regions).international(phone))
+        return BidiIsolate.wrapLeftToRight(formatter.international(phone))
     }
 
     // MARK: - Private

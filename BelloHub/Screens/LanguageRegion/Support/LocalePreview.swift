@@ -29,7 +29,7 @@ struct LocalePreview: Equatable, Sendable {
 
     static func make(
         draft: LanguageRegionDraft, preset: RegionPreset?, names: Names, timeZone: TimeZone, now: Date,
-        policy: (cancellation: CancellationPolicy, noShow: NoShowPolicy)? = nil
+        samplePhone: String? = nil, policy: (cancellation: CancellationPolicy, noShow: NoShowPolicy)? = nil
     ) -> LocalePreview {
         let week = LanguageRegionRules.effectiveWeekConfig(draft)
         let locale = draft.localization.locale
@@ -43,10 +43,7 @@ struct LocalePreview: Equatable, Sendable {
             Row(key: "languageRegion.sets.weekStart", value: weekdayName(week.firstWeekday, locale: locale))
         ]
         if let preset {
-            let sample = "+\(preset.callingCode)" + String(repeating: "5", count: preset.nationalLengths.first ?? 9)
-            let catalog = RegionCatalog(presets: [preset])
-            let phone = PhoneFormatter(catalog: catalog).international(sample)
-            rows.append(Row(key: "languageRegion.sets.phone", value: phone))
+            rows.append(Row(key: "languageRegion.sets.phone", value: samplePhone ?? "+\(preset.callingCode)"))
             let channel = channelName(preset.messagingChannel, locale: locale)
             rows.append(Row(key: "languageRegion.sets.channel", value: channel))
             rows.append(Row(key: "languageRegion.sets.privacyLaw", value: preset.privacyFrameworkId.uppercased()))

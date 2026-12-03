@@ -9,40 +9,33 @@ import Foundation
 /// `Client`, and whether a draft changed. One owner (CLAUDE.md section 2): the screens and the ViewModel only ask here.
 ///
 /// A name is required. A new client needs a phone, typed twice (D62-2); an edit may clear it. The phone has to be a
-/// real number: it is normalized to international form with the **business region** as the default country (a number
-/// with `+` or `00` keeps its own), and the problem is shown next to the field. The e-mail is optional (D62-2, CLI-02):
+/// real number: it is read in the **business region** (a number with its own country code keeps it) and kept in
+/// international form, and the problem is shown next to the field. The e-mail is optional (D62-2, CLI-02):
 /// only an e-mail she typed has to be confirmed, and it is only checked lightly, so a strict check never turns a
 /// harmless typo into a blocked save.
 struct ClientFormRules: Sendable {
     enum Issue: Hashable, Sendable {
         case nameMissing
         case phoneMissing
-        case phone(PhoneNormalizer.Failure)
+        case phone(PhoneFailureReason)
         case phoneMismatch
         case emailInvalid
         case emailMismatch
         case birthday(BirthdayInput.Problem)
     }
 
-    let catalog: RegionCatalog
+    private let normalizer: PhoneNormalizer
+    private let formatter: PhoneFormatter
     /// The professional's business region: the country a national number is read in.
-    let region: RegionPreset
+    private let country: String?
 
     /// `regionCode` is the business region (`ProfessionalProfile.regionCode`). Without a known one only numbers that
     /// carry their own country code are accepted: guessing a country would save a number nobody can call.
-    init(catalog: RegionCatalog, regionCode: String?) {
-        self.catalog = catalog
-        region = catalog.preset(for: regionCode) ?? Self.noRegion
+    init(phones: any PhoneParsing, regionCode: String?) {
+        normalizer = PhoneNormalizer(phones: phones)
+        formatter = PhoneFormatter(phones: phones)
+        country = regionCode?.uppercased()
     }
-
-    /// A region in which no national number is plausible, so only international numbers pass.
-    private static let noRegion = RegionPreset(
-        code: "ZZ", defaultCurrency: "USD", callingCode: "", trunkPrefix: nil, phonePatterns: [:], nationalLengths: [],
-        defaultLocalization: "en", localizations: ["en"], messagingChannel: .whatsapp, privacyFrameworkId: "",
-        healthDataResidency: .none, wave: 4, timeZones: []
-    )
-
-    private var normalizer: PhoneNormalizer { PhoneNormalizer(catalog: catalog) }
 
     // MARK: - Validation
 
@@ -79,7 +72,7 @@ struct ClientFormRules: Sendable {
         return found
     }
 
-    func phoneIssue(in draft: ClientFormDraft, original: Client? = nil) -> PhoneNormalizer.Failure? {
+    func phoneIssue(in draft: ClientFormDraft, original: Client? = nil) -> PhoneFailureReason? {
         phoneFailure(draft.phone.trimmingCharacters(in: .whitespacesAndNewlines), original: original)
     }
 
@@ -173,17 +166,17 @@ struct ClientFormRules: Sendable {
 
     /// The number as the field shows it: international form with the country's own grouping.
     func displayPhone(_ e164: String) -> String {
-        PhoneFormatter(catalog: catalog).international(e164)
+        formatter.international(e164)
     }
 
-    private func resolvedPhone(_ input: String, original: Client?) -> Result<String?, PhoneNormalizer.Failure> {
+    private func resolvedPhone(_ input: String, original: Client?) -> Result<String?, PhoneFailureReason> {
         if input.isEmpty { return .success(nil) }
         // Untouched text keeps the stored number: re-validating it could block an edit of something else.
         if let stored = original?.phoneE164, input == displayPhone(stored) { return .success(stored) }
-        return normalizer.normalize(input, defaultRegion: region).map { Optional($0) }
+        return normalizer.normalize(input, country: country).map { Optional($0) }
     }
 
-    private func phoneFailure(_ input: String, original: Client?) -> PhoneNormalizer.Failure? {
+    private func phoneFailure(_ input: String, original: Client?) -> PhoneFailureReason? {
         if case .failure(let failure) = resolvedPhone(input, original: original) { return failure }
         return nil
     }

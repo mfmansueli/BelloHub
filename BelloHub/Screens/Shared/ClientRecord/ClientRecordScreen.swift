@@ -26,7 +26,6 @@ struct ClientRecordScreen: View {
     @State private var recordSheet: RecordSheet?
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
-    @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     var body: some View {
         ClientProfileView(
@@ -48,7 +47,7 @@ struct ClientRecordScreen: View {
             ClientRecordScreen(clientID: id)
         case .edit(let id):
             ClientEditView(
-                clientID: id, vault: vault, profile: profile, registrar: registration, regions: regions,
+                clientID: id, vault: vault, profile: profile, registrar: registration,
                 toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing,
                 onOpenExisting: { clientRoute = .profile(clientID: $0) },
                 onMerged: { clientRoute = nil }, onDeleted: { clientRoute = nil; dismiss() }

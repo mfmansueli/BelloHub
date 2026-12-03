@@ -139,8 +139,8 @@ struct SignInView: View {
                     .fieldBorder(focused: focus == .phone, error: phoneHasError, in: fieldShape)
                     .accessibilityIdentifier("signIn.phoneField")
             }
-            if let problem = viewModel.phoneProblem {
-                Text(message(for: problem)).font(Typography.footnote).foregroundStyle(Palette.coralText)
+            if let problem = PhoneFailureText.key(viewModel.phoneProblem) {
+                Text(problem).font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("signIn.phoneError")
             } else if let error = viewModel.authError {
                 errorText(error)
@@ -166,7 +166,7 @@ struct SignInView: View {
     private var codeStep: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if let number = viewModel.e164 {
-                let shown = BidiIsolate.wrapLeftToRight(PhoneFormatter(catalog: catalog).international(number))
+                let shown = PhoneFormatter.shown(number)
                 Text(spoken: LocalizedStringResource(
                     "onb.signIn.code.sent", defaultValue: "We sent a 6-digit code to \(shown)."
                 ), locale: locale)
@@ -257,8 +257,6 @@ struct SignInView: View {
 
     // MARK: - Helpers
 
-    private var catalog: RegionCatalog { RegionCatalog(presets: viewModel.regions) }
-
     private var fieldShape: RoundedRectangle {
         RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
     }
@@ -287,12 +285,4 @@ struct SignInView: View {
         case .cancelled, .appleFailed: "onb.apple.error.failed"
         }
     }
-
-    private func message(for failure: PhoneNormalizer.Failure) -> LocalizedStringKey {
-        switch failure {
-        case .empty, .tooShort: "onb.signIn.error.phoneShort"
-        case .tooLong, .implausibleLength: "onb.signIn.error.phone"
-        }
-    }
-
 }

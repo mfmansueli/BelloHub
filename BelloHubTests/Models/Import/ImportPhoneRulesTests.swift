@@ -12,7 +12,8 @@ struct ImportPhoneRulesTests {
     private func pick(_ numbers: [ImportPhoneNumber], region: String = "BR") throws -> ImportPhoneRules.Pick {
         let catalog = try RegionCatalogTests.bundled()
         let preset = try #require(catalog.preset(for: region))
-        return ImportPhoneRules.pick(from: numbers, normalizer: PhoneNormalizer(catalog: catalog), region: preset)
+        let normalizer = PhoneNormalizer(phones: JSPhoneEngine.shared)
+        return ImportPhoneRules.pick(from: numbers, normalizer: normalizer, region: preset)
     }
 
     @Test("No numbers, or only blank ones, is no phone")

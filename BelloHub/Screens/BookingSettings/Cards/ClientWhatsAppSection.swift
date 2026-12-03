@@ -36,7 +36,6 @@ struct ClientWhatsAppSection: View {
         guard let number = ClientWhatsApp.published(
             stored: viewModel.setup.clientWhatsAppE164, signInPhone: signInPhone
         ) else { return Text("clientWhatsApp.row.none") }
-        let shown = (try? RegionCatalog.loadBundled()).map { PhoneFormatter(catalog: $0).international(number) }
-        return Text(verbatim: shown ?? number)
+        return Text(verbatim: PhoneFormatter.app.international(number))
     }
 }

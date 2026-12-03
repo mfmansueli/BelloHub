@@ -56,7 +56,7 @@ How it is enforced: **App Store Connect → Pricing and Availability → countri
 
 ## 3. Channels per region
 
-- **WhatsApp links** (`https://wa.me/<E.164digits>?text=<percent-encoded>`) work in every region above, for both WhatsApp and WhatsApp Business. Digits only after normalizing Arabic-Indic and Devanagari digits and stripping `+`, spaces, dashes and a leading trunk `0` for the region's calling code (`PhoneNormalizer`, pure, tested with numbers from every preset). In `US` the default channel is Messages (SMS/iMessage); she can switch to WhatsApp.
+- **WhatsApp links** (`https://wa.me/<E.164digits>?text=<percent-encoded>`) work in every region above, for both WhatsApp and WhatsApp Business. The digits are those of the stored number without its plus. A link never cleans or repairs a number (D155): the stored number must have the right shape (plus, an assigned country code, 7 to 15 ASCII digits; `PhoneShape`), else there is no link. Typed text becomes a stored number only through the telephone engine (`PhoneNormalizer`, D154). In `US` the default channel is Messages (SMS/iMessage); she can switch to WhatsApp.
 - **SMS verification codes** (Firebase Auth phone) are the weakest link in some regions: operator registration rules and filtering make delivery slow or unreliable in India, Indonesia, Turkey, Saudi Arabia and the UAE, and SMS pumping fraud targets premium routes. So (D37): (a) configure the **SMS region policy as an allow-list** of the preset countries only; (b) the verify screen (`Bk-6`) **always offers "Use email instead"**; (c) a budget alert on SMS spend; (d) when WhatsApp Cloud API is enabled (D31, H13) a WhatsApp code can replace SMS per region without UI changes (`ClientMessenger` chooses by `regions.json`).
 - **WhatsApp Cloud API templates** (future, H13): one template set per language; appointment confirmations and reminders belong to the *utility* category, win-back and birthday messages to *marketing* (different price and opt-in rules). Keep the approved template names in `firebase/functions/src/messaging/templates.ts` keyed by localization, and keep the same placeholders as `message-templates.json`.
 - **Time zones**: presets list the common IANA zones first (Brazil has four civil zones: `America/Noronha` (UTC−2), `America/Sao_Paulo` (−3, most of the population), `America/Manaus` (−4) and `America/Rio_Branco` (−5); Mexico has several; the US several; Indonesia three; India one, no DST; Saudi one, no DST). DST tests use zones that change: `Europe/Lisbon`, `Europe/Madrid`, `Europe/Rome`, `Europe/Berlin`, `Europe/London`, `Europe/Istanbul` (fixed UTC+3), `America/New_York`, `America/Sao_Paulo` (no DST since 2019), `America/Mexico_City` (no DST since 2022).
@@ -73,7 +73,7 @@ How it is enforced: **App Store Connect → Pricing and Availability → countri
 
 ## 5. What you build for this file
 
-1. `regions.json`, `RegionPreset`, `RegionCatalog`, `PhoneNormalizer`, `PhoneFormatter` with tests for every preset (S1/S3).
+1. `regions.json`, `RegionPreset`, `RegionCatalog`, `PhoneNormalizer`, `PhoneFormatter` with tests for every preset (S1/S3). The two phone types ask the telephone engine (D154); the phone lengths and patterns in `regions.json` are not used for phones any more.
 2. `LanguageRegion` (7.2) using the presets (S10); onboarding picks the preset from the device region.
 3. `legal/STATUS.md`, `scripts/check-legal-status.sh` (S11).
 4. SMS region allow-list generated from `regions.json` (`firebase/scripts/sms-regions.mjs` prints the list for H4).

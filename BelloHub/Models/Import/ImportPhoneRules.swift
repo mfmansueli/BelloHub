@@ -22,7 +22,7 @@ enum ImportPhoneRules {
         guard !present.isEmpty else { return .none }
         var firstValid: String?
         for number in present {
-            guard case .success(let e164) = normalizer.normalize(number.raw, defaultRegion: region) else { continue }
+            guard case .success(let e164) = normalizer.normalize(number.raw, country: region.code) else { continue }
             if number.isMobile { return .valid(e164) }
             if firstValid == nil { firstValid = e164 }
         }

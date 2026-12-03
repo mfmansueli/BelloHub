@@ -147,7 +147,7 @@ struct ImportClientsViewModelTests {
     func importFailure() async throws {
         let catalog = try RegionCatalogTests.bundled()
         let model = ImportClientsViewModel(
-            registrar: FailingClientRegistrar(), region: try #require(catalog.preset(for: "BR")), regions: catalog,
+            registrar: FailingClientRegistrar(), region: try #require(catalog.preset(for: "BR")),
             contacts: FakeContactsImporter(contacts: [makeContact("Ana"), makeContact("Bia")]),
             files: FakeImportFileReader(), settings: FakeSettingsOpener(), now: { TestClock.now }
         )
@@ -287,7 +287,7 @@ struct ImportClientsViewModelTests {
 
         let withPhone = try #require(rig.model.phoneText(for: rig.model.readyEntries[0]))
 
-        #expect(BidiIsolate.strip(withPhone) == "+55 (11) 98765-4321")
+        #expect(BidiIsolate.strip(withPhone) == "+55 11 98765 4321")
         #expect(withPhone.hasPrefix(String(BidiIsolate.leftToRightIsolate)))
         #expect(rig.model.phoneText(for: rig.model.readyEntries[1]) == nil)
     }

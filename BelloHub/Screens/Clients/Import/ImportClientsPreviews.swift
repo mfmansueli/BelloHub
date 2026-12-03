@@ -22,7 +22,7 @@ private enum ImportPreviewRig {
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         let region = regions.preset(for: "BR") ?? regions.presets[0]
         let model = ImportClientsViewModel(
-            registrar: registration, region: region, regions: regions,
+            registrar: registration, region: region,
             contacts: FixtureContactsImporter.fixture(named: "four"),
             files: FixtureImportFileReader.fixture(named: "clients")
         )
