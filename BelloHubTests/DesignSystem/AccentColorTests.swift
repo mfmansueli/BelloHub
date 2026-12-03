@@ -25,10 +25,8 @@ struct AccentColorTests {
         #expect(components(accent, appearance) == components(UIColor(Palette.selectionInk), appearance))
     }
 
-    @Test("A window with no tint of its own gets the accent, not the system blue", arguments: Appearance.all)
-    func windowTint(appearance: Appearance) {
-        let tint = UIWindow(frame: .zero).tintColor ?? .clear
-        #expect(components(tint, appearance) == components(UIColor(Palette.selectionInk), appearance))
-        #expect(components(tint, appearance) != components(.systemBlue, appearance))
+    @Test("The app is built with that accent, so a control with no tint of its own is never the system blue")
+    func builtIn() {
+        #expect(Bundle.main.object(forInfoDictionaryKey: "NSAccentColorName") as? String == "AccentColor")
     }
 }

@@ -25,9 +25,11 @@ struct HelpNoMailNotice: View {
         }
     }
 
-    /// The address reads left to right in every language.
+    /// The address reads left to right in every language. It may only break after its @: at the largest text sizes it is
+    /// wider than the card, and a break anywhere else cuts a word in two.
     private var message: String {
-        let address = BidiIsolate.wrapLeftToRight(SupportContact.email)
+        let breakable = SupportContact.email.replacingOccurrences(of: "@", with: "@\u{200B}")
+        let address = BidiIsolate.wrapLeftToRight(breakable)
         return LocalizedStringResource(
             "help.noMail.message", defaultValue: "Write to \(address) from any email app."
         ).resolved(in: locale)
