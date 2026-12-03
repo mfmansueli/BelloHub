@@ -141,6 +141,17 @@ struct OnboardingServiceChangesTests {
         #expect(hairOff.droppedServiceNames == ["Consultation"], "another profession's stay")
     }
 
+    @Test("A service that became hers and is switched off stays, switched off")
+    func keptAndOff() throws {
+        var draft = try started()
+        try edit("est.consult", in: &draft) { $0.minutes = 50 }
+        var abroad = try moved(draft, to: "US")
+        abroad.toggle(try #require(catalog.list(for: abroad).row(.kept("est.consult"))))
+        let further = try moved(abroad, to: "ES")
+        let row = try #require(catalog.list(for: further).row(.kept("est.consult")))
+        #expect(!row.isChosen && row.service.minutes == 50)
+    }
+
     @Test("A profession whose preselected service she already had as her own still counts as untouched")
     func untouchedBesideHers() throws {
         var draft = try started([])

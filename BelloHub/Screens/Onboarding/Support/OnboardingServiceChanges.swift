@@ -53,8 +53,9 @@ enum OnboardingServiceChanges {
         let new = catalog.menu(for: changed)
         let chosenEdits = Set(draft.edits.keys).intersection(draft.selectedServiceKeys)
         changed.edits = changed.edits.filter { key, edit in
-            // Without its price, or in a country with her minutes, it may be the suggestion again.
-            guard let suggestion = new.service(key) else { return chosenEdits.contains(key) }
+            // Without its price, or in a country with her minutes, it may be the suggestion again. One that was already
+            // hers stays even while it is off, as her own services do.
+            guard let suggestion = new.service(key) else { return chosenEdits.contains(key) || old.service(key) == nil }
             return !edit.service.hasSameValues(as: DraftService(suggestion))
         }
         let picks = picks(in: draft, changed: changed, old: old, new: new, catalog: catalog)
