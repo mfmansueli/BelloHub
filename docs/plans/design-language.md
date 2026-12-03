@@ -1,6 +1,8 @@
 # The new design language (owner, 2026-12-03)
 
-Approved as "the level of design I wanted for the app from the start". It starts with D158 to D164 and will be taken to the whole app, area by area, canvas first.
+**The base is the last canvas the owner approved (2026-12-03).** Everything ends in, and is refined on top of, it: `design/prototype/formularios-r2-2026-12` (round 2, D163 and D164) for registering, saved, visit, answers, forms and the mist; `inicio-2026-12` (option C) for Home; `ficha-2026-12` for the record. Where two canvases show the same thing differently, the newer one wins. A screen with no canvas starts from the newest one. Nothing goes back to an older drawing. Each built screen is compared with its board, picture by picture, before it is called ready.
+
+Approved as "the level of design I wanted for the app from the start". It starts with D158 to D164 and will be taken to the whole app, area by area (D166: no new canvas needed per screen).
 
 | Rule | How |
 |---|---|
