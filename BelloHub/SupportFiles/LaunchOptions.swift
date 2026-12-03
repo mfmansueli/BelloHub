@@ -35,6 +35,9 @@ struct LaunchOptions: Equatable {
     /// UI test never races an animation.
     var keepsAnimations = false
 
+    /// `-uiOpening` (with `-uiTesting`) plays the animated icon of a cold launch (D165), which UI tests skip.
+    var showsOpening = false
+
     /// Whether the motion kit stands still: every UI test launch, unless it asked to animate, and `-uiReduceMotion`.
     var isMotionOff: Bool {
         (isUITesting && !keepsAnimations) || uiReduceMotion
@@ -164,6 +167,7 @@ struct LaunchOptions: Equatable {
         uiIncreaseContrast = arguments.contains("-uiIncreaseContrast")
         uiReduceMotion = arguments.contains("-uiReduceMotion")
         keepsAnimations = arguments.contains("-uiAnimate")
+        showsOpening = arguments.contains("-uiOpening")
         keepsState = arguments.contains("-uiKeepState")
         seed = Self.value(after: "-uiSeed", in: arguments)
         biometricsMode = Self.value(after: "-uiBiometrics", in: arguments)
