@@ -10,4 +10,6 @@ import Foundation
 struct CapturedShot: Equatable, Sendable {
     let data: Data
     var settings: CaptureSettings?
+    /// From the photo library, so the day it was taken is in the picture and not the moment it arrives.
+    var isImported = false
 }

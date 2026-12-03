@@ -38,6 +38,19 @@ struct TreatmentFlowPhotoTests {
         #expect(world.model.photos.isEmpty)
     }
 
+    @Test("An imported photo keeps the day it was taken, and one she takes is of now (D143r)")
+    func importedDate() async throws {
+        let taken = TestClock.days(-40)
+        let world = try await TreatmentFlowWorld.make(photoProcessing: FakePhotoProcessing(takenDate: taken))
+        await world.model.addPhoto(Data([1]), kind: .before, isImported: true)
+        #expect(world.model.photos.first?.photo.takenAt == taken)
+        #expect(try await world.repository.photos(for: world.client.id).first?.takenAt == taken)
+
+        let camera = try await TreatmentFlowWorld.make(photoProcessing: FakePhotoProcessing(takenDate: taken))
+        await camera.model.addPhoto(Data([1]), kind: .before)
+        #expect(camera.model.photos.first?.photo.takenAt == TestClock.now)
+    }
+
     @Test("A picture that cannot be used says so and saves nothing")
     func photoFailure() async throws {
         let world = try await TreatmentFlowWorld.make(photoProcessing: FakePhotoProcessing(fails: true))

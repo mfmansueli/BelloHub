@@ -56,11 +56,22 @@ struct LatestPostRequestTests {
         #expect(PhotoPostRequestRules.latest(in: .empty) == nil)
         for photos in [
             [photo(.after, daysAgo: 1)], [photo(.before, daysAgo: 1)],
-            [photo(.progress, daysAgo: 2), photo(.after, daysAgo: 1)],
-            [photo(.after, daysAgo: 9), photo(.before, daysAgo: 1)]
+            [photo(.progress, daysAgo: 2), photo(.after, daysAgo: 1)]
         ] {
             #expect(PhotoPostRequestRules.latest(in: makeTimeline([makeVisit("Glow", photos)])) == nil)
         }
+        let (after, before) = (photo(.after, daysAgo: 9), photo(.before, daysAgo: 1))
+        let apart = makeTimeline([makeVisit("Glow", [before]), makeVisit("Glow", [after])])
+        #expect(PhotoPostRequestRules.latest(in: apart) == nil)
+        #expect(PhotoPostRequestRules.latest(in: makeTimeline([], unlinked: [after, before])) == nil)
+    }
+
+    @Test("In one visit the kind she chose decides, as on its own card, even when the after came first")
+    func importedInTheWrongOrder() throws {
+        let visit = makeVisit("Glow", [photo(.after, daysAgo: 2), photo(.before, daysAgo: 1)])
+        let request = try #require(PhotoPostRequestRules.latest(in: makeTimeline([visit])))
+        #expect(request.photos == [visit.photos[1], visit.photos[0]])
+        #expect(request.photos == PhotoPostRequestRules.request(visitPhotos: visit.photos, procedure: "Glow")?.photos)
     }
 
     @Test("Taken at the same moment, they are a pair")
