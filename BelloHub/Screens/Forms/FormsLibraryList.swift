@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// Her forms, then what she left half-done. Holding a form gives its menu; a draft asks Continue or Discard.
+/// Her forms, then what she left half-done. Tapping a draft opens it where she stopped; holding a form or a
+/// draft gives its menu.
 struct FormsLibraryList: View {
     @Bindable var viewModel: FormsLibraryViewModel
     @Environment(\.locale) private var locale
@@ -26,21 +27,20 @@ struct FormsLibraryList: View {
                     .accessibilityIdentifier("forms.form.\(form.formID.uuidString)")
                 }
                 ForEach(viewModel.drafts) { draft in
-                    Menu {
-                        Button { viewModel.host.resume(draft) } label: {
-                            Label { Text("forms.draft.continue") } icon: { Image(icon: .pencil) }
+                    Button { viewModel.host.resume(draft) } label: { FormDraftRow(draft: draft) }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button { viewModel.host.resume(draft) } label: {
+                                Label { Text("forms.draft.continue") } icon: { Image(icon: .pencil) }
+                            }
+                            .accessibilityIdentifier("forms.draft.continue")
+                            Button(role: .destructive) { viewModel.discarding = .delete(draft) } label: {
+                                Label { Text("forms.draft.discard") } icon: { Image(icon: .trash) }
+                            }
+                            .accessibilityIdentifier("forms.draft.discard")
                         }
-                        .accessibilityIdentifier("forms.draft.continue")
-                        Button(role: .destructive) { viewModel.discarding = .delete(draft) } label: {
-                            Label { Text("forms.draft.discard") } icon: { Image(icon: .trash) }
-                        }
-                        .accessibilityIdentifier("forms.draft.discard")
-                    } label: {
-                        FormDraftRow(draft: draft)
-                    }
-                    .buttonStyle(.plain)
-                    .confirmationRow(draft.id)
-                    .accessibilityIdentifier("forms.draft.\(draft.id.uuidString)")
+                        .confirmationRow(draft.id)
+                        .accessibilityIdentifier("forms.draft.\(draft.id.uuidString)")
                 }
             }
             .formArchiveDialog(
