@@ -49,8 +49,8 @@ struct FormsUpgradeTests {
         let client = makeClient(id: clientID, name: "Ana")
         let split = try VaultCoding.split(client)
         try insert(
-            .client, id: clientID, plain: String(decoding: split.plain, as: UTF8.self),
-            sealed: split.sensitive.map { String(decoding: $0, as: UTF8.self) }, owner: clientID, in: context
+            .client, id: clientID, plain: try #require(String(bytes: split.plain, encoding: .utf8)),
+            sealed: split.sensitive.flatMap { String(bytes: $0, encoding: .utf8) }, owner: clientID, in: context
         )
         try insert(
             .customForm, id: CustomForm.id(formID: makeID(1), version: 2), plain: FormsWrittenByVersion1.form,
