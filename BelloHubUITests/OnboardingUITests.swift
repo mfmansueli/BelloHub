@@ -92,7 +92,7 @@ final class OnboardingUITests: XCTestCase {
     }
 
     func testTheSetupResumesWhereSheLeftItAfterARelaunch() {
-        let first = XCUIApplication.launchedForUITests()
+        let first = XCUIApplication.launchedForUITests(locale: "en")
         first.createAccount()
         first.type("Maria", intoField: "onboarding.about.nameField")
         first.tapButton("onboarding.about.continueButton")
@@ -102,7 +102,9 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(first.buttons["onboarding.services.choice.hair.cut"].waitToExist(timeout: 5))
         first.terminate()
 
-        let second = XCUIApplication.launchedForUITests(arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"])
+        let second = XCUIApplication.launchedForUITests(
+            locale: "en", arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"]
+        )
         if second.buttons["locked.unlockButton"].waitToExist(timeout: 3) {
             second.tapButton("locked.unlockButton")
         }

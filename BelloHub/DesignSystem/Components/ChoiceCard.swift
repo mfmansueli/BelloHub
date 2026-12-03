@@ -42,6 +42,7 @@ struct ChoiceCard: View {
 
     @Environment(\.motionPolicy) private var policy
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.legibilityWeight) private var legibilityWeight
 
     init(
         title: String, subtitle: String? = nil, emphasizesSubtitle: Bool = false, icon: Icon? = nil,
@@ -127,7 +128,16 @@ struct ChoiceCard: View {
                 Spacer(minLength: 0)
                 check
             }
-            wholeWords(Typography.metaStrong)
+            WordFitLayout {
+                title
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+                    Text(verbatim: word).font(Typography.metaStrong).fixedSize().hidden()
+                }
+            }
         }
         .padding(Spacing.row)
     }
@@ -139,7 +149,12 @@ struct ChoiceCard: View {
                 // A word wider than the card keeps whole at the largest size that fits, as `DateFieldRow` does.
                 ViewThatFits(in: .horizontal) {
                     ForEach(dynamicTypeSize.stepsDown, id: \.self) { size in
-                        wholeWords(Typography.bodyStrong).dynamicTypeSize(...size)
+                        titleText
+                            .fixedSize(horizontal: false, vertical: true)
+                            .dynamicTypeSize(...size)
+                            .frame(idealWidth: Typography.bodyStrong.widestWord(
+                                of: words, at: size, legibilityWeight: legibilityWeight
+                            ), alignment: .leading)
                     }
                 }
                 subtitleText
@@ -161,26 +176,16 @@ struct ChoiceCard: View {
 
     private var texts: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            title
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.leading)
+            titleText
             subtitleText
         }
     }
 
-    /// The title wrapping between its words only; its ideal width is its widest word.
-    private func wholeWords(_ font: TypographyToken) -> some View {
-        WordFitLayout {
-            title
-                .font(font)
-                .foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
-                Text(verbatim: word).font(font).fixedSize().hidden()
-            }
-        }
+    private var titleText: some View {
+        title
+            .font(Typography.bodyStrong)
+            .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
     }
 
     @ViewBuilder
