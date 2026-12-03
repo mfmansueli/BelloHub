@@ -15,7 +15,7 @@ struct ServiceNames: Equatable, Codable, Sendable {
     let sharedNames: [String: String]
     /// Words one country uses instead, by region code then key ("Manicuría" in Argentina).
     let regional: [String: [String: String]]
-    /// Names of the retired services, by key.
+    /// Names of the retired services and of the aliases, by key.
     let retired: [String: String]
 
     func name(of key: String, region: String) -> String? {

@@ -85,7 +85,8 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
   `BelloHub/Resources/Services`.
 - **D-ONB-2, one key per technique.** 153 research ids are 93 keys of ours. Keys that meant the same thing stay
   (`hair.cut`, `nail.gel`, `lash.lift`); a key whose meaning went away is retired and never used again.
-  `makeup.social` is an alias of `makeup.event`.
+  `makeup.social` is an alias of `makeup.event`; it keeps its own words and 60 minutes for a draft from before where
+  Event Makeup is not offered or she had chosen both. A chosen service from before keeps the minutes she saw.
 - **D-ONB-3, follow-up and photos.** Only the services that existed before keep their follow-up weeks and photo
   reminder. Every new one starts with none and off. Aftercare stays off on suggestions, as today.
 - **D-ONB-4, what starts chosen.** United States and Brazil: the signed lists of the prototype. Other countries, by the

@@ -95,7 +95,7 @@
   "other.session90": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
   "other.followup": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": 30}
  },
- "aliases": {"makeup.social": "makeup.event"},
+ "aliases": {"makeup.social": {"key": "makeup.event", "earlierMinutes": 60}},
  "retired": {
   "esthetician.glow": {"profession": "esthetician", "minutes": 60, "followUpWeeks": 4, "photos": true},
   "esthetician.needle": {"profession": "esthetician", "minutes": 90, "followUpWeeks": 6, "photos": true},

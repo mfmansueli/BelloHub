@@ -160,9 +160,11 @@ def check_structure(data, errors):
             errors.append(f"{key}: a photo reminder nobody checked")
     if set(concepts) & set(retired) or set(concepts) & set(aliases) or set(retired) & set(aliases):
         errors.append("a key is in two of concepts, retired and aliases: a removed key is never used again")
-    for old, new in aliases.items():
-        if new not in concepts:
-            errors.append(f"alias {old} points to {new}, which does not exist")
+    for old, alias in aliases.items():
+        if alias["key"] not in concepts:
+            errors.append(f"alias {old} points to {alias['key']}, which does not exist")
+        if not 5 <= alias["earlierMinutes"] <= 480:
+            errors.append(f"alias {old}: {alias['earlierMinutes']} minutes")
     markets = data["markets"]
     if len(markets) != MARKETS:
         errors.append(f"{len(markets)} countries, not {MARKETS}")
@@ -217,8 +219,8 @@ def check_names(data, errors):
             errors.append(f"service-names-{code}: 'localization' says {entry.get('localization')}")
         if list(entry["names"]) != list(data["concepts"]):
             errors.append(f"{code}: service names are not the {len(data['concepts'])} services, in their order")
-        if set(entry["retired"]) != set(data["retired"]):
-            errors.append(f"{code}: names of retired services differ")
+        if set(entry["retired"]) != set(data["retired"]) | set(data["aliases"]):
+            errors.append(f"{code}: names of retired services and aliases differ")
         for key in entry["sharedNames"]:
             if key not in data["concepts"]:
                 errors.append(f"{code}: shared name of {key}, which does not exist")

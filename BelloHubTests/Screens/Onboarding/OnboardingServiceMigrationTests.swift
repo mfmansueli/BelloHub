@@ -14,10 +14,10 @@ struct OnboardingServiceMigrationTests {
 
     private func progress(
         step: String, selected: [String], first: String, minutes: String = "{}", prices: String = "{}",
-        custom: String = "[]"
+        custom: String = "[]", region: String = "BR"
     ) throws -> OnboardingProgress {
         let json = """
-        {"stepName": "\(step)", "draft": {"displayName": "Maria", "businessName": "", "regionCode": "BR",
+        {"stepName": "\(step)", "draft": {"displayName": "Maria", "businessName": "", "regionCode": "\(region)",
          "timeZoneID": "America/Sao_Paulo", "currencyCode": "BRL", "localization": "pt-BR",
          "bookingLocaleIDs": ["pt-BR", "en"], "professions": ["esthetician"],
          "selectedServiceKeys": \(selected), "firstServiceKey": "\(first)", "serviceMinutes": \(minutes),
@@ -52,6 +52,48 @@ struct OnboardingServiceMigrationTests {
         #expect(kept.service.name == "Old Facial" && kept.service.minutes == 50)
         #expect(kept.service.followUpWeeks == 5 && kept.service.remindsPhotos)
         #expect(catalog.list(for: draft).chosen.first?.key == "est.gone", "her first service is still first")
+    }
+
+    @Test("The time beside a service she had chosen stays, even where her country suggests another")
+    func timeSheSaw() throws {
+        let draft = migrated(try progress(
+            step: "ready", selected: ["est.glow"], first: "est.glow", prices: #"{"est.peel": 70}"#, region: "US"
+        ))
+        let glow = try #require(catalog.list(for: draft).row(.suggestion("est.glow")))
+        #expect(glow.service.minutes == 60 && glow.suggestion?.minutes == 75, "and Restore offers the country's")
+        let peel = try #require(catalog.list(for: draft).row(.suggestion("est.peel")))
+        #expect(!peel.isChosen && peel.service.priceAmount == 70 && peel.service.name == "Acid Peel")
+    }
+
+    @Test("An alias keeps its own time; where today's service is not offered, its own words too")
+    func aliasTimes() throws {
+        let offered = migrated(try progress(step: "services", selected: ["est.talk"], first: "est.talk"))
+        #expect(offered.firstServiceKey == "est.consult" && offered.selectedServiceKeys == ["est.consult"])
+        #expect(catalog.list(for: offered).row(.suggestion("est.consult"))?.service.minutes == 20)
+
+        let elsewhere = migrated(try progress(
+            step: "services", selected: ["est.talk", "est.glow"], first: "est.talk", region: "US"
+        ))
+        let row = try #require(catalog.list(for: elsewhere).chosen.first)
+        #expect(row.source == .kept("est.talk") && row.service.name == "First Talk" && row.service.minutes == 20)
+    }
+
+    @Test("Chosen together, an alias and today's service stay two services")
+    func aliasBesideTodays() throws {
+        let draft = migrated(try progress(
+            step: "services", selected: ["est.consult", "est.talk"], first: "est.consult",
+            prices: #"{"est.consult": 50, "est.talk": 10}"#
+        ))
+        let list = catalog.list(for: draft)
+        #expect(list.chosen.count == 2)
+        #expect(list.row(.suggestion("est.consult"))?.service.priceAmount == 50)
+        #expect(list.row(.kept("est.talk"))?.service.priceAmount == 10)
+    }
+
+    @Test("Extras she had chosen stay when she had gone back to an earlier step")
+    func wentBack() throws {
+        let draft = migrated(try progress(step: "workplace", selected: ["est.glow", "est.peel"], first: "est.glow"))
+        #expect(draft.selectedServiceKeys == ["est.glow", "est.peel"] && draft.firstServiceKey == "est.glow")
     }
 
     @Test("Services she typed stay, with their ids")

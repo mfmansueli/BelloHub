@@ -8,7 +8,8 @@ import Foundation
 
 /// A small services catalog written inline. Brazil and the United States share some services and differ in others;
 /// Portugal and Spain share a currency. Hair and Other both cut hair, so one of them has a shared wording. `est.gone`
-/// is a retired suggestion, `est.old` another name of `est.glow`, and Portuguese has no word for the mask.
+/// is a retired suggestion, `est.old` and `est.talk` are earlier keys of `est.glow` and `est.consult`, and Portuguese
+/// has no word for the mask.
 func makeServiceCatalog(localization: AppLocalization = .en) -> ServiceCatalog {
     let english = ServiceNames(
         localization: "en", status: "needs_review",
@@ -18,7 +19,7 @@ func makeServiceCatalog(localization: AppLocalization = .en) -> ServiceCatalog {
             "other.cut": "Haircut"
         ],
         sharedNames: ["other.cut": "Barber Cut"], regional: ["US": ["est.peel": "Acid Peel"]],
-        retired: ["est.gone": "Old Facial"]
+        retired: ["est.gone": "Old Facial", "est.old": "Classic Glow", "est.talk": "First Talk"]
     )
     let portuguese = ServiceNames(
         localization: "pt-BR", status: "needs_review",
@@ -26,7 +27,8 @@ func makeServiceCatalog(localization: AppLocalization = .en) -> ServiceCatalog {
             "est.glow": "Limpeza de pele", "est.peel": "Peeling", "est.consult": "Avaliação",
             "hair.cut": "Corte", "hair.gloss": "Banho de brilho", "other.session": "Sessão", "other.cut": "Corte"
         ],
-        sharedNames: ["other.cut": "Corte de barbearia"], regional: [:], retired: ["est.gone": "Facial antigo"]
+        sharedNames: ["other.cut": "Corte de barbearia"], regional: [:],
+        retired: ["est.gone": "Facial antigo", "est.old": "Limpeza clássica", "est.talk": "Primeira conversa"]
     )
     guard let markets = try? JSONDecoder().decode(ServiceMarkets.self, from: Data(testServiceMarkets.utf8)) else {
         preconditionFailure("the test services must decode")
@@ -50,7 +52,8 @@ private let testServiceMarkets = """
    "hair.gloss": {"profession": "hair", "followUpWeeks": null, "photos": false},
    "other.session": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": 60},
    "other.cut": {"profession": "other", "followUpWeeks": null, "photos": false}},
- "aliases": {"est.old": "est.glow"},
+ "aliases": {"est.old": {"key": "est.glow", "earlierMinutes": 60},
+   "est.talk": {"key": "est.consult", "earlierMinutes": 20}},
  "retired": {"est.gone": {"profession": "esthetician", "minutes": 50, "followUpWeeks": 5, "photos": true}},
  "fallbackRegions": {"en": "US", "pt-BR": "BR"},
  "markets": {

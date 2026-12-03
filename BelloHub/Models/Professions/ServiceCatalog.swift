@@ -64,30 +64,29 @@ struct ServiceCatalog: Equatable, Sendable {
 
     /// The key of today for a key of an earlier version.
     func currentKey(_ key: String) -> String {
-        markets.aliases[key] ?? key
+        markets.aliases[key]?.key ?? key
     }
 
     func profession(of key: String) -> ProfessionID? {
-        markets.concepts[key]?.profession ?? markets.retired[key]?.profession
+        markets.concepts[currentKey(key)]?.profession ?? markets.retired[key]?.profession
     }
 
-    /// The service an earlier version suggested under `key` (today's key): retired, or a concept the country does not
-    /// offer. Nil for a key the catalog never had.
+    /// The minutes an earlier version suggested under `key`; nil for a key it never had.
+    func earlierMinutes(of key: String) -> Int? {
+        markets.aliases[key]?.earlierMinutes ?? markets.retired[key]?.minutes ?? markets.concepts[key]?.earlierMinutes
+    }
+
+    /// The service an earlier version suggested under `key`, with the words and minutes it had: retired, an alias, or a
+    /// concept the country does not offer. Nil for a key the catalog never had.
     func earlierService(_ key: String, region code: String?, category: String) -> SuggestedService? {
-        if let retired = markets.retired[key] {
-            let name = names[localization]?.retired[key] ?? names[Self.lastLocalization]?.retired[key]
-            return name.map {
-                SuggestedService(
-                    key: key, name: $0, category: category, minutes: retired.minutes,
-                    followUpWeeks: retired.followUpWeeks, selected: false, photos: retired.photos
-                )
-            }
-        }
-        guard let concept = markets.concepts[key], let minutes = concept.earlierMinutes,
-              let name = name(of: key, region: code) else { return nil }
+        guard let minutes = earlierMinutes(of: key) else { return nil }
+        let concept = markets.concepts[currentKey(key)]
+        let words = names[localization]?.retired[key] ?? names[Self.lastLocalization]?.retired[key]
+        guard let name = words ?? name(of: key, region: code) else { return nil }
         return SuggestedService(
-            key: key, name: name, category: category, minutes: minutes, followUpWeeks: concept.followUpWeeks,
-            selected: false, photos: concept.photos
+            key: key, name: name, category: category, minutes: minutes,
+            followUpWeeks: concept.map(\.followUpWeeks) ?? markets.retired[key]?.followUpWeeks, selected: false,
+            photos: concept?.photos ?? markets.retired[key]?.photos ?? false
         )
     }
 }

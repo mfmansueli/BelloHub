@@ -52,9 +52,13 @@ struct ServiceCatalogTests {
         let catalog = makeServiceCatalog()
         #expect(catalog.currentKey("est.old") == "est.glow" && catalog.currentKey("est.peel") == "est.peel")
         #expect(catalog.profession(of: "est.gone") == .esthetician && catalog.profession(of: "x") == nil)
+        #expect(catalog.profession(of: "est.old") == .esthetician)
         #expect(catalog.earlierService("est.gone", region: "BR", category: "Facial")?.minutes == 50)
         #expect(catalog.earlierService("est.consult", region: "US", category: "Facial")?.minutes == 30)
         #expect(catalog.earlierService("est.mask", region: "BR", category: "Facial") == nil, "never suggested before")
+        let alias = catalog.earlierService("est.talk", region: "US", category: "Facial")
+        #expect(alias?.name == "First Talk" && alias?.minutes == 20, "its own words and time, not today's")
+        #expect(catalog.earlierMinutes(of: "est.mask") == nil && catalog.earlierMinutes(of: "est.gone") == 50)
     }
 
     // MARK: - The shipped files
@@ -106,7 +110,8 @@ struct ServiceCatalogTests {
         let names = try #require(catalog.names[localization.rawValue])
         #expect(catalog.names.count == AppLocalization.allCases.count)
         #expect(Set(names.names.keys) == Set(catalog.markets.concepts.keys))
-        #expect(Set(names.retired.keys) == Set(catalog.markets.retired.keys))
+        let earlier = Set(catalog.markets.retired.keys).union(catalog.markets.aliases.keys)
+        #expect(Set(names.retired.keys) == earlier)
         let all = [names.names, names.sharedNames, names.retired] + Array(names.regional.values)
         for (key, name) in all.joined() {
             #expect(OnboardingRules.cleaned(name) == name && !name.isEmpty && name.count <= 48, "\(key): \(name)")
@@ -233,7 +238,7 @@ struct ServiceCatalogTests {
         let concepts = Set(markets.concepts.keys)
         #expect(concepts.isDisjoint(with: markets.retired.keys) && concepts.isDisjoint(with: markets.aliases.keys))
         #expect(Set(markets.retired.keys).isDisjoint(with: markets.aliases.keys))
-        #expect(Set(markets.aliases.values).isSubset(of: concepts))
+        #expect(markets.aliases.values.allSatisfy { concepts.contains($0.key) })
     }
 
     @Test("Every language has a country to fall back to")
