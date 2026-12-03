@@ -218,15 +218,16 @@ struct AppointmentContentView: View {
         _ checklist: PreVisitChecklist, visit: VisitContext, formatters: Formatters, now: Date
     ) -> some View {
         // On a first visit the summary above already offers it, once (9E).
-        let offersForm = offersHealthForm(visit, now: now) && !viewModel.visitsBefore.isEmpty
+        let offersForm = offersHealthForm(visit, now: now)
+        let offeredAbove = offersForm && viewModel.visitsBefore.isEmpty
         return AppointmentBeforeYouStartSection(
             checklist: checklist, serviceName: visit.appointment.serviceName,
             showsPhotoReminder: AppointmentDetailRules.showsPhotoReminder(
                 checklist: checklist, appointment: visit.appointment, record: viewModel.record
             ),
             formatters: formatters, now: now, onRecord: { healthStart = $0 },
-            onSendHealthForm: offersForm ? { sendHealthForm(visit) } : nil,
-            onOpenHealth: { opensHealth = true }
+            onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
+            showsHealthForm: !offeredAbove, onOpenHealth: { opensHealth = true }
         )
     }
 

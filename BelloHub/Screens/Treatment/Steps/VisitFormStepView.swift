@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// "Register visit", the root of the flow, as the approved prototype draws it (VISIT-1, 2026-11-30): who it is for,
-/// with what is important to know; the service and the plan, each with "Change"; when the draft was saved; "Dictate"
-/// and "Use as base" stacked full width; the photos; then what was done, how it went and the next steps, each field
+/// with what is important to know; the service and the plan, each with "Change"; "Dictate" and "Use as base" stacked
+/// full width; the photos; then what was done, how it went and the next steps, each field
 /// labeled like the record's own fields, with "Required" on the ones her template needs to finalize. Every change is
 /// saved as a draft a moment later; "Finalize" is her decision and starts the 24-hour lock. Nothing is required to save
 /// a draft.
@@ -30,6 +30,7 @@ struct VisitFormStepView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("visitForm.navTitle"))
+            .navigationSubtitle(Text(verbatim: subtitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -53,6 +54,14 @@ struct VisitFormStepView: View {
         }
     }
 
+    private var subtitle: String {
+        guard viewModel.loadState == .ready else { return "" }
+        return VisitAutosaveText.subtitle(
+            viewModel.autosave, isFinalized: viewModel.isFinalized,
+            hasStoredDraft: viewModel.savedRecord?.isDraft == true, phoneClock: viewModel.phoneClock
+        )
+    }
+
     // MARK: - Form
 
     private var form: some View {
@@ -66,6 +75,7 @@ struct VisitFormStepView: View {
         let sections = viewModel.sections
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
+                if viewModel.autosave == .failed { VisitNotSavedLine { viewModel.retryAutosave() } }
                 clientHeader
                 topCard
                 notices
@@ -122,15 +132,10 @@ struct VisitFormStepView: View {
         }
     }
 
-    /// The status line and the notices above the fields. Kept out of `form` so the type checker resolves each
+    /// The notices above the fields. Kept out of `form` so the type checker resolves each
     /// call on its own: the long builder with a method reference in a ternary was "ambiguous use of init".
     @ViewBuilder
     private var notices: some View {
-        VisitAutosaveStatus(
-            state: viewModel.autosave, isFinalized: viewModel.isFinalized,
-            hasStoredDraft: viewModel.savedRecord?.isDraft == true,
-            formatters: viewModel.phoneClock, onRetry: { viewModel.retryAutosave() }
-        )
         if viewModel.showsValidation, !viewModel.missingFieldNames.isEmpty, !viewModel.isFinalized {
             missingNotice
         }

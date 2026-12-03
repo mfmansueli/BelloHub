@@ -18,6 +18,7 @@ struct RecordTimelineSection: View {
     let now: Date
     let actions: RecordTimelineActions
     let loadThumbnail: (Photo) async -> Data?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -70,13 +71,11 @@ struct RecordTimelineSection: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityIdentifier("clientRecord.timeline.noneOfKind")
         } else {
-            LazyVStack(alignment: .leading, spacing: Spacing.row) {
-                if newFirst, shown.contains(where: \.isNew) {
-                    group("clientRecord.timeline.toSee", id: "toSee", items: shown.filter(\.isNew))
-                    group("clientRecord.timeline.before", id: "before", items: shown.filter { !$0.isNew })
-                } else {
-                    ForEach(shown) { item in line(item) }
-                }
+            if newFirst, shown.contains(where: \.isNew) {
+                group("clientRecord.timeline.toSee", id: "toSee", items: shown.filter(\.isNew))
+                group("clientRecord.timeline.before", id: "before", items: shown.filter { !$0.isNew })
+            } else if !shown.isEmpty {
+                card(shown)
             }
         }
     }
@@ -88,8 +87,28 @@ struct RecordTimelineSection: View {
             SectionHeader(
                 title: Text(title), placement: .inline, identifier: "clientRecord.timeline.group.\(id)"
             )
-            ForEach(items) { item in line(item) }
+            card(items)
         }
+    }
+
+    /// The lines in one card (14B). Lazy, unlike `ListCard`: a client of years has hundreds of them, with photos.
+    private func card(_ items: [RecordTimelineItem]) -> some View {
+        LazyVStack(alignment: .leading, spacing: 0) {
+            ForEach(items) { item in
+                line(item).overlay(alignment: .top) { if item.id != items.first?.id { divider } }
+            }
+        }
+        .belloCard()
+    }
+
+    /// From the edge of the words, after the tile; at the accessibility sizes the tile is above them.
+    private var divider: some View {
+        Rectangle()
+            .fill(Palette.hairline)
+            .frame(height: 1)
+            .padding(.leading, dynamicTypeSize.isAccessibilitySize
+                ? Spacing.md : Spacing.md + IconTile.side + Spacing.row)
+            .accessibilityHidden(true)
     }
 
     private func line(_ item: RecordTimelineItem) -> some View {

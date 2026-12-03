@@ -18,6 +18,8 @@ struct AppointmentBeforeYouStartSection: View {
     let onRecord: (ClientHealthStart) -> Void
     /// Nil when it is not time to ask for the health form (`HealthFormRequestRule`).
     let onSendHealthForm: (() -> Void)?
+    /// False while the summary above already offers to send the form (9E).
+    var showsHealthForm = true
     let onOpenHealth: () -> Void
     @Environment(\.locale) private var locale
 
@@ -33,7 +35,8 @@ struct AppointmentBeforeYouStartSection: View {
             }
             PreVisitChecksCard(
                 checklist: checklist, serviceName: serviceName, formatters: formatters, now: now,
-                onRecord: onRecord, onSendHealthForm: onSendHealthForm, onOpenHealth: onOpenHealth
+                onRecord: onRecord, onSendHealthForm: onSendHealthForm, showsHealthForm: showsHealthForm,
+                onOpenHealth: onOpenHealth
             )
         }
         .accessibilityElement(children: .contain)

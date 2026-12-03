@@ -22,13 +22,16 @@ struct FieldEditorSheet: View {
     var onSaved: (RecordFieldSetting) -> Void = { _ in }
 
     @State private var draft: RecordFieldDraft
+    private static let topID = "fieldEditor.top"
+
     /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
     private let initialDraft: RecordFieldDraft
     @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var choosingServices = false
     @State private var pendingDeletion: RecordFieldSetting?
-    @State private var position = ScrollPosition(edge: .top)
+    /// Each save that did not work brings the notice at the top back on screen.
+    @State private var failedSaves = 0
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @FocusState private var isFocused: Bool
@@ -54,26 +57,29 @@ struct FieldEditorSheet: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    FieldPlaceNotice(place: place)
-                    notices
-                    nameSection
-                    kindChoice
-                    if FieldAnswerRules.hasAnswers(draft.kind) { options }
-                    if draft.kind == .number { unitField }
-                    switches
-                    restoreButton
-                    if let field, field.isCustom { deleteButton(for: field) }
-                    if let note {
-                        note.font(Typography.footnote).foregroundStyle(Palette.ink2)
-                            .accessibilityIdentifier("fieldEditor.note")
+            ScrollViewReader { scroll in
+                List {
+                    plain {
+                        VStack(alignment: .leading, spacing: Spacing.lg) {
+                            FieldPlaceNotice(place: place)
+                            notices
+                            nameSection
+                            kindChoice
+                        }
+                        .id(Self.topID)
                     }
+                    if FieldAnswerRules.hasAnswers(draft.kind) {
+                        FieldOptionsSection(answers: $draft.answers, error: answersError)
+                    }
+                    if draft.kind == .number { plain { unitField } }
+                    switches
+                    ending
                 }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.vertical, Spacing.md)
+                .onChange(of: failedSaves) { scroll.scrollTo(Self.topID, anchor: .top) }
             }
-            .scrollPosition($position)
+            .listStyle(.insetGrouped)
+            .listSectionSpacing(Spacing.md)
+            .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
             .navigationTitle(Text(field == nil ? "fieldEditor.addTitle" : "fieldEditor.editTitle"))
@@ -171,24 +177,16 @@ struct FieldEditorSheet: View {
         }
     }
 
-    private var options: some View {
-        FieldAnswersList(
-            answers: $draft.answers, error: answersError,
-            maximumLength: FieldAnswerRules.maximumLength(of: draft.kind)
-        )
-    }
-
     /// What the place offers: "Em uso" for a field that exists (switching off keeps what was written), and then
     /// "Importante saber" about the client, or "Necessário" and "Aparece em" on each visit.
     private var switches: some View {
-        VStack(spacing: 0) {
+        Section {
             if field != nil {
                 ToggleRow(
                     title: LocalizedStringResource("fieldEditor.inUse").resolved(in: locale),
                     subtitle: LocalizedStringResource("fieldEditor.inUse.hint").resolved(in: locale),
                     isOn: $draft.isOn, identifier: "fieldEditor.inUseToggle"
                 )
-                Divider().overlay(Palette.hairline)
             }
             switch place {
             case .client:
@@ -203,13 +201,12 @@ struct FieldEditorSheet: View {
                     subtitle: LocalizedStringResource("recordField.required.hint").resolved(in: locale),
                     isOn: $draft.isRequired, identifier: "fieldEditor.requiredToggle"
                 )
-                if !viewModel.services.isEmpty {
-                    Divider().overlay(Palette.hairline)
-                    servicesRow
-                }
+                if !viewModel.services.isEmpty { servicesRow }
             }
         }
-        .belloCard()
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets())
+        .listRowSeparatorTint(Palette.hairline)
     }
 
     /// "Aparece em": every service, or the ones she picks.
@@ -226,6 +223,30 @@ struct FieldEditorSheet: View {
         .accessibilityIdentifier("fieldEditor.servicesRow")
     }
 
+    /// Restore, delete and what the door has to say.
+    @ViewBuilder
+    private var ending: some View {
+        if let field, canRestore(field) { plain { restoreButton(for: field) } }
+        if let field, field.isCustom { plain { deleteButton(for: field) } }
+        if let note {
+            plain {
+                note.font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("fieldEditor.note")
+            }
+        }
+    }
+
+    /// Content of the form that is not a row of a card.
+    private func plain(@ViewBuilder content: () -> some View) -> some View {
+        Section {
+            content()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+                .listRowSeparator(.hidden)
+        }
+    }
+
     private var unitField: some View {
         BelloTextField(
             title: "fieldEditor.unit", text: $draft.unit, prompt: "fieldEditor.unitPrompt",
@@ -234,13 +255,10 @@ struct FieldEditorSheet: View {
         )
     }
 
-    @ViewBuilder
-    private var restoreButton: some View {
-        if let field, isCatalogField, viewModel.hasOwnAnswers(field), !viewModel.catalogTags(of: field).isEmpty {
-            Button { restoreAnswers(field) } label: { Text("recordTemplate.answers.restore") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("recordTemplate.answers.restore")
-        }
+    private func restoreButton(for field: RecordFieldSetting) -> some View {
+        Button { restoreAnswers(field) } label: { Text("recordTemplate.answers.restore") }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("recordTemplate.answers.restore")
     }
 
     private func deleteButton(for field: RecordFieldSetting) -> some View {
@@ -272,6 +290,10 @@ extension FieldEditorSheet {
             return LocalizedStringResource("recordTemplate.services.all").resolved(in: locale)
         }
         return names.formatted(.list(type: .and, width: .short).locale(locale))
+    }
+
+    private func canRestore(_ field: RecordFieldSetting) -> Bool {
+        isCatalogField && viewModel.hasOwnAnswers(field) && !viewModel.catalogTags(of: field).isEmpty
     }
 
     private var issue: RecordFieldIssue? { viewModel.issue(in: draft, editing: field?.key, place: place) }
@@ -310,7 +332,7 @@ extension FieldEditorSheet {
                 onSaved(saved)
                 dismiss()
             } else {
-                position.scrollTo(edge: .top)
+                failedSaves += 1
             }
         }
     }

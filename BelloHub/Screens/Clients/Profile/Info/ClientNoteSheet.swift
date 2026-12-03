@@ -32,14 +32,19 @@ struct ClientNoteSheet: View {
                 VStack(alignment: .leading, spacing: Spacing.md) {
                     if viewModel.hasFailed { failure }
                     if !viewModel.items.isEmpty {
+                        ListCard(dividerInset: Spacing.md) {
+                            ForEach(viewModel.items) { item in line(item) }
+                        }
+                    }
+                    newLine
+                    if viewModel.items.isEmpty {
+                        FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
+                    } else {
                         Text("clientNote.hint")
-                            .font(Typography.meta)
+                            .font(Typography.footnote)
                             .foregroundStyle(Palette.ink2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    ForEach(viewModel.items) { item in line(item) }
-                    newLine
-                    FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
@@ -71,24 +76,31 @@ struct ClientNoteSheet: View {
         .accessibilityIdentifier("clientNote.error")
     }
 
+    /// Corrected where it is read; the trash takes the line out at once, with Undo.
     private func line(_ item: RememberedLines.Item) -> some View {
-        HStack(alignment: .top, spacing: Spacing.xs) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                BelloNoteField(
-                    title: Text("clientNote.line"),
+        HStack(spacing: Spacing.xs) {
+            VStack(alignment: .leading, spacing: 0) {
+                InlineTextField(
                     text: Binding(get: { viewModel.text(of: item) }, set: { viewModel.texts[item.id] = $0 }),
-                    showsTitle: false, isSensitive: true, identifier: "clientNote.line.\(item.id)"
+                    label: Text("clientNote.line"), axis: .vertical, style: .plain, font: Typography.bodyStrong,
+                    identifier: "clientNote.line.\(item.id)"
                 )
+                // The keyboard never learns what she writes about a person.
+                .autocorrectionDisabled()
+                .textInputAutocapitalization(.never)
                 .focused($focused, equals: item.id)
                 if case .line(let line) = item {
                     Text(spoken: line.since(formatters: formatters), locale: locale)
-                        .font(Typography.footnote)
+                        .font(Typography.meta)
                         .foregroundStyle(Palette.ink2)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.bottom, Spacing.row)
                         .accessibilityIdentifier("clientNote.since.\(item.id)")
                 }
             }
             Button { viewModel.remove(item) } label: {
                 Image(icon: .trash)
+                    .font(Typography.body)
                     .foregroundStyle(Palette.coralText)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                     .contentShape(Rectangle())
@@ -99,6 +111,9 @@ struct ClientNoteSheet: View {
             ), locale: locale))
             .accessibilityIdentifier("clientNote.remove.\(item.id)")
         }
+        .padding(.leading, Spacing.md)
+        .padding(.trailing, Spacing.xs)
+        .padding(.vertical, Spacing.xxs)
         .disabled(viewModel.isSaving)
     }
 
@@ -117,9 +132,10 @@ struct ClientNoteSheet: View {
                 viewModel.newLine = ""
                 focused = Self.newLineID
             } label: {
-                AddRowLabel(title: "clientNote.writeAnother")
+                Label { Text("clientNote.writeAnother") } icon: { Image(icon: .plus) }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloLink)
+            .frame(maxWidth: .infinity)
             .accessibilityIdentifier("clientNote.writeAnother")
         }
     }

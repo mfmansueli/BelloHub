@@ -9,7 +9,8 @@ import SwiftUI
 /// a question, the name of a range): the input surface, the focus border and the error border of BelloTextField.
 /// The label is what VoiceOver reads; the prompt shows while it is empty. With a vertical axis it grows with the text.
 /// `.plain` is the same field without its box, for words edited where they are read (a row of a list, a card). It
-/// always grows with them; on the horizontal axis they stay one paragraph, and Return ends the edit.
+/// always grows with them; on the horizontal axis they stay one paragraph, and Return ends the edit (or goes on, with
+/// `onSubmit`).
 struct InlineTextField: View {
     enum Style: Sendable {
         case boxed
@@ -24,6 +25,8 @@ struct InlineTextField: View {
     var font = Typography.body
     var hasError = false
     var identifier: String?
+    /// Return in the plain style: nil ends the edit, a list of fields goes to the next one.
+    var onSubmit: (() -> Void)?
     /// For a surface around the field that draws the focus border itself.
     var onFocus: (Bool) -> Void = { _ in }
     @FocusState private var isFocused: Bool
@@ -43,10 +46,12 @@ struct InlineTextField: View {
             .font(font)
             .foregroundStyle(Palette.ink)
             .multilineTextAlignment(.leading)
-            .submitLabel(axis == .vertical ? .return : .done)
+            .submitLabel(axis == .vertical ? .return : onSubmit == nil ? .done : .next)
             .focused($isFocused)
             .onChange(of: isFocused) { _, focused in onFocus(focused) }
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            // A vertical text field does not read its label closure.
+            .accessibilityLabel(label)
             .accessibilityIdentifier(identifier ?? "")
     }
 
@@ -62,6 +67,7 @@ struct InlineTextField: View {
             let isReturn = typed.count == text.count + 1
             text = typed.components(separatedBy: .newlines).joined(separator: isReturn ? "" : " ")
             isFocused = false
+            if isReturn { onSubmit?() }
         }
     }
 

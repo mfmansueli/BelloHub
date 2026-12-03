@@ -5,10 +5,9 @@
 
 import SwiftUI
 
-/// Everything about one visit: the day, the service and the record's state; its photos; every field she filled
-/// (technique, products, her own fields, result and reaction, aftercare and what comes next); incidents and documents
-/// tied to it; and, folded away at the end, the record's change history. From here she adds a photo, completes or
-/// corrects the record, or uses it as the base of a new visit.
+/// Everything about one visit, in the order of the approved board (10V): the day, the service and the record's state;
+/// what was done; the result and the reaction; the step that completes or corrects it; its photos; the aftercare and
+/// what comes next; incidents and documents tied to it; and, folded away at the end, the record's change history.
 struct VisitDetailContentView: View {
     @State private var viewModel: VisitDetailViewModel
     @State private var visitFlow: TreatmentFlowRequest?
@@ -122,20 +121,10 @@ struct VisitDetailContentView: View {
                                 action: viewModel.dismissActionError)
                 }
                 if state == .draft { draftNotice }
-                if let session = viewModel.planSession { VisitPlanRow(session: session) }
-                VisitPhotosCard(
-                    photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
-                    onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
-                    onCreatePost: viewModel.postRequest.map { request in { postRequest = request } },
-                    onChangeKind: { viewModel.setPhotoKind($0, of: $1) }, onOpen: openPhoto
-                )
-                VisitFieldsCard(
-                    values: values, entries: viewModel.entries, corrections: viewModel.corrections,
-                    now: viewModel.now()
-                )
+                answers(values, state: state)
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
-                actions(state: state)
+                reuseAction(state: state)
                 VisitChangeHistoryCard(
                     trail: viewModel.trail, formatters: formatters, professionalName: viewModel.professionalName
                 )
@@ -158,15 +147,41 @@ struct VisitDetailContentView: View {
         )
     }
 
-    private func actions(state: VisitRecordState) -> some View {
-        VStack(spacing: Spacing.sm) {
-            if state != .draft {
-                Button(action: complete) {
-                    Label { Text("visitDetail.complete") } icon: { Image(icon: .pencil) }
-                }
+    /// What was done, how it went, the step that completes or corrects it, the photos and what comes next (10V).
+    @ViewBuilder
+    private func answers(_ values: RecordCurrentValues, state: VisitRecordState) -> some View {
+        let rows = VisitDetailRows(values, entries: viewModel.entries, formatters: formatters)
+        group("visitDetail.group.done", rows.done, identifier: "visitDetail.fields.done")
+        group("visitDetail.group.result", rows.result, identifier: "visitDetail.fields.result")
+        if rows.isEmpty {
+            Text("visitDetail.fields.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
+        }
+        if state != .draft {
+            Button(action: complete) { Text("visitDetail.complete") }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("visitDetail.completeButton")
-            }
+        }
+        VisitPhotosCard(
+            photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
+            onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
+            onCreatePost: viewModel.postRequest.map { request in { postRequest = request } },
+            onChangeKind: { viewModel.setPhotoKind($0, of: $1) }, onOpen: openPhoto
+        )
+        group("visitDetail.group.next", rows.next, identifier: "visitDetail.fields.next")
+        if let session = viewModel.planSession { VisitPlanRow(session: session) }
+    }
+
+    private func group(
+        _ title: LocalizedStringKey, _ rows: [VisitDetailRows.Row], identifier: String
+    ) -> some View {
+        VisitFieldsCard(
+            title: title, rows: rows, corrections: viewModel.corrections, formatters: formatters,
+            now: viewModel.now(), identifier: identifier
+        )
+    }
+
+    private func reuseAction(state: VisitRecordState) -> some View {
+        VStack(spacing: Spacing.sm) {
             Button { isReusing = true } label: {
                 Label { Text("visitDetail.reuse") } icon: { Image(icon: .copy) }
             }
