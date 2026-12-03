@@ -26,7 +26,7 @@ struct FormResponseReviewViewModelTests {
     ) async throws -> Rig {
         var ana = makeClient(id: makeID(500), name: "Ana Costa")
         ana.fieldEntries = [makeFieldEntry(fieldKey, value: "Soap")]
-        _ = await repository.save(ana)
+        _ = try await repository.save(ana)
         try await repository.save(makeSkinForm())
         try await repository.save(makeSkinFormV2())
         await repository.save(RecordTemplate(
@@ -110,7 +110,7 @@ struct FormResponseReviewViewModelTests {
         let row = try #require(rig.viewModel.fieldRows.first)
         var ana = try #require(await repository.client(id: makeID(500)))
         ana.fieldEntries = [makeFieldEntry(fieldKey, value: "Oil")]
-        _ = await repository.save(ana)
+        _ = try await repository.save(ana)
         #expect(await !rig.viewModel.updateField(row, value: "Gel"))
         #expect(rig.viewModel.fieldFailure == .changedMeanwhile)
         #expect(rig.viewModel.fieldRows.first?.entry?.value == "Oil")
@@ -165,7 +165,7 @@ struct FormResponseReviewViewModelTests {
             makeFieldEntry(fieldKey, value: "Soap"),
             RecordFieldEntry(key: "gone", name: "Skin type", kind: .choice, value: "Oily")
         ]
-        _ = await repository.save(ana)
+        _ = try await repository.save(ana)
         await rig.viewModel.loadAsync()
         #expect(rig.viewModel.fieldRows.map(\.key) == [fieldKey])
         #expect(await repository.client(id: makeID(500))?.fieldEntries?.count == 2)
