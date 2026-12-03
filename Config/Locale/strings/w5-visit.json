@@ -143,22 +143,6 @@
    "سير الزيارة"
   ],
   [
-   "visitForm.section.next",
-   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Section header on the visit form (aftercare, come back in) and on the saved screen (the next-step rows). About 18 Latin characters.",
-   "Next steps",
-   "Próximos passos",
-   "Próximos passos",
-   "Próximos pasos",
-   "Próximos pasos",
-   "Prossimi passi",
-   "Prochaines étapes",
-   "Nächste Schritte",
-   "Sonraki adımlar",
-   "Langkah berikutnya",
-   "अगले कदम",
-   "الخطوات التالية"
-  ],
-  [
    "visitForm.moreFields",
    "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: count, already a formatted number) Disclosure link that shows the rest of her template's fields in this section. Same words as treatmentFlow.form.moreFields plus the count. Keep %@.",
    "More fields (%@)",

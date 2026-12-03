@@ -252,21 +252,21 @@ Copy issues: the Save button reads "Save consent" and the delete button "Delete 
 #### 4.5b Patch test sheet  (`Health/Sheets/PatchTestSheet.swift`, `PatchTestViewModel.swift`)
 Create and edit (`PatchTestViewModel.swift`): product, area, date, hours watched, result chips, notes, Save. 🔧 30a3fdc, 8006723: the result starts unchosen and a saved test reopens here to be changed (CLI-05). 🔧 w5-ts3: Close asks before dropping typed text (discardChangesDialog, C40); Save says "Saved" (C39).
 
-### Visit details  (`Records/Visit/VisitDetailContentView.swift`, `VisitPhotosCard.swift`, `VisitFieldsCard.swift`, `VisitLinksCard.swift`, `VisitDetailViewModel*.swift`)
+### Visit details  (`Records/Visit/VisitDetailContentView.swift`, `VisitCoverPhotos.swift`, `VisitDetailActions.swift`, `VisitAnswersLine.swift`, `VisitPhotosCard.swift`, `VisitLinksCard.swift`, `VisitDetailViewModel*.swift`)
 Reached from: History cards, Photos group headers and tiles, and the visit form's Saved step.
 Purpose: read everything one visit holds, complete or correct it, reuse it.
-Next step shown: a draft shows "Continue record" (primary, `:130-139`) ✅; a finalized or locked visit shows "Complete information" and "Use as base for a new visit" (both secondary, `:141-162`) 🟡: nothing points to the job after a visit (book the return, send the aftercare).
+Next step shown: a draft has "Continue record" in the floating bar; a finalized visit has round actions: Compare, Create post, Care, Return (D163, V1) ✅
 Taps from Home / appointment / client: 3 / 2 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Menu "Always remember" (`visitDetail.menu.remember`) | `RememberAlwaysSheet`: chips from this visit or her own words; a dated line in About, toast with Undo | yes | 🔧 W8 | Also the optional card of the Saved step |
 | Header "Set visit day" (`VisitDetailHeader.swift`, the menu; W8: the state chips under the title) | Visit day sheet | yes | ✅ | |
 | Add photo (`VisitPhotosCard.swift:35-39`) | the whole visit form (`openFlow`) | yes | 🟡 | Opens the full form for one photo |
-| Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
-| Create post (only with a before and an after) | `PhotoPostView` | yes | ✅ | D143j |
+| Round action Compare (with a before and an after) | compare sheet | yes | 🔧 D163 | |
+| Round action Create post (only with a before and an after) | `PhotoPostView` | yes | 🔧 D163 | D143j |
 | Long press on a photo: Type | changes its kind | yes | ✅ | D143d |
 | Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it, the permission box and Share for any photo (D143m), also on a locked visit (CLI-09) |
-| "What was done" and "Result and reaction" (`VisitFieldsCard.swift`, rows from `VisitDetailRows`), then "Add or correct", then the photos | read; a correction | yes | 🔧 W8 | label over value, in the order of the boards |
+| "What was done" as a line, read only, with "Correct" beside it (`VisitAnswersLine.swift`) | read; the form or a correction | yes | 🔧 D163 | a corrected answer shows the old one struck through, when and why |
 | "After the visit": reaction rows (`VisitLinksCard.swift`) | Incident detail sheet | yes | 🔧 VISIT-2 | one list card as in the prototype (D140f); opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14, d7eba0d) |
 | "+ Log a reaction" (the card's add row, was a secondary button and "No reaction logged") | 4.9 tied to this visit | yes | 🔧 VISIT-2 | `AddRowLabel`, like every list's add row |
 | Document row (`:57-77`) | nothing | no | 🟡 | The signed paper of this visit cannot be opened from here |
@@ -275,7 +275,7 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Menu: Link to an appointment (`:195-200`) | dialog of that day's bookings (🔧 RECORDS-TREATMENT-01, f9afbbf) | yes | ✅ | |
 | Menu: Add correction (locked, `:201-205`) | correction sheet: the kit's before → after, field chips, quick reasons, the required reason prompted "Why it changed" (was "Optional: …", VISIT-2 item 10); Save waits and the line under it says what is missing (FC-24); "Corrected … · reason" under the field (D129i) | yes | 🔧 VISIT-1, VISIT-2 | UI tests `testHistoryCorrectsALockedRecordOnlyWithAReason`, `testLockedVisitIsCorrectedNotEdited` |
 | Change history (`:166-185`) | disclosure | yes | ✅ | |
-| (missing) Open the linked appointment, "Book return", "Message about this visit" (aftercare) | - | - | 💡 | The Saved step has Book return (🔧 d7cbba0) but once she leaves it, Visit details has neither; aftercare sending is BUSINESS-SETUP-06 (open) |
+| Round actions Care and Return | 3.6 on the Aftercare reply (general with no booking) / 3.1 with the service | yes | 🔧 D163 | opening the linked appointment from here is still missing 💡 |
 States: loading ✅ · error Try again ✅ · missing "It may have been deleted with the client's data. Go back to the record." text only ✅ · action error notice ✅.
 Copy issues: "Complete information" on a finalized record reads as "the record is incomplete"; three names for the incident action (see 4.1).
 
@@ -283,7 +283,7 @@ Copy issues: "Complete information" on a finalized record reads as "the record i
 Reached from: record menu and Visit details, both "Log a reaction" (CLI-25).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| What happened, area, severity, what you did, notes | - | yes | ✅ | |
+| What happened, how strong, area, what you did, visit, notes on a line, lists with a check | - | yes | 🔧 D163 | |
 | "Follow up with the client" (`IncidentContentView.swift:160-166`) | stored as `Incident.needsFollowUp`, generic reminder tomorrow | yes | 🔧 d7eba0d | Saving with it on asks the check-in reminder for tomorrow when alerts are allowed, and the row shows "To follow up" (CLI-14) |
 | Saved → "Log a reaction" → "Book a check visit" | 3.1 with a reaction-check prefill (🔧 d7cbba0) | yes | ✅ | |
 | Saved → Done | closes | yes | ✅ | |

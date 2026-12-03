@@ -84,7 +84,7 @@ has its own map.
 
 | Today | Identifier | New place |
 |---|---|---|
-| Report: client, symptoms, severity, area, action, visit, notes, follow-up, needs a choice, lock note, save error | `incident.*` | The line; options are lists with a check |
+| Report (the severity is a list, `incident.severity.<raw>` new, and `incidentDetail.edit.severity.<raw>`): client, symptoms, severity, area, action, visit, notes, follow-up, needs a choice, lock note, save error | `incident.*` | The line; options are lists with a check |
 | Saved page: Book a check-up, Done | `incident.saved/.bookCheckButton/.doneButton` | Same |
 | Detail and its edit | `incidentDetail.*` | The line, read only; same actions |
 | Correction: field, new value, reason, problem, save error, discard question | `recordHistory.correction.*` | Same; the reasons (and the field) are a list with a check |

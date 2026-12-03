@@ -281,17 +281,17 @@ Next step shown: "Finalize" / "Save changes" (`Treatment/Steps/VisitFormStepView
 Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1, VISIT-1 | at the top of the form, card style |
-| Service row + "Change" (when, "booked for 16:00" / "choose the appointment") | `Treatment/Sheets/VisitServiceSheet.swift`: her services (edit/delete on touch and hold, New service), the booking link (linked / Not this appointment / which one, RT-01) and the day, capped at now | yes | 🔧 VISIT-1 | replaces VisitDetailsCard + VisitBookingLinkCard; line from `VisitServiceLine` |
-| Plan row + "Change" ("Session 3 of 6") | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 VISIT-1 | replaces VisitPlanCard |
+| Face, name, allergy in red (`Components/VisitFormTop.swift`); the thin header keeps the allergy while she scrolls | About the client | yes | 🔧 D163 | the allergy never leaves the screen |
+| Service pill; with no service the page asks for it first, with Skip | `Treatment/Sheets/VisitServiceSheet.swift`: her services, the booking link and the day | yes | 🔧 D163 | same sheet; line from `VisitServiceLine` |
+| Plan pill | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 D163 | same sheet |
 | Saved state under the title; Try again in the form only when a save failed | retry (`Treatment/Form/VisitNotSavedLine.swift`, words from `Support/VisitAutosaveText.swift`) | yes | 🔧 W8 | "Draft saved at 16:42" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); nothing before anything is written, "✓ Draft saved" for a reopened draft (D140c; was the lock line "Saved as a draft as you write"); a failed save shows only here (D125) |
 | Locked: action line "This record is locked" · Open visit details | Visit details | yes | 🔧 VISIT-1 | level 2 `ActionLine` (D125), WORK-26 kept |
-| Dictate / Use as base (stacked, full width) | voice path (hidden in Release, D53) / `ReuseVisitSheet` "Use": the chosen parts of her last visit into the empty fields only | yes | 🔧 VISIT-1 | "Same as last visit" is now Use as base (D129e) |
-| Photo tiles + Take photo / Library tiles | 5.8 Camera / system picker; tile menu: Type / Who can see it / Delete photo | yes | 🔧 VISIT-1 | tiles wrap instead of scrolling sideways |
-| What was done: her fields (name + "Needed" mark), quick note, More fields (n) | draft; "+ New option" saves to Saved answers (`OptionChipsPicker`) | yes | 🔧 VISIT-1 | options always chips on the form (D129b); RT-12 open |
-| How it went: "How did it go?" chips + reaction field (after Reaction or when filled) | draft | yes | 🔧 VISIT-1 | `VisitFormSections.showsReaction`; "Not recorded" rule kept (WORK-26) |
-| Next steps: aftercare, remember next time, "Come back in" chips (2/4/6/8 weeks, the service's interval, No return visit) + "Around <day>" | return date in To reach out, This week and Home | yes | 🔧 VISIT-1 | `VisitReturnChoices`; WORK-02 kept |
-| Finalize / Save changes | finalize, push 5.6 Saved | yes | ✅ | missing needed fields: one level 1 line "Still to fill in: X and Y…" and the marks turn coral |
+| Dictate link, Repeat card, ⋯ menu (Dictate, Repeat, Choose what to repeat, Delete draft) | voice path (hidden in Release, D53) / one touch copies the last visit into the empty fields only, with Undo / `ReuseVisitSheet` | yes | 🔧 D163 | |
+| Before and After tiles, the others in the grid, Gallery link | 5.8 Camera / system picker; tile menu: Type / Who can see it / Delete photo | yes | 🔧 D163 | |
+| The line: one row per field, one open at a time; "Last time: ... Use" on an empty field; New field and More fields as its last rows | draft; "New option" saves to Saved answers (`OptionCheckList`) | yes | 🔧 D163 | options are lists with a check; words have a writing page with Previous and Next |
+| Row "How it went": result, then what happened, how strong and follow-up after Reaction (`Line/VisitResultPanel.swift`) | draft; with a severity the reaction note is made when the visit is saved | yes | 🔧 D163 | "Not recorded" rule kept (WORK-26) |
+| Row "Come back in": intervals, the service default, a date, No return visit | return date in To reach out, This week and Home | yes | 🔧 D163 | `VisitReturnChoices`; WORK-02 kept |
+| Bar: how many are filled and the next empty field; Finalize / Save changes | opens the next field / finalize, push 5.6 Saved | yes | 🔧 D163 | what is missing in amber words in the bar and on its row |
 | Close | autosave; draft: Keep draft / Delete draft / Keep writing (`Treatment/TreatmentFlowHost.swift`) | yes | 🔧 VISIT-1 | "Keep writing" was not drawn: the popover drops a cancel-role button; now a plain button. Delete draft asks again with the kit's removal question (D129k); UI test `testClosingOffersKeepWriting` covers both |
 | Locked: Done | close | yes | ✅ | |
 States: loading - skeleton; error - "We could not open this record. Try again." + retry; missing client - message + Close (`Treatment/Components/TreatmentFlowStateView.swift`); empty finalize - "nothing to save" line; autosave failed - the draft line with Try again; offline - local only, fine.
@@ -299,7 +299,7 @@ Friction: from Home "Register visit" still needs a client pick, and the picker h
 Copy issues: brand written "Bello" in camera texts ("Bello needs the camera", "Saved only in Bello") - the product is Bello Hub; `visitForm.leave.message` "finish it later from the client's record or from Home" while the queue reason says "you chose Finish later" (`followUpQueue.reason.unfinished`).
 
 ### 5.4 Review (dictation)  (Treatment/Steps/ReviewStepView.swift)
-"Check what I understood": one card of rows, each with Use (chosen to start) / Don't use, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 VISIT-1 (was Keep / Edit / Drop with a Keep all button and the save off until every card was decided).
+"Check what I understood": a line of rows, each with Use (chosen to start) / Don't use as a list with a check, the footnote "Organized on this iPhone…", and "Add to record", which puts what she uses into the form as a draft (D129d). 🔧 D163 (R10).
 
 ### 5.8 Camera  (Treatment/Steps/Camera/CameraStepView.swift)
 Reached from: visit form Take photo (every Add photo of a visit opens the form first), as a full-screen cover, portrait only (D140a).
@@ -323,16 +323,16 @@ States: as above. Copy issues: "Bello" brand (see 5.5).
 ### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
 Reached from: Finalize.
 Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
-Next step shown: "Visit logged" with "Finalized" (positive, with the check, W8) and "Editable until 16:00 tomorrow" (info), then Next steps as the rows of one card and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
+Next step shown: the first step of "What now" has the orange dot (`SavedNextSteps.current`); the recap is folded; the bar has Open and Done (D163, S1) - ✅
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Create a before and after post (a visit with both photos; first, last after a reaction) | `PhotoPostView` | yes | ✅ | PHOTOS-1, D143j |
-| Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
-| Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
-| "Mark as completed" over "16:00 appointment" (W8, as on the board; was one line, D135) | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
-| After a reaction: Log a reaction (the check visit is booked there, W8) / Remind me tomorrow to talk to <name> | Incident sheet / 3.1 reaction check / a reminder tomorrow morning (✓ once set) | yes | 🔧 VISIT-1 | RT-14 kept |
-| Summary + Open record | Visit details inside the flow | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
+| Create a before and after post (a visit with both photos; the last step) | `PhotoPostView` | yes | 🔧 D163 | "Saved" when the post went to Photos |
+| Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 D163 | says "Chat opened": the app cannot know that it was sent (D14) |
+| Book return visit ("In 4 weeks · Dec 27"; the first step) | 3.1 with the service and a rounded date | yes | 🔧 D163 | a check once the client has an appointment ahead |
+| Card "16:00 appointment" with "Mark as completed" | completes the booking; failure: Try again in the card; success: the toast, the card goes | yes | 🔧 D163 | was a row |
+| After a reaction: Log a reaction / Remind me tomorrow to talk to <name> | Incident sheet / a reminder tomorrow morning; both say Done after | yes | 🔧 D163 | RT-14 kept |
+| Folded summary; Open in the bar | Visit details inside the flow | yes | 🔧 D163 | opening the form again from there nests a full-screen flow (RT-15) |
 | Done | closes the flow | yes | ✅ | |
 States: booking completion error as a card under its row.
 Friction: none new; the one-screen close-out the audit ranked first is now the Next steps rows.
@@ -346,7 +346,7 @@ Purpose: a neutral, dated note of what the client reported or she saw, and the f
 Next step shown: "Save to record", then "Book a check visit" / "Done" (`Records/Incident/IncidentContentView.swift:168, 195-206`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| What happened / Severity / Area / What you did chips | draft | yes | 🔧 30a3fdc | Nothing starts chosen, so a quick save records only what she picked (`Records/Support/IncidentDraft.swift`) (RT-07, WORK-03) |
+| Line: what happened, how strong, area, what you did as lists with a check | draft | yes | 🔧 D163 | Nothing starts chosen; the orange dot is on what is still needed (`IncidentRules.next`) |
 | Visit picker | links the visit (`:136`) | yes | ✅ | |
 | Notes | draft (`:78`) | yes | ✅ | they go into the client's export copy, record notes do not (RT-15) |
 | Follow up with the client "Reminds you to check in tomorrow" (on by default) | reminder tomorrow morning, or "To follow up" on the record | yes | 🔧 d7eba0d | With notifications allowed it sets a check-in reminder for tomorrow morning; without them the note is marked "To follow up" (RT-07, WORK-03) |

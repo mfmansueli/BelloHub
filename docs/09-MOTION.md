@@ -181,3 +181,15 @@ rules and business-zone logic are untouched (`docs/agent-notes/fix-reschedule-da
 ## Added 2026-12-03 (owner, D165): the animated icon
 
 The one animation that plays by itself when the app opens: `BrandOpening` (DESIGN.md) over a cold launch, 1.95 s, once per launch, skipped by a touch, never after a return from the background. Reduce Motion: the still icon and its name for 0.5 s, then a fade. UI tests skip it (`-uiOpening` turns it on). It never waits on the network: it leaves when it ended and the saved session was read.
+
+## Added 2026-12-04 (D163): registering a visit, the saved screen, the visit
+
+Nothing new in the kit: every change is a `MotionChange` read through `MotionPolicy`.
+
+| Where | Motion | Reduce Motion |
+|---|---|---|
+| A row of the line opens and closes; More fields; the folded recap | `.rows`, `MotionChange.rowTransition` | It is simply open |
+| The page goes to the open field, or to what is missing | `.settle` | It jumps there |
+| Previous and Next on the writing page | `.motionSwap` | At once |
+| The floating bar (`FloatingDock`) | `.motionBar()` | It is simply there |
+| The mist of the form, dictation, saved, visit and reaction | `MistBackdrop`, the limits of 3.7 | Stands still |
