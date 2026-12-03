@@ -28,7 +28,8 @@ import { totals } from '../../src/app/booking/summary';
 import { addDays, compareDateKeys, dayBounds, instantFromZoned, zonedDateKey } from '../../src/lib/datetime';
 import { cancelMode, freeUntil, rescheduleMode, type PolicyValues } from '../../src/lib/policy';
 import { decodeBase64Url } from '../../src/lib/base64url';
-import { PHONE_COUNTRIES } from '../../src/lib/phone/countries';
+import { GEOGRAPHIC_CALLING_CODES } from '../../phone-engine/generated/callingCodes.generated';
+import { callingCodeOf } from '../../phone-engine/src/canonical';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
 import { CUSTOM_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
@@ -229,12 +230,15 @@ function idsOf(value: unknown, field: string): string[] {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-const E164 = /^\+[1-9]\d{7,14}$/;
+/** The server's floor (PHONE_MIN_DIGITS, firebase/functions/src/contracts/common.ts): the two change together. */
+const PHONE_MIN_DIGITS = 8;
+const E164 = new RegExp(`^\\+[1-9]\\d{${PHONE_MIN_DIGITS - 1},14}$`);
 
 /** A number someone gives now (the server's NewPhone): E.164 with a calling code that a country uses. */
 function newPhone(value: unknown, field: string): string {
   const phone = str(value, field);
-  if (!E164.test(phone) || !PHONE_COUNTRIES.some((country) => phone.startsWith(`+${country.callingCode}`))) throw new MockError('INVALID_ARGUMENT', { fields: [field] });
+  const isOfCountry = callingCodeOf(phone.slice(1), (code) => GEOGRAPHIC_CALLING_CODES.has(code)) !== null;
+  if (!E164.test(phone) || !isOfCountry) throw new MockError('INVALID_ARGUMENT', { fields: [field] });
   return phone;
 }
 
@@ -649,6 +653,9 @@ export class MockApi {
     this.maybeFail('createBooking');
     const idempotencyKey = str(input['idempotencyKey'], 'idempotencyKey');
     if (!UUID.test(idempotencyKey)) throw new MockError('INVALID_ARGUMENT', { fields: ['idempotencyKey'] });
+    // As on the server, the text is checked before the key is looked up.
+    const client = (typeof input['client'] === 'object' && input['client'] !== null ? input['client'] : {}) as Partial<CreateBookingRequest['client']>;
+    const phone = newPhone(client.phone, 'client.phone');
     const fingerprint = JSON.stringify({ ...input, idempotencyKey: undefined });
     const previous = this.idempotent.get(idempotencyKey);
     if (previous !== undefined) {
@@ -658,9 +665,7 @@ export class MockApi {
     const slug = str(input['slug'], 'slug');
     const scenario = this.scenario(slug);
     const profile = this.profile(slug);
-    const client = (typeof input['client'] === 'object' && input['client'] !== null ? input['client'] : {}) as Partial<CreateBookingRequest['client']>;
     const name = str(client.name, 'client.name');
-    const phone = newPhone(client.phone, 'client.phone');
     const locale = str(client.locale, 'client.locale');
     const email = typeof client.email === 'string' ? client.email.trim().toLowerCase() : undefined;
     const note = input['note'];
@@ -797,12 +802,14 @@ export class MockApi {
 
   confirmPresence(input: Json, now = Date.now()): Json {
     this.maybeFail('confirmPresence');
-    const booking = this.active(this.bookingByToken(input['token'], now), now);
-    const client = input['client'] as { email?: string; phone?: string } | undefined;
+    // As on the server, the text is checked before the link is looked up.
+    const client = input['client'] as { email?: string; phone?: unknown } | undefined;
     const phone = client?.phone === undefined ? undefined : newPhone(client.phone, 'client.phone');
+    const booking = this.active(this.bookingByToken(input['token'], now), now);
     booking.clientConfirmedAt = iso(now);
-    if (client?.email) booking.client.email = client.email;
-    if (phone !== undefined) booking.client.phone = phone;
+    // D82: a link fills in a contact the booking lacks, it never replaces one.
+    if (client?.email && !booking.client.email) booking.client.email = client.email;
+    if (phone !== undefined && !booking.client.phone) booking.client.phone = phone;
     return {
       clientConfirmedAt: booking.clientConfirmedAt,
       ...(booking.client.email ? { email: booking.client.email } : {}),
