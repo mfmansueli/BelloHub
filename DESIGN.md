@@ -2156,7 +2156,9 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
   shared JPEG is the same view, so she publishes what she sees. Frames come from `PostLayout`; right to left mirrors
   them all, so "before" stays where reading starts, and the mark goes to the end of the reading direction.
 - **Format** (D143p): Square, Feed, Story, in that order; the editor opens on Square. The template strip draws every
-  template in 4:5 whatever the format: the drawings show the arrangement, and narrow ones fit a pair's five templates.
+  template in 4:5 whatever the format (Story in 9:16): the drawings show the arrangement, and narrow ones fit a pair's
+  five templates. The Story template stacks its photos only in Story; in Square and Feed they stand side by side, because
+  two wide strips cut most of each photo.
 - **The label of a photo**: its word in capitals (31 px) and, under it, the date it was taken ("Aug 12, 2026", 27 px,
   D143q), never in capitals. Both in the same ink on the same solid ground, with 34 px corners. In a photo narrower or
   shorter than 400 px (three or four sessions in a square) the label has smaller margins, so a long date fits and more of
