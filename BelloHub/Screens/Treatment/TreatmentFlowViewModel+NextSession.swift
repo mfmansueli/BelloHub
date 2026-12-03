@@ -29,7 +29,16 @@ extension TreatmentFlowViewModel {
     /// Sets the interval of the next visit ("4 wk"), written into the record as its next-session note.
     func setNextWeeks(_ weeks: Int) {
         nextWeeks = weeks
+        extras.saidNoReturn = false
+        extras.returnDay = nil
         set(formatters.weeks(weeks), for: TreatmentFormField.nextSessionKey)
+    }
+
+    /// A day she picked for the return, written as she reads it.
+    func setNextDay(_ day: Date) {
+        extras.saidNoReturn = false
+        extras.returnDay = day
+        set(formatters.dayMonth(day), for: TreatmentFormField.nextSessionKey)
     }
 
     /// The next-session note on the form, if she set one.

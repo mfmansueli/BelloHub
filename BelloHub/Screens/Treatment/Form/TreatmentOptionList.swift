@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// The list a visit-form choice row pushes (D108): her options with check marks, search once they are many, and
-/// "New …" first, which opens the same "+ Add" sheet the chips use (`OptionAddSheet`). What she adds there is
-/// applied once the sheet has gone, so a single choice returns to the form after it instead of racing the sheet's own
-/// dismissal; it comes back already chosen, saved for next time when she kept "Save to reuse". Rows keep the flow's
-/// glove size (`Spacing.gloveTarget`, F2-15).
+/// The list "All options" of a visit-form field pushes (D108, D163): her options with check marks, search once they
+/// are many, and "New …" first, which opens the same "+ Add" sheet the chips use (`OptionAddSheet`). What she adds
+/// there is applied once the sheet has gone, so a single choice returns to the form after it instead of racing the
+/// sheet's own dismissal; it comes back already chosen, saved for next time when she kept "Save to reuse". Rows keep
+/// the flow's glove size (`Spacing.gloveTarget`, F2-15).
 ///
 /// Her own options (`editing`: her products, saved words, her template's answers and choices) offer Edit and Delete,
 /// by swipe and long press, where each is kept (`TreatmentOptionActions`, owner 2026-11-28); a deleted one leaves
@@ -40,9 +40,14 @@ struct TreatmentOptionList: View {
         let save: Bool
     }
 
+    /// Her own field name as a resource, for the list's title, which takes one.
+    static func titleResource(_ name: String) -> LocalizedStringResource {
+        LocalizedStringResource("treatmentFlow.choice.fieldName", defaultValue: "\(name)")
+    }
+
     var body: some View {
         ChoiceListView(
-            title: TreatmentOptionPicker.titleResource(title),
+            title: Self.titleResource(title),
             options: options.map { ChoiceOption(id: $0, title: $0, isEditable: editing?.target($0) != nil) },
             selection: selection,
             idPrefix: idPrefix,

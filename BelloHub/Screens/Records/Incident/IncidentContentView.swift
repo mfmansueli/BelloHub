@@ -103,7 +103,7 @@ struct IncidentContentView: View {
     }
 
     private var symptoms: some View {
-        OptionChipsPicker(
+        OptionCheckList(
             title: Text("incident.what"), options: IncidentSymptom.allCases.map(\.rawValue),
             isSelected: { raw in viewModel.draft.symptoms.contains { $0.rawValue == raw } },
             label: { IncidentSymptom(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
@@ -125,7 +125,7 @@ struct IncidentContentView: View {
 
     /// Five fixed places, optional: chips like the prototype's reaction sheet; tapping the chosen one clears it.
     private var area: some View {
-        OptionChipsPicker(
+        OptionCheckList(
             title: Text("incident.area"), options: IncidentArea.allCases.map(\.rawValue),
             isSelected: { viewModel.draft.area?.rawValue == $0 },
             label: { IncidentArea(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
@@ -139,7 +139,7 @@ struct IncidentContentView: View {
     }
 
     private var actions: some View {
-        OptionChipsPicker(
+        OptionCheckList(
             title: Text("incident.did"), options: IncidentAction.allCases.map(\.rawValue),
             isSelected: { raw in viewModel.draft.actions.contains { $0.rawValue == raw } },
             label: { IncidentAction(rawValue: $0)?.title.resolved(in: locale) ?? $0 },

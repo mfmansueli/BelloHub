@@ -71,6 +71,21 @@ enum TreatmentToast {
         ))
     }
 
+    /// "5 fields repeated", with Undo (D163, R7).
+    static func repeated(_ count: Int) -> String {
+        String(interface: LocalizedStringResource(
+            "toast.visitForm.repeated", defaultValue: "\(count) fields repeated"
+        ))
+    }
+
+    /// The visit is saved, but its reaction could not be written as a note of its own.
+    static var reactionFailed: String {
+        String(interface: LocalizedStringResource(
+            "toast.visitForm.reactionFailed",
+            defaultValue: "Visit saved. The reaction was not: report it from the visit."
+        ))
+    }
+
     /// W47: the record is saved, but its booking does not count for the plan yet; Try again.
     static var planLinkFailed: String {
         String(interface: LocalizedStringResource(

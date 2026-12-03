@@ -114,6 +114,8 @@ enum Palette {
     // MARK: Amber and coral (status, never decorative)
 
     static let amberText = Color(light: 0x7A5C16, dark: 0xE8CD85, lightIncreased: 0x5C450F, darkIncreased: 0xF3DCA0)
+    /// Amber words on the drifting mist, where `amberText` stops at 4.4:1 in light (measured by `MistContrastTests`).
+    static let amberDeepText = Color(light: 0x6B500F, dark: 0xE8CD85, lightIncreased: 0x5C450F, darkIncreased: 0xF3DCA0)
     static let amberBg = Color(light: 0xF6ECD6, dark: 0x3B3118)
     /// Needs attention: allergies, reactions, safety notices, destructive actions. A clear red, so it never reads as
     /// the brand orange.

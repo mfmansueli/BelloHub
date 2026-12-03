@@ -13,6 +13,8 @@ struct NewRecordFieldRequest: Identifiable, Equatable, Sendable {
     var profession: ProfessionID?
     /// The name, kind and options the door already has (a form question's); nil starts empty.
     var draft: RecordFieldDraft?
+    /// The "appears in" row: off where the door does not choose services.
+    var showsServices = false
     /// One line about what happens after adding, already in the interface language.
     var note: String?
 }

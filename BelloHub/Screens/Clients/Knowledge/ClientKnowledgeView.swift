@@ -8,7 +8,7 @@ import SwiftUI
 /// 4.4 ClientKnowledge, the lists of About (the approved prototype's editor, owner 2026-11-30, IMG_7885): allergies,
 /// sensitivities, preferences and recurring requests, each one row of chips: her saved answers, the ones on this client
 /// chosen with a check, and the dashed "+ New option" chip at the end, which asks for a word and keeps it in her Saved
-/// answers (the kit's `OptionChipsPicker`, D126). One way to add: no separate text field or pushed list. A word on this
+/// answers (the kit's `OptionCheckList`, D126). One way to add: no separate text field or pushed list. A word on this
 /// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until
 /// Done. The note has its own sheet, line by line (`ClientNoteSheet`).
 ///
@@ -151,7 +151,7 @@ struct ClientKnowledgeView: View {
         let saved = options?.names(in: section.optionContext) ?? []
         let entries = viewModel.entries(in: section)
         let shown = saved + entries.filter { !saved.contains($0) }
-        return OptionChipsPicker(
+        return OptionCheckList(
             title: Text(section.title), options: shown, isSelected: { entries.contains($0) },
             identifier: { "clientKnowledge.chip.\(section.rawValue).\($0)" },
             onTap: { word in
@@ -159,12 +159,12 @@ struct ClientKnowledgeView: View {
                 let next = chosen.contains(word) ? chosen.subtracting([word]) : chosen.union([word])
                 viewModel.choose(next, among: shown, in: section)
             },
-            manage: OptionChipsPicker.Manage(
+            manage: OptionCheckList.Manage(
                 canManage: { saved.contains($0) },
                 onRename: { renaming = savedOption($0, in: section) },
                 onDelete: { deleting = savedOption($0, in: section) }
             ),
-            newOption: OptionChipsPicker.NewOption(
+            newOption: OptionCheckList.NewOption(
                 sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
                 identifier: "clientKnowledge.newOption.\(section.rawValue)"
             ) { name, save in

@@ -6,38 +6,32 @@
 import PhotosUI
 import SwiftUI
 
-/// Photos of this visit, at any moment of the form: take one with the app's own camera (before, then after, then
-/// progress, with the previous photo as a framing reference when there is one) or import one through the system
-/// picker (no library permission). Each photo can change kind and who sees it; private by default.
+/// Photos of this visit, at any moment of the form (D163, R7): the before and the after as two tiles, the others (a
+/// third photo, progress) under them, then the gallery. A photo comes from the app's own camera, with the previous
+/// photo as a framing reference when there is one, or from the system picker (no library permission). Each photo can
+/// change kind and who sees it; private by default.
 struct VisitPhotosSection: View {
     @Bindable var viewModel: TreatmentFlowViewModel
 
     @State private var picked: PhotosPickerItem?
     @State private var picksPhoto = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-    static let tileWidth = PhotoAddTile.tileWidth
-    static let tileHeight = PhotoAddTile.tileHeight
+    @Environment(\.locale) private var locale
+    @ScaledMetric(relativeTo: .caption) private var side = PhotoKindBadge.minimumTileSide
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            SectionHeader("visitForm.photos", placement: .inline)
-            // The photos and the two ways to add one, as tiles of one size (the approved prototype): the next step
-            // sits where the photos go. They wrap onto new lines instead of scrolling sideways, so none hides.
-            // At the accessibility sizes the two ways to add one are full-width rows under the photos (D139e).
-            if PhotoAddTile.isRow(dynamicTypeSize) {
-                if !viewModel.photos.isEmpty {
-                    FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-                        ForEach(viewModel.photos) { photo in tile(photo) }
-                    }
-                }
-                VStack(spacing: Spacing.sm) { addButtons }
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: Spacing.row) { pairTiles }
             } else {
+                HStack(alignment: .top, spacing: Spacing.row) { pairTiles }
+            }
+            if !others.isEmpty {
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-                    ForEach(viewModel.photos) { photo in tile(photo) }
-                    addButtons
+                    ForEach(others) { photo in menu(photo) { small(photo) } }
                 }
             }
+            links
             if viewModel.isProcessingPhoto {
                 HStack(spacing: Spacing.row) {
                     ProgressView().accessibilityHidden(true)
@@ -61,24 +55,85 @@ struct VisitPhotosSection: View {
         }
     }
 
+    // MARK: - Tiles
+
     @ViewBuilder
-    private var addButtons: some View {
-        Button { viewModel.cameraKind = viewModel.nextPhotoKind } label: {
-            PhotoAddTile(icon: .camera, title: Text("treatmentFlow.photos.take"))
-        }
-        .buttonStyle(ChoicePressStyle())
-        .accessibilityIdentifier("treatmentFlow.photos.takeButton")
-        // A button that presents the system picker (no library permission): the picker's own label closure is not on
-        // the main actor, so it could not build this tile.
-        Button { picksPhoto = true } label: {
-            PhotoAddTile(icon: .image, title: Text("visitForm.photos.gallery"))
-        }
-        .buttonStyle(ChoicePressStyle())
-        .accessibilityLabel(Text("treatmentFlow.photos.library"))
-        .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
+    private var pairTiles: some View {
+        pairTile(.before, photo: pair.before)
+        pairTile(.after, photo: pair.after)
     }
 
-    private func tile(_ photo: FlowPhoto) -> some View {
+    private var pair: (before: FlowPhoto?, after: FlowPhoto?) {
+        (viewModel.photos.last { $0.photo.kind == .before }, viewModel.photos.last { $0.photo.kind == .after })
+    }
+
+    /// Every photo that is not one of the two big ones.
+    private var others: [FlowPhoto] {
+        viewModel.photos.filter { $0.id != pair.before?.id && $0.id != pair.after?.id }
+    }
+
+    /// The kind the first empty tile takes; nil once both are there.
+    private var firstEmpty: PhotoKind? {
+        if pair.before == nil { return .before }
+        return pair.after == nil ? .after : nil
+    }
+
+    @ViewBuilder
+    private func pairTile(_ kind: PhotoKind, photo: FlowPhoto?) -> some View {
+        if let photo {
+            menu(photo) { VisitPhotoTile(kind: kind, data: photo.data.thumbnail) }
+                .frame(maxWidth: .infinity)
+        } else {
+            Button { viewModel.cameraKind = kind } label: { VisitPhotoTile(kind: kind, data: nil) }
+                .buttonStyle(ChoicePressStyle())
+                .frame(maxWidth: .infinity)
+                .accessibilityLabel(Text(verbatim: SpokenLabel.join([
+                    LocalizedStringResource("treatmentFlow.photos.take").resolved(in: locale),
+                    kind.title.resolved(in: locale)
+                ], locale: locale)))
+                .accessibilityIdentifier(
+                    kind == firstEmpty ? "treatmentFlow.photos.takeButton"
+                        : "treatmentFlow.photos.takeButton.\(kind.rawValue)"
+                )
+        }
+    }
+
+    /// The gallery always, and the camera once both tiles hold a photo.
+    private var links: some View {
+        FlowLayout(spacing: Spacing.md, lineSpacing: 0) {
+            // A button that presents the system picker (no library permission): the picker's own label closure is not
+            // on the main actor, so it could not build this label.
+            Button { picksPhoto = true } label: {
+                Label { Text("visitForm.photos.gallery") } icon: { Image(icon: .image) }
+            }
+            .buttonStyle(.belloLink)
+            .accessibilityLabel(Text("treatmentFlow.photos.library"))
+            .accessibilityIdentifier("treatmentFlow.photos.libraryButton")
+            if viewModel.registerOffer == .voiceAndManual, !viewModel.isLocked {
+                Button { viewModel.startListening() } label: {
+                    Label { Text("visitForm.dictate") } icon: { Image(icon: .mic) }
+                }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("treatmentFlow.register.voiceButton")
+            }
+            if firstEmpty == nil {
+                Button { viewModel.cameraKind = viewModel.nextPhotoKind } label: {
+                    Label { Text("treatmentFlow.photos.take") } icon: { Image(icon: .camera) }
+                }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("treatmentFlow.photos.takeButton")
+            }
+        }
+    }
+
+    private func small(_ photo: FlowPhoto) -> some View {
+        DataImage(data: photo.data.thumbnail)
+            .frame(width: side, height: side)
+            .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .overlay(alignment: .bottomLeading) { PhotoKindBadge(text: Text(photo.photo.kind.title)) }
+    }
+
+    private func menu(_ photo: FlowPhoto, @ViewBuilder label: () -> some View) -> some View {
         Menu {
             Picker(selection: kindBinding(photo), label: Text("treatmentFlow.photos.kind")) {
                 ForEach(PhotoKind.allCases, id: \.self) { Text($0.title).tag($0) }
@@ -93,12 +148,7 @@ struct VisitPhotosSection: View {
                 .accessibilityIdentifier("treatmentFlow.photos.deleteButton")
             }
         } label: {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                DataImage(data: photo.data.thumbnail)
-                    .frame(width: Self.tileWidth, height: Self.tileHeight)
-                    .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-                Text(photo.photo.kind.title).font(Typography.footnoteStrong).foregroundStyle(Palette.ink)
-            }
+            label()
         }
         .accessibilityLabel(Text(photo.photo.kind.title))
         .accessibilityHint(Text("treatmentFlow.photos.options"))

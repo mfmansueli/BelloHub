@@ -10,6 +10,8 @@ import CoreGraphics
 enum Radius {
     static let hero: CGFloat = 30
     static let card: CGFloat = 24
+    /// A bar that floats over the page with its own buttons (`VisitBottomBar`).
+    static let dock: CGFloat = 36
     static let tileSmall: CGFloat = 20
     static let tile: CGFloat = 18
     static let button: CGFloat = 18

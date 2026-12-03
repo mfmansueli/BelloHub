@@ -116,6 +116,12 @@ struct BeforeVisitSummary: Equatable, Sendable {
     /// How many of the short version's first lines are allergies and sensitivities.
     var briefAlerts: Int { alwaysWhole.count }
 
+    /// Only the allergies and sensitivities, in one line; nil when there are none.
+    func alert(in locale: Locale) -> String? {
+        let parts = alwaysWhole.map { ImportantToKnow.text(of: $0, in: locale) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     /// The short version starts with something to be careful about (an allergy or a sensitivity).
     var startsWithAlert: Bool { !alwaysWhole.isEmpty }
 

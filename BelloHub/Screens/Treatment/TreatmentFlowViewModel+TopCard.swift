@@ -97,10 +97,7 @@ extension TreatmentFlowViewModel {
 
     /// The names of the fields her template needs to finalize that are still empty, in form order.
     var missingFieldNames: [String] {
-        let missing = Set(issues.compactMap { issue -> String? in
-            if case .missingRequired(let key) = issue { return key }
-            return nil
-        })
+        let missing = missingKeys
         return fields.filter { missing.contains($0.key) }.map(\.name)
     }
 }

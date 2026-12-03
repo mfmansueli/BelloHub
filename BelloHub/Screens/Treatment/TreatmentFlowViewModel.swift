@@ -41,6 +41,8 @@ final class TreatmentFlowViewModel {
     /// The form's fields plus the recommendation, which only the voice path proposes.
     var reviewFields: [TreatmentFormField] = []
     var draft = TreatmentDraft()
+    /// What the form holds only while it is open (`TreatmentFlowViewModel+Line`).
+    var extras = VisitFormExtras()
     var locale = Locale.current
     /// The day and time the treatment happened; the appointment's start or now, and she can change it.
     var performedAt = Date()
@@ -124,6 +126,8 @@ final class TreatmentFlowViewModel {
     /// The service she had chosen before the booking brought its own; nil when the booking replaced none.
     var replacedService: Service?
     var bookingChoices: [Appointment] = []
+    /// The check-in reminder of a reaction to follow up; nil when notifications are off.
+    let remind: (@MainActor (UUID, UUID) async -> Void)?
     let now: @Sendable () -> Date
     /// The iPhone's own time zone, for the moments that happen on it (`phoneClock`).
     let phoneZone: @Sendable () -> TimeZone
@@ -150,6 +154,7 @@ final class TreatmentFlowViewModel {
         options: OptionCatalogService? = nil,
         appointments: AppointmentService? = nil,
         toasts: ToastService = ToastService(),
+        remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
@@ -166,6 +171,7 @@ final class TreatmentFlowViewModel {
         self.options = options
         self.appointments = appointments
         self.toasts = toasts
+        self.remind = remind
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now
@@ -343,9 +349,11 @@ final class TreatmentFlowViewModel {
         usedTranscript = true
         draftChanged()
     }
+}
 
-    // MARK: - Closing
+// MARK: - Closing
 
+extension TreatmentFlowViewModel {
     /// Stops everything that is running. Called when the flow closes.
     func tearDown() {
         listenTask?.cancel()
@@ -367,26 +375,5 @@ extension TreatmentFlowViewModel {
         services = all.filter(\.isActive)
         knownServiceIDs = Set(all.map(\.id))
         return all
-    }
-}
-
-// MARK: - Form layout
-
-extension TreatmentFlowViewModel {
-    /// Where each field goes on the form.
-    var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
-}
-
-// In an extension so the class body stays within SwiftLint's length.
-extension TreatmentFlowViewModel {
-    /// What went wrong, for the screen to say in her language.
-    enum Failure: Equatable {
-        case save
-        case photo
-        case organize
-        case delete
-        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
-        /// written in this visit.
-        case reuse(String)
     }
 }

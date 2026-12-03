@@ -9,6 +9,9 @@ import SwiftUI
 /// and what happened. The words are the caller's. At the accessibility sizes it is one column: the date, in the area's
 /// color, above the words, with a divider under it, because the date column would leave the words no room.
 ///
+/// With no date at all (`init(dot:isLast:content:)`) it is the line of fields of a visit (D163): the dot alone, at
+/// every text size, because it takes little room.
+///
 /// Rows stand in a stack with no spacing between them, so the line is unbroken. VoiceOver reads the date first when the
 /// caller combines the row.
 struct TimelineRow<Content: View>: View {
@@ -20,17 +23,33 @@ struct TimelineRow<Content: View>: View {
     let dot: TimelineDot
     /// The last row of its group: the line ends at its dot.
     var isLast = false
+    /// A line of fields or steps has no dates.
+    var hasDates = true
     @ViewBuilder let content: Content
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .title3) private var dateWidth: CGFloat = 36
 
-    static var dotSide: CGFloat { 10 }
     /// The dot's top, level with the first line of the words.
     @ScaledMetric(relativeTo: .body) private var dotTop: CGFloat = 6
 
     var body: some View {
-        if dynamicTypeSize.isAccessibilitySize { oneColumn } else { columns }
+        if !hasDates {
+            fieldRow
+        } else if dynamicTypeSize.isAccessibilitySize {
+            oneColumn
+        } else {
+            columns
+        }
+    }
+
+    private var fieldRow: some View {
+        HStack(alignment: .top, spacing: Spacing.row) {
+            TimelineMark(dot: dot, metrics: .field, isLast: isLast, dotTop: dotTop)
+            content
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, isLast ? 0 : Spacing.gutter)
+        }
     }
 
     private var columns: some View {
@@ -49,32 +68,10 @@ struct TimelineRow<Content: View>: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: date))
             .accessibilityHidden(date.isEmpty)
-            marker
+            TimelineMark(dot: dot, metrics: .dated, isLast: isLast, dotTop: dotTop)
             content
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.bottom, Spacing.lg)
-        }
-    }
-
-    private var marker: some View {
-        ZStack(alignment: .top) {
-            if !isLast {
-                Rectangle().fill(Palette.hairline).frame(width: 1).padding(.top, dotTop)
-            }
-            dotMark.padding(.top, dotTop)
-        }
-        .frame(width: Self.dotSide)
-        .accessibilityHidden(true)
-    }
-
-    @ViewBuilder
-    private var dotMark: some View {
-        if dot == .hollow {
-            // The page inside the ring, so the line does not show through it.
-            Circle().fill(Palette.surface).frame(width: Self.dotSide, height: Self.dotSide)
-                .overlay { Circle().strokeBorder(dot.color, lineWidth: 2) }
-        } else {
-            Circle().fill(dot.color).frame(width: Self.dotSide, height: Self.dotSide)
         }
     }
 
@@ -93,7 +90,15 @@ struct TimelineRow<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, Spacing.row)
-    }}
+    }
+}
+
+extension TimelineRow {
+    /// A row of a line of fields or steps: no date, only its dot.
+    init(dot: TimelineDot, isLast: Bool = false, @ViewBuilder content: () -> Content) {
+        self.init(day: nil, month: nil, date: "", dot: dot, isLast: isLast, hasDates: false, content: content)
+    }
+}
 
 #if DEBUG
 #Preview {

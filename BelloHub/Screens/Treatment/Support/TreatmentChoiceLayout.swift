@@ -5,19 +5,17 @@
 
 import Foundation
 
-/// How a list of her own options shows on the visit form (D108, owner rule 6): chips while they are few, every one a
-/// single tap with gloves on, and one row that pushes the list once they are more than `chipLimit`, when a wall of
-/// chips is slower to scan than a list with search. Used by her template's choice fields and the quick answers under a
-/// written field. Pure.
-enum TreatmentChoiceLayout: Equatable {
-    case chips
-    case list
+/// How a list of her own options shows on the visit form (D163, R3): a list with a check where she is, and "All
+/// options" when there are more than `inPlaceLimit`, which pushes the native list with search, swipe and every option.
+/// Used by her template's choice fields, the products and the quick answers under a written field. Pure.
+enum TreatmentChoiceLayout {
+    /// Up to this many options open in place; a chosen one always shows.
+    static let inPlaceLimit = 8
 
-    /// Up to this many options stay chips; one more and they become a pushed list.
-    static let chipLimit = 6
-
-    static func make(optionCount: Int) -> TreatmentChoiceLayout {
-        optionCount > chipLimit ? .list : .chips
+    /// The options that show in place: the first ones, and every chosen one after them.
+    static func inPlace(_ options: [String], isChosen: (String) -> Bool) -> [String] {
+        guard options.count > inPlaceLimit else { return options }
+        return options.enumerated().filter { $0.offset < inPlaceLimit || isChosen($0.element) }.map(\.element)
     }
 
     /// The options a pushed list shows: `base` in its order, then what is already chosen but not among them (a

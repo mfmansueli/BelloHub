@@ -60,7 +60,7 @@ struct FormRememberChange: View {
             )
         } else {
             TreatmentFieldInput(
-                field: field, value: $value, idPrefix: "formRemember.value", showsTitle: false, alwaysChips: true
+                field: field, value: $value, idPrefix: "formRemember.value", showsTitle: false
             )
         }
     }

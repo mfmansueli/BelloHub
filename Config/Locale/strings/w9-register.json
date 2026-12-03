@@ -1,0 +1,684 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "options.all",
+   "Link under a list of options that shows only the first ones; pushes the whole list. %lld is how many there are.",
+   "All options (%lld)",
+   "Todas as opções (%lld)",
+   "Todas as opções (%lld)",
+   "Todas las opciones (%lld)",
+   "Todas las opciones (%lld)",
+   "Tutte le opzioni (%lld)",
+   "Toutes les options (%lld)",
+   "Alle Optionen (%lld)",
+   "Tüm seçenekler (%lld)",
+   "Semua opsi (%lld)",
+   "सभी विकल्प (%lld)",
+   "كل الخيارات (%lld)"
+  ],
+  [
+   "productUnit.drops",
+   "Unit of a product's amount, after the number (\"3 drops\"), lower case, short. Written into the record.",
+   "drops",
+   "gotas",
+   "gotas",
+   "gotas",
+   "gotas",
+   "gocce",
+   "gouttes",
+   "Tropfen",
+   "damla",
+   "tetes",
+   "बूँद",
+   "قطرات"
+  ],
+  [
+   "productUnit.grams",
+   "Unit of a product's amount, after the number.",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "g",
+   "غ"
+  ],
+  [
+   "productUnit.milliliters",
+   "Unit of a product's amount, after the number.",
+   "mL",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "ml",
+   "مل"
+  ],
+  [
+   "productUnit.units",
+   "Unit of a product's amount, after the number (\"2 units\"), lower case, short.",
+   "units",
+   "unidades",
+   "unidades",
+   "unidades",
+   "unidades",
+   "unità",
+   "unités",
+   "Stück",
+   "adet",
+   "unit",
+   "यूनिट",
+   "وحدات"
+  ],
+  [
+   "toast.visitForm.reactionFailed",
+   "Toast after a visit was saved and the note about its reaction could not be. The visit itself is saved.",
+   "Visit saved. The reaction was not: report it from the visit.",
+   "Atendimento salvo. A reação não foi: registre pela visita.",
+   "Atendimento guardado. A reação não: registe-a na visita.",
+   "Cita guardada. La reacción no: regístrala desde la cita.",
+   "Visita guardada. La reacción no: regístrala desde la visita.",
+   "Visita salvata. La reazione no: segnalala dalla visita.",
+   "Visite enregistrée. Pas la réaction : notez-la depuis la visite.",
+   "Besuch gespeichert. Die Reaktion nicht: Trag sie beim Besuch ein.",
+   "Ziyaret kaydedildi. Reaksiyon kaydedilmedi: ziyaretten ekleyin.",
+   "Kunjungan tersimpan. Reaksinya belum: catat dari kunjungan.",
+   "विज़िट सहेजी गई। प्रतिक्रिया नहीं: उसे विज़िट से दर्ज करें।",
+   "تم حفظ الزيارة. لم يُحفظ رد الفعل: يمكن تسجيله من الزيارة."
+  ],
+  [
+   "toast.visitForm.repeated",
+   "Toast after Repeat on the visit form, with Undo: how many fields were filled from the last visit.",
+   {
+    "one": "%lld field repeated",
+    "other": "%lld fields repeated"
+   },
+   {
+    "one": "%lld campo repetido",
+    "other": "%lld campos repetidos"
+   },
+   {
+    "one": "%lld campo repetido",
+    "other": "%lld campos repetidos"
+   },
+   {
+    "one": "%lld campo repetido",
+    "other": "%lld campos repetidos"
+   },
+   {
+    "one": "%lld campo repetido",
+    "other": "%lld campos repetidos"
+   },
+   {
+    "one": "%lld campo ripetuto",
+    "other": "%lld campi ripetuti"
+   },
+   {
+    "one": "%lld champ repris",
+    "other": "%lld champs repris"
+   },
+   {
+    "one": "%lld Feld übernommen",
+    "other": "%lld Felder übernommen"
+   },
+   {
+    "*": "%lld alan tekrarlandı"
+   },
+   {
+    "*": "%lld kolom diulang"
+   },
+   {
+    "one": "%lld फ़ील्ड दोहराया गया",
+    "other": "%lld फ़ील्ड दोहराए गए"
+   },
+   {
+    "zero": "لم يتكرر أي حقل",
+    "one": "تكرر حقل واحد",
+    "two": "تكرر حقلان",
+    "few": "تكررت %lld حقول",
+    "many": "تكرر %lld حقلًا",
+    "other": "تكرر %lld حقل"
+   }
+  ],
+  [
+   "visitForm.bar.allFilled",
+   "Bottom bar of the visit form, beside the count, when every field has something. Very short.",
+   "All filled",
+   "Tudo preenchido",
+   "Tudo preenchido",
+   "Todo listo",
+   "Todo relleno",
+   "Tutto compilato",
+   "Tout rempli",
+   "Alles ausgefüllt",
+   "Hepsi dolu",
+   "Semua terisi",
+   "सब भर गया",
+   "اكتمل كل شيء"
+  ],
+  [
+   "visitForm.bar.count",
+   "VoiceOver for the ring of the visit form: how many fields have something, of how many.",
+   "%lld of %lld filled",
+   "%lld de %lld preenchidos",
+   "%lld de %lld preenchidos",
+   "%lld de %lld llenos",
+   "%lld de %lld rellenos",
+   "%lld di %lld compilati",
+   "%lld sur %lld remplis",
+   "%lld von %lld ausgefüllt",
+   "%2$lld alandan %1$lld tanesi dolu",
+   "%lld dari %lld terisi",
+   "%2$lld में से %1$lld भरे",
+   "%lld من %lld مكتملة"
+  ],
+  [
+   "visitForm.bar.missing",
+   "Bottom bar of the visit form after Finalize, above the name of the first field: how many needed fields are still empty.",
+   {
+    "one": "%lld missing",
+    "other": "%lld missing"
+   },
+   {
+    "one": "Falta %lld",
+    "other": "Faltam %lld"
+   },
+   {
+    "one": "Falta %lld",
+    "other": "Faltam %lld"
+   },
+   {
+    "one": "Falta %lld",
+    "other": "Faltan %lld"
+   },
+   {
+    "one": "Falta %lld",
+    "other": "Faltan %lld"
+   },
+   {
+    "one": "Manca %lld",
+    "other": "Mancano %lld"
+   },
+   {
+    "one": "%lld manquant",
+    "other": "%lld manquants"
+   },
+   {
+    "*": "%lld fehlen"
+   },
+   {
+    "*": "%lld eksik"
+   },
+   {
+    "*": "Kurang %lld"
+   },
+   {
+    "*": "%lld बाकी"
+   },
+   {
+    "*": "ينقص %lld"
+   }
+  ],
+  [
+   "visitForm.bar.next",
+   "Bottom bar of the visit form, above the name of the next empty field, and Next above the keyboard of the writing page.",
+   "Next",
+   "Próximo",
+   "Seguinte",
+   "Siguiente",
+   "Siguiente",
+   "Avanti",
+   "Suivant",
+   "Weiter",
+   "Sıradaki",
+   "Berikutnya",
+   "अगला",
+   "التالي"
+  ],
+  [
+   "visitForm.lastTime",
+   "Offer in an empty field of the visit form. %@ is what she wrote in this field on the last visit.",
+   "Last time: %@",
+   "Da última vez: %@",
+   "Da última vez: %@",
+   "La última vez: %@",
+   "La última vez: %@",
+   "L’ultima volta: %@",
+   "La dernière fois : %@",
+   "Letztes Mal: %@",
+   "Geçen sefer: %@",
+   "Terakhir: %@",
+   "पिछली बार: %@",
+   "المرة الماضية: %@"
+  ],
+  [
+   "visitForm.lastTime.use",
+   "Button beside what the last visit says: fills this field with it. Very short.",
+   "Use",
+   "Usar",
+   "Usar",
+   "Usar",
+   "Usar",
+   "Usa",
+   "Utiliser",
+   "Nehmen",
+   "Kullan",
+   "Pakai",
+   "इस्तेमाल करें",
+   "استخدام"
+  ],
+  [
+   "visitForm.menu",
+   "VoiceOver name of the ... button of the visit form.",
+   "More options",
+   "Mais opções",
+   "Mais opções",
+   "Más opciones",
+   "Más opciones",
+   "Altre opzioni",
+   "Plus d’options",
+   "Weitere Optionen",
+   "Diğer seçenekler",
+   "Opsi lainnya",
+   "और विकल्प",
+   "خيارات أخرى"
+  ],
+  [
+   "visitForm.menu.chooseRepeat",
+   "Menu of the visit form: opens the sheet where she ticks which parts of the last visit to repeat.",
+   "Choose what to repeat",
+   "Escolher o que repetir",
+   "Escolher o que repetir",
+   "Elegir qué repetir",
+   "Elegir qué repetir",
+   "Scegli cosa ripetere",
+   "Choisir quoi reprendre",
+   "Auswählen, was übernommen wird",
+   "Neyin tekrarlanacağını seç",
+   "Pilih yang diulang",
+   "क्या दोहराना है, चुनें",
+   "اختيار ما يتكرر"
+  ],
+  [
+   "visitForm.next.day",
+   "Option of Come back in: pick a day in the calendar.",
+   "A day",
+   "Um dia",
+   "Um dia",
+   "Un día",
+   "Un día",
+   "Un giorno",
+   "Un jour",
+   "Ein Tag",
+   "Bir gün",
+   "Tanggal tertentu",
+   "कोई दिन",
+   "يوم محدد"
+  ],
+  [
+   "visitForm.next.serviceDefault",
+   "Offer in Come back in: the interval saved in the service. %@ is like 4 weeks.",
+   "This service: %@",
+   "Este serviço: %@",
+   "Este serviço: %@",
+   "Este servicio: %@",
+   "Este servicio: %@",
+   "Questo servizio: %@",
+   "Cette prestation : %@",
+   "Diese Leistung: %@",
+   "Bu hizmet: %@",
+   "Layanan ini: %@",
+   "यह सेवा: %@",
+   "هذه الخدمة: %@"
+  ],
+  [
+   "visitForm.product.amount",
+   "Under a product used, before an amount is set: opens the units.",
+   "Amount",
+   "Quantidade",
+   "Quantidade",
+   "Cantidad",
+   "Cantidad",
+   "Quantità",
+   "Quantité",
+   "Menge",
+   "Miktar",
+   "Jumlah",
+   "मात्रा",
+   "الكمية"
+  ],
+  [
+   "visitForm.reaction.what",
+   "Title above the words of a reaction in the visit form.",
+   "What happened",
+   "O que aconteceu",
+   "O que aconteceu",
+   "Qué pasó",
+   "Qué pasó",
+   "Cosa è successo",
+   "Ce qui s’est passé",
+   "Was passiert ist",
+   "Ne oldu",
+   "Apa yang terjadi",
+   "क्या हुआ",
+   "ما الذي حدث"
+  ],
+  [
+   "visitForm.repeat.action",
+   "Button that copies the last visit's answers into the empty fields. One short verb.",
+   "Repeat",
+   "Repetir",
+   "Repetir",
+   "Repetir",
+   "Repetir",
+   "Ripeti",
+   "Reprendre",
+   "Übernehmen",
+   "Tekrarla",
+   "Ulangi",
+   "दोहराएँ",
+   "تكرار"
+  ],
+  [
+   "visitForm.repeat.count",
+   "After the day of the last visit: how many fields Repeat would fill.",
+   {
+    "one": "%lld field",
+    "other": "%lld fields"
+   },
+   {
+    "one": "%lld campo",
+    "other": "%lld campos"
+   },
+   {
+    "one": "%lld campo",
+    "other": "%lld campos"
+   },
+   {
+    "one": "%lld campo",
+    "other": "%lld campos"
+   },
+   {
+    "one": "%lld campo",
+    "other": "%lld campos"
+   },
+   {
+    "one": "%lld campo",
+    "other": "%lld campi"
+   },
+   {
+    "one": "%lld champ",
+    "other": "%lld champs"
+   },
+   {
+    "one": "%lld Feld",
+    "other": "%lld Felder"
+   },
+   {
+    "*": "%lld alan"
+   },
+   {
+    "*": "%lld kolom"
+   },
+   {
+    "*": "%lld फ़ील्ड"
+   },
+   {
+    "zero": "لا حقول",
+    "one": "حقل واحد",
+    "two": "حقلان",
+    "few": "%lld حقول",
+    "many": "%lld حقلًا",
+    "other": "%lld حقل"
+   }
+  ],
+  [
+   "visitForm.repeat.title",
+   "Card at the top of the visit form: offers to copy the last visit.",
+   "Repeat the last one?",
+   "Repetir o último?",
+   "Repetir o último?",
+   "¿Repetir la última?",
+   "¿Repetir la última?",
+   "Ripetere l’ultima?",
+   "Reprendre la dernière ?",
+   "Vom letzten Mal übernehmen?",
+   "Sonuncusu tekrarlansın mı?",
+   "Ulangi yang terakhir?",
+   "पिछला दोहराएँ?",
+   "تكرار آخر زيارة؟"
+  ],
+  [
+   "visitForm.row.close",
+   "VoiceOver hint of an open field on the visit form.",
+   "Closes the field",
+   "Fecha o campo",
+   "Fecha o campo",
+   "Cierra el campo",
+   "Cierra el campo",
+   "Chiude il campo",
+   "Ferme le champ",
+   "Schließt das Feld",
+   "Alanı kapatır",
+   "Menutup kolom",
+   "फ़ील्ड बंद करता है",
+   "يغلق الحقل"
+  ],
+  [
+   "visitForm.row.hint",
+   "VoiceOver hint of a closed field on the visit form.",
+   "Opens the field",
+   "Abre o campo",
+   "Abre o campo",
+   "Abre el campo",
+   "Abre el campo",
+   "Apre il campo",
+   "Ouvre le champ",
+   "Öffnet das Feld",
+   "Alanı açar",
+   "Membuka kolom",
+   "फ़ील्ड खोलता है",
+   "يفتح الحقل"
+  ],
+  [
+   "visitForm.row.needed",
+   "Under an empty field her template needs, after she tried to finalize.",
+   "Needed to finish",
+   "Necessário para finalizar",
+   "Necessário para finalizar",
+   "Necesario para finalizar",
+   "Necesario para finalizar",
+   "Serve per finalizzare",
+   "Nécessaire pour finaliser",
+   "Nötig zum Abschließen",
+   "Tamamlamak için gerekli",
+   "Perlu untuk menyelesaikan",
+   "पूरा करने के लिए ज़रूरी",
+   "مطلوب للإنهاء"
+  ],
+  [
+   "visitForm.row.new",
+   "Chip and gray line of a field she just made on the visit form. One word, lower case.",
+   "new",
+   "novo",
+   "novo",
+   "nuevo",
+   "nuevo",
+   "nuovo",
+   "nouveau",
+   "neu",
+   "yeni",
+   "baru",
+   "नया",
+   "جديد"
+  ],
+  [
+   "visitForm.row.number",
+   "Gray line of an empty number field of the visit form.",
+   "A number",
+   "Um número",
+   "Um número",
+   "Un número",
+   "Un número",
+   "Un numero",
+   "Un nombre",
+   "Eine Zahl",
+   "Bir sayı",
+   "Angka",
+   "एक संख्या",
+   "رقم"
+  ],
+  [
+   "visitForm.row.repeated",
+   "Under an answer that Repeat copied. %@ is the day of that visit, like 1 Dec.",
+   "Repeated from %@",
+   "Repetido de %@",
+   "Repetido de %@",
+   "Repetido del %@",
+   "Repetido del %@",
+   "Ripetuto dal %@",
+   "Repris du %@",
+   "Vom %@ übernommen",
+   "%@ ziyaretinden",
+   "Diulang dari %@",
+   "%@ से दोहराया",
+   "مكرر من %@"
+  ],
+  [
+   "visitForm.row.write",
+   "Gray line of an empty written field of the visit form: a touch opens the writing page.",
+   "Write here",
+   "Escreva aqui",
+   "Escreva aqui",
+   "Escribe aquí",
+   "Escribe aquí",
+   "Scrivi qui",
+   "Écrire ici",
+   "Hier schreiben",
+   "Buraya yazın",
+   "Tulis di sini",
+   "यहाँ लिखें",
+   "الكتابة هنا"
+  ],
+  [
+   "visitForm.service.askDetail",
+   "Under Which service was it? on the visit form.",
+   "The fields follow the service.",
+   "Os campos mudam conforme o serviço.",
+   "Os campos mudam conforme o serviço.",
+   "Los campos cambian según el servicio.",
+   "Los campos cambian según el servicio.",
+   "I campi cambiano con il servizio.",
+   "Les champs dépendent de la prestation.",
+   "Die Felder richten sich nach der Leistung.",
+   "Alanlar hizmete göre değişir.",
+   "Kolom mengikuti layanan.",
+   "फ़ील्ड सेवा के हिसाब से बदलते हैं।",
+   "تتغير الحقول حسب الخدمة."
+  ],
+  [
+   "visitForm.service.skip",
+   "Button under her services on the visit form: goes on with no service chosen.",
+   "Continue without a service",
+   "Continuar sem serviço",
+   "Continuar sem serviço",
+   "Continuar sin servicio",
+   "Continuar sin servicio",
+   "Continua senza servizio",
+   "Continuer sans prestation",
+   "Ohne Leistung weiter",
+   "Hizmet seçmeden devam et",
+   "Lanjut tanpa layanan",
+   "बिना सेवा के जारी रखें",
+   "المتابعة بدون خدمة"
+  ],
+  [
+   "visitForm.write.more",
+   "Box under a list of options: opens the page where she writes in her own words.",
+   "Write more",
+   "Escrever mais",
+   "Escrever mais",
+   "Escribir más",
+   "Escribir más",
+   "Scrivi altro",
+   "Écrire plus",
+   "Mehr schreiben",
+   "Daha fazla yaz",
+   "Tulis lagi",
+   "और लिखें",
+   "كتابة المزيد"
+  ],
+  [
+   "visitForm.write.previous",
+   "Above the keyboard of the writing page: the written field before this one.",
+   "Previous",
+   "Anterior",
+   "Anterior",
+   "Anterior",
+   "Anterior",
+   "Precedente",
+   "Précédent",
+   "Zurück",
+   "Önceki",
+   "Sebelumnya",
+   "पिछला",
+   "السابق"
+  ],
+  [
+   "visitForm.write.private",
+   "Under her own notes, and the gray line of the empty notes field.",
+   "Only you see this",
+   "Só você vê",
+   "Só a sua conta vê",
+   "Solo tú lo ves",
+   "Solo tú lo ves",
+   "Lo vedi solo tu",
+   "Visible par vous uniquement",
+   "Nur für dich sichtbar",
+   "Bunu yalnızca siz görürsünüz",
+   "Hanya kamu yang melihat",
+   "सिर्फ़ आपको दिखता है",
+   "يظهر لك فقط"
+  ],
+  [
+   "visitForm.write.prompt",
+   "Placeholder of the writing page of a visit field.",
+   "Write…",
+   "Escreva…",
+   "Escreva…",
+   "Escribe…",
+   "Escribe…",
+   "Scrivi…",
+   "Écrire…",
+   "Schreiben…",
+   "Yazın…",
+   "Tulis…",
+   "लिखें…",
+   "الكتابة…"
+  ]
+ ]
+}

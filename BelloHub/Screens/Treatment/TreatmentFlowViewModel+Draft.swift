@@ -144,6 +144,7 @@ extension TreatmentFlowViewModel {
         autosaveTask?.cancel()
         guard await persist(status: .finalized) else { return }
         autosave = .saved(now())
+        await saveReactionIncident()
         markClosingDone()
         path = [.saved]
     }

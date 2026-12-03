@@ -150,6 +150,11 @@ extension TreatmentFlowHost {
         let onRetry: () -> Void
         let onClose: () -> Void
 
+        /// Delete from the form's menu: the same last question as from the close question.
+        func askToDelete() {
+            deleteRequest = .delete(DraftToDelete(id: draftID))
+        }
+
         func body(content: Content) -> some View {
             content
                 .anchoredConfirmation(Text("visitForm.leave.title"), isPresented: $asksAboutDraft) {

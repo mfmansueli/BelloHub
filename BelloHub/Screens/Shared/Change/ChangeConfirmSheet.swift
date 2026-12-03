@@ -95,7 +95,7 @@ struct ChangeConfirmSheet<Content: View>: View {
 
     /// The field above names them, so the chips carry no title of their own.
     private func reasonChips(_ reason: Binding<String>) -> some View {
-        OptionChipsPicker(
+        OptionCheckList(
             title: Text("changeConfirm.reason"), options: reasonChoices,
             isSelected: { $0 == reason.wrappedValue },
             identifier: { "changeConfirm.reason.\(reasonChoices.firstIndex(of: $0) ?? 0)" },

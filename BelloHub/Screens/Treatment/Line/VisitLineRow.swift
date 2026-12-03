@@ -1,0 +1,133 @@
+//
+//  VisitLineRow.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// One field of the visit's line (D163, R1 and R2): its dot and its words; a touch opens it in place, with its answer
+/// under its name, and another touch closes it. Closed, it says what was answered or the first options in gray; the
+/// ones needed to finalize say so in words and in amber.
+struct VisitLineRow<Panel: View>: View {
+    let name: String
+    var value: String?
+    /// The first options of an empty field, in gray.
+    var hint: String?
+    /// A line of its own under the answer ("Repeated from 1 Dec").
+    var note: String?
+    /// "needed" beside the name, while it is empty.
+    var isRequired = false
+    var isMissing = false
+    var isRepeated = false
+    /// Made a moment ago from this form: a chip says so.
+    var isNew = false
+    var isOpen = false
+    /// Only she can read it; a locked record is only read.
+    var isReadOnly = false
+    var isLast = false
+    let identifier: String
+    /// The identifier of the "needed" mark.
+    var markIdentifier: String?
+    let onTap: () -> Void
+    @ViewBuilder let panel: Panel
+
+    @Environment(\.motionPolicy) private var policy
+
+    private var isFilled: Bool { value?.isEmpty == false }
+
+    var body: some View {
+        TimelineRow(dot: dot, isLast: isLast) {
+            if isOpen {
+                open.transition(MotionChange.rowTransition(policy: policy))
+            } else if isReadOnly {
+                words.accessibilityElement(children: .combine).accessibilityIdentifier(identifier)
+            } else {
+                Button(action: onTap) { words }
+                    .buttonStyle(.belloRow)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint(Text("visitForm.row.hint"))
+                    .accessibilityIdentifier(identifier)
+            }
+        }
+    }
+
+    private var dot: TimelineDot {
+        if isOpen { return .open }
+        if isMissing { return .needed }
+        if isFilled { return isRepeated ? .repeated : .area(.clients) }
+        return .hollow
+    }
+
+    // MARK: - Closed
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(verbatim: name)
+                .font(isFilled ? Typography.meta : Typography.bodyStrong)
+                .foregroundStyle(isFilled ? Palette.ink2 : Palette.ink)
+            if let value, isFilled {
+                Text(verbatim: value)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(Self.maxLines)
+                if let note { Text(verbatim: note).font(Typography.footnote).foregroundStyle(Palette.ink2) }
+            } else if isMissing {
+                Text("visitForm.row.needed").font(Typography.metaStrong).foregroundStyle(Palette.amberDeepText)
+            } else if let hint, !hint.isEmpty {
+                Text(verbatim: hint).font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .topLeading)
+        .contentShape(Rectangle())
+    }
+
+    /// A long note stays short on the line; opening it shows all of it.
+    private static var maxLines: Int { 6 }
+
+    // MARK: - Open
+
+    private var open: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Button(action: onTap) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                    VisitFieldLabel(
+                        name: name, isRequired: isRequired, isMissing: isMissing, identifier: markIdentifier
+                    )
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    if isNew { LabelBadge(text: Text("visitForm.row.new"), isQuiet: true) }
+                    Image(icon: .chevronDown)
+                        .iconFont(13, weight: .semibold)
+                        .foregroundStyle(Palette.ink2)
+                        .rotationEffect(.degrees(180))
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: Spacing.touchTarget)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityHint(Text("visitForm.row.close"))
+            .accessibilityIdentifier(identifier)
+            panel
+        }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
+        .belloCard()
+        .environment(\.isOnMist, false)
+    }
+}
+
+#if DEBUG
+#Preview {
+    VStack(spacing: 0) {
+        VisitLineRow(name: "Skin type", value: "Dry", identifier: "a", onTap: {}, panel: { EmptyView() })
+        VisitLineRow(name: "Technique", hint: "Peeling, extraction, LED…", identifier: "b", onTap: {},
+                     panel: { EmptyView() })
+        VisitLineRow(name: "Anamnesis", isMissing: true, isLast: true, identifier: "c", onTap: {},
+                     panel: { EmptyView() })
+    }
+    .padding()
+    .background(MistBackdrop())
+}
+#endif

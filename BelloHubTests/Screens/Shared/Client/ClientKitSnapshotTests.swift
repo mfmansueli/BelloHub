@@ -79,9 +79,9 @@ struct ClientKitSnapshotTests {
 
     @Test("Option chips wrap between whole words in every language, theme, text size and width")
     func optionChips() async {
-        await ComponentSnapshot("OptionChipsPicker")
+        await ComponentSnapshot("OptionCheckList")
             .state("several chosen, New option") { _ in
-                OptionChipsPicker(
+                OptionCheckList(
                     title: Text(verbatim: "Areas"),
                     options: ["Cheeks", "Forehead", "Neck and décolletage", "Around the eyes"],
                     isSelected: { $0 == "Cheeks" }, identifier: { "snapshot.\($0)" }, onTap: { _ in },
@@ -114,7 +114,7 @@ struct ClientKitSnapshotTests {
     }
 
     private static var emptyPicker: some View {
-        OptionChipsPicker(
+        OptionCheckList(
             title: Text(verbatim: "Allergies"), options: [], isSelected: { _ in false },
             identifier: { "snapshot.\($0)" }, onTap: { _ in },
             newOption: .init(

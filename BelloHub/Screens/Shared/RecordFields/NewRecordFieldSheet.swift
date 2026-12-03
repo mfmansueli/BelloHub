@@ -27,8 +27,8 @@ struct NewRecordFieldSheet: View {
 
     var body: some View {
         FieldEditorSheet(
-            mode: .add, viewModel: viewModel, place: request.place, showsServices: false, start: request.draft,
-            note: request.note.map { Text(verbatim: $0) }, onSaved: onCreated
+            mode: .add, viewModel: viewModel, place: request.place, showsServices: request.showsServices,
+            start: request.draft, note: request.note.map { Text(verbatim: $0) }, onSaved: onCreated
         )
         // Her fields as the vault has them now: another iPhone may have changed them since the app read them, and
         // adding one field saves the whole list.

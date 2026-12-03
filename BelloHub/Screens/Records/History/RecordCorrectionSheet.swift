@@ -70,7 +70,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     /// Which field, as chips (the prototype): every field the record can correct, one tap each.
     private func fieldChips(_ draft: RecordCorrectionDraft) -> some View {
         let fields = viewModel.editableFields
-        return OptionChipsPicker(
+        return OptionCheckList(
             title: Text("recordHistory.correction.field"),
             options: fields.map { $0.title(in: locale) },
             isSelected: { $0 == draft.field.title(in: locale) },
