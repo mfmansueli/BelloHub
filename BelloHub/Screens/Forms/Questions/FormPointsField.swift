@@ -15,6 +15,7 @@ struct FormPointsField: View {
     @Binding var points: Int
     let identifier: String
     @FocusState private var isFocused: Bool
+    @Environment(\.locale) private var locale
 
     private var clamped: Binding<Int> {
         Binding { points } set: { points = min(max($0, 0), CustomFormRules.maxOptionPoints) }
@@ -56,7 +57,8 @@ struct FormPointsField: View {
     }
 
     private func field(minWidth: CGFloat) -> some View {
-        TextField(value: clamped, format: .number) { spokenLabel }
+        // A field's format has its own locale: without the screen's, Arabic showed other digits here (D124).
+        TextField(value: clamped, format: .number.locale(locale)) { spokenLabel }
             .keyboardType(.numberPad)
             .multilineTextAlignment(.center)
             .font(Typography.bodyStrong)

@@ -40,9 +40,10 @@ struct InlineTextField: View {
 
     private var plain: some View {
         TextField(
-            text: axis == .vertical ? $text : oneParagraph, prompt: prompt?.foregroundStyle(Palette.ink2),
-            axis: .vertical
+            text: axis == .vertical ? $text : oneParagraph,
+            prompt: prompt?.foregroundStyle(Color.clear) ?? Text(verbatim: ""), axis: .vertical
         ) { label }
+            .wrappingPrompt(prompt, isShown: text.isEmpty)
             .font(font)
             .foregroundStyle(Palette.ink)
             .multilineTextAlignment(.leading)

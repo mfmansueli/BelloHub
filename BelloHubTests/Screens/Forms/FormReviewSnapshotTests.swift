@@ -60,6 +60,12 @@ struct FormReviewSnapshotTests {
             .state("questions and answers") { _ in
                 FormAnswersCard(rows: Array(content.answers.prefix(4)))
             }
+            .state("an answer that changed, in Latin letters") { _ in
+                FormComparedAnswerRow(row: .init(
+                    id: totalID, question: "Where does it feel driest?", before: "Cheeks", after: "Forehead, Cheeks",
+                    isSame: false
+                ))
+            }
             .sweep()
     }
 
