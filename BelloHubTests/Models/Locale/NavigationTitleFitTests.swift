@@ -21,11 +21,12 @@ struct NavigationTitleFitTests {
 
     /// Screens whose title is large (explicitly, or by default in their navigation stack).
     static let largeTitleKeys = [
-        "home.title", "main.tab.alerts", "main.tab.calendar", "main.tab.more"
+        "home.title", "main.tab.calendar"
     ]
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
+        "main.tab.alerts", "main.tab.more",
         "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
         "photoPost.title", "photoPost.handle.add",
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title", "formReview.title",

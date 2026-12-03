@@ -138205,7 +138205,7 @@
         },
         "en-GB" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Copy message and link"
           }
         },
@@ -138217,7 +138217,7 @@
         },
         "es-419" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Copy message and link"
           }
         },
@@ -139015,7 +139015,7 @@
         },
         "en-GB" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
           }
         },
@@ -139027,7 +139027,7 @@
         },
         "es-419" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
           }
         },
@@ -139105,7 +139105,7 @@
         },
         "en-GB" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
           }
         },
@@ -139117,7 +139117,7 @@
         },
         "es-419" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
           }
         },
