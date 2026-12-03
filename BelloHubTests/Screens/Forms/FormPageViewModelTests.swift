@@ -24,13 +24,19 @@ struct FormPageViewModelTests {
         )
     }
 
-    private func makePage(hasPro: Bool = true, links: FormLinkService? = nil) -> FormPageViewModel {
+    private func makeResponses() -> FormResponseService {
+        FormResponseService(source: { [repository] in repository }, now: { formsNow })
+    }
+
+    private func makePage(
+        hasPro: Bool = true, links: FormLinkService? = nil, responses: FormResponseService? = nil
+    ) -> FormPageViewModel {
         let forms = FormsService(
             repository: repository, access: { FormsAccess(hasPro: hasPro) }, now: { formsNow }
         )
         return FormPageViewModel(
             formID: makeID(1), forms: forms,
-            responses: FormResponseService(source: { [repository] in repository }, now: { formsNow }),
+            responses: responses ?? makeResponses(),
             links: links, clients: repository, toasts: nil
         )
     }
@@ -87,11 +93,14 @@ struct FormPageViewModelTests {
     @Test("Delete is offered only once links and answers are known to be none; deleting leaves the page")
     func delete() async throws {
         try await repository.save(makeSkinForm())
-        let unread = makePage()
+        let responses = makeResponses()
+        let page = makePage(links: makeLinks(), responses: responses)
+        await page.load()
+        #expect(page.actions != nil && page.actions?.delete == nil, "its answers are not counted yet")
+        await responses.load()
+        let unread = makePage(responses: responses)
         await unread.load()
         #expect(unread.actions != nil && unread.actions?.delete == nil, "its links are not known")
-        let page = makePage(links: makeLinks())
-        await page.load()
         let delete = try #require(page.actions?.delete)
         delete()
         let asked = try #require(page.deleting?.item)
@@ -104,7 +113,9 @@ struct FormPageViewModelTests {
     func keepsSent() async throws {
         try await repository.save(makeSkinForm())
         await repository.save(makeFormLink())
-        let page = makePage(links: makeLinks())
+        let responses = makeResponses()
+        await responses.load()
+        let page = makePage(links: makeLinks(), responses: responses)
         await page.load()
         #expect(page.actions != nil && page.actions?.delete == nil)
         await page.deleteNow(makeSkinForm())
