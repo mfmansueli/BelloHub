@@ -28,6 +28,8 @@ struct ClientEditView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
+    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     private let vault: VaultService
     private let toasts: ToastService?
     private let clientID: UUID
@@ -87,10 +89,13 @@ struct ClientEditView: View {
             // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.
             .task { await viewModel.load() }
             .belloSheet(isPresented: $showsMerge) {
-                ClientMergeSheet(keptID: clientID, vault: vault, profile: profile, toasts: toasts, onMerged: {
+                ClientMergeSheet(
+                    keptID: clientID, vault: vault, profile: profile, toasts: toasts, formLinks: formLinks,
+                    formResponses: formResponses
+                ) {
                     showsMerge = false
                     onMerged()
-                })
+                }
             }
             .recordSheet(item: $recordSheet)
             .alert(Text("clientForm.error.title"), isPresented: errorShown) {

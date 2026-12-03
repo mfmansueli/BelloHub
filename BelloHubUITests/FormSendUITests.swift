@@ -24,6 +24,7 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(url.waitToExist(timeout: 10), "the link's address shows in full")
         XCTAssertTrue(app.element("formLink.step.created").exists)
 
+        XCTAssertEqual(app.buttons["formLink.copyButton"].label, "Copy link", "VoiceOver hears what is copied")
         app.tapButton("formLink.copyButton")
         XCTAssertTrue(app.element("formLink.step.copied").waitToExist(timeout: 10), "copying is its own step")
         XCTAssertFalse(app.element("formLink.step.shared").exists, "copying is not sharing")
@@ -76,6 +77,28 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the form is not the one chosen")
         app.tapButton("formSend.createLinkButton")
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+    }
+
+    func testASwipeDownKeepsTheNoteSheIsWriting() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"])
+        app.openSettingsRow("more.formsRow")
+        app.openBoardForm()
+        app.tapButton("formPage.links")
+        let row = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'formLinks.row.' AND label CONTAINS 'Marina Costa'"
+        )).firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "no answered link")
+        row.tap()
+        app.tapButton("formLink.openAnswerButton")
+        XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10), "no answer")
+        app.typeIntoNote("Ask about sun", identifier: "formReview.note")
+
+        let top = app.navigationBars.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
+        top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 500)))
+
+        XCTAssertFalse(app.element("formReview.header").waitToVanish(timeout: 2), "the sheet went with her note")
+        app.scrollUntilHittable(app.element("formReview.note"))
+        XCTAssertEqual(app.element("formReview.note").value as? String, "Ask about sun")
     }
 
     func testWithoutAConnectionNoLinkIsMadeAndTryingAgainIsOffered() {
