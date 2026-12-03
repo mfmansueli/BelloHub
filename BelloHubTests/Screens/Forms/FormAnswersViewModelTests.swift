@@ -26,7 +26,7 @@ struct FormAnswersViewModelTests {
     @Test("Each answer says who, when and the points of its own version; the new ones are told apart")
     func rows() async throws {
         let ana = makeClient(name: "Ana")
-        _ = await repository.save(ana)
+        _ = try await repository.save(ana)
         try await repository.save(makeSkinForm())
         _ = await repository.importFormResponse(makeAnswer(reviewedAnswers, clientID: ana.id))
         _ = await repository.importFormResponse(makeAnswer(earlierAnswers, clientID: ana.id, reviewedAt: formsNow))

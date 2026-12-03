@@ -86,7 +86,7 @@ struct FormPageViewModelTests {
 
     @Test("The list of links says whose each one is, the waiting ones apart from the ended")
     func links() async throws {
-        _ = await repository.save(makeClient(id: makeID(500), name: "Ana"))
+        _ = try await repository.save(makeClient(id: makeID(500), name: "Ana"))
         await repository.save(makeFormLink(id: makeID(30)))
         var ending = makeFormLink(id: makeID(31))
         ending.cancelRequestedAt = formsNow
