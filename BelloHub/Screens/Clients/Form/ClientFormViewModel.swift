@@ -36,6 +36,8 @@ final class ClientFormViewModel {
     private(set) var isMissing = false
     /// Turns on after the first tap on Save, so a field she has not reached yet is not scolded.
     private(set) var showsValidation = false
+    /// The phones of the last tap on Save: their problem shows until she changes one of them.
+    private(set) var judgedPhones: [PhoneFieldValue] = []
     /// The first field with a problem when she tried to save, and how many times: the form brings it on screen and
     /// opens its keyboard.
     private(set) var reveal: (field: ClientFormField, count: Int)?
@@ -255,6 +257,10 @@ final class ClientFormViewModel {
     private func persist(archiving archived: Bool?, opensPaywall: Bool = true) async {
         guard !isSaving else { return }
         showsValidation = true
+        // "Try again" asks again: what was kept can be an answer of when the engine could not be loaded.
+        lastChecked = nil
+        draft = rules.refreshed(draft)
+        judgedPhones = [draft.phone, draft.confirmPhone]
         guard let client = clientToSave(archiving: archived) else {
             // Archive and Restore close their dialog before saving: without a word, a field with a problem higher up
             // made them do nothing at all (CLI-11). Save needs none, the fields say what is wrong.

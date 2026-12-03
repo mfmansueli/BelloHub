@@ -13,17 +13,18 @@ struct PhoneNumberField: View {
     let title: LocalizedStringResource
     @Binding var value: PhoneFieldValue
     let editor: PhoneFieldEditor
-    /// First in the country list: her business country.
-    let suggestedCountry: String?
     var error: LocalizedStringResource?
     /// Goes on the number field; the country control gets `<identifier>.countryMenu`, its list `.countryList` and the
-    /// problem `.error`.
+    /// problem `.error`, the note about a country that was not taken `.note`.
     let identifier: String
 
+    /// The value that kept its own country when she picked another one. The note about it goes away with the value.
+    @State private var keptItsCountry: PhoneFieldValue?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
-        PhoneFieldFrame(title: title, error: error, identifier: identifier) {
+        PhoneFieldFrame(title: title, note: note, error: error, identifier: identifier) {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: Spacing.sm) { parts }
             } else {
@@ -35,15 +36,36 @@ struct PhoneNumberField: View {
     @ViewBuilder
     private var parts: some View {
         PhoneCountryButton(
-            value: value, phones: editor.phones, suggestedCountry: suggestedCountry, identifier: identifier
-        ) { country in
-            value = editor.choosing(country, in: value)
-        }
+            value: value, phones: editor.phones, suggestedCountry: editor.suggestedCountry, identifier: identifier,
+            onChoose: choose
+        )
         PhoneTextBox(
             title: title, value: $value, prompt: prompt, error: error, identifier: identifier,
             composing: { editor.composing($1, in: $0) },
             edit: { editor.edited($0, by: PhoneFieldChange($1)) }
         )
+    }
+
+    private var note: LocalizedStringResource? {
+        keptItsCountry == value ? Self.ownCode(of: value) : nil
+    }
+
+    private static func ownCode(of value: PhoneFieldValue) -> LocalizedStringResource? {
+        guard let code = value.callingCode else { return nil }
+        let shown = BidiIsolate.wrapLeftToRight("+\(code)")
+        return LocalizedStringResource(
+            "phone.country.ownCode",
+            defaultValue: "The number starts with \(shown). Delete this code to choose another country."
+        )
+    }
+
+    private func choose(_ country: String) {
+        let chosen = editor.choosing(country, in: value)
+        value = chosen
+        keptItsCountry = chosen.country == country ? nil : chosen
+        if chosen.country != country, let note = Self.ownCode(of: chosen) {
+            AccessibilityNotification.Announcement(note.resolved(in: locale)).post()
+        }
     }
 
     private var prompt: LocalizedStringResource? {
@@ -59,8 +81,8 @@ struct PhoneNumberField: View {
 #Preview {
     @Previewable @State var value = PhoneFieldEditor(phones: JSPhoneEngine.shared).empty(in: "BR")
     PhoneNumberField(
-        title: "clientForm.phone", value: $value, editor: PhoneFieldEditor(phones: JSPhoneEngine.shared),
-        suggestedCountry: "BR", identifier: "preview.phone"
+        title: "clientForm.phone", value: $value,
+        editor: PhoneFieldEditor(phones: JSPhoneEngine.shared, suggestedCountry: "BR"), identifier: "preview.phone"
     )
     .padding()
     .background(Palette.bg)

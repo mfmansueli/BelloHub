@@ -533,6 +533,7 @@
   "phone.country.button": "البلد: {country}، {code}",
   "phone.country.code": "رمز البلد {code}. يرجى اختيار البلد.",
   "phone.country.none": "اختيار البلد",
+  "phone.country.ownCode": "يبدأ الرقم بـ {code}. يرجى حذف هذا الرمز لاختيار بلد آخر.",
   "phone.err.empty": "يرجى كتابة رقم الهاتف.",
   "phone.err.extra": "يرجى كتابة الرقم فقط، بلا تحويلة أو نص آخر.",
   "phone.err.incomplete": "الرقم غير مكتمل.",

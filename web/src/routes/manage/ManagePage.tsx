@@ -107,8 +107,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const [phone, setPhone] = useState(emptyPhone(toPhoneCountry(pro.regionCode)));
   const [confirmPhone, setConfirmPhone] = useState('');
   // What is on the screen now, read again after the number was checked.
-  const contact = useRef({ phone, confirmPhone, email: '' });
-  contact.current = { phone, confirmPhone, email: JSON.stringify([email, confirmEmail]) };
+  const contact = useRef({ phone, confirmPhone, email, confirmEmail });
+  contact.current = { phone, confirmPhone, email, confirmEmail };
   const confirming = useRef(false);
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
@@ -158,7 +158,10 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const showLate = actions.canReportLate && now <= endsAt;
 
   const attendNow = async (): Promise<void> => {
-    const written = contact.current.email;
+    const hasPhone = (): boolean => contact.current.phone.text.trim() !== '' || contact.current.confirmPhone.trim() !== '';
+    const checked = hasPhone() ? await checkCurrentPhone(() => ({ entry: contact.current.phone, confirm: contact.current.confirmPhone })) : null;
+    // Read after the wait: what is on the screen now is what is judged and sent.
+    const now = contact.current;
     const errors: {
       email?: string;
       confirmEmail?: string;
@@ -166,8 +169,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       confirmPhone?: string;
     } = {};
 
-    const trimmedEmail = email.trim().toLowerCase();
-    const trimmedConfirmEmail = confirmEmail.trim().toLowerCase();
+    const trimmedEmail = now.email.trim().toLowerCase();
+    const trimmedConfirmEmail = now.confirmEmail.trim().toLowerCase();
     const hasEmail = trimmedEmail.length > 0 || trimmedConfirmEmail.length > 0;
 
     if (hasEmail) {
@@ -179,14 +182,11 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       }
     }
 
-    const hasPhone = phone.text.trim() !== '' || confirmPhone.trim() !== '';
     let phoneE164: string | undefined;
-
-    if (hasPhone) {
-      const checked = await checkCurrentPhone(() => ({ entry: contact.current.phone, confirm: contact.current.confirmPhone }));
-      if (checked === null || written !== contact.current.email) return;
+    // The phone is optional: cleared while it was checked, there is none to send.
+    if (checked !== null && hasPhone()) {
       if (checked.ok) phoneE164 = checked.e164;
-      else errors[checked.field === 'phone' ? 'phone' : 'confirmPhone'] = phoneErrorText(t, locale, checked, contact.current.phone.country);
+      else errors[checked.field === 'phone' ? 'phone' : 'confirmPhone'] = phoneErrorText(t, locale, checked, now.phone.country);
     }
 
     setFieldErrors(errors);

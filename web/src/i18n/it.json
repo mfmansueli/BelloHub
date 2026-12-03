@@ -497,6 +497,7 @@
   "phone.country.button": "Paese: {country}, {code}",
   "phone.country.code": "Prefisso {code}. Scegli il Paese.",
   "phone.country.none": "Scegli il Paese",
+  "phone.country.ownCode": "Il numero inizia con {code}. Cancella questo prefisso per scegliere un altro Paese.",
   "phone.err.empty": "Scrivi il numero di telefono.",
   "phone.err.extra": "Scrivi solo il numero, senza interno né altro testo.",
   "phone.err.incomplete": "Il numero non è completo.",

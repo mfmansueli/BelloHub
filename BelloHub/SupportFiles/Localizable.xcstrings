@@ -250777,6 +250777,96 @@
         }
       }
     },
+    "phone.country.ownCode" : {
+      "comment" : "Phone field: she picked a country, but the number starts with the code of another one, so its country stays. The argument is the code (+33).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يبدأ الرقم بـ %@. احذف هذا الرمز لاختيار بلد آخر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Nummer beginnt mit %@. Lösche diese Vorwahl, um ein anderes Land zu wählen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The number starts with %@. Delete this code to choose another country."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The number starts with %@. Delete this code to choose another country."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El número empieza por %@. Borra este prefijo para elegir otro país."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El número empieza con %@. Borra este código para elegir otro país."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El número empieza con %@. Borra este código para elegir otro país."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le numéro commence par %@. Effacez cet indicatif pour choisir un autre pays."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नंबर %@ से शुरू होता है। दूसरा देश चुनने के लिए यह कोड मिटाएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nomor ini diawali %@. Hapus kode ini untuk memilih negara lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il numero inizia con %@. Cancella questo prefisso per scegliere un altro Paese."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O número começa com %@. Apague esse código para escolher outro país."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O número começa por %@. Apague este indicativo para escolher outro país."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numara %@ ile başlıyor. Başka bir ülke seçmek için bu kodu silin."
+          }
+        }
+      }
+    },
     "phone.country.title" : {
       "comment" : "Phone field: the country list's title, and the country control when no country is chosen.",
       "extractionState" : "manual",

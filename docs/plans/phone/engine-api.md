@@ -31,7 +31,11 @@ Never edit a generated file. Change web/phone-engine, then run `scripts/sync-pho
 
 ## edit
 
-Input: text, start, end (the selection before the key), replacement, action, country, chosen.
+Input: text, start, end (the selection before the key), replacement, action, country, chosen, suggested (a country or null).
+
+- suggested is where an empty field starts. A field left with no country by a shared code ("+1") goes back to it when the plus is deleted.
+- A complete foreign number after 00 or 011 becomes "+..." (paste and autofill: the code moves to the control). The control shows the country of the number that is saved.
+- Parse: digits in brackets late in the text are an extension ("030 123456 (9)"), and are refused.
 
 - action: insert, backspace, deleteForward, paste, autofill, cut, replaceAll.
 - backspace and deleteForward with an empty selection: the engine finds the digit to remove. Give the caret, not the range iOS proposes.
@@ -50,7 +54,7 @@ Files in the app bundle (flat): `phone-engine.js.txt`, `phone-data.json`, `phone
 2. `context.evaluateScript(engineText)`. It makes one global, `BelloPhone`.
 3. `BelloPhone.load(dataText)` answers the versions as JSON text, or null when the files do not match.
 4. Call with `invokeMethod`. Arguments are plain values in the order of the table; null is NSNull.
-   edit is `BelloPhone.edit(text, start, end, replacement, action, country, chosen)`.
+   edit is `BelloPhone.edit(text, start, end, replacement, action, country, chosen, suggested)`.
 5. parse, format, edit, countries and versions answer JSON text. same and example answer plain text. isCanonical answers a Bool. format and example answer null when there is nothing.
 6. Before load, or when a file is missing: parse answers the reason engineUnavailable; the others answer null, and isCanonical answers false. Show the text, never block.
 
@@ -74,7 +78,7 @@ const answer = await fetch(`${PHONE_DATA_PATH}55.json`);
 engine.addData('55', await answer.json());
 ```
 
-- Data files: web/public/phone/9.0.44-1/CODE.json. Load the code of the default country together with the engine.
+- Data files: web/public/phone/9.0.44-2/CODE.json. Load the code of the default country together with the engine.
 - **A missing file answers 200 with index.html**, because of the catch-all rewrite in web/hosting.json. Check the content type, or that `version` is a number, before addData.
 - The folder name has the versions, so a file never changes. Ask the coordinator for a long cache header for `/phone/**` in web/hosting.json and firebase/firebase.json. Without it they use no-cache and still work.
 - Keep each loaded code in memory. engine.hasData(code) tells what is there.
@@ -102,6 +106,6 @@ Each row has id, kind, purpose and metadata.
 | equal | a and b as [text, country], result |
 | structure | value, ok (isCanonical) |
 | asYouType | region and steps: [typed, shown]. The digits are typed one by one; shown is the field when typed is complete |
-| editing | before, action, replacement, country, chosen, after, countryAfter, chosenAfter, isInternational. The bar marks the caret; two bars mark a selection. For replaceAll the bar in replacement is the caret |
+| editing | before, action, replacement, country, chosen, after, countryAfter, chosenAfter, isInternational, sometimes suggested. The bar marks the caret; two bars mark a selection. For replaceAll the bar in replacement is the caret |
 
 The exact types are in web/phone-engine/fixtures/types.ts. identity rows must never change; plan rows may change with new metadata.

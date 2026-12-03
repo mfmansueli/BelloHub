@@ -6,7 +6,7 @@ import { useId, useState } from 'preact/hooks';
 
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
-import { callingCodeOfCountry, countryNames } from '../../lib/phone/countries';
+import { callingCodeOfCountry, countryNames, toPhoneCountry } from '../../lib/phone/countries';
 import type { PhoneEntry } from '../../lib/phone/entry';
 import { asksAreaCode, unbroken } from '../../lib/phone/hint';
 import { describedBy, FieldFrame } from '../FieldFrame';
@@ -28,14 +28,18 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
   const { t, locale } = useI18n();
   const id = useId();
   const [open, setOpen] = useState(false);
-  const { ref, engine, choose, handlers } = usePhoneInput({ entry: value, onChange, confirms: false });
+  // The text that kept its own country when she picked another one. The note about it goes away with the text.
+  const [kept, setKept] = useState<string | null>(null);
+  const start = toPhoneCountry(suggested);
+  const { ref, engine, choose, handlers } = usePhoneInput({ entry: value, onChange, confirms: false, suggested: start });
 
   const { country } = value;
   const ownCode = callingCodeOfCountry(country);
   // A text with its own plus shows that code; the country is named only when the code is its.
   const end = value.text.length;
-  const read = engine?.edit({ text: value.text, start: end, end, replacement: '', action: 'insert', country, chosen: value.chosen });
-  const code = read === undefined ? ownCode : read.callingCode;
+  const read = engine?.edit({ text: value.text, start: end, end, replacement: '', action: 'insert', country, chosen: value.chosen, suggested: start });
+  // Without the engine a text with a plus has a code nobody read yet: not the one of the country beside it.
+  const code = read === undefined ? (value.text.trim().startsWith('+') ? null : ownCode) : read.callingCode;
   const shownCode = code === null ? null : ltr(`+${code}`);
   const name = countryNames(locale);
   const buttonLabel =
@@ -45,7 +49,9 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
         ? t('phone.country.button', { country: name(country), code: shownCode })
         : t('phone.country.code', { code: shownCode });
   const example = country === null ? null : (engine?.example(country, 'mobile') ?? null);
+  const keptNote = kept === value.text && shownCode !== null ? t('phone.country.ownCode', { code: shownCode }) : undefined;
   const hint = ((): string | undefined => {
+    if (keptNote !== undefined) return keptNote;
     if (country === null || example === null || code !== ownCode) return undefined;
     return asksAreaCode(country)
       ? t('phone.hint.area', { country: name(country), example: ltr(unbroken(example)) })
@@ -87,6 +93,8 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
             {...handlers}
           />
         </div>
+        {/* Focus goes back to the country control, which the hint does not describe. */}
+        <span class="sr-only" role="status">{keptNote}</span>
         <CountrySheet
           open={open}
           onClose={() => {
@@ -96,7 +104,8 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
           suggested={suggested}
           testId={`${testId}-countries`}
           onChoose={(chosen) => {
-            choose(chosen);
+            const after = choose(chosen);
+            setKept(after.country === chosen ? null : after.text);
             setOpen(false);
           }}
         />

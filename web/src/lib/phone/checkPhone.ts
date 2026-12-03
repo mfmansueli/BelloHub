@@ -2,6 +2,7 @@
 // confirmation, so there is never more than one phone error on the screen.
 
 import type { Reason } from '../../../phone-engine/src/engine';
+import { callingCodeOfCountry } from './countries';
 import { samePhoneEntry, type PhoneEntry } from './entry';
 import type { PhoneLoader } from './loader';
 import { phones } from './phones';
@@ -28,6 +29,12 @@ export async function checkPhone(entry: PhoneEntry, confirm: string | null, load
   if (!read.ok) {
     return { ok: false, field: 'phone', reason: read.reason, ...(read.callingCode === undefined ? {} : { callingCode: read.callingCode }) };
   }
+  // With the engine, the field shows the country of a foreign number after 00. When it could not load until now, the
+  // field still shows another one, and what is sent must be what is shown: she is asked for the plus.
+  const shown = callingCodeOfCountry(entry.country);
+  if (!/^[^0-9]*[+＋]/.test(entry.text) && shown !== null && shown !== read.callingCode) {
+    return { ok: false, field: 'phone', reason: 'ambiguousPrefix' };
+  }
   if (confirm !== null) {
     const same = await loader.same(entry.text, entry.country, confirm, entry.country, 'client');
     if (same === null) return { ok: false, field: 'phone', reason: 'engineUnavailable' };
@@ -43,19 +50,14 @@ export interface PhoneOnScreen {
 
 const sameScreen = (a: PhoneOnScreen, b: PhoneOnScreen): boolean => samePhoneEntry(a.entry, b.entry) && a.confirm === b.confirm;
 
-const sameAnswer = (a: PhoneCheck, b: PhoneCheck): boolean =>
-  a.ok ? b.ok && a.e164 === b.e164 : !b.ok && a.field === b.field && a.reason === b.reason;
-
 /**
- * The check of what is on the screen, also when it changes while the engine loads. A text that was only formatted
- * meanwhile keeps its answer; one that now means something else has none (null): the tap is dropped, so an older number
- * is never sent and an error is never shown for a text she is writing.
+ * The check of what is on the screen. When it changes while the engine loads, the new text is checked instead: an older
+ * number is never sent, and a tap always has an answer. It ends, because each turn takes a change made by a person.
  */
-export async function checkCurrentPhone(read: () => PhoneOnScreen, loader: Pick<PhoneLoader, 'parse' | 'same'> = phones): Promise<PhoneCheck | null> {
-  const before = read();
-  const first = await checkPhone(before.entry, before.confirm, loader);
-  const after = read();
-  if (sameScreen(before, after)) return first;
-  const second = await checkPhone(after.entry, after.confirm, loader);
-  return sameScreen(after, read()) && sameAnswer(first, second) ? second : null;
+export async function checkCurrentPhone(read: () => PhoneOnScreen, loader: Pick<PhoneLoader, 'parse' | 'same'> = phones): Promise<PhoneCheck> {
+  for (;;) {
+    const before = read();
+    const answer = await checkPhone(before.entry, before.confirm, loader);
+    if (sameScreen(before, read())) return answer;
+  }
 }

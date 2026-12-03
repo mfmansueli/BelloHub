@@ -19,14 +19,23 @@ final class JSPhoneEngine: PhoneParsing {
     private enum State {
         case notLoaded
         case ready(JSValue)
-        case unavailable
+        case unavailable(since: ContinuousClock.Instant)
     }
 
+    /// A failed load is tried again by the next call, so "Try again" does. Not by every call: an import of 2,000 rows
+    /// asks in one go, and a key must stay fast. Shorter than the time between two taps.
+    static let pauseAfterFailure = Duration.milliseconds(300)
+
     private let files: @Sendable () -> PhoneEngineFiles?
+    private let now: @Sendable () -> ContinuousClock.Instant
     private let state = Mutex(State.notLoaded)
 
-    init(files: @escaping @Sendable () -> PhoneEngineFiles? = { .bundled() }) {
+    init(
+        files: @escaping @Sendable () -> PhoneEngineFiles? = { .bundled() },
+        now: @escaping @Sendable () -> ContinuousClock.Instant = { .now }
+    ) {
         self.files = files
+        self.now = now
     }
 
     /// Loads the engine off the main thread, at launch. A call that comes first loads it itself.
@@ -60,7 +69,7 @@ final class JSPhoneEngine: PhoneParsing {
     func edit(_ request: PhoneEditRequest) -> PhoneEditResult {
         object("edit", [
             .text(request.text), .number(request.start), .number(request.end), .text(request.replacement),
-            .text(request.action.rawValue), .text(request.country), .flag(request.chosen)
+            .text(request.action.rawValue), .text(request.country), .flag(request.chosen), .text(request.suggested)
         ]) ?? PhonePlainEdit.result(of: request)
     }
 
@@ -87,7 +96,7 @@ final class JSPhoneEngine: PhoneParsing {
         state.withLock { state in
             // JavaScriptCore's values are autoreleased: without a pool an import of 2,000 rows keeps them all.
             autoreleasepool {
-                if case .notLoaded = state { state = Self.load(files()) }
+                loadIfNeeded(&state)
                 guard case .ready(let engine) = state,
                       let answer = engine.invokeMethod(function, withArguments: arguments.map(\.value)),
                       answer.isString else { return nil }
@@ -96,12 +105,20 @@ final class JSPhoneEngine: PhoneParsing {
         }
     }
 
-    private static func load(_ files: PhoneEngineFiles?) -> State {
-        guard let files, let context = JSContext() else { return .unavailable }
+    private func loadIfNeeded(_ state: inout State) {
+        switch state {
+        case .ready: return
+        case .unavailable(let since) where since.duration(to: now()) < Self.pauseAfterFailure: return
+        case .notLoaded, .unavailable: state = Self.load(files()).map(State.ready) ?? .unavailable(since: now())
+        }
+    }
+
+    private static func load(_ files: PhoneEngineFiles?) -> JSValue? {
+        guard let files, let context = JSContext() else { return nil }
         context.evaluateScript(files.script)
         guard context.exception == nil, let engine = context.objectForKeyedSubscript("BelloPhone"), engine.isObject,
               let versions = engine.invokeMethod("load", withArguments: [files.data]), versions.isString
-        else { return .unavailable }
-        return .ready(engine)
+        else { return nil }
+        return engine
     }
 }

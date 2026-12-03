@@ -56,6 +56,8 @@ export interface EditingCase {
   readonly replacement: string;
   readonly country: string | null;
   readonly chosen: boolean;
+  /** The country the field starts in. No field: none. */
+  readonly suggested?: string;
   readonly after: string;
   readonly countryAfter: string | null;
   readonly chosenAfter: boolean;

@@ -53,7 +53,7 @@ const EXTENSION_WORDS = new Set(
 
 /** Number, one extension word, perhaps its digits: "3123-4567 ramal 9". */
 function announcesExtension(text: string): boolean {
-  const match = /^([^\p{L}\p{M}]*)([\p{L}\p{M}]+)[\s.:]*\d*$/u.exec(text.normalize('NFC'));
+  const match = /^([^\p{L}\p{M}]*)([\p{L}\p{M}]+)[\s.:]*\d*[\s)]*$/u.exec(text.normalize('NFC'));
   // Turkish İ becomes i plus a dot above in lower case.
   return (
     match !== null &&
@@ -63,6 +63,24 @@ function announcesExtension(text: string): boolean {
 }
 
 const countDigits = (text: string): number => text.replace(/\D/g, '').length;
+
+/**
+ * Digits in brackets are an area code or a trunk zero: "(11) 3123-4567", "+44 (0) 20 ...". After the number itself they
+ * are its extension or a second number. Where lengths vary (Germany, Italy) the joined digits are a valid number too, so
+ * the place decides: late in the text, or with no rest of a number behind them.
+ */
+function lateBracket(text: string): Reason | null {
+  // 00 + a code of three digits + an area of two: "00351 21 (0) ..." is the longest real beginning.
+  const beginning = text.startsWith('00') ? 7 : 6;
+  for (const match of text.matchAll(/\(([^()]*)/g)) {
+    const inside = countDigits(match[1] ?? '');
+    if (inside === 0) continue;
+    const before = countDigits(text.slice(0, match.index));
+    const after = countDigits(text.slice(match.index + match[0].length));
+    if (before > beginning || (before >= 5 && after < 4)) return inside >= 7 ? 'multipleNumbers' : 'extension';
+  }
+  return null;
+}
 
 /** A globally qualified tel: link, and nothing else: "tel:+33-6-12-34-56-78". */
 function cleanLink(text: string): Clean {
@@ -92,10 +110,16 @@ export function clean(input: string): Clean {
     return refuse(countDigits(text.slice(pause)) >= 7 ? 'multipleNumbers' : 'extension');
   }
   if (/[^\S ]/.test(text)) return refuse('multipleNumbers');
+  const bracket = lateBracket(text);
+  if (bracket !== null) return refuse(bracket);
 
   // "030/123456" is an area code. Later than that, or twice, a slash means a second number.
   const slash = text.indexOf('/');
   if (slash >= 0 && (text.indexOf('/', slash + 1) >= 0 || countDigits(text.slice(0, slash)) > 5))
+    return refuse('multipleNumbers');
+  // A long part with its own trunk zero is a whole number, so what comes before the slash is not its area code. Seven
+  // digits can still be the rest of an Italian mobile: "333/0123456".
+  if (slash >= 0 && /^\D*0/.test(text.slice(slash + 1)) && countDigits(text.slice(slash + 1)) >= 8)
     return refuse('multipleNumbers');
 
   const digits = text.replace(/\D/g, '');

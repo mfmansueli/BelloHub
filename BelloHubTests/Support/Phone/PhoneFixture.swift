@@ -41,6 +41,7 @@ struct PhoneFixture: Decodable, Sendable {
     let action: String?
     let replacement: String?
     let chosen: Bool?
+    let suggested: String?
     let after: String?
     let countryAfter: String?
     let chosenAfter: Bool?
@@ -50,7 +51,7 @@ struct PhoneFixture: Decodable, Sendable {
         case id, kind, purpose, input, region, ok, e164, reason, numberKind, national, international, country
         case first = "a"
         case second = "b"
-        case result, value, steps, before, action, replacement, chosen, after, countryAfter, chosenAfter
+        case result, value, steps, before, action, replacement, chosen, suggested, after, countryAfter, chosenAfter
         case isInternational
     }
 }

@@ -52,7 +52,7 @@ struct AboutStepView: View {
             PhoneNumberField(
                 title: "onb.about.whatsApp",
                 value: Binding(get: { viewModel.clientWhatsApp }, set: viewModel.setClientWhatsApp),
-                editor: viewModel.phoneEditor, suggestedCountry: viewModel.draft.regionCode,
+                editor: viewModel.phoneEditor,
                 error: PhoneFailureText.resource(
                     viewModel.clientWhatsAppFailure, country: viewModel.clientWhatsApp.country, locale: locale
                 ),

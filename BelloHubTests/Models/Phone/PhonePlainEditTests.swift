@@ -52,4 +52,17 @@ struct PhonePlainEditTests {
         let result = edit("|", .paste, "+33612345678")
         #expect(result.isInternational && result.country == "BR" && result.callingCode == nil && !result.chosen)
     }
+
+    @Test("A field with no country and no plus goes back to the suggested one")
+    func suggested() {
+        var request = PhoneEditRequest(
+            text: "+", start: 1, end: 1, replacement: "", action: .backspace, country: nil, chosen: false,
+            suggested: "BR"
+        )
+        #expect(PhonePlainEdit.result(of: request).country == "BR")
+        request.text = "+1"
+        request.start = 2
+        request.end = 2
+        #expect(PhonePlainEdit.result(of: request).country == nil)
+    }
 }

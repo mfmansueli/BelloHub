@@ -105,6 +105,29 @@ test.describe('typing a phone', () => {
     await expect(phone).toHaveValue('1');
   });
 
+  test('a 00 number shows its own country, a deleted +1 gives the country back, and a country not taken is explained', async ({ page, slugFor }) => {
+    const phone = await openYou(page, slugFor('maria'));
+    const code = page.getByTestId('phone-country');
+    // In Brazil 00 is followed by a carrier, so it is tried in Portugal.
+    await chooseCountry(page, 'phone', 'portugal', 'PT');
+    await phone.focus();
+    await page.keyboard.type('0033612345678');
+    await expect(code).toHaveText('+33');
+    await expect(phone).toHaveValue('+33 6 12 34 56 78');
+    await chooseCountry(page, 'phone', 'Brazil', 'BR');
+    await expect(code).toHaveText('+33');
+    await expect(page.locator('.field-hint').filter({ hasText: '+33' })).toBeVisible();
+    await phone.focus();
+    await page.keyboard.press('ControlOrMeta+a');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.type('+1');
+    await expect(code).toHaveText('+1');
+    await page.keyboard.press('Backspace');
+    await page.keyboard.press('Backspace');
+    await expect(phone).toHaveValue('');
+    await expect(code).toHaveText('+55');
+  });
+
   test('a cut takes the digits out and keeps the rest formatted', async ({ page, slugFor }) => {
     const phone = await openYou(page, slugFor('maria'));
     await phone.fill('11912345678');
@@ -316,6 +339,18 @@ test.describe('what is sent', () => {
     await page.getByTestId('confirm-phone').fill('11 91234 5678');
     await page.getByTestId('send-code').click();
     await expect(page.getByTestId('code')).toBeVisible();
+  });
+
+  test('a number edited and not sent is never used by the browser Forward', async ({ page, slugFor }) => {
+    await openYou(page, slugFor('maria'));
+    await fillYou(page);
+    await expect(page.getByTestId('code')).toBeVisible();
+    await page.goBack();
+    await page.getByTestId('phone').fill('11 96123 4567');
+    await page.goForward();
+    await expect(page.getByTestId('phone')).toHaveValue('(11) 96123-4567');
+    await expect(page.getByTestId('confirm-phone')).toHaveValue('');
+    await expect(page.getByTestId('code')).toHaveCount(0);
   });
 
   test('a second tap while the number is checked sends one code', async ({ page, guard, slugFor }) => {

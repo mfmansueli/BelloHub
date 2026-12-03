@@ -497,6 +497,7 @@
   "phone.country.button": "Land: {country}, {code}",
   "phone.country.code": "Landesvorwahl {code}. Wählen Sie das Land.",
   "phone.country.none": "Land wählen",
+  "phone.country.ownCode": "Die Nummer beginnt mit {code}. Löschen Sie diese Vorwahl, um ein anderes Land zu wählen.",
   "phone.err.empty": "Geben Sie die Telefonnummer ein.",
   "phone.err.extra": "Geben Sie nur die Nummer ein, ohne Durchwahl und ohne anderen Text.",
   "phone.err.incomplete": "Die Nummer ist nicht vollständig.",

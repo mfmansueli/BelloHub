@@ -25,6 +25,17 @@ enum BidiIsolate {
         return "\(leftToRightIsolate)\(text)\(popDirectionalIsolate)"
     }
 
+    /// Text from outside (a client's request) with no mark that changes the direction: an override draws a number with
+    /// its digits reversed, and a stray pop ends the isolate around it.
+    static func withoutDirectionMarks(_ text: String) -> String {
+        String(String.UnicodeScalarView(text.unicodeScalars.filter { scalar in
+            switch scalar.value {
+            case 0x061C, 0x200E, 0x200F, 0x202A...0x202E, 0x2066...0x2069: false
+            default: true
+            }
+        }))
+    }
+
     /// Removes the isolate marks, for places where they must not appear (plain-text export, `wa.me` text
     /// is the exception: WhatsApp renders them correctly, so messages keep them).
     static func strip(_ text: String) -> String {

@@ -40,6 +40,13 @@ describe('checkPhone', () => {
     }
   });
 
+  it('never sends a number of another country than the one shown (the engine came after the typing)', async () => {
+    expect(await checkPhone(entry('0033612345678', 'PT'), null, loader)).toEqual({ ok: false, field: 'phone', reason: 'ambiguousPrefix' });
+    expect(await checkPhone(entry('+33612345678', 'PT'), null, loader)).toMatchObject({ ok: true, e164: '+33612345678' });
+    expect(await checkPhone(entry('00351912345678', 'PT'), null, loader)).toMatchObject({ ok: true, e164: '+351912345678' });
+    expect(await checkPhone(entry('tel:+33-6-12-34-56-78', 'PT'), null, loader)).toMatchObject({ ok: true, e164: '+33612345678' });
+  });
+
   it('says it could not check when the engine does not load', async () => {
     const broken = createPhoneLoader({ importEngine: () => Promise.reject(new Error('x')), fetchData: () => Promise.reject(new Error('x')), index, timeoutMs: 20 });
     expect(await checkPhone(entry('(11) 91234-5678'), '(11) 91234-5678', broken)).toMatchObject({ ok: false, field: 'phone', reason: 'engineUnavailable' });
@@ -64,10 +71,23 @@ describe('checkCurrentPhone', () => {
     expect(await checkCurrentPhone(changes(screen('119123'), screen('(11) 9123')), loader)).toMatchObject({ ok: false, reason: 'incomplete' });
   });
 
-  it('drops the tap when the text now means something else: no old number, no error while she writes', async () => {
-    expect(await checkCurrentPhone(changes(screen('11912345678'), screen('11961234567')), loader)).toBeNull();
-    expect(await checkCurrentPhone(changes(screen('11912345678'), screen('1196')), loader)).toBeNull();
-    expect(await checkCurrentPhone(changes(screen('1196'), screen('11961234567')), loader)).toBeNull();
+  it('checks the new text when it changed meanwhile: never the old number, and always an answer', async () => {
+    expect(await checkCurrentPhone(changes(screen('11912345678'), screen('11961234567')), loader)).toMatchObject({ ok: true, e164: '+5511961234567' });
+    expect(await checkCurrentPhone(changes(screen('11912345678'), screen('1196')), loader)).toMatchObject({ ok: false, reason: 'incomplete' });
+    expect(await checkCurrentPhone(changes(screen('1196'), screen('11961234567')), loader)).toMatchObject({ ok: true, e164: '+5511961234567' });
+    const moved = changes(screen('11912345678', '11912345678'), screen('11961234567', '11912345678'));
+    expect(await checkCurrentPhone(moved, loader)).toMatchObject({ ok: false, field: 'confirm', reason: 'different' });
+  });
+
+  it('goes on while the text changes, and answers for the last one', async () => {
+    const texts = ['1', '11', '119', '11912345678'];
+    let reads = 0;
+    const check = await checkCurrentPhone(() => {
+      const text = texts[Math.min(Math.floor((reads + 1) / 2), texts.length - 1)] ?? '';
+      reads += 1;
+      return screen(text);
+    }, loader);
+    expect(check).toMatchObject({ ok: true, e164: '+5511912345678' });
   });
 });
 

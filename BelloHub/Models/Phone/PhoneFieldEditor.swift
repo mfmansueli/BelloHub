@@ -8,6 +8,9 @@
 struct PhoneFieldEditor: Sendable {
     let phones: any PhoneParsing
     var purpose = PhonePurpose.client
+    /// Her business country: where a field starts, first in the country list, and where the field goes back to when a
+    /// shared code ("+1") that left it with no country is deleted.
+    var suggestedCountry: String?
 
     // MARK: - Starting
 
@@ -16,12 +19,23 @@ struct PhoneFieldEditor: Sendable {
         typed("", country: country, isCountryChosen: false)
     }
 
+    /// The same, in the country a new field starts in.
+    func empty() -> PhoneFieldValue {
+        empty(in: suggestedCountry)
+    }
+
     /// A text as a form kept it (a resumed setup): shown again as the engine writes it.
     func typed(_ text: String, country: String?, isCountryChosen: Bool) -> PhoneFieldValue {
+        read(text, country: country, isCountryChosen: isCountryChosen, suggested: suggestedCountry)
+    }
+
+    private func read(
+        _ text: String, country: String?, isCountryChosen: Bool, suggested: String?
+    ) -> PhoneFieldValue {
         let end = text.utf16.count
         return answer(PhoneEditRequest(
             text: text, start: end, end: end, replacement: "", action: .insert, country: country,
-            chosen: isCountryChosen
+            chosen: isCountryChosen, suggested: suggested
         )).value
     }
 
@@ -47,7 +61,9 @@ struct PhoneFieldEditor: Sendable {
     /// The field after a change. One that changes nothing (Backspace in an empty field) leaves a stored number
     /// untouched.
     func edited(_ value: PhoneFieldValue, by change: PhoneFieldChange) -> PhoneFieldEdit {
-        let edit = answer(request(value, change, country: value.country, chosen: value.isCountryChosen))
+        var request = request(value, change, country: value.country, chosen: value.isCountryChosen)
+        request.suggested = suggestedCountry
+        let edit = answer(request)
         return edit.value.country == value.country ? untouched(value, by: change, else: edit) : edit
     }
 
@@ -81,7 +97,22 @@ struct PhoneFieldEditor: Sendable {
         return value
     }
 
-    /// She picked a country: the digits stay and are read there.
+    /// What she typed while the engine could not be loaded, as the engine reads it now: the country beside the number
+    /// is the one of the number that is saved. Any other value stays as it is.
+    func refreshed(_ value: PhoneFieldValue) -> PhoneFieldValue {
+        guard value.stored == nil, value.callingCode == nil, !value.isEmpty else { return value }
+        return typed(value.text, country: value.country, isCountryChosen: value.isCountryChosen)
+    }
+
+    /// The same for the confirmation of `phone`.
+    func refreshed(_ confirmation: PhoneFieldValue, confirming phone: PhoneFieldValue) -> PhoneFieldValue {
+        guard confirmation.stored == nil, confirmation.callingCode == nil, !confirmation.isEmpty
+        else { return confirmation }
+        return confirming(confirmation.text, phone)
+    }
+
+    /// She picked a country: the digits stay and are read there. A text that names its own country ("+33 ...") keeps
+    /// it, and the field says why: without the code the digits would be another number.
     func choosing(_ country: String, in value: PhoneFieldValue) -> PhoneFieldValue {
         guard country != value.country else {
             var same = value
@@ -94,7 +125,11 @@ struct PhoneFieldEditor: Sendable {
     /// The confirmation after the number's field changed: it is always read in that field's country.
     func following(_ phone: PhoneFieldValue, in confirmation: PhoneFieldValue) -> PhoneFieldValue {
         guard confirmation.country != phone.country else { return confirmation }
-        return controlled(typed(confirmation.text, country: phone.country, isCountryChosen: true), by: phone)
+        return confirming(confirmation.text, phone)
+    }
+
+    private func confirming(_ text: String, _ phone: PhoneFieldValue) -> PhoneFieldValue {
+        controlled(read(text, country: phone.country, isCountryChosen: true, suggested: nil), by: phone)
     }
 
     /// An old number the rules refuse now is not written as the engine groups it, so a key that does nothing would

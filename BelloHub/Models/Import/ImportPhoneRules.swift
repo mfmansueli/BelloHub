@@ -46,8 +46,11 @@ enum ImportPhoneRules {
     }
 
     /// The numbers written in one spreadsheet cell: "11 98765-4321 / 11 3333-4444" is two numbers. A slash, semicolon,
-    /// bar, comma or line break separates numbers, but a few digits after a comma or semicolon are an extension or a
-    /// pause of the number before them: they stay with it, so the whole text is refused instead of losing them.
+    /// bar, comma or line break separates numbers, except where a cut would lose digits or make another number:
+    /// - a few digits after a comma, a semicolon or a slash ("3123-4567,9", "3123-4567/68") stay with the number before
+    ///   them, so the whole text is refused;
+    /// - an area code stays with what follows it. "0664/1234567" is one number; cut, its end would be read as a number
+    ///   of Vienna. After another separator ("0664, 1234567") the whole text is refused.
     static func numbers(inCell cell: String) -> [ImportPhoneNumber] {
         if isSpreadsheetNumber(cell) { return [ImportPhoneNumber(cell)] }
         var pieces: [String] = []
@@ -56,8 +59,7 @@ enum ImportPhoneRules {
         func close() {
             guard !isBlank(piece) else { return }
             let digits = DigitNormalizer.digitsOnly(piece).count
-            if let last = pieces.indices.last, gap.contains(where: { ",;".contains($0) }),
-               extensionDigits.contains(digits) {
+            if let last = pieces.indices.last, isTail(digits: digits, after: gap) {
                 pieces[last] += gap + piece
             } else {
                 pieces.append(piece)
@@ -67,6 +69,10 @@ enum ImportPhoneRules {
         }
         for character in cell {
             if character.isNewline || "/;|,".contains(character) {
+                if isStart(piece, before: character) {
+                    piece.append(character)
+                    continue
+                }
                 close()
                 // Nothing but spaces since the last separator: part of the gap, as in "11 3123-4567, ,9".
                 gap += piece + String(character)
@@ -79,8 +85,20 @@ enum ImportPhoneRules {
         return pieces.map { ImportPhoneNumber($0) }
     }
 
-    /// No country has a whole number this short that a person is reached by.
-    private static let extensionDigits = 1...4
+    /// Whether a piece is the end of the number before it. No country has a whole number this short that a person is
+    /// reached by. A slash also joins a longer end ("3123-4567/34568"): a number after it would be a whole one.
+    private static func isTail(digits: Int, after gap: String) -> Bool {
+        if gap.contains("/") { return (1...6).contains(digits) }
+        return gap.contains(where: { ",;".contains($0) }) && (1...4).contains(digits)
+    }
+
+    /// Whether a piece is the start of the number after the separator: at most an area code, as the engine counts it.
+    /// Only a slash joins one; before another separator it must look like one ("0664", "(030)", "+43").
+    private static func isStart(_ piece: String, before separator: Character) -> Bool {
+        guard (1...5).contains(DigitNormalizer.digitsOnly(piece).count) else { return false }
+        let first = DigitNormalizer.ascii(piece).first { !$0.isWhitespace }
+        return separator == "/" || first.map { "0(+".contains($0) } == true
+    }
 
     /// A quantity the spreadsheet made of a phone: scientific notation, or a decimal tail. The second one matters most:
     /// where numbers vary in length (Italy, Germany), "0212345678.0" reads as another valid number.

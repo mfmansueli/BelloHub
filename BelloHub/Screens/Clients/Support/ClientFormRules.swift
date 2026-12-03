@@ -8,12 +8,12 @@ import Foundation
 /// The rules of the new-client and edit-client forms with no UI: what is wrong with a draft, how a draft becomes a
 /// `Client`, and whether a draft changed. One owner (CLAUDE.md section 2): the screens and the ViewModel only ask here.
 ///
-/// A name is required. A new client needs a phone, typed twice (D62-2); an edit may clear it. The phone has to be a
-/// real number of the country beside it, which starts as the **business region**, and is kept in international form.
-/// Its one problem is shown next to its field: first a bad number, then a confirmation that is another number. A stored
-/// number she does not touch is never read again (`PhoneFieldEditor`). The e-mail is optional (D62-2, CLI-02):
-/// only an e-mail she typed has to be confirmed, and it is only checked lightly, so a strict check never turns a
-/// harmless typo into a blocked save.
+/// A name is required. A new client needs a phone, typed twice (D62-2); an edit may clear it, in both fields. The phone
+/// has to be a real number of the country beside it, which starts as the **business region**, and is kept in
+/// international form. Its one problem is shown next to its field: first a bad number, then a confirmation that is
+/// another number. A stored number she does not touch is never read again (`PhoneFieldEditor`). The e-mail is optional
+/// (D62-2, CLI-02): only an e-mail she typed has to be confirmed, and it is only checked lightly, so a strict check
+/// never turns a harmless typo into a blocked save.
 struct ClientFormRules: Sendable {
     enum Issue: Hashable, Sendable {
         case nameMissing
@@ -25,16 +25,13 @@ struct ClientFormRules: Sendable {
         case birthday(BirthdayInput.Problem)
     }
 
-    /// The rules of the two phone fields, which draw with the same ones.
+    /// The rules of the two phone fields, which draw with the same ones. A new field starts in the business region.
     let editor: PhoneFieldEditor
-    /// The professional's business region: the country a phone field starts in.
-    let suggestedCountry: String?
 
     /// `regionCode` is the business region (`ProfessionalProfile.regionCode`). Without a known one the field starts
     /// with no country and asks for it: guessing one would save a number nobody can call.
     init(phones: any PhoneParsing, regionCode: String?) {
-        editor = PhoneFieldEditor(phones: phones)
-        suggestedCountry = regionCode?.uppercased()
+        editor = PhoneFieldEditor(phones: phones, suggestedCountry: regionCode?.uppercased())
     }
 
     // MARK: - Validation
@@ -48,6 +45,9 @@ struct ClientFormRules: Sendable {
         if draft.phone.isEmpty {
             if original == nil {
                 found.append(.phoneMissing)
+            } else if !draft.confirmPhone.isEmpty {
+                // One field cleared can be a slip: the number is only removed when both are empty.
+                found.append(.phoneMismatch)
             }
         } else {
             // One problem at a time: a number that cannot be read has nothing to compare.
@@ -131,13 +131,13 @@ struct ClientFormRules: Sendable {
 
     /// The draft a new client starts from: empty, in the business region.
     func newDraft() -> ClientFormDraft {
-        let phone = editor.empty(in: suggestedCountry)
+        let phone = editor.empty()
         return ClientFormDraft(phone: phone, confirmPhone: phone)
     }
 
     /// The draft the edit form starts from, with the stored number in both phone fields.
     func draft(for client: Client) -> ClientFormDraft {
-        let phone = client.phoneE164.map(editor.showing) ?? editor.empty(in: suggestedCountry)
+        let phone = client.phoneE164.map(editor.showing) ?? editor.empty()
         let email = client.email ?? ""
         return ClientFormDraft(
             name: client.name, phone: phone, confirmPhone: phone, email: email, confirmEmail: email,
@@ -152,6 +152,14 @@ struct ClientFormRules: Sendable {
         var draft = draft
         draft.phone = phone
         draft.confirmPhone = editor.following(phone, in: draft.confirmPhone)
+        return draft
+    }
+
+    /// `draft` with the phones read again after the engine could not be loaded while she typed them.
+    func refreshed(_ draft: ClientFormDraft) -> ClientFormDraft {
+        var draft = draft
+        draft.phone = editor.refreshed(draft.phone)
+        draft.confirmPhone = editor.refreshed(draft.confirmPhone, confirming: draft.phone)
         return draft
     }
 

@@ -18,13 +18,15 @@ interface Options {
   readonly onChange: (entry: PhoneEntry) => void;
   /** The confirmation follows the country of the first field and never changes it. */
   readonly confirms: boolean;
+  /** Where the field goes back to when a shared code ("+1") that left it with no country is deleted. */
+  readonly suggested: string | null;
 }
 
 export interface PhoneInput {
   readonly ref: RefObject<HTMLInputElement>;
   readonly engine: ReturnType<typeof usePhoneEngine>['engine'];
-  /** She picked a country in the list. */
-  readonly choose: (country: string) => void;
+  /** She picked a country in the list. The answer is the field after it: a text with its own code keeps its country. */
+  readonly choose: (country: string) => PhoneEntry;
   readonly handlers: {
     readonly onInput: (event: TargetedInputEvent<HTMLInputElement>) => void;
     readonly onKeyDown: (event: TargetedKeyboardEvent<HTMLInputElement>) => void;
@@ -34,7 +36,7 @@ export interface PhoneInput {
 
 const KEEP: Pick<FieldEdit, 'replacement' | 'action'> = { replacement: '', action: 'insert' };
 
-export function usePhoneInput({ entry, onChange, confirms }: Options): PhoneInput {
+export function usePhoneInput({ entry, onChange, confirms, suggested }: Options): PhoneInput {
   const ref = useRef<HTMLInputElement>(null);
   // What the listeners read: the newest entry, also between a change and its render.
   const live = useRef(entry);
@@ -79,7 +81,7 @@ export function usePhoneInput({ entry, onChange, confirms }: Options): PhoneInpu
   function apply(raw: FieldEdit, from: PhoneEntry): void {
     const edit = confirms ? confirmEdit(raw) : raw;
     // Not the state: this also runs the moment the engine arrives, before the render that shows it.
-    const answer: EditResult | undefined = phones.current()?.edit({ ...edit, country: from.country, chosen: from.chosen });
+    const answer: EditResult | undefined = phones.current()?.edit({ ...edit, country: from.country, chosen: from.chosen, suggested });
     if (answer === undefined) {
       // No engine yet: the text as the browser has it, and nothing is lost.
       const text = edit.text.slice(0, edit.start) + edit.replacement + edit.text.slice(edit.end);
@@ -106,12 +108,13 @@ export function usePhoneInput({ entry, onChange, confirms }: Options): PhoneInpu
     if (confirms) onReady();
   }, [confirms, entry.country, onReady]);
 
-  const choose = (country: string): void => {
+  const choose = (country: string): PhoneEntry => {
     history.record(moment());
     const { text } = live.current;
     const picked: PhoneEntry = { text, country, chosen: true };
     const end = text.length;
     apply({ text, start: end, end, ...KEEP }, picked);
+    return live.current;
   };
 
   const restore = (found: FieldMoment | null): void => {

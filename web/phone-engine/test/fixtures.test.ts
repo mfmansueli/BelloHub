@@ -128,6 +128,7 @@ describe.each(sides)('fixtures, $name', (side) => {
       action: row.action,
       country: row.country,
       chosen: row.chosen,
+      suggested: row.suggested ?? null,
     });
     const after = marked(row.after);
     expect(answer).toMatchObject({

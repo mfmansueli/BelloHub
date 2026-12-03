@@ -5,7 +5,7 @@ import { AsYouType, type CountryCode as LibraryCountry, type MetadataJson } from
 import { clean, MAX_INPUT, plainCharacter } from './clean';
 import { showNumber } from './format';
 import { surelyCountry, type Numbering, type Reading } from './numbering';
-import { parse, readInternational } from './parse';
+import { parse, readInternational, readNational } from './parse';
 import type { CodeData, EditAction, EditInput, EditResult } from './types';
 
 interface Draft {
@@ -123,18 +123,23 @@ export function edit(numbering: Numbering, input: EditInput): EditResult {
     numbering.codeOfCountry(input.country) === null
       ? { country: null, chosen: false }
       : { country: input.country, chosen: input.chosen };
+  // A shared code can leave the control with no country. With no plus in the field any more, that code is gone: the
+  // suggestion is back, so an empty field always has a country.
+  const suggested = numbering.codeOfCountry(input.suggested) === null ? null : (input.suggested ?? null);
+  const withoutPlus: Control = control.country === null ? { country: suggested, chosen: false } : control;
   const draft = applyKey(input);
   const cleaned = clean(draft.text);
   if (!cleaned.ok) {
-    if (cleaned.reason === 'empty') return result(numbering, control, { text: '', caret: 0 }, null);
+    if (cleaned.reason === 'empty') return result(numbering, withoutPlus, { text: '', caret: 0 }, null);
     if (cleaned.reason === 'incomplete' && countSignificant(draft.text) === 1)
       return result(numbering, control, { text: '+', caret: draft.caret > 0 ? 1 : 0 }, '');
     // A text the engine does not read stays as it is: dropping a part would make another number.
-    return result(numbering, control, draft, internationalDigits(draft.text));
+    const own = internationalDigits(draft.text);
+    return result(numbering, own === null ? withoutPlus : control, draft, own);
   }
   const { digits } = cleaned;
   if (cleaned.international) return editInternational(numbering, input.action, control, draft, digits);
-  return editNational(numbering, input.action, control, draft, digits);
+  return editNational(numbering, input.action, withoutPlus, draft, digits);
 }
 
 /** The digits after a leading plus in a text that could not be read, so the control can still show its code. */
@@ -162,7 +167,19 @@ function editNational(
     if (read.ok && read.e164 === `+${digits}` && roundTrips(numbering, read.national, country, read.e164))
       return collapsed(numbering, draft, read.national, country);
   }
-  return masked(numbering, control, draft, maskNational(data, code, country, digits), null);
+  const { reading, international } = readNational(numbering, digits, country, code);
+  // The control shows the country of the number that will be saved: 0033 6 ... in a Portuguese field is French.
+  if (international !== null && reading.ok && reading.code !== code)
+    return editInternational(numbering, action, control, withPlus(draft, digits, international), international);
+  const missing = !reading.ok && reading.reason === 'needsData' ? reading.code : null;
+  return masked(numbering, control, draft, maskNational(data, code, country, digits), null, missing);
+}
+
+/** The draft with a plus in place of its international prefix. The caret keeps the digits it had on its left. */
+function withPlus(draft: Draft, digits: string, international: string): Draft {
+  const before = countSignificant(draft.text.slice(0, draft.caret));
+  const prefix = digits.length - international.length;
+  return { text: `+${international}`, caret: before === 0 ? 0 : 1 + Math.max(before - prefix, 0) };
 }
 
 function editInternational(

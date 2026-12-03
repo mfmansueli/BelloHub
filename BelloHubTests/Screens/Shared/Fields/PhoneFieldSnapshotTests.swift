@@ -13,14 +13,15 @@ import Testing
 @MainActor
 @Suite("Phone field snapshots")
 struct PhoneFieldSnapshotTests {
-    private static let editor = PhoneFieldEditor(phones: JSPhoneEngine.shared)
+    private static let editor = PhoneFieldEditor(phones: JSPhoneEngine.shared, suggestedCountry: "BR")
+    private static let noRegion = PhoneFieldEditor(phones: JSPhoneEngine.shared)
 
     private func field(
         _ value: PhoneFieldValue, error: LocalizedStringResource? = nil
     ) -> some View {
         PhoneNumberField(
-            title: "clientForm.phone", value: .constant(value), editor: Self.editor, suggestedCountry: "BR",
-            error: error, identifier: "snapshot.phone"
+            title: "clientForm.phone", value: .constant(value), editor: Self.editor, error: error,
+            identifier: "snapshot.phone"
         )
     }
 
@@ -29,10 +30,25 @@ struct PhoneFieldSnapshotTests {
         var snapshot = ComponentSnapshot("PhoneNumberField")
             .state("empty BR") { _ in self.field(Self.editor.empty(in: "BR")) }
             .state("empty SA") { _ in self.field(Self.editor.empty(in: "SA")) }
-            .state("no country") { _ in self.field(Self.editor.empty(in: nil)) }
+            .state("no country") { _ in self.field(Self.noRegion.empty()) }
             .state("filled BR") { _ in self.field(Self.editor.showing("+5511912345678")) }
             .state("filled AE") { _ in self.field(Self.editor.showing("+971501234567")) }
             .state("shared code") { _ in self.field(.typed("+1 416", in: nil)) }
+            .state("kept its country") { _ in
+                PhoneFieldFrame(
+                    title: "clientForm.phone",
+                    note: LocalizedStringResource(
+                        "phone.country.ownCode",
+                        defaultValue: """
+                            The number starts with \(BidiIsolate.wrapLeftToRight("+33")). Delete this code to choose \
+                            another country.
+                            """
+                    ),
+                    error: nil, identifier: "snapshot.phone"
+                ) {
+                    Color.clear.frame(height: PhoneTextBox.height)
+                }
+            }
         for reason in [PhoneFailureReason.incomplete, .extension, .ambiguousPrefix, .invalidForCountry] {
             snapshot = snapshot.state("\(reason)") { context in
                 self.field(
@@ -53,6 +69,7 @@ struct PhoneFieldSnapshotTests {
             .knownIssue("رمز المنطقة (DDD).” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .knownIssue("نص آخر.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .knownIssue("رمز البلد.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
+            .knownIssue("بلد آخر.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .knownIssue("\u{2069}.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
