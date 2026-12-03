@@ -18,7 +18,11 @@ struct FilterMenu<Value: Hashable>: View {
     /// "clientRecord.photos.filter.before": one per choice, for the UI tests.
     let optionIdentifier: (Value) -> String
 
+    @Environment(\.isOnMist) private var isOnMist
+
     private var isFiltering: Bool { selection != all }
+
+    private var accent: Color { isOnMist ? Palette.roseDeepText : Palette.accent }
 
     var body: some View {
         Menu {
@@ -39,7 +43,7 @@ struct FilterMenu<Value: Hashable>: View {
                 Image(icon: .filter)
             }
             .font(Typography.metaStrong)
-            .foregroundStyle(isFiltering ? Palette.accent : Palette.ink2)
+            .foregroundStyle(isFiltering ? accent : Palette.ink2)
             .multilineTextAlignment(.leading)
             .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())

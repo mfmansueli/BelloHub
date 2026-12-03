@@ -8,59 +8,87 @@ import SwiftUI
 import Testing
 import UIKit
 
-/// Words on the mist (D161) are measured where all four clouds meet at their peaks, in every pair of colors a client
-/// can have and at every mix on the way there, so no place on the mist is worse (CLAUDE.md section 5).
+/// Words on the mist (D164) are measured on the worst frame of every cloud's round, with the clouds on top of each
+/// other where their paths cross, in every pair of colors a client can have (CLAUDE.md section 5).
 @MainActor
 @Suite("Mist contrast")
 struct MistContrastTests {
-    private typealias RGB = [CGFloat]
+    private typealias RGB = [Double]
+
+    private let size = CGSize(width: 402, height: 874)
+
+    private static let pairs: [AvatarPalette?] = [nil] + AvatarPalette.allCases
 
     private func rgb(_ color: Color, in appearance: Appearance) -> RGB {
         var (red, green, blue, alpha) = (CGFloat(0), CGFloat(0), CGFloat(0), CGFloat(0))
         UIColor(color).resolvedColor(with: appearance.traits).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        return [red, green, blue]
+        return [Double(red), Double(green), Double(blue)]
     }
 
-    /// Every mix of the four clouds, each from nothing to its peak in four steps.
-    private func mixes(
-        _ pair: AvatarPalette, _ strength: MistPalette.Strength, in appearance: Appearance
-    ) -> [UIColor] {
-        let isIncreased = appearance.isIncreasedContrast
-        let peak = MistPalette.peak(strength, isIncreasedContrast: isIncreased)
-        let tealPeak = MistPalette.tealPeak(strength, isIncreasedContrast: isIncreased)
-        let layers = [(MistPalette.orange, peak), (pair.start, peak), (pair.end, peak), (MistPalette.teal, tealPeak)]
-        var colors = [rgb(Palette.bg, in: appearance)]
-        for (color, opacity) in layers {
-            let top = rgb(color, in: appearance)
-            colors = colors.flatMap { base in
-                (0...4).map { step in
-                    let alpha = CGFloat(opacity) * CGFloat(step) / 4
-                    return zip(top, base).map { $0 * alpha + $1 * (1 - alpha) }
+    /// The places where the clouds meet, over 21,840 s: the time after which all four rounds start together again. The
+    /// step shares no factor with any round, so every part of every path is seen.
+    private func meetings() -> [[Double]] {
+        let radius = MistDrift.diameter(in: size) / 2
+        var found: [[Double]] = []
+        for second in stride(from: 0.0, to: 21_840, by: 37) {
+            let centers = MistDrift.clouds.indices.map { MistDrift.center($0, elapsed: second, in: size) }
+            for across in stride(from: CGFloat(6), to: size.width, by: 26) {
+                for down in stride(from: CGFloat(6), to: size.height, by: 26) {
+                    let cover = centers.map {
+                        MistPalette.coverage(at: hypot($0.x - across, $0.y - down), radius: radius)
+                    }
+                    // Fainter places are never the worst.
+                    if cover.reduce(0, +) > 0.8 { found.append(cover) }
                 }
             }
         }
-        return colors.map { UIColor(red: $0[0], green: $0[1], blue: $0[2], alpha: 1) }
+        return found
     }
 
-    private func worst(
-        _ text: Color, _ strength: MistPalette.Strength, _ pair: AvatarPalette, in appearance: Appearance
-    ) -> Double {
-        let color = UIColor(text).resolvedColor(with: appearance.traits)
-        return mixes(pair, strength, in: appearance).map { ContrastRatio.between(color, $0) }.min() ?? 0
+    /// The color of the worst place for text: the lightest in dark, the darkest in light.
+    private func worst(_ meetings: [[Double]], pair: AvatarPalette?, in appearance: Appearance) -> UIColor {
+        let base = rgb(Palette.bg, in: appearance)
+        let colors = MistPalette.colors(for: pair).map { rgb($0, in: appearance) }
+        let opacities = MistPalette.opacities(
+            isDark: appearance.isDark, isIncreasedContrast: appearance.isIncreasedContrast
+        )
+        var worst = base
+        var level = brightness(base)
+        for cover in meetings {
+            var mixed = base
+            for index in colors.indices {
+                let alpha = cover[index] * opacities[index]
+                for part in 0..<3 { mixed[part] = colors[index][part] * alpha + mixed[part] * (1 - alpha) }
+            }
+            let new = brightness(mixed)
+            if appearance.isDark ? new > level : new < level { (worst, level) = (mixed, new) }
+        }
+        return UIColor(red: worst[0], green: worst[1], blue: worst[2], alpha: 1)
     }
 
-    @Test("ink and coralText read on the full mist, ink2 as well on the quiet one", arguments: Appearance.all)
+    private func brightness(_ color: RGB) -> Double {
+        let linear = color.map { $0 <= 0.04045 ? $0 / 12.92 : pow(($0 + 0.055) / 1.055, 2.4) }
+        return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+    }
+
+    @Test("Every text token used on the mist reads on its worst frame", arguments: Appearance.all)
     func words(appearance: Appearance) {
         let minimum = appearance.isIncreasedContrast ? 7.0 : 4.5
-        for pair in AvatarPalette.allCases {
-            for strength in MistPalette.Strength.allCases {
-                var tokens: [(String, Color)] = [("ink", Palette.ink), ("coralText", Palette.coralText)]
-                if strength == .quiet { tokens.append(("ink2", Palette.ink2)) }
-                for (name, token) in tokens {
-                    let ratio = worst(token, strength, pair, in: appearance)
-                    let place = "\(name) on \(strength) \(pair) in \(appearance.testDescription)"
-                    #expect(ratio >= minimum, "\(place): \(ratio)")
-                }
+        let tokens: [(String, Color)] = [
+            ("ink", Palette.ink), ("ink2", Palette.ink2), ("coralText", Palette.coralText),
+            ("roseDeepText", Palette.roseDeepText)
+        ] + IconTile.Area.allCases.map { ("\($0.rawValue) date", $0.icon) }
+        let meetings = meetings()
+        for pair in Self.pairs {
+            let background = worst(meetings, pair: pair, in: appearance)
+            for (name, token) in tokens {
+                let ratio = ContrastRatio.between(
+                    UIColor(token).resolvedColor(with: appearance.traits), background
+                )
+                let place = "\(name) on \(pair.map { "\($0)" } ?? "brand") in \(appearance.testDescription)"
+                // The area colors are the dates of the accessibility sizes: large text.
+                let needed = name.hasSuffix("date") ? 4.5 : minimum
+                #expect(ratio >= needed, "\(place): \(ratio)")
             }
         }
     }

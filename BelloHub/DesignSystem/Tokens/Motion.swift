@@ -76,9 +76,9 @@ enum Motion {
     static let shinePeakOpacity = 0.35
     /// Decoration that repeats by itself (the hero's drift, the shine) stops after this long on screen.
     static let ambientLimit: TimeInterval = 60
-    /// The speed of the drifting mist, its only number (`MistDrift`): the seconds its fastest and its slowest cloud
-    /// take one way. Smaller is faster.
-    static let mistOneWay: ClosedRange<TimeInterval> = 19...31
+    /// The speed of the drifting mist, its only number (`MistDrift`, D164): the seconds of its fastest cloud's round.
+    /// The others take 1.2, 1.3 and 1.4 times as long. Smaller is faster.
+    static let mistRound: TimeInterval = 40
     /// Between two frames of the hero's drift: the mist covers about 33 pt a second, and at 20 frames its steps showed.
     static let ambientFrame: TimeInterval = 1.0 / 30
     /// The hero's sheen waits for the screen to arrive, and how bright its middle is.

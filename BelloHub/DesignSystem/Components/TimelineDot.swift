@@ -20,7 +20,8 @@ enum TimelineDot: Equatable {
         switch self {
         case .area(let area): area.icon
         case .alert: Palette.coralText
-        case .quiet, .hollow: Palette.ink3
+        // `ink3` would be under 3:1 on the mist.
+        case .quiet, .hollow: Palette.ink2
         }
     }
 }

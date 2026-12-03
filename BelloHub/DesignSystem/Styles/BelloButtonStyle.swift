@@ -93,6 +93,7 @@ extension BelloButtonStyle {
         @Environment(\.reducesTransparency) private var reduceTransparency
         @Environment(\.belloButtonLoading) private var isLoading
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.isOnMist) private var isOnMist
 
         var body: some View {
             switch variant {
@@ -214,7 +215,10 @@ extension BelloButtonStyle {
             switch variant {
             case .primary: Palette.onAction
             case .secondary, .chip: Palette.ink
-            case .tertiary, .link: configuration.role == .destructive ? Palette.coralText : Palette.roseText
+            case .tertiary, .link:
+                if configuration.role == .destructive { Palette.coralText } else {
+                    isOnMist ? Palette.roseDeepText : Palette.roseText
+                }
             case .onHero: HeroPalette.ink
             case .onHeroPrimary: HeroPalette.onAction
             case .destructive: Palette.coralText

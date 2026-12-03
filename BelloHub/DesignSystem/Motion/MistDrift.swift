@@ -6,58 +6,83 @@
 import CoreGraphics
 import Foundation
 
-/// Where each cloud of the mist is after some seconds (D161, canvas ficha-2026-12). Pure, so the paths are tested
-/// without a view. Distances are parts of the mist's own size, so the same drift fits a cover and a whole screen.
-struct MistDrift: Equatable {
-    /// One cloud: where it rests, how far it goes and how much it grows on the way.
-    struct Cloud: Equatable {
-        /// Center at rest, as a part of the width and the height.
-        let rest: CGPoint
-        /// How far the center goes, as a part of the width.
-        let travel: CGSize
-        let growth: CGFloat
-        /// Diameter, as a part of the width.
-        let diameter: CGFloat
+/// Where each cloud of the mist is after some seconds (D164, canvas formularios-r2-2026-12 part 9). Each wanders over
+/// the whole screen on a closed path of its own, soft at every turn, and no two take the same time, so the plain
+/// background is always in view somewhere. Pure, so the paths are tested without a view.
+enum MistDrift {
+    /// A place of the path: when the cloud is there, as a share of its round, and the top leading corner of its
+    /// square, as shares of the width and the height.
+    struct Stop: Equatable {
+        let time: Double
+        let place: CGPoint
+
+        init(_ time: Double, _ across: CGFloat, _ down: CGFloat) {
+            self.time = time
+            place = CGPoint(x: across, y: down)
+        }
     }
 
-    let center: CGPoint
-    let scale: CGFloat
+    /// One cloud: its path, and how long its round is beside the fastest cloud's.
+    struct Cloud: Equatable {
+        let round: Double
+        let stops: [Stop]
+    }
 
-    /// The four clouds, in the order they are drawn: the brand's orange, the client's two colors, the teal.
+    /// The brand's orange, the client's two colors, the teal, in the order they are drawn.
     static let clouds = [
-        Cloud(
-            rest: CGPoint(x: 0.10, y: 0.12), travel: CGSize(width: 0.38, height: 0.23), growth: 1.15, diameter: 1.05
-        ),
-        Cloud(
-            rest: CGPoint(x: 0.95, y: 0.10), travel: CGSize(width: -0.43, height: 0.15), growth: 1.2, diameter: 1.0
-        ),
-        Cloud(
-            rest: CGPoint(x: 0.35, y: 0.75), travel: CGSize(width: -0.28, height: -0.20), growth: 1.25, diameter: 0.9
-        ),
-        Cloud(
-            rest: CGPoint(x: 0.92, y: 0.80), travel: CGSize(width: -0.36, height: -0.28), growth: 1.15, diameter: 0.85
-        )
+        Cloud(round: 1, stops: [
+            Stop(0, -0.18, -0.08), Stop(0.22, 0.52, 0.06), Stop(0.46, 0.60, 0.58), Stop(0.70, -0.12, 0.74),
+            Stop(0.86, 0.08, 0.30), Stop(1, -0.18, -0.08)
+        ]),
+        Cloud(round: 1.2, stops: [
+            Stop(0, 0.58, 0), Stop(0.25, 0.30, 0.40), Stop(0.48, -0.20, 0.66), Stop(0.72, -0.14, 0.12),
+            Stop(0.88, 0.30, -0.06), Stop(1, 0.58, 0)
+        ]),
+        Cloud(round: 1.4, stops: [
+            Stop(0, 0.10, 0.40), Stop(0.24, -0.16, 0.02), Stop(0.50, 0.56, 0.22), Stop(0.76, 0.44, 0.80),
+            Stop(1, 0.10, 0.40)
+        ]),
+        Cloud(round: 1.3, stops: [
+            Stop(0, 0.50, 0.70), Stop(0.28, -0.14, 0.48), Stop(0.54, 0.20, -0.04), Stop(0.80, 0.62, 0.30),
+            Stop(1, 0.50, 0.70)
+        ])
     ]
 
-    /// Seconds cloud `index` takes one way: spread over `Motion.mistOneWay`, so no two ever move together.
-    static func oneWay(_ index: Int) -> TimeInterval {
-        let range = Motion.mistOneWay
-        let step = (range.upperBound - range.lowerBound) / Double(max(clouds.count - 1, 1))
-        return range.lowerBound + step * Double(index)
+    /// A cloud is this share of the width, and never wider than `maxDiameter`.
+    static let diameterShare: CGFloat = 0.64
+    static let maxDiameter: CGFloat = 290
+
+    static func diameter(in size: CGSize) -> CGFloat {
+        min(size.width * diameterShare, maxDiameter)
     }
 
-    /// 0 at rest, 1 at the far end, soft at both, back and forth.
-    static func progress(_ index: Int, elapsed: TimeInterval) -> CGFloat {
-        CGFloat((1 - cos(.pi * elapsed / oneWay(index))) / 2)
+    /// Seconds of cloud `index`'s round.
+    static func round(_ index: Int) -> TimeInterval {
+        clouds[index].round * Motion.mistRound
     }
 
-    init(_ index: Int, elapsed: TimeInterval, in size: CGSize) {
-        let cloud = Self.clouds[index]
-        let progress = Self.progress(index, elapsed: elapsed)
-        center = CGPoint(
-            x: cloud.rest.x * size.width + cloud.travel.width * size.width * progress,
-            y: cloud.rest.y * size.height + cloud.travel.height * size.width * progress
+    /// The center of cloud `index` after `elapsed` seconds.
+    static func center(_ index: Int, elapsed: TimeInterval, in size: CGSize) -> CGPoint {
+        let corner = place(index, elapsed: elapsed)
+        let radius = diameter(in: size) / 2
+        return CGPoint(x: corner.x * size.width + radius, y: corner.y * size.height + radius)
+    }
+
+    private static func place(_ index: Int, elapsed: TimeInterval) -> CGPoint {
+        let stops = clouds[index].stops
+        let time = (elapsed / round(index)).truncatingRemainder(dividingBy: 1)
+        guard let next = stops.firstIndex(where: { $0.time > time }), next > 0 else { return stops[0].place }
+        let from = stops[next - 1]
+        let goal = stops[next]
+        let share = CGFloat(eased((time - from.time) / (goal.time - from.time)))
+        return CGPoint(
+            x: from.place.x + (goal.place.x - from.place.x) * share,
+            y: from.place.y + (goal.place.y - from.place.y) * share
         )
-        scale = 1 + (cloud.growth - 1) * progress
+    }
+
+    /// Slow at both ends, 0 to 1.
+    static func eased(_ share: Double) -> Double {
+        (1 - cos(.pi * share)) / 2
     }
 }

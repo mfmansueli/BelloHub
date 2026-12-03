@@ -68,7 +68,7 @@ struct TimelineRow<Content: View>: View {
     private var dotMark: some View {
         if dot == .hollow {
             // The page inside the ring, so the line does not show through it.
-            Circle().fill(Palette.bg).frame(width: Self.dotSide, height: Self.dotSide)
+            Circle().fill(Palette.surface).frame(width: Self.dotSide, height: Self.dotSide)
                 .overlay { Circle().strokeBorder(dot.color, lineWidth: 2) }
         } else {
             Circle().fill(dot.color).frame(width: Self.dotSide, height: Self.dotSide)
@@ -80,7 +80,7 @@ struct TimelineRow<Content: View>: View {
             if !date.isEmpty {
                 Text(verbatim: date)
                     .font(Typography.metaStrong)
-                    .foregroundStyle(dateColor)
+                    .foregroundStyle(dot.color)
                     .accessibilityHidden(true)
             }
             content
@@ -91,17 +91,7 @@ struct TimelineRow<Content: View>: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, Spacing.row)
-    }
-
-    /// `ink3` is for icons only, so a quiet date is `ink2`.
-    private var dateColor: Color {
-        switch dot {
-        case .area(let area): area.icon
-        case .alert: Palette.coralText
-        case .quiet, .hollow: Palette.ink2
-        }
-    }
-}
+    }}
 
 #if DEBUG
 #Preview {

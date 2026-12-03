@@ -5,18 +5,16 @@
 
 import SwiftUI
 
-/// The drifting mist (D161): four soft clouds that wander slowly over the page color. A client with no photo gets her
-/// own two colors (`pair`), so her cover is hers; with no client it is the brand's. Its one speed is
-/// `Motion.mistOneWay`. It stands still with Reduce Motion, in Low Power Mode, while the app is not active and in
-/// pictures (`AmbientTimeline`).
+/// The drifting mist (D164): four soft clouds that wander over the whole screen, slowly, and leave the plain page in
+/// view. A client with no photo gets her own two colors (`pair`); with no client it is the brand's. One speed
+/// (`Motion.mistRound`) and one opacity (`MistPalette.presence`) for the whole app. It stands still with Reduce Motion,
+/// in Low Power Mode, while the app is not active and in pictures (`AmbientTimeline`).
 ///
-/// Radial gradients and not blurred circles: a blur is drawn again in every frame and costs the battery for the same
-/// look.
+/// It goes behind a whole screen: `.background { MistBackdrop() }`, with `.environment(\.isOnMist, true)` on what sits
+/// on it.
 struct MistBackdrop: View {
-    var pair = MistPalette.brandPair
-    var strength = MistPalette.Strength.full
-    /// The part of the height, from the bottom, over which the mist melts into the page.
-    var fade: CGFloat = 0.45
+    var pair: AvatarPalette?
+    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.layoutDirection) private var layoutDirection
 
@@ -26,53 +24,37 @@ struct MistBackdrop: View {
                 draw(in: context, size: size, elapsed: elapsed)
             }
         }
-        .mask {
-            LinearGradient(
-                stops: [.init(color: .black, location: 0), .init(color: .black, location: 1 - fade),
-                        .init(color: .clear, location: 1)],
-                startPoint: .top, endPoint: .bottom
-            )
-        }
         .background(Palette.bg)
+        .ignoresSafeArea()
         .accessibilityHidden(true)
         .allowsHitTesting(false)
     }
 
     private func draw(in context: GraphicsContext, size: CGSize, elapsed: TimeInterval) {
+        let radius = MistDrift.diameter(in: size) / 2 * MistPalette.reach
+        let colors = MistPalette.colors(for: pair)
+        let opacities = MistPalette.opacities(
+            isDark: colorScheme == .dark, isIncreasedContrast: contrast == .increased
+        )
         for index in MistDrift.clouds.indices {
-            let drift = MistDrift(index, elapsed: elapsed, in: size)
-            let radius = MistDrift.clouds[index].diameter * size.width / 2 * drift.scale
-            let across = layoutDirection == .rightToLeft ? size.width - drift.center.x : drift.center.x
-            let center = CGPoint(x: across, y: drift.center.y)
+            var center = MistDrift.center(index, elapsed: elapsed, in: size)
+            if layoutDirection == .rightToLeft { center.x = size.width - center.x }
             let frame = CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)
+            let gradient = Gradient(colors: MistPalette.edge.map { colors[index].opacity($0 * opacities[index]) })
             context.fill(
                 Path(ellipseIn: frame),
-                with: .radialGradient(
-                    Gradient(colors: [color(index), color(index).opacity(0)]),
-                    center: center, startRadius: 0, endRadius: radius
-                )
+                with: .radialGradient(gradient, center: center, startRadius: 0, endRadius: radius)
             )
-        }
-    }
-
-    private func color(_ index: Int) -> Color {
-        let isIncreased = contrast == .increased
-        let peak = MistPalette.peak(strength, isIncreasedContrast: isIncreased)
-        switch index {
-        case 0: return MistPalette.orange.opacity(peak)
-        case 1: return pair.start.opacity(peak)
-        case 2: return pair.end.opacity(peak)
-        default: return MistPalette.teal.opacity(MistPalette.tealPeak(strength, isIncreasedContrast: isIncreased))
         }
     }
 }
 
 #if DEBUG
-#Preview("Full") {
-    MistBackdrop(pair: .violetBlue).ignoresSafeArea()
+#Preview("Brand") {
+    MistBackdrop()
 }
 
-#Preview("Quiet") {
-    MistBackdrop(strength: .quiet).ignoresSafeArea()
+#Preview("A client's colors") {
+    MistBackdrop(pair: .tealBlue)
 }
 #endif
