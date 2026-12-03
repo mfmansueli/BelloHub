@@ -21,6 +21,15 @@ extension BoardsFormsUITests {
         openClient(several, "Marina Costa")
         several.element("clientRecord.news").tap()
         scrollToSections(several)
+        // Both groups in one picture: the first heading back from under the bar.
+        let toSee = several.element("clientRecord.timeline.group.toSee")
+        for _ in 0..<6 where !toSee.exists || toSee.frame.minY < 120 {
+            let start = several.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5))
+            start.press(
+                forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: 0, dy: 80)),
+                withVelocity: .slow, thenHoldForDuration: 0.3
+            )
+        }
         shot(several, "5D", "clientRecord.timeline.group.toSee")
     }
 
