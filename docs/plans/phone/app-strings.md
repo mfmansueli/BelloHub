@@ -23,6 +23,16 @@ The copywriter and the translator review them later. No number is ever quoted.
 | phone.error.notChecked | Phone field: the app could not check the number (nothing is wrong with the number). | Couldn't check the number. Try again. |
 | help.licenses.title | Help: row and screen with the license texts of the software the app uses. | Software licenses |
 
+## New keys of the import (slice I4)
+
+| Key | Where it shows | English draft |
+|---|---|---|
+| import.issue.phoneExtraText | Import, why a row or contact is skipped: its phone has an extension, a pause or other text. | The phone has an extension or other text |
+| import.issue.phoneSpreadsheet | Import, why a row is skipped: the spreadsheet changed the phone (5.51E+12 or 11987654321.0). | The spreadsheet changed this phone. Set the column to text. |
+| import.issue.phoneNotChecked | Import, why a row is skipped: the app could not check the phone. | Couldn't check the phone. Try again. |
+
+Slice I2 has no new words.
+
 ## Keys taken out
 
 | Key | Why |
