@@ -11,7 +11,8 @@ confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (
 FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n),
 14 a phone number only as people write it (PhoneFormatter.shown), 15 one search (belloSearch, D151), 16 one bar (the
 soft edge and the veil are set once in the design system, D152), 17 a sheet's own header stays (pinnedHeader, D152),
-18 the four large tab titles (inlineLarge, D153), 19 an icon tile names its area, never a color (D158)."""
+18 the four large tab titles (inlineLarge, D153), 19 an icon tile names its area, never a color (D158),
+20 a row of a list of people only through PersonRow (D160)."""
 import pathlib
 import re
 import sys
@@ -55,6 +56,14 @@ WASH_ICON = (r"\bImage\(icon:[^\n]*(?:\n[ \t]*(?:\.|//)[^\n]*){0,7}?\n[ \t]*\.ba
 # `tone: .neutral` is also the tone of a line of words, which is not an icon tile.
 RAW_TINT = (r"\btint:\s*\.(?:rose|sage|peach|neutral|sand|coral)\b|\btone:\s*\.(?:rose|sage|peach|sand|coral)\b"
             r"|\bAreaPalette\.")
+# A row with a person's picture is PersonRow (rule 20). The rest are not lists of people: one person's own card, or a
+# visit with its time at the end.
+PERSON_ROW_ALLOWED = (
+    "Screens/Shared/Avatar/", "Screens/Welcome/WelcomeSampleCard.swift",
+    "Screens/Shared/FormLink/FormSendContentView.swift", "Screens/Shared/Client/ClientSummaryHeader.swift",
+    "Screens/Appointments/Components/AppointmentTopCard.swift", "Screens/Home/Rows/HomeVisitRow.swift",
+)
+PERSON_ROW = r"\bListRowContent\((?:[^\n]*\n){1,4}?\s*(?:Photo)?Avatar\("
 # What only the design system may set on a bar or a scroll edge (rule 16).
 BAR_SETTING = r"\.(?:scrollEdgeEffectStyle|toolbarBackground|toolbarBackgroundVisibility)\(|\bUINavigationBar(?:Appearance)?\b"
 # The tabs with a large title (rule 18).
@@ -312,6 +321,10 @@ def check(path, text):
     # 18. The four tabs with a title have it large, on the row of the bar's buttons (D153).
     if any(str(rel).endswith(tab) for tab in LARGE_TITLE_TABS) and ".toolbarTitleDisplayMode(.inlineLarge)" not in code:
         yield f"{rel}:1: a tab's title is not inlineLarge (D153)"
+    # 20. One row for every list of people (D160): each screen had its own picture size and its own room.
+    if str(rel).startswith("BelloHub/Screens/") and not any(owner in str(rel) for owner in PERSON_ROW_ALLOWED):
+        for match in re.finditer(PERSON_ROW, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a person's row drawn by hand; use PersonRow")
     # 19. An icon tile names its area and never a color (D158): each screen chose a color, so a booking request was
     #     green on Home and orange in Alerts.
     if str(rel).startswith("BelloHub/Screens/"):

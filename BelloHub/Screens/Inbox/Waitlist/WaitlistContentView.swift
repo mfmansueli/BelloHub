@@ -135,7 +135,7 @@ struct WaitlistContentView: View {
     }
 
     private func people(_ entries: [WaitlistRequest], now: Date) -> some View {
-        ListCard {
+        ListCard(dividerInset: PersonRowMetrics.dividerInset) {
             ForEach(entries) { entry in
                 let match = viewModel.match(for: entry, now: now)
                 WaitlistPersonRow(

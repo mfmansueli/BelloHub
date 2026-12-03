@@ -11,6 +11,13 @@ struct ListCard<Content: View>: View {
     /// Where the dividers start, measured from the leading edge.
     var dividerInset: CGFloat = Spacing.md
     @ViewBuilder var content: Content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// At the accessibility sizes a row's picture moves above its words (`ListRowContent`), so the words, and the line
+    /// with them, start at the card's margin.
+    private var inset: CGFloat {
+        dynamicTypeSize.isAccessibilitySize ? min(dividerInset, Spacing.md) : dividerInset
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -18,7 +25,7 @@ struct ListCard<Content: View>: View {
                 ForEach(Array(subviews.enumerated()), id: \.element.id) { index, subview in
                     if index > 0 {
                         Rectangle().fill(Palette.hairline).frame(height: 1)
-                            .padding(.leading, dividerInset)
+                            .padding(.leading, inset)
                             .accessibilityHidden(true)
                     }
                     subview

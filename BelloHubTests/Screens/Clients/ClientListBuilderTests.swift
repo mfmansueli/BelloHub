@@ -117,7 +117,7 @@ struct ClientListBuilderTests {
         #expect(list.entries.map(\.client.name) == ["Ana", "Zoe"])
     }
 
-    @Test("The badge is cancels often first, then new, then her first tag, then nothing")
+    @Test("The chip is cancels often first, then her first tag, then nothing; First visit is no chip (D160)")
     func badgePriority() throws {
         let tag = Tag(id: UUID(), name: "VIP", colorToken: "rose", position: 0)
         let often = makeListedClient(name: "Often", tagIDs: [tag.id])
@@ -140,7 +140,7 @@ struct ClientListBuilderTests {
         }
 
         #expect(try badge("Often") == .cancelsOften)
-        #expect(try badge("Fresh") == .new)
+        #expect(try badge("Fresh") == .tag("VIP"))
         #expect(try badge("Regular") == .tag("VIP"))
         #expect(try badge("Plain") == .none)
     }

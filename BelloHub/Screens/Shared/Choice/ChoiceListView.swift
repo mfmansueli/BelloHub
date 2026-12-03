@@ -147,31 +147,43 @@ struct ChoiceListView<ID: Hashable>: View {
         _ content: RowContent, isSelected: Bool, identifier: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: Spacing.row) {
-                if let owner = content.avatarOwnerID { PhotoAvatar(name: content.title, ownerID: owner, size: 36) }
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(spoken: content.title, locale: locale)
-                        .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)
-                    if let subtitle = content.subtitle, !subtitle.isEmpty {
-                        Text(spoken: subtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Group {
+                if let owner = content.avatarOwnerID {
+                    PersonRow(name: content.title, person: .client(owner), accessories: isSelected ? [.check] : []) {
+                        if let subtitle = content.subtitle, !subtitle.isEmpty { Text(spoken: subtitle, locale: locale) }
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if isSelected {
-                    Image(icon: .check)
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .accessibilityHidden(true)
+                } else {
+                    plainRow(content, isSelected: isSelected)
                 }
             }
-            .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
+        .listRowInsets(content.avatarOwnerID == nil ? nil : PersonRowMetrics.listInsets)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier(identifier)
+    }
+
+    private func plainRow(_ content: RowContent, isSelected: Bool) -> some View {
+        HStack(spacing: Spacing.row) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(spoken: content.title, locale: locale)
+                    .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)
+                if let subtitle = content.subtitle, !subtitle.isEmpty {
+                    Text(spoken: subtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if isSelected {
+                Image(icon: .check)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.roseText)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(minHeight: Spacing.touchTarget)
     }
 
     // MARK: - Choosing

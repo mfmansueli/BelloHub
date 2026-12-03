@@ -24,19 +24,19 @@ struct FollowUpRowCard: View {
     private var text: FollowUpReasonText { FollowUpReasonText(formatters: formatters) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            HStack(spacing: Spacing.row) {
-                PhotoAvatar(name: row.client.name, ownerID: row.client.id, size: 44)
-                Text(verbatim: row.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 0) {
+            PersonRow(name: row.client.name, person: .client(row.client.id), titleIsHeader: true) {
+                EmptyView()
             }
-            ForEach(Array(row.items.enumerated()), id: \.element.id) { index, item in
-                if index > 0 { Divider().overlay(Palette.hairline) }
-                itemView(item)
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                ForEach(Array(row.items.enumerated()), id: \.element.id) { index, item in
+                    if index > 0 { Divider().overlay(Palette.hairline) }
+                    itemView(item)
+                }
             }
         }
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
+        .padding(.bottom, Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .belloCard()
         .accessibilityElement(children: .contain)

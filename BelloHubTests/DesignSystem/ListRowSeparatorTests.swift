@@ -55,21 +55,25 @@ struct ListRowSeparatorTests {
         private func all(in view: UIView) -> [UIView] { view.subviews + view.subviews.flatMap { all(in: $0) } }
     }
 
-    private func makeList(probe: LayoutProbe, isRightToLeft: Bool) -> some View {
+    private func makeList(probe: LayoutProbe, isRightToLeft: Bool, isPerson: Bool) -> some View {
         List {
-            row("Joana Delgado", photo: nil, probe: probe)
-            row("Marina Lopes", photo: Image(uiImage: UIImage()), probe: probe)
-            row("Ana Costa", photo: nil, probe: probe)
+            row("Joana Delgado", photo: nil, probe: probe, isPerson: isPerson)
+            row("Marina Lopes", photo: Image(uiImage: UIImage()), probe: probe, isPerson: isPerson)
+            row("Ana Costa", photo: nil, probe: probe, isPerson: isPerson)
         }
         .environment(\.layoutDirection, isRightToLeft ? .rightToLeft : .leftToRight)
     }
 
-    private func row(_ name: String, photo: Image?, probe: LayoutProbe) -> some View {
-        ListRowContent(title: Text(verbatim: name)) {
-            Avatar(name: name, id: name, size: Spacing.touchTarget, photo: photo).fixedAvatarText()
+    private func row(_ name: String, photo: Image?, probe: LayoutProbe, isPerson: Bool) -> some View {
+        ListRowContent(title: Text(verbatim: name), isPerson: isPerson) {
+            Avatar(
+                name: name, id: name, size: isPerson ? PersonRowMetrics.picture : Spacing.touchTarget, photo: photo
+            )
+            .fixedAvatarText()
         } details: {
             Color.clear.frame(height: 1).probe(name, in: probe)
         }
+        .listRowInsets(isPerson ? PersonRowMetrics.listInsets : nil)
         .accessibilityElement(children: .combine)
     }
 
@@ -78,9 +82,17 @@ struct ListRowSeparatorTests {
                       .accessibilityExtraExtraExtraLarge],
           [false, true])
     func startsAtTheName(category: UIContentSizeCategory, isRightToLeft: Bool) async throws {
+        for isPerson in [false, true] {
+            try await check(category: category, isRightToLeft: isRightToLeft, isPerson: isPerson)
+        }
+    }
+
+    private func check(category: UIContentSizeCategory, isRightToLeft: Bool, isPerson: Bool) async throws {
         FontRegistry.registerAll()
         let probe = LayoutProbe()
-        let screen = try Screen(makeList(probe: probe, isRightToLeft: isRightToLeft), category: category)
+        let screen = try Screen(
+            makeList(probe: probe, isRightToLeft: isRightToLeft, isPerson: isPerson), category: category
+        )
         defer { screen.close() }
         await Wait.untilMain(timeout: .seconds(10)) {
             screen.layOut()

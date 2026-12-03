@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// One client in the list: avatar, then the name, when she was last seen (or what is booked) and her words (a new
-/// answer, First visit, a tag) as pills under it (5C, 5J). Reads as one VoiceOver element: "Ana Costa, Aug 30, Glow
-/// Facial, Sensitive skin".
+/// One client in the list (`PersonRow`, D160): the picture, then the name, when she was last seen (or what is booked,
+/// or "First visit" in quiet gray), and as pills under it only what needs her (a new answer, "Cancels often") and a
+/// tag. Reads as one VoiceOver element: "Ana Costa, Aug 30, Glow Facial, Sensitive skin".
 /// The word always sits under the name (owner, 2026-11-28; `ListRowContent`, ROW-1): beside a long name it was
 /// squeezed into a column one syllable wide ("Pri / mei / ra"), and in German or Turkish even short names left it no
 /// room.
@@ -20,15 +20,12 @@ struct ClientRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        ListRowContent(title: Text(verbatim: entry.client.name)) {
-            PhotoAvatar(name: entry.client.name, ownerID: entry.client.id, size: Spacing.touchTarget).fixedAvatarText()
-        } details: {
+        PersonRow(name: entry.client.name, person: .client(entry.client.id)) {
             if let summary { Text(spoken: summary, locale: locale) }
         } badges: {
             newsBadge
             badgeView
         }
-        .frame(minHeight: Spacing.touchTarget)
         .accessibilityElement(children: .combine)
     }
 
@@ -52,13 +49,12 @@ struct ClientRow: View {
     private var badgeView: some View {
         switch badge {
         case .cancelsOften: StatusChip(label: "clients.badge.cancelsOften", style: StatusPalette.attention)
-        case .new: StatusChip(label: "clients.badge.new", style: StatusPalette.info)
         case .tag(let name): StatusChip(text: Text(verbatim: name), style: StatusPalette.completed)
         case .none: EmptyView()
         }
     }
 
-    /// "Aug 30 · Glow Facial", or "Booked for Oct 1 · Brazilian Glow", or nothing for someone not seen yet.
+    /// "Aug 30 · Glow Facial", or "Booked for Oct 1 · Brazilian Glow", or "First visit" for someone not seen yet.
     private var summary: LocalizedStringResource? {
         switch entry.summary {
         case .lastVisit(let service, let date):
@@ -72,7 +68,7 @@ struct ClientRow: View {
                 "clients.row.booked", defaultValue: "Booked for \(day) · \(BidiIsolate.wrap(service))"
             ).localized(in: locale)
         case .noVisitsYet:
-            return nil
+            return entry.isNew ? LocalizedStringResource("clients.badge.new").localized(in: locale) : nil
         }
     }
 }

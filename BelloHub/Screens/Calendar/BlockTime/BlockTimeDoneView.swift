@@ -70,22 +70,18 @@ struct BlockTimeDoneView: View {
             SectionHeader(title: "blockTime.done.section")
             Text("blockTime.done.note")
                 .font(Typography.meta).foregroundStyle(Palette.ink2).padding(.bottom, Spacing.sm)
-            VStack(spacing: 0) {
+            ListCard(dividerInset: PersonRowMetrics.dividerInset) {
                 ForEach(Array(outcome.cancelled.enumerated()), id: \.element.id) { index, visit in
-                    if index > 0 { Divider().overlay(Palette.hairline) }
                     row(visit, index: index)
                 }
             }
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         }
     }
 
     private func row(_ visit: Appointment, index: Int) -> some View {
         Button { onMessage(visit) } label: {
             // "Tell" or "Opened" under the name, never beside it (ROW-1).
-            ListRowContent(title: Text(verbatim: clientName(visit))) {
-                PhotoAvatar(name: clientName(visit), ownerID: visit.clientID, size: 40)
-            } details: {
+            PersonRow(name: clientName(visit), person: .client(visit.clientID)) {
                 Text(verbatim: formatters.dateTime(visit.startsAt))
             } badges: {
                 if opened.contains(visit.id) {
@@ -96,7 +92,7 @@ struct BlockTimeDoneView: View {
                         .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
                 }
             }
-            .padding(Spacing.md)
+            .padding(.horizontal, Spacing.md)
             .contentShape(Rectangle())
         }
         .buttonStyle(.belloRow)

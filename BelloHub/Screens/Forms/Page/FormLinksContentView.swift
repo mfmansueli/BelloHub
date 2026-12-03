@@ -62,7 +62,7 @@ struct FormLinksContentView: View {
     private func section(_ title: Text, links: [FormLink]) -> some View {
         if !links.isEmpty {
             SectionHeader(title: title, placement: .inline)
-            ListCard {
+            ListCard(dividerInset: PersonRowMetrics.dividerInset) {
                 ForEach(links) { link in
                     Button { host.open(link, formID: viewModel.formID) } label: { row(link) }
                         .buttonStyle(.belloRow)
@@ -76,15 +76,11 @@ struct FormLinksContentView: View {
         let state = viewModel.state(of: link)
         let name = viewModel.names[link.clientID]
             ?? LocalizedStringResource("calendar.visit.unknownClient").resolved(in: locale)
-        return ListRowContent(title: Text(verbatim: name), accessories: [.chevron]) {
-            PhotoAvatar(name: name, ownerID: link.clientID, size: 44).fixedAvatarText()
-        } details: {
-            Text(verbatim: when(link, state: state))
-        } badges: {
-            StatusChip(text: Text(verbatim: state.label), style: style(state))
+        // The state is gray text, not a chip: nothing here needs her (D160).
+        return PersonRow(name: name, person: .client(link.clientID), accessories: [.chevron]) {
+            Text(verbatim: "\(state.label) · \(when(link, state: state))")
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -106,14 +102,6 @@ struct FormLinksContentView: View {
 
     private func moment(_ date: Date) -> String {
         formatters.recentMoment(date, now: Date())
-    }
-
-    private func style(_ state: FormLinkState) -> StatusStyle {
-        switch state {
-        case .answered: StatusPalette.confirmed
-        case .shared, .created, .copied, .ending: StatusPalette.info
-        case .expired, .ended: StatusPalette.completed
-        }
     }
 
     private var formatters: Formatters {

@@ -81,7 +81,7 @@ struct FormAnswersList: View {
     }
 
     private var list: some View {
-        ListCard(dividerInset: Spacing.md) {
+        ListCard(dividerInset: PersonRowMetrics.dividerInset) {
             ForEach(limit.map { Array(viewModel.shown.prefix($0)) } ?? viewModel.shown) { row in
                 Button { open(.review(clientID: row.clientID, responseID: row.id)) } label: { answer(row) }
                     .buttonStyle(.belloRow)
@@ -92,19 +92,14 @@ struct FormAnswersList: View {
 
     private func answer(_ row: FormAnswerRow) -> some View {
         let name = row.clientName ?? LocalizedStringResource("calendar.visit.unknownClient").resolved(in: locale)
-        return ListRowContent(title: Text(verbatim: name), accessories: [.chevron]) {
-            PhotoAvatar(name: name, ownerID: row.clientID, size: 44).fixedAvatarText()
-        } details: {
+        return PersonRow(name: name, person: .client(row.clientID), accessories: [.chevron]) {
             Text(verbatim: details(row))
         } badges: {
             if row.isNew {
                 StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
-            } else {
-                StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.completed)
             }
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -113,6 +108,8 @@ struct FormAnswersList: View {
 
     private func details(_ row: FormAnswerRow) -> String {
         var parts = [formatters.recentMoment(row.date, now: Date())]
+        // Seen: gray text, since only what waits for her is a chip (D160).
+        if !row.isNew { parts.append(LocalizedStringResource("clientRecord.timeline.reviewed").resolved(in: locale)) }
         if let current = viewModel.currentVersion, row.version != current {
             let version = row.version
             parts.append(
