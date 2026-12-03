@@ -46,8 +46,19 @@ enum FormFieldFit: Equatable, Sendable {
     /// Added after what the field says, so nothing is lost; never twice.
     private static func joined(_ current: String, _ words: String) -> String {
         guard !current.isEmpty else { return words }
-        let already = current.range(of: words, options: [.caseInsensitive, .diacriticInsensitive]) != nil
-        return already ? current : "\(current); \(words)"
+        return range(of: words, in: current, separator: "; ") == nil ? "\(current); \(words)" : current
+    }
+
+    /// Where `item` is in `list` as a whole item between separators: "No" is not in "None known", and an item may
+    /// have the separator inside ("Yes, often"). The range is in `list` with a separator at each end.
+    private static func range(of item: String, in list: String, separator: String) -> Range<String.Index>? {
+        bounded(list, separator).range(
+            of: bounded(item, separator), options: [.caseInsensitive, .diacriticInsensitive]
+        )
+    }
+
+    private static func bounded(_ text: String, _ separator: String) -> String {
+        separator + text + separator
     }
 
     private static func number(_ answer: FormAnswerValue, words: String, locale: Locale) -> String? {
@@ -72,8 +83,17 @@ enum FormFieldFit: Equatable, Sendable {
 
     /// What she already marked, plus the answers that are also this field's options.
     private static func several(_ words: String, current: String, options: [String]) -> String {
-        let found = words.components(separatedBy: ", ").compactMap { matching($0, in: options) }
-        let items = found.reduce(TreatmentAnswerFormat.items(current)) { TreatmentAnswerFormat.adding($1, to: $0) }
+        var rest = words
+        var found: Set<String> = []
+        // The longest first, so "Yes, often" is not read as "Yes".
+        for option in options.sorted(by: { $0.count > $1.count }) {
+            guard let place = range(of: option, in: rest, separator: ", ") else { continue }
+            found.insert(option)
+            rest = bounded(rest, ", ").replacingCharacters(in: place, with: ", ")
+        }
+        let items = options.filter(found.contains).reduce(TreatmentAnswerFormat.items(current)) {
+            TreatmentAnswerFormat.adding($1, to: $0)
+        }
         return TreatmentAnswerFormat.join(items)
     }
 }

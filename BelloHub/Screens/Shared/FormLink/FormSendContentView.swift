@@ -130,6 +130,7 @@ struct FormSendContentView<NewForm: View>: View {
                 }
                 SectionHeader(title: "formSend.form")
                 FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm)
+                    .disabled(viewModel.isWorking)
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     if !viewModel.showsOnlySelected {
                         StatusLine(text: Text("formSend.notListed"), icon: .info)
@@ -167,6 +168,7 @@ struct FormSendContentView<NewForm: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .disabled(viewModel.isWorking)
             .accessibilityElement(children: .combine)
             .accessibilityHint(Text("formSend.client.change"))
             .accessibilityIdentifier("formSend.client")

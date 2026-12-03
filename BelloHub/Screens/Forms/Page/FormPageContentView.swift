@@ -101,7 +101,7 @@ struct FormPageContentView: View {
         VStack(spacing: Spacing.md) {
             ListCard {
                 Button { viewModel.host.route = .links(formID: form.formID) } label: {
-                    row(.clock, tint: .peach, title: "forms.page.links", detail: Text(verbatim: linksText))
+                    row(.clock, tint: .peach, title: "forms.page.links", detail: linksText.map { Text(verbatim: $0) })
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("formPage.links")
@@ -129,17 +129,18 @@ struct FormPageContentView: View {
         }
     }
 
-    private func row(_ icon: Icon, tint: IconTile.Tint, title: LocalizedStringKey, detail: Text) -> some View {
+    private func row(_ icon: Icon, tint: IconTile.Tint, title: LocalizedStringKey, detail: Text?) -> some View {
         SettingsRow(icon: icon, tint: tint, title: Text(title), subtitle: detail, showsChevron: true)
     }
 
-    private var linksText: String {
-        let waiting = viewModel.waitingLinks
+    /// Nothing while the links are not known.
+    private var linksText: String? {
+        guard let waiting = viewModel.waitingLinks, let count = viewModel.linkCount else { return nil }
         if waiting > 0 {
             return LocalizedStringResource("forms.page.links.waiting", defaultValue: "\(waiting) waiting for an answer")
                 .resolved(in: locale)
         }
-        return words(viewModel.linkCount > 0 ? "forms.page.links.noneWaiting" : "forms.page.links.none")
+        return words(count > 0 ? "forms.page.links.noneWaiting" : "forms.page.links.none")
     }
 
     // MARK: - Bar

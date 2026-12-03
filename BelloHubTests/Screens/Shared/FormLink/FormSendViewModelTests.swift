@@ -142,6 +142,51 @@ struct FormSendViewModelTests {
         #expect(viewModel.selectedID == wanted.id && viewModel.canCreateLink)
     }
 
+    @Test("While a link is being made the client and the form cannot change: it is never shown for another client")
+    func recipientStaysWhileMaking() async throws {
+        let rig = try await makeRig()
+        defer { rig.clean() }
+        let bia = makeClient(id: makeID(501), name: "Bia")
+        _ = try await rig.vault.repository?.save(bia)
+        let gate = Gate()
+        await rig.inbox.holdFormLinks(at: gate)
+        let viewModel = makeViewModel(rig, clientID: rig.ana.id, formID: makeID(1))
+        await viewModel.loadAsync()
+        let making = Task { await viewModel.createLinkAsync() }
+        #expect(await Wait.untilMain { gate.hasWaiter })
+        viewModel.changeClient()
+        viewModel.pick(bia)
+        gate.open()
+        await making.value
+        #expect(viewModel.client?.id == rig.ana.id && viewModel.link?.clientID == rig.ana.id)
+        #expect(viewModel.linkState == .created && viewModel.address != nil)
+    }
+
+    @Test("An address that comes after she went on to another link is not shown for that one")
+    func lateAddress() async throws {
+        let rig = try await makeRig()
+        defer { rig.clean() }
+        let skin = FormLinkTarget.custom(formID: makeID(1), version: 1)
+        let anas = try await rig.links.create(for: rig.ana.id, target: skin)
+        let bia = makeClient(id: makeID(501), name: "Bia")
+        _ = try await rig.vault.repository?.save(bia)
+        let bias = try await rig.links.create(for: bia.id, target: skin)
+        let gate = Gate()
+        await rig.inbox.holdFormLinks(at: gate)
+        let viewModel = makeViewModel(rig, formID: makeID(1))
+        await viewModel.loadAsync()
+        viewModel.pick(rig.ana)
+        #expect(viewModel.link?.id == anas.id)
+        #expect(await Wait.untilMain { gate.hasWaiter })
+        viewModel.chooseAnother()
+        viewModel.pick(bia)
+        #expect(viewModel.link?.id == bias.id && viewModel.address == nil)
+        gate.open()
+        let expected = try await rig.links.address(of: bias)
+        #expect(await Wait.untilMain { !viewModel.isLoadingAddress && viewModel.address != nil })
+        #expect(viewModel.address == expected)
+    }
+
     @Test("A client deleted meanwhile says so instead of an empty screen")
     func missing() async throws {
         let rig = try await makeRig()

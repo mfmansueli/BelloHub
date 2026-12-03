@@ -129,4 +129,16 @@ struct FormReviewContentTests {
         #expect(comparison.changedRows.map(\.id) == [10, 20, 30].map(makeID))
         #expect(comparison.sameRows.map(\.id) == [40, 50].map(makeID))
     }
+
+    @Test func correctedWordsOrAnotherOrderAreTheSameAnswer() throws {
+        var corrected = form
+        corrected.questions[0].options[1].text = "A little tight"
+        let before = makeAnswers([(10, choices(12)), (20, choices(21, 22)), (30, .choices([FormOption.noID]))])
+        let now = makeAnswers([(10, choices(12)), (20, choices(22, 21)), (30, .choices([FormOption.yesID]))])
+        let comparison = try #require(FormReviewContent.make(
+            response: makeAnswer(now), form: corrected, previous: (makeAnswer(before), form), words: reviewWords
+        ).comparison)
+        #expect(comparison.rows.first?.before != comparison.rows.first?.after, "each side keeps its own words")
+        #expect(comparison.changedRows.map(\.id) == [makeID(30)])
+    }
 }

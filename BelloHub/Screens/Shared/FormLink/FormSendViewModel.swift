@@ -47,7 +47,8 @@ final class FormSendViewModel {
     var errorMessage: String?
     /// The link's address, asked of the server when the status shows (never stored).
     var address: FormLinkAddress?
-    var isLoadingAddress = false
+    /// The link whose address was asked for and has not come yet.
+    var addressAskedFor: UUID?
     /// The status shows a link that was already open: nothing new was made.
     private(set) var reusedOpenLink = false
     /// The form she just made from here: first in the list, with "New".
@@ -178,6 +179,7 @@ final class FormSendViewModel {
     // MARK: - Choosing
 
     func select(_ choice: FormSendChoice) {
+        guard !isWorking else { return }
         // A form that needs Pro explains itself at once instead of at the last button (12D).
         guard !choice.needsPro else {
             wantedID = choice.id
@@ -190,10 +192,13 @@ final class FormSendViewModel {
     }
 
     func showAllForms() {
+        guard !isWorking else { return }
         showsOnlySelected = false
     }
 
+    /// Not while a link is being made: it is for the client on screen, and would come back shown for another.
     func changeClient() {
+        guard !isWorking else { return }
         phase = .choosingClient
     }
 
@@ -205,6 +210,7 @@ final class FormSendViewModel {
 
     /// The client she picked; the form stays chosen. One with this form's link already open shows that link.
     func pick(_ picked: Client) {
+        guard !isWorking else { return }
         clientID = picked.id
         client = picked
         problem = nil

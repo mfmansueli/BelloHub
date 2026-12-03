@@ -238,6 +238,8 @@ struct RootView: View {
                 timeZoneNotice.refreshPhoneZone()
                 bookingSync.syncNow()
                 mailbox.syncNow()
+                // Links and answers her other iPhone made or reviewed, and links that ended meanwhile.
+                Task { await dependencies.inbox.loadForms() }
             }
         }
         .onChange(of: language.localization) {

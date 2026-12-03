@@ -144,6 +144,33 @@ struct FormResponseReviewViewModelTests {
         #expect(rig.viewModel.note == "Half writ")
     }
 
+    @Test("What she goes on writing during the save stays, as a note not saved yet")
+    func writesDuringTheSave() async throws {
+        let rig = try await makeRig(makeAnswer(reviewedAnswers, reviewedAt: formsNow))
+        rig.viewModel.note = "Ask about sun"
+        let saving = Task.immediate { await rig.viewModel.finishAsync() }
+        #expect(rig.viewModel.isSaving)
+        rig.viewModel.note = "Ask about sun and sleep"
+        await saving.value
+        #expect(rig.viewModel.note == "Ask about sun and sleep")
+        #expect(rig.viewModel.hasUnsavedNote && !rig.viewModel.noteSaved)
+        #expect(await repository.formResponses(for: makeID(500)).first?.note == "Ask about sun")
+    }
+
+    @Test("A field she switched off or deleted is not offered for a new answer; what it says stays")
+    func fieldsNotAsked() async throws {
+        let rig = try await makeRig()
+        var ana = try #require(await repository.client(id: makeID(500)))
+        ana.fieldEntries = [
+            makeFieldEntry(fieldKey, value: "Soap"),
+            RecordFieldEntry(key: "gone", name: "Skin type", kind: .choice, value: "Oily")
+        ]
+        _ = await repository.save(ana)
+        await rig.viewModel.loadAsync()
+        #expect(rig.viewModel.fieldRows.map(\.key) == [fieldKey])
+        #expect(await repository.client(id: makeID(500))?.fieldEntries?.count == 2)
+    }
+
     @Test("An answer that cannot be read says so, and nothing is guessed")
     func unreadable() async throws {
         let vault = VaultService(repository: repository)

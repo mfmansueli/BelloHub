@@ -59,7 +59,8 @@ final class FormsLibraryViewModel {
     /// Forms she is building and has never saved.
     var drafts: [CustomFormDraft] { forms.newFormDrafts }
     var archivedCount: Int { forms.archived.count }
-    var isEmpty: Bool { yours.isEmpty && drafts.isEmpty }
+    /// She has no form: known only once they were read.
+    var isEmpty: Bool { hasLoaded && yours.isEmpty && drafts.isEmpty }
     /// She has forms and her plan ended: everything reads, nothing is made.
     var planEnded: Bool { access.hasEnded(ownsForms: !forms.forms.isEmpty) }
     /// The answers could not be counted: said once, over the list, never as zero.
@@ -67,8 +68,8 @@ final class FormsLibraryViewModel {
     var templates: [FormTemplate] { forms.templates(for: professions(), localization: localization) }
     var access: FormsAccess { forms.currentAccess }
     var hasLoaded: Bool { forms.hasLoaded }
-    /// The first read, with nothing on screen yet; a refresh keeps the list.
-    var isLoading: Bool { forms.isLoading && !forms.hasLoaded }
+    /// Not read yet, with nothing on screen; a refresh keeps the list, and a failure says so instead.
+    var isLoading: Bool { !hasLoaded && errorMessage == nil }
 
     /// Answers received, nil when they could not be counted.
     func responses(for form: CustomForm) -> Int? {

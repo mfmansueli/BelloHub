@@ -40,6 +40,9 @@ final class FormsService {
     /// Whether `load` has read the vault at least once, so a screen can tell "not read yet" from "no forms".
     private(set) var hasLoaded = false
     private(set) var isLoading = false
+    /// Changes with every sign-out, so nothing that was being read or written before it comes back into memory.
+    @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var loadTask: Task<Void, any Error>?
 
     /// Looked up on each use, because the vault may be unavailable (nil) when the store could not be opened.
     private let source: @MainActor () -> (any CustomFormRepository)?
@@ -81,14 +84,28 @@ final class FormsService {
 
     /// Reads every version. A failure throws and keeps what was shown: a locked vault must not blank a library that is
     /// already on screen. How many answers each form received is `FormResponseService`'s.
+    /// Two callers share one reading, so the second has the forms too when it goes on.
     func load() async throws {
-        guard !isLoading else { return }
+        if let loadTask { return try await loadTask.value }
+        let started = generation
+        let task = Task { try await read(started) }
+        loadTask = task
         isLoading = true
-        defer { isLoading = false }
+        defer {
+            if loadTask == task { loadTask = nil }
+            isLoading = loadTask != nil
+        }
+        try await task.value
+    }
+
+    private func read(_ started: Int) async throws {
         let repository = try requireRepository()
-        apply(try await repository.customForms())
+        let stored = try await repository.customForms()
         // The forms show even when the drafts cannot be read.
-        drafts = (try? await repository.customFormDrafts()) ?? drafts
+        let kept = try? await repository.customFormDrafts()
+        guard started == generation else { return }
+        apply(stored)
+        drafts = kept ?? drafts
         hasLoaded = true
     }
 
@@ -196,7 +213,9 @@ final class FormsService {
 
     /// Keeps what she wrote so far. Not a Pro check: what she already wrote is hers.
     func keep(_ draft: CustomFormDraft) async throws {
+        let started = generation
         try await requireRepository().save(draft)
+        guard started == generation else { return }
         drafts.removeAll { $0.id == draft.id }
         drafts.append(draft)
     }
@@ -209,6 +228,8 @@ final class FormsService {
 
     /// Sign-out: nothing she wrote stays in memory for the next account.
     func clear() {
+        generation += 1
+        loadTask = nil
         versions = []
         forms = []
         drafts = []

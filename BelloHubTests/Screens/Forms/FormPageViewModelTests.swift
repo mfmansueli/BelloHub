@@ -98,4 +98,22 @@ struct FormPageViewModelTests {
         #expect(viewModel.waiting.map(\.id) == [makeID(30)] && viewModel.ended.map(\.id) == [makeID(31)])
         #expect(viewModel.names == [makeID(500): "Ana"])
     }
+
+    @Test("Links that could not be read are unknown: never none, and reading again works")
+    func unknownLinks() async throws {
+        try await repository.save(makeSkinForm(usedAt: formsNow))
+        let closed = FormLinkService(
+            vault: VaultService(repository: nil), inbox: FakeInboxRepository(), queue: nil, now: { formsNow }
+        )
+        let viewModel = FormLinksViewModel(formID: makeID(1), links: closed, clients: repository)
+        await viewModel.load()
+        #expect(viewModel.failed && !viewModel.hasLoaded)
+        let page = makePage(links: closed)
+        await page.load()
+        #expect(page.linkCount == nil && page.waitingLinks == nil)
+
+        let open = FormLinksViewModel(formID: makeID(1), links: makeLinks(), clients: repository)
+        await open.load()
+        #expect(open.hasLoaded && !open.failed && open.waiting.isEmpty)
+    }
 }

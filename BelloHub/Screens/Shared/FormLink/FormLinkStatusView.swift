@@ -114,6 +114,7 @@ struct FormLinkStatusView: View {
                 Button { viewModel.copy() } label: { Text("formLink.copy") }
                     .buttonStyle(.belloLink)
                     .disabled(viewModel.address == nil)
+                    .accessibilityLabel(Text("shareLink.copy"))
                     .accessibilityIdentifier("formLink.copyButton")
             }
             .padding(Spacing.md)

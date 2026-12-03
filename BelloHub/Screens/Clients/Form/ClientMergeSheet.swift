@@ -13,6 +13,8 @@ struct ClientMergeSheet: View {
     @State private var viewModel: ClientMergeViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
 
     init(
         keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil,
@@ -50,7 +52,11 @@ struct ClientMergeSheet: View {
             Text(viewModel.errorMessage ?? "")
         }
         .onChange(of: viewModel.didMerge) { _, merged in
-            if merged { onMerged() }
+            guard merged else { return }
+            // The other profile's links and answers are this client's now.
+            formLinks?.reload()
+            formResponses?.reload()
+            onMerged()
         }
     }
 

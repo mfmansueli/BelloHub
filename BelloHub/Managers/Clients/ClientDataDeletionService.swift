@@ -14,6 +14,8 @@ import Observation
 @Observable
 final class ClientDataDeletionService {
     private(set) var isDeleting = false
+    /// What the session still holds about the client goes too: the answers and the links in memory (wired with them).
+    @ObservationIgnored var clientDeleted: (@MainActor () -> Void)?
 
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let queue: OutboundQueue
@@ -49,6 +51,7 @@ final class ClientDataDeletionService {
         // opens for a deleted client would file an answer nowhere.
         let linkIDs = ((try? await repository.formLinks()) ?? []).filter { $0.clientID == clientID }.map(\.wireID)
         try await repository.deleteClient(id: clientID)
+        clientDeleted?()
         for linkID in linkIDs { queue.enqueue(.cancelFormLink(linkId: linkID)) }
         return ClientServerDeletionPlan.actions(phone: client?.phoneE164, bookingIDs: bookingIDs).map { action in
             queue.enqueue(action).id
