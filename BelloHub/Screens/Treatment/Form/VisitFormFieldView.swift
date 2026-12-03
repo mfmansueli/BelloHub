@@ -31,7 +31,7 @@ struct VisitFormFieldView: View {
         .background {
             if viewModel.newFieldKey == field.key {
                 RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-                    .fill(Palette.peachWash)
+                    .fill(Palette.roseWash)
                     .padding(-Spacing.sm)
                     .accessibilityHidden(true)
             }

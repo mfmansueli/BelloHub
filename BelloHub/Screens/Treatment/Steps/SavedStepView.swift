@@ -84,15 +84,12 @@ struct SavedStepView: View {
                 .accessibilityAddTraits(.isHeader)
                 .announcesScreen("visitForm.saved.savedTitle")
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
-                StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
-                if let until = editableUntil {
-                    StatusChip(
-                        text: Text(
-                            spoken: LocalizedStringResource("visitForm.saved.editableUntil \(until)"), locale: locale
-                        ),
-                        style: StatusPalette.info
+                StatusChip(label: "record.status.finalized", style: StatusPalette.finalized)
+                if let record = viewModel.savedRecord, !record.isDraft {
+                    EditableUntilChip(
+                        lockedAt: record.lockedAt, now: viewModel.now(), phoneClock: viewModel.phoneClock
                     )
-                        .accessibilityIdentifier("treatmentFlow.saved.lock")
+                    .accessibilityIdentifier("treatmentFlow.saved.lock")
                 }
             }
         }
@@ -112,12 +109,6 @@ struct SavedStepView: View {
         let when = viewModel.formatters.dayAndTime(viewModel.visitDate, now: viewModel.now(), today: today,
                                                    tomorrow: today)
         return [viewModel.client.map { BidiIsolate.wrap($0.name) }, when].compactMap { $0 }.joined(separator: " · ")
-    }
-
-    /// The time tomorrow the record locks, on the iPhone's clock.
-    private var editableUntil: String? {
-        guard let record = viewModel.savedRecord, !record.isDraft else { return nil }
-        return BidiIsolate.wrapLeftToRight(viewModel.phoneClock.time(record.lockedAt))
     }
 
     // MARK: - Next steps
@@ -167,8 +158,8 @@ struct SavedStepView: View {
                 ))
             }
         case .markDone:
-            SavedStepRow(icon: .calendarCheck, tint: .sage, title: markDoneTitle, subtitle: nil,
-                    identifier: "treatmentFlow.saved.completeBooking") {
+            SavedStepRow(icon: .check, tint: .sage, title: Text("appointment.action.complete"),
+                    subtitle: markDoneDetail, identifier: "treatmentFlow.saved.completeBooking") {
                 viewModel.completeBooking()
             }
             .buttonLoading(viewModel.bookingCompletion == .working)
@@ -176,12 +167,6 @@ struct SavedStepView: View {
             SavedStepRow(icon: .alert, tint: .rose, title: Text("alerts.mailbox.checkin.logReaction"),
                     subtitle: Text("visitForm.next.reaction.detail"), identifier: "treatmentFlow.saved.logReaction") {
                 onRecordSheet(viewModel.reactionSheet)
-            }
-        case .bookCheck:
-            SavedStepRow(icon: .calendar, tint: .neutral, title: Text("incident.saved.bookCheck"), subtitle: nil,
-                    identifier: "treatmentFlow.saved.bookCheck") {
-                onBook(.newAppointment(clientID: viewModel.clientID, startsAt: nil,
-                                       prefill: viewModel.reactionCheckPrefill))
             }
         case .remindTomorrow:
             SavedStepRow(icon: .bell, tint: .peach, title: remindTitle,
@@ -199,13 +184,12 @@ struct SavedStepView: View {
         return Text(spoken: detail, locale: locale)
     }
 
-    /// "Mark the 16:00 appointment as completed" (the approved prototype, D135: "concluído" in pt-BR), one line that
-    /// says which booking; "Mark as completed" when the booking is not loaded.
-    private var markDoneTitle: Text {
-        guard let booking = viewModel.appointment else { return Text("appointment.action.complete") }
+    /// "16:00 appointment": which booking; nothing while it is not loaded.
+    private var markDoneDetail: Text? {
+        guard let booking = viewModel.appointment else { return nil }
         let time = BidiIsolate.wrapLeftToRight(viewModel.formatters.time(booking.startsAt))
         return Text(spoken: LocalizedStringResource(
-            "visitForm.next.markDone.title", defaultValue: "Mark the \(time) appointment as completed"
+            "visitForm.next.markDone.detail", defaultValue: "\(time) appointment"
         ), locale: locale)
     }
 
@@ -240,7 +224,7 @@ struct SavedStepView: View {
             if !rows.isEmpty {
                 ListCard(dividerInset: Spacing.md) {
                     ForEach(rows) { row in
-                        LabeledValueRow(label: Text(verbatim: row.label)) { Text(verbatim: row.value) }
+                        LabelOverValueRow(label: Text(verbatim: row.label)) { Text(verbatim: row.value) }
                             .accessibilityIdentifier("treatmentFlow.saved.summary.\(row.id)")
                     }
                 }

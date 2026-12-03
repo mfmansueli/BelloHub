@@ -29,7 +29,7 @@ struct TreatmentFlowHost: View {
                     destination(for: step)
                 }
         }
-        .tint(Palette.accent)
+        .tint(Palette.selectionInk)
         .background(Palette.bg)
         .task {
             viewModel.locale = locale

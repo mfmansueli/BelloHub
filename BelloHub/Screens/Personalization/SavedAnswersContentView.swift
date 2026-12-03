@@ -60,9 +60,15 @@ struct SavedAnswersContentView: View {
     private func row(_ list: SavedAnswerList, place: RecordFieldPlace) -> some View {
         let active = viewModel.active(in: list).count
         let archived = viewModel.archived(in: list).count
-        var parts = [
-            LocalizedStringResource("savedAnswers.count", defaultValue: "\(active) options").resolved(in: locale)
-        ]
+        var parts: [String] = []
+        // An empty list says so: "0 options" reads like a mistake (8K).
+        if active == 0, archived == 0 {
+            parts.append(LocalizedStringResource("savedAnswers.empty.title").resolved(in: locale))
+        } else if active > 0 {
+            parts.append(
+                LocalizedStringResource("savedAnswers.count", defaultValue: "\(active) options").resolved(in: locale)
+            )
+        }
         if archived > 0 {
             parts.append(LocalizedStringResource(
                 "savedAnswers.archivedCount", defaultValue: "\(archived) archived"

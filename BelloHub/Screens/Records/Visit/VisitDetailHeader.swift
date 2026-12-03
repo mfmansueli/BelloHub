@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The top of a visit's details: the day it happened (with a way to set it), the service and where the record
-/// stands. An old record with no visit day says so instead of showing a guessed one.
+/// The top of a visit's details (10V, 14O): the day it happened (with a way to set it), the service and where the
+/// record stands. An old record with no visit day says so instead of showing a guessed one.
 struct VisitDetailHeader: View {
     let record: TreatmentRecord
     let visitDate: RecordVisitDate
@@ -18,16 +18,17 @@ struct VisitDetailHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            CardMetaLine(text: Text(verbatim: dayText), identifier: "visitDetail.day") {
-                VisitStateChip(state: state, showsFinalized: true)
-                    .accessibilityIdentifier("visitDetail.state")
-            }
+            Text(verbatim: dayText)
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("visitDetail.day")
             Text(verbatim: record.serviceName)
-                .font(Typography.title)
+                .font(Typography.subtitle)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-            statusLine
+            chips
             if !visitDate.isVisitDay {
                 Button(action: onSetDay) {
                     Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
@@ -51,21 +52,21 @@ struct VisitDetailHeader: View {
         return formatters.visitDay(visitDate.date, now: now)
     }
 
-    @ViewBuilder
-    private var statusLine: some View {
-        switch state {
-        case .draft:
-            Text("visitDetail.status.draft")
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-        case .open(let remaining):
-            let time = formatters.remaining(remaining)
-            Text(spoken: LocalizedStringResource(
-                "visitDetail.status.open", defaultValue: "Finalized · editable for \(time)"
-            ), locale: locale)
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-        case .locked:
-            Text("visitDetail.status.locked")
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
+    /// Where the record stands, under the title so the title keeps its line.
+    private var chips: some View {
+        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
+            switch state {
+            case .draft:
+                StatusChip(label: "record.status.draft", style: StatusPalette.pending)
+            case .open:
+                StatusChip(label: "record.status.finalized", style: StatusPalette.finalized)
+                EditableUntilChip(lockedAt: record.lockedAt, now: now, phoneClock: formatters.onPhoneClock(.current))
+            case .locked:
+                StatusChip(label: "record.status.finalized", style: StatusPalette.finalized)
+                StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.locked)
+            }
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("visitDetail.state")
     }
 }

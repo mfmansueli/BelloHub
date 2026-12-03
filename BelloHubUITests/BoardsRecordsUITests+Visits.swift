@@ -15,7 +15,11 @@ extension BoardsRecordsUITests {
             board("10H", screen, "aboutClient.sheet")
             screen.tap("aboutClient.close")
             screen.app.typeNotes("Pele mais calma")
-            board("10O", screen, "visitForm.autosave", fromTop: true)
+            let saved = screen.app.navigationBars.staticTexts.matching(
+                NSPredicate(format: "label BEGINSWITH 'Rascunho salvo'")
+            ).firstMatch
+            if !saved.waitToExist(timeout: 10) { screen.miss("board 10O: no saved line under the title") }
+            board("10O", screen, "treatmentFlow.form", fromTop: true)
             board("10C", screen, bringing: screen.app.element("visitForm.section.profession"))
             board("10D", screen, bringing: screen.app.element("visitForm.newField"))
             screen.tap("visitForm.newField")
@@ -52,7 +56,7 @@ extension BoardsRecordsUITests {
 
     func shootAfterTheVisit() {
         walkSaved { screen in
-            board("10Q", screen, bringing: screen.app.element("rememberAlways.card"))
+            board("10Q", screen, bringing: screen.app.buttons["treatmentFlow.saved.completeBooking"])
             screen.tap(prefix: "rememberAlways.chip.")
             board("10R", screen, "rememberAlways.undo")
             screen.tap("rememberAlways.undo")

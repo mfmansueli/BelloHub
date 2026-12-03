@@ -17,6 +17,12 @@ enum RecordTemplateToast: CaseIterable {
     case fieldOff
     case fieldOn
 
+    /// Saving the field sheet: when that moved the field to the other list, the toast says it instead (8I).
+    static func saved(wasOn: Bool?, isOn: Bool?) -> Self {
+        guard let wasOn, let isOn, wasOn != isOn else { return .fieldSaved }
+        return isOn ? .fieldOn : .fieldOff
+    }
+
     var message: String {
         String(interface: resource)
     }

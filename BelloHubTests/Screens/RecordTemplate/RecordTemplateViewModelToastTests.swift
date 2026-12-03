@@ -142,6 +142,14 @@ struct RecordTemplateViewModelToastTests {
         #expect(await rig.model.updateField(mood.key, with: RecordTemplateFixtures.draft("Mood today")))
         #expect(rig.probe.message == RecordTemplateToast.fieldSaved.message)
 
+        var off = RecordFieldDraft(editing: try #require(rig.model.customFields(for: .esthetician).first))
+        off.isOn = false
+        #expect(await rig.model.updateField(mood.key, with: off))
+        #expect(rig.probe.message == RecordTemplateToast.fieldOff.message, "saving with the switch off says so (8I)")
+        off.isOn = true
+        #expect(await rig.model.updateField(mood.key, with: off))
+        #expect(rig.probe.message == RecordTemplateToast.fieldOn.message)
+
         #expect(await rig.model.deleteField(mood.key))
         #expect(rig.probe.message == RecordTemplateToast.fieldDeleted.message && rig.probe.actionTitle == nil)
     }

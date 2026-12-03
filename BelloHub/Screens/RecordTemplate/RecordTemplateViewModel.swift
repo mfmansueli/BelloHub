@@ -272,9 +272,10 @@ final class RecordTemplateViewModel {
             key, with: draft, in: template, scope: scope, now: now(), catalogTags: tags
         )
         guard case .success(let updated) = result else { return false }
+        let wasOn = current(key)?.isOn
         errorMessage = nil
         template = updated
-        return await persistForm(saying: RecordTemplateToast.fieldSaved.message)
+        return await persistForm(saying: RecordTemplateToast.saved(wasOn: wasOn, isOn: current(key)?.isOn).message)
     }
 
     /// Deletes one of her fields. What saved treatment records hold for it is not touched. Confirmed first, so the

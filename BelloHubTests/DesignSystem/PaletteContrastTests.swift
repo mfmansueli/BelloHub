@@ -48,8 +48,10 @@ struct PaletteContrastTests {
         // What a field's place means (`FieldPlaceNotice`).
         text("ink on peachWash", Palette.ink, on: Palette.peachWash),
         text("ink2 on peachWash", Palette.ink2, on: Palette.peachWash),
-        // A field she just made, still to fill in (`AboutClientCard`).
-        text("roseText on peachWash", Palette.roseText, on: Palette.peachWash),
+        // A field she just made or filled in, marked on screen (10J, 14H, 14M).
+        text("ink on roseWash", Palette.ink, on: Palette.roseWash),
+        text("ink2 on roseWash", Palette.ink2, on: Palette.roseWash),
+        text("coralText on roseWash", Palette.coralText, on: Palette.roseWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
         text("amberText on surface", Palette.amberText, on: Palette.surface),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
@@ -61,6 +63,8 @@ struct PaletteContrastTests {
         text("StatusPalette.nextUp", StatusPalette.nextUp.foreground, on: StatusPalette.nextUp.background),
         text("StatusPalette.info", StatusPalette.info.foreground, on: StatusPalette.info.background),
         text("StatusPalette.completed", StatusPalette.completed.foreground, on: StatusPalette.completed.background),
+        text("StatusPalette.finalized", StatusPalette.finalized.foreground, on: StatusPalette.finalized.background),
+        text("StatusPalette.locked", StatusPalette.locked.foreground, on: StatusPalette.locked.background),
         text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background),
         text("StatusPalette.place", StatusPalette.place.foreground, on: StatusPalette.place.background)
     ]

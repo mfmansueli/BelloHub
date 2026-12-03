@@ -20,12 +20,12 @@ struct SavedNextStepsTests {
             == [.sendAftercare, .bookReturn, .markDone])
     }
 
-    @Test("After a reaction: note it, a check visit, and the reminder when notifications can reach her")
+    @Test("After a reaction: note it, and the reminder when notifications can reach her; booking is offered once")
     func reaction() {
         #expect(SavedNextSteps.make(hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: true)
-            == [.bookReturn, .logReaction, .bookCheck, .remindTomorrow])
+            == [.bookReturn, .logReaction, .remindTomorrow])
         #expect(SavedNextSteps.make(hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: false)
-            == [.bookReturn, .logReaction, .bookCheck])
+            == [.bookReturn, .logReaction])
     }
 
     @Test("A before and after offers the post first; after a reaction it comes last (D143j)")
@@ -35,7 +35,7 @@ struct SavedNextStepsTests {
         ) == [.createPost, .sendAftercare, .bookReturn, .markDone])
         #expect(SavedNextSteps.make(
             hasPair: true, hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: true
-        ) == [.bookReturn, .logReaction, .bookCheck, .remindTomorrow, .createPost])
+        ) == [.bookReturn, .logReaction, .remindTomorrow, .createPost])
         #expect(!SavedNextSteps.make(
             hasPair: false, hasBooking: true, offersMarkDone: false, withReaction: false, canRemind: true
         ).contains(.createPost))

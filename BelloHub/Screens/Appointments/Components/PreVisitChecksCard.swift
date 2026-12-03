@@ -20,6 +20,8 @@ struct PreVisitChecksCard: View {
     var onRecord: ((ClientHealthStart) -> Void)?
     /// Sends the client her health-form link, when it is time to ask (`HealthFormRequestRule`); nil offers nothing.
     var onSendHealthForm: (() -> Void)?
+    /// False while the summary above already offers to send the form (9E): one action, once.
+    var showsHealthForm = true
     /// Opens Health and consents; nil ends the card at its last line.
     var onOpenHealth: (() -> Void)?
     @Environment(\.locale) private var locale
@@ -126,7 +128,7 @@ struct PreVisitChecksCard: View {
     // MARK: - Lines
 
     private var lines: [Line] {
-        [contraindicationLine, healthFormLine, consentLine, patchTestLine].compactMap { $0 }
+        [contraindicationLine, showsHealthForm ? healthFormLine : nil, consentLine, patchTestLine].compactMap { $0 }
     }
 
     private var contraindicationLine: Line? {

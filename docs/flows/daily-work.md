@@ -284,7 +284,7 @@ Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Client header (name, "Important to know" line, chevron) | the client's record in a sheet over the flow; ✕ returns to the draft (`Shared/Client/ClientSummaryHeader.swift`) | yes | 🔧 KIT-1, VISIT-1 | at the top of the form, card style |
 | Service row + "Change" (when, "booked for 16:00" / "choose the appointment") | `Treatment/Sheets/VisitServiceSheet.swift`: her services (edit/delete on touch and hold, New service), the booking link (linked / Not this appointment / which one, RT-01) and the day, capped at now | yes | 🔧 VISIT-1 | replaces VisitDetailsCard + VisitBookingLinkCard; line from `VisitServiceLine` |
 | Plan row + "Change" ("Session 3 of 6") | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 VISIT-1 | replaces VisitPlanCard |
-| Draft line + Try again | retry (`Treatment/Form/VisitAutosaveStatus.swift`) | yes | 🔧 VISIT-2 | "✓ Draft saved at 16:42" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); nothing before anything is written, "✓ Draft saved" for a reopened draft (D140c; was the lock line "Saved as a draft as you write"); a failed save shows only here (D125) |
+| Saved state under the title; Try again in the form only when a save failed | retry (`Treatment/Form/VisitNotSavedLine.swift`, words from `Support/VisitAutosaveText.swift`) | yes | 🔧 W8 | "Draft saved at 16:42" on the iPhone's clock (was the business zone: 20:07 at 00:07, D129f); nothing before anything is written, "✓ Draft saved" for a reopened draft (D140c; was the lock line "Saved as a draft as you write"); a failed save shows only here (D125) |
 | Locked: action line "This record is locked" · Open visit details | Visit details | yes | 🔧 VISIT-1 | level 2 `ActionLine` (D125), WORK-26 kept |
 | Dictate / Use as base (stacked, full width) | voice path (hidden in Release, D53) / `ReuseVisitSheet` "Use": the chosen parts of her last visit into the empty fields only | yes | 🔧 VISIT-1 | "Same as last visit" is now Use as base (D129e) |
 | Photo tiles + Take photo / Library tiles | 5.8 Camera / system picker; tile menu: Type / Who can see it / Delete photo | yes | 🔧 VISIT-1 | tiles wrap instead of scrolling sideways |
@@ -323,15 +323,15 @@ States: as above. Copy issues: "Bello" brand (see 5.5).
 ### 5.6 Saved  (Treatment/Steps/SavedStepView.swift)
 Reached from: Finalize.
 Purpose: close the visit's loop: the record is safe; book the return; tell the client how to care; close the booking.
-Next step shown: "Visit logged" with "Finalized" (neutral) and "Editable until 16:00 tomorrow" (info, D140b; was rose), then Next steps as the rows of one card and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
+Next step shown: "Visit logged" with "Finalized" (positive, with the check, W8) and "Editable until 16:00 tomorrow" (info), then Next steps as the rows of one card and the Summary (VISIT-1, `SavedNextSteps`, `VisitRecap`) - ✅
 Taps from Home / appointment / client: - / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Create a before and after post (a visit with both photos; first, last after a reaction) | `PhotoPostView` | yes | ✅ | PHOTOS-1, D143j |
 | Send aftercare and check-in (a visit with a booking) | 3.6 on the Aftercare reply with the service's text and the check-in link | yes | 🔧 VISIT-1 | was a card (WORK-04) |
 | Book return visit ("In 4 weeks · Dec 27") | 3.1 with the service and a rounded date | yes | 🔧 VISIT-1 | d7cbba0 (RT-02) |
-| "Mark the 16:00 appointment as completed" (D135, was "Mark as done" + "Appointment at 16:00") | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
-| After a reaction: Log a reaction / Book a check visit / Remind me tomorrow to talk to <name> | Incident sheet / 3.1 reaction check / a reminder tomorrow morning (✓ once set) | yes | 🔧 VISIT-1 | RT-14 kept |
+| "Mark as completed" over "16:00 appointment" (W8, as on the board; was one line, D135) | completes the booking; failure: level 3 card with Try again; success: the toast, the row goes | yes | 🔧 VISIT-1 | the "Appointment marked completed." notice is gone (D125) |
+| After a reaction: Log a reaction (the check visit is booked there, W8) / Remind me tomorrow to talk to <name> | Incident sheet / 3.1 reaction check / a reminder tomorrow morning (✓ once set) | yes | 🔧 VISIT-1 | RT-14 kept |
 | Summary + Open record | Visit details inside the flow | yes | ✅ | opening the form again from there nests a full-screen flow (RT-15) |
 | Done | closes the flow | yes | ✅ | |
 States: booking completion error as a card under its row.

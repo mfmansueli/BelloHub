@@ -16,6 +16,9 @@ language, waiting for review.
 | Always remember | `rememberAlways.*` |
 | Visit details and History | `visitDetail.title.on`, `clientRecord.history.visitLine` |
 | Toasts (never a name) | `toast.clientRecord.*`, `toast.recordField.*` |
+| Saved state under the title (waiting for review) | `visitForm.autosave.byItself`, `visitForm.autosave.notSaved` |
+| "Visit saved" and the chips (waiting for review) | `visitForm.next.markDone.detail`, `record.editableUntil.today` |
+| History (waiting for review) | `clientRecord.timeline.kind.reaction` |
 
 ## Words to decide
 
@@ -28,9 +31,12 @@ language, waiting for review.
 - pt-PT "Only you see it": settled, "Só é visível para si", the app's form.
 - **Options**: settled, a record field offers options (recordTemplate.answers.* changed too).
 - **Register visit**: settled, one verb in English (visitForm.navTitle said "Log visit").
+- `reuseVisit.intro.fillsEmpty` is new, waiting for review. It replaces `reuseVisit.intro.emptyOnly`, which ended in a
+  date and showed two periods in Portuguese ("13 de nov..").
 
 ## Removed
 
 `clientRecord.remember.title`, `clientRecord.section.info`, `clientRecord.remember.field.editHint`,
 `clientProfile.knowledge.edit`, `visitForm.saved.registered`, `appointment.rememberToday`,
-`clientRecord.history.last` and the old record-field texts replaced by `recordField.*`.
+`clientRecord.history.last`, `recordTemplate.detail.answers`, `reuseVisit.intro.emptyOnly`, `visitForm.next.markDone.title`,
+`visitDetail.status.draft`, `visitDetail.status.open`, `visitDetail.status.locked` and the old record-field texts replaced by `recordField.*`.

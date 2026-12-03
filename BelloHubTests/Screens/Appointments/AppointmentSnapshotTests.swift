@@ -79,6 +79,13 @@ struct AppointmentSnapshotTests {
                     onRecord: { _ in }, onSendHealthForm: {}, onOpenHealth: {}
                 )
             }
+            .state("a first visit: the form is offered above") { context in
+                AppointmentBeforeYouStartSection(
+                    checklist: Self.makeChecklist(visit), serviceName: visit.serviceName,
+                    showsPhotoReminder: false, formatters: context.formatters, now: TestClock.now,
+                    onRecord: { _ in }, onSendHealthForm: nil, showsHealthForm: false, onOpenHealth: {}
+                )
+            }
             .sweep()
     }
 

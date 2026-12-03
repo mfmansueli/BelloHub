@@ -31,7 +31,10 @@ final class TreatmentFlowUITests: XCTestCase {
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
-        XCTAssertTrue(app.element("visitForm.autosave").label.isEmpty == false)
+        XCTAssertGreaterThanOrEqual(
+            app.navigationBars.staticTexts.count, 2, "no line under the title says where the draft stands"
+        )
+        XCTAssertFalse(app.element("visitForm.autosave").exists, "a save that worked says nothing in the form")
 
         // Then the note, the next visit, and Finalize.
         app.typeNotes("Skin a little sensitive around the cheeks.")
@@ -185,8 +188,8 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "Close did not go back to the form")
     }
 
-    /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note, a check visit and
-    /// a reminder; Log a reaction opens the Incident sheet for this visit.
+    /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note and a reminder; Log
+    /// a reaction opens the Incident sheet for this visit.
     func testAReactionOffersItsNextSteps() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
@@ -198,7 +201,7 @@ final class TreatmentFlowUITests: XCTestCase {
 
         let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
         XCTAssertTrue(logReaction.waitToExist(timeout: 15))
-        XCTAssertTrue(app.buttons["treatmentFlow.saved.bookCheck"].exists)
+        XCTAssertTrue(app.buttons["treatmentFlow.next.bookButton"].exists, "booking is offered, once")
         app.bringIntoView(logReaction)
         logReaction.tap()
         XCTAssertTrue(app.element("incident.form").waitToExist(timeout: 10), "the reaction note did not open")
