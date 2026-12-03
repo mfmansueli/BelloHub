@@ -144,7 +144,7 @@ struct OnboardingServiceMigrationTests {
         )
         draft.switchedOffServices = [UUID()]
         draft.servicesRegionCode = "BR"
-        draft.droppedServiceNames = ["Consultation"]
+        draft.droppedPicks = [DroppedPick(key: "est.consult", name: "Consultation")]
         let data = try JSONEncoder().encode(OnboardingProgress(stepName: "services", draft: draft))
         #expect(try JSONDecoder().decode(OnboardingProgress.self, from: data).draft == draft)
     }

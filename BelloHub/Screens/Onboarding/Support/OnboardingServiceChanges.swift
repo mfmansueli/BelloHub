@@ -19,6 +19,9 @@ enum OnboardingServiceChanges {
             changed.edits = changed.edits.filter { key, _ in
                 !keys.contains(key) || draft.selectedServiceKeys.contains(key)
             }
+            changed.droppedPicks = remaining((draft.droppedPicks ?? []).filter {
+                catalog.services.profession(of: $0.key) != profession
+            })
         } else {
             changed.professions.append(profession)
             let hers = hersNames(in: changed, catalog: catalog)
@@ -30,8 +33,8 @@ enum OnboardingServiceChanges {
 
     /// The draft moved to another country. Her own and edited services keep their name and time; their prices go only
     /// when the currency changes (a price in one currency is not a price in the other). Untouched suggestions become
-    /// the new country's; picks she made stay while the country suggests them, and the names of the rest are remembered
-    /// for the notice on the Services step.
+    /// the new country's; picks she made stay while the country suggests them, and the rest are remembered: named on
+    /// the Services step, and chosen again in a country that has them (a country tapped by mistake loses nothing).
     static func changingRegion(
         in draft: OnboardingDraft, to preset: RegionPreset, deviceTimeZoneID: String, catalog: SetupCatalog
     ) -> OnboardingDraft {
@@ -56,7 +59,7 @@ enum OnboardingServiceChanges {
         }
         let picks = picks(in: draft, changed: changed, old: old, new: new, catalog: catalog)
         changed.selectedServiceKeys = picks.keys.union(chosenEdits)
-        changed.droppedServiceNames = picks.droppedNames.isEmpty ? nil : picks.droppedNames
+        changed.droppedPicks = remaining(picks.dropped)
         return changed
     }
 
@@ -65,25 +68,39 @@ enum OnboardingServiceChanges {
     /// Her picks among the untouched suggestions, after the country changed.
     private static func picks(
         in draft: OnboardingDraft, changed: OnboardingDraft, old: ServiceMenu, new: ServiceMenu, catalog: SetupCatalog
-    ) -> (keys: Set<String>, droppedNames: [String]) {
+    ) -> (keys: Set<String>, dropped: [DroppedPick]) {
         let edited = Set(draft.edits.keys)
+        let oldHers = hersNames(in: draft, catalog: catalog)
         let hers = hersNames(in: changed, catalog: catalog)
         var keys: Set<String> = []
-        var droppedNames: [String] = []
+        var dropped: [DroppedPick] = []
         for profession in draft.professions {
             let picked = draft.selectedServiceKeys.intersection(old.keys(of: profession)).subtracting(edited)
             let fresh = new.preselected(for: profession, besides: hers).subtracting(edited)
-            if picked == old.preselected(for: profession).subtracting(edited) {
+            let missed = (draft.droppedPicks ?? []).filter { catalog.services.profession(of: $0.key) == profession }
+            let untouched = [[], oldHers].map { old.preselected(for: profession, besides: $0).subtracting(edited) }
+            let isUntouched = untouched.contains(picked)
+            if missed.isEmpty, isUntouched {
                 keys.formUnion(fresh)
                 continue
             }
             let kept = picked.intersection(new.keys(of: profession))
-            droppedNames += old.services.filter { picked.subtracting(kept).contains($0.key) }.map(\.name)
-            let nothingLeft = kept.isEmpty && !picked.isEmpty
+            let back = new.keys(of: profession, besides: hers).intersection(missed.map(\.key)).subtracting(edited)
+            dropped += missed.filter { new.service($0.key) == nil }
+            // What the last country had chosen by itself was no pick of hers.
+            if !isUntouched {
+                dropped += old.services.filter { picked.subtracting(kept).contains($0.key) }
+                    .map { DroppedPick(key: $0.key, name: $0.name) }
+            }
+            let nothingLeft = kept.isEmpty && back.isEmpty && !picked.isEmpty
                 && edited.intersection(draft.selectedServiceKeys).isDisjoint(with: old.keys(of: profession))
-            keys.formUnion(nothingLeft ? fresh : kept)
+            keys.formUnion(nothingLeft ? fresh : kept.union(back))
         }
-        return (keys, droppedNames)
+        return (keys, dropped)
+    }
+
+    private static func remaining(_ picks: [DroppedPick]) -> [DroppedPick]? {
+        picks.isEmpty ? nil : picks
     }
 
     /// Her edits with the words she has seen: another country may call the same service something else.

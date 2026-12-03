@@ -98,7 +98,8 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 - **D-ONB-7, country changed.** What she created or edited stays with its name and time; prices go only when the currency
   changes. Suggestions nobody touched become the new country's preselected ones; touched picks stay when still offered,
   and a line on the step names the ones that no longer are. Otherwise a toast says once that the list changed. It names
-  no country, because toasts take no text (D76); the line under the title names it.
+  no country, because toasts take no text (D76); the line under the title names it. The picks on that line are chosen
+  again when she moves to a country that has them.
 - **D-ONB-8, profession turned off.** Its untouched picks go (toast with Undo); a suggestion she edited stays as her own
   service.
 - **D-ONB-9, own services.** Newest on top. A tap switches one off without deleting it; delete is inside the sheet, with

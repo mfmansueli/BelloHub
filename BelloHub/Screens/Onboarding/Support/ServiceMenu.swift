@@ -42,15 +42,19 @@ struct ServiceMenu: Equatable, Sendable {
         services.first { $0.key == key }
     }
 
-    func keys(of profession: ProfessionID) -> Set<String> {
-        Set(sections.first { $0.profession == profession }?.services.map(\.key) ?? [])
+    /// A profession's services, leaving out the ones she already has under the same name.
+    func keys(of profession: ProfessionID, besides names: [String] = []) -> Set<String> {
+        Set(services(of: profession, besides: names).map(\.key))
     }
 
-    /// What starts chosen for a profession, leaving out a service she already has under the same name.
+    /// What starts chosen for a profession, leaving out the ones she already has under the same name.
     func preselected(for profession: ProfessionID, besides names: [String] = []) -> Set<String> {
+        Set(services(of: profession, besides: names).filter(\.selected).map(\.key))
+    }
+
+    private func services(of profession: ProfessionID, besides names: [String]) -> [SuggestedService] {
         let taken = Set(names.map(OnboardingRules.comparisonKey))
         let services = sections.first { $0.profession == profession }?.services ?? []
-        let free = services.filter { $0.selected && !taken.contains(OnboardingRules.comparisonKey($0.name)) }
-        return Set(free.map(\.key))
+        return services.filter { !taken.contains(OnboardingRules.comparisonKey($0.name)) }
     }
 }

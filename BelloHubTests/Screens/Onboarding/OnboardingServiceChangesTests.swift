@@ -98,6 +98,59 @@ struct OnboardingServiceChangesTests {
         #expect(changed.droppedServiceNames == ["Consultation"])
     }
 
+    @Test("There and back loses nothing: a pick only the first country has is chosen again, and the line goes")
+    func thereAndBack() throws {
+        var draft = try started()
+        draft.selectedServiceKeys = ["est.peel", "est.consult"]
+        let back = try moved(moved(draft, to: "US"), to: "BR")
+        #expect(back.selectedServiceKeys == ["est.peel", "est.consult"] && back.droppedPicks == nil)
+
+        draft.selectedServiceKeys = ["est.consult"]
+        let replaced = try moved(moved(draft, to: "US"), to: "BR")
+        #expect(replaced.selectedServiceKeys.contains("est.consult") && replaced.droppedPicks == nil)
+    }
+
+    @Test("Through two countries the line names every pick the second one does not have")
+    func droppedTwice() throws {
+        var draft = try started()
+        draft.selectedServiceKeys = ["est.peel", "est.consult", "est.glow"]
+        let changed = try moved(moved(draft, to: "US"), to: "ES")
+        #expect(changed.selectedServiceKeys == ["est.glow"])
+        #expect(changed.droppedServiceNames == ["Consultation", "Acid Peel"])
+    }
+
+    @Test("A pick that comes back is not chosen beside a service of hers with its name")
+    func backBesideHers() throws {
+        var draft = try started()
+        draft.selectedServiceKeys = ["est.peel", "est.consult"]
+        var abroad = try moved(draft, to: "US")
+        abroad.customServices = [DraftService(name: "consultation")]
+        let back = try moved(abroad, to: "BR")
+        #expect(back.selectedServiceKeys == ["est.peel"] && back.droppedPicks == nil)
+    }
+
+    @Test("The line forgets the picks of a profession she turns off")
+    func droppedGoWithTheProfession() throws {
+        var draft = try started([.esthetician, .hair])
+        draft.selectedServiceKeys = ["est.peel", "est.consult", "hair.cut"]
+        let changed = try moved(draft, to: "US")
+        #expect(changed.droppedServiceNames == ["Consultation"])
+        let without = OnboardingServiceChanges.toggling(.esthetician, in: changed, catalog: catalog)
+        #expect(without.droppedPicks == nil)
+        let hairOff = OnboardingServiceChanges.toggling(.hair, in: changed, catalog: catalog)
+        #expect(hairOff.droppedServiceNames == ["Consultation"], "another profession's stay")
+    }
+
+    @Test("A profession whose preselected service she already had as her own still counts as untouched")
+    func untouchedBesideHers() throws {
+        var draft = try started([])
+        draft.customServices = [DraftService(name: "Glow facial")]
+        draft = OnboardingServiceChanges.toggling(.esthetician, in: draft, catalog: catalog)
+        #expect(draft.selectedServiceKeys == ["est.consult"])
+        let changed = try moved(draft, to: "US")
+        #expect(changed.selectedServiceKeys == ["est.mask"] && changed.droppedPicks == nil)
+    }
+
     @Test("A profession she emptied on purpose stays empty")
     func emptiedOnPurpose() throws {
         var draft = try started([.esthetician, .hair])

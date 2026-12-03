@@ -17,6 +17,9 @@ extension OnboardingDraft {
         set { switchedOffOwnServices = newValue.isEmpty ? nil : newValue }
     }
 
+    /// For the notice on the Services step.
+    var droppedServiceNames: [String]? { droppedPicks?.map(\.name) }
+
     /// A suggestion as it would be saved: hers where she edited it, the suggestion's otherwise.
     func values(of suggestion: SuggestedService) -> DraftService {
         guard let edit = edits[suggestion.key] else { return DraftService(suggestion) }

@@ -33,8 +33,8 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     var switchedOffOwnServices: Set<UUID>?
     /// The country of the list she last saw, so the Services step says when it changed.
     var servicesRegionCode: String?
-    /// The names of the picks her new country does not suggest, for the notice on the Services step.
-    var droppedServiceNames: [String]?
+    /// The picks her new country does not suggest; nil when there is none.
+    var droppedPicks: [DroppedPick]?
     var clientTerm: ClientTerm = .client
     var vocabulary: [VocabularyTerm] = []
     var selectedTagKeys: Set<String> = []

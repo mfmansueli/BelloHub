@@ -37,5 +37,7 @@ struct ServiceMenuTests {
         #expect(menu([.esthetician]).preselected(for: .esthetician) == ["est.glow", "est.consult"])
         #expect(menu([.esthetician]).preselected(for: .esthetician, besides: ["glow FACIAL"]) == ["est.consult"])
         #expect(menu([.esthetician]).preselected(for: .hair).isEmpty)
+        let besides = menu([.esthetician]).keys(of: .esthetician, besides: ["peel", "CONSULTATION"])
+        #expect(besides == ["est.glow", "est.peel"])
     }
 }
