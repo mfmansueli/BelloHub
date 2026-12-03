@@ -19,11 +19,11 @@ struct HomeReachOutCard: View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader("home.reachOut.title", placement: .inline)
                 .padding(.bottom, Spacing.row)
-            ListCard(dividerInset: Spacing.md) {
+            ListCard(dividerInset: PersonRowMetrics.dividerInset) {
                 ForEach(reachOut.preview) { row in preview(row).motionRow() }
                 NavigationLink(value: AgendaRoute.followUps(.all)) {
                     HomeCountRow(
-                        icon: .repeatArrows, tone: .peach, title: Text("home.reachOut.open"),
+                        icon: .repeatArrows, area: .messages, title: Text("home.reachOut.open"),
                         count: formatters.number(reachOut.count)
                     )
                 }
@@ -49,20 +49,10 @@ struct HomeReachOutCard: View {
     }
 
     private func previewContent(_ row: FollowUpQueue.Row) -> some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
-            PhotoAvatar(name: row.client.name, ownerID: row.client.id, size: 40)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: row.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(spoken: FollowUpReasonText(formatters: formatters).why(row.primary.reason), locale: locale)
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 0)
-            Image(icon: .forward)
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .accessibilityHidden(true)
+        PersonRow(name: row.client.name, person: .client(row.client.id), accessories: [.chevron]) {
+            Text(spoken: FollowUpReasonText(formatters: formatters).why(row.primary.reason), locale: locale)
         }
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }

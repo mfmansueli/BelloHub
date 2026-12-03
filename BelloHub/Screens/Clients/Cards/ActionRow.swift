@@ -5,62 +5,40 @@
 
 import SwiftUI
 
-/// A card-sized row that does one thing: a tinted icon, a title, an optional line under it and, when it opens
+/// A card-sized row that does one thing: an icon, a title, an optional line under it and, when it opens
 /// something, a chevron. The profile's Health and consent, the new-client sheet's "Import many at once" and the edit
 /// screen's Archive and Merge all use it, so they look and read the same. One element for VoiceOver.
 struct ActionRow: View {
-    enum Tone {
-        case sage
-        case peach
-        case rose
-        case coral
-
-        fileprivate var wash: Color {
-            switch self {
-            case .sage: Palette.sageWash
-            case .peach: Palette.peachWash
-            case .rose: Palette.roseWash
-            case .coral: Palette.coralBg
-            }
-        }
-
-        fileprivate var ink: Color {
-            switch self {
-            case .sage: Palette.sageText
-            case .peach: Palette.peachText
-            case .rose: Palette.roseDeepText
-            case .coral: Palette.coralText
-            }
-        }
-    }
-
     let icon: Icon
+    let area: IconTile.Area
     let title: Text
     var subtitle: Text?
-    var tone: Tone = .rose
+    /// A row that deletes: a coral tile, a state and not an area.
+    var isDestructive = false
     var showsChevron = true
     let identifier: String
     let action: () -> Void
 
     init(
-        icon: Icon, title: LocalizedStringKey, subtitle: Text? = nil, tone: Tone = .rose, showsChevron: Bool = true,
-        identifier: String, action: @escaping () -> Void
+        icon: Icon, area: IconTile.Area, title: LocalizedStringKey, subtitle: Text? = nil,
+        isDestructive: Bool = false, showsChevron: Bool = true, identifier: String, action: @escaping () -> Void
     ) {
         self.init(
-            icon: icon, title: Text(title), subtitle: subtitle, tone: tone, showsChevron: showsChevron,
-            identifier: identifier, action: action
+            icon: icon, area: area, title: Text(title), subtitle: subtitle, isDestructive: isDestructive,
+            showsChevron: showsChevron, identifier: identifier, action: action
         )
     }
 
     /// For a title with an argument ("Archive client"), which a key cannot carry.
     init(
-        icon: Icon, title: Text, subtitle: Text? = nil, tone: Tone = .rose, showsChevron: Bool = true,
-        identifier: String, action: @escaping () -> Void
+        icon: Icon, area: IconTile.Area, title: Text, subtitle: Text? = nil,
+        isDestructive: Bool = false, showsChevron: Bool = true, identifier: String, action: @escaping () -> Void
     ) {
         self.icon = icon
         self.title = title
         self.subtitle = subtitle
-        self.tone = tone
+        self.area = area
+        self.isDestructive = isDestructive
         self.showsChevron = showsChevron
         self.identifier = identifier
         self.action = action
@@ -70,12 +48,7 @@ struct ActionRow: View {
         Button(action: action) {
             // The shared row (ROW-1).
             ListRowContent(title: title, accessories: showsChevron ? [.chevron] : []) {
-                Image(icon: icon)
-                    .iconFont(17, weight: .medium)
-                    .foregroundStyle(tone.ink)
-                    .iconFrame(44)
-                    .background(tone.wash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                    .accessibilityHidden(true)
+                IconTile(icon: icon, area: area, isDestructive: isDestructive)
             } details: {
                 if let subtitle { subtitle }
             }
@@ -91,8 +64,9 @@ struct ActionRow: View {
 
 #Preview {
     ActionRow(
-        icon: .download, title: "clients.import", subtitle: Text(verbatim: "From contacts or a spreadsheet"),
-        tone: .peach, identifier: "preview.row", action: {}
+        icon: .download, area: .clients, title: "clients.import",
+        subtitle: Text(verbatim: "From contacts or a spreadsheet"),
+        identifier: "preview.row", action: {}
     )
     .padding()
 }

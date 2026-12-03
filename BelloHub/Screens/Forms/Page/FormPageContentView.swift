@@ -121,7 +121,7 @@ struct FormPageContentView: View {
 
     private var linksRow: some View {
         Button { viewModel.host.route = .links(formID: viewModel.formID) } label: {
-            row(.clock, tint: .peach, title: "forms.page.links", detail: linksText.map { Text(verbatim: $0) })
+            row(.clock, title: "forms.page.links", detail: linksText.map { Text(verbatim: $0) })
         }
         .buttonStyle(.belloRow)
         .accessibilityIdentifier("formPage.links")
@@ -130,7 +130,7 @@ struct FormPageContentView: View {
     private func testRow(_ form: CustomForm) -> some View {
         Button { viewModel.host.test(form) } label: {
             row(
-                .play, tint: .sage, title: "forms.action.test",
+                .play, title: "forms.action.test",
                 detail: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
             )
         }
@@ -141,7 +141,7 @@ struct FormPageContentView: View {
     private func editRow(_ form: CustomForm) -> some View {
         Button { viewModel.host.edit(form) } label: {
             row(
-                .pencil, tint: .peach, title: "forms.action.edit",
+                .pencil, title: "forms.action.edit",
                 detail: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint")
             )
         }
@@ -149,8 +149,8 @@ struct FormPageContentView: View {
         .accessibilityIdentifier("formPage.edit")
     }
 
-    private func row(_ icon: Icon, tint: IconTile.Tint, title: LocalizedStringKey, detail: Text?) -> some View {
-        SettingsRow(icon: icon, tint: tint, title: Text(title), subtitle: detail, showsChevron: true)
+    private func row(_ icon: Icon, title: LocalizedStringKey, detail: Text?) -> some View {
+        SettingsRow(icon: icon, area: .forms, title: Text(title), subtitle: detail, showsChevron: true)
     }
 
     /// Nothing while the links are not known.

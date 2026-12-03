@@ -6,18 +6,13 @@
 import SwiftUI
 
 /// Her clients to pick one from, with search on top and "New client" as the bar's plus: the list of
-/// `ClientPickerSheet`, and of any flow that asks who it is for inside its own stack (1R). A caller may add a line and
-/// a chip under each name and put the latest clients first; with an empty list it offers the new client.
+/// `ClientPickerSheet`, and of any flow that asks who it is for inside its own stack (1R). A caller may add a line
+/// under each name and put the latest clients first; with an empty list it offers the new client.
 struct ClientPickerList: View {
-    /// What a row says under the name, and the chip of something still open.
-    struct Detail {
-        let text: String
-        var chip: LocalizedStringKey?
-    }
-
     /// Clients shown first, in this order, under "Recent".
     var recentIDs: [UUID] = []
-    var detail: (Client) -> Detail? = { _ in nil }
+    /// What a row says under the name. Gray text, never a chip: nothing here needs her (D160).
+    var detail: (Client) -> String? = { _ in nil }
     let onPick: (Client) -> Void
 
     @Environment(AgendaDigestService.self) private var digest
@@ -107,6 +102,7 @@ struct ClientPickerList: View {
         ForEach(clients) { client in
             Button { onPick(client) } label: { row(client) }
                 .listRowBackground(Palette.surface)
+                .listRowInsets(PersonRowMetrics.listInsets)
                 .accessibilityIdentifier("clientPicker.client.\(client.id.uuidString)")
         }
     }
@@ -128,14 +124,9 @@ struct ClientPickerList: View {
 
     private func row(_ client: Client) -> some View {
         let detail = detail(client)
-        return ListRowContent(title: Text(verbatim: client.name), accessories: [.chevron]) {
-            PhotoAvatar(name: client.name, ownerID: client.id, size: 44).fixedAvatarText()
-        } details: {
-            if let detail { Text(verbatim: detail.text) }
-        } badges: {
-            if let chip = detail?.chip { StatusChip(label: chip, style: StatusPalette.info) }
+        return PersonRow(name: client.name, person: .client(client.id), accessories: [.chevron]) {
+            if let detail { Text(verbatim: detail) }
         }
-        .frame(minHeight: Spacing.touchTarget)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }

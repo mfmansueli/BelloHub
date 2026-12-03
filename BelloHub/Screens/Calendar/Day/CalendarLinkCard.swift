@@ -32,7 +32,7 @@ struct CalendarLinkCard: View {
 
     private func lead(isOnline: Bool) -> some View {
         HStack(alignment: .top, spacing: Spacing.row) {
-            IconTile(icon: .link, tint: .rose)
+            IconTile(icon: .link, area: .agenda)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("calendar.linkCard.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)

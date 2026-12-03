@@ -47,7 +47,7 @@ struct FormBuilderPointsSection: View {
         ListRowContent(
             title: title(indicator), accessories: viewModel.isReadOnly ? [] : [.chevron]
         ) {
-            IconTile(icon: .list, tint: .neutral)
+            IconTile(icon: .list, area: .forms)
         } details: {
             Text(verbatim: FormsWording.indicatorSummary(indicator, in: viewModel.draft, locale: locale))
             if let problem = viewModel.problem(ofIndicator: indicator.id) {

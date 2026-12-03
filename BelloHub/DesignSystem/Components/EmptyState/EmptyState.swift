@@ -62,7 +62,7 @@ struct EmptyState: View {
             switch artwork {
             case .brand: illustration
             case .neutral:
-                IconTile(icon: icon, tint: .neutral, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
+                IconTile(icon: icon, isChosen: false, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
             }
             VStack(spacing: Spacing.md) {
                 title

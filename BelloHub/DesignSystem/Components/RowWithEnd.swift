@@ -52,7 +52,7 @@ struct RowWithEnd<Content: View, End: View>: View {
 #Preview {
     RowWithEnd(title: "Skin follow-up", leadingWidth: IconTile.side + Spacing.row) {
         ListRowContent(title: Text(verbatim: "Skin follow-up")) {
-            IconTile(icon: .document, tint: .peach)
+            IconTile(icon: .document, area: .forms)
         } details: {
             Text(verbatim: "5 questions")
         }

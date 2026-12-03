@@ -117,8 +117,8 @@ struct WeekGlanceContent: View {
                 // "Left today" is about today, so it shows on this week only.
                 if viewModel.isThisWeek {
                     Button { navigation?.openCalendar(on: viewModel.today) } label: {
-                        InsightTile(icon: .clock, value: formatters.number(summary.leftToday),
-                                    label: "weekGlance.tile.leftToday", tone: .sage)
+                        InsightTile(icon: .clock, area: .agenda,
+                                    value: formatters.number(summary.leftToday), label: "weekGlance.tile.leftToday")
                     }
                     .buttonStyle(.belloRow)
                     .accessibilityIdentifier("weekGlance.tile.leftToday")
@@ -126,23 +126,23 @@ struct WeekGlanceContent: View {
                 Button {
                     withAnimation { proxy.scrollTo(Self.openSlotsAnchor, anchor: .top) }
                 } label: {
-                    InsightTile(icon: .calendar, value: formatters.number(summary.openSlotCount),
-                                label: "weekGlance.tile.openSlots", tone: .peach)
+                    InsightTile(icon: .calendar, area: .agenda,
+                                value: formatters.number(summary.openSlotCount), label: "weekGlance.tile.openSlots")
                 }
                 .buttonStyle(.belloRow)
                 .accessibilityIdentifier("weekGlance.tile.openSlots")
             }
             if waitingCount > 0 {
                 NavigationLink(value: AgendaRoute.waitlist) {
-                    InsightTile(icon: .bell, value: formatters.number(waitingCount),
-                                label: "weekGlance.tile.waitlist", tone: .peach)
+                    InsightTile(icon: .bell, area: .agenda,
+                                value: formatters.number(waitingCount), label: "weekGlance.tile.waitlist")
                 }
                 .buttonStyle(.belloRow)
                 .accessibilityIdentifier("weekGlance.tile.waitlist")
             }
             NavigationLink(value: AgendaRoute.winBack) {
-                InsightTile(icon: .clients, value: formatters.number(viewModel.notReturnedCount),
-                            label: "weekGlance.tile.notReturned", tone: .rose)
+                InsightTile(icon: .clients, area: .clients,
+                            value: formatters.number(viewModel.notReturnedCount), label: "weekGlance.tile.notReturned")
             }
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("weekGlance.tile.notReturned")

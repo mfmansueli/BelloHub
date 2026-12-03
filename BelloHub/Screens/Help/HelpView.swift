@@ -105,14 +105,14 @@ struct HelpView: View {
                 Button { mail(subject: String(interface: LocalizedStringResource(
                     "help.mail.supportSubject"
                 ))) } label: {
-                    SettingsRow(icon: .mail, tint: .rose, title: Text("help.contact"),
+                    SettingsRow(icon: .mail, area: .rest, title: Text("help.contact"),
                             subtitle: Text(verbatim: SupportContact.email), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.contactButton")
                 Button { mail(subject: String(interface: LocalizedStringResource(
                     "help.mail.feedbackSubject"
                 ))) } label: {
-                    SettingsRow(icon: .chat, tint: .sage, title: Text("help.feedback"),
+                    SettingsRow(icon: .chat, area: .rest, title: Text("help.feedback"),
                             subtitle: Text("help.feedback.subtitle"), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.feedbackButton")
@@ -131,7 +131,7 @@ struct HelpView: View {
                 item: DiagnosticsArchive(data: data),
                 preview: SharePreview(Text("help.diagnostics.preview"))
             ) {
-                SettingsRow(icon: .share, tint: .neutral, title: Text("help.diagnostics"),
+                SettingsRow(icon: .share, area: .rest, title: Text("help.diagnostics"),
                         subtitle: Text("help.diagnostics.subtitle"), showsChevron: true)
             }
             .buttonStyle(.belloRow)

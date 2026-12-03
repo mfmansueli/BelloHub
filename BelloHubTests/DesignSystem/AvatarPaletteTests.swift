@@ -21,28 +21,61 @@ struct AvatarPaletteTests {
 
     @Test("Known ids map to known pairs (FNV-1a is the contract, so a refactor cannot reshuffle colors)")
     func knownVectors() {
-        #expect(AvatarPalette.pair(for: "") == AvatarPalette.allCases[Int(UInt64(0xcbf2_9ce4_8422_2325) % 4)])
-        #expect(AvatarPalette.pair(for: "a") == AvatarPalette.allCases[Int(UInt64(0xaf63_dc4c_8601_ec8c) % 4)])
+        #expect(AvatarPalette.pair(for: "") == AvatarPalette.allCases[Int(UInt64(0xcbf2_9ce4_8422_2325) % 8)])
+        #expect(AvatarPalette.pair(for: "a") == AvatarPalette.allCases[Int(UInt64(0xaf63_dc4c_8601_ec8c) % 8)])
     }
 
-    @Test("Ids spread over all four pairs")
+    @Test("Ids spread over all eight pairs")
     func idsSpreadOverAllPairs() {
+        #expect(AvatarPalette.allCases.count == 8)
         let used = Set((0..<200).map { AvatarPalette.pair(for: "id-\($0)") })
 
         #expect(used.count == AvatarPalette.allCases.count)
     }
 
-    @Test("Initials text reaches 4.5:1 on both ends of every gradient in every appearance",
+    /// The shade is part of the circle the initials sit on, so each end is measured plain and under the shade.
+    @Test("Initials reach 4.5:1 on both ends of every gradient and under its shade, 7:1 with Increase Contrast",
           arguments: Appearance.all)
     @MainActor
     func initialsAreReadable(appearance: Appearance) {
+        let minimum = appearance.isIncreasedContrast ? 7.0 : 4.5
         for pair in AvatarPalette.allCases {
-            for background in [pair.start, pair.end] {
-                let ratio = ContrastPair(name: "\(pair)", foreground: pair.text, background: background, minimum: 4.5)
-                    .ratio(in: appearance)
-                #expect(ratio >= 4.5, "\(pair) initials are \(ratio):1 in \(appearance.testDescription)")
+            let text = UIColor(pair.text).resolvedColor(with: appearance.traits)
+            for end in [pair.start, pair.end] {
+                let plain = UIColor(end).resolvedColor(with: appearance.traits)
+                let shade = UIColor(AvatarPalette.shade).resolvedColor(with: appearance.traits)
+                for background in [plain, flatten(shade, over: plain)] {
+                    let ratio = ContrastRatio.between(text, background)
+                    #expect(ratio >= minimum, "\(pair) initials are \(ratio):1 in \(appearance.testDescription)")
+                }
             }
         }
+    }
+
+    @Test("Every pair is seen on a row's card, and no two pairs are the same", arguments: Appearance.all)
+    @MainActor
+    func pairsAreSeen(appearance: Appearance) {
+        let card = UIColor(Palette.surface).resolvedColor(with: appearance.traits)
+        var seen = Set<[UIColor]>()
+        for pair in AvatarPalette.allCases {
+            let ends = [pair.start, pair.end].map { UIColor($0).resolvedColor(with: appearance.traits) }
+            for end in ends {
+                let difference = ColorVision.typical.difference(end, card)
+                #expect(difference >= 5, "\(pair) is \(difference) from the card in \(appearance.testDescription)")
+            }
+            #expect(seen.insert(ends).inserted, "\(pair) repeats another pair")
+        }
+    }
+
+    private func flatten(_ top: UIColor, over base: UIColor) -> UIColor {
+        var (red, green, blue, alpha) = (CGFloat(0), CGFloat(0), CGFloat(0), CGFloat(0))
+        var (baseRed, baseGreen, baseBlue, baseAlpha) = (CGFloat(0), CGFloat(0), CGFloat(0), CGFloat(0))
+        top.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+        base.getRed(&baseRed, green: &baseGreen, blue: &baseBlue, alpha: &baseAlpha)
+        return UIColor(
+            red: red * alpha + baseRed * (1 - alpha), green: green * alpha + baseGreen * (1 - alpha),
+            blue: blue * alpha + baseBlue * (1 - alpha), alpha: 1
+        )
     }
 
     @Test("Initials are the first letters of the first and last words",

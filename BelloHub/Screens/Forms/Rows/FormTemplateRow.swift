@@ -15,14 +15,14 @@ struct FormTemplateRow: View {
     var body: some View {
         RowWithEnd(title: template.form.title, leadingWidth: IconTile.side + Spacing.row) {
             ListRowContent(title: Text(verbatim: template.form.title)) {
-                IconTile(icon: .document, tint: .peach)
+                IconTile(icon: .document, area: .forms)
             } details: {
                 Text(verbatim: FormsWording.formSummary(template.form, locale: locale))
             }
         } end: {
             HStack(spacing: Spacing.xs) {
                 LabelBadge(text: Text("forms.template.use"))
-                if needsPro { LabelBadge(text: Text("forms.pro.badge"), tint: .neutral, icon: .lock) }
+                if needsPro { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true, icon: .lock) }
             }
         }
         .padding(.horizontal, Spacing.md)

@@ -35,7 +35,7 @@ enum TagColor: String, CaseIterable, Identifiable, Sendable {
         case .rose: Palette.rose
         case .sage: Palette.sage
         case .peach: Palette.peach
-        case .sand: AvatarPalette.sand.end
+        case .sand: Palette.sandFill
         }
     }
 

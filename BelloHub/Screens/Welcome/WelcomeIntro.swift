@@ -38,16 +38,16 @@ struct WelcomeIntro: View {
         }
     }
 
-    /// The app's row (ROW-1) with the app's rose icon tile (as on Home's cards: 44 pt at the default size, the glyph
-    /// at the body size); one element for VoiceOver: title, then the line.
+    /// The app's row (ROW-1) with the icon tile in its area's color (as on Home's cards: 44 pt at the default size, the
+    /// glyph at the body size); one element for VoiceOver: title, then the line.
     private func row(_ feature: WelcomeFeature) -> some View {
         ListRowContent(title: Text(feature.title)) {
             Image(icon: feature.icon)
                 .iconFont(17)
-                .foregroundStyle(Palette.roseDeepText)
+                .foregroundStyle(feature.area.icon)
                 // The tile grows with the glyph up to AX3 (`IconMetrics`), so a large glyph never spills out of it.
                 .iconFrame(Spacing.touchTarget)
-                .background(Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+                .background(feature.area.wash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 .accessibilityHidden(true)
         } details: {
             Text(feature.line).font(Typography.footnote)

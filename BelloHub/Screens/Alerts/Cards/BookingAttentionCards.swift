@@ -23,7 +23,7 @@ struct BookingAttentionCards: View {
         let who = BidiIsolate.wrap(overlap.clientName)
         let when = "\(formatters.weekdayDayMonth(overlap.startsAt)), \(formatters.time(overlap.startsAt))"
         return AlertCard(
-            icon: .calendar, tone: .rose, title: Text("alerts.overlap.title"),
+            icon: .calendar, area: .agenda, title: Text("alerts.overlap.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.overlap.message",
                 defaultValue: """
@@ -42,7 +42,7 @@ struct BookingAttentionCards: View {
         let who = BidiIsolate.wrap(move.clientName)
         let when = "\(formatters.weekdayDayMonth(move.attemptedStart)), \(formatters.time(move.attemptedStart))"
         return AlertCard(
-            icon: .alert, tone: .rose, title: Text("alerts.moveRefused.title"),
+            icon: .alert, area: .agenda, title: Text("alerts.moveRefused.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.moveRefused.message",
                 defaultValue: "\(who): your booking page did not accept the move to \(when)."

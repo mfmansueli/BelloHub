@@ -37,7 +37,7 @@ struct SavedAnswersContentView: View {
                     ForEach(viewModel.lists(in: group).filter(isEmpty)) { link($0, place: group.place) }
                 }
                 NavigationLink(value: MoreRoute.products) {
-                    SettingsRow(icon: .box, tint: .peach, title: Text("personalization.products"))
+                    SettingsRow(icon: .box, area: .rest, title: Text("personalization.products"))
                 }
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
@@ -74,7 +74,7 @@ struct SavedAnswersContentView: View {
         }
         if let profession = viewModel.professionName(of: list) { parts.append(profession) }
         return ListRowContent(title: Text(verbatim: viewModel.name(of: list))) {
-            IconTile(icon: place.icon, tint: place.tint)
+            IconTile(icon: place.icon, area: .clients)
         } details: {
             Text(verbatim: parts.joined(separator: " · "))
         }

@@ -237,12 +237,13 @@ struct ShareLinkView: View {
     private func whereToPutIt(texts: ShareTexts) -> some View {
         SettingsSection(title: "shareLink.section.where") {
             CopyTextCard(
-                icon: .globe, title: "shareLink.instagram.title", text: texts.instagramBio,
+                icon: .globe, area: .agenda, title: "shareLink.instagram.title", text: texts.instagramBio,
                 isCopied: viewModel.copied == .instagram, identifier: "shareLink.instagramCopy",
                 action: viewModel.copyInstagram
             )
             CopyTextCard(
-                icon: .chat, title: "shareLink.whatsapp.title", subtitle: "shareLink.whatsapp.subtitle",
+                icon: .chat, area: .messages, title: "shareLink.whatsapp.title",
+                subtitle: "shareLink.whatsapp.subtitle",
                 text: texts.whatsAppGreeting, isCopied: viewModel.copied == .whatsApp,
                 identifier: "shareLink.whatsappCopy", action: viewModel.copyWhatsApp
             )

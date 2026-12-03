@@ -13,7 +13,7 @@ struct AppointmentHealthRow: View {
     var body: some View {
         Button(action: onOpen) {
             SettingsRow(
-                icon: .shield, tint: .sage, title: Text("health.title"),
+                icon: .shield, area: .clients, title: Text("health.title"),
                 subtitle: isConsentMissing ? Text("preVisit.consent.none") : nil, showsChevron: true
             )
         }

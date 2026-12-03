@@ -124,13 +124,13 @@ struct VisitFormStepView: View {
     private var topCard: some View {
         ListCard(dividerInset: Spacing.md) {
             VisitChangeRow(
-                icon: .scissors, title: viewModel.serviceRowTitle, subtitle: viewModel.serviceSubtitle,
+                icon: .scissors, area: .rest, title: viewModel.serviceRowTitle, subtitle: viewModel.serviceSubtitle,
                 canChange: viewModel.canChangeServiceRow, isUnset: viewModel.asksService,
                 identifier: "visitForm.servicePicker"
             ) { changesService = true }
             if !viewModel.planChoices.isEmpty {
                 VisitChangeRow(
-                    icon: .layers, tint: .peach, title: viewModel.planRowTitle, subtitle: viewModel.planRowSubtitle,
+                    icon: .layers, area: .clients, title: viewModel.planRowTitle, subtitle: viewModel.planRowSubtitle,
                     canChange: !viewModel.isLocked, identifier: "visitForm.planPicker"
                 ) { changesPlan = true }
             }

@@ -11,7 +11,7 @@ import SwiftUI
 /// name never squeezes it into syllables. The whole row is the button, at the flow's glove size.
 struct VisitChangeRow: View {
     let icon: Icon
-    var tint = IconTile.Tint.rose
+    let area: IconTile.Area
     let title: String
     let subtitle: String?
     /// False on a locked record: the row only reads.
@@ -29,7 +29,7 @@ struct VisitChangeRow: View {
     var body: some View {
         Button(action: action) {
             HStack(alignment: .center, spacing: Spacing.row) {
-                if !dynamicTypeSize.isAccessibilitySize { IconTile(icon: icon, tint: tint) }
+                if !dynamicTypeSize.isAccessibilitySize { IconTile(icon: icon, area: area) }
                 LineWithAction(action: canChange ? .word(actionTitle) : nil) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: title)
@@ -65,9 +65,9 @@ struct VisitChangeRow: View {
 #if DEBUG
 #Preview {
     ListCard(dividerInset: Spacing.md) {
-        VisitChangeRow(icon: .scissors, title: "Limpeza de pele profunda",
+        VisitChangeRow(icon: .scissors, area: .rest, title: "Limpeza de pele profunda",
                        subtitle: "Hoje, 16:00 · agendamento das 16:00", identifier: "preview.service") {}
-        VisitChangeRow(icon: .layers, tint: .peach, title: "Limpeza mensal", subtitle: "Sessão 3 de 6",
+        VisitChangeRow(icon: .layers, area: .clients, title: "Limpeza mensal", subtitle: "Sessão 3 de 6",
                        identifier: "preview.plan") {}
     }
     .padding()

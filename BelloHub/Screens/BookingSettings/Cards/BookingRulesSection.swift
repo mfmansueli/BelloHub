@@ -69,7 +69,7 @@ struct BookingRulesSection: View {
     private var availabilityRow: some View {
         NavigationLink(value: MoreRoute.availability) {
             SettingsRow(
-                icon: .clock, tint: .sage, title: Text("bookingSettings.rules.availability"),
+                icon: .clock, area: .agenda, title: Text("bookingSettings.rules.availability"),
                 subtitle: Text(spoken: availabilitySummary, locale: locale), showsChevron: true
             )
         }
@@ -142,7 +142,7 @@ struct BookingRulesSection: View {
             )
         } label: {
             SettingsRow(
-                icon: .repeatArrows, tint: .peach, title: Text("bookingSettings.rules.cancel"),
+                icon: .repeatArrows, area: .agenda, title: Text("bookingSettings.rules.cancel"),
                 subtitle: Text(BookingSetupSummary.cancellation(viewModel.setup.cancellation, formatters: formatters)),
                 showsChevron: true
             )
@@ -159,7 +159,7 @@ struct BookingRulesSection: View {
             )
         } label: {
             SettingsRow(
-                icon: .shield, tint: .rose, title: Text("bookingSettings.rules.noShow"),
+                icon: .shield, area: .agenda, title: Text("bookingSettings.rules.noShow"),
                 subtitle: Text(BookingSetupSummary.noShow(viewModel.setup.noShow).localized(in: locale)),
                 showsChevron: true
             )

@@ -66,7 +66,7 @@ struct ReadinessChecklist: View {
         switch entry.item {
         case .link:
             return ChecklistRow(
-                icon: .link, title: Text("readiness.link"),
+                icon: .link, area: .agenda, title: Text("readiness.link"),
                 value: values.link.map { Text(verbatim: $0) },
                 note: linkNote?.text, noteColor: linkNote?.color ?? Palette.ink2, status: status,
                 showsChevron: opensSomething
@@ -74,27 +74,28 @@ struct ReadinessChecklist: View {
         case .place:
             let mode = values.setup.resolvedWorkplaceMode
             return ChecklistRow(
-                icon: mode == .clientHomes ? .homeVisit : .mapPin, title: Text("readiness.place"),
+                icon: mode == .clientHomes ? .homeVisit : .mapPin, area: .agenda, title: Text("readiness.place"),
                 value: placeValue.map { Text(verbatim: $0) },
                 note: placeValue == nil ? Text(Self.placeHint(mode)) : nil, status: status,
                 showsChevron: opensSomething
             )
         case .services:
             return ChecklistRow(
-                icon: .scissors, title: Text("readiness.services"),
+                icon: .scissors, area: .rest, title: Text("readiness.services"),
                 value: values.serviceCount > 0 ? Text("readiness.services.count \(values.serviceCount)") : nil,
                 note: values.serviceCount > 0 ? nil : Text("bookingSettings.requirements.servicesMissing"),
                 noteColor: Palette.roseText, status: status, showsChevron: opensSomething
             )
         case .hours:
             return ChecklistRow(
-                icon: .clock, title: Text("readiness.hours"), value: Text(spoken: values.hours, locale: locale),
+                icon: .clock, area: .agenda, title: Text("readiness.hours"),
+                value: Text(spoken: values.hours, locale: locale),
                 note: entry.state == .attention ? Text("readiness.hours.suggested") : nil, status: status,
                 showsChevron: opensSomething
             )
         case .whatsApp:
             return ChecklistRow(
-                icon: .chat, title: Text("clientWhatsApp.title"),
+                icon: .chat, area: .messages, title: Text("clientWhatsApp.title"),
                 value: values.whatsApp.map { Text(verbatim: $0) },
                 note: values.whatsApp == nil ? Text("readiness.whatsApp.optional") : nil, status: status,
                 showsChevron: opensSomething

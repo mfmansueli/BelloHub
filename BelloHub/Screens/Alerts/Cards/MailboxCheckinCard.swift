@@ -21,7 +21,7 @@ struct MailboxCheckinCard: View {
     var body: some View {
         if case .checkin(let id, let feeling, let note, let photo, let who, let likely) = item {
             AlertCard(
-                icon: .chat, tone: feeling.needsAttention ? .rose : .sage,
+                icon: .chat, area: .messages,
                 title: Text("alerts.mailbox.checkin.title"),
                 message: Text(
                     spoken: lines([whoText(who, likely: likely), feelingText(feeling), quoted(note)]), locale: locale

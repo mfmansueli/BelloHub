@@ -33,7 +33,7 @@ struct MailboxRequestCard: View {
             let progress = mailbox?.dataRequests[id] ?? DataRequestProgress()
             let tellPhone = who?.phoneE164 ?? (progress.typedPhoneOnFile == true ? phone : nil)
             AlertCard(
-                icon: .shield, tone: .peach,
+                icon: .shield, area: .clients,
                 title: Text(isDeletion ? "alerts.mailbox.delete.title" : "alerts.mailbox.copy.title"),
                 message: Text(spoken: lines([
                     requestText(

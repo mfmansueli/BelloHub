@@ -129,7 +129,7 @@ struct AccountContentView: View {
             ListCard(dividerInset: 72) {
                 NavigationLink(value: MoreRoute.languageRegion) {
                     SettingsRow(
-                        icon: .globe, tint: .sage, title: Text("account.row.languageRegion"),
+                        icon: .globe, area: .rest, title: Text("account.row.languageRegion"),
                         subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
                 }
@@ -144,7 +144,7 @@ struct AccountContentView: View {
             ListCard(dividerInset: 72) {
                 Button { confirmsSignOut = true } label: {
                     SettingsRow(
-                        icon: .logout, tint: .neutral, title: Text("more.signOut"),
+                        icon: .logout, area: .rest, title: Text("more.signOut"),
                         subtitle: Text("account.signOut.subtitle")
                     )
                 }
@@ -163,8 +163,8 @@ struct AccountContentView: View {
                 }
                 Button { viewModel.send(.tappedDelete) } label: {
                     SettingsRow(
-                        icon: .trash, tint: .rose, title: Text("account.delete"),
-                        subtitle: Text("account.delete.subtitle")
+                        icon: .trash, area: .rest, title: Text("account.delete"),
+                        subtitle: Text("account.delete.subtitle"), isDestructive: true
                     )
                 }
                 .accessibilityIdentifier("account.deleteButton")

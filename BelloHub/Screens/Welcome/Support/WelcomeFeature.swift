@@ -16,13 +16,21 @@ enum WelcomeFeature: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    /// One outline symbol style for the four rows, in the app's rose tile.
+    /// One outline symbol style for the four rows.
     var icon: Icon {
         switch self {
         case .memory: .record
         case .visits: .history
         case .day: .calendar
         case .link: .link
+        }
+    }
+
+    /// The area she will find it in (D158), so the colors mean the same from the first screen on.
+    var area: IconTile.Area {
+        switch self {
+        case .memory, .visits: .clients
+        case .day, .link: .agenda
         }
     }
 

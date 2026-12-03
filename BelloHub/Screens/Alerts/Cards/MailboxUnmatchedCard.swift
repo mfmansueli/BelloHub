@@ -18,7 +18,7 @@ struct MailboxUnmatchedCard: View {
     var body: some View {
         if case .unmatched(let id, let isForm, let likely) = item {
             AlertCard(
-                icon: .document, tone: .peach, title: Text("alerts.mailbox.unmatched.title"),
+                icon: .document, area: isForm ? .forms : .messages, title: Text("alerts.mailbox.unmatched.title"),
                 message: message(isForm: isForm, likely: likely),
                 identifier: "alerts.mailbox.\(id)"
             ) {

@@ -35,8 +35,6 @@ struct BookingSetupContrastTests {
         text("sageText on sageWash (Always counts, the preview)", Palette.sageText, on: Palette.sageWash),
         text("amberText on bg (words not filled in)", Palette.amberText, on: Palette.bg),
         text("amberText on amberBg (error notices)", Palette.amberText, on: Palette.amberBg),
-        text("roseDeepText on roseWash (icon tiles)", Palette.roseDeepText, on: Palette.roseWash),
-        text("peachText on peachWash (icon tiles)", Palette.peachText, on: Palette.peachWash),
         text("onAction on action (primary)", Palette.onAction, on: Palette.action),
         text("selectionInk on selectionFill (selected chips)", Palette.selectionInk, on: Palette.selectionFill),
         // The link card is the hero: its text colors are measured on its gradient in HeroContrastTests; the chips on

@@ -272,7 +272,7 @@ struct HomeContentView: View {
                 if HomeBlockIDs.showsSeeAll(count: digest.restOfToday.count, limit: HomeBlockIDs.restShown) {
                     Button { navigation?.openCalendar(on: now) } label: {
                         HomeCountRow(
-                            icon: .calendar, tone: .sage, title: Text("home.seeAll"),
+                            icon: .calendar, area: .agenda, title: Text("home.seeAll"),
                             count: formatters.number(digest.restOfToday.count)
                         )
                     }
@@ -294,7 +294,7 @@ struct HomeContentView: View {
         ListCard(dividerInset: 72) {
             NavigationLink(value: AgendaRoute.weekGlance) {
                 HomeCountRow(
-                    icon: .calendar, tone: .sage, title: Text("weekGlance.title"),
+                    icon: .calendar, area: .agenda, title: Text("weekGlance.title"),
                     subtitle: Text("weekGlance.tile.openSlots"), count: formatters.number(digest.week.openSlotCount)
                 )
             }

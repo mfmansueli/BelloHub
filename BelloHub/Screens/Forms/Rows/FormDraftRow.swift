@@ -12,11 +12,11 @@ struct FormDraftRow: View {
 
     var body: some View {
         ListRowContent(title: title, accessories: [.chevron]) {
-            IconTile(icon: .pencil, tint: .neutral)
+            IconTile(icon: .pencil, area: .forms)
         } details: {
             Text(spoken: stoppedAt, locale: locale)
         } badges: {
-            LabelBadge(text: Text("forms.draft.badge"), tint: .neutral)
+            LabelBadge(text: Text("forms.draft.badge"), isQuiet: true)
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)

@@ -33,7 +33,7 @@ struct HomeRecordsCard: View {
                 }
                 if pending.items.count > HomeBlockIDs.recordsShown {
                     Button(action: onSeeAll) {
-                        HomeCountRow(icon: .bell, tone: .sage, title: Text("home.records.seeAll"),
+                        HomeCountRow(icon: .bell, area: .clients, title: Text("home.records.seeAll"),
                                      count: formatters.number(pending.items.count))
                     }
                     .buttonStyle(.belloRow)
@@ -48,7 +48,7 @@ struct HomeRecordsCard: View {
     private func row(_ item: RecordPending.Item) -> some View {
         HomeCountRow(
             icon: item.kind == .draft ? .compose : .document,
-            tone: item.kind == .draft ? .rose : .peach,
+            area: .clients,
             title: Text(verbatim: clientNames[item.clientID] ?? ""),
             subtitle: Text(spoken: subtitle(item), locale: locale)
         )

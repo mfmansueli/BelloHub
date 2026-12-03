@@ -144,7 +144,7 @@ struct QuickAccessSheet: View {
                 ForEach(items) { item in
                     Button { open(item.path) } label: {
                         SettingsRow(
-                            icon: icon(of: item), tint: tint(of: item), title: Text(title(of: item)),
+                            icon: icon(of: item), area: area(of: item), title: Text(title(of: item)),
                             subtitle: subtitle(of: item), showsChevron: true
                         )
                     }
@@ -161,12 +161,12 @@ struct QuickAccessSheet: View {
                 dismiss()
                 lock.lockNow()
             } label: {
-                SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                SettingsRow(icon: .lock, area: .rest, title: Text("more.lockNow"))
             }
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.lockNow")
             Button { open([]) } label: {
-                SettingsRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
+                SettingsRow(icon: .sliders, area: .rest, title: Text("quickAccess.allSettings"), showsChevron: true)
             }
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.allSettings")
@@ -188,11 +188,11 @@ struct QuickAccessSheet: View {
         }
     }
 
-    private func tint(of item: QuickAccessItem) -> IconTile.Tint {
+    private func area(of item: QuickAccessItem) -> IconTile.Area {
         switch item {
-        case .services, .plan: .rose
-        case .bookingPage, .availability, .recordFields, .languageRegion: .sage
-        case .products, .notifications: .peach
+        case .bookingPage, .availability: .agenda
+        case .recordFields: .clients
+        case .services, .products, .plan, .notifications, .languageRegion: .rest
         }
     }
 

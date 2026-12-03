@@ -38,6 +38,7 @@ struct ImportChooseView: View {
                             isAlreadyInList: viewModel.isAlreadyInList(entry), action: { viewModel.toggle(entry.id) }
                         )
                         .listRowBackground(Palette.surface)
+                        .listRowInsets(PersonRowMetrics.listInsets)
                         .listRowSeparatorTint(Palette.hairline)
                     }
                 }

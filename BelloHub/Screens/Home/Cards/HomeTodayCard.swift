@@ -25,7 +25,7 @@ struct HomeTodayCard: View {
                 if HomeBlockIDs.showsSeeAll(count: pending.items.count, limit: HomeBlockIDs.pendingShown) {
                     NavigationLink { HomePendingListView(pending: pending, row: row) } label: {
                         HomeCountRow(
-                            icon: .bell, tone: .sage, title: Text("home.seeAll"),
+                            icon: .bell, area: .rest, title: Text("home.seeAll"),
                             count: formatters.number(pending.items.count)
                         )
                     }

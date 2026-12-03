@@ -10,7 +10,7 @@ import SwiftUI
 /// happened to the client and not to the record. Tapping opens the details.
 struct VisitTimelineRow: View {
     let icon: Icon
-    let tint: IconTile.Tint
+    let area: IconTile.Area
     let visit: VisitSummary
     let formatters: Formatters
     let now: Date
@@ -22,7 +22,7 @@ struct VisitTimelineRow: View {
 
     var body: some View {
         RecordTimelineRow(
-            icon: icon, tint: tint, heading: dayAndKind,
+            icon: icon, area: area, heading: dayAndKind,
             identifier: "clientRecord.visit.\(visit.id.uuidString)", hint: "clientRecord.visit.openHint",
             label: accessibilityText, onOpen: onOpen, details: { details }, badges: {
                 if visit.state == .draft { VisitStateChip(state: visit.state) }

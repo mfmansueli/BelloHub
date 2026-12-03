@@ -185,7 +185,7 @@ struct ServicesContentView: View {
     /// The label of one of the two rows. The list draws the chevron of a link itself.
     private func linkRow(icon: Icon, title: Text, subtitle: Text) -> some View {
         HStack(spacing: Spacing.row) {
-            IconTile(icon: icon, tint: .sage)
+            IconTile(icon: icon, area: .rest)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)

@@ -18,7 +18,7 @@ struct HomeRegistrationCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             IconBesideText {
-                IconTile(icon: .userPlus, tint: .rose)
+                IconTile(icon: .userPlus, area: .rest)
             } words: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title)

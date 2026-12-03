@@ -62,7 +62,7 @@ struct AboutClientCard: View {
         ListRowContent(
             title: Text(title.localized(in: locale)), titleFont: Typography.subtitle, titleIsHeader: true
         ) {
-            IconTile(icon: .user, tint: .peach)
+            IconTile(icon: .user, area: .clients)
         } details: {
             Text("clientRecord.about.subtitle")
         }

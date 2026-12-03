@@ -15,7 +15,7 @@ struct QuickReplyRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            IconTile(icon: .chat, tint: .sage)
+            IconTile(icon: .chat, area: .messages)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: reply.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(verbatim: QuickReplyWords.shown(reply.text, in: locale))

@@ -219,7 +219,7 @@ struct ClientsView: View {
             )
         }
         .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: Spacing.sm, leading: Spacing.md, bottom: Spacing.sm, trailing: Spacing.md))
+        .listRowInsets(PersonRowMetrics.listInsets)
         // The jobs she opens a record for most, one swipe or a long press away (CLI-24). Archived clients keep only
         // the row: they are out of the daily lists on purpose.
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {

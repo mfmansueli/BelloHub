@@ -23,6 +23,9 @@ import SwiftUI
 /// The caller makes the row one element for VoiceOver (its `Button`, `NavigationLink` or
 /// `.accessibilityElement(children: .combine)`), as before.
 ///
+/// A row of a list of people (`isPerson`, D160) has more room: `PersonRowMetrics` says how much, and it brings its own
+/// space above and below. Screens draw it with `PersonRow`, which also sets the picture.
+///
 /// A row whose action is running (`.buttonLoading(true)` on its button, as on a `BelloButtonStyle` button) shows a
 /// spinner in place of its end icons, keeps its size and ignores taps until the action ends.
 struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
@@ -39,6 +42,8 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
         case chevron
         /// The check of a chosen row.
         case check
+        /// The round mark of a row where any may be chosen: filled with its check once chosen.
+        case mark(isOn: Bool)
 
         fileprivate var isChevron: Bool {
             if case .chevron = self { true } else { false }
@@ -47,7 +52,7 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
         fileprivate var movesUnderTitle: Bool {
             switch self {
             case .figure, .count: true
-            case .icon, .chevron, .check: false
+            case .icon, .chevron, .check, .mark: false
             }
         }
     }
@@ -61,6 +66,11 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     /// A small glyph (a color dot, a check) rather than a picture: it stays beside the title at every size, where a
     /// picture moves above it at the accessibility sizes (Tags' dot sat alone on a line above the name, D139k).
     var leadingIsGlyph = false
+    /// A row of a list of people (D160): more room, a bigger picture.
+    var isPerson = false
+    /// Set when the row has controls of its own under the words: the title and its lines are one VoiceOver element with
+    /// this identifier, apart from the controls.
+    var wordsIdentifier: String?
     @ViewBuilder var leading: Leading
     /// The lines under the title, `meta` in `ink2` unless a line sets its own.
     @ViewBuilder var details: Details
@@ -74,25 +84,14 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     private var stacksFigures: Bool { dynamicTypeSize.isAccessibilitySize }
     private var leadingBeside: Bool { !stacksFigures || leadingIsGlyph }
 
+    private var gap: CGFloat { isPerson ? PersonRowMetrics.gap : Spacing.row }
+
     var body: some View {
-        HStack(spacing: Spacing.row) {
+        HStack(spacing: gap) {
             if leadingBeside { leading }
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 if stacksFigures { topLine }
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    title
-                        .font(titleFont)
-                        .foregroundStyle(titleColor)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(titleIsHeader ? .isHeader : [])
-                    Group { details }
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if stacksFigures { figures }
-                }
+                words
                 Group(subviews: badges) { words in
                     if !words.isEmpty {
                         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
@@ -102,10 +101,44 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .alignmentGuide(.rowText) { $0[.leading] }
             if !stacksFigures {
                 figures
                 endIcons
             }
+        }
+        // A native list starts the row's separator at the row's first text, which is the initials of an avatar with
+        // no photo and the name of one with a photo (owner, 2026-12-03). Always the words, whatever leads them.
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.rowText] }
+        .padding(.vertical, isPerson ? PersonRowMetrics.verticalPadding : 0)
+        .frame(minHeight: isPerson ? PersonRowMetrics.minHeight : nil)
+    }
+
+    @ViewBuilder
+    private var words: some View {
+        if let wordsIdentifier {
+            lines
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier(wordsIdentifier)
+        } else {
+            lines
+        }
+    }
+
+    private var lines: some View {
+        VStack(alignment: .leading, spacing: isPerson ? PersonRowMetrics.lineGap : Spacing.xxs) {
+            title
+                .font(titleFont)
+                .foregroundStyle(titleColor)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(titleIsHeader ? .isHeader : [])
+            Group { details }
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            if stacksFigures { figures }
         }
     }
 
@@ -113,7 +146,7 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     /// the same line, above the title, so the title has the row's whole width (beside the chevron German
     /// "Terminanfragen" still broke inside the word on an SE; SNAP-1's snapshots).
     private var topLine: some View {
-        HStack(spacing: Spacing.row) {
+        HStack(spacing: gap) {
             if !leadingBeside { leading }
             Spacer(minLength: 0)
             endIcons
@@ -176,6 +209,17 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
                 .iconFont(17, weight: .semibold)
                 .foregroundStyle(Palette.roseText)
                 .accessibilityHidden(true)
+        case .mark(let isOn):
+            Circle()
+                .fill(isOn ? Palette.action : Color.clear)
+                .overlay {
+                    Circle().strokeBorder(isOn ? Palette.action : Palette.fieldBorder, lineWidth: 1.5)
+                }
+                .overlay {
+                    if isOn { Image(icon: .check).iconFont(12, weight: .bold).foregroundStyle(Palette.onAction) }
+                }
+                .frame(width: 24, height: 24)
+                .accessibilityHidden(true)
         }
     }
 }
@@ -200,11 +244,11 @@ extension ListRowContent where Badges == EmptyView {
     init(
         title: Text, titleFont: TypographyToken = Typography.bodyStrong, titleColor: Color = Palette.ink,
         titleIsHeader: Bool = false, accessories: [Accessory] = [], leadingIsGlyph: Bool = false,
-        @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
+        isPerson: Bool = false, @ViewBuilder leading: () -> Leading, @ViewBuilder details: () -> Details
     ) {
         self.init(
             title: title, titleFont: titleFont, titleColor: titleColor, titleIsHeader: titleIsHeader,
-            accessories: accessories, leadingIsGlyph: leadingIsGlyph,
+            accessories: accessories, leadingIsGlyph: leadingIsGlyph, isPerson: isPerson,
             leading: leading, details: details, badges: { EmptyView() }
         )
     }

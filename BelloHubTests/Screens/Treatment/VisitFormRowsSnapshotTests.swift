@@ -19,22 +19,22 @@ struct VisitFormRowsSnapshotTests {
             .state("service with its booking") { context in
                 ListCard(dividerInset: Spacing.md) {
                     VisitChangeRow(
-                        icon: .scissors, title: "Limpeza de pele profunda com extração",
+                        icon: .scissors, area: .rest, title: "Limpeza de pele profunda com extração",
                         subtitle: "\(context.string("calendar.today")), 16:00 · "
                             + context.string("visitForm.when.chooseBooking"),
                         identifier: "snapshot.service"
                     ) {}
-                    VisitChangeRow(icon: .layers, tint: .peach, title: "Limpeza mensal", subtitle: "3 / 6",
+                    VisitChangeRow(icon: .layers, area: .clients, title: "Limpeza mensal", subtitle: "3 / 6",
                                    identifier: "snapshot.plan") {}
                 }
             }
             .state("asks which service") { context in
-                VisitChangeRow(icon: .scissors, title: context.string("visitForm.service.ask"),
+                VisitChangeRow(icon: .scissors, area: .rest, title: context.string("visitForm.service.ask"),
                                subtitle: "\(context.string("calendar.today")) · 16:00", isUnset: true,
                                identifier: "snapshot.ask") {}
             }
             .state("locked") { _ in
-                VisitChangeRow(icon: .scissors, title: "Glow facial", subtitle: nil, canChange: false,
+                VisitChangeRow(icon: .scissors, area: .rest, title: "Glow facial", subtitle: nil, canChange: false,
                                identifier: "snapshot.locked") {}
             }
             .sweep()
@@ -70,11 +70,12 @@ struct VisitFormRowsSnapshotTests {
             .state("next steps") { context in
                 ListCard(dividerInset: Spacing.md) {
                     SavedStepRow(
-                        icon: .chat, tint: .sage, title: Text(verbatim: context.string("visitForm.next.aftercare")),
+                        icon: .chat, area: .messages,
+                        title: Text(verbatim: context.string("visitForm.next.aftercare")),
                         subtitle: Text(verbatim: context.string("visitForm.next.aftercare.detail")),
                         identifier: "snapshot.aftercare"
                     ) {}
-                    SavedStepRow(icon: .bell, tint: .peach, title: Text(verbatim: "Maria Aparecida"),
+                    SavedStepRow(icon: .bell, area: .messages, title: Text(verbatim: "Maria Aparecida"),
                                  identifier: "snapshot.remind", isDone: true) {}
                 }
             }

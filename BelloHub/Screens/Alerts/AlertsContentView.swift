@@ -194,7 +194,7 @@ struct AlertsContentView: View {
         let who = BidiIsolate.wrap(request.clientName)
         let when = whenText(request.requestedStart)
         return AlertCard(
-            icon: .repeatArrows, tone: .peach, title: Text("alerts.reschedule.title"),
+            icon: .repeatArrows, area: .agenda, title: Text("alerts.reschedule.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.reschedule.message", defaultValue: "\(who) asks to move a visit to \(when)."
             ), locale: locale),
@@ -208,7 +208,7 @@ struct AlertsContentView: View {
 
     private func waitlistCard(_ inbox: InboxAlerts) -> some View {
         AlertCard(
-            icon: .clock, tone: .sage,
+            icon: .clock, area: .agenda,
             title: Text(inbox.hasOpenTime ? "alerts.waitlist.openTitle" : "alerts.waitlist.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.waitlist.message", defaultValue: "People waiting: \(inbox.waitingCount)"
@@ -232,7 +232,7 @@ struct AlertsContentView: View {
         let who = BidiIsolate.wrap(visit.client?.name ?? "")
         let time = BidiIsolate.wrapLeftToRight(formatters.time(visit.appointment.startsAt))
         return AlertCard(
-            icon: .clock, tone: .sage, title: Text("alerts.upcoming.title"),
+            icon: .clock, area: .agenda, title: Text("alerts.upcoming.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.upcoming.message",
                 defaultValue: "\(who) at \(time). Review what matters before you start."
@@ -251,7 +251,7 @@ struct AlertsContentView: View {
     private func reachOutCard(_ count: Int) -> some View {
         let counted = BidiIsolate.wrap(profile.clientTerm.countText(count, in: locale))
         return AlertCard(
-            icon: .repeatArrows, tone: .peach, title: Text("home.reachOut.title"),
+            icon: .repeatArrows, area: .messages, title: Text("home.reachOut.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.reachOut.message", defaultValue: "Waiting for a message or a decision: \(counted)"
             ), locale: locale),

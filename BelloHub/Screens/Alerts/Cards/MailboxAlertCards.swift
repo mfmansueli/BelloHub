@@ -39,7 +39,7 @@ struct MailboxAlertCards: View {
             MailboxRequestCard(item: item, formatters: formatters, onAction: onAction)
         case .unopened(let id):
             AlertCard(
-                icon: .alert, tone: .rose, title: Text("alerts.mailbox.unopened.title"),
+                icon: .alert, area: .rest, title: Text("alerts.mailbox.unopened.title"),
                 message: Text("alerts.mailbox.unopened.message"), identifier: "alerts.mailbox.\(id)"
             ) {
                 Button { onAction(.resolve(item)) } label: { Text("alerts.mailbox.dismiss") }

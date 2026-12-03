@@ -16,7 +16,7 @@ struct ProductRow: View {
     var body: some View {
         Button(action: onEdit) {
             HStack(spacing: Spacing.row) {
-                IconTile(icon: .box, tint: .neutral)
+                IconTile(icon: .box, area: .rest)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: product.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)

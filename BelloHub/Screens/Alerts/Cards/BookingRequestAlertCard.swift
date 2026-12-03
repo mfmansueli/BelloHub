@@ -20,7 +20,7 @@ struct BookingRequestAlertCard: View {
         let asks = LocalizedStringResource("alerts.request.message", defaultValue: "\(who) asks for \(when).")
             .resolved(in: locale)
         AlertCard(
-            icon: .calendar, tone: booking.pendingReason == .noShowLimit ? .rose : .sage,
+            icon: .calendar, area: .agenda,
             title: Text("alerts.request.title"),
             message: Text(spoken: ([asks] + facts).joined(separator: " "), locale: locale),
             identifier: "alerts.request.\(booking.id)"

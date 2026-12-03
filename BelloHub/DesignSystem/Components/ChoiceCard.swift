@@ -102,7 +102,7 @@ struct ChoiceCard: View {
 
     private var rowContent: some View {
         HStack(spacing: Spacing.row) {
-            if let icon { IconTile(icon: icon, tint: tileTint) }
+            if let icon { IconTile(icon: icon, isChosen: isSelected) }
             texts
             Spacer(minLength: Spacing.sm)
             if let detail {
@@ -119,7 +119,7 @@ struct ChoiceCard: View {
     private var tileContent: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(alignment: .top, spacing: Spacing.sm) {
-                if let icon { IconTile(icon: icon, tint: tileTint, side: IconTile.compactSide) }
+                if let icon { IconTile(icon: icon, isChosen: isSelected, side: IconTile.compactSide) }
                 Spacer(minLength: 0)
                 check
             }
@@ -204,10 +204,6 @@ struct ChoiceCard: View {
             .scaleEffect(isSelected || !policy.allowsMovement ? 1 : 0.6)
             .opacity(isSelected ? 1 : 0)
             .accessibilityHidden(true)
-    }
-
-    private var tileTint: IconTile.Tint {
-        isSelected ? .rose : .neutral
     }
 
     private var shape: RoundedRectangle {

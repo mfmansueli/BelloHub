@@ -119,7 +119,7 @@ struct RecordPhotosSnapshotTests {
             .state("post") { context in
                 ListCard(dividerInset: Spacing.md) {
                     SavedStepRow(
-                        icon: .photoStack, tint: .rose,
+                        icon: .photoStack, area: .clients,
                         title: Text(verbatim: context.string("visitForm.next.createPost")),
                         subtitle: Text(verbatim: context.string("visitForm.next.createPost.detail")),
                         identifier: "snapshot.post", action: {},

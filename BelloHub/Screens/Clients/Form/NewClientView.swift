@@ -48,8 +48,8 @@ struct NewClientView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     ActionRow(
-                        icon: .download, title: "clientForm.import.title",
-                        subtitle: Text("clientForm.import.subtitle"), tone: .peach,
+                        icon: .download, area: .clients, title: "clientForm.import.title",
+                        subtitle: Text("clientForm.import.subtitle"),
                         identifier: "newClient.importRow", action: { showsImport = true }
                     )
                     ClientFormFields(viewModel: viewModel, idPrefix: "newClient", onOpenExisting: onOpenExisting)

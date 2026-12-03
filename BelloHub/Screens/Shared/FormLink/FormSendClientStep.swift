@@ -21,15 +21,15 @@ struct FormSendClientStep: View {
         FormSendRecents.entries(digest?.appointments ?? [], now: viewModel.currentDate)
     }
 
-    private func detail(_ client: Client) -> ClientPickerList.Detail? {
+    private func detail(_ client: Client) -> String? {
         if viewModel.hasOpenLink(client.id) {
-            return ClientPickerList.Detail(text: words("formSend.client.hasLink"), chip: "formLink.step.waiting")
+            return words("formSend.client.hasLink")
         }
         guard let last = recents.first(where: { $0.clientID == client.id })?.lastVisit else { return nil }
         let day = formatters.recentDate(last, now: viewModel.currentDate)
-        return ClientPickerList.Detail(text: String(localized: LocalizedStringResource(
+        return String(localized: LocalizedStringResource(
             "formSend.client.lastVisit", defaultValue: "Last visit: \(day)"
-        ).localized(in: locale)))
+        ).localized(in: locale))
     }
 
     private func words(_ resource: LocalizedStringResource) -> String {

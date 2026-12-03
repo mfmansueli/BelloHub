@@ -10,7 +10,7 @@ import SwiftUI
 /// (the post's two photos). The whole row is the button, at glove size.
 struct SavedStepRow<Pictures: View>: View {
     let icon: Icon
-    let tint: IconTile.Tint
+    let area: IconTile.Area
     let title: Text
     var subtitle: Text?
     let identifier: String
@@ -21,7 +21,7 @@ struct SavedStepRow<Pictures: View>: View {
     var body: some View {
         Button(action: action) {
             ListRowContent(title: title, accessories: isDone ? [.check] : [.chevron]) {
-                IconTile(icon: icon, tint: tint)
+                IconTile(icon: icon, area: area)
             } details: {
                 if let subtitle { subtitle }
             } badges: {
@@ -41,11 +41,11 @@ struct SavedStepRow<Pictures: View>: View {
 
 extension SavedStepRow where Pictures == EmptyView {
     init(
-        icon: Icon, tint: IconTile.Tint, title: Text, subtitle: Text? = nil, identifier: String, isDone: Bool = false,
+        icon: Icon, area: IconTile.Area, title: Text, subtitle: Text? = nil, identifier: String, isDone: Bool = false,
         action: @escaping () -> Void
     ) {
         self.init(
-            icon: icon, tint: tint, title: title, subtitle: subtitle, identifier: identifier, isDone: isDone,
+            icon: icon, area: area, title: title, subtitle: subtitle, identifier: identifier, isDone: isDone,
             action: action, pictures: { EmptyView() }
         )
     }
@@ -54,9 +54,9 @@ extension SavedStepRow where Pictures == EmptyView {
 #if DEBUG
 #Preview {
     ListCard(dividerInset: Spacing.md) {
-        SavedStepRow(icon: .calendar, tint: .peach, title: Text(verbatim: "Agendar retorno"),
+        SavedStepRow(icon: .calendar, area: .agenda, title: Text(verbatim: "Agendar retorno"),
                      subtitle: Text(verbatim: "Em 4 semanas · 27 dez"), identifier: "preview.book") {}
-        SavedStepRow(icon: .bell, tint: .peach, title: Text(verbatim: "Lembrar amanhã de falar com Marina"),
+        SavedStepRow(icon: .bell, area: .messages, title: Text(verbatim: "Lembrar amanhã de falar com Marina"),
                      identifier: "preview.remind", isDone: true) {}
     }
     .padding()

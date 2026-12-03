@@ -60,7 +60,7 @@ struct ArchivedFormsContentView: View {
         RowWithEnd(title: form.title, leadingWidth: IconTile.side + Spacing.row) {
             Button { host.route = .page(formID: form.formID) } label: {
                 ListRowContent(title: Text(verbatim: form.title)) {
-                    IconTile(icon: .archive, tint: .neutral)
+                    IconTile(icon: .archive, area: .forms)
                 } details: {
                     Text(verbatim: FormsWording.librarySummary(form, responses: count(form), locale: locale))
                 }

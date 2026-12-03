@@ -28,7 +28,7 @@ struct UnprovenBookingCards: View {
     private func card(_ question: UnprovenBookings.Question) -> some View {
         let client = BidiIsolate.wrap(question.clientName)
         return AlertCard(
-            icon: .shield, tone: .peach,
+            icon: .shield, area: .agenda,
             title: Text(spoken: LocalizedStringResource(
                 "alerts.identity.title", defaultValue: "Is this \(client)?"
             ), locale: locale),
