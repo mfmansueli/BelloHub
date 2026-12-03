@@ -15,6 +15,17 @@ struct FormScoringTests {
         FormScoring.score(form ?? self.form, answers: answers).indicator(totalID)
     }
 
+    // MARK: - What can be added up
+
+    @Test("Every total the answers can give, with none of an optional question")
+    func possiblePoints() {
+        #expect(FormScoring.possiblePoints(for: totalID, in: form.questions) == Set(0...8))
+        #expect(FormScoring.possiblePoints(for: hydrationID, in: form.questions) == [0, 1, 2, 3])
+        let yesNo = form.questions.filter { $0.kind == .yesNo }
+        #expect(FormScoring.possiblePoints(for: totalID, in: yesNo) == [0, 3])
+        #expect(FormScoring.possiblePoints(for: totalID, in: form.questions, limit: 2) == nil, "too many to tell")
+    }
+
     // MARK: - Score
 
     @Test("A single choice counts its answer's value; a multiple choice counts every picked answer")

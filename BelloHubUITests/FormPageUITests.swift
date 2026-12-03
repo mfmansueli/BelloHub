@@ -48,17 +48,42 @@ final class FormPageUITests: XCTestCase {
         app.tapButton("formPage.menu")
         XCTAssertTrue(app.buttons["forms.action.archive"].waitToExist(timeout: 5), "no menu")
         XCTAssertFalse(app.buttons["forms.action.delete"].exists, "a sent form can only be archived")
-        app.tapButton("forms.action.duplicate")
-        app.tapButton("formBuilder.save")
-        app.tapButton("formSaved.later")
-        let copy = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele 2'")).firstMatch
-        XCTAssertTrue(copy.waitToExist(timeout: 10), "the copy's page did not open")
+        duplicate(app, menuIsOpen: true)
+        let copy = app.descendants(matching: .any).matching(Self.copy).firstMatch
         app.tapButton("formPage.menu")
         app.tapButton("forms.action.delete")
         app.tapButton("forms.delete.confirm")
         XCTAssertTrue(copy.waitToVanish(timeout: 10), "the deleted form is still on screen")
         XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "it did not go back")
+    }
+
+    func testAFormNeverSentIsDeletedFromTheLibrary() {
+        let app = launchedOnPage(plan: "active")
+        duplicate(app)
+        app.goBack()
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10))
+        app.goBack()
+        let row = app.buttons.matching(Self.prefix("forms.form.")).matching(Self.copy).firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "the copy is not in the library")
+        app.scrollUntilHittable(row)
+        deleteByHolding(row, in: app)
+    }
+
+    func testAnArchivedFormNeverSentIsDeletedFromTheArchive() {
+        let app = launchedOnPage(plan: "active")
+        duplicate(app)
+        app.tapButton("formPage.menu")
+        app.tapButton("forms.action.archive")
+        app.tapButton("forms.archive.confirm")
+        XCTAssertTrue(app.element("formPage.archived").waitToExist(timeout: 10), "not archived")
+        app.goBack()
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10))
+        app.goBack()
+        app.scrollUntilHittable(app.buttons["forms.archivedLink"])
+        app.tapButton("forms.archivedLink")
+        let row = app.buttons.matching(Self.prefix("forms.archived.")).matching(Self.copy).firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "the copy is not in the archive")
+        deleteByHolding(row, in: app)
     }
 
     func testWithoutAPlanThePageReadsAndSendIsLocked() {
@@ -73,6 +98,25 @@ final class FormPageUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    private static let copy = NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele 2'")
+
+    /// A copy of the board's form, saved and never sent, on its own page.
+    private func duplicate(_ app: XCUIApplication, menuIsOpen: Bool = false) {
+        if !menuIsOpen { app.tapButton("formPage.menu") }
+        app.tapButton("forms.action.duplicate")
+        app.tapButton("formBuilder.save")
+        app.tapButton("formSaved.later")
+        let title = app.descendants(matching: .any).matching(Self.copy).firstMatch
+        XCTAssertTrue(title.waitToExist(timeout: 10), "the copy's page did not open")
+    }
+
+    private func deleteByHolding(_ row: XCUIElement, in app: XCUIApplication) {
+        row.press(forDuration: 1)
+        app.tapButton("forms.action.delete")
+        app.tapButton("forms.delete.confirm")
+        XCTAssertTrue(row.waitToVanish(timeout: 10), "the deleted form is still listed")
+    }
 
     private static func prefix(_ text: String) -> NSPredicate {
         NSPredicate(format: "identifier BEGINSWITH %@", text)

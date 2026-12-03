@@ -88,6 +88,19 @@ final class FormAnswerReviewUITests: XCTestCase {
         XCTAssertTrue(app.buttons["formReview.seeAbout"].waitToExist(timeout: 10), "not kept")
     }
 
+    func testRememberAlwaysAsksBeforeDroppingWordsSheTyped() {
+        let app = launchedOnBoardAnswer()
+        openRemember(app)
+        app.tapButton("formRemember.field.custom-routine")
+        app.typeIntoNote(" and at night", identifier: "formRemember.value")
+        app.tapButton("formRemember.close")
+        let discard = app.buttons["formRemember.discard"].firstMatch
+        XCTAssertTrue(discard.waitToExist(timeout: 5), "the words went without asking")
+        discard.tap()
+        XCTAssertTrue(app.element("formRemember.scroll").waitToVanish(timeout: 10))
+        XCTAssertFalse(app.element("formReview.remembered.custom-routine").exists, "nothing was kept")
+    }
+
     func testAFailedRememberChangesNothingAndKeepsTheChoice() {
         let app = launchedOnBoardAnswer(arguments: ["-uiFormFailure", "update"])
         openRemember(app)

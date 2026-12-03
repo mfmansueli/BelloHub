@@ -37,6 +37,17 @@ struct OnboardingServiceChangesTests {
         draft.store(service, for: row)
     }
 
+    // MARK: - Prices and the currency
+
+    @Test("A price of hers lost to another currency is remembered, to be said; with the same currency nothing is")
+    func clearedPrices() throws {
+        var draft = try started(in: "PT")
+        try edit("est.glow", in: &draft) { $0.priceAmount = 100 }
+        #expect(try moved(draft, to: "ES").clearedPrices == nil, "both in euro")
+        #expect(try moved(draft, to: "BR").clearedPrices == true)
+        #expect(try moved(started(in: "PT"), to: "BR").clearedPrices == nil, "no price of hers to lose")
+    }
+
     // MARK: - Professions
 
     @Test("A profession she adds brings its preselected services; what she chose before stays")

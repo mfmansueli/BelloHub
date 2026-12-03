@@ -213,6 +213,55 @@ struct FormSendViewModelTests {
         #expect(viewModel.steps.map(\.kind) == [.cancelRequested, .waitingToEnd])
     }
 
+    @Test("Only a long list of forms has a search; it keeps the chosen form in sight")
+    func search() async throws {
+        let rig = try await makeRig()
+        defer { rig.clean() }
+        let few = makeViewModel(rig, clientID: rig.ana.id)
+        await few.loadAsync()
+        #expect(!few.showsSearch)
+
+        rig.forms.stored += (10..<20).map {
+            CustomForm(formID: makeID($0), title: "Extra \($0)", questions: [makeQuestion(10)], createdAt: formsNow)
+        }
+        let viewModel = makeViewModel(rig, clientID: rig.ana.id)
+        await viewModel.loadAsync()
+        viewModel.select(try #require(viewModel.choices.first { $0.title == "Skin follow-up" }))
+        #expect(viewModel.showsSearch && viewModel.visibleChoices.count == viewModel.choices.count)
+        viewModel.query = " extra 12 "
+        #expect(Set(viewModel.visibleChoices.compactMap(\.title)) == ["Skin follow-up", "Extra 12"])
+        #expect(!viewModel.hasNoMatch)
+        viewModel.query = "zzz"
+        #expect(viewModel.hasNoMatch && viewModel.visibleChoices.map(\.title) == ["Skin follow-up"])
+        viewModel.query = "  "
+        #expect(!viewModel.hasNoMatch && viewModel.visibleChoices.count == viewModel.choices.count)
+    }
+
+    @Test("A share that cannot be kept is said: the steps would go on saying it was not sent")
+    func shareNotKept() async throws {
+        let store = try await ReadOnlyVault.make { [link = makeFormLink(clientID: makeID(500))] repository in
+            try await repository.save(makeClient(id: makeID(500), name: "Ana"))
+            try await repository.save(link)
+        }
+        defer { store.remove() }
+        let inbox = FakeInboxRepository()
+        let vault = VaultService(repository: store.repository)
+        let links = FormLinkService(vault: vault, inbox: inbox, queue: nil, now: { formsNow })
+        let forms = FakeFormVersions()
+        links.forms = forms
+        await links.load()
+        let link = try #require(links.links.first)
+        let viewModel = FormSendViewModel(
+            clientID: nil, linkID: link.id, formID: nil, links: links, vault: vault, forms: forms,
+            locale: Locale(identifier: "en"), clipboard: FakeClipboard(), now: { formsNow }
+        )
+        await viewModel.loadAsync()
+        #expect(viewModel.link?.id == link.id)
+        await viewModel.recordShare(of: link, via: .copy)
+        #expect(viewModel.errorMessage == String(interface: LocalizedStringResource("formLink.error.shareNotKept")))
+        #expect(viewModel.linkState == .created)
+    }
+
     @Test("A form made from here comes back first and chosen, for the same client")
     func created() async throws {
         let rig = try await makeRig()

@@ -38,7 +38,8 @@ struct ExportBundleBuilderTests {
             makeAppointment(clientID: bia.id, daysFromNow: 2, status: .confirmed)
         ]
         snapshot.records = [TreatmentRecord(
-            clientID: ana.id, serviceName: "Glow Facial", createdAt: TestClock.days(-3), notes: "Line one\nLine two",
+            clientID: ana.id, serviceName: "Glow Facial", createdAt: TestClock.days(-3),
+            addOns: ["LED mask", "Brow tint"], notes: "Line one\nLine two",
             technique: "Peel", productsUsed: ["Serum A", "Mask B"]
         )]
         return snapshot
@@ -76,6 +77,7 @@ struct ExportBundleBuilderTests {
         #expect(records.rows.count == 1)
         #expect(records.rows[0][0] == "Ana, Costa")
         #expect(records.rows[0].contains("Serum A; Mask B"))
+        #expect(records.rows[0][3] == "LED mask; Brow tint" && records.rows[0].count == records.header.count)
         #expect(!records.text.contains(snapshot.clients[1].id.uuidString))
     }
 

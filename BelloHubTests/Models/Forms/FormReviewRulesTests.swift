@@ -15,6 +15,20 @@ struct FormReviewRulesTests {
         { formID, version in forms.first { $0.formID == formID && $0.version == version } }
     }
 
+    // MARK: - An answer left out
+
+    @Test func anOlderAnswerWhoseVersionIsMissingIsNotSaidWhileANewerOneIsCompared() {
+        let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
+        let newer = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-60))
+        let older = makeAnswer(earlierAnswers, version: 3, submittedAt: formsNow.addingTimeInterval(-120))
+        let version = versions([form])
+        #expect(!FormReviewRules.skipsMissingVersion(
+            of: current, compared: newer, among: [older, newer], version: version
+        ))
+        #expect(FormReviewRules.skipsMissingVersion(of: current, compared: nil, among: [older], version: version))
+        #expect(!FormReviewRules.skipsMissingVersion(of: current, compared: nil, among: [], version: version))
+    }
+
     // MARK: - Previous compatible answer
 
     @Test func comparesWithTheNewestEarlierAnswerOfTheSameClientAndForm() {
@@ -48,6 +62,9 @@ struct FormReviewRulesTests {
             of: current, form: makeSkinFormV2(), among: [missing, kept], version: versions([form, makeSkinFormV2()])
         )
         #expect(found?.response.id == kept.id)
+        #expect(FormReviewRules.skipsMissingVersion(
+            of: current, compared: kept, among: [missing, kept], version: versions([form, makeSkinFormV2()])
+        ))
         #expect(found?.form.version == 1)
     }
 

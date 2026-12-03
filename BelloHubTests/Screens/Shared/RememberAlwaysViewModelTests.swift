@@ -37,7 +37,7 @@ struct RememberAlwaysViewModelTests {
     }
 
     private func makeModel(
-        _ recordID: UUID, _ repository: InMemoryClientRecordRepository, _ probe: SettingsToastProbe
+        _ recordID: UUID, _ repository: any ClientRecordRepository, _ probe: SettingsToastProbe
     ) -> RememberAlwaysViewModel {
         RememberAlwaysViewModel(
             recordID: recordID, repository: repository,
@@ -133,6 +133,33 @@ struct RememberAlwaysViewModelTests {
         await world.repository.setFailsClientWrites(false)
         await world.model.tapAsync(candidate)
         #expect(world.model.failed == nil && world.model.isRemembered(candidate))
+    }
+
+    @Test("A visit that could not be read says so and is read again; one that is gone says nothing")
+    func reading() async throws {
+        let keys = FailingKeyProvider()
+        let repository = SwiftDataClientRecordRepository(
+            modelContainer: try VaultContainerFactory.make(storage: .inMemory), codec: VaultFieldCodec(keys: keys),
+            clock: { TestClock.now }
+        )
+        let client = makeListedClient(name: "Ana Costa")
+        _ = try await repository.save(client)
+        let record = TreatmentRecord(
+            clientID: client.id, serviceName: "Peel", createdAt: TestClock.now, reaction: "Mild stinging"
+        )
+        try await repository.save(record)
+        let probe = SettingsToastProbe()
+        let model = makeModel(record.id, repository, probe)
+        keys.fail(after: 0)
+        await model.load()
+        #expect(model.loadFailed && model.candidates.isEmpty)
+        keys.fail(after: nil)
+        await model.load()
+        #expect(!model.loadFailed && model.candidates.map(\.value) == ["Mild stinging"])
+
+        let gone = makeModel(UUID(), repository, probe)
+        await gone.load()
+        #expect(!gone.loadFailed && gone.candidates.isEmpty)
     }
 
     @Test("A line never writes back an older copy of the client")
