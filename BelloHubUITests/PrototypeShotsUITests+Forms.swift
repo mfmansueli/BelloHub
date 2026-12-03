@@ -5,7 +5,8 @@
 
 import XCTest
 
-/// FO: the form library, the builder, sending a form and reviewing an answer.
+/// FO: the form library, the builder and sending a form. The form's page, its links, the answers and the boards' forms
+/// are in +FormPages, +FormSending and +FormAnswers.
 extension PrototypeShotsUITests {
     func walkFormLibrary() {
         walk(Self.home) { screen in
@@ -20,7 +21,7 @@ extension PrototypeShotsUITests {
             screen.tap("forms.createButton")
             screen.shot("FO-04", "formsNew.blank")
             screen.tap("formsNew.blank")
-            screen.shot("FO-05", "formBuilder.titleField")
+            screen.shot("FO-05", "formBuilder.noQuestions")
         }
         walk(Self.more + ["-uiRoute", "formTemplates"]) { screen in
             screen.shot("FO-11", "formTemplates.version", timeout: 20)
@@ -51,7 +52,7 @@ extension PrototypeShotsUITests {
                 screen.miss("FO-08 and FO-09: the template has no points")
             }
             screen.tap("formBuilder.test")
-            screen.shot("FO-10", "formTest.close")
+            screen.shot("FO-10", "formTest.question")
         }
     }
 
@@ -73,25 +74,6 @@ extension PrototypeShotsUITests {
             openSend(screen)
             screen.tap("formSend.createLinkButton")
             screen.shot("FO-16", "formSend.error")
-        }
-    }
-
-    func walkFormReview() {
-        walkProfile(["-uiFormAnswers"]) { screen in
-            screen.shot("FO-17", "clientRecord.news")
-            screen.tap("clientRecord.news")
-            screen.shot("FO-18", "formReview.header")
-            let remember = screen.app.buttons["formReview.remember"].firstMatch
-            screen.app.bringIntoView(remember, clearOf: screen.app.buttons["formReview.finish"])
-            screen.shot("FO-21", remember, named: "formReview.remember")
-            screen.tap(remember, named: "formReview.remember")
-            screen.shot("FO-22", "formRemember.confirm")
-        }
-        walkProfile(["-uiFormAnswers"]) { screen in
-            screen.tap("clientRecord.news")
-            screen.waits("formReview.header")
-            screen.tap("formReview.finish")
-            screen.shot("FO-30", screen.app.navigationBars.element(boundBy: 0), named: "after the review")
         }
     }
 

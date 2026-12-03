@@ -6,13 +6,14 @@
 import XCTest
 
 /// Every screen of the standard prototype page (design/prototype/app): one picture per code of its catalog.json, in
-/// Brazilian Portuguese, light, at the default text size. `scripts/prototype.sh app` runs it and rebuilds the page:
+/// Brazilian Portuguese, light, at the default text size (a few are dark, and the setup's nine lists are also in
+/// English). `scripts/prototype.sh app` runs it and rebuilds the page:
 /// TEST_RUNNER_PROTOTYPE_DIR=<folder> scripts/test.sh only BelloHubUITests/PrototypeShotsUITests
 ///
 /// It proves nothing: a step it cannot reach is written to `missed-<area>.txt` in the same folder and the walk goes
 /// on, so one run keeps every picture it can. Skipped unless the folder is set.
 @MainActor
-final class PrototypeShotsUITests: XCTestCase {
+class PrototypeShotsUITests: XCTestCase {
     static let locale = "pt-BR"
     static let treatmentFlow = [
         "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"
@@ -40,6 +41,13 @@ final class PrototypeShotsUITests: XCTestCase {
         walkEntry()
         walkLock()
         finish("EN-entry")
+    }
+
+    func testSetupServices() {
+        walkSetupServices()
+        walkSetupCountry()
+        walkSetupLists()
+        finish("EN-services")
     }
 
     func testAccount() {
@@ -93,6 +101,20 @@ final class PrototypeShotsUITests: XCTestCase {
         finish("FC")
     }
 
+    func testBeforeTheVisit() {
+        walkBeforeVisit()
+        walkBeforeVisitStates()
+        finish("AD-before")
+    }
+
+    func testAboutClient() {
+        walkAbout()
+        walkNewFieldInRecord()
+        walkFieldStates()
+        walkRememberedVisits()
+        finish("FC-about")
+    }
+
     func testOtherClients() {
         walkOtherClients()
         finish("CL-others")
@@ -103,6 +125,9 @@ final class PrototypeShotsUITests: XCTestCase {
         walkVisitSaved()
         walkVisitReaction()
         walkVisitFromRecord()
+        walkVisitNewField()
+        walkVisitStates()
+        walkRemember()
         finish("RA")
     }
 
@@ -110,6 +135,8 @@ final class PrototypeShotsUITests: XCTestCase {
         walkCamera()
         walkVisitPhotos()
         walkPost()
+        walkPostFromRecord()
+        walkPostSaving()
         finish("FT")
     }
 
@@ -117,8 +144,34 @@ final class PrototypeShotsUITests: XCTestCase {
         walkFormLibrary()
         walkFormBuilder()
         walkFormSend()
-        walkFormReview()
         finish("FO")
+    }
+
+    func testFormPages() {
+        walkFormDrafts()
+        walkFormPageMenu()
+        walkFormAnswersAndLinks()
+        walkFormLinkStates()
+        walkFormPoints()
+        walkFormTest()
+        finish("FO-pages")
+    }
+
+    func testFormSending() {
+        walkFormSendFromPage()
+        walkFormSendFromRecord()
+        walkFormsWithoutPro()
+        finish("FO-sending")
+    }
+
+    func testFormAnswers() {
+        walkFormNews()
+        walkFormReview()
+        walkFormReviewStates()
+        walkFormRemember()
+        walkFormRememberStates()
+        walkFormsDark()
+        finish("FO-answers")
     }
 
     func testAlerts() {
@@ -145,6 +198,7 @@ final class PrototypeShotsUITests: XCTestCase {
 
     func testMoreClients() {
         walkRecordFields()
+        walkFieldEditing()
         walkSavedAnswers()
         walkTagsAndProducts()
         walkCredentials()
@@ -166,10 +220,11 @@ final class PrototypeShotsUITests: XCTestCase {
 
 extension PrototypeShotsUITests {
     /// One launch of the app and its steps; what it missed is kept for `finish`.
-    func walk(_ arguments: [String], environment: [String: String] = [:], _ steps: (PrototypeWalk) -> Void) {
-        let app = XCUIApplication.launchedForUITests(
-            locale: Self.locale, arguments: arguments, environment: environment
-        )
+    func walk(
+        _ arguments: [String], environment: [String: String] = [:], locale: String = PrototypeShotsUITests.locale,
+        _ steps: (PrototypeWalk) -> Void
+    ) {
+        let app = XCUIApplication.launchedForUITests(locale: locale, arguments: arguments, environment: environment)
         let walk = PrototypeWalk(app: app, folder: folder)
         steps(walk)
         app.terminate()

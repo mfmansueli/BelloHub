@@ -13,7 +13,7 @@ from collections import Counter, OrderedDict
 
 BUTTON, NAVBAR, TABBAR, SEGMENTED, SWITCH, LINK, KEYBOARD, CELL, WINDOW = 9, 21, 22, 37, 40, 42, 19, 75, 4
 COLLECTION, ALERT, SHEET, OTHER = 32, 7, 5, 1
-PAGES = re.compile(r'Barra de rolagem vertical, (\d+) p')
+PAGES = re.compile(r'(?:Barra de rolagem vertical|Vertical scroll bar), (\d+) p')
 KINDS = {9: 'button', 16: 'button', 14: 'button', 12: 'button', 10: 'button', 40: 'switch', 41: 'switch', 42: 'link',
          49: 'field', 50: 'field', 52: 'field', 45: 'field', 54: 'menuItem', 33: 'other', 39: 'other', 94: 'other'}
 TABS = 'home clients calendar alerts more'.split()

@@ -85,6 +85,15 @@ final class PrototypeWalk {
         save(code)
     }
 
+    /// Saves the screen at once: one that goes away by itself, like a sheet that is saving.
+    func moment(_ code: String) {
+        do {
+            _ = try take(code)
+        } catch {
+            miss("\(code): \(error.localizedDescription)")
+        }
+    }
+
     // MARK: - Steps
 
     /// Taps the element with this identifier, scrolling to it when it is not on the screen.
@@ -287,14 +296,19 @@ final class PrototypeWalk {
     func save(_ code: String) {
         waitForStill()
         do {
-            try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(code).png"))
-            let tree = PrototypeNode.all(in: try app.snapshot())
-            try JSONEncoder().encode(tree).write(to: folder.appendingPathComponent("\(code).tree.json"))
-            learn(code)
-            saveScroll(code, tree)
+            saveScroll(code, try take(code))
         } catch {
             miss("\(code): \(error.localizedDescription)")
         }
+    }
+
+    /// The screen's picture and tree, filed under the code.
+    private func take(_ code: String) throws -> [PrototypeNode] {
+        try XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(code).png"))
+        let tree = PrototypeNode.all(in: try app.snapshot())
+        try JSONEncoder().encode(tree).write(to: folder.appendingPathComponent("\(code).tree.json"))
+        learn(code)
+        return tree
     }
 
     /// Two pictures in a row are the same, so a sheet still rising is never caught. A screen that always moves

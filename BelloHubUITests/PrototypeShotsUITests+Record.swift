@@ -192,7 +192,7 @@ extension PrototypeShotsUITests {
     // MARK: - Steps
 
     /// The record's sections: Histórico, Fotos, Informações, Documentos.
-    private func showSection(_ screen: PrototypeWalk, _ index: Int) {
+    func showSection(_ screen: PrototypeWalk, _ index: Int) {
         screen.swipeDown()
         let sections = screen.app.element("clientRecord.sections")
         if screen.app.scrollUntilExists(sections, limit: 6) { screen.app.bringIntoView(sections) }

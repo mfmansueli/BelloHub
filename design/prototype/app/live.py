@@ -7,6 +7,8 @@ import importlib.util
 import json
 import os
 
+import build
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 FLOWS = []
 
@@ -21,7 +23,7 @@ def add(catalog, data, templates, screens):
     for entry in catalog['proposals']:
         folder = os.path.join(HERE, *entry['source'].split('/'))
         source = os.path.join(folder, 'flow.py')
-        if not os.path.exists(source):
+        if not os.path.exists(source) or entry['state'] == build.BUILT:
             continue
         spec = importlib.util.spec_from_file_location('flow_' + entry['id'].replace('-', '_'), source)
         module = importlib.util.module_from_spec(spec)

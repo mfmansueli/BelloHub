@@ -397,6 +397,34 @@ test('WB-42 answered form link', async ({ page, mock, slugFor }) => {
   await shot(page, 'WB-42', 'form-link-answered');
 });
 
+test('WB-73 no connection when she sends', async ({ page, mock, slugFor }) => {
+  const { token } = await mock.seedFormLink(slugFor('maria'), 'custom');
+  await open(page, `/f/${token}`);
+  const option = (question: number, index: number): string => `cl10-option-${CUSTOM_FORM.questions[question]?.options[index]?.id ?? ''}`;
+  const next = async (): Promise<void> => {
+    await page.getByTestId('cl10-continue').click();
+  };
+  await page.getByTestId('cl10-start').click();
+  await tap(page, option(0, 1));
+  await next();
+  await tap(page, option(1, 0));
+  await next();
+  await tap(page, 'cl10-option-no');
+  await next();
+  await page.getByTestId('cl10-answer-number').fill('2');
+  await next();
+  await next();
+  await expect(page.getByTestId('cl10-review')).toBeVisible();
+  await page.route('**/api/submitSealed', (route) => route.abort('internetdisconnected'));
+  await page.getByTestId('cl10-send').click();
+  await shot(page, 'WB-73', 'retry-hint');
+});
+
+test('WB-74 a form link that was turned off', async ({ page }) => {
+  await open(page, '/f/AAAAAAAAAAAAAAAAAAAAAA');
+  await shot(page, 'WB-74', 'form-link-gone');
+});
+
 // MARK: The site
 
 for (const [code, path] of [['WB-43', '/'], ['WB-44', '/help'], ['WB-45', '/privacy'], ['WB-46', '/terms'], ['WB-47', '/accessibility']] as const) {

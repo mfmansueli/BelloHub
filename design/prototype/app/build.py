@@ -29,6 +29,7 @@ HOT = os.path.join(CAPTURES, 'hot.json')
 WALK = os.path.join(CAPTURES, 'walk.json')
 LONG = os.path.join(CAPTURES, 'long.json')
 LINKS = os.path.join(HERE, 'links.json')
+BUILT = 'no app'                # the state of a proposal whose screens are in the app now
 WIDTH = 780                     # 390 points at 2x
 QUALITY = 17
 FONTS = ('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600'
@@ -204,6 +205,9 @@ def check(catalog, screens):
     for entry in catalog['proposals']:
         folder = os.path.join(HERE, *entry['source'].split('/'))
         boards = {b['code'] for b in read_json(os.path.join(folder, 'player.json'), {'boards': []})['boards']}
+        if entry['state'] == BUILT:
+            wrong += unbuilt(entry, folder, screens)
+            continue
         if not boards and not os.path.exists(os.path.join(folder, 'flow.py')):
             wrong.append(f'{entry["id"]} has no drawn screens: run {entry["source"]}/build.py')
         for today, board in read_json(os.path.join(folder, 'replaces.json'), {}).items():
@@ -229,6 +233,15 @@ def check(catalog, screens):
                                                           for k in ('file', 'tabs') if k in row}
         wrong += [f'captures/{f} belongs to no screen' for f in os.listdir(CAPTURES) if f.endswith('.jpg') and f not in files]
     return wrong
+
+
+def unbuilt(entry, folder, screens):
+    """A proposal that is in the app says in became.json which real screen each drawing became, or why it has none."""
+    became, drawn = read_json(os.path.join(folder, 'became.json'), {}), read_json(os.path.join(folder, 'player.json'), {'boards': []})
+    wrong = [f'{entry["id"]}: {board} became {code}, which does not exist' for board, code in became.items()
+             if isinstance(code, str) and code not in screens]
+    return wrong + [f'{entry["id"]}: became.json does not say what {b["code"]} became' for b in drawn['boards']
+                    if b['tag'] not in ('hoje', 'iphone') and b['code'] not in became]
 
 
 def report(catalog, screens):

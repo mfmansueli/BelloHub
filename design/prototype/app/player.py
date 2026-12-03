@@ -23,7 +23,8 @@ import live  # noqa: E402
 
 PACK = 6     # pictures in one file: a published page may have 511 files, and the app has more screens than that
 TABS = ['IN-01', 'CL-01', 'AG-01', 'AL-01', 'MA-01']
-TAGS = {'proposta': 'proposta', 'nova': 'tela nova', 'same': 'não muda', 'hoje': 'hoje', 'não muda': 'não muda', 'iphone': 'tela do iPhone'}
+TAGS = {'proposta': 'proposta', 'nova': 'tela nova', 'same': 'não muda', 'hoje': 'hoje', 'não muda': 'não muda', 'iphone': 'tela do iPhone',
+        'desenho': 'desenho, falta a foto'}
 
 
 def load(path, default):
@@ -40,7 +41,24 @@ def ratio(path):
     return round(height / width, 4)
 
 
-def boards_of(catalog):
+def built_boards(drawn, became, screens):
+    """What a proposal that is in the app still shows: the iPhone's own screens, and the drawing of a screen that has no
+    picture yet, in its place. Returns the boards, their markup and {screen: its drawing}."""
+    boards, templates, stands = {}, [], {}
+    goes = {b['code']: b['of'] for b in drawn['boards'] if b['tag'] == 'hoje'}
+    goes.update({b: code if isinstance(code, str) else 'back' for b, code in became.items()})
+    for b in drawn['boards']:
+        code = became.get(b['code'])
+        if b['tag'] != 'iphone':
+            if not isinstance(code, str) or b.get('part') or code in stands or screens[code]['path']:
+                continue
+            stands[code] = b['code']
+        boards[b['code']] = dict(t=text_only(b['title']), n=text_only(b['note']), tag='iphone' if b['tag'] == 'iphone' else 'desenho')
+        templates.append((b['code'], re.sub(r'data-to="([^"]+)"', lambda m: f'data-to="{goes.get(m.group(1)) or m.group(1)}"', b['html'])))
+    return boards, templates, stands
+
+
+def boards_of(catalog, screens):
     """Every drawn board with its taps, the app screens they replace, and the ready-made paths of the proposals."""
     boards, templates, replaces, css, sprite, groups, paths, pieces = {}, [], {}, '', '', [], [], {}
     for entry in catalog['proposals']:
@@ -49,6 +67,13 @@ def boards_of(catalog):
         if not drawn:
             continue
         css, sprite = drawn['css'], drawn['sprite']
+        if entry['state'] == build.BUILT:
+            of_app, markup, stands = built_boards(drawn, load(os.path.join(folder, 'became.json'), {}), screens)
+            boards.update(of_app)
+            templates += markup
+            replaces.update(stands)
+            groups.append(dict(title='Telas do iPhone', codes=[c for c, b in of_app.items() if b['tag'] == 'iphone']))
+            continue
         replaces.update(load(os.path.join(folder, 'replaces.json'), {}))
         kept = [b for b in drawn['boards'] if b['tag'] != 'hoje']
         instead = {b['code']: b['of'] for b in drawn['boards'] if b['tag'] == 'hoje'}   # the real capture is in the app
@@ -85,7 +110,7 @@ def main():
     links = load(os.path.join(HERE, 'links.json'), {})
     long = {c: row for c, row in load(build.LONG, {}).items() if c in screens and screens[c]['path']}
     parts_of = build.parts_of(catalog)
-    boards, templates, replaces, css, sprite, groups, drawn_paths, pieces = boards_of(catalog)
+    boards, templates, replaces, css, sprite, groups, drawn_paths, pieces = boards_of(catalog, screens)
     parts_of = {**parts_of, **pieces}
     replaces = {a: b for a, b in replaces.items() if (a in screens or a in parts_of) and (b in boards or b in pieces)}
 
@@ -111,7 +136,9 @@ def main():
                 data['parent'].setdefault(code, s['of'])
         data['groups'].append(dict(title=area['title'], codes=[s['code'] for s in area['screens']]))
         data['paths'] += [dict(title=p['title'], steps=p['steps']) for p in area['paths']]
-    data['groups'] = [dict(title=g['title'], codes=g['codes'], new=True) for g in groups] + data['groups']
+    waiting = any(entry['state'] != build.BUILT for entry in catalog['proposals'])
+    data['waiting'] = waiting
+    data['groups'] = [dict(title=g['title'], codes=g['codes'], new=waiting) for g in groups] + data['groups']
     for code in TABS:
         data['parent'].pop(code, None)
 
@@ -180,6 +207,10 @@ def main():
     have = sum(1 for r in data['screens'].values() if r['f'])
     count = len(data['screens'])
     scroll = len(data['long'])
+    switch = '''<div class="pl-seg" role="group" aria-label="O que mostrar"><button type="button" value="hoje" aria-pressed="false">App de hoje</button><button type="button" value="propostas" aria-pressed="true">Com propostas</button></div>
+''' if waiting else ''
+    own = sum(1 for b in boards.values() if b['tag'] == 'iphone')
+    drawings = f'{len(boards)} telas desenhadas' if waiting else f'{own} telas do próprio iPhone, desenhadas'
     page = f'''<title>Bello Hub: protótipo</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="{build.FONTS}">
@@ -193,9 +224,8 @@ def main():
 <div class="pl">
 <nav class="pl-side" aria-label="Telas">
 <h1>Bello Hub</h1>
-<p class="pl-lede">O app inteiro para tocar. {have} de {count} telas com foto do app e {len(boards)} telas desenhadas. Dados de exemplo.</p>
-<div class="pl-seg" role="group" aria-label="O que mostrar"><button type="button" value="hoje" aria-pressed="false">App de hoje</button><button type="button" value="propostas" aria-pressed="true">Com propostas</button></div>
-<form class="pl-field" role="search"><label class="pl-sr" for="pl-find">Buscar por código ou nome</label><input id="pl-find" type="search" autocomplete="off" placeholder="Código ou nome"></form>
+<p class="pl-lede">O app inteiro para tocar. {have} de {count} telas com foto do app e {drawings}. Dados de exemplo.</p>
+{switch}<form class="pl-field" role="search"><label class="pl-sr" for="pl-find">Buscar por código ou nome</label><input id="pl-find" type="search" autocomplete="off" placeholder="Código ou nome"></form>
 <div class="pl-btns"><button class="pl-btn" type="button" id="pl-all-open">Ver todas as telas</button><button class="pl-btn pl-mob" type="button" id="pl-side-close">Fechar</button></div>
 <div class="pl-lists" style="margin-top:14px"></div>
 </nav>

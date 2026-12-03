@@ -20,7 +20,7 @@ import hotspots
 K = 3                                # the pictures are 3 pixels to the point
 WINDOW, TABBAR = 4, 22
 SCROLLS = (33, 32, 46)
-BAR = re.compile(r'Barra de rolagem vertical, \d+ p')
+BAR = re.compile(r'(?:Barra de rolagem vertical|Vertical scroll bar), \d+ p')
 BLUR = 26                            # under its top bar the system blurs what passes
 ROUND = 32                           # the corners of a menu, and the edges where it blurs what passes
 PILL = (20, 791, 362, 62)            # the tab bar, floating over the content

@@ -68,9 +68,13 @@ extension PrototypeShotsUITests {
                 chooseTemplate(screen, template)
                 screen.shot(code, "photoPost.template.\(template)")
             }
-            screen.segment("photoPost.format", 2)
-            screen.swipeDown()
-            screen.shot("FT-25", "photoPost.shareButton")
+            // The editor opens on Square (FT-11); the Story template brings its own shape.
+            chooseTemplate(screen, "sideBySide")
+            for (index, code) in [(1, "FT-25"), (2, "FT-26")] {
+                screen.segment("photoPost.format", index)
+                screen.swipeDown()
+                screen.shot(code, "photoPost.shareButton")
+            }
         }
         walk(post(photos: 2, faces: "found")) { screen in
             guard screen.waits("photoPost.shareButton", timeout: 30) else { return }
@@ -89,6 +93,41 @@ extension PrototypeShotsUITests {
         }
         walk(post(photos: 0, faces: "none")) { screen in
             screen.shot("FT-22", "photoPost.empty", timeout: 30)
+        }
+    }
+
+    /// Create post, beside Compare in the client's photos: the latest before and after, with their days.
+    func walkPostFromRecord() {
+        walkProfile(["-uiRecordPhotos"]) { screen in
+            showSection(screen, 1)
+            screen.shot("FC-93", bringing: "clientRecord.photos.createLatestPost")
+            screen.tap("clientRecord.photos.createLatestPost")
+            screen.shot("FT-27", prefix: "photoPost.preview.", timeout: 20)
+            let dates = screen.app.switches["photoPost.dates"]
+            guard screen.app.scrollUntilExists(dates, limit: 8) else { return screen.miss("FT-28: no dates switch") }
+            screen.app.scrollAboveBottomBar(dates)
+            screen.app.flipSwitch("photoPost.dates")
+            screen.swipeDown()
+            screen.shot("FT-28", prefix: "photoPost.preview.")
+        }
+    }
+
+    func walkPostSaving() {
+        walk(post(photos: 2, faces: "found")) { screen in
+            guard screen.waits("photoPost.shareButton", timeout: 30) else { return }
+            screen.tap("photoPost.handle.addButton")
+            screen.shot("FT-29", "photoPost.handle.saveButton")
+            screen.type("studio marina", "photoPost.handle.field")
+            screen.tap("photoPost.handle.saveButton")
+            _ = screen.app.buttons["photoPost.handle.saveButton"].waitToVanish(timeout: 8)
+            screen.shot("FT-30", bringing: "photoPost.handle")
+        }
+        for (code, answer, toast) in [("FT-31", "saves", "done"), ("FT-32", "refuses", "problem")] {
+            walk(post(photos: 2, faces: "found") + ["-uiPhotoLibrary", answer, "-uiToastHold"]) { screen in
+                guard screen.waits("photoPost.shareButton", timeout: 30) else { return }
+                screen.tap("photoPost.saveButton")
+                screen.shot(code, "toast.message.\(toast)", timeout: 15)
+            }
         }
     }
 

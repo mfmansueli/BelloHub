@@ -20,6 +20,8 @@ struct PrototypeScroll {
 
     /// Shorter ones are parts of a screen: a text view, the row of a wheel.
     private static let shortest: CGFloat = 180
+    /// How iOS names a vertical scroll bar in the two languages of the prototype.
+    private static let scrollBars = ["Barra de rolagem vertical", "Vertical scroll bar"]
     private static let scrollViews: [XCUIElement.ElementType] = [.scrollView, .collectionView, .table]
 
     /// Nil when nothing scrolls, or when dragging there would change something: the keyboard is up, or the photos of
@@ -74,7 +76,7 @@ struct PrototypeScroll {
 
     /// The pages of a vertical scroll bar ("Barra de rolagem vertical, 2 páginas"); nil for anything else.
     private static func pages(_ node: PrototypeNode) -> Int? {
-        guard node.is(.other), node.label.hasPrefix("Barra de rolagem vertical") else { return nil }
+        guard node.is(.other), scrollBars.contains(where: node.label.hasPrefix) else { return nil }
         return Int(node.label.filter(\.isNumber))
     }
 
