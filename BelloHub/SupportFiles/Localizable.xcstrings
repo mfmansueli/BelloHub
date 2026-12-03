@@ -372776,7 +372776,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपने आप सेव होता है"
+            "value" : "अपने आप सहेजा जाता है"
           }
         },
         "id" : {
@@ -372956,7 +372956,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव नहीं हुआ"
+            "value" : "सहेजा नहीं गया"
           }
         },
         "id" : {
