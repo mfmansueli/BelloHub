@@ -43904,91 +43904,91 @@
       }
     },
     "bookingRequest.suggest.shareMessage" : {
-      "comment" : "Message sent with the link: %@ is the client's first name. Written by the professional to her client.",
+      "comment" : "Message that goes with the link of a suggested time, as one text: from the professional to their client, polite client address. %@ is the client's first name. Says it answers the request and what the link is for. Ends with a colon: the link comes on the next line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا %@! هذا الوقت لا يناسبني. هل يمكنك الحضور في هذا الوقت بدلًا منه؟"
+            "value" : "مرحبًا %@! الوقت المطلوب لا يناسبني، لكن لدي وقت آخر. يمكنك الاطلاع عليه وحجزه من هنا:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo %@! Die Zeit passt mir leider nicht. Kannst du stattdessen zu dieser kommen?"
+            "value" : "Hallo %@! Zur gewünschten Zeit kann ich leider nicht, aber ich habe eine andere. Ansehen und buchen geht hier:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi %@! That time does not work for me. Could you come at this one instead?"
+            "value" : "Hi %@! I can't do the time you asked for, but I have another one. You can see it and book it here:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@! That time does not work for me. Could you come at this one instead?"
+            "value" : "Hi %@! I can't do the time you asked for, but I have another one. You can see it and book it here:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %@! Esa hora no me viene bien. ¿Podrías venir en esta otra?"
+            "value" : "¡Hola, %@! No puedo a la hora que pediste, pero tengo otra. Puedes verla y reservarla aquí:"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %@! Ese horario no me funciona. ¿Podrías venir en este otro?"
+            "value" : "¡Hola, %@! No puedo en el horario que pediste, pero tengo otro. Puedes verlo y reservarlo aquí:"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %@! Ese horario no me funciona. ¿Podrías venir en este otro?"
+            "value" : "¡Hola, %@! No puedo en el horario que pediste, pero tengo otro. Puedes verlo y reservarlo aquí:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour %@ ! Cet horaire ne me convient pas. Pourriez-vous venir à celui-ci ?"
+            "value" : "Bonjour %@ ! Je ne suis pas disponible à l’horaire demandé, mais j’en ai un autre à vous proposer. Vous pouvez le voir et le réserver ici :"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते %@! वह समय मेरे लिए ठीक नहीं है। क्या आप इस समय आ सकते हैं?"
+            "value" : "नमस्ते %@! जो समय आपने माँगा था वह नहीं हो पाएगा, लेकिन एक दूसरा समय है। आप उसे यहाँ देखकर बुक कर सकते हैं:"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo %@! Waktu itu tidak cocok untukku. Bisakah kamu datang di waktu ini?"
+            "value" : "Halo %@! Saya tidak bisa di waktu yang diminta, tetapi ada waktu lain. Silakan lihat dan pesan di sini:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao %@! Quell'orario non va bene per me. Potresti venire in questo?"
+            "value" : "Ciao %@! All'orario che hai chiesto non posso, ma ne ho un altro. Puoi vederlo e prenotarlo qui:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, %@! Esse horário não dá para mim. Você poderia vir neste outro?"
+            "value" : "Oi, %@! Não consigo no horário que você pediu, mas tenho outro. Você pode ver e agendar por aqui:"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, %@! Esse horário não me dá jeito. Pode vir neste?"
+            "value" : "Olá, %@! Não consigo na hora que pediu, mas tenho outra. Pode vê-la e marcar aqui:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merhaba %@! O saat bana uymuyor. Bunun yerine bu saatte gelebilir misiniz?"
+            "value" : "Merhaba %@! İstediğiniz saat bana uymuyor ama başka bir saat önerebilirim. Buradan görüp randevu alabilirsiniz:"
           }
         }
       }
@@ -138182,19 +138182,19 @@
       }
     },
     "formLink.copy.label" : {
-      "comment" : "VoiceOver label of Copy on a form link: it copies the message and the link.",
+      "comment" : "VoiceOver label of Copy on a form link: it copies the message and the link, as one text. Contains the visible word (formLink.copy) for Voice Control.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "نسخ الرسالة والرابط"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Nachricht und Link kopieren"
           }
         },
         "en" : {
@@ -138211,62 +138211,62 @@
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Copiar mensaje y enlace"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy message and link"
+            "value" : "Copiar mensaje y enlace"
           }
         },
         "es-MX" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Copiar mensaje y enlace"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Copier le message et le lien"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "संदेश और लिंक कॉपी करें"
           }
         },
         "id" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Salin pesan dan tautan"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Copia messaggio e link"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Copiar mensagem e link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
+            "state" : "needs_review",
             "value" : "Copiar mensagem e link"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy message and link"
+            "state" : "needs_review",
+            "value" : "Mesajı ve bağlantıyı kopyala"
           }
         }
       }
@@ -138992,181 +138992,181 @@
       }
     },
     "formLink.message.form" : {
-      "comment" : "The message that goes with a form link to the client (chat), in the business language: from the professional to their client. Client first name, professional first name, the form title as written. Ends with a colon: the link comes on the next line. Opens in the browser (no app); the answers are sealed to the professional.",
+      "comment" : "The message that goes with a form link to the client (chat), in the business language: from the professional to their client, polite client address. %1$@ the client's first name, %2$@ the professional's first name or a business's short name (no article, no suffix, no agreement), %3$@ the form title as written. Says who it is from, what it is, that it opens in the browser with nothing to install and that only the professional reads the answers (sealed to their iPhone). It may go before or after a visit, so it names none. Ends with a colon: the link comes on the next line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "مرحبًا %1$@! معك %2$@، وهذا نموذج للإجابة عنه: «%3$@». يُفتح في المتصفح دون تثبيت أي شيء، ولا يستطيع قراءة إجاباتك غيري:"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Hallo %1$@! Hier ist %2$@ mit einem Formular zum Ausfüllen: „%3$@“. Es öffnet sich im Browser, ganz ohne Installation, und nur ich kann die Antworten lesen:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "value" : "Hi %1$@! This is %2$@, with a form for you to answer: “%3$@”. It opens in your browser, with nothing to install, and only I can read your answers:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "value" : "Hi %1$@! This is %2$@, with a form for you to answer: “%3$@”. It opens in your browser, with nothing to install, and only I can read your answers:"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "¡Hola, %1$@! Soy %2$@ y te envío un formulario para que lo respondas: “%3$@”. Se abre en el navegador, sin instalar nada, y solo yo puedo leer tus respuestas:"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "value" : "¡Hola, %1$@! Soy %2$@ y te envío un formulario para que lo respondas: “%3$@”. Se abre en el navegador, sin instalar nada, y solo yo puedo leer tus respuestas:"
           }
         },
         "es-MX" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "¡Hola, %1$@! Soy %2$@ y te envío un formulario para que lo respondas: “%3$@”. Se abre en el navegador, sin instalar nada, y solo yo puedo leer tus respuestas:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Bonjour %1$@ ! C’est %2$@, avec un formulaire à remplir : « %3$@ ». Il s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne peut lire vos réponses :"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "नमस्ते %1$@! %2$@ की ओर से आपके लिए एक फ़ॉर्म है, कृपया इसके जवाब दें: “%3$@”। यह ब्राउज़र में खुलता है, कुछ इंस्टॉल नहीं करना पड़ता और आपके जवाब सिर्फ़ मुझे दिखते हैं:"
           }
         },
         "id" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Halo %1$@! Saya %2$@ dan ini formulir untuk diisi: “%3$@”. Formulirnya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa membaca jawabannya:"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Ciao %1$@! Sono %2$@ e ti mando un modulo da compilare: “%3$@”. Si apre nel browser, senza installare nulla, e solo io posso leggere le tue risposte:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oi, %1$@! Aqui é %2$@. Este é o formulário “%3$@” para você responder. Ele abre no navegador e só eu vejo as suas respostas:"
+            "state" : "needs_review",
+            "value" : "Oi, %1$@! Aqui é %2$@, com um formulário para você responder: “%3$@”. Ele abre no navegador, sem instalar nada, e só eu consigo ler as suas respostas:"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oi, %1$@! Aqui é %2$@. Este é o formulário “%3$@” para você responder. Ele abre no navegador e só eu vejo as suas respostas:"
+            "state" : "needs_review",
+            "value" : "Olá, %1$@! Daqui é %2$@, com um formulário para responder: “%3$@”. Abre no navegador, sem instalar nada, e só eu consigo ler as suas respostas:"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the form “%3$@” for you to answer. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Merhaba %1$@! Ben %2$@, yanıtlamanız için bir form gönderiyorum: “%3$@”. Tarayıcıda açılır, bir şey yüklemeniz gerekmez ve yanıtlarınızı yalnızca ben okuyabilirim:"
           }
         }
       }
     },
     "formLink.message.health" : {
-      "comment" : "The message that goes with the health form link to the client (chat), in the business language: from the professional to their client. Client first name, professional first name. Ends with a colon: the link comes on the next line.",
+      "comment" : "The message that goes with the health form link to the client (chat), in the business language: from the professional to their client, polite client address. %1$@ the client's first name, %2$@ the professional's first name or a business's short name (no article, no suffix, no agreement). Same promises as formLink.message.form; the form's name is the glossary's. Ends with a colon: the link comes on the next line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "مرحبًا %1$@! معك %2$@، وهذه الاستمارة الصحية لتعبئتها. تُفتح في المتصفح دون تثبيت أي شيء، ولا يستطيع قراءة إجاباتك غيري:"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Hallo %1$@! Hier ist %2$@ mit dem Anamnesebogen zum Ausfüllen. Er öffnet sich im Browser, ganz ohne Installation, und nur ich kann die Antworten lesen:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "value" : "Hi %1$@! This is %2$@, with your health form to fill in. It opens in your browser, with nothing to install, and only I can read your answers:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "value" : "Hi %1$@! This is %2$@, with your health form to fill in. It opens in your browser, with nothing to install, and only I can read your answers:"
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "¡Hola, %1$@! Soy %2$@ y te envío el cuestionario de salud para que lo rellenes. Se abre en el navegador, sin instalar nada, y solo yo puedo leer tus respuestas:"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "value" : "¡Hola, %1$@! Soy %2$@ y te envío el cuestionario de salud para que lo llenes. Se abre en el navegador, sin instalar nada, y solo yo puedo leer tus respuestas:"
           }
         },
         "es-MX" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "¡Hola, %1$@! Soy %2$@ y te envío el cuestionario de salud para que lo llenes. Se abre en el navegador, sin instalar nada, y solo yo puedo leer tus respuestas:"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Bonjour %1$@ ! C’est %2$@, avec le questionnaire santé à remplir. Il s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne peut lire vos réponses :"
           }
         },
         "hi" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "नमस्ते %1$@! %2$@ की ओर से आपके लिए स्वास्थ्य फ़ॉर्म है, कृपया इसे भरें। यह ब्राउज़र में खुलता है, कुछ इंस्टॉल नहीं करना पड़ता और आपके जवाब सिर्फ़ मुझे दिखते हैं:"
           }
         },
         "id" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Halo %1$@! Saya %2$@ dan ini formulir kesehatan untuk diisi. Formulirnya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa membaca jawabannya:"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Ciao %1$@! Sono %2$@ e ti mando il questionario salute da compilare. Si apre nel browser, senza installare nulla, e solo io posso leggere le tue risposte:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oi, %1$@! Aqui é %2$@. Esta é a ficha de saúde para você preencher. Ela abre no navegador e só eu vejo as suas respostas:"
+            "state" : "needs_review",
+            "value" : "Oi, %1$@! Aqui é %2$@, com o formulário de saúde para você preencher. Ele abre no navegador, sem instalar nada, e só eu consigo ler as suas respostas:"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oi, %1$@! Aqui é %2$@. Esta é a ficha de saúde para você preencher. Ela abre no navegador e só eu vejo as suas respostas:"
+            "state" : "needs_review",
+            "value" : "Olá, %1$@! Daqui é %2$@, com o questionário de saúde para preencher. Abre no navegador, sem instalar nada, e só eu consigo ler as suas respostas:"
           }
         },
         "tr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hi %1$@! This is %2$@. Here is the health form to fill in. It opens in the browser and only I see your answers:"
+            "state" : "needs_review",
+            "value" : "Merhaba %1$@! Ben %2$@, doldurmanız için sağlık formunu gönderiyorum. Tarayıcıda açılır, bir şey yüklemeniz gerekmez ve yanıtlarınızı yalnızca ben okuyabilirim:"
           }
         }
       }
@@ -142142,91 +142142,91 @@
       }
     },
     "formLink.toast.copied" : {
-      "comment" : "Toast: the link's address was copied.",
+      "comment" : "Toast: the message and the link were copied, as one text.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم نسخ الرابط"
+            "value" : "تم نسخ الرسالة والرابط"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link kopiert"
+            "value" : "Nachricht und Link kopiert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link copied"
+            "value" : "Message and link copied"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link copied"
+            "value" : "Message and link copied"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enlace copiado"
+            "value" : "Mensaje y enlace copiados"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enlace copiado"
+            "value" : "Mensaje y enlace copiados"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enlace copiado"
+            "value" : "Mensaje y enlace copiados"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lien copié"
+            "value" : "Message et lien copiés"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लिंक कॉपी हो गया"
+            "value" : "संदेश और लिंक कॉपी हो गए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan disalin"
+            "value" : "Pesan dan tautan disalin"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link copiato"
+            "value" : "Messaggio e link copiati"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link copiado"
+            "value" : "Mensagem e link copiados"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link copiado"
+            "value" : "Mensagem e link copiados"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bağlantı kopyalandı"
+            "value" : "Mesaj ve bağlantı kopyalandı"
           }
         }
       }
@@ -326600,91 +326600,91 @@
       }
     },
     "shareLink.message" : {
-      "comment" : "Message that goes with the shared link. %@ is the professional's first name.",
+      "comment" : "Message that always goes with the booking link, as one text, to a client who may not know it (chat or share sheet; polite client address). %@ is the professional's first name. Says what can be done there and that nothing is installed. Ends with a colon: the link comes on the next line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحجز لدى %@"
+            "value" : "يمكنك الحجز لدى %@ عبر الإنترنت، واختيار الخدمة والوقت في المتصفح دون تثبيت أي شيء:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buchen Sie bei %@"
+            "value" : "Buchen Sie online bei %@. Leistung und Uhrzeit wählen Sie im Browser, ganz ohne Installation:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Book with %@"
+            "value" : "Book online with %@. Choose a service and a time in your browser, with nothing to install:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Book with %@"
+            "value" : "Book online with %@. Choose a service and a time in your browser, with nothing to install:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reserva con %@"
+            "value" : "Reserva online con %@. Elige el servicio y la hora en el navegador, sin instalar nada:"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reserva con %@"
+            "value" : "Reserva en línea con %@. Elige el servicio y el horario en el navegador, sin instalar nada:"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reserva con %@"
+            "value" : "Reserva en línea con %@. Elige el servicio y el horario en el navegador, sin instalar nada:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Réservez avec %@"
+            "value" : "Réservez en ligne avec %@. Choisissez la prestation et l’horaire dans le navigateur, sans rien installer :"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के साथ बुक करें"
+            "value" : "%@ के साथ ऑनलाइन बुक करें। ब्राउज़र में सेवा और समय चुनें, कुछ इंस्टॉल नहीं करना पड़ता:"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pesan bersama %@"
+            "value" : "Pesan janji temu dengan %@ secara online. Pilih layanan dan waktunya di browser, tanpa memasang apa pun:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prenota con %@"
+            "value" : "Prenota online con %@. Scegli il servizio e l'orario nel browser, senza installare nulla:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agende com %@"
+            "value" : "Agende com %@ pela internet. Escolha o serviço e o horário no navegador, sem instalar nada:"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marque com %@"
+            "value" : "Marque online com %@. Escolha o serviço e a hora no navegador, sem instalar nada:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ile randevu alın"
+            "value" : "%@ ile çevrimiçi randevu alın. Hizmeti ve saati tarayıcıda seçin, bir şey yüklemeniz gerekmez:"
           }
         }
       }

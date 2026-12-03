@@ -24,7 +24,9 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(url.waitToExist(timeout: 10), "the link's address shows in full")
         XCTAssertTrue(app.element("formLink.step.created").exists)
 
-        XCTAssertEqual(app.buttons["formLink.copyButton"].label, "Copy link", "VoiceOver hears what is copied")
+        XCTAssertEqual(
+            app.buttons["formLink.copyButton"].label, "Copy message and link", "VoiceOver hears what is copied"
+        )
         app.tapButton("formLink.copyButton")
         XCTAssertTrue(app.element("formLink.step.copied").waitToExist(timeout: 10), "copying is its own step")
         XCTAssertFalse(app.element("formLink.step.shared").exists, "copying is not sharing")
