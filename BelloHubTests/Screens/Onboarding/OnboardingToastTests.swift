@@ -116,7 +116,7 @@ struct OnboardingToastTests {
         model.setRegion(try #require(regions.preset(for: "ES")))
         #expect(toasts.current == nil, "the step says it, where the list is")
         model.servicesShown()
-        #expect(toasts.message == OnboardingFeedback.suggestionsUpdated(country: RegionPhrase.text(for: "ES")).text)
+        #expect(toasts.message == OnboardingFeedback.suggestionsUpdated.text)
         #expect(toasts.kind == .done)
 
         toasts.service.dismiss()
@@ -178,10 +178,7 @@ struct OnboardingToastTests {
 
     @Test("Every setup toast has words, and only the booking-page notice asks for attention")
     func feedbackKinds() {
-        for feedback in [
-            OnboardingFeedback.servicesTakenOff, .serviceRemoved, .putBack, .serviceNotAdded, .finishFailed,
-            .bookingSetupNotSaved, .suggestionsUpdated(country: "Spain")
-        ] {
+        for feedback in OnboardingFeedback.allCases {
             #expect(!feedback.text.isEmpty)
         }
         #expect(OnboardingFeedback.bookingSetupNotSaved.feedback == .needsAttention)

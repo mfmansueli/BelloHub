@@ -11,12 +11,12 @@ import SwiftUI
 /// ("75 min") sits at its end. The change of state animates with the Motion tokens (a fade; the check also grows in
 /// when motion is allowed) and gives the selection haptic. Reads as one element ("Esthetician, selected").
 ///
-/// Three layouts: `.row` (the icon beside the words) for a list of choices; `.tile` (the icon over the title, the check at
-/// the top corner) for a grid, where the title wraps between words and the card asks for the width of its longest word
-/// only (`WordFitLayout`), so a `FittingGrid` keeps two columns while every word fits one; and `.checklist` (a ring before
-/// the words that fills with the check) for a list where several are chosen and each row can carry a control at its end
-/// (`reservesTrailing` keeps its place). At the accessibility text sizes the checklist's words go under the ring, so they
-/// keep the card's whole width.
+/// Three layouts: `.row` (the icon beside the words) for a list of choices; `.tile` (the icon over the title, the check
+/// at the top corner) for a grid, where the title wraps between words and the card asks for the width of its longest
+/// word only (`WordFitLayout`), so a `FittingGrid` keeps two columns while every word fits one; and `.checklist` (a
+/// ring before the words that fills with the check) for a list where several are chosen and each row can carry a
+/// control at its end (`reservesTrailing` keeps its place). At the accessibility text sizes the checklist's words go
+/// under the ring, so they keep the card's whole width.
 struct ChoiceCard: View {
     enum Layout: Sendable {
         case row
@@ -36,7 +36,7 @@ struct ChoiceCard: View {
     var layout = Layout.row
     /// Keeps the place of a control drawn over the card's end (`.checklist` only).
     var reservesTrailing = false
-    /// The title's words, measured by the `.tile` layout; empty for a `Text` title.
+    /// The title's words, measured by the `.tile` and `.checklist` layouts so none is ever cut; empty when not given.
     var words: [String] = []
     let action: () -> Void
 
@@ -54,15 +54,15 @@ struct ChoiceCard: View {
             isSelected: isSelected, identifier: identifier, action: action
         )
         self.layout = layout
-        self.words = layout == .tile ? WordFitLayout.words(of: title) : []
+        self.words = layout == .row ? [] : WordFitLayout.words(of: title)
     }
 
     /// For a title whose spoken form differs from what it shows (a screen's `Text(spoken:locale:)`: a name read
     /// without its bidi isolates), or a localized key.
     init(
         title: Text, subtitle: Text? = nil, emphasizesSubtitle: Bool = false, icon: Icon? = nil, detail: Text? = nil,
-        layout: Layout = .row, reservesTrailing: Bool = false, isSelected: Bool, identifier: String? = nil,
-        action: @escaping () -> Void
+        layout: Layout = .row, reservesTrailing: Bool = false, words: [String] = [], isSelected: Bool,
+        identifier: String? = nil, action: @escaping () -> Void
     ) {
         self.title = title
         self.subtitle = subtitle
@@ -71,6 +71,7 @@ struct ChoiceCard: View {
         self.detail = detail
         self.layout = layout
         self.reservesTrailing = reservesTrailing
+        self.words = words
         self.isSelected = isSelected
         self.identifier = identifier
         self.action = action
@@ -126,16 +127,7 @@ struct ChoiceCard: View {
                 Spacer(minLength: 0)
                 check
             }
-            WordFitLayout {
-                title
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                ForEach(Array(words.enumerated()), id: \.offset) { _, word in
-                    Text(verbatim: word).font(Typography.metaStrong).fixedSize().hidden()
-                }
-            }
+            wholeWords(Typography.metaStrong)
         }
         .padding(Spacing.row)
     }
@@ -143,7 +135,15 @@ struct ChoiceCard: View {
     private var checklistContent: some View {
         checklistStack {
             check.overlay { Circle().strokeBorder(Palette.fieldBorder, lineWidth: 1.5).opacity(isSelected ? 0 : 1) }
-            texts
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                // A word wider than the card keeps whole at the largest size that fits, as `DateFieldRow` does.
+                ViewThatFits(in: .horizontal) {
+                    ForEach(dynamicTypeSize.stepsDown, id: \.self) { size in
+                        wholeWords(Typography.bodyStrong).dynamicTypeSize(...size)
+                    }
+                }
+                subtitleText
+            }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.trailing, reservesTrailing && !dynamicTypeSize.isAccessibilitySize ? Spacing.touchTarget : 0)
         }
@@ -165,12 +165,31 @@ struct ChoiceCard: View {
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .multilineTextAlignment(.leading)
-            if let subtitle {
-                subtitle
-                    .font(Typography.meta)
-                    .foregroundStyle(emphasizesSubtitle ? Palette.roseText : Palette.ink2)
-                    .multilineTextAlignment(.leading)
+            subtitleText
+        }
+    }
+
+    /// The title wrapping between its words only; its ideal width is its widest word.
+    private func wholeWords(_ font: TypographyToken) -> some View {
+        WordFitLayout {
+            title
+                .font(font)
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+                Text(verbatim: word).font(font).fixedSize().hidden()
             }
+        }
+    }
+
+    @ViewBuilder
+    private var subtitleText: some View {
+        if let subtitle {
+            subtitle
+                .font(Typography.meta)
+                .foregroundStyle(emphasizesSubtitle ? Palette.roseText : Palette.ink2)
+                .multilineTextAlignment(.leading)
         }
     }
 

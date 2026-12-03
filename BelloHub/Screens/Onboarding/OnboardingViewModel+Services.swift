@@ -19,7 +19,7 @@ extension OnboardingViewModel {
         guard seen != draft.regionCode else { return }
         updateDraft { $0.servicesRegionCode = draft.regionCode }
         guard seen != nil, draft.droppedServiceNames == nil else { return }
-        toasts?.show(.suggestionsUpdated(country: countryPhrase))
+        toasts?.show(.suggestionsUpdated)
     }
 
     func toggleService(_ row: OnboardingServiceRow) {
@@ -31,8 +31,8 @@ extension OnboardingViewModel {
         OnboardingRules.issues(in: service, among: serviceList.names(besides: row?.source))
     }
 
-    /// Adds a service she typed, on top of the list. Returns false (and adds nothing) when its values are not valid; the
-    /// sheet stays open with a problem toast over it (E09: a refused service used to vanish).
+    /// Adds a service she typed, on top of the list. Returns false (and adds nothing) when its values are not valid;
+    /// the sheet stays open with a problem toast over it (E09: a refused service used to vanish).
     @discardableResult
     func addCustomService(_ service: DraftService) -> Bool {
         guard issues(in: service).isEmpty else {

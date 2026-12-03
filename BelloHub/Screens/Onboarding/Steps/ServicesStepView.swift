@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// 1.4 Onb-3, "Your services". Six suggestions per profession, the ones usual in her business country, some already
-/// chosen: a tap chooses, the pencil edits name, time and price, and her own service is one sheet away (1.5). At least one
-/// is needed. Her own and the ones she edited that left the list come first, as hers.
+/// chosen: a tap chooses, the pencil edits name, time and price, and her own service is one sheet away (1.5). At least
+/// one is needed. Her own and the ones she edited that left the list come first, as hers.
 struct ServicesStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @State private var sheet: ServiceSheetMode?

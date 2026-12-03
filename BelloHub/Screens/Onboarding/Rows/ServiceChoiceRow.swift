@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// One service of the setup's list: a tap chooses it or not, and a chosen one shows a pencil that edits its name, time
-/// and price. The pencil is its own button over the card's end (VoiceOver reads "Edit, Haircut"), so the row and the pencil
-/// never take each other's touch.
+/// and price. The pencil is its own button over the card's end (VoiceOver reads "Edit, Haircut"), so the row and the
+/// pencil never take each other's touch.
 struct ServiceChoiceRow: View {
     let row: OnboardingServiceRow
     let formatters: Formatters
@@ -20,7 +20,8 @@ struct ServiceChoiceRow: View {
     var body: some View {
         ChoiceCard(
             title: Text(verbatim: row.service.name), subtitle: subtitle, layout: .checklist, reservesTrailing: true,
-            isSelected: row.isChosen, identifier: "onboarding.services.choice.\(row.id)", action: onToggle
+            words: WordFitLayout.words(of: row.service.name), isSelected: row.isChosen,
+            identifier: "onboarding.services.choice.\(row.id)", action: onToggle
         )
         .overlay(alignment: dynamicTypeSize.isAccessibilitySize ? .topTrailing : .trailing) {
             if row.isChosen { editButton }

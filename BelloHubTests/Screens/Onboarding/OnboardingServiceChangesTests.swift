@@ -12,7 +12,9 @@ struct OnboardingServiceChangesTests {
     private let catalog = makeSetupCatalog()
     private let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
-    private func started(_ professions: [ProfessionID] = [.esthetician], in region: String = "BR") throws -> OnboardingDraft {
+    private func started(
+        _ professions: [ProfessionID] = [.esthetician], in region: String = "BR"
+    ) throws -> OnboardingDraft {
         var draft = makeDraft(professions: [])
         draft.changeRegion(to: try #require(regions.preset(for: region)), deviceTimeZoneID: "America/Sao_Paulo")
         for profession in professions {

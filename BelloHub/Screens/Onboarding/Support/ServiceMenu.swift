@@ -4,8 +4,8 @@
 //
 
 /// The services suggested for a set of professions in one country: a section per profession, in the order she chose
-/// them. When two sections have a service of the same name (hair and barber both cut hair), the one with a shared wording
-/// takes it, because two of her services never have the same name.
+/// them. When two sections have a service of the same name (hair and barber both cut hair), the one with a shared
+/// wording takes it, because two of her services never have the same name.
 struct ServiceMenu: Equatable, Sendable {
     struct Section: Equatable, Sendable {
         let profession: ProfessionID
@@ -50,6 +50,7 @@ struct ServiceMenu: Equatable, Sendable {
     func preselected(for profession: ProfessionID, besides names: [String] = []) -> Set<String> {
         let taken = Set(names.map(OnboardingRules.comparisonKey))
         let services = sections.first { $0.profession == profession }?.services ?? []
-        return Set(services.filter { $0.selected && !taken.contains(OnboardingRules.comparisonKey($0.name)) }.map(\.key))
+        let free = services.filter { $0.selected && !taken.contains(OnboardingRules.comparisonKey($0.name)) }
+        return Set(free.map(\.key))
     }
 }

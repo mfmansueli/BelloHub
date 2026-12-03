@@ -49,29 +49,54 @@
   [
    "onb.services.chosen %lld",
    "Setup, line above Continue: how many services are chosen. Agrees with the word for service.",
-   { "one": "%lld chosen", "other": "%lld chosen"
+   {
+    "one": "%lld chosen",
+    "other": "%lld chosen"
    },
-   { "one": "%lld escolhido", "other": "%lld escolhidos"
+   {
+    "one": "%lld escolhido",
+    "other": "%lld escolhidos"
    },
-   { "one": "%lld escolhido", "other": "%lld escolhidos"
+   {
+    "one": "%lld escolhido",
+    "other": "%lld escolhidos"
    },
-   { "one": "%lld elegido", "other": "%lld elegidos"
+   {
+    "one": "%lld elegido",
+    "other": "%lld elegidos"
    },
-   { "one": "%lld elegido", "other": "%lld elegidos"
+   {
+    "one": "%lld elegido",
+    "other": "%lld elegidos"
    },
-   { "one": "%lld scelto", "other": "%lld scelti"
+   {
+    "one": "%lld scelto",
+    "other": "%lld scelti"
    },
-   { "one": "%lld choisie", "other": "%lld choisies"
+   {
+    "one": "%lld choisie",
+    "other": "%lld choisies"
    },
-   { "*": "%lld ausgewählt"
+   {
+    "*": "%lld ausgewählt"
    },
-   { "*": "%lld seçildi"
+   {
+    "*": "%lld seçildi"
    },
-   { "*": "%lld dipilih"
+   {
+    "*": "%lld dipilih"
    },
-   { "one": "%lld चुनी गई", "other": "%lld चुनी गईं"
+   {
+    "one": "%lld चुनी गई",
+    "other": "%lld चुनी गईं"
    },
-   { "zero": "لم يتم اختيار أي خدمة", "one": "خدمة واحدة مختارة", "two": "خدمتان مختارتان", "few": "%lld خدمات مختارة", "many": "%lld خدمة مختارة", "other": "%lld خدمة مختارة"
+   {
+    "zero": "لم يتم اختيار أي خدمة",
+    "one": "خدمة واحدة مختارة",
+    "two": "خدمتان مختارتان",
+    "few": "%lld خدمات مختارة",
+    "many": "%lld خدمة مختارة",
+    "other": "%lld خدمة مختارة"
    }
   ],
   [
@@ -171,20 +196,20 @@
    "إزالة الخدمة"
   ],
   [
-   "toast.onboarding.suggestionsUpdated %@",
-   "Setup toast on the Services step after she changed her business country. %@ is the country with its article.",
-   "Suggestions updated for %@. What you added or edited stays.",
-   "Sugestões atualizadas para %@. O que você criou ou editou continua.",
-   "Sugestões atualizadas para %@. O que criou ou editou continua.",
-   "Sugerencias actualizadas para %@. Lo que creaste o editaste se queda.",
-   "Sugerencias actualizadas para %@. Lo que has creado o editado se queda.",
-   "Suggerimenti aggiornati per %@. Ciò che hai creato o modificato resta.",
-   "Suggestions mises à jour pour %@. Ce que vous avez créé ou modifié reste.",
-   "Vorschläge für %@ aktualisiert. Was du hinzugefügt oder geändert hast, bleibt.",
-   "Öneriler %@ için güncellendi. Eklediğiniz veya düzenlediğiniz hizmetler kalır.",
-   "Saran diperbarui untuk %@. Yang kamu tambah atau ubah tetap ada.",
-   "%@ के लिए सुझाव बदल गए। आपने जो जोड़ा या बदला, वह रहेगा।",
-   "تم تحديث الاقتراحات لتناسب %@. تبقى الخدمات المضافة أو المعدّلة كما هي."
+   "toast.onboarding.suggestionsUpdated",
+   "Setup toast on the Services step after she changed her business country. Toasts carry no text argument; the line under the title names the country.",
+   "Suggestions updated. What you added or edited stays.",
+   "Sugestões atualizadas. O que você criou ou editou continua.",
+   "Sugestões atualizadas. O que criou ou editou continua.",
+   "Sugerencias actualizadas. Lo que creaste o editaste se queda.",
+   "Sugerencias actualizadas. Lo que has creado o editado se queda.",
+   "Suggerimenti aggiornati. Ciò che hai creato o modificato resta.",
+   "Suggestions mises à jour. Ce que vous avez créé ou modifié reste.",
+   "Vorschläge aktualisiert. Was du hinzugefügt oder geändert hast, bleibt.",
+   "Öneriler güncellendi. Eklediğiniz veya düzenlediğiniz hizmetler kalır.",
+   "Saran diperbarui. Yang kamu tambah atau ubah tetap ada.",
+   "सुझाव बदल गए। आपने जो जोड़ा या बदला, वह रहेगा।",
+   "تم تحديث الاقتراحات. تبقى الخدمات المضافة أو المعدّلة كما هي."
   ],
   [
    "regionPhrase.US",

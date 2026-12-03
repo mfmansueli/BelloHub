@@ -5,8 +5,8 @@
 
 @testable import BelloHub
 
-/// The eighteen approved lists (boards 15BR1 to 15BR9 and 15US1 to 15US9): name and minutes of the six rows, and the ones
-/// that start chosen.
+/// The eighteen approved lists (boards 15BR1 to 15BR9 and 15US1 to 15US9): name and minutes of the six rows, and the
+/// ones that start chosen.
 enum ServiceBoards {
     struct Board: Sendable {
         let region: String

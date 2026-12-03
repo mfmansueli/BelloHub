@@ -64,7 +64,8 @@ struct ServiceChoiceRowSnapshotTests {
                 source: hers ? .kept(suggestion.key) : .suggestion(suggestion.key), service: service,
                 suggestion: hers ? nil : suggestion, isChosen: chosen
             ),
-            formatters: Formatters(locale: context.locale, timeZone: .gmt, currencyCode: "BRL"), onToggle: {}, onEdit: {}
+            formatters: Formatters(locale: context.locale, timeZone: .gmt, currencyCode: "BRL"),
+            onToggle: {}, onEdit: {}
         )
     }
 }

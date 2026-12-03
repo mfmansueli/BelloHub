@@ -16,8 +16,8 @@ enum UITestSeeding {
     /// The client `-uiSeed clientWithHealth` creates, so `-uiRoute health` can open her Health and consent screen.
     static let healthClientID = UUID(uuidString: "C0FFEE00-0000-4000-8000-000000000001") ?? UUID()
 
-    /// The services of the seeded workspace. Not the catalog's, so a change of the suggestions never changes what hundreds
-    /// of tests look for.
+    /// The services of the seeded workspace. Not the catalog's, so a change of the suggestions never changes what
+    /// hundreds of tests look for.
     private static let services = [
         DraftService(name: "Glow Facial", category: "Facial", minutes: 60, sharesAftercare: false),
         DraftService(name: "Deep Cleansing", category: "Facial", minutes: 75, sharesAftercare: false)
@@ -54,16 +54,14 @@ enum UITestSeeding {
         draft.customServices = Self.services
         draft.selectedTagKeys = Set(OnboardingSuggestions.tags(for: draft.professions, in: professions)
             .filter(\.selected).map(\.key))
-        let catalog = SetupCatalog(professions: professions, services: suggestions)
-        let result = OnboardingBuilder.build(draft: draft, catalog: catalog, now: Date())
+        let result = OnboardingBuilder.build(
+            draft: draft, catalog: SetupCatalog(professions: professions, services: suggestions), now: Date()
+        )
         try? dependencies.keyManager.prepare(createIfMissing: true)
         try? await dependencies.vault.repository?.saveOnboarding(result)
         var setup = dependencies.bookingSetup.setup
         setup.location = BusinessLocation(
-            street: "Rua Augusta 1200",
-            postalCode: "01304-001",
-            city: "São Paulo",
-            countryCode: "BR"
+            street: "Rua Augusta 1200", postalCode: "01304-001", city: "São Paulo", countryCode: "BR"
         )
         try? await dependencies.bookingSetup.saveSetup(setup)
         if seed == "clientWithHealth" {

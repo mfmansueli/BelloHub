@@ -3,8 +3,8 @@
 //  BelloHub
 //
 
-/// A service the catalog suggests for a profession in a country. The key names the technique (`esthetician.hydra`) and is
-/// stored only in a setup in progress, never on a saved service.
+/// A service the catalog suggests for a profession in a country. The key names the technique (`esthetician.hydra`) and
+/// is stored only in a setup in progress, never on a saved service.
 struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     let key: String
     let name: String

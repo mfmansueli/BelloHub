@@ -81,7 +81,8 @@ final class OnboardingServicesUITests: XCTestCase {
         app.tapButton("onboarding.profession.continueButton")
         let toast = app.staticTexts["toast.message.done"]
         XCTAssertTrue(toast.waitToExist(timeout: 5), "the new list says nothing")
-        XCTAssertTrue(toast.label.contains("Brazil"), toast.label)
+        let country = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Brazil'")).firstMatch
+        XCTAssertTrue(country.exists, "the line under the title names the country")
         XCTAssertTrue(choices(app).firstMatch.label.contains("Scalp Ritual"))
         XCTAssertTrue(app.buttons["onboarding.services.choice.hair.styling"].waitToExist(timeout: 5)
             || app.scrollUntilExists(app.buttons["onboarding.services.choice.hair.styling"]), "Brazil's list")

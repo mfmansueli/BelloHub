@@ -29,9 +29,9 @@ enum OnboardingServiceChanges {
     }
 
     /// The draft moved to another country. Her own and edited services keep their name and time; their prices go only
-    /// when the currency changes (a price in one currency is not a price in the other). Untouched suggestions become the
-    /// new country's; picks she made stay while the country suggests them, and the names of the rest are remembered for
-    /// the notice on the Services step.
+    /// when the currency changes (a price in one currency is not a price in the other). Untouched suggestions become
+    /// the new country's; picks she made stay while the country suggests them, and the names of the rest are remembered
+    /// for the notice on the Services step.
     static func changingRegion(
         in draft: OnboardingDraft, to preset: RegionPreset, deviceTimeZoneID: String, catalog: SetupCatalog
     ) -> OnboardingDraft {

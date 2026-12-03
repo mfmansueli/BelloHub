@@ -3,8 +3,8 @@
 //  BelloHub
 //
 
-/// Reads the services of a setup started before the list of services (one first service, with her duration and price, and
-/// optional extras). Everything she chose or typed is kept; picks she never saw become today's suggestions.
+/// Reads the services of a setup started before the list of services (one first service, with her duration and price,
+/// and optional extras). Everything she chose or typed is kept; picks she never saw become today's suggestions.
 enum OnboardingServiceMigration {
     static func migrated(
         _ draft: OnboardingDraft, step: OnboardingStep, catalog: SetupCatalog

@@ -3,8 +3,8 @@
 //  BelloHub
 //
 
-/// One service technique, apart from its words and from the countries that offer it: a builder gel overlay is one concept
-/// in every language, and never the same one as acrylic nails.
+/// One service technique, apart from its words and from the countries that offer it: a builder gel overlay is one
+/// concept in every language, and never the same one as acrylic nails.
 struct ServiceConcept: Equatable, Codable, Sendable {
     let profession: ProfessionID
     /// Weeks until a client is due again. Only services that existed before the catalog by country carry one; nothing

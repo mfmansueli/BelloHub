@@ -150,7 +150,8 @@ struct OnboardingViewModelTests {
         #expect(model.draft.customServices.map(\.name) == ["Brazilian Glow"])
         let second = DraftService(name: "Lash Bath")
         #expect(model.addCustomService(second))
-        #expect(model.serviceList.rows.prefix(2).map(\.service.name) == ["Lash Bath", "Brazilian Glow"], "newest on top")
+        let top = model.serviceList.rows.prefix(2).map(\.service.name)
+        #expect(top == ["Lash Bath", "Brazilian Glow"], "newest on top")
         if let row = model.serviceList.row(.own(service.id)) { model.removeService(row) }
         #expect(model.draft.customServices.map(\.id) == [second.id])
     }

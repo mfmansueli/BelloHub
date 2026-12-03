@@ -327319,92 +327319,92 @@
         }
       }
     },
-    "toast.onboarding.suggestionsUpdated %@" : {
-      "comment" : "Setup toast on the Services step after she changed her business country. %@ is the country with its article.",
+    "toast.onboarding.suggestionsUpdated" : {
+      "comment" : "Setup toast on the Services step after she changed her business country. Toasts carry no text argument; the line under the title names the country.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تحديث الاقتراحات لتناسب %@. تبقى الخدمات المضافة أو المعدّلة كما هي."
+            "value" : "تم تحديث الاقتراحات. تبقى الخدمات المضافة أو المعدّلة كما هي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorschläge für %@ aktualisiert. Was du hinzugefügt oder geändert hast, bleibt."
+            "value" : "Vorschläge aktualisiert. Was du hinzugefügt oder geändert hast, bleibt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggestions updated for %@. What you added or edited stays."
+            "value" : "Suggestions updated. What you added or edited stays."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggestions updated for %@. What you added or edited stays."
+            "value" : "Suggestions updated. What you added or edited stays."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas para %@. Lo que has creado o editado se queda."
+            "value" : "Sugerencias actualizadas. Lo que has creado o editado se queda."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas para %@. Lo que creaste o editaste se queda."
+            "value" : "Sugerencias actualizadas. Lo que creaste o editaste se queda."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas para %@. Lo que creaste o editaste se queda."
+            "value" : "Sugerencias actualizadas. Lo que creaste o editaste se queda."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggestions mises à jour pour %@. Ce que vous avez créé ou modifié reste."
+            "value" : "Suggestions mises à jour. Ce que vous avez créé ou modifié reste."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के लिए सुझाव बदल गए। आपने जो जोड़ा या बदला, वह रहेगा।"
+            "value" : "सुझाव बदल गए। आपने जो जोड़ा या बदला, वह रहेगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saran diperbarui untuk %@. Yang kamu tambah atau ubah tetap ada."
+            "value" : "Saran diperbarui. Yang kamu tambah atau ubah tetap ada."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggerimenti aggiornati per %@. Ciò che hai creato o modificato resta."
+            "value" : "Suggerimenti aggiornati. Ciò che hai creato o modificato resta."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugestões atualizadas para %@. O que você criou ou editou continua."
+            "value" : "Sugestões atualizadas. O que você criou ou editou continua."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugestões atualizadas para %@. O que criou ou editou continua."
+            "value" : "Sugestões atualizadas. O que criou ou editou continua."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öneriler %@ için güncellendi. Eklediğiniz veya düzenlediğiniz hizmetler kalır."
+            "value" : "Öneriler güncellendi. Eklediğiniz veya düzenlediğiniz hizmetler kalır."
           }
         }
       }

@@ -16,8 +16,8 @@ struct OnboardingStepLayout<Content: View>: View {
     var identifier: String
     /// The success seal above the title (Ready).
     var showsSeal = false
-    /// One centered line above Continue ("2 chosen"). At the accessibility text sizes it ends the content instead, so the
-    /// bar leaves room for the list.
+    /// One centered line above Continue ("2 chosen"). At the accessibility text sizes it ends the content instead, so
+    /// the bar leaves room for the list.
     var status: Text?
     /// The line says why Continue is off.
     var statusNeedsAttention = false

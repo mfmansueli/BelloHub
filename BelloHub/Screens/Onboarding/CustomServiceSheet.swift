@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// 1.5 Onb-4-CustomService. A service of the setup: one she names herself, or a row of the list she edits (name, category,
-/// an optional price, the duration, when a client is due again, and two reminders). An edited suggestion can go back to
-/// what was suggested; one of hers can be removed, with Undo in a toast. Opens as a native sheet.
+/// 1.5 Onb-4-CustomService. A service of the setup: one she names herself, or a row of the list she edits (name,
+/// category, an optional price, the duration, when a client is due again, and two reminders). An edited suggestion can
+/// go back to what was suggested; one of hers can be removed, with Undo in a toast. Opens as a native sheet.
 struct CustomServiceSheet: View {
     let mode: ServiceSheetMode
     let viewModel: OnboardingViewModel

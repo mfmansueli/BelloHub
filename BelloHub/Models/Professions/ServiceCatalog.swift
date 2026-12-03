@@ -6,8 +6,8 @@
 import Foundation
 
 /// The services the setup suggests. The business country decides which six, their order, their minutes and which start
-/// chosen; the app's language decides the words. A professional in Brazil who reads the app in English sees Brazil's six
-/// services in English. Pure: the bundle loader is in `Managers/Locale/`.
+/// chosen; the app's language decides the words. A professional in Brazil who reads the app in English sees Brazil's
+/// six services in English. Pure: the bundle loader is in `Managers/Locale/`.
 struct ServiceCatalog: Equatable, Sendable {
     enum LoadError: Error, Equatable {
         case missingResource

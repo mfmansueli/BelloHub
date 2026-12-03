@@ -20,11 +20,6 @@ struct DateFieldRow<Title: View>: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    /// The text sizes the stacked form tries, largest first: hers, then smaller steps down to one that always fits.
-    private var stackedSizes: [DynamicTypeSize] {
-        [dynamicTypeSize] + [.accessibility3, .accessibility1, .xxxLarge, .large].filter { $0 < dynamicTypeSize }
-    }
-
     var body: some View {
         // Explicit children in order: `ViewThatFits` shows the first that fits and, none fitting, the last.
         ViewThatFits(in: .horizontal) {
@@ -32,7 +27,7 @@ struct DateFieldRow<Title: View>: View {
                 .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier(identifier)
             // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
-            ForEach(stackedSizes, id: \.self) { size in
+            ForEach(dynamicTypeSize.stepsDown, id: \.self) { size in
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     // The picker keeps the title as its VoiceOver label, so the visible one is not read twice.
                     title.accessibilityHidden(true)
