@@ -5,14 +5,14 @@
 
 import SwiftUI
 
-/// Her clients to pick one from, with search and "New client" first: the list of `ClientPickerSheet`, and of any flow
-/// that asks who it is for inside its own stack. A caller may add a line under each name and put the latest clients
-/// first; with an empty list it offers the new client.
+/// Her clients to pick one from, with search on top and "New client" as the bar's plus: the list of
+/// `ClientPickerSheet`, and of any flow that asks who it is for inside its own stack (1R). A caller may add a line and
+/// a chip under each name and put the latest clients first; with an empty list it offers the new client.
 struct ClientPickerList: View {
-    /// What a row says under the name, and whether it is worth a second look.
-    struct Detail: Equatable {
+    /// What a row says under the name, and the chip of something still open.
+    struct Detail {
         let text: String
-        var isAttention = false
+        var chip: LocalizedStringKey?
     }
 
     /// Clients shown first, in this order, under "Recent".
@@ -51,7 +51,10 @@ struct ClientPickerList: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .searchable(text: $query, prompt: Text("clientPicker.search"))
+            .searchable(
+                text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("clientPicker.search")
+            )
+            .toolbar { newClientButton }
             .belloSheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
     }
 
@@ -72,21 +75,35 @@ struct ClientPickerList: View {
             .centeredOnScreen()
         } else {
             List {
-                Button { addsClient = true } label: { AddRowLabel(title: "newAppointment.client.new") }
-                    .listRowBackground(Palette.surface)
-                    .accessibilityIdentifier("clientPicker.newClientButton")
                 if recent.isEmpty {
                     rows(others)
                 } else {
-                    Section { rows(recent) } header: { Text("clientPicker.recent") }
+                    Section { rows(recent) } header: { header("clientPicker.recent") }
                     if !others.isEmpty {
-                        Section { rows(others) } header: { Text("clientPicker.all") }
+                        Section { rows(others) } header: { header("clientPicker.all") }
                     }
                 }
             }
             .scrollContentBackground(.hidden)
             .accessibilityIdentifier("clientPicker.list")
         }
+    }
+
+    /// With no client the empty state has its own button.
+    @ToolbarContentBuilder
+    private var newClientButton: some ToolbarContent {
+        if !clients.isEmpty {
+            ToolbarItem(placement: .primaryAction) {
+                Button { addsClient = true } label: { Image(icon: .plus) }
+                    .accessibilityLabel(Text("newAppointment.client.new"))
+                    .accessibilityIdentifier("clientPicker.newClientButton")
+            }
+        }
+    }
+
+    private func header(_ title: LocalizedStringKey) -> some View {
+        SectionHeader(title, placement: .inline)
+            .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
     }
 
     private func rows(_ clients: [Client]) -> some View {
@@ -114,18 +131,12 @@ struct ClientPickerList: View {
 
     private func row(_ client: Client) -> some View {
         let detail = detail(client)
-        return HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: client.name, ownerID: client.id, size: 36)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                if let detail {
-                    Text(verbatim: detail.text)
-                        .font(Typography.meta)
-                        .foregroundStyle(detail.isAttention ? Palette.amberText : Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            Spacer(minLength: Spacing.sm)
+        return ListRowContent(title: Text(verbatim: client.name), accessories: [.chevron]) {
+            PhotoAvatar(name: client.name, ownerID: client.id, size: 44).fixedAvatarText()
+        } details: {
+            if let detail { Text(verbatim: detail.text) }
+        } badges: {
+            if let chip = detail?.chip { StatusChip(label: chip, style: StatusPalette.info) }
         }
         .frame(minHeight: Spacing.touchTarget)
         .contentShape(Rectangle())

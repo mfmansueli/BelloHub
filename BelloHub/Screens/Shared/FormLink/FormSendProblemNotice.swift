@@ -14,24 +14,25 @@ struct FormSendProblemNotice: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             switch problem {
             case .offline:
-                InlineNotice(style: .warning, title: "formSend.offline.title", message: "formSend.offline.message")
+                InlineNotice(
+                    style: .warning, title: "formSend.offline.title", message: "formSend.offline.message",
+                    icon: .wifiSlash
+                )
             case .pageNotOnline:
-                InlineNotice(style: .warning, title: "formSend.noPage.title", message: "formSend.noPage.message")
-                fixButton("formSend.noPage.open", .bookingPage)
+                FormNotice(
+                    style: .warning, title: "formSend.noPage.title", message: "formSend.noPage.message",
+                    actionTitle: "formSend.noPage.open", actionIdentifier: "formSend.fixButton"
+                ) { onFix(.bookingPage) }
             case .noHealthForm:
-                InlineNotice(style: .warning, title: "formSend.noHealth.title", message: "formSend.noHealth.message")
-                fixButton("formSend.noHealth.open", .healthForm)
+                FormNotice(
+                    style: .warning, title: "formSend.noHealth.title", message: "formSend.noHealth.message",
+                    actionTitle: "formSend.noHealth.open", actionIdentifier: "formSend.fixButton"
+                ) { onFix(.healthForm) }
             case .other(let message):
                 StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("formSend.error")
-    }
-
-    private func fixButton(_ title: LocalizedStringKey, _ target: FormSendFix) -> some View {
-        Button { onFix(target) } label: { Text(title) }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("formSend.fixButton")
     }
 }

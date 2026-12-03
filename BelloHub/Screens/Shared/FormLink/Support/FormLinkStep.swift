@@ -21,6 +21,8 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
         case waitingToEnd
         /// The server confirmed that it no longer opens.
         case ended
+        /// The same, after an answer that came first.
+        case closed
     }
 
     let kind: Kind
@@ -39,6 +41,7 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
         case .cancelRequested: "cancelRequested"
         case .waitingToEnd: "waitingToEnd"
         case .ended: "ended"
+        case .closed: "closed"
         }
     }
 
@@ -76,7 +79,7 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
     private static func answeredSteps(_ link: FormLink, before steps: [FormLinkStep]) -> [FormLinkStep] {
         let answered = FormLinkStep(kind: .answered, date: link.answeredAt)
         guard let asked = link.cancelRequestedAt else { return steps + [answered] }
-        let ended = link.cancelledAt.map { [FormLinkStep(kind: .ended, date: $0)] } ?? []
+        let ended = link.cancelledAt.map { [FormLinkStep(kind: .closed, date: $0)] } ?? []
         return [FormLinkStep(kind: .cancelRequested, date: asked), answered] + ended
     }
 }

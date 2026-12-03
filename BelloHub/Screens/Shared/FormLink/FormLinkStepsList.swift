@@ -14,15 +14,18 @@ struct FormLinkStepsList: View {
     @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            ForEach(viewModel.steps) { step in
-                HStack(spacing: Spacing.row) {
-                    IconTile(icon: step.icon, tint: step.isAhead ? .neutral : .sage)
+        let steps = viewModel.steps
+        let next = steps.first(where: \.isAhead)
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            ForEach(steps) { step in
+                HStack(alignment: .top, spacing: Spacing.row) {
+                    FormLinkStepMark(mark: step.mark(isNext: step == next))
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(step.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                        Text(step.title).font(Typography.calloutStrong).foregroundStyle(Palette.ink)
                         Text(detail(of: step)).font(Typography.meta).foregroundStyle(Palette.ink2)
                     }
-                    Spacer(minLength: 0)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("formLink.step.\(step.id)")

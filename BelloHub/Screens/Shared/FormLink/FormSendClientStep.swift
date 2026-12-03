@@ -23,7 +23,7 @@ struct FormSendClientStep: View {
 
     private func detail(_ client: Client) -> ClientPickerList.Detail? {
         if viewModel.hasOpenLink(client.id) {
-            return ClientPickerList.Detail(text: words("formSend.client.hasLink"), isAttention: true)
+            return ClientPickerList.Detail(text: words("formSend.client.hasLink"), chip: "formLink.step.waiting")
         }
         guard let last = recents.first(where: { $0.clientID == client.id })?.lastVisit else { return nil }
         let day = formatters.recentDate(last, now: viewModel.currentDate)

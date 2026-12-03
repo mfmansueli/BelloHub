@@ -43,12 +43,19 @@ struct FormLinkStepTests {
         #expect(kinds(link).last == .ended)
     }
 
+    @Test("Only the next thing waited for is current; what comes later is quiet")
+    func marks() {
+        let steps = FormLinkStep.steps(for: makeFormLink(), now: formsNow)
+        let next = steps.first(where: \.isAhead)
+        #expect(steps.map { $0.mark(isNext: $0 == next) } == [.done, .current, .later])
+    }
+
     @Test("An answer that came while it was being turned off is told, with both")
     func raced() {
         var link = makeFormLink(answeredAt: formsNow)
         link.cancelRequestedAt = formsNow
         #expect(kinds(link) == [.cancelRequested, .answered])
         link.cancelledAt = formsNow
-        #expect(kinds(link) == [.cancelRequested, .answered, .ended])
+        #expect(kinds(link) == [.cancelRequested, .answered, .closed])
     }
 }
