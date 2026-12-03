@@ -71,13 +71,30 @@ struct RecordTimelineSection: View {
                 .accessibilityIdentifier("clientRecord.timeline.noneOfKind")
         } else {
             LazyVStack(alignment: .leading, spacing: Spacing.row) {
-                ForEach(shown) { item in
-                    RecordTimelineLine(item: item, formatters: formatters, now: now, actions: actions,
-                                       loadThumbnail: loadThumbnail)
-                        .id(item.id)
+                if newFirst, shown.contains(where: \.isNew) {
+                    group("clientRecord.timeline.toSee", id: "toSee", items: shown.filter(\.isNew))
+                    group("clientRecord.timeline.before", id: "before", items: shown.filter { !$0.isNew })
+                } else {
+                    ForEach(shown) { item in line(item) }
                 }
             }
         }
+    }
+
+    /// "To see" and "Before", when she came from the line that says there is something to see.
+    @ViewBuilder
+    private func group(_ title: LocalizedStringKey, id: String, items: [RecordTimelineItem]) -> some View {
+        if !items.isEmpty {
+            SectionHeader(
+                title: Text(title), placement: .inline, identifier: "clientRecord.timeline.group.\(id)"
+            )
+            ForEach(items) { item in line(item) }
+        }
+    }
+
+    private func line(_ item: RecordTimelineItem) -> some View {
+        RecordTimelineLine(item: item, formatters: formatters, now: now, actions: actions, loadThumbnail: loadThumbnail)
+            .id(item.id)
     }
 
     private var shown: [RecordTimelineItem] {

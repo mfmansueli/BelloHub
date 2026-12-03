@@ -40,6 +40,12 @@ struct RecordChangesCard: View {
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            if let source = source(change) {
+                Text(verbatim: source)
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: spoken(change)))
@@ -58,8 +64,16 @@ struct RecordChangesCard: View {
         let name = change.name
         let from = moment(change.from)
         let to = moment(change.to)
-        return LocalizedStringResource("clientRecord.changes.spoken", defaultValue: "\(name): from \(from) to \(to)")
-            .resolved(in: locale)
+        let spoken = LocalizedStringResource(
+            "clientRecord.changes.spoken", defaultValue: "\(name): from \(from) to \(to)"
+        ).resolved(in: locale)
+        return [spoken, source(change)].compactMap(\.self).joined(separator: ". ")
+    }
+
+    /// "Since 3 Dec, from an answer": where a change she kept from a client's answer came from.
+    private func source(_ change: RecordChange) -> String? {
+        guard change.isFromAnswer else { return nil }
+        return RememberedLine.sinceAnswer(formatters.shortDate(change.to.date)).resolved(in: locale)
     }
 
     private func moment(_ moment: RecordChange.Moment) -> String {

@@ -30,6 +30,16 @@ struct InlineNoticeSnapshotTests {
             .state("warning, title only") { context in
                 InlineNotice(style: .warning, title: Text(verbatim: context.string("appointmentEdit.overlap")))
             }
+            .state("info, with a link") { context in
+                InlineNotice(
+                    style: .info, title: Text(verbatim: context.string("clientMessage.healthForm.noLink.title")),
+                    message: Text(verbatim: context.string("clientMessage.healthForm.noLink.message")),
+                    action: .init(
+                        title: Text(verbatim: context.string("clientRecord.remember.newField")),
+                        identifier: "snapshot.link", perform: {}
+                    )
+                )
+            }
             .sweep()
     }
 }

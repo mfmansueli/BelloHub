@@ -16,7 +16,7 @@ struct FormRememberSheet: View {
     @State private var questionID: UUID?
     @State private var fieldKey: String?
     @State private var value = ""
-    @State private var addsField = false
+    @State private var newField: NewRecordFieldRequest?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -69,9 +69,7 @@ struct FormRememberSheet: View {
         .onAppear(perform: start)
         .onDisappear { viewModel.dismissFieldFailure() }
         .onChange(of: value) { viewModel.dismissFieldFailure() }
-        .belloSheet(isPresented: $addsField) {
-            FormNewFieldSheet { key in choose(key) }
-        }
+        .newRecordField($newField) { field in choose(field.key) }
     }
 
     // MARK: - Answer
@@ -121,13 +119,13 @@ struct FormRememberSheet: View {
                     style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message"
                 )
                 .accessibilityIdentifier("formRemember.noFields")
-                Button { addsField = true } label: { Text("formRemember.createField") }
+                Button(action: addField) { Text("formRemember.createField") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("formRemember.newField")
             } else {
                 ListCard(dividerInset: Spacing.md) {
                     ForEach(viewModel.fieldRows) { fieldRow($0) }
-                    Button { addsField = true } label: {
+                    Button(action: addField) {
                         AddRowLabel(title: "formRemember.newField").padding(.horizontal, Spacing.md)
                     }
                     .buttonStyle(.plain)
@@ -271,6 +269,22 @@ struct FormRememberSheet: View {
         guard questionID == nil else { return }
         questionID = viewModel.answeredQuestions.first?.id
         choose(firstFitting)
+    }
+
+    /// The one new-field sheet, filled from the question she is keeping; it comes back with the field chosen.
+    private func addField() {
+        guard let question else { return }
+        let draft = FormFieldDraft.make(question: question) {
+            FormsWording.optionText(id: $0.id, text: $0.text, locale: locale)
+        }
+        var lines = [String]()
+        if draft.kind.hasOptions {
+            lines.append(LocalizedStringResource("formRemember.newField.fromQuestion").resolved(in: locale))
+        }
+        lines.append(LocalizedStringResource(
+            "formRemember.newField.comesBack", defaultValue: "After you add it, you go back to \(firstName)'s answer."
+        ).resolved(in: locale))
+        newField = NewRecordFieldRequest(place: .client, draft: draft, note: lines.joined(separator: "\n"))
     }
 
     private func choose(_ key: String?) {

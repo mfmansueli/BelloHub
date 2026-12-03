@@ -11,9 +11,14 @@ import SwiftUI
 struct LabelBadge: View {
     let text: Text
     var tint = IconTile.Tint.rose
+    /// A lock before "Pro" where the tap asks for it.
+    var icon: Icon?
 
     var body: some View {
-        text
+        HStack(spacing: Spacing.xs) {
+            if let icon { Image(icon: icon).font(Typography.caption).accessibilityHidden(true) }
+            text
+        }
             .font(Typography.caption)
             .foregroundStyle(tint.foreground)
             .padding(.horizontal, Spacing.sm)
@@ -27,6 +32,7 @@ struct LabelBadge: View {
 #Preview {
     HStack {
         LabelBadge(text: Text(verbatim: "Pro"))
+        LabelBadge(text: Text(verbatim: "Pro"), icon: .lock)
         LabelBadge(text: Text(verbatim: "1 response"), tint: .neutral)
     }
     .padding()

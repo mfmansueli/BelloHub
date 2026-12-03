@@ -10,6 +10,8 @@ import SwiftUI
 struct AboutClientCard: View {
     let client: Client
     var fields: [ClientFieldRows.Row] = []
+    /// The day a field was kept from a client's answer, by key.
+    var fieldSources: [String: Date] = [:]
     let formatters: Formatters
     /// The field she just made or filled in, marked on screen.
     var highlightedField: String?
@@ -97,6 +99,11 @@ struct AboutClientCard: View {
             if let entry = field.entry {
                 row(Text(verbatim: field.name), identifier: identifier, action: { actions.open(field) }, content: {
                     value(Text(verbatim: RecordEntryText.text(entry, formatters: formatters, locale: locale)))
+                    if let day = fieldSources[field.key].map(formatters.shortDate) {
+                        Text(spoken: RememberedLine.sinceAnswer(day), locale: locale)
+                            .font(Typography.footnote)
+                            .foregroundStyle(Palette.ink2)
+                    }
                     if field.switchedOff != nil {
                         Text("clientRecord.about.fieldOff")
                             .font(Typography.footnote)

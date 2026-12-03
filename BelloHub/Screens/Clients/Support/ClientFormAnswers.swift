@@ -77,7 +77,7 @@ enum ClientFormAnswers {
                 let change = RecordChange(
                     key: update.key, name: update.after.name,
                     from: .init(date: response.submittedAt, entry: before),
-                    to: .init(date: update.at, entry: update.after)
+                    to: .init(date: update.at, entry: update.after), isFromAnswer: true
                 )
                 if let kept = latest[update.key], kept.to.date >= update.at { continue }
                 latest[update.key] = change

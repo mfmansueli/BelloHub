@@ -14,6 +14,7 @@ struct ClientInfoSection: View {
     let onEditDetails: () -> Void
     let onBook: () -> Void
     var fields: [ClientFieldRows.Row] = []
+    var fieldSources: [String: Date] = [:]
     var highlightedField: String?
     let aboutActions: AboutClientActions
     var onOpenPlan: (SessionPlan) -> Void = { _ in }
@@ -22,8 +23,8 @@ struct ClientInfoSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             AboutClientCard(
-                client: snapshot.client, fields: fields, formatters: formatters, highlightedField: highlightedField,
-                actions: aboutActions
+                client: snapshot.client, fields: fields, fieldSources: fieldSources, formatters: formatters,
+                highlightedField: highlightedField, actions: aboutActions
             )
             .padding(.top, Spacing.sm)
             SectionHeader(title: "clientRecord.info.details", actionTitle: "clientProfile.edit",

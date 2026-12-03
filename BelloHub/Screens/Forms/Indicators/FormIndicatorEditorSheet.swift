@@ -120,7 +120,7 @@ struct FormIndicatorEditorSheet: View {
                         ? FormsWording.issue(.unreachableRange, maxPoints: maxPoints) : nil,
                     onMove: { delta in
                         indicator.ranges = CustomFormRules.movingStart(
-                            ofRangeAt: index, by: delta, in: indicator.ranges
+                            ofRangeAt: CustomFormRules.movableStart(ofRangeAt: index), by: delta, in: indicator.ranges
                         )
                     },
                     onDelete: { indicator.ranges = CustomFormRules.removingRange(at: index, from: indicator.ranges) }

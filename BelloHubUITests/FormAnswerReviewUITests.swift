@@ -48,6 +48,26 @@ final class FormAnswerReviewUITests: XCTestCase {
         app.tapButton("formRemember.confirm")
         XCTAssertTrue(app.element("formReview.remembered.custom-routine").waitToExist(timeout: 10), "not kept")
         XCTAssertTrue(app.buttons["formReview.seeAbout"].exists)
+        XCTAssertTrue(app.buttons["formReview.remember"].firstMatch.exists, "another answer cannot be kept")
+    }
+
+    func testANewFieldMadeFromAnAnswerComesBackChosen() {
+        let app = launchedOnBoardAnswer()
+        openRemember(app)
+        app.tapButton("formRemember.newField")
+        let name = app.element("fieldEditor.nameField")
+        XCTAssertTrue(name.waitToExist(timeout: 10), "no new-field sheet")
+        XCTAssertFalse((name.value as? String ?? "").isEmpty, "the name did not come from the question")
+        XCTAssertTrue(app.element("fieldEditor.note").exists, "it does not say where it comes back")
+        app.tapButton("fieldEditor.saveButton")
+        XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "it did not come back")
+        let chosen = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'formRemember.field.' AND isSelected == true")
+        )
+        XCTAssertTrue(chosen.firstMatch.waitToExist(timeout: 5), "the new field is not chosen")
+        XCTAssertFalse(["custom-routine", "custom-skin"].contains { chosen.firstMatch.identifier.hasSuffix($0) })
+        app.tapButton("formRemember.confirm")
+        XCTAssertTrue(app.buttons["formReview.seeAbout"].waitToExist(timeout: 10), "not kept")
     }
 
     func testAFailedRememberChangesNothingAndKeepsTheChoice() {

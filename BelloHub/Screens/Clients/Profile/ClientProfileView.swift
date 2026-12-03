@@ -188,7 +188,8 @@ struct ClientProfileView: View {
                 snapshot: snapshot, formatters: formatters, now: now,
                 onEditDetails: { onOpen(.edit(clientID: clientID)) },
                 onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
-                fields: viewModel.fieldRows, highlightedField: viewModel.highlightedField,
+                fields: viewModel.fieldRows, fieldSources: viewModel.fieldSources,
+                highlightedField: viewModel.highlightedField,
                 aboutActions: aboutActions(clientID: clientID),
                 onOpenPlan: { onOpen(.sessionPlan(clientID: clientID, planID: $0.id)) }
             )

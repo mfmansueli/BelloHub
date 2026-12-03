@@ -30,8 +30,8 @@ struct AboutClientSnapshotTests {
         ]
         await ComponentSnapshot("AboutClientCard")
             .state("full, a field just made") { context in
-                AboutClientCard(client: full, fields: rows, formatters: context.formatters, highlightedField: "talk",
-                                actions: Self.actions)
+                AboutClientCard(client: full, fields: rows, fieldSources: ["skin": TestClock.days(-1)],
+                                formatters: context.formatters, highlightedField: "talk", actions: Self.actions)
             }
             .state("nothing yet") { context in
                 AboutClientCard(client: makeListedClient(name: "Renata Alves"), formatters: context.formatters,

@@ -525,22 +525,6 @@
    "يضيف إلى %@"
   ],
   [
-   "formBuilder.question.number",
-   "Question row title: number and text, e.g. \"1. How has…\"",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@"
-  ],
-  [
    "formBuilder.addQuestion",
    "Last row of Questions",
    "Add question",
@@ -1444,38 +1428,6 @@
    {
     "*": "النقاط: %lld أو أكثر"
    }
-  ],
-  [
-   "formIndicator.range.earlier",
-   "Stepper minus, VoiceOver",
-   "Start one point lower",
-   "Começar um ponto abaixo",
-   "Começar um ponto abaixo",
-   "Empezar un punto más abajo",
-   "Empezar un punto más abajo",
-   "Sposta l’inizio un punto più in basso",
-   "Commencer un point plus bas",
-   "Einen Punkt niedriger beginnen",
-   "Bir puan aşağıdan başlat",
-   "Mulai satu poin lebih rendah",
-   "एक अंक नीचे से शुरू करें",
-   "البدء بنقطة أقل"
-  ],
-  [
-   "formIndicator.range.later",
-   "Stepper plus, VoiceOver",
-   "Start one point higher",
-   "Começar um ponto acima",
-   "Começar um ponto acima",
-   "Empezar un punto más arriba",
-   "Empezar un punto más arriba",
-   "Sposta l’inizio un punto più in alto",
-   "Commencer un point plus haut",
-   "Einen Punkt höher beginnen",
-   "Bir puan yukarıdan başlat",
-   "Mulai satu poin lebih tinggi",
-   "एक अंक ऊपर से शुरू करें",
-   "البدء بنقطة أعلى"
   ],
   [
    "formIndicator.range.delete",

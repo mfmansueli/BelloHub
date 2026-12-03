@@ -62,4 +62,34 @@ struct FormReviewSnapshotTests {
             }
             .sweep()
     }
+
+    @Test("What a field says now and what it will say fit in every language, theme, text size and width")
+    func remember() async {
+        let words = ClientFieldRows.Row(
+            key: "routine", name: "Home routine", setting: nil,
+            entry: RecordFieldEntry(key: "routine", name: "Home routine", kind: .text, value: "Gentle cleanser")
+        )
+        let choice = ClientFieldRows.Row(
+            key: "skin", name: "Skin type",
+            setting: RecordFieldSetting(
+                profession: .esthetician, key: "skin", customName: "Skin type", isOn: true, kind: .choice,
+                options: ["Combination", "Dry"], place: .client
+            ),
+            entry: nil
+        )
+        await ComponentSnapshot("FormRememberChange")
+            .state("words") { context in
+                FormRememberChange(
+                    row: words, value: .constant("Gentle cleanser; sunscreen almost never"), now: "Gentle cleanser",
+                    source: context.string("formRemember.title")
+                )
+            }
+            .state("a choice, from empty") { context in
+                FormRememberChange(
+                    row: choice, value: .constant("Dry"), now: context.string("beforeAfter.empty"),
+                    source: context.string("formRemember.title")
+                )
+            }
+            .sweep()
+    }
 }

@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// The value of one answer, from 0 to 999: typed in the number field or stepped with the system stepper's - and +.
-/// The label goes over the controls when both do not fit on one line (large text, a long indicator name).
+/// The label goes over the controls when both do not fit on one line (large text, a long indicator name). With no label
+/// it is the number alone, at the end of an answer's row.
 struct FormPointsField: View {
-    let label: Text
+    let label: Text?
     /// What VoiceOver reads for the field and the stepper ("Value for Comfortable").
     let spokenLabel: Text
     @Binding var points: Int
@@ -20,19 +21,23 @@ struct FormPointsField: View {
     }
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.sm) {
-                title.frame(maxWidth: .infinity, alignment: .leading)
-                controls
+        if let label {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Spacing.sm) {
+                    title(label).frame(maxWidth: .infinity, alignment: .leading)
+                    controls
+                }
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    title(label)
+                    controls
+                }
             }
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                title
-                controls
-            }
+        } else {
+            field(minWidth: 48).fixedSize()
         }
     }
 
-    private var title: some View {
+    private func title(_ label: Text) -> some View {
         label
             .font(Typography.meta)
             .foregroundStyle(Palette.ink2)
@@ -42,20 +47,24 @@ struct FormPointsField: View {
 
     private var controls: some View {
         HStack(spacing: Spacing.sm) {
-            TextField(value: clamped, format: .number) { spokenLabel }
-                .keyboardType(.numberPad)
-                .multilineTextAlignment(.center)
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-                .focused($isFocused)
-                .frame(minWidth: 64, maxWidth: 88, minHeight: Spacing.touchTarget)
-                .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
-                .fieldBorder(focused: isFocused)
-                .accessibilityIdentifier(identifier)
+            field(minWidth: 64)
             Stepper(value: clamped, in: 0...CustomFormRules.maxOptionPoints) { spokenLabel }
                 .labelsHidden()
                 .accessibilityIdentifier("\(identifier).stepper")
         }
         .fixedSize()
+    }
+
+    private func field(minWidth: CGFloat) -> some View {
+        TextField(value: clamped, format: .number) { spokenLabel }
+            .keyboardType(.numberPad)
+            .multilineTextAlignment(.center)
+            .font(Typography.bodyStrong)
+            .foregroundStyle(Palette.ink)
+            .focused($isFocused)
+            .frame(minWidth: minWidth, maxWidth: 88, minHeight: Spacing.touchTarget)
+            .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
+            .fieldBorder(focused: isFocused)
+            .accessibilityIdentifier(identifier)
     }
 }

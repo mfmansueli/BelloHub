@@ -96,6 +96,7 @@ struct ClientFormAnswersTests {
         #expect(changes.first?.from.entry.value == "SPF")
         #expect(changes.first?.to.entry.value == "SPF and serum")
         #expect(changes.last?.from.entry.value == "Oily")
+        #expect(changes.map(\.isFromAnswer) == [true, true], "History says where the change came from")
     }
 
     @Test func anUpdateFromAnEmptyFieldStartsFromEmpty() throws {

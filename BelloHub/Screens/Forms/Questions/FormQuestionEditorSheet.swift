@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// One question: what it asks, the answer type, the answers with the points each adds, and whether it must be
-/// answered. What she writes is kept with the form's draft as she goes.
+/// answered. What she writes is kept with the form's draft as she goes. A native `List`, for dragging the answers by
+/// their handle and swiping one away; named actions have the same steps without a drag.
 struct FormQuestionEditorSheet: View {
     let number: Int?
     let scoresPoints: Bool
@@ -19,7 +20,6 @@ struct FormQuestionEditorSheet: View {
     @State private var question: CustomFormQuestion
     @State private var showsIssue = false
     @State private var asksDiscard = false
-    @State private var showsOrder = false
     @State private var removal: RemovalRequest<CustomFormQuestion>?
     private let original: CustomFormQuestion
     @Environment(\.dismiss) private var dismiss
@@ -49,22 +49,28 @@ struct FormQuestionEditorSheet: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    text
-                    kindChoice
-                    answers
-                    ToggleRow(
-                        title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
-                        subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
-                        isOn: $question.isRequired, identifier: "formQuestion.required"
-                    )
-                    .belloCard()
-                    if onDelete != nil { deleteButton }
+            List {
+                Section {
+                    VStack(alignment: .leading, spacing: Spacing.lg) {
+                        text
+                        kindChoice
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
                 }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.vertical, Spacing.md)
+                answers
+                required
+                if onDelete != nil {
+                    Section {
+                        deleteButton
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets())
+                    }
+                }
             }
+            .listStyle(.insetGrouped)
+            .listSectionSpacing(Spacing.md)
+            .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
             .navigationTitle(title)
@@ -75,11 +81,6 @@ struct FormQuestionEditorSheet: View {
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(hasChanges)
         .onChange(of: question) { _, changed in onChange(changed) }
-        .belloSheet(isPresented: $showsOrder) {
-            FormOrderSheet(title: "formOrder.answers", rows: orderRows) { offsets, destination in
-                question.options = question.options.movingElements(at: offsets, to: destination)
-            }
-        }
     }
 
     // MARK: - Parts
@@ -131,58 +132,93 @@ struct FormQuestionEditorSheet: View {
         }
     }
 
+    private var counts: Bool { scoresPoints && question.kind.canScore }
+
     @ViewBuilder
     private var answers: some View {
-        let counts = scoresPoints && question.kind.canScore
         if question.kind.hasOptions {
-            VStack(alignment: .leading, spacing: Spacing.row) {
+            Section {
+                options
+            } header: {
                 SectionHeader(
                     title: counts ? Text("formQuestion.section.answersValues") : Text("formQuestion.section.answers"),
-                    trailing: reorder, placement: .inline
+                    placement: .inline
                 )
-                options(counts: counts)
-                if let problem, problem != .noText { issueLine(problem) }
-                if question.kind.hasOwnOptions, question.options.count < CustomFormRules.maxOptions {
-                    Button { question.options.append(FormOption(text: "")) } label: {
-                        AddRowLabel(title: "formQuestion.addAnswer")
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier("formQuestion.addAnswer")
-                }
-                if counts {
-                    hint("formQuestion.values.hint")
-                } else if question.kind == .yesNo {
+            } footer: {
+                if let problem, problem != .noText {
+                    issueLine(problem)
+                } else if question.kind == .yesNo, !counts {
                     hint("formQuestion.yesNo.hint")
                 }
             }
+            if question.kind.hasOwnOptions, question.options.count < CustomFormRules.maxOptions { addAnswer }
         } else if scoresPoints {
-            hint("formQuestion.values.noPoints")
+            Section {} footer: { hint("formQuestion.values.noPoints") }
         }
     }
 
-    private func options(counts: Bool) -> some View {
+    private var options: some View {
         ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
-            FormOptionCard(
+            FormOptionRow(
                 option: binding(for: option.id), number: index + 1, isYesNo: question.kind == .yesNo,
-                indicators: counts ? indicators : [],
-                canDelete: question.kind.hasOwnOptions && question.options.count > 2,
-                onDelete: { question.options.removeAll { $0.id == option.id } }
+                indicators: counts ? indicators : [], isMovable: canMove
             )
+            .listRowBackground(Palette.surface)
+            .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.row))
+            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                if canDelete { delete(option) }
+            }
+            // A long press on a text field places the cursor: no menu, the same steps as named actions. VoiceOver gets
+            // Delete from the swipe.
+            .reorderActions(index: index, count: canMove ? question.options.count : 1, showsMenu: false, move: move)
         }
+        .onMove(perform: dragging)
+    }
+
+    private var dragging: ((IndexSet, Int) -> Void)? {
+        canMove ? { move($0, $1) } : nil
     }
 
     /// The fixed Yes and No keep their order.
-    private var reorder: SectionHeader.Trailing {
-        guard question.kind.hasOwnOptions, question.options.count > 1 else { return .none }
-        return .action(Text("formOrder.action"), identifier: "formQuestion.reorder") { showsOrder = true }
+    private var canMove: Bool { question.kind.hasOwnOptions && question.options.count > 1 }
+
+    private var canDelete: Bool { question.kind.hasOwnOptions && question.options.count > 2 }
+
+    private func move(_ offsets: IndexSet, _ destination: Int) {
+        question.options = question.options.movingElements(at: offsets, to: destination)
     }
 
-    private var orderRows: [FormOrderSheet.Row] {
-        question.options.enumerated().map { index, option in
-            let number = index + 1
-            let fallback = LocalizedStringResource("formQuestion.answer.prompt", defaultValue: "Answer \(number)")
-            let words = option.text.trimmingCharacters(in: .whitespacesAndNewlines)
-            return FormOrderSheet.Row(id: option.id, title: words.isEmpty ? fallback.resolved(in: locale) : words)
+    private func delete(_ option: FormOption) -> some View {
+        Button(role: .destructive) { question.options.removeAll { $0.id == option.id } } label: {
+            Label { Text("formQuestion.answer.delete") } icon: { Image(icon: .trash) }
+        }
+        .tint(SwipePalette.destructive)
+        .accessibilityIdentifier("formQuestion.answer.delete")
+    }
+
+    private var addAnswer: some View {
+        Section {
+            Button { question.options.append(FormOption(text: "")) } label: {
+                AddRowLabel(title: "formQuestion.addAnswer")
+            }
+            .buttonStyle(.plain)
+            .listRowBackground(Color.clear)
+            .listRowInsets(EdgeInsets())
+            .accessibilityIdentifier("formQuestion.addAnswer")
+        }
+    }
+
+    private var required: some View {
+        Section {
+            ToggleRow(
+                title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
+                subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
+                isOn: $question.isRequired, identifier: "formQuestion.required"
+            )
+            .listRowBackground(Palette.surface)
+            .listRowInsets(EdgeInsets())
+        } footer: {
+            if counts { hint("formQuestion.values.hint") }
         }
     }
 

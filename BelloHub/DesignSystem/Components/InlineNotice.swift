@@ -43,9 +43,17 @@ struct InlineNotice: View {
         }
     }
 
+    /// One short link under the words ("See in About Marina"), in the notice's own color.
+    struct Action {
+        let title: Text
+        let identifier: String
+        let perform: () -> Void
+    }
+
     let style: Style
     let title: Text
     var message: Text?
+    var action: Action?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -54,10 +62,11 @@ struct InlineNotice: View {
     }
 
     /// For a title or a message with an argument (`Text(LocalizedStringResource(...))`), which a key cannot carry.
-    init(style: Style, title: Text, message: Text? = nil) {
+    init(style: Style, title: Text, message: Text? = nil, action: Action? = nil) {
         self.style = style
         self.title = title
         self.message = message
+        self.action = action
     }
 
     var body: some View {
@@ -66,19 +75,43 @@ struct InlineNotice: View {
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(style.foreground)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                title.font(Typography.metaStrong).foregroundStyle(style.foreground)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let message {
-                    message.font(Typography.meta).foregroundStyle(style.foreground)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+            VStack(alignment: .leading, spacing: 0) {
+                words
+                if let action { link(action) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(Spacing.row)
         .background(style.background, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+        // With a link inside, the words stay one element and the link its own.
+        .accessibilityElement(children: action == nil ? .combine : .contain)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            title.font(Typography.metaStrong).foregroundStyle(style.foreground)
+                .fixedSize(horizontal: false, vertical: true)
+            if let message {
+                message.font(Typography.meta).foregroundStyle(style.foreground)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
         .accessibilityElement(children: .combine)
+    }
+
+    private func link(_ action: Action) -> some View {
+        Button(action: action.perform) {
+            action.title
+                .font(Typography.metaStrong)
+                .underline()
+                .foregroundStyle(style.foreground)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(action.identifier)
     }
 
     private var layout: AnyLayout {

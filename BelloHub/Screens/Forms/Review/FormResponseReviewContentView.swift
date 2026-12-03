@@ -119,25 +119,35 @@ struct FormResponseReviewContentView: View {
     /// "Always remember": one answer kept in the client's fields, optional, one at a time.
     private var remember: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            if let kept = viewModel.remembered { rememberedNotice(kept) }
-            ListCard {
-                Button { sheet = .remember } label: {
-                    ListRowContent(title: rememberTitle, accessories: [.chevron]) {
-                        IconTile(icon: .record, tint: .sage)
-                    } details: {
-                        Text(spoken: rememberDetail, locale: locale)
-                    }
-                    .padding(.horizontal, Spacing.md)
-                    .padding(.vertical, Spacing.sm)
-                    .contentShape(Rectangle())
-                    .accessibilityElement(children: .combine)
-                }
-                .buttonStyle(.plain)
-                .disabled(viewModel.answeredQuestions.isEmpty)
-                .accessibilityIdentifier("formReview.remember")
+            if let kept = viewModel.remembered {
+                rememberedNotice(kept)
+                Button { sheet = .remember } label: { AddRowLabel(title: "formRemember.another") }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("formReview.remember")
+            } else {
+                rememberCard
             }
         }
         .padding(.top, Spacing.lg)
+    }
+
+    private var rememberCard: some View {
+        ListCard {
+            Button { sheet = .remember } label: {
+                ListRowContent(title: rememberTitle, accessories: [.chevron]) {
+                    IconTile(icon: .record, tint: .sage)
+                } details: {
+                    Text(spoken: rememberDetail, locale: locale)
+                }
+                .padding(.horizontal, Spacing.md)
+                .padding(.vertical, Spacing.sm)
+                .contentShape(Rectangle())
+                .accessibilityElement(children: .combine)
+            }
+            .buttonStyle(.plain)
+            .disabled(viewModel.answeredQuestions.isEmpty)
+            .accessibilityIdentifier("formReview.remember")
+        }
     }
 
     private var rememberTitle: Text {
@@ -153,26 +163,25 @@ struct FormResponseReviewContentView: View {
     private func rememberedNotice(_ entry: RecordFieldEntry) -> some View {
         let value = RecordEntryText.text(entry, formatters: formatters, locale: locale)
         let field = entry.name
-        return VStack(alignment: .leading, spacing: Spacing.sm) {
-            InlineNotice(
-                style: .info,
-                title: Text(LocalizedStringResource(
-                    "formRemember.kept.title", defaultValue: "It's now in About \(firstName)"
-                )),
-                message: Text(LocalizedStringResource(
-                    "formRemember.kept.message",
-                    defaultValue: "\(BidiIsolate.wrap(field)): \(BidiIsolate.wrap(value))"
-                ))
-            )
-            .accessibilityIdentifier("formReview.remembered.\(entry.key)")
-            if let onSeeAbout {
-                Button(action: onSeeAbout) {
-                    Text(LocalizedStringResource("formRemember.kept.see", defaultValue: "See in About \(firstName)"))
-                }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("formReview.seeAbout")
+        return InlineNotice(
+            style: .info,
+            title: Text(LocalizedStringResource(
+                "formRemember.kept.title", defaultValue: "It's now in About \(firstName)"
+            )),
+            message: Text(LocalizedStringResource(
+                "formRemember.kept.message",
+                defaultValue: "\(BidiIsolate.wrap(field)): \(BidiIsolate.wrap(value))"
+            )),
+            action: onSeeAbout.map { open in
+                InlineNotice.Action(
+                    title: Text(LocalizedStringResource(
+                        "formRemember.kept.see", defaultValue: "See in About \(firstName)"
+                    )),
+                    identifier: "formReview.seeAbout", perform: open
+                )
             }
-        }
+        )
+        .accessibilityIdentifier("formReview.remembered.\(entry.key)")
     }
 
     // MARK: - Sheets
