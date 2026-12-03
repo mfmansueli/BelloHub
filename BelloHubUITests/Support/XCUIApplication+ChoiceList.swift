@@ -17,19 +17,32 @@ extension XCUIApplication {
         XCTAssertTrue(buttons[link].waitToExist(timeout: 5), "back on the form", file: file, line: line)
     }
 
-    /// Types into the open list's system search, when the list is long enough to have one (8 options or more).
+    /// Types into the open list's system search. A list that should have one (8 options or more) and does not fails
+    /// the test; `isExpected: false` is for a list whose length the test does not know (a real iPhone's data).
     @MainActor
-    func searchList(_ text: String) {
-        guard let search = openSearch() else { return }
+    func searchList(_ text: String, isExpected: Bool = true, file: StaticString = #filePath, line: UInt = #line) {
+        guard let search = openSearch() else {
+            if isExpected { XCTFail("the list has no search", file: file, line: line) }
+            return
+        }
         search.typeText(text)
     }
 
-    /// Opens the system search behind the bar's magnifying glass (`belloSearch`) and returns its field; nil when the
-    /// screen has no search. The system names its button in the interface's language and gives it no identifier.
+    /// The bar's magnifying glass (`belloSearch`). The system names it in the interface's language and gives it no
+    /// identifier: the names are UIKit's own "Search" in the fourteen localizations.
+    @MainActor
+    var searchGlass: XCUIElement {
+        let names = [
+            "Search", "Buscar", "Pesquisa", "Pesquisar", "Cerca", "Recherche", "Rechercher", "Suchen", "Suche",
+            "Arayın", "Ara", "Cari", "खोजें", "بحث"
+        ]
+        return navigationBars.buttons.matching(NSPredicate(format: "label IN %@", names)).firstMatch
+    }
+
+    /// Opens the system search and returns its field; nil when the screen has no search.
     @MainActor
     func openSearch() -> XCUIElement? {
-        let names = ["Search", "Buscar", "Pesquisar", "Cerca", "Rechercher", "Suchen", "Suche", "بحث"]
-        let button = navigationBars.buttons.matching(NSPredicate(format: "label IN %@", names)).firstMatch
+        let button = searchGlass
         let field = searchFields.firstMatch
         if button.waitToExist(timeout: 3), button.isHittable { button.tap() }
         guard field.waitToExist(timeout: 3) else { return nil }

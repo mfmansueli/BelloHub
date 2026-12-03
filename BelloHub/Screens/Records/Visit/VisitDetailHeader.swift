@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The top of a visit's details (10V, 14O): the day it happened (with a way to set it), the service and where the
-/// record stands. An old record with no visit day says so instead of showing a guessed one.
+/// The top of a visit's details (10V, 14O): the day it happened (with a way to set it), the service with the booking's
+/// add-ons, and where the record stands. An old record with no visit day says so instead of showing a guessed one.
 struct VisitDetailHeader: View {
     let record: TreatmentRecord
     let visitDate: RecordVisitDate
@@ -28,6 +28,13 @@ struct VisitDetailHeader: View {
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+            if let addOns = VisitAddOns.text(record.addOns, formatters: formatters, locale: locale) {
+                Text(verbatim: addOns)
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("visitDetail.addOns")
+            }
             chips
             if !visitDate.isVisitDay {
                 Button(action: onSetDay) {

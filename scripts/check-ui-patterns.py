@@ -9,7 +9,9 @@ Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredCon
 confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
 10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
 FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n),
-14 a phone number only as people write it (PhoneFormatter.shown)."""
+14 a phone number only as people write it (PhoneFormatter.shown), 15 one search (belloSearch, D151), 16 one bar (the
+soft edge and the veil are set once in the design system, D152), 17 a sheet's own header stays (pinnedHeader, D152),
+18 the four large tab titles (inlineLarge, D153)."""
 import pathlib
 import re
 import sys
@@ -38,6 +40,13 @@ TOGGLE_ALLOWED = {
 PAIR_OWNERS = ("Screens/Shared/Fields/MenuRow.swift", "Screens/Shared/Fields/LabeledFieldRow.swift",
                "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Home/Cards/HomeNextVisitCard.swift",
                "Screens/Services/Rows/ServiceRow.swift")
+# The one search (rule 15), and the one screen that keeps its field open because it is empty before she types.
+SEARCH_OWNERS = ("DesignSystem/Styles/View+BelloSearch.swift", "Screens/Shared/Workplace/AddressSearchSheet.swift")
+# What only the design system may set on a bar or a scroll edge (rule 16).
+BAR_SETTING = r"\.(?:scrollEdgeEffectStyle|toolbarBackground|toolbarBackgroundVisibility)\(|\bUINavigationBar(?:Appearance)?\b"
+# The tabs with a large title (rule 18).
+LARGE_TITLE_TABS = ("Screens/Clients/ClientsView.swift", "Screens/Calendar/CalendarContentView.swift",
+                    "Screens/Alerts/AlertsContentView.swift", "Screens/More/MoreView.swift")
 # A stored phone number handed to the screen as it is kept (rule 14).
 RAW_PHONE = (r"[pP]hone(?:E164)?\)?\.map\(\s*BidiIsolate\.wrapLeftToRight\s*\)"
              r"|BidiIsolate\.wrapLeftToRight\(\s*(?:\w+\.)*\w*[pP]hone(?:E164)?\s*\)")
@@ -271,6 +280,25 @@ def check(path, text):
         for match in re.finditer(RAW_PHONE, code):
             yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a stored phone number on screen; use "
                    "PhoneFormatter.shown")
+    # 15. One search in the whole app (D151): the system's, behind the glass at the top trailing corner.
+    if not any(owner in str(rel) for owner in SEARCH_OWNERS):
+        for match in re.finditer(r"\.searchable\(", code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: .searchable; use belloSearch"
+    # 16. One bar: the soft scroll edge and the veil under a title are set once (D152); a screen that sets its own
+    #     looks different from the rest.
+    if "BelloHub/DesignSystem/" not in str(rel):
+        for match in re.finditer(BAR_SETTING, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a bar or a scroll edge set by a screen; the "
+                   "design system sets it once (BarVeil, belloScrollEdge)")
+    # 17. A sheet that draws its own header keeps it in sight while the content scrolls (D152): four sheets scrolled
+    #     the title and the close button away.
+    if str(rel).startswith("BelloHub/Screens/"):
+        headers = len(re.findall(r"\bSheetHeader\(", code))
+        if headers and ".pinnedHeader" not in code:
+            yield f"{rel}:1: a SheetHeader that scrolls away; put it in .pinnedHeader"
+    # 18. The four tabs with a title have it large, on the row of the bar's buttons (D153).
+    if any(str(rel).endswith(tab) for tab in LARGE_TITLE_TABS) and ".toolbarTitleDisplayMode(.inlineLarge)" not in code:
+        yield f"{rel}:1: a tab's title is not inlineLarge (D153)"
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

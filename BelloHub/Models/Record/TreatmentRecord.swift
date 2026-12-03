@@ -43,6 +43,9 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
     var sessionPlanID: UUID?
 
     // Encrypted at rest.
+    /// The add-ons of the booking, by name as they were then: part of what was done. Nil when there were none, and on
+    /// records from before this field existed.
+    var addOns: [String]?
     var notes: String?
     var technique: String?
     var productsUsed: [String]
@@ -72,6 +75,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         aiAssisted: Bool = false,
         returnWeeks: Int? = nil,
         sessionPlanID: UUID? = nil,
+        addOns: [String]? = nil,
         notes: String? = nil,
         technique: String? = nil,
         productsUsed: [String] = [],
@@ -103,6 +107,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         self.aiAssisted = aiAssisted
         self.returnWeeks = returnWeeks
         self.sessionPlanID = sessionPlanID
+        self.addOns = addOns
         self.notes = notes
         self.technique = technique
         self.productsUsed = productsUsed
@@ -116,7 +121,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case id, clientID, appointmentID, serviceID, serviceName, createdAt, performedAt, status, finalizedAt
-        case lockedAt, source, result, aiAssisted, returnWeeks, sessionPlanID
+        case lockedAt, source, result, aiAssisted, returnWeeks, sessionPlanID, addOns
         case notes, technique, productsUsed, resultDetail, reaction, aftercare, nextSessionSuggestion
         case nextVisitReminder, fieldEntries
     }
@@ -141,6 +146,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         aiAssisted = try container.decodeIfPresent(Bool.self, forKey: .aiAssisted) ?? false
         returnWeeks = try container.decodeIfPresent(Int.self, forKey: .returnWeeks)
         sessionPlanID = try container.decodeIfPresent(UUID.self, forKey: .sessionPlanID)
+        addOns = try container.decodeIfPresent([String].self, forKey: .addOns)
         notes = try container.decodeIfPresent(String.self, forKey: .notes)
         technique = try container.decodeIfPresent(String.self, forKey: .technique)
         productsUsed = try container.decodeIfPresent([String].self, forKey: .productsUsed) ?? []
@@ -153,6 +159,20 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
     }
 
     var isDraft: Bool { status == .draft }
+
+    /// The visit of `booking`: its id, its service and name, and its add-ons. A service she chose on a record that is
+    /// locked stays (`TreatmentRecordSaveRule`).
+    func linked(to booking: Appointment, now: Date) -> TreatmentRecord {
+        var linked = self
+        linked.appointmentID = booking.id
+        let isLocked = RecordLockPolicy.isLocked(lockedAt: lockedAt, now: now)
+        if !isLocked || serviceID == nil {
+            linked.serviceID = booking.serviceID
+            linked.serviceName = booking.serviceName
+        }
+        if !isLocked || addOns == nil, !booking.addOns.isEmpty { linked.addOns = booking.addOns.map(\.name) }
+        return linked
+    }
 
     /// Turns a draft into a finalized record at `now`. The 24-hour lock starts here, not at creation, so a draft
     /// left open overnight still gets its full day of direct edits after she finalizes it. Finalizing twice keeps

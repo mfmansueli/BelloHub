@@ -170,6 +170,9 @@ struct RecordExportDocumentBuilder {
         var items: [RecordExportDocument.Item] = [
             .line(label: resolve("exportRecord.doc.result"), value: resolve(record.result.title))
         ]
+        if let addOns = record.addOns, !addOns.isEmpty {
+            items.insert(.line(label: resolve("appointment.addOns"), value: formatters.list(addOns)), at: 0)
+        }
         let products = current.products
         if !products.isEmpty {
             items.append(.line(label: resolve("exportRecord.doc.products"), value: formatters.list(products)))

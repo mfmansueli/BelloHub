@@ -74,6 +74,7 @@ struct ExportBundleBuilder: Sendable {
                 names[record.clientID] ?? "",
                 formatters.shortDate(record.createdAt),
                 record.serviceName,
+                (record.addOns ?? []).joined(separator: "; "),
                 record.technique ?? "",
                 record.productsUsed.joined(separator: "; "),
                 record.resultDetail ?? "",
@@ -83,8 +84,9 @@ struct ExportBundleBuilder: Sendable {
             ]
         }
         return CSVTable(header: [
-            "export.csv.client", "export.csv.date", "export.csv.service", "export.csv.technique", "export.csv.products",
-            "export.csv.result", "export.csv.aftercare", "export.csv.notes", "export.csv.nextSession"
+            "export.csv.client", "export.csv.date", "export.csv.service", "appointment.addOns", "export.csv.technique",
+            "export.csv.products", "export.csv.result", "export.csv.aftercare", "export.csv.notes",
+            "export.csv.nextSession"
         ].map(text), rows: rows)
     }
 

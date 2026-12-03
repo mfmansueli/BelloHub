@@ -26,16 +26,15 @@ extension VisitDetailViewModel {
         )
     }
 
-    /// Ties the record to `booking`. Returns true when it was saved.
+    /// Ties the record to `booking`, which brings its service and its add-ons. Returns true when it was saved.
     @discardableResult
     func linkBooking(_ booking: Appointment) async -> Bool {
-        guard !isWorking, var changed = record, changed.appointmentID == nil,
+        guard !isWorking, let record, record.appointmentID == nil,
               let repository = vault.repository else { return false }
         isWorking = true
         defer { isWorking = false }
-        changed.appointmentID = booking.id
         do {
-            try await repository.save(changed)
+            try await repository.save(record.linked(to: booking, now: now()))
             actionErrorMessage = nil
             await loadAsync()
             // W52: the menu item that did it goes away; the pill says what happened.

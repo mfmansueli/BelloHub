@@ -9,8 +9,15 @@ import Foundation
 /// booking, the plan row, "Use as base" from the client's last visit, and the names of what is still missing to
 /// finalize.
 extension TreatmentFlowViewModel {
-    /// The service can be picked, or made when she has none yet: a visit with no booking, on a record still open.
-    var canPickService: Bool { appointment == nil && !isLocked }
+    /// The service can be picked, or made when she has none yet: a visit with no booking, on a record still open. Also
+    /// when the booking took the place of one she had chosen, so she can put hers back.
+    var canPickService: Bool { (appointment == nil || replacedService != nil) && !isLocked }
+
+    /// The service she had chosen, while the booking's is there in its place.
+    private var replacedName: String? {
+        guard let replacedService, let booked = appointment?.serviceName, serviceName == booked else { return nil }
+        return BidiIsolate.wrap(replacedService.name)
+    }
 
     /// The service row opens its sheet when anything in it can change: the service, the booking or the day.
     var canChangeServiceRow: Bool { !isLocked }
@@ -35,7 +42,7 @@ extension TreatmentFlowViewModel {
         return VisitServiceLine.make(
             day: formatters.recentDay(performedAt, now: now()),
             time: BidiIsolate.wrapLeftToRight(formatters.time(performedAt)), bookingTime: bookingTime,
-            asksBooking: canChangeBooking && !bookingChoices.isEmpty,
+            replaced: replacedName, asksBooking: canChangeBooking && !bookingChoices.isEmpty,
             words: VisitServiceLine.Words(
                 bookedFor: { time in
                     LocalizedStringResource("visitForm.when.booking", defaultValue: "booked for \(time)")
@@ -43,7 +50,11 @@ extension TreatmentFlowViewModel {
                 },
                 chooseBooking: LocalizedStringResource(
                     "visitForm.when.chooseBooking", defaultValue: "choose the appointment"
-                ).resolved(in: locale)
+                ).resolved(in: locale),
+                insteadOf: { service in
+                    LocalizedStringResource("visitForm.when.insteadOf", defaultValue: "instead of \(service)")
+                        .resolved(in: locale)
+                }
             )
         )
     }

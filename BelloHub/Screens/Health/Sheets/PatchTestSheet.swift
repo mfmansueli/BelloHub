@@ -15,42 +15,42 @@ struct PatchTestSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                SheetHeader(
-                    title: viewModel.isEditing ? "patch.edit.title" : "health.patch.record", subtitle: "health.private",
-                    closeLabel: "common.close",
-                    closeIdentifier: "patch.closeButton",
-                    // Close used to drop what she typed without asking (toasts.md 4.3, C40).
-                    closeQuestion: DiscardChangesDialog(
-                        isPresented: $asksDiscard, identifier: "patch.discardButton", onDiscard: { dismiss() }
-                    ),
-                    onClose: close
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                BelloTextField(
+                    title: "patch.product", text: $viewModel.draft.product, prompt: "patch.product.prompt",
+                    isSensitive: true, identifier: "patch.productField"
                 )
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    BelloTextField(
-                        title: "patch.product", text: $viewModel.draft.product, prompt: "patch.product.prompt",
-                        isSensitive: true, identifier: "patch.productField"
-                    )
-                    BelloTextField(
-                        title: "patch.area", text: $viewModel.draft.area, prompt: "patch.area.prompt",
-                        isSensitive: true, identifier: "patch.areaField"
-                    )
-                    DateFieldRow(
-                        title: Text("patch.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2),
-                        selection: $viewModel.draft.testedAt, identifier: "patch.datePicker"
-                    )
-                    .tint(Palette.roseText)
-                    hoursPicker
-                    resultPicker
-                    BelloNoteField(
-                        title: Text("patch.notes"), text: $viewModel.draft.notes, prompt: "healthForm.optional",
-                        isSensitive: true, identifier: "patch.notesField"
-                    )
-                }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.top, Spacing.lg)
-                .padding(.bottom, Spacing.lg)
+                BelloTextField(
+                    title: "patch.area", text: $viewModel.draft.area, prompt: "patch.area.prompt",
+                    isSensitive: true, identifier: "patch.areaField"
+                )
+                DateFieldRow(
+                    title: Text("patch.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2),
+                    selection: $viewModel.draft.testedAt, identifier: "patch.datePicker"
+                )
+                .tint(Palette.roseText)
+                hoursPicker
+                resultPicker
+                BelloNoteField(
+                    title: Text("patch.notes"), text: $viewModel.draft.notes, prompt: "healthForm.optional",
+                    isSensitive: true, identifier: "patch.notesField"
+                )
             }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.md)
+            .padding(.bottom, Spacing.lg)
+        }
+        .pinnedHeader {
+            SheetHeader(
+                title: viewModel.isEditing ? "patch.edit.title" : "health.patch.record", subtitle: "health.private",
+                closeLabel: "common.close",
+                closeIdentifier: "patch.closeButton",
+                // Close used to drop what she typed without asking (toasts.md 4.3, C40).
+                closeQuestion: DiscardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "patch.discardButton", onDiscard: { dismiss() }
+                ),
+                onClose: close
+            )
         }
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
