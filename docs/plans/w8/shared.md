@@ -23,7 +23,7 @@ the prototype's pictures (flow/w7-fixes).
 | F13.8 | One visual review, batched fixes, one recapture | process | - | - | open |
 | F13.9 | All validators and test plans, with results | process | - | - | open |
 | F13.10 | DESIGN, data, privacy, progress, honest report | process | - | - | open |
-| M4 | Each stream reviewed by someone who did not write it | process | docs/plans/w8/shared.md (Reviews) | four reviews, their fixes with tests | done |
+| M4 | Each stream reviewed by someone who did not write it | process | docs/plans/w8/shared.md | four reviews, their fixes with tests | done |
 | M5 | New-screen tests on the wired iPhone 15 Pro | process | - | - | open |
 
 ## Reviews (M4)

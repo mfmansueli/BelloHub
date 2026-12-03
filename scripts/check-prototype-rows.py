@@ -61,27 +61,33 @@ def main():
     final = "--final" in sys.argv
     problems, seen, known, needed = [], {}, set(boards()), set(requirements())
     names = test_names()
-    for place, (code, _, _, where, proof, status) in rows():
+    open_codes = set()
+    for place, (code, _, kind, where, proof, status) in rows():
         if code in seen and code not in needed:
             problems.append(f"{place}: {code} already has a row at {seen[code]}")
         seen[code] = place
         state = status.lower()
+        if not state.startswith("done"):
+            open_codes.add(code)
+        # A process row (a review, a run, a document) is proved by the document that records it.
+        is_process = kind == "process"
         if state.startswith("done"):
-            files = re.findall(r"[\w+/.-]+\.(?:swift|tsx?|json|py)", where)
+            files = re.findall(r"[\w+/.-]+\.(?:swift|tsx?|json|py" + ("|md" if is_process else "") + ")", where)
             if not files:
                 problems.append(f"{place}: {code} is done but names no file")
             for name in files:
                 if not any(p.endswith(name) for p in TRACKED):
                     problems.append(f"{place}: {code} names {name}, which does not exist")
             words = set(re.findall(r"\w+", proof))
-            if f"board-{code}" not in proof and not words & names:
+            if not is_process and f"board-{code}" not in proof and not words & names:
                 problems.append(f"{place}: {code} is done without a test that exists or a picture board-{code}")
         elif final and not re.match(r"not done: \S", state):
             problems.append(f"{place}: {code} is still open ({status or 'empty'})")
     missing = [code for code in boards() + requirements() if code not in seen]
     if final and missing:
         problems.append("no row: " + " ".join(missing))
-    done = sum(1 for _, cells in rows() if cells[5].lower().startswith("done"))
+    # A code can have a row in more than one stream: it is done when all of them are.
+    done = len(set(seen) - open_codes)
     print("\n".join(problems) or "rows: no problem")
     print(f"{done} done, {len(seen)} rows, {len(known)} boards and {len(needed)} requirements, {len(missing)} without a row")
     sys.exit(1 if problems else 0)
