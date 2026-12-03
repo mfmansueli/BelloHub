@@ -83005,96 +83005,6 @@
         }
       }
     },
-    "clientProfile.knowledge.edit" : {
-      "comment" : "Client profile: action of the knowledge section, opens its editor.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تعديل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bearbeiten"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Edit"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modifier"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "संपादित करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ubah"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modifica"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Düzenle"
-          }
-        }
-      }
-    },
     "clientProfile.knowledge.empty" : {
       "comment" : "Client profile: knowledge section when nothing is written.",
       "extractionState" : "manual",
@@ -86024,7 +85934,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce qui est toujours vrai. Visible de vous uniquement."
+            "value" : "Ce qui est toujours vrai. Visible par vous uniquement."
           }
         },
         "hi" : {
@@ -86036,7 +85946,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yang selalu berlaku. Hanya Anda yang melihatnya."
+            "value" : "Yang selalu berlaku. Hanya kamu yang melihatnya."
           }
         },
         "it" : {
@@ -88778,7 +88688,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Konnte nicht gespeichert werden"
+            "value" : "Antwort konnte nicht gespeichert werden"
           }
         },
         "en" : {
@@ -94345,96 +94255,6 @@
         }
       }
     },
-    "clientRecord.remember.field.editHint" : {
-      "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). VoiceOver hint on a filled client-field row: a tap opens it to change her answer. One short sentence, 3rd person (es and it do not start with a verb that reads as the tu imperative).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يفتح الإجابة لتعديلها."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Öffnet die Antwort zum Ändern."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Changes the answer."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Changes the answer."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre la respuesta para cambiarla."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre la respuesta para cambiarla."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre la respuesta para cambiarla."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ouvre la réponse pour la modifier."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "जवाब बदलने के लिए खोलता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Membuka jawaban untuk diubah."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Apre la risposta per modificarla."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre a resposta para alterar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abre a resposta para a alterar."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yanıtı değiştirmek için açar."
-          }
-        }
-      }
-    },
     "clientRecord.remember.fill" : {
       "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Trailing link on an empty client-field row of What to remember; opens the fill-in sheet. Same verb as clientRecord.fillField.title. One word.",
       "extractionState" : "manual",
@@ -94795,96 +94615,6 @@
         }
       }
     },
-    "clientRecord.remember.title" : {
-      "comment" : "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Section header in the record's Info tab over her notes about the client (note, allergies, sensitivities, preferences, her own client fields); an Edit link sits on the same line, so about 22 characters.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "للتذكّر"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gut zu wissen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What to remember"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "What to remember"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para recordar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para recordar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Para recordar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "À retenir"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "याद रखने की बातें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yang perlu diingat"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Da ricordare"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O que lembrar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A ter em conta"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hatırlanacaklar"
-          }
-        }
-      }
-    },
     "clientRecord.section.about" : {
       "comment" : "Tab of a client’s record with what is always true about the client.",
       "extractionState" : "manual",
@@ -95151,96 +94881,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Geçmiş"
-          }
-        }
-      }
-    },
-    "clientRecord.section.info" : {
-      "comment" : "Client record section (segmented control, keep short): personal details, preferences, habits",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "المعلومات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Infos"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Info"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Info"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Información"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Información"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Información"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Infos"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "जानकारी"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Info"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Info"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Informações"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Informações"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bilgiler"
           }
         }
       }
@@ -279866,7 +279506,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "S’affiche avant chaque visite : %@. Visible de vous seule ou seul."
+            "value" : "S’affiche avant chaque visite de %@. Visible par vous uniquement."
           }
         },
         "hi" : {
@@ -279878,7 +279518,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muncul sebelum setiap kunjungan %@. Hanya Anda yang melihatnya."
+            "value" : "Muncul sebelum setiap kunjungan %@. Hanya kamu yang melihatnya."
           }
         },
         "it" : {
@@ -360459,96 +360099,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ziyareti aç"
-          }
-        }
-      }
-    },
-    "visitForm.saved.registered" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Large title of the screen shown after Finalize (Fraunces 28, may wrap to 2 lines). Same verb as visitForm.navTitle. Agrees with the visit, never with the client.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تم تسجيل الزيارة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Besuch eingetragen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Visit logged"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Visit logged"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Visita registrada"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Visita registrada"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Visita registrada"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Visite enregistrée"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "विज़िट दर्ज हो गई"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kunjungan dicatat"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Visita registrata"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Atendimento registrado"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Atendimento registado"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ziyaret kaydedildi"
           }
         }
       }

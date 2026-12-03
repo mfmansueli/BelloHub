@@ -23,9 +23,8 @@ extension VisitDetailViewModel {
             try await repository.save(RememberedLines.removing(.line(line), from: fresh))
             toasts.show(ClientRecordToast.forgotten.message)
         } catch {
-            toasts.show(ClientRecordToast.notForgotten.message, kind: .problem, action: ToastAction(.tryAgain) {
-                [weak self] in Task { await self?.forgetAsync(line) }
-            })
+            let again = ToastAction(.tryAgain) { [weak self] in Task { await self?.forgetAsync(line) } }
+            toasts.show(ClientRecordToast.notForgotten.message, kind: .problem, action: again)
         }
     }
 }

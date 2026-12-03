@@ -36,7 +36,7 @@ struct NavigationTitleFitTests {
         "bookingRequest.title", "bookingSettings.pauseSheet.title", "bookingSettings.title",
         "cancelAppointment.title", "cancelPolicy.title", "workplace.title", "workplace.where.title",
         "workplace.address.searchTitle", "account.field.profession", "clientWhatsApp.title",
-        "clientRecord.remember.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
+        "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
         "savedOptions.title", "savedAnswers.edit.title", "formSend.title",
         "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
@@ -54,7 +54,8 @@ struct NavigationTitleFitTests {
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
         "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.today.title",
-        "serviceCategories.title", "clientRecord.fillField.title"
+        "serviceCategories.title", "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)

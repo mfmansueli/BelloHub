@@ -17,9 +17,9 @@ private struct RecordFieldEditorPresenter: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onChange(of: field?.key) { _, _ in open() }
-            .belloSheet(item: $mode, onDismiss: { field = nil }) { mode in
+            .belloSheet(item: $mode, onDismiss: { field = nil }, content: { mode in
                 if let viewModel { FieldEditorSheet(mode: mode, viewModel: viewModel) }
-            }
+            })
     }
 
     private func open() {

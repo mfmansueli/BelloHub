@@ -21,7 +21,6 @@ struct VisitDetailContentView: View {
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
     @State private var postRequest: PhotoPostRequest?
-    @State private var showsHistory = false
     @State private var isRemembering = false
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
@@ -74,7 +73,8 @@ struct VisitDetailContentView: View {
     private var title: Text {
         guard let date = viewModel.visitDate?.date else { return Text("visitDetail.title") }
         let day = formatters.recentDate(date, now: Date())
-        return Text(LocalizedStringResource("visitDetail.title.on", defaultValue: "Visit · \(day)").localized(in: locale))
+        let title = LocalizedStringResource("visitDetail.title.on", defaultValue: "Visit · \(day)")
+        return Text(title.localized(in: locale))
     }
 
     // MARK: - States
@@ -136,7 +136,9 @@ struct VisitDetailContentView: View {
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)
-                changeHistory
+                VisitChangeHistoryCard(
+                    trail: viewModel.trail, formatters: formatters, professionalName: viewModel.professionalName
+                )
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.sm)
@@ -177,31 +179,6 @@ struct VisitDetailContentView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-    }
-
-    /// The record's own story (created, finalized, locked, every correction), folded away: it is about the record,
-    /// not about the client.
-    private var changeHistory: some View {
-        DisclosureGroup(isExpanded: $showsHistory) {
-            VStack(alignment: .leading, spacing: 0) {
-                let trail = viewModel.trail
-                ForEach(Array(trail.enumerated()), id: \.element.id) { index, entry in
-                    RecordTrailRow(entry: entry, formatters: formatters, professionalName: viewModel.professionalName,
-                                   isLast: index == trail.count - 1)
-                }
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            Label { Text("visitDetail.history") } icon: { Image(icon: .history) }
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-        }
-        .tint(Palette.ink2)
-        .padding(Spacing.md)
-        .belloCard()
-        // A container, so the identifier names the card and leaves each trail row its own ("recordHistory.trail.…").
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("visitDetail.history")
     }
 
     private var menu: some View {

@@ -49,10 +49,10 @@ struct ClientNoteSheet: View {
             .background(Palette.bg)
             .accessibilityIdentifier("clientNote.sheet")
             .navigationTitle(Text("clientRecord.remember.note"))
+            .navigationBarTitleDisplayMode(.inline)
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
             ).localized(in: locale)))
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .task { await start() }
         }

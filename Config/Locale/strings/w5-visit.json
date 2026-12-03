@@ -319,22 +319,6 @@
    "نقل إلى السجل"
   ],
   [
-   "visitForm.saved.registered",
-   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Large title of the screen shown after Finalize (Fraunces 28, may wrap to 2 lines). Same verb as visitForm.navTitle. Agrees with the visit, never with the client.",
-   "Visit logged",
-   "Atendimento registrado",
-   "Atendimento registado",
-   "Visita registrada",
-   "Visita registrada",
-   "Visita registrata",
-   "Visite enregistrée",
-   "Besuch eingetragen",
-   "Ziyaret kaydedildi",
-   "Kunjungan dicatat",
-   "विज़िट दर्ज हो गई",
-   "تم تسجيل الزيارة"
-  ],
-  [
    "visitForm.saved.editableUntil %@",
    "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Status chip on the saved screen; %@ is a time (4:00 PM): she can still edit the record until that time tomorrow (24 hours after finalizing). Chip: about 30 Latin characters with the time. Keep %@.",
    "Editable until %@ tomorrow",

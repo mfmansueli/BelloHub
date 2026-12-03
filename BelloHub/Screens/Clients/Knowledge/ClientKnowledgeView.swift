@@ -9,8 +9,8 @@ import SwiftUI
 /// sensitivities, preferences and recurring requests, each one row of chips: her saved answers, the ones on this client
 /// chosen with a check, and the dashed "+ New option" chip at the end, which asks for a word and keeps it in her Saved
 /// answers (the kit's `OptionChipsPicker`, D126). One way to add: no separate text field or pushed list. A word on this
-/// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until Done.
-/// The note has its own sheet, line by line (`ClientNoteSheet`).
+/// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until
+/// Done. The note has its own sheet, line by line (`ClientNoteSheet`).
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
 struct ClientKnowledgeView: View {

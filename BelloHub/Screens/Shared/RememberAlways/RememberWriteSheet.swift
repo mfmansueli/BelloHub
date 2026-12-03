@@ -31,9 +31,11 @@ struct RememberWriteSheet: View {
                         )
                         .accessibilityIdentifier("rememberWrite.error")
                     }
-                    BelloNoteField(title: Text("rememberAlways.write.label"), text: $text, identifier: "rememberWrite.field")
-                        .focused($isFocused)
-                        .disabled(isSaving)
+                    BelloNoteField(
+                        title: Text("rememberAlways.write.label"), text: $text, identifier: "rememberWrite.field"
+                    )
+                    .focused($isFocused)
+                    .disabled(isSaving)
                     RememberAlwaysFootnote(firstName: firstName)
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -42,10 +44,10 @@ struct RememberWriteSheet: View {
             .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("rememberAlways.sheet.title"))
+            .navigationBarTitleDisplayMode(.inline)
             .navigationSubtitle(Text(LocalizedStringResource(
                 "clientRecord.about.title", defaultValue: "About \(firstName)"
             ).localized(in: locale)))
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .task { isFocused = true }
         }

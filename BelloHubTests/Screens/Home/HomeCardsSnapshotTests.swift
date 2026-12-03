@@ -146,8 +146,8 @@ struct HomeCardsSnapshotTests {
         var record = makeRecord(clientID: UUID(), createdAt: TestClock.days(-20))
         record.reaction = "Mild stinging on the cheeks"
         return VisitSummary(
-            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [], state: .locked,
-            summary: nil
+            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [],
+            state: .locked, summary: nil
         )
     }
 

@@ -18,8 +18,8 @@ struct BeforeVisitSummaryTests {
         record.reaction = reaction
         record.nextVisitReminder = next
         return VisitSummary(
-            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [], state: .locked,
-            summary: nil
+            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [],
+            state: .locked, summary: nil
         )
     }
 

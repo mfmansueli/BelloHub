@@ -44,9 +44,9 @@ struct SharedRowsSnapshotTests {
         await ComponentSnapshot("SharedHeaders")
             .state("section header with an action") { context in
                 SectionHeader(
-                    title: Text(verbatim: context.string("clientRecord.remember.title")),
+                    title: Text(verbatim: context.string("clientRecord.info.details")),
                     trailing: .action(
-                        Text(verbatim: context.string("clientProfile.knowledge.edit")), identifier: nil
+                        Text(verbatim: context.string("clientProfile.edit")), identifier: nil
                     ) {}
                 )
             }

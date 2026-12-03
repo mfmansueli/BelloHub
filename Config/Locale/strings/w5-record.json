@@ -575,22 +575,6 @@
    "%1$@: من %2$@ إلى %3$@"
   ],
   [
-   "clientRecord.remember.title",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Section header in the record's Info tab over her notes about the client (note, allergies, sensitivities, preferences, her own client fields); an Edit link sits on the same line, so about 22 characters.",
-   "What to remember",
-   "O que lembrar",
-   "A ter em conta",
-   "Para recordar",
-   "Para recordar",
-   "Da ricordare",
-   "À retenir",
-   "Gut zu wissen",
-   "Hatırlanacaklar",
-   "Yang perlu diingat",
-   "याद रखने की बातें",
-   "للتذكّر"
-  ],
-  [
    "clientRecord.remember.footnote",
    "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote with a lock icon under What to remember, also in the fill-in sheet: privacy (the client never sees it) and where it comes back. Two very short sentences, one or two lines in 335 pt; a link (New field) may share the line. Arabic: لا يراه سواك (§4.7).",
    "Only you see this. It shows before every visit.",
@@ -669,22 +653,6 @@
    "Isi",
    "भरें",
    "ملء"
-  ],
-  [
-   "clientRecord.remember.field.editHint",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). VoiceOver hint on a filled client-field row: a tap opens it to change her answer. One short sentence, 3rd person (es and it do not start with a verb that reads as the tu imperative).",
-   "Changes the answer.",
-   "Abre a resposta para alterar.",
-   "Abre a resposta para a alterar.",
-   "Abre la respuesta para cambiarla.",
-   "Abre la respuesta para cambiarla.",
-   "Apre la risposta per modificarla.",
-   "Ouvre la réponse pour la modifier.",
-   "Öffnet die Antwort zum Ändern.",
-   "Yanıtı değiştirmek için açar.",
-   "Membuka jawaban untuk diubah.",
-   "जवाब बदलने के लिए खोलता है।",
-   "يفتح الإجابة لتعديلها."
   ],
   [
    "clientRecord.info.plans",

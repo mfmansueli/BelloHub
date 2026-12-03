@@ -114,8 +114,8 @@ extension SectionHeader {
 #if DEBUG
 #Preview {
     VStack(alignment: .leading, spacing: 0) {
-        SectionHeader("clientRecord.remember.title",
-                      trailing: .action(Text("clientProfile.knowledge.edit"), identifier: nil) {})
+        SectionHeader("clientRecord.info.details",
+                      trailing: .action(Text("clientProfile.edit"), identifier: nil) {})
         SectionHeader("clientProfile.habits.title",
                       trailing: .note(Text("clientProfile.habits.private"), icon: .lock))
         SectionHeader("clientRecord.info.plans")
