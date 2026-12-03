@@ -28,3 +28,5 @@ Builds on D158 (area colors), D159 (initials), D160 (lists), D161 (shared pieces
 - Contrast measured on the mist's worst frame, both themes, with Increase Contrast.
 - 14 localizations, right to left, Dynamic Type to AX5, snapshots of the card, the line and the list. DESIGN.md in the same change.
 - In the same change: docs/09-MOTION.md and the rows of docs/flows that describe these screens. Registering is `Icon.register` (clipboard and pen) everywhere (D167).
+- The card is a dark gradient with white text in both themes (as drawn).
+- UI suites of the round: HomeUITests, HomeVisitUITests, HeldClientsUITests, FollowUpsToastUITests, TimeZoneNoticeUITests, LockUITests, LaunchOpeningUITests, ICloudSyncUITests, AvatarFramingUITests.
