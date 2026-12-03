@@ -156,6 +156,9 @@ struct FormCompareSheet: View {
                         "formReview.compare.changed",
                         defaultValue: "\(BidiIsolate.wrap(before)) → \(BidiIsolate.wrap(after))"
                     ))
+                    // With the screen, not with the first letter: in Arabic, answers in Latin letters put the new one
+                    // where the old one is read.
+                    .writingDirection(strategy: .layoutBased)
                     .fontWeight(.semibold)
                 }
             }
