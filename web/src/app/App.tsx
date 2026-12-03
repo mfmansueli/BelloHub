@@ -27,6 +27,10 @@ import { HelpPage } from '../routes/info/HelpPage';
 import { InfoLinks } from '../routes/info/InfoLinks';
 import { LegalPage } from '../routes/info/LegalPage';
 import { LicensesPage } from '../routes/info/LicensesPage';
+import type * as IntakeModule from '../routes/form/IntakePage';
+import type * as CheckInModule from '../routes/checkin/CheckInPage';
+import type * as MyDataModule from '../routes/data/MyDataPage';
+import type * as FormLinkModule from '../routes/form/FormLinkPage';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { LazyPage } from './LazyPage';
@@ -34,10 +38,10 @@ import { navigate, offerKeyOf, slugRoute, useRoute, type Route, type SlugStep } 
 import { SlugLayout } from './pageData';
 import { TokenLayout } from './TokenLayout';
 
-const loadIntake = (): Promise<typeof import('../routes/form/IntakePage')> => import('../routes/form/IntakePage');
-const loadCheckIn = (): Promise<typeof import('../routes/checkin/CheckInPage')> => import('../routes/checkin/CheckInPage');
-const loadMyData = (): Promise<typeof import('../routes/data/MyDataPage')> => import('../routes/data/MyDataPage');
-const loadFormLink = (): Promise<typeof import('../routes/form/FormLinkPage')> => import('../routes/form/FormLinkPage');
+const loadIntake = (): Promise<typeof IntakeModule> => import('../routes/form/IntakePage');
+const loadCheckIn = (): Promise<typeof CheckInModule> => import('../routes/checkin/CheckInPage');
+const loadMyData = (): Promise<typeof MyDataModule> => import('../routes/data/MyDataPage');
+const loadFormLink = (): Promise<typeof FormLinkModule> => import('../routes/form/FormLinkPage');
 
 function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugStep }): JSX.Element {
   switch (step) {
