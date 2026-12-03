@@ -1203,22 +1203,6 @@
    "WhatsApp"
   ],
   [
-   "clientForm.phone.prompt",
-   "Form field placeholder: the phone number.",
-   "Mobile number",
-   "Número do celular",
-   "Número de telemóvel",
-   "Número de celular",
-   "Número de móvil",
-   "Numero di cellulare",
-   "Numéro de portable",
-   "Handynummer",
-   "Cep telefonu numarası",
-   "Nomor ponsel",
-   "मोबाइल नंबर",
-   "رقم الجوال"
-  ],
-  [
    "clientForm.email",
    "Form field label: email.",
    "Email",

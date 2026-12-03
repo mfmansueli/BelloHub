@@ -5,7 +5,7 @@ Every one is short and has a Reduce Motion form (`MotionPolicy`). Suggested firs
 
 **Clients and record**
 1. The client's photo grows from the list row into the record's hero, and back.
-2. The record's hero shrinks as she scrolls and the name goes to the bar.
+2. The record's hero shrinks as she scrolls and the name goes to the bar. **Ordered: built as C8 of D161.**
 3. "Important to know": its icon shakes once when the record opens.
 
 **Agenda and visit**

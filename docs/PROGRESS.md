@@ -1,11 +1,22 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-03 20:05):** everything of the two big prompts and the approved prototype is built (338 of 347 rows; the rest are process rows F13.1, F13.3, F13.8, F13.9, F13.10, M5 and the human-only F12.3, JA-A, JA-O). The owner is checking the installed version and sending changes; large tab titles (D153), the soft top (D152) and the magnifying glass (D151) are approved.
-**Branches (none pushed):** flow/w8-fix (worktree w6-photos) = the work; flow/w8-int (worktree w8-onboarding) follows it and holds the running prototype capture; flow/w8 is older. Installed on the three iPhones: ce012c99 (15 Pro 19:05, iago Lima iphone 19:26, 18 Pro Max 19:34).
-**Running:** the prototype capture (`scripts/prototype.sh app`, w8-onboarding, since 19:08). Then retake CL-26, FT-29, FT-30 (walk fixed in e81d4897, not run), `prototype.sh test`, compare, publish to the same link.
-**New order (owner, 2026-12-03 20:00):** international phone input, docs/plans/international-phone-input-Claude-Code-prompt.md (owner's untracked file in the main checkout). Plan first, check again that nothing was left behind, then build. No deploy, no SMS, no WhatsApp API.
-**Order left:** phone plan and build > one fix batch > full plan, snapshots, warnings, audit once > M5 on the wired 15 Pro when the owner leaves it unlocked > prototype recaptured where screens changed > layout-tweaks and the PR to main (the owner merges).
+**RESUME HERE (2026-12-03 23:40).** Everything of the two big prompts is built. The owner approved the new look today (D158 to D167) and asked to build all of it. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
+
+| Work | Branch, worktree | State |
+|---|---|---|
+| Version for tomorrow morning: colors, initials, lists, points line, first part of phones, animated opening (D165) | flow/phone, w6-photos | 548 unit tests passed on 2026-12-03 23:18 (before the opening was merged); screen tests running |
+| Client record (D161) | flow/record, w8-records | Cover, History, Photos committed; About in progress, Documents next |
+| Home (D162) | flow/home, w6-post | Built in 26e7a686; its tests in progress |
+| Phones I2 and I4 | flow/phone-links, w5-camera | Both committed; report to come |
+| Register, saved, visit (D163, delivery 1), then forms (delivery 2) | not started | Plan docs/plans/register-forms-line.md. A second audit comes first: controls the plan forgets, boards picture by picture, older messages |
+| The new look in the rest of the app and the site (D166, D167) | not started | Plan docs/plans/new-look-everywhere.md, after D161 to D163 are merged |
+| Prototype captures | flow/w8-int, w8-onboarding | Committed in caaafa8e. Retake CL-26, FT-29, FT-30; publish once, after the next install |
+
+**Nothing is pushed.** On the three iPhones: ce012c99.
+**Order left:** screen tests > install on the three iPhones (the owner was promised 2026-12-04 in the morning) > publish the prototype once > phones: floor 8 to 7 in one commit, copy pass, translator pass, review, fix batch > D161, D162 merged and installed > D163 > the rest of the app > one copy pass and one translator pass over all lists (new-look-everywhere.md, Words) > the long tests once, only after the owner's ok > M5 on the wired 15 Pro > layout-tweaks and the PR to main (the owner merges).
+**The Mac:** 16 GB. Two simulators at once with three agents fills the memory (no test ended in 16 minutes): one simulator per run while agents work.
+**Rows still open:** F13.1, F13.3, F13.8, F13.9, F13.10, M5; human only: F12.3, JA-A, JA-O.
 **Later, not with this delivery (the prompts withhold it):** deploy of the booking pages (4F, Spanish times at one o'clock) and of anything in firebase/.
-**Waiting for the owner:** the list of screens not good yet; the ok for the long tests; then turn the Face ID lock and Auto-Lock on again.
+**Waiting for the owner:** what they see on the iPhones; the ok for the long tests; then turn the Face ID lock and Auto-Lock on again.
 <!-- /RESUME HERE -->
 
 # PROGRESS

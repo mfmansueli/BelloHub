@@ -157,6 +157,7 @@ struct ClientEditView: View {
                     birthday: Binding(get: { viewModel.draft.birthday }, set: { viewModel.draft.birthday = $0 }),
                     problem: viewModel.birthdayProblem, currentYear: viewModel.currentYear
                 )
+                .revealed(as: .birthday, by: viewModel)
                 ClientTagPicker(
                     tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "clientEdit",
                     onToggle: viewModel.toggleTag, onCreate: createTag, onDeleted: viewModel.tagDeleted
@@ -168,6 +169,7 @@ struct ClientEditView: View {
             .padding(.vertical, Spacing.md)
         }
         .scrollDismissesKeyboard(.interactively)
+        .revealsFirstIssue(of: viewModel)
         .accessibilityIdentifier("clientEdit.form")
     }
 

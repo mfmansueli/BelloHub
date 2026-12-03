@@ -22,6 +22,7 @@ struct BelloTextField: View {
     var identifier: String?
     @FocusState private var isFocused: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.fieldFocusRequest) private var focusRequest
 
     init(
         title: LocalizedStringKey, text: Binding<String>, prompt: LocalizedStringKey? = nil,
@@ -69,6 +70,7 @@ struct BelloTextField: View {
                 .fieldBorder(focused: isFocused, error: errorMessage != nil, in: shape)
                 .accessibilityHint(errorMessage.map { Text($0) } ?? Text(verbatim: ""))
                 .accessibilityIdentifier(identifier ?? "")
+                .onChange(of: focusRequest) { _, count in if count > 0 { isFocused = true } }
             if let errorMessage {
                 Text(errorMessage)
                     .font(Typography.footnote)

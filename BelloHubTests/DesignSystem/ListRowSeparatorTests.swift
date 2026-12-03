@@ -13,6 +13,7 @@ import UIKit
 @MainActor
 @Suite("List row separator")
 struct ListRowSeparatorTests {
+    @MainActor
     private final class Screen {
         let window: UIWindow
         let host: UIHostingController<AnyView>

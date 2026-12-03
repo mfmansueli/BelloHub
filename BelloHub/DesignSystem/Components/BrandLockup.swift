@@ -5,22 +5,23 @@
 
 import SwiftUI
 
-/// The mark with the two-line wordmark ("bello" over "hub"). The wordmark is the brand name, the same in every
-/// language, so it is never localized.
+/// The mark with the two-line name ("Bello" over "Hub"), in the letters of the animated icon (`BrandNameWord`, D165).
+/// The name is the brand's, the same in every language, so it is never localized.
 struct BrandLockup: View {
     var markSize: CGFloat = 56
+
+    private var letterSize: CGFloat { markSize * 0.52 }
 
     var body: some View {
         HStack(spacing: Spacing.row) {
             BrandMark(size: markSize)
-            VStack(alignment: .leading, spacing: -markSize * 0.08) {
-                Text(verbatim: "bello").foregroundStyle(Palette.ink)
-                // `roseText`, not the logo's pale `rose`: the pale one is 2.4:1 on the page color.
-                Text(verbatim: "hub").foregroundStyle(Palette.roseText)
+            VStack(alignment: .leading, spacing: letterSize * BrandNameWord.gap) {
+                ForEach(BrandNameWord.allCases, id: \.self) { word in
+                    word.image.resizable()
+                        .frame(width: letterSize * word.width, height: letterSize * BrandNameWord.height)
+                }
             }
-            .font(.custom(FontRegistry.sansFamily, size: markSize * 0.5, relativeTo: .title).weight(.bold))
-            .dynamicTypeSize(.large)
-            .environment(\.layoutDirection, .leftToRight)
+            .foregroundStyle(Palette.ink)
         }
         .environment(\.layoutDirection, .leftToRight)
         .accessibilityElement(children: .ignore)

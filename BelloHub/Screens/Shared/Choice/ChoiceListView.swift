@@ -105,8 +105,9 @@ struct ChoiceListView<ID: Hashable>: View {
                 }
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
                     let identifier = "\(idPrefix).\(option.identifier ?? String(index))"
-                    row(RowContent(title: option.title, subtitle: option.subtitle, avatarOwnerID: option.avatarOwnerID),
-                        isSelected: isSelected(option.id), identifier: identifier) { choose(option.id) }
+                    row(RowContent(option), isSelected: isSelected(option.id), identifier: identifier) {
+                        choose(option.id)
+                    }
                         .modifier(ChoiceRowActions(
                             isOn: option.isEditable, identifier: identifier,
                             onEdit: onEdit.map { edit in { edit(option.id) } },
@@ -141,6 +142,18 @@ struct ChoiceListView<ID: Hashable>: View {
         let title: String
         var subtitle: String?
         var avatarOwnerID: UUID?
+        var emoji: String?
+
+        init(title: String) {
+            self.title = title
+        }
+
+        init(_ option: ChoiceOption<ID>) {
+            title = option.title
+            subtitle = option.subtitle
+            avatarOwnerID = option.avatarOwnerID
+            emoji = option.emoji
+        }
     }
 
     private func row(
@@ -168,6 +181,9 @@ struct ChoiceListView<ID: Hashable>: View {
 
     private func plainRow(_ content: RowContent, isSelected: Bool) -> some View {
         HStack(spacing: Spacing.row) {
+            if let emoji = content.emoji {
+                Text(verbatim: emoji).font(Typography.body).accessibilityHidden(true)
+            }
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(spoken: content.title, locale: locale)
                     .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)

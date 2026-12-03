@@ -64,7 +64,9 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
             cover.windowLevel = PrivacyCoverPresenter.level
             cover.isUserInteractionEnabled = false
             cover.accessibilityElementsHidden = true
-            cover.rootViewController = UIHostingController(rootView: PrivacyCover())
+            // Before the app was ever in front there is nothing of hers to hide and the opening is about to play.
+            let showsBrand = scene.activationState == .foregroundActive || scene.activationState == .background
+            cover.rootViewController = UIHostingController(rootView: PrivacyCover(showsBrand: showsBrand))
             cover.isHidden = PrivacyCoverRule.isHidden(scene.activationState)
             self.cover = cover
             self.scene = scene
@@ -83,10 +85,18 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
             scene = nil
         }
 
+        private func showBrandNextTime() {
+            let host = cover?.rootViewController as? UIHostingController<PrivacyCover>
+            if host?.rootView.showsBrand == false { host?.rootView = PrivacyCover() }
+        }
+
         private func observe(_ name: Notification.Name, of scene: UIWindowScene, hidden: Bool) -> NSObjectProtocol {
             center.addObserver(forName: name, object: scene, queue: .main) { [weak self] _ in
                 // Delivered on the main queue (`queue: .main`), so the main actor's state is safe to touch here.
-                MainActor.assumeIsolated { self?.cover?.isHidden = hidden }
+                MainActor.assumeIsolated {
+                    self?.cover?.isHidden = hidden
+                    if hidden { self?.showBrandNextTime() }
+                }
             }
         }
     }

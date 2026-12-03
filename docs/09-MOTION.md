@@ -177,3 +177,7 @@ nothing travels across days she did not ask to see. The week strip is a pager of
 slot and a visit whose neighbour left widens (`motionSettle`). The skeleton to content swap crossfades. `DaySlide`
 and `MotionChange.Kind.slide` are gone. There is no drag-to-move gesture (moving is the Reschedule sheet). Time-of-day
 rules and business-zone logic are untouched (`docs/agent-notes/fix-reschedule-day.md`).
+
+## Added 2026-12-03 (owner, D165): the animated icon
+
+The one animation that plays by itself when the app opens: `BrandOpening` (DESIGN.md) over a cold launch, 1.95 s, once per launch, skipped by a touch, never after a return from the background. Reduce Motion: the still icon and its name for 0.5 s, then a fade. UI tests skip it (`-uiOpening` turns it on). It never waits on the network: it leaves when it ended and the saved session was read.

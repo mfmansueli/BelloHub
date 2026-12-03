@@ -66,13 +66,50 @@ struct ClientEditViewModelTests {
         try await world.repository.save(ana)
         try await world.repository.save(bia)
         let model = await editModel(world, bia, registrar: ClientRegistrationService(vault: world.vault))
-        model.draft.phone = "+55 11 98123-4410"
-        model.draft.confirmPhone = "+55 11 98123-4410"
+        model.draft.phone = .typed("+55 11 98123-4410")
+        model.draft.confirmPhone = .typed("+55 11 98123-4410")
 
         await model.saveAsync()
 
         #expect(model.duplicateNotice == ana.id && model.finish == nil)
         #expect(try await world.repository.client(id: bia.id)?.phoneE164 == "+5511970001111")
+    }
+
+    @Test("Two clients who share a phone can both be edited while the phone is not touched")
+    func sharedPhone() async throws {
+        let world = try await ClientsWorld.make()
+        let ana = makeListedClient(name: "Ana", phone: "+5511981234410")
+        let bia = makeListedClient(name: "Bia", phone: "+5511981234410")
+        for client in [ana, bia] { try await world.repository.save(client) }
+
+        for client in [ana, bia] {
+            let model = await editModel(world, client, registrar: ClientRegistrationService(vault: world.vault))
+            model.draft.name += " Souza"
+            await model.saveAsync()
+            #expect(model.finish == .updated(client.id) && model.duplicateNotice == nil)
+        }
+        #expect(try await world.repository.client(id: bia.id)?.phoneE164 == "+5511981234410")
+    }
+
+    @Test("Writing the same number another way is nothing to save, and an odd stored one survives a new name")
+    func numberNotTouched() async throws {
+        let world = try await ClientsWorld.make()
+        let ana = makeListedClient(name: "Ana", phone: "+5511981234410")
+        let odd = makeListedClient(name: "Odd", phone: "+8109012345678")
+        for client in [ana, odd] { try await world.repository.save(client) }
+        let registrar = ClientRegistrationService(vault: world.vault)
+
+        let same = await editModel(world, ana, registrar: registrar)
+        same.setPhone(.typed("+55 11 98123-4410"))
+        same.draft.confirmPhone = .typed("11 98123 4410")
+        #expect(!same.isDirty && !same.canSave)
+
+        let model = await editModel(world, odd, registrar: registrar)
+        #expect(!model.isDirty)
+        model.draft.name = "Odd Souza"
+        await model.saveAsync()
+        #expect(model.finish == .updated(odd.id))
+        #expect(try await world.repository.client(id: odd.id)?.phoneE164 == "+8109012345678")
     }
 
     @Test("Stopping online booking saves the reason with the client")
