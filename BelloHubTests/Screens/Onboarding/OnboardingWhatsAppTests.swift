@@ -21,7 +21,7 @@ struct OnboardingWhatsAppTests {
         let vault = VaultService(repository: InMemoryClientRecordRepository())
         let bookingSetup = BookingSetupService(vault: vault)
         let model = OnboardingViewModel(
-            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(),
+            draft: makeDraft(professions: [], name: "Maria"), catalog: makeSetupCatalog(),
             profile: ProfileService(vault: vault),
             regions: try RegionCatalog.loadBundled(), bookingSetup: bookingSetup, signInPhone: signInPhone,
             deviceTimeZoneID: "America/Sao_Paulo", now: { TestClock.now }, onFinished: {}

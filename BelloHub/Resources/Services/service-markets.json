@@ -1,0 +1,1969 @@
+{
+ "version": 1,
+ "concepts": {
+  "esthetician.customized": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.hydra": {"profession": "esthetician", "followUpWeeks": 4, "photos": true, "earlierMinutes": 60},
+  "esthetician.acne": {"profession": "esthetician", "followUpWeeks": 3, "photos": true, "earlierMinutes": 60},
+  "esthetician.blemishCare": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.express": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.peel": {"profession": "esthetician", "followUpWeeks": 4, "photos": true, "earlierMinutes": 45},
+  "esthetician.enzymePeel": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.dermaplaning": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.deep": {"profession": "esthetician", "followUpWeeks": 4, "photos": true, "earlierMinutes": 75},
+  "esthetician.consultation": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.massage": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "esthetician.detox": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.cut": {"profession": "hair", "followUpWeeks": 6, "photos": false, "earlierMinutes": 45},
+  "hair.cutFinish": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.washCutStyle": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.blowdry": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": 40},
+  "hair.rootColor": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.fullColor": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.fullHighlights": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.updo": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.styling": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": 60},
+  "hair.conditioning": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.balayage": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.spa": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "hair.creambath": {"profession": "hair", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "lash.classic": {"profession": "lash", "followUpWeeks": 3, "photos": true, "earlierMinutes": 120},
+  "lash.hybrid": {"profession": "lash", "followUpWeeks": 3, "photos": true, "earlierMinutes": 135},
+  "lash.volume": {"profession": "lash", "followUpWeeks": 3, "photos": true, "earlierMinutes": 150},
+  "lash.classicFill": {"profession": "lash", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "lash.volumeFill": {"profession": "lash", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "lash.liftTint": {"profession": "lash", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "lash.lift": {"profession": "lash", "followUpWeeks": 6, "photos": true, "earlierMinutes": 60},
+  "lash.removal": {"profession": "lash", "followUpWeeks": null, "photos": false, "earlierMinutes": 30},
+  "nail.manicure": {"profession": "nail", "followUpWeeks": 2, "photos": false, "earlierMinutes": 45},
+  "nail.pedicure": {"profession": "nail", "followUpWeeks": 3, "photos": false, "earlierMinutes": 60},
+  "nail.gel": {"profession": "nail", "followUpWeeks": 3, "photos": true, "earlierMinutes": 60},
+  "nail.builderOverlay": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.acrylicSet": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.acrylicFill": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.fiberSet": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.fiberFill": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.softGelExtensions": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.gelPolishRemoval": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.gelPolishOnly": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.gelExtensions": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.gelFill": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.gelRemoval": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "nail.extensionRemoval": {"profession": "nail", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.natural": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.softGlam": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.fullGlam": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.bridal": {"profession": "makeup", "followUpWeeks": null, "photos": true, "earlierMinutes": 120},
+  "makeup.bridalTrial": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.lesson": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": 90},
+  "makeup.event": {"profession": "makeup", "followUpWeeks": null, "photos": true, "earlierMinutes": 90},
+  "makeup.photo": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.express": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.quinceanera": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.engagement": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.reception": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "makeup.eyes": {"profession": "makeup", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "tattoo.consultation": {"profession": "tattoo", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "tattoo.brows": {"profession": "tattoo", "followUpWeeks": 6, "photos": true, "earlierMinutes": 120},
+  "tattoo.powderBrows": {"profession": "tattoo", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "tattoo.lips": {"profession": "tattoo", "followUpWeeks": 6, "photos": true, "earlierMinutes": 120},
+  "tattoo.browTouchup": {"profession": "tattoo", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "tattoo.browColorBoost": {"profession": "tattoo", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "tattoo.session120": {"profession": "tattoo", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "barber.cut": {"profession": "barber", "followUpWeeks": 3, "photos": false, "earlierMinutes": 30},
+  "barber.fade": {"profession": "barber", "followUpWeeks": 3, "photos": false, "earlierMinutes": 40},
+  "barber.skinFade": {"profession": "barber", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "barber.buzz": {"profession": "barber", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "barber.beard": {"profession": "barber", "followUpWeeks": 3, "photos": false, "earlierMinutes": 30},
+  "barber.combo": {"profession": "barber", "followUpWeeks": 3, "photos": false, "earlierMinutes": 60},
+  "barber.shave": {"profession": "barber", "followUpWeeks": null, "photos": false, "earlierMinutes": 30},
+  "barber.kids": {"profession": "barber", "followUpWeeks": null, "photos": false, "earlierMinutes": 25},
+  "massage.relax": {"profession": "massage", "followUpWeeks": 4, "photos": false, "earlierMinutes": 60},
+  "massage.swedish": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "massage.deep": {"profession": "massage", "followUpWeeks": 4, "photos": false, "earlierMinutes": 60},
+  "massage.muscleRelease": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "massage.lymph": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": 60},
+  "massage.sports": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": 60},
+  "massage.hotstone": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": 75},
+  "massage.reflex": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": 30},
+  "massage.backNeckShoulders": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "massage.aromatherapy": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "massage.javanese": {"profession": "massage", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "other.initialConsultation": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "other.extendedConsultation": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "other.session30": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "other.session60": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "other.session90": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": null},
+  "other.followup": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": 30}
+ },
+ "aliases": {"makeup.social": "makeup.event"},
+ "retired": {
+  "esthetician.glow": {"profession": "esthetician", "minutes": 60, "followUpWeeks": 4, "photos": true},
+  "esthetician.needle": {"profession": "esthetician", "minutes": 90, "followUpWeeks": 6, "photos": true},
+  "hair.color": {"profession": "hair", "minutes": 120, "followUpWeeks": 8, "photos": true},
+  "hair.highlights": {"profession": "hair", "minutes": 180, "followUpWeeks": 10, "photos": true},
+  "hair.treatment": {"profession": "hair", "minutes": 60, "followUpWeeks": 4, "photos": false},
+  "lash.refill": {"profession": "lash", "minutes": 75, "followUpWeeks": 2, "photos": true},
+  "nail.extension": {"profession": "nail", "minutes": 90, "followUpWeeks": 3, "photos": true},
+  "nail.art": {"profession": "nail", "minutes": 30, "followUpWeeks": null, "photos": true},
+  "nail.removal": {"profession": "nail", "minutes": 30, "followUpWeeks": null, "photos": false},
+  "makeup.editorial": {"profession": "makeup", "minutes": 120, "followUpWeeks": null, "photos": true},
+  "makeup.trial": {"profession": "makeup", "minutes": 60, "followUpWeeks": null, "photos": true},
+  "tattoo.ombre": {"profession": "tattoo", "minutes": 120, "followUpWeeks": 6, "photos": true},
+  "tattoo.eyeliner": {"profession": "tattoo", "minutes": 90, "followUpWeeks": 6, "photos": true},
+  "tattoo.touchup": {"profession": "tattoo", "minutes": 60, "followUpWeeks": null, "photos": true},
+  "tattoo.small": {"profession": "tattoo", "minutes": 120, "followUpWeeks": null, "photos": true},
+  "other.consult": {"profession": "other", "minutes": 30, "followUpWeeks": null, "photos": false},
+  "other.session": {"profession": "other", "minutes": 60, "followUpWeeks": null, "photos": false}
+ },
+ "fallbackRegions": {"en": "US", "en-GB": "GB", "pt-BR": "BR", "pt-PT": "PT", "es": "ES", "es-MX": "MX", "es-419": "CO", "it": "IT", "fr": "FR", "de": "DE", "tr": "TR", "id": "ID", "hi": "IN", "ar": "AE"},
+ "markets": {
+  "US": {
+   "localization": "en",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 75},
+     {"key": "esthetician.acne", "minutes": 75},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.peel", "minutes": 30},
+     {"key": "esthetician.dermaplaning", "minutes": 60}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 60},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 90}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 120},
+     {"key": "lash.volume", "minutes": 135},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.liftTint", "minutes": 75},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 30},
+     {"key": "nail.pedicure", "minutes": 45},
+     {"key": "nail.gel", "minutes": 45},
+     {"key": "nail.builderOverlay", "minutes": 60},
+     {"key": "nail.acrylicSet", "minutes": 90},
+     {"key": "nail.acrylicFill", "minutes": 60}
+    ]},
+    "makeup": {"selected": ["makeup.softGlam", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.softGlam", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 150}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 150},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 180},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "BR": {
+   "localization": "pt-BR",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 90},
+     {"key": "esthetician.hydra", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 90},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.peel", "minutes": 60},
+     {"key": "esthetician.dermaplaning", "minutes": 60}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.styling", "minutes": 90}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 150},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 60},
+     {"key": "lash.liftTint", "minutes": 90},
+     {"key": "lash.removal", "minutes": 60}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 75},
+     {"key": "nail.builderOverlay", "minutes": 90},
+     {"key": "nail.fiberSet", "minutes": 150},
+     {"key": "nail.fiberFill", "minutes": 120}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 120},
+     {"key": "makeup.lesson", "minutes": 180}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.lymph"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "GB": {
+   "localization": "en-GB",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.conditioning", "minutes": 45}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 135},
+     {"key": "lash.volume", "minutes": 120},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 120},
+     {"key": "nail.gelPolishRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 120},
+     {"key": "tattoo.browTouchup", "minutes": 60},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "IE": {
+   "localization": "en-GB",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.conditioning", "minutes": 45}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 135},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 120},
+     {"key": "nail.gelPolishRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 60},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "AU": {
+   "localization": "en-GB",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 30},
+     {"key": "hair.blowdry", "minutes": 60},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 120},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 75},
+     {"key": "lash.hybrid", "minutes": 135},
+     {"key": "lash.volume", "minutes": 90},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.liftTint", "minutes": 40},
+     {"key": "lash.removal", "minutes": 15}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 30},
+     {"key": "nail.pedicure", "minutes": 45},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 80},
+     {"key": "nail.gelPolishRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "NZ": {
+   "localization": "en-GB",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 45},
+     {"key": "esthetician.detox", "minutes": 45},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 30},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.conditioning", "minutes": 45}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 120},
+     {"key": "lash.volume", "minutes": 120},
+     {"key": "lash.classicFill", "minutes": 60},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 120},
+     {"key": "nail.gelPolishRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "ZA": {
+   "localization": "en-GB",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.conditioning", "minutes": 45}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 135},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 30},
+     {"key": "nail.pedicure", "minutes": 45},
+     {"key": "nail.gelPolishOnly", "minutes": 30},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 80},
+     {"key": "nail.gelPolishRemoval", "minutes": 20}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 150},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 120},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 45},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "PT": {
+   "localization": "pt-PT",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 90},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.volume", "minutes": 90},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.volumeFill", "minutes": 75},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 90},
+     {"key": "nail.gelRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 45},
+     {"key": "makeup.event", "minutes": 55},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "ES": {
+   "localization": "es",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 210},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 90},
+     {"key": "lash.volume", "minutes": 120},
+     {"key": "lash.classicFill", "minutes": 60},
+     {"key": "lash.volumeFill", "minutes": 60},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 90},
+     {"key": "nail.gelRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 45},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 90},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 120},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "MX": {
+   "localization": "es-MX",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 90},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 40},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.express", "minutes": 30},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.quinceanera", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.muscleRelease"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.muscleRelease", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 90},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "AR": {
+   "localization": "es-419",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 90},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 60},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.express", "minutes": 30},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.quinceanera", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 35},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.muscleRelease"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.muscleRelease", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "CO": {
+   "localization": "es-419",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 90},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 60},
+     {"key": "nail.pedicure", "minutes": 90},
+     {"key": "nail.gel", "minutes": 90},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.express", "minutes": 30},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.quinceanera", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 45},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.muscleRelease"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.muscleRelease", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "CL": {
+   "localization": "es-419",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 60},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.express", "minutes": 30},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.quinceanera", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.muscleRelease"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.muscleRelease", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "PE": {
+   "localization": "es-419",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 90},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 45},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 45},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.express", "minutes": 30},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.quinceanera", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.muscleRelease"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.muscleRelease", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "IT": {
+   "localization": "it",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 75},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 90},
+     {"key": "lash.volume", "minutes": 90},
+     {"key": "lash.classicFill", "minutes": 60},
+     {"key": "lash.volumeFill", "minutes": 60},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 90},
+     {"key": "nail.gelRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 45},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 20},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "FR": {
+   "localization": "fr",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 135},
+     {"key": "lash.volume", "minutes": 195},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.volumeFill", "minutes": 75},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 90},
+     {"key": "nail.gelRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 30},
+     {"key": "makeup.event", "minutes": 45},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 120},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "DE": {
+   "localization": "de",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 45},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.volume", "minutes": 60},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.volumeFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 90},
+     {"key": "nail.gelRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 30},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 80},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 90},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "AT": {
+   "localization": "de",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 60},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 45},
+     {"key": "lash.volumeFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 15}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 50},
+     {"key": "nail.gel", "minutes": 75},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 50},
+     {"key": "nail.gelPolishRemoval", "minutes": 15}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 45},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 40},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "CH": {
+   "localization": "de",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.blemishCare", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.enzymePeel", "minutes": 45}
+    ]},
+    "hair": {"selected": ["hair.washCutStyle", "hair.blowdry"], "services": [
+     {"key": "hair.washCutStyle", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.updo", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.volumeFill", "minutes": 60},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.gelExtensions", "minutes": 120},
+     {"key": "nail.gelFill", "minutes": 90},
+     {"key": "nail.gelRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 30},
+     {"key": "makeup.event", "minutes": 45},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 120},
+     {"key": "makeup.photo", "minutes": 60}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 50},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "IN": {
+   "localization": "hi",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 25},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.spa", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 135},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 45},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 90},
+     {"key": "nail.gelPolishRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.engagement", "minutes": 90},
+     {"key": "makeup.reception", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 180},
+     {"key": "makeup.bridalTrial", "minutes": 120},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 45},
+     {"key": "tattoo.brows", "minutes": 180},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "TR": {
+   "localization": "tr",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 50},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.conditioning", "minutes": 45}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 135},
+     {"key": "lash.volume", "minutes": 120},
+     {"key": "lash.classicFill", "minutes": 75},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 60},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 90},
+     {"key": "nail.builderOverlay", "minutes": 120},
+     {"key": "nail.softGelExtensions", "minutes": 120},
+     {"key": "nail.gelPolishRemoval", "minutes": 45}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 90},
+     {"key": "makeup.engagement", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 90},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 180},
+     {"key": "tattoo.powderBrows", "minutes": 180},
+     {"key": "tattoo.lips", "minutes": 180},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 40},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 25},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 35},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.swedish", "massage.deep"], "services": [
+     {"key": "massage.swedish", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "ID": {
+   "localization": "id",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.customized", "esthetician.hydra"], "services": [
+     {"key": "esthetician.consultation", "minutes": 30},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.customized", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 20}
+    ]},
+    "hair": {"selected": ["hair.cutFinish", "hair.blowdry"], "services": [
+     {"key": "hair.cutFinish", "minutes": 60},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.fullHighlights", "minutes": 180},
+     {"key": "hair.creambath", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 90},
+     {"key": "lash.hybrid", "minutes": 120},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 60},
+     {"key": "lash.liftTint", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 40},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.builderOverlay", "minutes": 75},
+     {"key": "nail.softGelExtensions", "minutes": 100},
+     {"key": "nail.gelPolishRemoval", "minutes": 15}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.natural", "minutes": 60},
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.fullGlam", "minutes": 90},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.lesson", "minutes": 90}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 150},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.session120", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.skinFade", "minutes": 40},
+     {"key": "barber.beard", "minutes": 20},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.shave", "minutes": 30},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.javanese", "massage.deep"], "services": [
+     {"key": "massage.javanese", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.backNeckShoulders", "minutes": 30},
+     {"key": "massage.hotstone", "minutes": 90},
+     {"key": "massage.aromatherapy", "minutes": 60},
+     {"key": "massage.reflex", "minutes": 60}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "SA": {
+   "localization": "ar",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.natural", "minutes": 45},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.eyes", "minutes": 30},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.browColorBoost", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 25},
+     {"key": "barber.combo", "minutes": 30},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 25}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  },
+  "AE": {
+   "localization": "ar",
+   "professions": {
+    "esthetician": {"selected": ["esthetician.deep", "esthetician.hydra"], "services": [
+     {"key": "esthetician.deep", "minutes": 60},
+     {"key": "esthetician.hydra", "minutes": 60},
+     {"key": "esthetician.express", "minutes": 30},
+     {"key": "esthetician.acne", "minutes": 60},
+     {"key": "esthetician.massage", "minutes": 30},
+     {"key": "esthetician.consultation", "minutes": 30}
+    ]},
+    "hair": {"selected": ["hair.cut", "hair.blowdry"], "services": [
+     {"key": "hair.cut", "minutes": 45},
+     {"key": "hair.blowdry", "minutes": 45},
+     {"key": "hair.rootColor", "minutes": 90},
+     {"key": "hair.fullColor", "minutes": 120},
+     {"key": "hair.balayage", "minutes": 240},
+     {"key": "hair.conditioning", "minutes": 60}
+    ]},
+    "lash": {"selected": ["lash.classic", "lash.classicFill"], "services": [
+     {"key": "lash.classic", "minutes": 120},
+     {"key": "lash.hybrid", "minutes": 150},
+     {"key": "lash.volume", "minutes": 150},
+     {"key": "lash.classicFill", "minutes": 90},
+     {"key": "lash.lift", "minutes": 60},
+     {"key": "lash.removal", "minutes": 30}
+    ]},
+    "nail": {"selected": ["nail.manicure", "nail.pedicure"], "services": [
+     {"key": "nail.manicure", "minutes": 45},
+     {"key": "nail.pedicure", "minutes": 60},
+     {"key": "nail.gel", "minutes": 60},
+     {"key": "nail.acrylicSet", "minutes": 120},
+     {"key": "nail.acrylicFill", "minutes": 90},
+     {"key": "nail.extensionRemoval", "minutes": 30}
+    ]},
+    "makeup": {"selected": ["makeup.event", "makeup.bridal"], "services": [
+     {"key": "makeup.event", "minutes": 60},
+     {"key": "makeup.natural", "minutes": 45},
+     {"key": "makeup.bridal", "minutes": 120},
+     {"key": "makeup.bridalTrial", "minutes": 90},
+     {"key": "makeup.eyes", "minutes": 30},
+     {"key": "makeup.lesson", "minutes": 120}
+    ]},
+    "tattoo": {"selected": ["tattoo.consultation"], "services": [
+     {"key": "tattoo.consultation", "minutes": 30},
+     {"key": "tattoo.brows", "minutes": 120},
+     {"key": "tattoo.powderBrows", "minutes": 120},
+     {"key": "tattoo.lips", "minutes": 150},
+     {"key": "tattoo.browTouchup", "minutes": 90},
+     {"key": "tattoo.browColorBoost", "minutes": 120}
+    ]},
+    "barber": {"selected": ["barber.cut", "barber.combo"], "services": [
+     {"key": "barber.cut", "minutes": 30},
+     {"key": "barber.fade", "minutes": 45},
+     {"key": "barber.beard", "minutes": 30},
+     {"key": "barber.combo", "minutes": 60},
+     {"key": "barber.buzz", "minutes": 20},
+     {"key": "barber.kids", "minutes": 30}
+    ]},
+    "massage": {"selected": ["massage.relax", "massage.deep"], "services": [
+     {"key": "massage.relax", "minutes": 60},
+     {"key": "massage.deep", "minutes": 60},
+     {"key": "massage.lymph", "minutes": 60},
+     {"key": "massage.sports", "minutes": 60},
+     {"key": "massage.hotstone", "minutes": 75},
+     {"key": "massage.reflex", "minutes": 30}
+    ]},
+    "other": {"selected": ["other.session60"], "services": [
+     {"key": "other.initialConsultation", "minutes": 30},
+     {"key": "other.extendedConsultation", "minutes": 60},
+     {"key": "other.session30", "minutes": 30},
+     {"key": "other.session60", "minutes": 60},
+     {"key": "other.session90", "minutes": 90},
+     {"key": "other.followup", "minutes": 30}
+    ]}
+   }
+  }
+ }
+}

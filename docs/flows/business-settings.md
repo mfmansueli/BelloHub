@@ -60,7 +60,7 @@ Taps from Home / appointment / client: 2.
 | Social media @ (optional, `SocialHandleField`) | saved with Save; shows on posts | yes | 🔧 D143o | vault only, not on the booking page |
 | Photo (avatar) | none | no | 💡 | "Your initials stand in for a photo for now." Honest; no photo on the page either |
 | Phone, labelled "WhatsApp number" (105-186) | read-only fact | no | 🔧 1a7e010, 6d35eef | Labelled "Sign-in phone" now; the number clients reach is "WhatsApp for clients" in Booking page (D62-1). Hidden for an Apple account with no phone (6d35eef) |
-| Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
+| Profession (`account.professionRow`) | `ProfessionEditView`, saved with Save | yes | 🔧 w8 | Changes the record suggestions; her services stay as they are, and the line on the screen says so |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
 | Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`). 🔧 w5-busy: Welcome at once; the push unregister and the provider's sign-out finish after (it used to wait seconds with nothing moving) |

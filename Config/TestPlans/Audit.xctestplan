@@ -27,6 +27,7 @@
         "AccessibilityAuditUITests",
         "AccountAuditUITests",
         "AppointmentAuditUITests",
+        "BoardsOnboardingUITests",
         "BookingSetupAuditUITests",
         "CalendarAuditUITests",
         "ClientFlowsTourUITests",

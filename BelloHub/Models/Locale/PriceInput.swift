@@ -55,6 +55,11 @@ enum PriceInput: Equatable {
 
     var isInvalid: Bool { self == .invalid }
 
+    /// How a stored amount reads in a price field she can edit: her language's decimal mark, no grouping.
+    static func text(for amount: Decimal?, locale: Locale) -> String {
+        amount.map { $0.formatted(.number.locale(locale).grouping(.never)) } ?? ""
+    }
+
     /// A mark of the locale as plain ASCII ("٫" is ".", the narrow no-break space of French is dropped by the caller).
     private static func mark(_ mark: String?, fallback: String) -> String {
         DigitNormalizer.ascii(mark ?? fallback)

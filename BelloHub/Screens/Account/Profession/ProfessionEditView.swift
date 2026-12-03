@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// 7.1b Account, Profession (D115): the setup's profession cards (`ProfessionChoiceGrid`), a line saying what the
-/// choice changes, and Save in the toolbar. It changes the suggestions from now on, never what she already has.
+/// choice changes, and Save in the toolbar. It changes the record suggestions from now on, never what she already has.
 struct ProfessionEditView: View {
     @State private var viewModel: ProfessionEditViewModel
     @Environment(\.locale) private var locale

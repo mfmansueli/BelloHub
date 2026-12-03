@@ -32,7 +32,7 @@ struct OnboardingICloudRestoreTests {
             uid: "uid-1", appAccountToken: "token", registrations: .init(count: 4, freeLimit: 10), slug: "maria"
         )
         let model = OnboardingViewModel(
-            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(),
+            draft: makeDraft(professions: [], name: "Maria"), catalog: makeSetupCatalog(),
             profile: ProfileService(vault: vault), regions: try RegionCatalog.loadBundled(),
             deviceTimeZoneID: "America/Sao_Paulo", now: { TestClock.now },
             accountCheck: { _, _ in returning ? account : nil },

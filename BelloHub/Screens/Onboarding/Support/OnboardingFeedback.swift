@@ -21,6 +21,8 @@ enum OnboardingFeedback: CaseIterable, Equatable {
     /// The workspace is saved, but the WhatsApp number or the address did not reach Booking page (E11, the part that
     /// used to be swallowed); shown on Home, with Open.
     case bookingSetupNotSaved
+    /// The Services step lists another country's suggestions than the ones she saw.
+    case suggestionsUpdated
 
     /// The service keys a draft change dropped: what Undo has to put back.
     static func droppedServiceKeys(before: OnboardingDraft, after: OnboardingDraft) -> Set<String> {
@@ -31,6 +33,7 @@ enum OnboardingFeedback: CaseIterable, Equatable {
     var feedback: FeedbackKind {
         switch self {
         case .servicesTakenOff, .serviceRemoved: .saved
+        case .suggestionsUpdated: .saved
         case .putBack: .undone
         case .serviceNotAdded, .finishFailed: .failed
         case .bookingSetupNotSaved: .needsAttention
@@ -55,6 +58,11 @@ enum OnboardingFeedback: CaseIterable, Equatable {
         case .bookingSetupNotSaved:
             LocalizedStringResource(
                 "toast.onboarding.bookingSetupNotSaved", defaultValue: "Couldn't save your booking page details"
+            )
+        case .suggestionsUpdated:
+            LocalizedStringResource(
+                "toast.onboarding.suggestionsUpdated",
+                defaultValue: "Suggestions updated. What you added or edited stays."
             )
         }
     }

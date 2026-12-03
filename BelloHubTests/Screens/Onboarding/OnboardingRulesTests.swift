@@ -27,15 +27,18 @@ struct OnboardingRulesTests {
     @Test("Continue is enabled by the step's own rule")
     func canContinue() {
         var draft = makeDraft(professions: [], name: "")
-        #expect(!OnboardingRules.canContinue(from: .about, draft: draft))
-        draft.displayName = "Maria"
-        #expect(OnboardingRules.canContinue(from: .about, draft: draft))
-        #expect(!OnboardingRules.canContinue(from: .profession, draft: draft))
-        draft.professions = [.hair]
-        #expect(OnboardingRules.canContinue(from: .profession, draft: draft))
-        for step in [OnboardingStep.services, .ready] {
-            #expect(OnboardingRules.canContinue(from: step, draft: makeDraft(professions: [], name: "")))
+        func canContinue(_ step: OnboardingStep, services: Int = 0) -> Bool {
+            OnboardingRules.canContinue(from: step, draft: draft, chosenServices: services)
         }
+        #expect(!canContinue(.about))
+        draft.displayName = "Maria"
+        #expect(canContinue(.about))
+        #expect(!canContinue(.profession))
+        draft.professions = [.hair]
+        #expect(canContinue(.profession))
+        #expect(!canContinue(.services), "at least one service")
+        #expect(canContinue(.services, services: 1))
+        #expect(canContinue(.ready))
     }
 
     @Test("A name is accepted once, ignoring case and accents")
@@ -54,6 +57,9 @@ struct OnboardingRulesTests {
         #expect(OnboardingRules.issues(in: DraftService(name: "X", priceAmount: -1)) == [.priceNegative])
         #expect(OnboardingRules.issues(in: DraftService(name: "", priceAmount: -1)) == [.nameMissing, .priceNegative])
         #expect(OnboardingRules.issues(in: DraftService(name: "Free", priceAmount: 0)).isEmpty)
+        #expect(OnboardingRules.issues(in: DraftService(name: "hidratacao"), among: ["Hidratação"]) == [.nameTaken])
+        let long = String(repeating: "x", count: CatalogNameRules.maximumLength + 1)
+        #expect(OnboardingRules.issues(in: DraftService(name: long)) == [.nameTooLong])
     }
 
     @Test("The service sheet offers the durations and follow-ups the prototype shows")

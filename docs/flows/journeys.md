@@ -30,7 +30,7 @@ Area maps: [entry-and-account.md](entry-and-account.md), [home-and-alerts.md](ho
 | Step | Where | What happens | Taps | Status | Item |
 |---|---|---|---|---|---|
 | 1 | App Store → Welcome | Sign in with Apple, one sheet | 2 | ✅ | |
-| 2 | Setup: About, Profession, Services | name (from Apple), region, profession, one service | 3-6 | ✅ | |
+| 2 | Setup: About, Profession, Services | name (from Apple), region, profession, at least one service (some start chosen) | 3-6 | ✅ | |
 | 3 | Ready | "Your Bello Hub is ready"; the card says going online is next, in More, Booking page (and WhatsApp for clients when none) | 1 (Go to Home) | 🔧 | ENTRY-01 🔧 450fa13 |
 | 4 | Home | while the page is not live, the card "Put your page online" opens Booking page (`Screens/Home/Cards/HomePageOfflineCard.swift`) | 1 | 🔧 | HOME-01 🔧 dddcdb95 |
 | 5 | More → Booking page (6.7) | readiness checklist: address, workplace (optional), services ✓, hours (starter week flagged) | 2 | ✅ | business-settings.md 6.7 (SET-03 🔧) |

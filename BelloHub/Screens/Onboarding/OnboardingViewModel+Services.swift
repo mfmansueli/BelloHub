@@ -5,56 +5,63 @@
 
 import Foundation
 
-/// The first service and the optional extras of the Services step.
+/// The Services step: the six suggestions of each profession in her country, and the services she creates.
 extension OnboardingViewModel {
-    /// The suggestion she starts with.
-    var firstService: SuggestedService? {
-        suggestedServices.first { $0.key == draft.firstServiceKey }
+    var serviceList: OnboardingServiceList { catalog.list(for: draft) }
+
+    /// The country as she reads it in a sentence ("the United States").
+    var countryPhrase: String { RegionPhrase.text(for: draft.regionCode) }
+
+    /// Called when the list is on screen: says once that another country's suggestions took the place of the ones she
+    /// saw. When some of her picks are not suggested there, the notice on the step says it instead, with their names.
+    func servicesShown() {
+        let seen = draft.servicesRegionCode
+        guard seen != draft.regionCode else { return }
+        updateDraft { $0.servicesRegionCode = draft.regionCode }
+        guard seen != nil, draft.droppedServiceNames == nil else { return }
+        toasts?.show(.suggestionsUpdated)
     }
 
-    /// The other suggestions, offered as optional extras.
-    var otherServices: [SuggestedService] {
-        suggestedServices.filter { $0.key != draft.firstServiceKey }
+    func toggleService(_ row: OnboardingServiceRow) {
+        updateDraft { $0.toggle(row) }
     }
 
-    func chooseFirstService(_ key: String) {
-        guard key != draft.firstServiceKey, suggestedServices.contains(where: { $0.key == key }) else { return }
-        updateDraft { changed in
-            if let old = changed.firstServiceKey { changed.selectedServiceKeys.remove(old) }
-            changed.selectedServiceKeys.insert(key)
-            changed.firstServiceKey = key
+    /// What is wrong with a service in the sheet; `row` is the one being edited.
+    func issues(in service: DraftService, editing row: OnboardingServiceRow? = nil) -> [ServiceDraftIssue] {
+        OnboardingRules.issues(in: service, among: serviceList.names(besides: row?.source))
+    }
+
+    /// Adds a service she typed, on top of the list. Returns false (and adds nothing) when its values are not valid;
+    /// the sheet stays open with a problem toast over it (E09: a refused service used to vanish).
+    @discardableResult
+    func addCustomService(_ service: DraftService) -> Bool {
+        guard issues(in: service).isEmpty else {
+            toasts?.show(.serviceNotAdded)
+            return false
         }
+        updateDraft { $0.customServices.insert(service, at: 0) }
+        return true
     }
 
-    /// The duration of a suggested service: hers, or the catalog's.
-    func minutes(of service: SuggestedService) -> Int {
-        draft.serviceMinutes[service.key] ?? service.minutes
-    }
-
-    func setMinutes(_ minutes: Int, of service: SuggestedService) {
-        updateDraft { $0.serviceMinutes[service.key] = minutes == service.minutes ? nil : minutes }
-    }
-
-    func price(of service: SuggestedService) -> Decimal? {
-        draft.servicePrices[service.key]
-    }
-
-    /// A price she typed (nil clears it: prices are optional).
-    func setPrice(_ amount: Decimal?, of service: SuggestedService) {
-        updateDraft { $0.servicePrices[service.key] = amount }
-    }
-
-    func isServiceSelected(_ key: String) -> Bool { draft.selectedServiceKeys.contains(key) }
-
-    /// Switches an extra suggestion on or off. The first service stays: it is changed, never removed.
-    func toggleService(_ key: String) {
-        guard key != draft.firstServiceKey else { return }
-        updateDraft { changed in
-            if changed.selectedServiceKeys.contains(key) {
-                changed.selectedServiceKeys.remove(key)
-            } else {
-                changed.selectedServiceKeys.insert(key)
-            }
+    /// Stores what she changed in a row: false keeps the sheet open, as for a new one.
+    @discardableResult
+    func saveService(_ service: DraftService, for row: OnboardingServiceRow) -> Bool {
+        guard issues(in: service, editing: row).isEmpty else {
+            toasts?.show(.serviceNotAdded)
+            return false
         }
+        updateDraft { $0.store(service, for: row) }
+        return true
+    }
+
+    /// Removes one of her services (E10). No question first: the toast's Undo puts it back where it was.
+    func removeService(_ row: OnboardingServiceRow) {
+        let before = draft
+        updateDraft { $0.remove(row) }
+        guard draft != before else { return }
+        toasts?.show(.serviceRemoved, action: ToastAction(.undo) { [weak self] in
+            self?.updateDraft { $0.restore(row, from: before) }
+            self?.toasts?.announce(OnboardingFeedback.putBack.text)
+        })
     }
 }
