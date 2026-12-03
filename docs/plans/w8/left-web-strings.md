@@ -1,5 +1,7 @@
 # Left-over web fixes: texts for the copywriter and the translator (wave 8)
 
+> **Reviewed by the copywriter on 2026-12-04.** The final words are in the string files, not here. Where this draft and the files differ, the files win.
+
 Web keys (`web/src/i18n/*.json`), drafted in the fourteen localizations (es-419 and en-GB derived). No app key changed.
 
 | Key | Where | English | pt-BR |

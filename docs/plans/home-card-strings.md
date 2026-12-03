@@ -1,5 +1,7 @@
 # Home (D162): strings for the copywriter and the translator
 
+> **Reviewed by the copywriter on 2026-12-04.** The final words are in the string files, not here. Where this draft and the files differ, the files win.
+
 Drafts, in all the localizations, in `Config/Locale/strings/flow-home.json`. English is the master. es-419 and en-GB are
 derived.
 

@@ -17,17 +17,17 @@
   [
    "home.toSort.title",
    "Home: title of the one list of everything that waits for her (requests, visits to close, a record, reminders, answers, people to write to). Also the title of the screen See all opens.",
-   "To sort out",
+   "To do",
    "Para resolver",
    "Para resolver",
    "Por resolver",
    "Por resolver",
-   "Da sistemare",
-   "À régler",
+   "Da fare",
+   "À faire",
    "Zu erledigen",
    "Yapılacaklar",
    "Perlu diurus",
-   "निपटाने के लिए",
+   "बाकी काम",
    "بحاجة إلى إجراء"
   ],
   [
@@ -38,12 +38,12 @@
    "Atendimento por fechar",
    "Cita por cerrar",
    "Cita por cerrar",
-   "Appuntamento da chiudere",
-   "Rendez-vous à clôturer",
-   "Termin abzuschließen",
-   "Kapatılacak randevu",
+   "Visita da chiudere",
+   "Visite à clôturer",
+   "Abzuschließender Termin",
+   "Kapatılacak ziyaret",
    "Kunjungan yang perlu ditutup",
-   "बंद करने के लिए विज़िट",
+   "बंद करने वाली विज़िट",
    "زيارة بانتظار الإغلاق"
   ],
   [
@@ -54,13 +54,13 @@
    "Registo por terminar",
    "Registro por terminar",
    "Registro por terminar",
-   "Scheda da completare",
+   "Scheda trattamento da finire",
    "Fiche à terminer",
-   "Eintrag abzuschließen",
+   "Offener Eintrag",
    "Tamamlanacak kayıt",
    "Catatan yang perlu diselesaikan",
-   "पूरा करने के लिए रिकॉर्ड",
-   "سجل بانتظار الإكمال"
+   "अधूरा रिकॉर्ड",
+   "سجل جلسة بانتظار الإكمال"
   ],
   [
    "home.toSort.records",
@@ -70,13 +70,13 @@
    "Registos por terminar",
    "Registros por terminar",
    "Registros por terminar",
-   "Schede da completare",
+   "Schede trattamento da finire",
    "Fiches à terminer",
-   "Einträge abzuschließen",
+   "Offene Einträge",
    "Tamamlanacak kayıtlar",
    "Catatan yang perlu diselesaikan",
-   "पूरा करने के लिए रिकॉर्ड",
-   "سجلات بانتظار الإكمال"
+   "अधूरे रिकॉर्ड",
+   "سجلات جلسات بانتظار الإكمال"
   ],
   [
    "home.toSort.answers",
@@ -88,11 +88,11 @@
    "Respuestas por ver",
    "Risposte da vedere",
    "Réponses à voir",
-   "Antworten anzusehen",
-   "Görülecek yanıtlar",
-   "Jawaban yang perlu dilihat",
-   "देखने के लिए जवाब",
-   "إجابات بانتظار الاطلاع"
+   "Ungelesene Antworten",
+   "Okunmamış yanıtlar",
+   "Jawaban belum dilihat",
+   "जवाब देखना बाकी",
+   "إجابات للاطلاع"
   ],
   [
    "home.next.tomorrow",
@@ -119,7 +119,7 @@
    "fin: %@",
    "fin: %@",
    "fino alle %@",
-   "jusqu'à %@",
+   "jusqu’à %@",
    "bis %@",
    "bitiş: %@",
    "sampai %@",
@@ -162,8 +162,8 @@
     "other": "%lld horarios libres"
    },
    {
-    "one": "%lld hora libre",
-    "other": "%lld horas libres"
+    "one": "%lld horario libre",
+    "other": "%lld horarios libres"
    },
    {
     "one": "%lld orario libero",

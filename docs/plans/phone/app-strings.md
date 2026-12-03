@@ -1,5 +1,7 @@
 # App words of the phone field (slices I3, I5, I6)
 
+> **Reviewed by the copywriter on 2026-12-04.** The final words are in the string files, not here. Where this draft and the files differ, the files win.
+
 Drafts in 12 languages, in Config/Locale/strings/phone.json. es-419 and en-GB are derived.
 The copywriter and the translator review them later. No number is ever quoted.
 
