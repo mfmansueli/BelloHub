@@ -2194,7 +2194,8 @@ One screen, native skeleton, the brand on top. From top to bottom:
   `formSend.failed`, never "gone"), her forms not read (`ErrorNotice` with Try again over the list, `formSend.formsError`),
   the form she came with not offered (warning notice `formSend.notOffered`, nothing chosen and every form listed; another
   one is never chosen for her), no form to send (info notice), server error in
-  place (`StatusLine` attention tone, never a client's name), link gone on another iPhone (`EmptyState`). Toasts: "Link copied",
+  place (`StatusLine` attention tone, never a client's name), link gone on another iPhone (`EmptyState`). Toasts: "Message and link
+  copied",
   "Link cancelled".
 - **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,
   review with Change, Send with the shared busy `Button`, done page; never a result.

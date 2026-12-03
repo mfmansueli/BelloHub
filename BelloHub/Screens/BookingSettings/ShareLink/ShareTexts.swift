@@ -34,9 +34,14 @@ struct ShareTexts: Sendable {
         return ClientLinkText.placeOnOwnLine(link, in: sentence)
     }
 
-    /// "Book with Maria": the message of the share sheet.
+    /// The sentence that goes with the booking link: who it is and what the link opens (`ClientLinkMessage`).
     var shareMessage: String {
-        resolve(LocalizedStringResource("shareLink.message", defaultValue: "Book with \(isolatedName)"))
+        resolve(LocalizedStringResource(
+            "shareLink.message",
+            defaultValue: """
+            Book online with \(isolatedName). Choose a service and a time in your browser, with nothing to install:
+            """
+        ))
     }
 
     /// "Scan to book with Maria": under the QR code.

@@ -218,7 +218,7 @@ struct QuickAccessSheet: View {
         }
     }
 
-    /// "Book with Maria", in the language of her messages, as the booking page settings share it.
+    /// What goes with the link, in the language of her messages, as the booking page settings share it.
     private var shareMessage: String {
         ShareTexts(profile: profile.profile, link: link).shareMessage
     }

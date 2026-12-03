@@ -26,15 +26,15 @@ enum FormLinkMessage {
             ? LocalizedStringResource(
                 "formLink.message.health",
                 defaultValue: """
-                Hi \(client)! This is \(sender). Here is the health form to fill in. It opens in the browser and \
-                only I see your answers:
+                Hi \(client)! This is \(sender), with your health form to fill in. It opens in your browser, with \
+                nothing to install, and only I can read your answers:
                 """
             )
             : LocalizedStringResource(
                 "formLink.message.form",
                 defaultValue: """
-                Hi \(client)! This is \(sender). Here is the form “\(isolate(input.formTitle))” for you to answer. \
-                It opens in the browser and only I see your answers:
+                Hi \(client)! This is \(sender), with a form for you to answer: “\(isolate(input.formTitle))”. It \
+                opens in your browser, with nothing to install, and only I can read your answers:
                 """
             )
         return ClientLinkMessage(sentence: sentence.resolved(in: localization.locale), url: input.link)

@@ -24,13 +24,15 @@ struct SuggestionShareButton: View {
         .accessibilityIdentifier(identifier)
     }
 
-    /// "Hi Ana! That time does not work for me. Could you come at this one instead?", in the language of her messages.
+    /// Who it is for and what the link opens, in the language of her messages.
     private var sentence: String {
         let localization = profile?.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
         let name = localization.isRightToLeft ? BidiIsolate.wrap(firstName) : firstName
         return LocalizedStringResource(
             "bookingRequest.suggest.shareMessage",
-            defaultValue: "Hi \(name)! That time does not work for me. Could you come at this one instead?"
+            defaultValue: """
+            Hi \(name)! I can't do the time you asked for, but I have another one. You can see it and book it here:
+            """
         ).resolved(in: localization.locale)
     }
 
