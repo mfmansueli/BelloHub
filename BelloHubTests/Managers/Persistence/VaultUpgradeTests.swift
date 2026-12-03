@@ -43,6 +43,21 @@ struct VaultUpgradeTests {
         """
     }
 
+    private var recordPlain: String {
+        """
+        {"aiAssisted":false,"clientID":"\(clientID.uuidString)","createdAt":800000000,"finalizedAt":800000100,\
+        "id":"\(recordID.uuidString)","lockedAt":800086500,"performedAt":799990000,"result":"good",\
+        "serviceName":"Peel","source":"manual","status":"finalized"}
+        """
+    }
+
+    private var recordSealed: String {
+        """
+        {"fieldEntries":[{"key":"custom-area","kind":"text","name":"Area","value":"Forehead"}],\
+        "nextVisitReminder":"Start softer","productsUsed":["Lactic acid"],"reaction":"Mild stinging"}
+        """
+    }
+
     private func decoded<Value: VaultStorable>(_ type: Value.Type, _ plain: String, _ sealed: String?) throws -> Value {
         try VaultCoding.merge(type, plain: Data(plain.utf8), sensitive: sealed.map { Data($0.utf8) })
     }
@@ -78,6 +93,16 @@ struct VaultUpgradeTests {
         let again = try #require(try await repository.client(id: clientID))
         #expect(again.importantNote == client.importantNote && again.fieldEntries == client.fieldEntries)
         #expect(again.rememberedLines?.map(\.text) == ["Mild stinging"])
+    }
+
+    @Test("A visit written before opens with its own values, its day and its 24 hours")
+    func visitOpensIntact() throws {
+        let record = try decoded(TreatmentRecord.self, recordPlain, recordSealed)
+        #expect(record.id == recordID && record.clientID == clientID)
+        #expect(record.performedAt == Date(timeIntervalSinceReferenceDate: 799_990_000))
+        #expect(record.lockedAt == Date(timeIntervalSinceReferenceDate: 800_086_500) && record.status == .finalized)
+        #expect(record.productsUsed == ["Lactic acid"] && record.reaction == "Mild stinging")
+        #expect(record.fieldEntries?.map(\.value) == ["Forehead"] && record.nextVisitReminder == "Start softer")
     }
 
     @Test("Her field list written before opens with every field, option and archived option")

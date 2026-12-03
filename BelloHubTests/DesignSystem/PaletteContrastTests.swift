@@ -47,6 +47,8 @@ struct PaletteContrastTests {
         // What a field's place means (`FieldPlaceNotice`).
         text("ink on peachWash", Palette.ink, on: Palette.peachWash),
         text("ink2 on peachWash", Palette.ink2, on: Palette.peachWash),
+        // A field she just made, still to fill in (`AboutClientCard`).
+        text("roseText on peachWash", Palette.roseText, on: Palette.peachWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),
