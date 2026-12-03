@@ -34,6 +34,9 @@ final class FormBuilderViewModel {
     var draft: CustomForm
     /// The stored current version, nil until the form is first saved.
     private(set) var stored: CustomForm?
+    /// The saved version the draft was begun on, nil for a form never saved. Older than `stored` when another iPhone
+    /// saved a version meanwhile: saving then makes the next one.
+    private(set) var baseVersion: Int?
     private(set) var isSaving = false
     private(set) var errorMessage: String?
     /// Set when she tried to save with something missing, so the fields show what to fix only then.
@@ -88,6 +91,9 @@ final class FormBuilderViewModel {
         let untouched = CustomForm(formID: base.formID, title: "", createdAt: base.createdAt)
         initial = stored ?? (kept == nil && !isCopy ? base : untouched)
         resumed = kept
+        // A draft that says what the saved form says (its removal failed after the save) is of that version.
+        let isBehind = kept.map { CustomFormRules.differs($0.form, from: base) } ?? false
+        baseVersion = isBehind ? kept?.baseVersion : stored?.version
         self.isCopy = isCopy
         self.returnsTo = returnsTo
         self.offersSend = offersSend
@@ -107,7 +113,9 @@ final class FormBuilderViewModel {
     /// A saved form without Pro: everything shows, nothing changes.
     var isReadOnly: Bool { !isNew && !forms.currentAccess.canEdit }
     var hasChanges: Bool { CustomFormRules.differs(draft, from: initial) }
-    var createsVersion: Bool { stored.map { CustomFormRules.editCreatesVersion($0, to: draft) } ?? false }
+    var createsVersion: Bool {
+        stored.map { CustomFormRules.editCreatesVersion($0, to: draft, basedOn: baseVersion ?? 0) } ?? false
+    }
     /// A saved form already sent: the note on top says what saving does to what is out there.
     var isUsed: Bool { stored?.isUsed ?? false }
     var nextVersion: Int { (stored?.version ?? 0) + 1 }
@@ -181,9 +189,8 @@ final class FormBuilderViewModel {
         autosaveTask?.cancel()
         _ = await runningKeep?.value
         do {
-            let outcome = try await forms.save(draft)
+            let outcome = try await saveWhatSheWrote()
             draft = outcome.form
-            stored = outcome.form
             if case .created = outcome, offersSend { savedForm = outcome.form } else { didSave = true }
             autosave = .idle
             // The form is saved: its draft must not come back. One that could not be removed equals the form, and the
@@ -201,6 +208,20 @@ final class FormBuilderViewModel {
     }
 
     // MARK: - Private
+
+    /// Saves the draft, and again while she went on writing during the save: the form closes with her last words.
+    private func saveWhatSheWrote() async throws -> FormsService.SaveOutcome {
+        var outcome: FormsService.SaveOutcome?
+        while true {
+            let sent = draft
+            let saved = try await forms.save(sent, basedOn: stored == nil ? nil : baseVersion ?? 0)
+            stored = saved.form
+            baseVersion = saved.form.version
+            let whole = outcome?.followed(by: saved) ?? saved
+            if draft == sent { return whole }
+            outcome = whole
+        }
+    }
 
     /// A new form says so in the saved sheet or in the send she goes back to; an edit says it with a toast.
     private func announce(_ outcome: FormsService.SaveOutcome) {

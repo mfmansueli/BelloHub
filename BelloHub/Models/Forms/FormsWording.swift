@@ -5,9 +5,8 @@
 
 import Foundation
 
-/// The lines the forms screens build from a form (FORMS-A): the summary under a form's name, the line under a
-/// question, the ranges of an indicator, the words of a yes/no answer. One owner, so the library, the New form sheet
-/// and the builder say the same thing.
+/// The lines built from a form (FORMS-A): the summary under a form's name, the line under a question, the ranges of an
+/// indicator, the words of an answer. One owner, so the library, the builder, the review and the export say the same.
 enum FormsWording {
     /// The answer types in the order the question editor offers them.
     static let kinds: [FormQuestionKind] = [.text, .singleChoice, .multipleChoice, .number, .yesNo]
@@ -154,34 +153,6 @@ enum FormsWording {
         }
     }
 
-    /// "3 to 6 points", each indicator's on a form with several; without points, how many answers changed.
-    static func comparisonSummary(_ comparison: FormReviewContent.Comparison, locale: Locale) -> String {
-        guard !comparison.indicators.isEmpty else {
-            let changed = comparison.changedRows.count
-            return LocalizedStringResource(
-                "formReview.compare.changedCount", defaultValue: "\(changed) answers changed"
-            ).resolved(in: locale)
-        }
-        return comparison.indicators.map { indicator in
-            let before = indicator.previousPoints
-            let now = indicator.points
-            let points = LocalizedStringResource(
-                "formReview.compare.summary", defaultValue: "From \(before) to \(now) points"
-            ).resolved(in: locale)
-            return comparison.indicators.count > 1 ? "\(indicator.name): \(points)" : points
-        }
-        .joined(separator: " · ")
-    }
-
-    /// The language-dependent pieces of a review or a test.
-    static func reviewWords(locale: Locale) -> FormReviewContent.Words {
-        FormReviewContent.Words(
-            option: { optionText(id: $0, text: $1, locale: locale) },
-            number: { $0.formatted(.number.locale(locale)) },
-            rangeName: { rangeName($0, at: $1, locale: locale) }
-        )
-    }
-
     /// The words of an answer: yes/no answers have none of their own, so they read Yes and No in her language (and
     /// the client's, on the web page).
     static func optionText(id: UUID, text: String, locale: Locale) -> String {
@@ -189,6 +160,29 @@ enum FormsWording {
         case FormOption.yesID: LocalizedStringResource("health.answer.yes").resolved(in: locale)
         case FormOption.noID: LocalizedStringResource("health.answer.no").resolved(in: locale)
         default: text
+        }
+    }
+
+    /// What was answered, in words: her options (or yes and no), a typed number, or the text; nil when left blank. A
+    /// choice answer names each option once, in the order it was picked.
+    static func answer(
+        _ value: FormAnswerValue?, to question: CustomFormQuestion, option: (_ id: UUID, _ text: String) -> String,
+        number: (Double) -> String
+    ) -> String? {
+        switch value {
+        case .text(let text):
+            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return trimmed.isEmpty ? nil : trimmed
+        case .number(let typed):
+            return number(typed)
+        case .choices(let ids):
+            var seen = Set<UUID>()
+            let names = ids.filter { seen.insert($0).inserted }.compactMap { id in
+                question.option(id).map { option($0.id, $0.text) }
+            }
+            return names.isEmpty ? nil : names.joined(separator: ", ")
+        case nil:
+            return nil
         }
     }
 }

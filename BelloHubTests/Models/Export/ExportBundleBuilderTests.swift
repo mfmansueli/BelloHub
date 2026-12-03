@@ -90,7 +90,8 @@ struct ExportBundleBuilderTests {
         #expect(entries.map(\.name) == [
             "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "health_forms.csv", "consents.csv",
             "patch_tests.csv", "reactions.csv", "treatment_plans.csv", "services.csv", "products.csv",
-            "credentials.csv", "messages.csv"
+            "credentials.csv", "messages.csv", "forms.csv", "form_questions.csv", "form_ranges.csv", "form_links.csv",
+            "form_answers.csv", "form_results.csv"
         ])
         #expect(entries[3].data == pdf)
         #expect(builder.archiveName().hasPrefix("bellohub-export-20"))

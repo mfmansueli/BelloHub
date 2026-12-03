@@ -29,6 +29,16 @@ final class FormsService {
             case .created(let form), .updated(let form), .newVersion(let form), .unchanged(let form): form
             }
         }
+
+        /// What two saves in a row did, told as one: still created, or still a new version, with the later form.
+        func followed(by later: SaveOutcome) -> SaveOutcome {
+            switch (self, later) {
+            case (.created, _): .created(later.form)
+            case (.newVersion, _): .newVersion(later.form)
+            case (.updated, .unchanged): self
+            case (.updated, _), (.unchanged, _): later
+            }
+        }
     }
 
     /// Every stored version of every form.
@@ -162,16 +172,17 @@ final class FormsService {
 
     /// Saves the builder's draft: a new form, an edit in place, or the next version when the current one was sent.
     /// Needs Pro (D121) and a form with no issues (`CustomFormRules.saveIssues`). If another iPhone sent the
-    /// version meanwhile (the vault refuses), it saves the next version instead.
+    /// version meanwhile (the vault refuses), or saved one after `baseVersion` (the version the draft was begun on),
+    /// it saves the next version instead: nothing she has not seen is replaced.
     @discardableResult
-    func save(_ draft: CustomForm) async throws -> SaveOutcome {
+    func save(_ draft: CustomForm, basedOn baseVersion: Int? = nil) async throws -> SaveOutcome {
+        let repository = try await freshRepository()
         let current = versions(of: draft.formID).last
         let rights = access()
         guard current == nil ? rights.canCreate : rights.canEdit else { throw FormsServiceError.needsPro }
         let cleaned = CustomFormRules.cleaned(draft)
         let issues = CustomFormRules.saveIssues(cleaned)
         guard issues.isEmpty else { throw FormsServiceError.invalid(issues) }
-        let repository = try requireRepository()
         guard let current else {
             var created = cleaned
             created.usedAt = nil
@@ -179,14 +190,14 @@ final class FormsService {
             apply(try await repository.customForms())
             return .created(form(created.formID) ?? created)
         }
-        let edited = CustomFormRules.edited(current, to: cleaned, now: now())
+        let edited = CustomFormRules.edited(current, to: cleaned, basedOn: baseVersion, now: now())
         if edited == current { return .unchanged(current) }
         do {
             try await repository.save(edited)
         } catch FormTemplateError.versionLocked {
             apply(try await repository.customForms())
             guard let locked = versions(of: draft.formID).last else { throw FormTemplateError.versionLocked }
-            let next = CustomFormRules.edited(locked, to: cleaned, now: now())
+            let next = CustomFormRules.edited(locked, to: cleaned, basedOn: baseVersion, now: now())
             try await repository.save(next)
             apply(try await repository.customForms())
             return .newVersion(next)
@@ -202,10 +213,12 @@ final class FormsService {
 
     /// Archives a form, or brings it back: it leaves the list and the send sheet, and nothing of it is deleted.
     func setArchived(_ isArchived: Bool, formID: UUID) async throws {
-        let repository = try requireRepository()
+        let repository = try await freshRepository()
         guard let current = form(formID) else { throw FormsServiceError.unavailable }
         guard current.isArchived != isArchived else { return }
-        try await repository.save(CustomFormRules.archived(current, at: isArchived ? now() : nil))
+        let changed = isArchived
+            ? CustomFormRules.archived(current, at: now()) : CustomFormRules.restored(current, at: now())
+        try await repository.save(changed)
         apply(try await repository.customForms())
     }
 
@@ -242,7 +255,7 @@ final class FormsService {
     /// the next version. Not a Pro check: the send itself is gated by `FormsAccess.canSend`.
     @discardableResult
     func markUsed(formID: UUID, version: Int) async throws -> CustomForm {
-        let repository = try requireRepository()
+        let repository = try await freshRepository()
         guard let stored = self.version(version, of: formID) else { throw FormsServiceError.unavailable }
         let used = CustomFormRules.markingUsed(stored, now: now())
         guard used != stored else { return stored }
@@ -263,6 +276,13 @@ final class FormsService {
         guard let loaded = try? templateProvider.library(for: localization) else { return nil }
         libraries[localization] = loaded
         return loaded
+    }
+
+    /// The vault, with the forms read again: what is written next starts from what her other iPhone left there.
+    private func freshRepository() async throws -> any CustomFormRepository {
+        let repository = try requireRepository()
+        apply(try await repository.customForms())
+        return repository
     }
 
     private func requireRepository() throws -> any CustomFormRepository {

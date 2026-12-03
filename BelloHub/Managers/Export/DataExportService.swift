@@ -113,12 +113,16 @@ final class DataExportService {
         snapshot.credentials = try await repository.credentials()
         snapshot.messageLogs = try await repository.messageLogs(since: .distantPast)
         snapshot.plans = try await repository.allSessionPlans()
+        snapshot.customForms = try await repository.customForms()
+        snapshot.formDrafts = try await repository.customFormDrafts()
+        snapshot.formLinks = try await repository.formLinks()
         for client in snapshot.clients {
             snapshot.records += try await repository.records(for: client.id)
             snapshot.healthForms += try await repository.healthForms(for: client.id)
             snapshot.consents += try await repository.consents(for: client.id)
             snapshot.patchTests += try await repository.patchTests(for: client.id)
             snapshot.incidents += try await repository.incidents(for: client.id)
+            snapshot.formResponses += try await repository.formResponses(for: client.id)
             guard includesPhotos else { continue }
             for photo in try await repository.photos(for: client.id) {
                 snapshot.photos.append((photo, try await repository.photoData(id: photo.id)))

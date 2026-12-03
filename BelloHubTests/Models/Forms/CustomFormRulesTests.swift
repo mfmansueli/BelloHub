@@ -259,6 +259,17 @@ struct CustomFormRulesTests {
         #expect(!CustomFormRules.editCreatesVersion(form, to: draft))
     }
 
+    @Test("A draft begun on an older version is the next one, even when the current one was never sent")
+    func editedBehind() {
+        let current = makeSkinForm(version: 2)
+        var draft = makeSkinForm(version: 1)
+        draft.title = "Mine"
+        #expect(CustomFormRules.editCreatesVersion(current, to: draft, basedOn: 1))
+        #expect(CustomFormRules.edited(current, to: draft, basedOn: 1, now: later).version == 3)
+        #expect(CustomFormRules.edited(current, to: draft, basedOn: 2, now: later).version == 2)
+        #expect(CustomFormRules.edited(current, to: current, basedOn: 1, now: later) == current, "nothing changed")
+    }
+
     @Test("A repository refuses new content over a used version and never clears its use")
     func merged() {
         let used = makeSkinForm(usedAt: formsNow)

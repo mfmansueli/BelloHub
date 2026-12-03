@@ -23,22 +23,17 @@ enum FormLinkState: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 
     /// The words the status sheet and the record's chip use ("Link criado", "Link compartilhado", …).
-    var label: String {
+    var label: String { String(interface: title) }
+
+    var title: LocalizedStringResource {
         switch self {
-        case .created:
-            String(interface: LocalizedStringResource("formLink.state.created", defaultValue: "Link created"))
-        case .copied:
-            String(interface: LocalizedStringResource("formLink.state.copied", defaultValue: "Link copied"))
-        case .shared:
-            String(interface: LocalizedStringResource("formLink.state.shared", defaultValue: "Link shared"))
-        case .answered:
-            String(interface: LocalizedStringResource("formLink.state.answered", defaultValue: "Answered"))
-        case .expired:
-            String(interface: LocalizedStringResource("formLink.state.expired", defaultValue: "Link expired"))
-        case .ending:
-            String(interface: LocalizedStringResource("formLink.state.ending", defaultValue: "Turning the link off"))
-        case .ended:
-            String(interface: LocalizedStringResource("formLink.state.ended", defaultValue: "Link turned off"))
+        case .created: LocalizedStringResource("formLink.state.created", defaultValue: "Link created")
+        case .copied: LocalizedStringResource("formLink.state.copied", defaultValue: "Link copied")
+        case .shared: LocalizedStringResource("formLink.state.shared", defaultValue: "Link shared")
+        case .answered: LocalizedStringResource("formLink.state.answered", defaultValue: "Answered")
+        case .expired: LocalizedStringResource("formLink.state.expired", defaultValue: "Link expired")
+        case .ending: LocalizedStringResource("formLink.state.ending", defaultValue: "Turning the link off")
+        case .ended: LocalizedStringResource("formLink.state.ended", defaultValue: "Link turned off")
         }
     }
 

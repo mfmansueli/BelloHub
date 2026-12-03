@@ -29,11 +29,11 @@ enum FormSendChoices {
         return choices.filter(\.isNew) + choices.filter { !$0.isNew }
     }
 
-    /// The form she just made ("Create new form" comes back with it chosen), else the one she had chosen, else her
-    /// first own form she can send, else the first one (the prototype opens on her own form with Pro, on the health
-    /// form without).
+    /// The form she just made ("Create new form" comes back with it chosen) or the one she had chosen: nil when it is
+    /// not offered, never another in its place. With none asked for, her first own form she can send, else the first
+    /// one (the prototype opens on her own form with Pro, on the health form without).
     static func preselected(in choices: [FormSendChoice], preferredID: String?) -> FormSendChoice? {
-        if let preferredID, let preferred = choices.first(where: { $0.id == preferredID }) { return preferred }
+        if let preferredID { return choices.first { $0.id == preferredID } }
         return choices.first { $0.title != nil && !$0.needsPro } ?? choices.first
     }
 }

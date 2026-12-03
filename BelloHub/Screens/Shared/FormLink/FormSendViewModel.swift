@@ -22,6 +22,8 @@ final class FormSendViewModel {
         case link(UUID)
         /// The client is gone (their data was deleted).
         case missing
+        /// The client could not be read: an error with Try again, never "gone".
+        case failed
     }
 
     /// Why the link was not made, as a notice with what to do next.
@@ -41,6 +43,11 @@ final class FormSendViewModel {
     private(set) var client: Client?
     private(set) var choices: [FormSendChoice] = []
     private(set) var selectedID: String?
+    /// The form she came with, or had chosen, is not offered any more: it is said and she chooses, never another one
+    /// in its place.
+    private(set) var unofferedID: String?
+    /// Her own forms could not be read: said with Try again, never as if she had none.
+    private(set) var formsFailed = false
     var isWorking = false
     private(set) var problem: Problem?
     /// What went wrong on a link's status, shown in place (never a client's name).
@@ -77,11 +84,16 @@ final class FormSendViewModel {
     private let professions: [ProfessionID]
     private let localization: AppLocalization
     let now: @Sendable () -> Date
+    private let clientReader: @MainActor (VaultService, UUID) async throws -> Client?
 
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, links: FormLinkService, vault: VaultService,
         forms: (any FormVersionProviding)?, professions: [ProfessionID] = [], locale: Locale = InterfaceLocale.current,
-        clipboard: any ClipboardWriting = SystemClipboard(), now: @escaping @Sendable () -> Date = { Date() }
+        clipboard: any ClipboardWriting = SystemClipboard(), now: @escaping @Sendable () -> Date = { Date() },
+        clientReader: @escaping @MainActor (VaultService, UUID) async throws -> Client? = { vault, id in
+            guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
+            return try await repository.client(id: id)
+        }
     ) {
         self.clientID = clientID
         self.links = links
@@ -91,6 +103,7 @@ final class FormSendViewModel {
         localization = AppLocalization(locale: locale)
         self.clipboard = clipboard
         self.now = now
+        self.clientReader = clientReader
         initialLinkID = linkID
         selectedID = formID?.uuidString
         showsOnlySelected = formID != nil
@@ -137,6 +150,9 @@ final class FormSendViewModel {
         }
     }
 
+    /// Said only when her forms were read: otherwise the form may well be there.
+    var isFormNotOffered: Bool { unofferedID != nil && !formsFailed }
+
     /// The request to turn it off waits because the iPhone cannot reach the server.
     var isOffline: Bool { links.isOffline }
 
@@ -155,21 +171,26 @@ final class FormSendViewModel {
     }
 
     func loadAsync() async {
+        if phase == .failed { phase = initialLinkID.map(Phase.link) ?? .loading }
         guard vault.repository != nil else {
-            problem = .other(String(interface: LocalizedStringResource("formSend.error.load")))
-            if phase == .loading { phase = .choosing }
+            phase = .failed
             return
         }
         if !links.hasLoaded { await links.load() }
         if clientID == nil, let initialLinkID { clientID = links.link(id: initialLinkID)?.clientID }
-        try? await forms?.load()
-        await reloadChoices(preferredID: selectedID)
+        await readForms()
         guard let clientID else {
             if phase == .loading { phase = .choosingClient }
             return
         }
-        guard await readClient(clientID) else {
-            phase = .missing
+        do {
+            guard let loaded = try await clientReader(vault, clientID) else {
+                phase = .missing
+                return
+            }
+            client = loaded
+        } catch {
+            phase = .failed
             return
         }
         if phase == .loading { phase = .choosing }
@@ -187,6 +208,7 @@ final class FormSendViewModel {
             return
         }
         wantedID = nil
+        unofferedID = nil
         selectedID = choice.id
         problem = nil
     }
@@ -293,10 +315,14 @@ final class FormSendViewModel {
         if reused { loadAddress() }
     }
 
-    private func readClient(_ id: UUID) async -> Bool {
-        guard let loaded = try? await vault.repository?.client(id: id) else { return false }
-        client = loaded
-        return true
+    private func readForms() async {
+        do {
+            try await forms?.load()
+            formsFailed = false
+        } catch {
+            formsFailed = true
+        }
+        await reloadChoices(preferredID: selectedID)
     }
 
     private func reloadChoices(preferredID: String?) async {
@@ -305,6 +331,9 @@ final class FormSendViewModel {
             health: health, forms: forms?.forms ?? [],
             access: forms?.currentAccess ?? FormsAccess(hasPro: false), newFormID: newFormID
         )
-        selectedID = FormSendChoices.preselected(in: choices, preferredID: preferredID)?.id
+        let wanted = preferredID ?? unofferedID
+        selectedID = FormSendChoices.preselected(in: choices, preferredID: wanted)?.id
+        unofferedID = selectedID == nil ? wanted : nil
+        if unofferedID != nil { showsOnlySelected = false }
     }
 }

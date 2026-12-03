@@ -56,6 +56,18 @@ The More rows (1B) belong to Forms. Strings: each stream adds keys under its own
 5. Post and defects are merged into the streams that have not started, so they are tested once with the rest and conflict less.
 6. Copy and language passes start as each stream's strings are ready, not after all of them.
 
+## Found, existed before
+Seen in the review of the Forms stream (2026-12-03). They existed on main before wave 8 and were not changed here.
+1. **A save that fails is not undone** (`BelloHub/Managers/Persistence/SwiftDataClientRecordRepository.swift`, `commit()`): when the
+   store refuses a save, the change stays in the context, so the next save that works may write it too. Case: "could not be saved" is
+   shown, she leaves, and something else she saves later brings the refused change with it.
+2. **A merge leaves patch tests and the message log behind** (`BelloHub/Managers/Persistence/SwiftDataClientRecordRepository+Merge.swift`
+   and the in-memory one): `patchTest` and `messageLog` items of the merged profile keep its id. Case: two profiles of the same person
+   are merged; the patch test of the one that disappeared is no longer on the one that stays.
+3. **Signing out forgets the link cancellations that wait for a connection** (`BelloHub/Managers/Inbox/OutboundQueue.swift`). Case: offline,
+   she turns a form link off or deletes a client, then signs out before the connection is back: the link stays open until it expires
+   (30 days at most).
+
 ## Finish (once, all streams together)
 1. Merge the five branches into one; 2. copy and language pass; 3. `scripts/test.sh full`, snapshots, web and emulator tests,
 check-project-settings, check-warnings (simulator, device, Release), catalog validators; 4. one fix batch and the re-run of what failed;

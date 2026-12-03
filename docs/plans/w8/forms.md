@@ -216,7 +216,7 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 23. Dates in the forms screens say "Today", "Yesterday" or the day, then the time. They follow the business time zone.
 24. A title she wrote gets smaller at very large text, so no word is split.
 25. In "Remember always", a field that does not take the answer shows its reason in readable amber text. A failed save scrolls to its notice.
-26. "Download all data" still leaves out the answers to her own forms, as on main. The export of one client includes them. The owner can decide to change this.
+26. "Download all data" holds her forms (every version and the drafts, with options, points and ranges), the links (client, form, state and dates, never the address) and the answers with her result and note, as spreadsheets (`forms.csv`, `form_questions.csv`, `form_ranges.csv`, `form_links.csv`, `form_answers.csv`, `form_results.csv`). The coordinator decided it (M2, 2026-12-03).
 27. A change is shown in two boxes everywhere (what it says, an arrow, what it will say), one above the other when a word would not fit. One component: `BeforeAfterView`.
 28. A new field made from an answer takes the question as its name (up to the last whole word that fits in 40 characters), its type and its answers. She changes what she likes.
 29. The stepper of a range moves where it starts. The first range always starts at 0, so its stepper moves where it ends.

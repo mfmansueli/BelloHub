@@ -1060,7 +1060,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   answers (`FormAnswersList`: To see / All, up to three, then "See all"), its links, Test and Edit; the ⋯ menu has
   Duplicate and Archive (or Restore). Opening a list marks nothing as seen. Without Pro, Send is secondary with a lock
   and opens `FormsProSheet`. The name is a `WordFitTitle`.
-- **Links** (3A to 3I): waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
+- **Links** (3A to 3I): links that could not be read are an `ErrorNotice` with Try again (`formLinks.error`), never "no
+  links yet". Waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
   Expired, Turning off, Turned off (chips: Answered `confirmed`, Shared `pending`, Created, Copied and Turning off
   `info`, the ended ones `completed`). Turning a link off asks first, says "Turning off" until the server answers, and
   stays in the list as ended. An answer that came in first is kept and said.
@@ -1943,8 +1944,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   server could not delete it" with Try again (`.belloSecondary`, `alerts.mailbox.<id>.retryDeletion`) under it. The card
   stays after a deletion until Mark as handled. Privacy, Clients' data lists
   "Data requests you answered" (kind, received, answered).
-- **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
-  products, credentials and messages.
+- **Export all**: three more rows say it holds health forms, consents, patch tests and reactions; her forms (drafts,
+  links and answers with her notes); and services, products, credentials and messages.
 - **Setup, About you**: a "Welcome back" info notice when the server knows the account, with "How to restore a
   backup" (Apple's article). D102: while the vault syncs with an iCloud account, the notice says the records come
   back from iCloud on their own, with a spinner row "Looking for your records in iCloud"
@@ -2167,7 +2168,10 @@ One screen, native skeleton, the brand on top. From top to bottom:
   link sends nothing and Bello Hub cannot know if it was delivered or read. Bottom: "Share link" / "Share again"
   (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Turn off link" (`belloDestructive`, anchored
   confirmation); after an answer or expiry, "Send another form" (`belloSecondary`).
-- **States:** loading (`ListLoadingView`), client gone (`EmptyState`), no form to send (info notice), server error in
+- **States:** loading (`ListLoadingView`), client gone (`EmptyState`), client not read (`EmptyState` with Try again,
+  `formSend.failed`, never "gone"), her forms not read (`ErrorNotice` with Try again over the list, `formSend.formsError`),
+  the form she came with not offered (warning notice `formSend.notOffered`, nothing chosen and every form listed; another
+  one is never chosen for her), no form to send (info notice), server error in
   place (`StatusLine` attention tone, never a client's name), link gone on another iPhone (`EmptyState`). Toasts: "Link copied",
   "Link cancelled".
 - **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,

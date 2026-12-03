@@ -110,6 +110,15 @@ struct FormSendContentView<NewForm: View>: View {
             EmptyState(icon: .user, title: "clientMessage.missing.title", message: "clientMessage.missing.message")
                 .accessibilityIdentifier("formSend.missing")
                 .centeredOnScreen()
+        case .failed:
+            EmptyState(
+                icon: .alert, title: Text("clientProfile.error.title"), message: Text("clientProfile.error.message"),
+                actions: [
+                    .primary(Text("formSend.tryAgain"), id: "formSend.retryButton", action: viewModel.load)
+                ]
+            )
+            .accessibilityIdentifier("formSend.failed")
+            .centeredOnScreen()
         case .choosingClient:
             FormSendClientStep(viewModel: viewModel)
         case .choosing:
@@ -129,6 +138,7 @@ struct FormSendContentView<NewForm: View>: View {
                     recipient(client)
                 }
                 SectionHeader(title: "formSend.form")
+                formsNotice
                 FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm)
                     .disabled(viewModel.isWorking)
                 VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -151,6 +161,22 @@ struct FormSendContentView<NewForm: View>: View {
         }
         .accessibilityIdentifier("formSend.choose")
         .safeAreaInset(edge: .bottom) { createButton }
+    }
+
+    /// Why the form she came with is not chosen: her forms could not be read, or it is not offered any more.
+    @ViewBuilder
+    private var formsNotice: some View {
+        if viewModel.formsFailed {
+            ErrorNotice(
+                message: words("formSend.error.load"), actionTitle: "formSend.tryAgain", action: viewModel.load
+            )
+            .padding(.bottom, Spacing.sm)
+            .accessibilityIdentifier("formSend.formsError")
+        } else if viewModel.isFormNotOffered {
+            InlineNotice(style: .warning, title: "formSend.notOffered.title", message: "formSend.notOffered.message")
+                .padding(.bottom, Spacing.sm)
+                .accessibilityIdentifier("formSend.notOffered")
+        }
     }
 
     private func recipient(_ client: Client) -> some View {
