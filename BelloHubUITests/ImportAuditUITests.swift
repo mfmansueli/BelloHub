@@ -44,7 +44,7 @@ final class ImportAuditUITests: XCTestCase {
 
             app.tapButton("onboarding.ready.continueButton")
             app.openClientsTab()
-            openImportFromClients(app)
+            app.openImportFromClients()
             XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5), "\(tag) sources")
             try audit(app, "\(tag) sources")
 

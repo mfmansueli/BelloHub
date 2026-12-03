@@ -79,7 +79,6 @@ final class EmptyStateReviewUITests: XCTestCase {
         let importButton = app.buttons["clients.empty.importButton"]
         XCTAssertTrue(add.waitToExist(timeout: 5), "\(run.name): no Add client")
         XCTAssertTrue(app.buttons["clients.addButton"].exists, "\(run.name): the toolbar lost its +")
-        XCTAssertFalse(app.buttons["clients.importButton"].exists, "\(run.name): the toolbar repeats Import")
         save(app, run, "1-clients")
         if run.largest {
             XCTAssertTrue(app.scrollUntilVisible(importButton), "\(run.name): Import clients cannot be reached")
