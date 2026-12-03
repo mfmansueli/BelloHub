@@ -560,7 +560,7 @@
   "cl10.ended.kept": "Yanıtlarınız gönderilmedi. Kopyalayabilmeniz için burada duruyor.",
   "cl10.ended.copy": "Yanıtları kopyala",
   "cl10.ended.copied": "Yanıtlar kopyalandı.",
-  "cl10.ended.manual": "Tarayıcınız kopyalamaya izin vermedi. Yanıtlar seçildi: elle kopyalayın.",
+  "cl10.ended.manual": "Tarayıcınız kopyalamaya izin vermedi. Yanıtlar seçildi: Elle kopyalayın.",
   "cl10.err.refused": "Bu yanıtlar bu sayfadan gönderilemiyor. Burada duruyorlar. {name} ile iletişime geçin.",
   "cl4.notActive.title": "Bu randevu artık etkin değil.",
   "cl4.notActive.text": "Form artık gönderilemez."

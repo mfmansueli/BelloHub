@@ -504,7 +504,7 @@
   "phone.err.noCountry": "Scegli il Paese di questo numero.",
   "phone.err.notUsed": "Questo numero non corrisponde al Paese: {country}. Controlla entrambi.",
   "phone.err.notUsedAny": "Nessun Paese usa un numero così. Controllalo.",
-  "phone.err.prefix": "Inizia il numero con + e il prefisso del Paese.",
+  "phone.err.prefix": "Inizia il numero con + e il prefisso internazionale.",
   "phone.err.tooLong": "Il numero è troppo lungo.",
   "phone.err.unavailable": "Non è stato possibile controllare il numero. Controlla la connessione e riprova.",
   "phone.err.unknownCode": "Nessun Paese usa questo prefisso. Controlla il numero dopo il +.",

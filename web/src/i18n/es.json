@@ -509,7 +509,7 @@
   "phone.err.unavailable": "No hemos podido comprobar el número. Revisa tu conexión e inténtalo de nuevo.",
   "phone.err.unknownCode": "Ningún país usa este prefijo. Revisa el número después del +.",
   "phone.hint": "Ejemplo ({country}): {example}",
-  "phone.hint.area": "Con el código de área. Ejemplo ({country}): {example}",
+  "phone.hint.area": "Con el prefijo de zona. Ejemplo ({country}): {example}",
   "phone.search": "País o prefijo",
   "phone.search.none": "No se ha encontrado ningún país.",
   "price.from": "Desde {price}",

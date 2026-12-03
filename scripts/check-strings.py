@@ -270,6 +270,10 @@ STYLE_RULES = [
     ("es-MX", "all", ES_HOUR, "LANG-36 es-MX: no article before a time (la 1:00, las 2:00): (%@), límite: %@, fin: %@"),
     # LANG-37 (docs/07 §4.13, glossary "version"): iOS's word.
     ("hi", "all", r"वर्ज़?न|वर्शन", "LANG-37 hi: version is संस्करण (glossary)"),
+    # LANG-40 (docs/07 §4.14, glossary "country"): one word for country.
+    ("ar", "all", r"(?<![ء-ي])[وبل]?(ال|لل)?دولة(?![ء-ي])", "LANG-40 ar: country is البلد (glossary), code رمز البلد"),
+    # LANG-43 (docs/07 §4.14, glossary "appointment"): hi अपॉइंटमेंट is feminine.
+    ("hi", "all", r"नया अपॉइंटमेंट", "LANG-43 hi: अपॉइंटमेंट is feminine: नई अपॉइंटमेंट"),
 ]
 
 
@@ -370,6 +374,15 @@ KEY_RULES = [
      "LANG-39 fr: a no-break space (U+00A0) before : ? ! ; » and after «"),
     (r"^clientRecord\.timeline\.change\.", ("hi",), r"खाली से|एक जवाब", False, "LANG-39 hi: पहले खाली, फिर and जवाब से"),
     (r"^clientRecord\.timeline\.change\.", ("ar",), r"من فارغ", False, "LANG-39 ar: من حقل فارغ إلى"),
+    # LANG-40 (docs/07 §4.14): in these languages "the phone" is the device, so the import names the number.
+    (r"^import\.issue\.phone(ExtraText|Spreadsheet|NotChecked)$", ("it", "fr", "de", "tr", "id", "hi", "ar"),
+     r"(?i)num|nomor|नंबर|رقم", True, "LANG-40: the import names the phone number, not the phone"),
+    # LANG-41 (docs/07 §4.14): what she left with Finish later is not a moved or canceled appointment.
+    (r"^home\.today\.unfinished$", ("de", "id", "ar"), r"(?i)aufgehoben|verschoben|ditunda|مؤج", False,
+     "LANG-41: left for later is not a moved or canceled appointment"),
+    # LANG-41 es: "cerrar una cita" is to arrange one.
+    (r"^(toClose\.title|home\.toSort\.visitToClose)$", ("es", "es-MX"), r"(?i)\bcitas?\b", False,
+     "LANG-41 es: Visita por cerrar (cerrar una cita means to arrange it)"),
 ]
 
 

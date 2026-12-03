@@ -55,8 +55,54 @@ The approved boards (`design/prototype/inicio-2026-12`, `formularios-r2-2026-12`
 | `toClose.title` | Visits to close | Atendimentos para encerrar | Choose Completed, No-show or Cancel |
 | `home.today.unfinished` | Left for later | O que ficou para depois | Steps she left with Finish later (changed 2026-12-04) |
 
+## The verb in each language (translator, 2026-12-04, LANG-42)
+
+**Decided, not applied.** One verb for each meaning. es-419 and en-GB are derived.
+
+| Meaning | pt-BR | pt-PT | es-MX, es | it | fr | de | tr | id | hi | ar |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Register a visit | registrar | registar | registrar | registra | **enregistrer** | **erfassen** | kaydet | catat | दर्ज करें | تسجيل |
+| Log a reaction | anotar | anotar | anotar | annota | noter | festhalten | kaydet | catat | दर्ज करें | تسجيل |
+| Fill in a field | preencher | preencher | completar (es-MX), rellenar (es) | compila | remplir | ausfüllen, eintragen | doldur | isi | भरें | ملء |
+| Continue a draft | continuar | continuar | continuar | continua | continuer | fortsetzen | devam et | lanjutkan | जारी रखें | متابعة |
+
+- fr: *Noter* on a round button beside a client's name reads as "rate". It stays for a reaction and a note.
+- de: *eintragen* is for a value in a field or a booking made by hand. The visit is *erfasst*.
+- it, fr, tr, id, ar: the lone verb has another meaning (record a sound, save, note, sign up), so **the form's title keeps the noun**. de and
+  hi keep it too. Only en, pt and es use the lone verb there, as on the approved board.
+
+### The words, when it is applied
+
+| Keys | pt-PT | es-MX, es | it | fr | de | tr | id | hi | ar |
+|---|---|---|---|---|---|---|---|---|---|
+| `clientRecord.action.register`, `home.records.register`, `clientRecord.pending.fill` | Registar | Registrar | Registra | Enregistrer | Erfassen | Kaydet | Catat | दर्ज करें | تسجيل |
+| `clientRecord.register`, `home.quick.registerVisit` (stay) | Registar atendimento | Registrar visita | Registra visita | Enregistrer une visite | Besuch erfassen | Ziyareti kaydet | Catat kunjungan | विज़िट दर्ज करें | تسجيل زيارة |
+| `visitForm.navTitle` | Registar | Registrar | Registra visita | Enregistrer la visite | Besuch erfassen | Ziyareti kaydet | Catat kunjungan | विज़िट दर्ज करें | تسجيل الزيارة |
+| `beforeVisit.noteThatDay` | Registar esse atendimento | Registrar esa visita | Registra quella visita | Enregistrer cette visite | Diesen Besuch erfassen | O ziyareti kaydet | Catat kunjungan itu | वह विज़िट दर्ज करें | تسجيل تلك الزيارة |
+| `appointment.register.now` (stays) | Registar agora | Registrar ahora | Registra ora | Enregistrer maintenant | Jetzt erfassen | Şimdi kaydet | Catat sekarang | अभी दर्ज करें | التسجيل الآن |
+| `home.records.continue` (only de changes) | Continuar | Continuar | Continua | Continuer | Fortsetzen | Devam et | Lanjutkan | जारी रखें | متابعة |
+| `visitDetail.draft.continue` (stays) | Continuar registo | Continuar registro | Continua la scheda trattamento | Continuer la fiche | Eintrag fortsetzen | Kayda devam et | Lanjutkan catatan | रिकॉर्ड जारी रखें | متابعة السجل |
+| `home.toSort.record` (done) | Registo por terminar | Registro por terminar | Scheda trattamento da finire | Fiche à terminer | Unfertiger Eintrag | Tamamlanacak kayıt | Catatan yang perlu diselesaikan | अधूरा रिकॉर्ड | سجل جلسة غير مكتمل |
+| `home.toSort.records` (done), `alerts.section.records`, `notification.recordsToWrite.title`, `notificationSettings.recordsToWrite` | Registos por terminar | Registros por terminar | Schede trattamento da finire | Fiches à terminer | Unfertige Einträge | Tamamlanacak kayıtlar | Catatan yang perlu diselesaikan | अधूरे रिकॉर्ड | سجلات جلسات غير مكتملة |
+| `alerts.records.unwritten.title`, `clientRecord.pending.title` | Atendimento sem registo | Visita sin registro | Visita senza scheda trattamento | Visite sans fiche | Besuch ohne Eintrag | Kaydı olmayan ziyaret | Kunjungan tanpa catatan | बिना रिकॉर्ड की विज़िट | زيارة دون سجل |
+| `alerts.records.draft.title` | Rascunho por terminar | Borrador por terminar | Bozza da finire | Brouillon à terminer | Unfertiger Entwurf | Tamamlanacak taslak | Draf yang perlu diselesaikan | अधूरा ड्राफ़्ट | مسودة غير مكتملة |
+| `appointment.register.message` | Até lá, aparece como atendimento sem registo. | Mientras tanto, aparece como visita sin registro. | Fino ad allora compare come visita senza scheda trattamento. | D’ici là, elle apparaît comme visite sans fiche. | Bis dahin erscheint er als Besuch ohne Eintrag. | Kaydedene kadar kaydı olmayan ziyaret olarak görünür. | Sebelum dicatat, tampil sebagai kunjungan tanpa catatan. | दर्ज करने तक यह बिना रिकॉर्ड की विज़िट के रूप में दिखेगी। | حتى تسجيلها، تظهر كزيارة دون سجل. |
+
+Same change, one language only:
+
+| Key | Language | Today | New |
+|---|---|---|---|
+| `recordField.place.visit.line` | de | Erscheint beim Eintragen und im Verlauf. | Erscheint beim Erfassen und im Verlauf. |
+| `visitService.footnote` | de | Eingetragene Besuche behalten ihren Namen. | Erfasste Besuche behalten ihren Namen. |
+| `sessionPlan.stop.confirm.message` | de | beim Buchen oder Eintragen eines Besuchs | beim Buchen oder Erfassen eines Besuchs |
+| `sessionPlan.ended.message` | de | nicht beim Buchen oder Eintragen eines Besuchs | nicht beim Buchen oder Erfassen eines Besuchs |
+| `notification.closeDay.body` | de | abzuschließen oder einzutragen | abzuschließen oder zu erfassen |
+| `clientRecord.unlinked.message` | fr | Enregistrées avant que leur visite soit saisie. | Ajoutées avant l’enregistrement de leur visite. |
+| `visitDay.intro` | fr | le jour où vous l’avez notée | le jour où vous l’avez enregistrée |
+
 ## When it is applied
 
 - `beforeVisit.noteThatDay` shows a pencil in `AppointmentBeforeVisitSection`. It starts a record, so D167 asks for `Icon.register`.
 - Update the Swift `defaultValue` of `notification.recordsToWrite.title` and `DESIGN.md` ("Records to complete").
-- The translator must choose one verb: fr says Noter and Enregistrer, de says erfassen and eintragen.
+- The verbs are chosen above (LANG-42). fr *Enregistrer* (11 letters) replaces *Noter* under a 54 pt circle: run the `RoundActionRow` snapshots.
+- Then add a `check-strings.py` rule: fr *Noter* never in `clientRecord.action.register`, de *eintrag-* never in the visit keys above.

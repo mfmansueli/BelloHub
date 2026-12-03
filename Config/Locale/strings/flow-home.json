@@ -28,7 +28,7 @@
    "Yapılacaklar",
    "Perlu diurus",
    "बाकी काम",
-   "بحاجة إلى إجراء"
+   "مهام للإنجاز"
   ],
   [
    "home.toSort.visitToClose",
@@ -36,11 +36,11 @@
    "Visit to close",
    "Atendimento para encerrar",
    "Atendimento por fechar",
-   "Cita por cerrar",
-   "Cita por cerrar",
+   "Visita por cerrar",
+   "Visita por cerrar",
    "Visita da chiudere",
    "Visite à clôturer",
-   "Abzuschließender Termin",
+   "Termin ohne Abschluss",
    "Kapatılacak ziyaret",
    "Kunjungan yang perlu ditutup",
    "बंद करने वाली विज़िट",
@@ -56,11 +56,11 @@
    "Registro por terminar",
    "Scheda trattamento da finire",
    "Fiche à terminer",
-   "Offener Eintrag",
+   "Unfertiger Eintrag",
    "Tamamlanacak kayıt",
    "Catatan yang perlu diselesaikan",
    "अधूरा रिकॉर्ड",
-   "سجل جلسة بانتظار الإكمال"
+   "سجل جلسة غير مكتمل"
   ],
   [
    "home.toSort.records",
@@ -72,11 +72,11 @@
    "Registros por terminar",
    "Schede trattamento da finire",
    "Fiches à terminer",
-   "Offene Einträge",
+   "Unfertige Einträge",
    "Tamamlanacak kayıtlar",
    "Catatan yang perlu diselesaikan",
    "अधूरे रिकॉर्ड",
-   "سجلات جلسات بانتظار الإكمال"
+   "سجلات جلسات غير مكتملة"
   ],
   [
    "home.toSort.answers",
@@ -91,7 +91,7 @@
    "Ungelesene Antworten",
    "Okunmamış yanıtlar",
    "Jawaban belum dilihat",
-   "जवाब देखना बाकी",
+   "बिना देखे जवाब",
    "إجابات للاطلاع"
   ],
   [
