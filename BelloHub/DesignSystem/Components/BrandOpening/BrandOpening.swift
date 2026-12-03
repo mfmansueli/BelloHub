@@ -102,7 +102,7 @@ struct BrandOpening: View {
         guard moment.born > 0 else { return }
         context.drawLayer { melted in
             melted.addFilter(.alphaThreshold(min: 0.5, color: bareLetter))
-            melted.addFilter(.blur(radius: moment.softness * 0.45))
+            melted.addFilter(.blur(radius: moment.softness * 0.58))
             melted.drawLayer { layer in
                 if moment.letter < 1 {
                     var drop = layer
@@ -127,7 +127,8 @@ struct BrandOpening: View {
         for index in 0...head.index {
             let point = BrandDropLine.points[index]
             let center = point.center
-            let radius = point.radius * moment.fill(at: point.share) * born
+            // The thin joint at the top of the bowl would melt away while the drop is soft.
+            let radius = max(point.radius, 0.6 * moment.softness) * moment.fill(at: point.share) * born
             path.addEllipse(in: Self.circle(center, radius))
             if let previous { path.addPath(Self.bridge(previous, (center, radius))) }
             previous = (center, radius)
@@ -180,24 +181,29 @@ struct BrandOpening: View {
     private func draw(
         _ word: BrandNameWord, _ state: BrandOpeningTimeline.Word, height: CGFloat, in context: inout GraphicsContext
     ) {
-        var letters = context.resolve(word.image)
+        let letters = context.resolve(word.image)
         let width = Self.letterSize * word.width
         let frame = CGRect(x: -width / 2, y: -height / 2, width: width, height: height)
-        guard state.letters < 0.96 else {
-            letters.shading = .color(nameInk)
-            return context.draw(letters, in: frame)
+        // Set inside a mask: a template image keeps the first shading it is resolved with.
+        guard state.letters < 1 else {
+            return context.drawLayer { layer in
+                layer.clipToLayer { $0.draw(letters, in: frame) }
+                layer.fill(Path(frame), with: .color(nameInk))
+            }
         }
-        letters.shading = .color(.white)
+        let soft = 1 - state.letters
         context.drawLayer { melted in
-            // A low threshold over the blur also makes the letters fat, as the block is.
-            melted.addFilter(.alphaThreshold(min: 0.5 - 0.36 * (1 - state.letters), color: nameInk))
-            melted.addFilter(.blur(radius: 14 * (1 - state.letters)))
+            // A low threshold over the blur makes the letters fat, as the block is; the block fades into them, so the
+            // holes of the letters open from their middle.
+            melted.addFilter(.alphaThreshold(min: 0.5 - 0.3 * soft, color: nameInk))
+            melted.addFilter(.blur(radius: 26 * soft))
             melted.drawLayer { layer in
                 if state.block > 0.01 {
-                    let tall = (height + 70) * state.block
-                    let block = CGRect(x: -width / 2 - 35, y: -tall / 2, width: width + 70, height: tall)
-                    layer.fill(
-                        Path(roundedRect: block, cornerRadius: min(tall / 2, 96), style: .continuous),
+                    var block = layer
+                    block.opacity = state.block
+                    let around = -34 * soft * soft
+                    block.fill(
+                        Path(roundedRect: frame.insetBy(dx: around, dy: around), cornerRadius: 84, style: .continuous),
                         with: .color(.white)
                     )
                 }

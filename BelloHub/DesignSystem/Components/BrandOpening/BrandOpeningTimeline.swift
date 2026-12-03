@@ -58,7 +58,8 @@ struct BrandOpeningTimeline: Equatable {
         var height: CGFloat { 0.5 + 0.5 * BrandOpeningTimeline.soft(min(max(progress / 0.5, 0), 1)) }
         /// How far above its place it still is.
         var drop: CGFloat { 1 - BrandOpeningTimeline.spring(min(max(progress / 0.7, 0), 1)) }
-        var block: CGFloat { 1 - BrandOpeningTimeline.inOut(min(max((letters - 0.22) / 0.56, 0), 1)) }
+        /// The block fades into the letters.
+        var block: CGFloat { 1 - BrandOpeningTimeline.soft(min(max((letters - 0.1) / 0.6, 0), 1)) }
     }
 
     /// "Bello" first, then "Hub" from under it.
