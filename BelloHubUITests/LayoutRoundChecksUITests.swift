@@ -65,7 +65,7 @@ final class LayoutRoundChecksUITests: XCTestCase {
         }
         let reading = AvatarReading(before: initials, after: photoShot, circle: frameBefore)
         keepNote(reading.description, named: "avatar-measures")
-        XCTAssertGreaterThan(reading.ringBefore, 0.6, "the ring test does not see the initials' ring: \(reading)")
+        // The initials have no ring since D159 (a gradient with a soft rim): only the photo is measured.
         XCTAssertGreaterThan(reading.changedInside, 0.5, "the photo does not show in the circle: \(reading)")
         XCTAssertLessThan(reading.changedOutside, 0.05, "the photo spills past the circle: \(reading)")
         XCTAssertLessThan(reading.ringAfter, 0.2, "a white inner ring sits on the photo: \(reading)")
