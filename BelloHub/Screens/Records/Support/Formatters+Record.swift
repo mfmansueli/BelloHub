@@ -12,6 +12,25 @@ extension Formatters {
             .year().month(.abbreviated))
     }
 
+    /// "3": the day of a timeline row, over its month.
+    func dayNumber(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone).day())
+    }
+
+    /// "Dec": the month under that day.
+    func monthShort(_ date: Date) -> String {
+        date.formatted(Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone).month(.abbreviated))
+    }
+
+    /// "December", "December 2025" when the year is not this one: the header of a month of the timeline.
+    func monthHeader(_ date: Date, now: Date) -> String {
+        let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone).month(.wide)
+        let isThisYear = calendar.component(.year, from: date) == calendar.component(.year, from: now)
+        // Capitalized as a title: Portuguese and Spanish write months in lower case inside a sentence.
+        let text = date.formatted(isThisYear ? style : style.year())
+        return text.prefix(1).uppercased(with: locale) + text.dropFirst()
+    }
+
     /// "Sep – Nov", "Nov" within one month, with the year when it is not this one: when a treatment's sessions were.
     func monthSpan(from first: Date, to last: Date, now: Date) -> String {
         let start = min(first, last)

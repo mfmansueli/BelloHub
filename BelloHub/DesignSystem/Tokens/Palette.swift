@@ -30,6 +30,10 @@ enum Palette {
     static let surface = Color(light: 0xFFFFFF, dark: 0x1A1A1A)
     /// The elevated neutral surface: input fill, wells, quiet round buttons.
     static let sunken = Color(light: 0xEDEDEB, dark: 0x262626)
+    /// A round action on a cover or a mist (`RoundActionRow`): lighter than the page in both appearances, and its edge.
+    /// The edge is decorative: the icon (3:1) and the word carry the button.
+    static let roundFill = Color(light: 0xFFFFFF, dark: 0x303030)
+    static let roundEdge = Color(light: 0xDCDCD9, dark: 0x4A4A4A, lightIncreased: 0x5A5A57, darkIncreased: 0xB0B0AD)
     /// Card borders and dividers. Decorative, so it may stay below 3:1.
     static let hairline = Color(light: 0xDCDCD9, dark: 0x3A3A3A, lightIncreased: 0xA3A3A0, darkIncreased: 0x6E6E6B)
     static let ink = Color(light: 0x141414, dark: 0xF5F5F4)

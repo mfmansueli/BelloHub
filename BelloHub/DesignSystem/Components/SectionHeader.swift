@@ -18,6 +18,10 @@ struct SectionHeader: View {
         case none
         /// A short action in the link style; `identifier` names it for the UI tests and the audits.
         case action(Text, identifier: String?, isDisabled: Bool = false, perform: () -> Void)
+        /// "+ Add": what adds to the section, in the same place in every section (D161).
+        case add(identifier: String, perform: () -> Void)
+        /// The section's own control, such as its `FilterMenu`.
+        case control(AnyView)
         /// A quiet note: a count ("3 records"), who sees it ("Only you"), when ("12 Mar, 10:30").
         case note(Text, icon: Icon? = nil, identifier: String? = nil)
     }
@@ -75,6 +79,15 @@ struct SectionHeader: View {
                 // The 44 pt target reaches past the line; the header stays one line high, with or without an action. At
                 // the accessibility sizes the words fill the target, and under the title they would touch it.
                 .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
+        case let .add(identifier, perform):
+            Button(action: perform) {
+                Label { Text("common.add") } icon: { Image(icon: .plus) }
+            }
+            .buttonStyle(.belloLink)
+            .accessibilityIdentifier(identifier)
+            .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
+        case let .control(view):
+            view.padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
         case let .note(text, icon, identifier):
             Group {
                 if let icon {
@@ -124,6 +137,7 @@ extension SectionHeader {
         SectionHeader("clientProfile.habits.title",
                       trailing: .note(Text("clientProfile.habits.private"), icon: .lock))
         SectionHeader("clientRecord.info.plans")
+        SectionHeader("clientRecord.info.plans", trailing: .add(identifier: "preview.add") {})
     }
     .padding()
     .background(Palette.bg)
