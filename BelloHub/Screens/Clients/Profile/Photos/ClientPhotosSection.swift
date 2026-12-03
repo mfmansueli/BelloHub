@@ -17,6 +17,8 @@ struct ClientPhotosSection: View {
     let sessions: [PhotoSessionSeries]
     let formatters: Formatters
     let now: Date
+    /// She signed a paper that allows photos: said beside the privacy note.
+    var hasConsent = false
     let loadThumbnail: (Photo) async -> Data?
     let actions: ClientPhotosActions
     /// She is picking two photos to compare.
@@ -197,6 +199,7 @@ struct ClientPhotosSection: View {
     private var privacy: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             FooterNote(text: "clientRecord.photos.privateNote", icon: .lock)
+            if hasConsent { FooterNote(text: "clientRecord.photos.consented", icon: .check) }
             Text(spoken: ClientPhotoCounts.text(timeline.photos, locale: locale), locale: locale)
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)

@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// One row of "About" a client (14C): the question and what it says, or the step that fills it. Pure.
+/// One row of "About" a client (D161 A1): the question and what it says, or the step that fills it. Pure.
 struct AboutClientRow: Identifiable {
     /// What a tap opens.
     enum Target {
@@ -17,38 +17,41 @@ struct AboutClientRow: Identifiable {
     struct Line: Identifiable {
         let id: String
         let text: String
-        /// Since when, or that the field is switched off.
+        /// Since when.
         var notes: [String] = []
     }
 
     enum Value {
         case step(String)
         case lines([Line])
+        /// A list of short entries, as chips.
+        case chips([String])
+        /// What must never be missed, in red.
+        case alert(String)
     }
 
     let id: String
     let label: String
     let value: Value
     let target: Target
+    /// Since when, for an answer kept from a form.
+    var source: String?
     var isOff = false
+
+    /// Nothing to show yet: the row waits in "Add".
+    var isEmpty: Bool {
+        if case .step = value { true } else { false }
+    }
 
     /// The scroll view goes to a field by its key.
     var scrollID: String {
         if case .field(let field) = target { field.key } else { id }
     }
 
-    /// Every text of the value, to measure its column.
-    var words: [String] {
-        switch value {
-        case .step(let words): [words]
-        case .lines(let lines): lines.map(\.text)
-        }
-    }
-
     /// What VoiceOver adds: a row with an answer opens to edit it, a switched-off field opens the field. A row with
     /// nothing already says its step.
     var hint: LocalizedStringResource? {
-        guard case .lines = value else { return nil }
+        guard !isEmpty else { return nil }
         return isOff ? "clientRecord.about.fieldOff.hint" : "clientRecord.about.editHint"
     }
 
@@ -69,12 +72,23 @@ extension AboutClientRow {
             + fields.map { field($0, source: fieldSources[$0.key], formatters: formatters, locale: locale) }
     }
 
+    /// What About shows: what is filled in, and the field she just made, so it is there to fill in.
+    static func shown(_ rows: [AboutClientRow], highlighted: String?) -> [AboutClientRow] {
+        rows.filter { !$0.isEmpty || $0.isHighlighted(highlighted) }
+    }
+
+    /// What "Add" offers.
+    static func missing(_ rows: [AboutClientRow]) -> [AboutClientRow] {
+        rows.filter(\.isEmpty)
+    }
+
     private static func list(_ section: KnowledgeSection, of client: Client, locale: Locale) -> AboutClientRow {
         let entries = section.entries(of: client)
-        let text = entries.formatted(.list(type: .and, width: .narrow).locale(locale))
+        let filled: Value = section == .allergies
+            ? .alert(entries.formatted(.list(type: .and, width: .narrow).locale(locale))) : .chips(entries)
         return AboutClientRow(
             id: section.rawValue, label: section.titleResource.resolved(in: locale),
-            value: entries.isEmpty ? add(locale) : .lines([Line(id: section.rawValue, text: text)]), target: .lists
+            value: entries.isEmpty ? add(locale) : filled, target: .lists
         )
     }
 
@@ -100,15 +114,11 @@ extension AboutClientRow {
             let fill = LocalizedStringResource("clientRecord.remember.fill").resolved(in: locale)
             return AboutClientRow(id: id, label: field.name, value: .step(fill), target: .field(field))
         }
-        let isOff = field.switchedOff != nil
-        let notes = [
-            source.map { RememberedLine.sinceAnswer(formatters.shortDate($0)).resolved(in: locale) },
-            isOff ? LocalizedStringResource("clientRecord.about.fieldOff").resolved(in: locale) : nil
-        ].compactMap { $0 }
         let text = RecordEntryText.text(entry, formatters: formatters, locale: locale)
         return AboutClientRow(
-            id: id, label: field.name, value: .lines([Line(id: id, text: text, notes: notes)]),
-            target: .field(field), isOff: isOff
+            id: id, label: field.name, value: .lines([Line(id: id, text: text)]), target: .field(field),
+            source: source.map { RememberedLine.sinceAnswer(formatters.shortDate($0)).resolved(in: locale) },
+            isOff: field.switchedOff != nil
         )
     }
 

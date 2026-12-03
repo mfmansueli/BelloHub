@@ -622,12 +622,11 @@ def check_style(catalog, errors):
 
 
 # LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,
-# and the sentence about who sees the photos is the same in its four places (it opens the last one).
+# and the sentence about who sees the photos is the same in its two places (it opens the second one).
 QUOTE_MARKS = {"de": "„{}“", "fr": "« {} »", "ar": "«{}»"}
 QUOTED_LABELS = {"exportRecord.photos.detail": [f"treatmentFlow.photos.visibility.{name}"
                                                for name in ("client", "portfolio", "private")]}
 PHOTO_SENTENCE = "recordHistory.photos.private"
-PHOTO_SENTENCE_COPIES = ("clientRecord.documents.sharing.private", "clientRecord.documents.sharing.consented")
 PHOTO_SENTENCE_OPENS = ("clientRecord.photos.privateNote",)
 
 
@@ -642,9 +641,6 @@ def check_quoted_labels(catalog, errors):
                 quoted = QUOTE_MARKS.get(code, "“{}”").format(text(label, code))
                 if quoted not in text(key, code):
                     errors.append(f"quoted label: {key} [{code}] does not say {quoted} ({label})")
-        for key in PHOTO_SENTENCE_COPIES:
-            if not text(key, code).endswith(text(PHOTO_SENTENCE, code)):
-                errors.append(f"same sentence: {key} [{code}] differs from {PHOTO_SENTENCE}")
         for key in PHOTO_SENTENCE_OPENS:
             if not text(key, code).startswith(text(PHOTO_SENTENCE, code) + " "):
                 errors.append(f"same sentence: {key} [{code}] does not open with {PHOTO_SENTENCE}")

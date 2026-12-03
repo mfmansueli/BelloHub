@@ -37,10 +37,14 @@ struct ClientPlansSection: View {
             Text(LocalizedStringResource(
                 "clientProfile.plans.past", defaultValue: "Past plans (\(snapshot.pastPlans.count))"
             ).localized(in: locale))
-            .font(Typography.metaStrong)
-            .foregroundStyle(Palette.ink2)
+            .font(Typography.bodyStrong)
+            .foregroundStyle(Palette.ink)
+            .frame(minHeight: Spacing.touchTarget)
         }
         .tint(Palette.ink2)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
+        .belloCard()
         .accessibilityIdentifier("clientProfile.plans.past")
     }
 

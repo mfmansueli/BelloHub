@@ -12,7 +12,7 @@ import Testing
 @MainActor
 @Suite("About a client snapshots")
 struct AboutClientSnapshotTests {
-    private static let actions = AboutClientActions(editLists: {}, editNote: {}, open: { _ in }, newField: {})
+    private static let actions = AboutClientActions(editLists: {}, editNote: {}, open: { _ in }, add: {})
 
     @Test("About a client fits in every language, theme, text size and width")
     func card() async {
@@ -30,14 +30,32 @@ struct AboutClientSnapshotTests {
         ]
         await ComponentSnapshot("AboutClientCard")
             .state("full, a field just made") { context in
-                AboutClientCard(client: full, fields: rows, fieldSources: ["skin": TestClock.days(-1)],
-                                formatters: context.formatters, highlightedField: "talk", actions: Self.actions)
+                AboutClientCard(
+                    rows: Self.rows(full, fields: rows, sources: ["skin": TestClock.days(-1)], context: context),
+                    highlightedField: "talk", actions: Self.actions
+                )
+            }
+            .state("an answer just kept") { context in
+                AboutClientCard(
+                    rows: Self.rows(full, fields: rows, sources: ["skin": TestClock.days(-1)], context: context),
+                    highlightedField: "skin", actions: Self.actions
+                )
             }
             .state("nothing yet") { context in
-                AboutClientCard(client: makeListedClient(name: "Renata Alves"), formatters: context.formatters,
-                                actions: Self.actions)
+                AboutClientCard(
+                    rows: Self.rows(makeListedClient(name: "Renata Alves"), context: context), actions: Self.actions
+                )
             }
             .sweep()
+    }
+
+    private static func rows(
+        _ client: Client, fields: [ClientFieldRows.Row] = [], sources: [String: Date] = [:], context: SnapshotContext
+    ) -> [AboutClientRow] {
+        AboutClientRow.rows(
+            client: client, fields: fields, fieldSources: sources, formatters: context.formatters,
+            locale: context.locale
+        )
     }
 
     @Test("Always remember fits in every language, theme, text size and width")

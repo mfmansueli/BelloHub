@@ -5,48 +5,35 @@
 
 import SwiftUI
 
-/// "Information" (D128): what she remembers about the client first ("O que lembrar": the note, the lists and her own
-/// client fields), then contact and personal details, the next booking, the treatment plans and her private habits.
+/// "About" (D161 A1, A2): what she has noted first, then the treatment plans, contact and details, and her private
+/// habits folded in one row. The next booking is the first line of History.
 struct ClientInfoSection: View {
     let snapshot: ClientProfileSnapshot
-    let formatters: Formatters
-    let now: Date
-    let onEditDetails: () -> Void
-    let onBook: () -> Void
-    var fields: [ClientFieldRows.Row] = []
-    var fieldSources: [String: Date] = [:]
+    let aboutRows: [AboutClientRow]
     var highlightedField: String?
+    let formatters: Formatters
     let aboutActions: AboutClientActions
+    let onEditDetails: () -> Void
     var onOpenPlan: (SessionPlan) -> Void = { _ in }
-    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            AboutClientCard(
-                client: snapshot.client, fields: fields, fieldSources: fieldSources, formatters: formatters,
-                highlightedField: highlightedField, actions: aboutActions
-            )
-            .padding(.top, Spacing.sm)
-            SectionHeader(title: "clientRecord.info.details", actionTitle: "clientProfile.edit",
-                          action: onEditDetails, actionIdentifier: "clientRecord.info.editDetails")
-            details
-            SectionHeader(title: "clientProfile.next", actionTitle: "clientRecord.info.book", action: onBook,
-                          actionIdentifier: "clientRecord.info.book")
-            nextBooking
+            AboutClientCard(rows: aboutRows, highlightedField: highlightedField, actions: aboutActions)
+                .padding(.top, Spacing.sm)
             if !snapshot.plans.isEmpty {
                 SectionHeader("clientRecord.info.plans")
                 ClientPlansSection(snapshot: snapshot, formatters: formatters, onOpen: onOpenPlan)
             }
-            SectionHeader("clientProfile.habits.title",
-                          trailing: .note(Text("clientProfile.habits.private"), icon: .lock))
+            SectionHeader(title: "clientRecord.info.details", actionTitle: "clientProfile.edit",
+                          action: onEditDetails, actionIdentifier: "clientRecord.info.editDetails")
+            details
             HabitsCard(habits: snapshot.habits, source: snapshot.client.source, clientID: snapshot.client.id)
+                .padding(.top, Spacing.section)
         }
         // A container, so the identifier names the section and leaves the Edit buttons inside it their own.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.info")
     }
-
-    // MARK: - Sections
 
     private var details: some View {
         let client = snapshot.client
@@ -64,43 +51,6 @@ struct ClientInfoSection: View {
         }
         .accessibilityIdentifier("clientRecord.info.detailsCard")
     }
-
-    /// The next booking opens its appointment (reschedule, message, cancel), CLI-07; "Nothing booked" is a label.
-    @ViewBuilder
-    private var nextBooking: some View {
-        if let next = snapshot.nextAppointment {
-            NavigationLink(value: AgendaRoute.appointment(id: next.id)) { nextTile }
-                .buttonStyle(.belloRow)
-                .accessibilityHint(Text("clientRecord.info.next.openHint"))
-                .accessibilityIdentifier("clientProfile.next")
-        } else {
-            nextTile
-        }
-    }
-
-    private var nextTile: some View {
-        let next = snapshot.nextAppointment
-        return VisitTile(
-            service: next?.serviceName,
-            detail: next.map {
-                formatters.dayAndTime(
-                    $0.startsAt, now: now,
-                    today: LocalizedStringResource("clientProfile.today").resolved(in: locale),
-                    tomorrow: LocalizedStringResource("clientProfile.tomorrow").resolved(in: locale)
-                )
-            },
-            emptyText: "clientProfile.next.empty",
-            status: next.map { appointment in
-                appointment.status == .confirmed
-                    ? .init(label: "clientProfile.next.confirmed", style: StatusPalette.confirmed)
-                    : .init(label: "clientProfile.next.booked", style: StatusPalette.pending)
-            },
-            identifier: "clientProfile.next"
-        )
-        .fixedSize(horizontal: false, vertical: true)
-    }
-
-    // MARK: - Pieces
 
     /// One fact on the shared row (D139a). The value stays selectable and its own element, so it can be copied and
     /// the audit finds it by its identifier.

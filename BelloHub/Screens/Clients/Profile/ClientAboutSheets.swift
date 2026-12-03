@@ -11,4 +11,5 @@ struct ClientAboutSheets {
     var newField: NewRecordFieldRequest?
     var editingField: RecordFieldSetting?
     var showsNote = false
+    var showsAdd = false
 }

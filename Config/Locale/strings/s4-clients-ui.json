@@ -670,22 +670,6 @@
    "الموعد التالي"
   ],
   [
-   "clientProfile.next.empty",
-   "Client profile: next-appointment tile with nothing booked.",
-   "Nothing booked",
-   "Nada agendado",
-   "Nada marcado",
-   "Nada reservado",
-   "Nada reservado",
-   "Niente in programma",
-   "Rien de prévu",
-   "Nichts gebucht",
-   "Planlanmış bir şey yok",
-   "Belum ada jadwal",
-   "कुछ बुक नहीं है",
-   "لا شيء محجوز"
-  ],
-  [
    "clientProfile.next.booked",
    "Client profile: status chip of a booked appointment.",
    "Booked",

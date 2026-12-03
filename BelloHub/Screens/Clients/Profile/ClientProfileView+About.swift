@@ -14,7 +14,7 @@ extension ClientProfileView {
             open: { row in
                 if let field = row.switchedOff { about.editingField = field } else { about.filling = row }
             },
-            newField: { about.newField = NewRecordFieldRequest(place: .client) }
+            add: { about.showsAdd = true }
         )
     }
 }

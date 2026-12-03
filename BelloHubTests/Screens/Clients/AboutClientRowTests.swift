@@ -31,11 +31,24 @@ struct AboutClientRowTests {
         #expect(found.map(\.id)
             == ["allergies", "sensitivities", "preferences", "recurringRequests", "note", "field.skin"])
         #expect(found.allSatisfy { lines($0).isEmpty && $0.hint == nil })
-        #expect(found.last?.words == ["Fill in"] && found.first?.words == ["Add"])
+        #expect(found.allSatisfy(\.isEmpty))
+        #expect(AboutClientRow.missing(found).count == 6)
         #expect(found.last?.isHighlighted("skin") == true && found.first?.isHighlighted("skin") == false)
     }
 
-    @Test("A list reads as plain words, and a remembered line keeps its date under it")
+    @Test("Only what is filled in shows, with the field she just made; the rest waits in Add")
+    func shownAndMissing() {
+        var client = makeListedClient(name: "Marina Costa")
+        client.preferences = ["Quiet visits"]
+        let skin = ClientFieldRows.Row(key: "skin", name: "Skin type", setting: nil, entry: nil, switchedOff: nil)
+        let found = rows(client, fields: [skin])
+        #expect(AboutClientRow.shown(found, highlighted: nil).map(\.id) == ["preferences"])
+        #expect(AboutClientRow.shown(found, highlighted: "skin").map(\.id) == ["preferences", "field.skin"])
+        #expect(AboutClientRow.missing(found).map(\.id)
+            == ["allergies", "sensitivities", "recurringRequests", "note", "field.skin"])
+    }
+
+    @Test("Allergies are one red line, the other lists are chips, and a remembered line keeps its date under it")
     func values() throws {
         var client = makeListedClient(name: "Marina Costa", importantNote: "Warm water")
         client.allergies = ["Latex", "Fragrance"]
@@ -43,7 +56,15 @@ struct AboutClientRowTests {
             "Mild stinging", since: TestClock.days(-30), recordID: UUID(), id: UUID(), to: client
         )
         let found = rows(client)
-        #expect(lines(found.first).map(\.text) == ["Latex, Fragrance"])
+        guard case .alert("Latex, Fragrance")? = found.first?.value else {
+            Issue.record("allergies are not the red line")
+            return
+        }
+        client.sensitivities = ["Mandelic acid"]
+        guard case .chips(["Mandelic acid"])? = rows(client).first(where: { $0.id == "sensitivities" })?.value else {
+            Issue.record("a list is not chips")
+            return
+        }
         let note = lines(found.first { $0.id == "note" })
         #expect(note.map(\.text) == ["Warm water", "Mild stinging"])
         #expect(note.first?.notes.isEmpty == true && note.last?.notes.count == 1)
@@ -59,8 +80,8 @@ struct AboutClientRowTests {
         )
         let client = makeListedClient(name: "Marina Costa")
         let kept = try #require(rows(client, fields: [on], sources: ["skin": TestClock.days(-1)]).last)
-        #expect(lines(kept).first?.text == "Combination" && lines(kept).first?.notes.count == 1 && !kept.isOff)
+        #expect(lines(kept).first?.text == "Combination" && kept.source != nil && !kept.isOff)
         let old = try #require(rows(client, fields: [switchedOff]).last)
-        #expect(old.isOff && lines(old).first?.notes == ["Field turned off"])
+        #expect(old.isOff && old.source == nil && lines(old).first?.text == "Combination")
     }
 }

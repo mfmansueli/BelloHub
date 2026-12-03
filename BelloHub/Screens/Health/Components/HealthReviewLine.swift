@@ -39,7 +39,7 @@ struct HealthReviewLine: View {
             )
         case .due(let dueAt)?:
             statusRow(
-                chip: StatusChip(label: "health.review.due", style: StatusPalette.attention),
+                chip: StatusChip(label: "health.review.due", style: StatusPalette.pending),
                 note: LocalizedStringResource(
                     "health.review.wasDueOn", defaultValue: "Was due on \(formatters.shortDate(dueAt))"
                 )

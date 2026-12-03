@@ -11,6 +11,8 @@ import SwiftUI
 struct ConsentRecordRow: View {
     let record: ConsentRecord
     let formatters: Formatters
+    /// Beside rows that lead with a picture (the record's Documents).
+    var showsTile = false
     let identifier: String
     let action: () -> Void
     @Environment(\.locale) private var locale
@@ -20,6 +22,8 @@ struct ConsentRecordRow: View {
             ListRowContent(
                 title: Text(verbatim: record.displayLabel(kindTitle: text(record.kind.title))), accessories: [.chevron]
             ) {
+                if showsTile { IconTile(icon: .checkCircle, area: .forms) }
+            } details: {
                 Text(spoken: detail, locale: locale)
                 if !extras.isEmpty {
                     Text(verbatim: extras).font(Typography.footnote)

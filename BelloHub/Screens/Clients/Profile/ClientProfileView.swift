@@ -105,7 +105,8 @@ struct ClientProfileView: View {
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
             .modifier(ClientAboutPresenter(
-                sheets: $about, viewModel: viewModel, vault: vault, toasts: toasts, formatters: formatters
+                sheets: $about, viewModel: viewModel, vault: vault, toasts: toasts, formatters: formatters,
+                actions: aboutActions(clientID: viewModel.clientID)
             ))
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
@@ -230,29 +231,25 @@ struct ClientProfileView: View {
         case .photos:
             ClientPhotosSection(
                 timeline: viewModel.timeline, sessions: viewModel.photoSessions, formatters: formatters, now: now,
+                hasConsent: PhotoConsentRules.latestPhotoConsent(snapshot.consents) != nil,
                 loadThumbnail: viewModel.thumbnail(for:), actions: photosActions, isPicking: $isPickingPhotos
             )
         case .info:
             ClientInfoSection(
-                snapshot: snapshot, formatters: formatters, now: now,
-                onEditDetails: { onOpen(.edit(clientID: clientID)) },
-                onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
-                fields: viewModel.fieldRows, fieldSources: viewModel.fieldSources,
-                highlightedField: viewModel.highlightedField,
-                aboutActions: aboutActions(clientID: clientID),
+                snapshot: snapshot, aboutRows: viewModel.aboutRows(formatters: formatters, locale: locale),
+                highlightedField: viewModel.highlightedField, formatters: formatters,
+                aboutActions: aboutActions(clientID: clientID), onEditDetails: { onOpen(.edit(clientID: clientID)) },
                 onOpenPlan: { onOpen(.sessionPlan(clientID: clientID, planID: $0.id)) }
             )
         case .documents:
             ClientDocumentsSection(
-                snapshot: snapshot, timeline: viewModel.timeline, formatters: formatters,
+                forms: snapshot.forms, formatters: formatters,
                 health: ClientHealthViewModel(
                     clientID: clientID, repository: vault.repository, records: vault.repository, profile: profile,
                     photos: photoProcessing, locale: locale, toasts: toasts
                 ),
                 newFormIDs: newFormIDs, links: formLinks, answers: formAnswers,
-                onOpenForm: { openHealthForm($0) }, onSendForm: sendForm,
-                onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }, onOpenLink: openLink,
-                onOpenAnswer: openAnswer, onChange: viewModel.refresh
+                actions: documentActions(clientID: clientID)
             )
         }
     }

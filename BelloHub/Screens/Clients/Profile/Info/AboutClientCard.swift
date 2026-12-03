@@ -5,140 +5,50 @@
 
 import SwiftUI
 
-/// About a client (14C): what is always true, as a table of two columns, the question and what it says. Tapping a row
-/// corrects it; a row with nothing says the one step that fills it. Her own fields come after, then "New field".
+/// About a client (D161 A1): only what she has noted. Tapping a row corrects it. Allergies are red, lists are chips,
+/// a field she switched off says so, and one Add offers everything still empty. The field she just made stays in sight,
+/// marked, so she can fill it in.
 struct AboutClientCard: View {
-    let client: Client
-    var fields: [ClientFieldRows.Row] = []
-    /// The day a field was kept from a client's answer, by key.
-    var fieldSources: [String: Date] = [:]
-    let formatters: Formatters
+    let rows: [AboutClientRow]
     /// The field she just made or filled in, marked on screen.
     var highlightedField: String?
     let actions: AboutClientActions
 
-    @Environment(\.locale) private var locale
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.legibilityWeight) private var legibilityWeight
-    @ScaledMetric(relativeTo: .subheadline) private var labelWidth: CGFloat = 112
-
-    private static let labelFont = Typography.meta
-    private static let valueFont = Typography.calloutStrong
-
-    private var title: LocalizedStringResource {
-        LocalizedStringResource("clientRecord.about.title", defaultValue: "About \(client.firstName)")
-    }
-
-    private var rows: [AboutClientRow] {
-        AboutClientRow.rows(
-            client: client, fields: fields, fieldSources: fieldSources, formatters: formatters, locale: locale
-        )
-    }
-
     var body: some View {
-        let rows = rows
-        let columns = columns(for: rows)
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            header
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(rows) { row in rowView(row, columns: columns) }
-                newFieldRow
-            }
+        let shown = AboutClientRow.shown(rows, highlighted: highlightedField)
+        Group {
+            if shown.isEmpty { empty } else { filled(shown) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientProfile.knowledge")
     }
 
-    private func columns(for rows: [AboutClientRow]) -> ValueTableColumns {
-        ValueTableColumns(
-            labels: rows.map(\.label), values: rows.flatMap(\.words), width: labelWidth, labelFont: Self.labelFont,
-            valueFont: Self.valueFont, dynamicTypeSize: dynamicTypeSize, legibilityWeight: legibilityWeight
+    private func filled(_ shown: [AboutClientRow]) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            SectionHeader(
+                title: Text("clientRecord.about.goodToRemember"),
+                trailing: .add(identifier: "clientRecord.about.add", perform: actions.add), placement: .inline,
+                identifier: "clientProfile.knowledge.header"
+            )
+            ListCard(dividerInset: Spacing.md) {
+                ForEach(shown) { row in
+                    AboutClientRowView(row: row, isHighlighted: row.isHighlighted(highlightedField)) {
+                        actions.perform(row.target)
+                    }
+                }
+            }
+            FooterNote(text: "clientRecord.about.shownNote")
+                .padding(.horizontal, Spacing.xs)
+        }
+    }
+
+    private var empty: some View {
+        EmptyState(
+            icon: .user, title: Text("clientRecord.about.empty.title"),
+            message: Text("clientRecord.about.empty.message"),
+            actions: [
+                .secondary(Text("common.add"), icon: .plus, id: "clientRecord.about.add", action: actions.add)
+            ]
         )
-    }
-
-    // MARK: - Parts
-
-    private var header: some View {
-        ListRowContent(
-            title: Text(title.localized(in: locale)), titleFont: Typography.subtitle, titleIsHeader: true
-        ) {
-            IconTile(icon: .user, area: .clients)
-        } details: {
-            Text("clientRecord.about.subtitle")
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("clientProfile.knowledge.header")
-    }
-
-    /// The whole row is the button.
-    private func rowView(_ row: AboutClientRow, columns: ValueTableColumns) -> some View {
-        Button { perform(row.target) } label: {
-            ValueTableLayout(columns: columns) {
-                Text(verbatim: row.label)
-                    .font(Self.labelFont)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-                value(row)
-            }
-            .multilineTextAlignment(.leading)
-            .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.row)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityElement(children: .combine)
-        .accessibilityHint(row.hint.map { Text($0) } ?? Text(verbatim: ""))
-        .accessibilityIdentifier("clientProfile.knowledge.\(row.id)")
-        .background { if row.isHighlighted(highlightedField) { Rectangle().fill(Palette.roseWash) } }
-        .id(row.scrollID)
-    }
-
-    @ViewBuilder
-    private func value(_ row: AboutClientRow) -> some View {
-        switch row.value {
-        case .step(let words):
-            Text(verbatim: words)
-                .font(Self.valueFont)
-                .foregroundStyle(Palette.roseText)
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        case .lines(let lines):
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                ForEach(lines) { line in lineView(line, isOff: row.isOff) }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-    }
-
-    private func lineView(_ line: AboutClientRow.Line, isOff: Bool) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: line.text)
-                .font(Self.valueFont)
-                .foregroundStyle(isOff ? Palette.ink2 : Palette.ink)
-            ForEach(line.notes, id: \.self) { note in
-                Text(spoken: note, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var newFieldRow: some View {
-        Button(action: actions.newField) {
-            AddRowLabel(title: "clientRecord.remember.newField")
-                .padding(.horizontal, Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("clientRecord.remember.newField")
-    }
-
-    private func perform(_ target: AboutClientRow.Target) {
-        switch target {
-        case .lists: actions.editLists()
-        case .note: actions.editNote()
-        case .field(let field): actions.open(field)
-        }
     }
 }
