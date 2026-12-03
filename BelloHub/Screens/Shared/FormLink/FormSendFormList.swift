@@ -71,7 +71,7 @@ struct FormSendFormList: View {
         ListCard {
             Button { viewModel.showAllForms() } label: {
                 ListRowContent(title: title(of: choice), accessories: [.chevron]) {
-                    IconTile(icon: .document, tint: .peach)
+                    IconTile(icon: .document, area: .forms)
                 } details: {
                     Text(details(of: choice))
                 } badges: {

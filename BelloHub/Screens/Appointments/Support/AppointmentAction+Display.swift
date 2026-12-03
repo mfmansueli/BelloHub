@@ -15,12 +15,12 @@ extension AppointmentAction {
         Self.icons[self] ?? .chat
     }
 
-    /// The tile of its row: green to talk, rose to book, slate for the rest (9C).
-    var tint: IconTile.Tint {
+    /// The area its row's tile shows (D158): what it opens, the record, a message or the agenda.
+    var area: IconTile.Area {
         switch self {
-        case .message, .complete: .sage
-        case .reschedule, .bookAgain, .registerVisit, .continueRecord, .openRecord: .rose
-        default: .peach
+        case .registerVisit, .continueRecord, .openRecord: .clients
+        case .message, .runningLate: .messages
+        default: .agenda
         }
     }
 

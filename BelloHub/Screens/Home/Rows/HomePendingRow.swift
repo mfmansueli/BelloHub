@@ -19,7 +19,7 @@ struct HomePendingRow: View {
         case .bookingRequests(let count):
             Button(action: onBookingRequests) {
                 HomeCountRow(
-                    icon: .calendar, tone: .sage, title: Text("home.today.requests"),
+                    icon: .calendar, area: .agenda, title: Text("home.today.requests"),
                     subtitle: Text("home.today.requests.subtitle"), count: formatters.number(count)
                 )
             }
@@ -28,7 +28,7 @@ struct HomePendingRow: View {
         case .waitlist(let count):
             NavigationLink(value: AgendaRoute.waitlist) {
                 HomeCountRow(
-                    icon: .clock, tone: .sage, title: Text("home.today.waitlist"),
+                    icon: .clock, area: .agenda, title: Text("home.today.waitlist"),
                     subtitle: Text("home.today.waitlist.subtitle"), count: formatters.number(count)
                 )
             }
@@ -36,14 +36,16 @@ struct HomePendingRow: View {
             .accessibilityIdentifier("home.today.waitlist")
         case .reminders(let count):
             NavigationLink(value: AgendaRoute.followUps(.reminders)) {
-                HomeCountRow(icon: .chat, title: Text("home.today.reminders"), count: formatters.number(count))
+                HomeCountRow(
+                    icon: .chat, area: .messages, title: Text("home.today.reminders"), count: formatters.number(count)
+                )
             }
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.today.reminders")
         case .unfinishedVisits(let count):
             NavigationLink(value: AgendaRoute.followUps(.visits)) {
                 HomeCountRow(
-                    icon: .document, tone: .peach, title: Text("home.today.unfinished"),
+                    icon: .document, area: .clients, title: Text("home.today.unfinished"),
                     count: formatters.number(count)
                 )
             }

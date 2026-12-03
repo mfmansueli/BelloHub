@@ -84,10 +84,7 @@ struct PaletteContrastTests {
         // `selectionInk`, never the action fill.
         text("action (filled progress) on bg", Palette.action, on: Palette.bg, minimum: 3),
         text("selectionInk ring on bg", Palette.selectionInk, on: Palette.bg, minimum: 3),
-        text("selectionInk ring on surface", Palette.selectionInk, on: Palette.surface, minimum: 3),
-        text("sage icon on sageBadge", Palette.sageText, on: Palette.sageBadge, minimum: 3),
-        text("peach icon on peachBadge", Palette.peachText, on: Palette.peachBadge, minimum: 3),
-        text("rose icon on roseBadge", Palette.roseText, on: Palette.roseBadge, minimum: 3)
+        text("selectionInk ring on surface", Palette.selectionInk, on: Palette.surface, minimum: 3)
     ]
 
     @Test("Every text pair reaches 4.5:1 in every appearance", arguments: Appearance.all)

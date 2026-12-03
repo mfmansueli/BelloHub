@@ -12,15 +12,20 @@ struct TeamView: View {
     private struct Plan: Identifiable {
         let id: String
         let icon: Icon
+        let area: IconTile.Area
         let title: LocalizedStringKey
         let subtitle: LocalizedStringKey
     }
 
     private static let plans = [
-        Plan(id: "book", icon: .clients, title: "team.plan.book.title", subtitle: "team.plan.book.subtitle"),
-        Plan(id: "history", icon: .document, title: "team.plan.history.title", subtitle: "team.plan.history.subtitle"),
-        Plan(id: "photos", icon: .image, title: "team.plan.photos.title", subtitle: "team.plan.photos.subtitle"),
-        Plan(id: "services", icon: .sliders, title: "team.plan.services.title", subtitle: "team.plan.services.subtitle")
+        Plan(id: "book", icon: .clients, area: .agenda, title: "team.plan.book.title",
+             subtitle: "team.plan.book.subtitle"),
+        Plan(id: "history", icon: .document, area: .clients, title: "team.plan.history.title",
+             subtitle: "team.plan.history.subtitle"),
+        Plan(id: "photos", icon: .image, area: .clients, title: "team.plan.photos.title",
+             subtitle: "team.plan.photos.subtitle"),
+        Plan(id: "services", icon: .sliders, area: .rest, title: "team.plan.services.title",
+             subtitle: "team.plan.services.subtitle")
     ]
 
     init() {}
@@ -49,7 +54,7 @@ struct TeamView: View {
             ListCard(dividerInset: 72) {
                 ForEach(Self.plans) { plan in
                     HStack(spacing: Spacing.row) {
-                        IconTile(icon: plan.icon, tint: .rose)
+                        IconTile(icon: plan.icon, area: plan.area)
                         VStack(alignment: .leading, spacing: Spacing.xxs) {
                             Text(plan.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                             Text(plan.subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)

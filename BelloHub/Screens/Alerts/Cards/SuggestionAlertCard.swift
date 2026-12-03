@@ -18,7 +18,7 @@ struct SuggestionAlertCard: View {
         let when = "\(formatters.weekdayDayMonth(suggestion.startsAt)), \(formatters.time(suggestion.startsAt))"
         let until = formatters.time(suggestion.expiresAt)
         AlertCard(
-            icon: .clock, tone: .sage,
+            icon: .clock, area: .agenda,
             title: Text(spoken: LocalizedStringResource(
                 "alerts.suggestion.title", defaultValue: "Time suggested to \(who)"
             ), locale: locale),

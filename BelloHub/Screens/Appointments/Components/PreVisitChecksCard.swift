@@ -118,7 +118,7 @@ struct PreVisitChecksCard: View {
         if !lines.isEmpty { Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true) }
         Button(action: onOpenHealth) {
             ListRowContent(title: Text("consent.title.edit"), accessories: [.chevron]) {
-                IconTile(icon: .shield, tint: .sage)
+                IconTile(icon: .shield, area: .clients)
             } details: {
                 Text(spoken: LocalizedStringResource(
                     "health.consent.signedOn", defaultValue: "Signed · \(formatters.recentDate(signed, now: now))"

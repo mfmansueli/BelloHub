@@ -16,7 +16,7 @@ struct HomePageOfflineCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             IconBesideText {
-                IconTile(icon: .globe, tint: .rose)
+                IconTile(icon: .globe, area: .agenda)
             } words: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("home.pageOffline.title")

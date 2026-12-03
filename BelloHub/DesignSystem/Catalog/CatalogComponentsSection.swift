@@ -25,9 +25,9 @@ struct CatalogComponentsSection: View {
                 row("Ana Costa", status: StatusPalette.confirmed, label: "catalog.sample.confirmed")
             }
             FittingRow(spacing: Spacing.sm, fillsWidth: true) {
-                InsightTile(icon: .calendar, value: "12", label: "catalog.sample.tile.visits", tone: .sage)
-                InsightTile(icon: .clock, value: "3", label: "catalog.sample.tile.waitlist", tone: .rose)
-                InsightTile(icon: .repeatArrows, value: "3", label: "catalog.sample.tile.winback", tone: .peach)
+                InsightTile(icon: .calendar, area: .agenda, value: "12", label: "catalog.sample.tile.visits")
+                InsightTile(icon: .clock, area: .agenda, value: "3", label: "catalog.sample.tile.waitlist")
+                InsightTile(icon: .repeatArrows, area: .clients, value: "3", label: "catalog.sample.tile.winback")
             }
             InlineNotice(style: .safety, title: "catalog.sample.noticeTitle", message: "catalog.sample.noticeMessage")
             StatusLine(text: Text("catalog.sample.infoTitle"), icon: .info)

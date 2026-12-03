@@ -175,15 +175,15 @@ struct ClientEditView: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if viewModel.original?.isArchived == true {
                 ActionRow(
-                    icon: .box, title: Text(restoreTitle), subtitle: Text("clientEdit.restore.subtitle"),
-                    tone: .sage, showsChevron: false, identifier: "clientEdit.restoreRow",
-                    action: { viewModel.setArchived(false) }
+                    icon: .box, area: .clients, title: Text(restoreTitle),
+                    subtitle: Text("clientEdit.restore.subtitle"), showsChevron: false,
+                    identifier: "clientEdit.restoreRow", action: { viewModel.setArchived(false) }
                 )
             } else {
                 ActionRow(
-                    icon: .box, title: Text(archiveRowTitle), subtitle: Text("clientEdit.archive.subtitle"),
-                    tone: .peach, showsChevron: false, identifier: "clientEdit.archiveRow",
-                    action: { confirmsArchive = true }
+                    icon: .box, area: .clients, title: Text(archiveRowTitle),
+                    subtitle: Text("clientEdit.archive.subtitle"), showsChevron: false,
+                    identifier: "clientEdit.archiveRow", action: { confirmsArchive = true }
                 )
                 .anchoredConfirmation(archiveTitle, isPresented: $confirmsArchive) {
                     Button { viewModel.setArchived(true) } label: { Text("clientEdit.archive.confirm") }
@@ -194,12 +194,13 @@ struct ClientEditView: View {
                 }
             }
             ActionRow(
-                icon: .clients, title: "clientEdit.merge.title", subtitle: Text("clientEdit.merge.subtitle"),
-                tone: .rose, identifier: "clientEdit.mergeRow", action: { showsMerge = true }
+                icon: .clients, area: .clients, title: "clientEdit.merge.title",
+                subtitle: Text("clientEdit.merge.subtitle"), identifier: "clientEdit.mergeRow",
+                action: { showsMerge = true }
             )
             ActionRow(
-                icon: .share, title: "clientEdit.exportData.title", subtitle: Text("clientEdit.exportData.subtitle"),
-                tone: .peach, identifier: "clientEdit.exportDataRow",
+                icon: .share, area: .clients, title: "clientEdit.exportData.title",
+                subtitle: Text("clientEdit.exportData.subtitle"), identifier: "clientEdit.exportDataRow",
                 action: { recordSheet = .exportRecord(clientID: clientID) }
             )
             ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName) { _ in onDeleted() }

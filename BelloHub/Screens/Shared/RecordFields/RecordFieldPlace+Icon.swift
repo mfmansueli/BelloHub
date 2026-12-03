@@ -12,11 +12,4 @@ extension RecordFieldPlace {
         case .visit: .calendar
         }
     }
-
-    var tint: IconTile.Tint {
-        switch self {
-        case .client: .peach
-        case .visit: .sage
-        }
-    }
 }

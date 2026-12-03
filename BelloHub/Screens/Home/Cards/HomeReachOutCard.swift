@@ -23,7 +23,7 @@ struct HomeReachOutCard: View {
                 ForEach(reachOut.preview) { row in preview(row).motionRow() }
                 NavigationLink(value: AgendaRoute.followUps(.all)) {
                     HomeCountRow(
-                        icon: .repeatArrows, tone: .peach, title: Text("home.reachOut.open"),
+                        icon: .repeatArrows, area: .messages, title: Text("home.reachOut.open"),
                         count: formatters.number(reachOut.count)
                     )
                 }

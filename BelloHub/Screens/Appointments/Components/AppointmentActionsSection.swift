@@ -21,7 +21,7 @@ struct AppointmentActionsSection: View {
                     ForEach(safe, id: \.self) { action in
                         button(action) {
                             SettingsRow(
-                                icon: action.icon, tint: action.tint, title: Text(action.title),
+                                icon: action.icon, area: action.area, title: Text(action.title),
                                 showsChevron: action.opensSomething
                             )
                         }

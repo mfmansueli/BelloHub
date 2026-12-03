@@ -148,7 +148,7 @@ struct FormResponseReviewContentView: View {
         ListCard {
             Button { sheet = .remember } label: {
                 ListRowContent(title: rememberTitle, accessories: [.chevron]) {
-                    IconTile(icon: .user, tint: .neutral)
+                    IconTile(icon: .user, area: .clients)
                 } details: {
                     Text(spoken: rememberDetail, locale: locale)
                 }

@@ -20,7 +20,7 @@ struct NewFormSheet: View {
                 ListCard {
                     Button { onPick(nil) } label: {
                         SettingsRow(
-                            icon: .plus, tint: .neutral, title: Text("formsNew.blank"),
+                            icon: .plus, area: .forms, title: Text("formsNew.blank"),
                             subtitle: Text("formsNew.blank.hint"), showsChevron: true
                         )
                     }
@@ -33,7 +33,7 @@ struct NewFormSheet: View {
                             ForEach(templates) { template in
                                 Button { onPick(template) } label: {
                                     SettingsRow(
-                                        icon: .document, tint: .neutral, title: Text(verbatim: template.form.title),
+                                        icon: .document, area: .forms, title: Text(verbatim: template.form.title),
                                         subtitle: Text(verbatim: summary(template)),
                                         showsChevron: true
                                     )

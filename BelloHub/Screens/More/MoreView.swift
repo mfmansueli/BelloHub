@@ -107,21 +107,21 @@ struct MoreView: View {
             ListCard(dividerInset: 72) {
                 link(.plan, identifier: "more.planRow") {
                     SettingsRow(
-                        icon: .star, tint: .rose, title: Text("more.row.plan"), subtitle: planSubtitle,
+                        icon: .star, area: .rest, title: Text("more.row.plan"), subtitle: planSubtitle,
                         showsChevron: true
                     )
                 }
                 link(.notifications, identifier: "more.notificationsRow") {
-                    SettingsRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
+                    SettingsRow(icon: .bell, area: .rest, title: Text("more.row.notifications"), showsChevron: true)
                 }
                 link(.integrations, identifier: "more.integrationsRow") {
-                    SettingsRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
+                    SettingsRow(icon: .link, area: .rest, title: Text("more.row.integrations"), showsChevron: true)
                 }
                 link(.privacy, identifier: "more.privacyRow") {
-                    SettingsRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
+                    SettingsRow(icon: .shield, area: .rest, title: Text("more.row.privacy"), showsChevron: true)
                 }
                 link(.help, identifier: "more.helpRow") {
-                    SettingsRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
+                    SettingsRow(icon: .help, area: .rest, title: Text("more.row.help"), showsChevron: true)
                 }
             }
         }
@@ -134,25 +134,25 @@ struct MoreView: View {
             sectionHeader(Text("more.section.business"))
             ListCard(dividerInset: 72) {
                 link(.services, identifier: "more.servicesRow") {
-                    SettingsRow(icon: .scissors, tint: .rose, title: Text("more.row.services"), showsChevron: true)
+                    SettingsRow(icon: .scissors, area: .rest, title: Text("more.row.services"), showsChevron: true)
                 }
                 link(.products, identifier: "more.productsRow") {
-                    SettingsRow(icon: .box, tint: .peach, title: Text("more.row.products"), showsChevron: true)
+                    SettingsRow(icon: .box, area: .rest, title: Text("more.row.products"), showsChevron: true)
                 }
                 link(.bookingPage, identifier: "more.bookingPageRow") {
                     SettingsRow(
-                        icon: .globe, tint: .sage, title: Text("more.row.bookingPage"),
+                        icon: .globe, area: .agenda, title: Text("more.row.bookingPage"),
                         subtitle: bookingPageSubtitle, showsChevron: true
                     )
                 }
                 link(.availability, identifier: "more.availabilityRow") {
                     SettingsRow(
-                        icon: .clock, tint: .sage, title: Text("more.row.availability"),
+                        icon: .clock, area: .agenda, title: Text("more.row.availability"),
                         subtitle: availabilitySubtitle, showsChevron: true
                     )
                 }
                 link(.credentials, identifier: "more.credentialsRow") {
-                    SettingsRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
+                    SettingsRow(icon: .star, area: .rest, title: Text("more.row.credentials"), showsChevron: true)
                 }
             }
         }
@@ -165,7 +165,7 @@ struct MoreView: View {
             ListCard(dividerInset: 72) {
                 link(.quickReplies, identifier: "more.quickRepliesRow") {
                     SettingsRow(
-                        icon: .chat, tint: .sage, title: Text("more.row.quickReplies"),
+                        icon: .chat, area: .messages, title: Text("more.row.quickReplies"),
                         subtitle: Text("more.row.quickReplies.subtitle"), showsChevron: true
                     )
                 }
@@ -183,31 +183,31 @@ struct MoreView: View {
                 // Etiquetas and Importar clientes, as the approved prototype orders them.
                 link(.formTemplates, identifier: "more.formsRow") {
                     SettingsRow(
-                        icon: .document, tint: .peach, title: Text("more.row.forms"),
+                        icon: .document, area: .forms, title: Text("more.row.forms"),
                         subtitle: Text("forms.moreRow.subtitle"), badge: formsToSee, showsChevron: true
                     )
                 }
                 link(.recordTemplate, identifier: "more.recordFieldsRow") {
                     SettingsRow(
-                        icon: .sliders, tint: .sage, title: Text("more.row.recordFields"),
+                        icon: .sliders, area: .clients, title: Text("more.row.recordFields"),
                         subtitle: Text("more.row.recordFields.subtitle"), showsChevron: true
                     )
                 }
                 link(.personalization, identifier: "more.personalizationRow") {
                     SettingsRow(
-                        icon: .list, tint: .peach, title: Text("more.row.personalization"),
+                        icon: .list, area: .clients, title: Text("more.row.personalization"),
                         subtitle: Text("more.row.personalization.subtitle"), showsChevron: true
                     )
                 }
                 link(.tags, identifier: "more.tagsRow") {
                     SettingsRow(
-                        icon: .tag, tint: .rose, title: Text("more.row.tags"),
+                        icon: .tag, area: .clients, title: Text("more.row.tags"),
                         subtitle: Text("more.row.tags.subtitle"), showsChevron: true
                     )
                 }
                 Button { showsImport = true } label: {
                     SettingsRow(
-                        icon: .download, tint: .peach, title: Text("more.row.import"),
+                        icon: .download, area: .clients, title: Text("more.row.import"),
                         subtitle: Text("more.row.import.subtitle"), showsChevron: true
                     )
                 }
@@ -223,12 +223,12 @@ struct MoreView: View {
             ListCard(dividerInset: 72) {
                 link(.account, identifier: "more.accountRow") {
                     SettingsRow(
-                        icon: .user, tint: .neutral, title: Text("more.row.account"),
+                        icon: .user, area: .rest, title: Text("more.row.account"),
                         subtitle: Text("more.row.account.subtitle"), showsChevron: true
                     )
                 }
                 Button { lock.lockNow() } label: {
-                    SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                    SettingsRow(icon: .lock, area: .rest, title: Text("more.lockNow"))
                 }
                 .accessibilityIdentifier("more.lockNowButton")
             }

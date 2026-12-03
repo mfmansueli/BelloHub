@@ -9,7 +9,7 @@ import SwiftUI
 /// waiting. The day and the kind, what it is, one line of what it says, and "To see" or "To review" while it is new.
 struct RecordEventRow: View {
     let icon: Icon
-    let tint: IconTile.Tint
+    let area: IconTile.Area
     let dayAndKind: String
     let title: Text
     var detail: String?
@@ -42,7 +42,7 @@ struct RecordEventRow: View {
 
     var body: some View {
         RecordTimelineRow(
-            icon: icon, tint: tint, heading: dayAndKind, identifier: identifier, hint: hint, onOpen: onOpen,
+            icon: icon, area: area, heading: dayAndKind, identifier: identifier, hint: hint, onOpen: onOpen,
             details: {
                 title.foregroundStyle(Palette.ink)
                 if let detail { Text(verbatim: detail) }
@@ -56,12 +56,13 @@ struct RecordEventRow: View {
 #Preview {
     ListCard {
         RecordEventRow(
-            icon: .chat, tint: .peach, dayAndKind: "yesterday · Check-in", title: Text(verbatim: "A little irritated"),
+            icon: .chat, area: .messages, dayAndKind: "yesterday · Check-in",
+            title: Text(verbatim: "A little irritated"),
             detail: "“It stung a bit with my usual moisturizer.”", chip: .toSee, identifier: "preview.checkin",
             onOpen: {}
         )
         RecordEventRow(
-            icon: .shield, tint: .sage, dayAndKind: "3 Mar 2025 · Health form",
+            icon: .shield, area: .forms, dayAndKind: "3 Mar 2025 · Health form",
             title: Text(verbatim: "Health form answers"), detail: "Sent by the client", identifier: "preview.form",
             onOpen: nil
         )

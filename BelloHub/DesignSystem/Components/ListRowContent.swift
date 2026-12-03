@@ -102,11 +102,15 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .alignmentGuide(.rowText) { $0[.leading] }
             if !stacksFigures {
                 figures
                 endIcons
             }
         }
+        // A native list starts the row's separator at the row's first text, which is the initials of an avatar with
+        // no photo and the name of one with a photo (owner, 2026-12-03). Always the words, whatever leads them.
+        .alignmentGuide(.listRowSeparatorLeading) { $0[.rowText] }
     }
 
     /// At the accessibility text sizes: the leading picture, and the end icons and the chevron at the trailing side of

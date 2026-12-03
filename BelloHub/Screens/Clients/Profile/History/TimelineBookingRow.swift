@@ -10,7 +10,7 @@ import SwiftUI
 /// treatment that happened.
 struct TimelineBookingRow: View {
     let icon: Icon
-    let tint: IconTile.Tint
+    let area: IconTile.Area
     let appointment: Appointment
     let formatters: Formatters
     let now: Date
@@ -20,7 +20,7 @@ struct TimelineBookingRow: View {
 
     var body: some View {
         RecordTimelineRow(
-            icon: icon, tint: tint, heading: dayAndStatus, headingColor: ink,
+            icon: icon, area: area, heading: dayAndStatus, headingColor: ink,
             identifier: "clientRecord.booking.\(appointment.id.uuidString)", onOpen: nil, details: {
                 Text(verbatim: appointment.serviceName)
             }, badges: {

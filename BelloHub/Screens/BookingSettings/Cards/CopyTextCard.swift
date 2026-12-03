@@ -9,6 +9,7 @@ import SwiftUI
 /// and a Copy button that says "Copied" for a moment after it worked.
 struct CopyTextCard: View {
     let icon: Icon
+    let area: IconTile.Area
     let title: LocalizedStringKey
     var subtitle: LocalizedStringKey?
     let text: String
@@ -19,7 +20,7 @@ struct CopyTextCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             HStack(alignment: .top, spacing: Spacing.row) {
-                IconTile(icon: icon, tint: .rose)
+                IconTile(icon: icon, area: area)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     if let subtitle { Text(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2) }

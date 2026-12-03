@@ -19,13 +19,13 @@ struct RecordTimelineLine: View {
     var body: some View {
         switch item.content {
         case .visit(let visit):
-            VisitTimelineRow(icon: tile.icon, tint: tile.tint, visit: visit, formatters: formatters, now: now,
+            VisitTimelineRow(icon: tile.icon, area: tile.area, visit: visit, formatters: formatters, now: now,
                              loadThumbnail: loadThumbnail, onOpen: { actions.openVisit(visit) })
         case .pendingRecord(let appointment):
-            TimelineBookingRow(icon: tile.icon, tint: tile.tint, appointment: appointment, formatters: formatters,
+            TimelineBookingRow(icon: tile.icon, area: tile.area, appointment: appointment, formatters: formatters,
                                now: now, onRecord: { actions.fillPending(appointment) })
         case .notHeld(let appointment):
-            TimelineBookingRow(icon: tile.icon, tint: tile.tint, appointment: appointment, formatters: formatters,
+            TimelineBookingRow(icon: tile.icon, area: tile.area, appointment: appointment, formatters: formatters,
                                now: now)
         case .incident(let incident):
             incidentRow(incident)
@@ -66,7 +66,7 @@ struct RecordTimelineLine: View {
         hint: LocalizedStringKey? = nil, onOpen: (() -> Void)?
     ) -> some View {
         RecordEventRow(
-            icon: tile.icon, tint: tile.tint, dayAndKind: day, title: title, detail: detail, chip: chip,
+            icon: tile.icon, area: tile.area, dayAndKind: day, title: title, detail: detail, chip: chip,
             identifier: identifier, hint: hint, onOpen: onOpen
         )
     }
@@ -96,7 +96,7 @@ struct RecordTimelineLine: View {
 
     private func incidentRow(_ incident: Incident) -> some View {
         RecordTimelineRow(
-            icon: tile.icon, tint: tile.tint,
+            icon: tile.icon, area: tile.area,
             heading: dayAndKind("clientRecord.timeline.kind.reaction", incident.occurredAt),
             identifier: "recordHistory.incident.\(incident.id.uuidString)", hint: "incident.row.openHint",
             onOpen: { actions.openIncident(incident) }, details: {
@@ -116,7 +116,7 @@ struct RecordTimelineLine: View {
     /// later visit.
     private func changeRow(_ change: RecordChange, firstName: String) -> some View {
         RecordTimelineRow(
-            icon: tile.icon, tint: tile.tint,
+            icon: tile.icon, area: tile.area,
             heading: RecordChangeWording.title(change, firstName: firstName, locale: locale),
             identifier: "clientRecord.timeline.change.\(change.key)",
             label: Text(verbatim: RecordChangeWording.spoken(
@@ -170,17 +170,17 @@ struct RecordTimelineLine: View {
 
     // MARK: - Tile
 
-    private var tile: (icon: Icon, tint: IconTile.Tint) {
+    private var tile: (icon: Icon, area: IconTile.Area) {
         switch item.content {
-        case .visit: (.calendar, .sage)
-        case .pendingRecord: (.compose, .peach)
-        case .notHeld: (.close, .neutral)
-        case .incident: (.alert, .rose)
-        case .checkin, .waitingCheckin: (.chat, .peach)
-        case .healthForm: (.shield, .sage)
-        case .formAnswer: (.document, .rose)
-        case .formLink: (.link, .neutral)
-        case .change: (.user, .neutral)
+        case .visit: (.calendar, .clients)
+        case .pendingRecord: (.compose, .clients)
+        case .notHeld: (.close, .agenda)
+        case .incident: (.alert, .clients)
+        case .checkin, .waitingCheckin: (.chat, .messages)
+        case .healthForm: (.shield, .forms)
+        case .formAnswer: (.document, .forms)
+        case .formLink: (.link, .forms)
+        case .change: (.user, .clients)
         }
     }
 }

@@ -18,7 +18,7 @@ import SwiftUI
 /// and success, `peach…` is the cool slate of the third family. DESIGN.md has the table.
 ///
 /// Roles are kept apart on purpose: brand identity (`rose`, `sage`, `ivory`, `brandMark`), neutral surfaces and
-/// foregrounds, the primary action, selection, the brand families (card fill, badge, accent) and the semantic
+/// foregrounds, the primary action, selection, the brand families (card fill, accent) and the semantic
 /// statuses (amber, coral), which never borrow a decorative family color.
 ///
 /// Ink-on-surface rules the tests encode: `ink3` is for icons only (never text); `sage` and `rose` fills never sit
@@ -71,20 +71,15 @@ enum Palette {
     /// The mark's tile: the app icon's own (`BrandPalette.tile`), the icon's sage until the icon is redrawn.
     static let brandMark = BrandPalette.tile
 
-    // MARK: Brand families: card fills, text on them, badges
+    // MARK: Brand families: card fills, text on them
 
-    /// Solid fills of insight tiles and empty-state shapes (green, slate, orange). Decorative against the page (they
+    /// Solid fills of empty-state shapes (green, slate, orange). Decorative against the page (they
     /// need no 3:1 there); text on them is `onBrandCard`.
     static let sageFill = Color(light: 0xC9E8D3, dark: 0x1F4A30)
     static let peachFill = Color(light: 0xD3D8E6, dark: 0x2A3045)
     static let roseFill = Color(light: 0xFFC4A8, dark: 0x6A2E14)
     /// Text on a brand card fill.
     static let onBrandCard = Color(light: 0x141414, dark: 0xF5F5F4, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
-    /// Icon discs on a brand card: white with the dark family accent in light, a deeper family surface with the light
-    /// family accent in dark (never a generic black circle). The icon is the family's `…Text` token.
-    static let sageBadge = Color(light: 0xFFFFFF, dark: 0x163322)
-    static let peachBadge = Color(light: 0xFFFFFF, dark: 0x222638)
-    static let roseBadge = Color(light: 0xFFFFFF, dark: 0x4A2414)
 
     // MARK: Orange family (named rose)
 

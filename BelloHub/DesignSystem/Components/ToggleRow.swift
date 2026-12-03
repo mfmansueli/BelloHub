@@ -17,9 +17,9 @@ struct ToggleRow: View {
     var spokenTitle: String?
     /// The same for the line under it (the patch-test hours on the service form, AUD-2).
     var spokenSubtitle: String?
-    /// A sage tile before the words, as in a settings list (the booking page switch, the Apple Calendar switch). Hidden
-    /// at the accessibility sizes, where the words need the width more than a decoration does.
-    var icon: Icon?
+    /// The tile before the words, in its area's color, as in a settings list (the Apple Calendar switch). Hidden at the
+    /// accessibility sizes, where the words need the width more than a decoration does.
+    var tile: IconTile?
     /// False when the row sits in a card or a stack that already pads its content, so the words line up with what is
     /// above and under them instead of starting a second inset in.
     var insetsContent = true
@@ -56,7 +56,7 @@ struct ToggleRow: View {
         } else {
             Toggle(isOn: $isOn) {
                 HStack(spacing: Spacing.row) {
-                    if let icon { IconTile(icon: icon, tint: .sage).accessibilityHidden(true) }
+                    if let tile { tile }
                     words
                 }
             }

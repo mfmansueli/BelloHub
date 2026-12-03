@@ -134,7 +134,7 @@ struct SavedStepView: View {
         switch step {
         case .createPost:
             SavedStepRow(
-                icon: .photoStack, tint: .rose, title: Text("visitForm.next.createPost"),
+                icon: .photoStack, area: .clients, title: Text("visitForm.next.createPost"),
                 subtitle: Text("visitForm.next.createPost.detail"), identifier: "treatmentFlow.saved.createPost",
                 action: { postRequest = post }, pictures: {
                     if let before = viewModel.pair.before, let after = viewModel.pair.after {
@@ -144,13 +144,13 @@ struct SavedStepView: View {
             )
         case .sendAftercare:
             SavedStepRow(
-                icon: .chat, tint: .sage, title: Text("visitForm.next.aftercare"),
+                icon: .chat, area: .messages, title: Text("visitForm.next.aftercare"),
                 subtitle: Text("visitForm.next.aftercare.detail"), identifier: "treatmentFlow.saved.sendAftercare"
             ) {
                 if let id = viewModel.visitAppointmentID { onBook(.message(appointmentID: id, suggested: .aftercare)) }
             }
         case .bookReturn:
-            SavedStepRow(icon: .calendar, tint: .rose, title: Text("visitForm.saved.book"), subtitle: returnDetail,
+            SavedStepRow(icon: .calendar, area: .agenda, title: Text("visitForm.saved.book"), subtitle: returnDetail,
                     identifier: "treatmentFlow.next.bookButton") {
                 onBook(.newAppointment(
                     clientID: viewModel.clientID, startsAt: viewModel.suggestedDate(calendar: calendar),
@@ -158,18 +158,18 @@ struct SavedStepView: View {
                 ))
             }
         case .markDone:
-            SavedStepRow(icon: .check, tint: .sage, title: Text("appointment.action.complete"),
+            SavedStepRow(icon: .check, area: .agenda, title: Text("appointment.action.complete"),
                     subtitle: markDoneDetail, identifier: "treatmentFlow.saved.completeBooking") {
                 viewModel.completeBooking()
             }
             .buttonLoading(viewModel.bookingCompletion == .working)
         case .logReaction:
-            SavedStepRow(icon: .alert, tint: .rose, title: Text("alerts.mailbox.checkin.logReaction"),
+            SavedStepRow(icon: .alert, area: .clients, title: Text("alerts.mailbox.checkin.logReaction"),
                     subtitle: Text("visitForm.next.reaction.detail"), identifier: "treatmentFlow.saved.logReaction") {
                 onRecordSheet(viewModel.reactionSheet)
             }
         case .remindTomorrow:
-            SavedStepRow(icon: .bell, tint: .peach, title: remindTitle,
+            SavedStepRow(icon: .bell, area: .messages, title: remindTitle,
                     subtitle: reminded ? Text("treatmentFlow.saved.reaction.reminded") : nil,
                     identifier: reminded ? "treatmentFlow.saved.reminded" : "treatmentFlow.saved.remindTomorrow",
                     isDone: reminded) { remind() }

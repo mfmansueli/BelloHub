@@ -130,7 +130,7 @@ struct CredentialsContentView: View {
                 ? LocalizedStringResource("credentials.show.on") : LocalizedStringResource("credentials.show.off"))
                 .resolved(in: locale),
             isOn: Binding(get: { viewModel.showsOnPage }, set: { viewModel.setShowsOnPage($0) }),
-            identifier: "credentials.showToggle", icon: .globe, insetsContent: false
+            identifier: "credentials.showToggle", tile: IconTile(icon: .globe, area: .rest), insetsContent: false
         )
         .frame(minHeight: 64)
         .listRowBackground(Palette.surface)

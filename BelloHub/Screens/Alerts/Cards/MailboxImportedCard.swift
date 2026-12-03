@@ -15,7 +15,7 @@ struct MailboxImportedCard: View {
 
     var body: some View {
         AlertCard(
-            icon: .document, tone: .sage, title: title,
+            icon: .document, area: .forms, title: title,
             message: Text("alerts.mailbox.imported.added"),
             identifier: "alerts.mailbox.imported.\(form.id)"
         ) {

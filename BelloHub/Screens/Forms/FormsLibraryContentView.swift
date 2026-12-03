@@ -103,7 +103,7 @@ struct FormsLibraryContentView: View {
         Button { viewModel.host.create() } label: {
             HStack(spacing: Spacing.sm) {
                 Text("forms.create")
-                if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), tint: .neutral) }
+                if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true) }
             }
         }
         .buttonStyle(.belloPrimary)
@@ -134,7 +134,7 @@ struct FormsLibraryContentView: View {
             ListCard {
                 Button { viewModel.host.route = .health } label: {
                     SettingsRow(
-                        icon: .shield, tint: .sage, title: Text("forms.health.title"),
+                        icon: .shield, area: .forms, title: Text("forms.health.title"),
                         subtitle: Text(verbatim: healthSubtitle), showsChevron: true
                     )
                 }

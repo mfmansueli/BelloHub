@@ -5,33 +5,12 @@
 
 import SwiftUI
 
-/// One alert of the Alerts tab: a tinted icon, a title, a sentence and one action. The whole card is read as one
-/// element for VoiceOver, with its action reachable inside it.
+/// One alert of the Alerts tab: an icon in its area's color, a title, a sentence and one action. The whole card is read
+/// as one element for VoiceOver, with its action reachable inside it.
 struct AlertCard<Action: View>: View {
-    enum Tone {
-        case sage
-        case rose
-        case peach
-
-        fileprivate var wash: Color {
-            switch self {
-            case .sage: Palette.sageWash
-            case .rose: Palette.roseWash
-            case .peach: Palette.peachWash
-            }
-        }
-
-        fileprivate var accent: Color {
-            switch self {
-            case .sage: Palette.sageText
-            case .rose: Palette.roseDeepText
-            case .peach: Palette.peachText
-            }
-        }
-    }
-
     let icon: Icon
-    let tone: Tone
+    /// The area the alert is about (D158); what is wrong or urgent is in its words.
+    let area: IconTile.Area
     let title: Text
     let message: Text
     /// On the combined text element, never on the card: the action inside keeps its own identifier.
@@ -45,9 +24,9 @@ struct AlertCard<Action: View>: View {
             header {
                 Image(icon: icon)
                     .iconFont(16, weight: .medium)
-                    .foregroundStyle(tone.accent)
+                    .foregroundStyle(area.icon)
                     .iconFrame(36)
-                    .background(tone.wash, in: Circle())
+                    .background(area.wash, in: Circle())
                     .accessibilityHidden(true)
                 // Grows to fit every line: a long name and a long weekday (pt-BR, de) take three lines.
                 VStack(alignment: .leading, spacing: Spacing.xs) {

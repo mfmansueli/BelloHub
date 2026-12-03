@@ -32,7 +32,7 @@ struct IconBesideText<Icon: View, Words: View>: View {
 #if DEBUG
 #Preview {
     IconBesideText {
-        IconTile(icon: .globe, tint: .rose)
+        IconTile(icon: .globe, area: .agenda)
     } words: {
         Text(verbatim: "Deine Buchungsseite ist noch nicht online").font(Typography.bodyStrong)
     }

@@ -239,8 +239,8 @@ struct AppointmentContentView: View {
     private func noShowHistoryRow(_ visit: VisitContext) -> some View {
         NavigationLink(value: AgendaRoute.noShowHistory(clientID: visit.client.id)) {
             ListRowContent(title: Text("appointment.noShowHistory.title"), accessories: [.chevron]) {
-                IconTile(icon: .clock, tint: .sage)
-            }
+                IconTile(icon: .clock, area: .agenda)
+            } details: {}
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .belloCard(cornerRadius: Radius.tile, elevation: .e1)

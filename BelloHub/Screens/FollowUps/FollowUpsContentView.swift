@@ -126,7 +126,7 @@ struct FollowUpsContentView: View {
 
     private func requestsRow(_ count: Int) -> some View {
         HomeCountRow(
-            icon: .calendar, tone: .sage, title: Text("home.today.requests"),
+            icon: .calendar, area: .agenda, title: Text("home.today.requests"),
             subtitle: Text("home.today.requests.subtitle"), count: formatters.number(count)
         )
     }

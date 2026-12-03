@@ -41,7 +41,7 @@ struct BookingActivityCards: View {
     private func card(_ item: BookingActivity.Item) -> some View {
         AlertCard(
             icon: icon(item.kind),
-            tone: item.kind == .cancelled || item.kind == .late || item.atNoShowLimit ? .peach : .sage,
+            area: .agenda,
             title: Text(message(item).localized(in: locale)),
             message: Text(spoken: when(item), locale: locale),
             identifier: "alerts.activity.\(item.id)"

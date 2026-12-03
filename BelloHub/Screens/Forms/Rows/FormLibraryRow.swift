@@ -16,7 +16,7 @@ struct FormLibraryRow: View {
 
     var body: some View {
         ListRowContent(title: Text(verbatim: form.title), accessories: [.chevron]) {
-            IconTile(icon: .document, tint: .peach)
+            IconTile(icon: .document, area: .forms)
         } details: {
             Text(verbatim: FormsWording.librarySummary(form, responses: responses, locale: locale))
         } badges: {

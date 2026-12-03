@@ -65,7 +65,7 @@ struct VisitsToCloseContent: View {
         let time = BidiIsolate.wrapLeftToRight(formatters.time(visit.startsAt))
         let isClosing = viewModel.closingIDs.contains(visit.id)
         return AlertCard(
-            icon: .clock, tone: .peach, title: Text(verbatim: clientNames[visit.clientID] ?? ""),
+            icon: .clock, area: .agenda, title: Text(verbatim: clientNames[visit.clientID] ?? ""),
             message: Text(spoken: LocalizedStringResource(
                 "toClose.card.message", defaultValue: "\(service) · \(day), \(time). Still marked as booked."
             ), locale: locale),

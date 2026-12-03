@@ -22,7 +22,7 @@ struct ClientWhatsAppSection: View {
                     )
                 } label: {
                     SettingsRow(
-                        icon: .chat, tint: .sage, title: Text("clientWhatsApp.title"), subtitle: subtitle,
+                        icon: .chat, area: .messages, title: Text("clientWhatsApp.title"), subtitle: subtitle,
                         showsChevron: true
                     )
                 }
