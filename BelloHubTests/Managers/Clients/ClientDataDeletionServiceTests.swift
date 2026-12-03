@@ -78,6 +78,35 @@ struct ClientDataDeletionServiceTests {
         #expect(await Wait.until { await server.writes.contains("cancelFormLink:\(link.wireID)") })
     }
 
+    @Test("When her links cannot be read nothing is deleted or queued, and trying again deletes and ends them")
+    func unreadableLinks() async throws {
+        let rig = InboxRig(repository: FakeInboxRepository())
+        defer { rig.cleanUp() }
+        await rig.start()
+        let repository = try #require(rig.vault.repository)
+        let clientID = try await seed(rig)
+        let link = makeFormLink(clientID: clientID, createdAt: TestClock.now)
+        try await repository.save(link)
+        var fails = true
+        let service = ClientDataDeletionService(vault: rig.vault, queue: rig.queue, readLinks: { repository in
+            if fails { throw VaultRepositoryError.unreadable }
+            return try await repository.formLinks()
+        })
+
+        await #expect(throws: VaultRepositoryError.unreadable) { try await service.deleteClientData(clientID: clientID) }
+
+        #expect(try await repository.client(id: clientID) != nil && !service.isDeleting)
+        #expect(rig.queue.pending.isEmpty)
+        #expect(await rig.repository.writes.isEmpty)
+
+        fails = false
+        try await service.deleteClientData(clientID: clientID)
+
+        #expect(try await repository.client(id: clientID) == nil)
+        let server = rig.repository
+        #expect(await Wait.until { await server.writes.contains("cancelFormLink:\(link.wireID)") })
+    }
+
     @Test("Offline, the server deletion waits in the queue, survives a relaunch and is sent when the server answers")
     func offlineReplay() async throws {
         let rig = InboxRig(repository: FakeInboxRepository())
