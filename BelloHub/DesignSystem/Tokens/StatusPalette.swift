@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// Area-specific colors for appointment and client status, kept out of `Palette` so the core
-/// tokens stay small. One tone table for every status of the app (D140b, DESIGN.md "Status tones"): finished is
-/// `completed` (neutral), a finalized record is `finalized` (green, with its check) and a closed one `locked`, one
-/// she can still change ("Editable until") `editable` (neutral), another window still open `info`, what waits for her is `pending` (warning), what went wrong or was
-/// lost is `attention` (critical), and a good outcome is `confirmed`.
+/// Area-specific colors for appointment and client status, kept out of `Palette` so the core tokens stay small. One
+/// tone table for every status of the app (D140b, DESIGN.md "Status tones"): finished is `completed` (neutral), a
+/// finalized record is `finalized` (green, with its check) and a closed one `locked`, one she can still change
+/// ("Editable until") `editable` (neutral), another window still open `info`, what waits for her is `pending`
+/// (warning), what went wrong or was lost is `attention` (critical), and a good outcome is `confirmed`.
 enum StatusPalette {
     static let confirmed = StatusStyle(
         foreground: Palette.sageText, background: Palette.sageWash, dot: Palette.sage, symbol: .checkCircle

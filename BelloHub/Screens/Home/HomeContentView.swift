@@ -6,14 +6,13 @@
 import SwiftUI
 
 /// The body of Home (2.1, routine-a item 4). Under the greeting (and the rare server lines: offline, waiting, page out
-/// of date) the day leads: the first-day page offer if any, then the next visit (or the clear day), then the two
-/// everyday starts, "New appointment" and "Register visit", one above the other (HOME-2, D123: owner 2026-11-29, "the
-/// card at the top and then the buttons"; HOME-3: the tiles side by side were tried and dropped). Then today's pending
-/// items, the records to follow up, the rest of today, one secondary card for everyone to reach out to, and the week.
-/// iCloud full is a badge on her avatar, not a banner. While the day loads or fails, the starts sit under that state,
-/// so they are never missing. The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits
-/// that have already passed stay true while the screen is open. Empty, loading and error states are
-/// `ScreenStateView`'s.
+/// of date) the day leads, in the approved drawing's order (9A, 10M): the first-day page offer if any, the next visit
+/// (or the clear day), a draft that waits, the rest of today, then the two everyday starts, "New appointment" and
+/// "Register visit", one above the other (HOME-3: the tiles side by side were tried and dropped). Then today's pending
+/// items, the records to follow up, one secondary card for everyone to reach out to, and the week. iCloud full is a
+/// badge on her avatar, not a banner. While the day loads or fails, the starts sit under that state, so they are never
+/// missing. The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20 min" and the visits that have already
+/// passed stay true while the screen is open. Empty, loading and error states are `ScreenStateView`'s.
 struct HomeContentView: View {
     @State private var viewModel: HomeViewModel
     private let settings: CalendarSettings
@@ -84,18 +83,19 @@ struct HomeContentView: View {
     // MARK: - Shortcuts
 
     /// The two ways a day starts: booking someone, or writing down a visit that just happened (a walk-in, a visit
-    /// with no booking). Always one above the other at full width (HOME-3, D123): the owner tried them as two tiles
-    /// side by side and preferred the stacked buttons, whose labels read as one line in every language.
+    /// with no booking). Always one above the other at full width (HOME-3): the owner tried them as two tiles side by
+    /// side and preferred the stacked buttons, whose labels read as one line in every language. Both secondary (9A):
+    /// the screen's main button is the hero's Open.
     private var shortcuts: some View {
         VStack(spacing: Spacing.sm) {
             Button { agendaSheet = .newAppointment(clientID: nil, startsAt: nil) } label: {
-                Label { Text("home.quick.newAppointment") } icon: { Image(icon: .plus) }
+                Label { Text("home.quick.newAppointment") } icon: { Image(icon: .calendar) }
                     .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.belloPrimary)
+            .buttonStyle(.belloSecondary)
             .accessibilityIdentifier("home.quick.newAppointment")
             Button { picksClient = true } label: {
-                Label { Text("home.quick.registerVisit") } icon: { Image(icon: .compose) }
+                Label { Text("home.quick.registerVisit") } icon: { Image(icon: .pencil) }
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.belloSecondary)
@@ -106,15 +106,15 @@ struct HomeContentView: View {
     // MARK: - Header
 
     private func header(now: Date) -> some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
+        HStack(spacing: Spacing.row) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 greeting(now: now)
-                    .font(Typography.screenTitle)
+                    .font(Typography.title)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("home.greeting")
                 Text(verbatim: formatters.weekdayDayMonth(now))
-                    .font(Typography.body)
+                    .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("home.date")
             }
@@ -148,8 +148,8 @@ struct HomeContentView: View {
 
     // MARK: - Sections
 
-    /// A clear day leads with the empty state and keeps the pending items and the queue right under it; a busy day
-    /// leads with the next visit, today's pending items and the agenda, and the queue waits below.
+    /// A clear day leads with the empty state and keeps the starts and the pending items right under it; a busy day
+    /// leads with the next visit and the agenda, and the pending items and the queue wait below.
     @ViewBuilder
     private func sections(_ digest: AgendaDigest, now: Date) -> some View {
         let pending = viewModel.pending(digest: digest, now: now)
@@ -164,6 +164,8 @@ struct HomeContentView: View {
             // First day: nothing brings a first online booking closer than putting her page online (HOME-01).
             if showsPageOffer { pageOfferCard }
             lead(digest)
+            if HomeBlockIDs.recordsLead(records) { recordsCard(records, now: now) }
+            if !digest.restOfToday.isEmpty { restOfToday(digest, now: now).motionRow() }
             shortcuts
             if !pending.isEmpty {
                 HomeTodayCard(
@@ -183,14 +185,7 @@ struct HomeContentView: View {
                     onSeeAll: { navigation?.selection = .alerts }
                 )
             }
-            if !records.isEmpty {
-                HomeRecordsCard(
-                    pending: records, clientNames: viewModel.clientNames, formatters: formatters, now: now,
-                    onOpen: { visitFlow = $0.flowRequest }, onSeeAll: { navigation?.selection = .alerts }
-                )
-                .motionRow()
-            }
-            if !digest.restOfToday.isEmpty { restOfToday(digest, now: now).motionRow() }
+            if !records.isEmpty, !HomeBlockIDs.recordsLead(records) { recordsCard(records, now: now) }
             if let registrationCard { registrationCardView(registrationCard, now: now).motionRow() }
             if !reachOut.isEmpty {
                 HomeReachOutCard(reachOut: reachOut, formatters: formatters, onAction: perform).motionRow()
@@ -201,6 +196,14 @@ struct HomeContentView: View {
             digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose,
             showsPageOffer: showsPageOffer, registrationCard: registrationCard
         ))
+    }
+
+    private func recordsCard(_ records: RecordPending, now: Date) -> some View {
+        HomeRecordsCard(
+            pending: records, clientNames: viewModel.clientNames, formatters: formatters, now: now,
+            onOpen: { visitFlow = $0.flowRequest }, onSeeAll: { navigation?.selection = .alerts }
+        )
+        .motionRow()
     }
 
     /// One request opens itself; several are answered on Alerts (HOME-09).
@@ -252,9 +255,10 @@ struct HomeContentView: View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(
                 "home.rest.title",
-                trailing: .note(Text(LocalizedStringResource(
+                // The count opens the day in Calendar (9A).
+                trailing: .action(Text(LocalizedStringResource(
                     "home.rest.left", defaultValue: "\(restLeft(digest)) left"
-                ).localized(in: locale)), identifier: "home.rest.left"),
+                ).localized(in: locale)), identifier: "home.rest.left") { navigation?.openCalendar(on: now) },
                 placement: .inline
             )
             // The count still rolls to its new value; the title never changes, so only the count moves.

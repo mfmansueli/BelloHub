@@ -32,7 +32,7 @@ struct HomeBlockIDsTests {
         #expect(ids == ["empty"])
     }
 
-    @Test("The next visit leads, then the lines of Today, the rest of today and the people to reach out to")
+    @Test("The next visit leads, then the rest of today, the lines of Today and the people to reach out to")
     func order() {
         let ana = makeClient(name: "Ana Costa")
         let first = makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 13:00"))
@@ -45,7 +45,7 @@ struct HomeBlockIDsTests {
         )
 
         #expect(ids == [
-            "next.\(first.id.uuidString)", "today.reminders", "rest.\(second.id.uuidString)",
+            "next.\(first.id.uuidString)", "rest.\(second.id.uuidString)", "today.reminders",
             "reachOut.\(ana.id.uuidString)"
         ])
     }

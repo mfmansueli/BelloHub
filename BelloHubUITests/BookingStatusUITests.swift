@@ -22,7 +22,7 @@ final class BookingStatusUITests: XCTestCase {
         leaveAndComeBack(app)
 
         let gone = NSPredicate { _, _ in
-            let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
+            let next = app.element("home.next.client")
             return !next.exists || !next.label.contains("Bianca")
         }
         expectation(for: gone, evaluatedWith: nil)
@@ -115,7 +115,7 @@ final class BookingStatusUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiInbox", scenario]
         )
-        let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
+        let next = app.element("home.next.client")
         XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")
         XCTAssertTrue(next.label.contains("Bianca"), "the next visit is \(next.label)")
         return app

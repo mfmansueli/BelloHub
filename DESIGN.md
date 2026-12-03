@@ -652,11 +652,13 @@ scripts/test.sh full` (skipped in every plan otherwise). `-uiDark` runs the whol
 simulator's appearance switch does not reach apps.
 
 Home leads with the day (HOME-2, D123): under the greeting and the rare server lines come the first-day page offer, the
-next visit (or the clear day), then the two starts, full-width capsule buttons one above the other at every size
-(HOME-3: the owner tried them as tiles side by side and preferred them stacked): "New appointment" is the screen's one
-primary (`belloPrimary`, BTN-1) and "Register visit" is `belloSecondary`; the next visit card's "Open" is one
-full-width `belloOnHero` button (D127 removed "Before you start"), "Running late? Tell <name>" the link under it, and every
-other card on Home uses the secondary level or below.
+next visit (or the clear day), a draft that waits ("To follow up" leads while one does, 10M), the rest of today (its "2
+left" is a link that opens the day in Calendar; a row has a pill only for a first visit, a home visit or a status that is
+not Confirmed), then the two starts, full-width capsule buttons one above the other at every size (HOME-3: the owner tried
+them as tiles side by side and preferred them stacked), both `belloSecondary` as drawn in 9A. The screen's main button is
+the hero's "Open", full width and white (`belloOnHeroPrimary`); the hero has no status chip when the visit is confirmed,
+the client's row on it opens the client's record, and "Running late? Tell <name>" is the link under Open. Today, the rest
+of "To follow up", "To reach out" and the week come after, at the secondary level or below.
 
 While her booking page is not online yet (never published, or a first publish running or failed; rule
 `HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,

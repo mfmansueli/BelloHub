@@ -88,7 +88,7 @@ final class HomeVisitUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: locale, arguments: ["-uiSeed", "onboarded", "-uiInbox", "homeVisit", "-uiDark"]
         )
-        let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
+        let next = app.element("home.next.client")
         XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")
         return app
     }

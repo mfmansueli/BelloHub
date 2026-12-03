@@ -57,6 +57,13 @@ struct HeroContrastTests {
         }
     }
 
+    @Test("What to be careful about reads on the hero's raised block")
+    func heroAlertMeetsAA() {
+        for text in [HeroPalette.alert, HeroPalette.ink, HeroPalette.ink2] {
+            #expect(ContrastRatio.between(UIColor(text), UIColor(HeroPalette.raised)) >= 4.5)
+        }
+    }
+
     @Test("Primary hero text reaches 4.5:1 at every point of the surface")
     func heroInkMeetsAA() {
         for point in Self.worstPoints {
