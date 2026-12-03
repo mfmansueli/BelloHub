@@ -97,7 +97,7 @@ export class Mock {
     await this.post('/__test/set-status', { bookingId, status });
   }
 
-  async seedPortal(slug: string, name = 'Ana', phone = '+5511987654321', mode: 'direct' | 'approval' | 'paused' = 'direct'): Promise<string> {
+  async seedPortal(slug: string, name = 'Ana', phone = '+5511912345678', mode: 'direct' | 'approval' | 'paused' = 'direct'): Promise<string> {
     return (await this.post<{ portalToken: string }>('/__test/seed-portal', { slug, name, phone, mode })).portalToken;
   }
 

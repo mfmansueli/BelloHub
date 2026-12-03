@@ -20,7 +20,7 @@ export interface BookingInput {
 export const DEFAULTS = {
   serviceId: 'brazilian',
   name: 'Helena Duarte',
-  phone: '11 98765 4321',
+  phone: '11 91234 5678',
   email: 'helena@example.com',
 } as const;
 

@@ -7,7 +7,7 @@
 // deadline. The server refuses anything the policy does not allow anyway.
 
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 
 import { api } from '../../api/client';
 import type { BookingView } from '../../api/types';
@@ -24,12 +24,17 @@ import { Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../component
 import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
 import { isHomeVisit } from '../../app/booking/where';
 import { BookingRules } from '../../components/BookingRules';
-import { PhoneField, TextField } from '../../components/Field';
+import { TextField } from '../../components/Field';
+import { PhoneConfirmField } from '../../components/phone/PhoneConfirmField';
+import { PhoneField } from '../../components/phone/PhoneField';
 import { useI18n } from '../../i18n';
 import { pageUrl } from '../../lib/config';
 import { isEmail } from '../../lib/email';
-import { digitsOnly } from '../../lib/digits';
-import { normalizePhone, phoneRegion } from '../../lib/phone';
+import { focusFirstInvalid } from '../../lib/focusInvalid';
+import { checkCurrentPhone } from '../../lib/phone/checkPhone';
+import { toPhoneCountry } from '../../lib/phone/countries';
+import { emptyPhone } from '../../lib/phone/entry';
+import { phoneErrorText } from '../../lib/phone/errorText';
 import { freeUntil, reschedulesLeft } from '../../lib/policy';
 import { forgetDeviceLocally, storedDeviceToken } from '../../lib/trustedDevice';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -90,7 +95,7 @@ interface Props {
 }
 
 export function ManagePage({ token, booking, reload }: Props): JSX.Element {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const format = useFormatter();
   const pro = booking.professional;
   const now = serverClock(booking)();
@@ -99,9 +104,12 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const policy = booking.policy;
   const [email, setEmail] = useState('');
   const [confirmEmail, setConfirmEmail] = useState('');
-  const [phoneCountry, setPhoneCountry] = useState(pro.regionCode);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(emptyPhone(toPhoneCountry(pro.regionCode)));
   const [confirmPhone, setConfirmPhone] = useState('');
+  // What is on the screen now, read again after the number was checked.
+  const contact = useRef({ phone, confirmPhone, email: '' });
+  contact.current = { phone, confirmPhone, email: JSON.stringify([email, confirmEmail]) };
+  const confirming = useRef(false);
   const [fieldErrors, setFieldErrors] = useState<{
     email?: string;
     confirmEmail?: string;
@@ -149,7 +157,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const showAttend = actions.canConfirmPresence && booking.clientConfirmedAt === undefined && openRequest(booking) === undefined;
   const showLate = actions.canReportLate && now <= endsAt;
 
-  const confirmPresence = async (): Promise<void> => {
+  const attendNow = async (): Promise<void> => {
+    const written = contact.current.email;
     const errors: {
       email?: string;
       confirmEmail?: string;
@@ -170,41 +179,42 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       }
     }
 
-    const trimmedPhone = phone.trim();
-    const trimmedConfirmPhone = confirmPhone.trim();
-    const hasPhone = trimmedPhone.length > 0 || trimmedConfirmPhone.length > 0;
-    let normalizedPhoneE164: string | undefined;
+    const hasPhone = phone.text.trim() !== '' || confirmPhone.trim() !== '';
+    let phoneE164: string | undefined;
 
     if (hasPhone) {
-      const norm = normalizePhone(trimmedPhone, phoneRegion(phoneCountry));
-      if (!norm.ok) {
-        errors.phone = t('bk5.err.phone');
-      } else {
-        normalizedPhoneE164 = norm.e164;
-      }
-      const phoneDigits = digitsOnly(trimmedPhone);
-      const confirmDigits = digitsOnly(trimmedConfirmPhone);
-      if (!confirmDigits || phoneDigits !== confirmDigits) {
-        errors.confirmPhone = t('bk9.attend.err.phoneMismatch');
-      }
+      const checked = await checkCurrentPhone(() => ({ entry: contact.current.phone, confirm: contact.current.confirmPhone }));
+      if (checked === null || written !== contact.current.email) return;
+      if (checked.ok) phoneE164 = checked.e164;
+      else errors[checked.field === 'phone' ? 'phone' : 'confirmPhone'] = phoneErrorText(t, locale, checked, contact.current.phone.country);
     }
 
     setFieldErrors(errors);
-    if (Object.keys(errors).length > 0) return;
+    if (Object.keys(errors).length > 0) {
+      focusFirstInvalid();
+      return;
+    }
 
-    setBusy(true);
     setFailure(null);
     try {
       const clientPayload: { email?: string; phone?: string } = {};
       if (trimmedEmail) clientPayload.email = trimmedEmail;
-      if (normalizedPhoneE164) clientPayload.phone = normalizedPhoneE164;
+      if (phoneE164 !== undefined) clientPayload.phone = phoneE164;
       await api.confirmPresence(token, Object.keys(clientPayload).length > 0 ? clientPayload : undefined);
       setAttend('yes');
     } catch (error) {
       if (!stale(error)) setFailure(error);
-    } finally {
-      setBusy(false);
     }
+  };
+
+  const confirmPresence = (): void => {
+    if (confirming.current) return;
+    confirming.current = true;
+    setBusy(true);
+    void attendNow().finally(() => {
+      confirming.current = false;
+      setBusy(false);
+    });
   };
 
   const reportLate = async (minutes: number): Promise<void> => {
@@ -416,27 +426,23 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
                 <>
                   <PhoneField
                     label={t('bk5.phone')}
-                    countryLabel={t('bk5.phoneCountry')}
-                    country={phoneCountry}
-                    input={phone}
-                    defaultCountry={pro.regionCode}
+                    value={phone}
+                    suggested={pro.regionCode}
                     error={fieldErrors.phone}
                     testId="attend-phone"
-                    onChange={(c, p) => {
-                      setPhoneCountry(c);
-                      setPhone(p);
+                    onChange={(next) => {
+                      setPhone(next);
                       setFieldErrors((prev) => ({ ...prev, phone: undefined }));
                     }}
                   />
-                  <TextField
+                  <PhoneConfirmField
                     label={t('bk9.attend.confirmPhone')}
-                    type="tel"
-                    inputMode="tel"
                     value={confirmPhone}
+                    country={phone.country}
                     optional
                     error={fieldErrors.confirmPhone}
                     testId="attend-confirm-phone"
-                    onInput={(v) => {
+                    onChange={(v) => {
                       setConfirmPhone(v);
                       setFieldErrors((prev) => ({ ...prev, confirmPhone: undefined }));
                     }}
@@ -446,7 +452,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
             </div>
           )}
           <div class="row-flex">
-            <Button inline busy={busy} onClick={() => { void confirmPresence(); }} testId="attend-yes">{t('bk9.attend.yes')}</Button>
+            <Button inline busy={busy} onClick={confirmPresence} testId="attend-yes">{t('bk9.attend.yes')}</Button>
             <Button inline variant="secondary" onClick={() => { setAttend('no'); }} testId="attend-no">{t('bk9.attend.no')}</Button>
           </div>
         </section>

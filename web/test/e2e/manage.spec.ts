@@ -55,13 +55,13 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await page.getByTestId('attend-confirm-email').fill('client@example.com');
 
     // Fill mismatched phones
-    await page.getByTestId('attend-phone').fill('11987654321');
-    await page.getByTestId('attend-confirm-phone').fill('11911112222');
+    await page.getByTestId('attend-phone').fill('11912345678');
+    await page.getByTestId('attend-confirm-phone').fill('11961234567');
     await page.getByTestId('attend-yes').click();
     await expect(page.getByTestId('attend-thanks')).toHaveCount(0);
 
     // Fix phone to match
-    await page.getByTestId('attend-confirm-phone').fill('11987654321');
+    await page.getByTestId('attend-confirm-phone').fill('11912345678');
     await page.getByTestId('attend-yes').click();
 
     await expect(page.getByTestId('attend-thanks')).toBeVisible();

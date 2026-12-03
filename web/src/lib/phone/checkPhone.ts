@@ -2,7 +2,7 @@
 // confirmation, so there is never more than one phone error on the screen.
 
 import type { Reason } from '../../../phone-engine/src/engine';
-import type { PhoneEntry } from './entry';
+import { samePhoneEntry, type PhoneEntry } from './entry';
 import type { PhoneLoader } from './loader';
 import { phones } from './phones';
 
@@ -34,4 +34,28 @@ export async function checkPhone(entry: PhoneEntry, confirm: string | null, load
     if (same !== 'same') return { ok: false, field: 'confirm', reason: 'different' };
   }
   return { ok: true, e164: read.e164, country: read.country };
+}
+
+export interface PhoneOnScreen {
+  readonly entry: PhoneEntry;
+  readonly confirm: string | null;
+}
+
+const sameScreen = (a: PhoneOnScreen, b: PhoneOnScreen): boolean => samePhoneEntry(a.entry, b.entry) && a.confirm === b.confirm;
+
+const sameAnswer = (a: PhoneCheck, b: PhoneCheck): boolean =>
+  a.ok ? b.ok && a.e164 === b.e164 : !b.ok && a.field === b.field && a.reason === b.reason;
+
+/**
+ * The check of what is on the screen, also when it changes while the engine loads. A text that was only formatted
+ * meanwhile keeps its answer; one that now means something else has none (null): the tap is dropped, so an older number
+ * is never sent and an error is never shown for a text she is writing.
+ */
+export async function checkCurrentPhone(read: () => PhoneOnScreen, loader: Pick<PhoneLoader, 'parse' | 'same'> = phones): Promise<PhoneCheck | null> {
+  const before = read();
+  const first = await checkPhone(before.entry, before.confirm, loader);
+  const after = read();
+  if (sameScreen(before, after)) return first;
+  const second = await checkPhone(after.entry, after.confirm, loader);
+  return sameScreen(after, read()) && sameAnswer(first, second) ? second : null;
 }

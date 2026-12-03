@@ -9,7 +9,6 @@
   "bk11.sub": "Escribe el correo con el que reservaste. Enviamos un código para que solo tú puedas abrirla.",
   "bk2.patchTest": "Para clientes nuevos, {name} pide una prueba de alergia al menos {hours} antes de la primera cita. Puedes reservar ahora y acordar la prueba con {name}.",
   "bk4.noTimesEnd": "Ya no hay horarios libres. Se puede reservar hasta el {date}.",
-  "bk5.err.phone": "Revisa el número. Necesita el código de país.",
   "bk8.title": "Cita reservada.",
   "bk9.bookAgain": "Reservar otro horario",
   "bk9.bookWith": "Reservar con {name}",

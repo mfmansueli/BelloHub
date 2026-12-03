@@ -55,8 +55,9 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
   const example = country === null ? null : (engine?.example(country, 'mobile') ?? null);
   const hint = ((): string | undefined => {
     if (country === null || example === null || code !== ownCode) return undefined;
-    const words = { country: name(country), example: ltr(example) };
-    return asksAreaCode(country) ? t('phone.hint.area', words) : t('phone.hint', words);
+    return asksAreaCode(country)
+      ? t('phone.hint.area', { country: name(country), example: ltr(example) })
+      : t('phone.hint', { country: name(country), example: ltr(example) });
   })();
 
   return (

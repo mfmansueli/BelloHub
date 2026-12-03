@@ -282,7 +282,7 @@ test.describe('her key changed while the page was open (WEB-09)', () => {
     await open(page, `/m/${token}/data`);
     await page.getByTestId('ask-copy').click();
     await page.getByTestId('request-name').fill(NAME);
-    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('request-phone').fill('11 91234 5678');
     const newKey = await mock.rotateKey(slug);
     await page.getByTestId('send-request').click();
     await expect(page.getByTestId('ask-copy')).toBeDisabled();
@@ -296,7 +296,7 @@ test.describe('her key changed while the page was open (WEB-09)', () => {
     await open(page, `/m/${token}/data`);
     await page.getByTestId('ask-copy').click();
     await page.getByTestId('request-name').fill(NAME);
-    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('request-phone').fill('11 91234 5678');
     await page.getByTestId('send-request').click();
     await expect(page.getByTestId('ask-copy')).toBeDisabled();
     await page.reload();
@@ -343,7 +343,7 @@ test.describe('my data (Cl-7)', () => {
     await open(page, `/m/${token}/data`);
     await page.getByTestId('ask-copy').click();
     await page.getByTestId('request-name').fill(NAME);
-    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('request-phone').fill('11 91234 5678');
     await page.getByTestId('request-note').fill(SECRET);
     await page.getByTestId('send-request').click();
     await expect(page.getByTestId('ask-copy')).toBeDisabled();
@@ -361,7 +361,7 @@ test.describe('my data (Cl-7)', () => {
     await open(page, `/m/${token}/data`);
     await page.getByTestId('ask-delete').click();
     await page.getByTestId('request-name').fill(NAME);
-    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('request-phone').fill('11 91234 5678');
     await page.getByTestId('send-request').click();
     await expect(page.getByTestId('ask-delete')).toBeDisabled();
     expect(onlyItem(await mock.inbox(slug)).payload).toMatchObject({ request: 'delete' });

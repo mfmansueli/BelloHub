@@ -6,7 +6,7 @@ import { codeData, fixtures, index } from '../../phone-engine/test/load';
 import { createEngine, type Reason } from '../../phone-engine/src/engine';
 import ar from '../../src/i18n/ar.json';
 import en from '../../src/i18n/en.json';
-import { checkPhone } from '../../src/lib/phone/checkPhone';
+import { checkCurrentPhone, checkPhone } from '../../src/lib/phone/checkPhone';
 import { phoneErrorText } from '../../src/lib/phone/errorText';
 import { createPhoneLoader } from '../../src/lib/phone/loader';
 import { makeTranslate } from '../../src/i18n';
@@ -43,6 +43,31 @@ describe('checkPhone', () => {
   it('says it could not check when the engine does not load', async () => {
     const broken = createPhoneLoader({ importEngine: () => Promise.reject(new Error('x')), fetchData: () => Promise.reject(new Error('x')), index, timeoutMs: 20 });
     expect(await checkPhone(entry('(11) 91234-5678'), '(11) 91234-5678', broken)).toMatchObject({ ok: false, field: 'phone', reason: 'engineUnavailable' });
+  });
+});
+
+describe('checkCurrentPhone', () => {
+  const screen = (text: string, confirm: string | null = null): { entry: ReturnType<typeof entry>; confirm: string | null } => ({ entry: entry(text), confirm });
+
+  /** The screen changes once, while the number is being checked. */
+  function changes(from: ReturnType<typeof screen>, to: ReturnType<typeof screen>): () => ReturnType<typeof screen> {
+    let reads = 0;
+    return () => {
+      reads += 1;
+      return reads === 1 ? from : to;
+    };
+  }
+
+  it('keeps the answer when the text was only formatted meanwhile', async () => {
+    const check = await checkCurrentPhone(changes(screen('11912345678', '11912345678'), screen('(11) 91234-5678', '(11) 91234-5678')), loader);
+    expect(check).toMatchObject({ ok: true, e164: '+5511912345678' });
+    expect(await checkCurrentPhone(changes(screen('119123'), screen('(11) 9123')), loader)).toMatchObject({ ok: false, reason: 'incomplete' });
+  });
+
+  it('drops the tap when the text now means something else: no old number, no error while she writes', async () => {
+    expect(await checkCurrentPhone(changes(screen('11912345678'), screen('11961234567')), loader)).toBeNull();
+    expect(await checkCurrentPhone(changes(screen('11912345678'), screen('1196')), loader)).toBeNull();
+    expect(await checkCurrentPhone(changes(screen('1196'), screen('11961234567')), loader)).toBeNull();
   });
 });
 

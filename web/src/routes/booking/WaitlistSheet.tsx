@@ -2,17 +2,22 @@
 // professional is told and offers a freed time herself. No code is asked: a waitlist entry books nothing.
 
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 
 import { api } from '../../api/client';
 import type { PublicProfile } from '../../api/types';
 import { Button } from '../../components/Button';
 import { ErrorNotice, StatusLine } from '../../components/Feedback';
-import { PhoneField, TextField } from '../../components/Field';
+import { TextField } from '../../components/Field';
+import { PhoneField } from '../../components/phone/PhoneField';
 import { Sheet } from '../../components/Sheet';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey } from '../../lib/datetime';
-import { normalizePhone, phoneRegion } from '../../lib/phone';
+import { focusFirstInvalid } from '../../lib/focusInvalid';
+import { checkCurrentPhone } from '../../lib/phone/checkPhone';
+import { toPhoneCountry } from '../../lib/phone/countries';
+import { emptyPhone } from '../../lib/phone/entry';
+import { phoneErrorText } from '../../lib/phone/errorText';
 
 interface Props {
   readonly open: boolean;
@@ -26,33 +31,44 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
   const today = zonedDateKey(Date.now(), profile.timeZoneID);
   const horizon = addDays(today, profile.booking.maxDaysAhead);
   const [name, setName] = useState('');
-  const [country, setCountry] = useState(profile.regionCode);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(emptyPhone(toPhoneCountry(profile.regionCode)));
+  const phoneNow = useRef(phone);
+  phoneNow.current = phone;
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(addDays(today, 14));
   const [errors, setErrors] = useState<{ name?: string; phone?: string; days?: string }>({});
   const [busy, setBusy] = useState(false);
+  const sending = useRef(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [done, setDone] = useState(false);
 
-  const submit = async (): Promise<void> => {
+  const join = async (): Promise<void> => {
     const next: { name?: string; phone?: string; days?: string } = {};
     if (name.trim().length < 2) next.name = t('bk5.err.name');
-    const normalized = normalizePhone(phone, phoneRegion(country));
-    if (!normalized.ok) next.phone = t('bk5.err.phone');
+    const checked = await checkCurrentPhone(() => ({ entry: phoneNow.current, confirm: null }));
+    if (checked === null) return;
+    if (!checked.ok) next.phone = phoneErrorText(t, locale, checked, phoneNow.current.country);
     if (to < from) next.days = t('wait.err.days');
     setErrors(next);
-    if (Object.keys(next).length > 0 || !normalized.ok || serviceId === null) return;
-    setBusy(true);
+    if (Object.keys(next).length > 0) focusFirstInvalid();
+    if (Object.keys(next).length > 0 || !checked.ok || serviceId === null) return;
     setFailure(null);
     try {
-      await api.joinWaitlist({ slug: profile.slug, serviceId, name: name.trim(), phone: normalized.e164, locale, dayFrom: from, dayTo: to });
+      await api.joinWaitlist({ slug: profile.slug, serviceId, name: name.trim(), phone: checked.e164, locale, dayFrom: from, dayTo: to });
       setDone(true);
     } catch (error) {
       setFailure(error);
-    } finally {
-      setBusy(false);
     }
+  };
+
+  const submit = (): void => {
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    void join().finally(() => {
+      sending.current = false;
+      setBusy(false);
+    });
   };
 
   return (
@@ -67,20 +83,18 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            void submit();
+            submit();
           }}
         >
           <p class="lead">{t('wait.text', { name: profile.firstName })}</p>
           <TextField label={t('bk5.name')} value={name} onInput={setName} autoComplete="name" error={errors.name} testId="wait-name" />
           <PhoneField
             label={t('bk5.phone')}
-            countryLabel={t('bk5.phoneCountry')}
-            country={country}
-            input={phone}
-            defaultCountry={profile.regionCode}
+            value={phone}
+            onChange={setPhone}
+            suggested={profile.regionCode}
             error={errors.phone}
             testId="wait-phone"
-            onChange={(c, p) => { setCountry(c); setPhone(p); }}
           />
           <div class="field">
             <label for="wait-from">{t('wait.from')}</label>

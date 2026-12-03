@@ -200,7 +200,7 @@ test.describe('nothing leaves the allowed origins', () => {
     await open(page, `/m/${token}/data`);
     await page.getByTestId('ask-copy').click();
     await page.getByTestId('request-name').fill('Helena Duarte');
-    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('request-phone').fill('11 91234 5678');
     await page.getByTestId('send-request').click();
     await expect(page.getByTestId('ask-copy')).toBeDisabled();
     expect((await mock.inbox(slug)).map((item) => item.kind).sort()).toEqual(['datarequest', 'intake']);

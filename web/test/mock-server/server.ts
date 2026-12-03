@@ -145,7 +145,7 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       case '/__test/seed':
         return send(response, 200, api.seedBooking(body as never));
       case '/__test/seed-portal':
-        return send(response, 200, { portalToken: api.seedPortal(String(body['slug']), String(body['name'] ?? 'Ana'), String(body['phone'] ?? '+5511987654321'), (body['mode'] as 'direct' | 'approval' | 'paused' | undefined) ?? 'direct') });
+        return send(response, 200, { portalToken: api.seedPortal(String(body['slug']), String(body['name'] ?? 'Ana'), String(body['phone'] ?? '+5511912345678'), (body['mode'] as 'direct' | 'approval' | 'paused' | undefined) ?? 'direct') });
       case '/__test/seed-offer':
         return send(response, 200, api.seedOffer(String(body['slug']), { expired: body['expired'] === true }));
       case '/__test/seed-device':

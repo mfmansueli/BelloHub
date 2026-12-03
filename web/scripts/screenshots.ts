@@ -67,9 +67,9 @@ await page.locator('[data-testid^="slot-"]').first().click();
 await page.getByTestId('continue').click();
 await page.waitForSelector('[data-testid="name"]');
 await page.getByTestId('name').fill('Helena Duarte');
-await page.getByTestId('phone').fill('11 98765 4321');
+await page.getByTestId('phone').fill('11 91234 5678');
 if (await page.getByTestId('confirm-phone').isVisible()) {
-  await page.getByTestId('confirm-phone').fill('11 98765 4321');
+  await page.getByTestId('confirm-phone').fill('11 91234 5678');
 }
 await page.getByTestId('email').fill('helena@example.com');
 if (await page.getByTestId('confirm-email').isVisible()) {

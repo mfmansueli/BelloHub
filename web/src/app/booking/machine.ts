@@ -28,8 +28,11 @@ export interface Draft {
   readonly holdKey: string;
   readonly holdExpiresAt: string | null;
   readonly name: string;
-  readonly phoneCountry: string;
+  /** The country beside the number; null when none is chosen (an unknown code in an old draft is none, never another). */
+  readonly phoneCountry: string | null;
   readonly phoneInput: string;
+  /** The number the text means, checked on Bk-5 and set together with it; null while there is none. */
+  readonly phoneE164: string | null;
   readonly email: string;
   /** One key for the whole attempt, so a double tap or a retry cannot book twice. */
   readonly idempotencyKey: string;
@@ -62,11 +65,12 @@ export type BookingEvent =
   | {
       readonly type: 'setDetails';
       readonly name: string;
-      readonly phoneCountry: string;
+      readonly phoneCountry: string | null;
       readonly phoneInput: string;
+      readonly phoneE164: string;
       readonly email: string;
     }
-  | { readonly type: 'verified'; readonly proof: BookingProof; readonly target: string }
+  | { readonly type: 'verified'; readonly proof: BookingProof; readonly target: string | null }
   /** The server would not take the trusted device this time (API.md 5.8): back to the e-mail code. */
   | { readonly type: 'needsCode' }
   | { readonly type: 'setFirstVisit'; readonly answers: FirstVisitAnswers }
@@ -109,7 +113,7 @@ export function newHoldKey(): string {
   return [...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-export function emptyDraft(slug: string, defaultCountry: string, idempotencyKey: string = newIdempotencyKey(), holdKey: string = newHoldKey()): Draft {
+export function emptyDraft(slug: string, defaultCountry: string | null, idempotencyKey: string = newIdempotencyKey(), holdKey: string = newHoldKey()): Draft {
   return {
     slug,
     serviceId: null,
@@ -122,6 +126,7 @@ export function emptyDraft(slug: string, defaultCountry: string, idempotencyKey:
     name: '',
     phoneCountry: defaultCountry,
     phoneInput: '',
+    phoneE164: null,
     email: '',
     idempotencyKey,
   };
@@ -133,9 +138,12 @@ export function initialState(draft: Draft): BookingState {
 
 const sameSet = (a: readonly string[], b: readonly string[]): boolean => a.length === b.length && a.every((id) => b.includes(id));
 
-/** What a proof was issued for: it is void once the phone or the email changes. */
-export function proofTarget(draft: Draft): string {
-  return `${draft.phoneCountry}|${draft.phoneInput.trim()}|${draft.email.trim().toLowerCase()}`;
+/**
+ * What a proof was issued for: it is void once the phone or the email changes. The number, not its text: the same number
+ * written another way keeps the proof. Without a number there is nothing a proof could be for.
+ */
+export function proofTarget(draft: Draft): string | null {
+  return draft.phoneE164 === null ? null : `${draft.phoneE164}|${draft.email.trim().toLowerCase()}`;
 }
 
 export function reduce(state: BookingState, event: BookingEvent): BookingState {
@@ -212,12 +220,14 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
         name: event.name,
         phoneCountry: event.phoneCountry,
         phoneInput: event.phoneInput,
+        phoneE164: event.phoneE164,
         email: event.email,
       };
       const stale = state.proof !== null && state.proofFor !== proofTarget(nextDraft);
       return { ...state, draft: nextDraft, ...(stale ? { proof: null, proofFor: null } : {}) };
     }
     case 'verified':
+      if (event.target === null) return state;
       return { ...state, phase: 'questions', proof: event.proof, proofFor: event.target };
     case 'needsCode':
       return { ...state, phase: 'verify', proof: null, proofFor: null };
@@ -291,7 +301,7 @@ export function allowedStep(step: FlowStep, state: BookingState): FlowStep {
   const hasService = draft.serviceId !== null;
   const hasSlot = draft.startsAt !== null;
   // D46: the e-mail is required, because it is the only thing the page verifies.
-  const hasDetails = draft.name.trim() !== '' && draft.phoneInput.trim() !== '' && draft.email.trim() !== '';
+  const hasDetails = draft.name.trim() !== '' && draft.phoneE164 !== null && draft.email.trim() !== '';
   switch (step) {
     case 'service':
       return 'service';

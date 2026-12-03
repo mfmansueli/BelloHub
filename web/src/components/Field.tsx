@@ -2,12 +2,9 @@
 // the digits a person types in any script are normalized to ASCII as she types (docs/07 section 7).
 
 import type { JSX } from 'preact';
-import { useId, useMemo } from 'preact/hooks';
+import { useId } from 'preact/hooks';
 
-import { COUNTRIES, countryName } from '../lib/countries';
 import { toAsciiDigits } from '../lib/digits';
-import { REGION_PRESETS } from '../lib/regions.generated';
-import { useI18n } from '../i18n';
 import { describedBy, FieldFrame } from './FieldFrame';
 import { Icon } from './Icon';
 
@@ -179,77 +176,3 @@ export function CodeField({ label, value, onInput, error, length = 6, testId = '
   );
 }
 
-interface PhoneFieldProps {
-  readonly label: string;
-  readonly countryLabel: string;
-  readonly country: string;
-  readonly input: string;
-  readonly onChange: (country: string, input: string) => void;
-  readonly defaultCountry: string;
-  readonly error?: string | undefined;
-  readonly testId?: string;
-}
-
-/** A country picker (the presets first, then every country) beside a number field that accepts any digit system. */
-export function PhoneField({ label, countryLabel, country, input, onChange, defaultCountry, error, testId = 'phone' }: PhoneFieldProps): JSX.Element {
-  const { locale } = useI18n();
-  const id = useId();
-  const options = useMemo(() => {
-    const collator = new Intl.Collator(locale);
-    const presetCodes = REGION_PRESETS.map((preset) => preset.code);
-    const first = [defaultCountry, ...presetCodes.filter((code) => code !== defaultCountry)];
-    const rest = COUNTRIES.map((c) => c.code).filter((code) => !first.includes(code));
-    const name = (code: string): string => countryName(code, locale);
-    rest.sort((a, b) => collator.compare(name(a), name(b)));
-    return [...first, ...rest].flatMap((code) => {
-      const found = COUNTRIES.find((c) => c.code === code);
-      return found === undefined ? [] : [{ code, text: `${name(code)} (+${found.callingCode})` }];
-    });
-  }, [locale, defaultCountry]);
-  return (
-    <div class="field">
-      <span class="label" id={`${id}-label`}>
-        {label}
-      </span>
-      <div class="input-phone" role="group" aria-labelledby={`${id}-label`}>
-        <select
-          class="select"
-          aria-label={countryLabel}
-          value={country}
-          data-testid={`${testId}-country`}
-          onChange={(event) => {
-            onChange(event.currentTarget.value, input);
-          }}
-        >
-          {options.map((option) => (
-            <option key={option.code} value={option.code}>
-              {option.text}
-            </option>
-          ))}
-        </select>
-        <input
-          id={id}
-          class="input"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel-national"
-          value={input}
-          aria-labelledby={`${id}-label`}
-          aria-invalid={error === undefined ? undefined : 'true'}
-          aria-describedby={describedBy(id, error, undefined)}
-          data-testid={testId}
-          dir="ltr"
-          onInput={(event) => {
-            onChange(country, toAsciiDigits(event.currentTarget.value));
-          }}
-        />
-      </div>
-      {error === undefined ? null : (
-        <p class="field-error" id={`${id}-error`} role="alert">
-          <Icon name="alert" />
-          <span>{error}</span>
-        </p>
-      )}
-    </div>
-  );
-}

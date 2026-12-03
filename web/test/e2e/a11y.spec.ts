@@ -24,8 +24,8 @@ async function scan(page: Page, label: string): Promise<void> {
 
 async function seedAll(mock: Mock, slug: string): Promise<{ token: string; lateToken: string; doneToken: string; portalToken: string }> {
   const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
-  const { token: lateToken } = await mock.seed({ slug, startsInMinutes: 1 * HOUR, phone: '+5511900000555' });
-  const done = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true, phone: '+5511900000666' });
+  const { token: lateToken } = await mock.seed({ slug, startsInMinutes: 1 * HOUR, phone: '+555532211234' });
+  const done = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true, phone: '+5511961234567' });
   return { token, lateToken, doneToken: done.token, portalToken: done.portalToken };
 }
 
@@ -107,7 +107,7 @@ for (const locale of ['en-US', 'ar'] as const) {
       const blocked = slugFor('maria-noshow');
       await chooseService(page, blocked);
       await chooseSlot(page);
-      await fillYou(page, { phone: '11 90000 0002' });
+      await fillYou(page, { phone: '11 3123 4567' });
       await verify(page);
       await confirmFirstVisit(page);
       await expect(page.getByTestId('blocked-text')).toBeVisible();
