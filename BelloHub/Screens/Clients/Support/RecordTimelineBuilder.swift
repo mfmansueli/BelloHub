@@ -6,8 +6,8 @@
 import Foundation
 
 /// Builds the record's single History (D128): visits, pending records, bookings that did not happen and reactions
-/// (from `ClientTimeline`), the check-ins she kept and the ones still in Alerts, health forms, answers to her forms and
-/// the links still waiting, newest first. Pure.
+/// (from `ClientTimeline`), the check-ins she kept and the ones still in Alerts, health forms, answers to her forms,
+/// the links still waiting and what changed in her own words (board 7G), newest first. Pure.
 enum RecordTimelineBuilder {
     struct Input: Sendable {
         var timeline: ClientTimeline = .empty
@@ -23,6 +23,9 @@ enum RecordTimelineBuilder {
         /// Answers she has not opened yet (FORMS-C).
         var newAnswerIDs: Set<UUID> = []
         var links: [ClientFormLinkStatus] = []
+        var changes: [RecordChange] = []
+        /// The client's, for the title of a change.
+        var firstName = ""
     }
 
     static func items(_ input: Input) -> [RecordTimelineItem] {
@@ -52,6 +55,10 @@ enum RecordTimelineBuilder {
             RecordTimelineItem(content: .formAnswer($0), isNew: input.newAnswerIDs.contains($0.id), date: $0.at)
         }
         items += input.links.map { RecordTimelineItem(content: .formLink($0), isNew: false, date: $0.at) }
+        // Her own doing, so a change is never new.
+        items += input.changes.map {
+            RecordTimelineItem(content: .change($0, firstName: input.firstName), isNew: false, date: $0.to.date)
+        }
         return items.sorted { ($0.date, $0.id) > ($1.date, $1.id) }
     }
 

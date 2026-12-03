@@ -8,7 +8,7 @@ import SwiftUI
 import Testing
 
 /// The client record's cards and rows (D128) in every snapshot cell (`ComponentSnapshot`): the lines of History,
-/// "What changed in your records", and the "Para ver" line with one and with several new things.
+/// a change of About among them, and the "Para ver" line with one and with several new things.
 @MainActor
 @Suite("Client record snapshots")
 struct ClientRecordSnapshotTests {
@@ -61,22 +61,39 @@ struct ClientRecordSnapshotTests {
             .sweep()
     }
 
-    @Test("What changed in your records fits in every language, theme, text size and width")
+    @Test("A change of About fits in every language, theme, text size and width, however long (7G)")
     func changes() async {
-        let first = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Oily")
-        let last = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Combination, less shine")
-        let change = RecordChange(
-            key: "skin", name: "Skin type", from: .init(date: TestClock.days(-84), entry: first),
-            to: .init(date: TestClock.days(-1), entry: last)
-        )
-        var kept = change
-        kept.isFromAnswer = true
-        await ComponentSnapshot("RecordChangesCard")
-            .state("one change") { context in RecordChangesCard(changes: [change], formatters: context.formatters) }
-            .state("kept from an answer") { context in
-                RecordChangesCard(changes: [kept], formatters: context.formatters)
+        await ComponentSnapshot("RecordTimelineLine change")
+            .state("of her records") { context in
+                Self.changeLine(makeChange(at: TestClock.days(-1)), context: context)
+            }
+            .state("long, from an answer today") { context in
+                Self.changeLine(
+                    makeChange(
+                        name: "What she does at home every morning and every night",
+                        from: "Gentle soap and sunscreen every day, a moisturizer at night",
+                        to: "Gentle soap; sunscreen almost never, and a new night cream since the last visit",
+                        isFromAnswer: true
+                    ),
+                    context: context
+                )
+            }
+            .state("from an empty field") { context in
+                Self.changeLine(makeChange(from: "", isFromAnswer: true), context: context)
             }
             .sweep()
+    }
+
+    private static func changeLine(_ change: RecordChange, context: SnapshotContext) -> some View {
+        ListCard {
+            RecordTimelineLine(
+                item: RecordTimelineItem(
+                    content: .change(change, firstName: "Marina"), isNew: false, date: change.to.date
+                ),
+                formatters: context.formatters, now: TestClock.now, actions: RecordTimelineActions(),
+                loadThumbnail: { _ in nil }
+            )
+        }
     }
 
     @Test("The client's card keeps every label and the form link inside it, however long")

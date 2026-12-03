@@ -38,6 +38,14 @@ struct ClientHistoryRotorEntriesTests {
         #expect(lines[2].label.contains("Deep Cleansing"))
     }
 
+    @Test("A change of About says so, with its field and its day (7G)")
+    func change() {
+        let shown = RecordTimelineBuilder.items(.init(changes: [makeChange(at: TestClock.now)], firstName: "Marina"))
+        let lines = ClientHistoryRotorEntries.lines(shown, formatters: formatters, now: TestClock.now)
+        let day = formatters.recentDate(TestClock.now, now: TestClock.now)
+        #expect(lines.map(\.label) == ["About Marina changed, Home routine, \(day)"])
+    }
+
     @Test("A stop never reads the middle dot or an isolate mark; an empty history has no stop")
     func clean() {
         let record = makeRecord(clientID: client, serviceName: "Glow \u{2068}·\u{2069} Facial")

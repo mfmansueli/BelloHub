@@ -54,7 +54,8 @@ extension ClientProfileView {
             fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
             openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
             openMailboxItem: openMailboxItem, openHealthForm: openHealthForm, openAnswer: openAnswer,
-            openLink: openLink, organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+            openLink: openLink, openAbout: viewModel.showAbout,
+            organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
         )
     }
 }

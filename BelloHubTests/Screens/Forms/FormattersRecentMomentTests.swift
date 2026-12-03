@@ -32,6 +32,14 @@ struct FormattersRecentMomentTests {
         #expect(try formatters("pt-BR").recentMoment(now, now: now, midSentence: true) == "hoje, 12:00")
     }
 
+    @Test("Alone in a sentence: today in small letters, any other day as a date, yesterday too")
+    func todayOrDate() throws {
+        let formatters = try formatters("pt-BR")
+        let yesterday = now.addingTimeInterval(-86_400)
+        #expect(formatters.todayOrRecentDate(now, now: now) == "hoje")
+        #expect(formatters.todayOrRecentDate(yesterday, now: now) == formatters.recentDate(yesterday, now: now))
+    }
+
     @Test("The day is the business one: the same instant is today in one zone and yesterday in another")
     func businessZone() throws {
         let instant = now.addingTimeInterval(-13 * 3_600)

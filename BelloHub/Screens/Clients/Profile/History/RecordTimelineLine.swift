@@ -54,6 +54,8 @@ struct RecordTimelineLine: View {
                 identifier: "clientRecord.timeline.link.\(link.id)",
                 onOpen: actions.openLink.map { open in { open(link.id) } }
             )
+        case .change(let change, let firstName):
+            changeRow(change, firstName: firstName)
         }
     }
 
@@ -110,6 +112,20 @@ struct RecordTimelineLine: View {
         )
     }
 
+    /// The sentence is the row's, not a day and a kind (board 7G): the day closes it.
+    private func changeRow(_ change: RecordChange, firstName: String) -> some View {
+        RecordTimelineRow(
+            icon: tile.icon, tint: tile.tint, heading: RecordChangeWording.title(firstName: firstName, locale: locale),
+            identifier: "clientRecord.timeline.change.\(change.key)",
+            label: Text(verbatim: RecordChangeWording.spoken(
+                change, firstName: firstName, formatters: formatters, now: now
+            )),
+            onOpen: { actions.openAbout(change.key) }, details: {
+                Text(verbatim: RecordChangeWording.detail(change, formatters: formatters, now: now))
+            }, badges: {}
+        )
+    }
+
     // MARK: - Words
 
     /// "Dec 2 · Check-in": the day in the record's short form, then the word for what the line is (14B).
@@ -163,6 +179,7 @@ struct RecordTimelineLine: View {
         case .healthForm: (.shield, .sage)
         case .formAnswer: (.document, .rose)
         case .formLink: (.link, .neutral)
+        case .change: (.user, .neutral)
         }
     }
 }

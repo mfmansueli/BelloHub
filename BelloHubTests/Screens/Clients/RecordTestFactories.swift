@@ -26,6 +26,22 @@ func makeKeptCheckin(clientID: UUID = UUID(), sentAt: Date = TestClock.days(-2))
     )
 }
 
+/// A field of hers that says something else now.
+func makeChange(
+    key: String = "routine", name: String = "Home routine", from: String = "Gentle soap",
+    to value: String = "Gentle soap; sunscreen", at date: Date = TestClock.now, isFromAnswer: Bool = false
+) -> RecordChange {
+    RecordChange(
+        key: key, name: name,
+        from: .init(
+            date: date.addingTimeInterval(-86_400),
+            entry: RecordFieldEntry(key: key, name: name, kind: .text, value: from)
+        ),
+        to: .init(date: date, entry: RecordFieldEntry(key: key, name: name, kind: .text, value: value)),
+        isFromAnswer: isFromAnswer
+    )
+}
+
 /// A visit of the client's timeline with her own field answers.
 func makeVisitSummary(
     performedAt: Date, fields: [String: String] = [:], state: VisitRecordState = .locked,

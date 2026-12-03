@@ -67,7 +67,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
 | New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
 | New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). "New field" opens the one new-field sheet and comes back with it chosen; after keeping one, the notice links to About and "Remember another" keeps the next. Finishing stays on the answer |
-| New: What changed in your records | new | `RecordChangesCard` (`RecordChanges`) |
+| New: what changed in About | new | a History line at its day, under All (`RecordChanges`, `RecordChangeWording`, board 7G) › About with the field marked |
 | New: client fields (MORE-1, D130) | new | About, `ClientFieldFillSheet`; marked ones feed Important to know |
 | Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |
 | Not done: Suggested return by (legend 2) | open | needs a FollowUpPlanner date for a return not yet due |

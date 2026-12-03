@@ -108,8 +108,12 @@ extension BoardsFormsUITests {
         app.scrollAboveBottomBar(field)
         shot(app, "7F", "clientProfile.knowledge.field.custom-routine")
         app.showRecordSection(0)
-        app.scrollUntilHittable(app.element("clientRecord.changes"))
-        shot(app, "7G", "clientRecord.changes")
+        let change = app.element("clientRecord.timeline.change.custom-routine")
+        app.scrollUntilHittable(change)
+        app.scrollAboveBottomBar(change)
+        shot(app, "7G", "clientRecord.timeline.change.custom-routine")
+        app.tapButton("clientRecord.timeline.change.custom-routine")
+        XCTAssertTrue(field.waitToExist(timeout: 10), "the change does not open About")
     }
 
     /// The answer of the boards: how often she used sunscreen.

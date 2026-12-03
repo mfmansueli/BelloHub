@@ -22,6 +22,8 @@ struct RecordTimelineItem: Identifiable, Equatable, Sendable {
         case healthForm(HealthForm)
         case formAnswer(ClientFormAnswerLine)
         case formLink(ClientFormLinkStatus)
+        /// A field of hers that reads differently now (board 7G), with the client's first name for its title.
+        case change(RecordChange, firstName: String)
     }
 
     let content: Content
@@ -40,15 +42,17 @@ struct RecordTimelineItem: Identifiable, Equatable, Sendable {
         case .healthForm(let form): "healthForm.\(form.id.uuidString)"
         case .formAnswer(let answer): "formAnswer.\(answer.id.uuidString)"
         case .formLink(let link): "formLink.\(link.id)"
+        case .change(let change, _): "change.\(change.id)"
         }
     }
 
-    /// The chip that shows it.
+    /// The chip that shows it; a change has none of its own and shows under All only.
     var filter: RecordTimelineFilter {
         switch content {
         case .visit, .pendingRecord, .notHeld, .incident: .visits
         case .checkin, .waitingCheckin: .checkins
         case .healthForm, .formAnswer, .formLink: .answers
+        case .change: .all
         }
     }
 }

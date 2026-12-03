@@ -18,5 +18,7 @@ struct RecordTimelineActions {
     var openHealthForm: (UUID) -> Void = { _ in }
     var openAnswer: ((UUID) -> Void)?
     var openLink: ((String) -> Void)?
+    /// The About tab of the same record, with the field that changed marked.
+    var openAbout: (_ fieldKey: String) -> Void = { _ in }
     var organizePhotos: () -> Void = {}
 }

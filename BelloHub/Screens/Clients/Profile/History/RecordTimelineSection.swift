@@ -5,12 +5,11 @@
 
 import SwiftUI
 
-/// "History" as one timeline (D128): what changed in her records on top, photos still without a visit, then the
-/// chips (All, Visits, Answers, Check-ins) and every line, newest first, or the new ones first when she came from the
-/// "Para ver" line. The chips wrap to a second row rather than scroll out of sight (D124).
+/// "History" as one timeline (D128): photos still without a visit, then the chips (All, Visits, Answers, Check-ins)
+/// and every line, what changed in About among them (board 7G), newest first, or the new ones first when she came from
+/// the "Para ver" line. The chips wrap to a second row rather than scroll out of sight (D124).
 struct RecordTimelineSection: View {
     let items: [RecordTimelineItem]
-    let changes: [RecordChange]
     let unlinkedPhotos: [Photo]
     @Binding var filter: RecordTimelineFilter
     let newFirst: Bool
@@ -29,7 +28,6 @@ struct RecordTimelineSection: View {
                 )
                 .accessibilityIdentifier("clientRecord.history.empty")
             } else {
-                if !changes.isEmpty { RecordChangesCard(changes: changes, formatters: formatters) }
                 if !unlinkedPhotos.isEmpty {
                     UnlinkedPhotosCard(photos: unlinkedPhotos, loadThumbnail: loadThumbnail,
                                        onOrganize: actions.organizePhotos)

@@ -5,9 +5,10 @@
 
 import Foundation
 
-/// "What changed in your records" (D128): for each field of her record template, the first finalized visit that has
-/// an answer against the latest one, only when the two differ. Drafts are left out (not finished), and so are visits
-/// with no answer for the field. The fields that changed most recently come first, at most `limit`. Pure.
+/// The changes the History shows as lines (D128, board 7G): for each field of her record template, the first finalized
+/// visit that has an answer against the latest one, only when the two differ. Drafts are left out (not finished), and
+/// so are visits with no answer for the field. The fields that changed most recently come first, at most
+/// `limit`. Pure.
 ///
 /// FORMS-C adds rows for her forms' results (her rule) and the fields a review updated; they are passed in `extra`
 /// and placed before the visit fields, newest first.
