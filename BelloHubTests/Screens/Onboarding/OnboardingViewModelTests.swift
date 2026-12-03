@@ -54,6 +54,22 @@ struct OnboardingViewModelTests {
         #expect(stored.regionCode == "PT" && stored.currencyCode == "EUR" && stored.timeZoneID == "Europe/Lisbon")
     }
 
+    @Test("Choosing for real the country a Dutch iPhone borrowed takes that country's currency and time zone")
+    func borrowedCountryChosen() throws {
+        let regions = try RegionCatalog.loadBundled()
+        let model = OnboardingViewModel(
+            draft: OnboardingDraft.initial(
+                regions: regions, deviceRegion: "NL", languageCode: "nl", preferredLanguages: ["en"],
+                deviceTimeZoneID: "Europe/Amsterdam"
+            ),
+            catalog: makeSetupCatalog(), profile: ProfileService(vault: VaultService(repository: nil)),
+            regions: regions, deviceTimeZoneID: "Europe/Amsterdam", onFinished: {}
+        )
+        #expect(model.draft.regionCode == "GB" && model.draft.currencyCode == "EUR")
+        model.setRegion(try #require(regions.preset(for: "GB")))
+        #expect(model.draft.currencyCode == "GBP" && model.draft.timeZoneID == "Europe/London")
+    }
+
     @Test("Continue stays off until the step is valid, and the steps move forward and back")
     func navigation() {
         let rig = makeRig()

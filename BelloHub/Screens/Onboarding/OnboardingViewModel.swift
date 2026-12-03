@@ -145,7 +145,9 @@ final class OnboardingViewModel {
     /// Her business region (the Where step's Country row): currency, time zone, page languages and the suggested
     /// services follow, and an address picked in another country goes (the search looks in her country).
     func setRegion(_ preset: RegionPreset) {
-        guard preset.code != draft.regionCode else { return }
+        // A country without a preset borrows another's but keeps its own currency (the Netherlands: the United Kingdom
+        // with euros), so choosing that one for real still changes something.
+        guard preset.code != draft.regionCode || preset.defaultCurrency != draft.currencyCode else { return }
         var changed = OnboardingServiceChanges.changingRegion(
             in: draft, to: preset, deviceTimeZoneID: deviceTimeZoneID, catalog: catalog
         )
