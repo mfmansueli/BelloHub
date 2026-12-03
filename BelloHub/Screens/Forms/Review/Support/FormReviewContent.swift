@@ -79,6 +79,8 @@ struct FormReviewContent: Equatable, Sendable {
     }
 
     struct Comparison: Equatable, Sendable {
+        /// When this answer came, beside the one before.
+        let date: Date
         let previousID: UUID
         let previousDate: Date
         let previousVersion: Int
@@ -198,7 +200,7 @@ struct FormReviewContent: Equatable, Sendable {
             )
         }
         return Comparison(
-            previousID: previous.response.id, previousDate: previous.response.submittedAt,
+            date: response.submittedAt, previousID: previous.response.id, previousDate: previous.response.submittedAt,
             previousVersion: previous.response.version, previousIsReviewed: !previous.response.isNew,
             version: response.version, sharedCount: compared.sharedQuestionIDs.count,
             questionCount: form.questions.count, coversWholeForm: compared.coversWholeForm,

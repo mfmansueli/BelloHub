@@ -9,6 +9,8 @@ import SwiftUI
 /// environment and hands it to `PlanContentView`, which owns the ViewModel.
 struct PlanView: View {
     let mode: PlanViewModel.Mode
+    /// Why it opened, when a form asked for Pro.
+    var intro: PlanIntro?
 
     @Environment(SubscriptionService.self) private var subscription
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
@@ -20,7 +22,7 @@ struct PlanView: View {
 
     var body: some View {
         PlanContentView(
-            subscription: subscription, mode: mode, registrations: registration?.usage, held: held,
+            subscription: subscription, mode: mode, intro: intro, registrations: registration?.usage, held: held,
             term: profile?.clientTerm ?? .client, toasts: toasts
         )
         .task { await registration?.refreshUsage() }

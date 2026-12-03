@@ -26,7 +26,7 @@ struct FormReviewHeader: View {
                 if response.isNew {
                     StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
                 } else {
-                    StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.completed)
+                    StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.finalized)
                 }
                 StatusChip(
                     text: Text(LocalizedStringResource(

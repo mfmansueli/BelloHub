@@ -17,6 +17,7 @@ struct FormRememberSheet: View {
     @State private var fieldKey: String?
     @State private var value = ""
     @State private var newField: NewRecordFieldRequest?
+    @State private var showsSource = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -27,11 +28,13 @@ struct FormRememberSheet: View {
         NavigationStack {
             ScrollViewReader { proxy in
                 ScrollView {
-                    VStack(alignment: .leading, spacing: Spacing.lg) {
+                    VStack(alignment: .leading, spacing: Spacing.md) {
                         answerSection
                         fieldSection
                         if let field = selectedField {
-                            FormRememberChange(row: field, value: $value, now: nowText(field), source: sourceText)
+                            FormRememberChange(
+                                row: field, value: $value, now: nowText(field), source: sourceText
+                            ) { showsSource = true }
                         }
                         if let failure = viewModel.fieldFailure {
                             FormRememberFailureNotice(failure: failure, firstName: firstName).id(Self.failureAnchor)
@@ -58,6 +61,7 @@ struct FormRememberSheet: View {
             .navigationTitle(Text("formRemember.title"))
             .navigationSubtitle(Text(LocalizedStringResource("formRemember.about", defaultValue: "About \(firstName)")))
             .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(isPresented: $showsSource) { source }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .close) { dismiss() }
@@ -74,41 +78,23 @@ struct FormRememberSheet: View {
         .newRecordField($newField) { field in choose(field.key) }
     }
 
-    // MARK: - Answer
-
-    private var answerSection: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            SectionHeader(title: "formRemember.answer", placement: .inline)
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(verbatim: answerWords).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: questionText).font(Typography.meta).foregroundStyle(Palette.ink2)
-                if viewModel.answeredQuestions.count > 1 { changeAnswer }
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
+    /// The answer itself, read only, to check before keeping.
+    @ViewBuilder
+    private var source: some View {
+        if let content = viewModel.content(words: words), let response = viewModel.response, let form = viewModel.form {
+            FormRememberSourceView(
+                content: content, response: response, form: form, clientName: viewModel.client?.name ?? "",
+                formatters: formatters
+            )
         }
     }
 
-    private var changeAnswer: some View {
-        Menu {
-            Picker(selection: $questionID) {
-                ForEach(viewModel.answeredQuestions) { question in
-                    Text(verbatim: question.text).tag(Optional(question.id))
-                }
-            } label: { Text("formRemember.answer") }
-        } label: {
-            // A menu's label does not take the link style: its font and color are set here.
-            Text("formRemember.change")
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget)
-        }
-        // "Change" alone says nothing: the name says what, and the question it is about follows.
-        .accessibilityLabel(Text("formRemember.changeAnswer"))
-        .accessibilityValue(Text(verbatim: questionText))
-        .accessibilityIdentifier("formRemember.changeAnswer")
+    // MARK: - Answer
+
+    private var answerSection: some View {
+        FormRememberAnswerSection(
+            questionID: $questionID, questions: viewModel.answeredQuestions, answer: answerWords, question: questionText
+        )
         .onChange(of: questionID) { choose(firstFitting) }
     }
 
@@ -119,10 +105,13 @@ struct FormRememberSheet: View {
             SectionHeader(title: "formRemember.where", placement: .inline)
             if viewModel.fieldRows.isEmpty {
                 InlineNotice(
-                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message"
+                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message",
+                    icon: .note
                 )
                 .accessibilityIdentifier("formRemember.noFields")
-                Button(action: addField) { Text("formRemember.createField") }
+                Button(action: addField) {
+                    Label { Text("formRemember.createField") } icon: { Image(icon: .plus) }
+                }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("formRemember.newField")
             } else {
@@ -161,7 +150,7 @@ struct FormRememberSheet: View {
             if let reason = reason(row) { Text(verbatim: reason).foregroundStyle(Palette.amberText) }
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
+        .padding(.vertical, Spacing.row)
         .frame(minHeight: Spacing.gloveTarget)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
@@ -199,9 +188,7 @@ struct FormRememberSheet: View {
         guard let response = viewModel.response, let form = viewModel.form else { return "" }
         let title = BidiIsolate.wrap(form.title)
         let when = formatters.recentMoment(response.submittedAt, now: Date(), midSentence: true)
-        return LocalizedStringResource(
-            "formRemember.source", defaultValue: "Where it came from: \(title) · \(when)"
-        ).resolved(in: locale)
+        return "\(title) · \(when)"
     }
 
     /// Why the field does not take this answer.

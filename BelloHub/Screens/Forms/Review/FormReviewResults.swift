@@ -19,11 +19,10 @@ struct FormReviewResults: View {
             ForEach(content.results) { result in
                 FormResultCard(result: result, showsName: content.showsIndicatorNames)
             }
-            ListCard {
+            ListCard(dividerInset: Spacing.md) {
                 if !content.results.isEmpty {
                     row(
-                        icon: .list, title: "formReview.points.row", detail: countedText,
-                        identifier: "formReview.pointsRow"
+                        title: "formReview.points.row", detail: countedText, identifier: "formReview.pointsRow"
                     ) { open(.points) }
                 }
                 comparisonRow
@@ -36,33 +35,33 @@ struct FormReviewResults: View {
     private var comparisonRow: some View {
         if let comparison = content.comparison {
             row(
-                icon: .compare, title: "formReview.compare.title",
+                title: "formReview.compare.title",
                 detail: FormsWording.comparisonSummary(comparison, locale: locale), identifier: "formReview.compareRow"
             ) { open(.comparison) }
         } else if let gap {
             ListRowContent(title: Text("formReview.compare.title")) {
-                IconTile(icon: .compare, tint: .neutral)
+                EmptyView()
             } details: {
                 Text(spoken: words(for: gap), locale: locale)
             }
             .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.sm)
+            .padding(.vertical, Spacing.row)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("formReview.compareGap")
         }
     }
 
     private func row(
-        icon: Icon, title: LocalizedStringKey, detail: String, identifier: String, action: @escaping () -> Void
+        title: LocalizedStringKey, detail: String, identifier: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             ListRowContent(title: Text(title), accessories: [.chevron]) {
-                IconTile(icon: icon, tint: .neutral)
+                EmptyView()
             } details: {
                 Text(verbatim: detail)
             }
             .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.sm)
+            .padding(.vertical, Spacing.row)
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)
         }

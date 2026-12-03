@@ -353,7 +353,6 @@
     "signIn.appleButton": "SY-16",
     "forms.template.*": "FO-06",
     "formsNew.template.*": "FO-06",
-    "formsPro.seePlans": "MA-57",
     "formBuilder.addQuestion": "FO-07",
     "formBuilder.save": "FO-53",
     "formQuestion.kind": "FO-24",
@@ -1133,7 +1132,7 @@
      "screens": [
       {"code":"FO-01","title":"Formulários: sem o plano","caption":"A lista, com os modelos.","file":"FO-01.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary > forms.createButton"},"state":"variation","of":"FO-32","also":"FormsReviewUITests library-free","opens":["FO-03","FO-11"],"parts":[{"code":"FO-23","title":"Formulários: parte 2","at":346}]},
       {"code":"FO-02","title":"Formulários","caption":"A lista com o plano.","file":"FO-02.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary > forms.createButton"},"state":"variation","of":"FO-32","also":"FormsReviewUITests library","opens":["FO-04","FO-06","FO-11","FO-32"]},
-      {"code":"FO-03","title":"Faz parte do plano","caption":"O convite para o plano.","file":"FO-03.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary > formsPro.seePlans"},"state":"default","also":"FormsReviewUITests pro-sheet","opens":["MA-57"]},
+      {"code":"FO-03","title":"Faz parte do plano","caption":"O convite para o plano.","file":"FO-03.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary > formsPro.notNow"},"state":"default","also":"FormsReviewUITests pro-sheet","opens":["MA-57"]},
       {"code":"FO-04","title":"Novo formulário","caption":"Em branco ou a partir de um modelo.","file":"FO-04.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary > formsNew.blank"},"state":"default","also":"FormsReviewUITests new-form","opens":["FO-05","FO-06"]},
       {"code":"FO-05","title":"Montar: em branco","caption":"O formulário começando do zero.","file":"FO-05.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormLibrary > formBuilder.noQuestions"},"state":"variation","of":"FO-06","opens":["FO-07"]},
       {"code":"FO-06","title":"Montar o formulário","caption":"Perguntas e ordem.","file":"FO-06.jpg","from":{"test":"PrototypeShotsUITests/testForms","step":"walkFormBuilder > formBuilder.titleField"},"state":"default","also":"FormsReviewUITests builder","opens":["FO-07","FO-08","FO-10","FO-51","FO-53"]},

@@ -17,6 +17,9 @@ struct PlanContentView: View {
     @State private var visibleHeight: CGFloat = 0
 
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
+    /// Why it opened, in place of the paywall's headline (12A).
+    private let intro: PlanIntro?
     /// Her free registrations, for the hero's ring without a plan (`PlanAllowance`).
     private let registrations: RegistrationUsage?
     /// New clients who booked online and wait for the plan (D61), for the ring's caption once all are used.
@@ -25,10 +28,12 @@ struct PlanContentView: View {
     private let term: ClientTerm
 
     init(
-        subscription: SubscriptionService, mode: PlanViewModel.Mode, registrations: RegistrationUsage? = nil,
-        held: HeldNewClients? = nil, term: ClientTerm = .client, toasts: ToastService? = nil
+        subscription: SubscriptionService, mode: PlanViewModel.Mode, intro: PlanIntro? = nil,
+        registrations: RegistrationUsage? = nil, held: HeldNewClients? = nil, term: ClientTerm = .client,
+        toasts: ToastService? = nil
     ) {
         _viewModel = State(initialValue: PlanViewModel(subscription: subscription, mode: mode, toasts: toasts))
+        self.intro = intro
         self.registrations = registrations
         self.held = held
         self.term = term
@@ -62,6 +67,7 @@ struct PlanContentView: View {
                 }
                 VStack(spacing: PlanLayout.actionSpacing(density)) {
                     primaryAction
+                    notNow
                     PlanLegalSection(
                         errorMessage: viewModel.legalErrorMessage, isBusy: viewModel.isBusy,
                         onRestore: viewModel.restore, onOpen: viewModel.open
@@ -99,19 +105,35 @@ struct PlanContentView: View {
     @ViewBuilder
     private var paywallIntro: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("paywall.title").font(PlanLayout.titleFont(density)).foregroundStyle(Palette.ink)
+            title.font(PlanLayout.titleFont(density)).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("paywall.title")
             if PlanLayout.showsPaywallMessage(density) {
-                Text("paywall.message").font(Typography.body).foregroundStyle(Palette.ink2)
+                message.font(Typography.body).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("paywall.message")
             }
         }
-        // Level 1 (D125): a reassurance is a line, not a box, so the page keeps its room for the plan.
-        StatusLine(text: Text("paywall.reassurance"), icon: .lock)
-            .accessibilityIdentifier("paywall.reassurance")
+        // Level 1 (D125): a reassurance is a line, not a box, so the page keeps its room for the plan. The intro's own
+        // message already says it.
+        if intro == nil {
+            StatusLine(text: Text("paywall.reassurance"), icon: .lock)
+                .accessibilityIdentifier("paywall.reassurance")
+        }
+    }
+
+    private var title: Text { intro.map { Text($0.title) } ?? Text("paywall.title") }
+
+    private var message: Text { intro.map { Text($0.message) } ?? Text("paywall.message") }
+
+    @ViewBuilder
+    private var notNow: some View {
+        if let intro {
+            Button { dismiss() } label: { Text(intro.notNow) }
+                .buttonStyle(.belloTertiary)
+                .accessibilityIdentifier(intro.notNowIdentifier)
+        }
     }
 
     @ViewBuilder

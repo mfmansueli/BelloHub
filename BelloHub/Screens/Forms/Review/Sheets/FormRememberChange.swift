@@ -10,7 +10,9 @@ struct FormRememberChange: View {
     let row: ClientFieldRows.Row
     @Binding var value: String
     let now: String
+    /// The form and when it was answered; opens the answer.
     let source: String
+    let openSource: () -> Void
 
     @State private var isFocused = false
     @Environment(\.locale) private var locale
@@ -29,8 +31,21 @@ struct FormRememberChange: View {
             ) {
                 input.id(row.key)
             }
-            StatusLine(text: Text(spoken: source, locale: locale), icon: .history)
+            ListCard {
+                Button(action: openSource) {
+                    ListRowContent(title: Text("formRemember.source"), accessories: [.chevron]) {
+                        EmptyView()
+                    } details: {
+                        Text(spoken: source, locale: locale)
+                    }
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.row)
+                    .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                }
+                .buttonStyle(.plain)
                 .accessibilityIdentifier("formRemember.source")
+            }
         }
     }
 

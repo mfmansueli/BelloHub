@@ -87,13 +87,19 @@ struct FormReviewSnapshotTests {
             .state("words") { context in
                 FormRememberChange(
                     row: words, value: .constant("Gentle cleanser; sunscreen almost never"), now: "Gentle cleanser",
-                    source: context.string("formRemember.title")
+                    source: context.string("formRemember.title"), openSource: {}
                 )
             }
             .state("a choice, from empty") { context in
                 FormRememberChange(
                     row: choice, value: .constant("Dry"), now: context.string("beforeAfter.empty"),
-                    source: context.string("formRemember.title")
+                    source: context.string("formRemember.title"), openSource: {}
+                )
+            }
+            .state("the answer and Change at its end") { _ in
+                FormRememberAnswerSection(
+                    questionID: .constant(nil), questions: makeSkinForm().questions,
+                    answer: "A bit tight after cleansing", question: "1. How has your skin felt during the day?"
                 )
             }
             .sweep()
