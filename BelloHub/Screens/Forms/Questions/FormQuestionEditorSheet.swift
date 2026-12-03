@@ -52,14 +52,7 @@ struct FormQuestionEditorSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     text
-                    SegmentedChoiceRow(
-                        title: LocalizedStringResource("formQuestion.field.kind"),
-                        selection: Binding(
-                            get: { question.kind }, set: { question = CustomFormRules.withKind($0, question) }
-                        ),
-                        options: FormsWording.kinds, label: { FormsWording.kind($0).resolved(in: locale) },
-                        identifier: "formQuestion.kind"
-                    )
+                    kindChoice
                     answers
                     ToggleRow(
                         title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
@@ -90,6 +83,26 @@ struct FormQuestionEditorSheet: View {
     }
 
     // MARK: - Parts
+
+    /// The same chips as a record field's type (`FieldEditorSheet`), so the two editors read alike.
+    private var kindChoice: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("formQuestion.field.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout {
+                ForEach(FormsWording.kinds) { kind in
+                    Button { question = CustomFormRules.withKind(kind, question) } label: {
+                        Text(spoken: FormsWording.kind(kind), locale: locale)
+                    }
+                    .buttonStyle(.belloChip(selected: question.kind == kind))
+                    .accessibilityAddTraits(question.kind == kind ? .isSelected : [])
+                    .accessibilityIdentifier("formQuestion.kind.\(kind.rawValue)")
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("formQuestion.kind")
+        }
+    }
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {

@@ -24,7 +24,7 @@ struct ClientNewsLine: View {
     private var text: String {
         switch line {
         case .one(let item):
-            let when = "\(formatters.recentDate(item.at, now: now)), \(formatters.time(item.at))"
+            let when = formatters.recentMoment(item.at, now: now)
             return "\(Self.title(item.kind).resolved(in: locale)) · \(when)"
         case .several(let count, let kinds):
             let head = LocalizedStringResource("clientRecord.news.count", defaultValue: "\(count) new")

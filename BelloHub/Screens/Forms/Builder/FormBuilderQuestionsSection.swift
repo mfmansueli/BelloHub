@@ -102,9 +102,12 @@ struct FormBuilderQuestionsSection: View {
                 Menu {
                     FormTemplateMenuItems(templates: templates, onPick: viewModel.use)
                 } label: {
-                    Text("formBuilder.useTemplate").frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
+                    // A menu's label does not take the link style: its font and color are set here.
+                    Text("formBuilder.useTemplate")
+                        .font(Typography.metaStrong)
+                        .foregroundStyle(Palette.roseText)
+                        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
                 }
-                .buttonStyle(.belloLink)
                 .accessibilityIdentifier("formBuilder.useTemplate")
             }
         }

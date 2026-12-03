@@ -65,13 +65,14 @@ final class BoardsFormsUITests: XCTestCase {
         let app = launch()
         openForms(app)
         app.openBoardForm()
-        if app.buttons["formAnswers.seeAll"].waitToExist(timeout: 3) {
-            app.scrollUntilHittable(app.buttons["formAnswers.seeAll"])
-            app.tapButton("formAnswers.seeAll")
-            app.chooseSegment("formAnswers.filter", index: 1)
-            shot(app, "5F", "formResponses.scroll")
-            app.navigationBars.buttons.firstMatch.tap()
-        }
+        app.chooseSegment("formAnswers.filter", index: 1)
+        let seeAll = app.buttons["formAnswers.seeAll"]
+        _ = app.scrollUntilExists(seeAll)
+        app.scrollAboveBottomBar(seeAll)
+        app.tapButton("formAnswers.seeAll")
+        shot(app, "5F", "formResponses.scroll")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.scrollToTop()
         app.tapButton("formPage.links")
         shot(app, "3A", "formLinks.scroll")
         for (code, name) in [("3B", "Carla Souza"), ("3C", "Duda Melo"), ("3D", "Marina Costa"), ("3E", "Eva Prado")] {
@@ -173,7 +174,8 @@ final class BoardsFormsUITests: XCTestCase {
         let app = launch()
         openForms(app)
         app.openBoardForm()
-        app.tapButton("formPage.test")
+        app.tapButton("formPage.edit")
+        app.tapButton("formBuilder.test")
         shot(app, "1N", "formTest.question")
         app.tapButton("formTest.continue")
         shot(app, "1O", "formTest.problem")

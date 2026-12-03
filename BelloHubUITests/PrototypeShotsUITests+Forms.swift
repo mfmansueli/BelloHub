@@ -35,7 +35,7 @@ extension PrototypeShotsUITests {
             screen.shot("FO-06", "formBuilder.titleField")
             screen.tap("formBuilder.question.1")
             screen.shot("FO-07", "formQuestion.textField")
-            screen.peek("FO-24", "formQuestion.kind")
+            screen.shot("FO-24", "formQuestion.kind.text")
             screen.strayed()
             screen.tap("formQuestion.close")
             _ = screen.app.buttons["formQuestion.close"].waitToVanish(timeout: 5)

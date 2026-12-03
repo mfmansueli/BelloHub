@@ -19,21 +19,35 @@ struct FormRememberSheet: View {
     @State private var addsField = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private static let failureAnchor = "failure"
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    answerSection
-                    fieldSection
-                    if let field = selectedField { change(field) }
-                    failure
+            ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: Spacing.lg) {
+                        answerSection
+                        fieldSection
+                        if let field = selectedField {
+                            FormRememberChange(row: field, value: $value, now: nowText(field), source: sourceText)
+                        }
+                        if viewModel.fieldFailure != nil { failure.id(Self.failureAnchor) }
+                    }
+                    .padding(.horizontal, Spacing.gutter)
+                    .padding(.vertical, Spacing.md)
                 }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.vertical, Spacing.md)
+                .scrollDismissesKeyboard(.interactively)
+                .accessibilityIdentifier("formRemember.scroll")
+                // The notice is the last thing of a long sheet: without this she would only see "Try again".
+                .onChange(of: viewModel.fieldFailure) { _, problem in
+                    guard problem != nil else { return }
+                    withAnimation(reduceMotion ? nil : Motion.ease()) {
+                        proxy.scrollTo(Self.failureAnchor, anchor: .bottom)
+                    }
+                }
             }
-            .scrollDismissesKeyboard(.interactively)
-            .accessibilityIdentifier("formRemember.scroll")
             .sheetPrimaryAction(
                 confirmTitle, identifier: "formRemember.confirm", isLoading: viewModel.isSaving,
                 isEnabled: canConfirm, action: confirm
@@ -85,9 +99,12 @@ struct FormRememberSheet: View {
                 }
             } label: { Text("formRemember.answer") }
         } label: {
-            Text("formRemember.change").frame(minHeight: Spacing.touchTarget)
+            // A menu's label does not take the link style: its font and color are set here.
+            Text("formRemember.change")
+                .font(Typography.metaStrong)
+                .foregroundStyle(Palette.roseText)
+                .frame(minHeight: Spacing.touchTarget)
         }
-        .buttonStyle(.belloLink)
         .accessibilityIdentifier("formRemember.changeAnswer")
         .onChange(of: questionID) { choose(firstFitting) }
     }
@@ -142,30 +159,7 @@ struct FormRememberSheet: View {
         .accessibilityIdentifier("formRemember.field.\(row.key)")
     }
 
-    // MARK: - Change
-
-    private func change(_ row: ClientFieldRows.Row) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("formRemember.now").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Text(verbatim: nowText(row)).font(Typography.body).foregroundStyle(Palette.ink)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("formRemember.before")
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("formRemember.after").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .accessibilityAddTraits(.isHeader)
-                TreatmentFieldInput(
-                    field: ClientFieldRows.formField(for: row), value: $value, idPrefix: "formRemember",
-                    showsTitle: false, alwaysChips: true
-                )
-                .id(row.key)
-            }
-            StatusLine(text: Text(spoken: sourceText, locale: locale), icon: .history)
-                .accessibilityIdentifier("formRemember.source")
-        }
-    }
+    // MARK: - Failure
 
     @ViewBuilder
     private var failure: some View {

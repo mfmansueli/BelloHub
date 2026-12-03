@@ -83,6 +83,7 @@ extension BoardsFormsUITests {
             app.scrollUntilHittable(app.buttons["formReview.seeAbout"])
             shot(app, "7E", "formReview.seeAbout")
             app.tapButton("formReview.seeAbout")
+            app.swipeUp(velocity: .slow)
             shot(app, "7F", "clientRecord.sections")
             app.showRecordSection(0)
             shot(app, "7G", "clientRecord.sections")

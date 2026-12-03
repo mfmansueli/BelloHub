@@ -126,6 +126,22 @@ struct FormSendViewModelTests {
         #expect(await rig.inbox.writes.isEmpty)
     }
 
+    @Test("When Pro comes back, the form she had tapped is chosen; without it nothing moves")
+    func proBack() async throws {
+        let rig = try await makeRig(hasPro: false)
+        defer { rig.clean() }
+        let viewModel = makeViewModel(rig, clientID: rig.ana.id)
+        await viewModel.loadAsync()
+        let before = viewModel.selectedID
+        let wanted = try #require(viewModel.choices.last { $0.needsPro })
+        viewModel.select(wanted)
+        await viewModel.accessChangedAsync()
+        #expect(viewModel.selectedID == before, "still without Pro")
+        rig.forms.currentAccess = FormsAccess(hasPro: true)
+        await viewModel.accessChangedAsync()
+        #expect(viewModel.selectedID == wanted.id && viewModel.canCreateLink)
+    }
+
     @Test("A client deleted meanwhile says so instead of an empty screen")
     func missing() async throws {
         let rig = try await makeRig()

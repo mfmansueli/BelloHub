@@ -65,6 +65,9 @@ final class FormSendViewModel {
     /// "Link copied", for the toast and VoiceOver.
     var copiedAt: Date?
 
+    /// The form she tapped that needs Pro: chosen for her when Pro comes back (12E).
+    private var wantedID: String?
+
     private let initialLinkID: UUID?
     let links: FormLinkService
     private let vault: VaultService
@@ -177,9 +180,11 @@ final class FormSendViewModel {
     func select(_ choice: FormSendChoice) {
         // A form that needs Pro explains itself at once instead of at the last button (12D).
         guard !choice.needsPro else {
+            wantedID = choice.id
             showsPro = true
             return
         }
+        wantedID = nil
         selectedID = choice.id
         problem = nil
     }
@@ -220,9 +225,16 @@ final class FormSendViewModel {
         await reloadChoices(preferredID: form.formID.uuidString)
     }
 
-    /// Pro came back (or ended) while the sheet is open: the same point, with what she may send now.
+    /// Pro came back (or ended) while the sheet is open: the same point, with the form she had tapped ready to send.
     func accessChanged() {
-        Task { await reloadChoices(preferredID: selectedID) }
+        Task { await accessChangedAsync() }
+    }
+
+    func accessChangedAsync() async {
+        let previous = selectedID
+        await reloadChoices(preferredID: wantedID ?? previous)
+        if selected?.needsPro == true, wantedID != nil { await reloadChoices(preferredID: previous) }
+        if selectedID == wantedID { wantedID = nil }
     }
 
     /// Back from fixing what was missing (her booking page, the health form): she can try again.
