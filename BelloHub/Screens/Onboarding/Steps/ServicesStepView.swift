@@ -20,9 +20,11 @@ struct ServicesStepView: View {
             identifier: "services", status: status(count: list.chosen.count),
             statusNeedsAttention: list.chosen.isEmpty, onContinue: viewModel.goNext
         ) {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                if let dropped = viewModel.draft.droppedServiceNames { droppedLine(dropped) }
-                ForEach(list.groups) { group in section(group) }
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                VStack(alignment: .leading, spacing: Spacing.lg) {
+                    if let dropped = viewModel.draft.droppedServiceNames { droppedLine(dropped) }
+                    ForEach(list.groups) { group in section(group) }
+                }
                 Button { sheet = .add } label: {
                     Label { Text("onb.services.addOwn") } icon: { Image(icon: .plus) }
                 }

@@ -72,7 +72,7 @@ struct OnboardingStepLayout<Content: View>: View {
     private var statusLine: some View {
         if let status {
             status
-                .font(Typography.footnote)
+                .font(statusNeedsAttention ? Typography.footnote.weight(.semibold) : Typography.footnote)
                 .foregroundStyle(statusNeedsAttention ? Palette.roseText : Palette.ink2)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)

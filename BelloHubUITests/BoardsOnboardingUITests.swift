@@ -30,8 +30,9 @@ final class BoardsOnboardingUITests: XCTestCase {
         board(app, "15B")
         app.buttons["onboarding.workplace.country.BR"].tap()
         app.tapButton("onboarding.workplace.continueButton")
-        app.tapButton("onboarding.profession.choice.esthetician")
+        XCTAssertTrue(app.buttons["onboarding.profession.choice.esthetician"].waitToExist(timeout: 5))
         board(app, "15C")
+        app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitToExist(timeout: 5))
         board(app, "15D")
@@ -127,6 +128,8 @@ final class BoardsOnboardingUITests: XCTestCase {
         let app = open([Self.professions[0]], locale: locale)
         for (index, profession) in Self.professions.enumerated() {
             XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitToExist(timeout: 5), profession)
+            // The toast of the profession turned off lies over Back, and the picture shows the list without it.
+            app.staticTexts["toast.message.done"].waitToVanish(timeout: 12)
             board(app, "15\(region)\(index + 1)")
             guard index + 1 < Self.professions.count else { return }
             app.tapButton("onboarding.backButton")
