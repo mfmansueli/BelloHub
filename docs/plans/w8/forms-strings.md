@@ -10,6 +10,10 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 - The German lines of the form test use "du", the same address the client sees on the web page.
 - clients.filter.toReview now says "To see N" / "Para ver N", the same word as the rest of the app.
 
+- For the translator (copy review of the last texts, 2026-12-03): hi "version" has two words in the forms screens
+  (वर्ज़न in seven keys, संस्करण in seven); hi `beforeAfter.after` (बाद में) can read as "later"; tr `formRemember.after`
+  still says Sonra (LANG-29); es-MX "hasta las %@" and "Cita de las %@" are wrong at one o'clock, like the older texts.
+
 ## New keys (198)
 
 | Key | Where | English | pt-BR |
@@ -18,7 +22,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `beforeAfter.before` | Title of the box with the old value of a change | Before | Antes |
 | `clientPicker.all` | Section with every client | Everyone | Todos |
 | `clientPicker.recent` | Section of the clients seen last | Recent | Recentes |
-| `clientRecord.timeline.before` | Heading in a client's History, under "To see": what she had already seen | Before | Antes |
+| `clientRecord.timeline.before` | Heading in a client's History, under "To see": what she had already seen | Earlier | Antes |
 | `formAnswers.all` | Choice: every answer | All | Todas |
 | `formAnswers.all.count` | Choice: every answer. %lld is how many | All (%lld) | Todas (%lld) |
 | `formAnswers.empty.all` | No answers to this form | No answers yet. They show here when a client answers. | Nenhuma resposta ainda. Elas aparecem aqui quando um cliente responder. |
@@ -91,7 +95,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formRemember.another` | The same row after one answer was kept | Remember one more | Lembrar mais uma |
 | `formRemember.answer` | Section and menu: which answer | Answer | Resposta |
 | `formRemember.change` | Small action: choose another answer | Change | Trocar |
-| `formRemember.changeAnswer` | VoiceOver name of that action (waiting for review) | Change answer | Trocar resposta |
+| `formRemember.changeAnswer` | VoiceOver name of that action | Change to another answer | Trocar de resposta |
 | `formRemember.changed.message` | What to do | Check what it says now and try again. | Confira o que ele diz agora e tente de novo. |
 | `formRemember.changed.title` | The field changed while she was choosing | This field just changed | Este campo acabou de mudar |
 | `formRemember.createField` | Button when she has no client field | Create field | Criar campo |

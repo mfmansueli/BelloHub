@@ -1724,7 +1724,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   the client (`ClientSummaryHeader` with Important to know, which opens her record over the flow); one card with the
   service row (when, and "booked for 16:00" or "choose the appointment") and the plan row ("Session 3 of 6"), each with
   "Change" (`VisitChangeRow`) opening `VisitServiceSheet` (service, booking link, day) or `VisitPlanSheet`; the
-  saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves by itself", "Saving…", "Draft saved at
+  saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves automatically", "Saving…", "Draft saved at
   HH:MM" on the iPhone's clock, "Draft saved" for a draft opened again, "Not saved"), and only a save that failed takes
   a line in the form, with Try again (`VisitNotSavedLine`); the
   notices by level (D125); "Dictate" and "Use as base" stacked full width (`belloSecondary`; Use as base copies a past

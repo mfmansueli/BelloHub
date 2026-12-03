@@ -35042,7 +35042,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonra"
+            "value" : "Sonrası"
           }
         }
       }
@@ -35132,7 +35132,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce"
+            "value" : "Öncesi"
           }
         }
       }
@@ -35312,7 +35312,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce: %1$@. Sonra: %2$@."
+            "value" : "Öncesi: %1$@. Sonrası: %2$@."
           }
         }
       }
@@ -95438,37 +95438,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorher"
+            "value" : "Früher"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Before"
+            "value" : "Earlier"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Earlier"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes"
+            "value" : "Anteriores"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes"
+            "value" : "Anteriores"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes"
+            "value" : "Anteriores"
           }
         },
         "fr" : {
@@ -95492,7 +95492,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prima"
+            "value" : "Precedenti"
           }
         },
         "pt-BR" : {
@@ -95510,7 +95510,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce"
+            "value" : "Önceki"
           }
         }
       }
@@ -111224,7 +111224,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Läuft ab"
+            "value" : "Läuft ab am"
           }
         },
         "en" : {
@@ -111242,19 +111242,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Caduca"
+            "value" : "Caduca el"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vence"
+            "value" : "Vence el"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vence"
+            "value" : "Vence el"
           }
         },
         "fr" : {
@@ -111266,13 +111266,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समाप्ति"
+            "value" : "समाप्ति की तारीख़"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kedaluwarsa"
+            "value" : "Berlaku sampai"
           }
         },
         "it" : {
@@ -111296,7 +111296,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geçerlilik sonu"
+            "value" : "Son geçerlilik tarihi"
           }
         }
       }
@@ -111566,7 +111566,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arşivlendi"
+            "value" : "Arşivde"
           }
         }
       }
@@ -115808,85 +115808,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نماذجك ومسوداتك والروابط والإجابات مع ملاحظاتك، في جداول بيانات"
+            "value" : "المسودات والروابط والإجابات وملاحظاتك، في جداول بيانات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Formulare und Entwürfe, die Links und die Antworten mit deinen Notizen als Tabellen"
+            "value" : "Entwürfe, Links, Antworten und deine Notizen als Tabellen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your forms and drafts, the links and the answers with your notes, as spreadsheets"
+            "value" : "Drafts, links, answers and your notes, as spreadsheets"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your forms and drafts, the links and the answers with your notes, as spreadsheets"
+            "value" : "Drafts, links, answers and your notes, as spreadsheets"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus formularios y borradores, los enlaces y las respuestas con tus notas, en hojas de cálculo"
+            "value" : "Borradores, enlaces, respuestas y tus notas, en hojas de cálculo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus formularios y borradores, los enlaces y las respuestas con tus notas, en hojas de cálculo"
+            "value" : "Borradores, enlaces, respuestas y tus notas, en hojas de cálculo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus formularios y borradores, los enlaces y las respuestas con tus notas, en hojas de cálculo"
+            "value" : "Borradores, enlaces, respuestas y tus notas, en hojas de cálculo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos formulaires et brouillons, les liens et les réponses avec vos notes, en tableur"
+            "value" : "Brouillons, liens, réponses et vos notes, en tableur"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके फ़ॉर्म और ड्राफ़्ट, लिंक और आपके नोट के साथ जवाब, स्प्रेडशीट के रूप में"
+            "value" : "ड्राफ़्ट, लिंक, जवाब और आपके नोट, स्प्रेडशीट के रूप में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir dan drafmu, tautan, serta jawaban dengan catatanmu, sebagai spreadsheet"
+            "value" : "Draf, tautan, jawaban, dan catatanmu, sebagai spreadsheet"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi moduli e bozze, i link e le risposte con le tue note, in fogli di calcolo"
+            "value" : "Bozze, link, risposte e le tue note, in fogli di calcolo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus formulários e rascunhos, os links e as respostas com suas anotações, em planilhas"
+            "value" : "Rascunhos, links, respostas e suas anotações, em planilhas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus formulários e rascunhos, os links e as respostas com as suas notas, em folhas de cálculo"
+            "value" : "Rascunhos, links, respostas e as suas notas, em folhas de cálculo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formlarınız ve taslaklarınız, bağlantılar ve notlarınızla yanıtlar, tablo olarak"
+            "value" : "Taslaklar, bağlantılar, yanıtlar ve notlarınız, tablo olarak"
           }
         }
       }
@@ -146462,31 +146462,31 @@
       }
     },
     "formRemember.changeAnswer" : {
-      "comment" : "VoiceOver name of the Change action: says what it changes. Holds the visible word",
+      "comment" : "VoiceOver name of the Change action: says it picks another answer, never that it edits what the client wrote. Holds the visible word",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تغيير الإجابة"
+            "value" : "تغيير الإجابة المختارة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antwort ändern"
+            "value" : "Antwortauswahl ändern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change answer"
+            "value" : "Change to another answer"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change answer"
+            "value" : "Change to another answer"
           }
         },
         "es" : {
@@ -146516,37 +146516,37 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जवाब बदलें"
+            "value" : "चुना हुआ जवाब बदलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ganti jawaban"
+            "value" : "Ganti jawaban yang dipilih"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia risposta"
+            "value" : "Cambia la risposta scelta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trocar resposta"
+            "value" : "Trocar de resposta"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trocar resposta"
+            "value" : "Trocar de resposta"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yanıtı değiştir"
+            "value" : "Seçilen yanıtı değiştir"
           }
         }
       }
@@ -147590,19 +147590,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le nom et les options viennent de la question. Changez ce que vous voulez."
+            "value" : "Le nom et les options viennent de la question. Modifiez ce que vous voulez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नाम और विकल्प सवाल से आए हैं। जो चाहें बदलें।"
+            "value" : "नाम और विकल्प सवाल से आए हैं। जो चाहें, बदलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nama dan opsi berasal dari pertanyaan. Ubah sesukamu."
+            "value" : "Nama dan opsi berasal dari pertanyaan. Ubah jika perlu."
           }
         },
         "it" : {
@@ -147626,7 +147626,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ad ve seçenekler sorudan geldi. İstediğinizi değiştirin."
+            "value" : "Ad ve seçenekler sorudan alındı. İstediğinizi değiştirin."
           }
         }
       }
@@ -156476,7 +156476,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ora questo modulo non si può inviare"
+            "value" : "Questo modulo non si può inviare ora"
           }
         },
         "pt-BR" : {
@@ -278810,7 +278810,7 @@
       }
     },
     "record.editableUntil.today" : {
-      "comment" : "Chip on a visit: she can still change the record until this time today (the 24 hours end today). %@ is a time. Same form as visitForm.saved.editableUntil.",
+      "comment" : "Chip on a visit: she can still change the record until this time today (the 24 hours end today). %@ is a time. Each language puts “today” and the time in its own order; never the words for “to this day” (pt até hoje, es hasta hoy, de bis heute).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -278822,7 +278822,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bearbeitbar bis heute um %@"
+            "value" : "Heute bis %@ bearbeitbar"
           }
         },
         "en" : {
@@ -278840,25 +278840,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta hoy a las %@"
+            "value" : "Editable hoy hasta las %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta hoy, %@"
+            "value" : "Editable hoy hasta las %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta hoy, %@"
+            "value" : "Editable hoy hasta las %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifiable jusqu’à aujourd’hui à %@"
+            "value" : "Modifiable aujourd’hui jusqu’à %@"
           }
         },
         "hi" : {
@@ -278870,25 +278870,25 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bisa diedit sampai hari ini pukul %@"
+            "value" : "Bisa diedit hari ini sampai pukul %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modificabile fino a oggi alle %@"
+            "value" : "Modificabile oggi fino alle %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editável até hoje às %@"
+            "value" : "Editável hoje até as %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editável até hoje, às %@"
+            "value" : "Editável hoje até às %@"
           }
         },
         "tr" : {
@@ -372722,7 +372722,7 @@
       }
     },
     "visitForm.autosave.byItself" : {
-      "comment" : "Register visit: subtitle under the title before anything is written (10B). Short: one line in the bar.",
+      "comment" : "Register visit: subtitle under the title before anything is written (10B). Short: one line in the bar. Same idea as bookingSetup.footer.autosave.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -372740,31 +372740,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves by itself"
+            "value" : "Saves automatically"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saves by itself"
+            "value" : "Saves automatically"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo"
+            "value" : "Se guarda automáticamente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo"
+            "value" : "Se guarda automáticamente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo"
+            "value" : "Se guarda automáticamente"
           }
         },
         "fr" : {
@@ -372800,7 +372800,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarda sozinho"
+            "value" : "É guardado automaticamente"
           }
         },
         "tr" : {
@@ -372932,19 +372932,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No guardado"
+            "value" : "No se ha guardado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No guardado"
+            "value" : "No se guardó"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No guardado"
+            "value" : "No se guardó"
           }
         },
         "fr" : {
