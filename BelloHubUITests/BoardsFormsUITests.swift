@@ -31,7 +31,7 @@ final class BoardsFormsUITests: XCTestCase {
         app.tapButton("formBuilder.close")
         shot(app, "1U", "forms.scroll")
         let draft = app.button(withPrefix: "forms.draft.")
-        draft.press(forDuration: 1)
+        draft.tap()
         shot(app, "1V", "forms.draft.discard")
     }
 

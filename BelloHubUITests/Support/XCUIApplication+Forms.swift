@@ -7,7 +7,7 @@ import XCTest
 
 /// The boards' example forms (`-uiFormBoards`).
 extension XCUIApplication {
-    static let boardFormID = "B0A2D500-0000-4000-8000-000000000101"
+    static let boardFormID = "B0A2D500-0000-4000-8000-000000000110"
     static let boardAnswerID = "B0A2D500-0000-4000-8000-000000000201"
 
     /// From the library, opens the page of the boards' skin form.

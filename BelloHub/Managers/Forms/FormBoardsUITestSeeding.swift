@@ -25,7 +25,9 @@ enum FormBoardsUITestSeeding {
     }
 
     static let marinaID = id(1)
-    static let skinFormID = id(101)
+    /// Form ids end in different tens: a stored version's id is the form's id with the version mixed into its last
+    /// byte, so version 2 of 101 would be version 1 of 102.
+    static let skinFormID = id(110)
     static let newAnswerID = id(201)
 
     private static let totalID = id(900)
@@ -126,7 +128,7 @@ enum FormBoardsUITestSeeding {
         try await repository.save(first)
         try await repository.save(skinForm(version: 2, made: made, now: now.addingTimeInterval(-60 * day)))
         try await repository.save(plainForm(
-            id(102), "Satisfação com o atendimento",
+            id(120), "Satisfação com o atendimento",
             [
                 "Como foi o atendimento?", "O ambiente estava agradável?", "Indicaria para alguém?",
                 "Quer deixar um recado?"
@@ -135,14 +137,14 @@ enum FormBoardsUITestSeeding {
         ))
         try await repository.save(CustomFormRules.archived(
             plainForm(
-                id(103), "Hábitos das unhas",
+                id(130), "Hábitos das unhas",
                 ["Com que frequência faz as unhas?", "Usa luvas na limpeza?", "Rói as unhas?", "Alguma observação?"],
                 made: made.addingTimeInterval(2 * day), usedAt: made.addingTimeInterval(3 * day)
             ),
             at: now.addingTimeInterval(-5 * day)
         ))
         var routine = plainForm(
-            id(104), "Rotina de cuidados em casa",
+            id(140), "Rotina de cuidados em casa",
             ["O que usa de manhã?", "O que usa à noite?", "Usa protetor solar?"], made: now, usedAt: nil
         )
         routine.questions[2].kind = .singleChoice
@@ -229,7 +231,7 @@ enum FormBoardsUITestSeeding {
         for index in 0..<11 {
             let date = now.addingTimeInterval(-Double(index + 3) * day)
             _ = try await repository.importFormResponse(FormResponse(
-                id: id(300 + index), clientID: people[index % people.count].id, formID: id(102), version: 1,
+                id: id(300 + index), clientID: people[index % people.count].id, formID: id(120), version: 1,
                 answers: [], linkID: nil, sourceItemID: "board-satisfaction-\(index)", submittedAt: date,
                 receivedAt: date, reviewedAt: date
             ))
