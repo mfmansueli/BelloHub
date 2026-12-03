@@ -39,7 +39,9 @@ struct FormSendContentView<NewForm: View>: View {
                     if answer.isHealth {
                         ClientHealthView(clientID: answer.clientID, formID: answer.answerID)
                     } else {
-                        FormResponseReviewView(clientID: answer.clientID, responseID: answer.answerID)
+                        FormResponseReviewView(
+                            clientID: answer.clientID, responseID: answer.answerID, offersAbout: false
+                        )
                     }
                 }
                 .navigationDestination(item: $fix) { fix in

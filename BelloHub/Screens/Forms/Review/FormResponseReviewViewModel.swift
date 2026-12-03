@@ -35,12 +35,15 @@ final class FormResponseReviewViewModel {
     private(set) var saveFailed = false
     /// Why the last field update wrote nothing; the update sheet says it and keeps what she chose.
     private(set) var fieldFailure: FieldFailure?
-    /// The review was finished: the screen goes back to the record.
-    private(set) var didFinish = false
-    var note = ""
-    var decision: FormReviewDecision = .historyOnly
+    /// The note was just saved on an answer already reviewed: the screen says so until she writes again.
+    private(set) var noteSaved = false
+    /// The last field she kept from this answer: the screen says where it is now.
+    private(set) var remembered: RecordFieldEntry?
+    var note = "" { didSet { if note != oldValue { noteSaved = false } } }
 
     private var previous: (response: FormResponse, form: CustomForm)?
+    /// An earlier answer to the same form exists, even when nothing in it can be compared.
+    private var hasEarlier = false
     private let vault: VaultService
     private let forms: FormsService
     private let profile: ProfileService
@@ -68,6 +71,29 @@ final class FormResponseReviewViewModel {
     // MARK: - Derived
 
     var isNew: Bool { response?.isNew ?? true }
+
+    /// Why there is no comparison; nil when there is one.
+    var comparisonGap: FormComparisonGap? {
+        if previous != nil { return nil }
+        return hasEarlier ? .otherQuestions : .firstAnswer
+    }
+
+    /// A note she wrote and has not saved.
+    var hasUnsavedNote: Bool {
+        let written = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        return response != nil && written != (response?.note ?? "")
+    }
+
+    /// The questions she may keep an answer of, in the form's order.
+    var answeredQuestions: [CustomFormQuestion] {
+        guard let form, let response else { return [] }
+        let answered = Set(response.answers.map(\.questionID))
+        return form.questions.filter { answered.contains($0.id) }
+    }
+
+    func answer(to questionID: UUID) -> FormAnswerValue? {
+        response?.answers.first { $0.questionID == questionID }?.value
+    }
 
     /// What the screen shows, in the reader's words.
     func content(words: FormReviewContent.Words) -> FormReviewContent? {
@@ -102,14 +128,18 @@ final class FormResponseReviewViewModel {
             guard let found = answers.first(where: { $0.id == responseID }),
                   let version = forms.version(found.version, of: found.formID),
                   let owner = try await repository.client(id: clientID) else { return fail() }
+            let hadUnsavedNote = hasUnsavedNote
             response = found
             form = version
             client = owner
             previous = FormReviewRules.previousCompatible(of: found, form: version, among: answers) { [forms] in
                 forms.version($1, of: $0)
             }
-            note = found.note ?? ""
-            decision = found.decision ?? .historyOnly
+            hasEarlier = answers.contains {
+                $0.id != found.id && $0.formID == found.formID && $0.submittedAt < found.submittedAt
+            }
+            // What she is writing stays when the answer is read again.
+            if !hadUnsavedNote { note = found.note ?? "" }
             errorMessage = nil
         } catch {
             fail()
@@ -118,8 +148,8 @@ final class FormResponseReviewViewModel {
 
     // MARK: - Actions
 
-    /// "Finish review" (new) or "Save note" (reviewed): keeps the note and decision; the first time it takes the
-    /// answer out of "Para ver".
+    /// "Finish review" (new) or "Save note" (reviewed): keeps the note; the first time it takes the answer out of
+    /// "Para ver" everywhere. She stays on the answer.
     func finish() {
         Task { await finishAsync() }
     }
@@ -130,7 +160,9 @@ final class FormResponseReviewViewModel {
         isSaving = true
         defer { isSaving = false }
         do {
-            let stored = try await responses.review(response, note: note, decision: decision)
+            let stored = try await responses.review(
+                response, note: note, decision: response.decision ?? .historyOnly
+            )
             self.response = stored
             note = stored.note ?? ""
         } catch {
@@ -138,9 +170,11 @@ final class FormResponseReviewViewModel {
             return
         }
         saveFailed = false
-        let toast: LocalizedStringResource = wasNew ? "formReview.toast.reviewed" : "formReview.toast.noteSaved"
-        toasts?.show(String(interface: toast))
-        didFinish = true
+        if wasNew {
+            toasts?.show(String(interface: LocalizedStringResource("formReview.toast.reviewed")))
+        } else {
+            noteSaved = true
+        }
     }
 
     /// Writes `value` into one of her client fields and records the change on the answer, with what it said before:
@@ -172,7 +206,7 @@ final class FormResponseReviewViewModel {
             return false
         }
         pendingUpdate = nil
-        decision = .updateField
+        remembered = update.after
         fieldFailure = nil
         return true
     }

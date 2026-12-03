@@ -12,23 +12,17 @@ import Observation
 @MainActor
 @Observable
 final class FormsLibraryViewModel {
-    /// A form open in the builder: one of hers, or a draft from Blank or a template (not stored until she saves).
-    struct BuilderRoute: Identifiable, Hashable {
-        let draft: CustomForm
-        var id: UUID { draft.formID }
-    }
-
     private(set) var errorMessage: String?
     /// The version of the health form she asks today; nil until it is read.
     private(set) var healthVersion: Int?
-    var builder: BuilderRoute?
-    var showsNewForm = false
-    var showsPro = false
-    var showsHealth = false
-    /// What she picked in the New form sheet: the builder opens once the sheet has gone, so the push is not lost.
-    private var picked: BuilderRoute?
+    /// The form she asked to archive, and the draft she asked to discard.
+    var archiving: CustomForm?
+    var discarding: RemovalRequest<CustomFormDraft>?
+    let host: FormsHost
 
     private let forms: FormsService
+    private let links: FormLinkService?
+    private let toasts: ToastService?
     private let professions: @MainActor () -> [ProfessionID]
     private let localization: AppLocalization
     private let health: (any HealthRepository)?
@@ -42,6 +36,8 @@ final class FormsLibraryViewModel {
         localization: AppLocalization,
         health: (any HealthRepository)? = nil,
         responses: FormResponseService? = nil,
+        links: FormLinkService? = nil,
+        toasts: ToastService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -50,13 +46,24 @@ final class FormsLibraryViewModel {
         self.localization = localization
         self.health = health
         self.responses = responses
+        self.links = links
+        self.toasts = toasts
+        host = FormsHost(forms: forms)
         self.catalogProvider = catalogProvider
         self.now = now
     }
 
     // MARK: - State
 
-    var yours: [CustomForm] { forms.forms }
+    var yours: [CustomForm] { forms.active }
+    /// Forms she is building and has never saved.
+    var drafts: [CustomFormDraft] { forms.newFormDrafts }
+    var archivedCount: Int { forms.archived.count }
+    var isEmpty: Bool { yours.isEmpty && drafts.isEmpty }
+    /// She has forms and her plan ended: everything reads, nothing is made.
+    var planEnded: Bool { access.hasEnded(ownsForms: !forms.forms.isEmpty) }
+    /// The answers could not be counted: said once, over the list, never as zero.
+    var countsFailed: Bool { responses?.countsFailed ?? false }
     var templates: [FormTemplate] { forms.templates(for: professions(), localization: localization) }
     var access: FormsAccess { forms.currentAccess }
     var hasLoaded: Bool { forms.hasLoaded }
@@ -66,6 +73,17 @@ final class FormsLibraryViewModel {
     /// Answers received, nil when they could not be counted.
     func responses(for form: CustomForm) -> Int? {
         responses?.count(for: form.formID)
+    }
+
+    /// Answers she has not reviewed.
+    func newResponses(for form: CustomForm) -> Int {
+        responses?.newCount(for: form.formID) ?? 0
+    }
+
+    /// Links the clients can still answer.
+    func openLinks(of form: CustomForm) -> Int {
+        guard let links else { return 0 }
+        return links.links(ofForm: form.formID).count { links.state(of: $0).isOpen }
     }
 
     // MARK: - Loading
@@ -85,37 +103,49 @@ final class FormsLibraryViewModel {
         await loadHealthVersion()
     }
 
+    /// "Try again" on the counts.
+    func recount() {
+        Task { await responses?.load() }
+    }
+
     // MARK: - Actions
 
-    /// "Create form": the New form sheet with Pro, the Pro sheet without.
-    func create() {
-        if access.canCreate { showsNewForm = true } else { showsPro = true }
-    }
-
-    /// "Use" on a template: her own copy in the builder (D122), or the Pro sheet.
-    func use(_ template: FormTemplate) {
-        guard access.canCreate else {
-            showsPro = true
-            return
-        }
-        builder = BuilderRoute(draft: forms.draft(from: template))
-    }
-
-    /// One of her forms: the builder, read-only when Pro ended (D121).
+    /// One of her forms: its page.
     func open(_ form: CustomForm) {
-        builder = BuilderRoute(draft: form)
+        host.route = .page(formID: form.formID)
     }
 
-    /// Blank (nil) or a template, picked in the New form sheet.
-    func pick(_ template: FormTemplate?) {
-        picked = BuilderRoute(draft: template.map(forms.draft(from:)) ?? forms.blankDraft())
-        showsNewForm = false
+    func actions(for form: CustomForm) -> FormActions {
+        FormActions(
+            test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form }
+        )
     }
 
-    func newFormSheetDismissed() {
-        guard let picked else { return }
-        builder = picked
-        self.picked = nil
+    func archive(_ form: CustomForm) {
+        Task { await archiveNow(form) }
+    }
+
+    func archiveNow(_ form: CustomForm) async {
+        do {
+            try await forms.setArchived(true, formID: form.formID)
+            toasts?.show(String(interface: LocalizedStringResource("forms.archive.done")))
+        } catch {
+            errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
+        }
+    }
+
+    func discard(_ draft: CustomFormDraft) {
+        Task { await discardNow(draft) }
+    }
+
+    func discardNow(_ draft: CustomFormDraft) async {
+        do {
+            try await forms.forgetDraft(of: draft.id)
+            toasts?.show(String(interface: LocalizedStringResource("forms.draft.discarded")))
+        } catch {
+            errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
+        }
     }
 
     // MARK: - Private

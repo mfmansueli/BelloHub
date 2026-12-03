@@ -24,11 +24,30 @@ enum FormsWording {
 
     /// "5 questions · with points".
     static func formSummary(_ form: CustomForm, locale: Locale) -> String {
-        let count = form.questions.count
-        let questions = LocalizedStringResource("forms.row.questions", defaultValue: "\(count) questions")
-        let points = form.scoresPoints
-            ? LocalizedStringResource("forms.row.withPoints") : LocalizedStringResource("forms.row.withoutPoints")
-        return [questions, points].map { $0.resolved(in: locale) }.joined(separator: " · ")
+        [questions(form.questions.count), form.scoresPoints ? LocalizedStringResource("forms.row.withPoints") : nil]
+            .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
+    }
+
+    /// "5 questions · 6 responses". The answers only when they were counted and there are some: unknown is never zero.
+    static func librarySummary(_ form: CustomForm, responses count: Int?, locale: Locale) -> String {
+        let answered = count.flatMap { $0 > 0 ? responses($0) : nil }
+        return [questions(form.questions.count), answered]
+            .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
+    }
+
+    /// "5 questions · adds up points · version 2".
+    static func pageSummary(_ form: CustomForm, locale: Locale) -> String {
+        let version = form.version
+        return [
+            questions(form.questions.count),
+            form.scoresPoints ? LocalizedStringResource("forms.page.addsPoints") : nil,
+            LocalizedStringResource("forms.health.version", defaultValue: "version \(version)")
+        ]
+        .compactMap(\.self).map { $0.resolved(in: locale) }.joined(separator: " · ")
+    }
+
+    static func questions(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("forms.row.questions", defaultValue: "\(count) questions")
     }
 
     /// "1 response".
@@ -107,6 +126,15 @@ enum FormsWording {
         }
     }
 
+    /// What archiving keeps, and the links still open when there are any.
+    static func archiveMessage(openLinks: Int) -> LocalizedStringResource {
+        guard openLinks > 0 else { return LocalizedStringResource("forms.archive.message") }
+        return LocalizedStringResource(
+            "forms.archive.messageLinks",
+            defaultValue: "The answers stay. The \(openLinks) open links keep working until they expire."
+        )
+    }
+
     /// What to fix on a question, under its row and in its editor.
     static func issue(_ problem: FormIssue.QuestionProblem) -> LocalizedStringResource {
         switch problem {
@@ -119,6 +147,33 @@ enum FormsWording {
                 defaultValue: "Up to \(CustomFormRules.maxOptions) answers per question."
             )
         }
+    }
+
+    /// "3 to 6 points", each indicator's on a form with several; without points, how many answers changed.
+    static func comparisonSummary(_ comparison: FormReviewContent.Comparison, locale: Locale) -> String {
+        guard !comparison.indicators.isEmpty else {
+            let changed = comparison.changedRows.count
+            return LocalizedStringResource("formReview.compare.changedCount", defaultValue: "\(changed) answers changed")
+                .resolved(in: locale)
+        }
+        return comparison.indicators.map { indicator in
+            let before = indicator.previousPoints
+            let now = indicator.points
+            let points = LocalizedStringResource(
+                "formReview.compare.summary", defaultValue: "\(before) to \(now) points"
+            ).resolved(in: locale)
+            return comparison.indicators.count > 1 ? "\(indicator.name): \(points)" : points
+        }
+        .joined(separator: " · ")
+    }
+
+    /// The language-dependent pieces of a review or a test.
+    static func reviewWords(locale: Locale) -> FormReviewContent.Words {
+        FormReviewContent.Words(
+            option: { optionText(id: $0, text: $1, locale: locale) },
+            number: { $0.formatted(.number.locale(locale)) },
+            rangeName: { rangeName($0, at: $1, locale: locale) }
+        )
     }
 
     /// The words of an answer: yes/no answers have none of their own, so they read Yes and No in her language (and

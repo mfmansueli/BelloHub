@@ -69,6 +69,7 @@ struct ClientProfileView: View {
                 }
             }
             .task { viewModel.startListening() }
+            .onAppear { if let section = navigation?.takeClientsSection() { viewModel.section = section } }
             .onChange(of: answersRevision) { viewModel.refresh() }
             .belloSheet(item: $comparing) { pair in
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,

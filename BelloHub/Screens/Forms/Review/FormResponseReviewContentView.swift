@@ -5,19 +5,19 @@
 
 import SwiftUI
 
-/// One answer, as the approved prototype's "Resposta" (FORMS-C, D133): who answered and when, the form's title, "To
-/// review" or "Reviewed" and the version it was kept as; the result by **her** rules (only she sees it); the
-/// comparison with the client's previous compatible answer; every question with its answer; her note; and the
-/// decision: keep it in the history only, or update a record field (before → after, confirmed). One primary action at
-/// the bottom: "Finish review", or "Save note" once reviewed. Wording is hers and neutral: no verdict, no advice.
+/// An answer, in the order she reads it: the result, where it came from and what changed, every answer, her note, and
+/// what she wants to remember always. Finishing marks it reviewed; nothing is sent to the client.
 struct FormResponseReviewContentView: View {
     @State private var viewModel: FormResponseReviewViewModel
-    @State private var updatingField = false
+    @State private var sheet: FormReviewSheet?
+    @State private var asksDiscard = false
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
+    private let onSeeAbout: (() -> Void)?
 
-    init(viewModel: @autoclosure () -> FormResponseReviewViewModel) {
+    init(viewModel: @autoclosure () -> FormResponseReviewViewModel, onSeeAbout: (() -> Void)? = nil) {
         _viewModel = State(initialValue: viewModel())
+        self.onSeeAbout = onSeeAbout
     }
 
     var body: some View {
@@ -25,20 +25,30 @@ struct FormResponseReviewContentView: View {
             .background(Palette.bg)
             .navigationTitle(Text("formReview.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .navigationBarBackButtonHidden(viewModel.hasUnsavedNote)
+            .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
-            .onChange(of: viewModel.didFinish) { _, finished in if finished { dismiss() } }
-            .belloSheet(isPresented: $updatingField) {
-                FormFieldUpdateSheet(
-                    rows: viewModel.fieldRows, source: sourceLines, isSaving: viewModel.isSaving,
-                    onSave: { row, value in await viewModel.updateField(row, value: value) },
-                    onClose: { updatingField = false }
-                )
-            }
+            .belloSheet(item: $sheet) { sheet in sheetContent(sheet) }
             .alert(Text("formReview.error.saveTitle"), isPresented: saveFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
                 Text("formReview.error.saveMessage")
             }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        if viewModel.hasUnsavedNote {
+            ToolbarItem(placement: .cancellationAction) {
+                Button { asksDiscard = true } label: {
+                    Label { Text("common.back") } icon: { Image(icon: .back) }
+                }
+                .accessibilityIdentifier("formReview.back")
+                .discardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "formReview.discard", onDiscard: { dismiss() }
+                )
+            }
+        }
     }
 
     // MARK: - States
@@ -49,27 +59,27 @@ struct FormResponseReviewContentView: View {
            let form = viewModel.form {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    header(response, form: form)
-                    if !content.results.isEmpty { results(content) }
-                    if let comparison = content.comparison {
-                        SectionHeader(title: "formReview.compare.title")
-                        FormComparisonCard(
-                            comparison: comparison, showsIndicatorNames: content.showsIndicatorNames,
-                            formatters: formatters
-                        )
+                    FormReviewHeader(
+                        clientName: viewModel.client?.name ?? "", response: response, form: form, formatters: formatters
+                    )
+                    FormReviewResults(content: content, gap: viewModel.comparisonGap, firstName: firstName) {
+                        sheet = $0
                     }
                     SectionHeader(title: "formReview.answers.title")
                     FormAnswersCard(rows: content.answers)
                     note
-                    decision
+                    remember
+                    FooterNote(text: "formReview.onlyYou", icon: .lock).padding(.top, Spacing.md)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.bottom, Spacing.lg)
             }
             .scrollDismissesKeyboard(.interactively)
+            .accessibilityIdentifier("formReview.scroll")
             .sheetPrimaryAction(
                 Text(viewModel.isNew ? "formReview.finish" : "formReview.saveNote"),
-                identifier: "formReview.finish", isLoading: viewModel.isSaving, action: viewModel.finish
+                identifier: "formReview.finish", isLoading: viewModel.isSaving,
+                isEnabled: viewModel.isNew || viewModel.hasUnsavedNote, action: viewModel.finish
             )
         } else if let message = viewModel.errorMessage {
             ErrorNotice(message: message, actionTitle: "clientProfile.error.retry", action: viewModel.load)
@@ -89,131 +99,104 @@ struct FormResponseReviewContentView: View {
 
     // MARK: - Sections
 
-    private func header(_ response: FormResponse, form: CustomForm) -> some View {
-        let name = viewModel.client?.name ?? ""
-        let day = formatters.recentDate(response.submittedAt, now: Date())
-        let when = "\(day), \(formatters.time(response.submittedAt))"
-        let version = response.version
-        return VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(LocalizedStringResource(
-                "formReview.answeredBy", defaultValue: "\(BidiIsolate.wrap(name)) · answered \(when)"
-            ))
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            Text(verbatim: form.title)
-                .font(Typography.title)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout(spacing: Spacing.xs) {
-                if response.isNew {
-                    StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
-                } else {
-                    StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.completed)
-                }
-                StatusChip(
-                    text: Text(LocalizedStringResource(
-                        "clientRecord.timeline.version", defaultValue: "Version \(version)"
-                    )),
-                    style: StatusPalette.place
-                )
-            }
-            Text(LocalizedStringResource(
-                "formReview.keptAs", defaultValue: "Saved with the questions of version \(version)."
-            ))
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.top, Spacing.md)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("formReview.header")
-    }
-
-    private func results(_ content: FormReviewContent) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            SectionHeader(title: content.results.count > 1 ? "formReview.results.title" : "formReview.result.title")
-            FooterNote(text: "formReview.result.private", icon: .lock)
-            ForEach(content.results) { result in
-                FormResultCard(result: result, showsName: content.showsIndicatorNames)
-            }
-        }
-    }
-
     private var note: some View {
-        VStack(alignment: .leading, spacing: 0) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "formReview.note.title")
             BelloNoteField(
                 title: Text("formReview.note.title"), text: $viewModel.note, prompt: "formReview.note.prompt",
                 showsTitle: false, isSensitive: true, identifier: "formReview.note"
             )
+            if viewModel.noteSaved {
+                StatusLine(text: Text("formReview.toast.noteSaved"), icon: .check)
+                    .accessibilityIdentifier("formReview.noteSaved")
+            }
         }
     }
 
-    private var decision: some View {
-        let firstName = viewModel.client?.firstName ?? ""
+    /// "Remember always": one answer kept in the client's fields, optional, one at a time.
+    private var remember: some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            if let kept = viewModel.remembered { rememberedNotice(kept) }
+            ListCard {
+                Button { sheet = .remember } label: {
+                    ListRowContent(title: rememberTitle, accessories: [.chevron]) {
+                        IconTile(icon: .record, tint: .sage)
+                    } details: {
+                        Text(spoken: rememberDetail, locale: locale)
+                    }
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.sm)
+                    .contentShape(Rectangle())
+                    .accessibilityElement(children: .combine)
+                }
+                .buttonStyle(.plain)
+                .disabled(viewModel.answeredQuestions.isEmpty)
+                .accessibilityIdentifier("formReview.remember")
+            }
+        }
+        .padding(.top, Spacing.lg)
+    }
+
+    private var rememberTitle: Text {
+        viewModel.fieldUpdates.isEmpty ? Text("formRemember.title") : Text("formRemember.another")
+    }
+
+    private var rememberDetail: String {
+        LocalizedStringResource(
+            "formRemember.detail", defaultValue: "Keeps an answer in About \(firstName). Optional."
+        ).resolved(in: locale)
+    }
+
+    private func rememberedNotice(_ entry: RecordFieldEntry) -> some View {
+        let value = RecordEntryText.text(entry, formatters: formatters, locale: locale)
+        let field = entry.name
         return VStack(alignment: .leading, spacing: Spacing.sm) {
-            SectionHeader(title: "formReview.decision.title")
-            ChoiceCard(
-                title: Text(FormReviewDecision.historyOnly.title),
-                subtitle: Text(LocalizedStringResource(
-                    "formReview.decision.history.detail",
-                    defaultValue: """
-                        The answer stays in \(BidiIsolate.wrap(firstName))'s history. The record doesn't change.
-                        """
+            InlineNotice(
+                style: .info,
+                title: Text(LocalizedStringResource(
+                    "formRemember.kept.title", defaultValue: "It's in About \(firstName) now"
                 )),
-                isSelected: viewModel.decision == .historyOnly, identifier: "formReview.decision.historyOnly"
-            ) { viewModel.decision = .historyOnly }
-            ChoiceCard(
-                title: Text(FormReviewDecision.updateField.title),
-                subtitle: Text("formReview.decision.update.detail"),
-                isSelected: viewModel.decision == .updateField, identifier: "formReview.decision.updateField"
-            ) { viewModel.decision = .updateField }
-            if viewModel.decision == .updateField {
-                Button { updatingField = true } label: { Text("formReview.decision.choose") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("formReview.chooseField")
-            }
-            ForEach(Array(viewModel.fieldUpdates.enumerated()), id: \.offset) { _, update in
-                updatedNotice(update)
+                message: Text(LocalizedStringResource(
+                    "formRemember.kept.message",
+                    defaultValue: "\(BidiIsolate.wrap(field)): \(BidiIsolate.wrap(value))"
+                ))
+            )
+            .accessibilityIdentifier("formReview.remembered.\(entry.key)")
+            if let onSeeAbout {
+                Button(action: onSeeAbout) {
+                    Text(LocalizedStringResource("formRemember.kept.see", defaultValue: "See in About \(firstName)"))
+                }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("formReview.seeAbout")
             }
         }
     }
 
-    private func updatedNotice(_ update: FormFieldUpdate) -> some View {
-        let field = update.after.name
-        let old = update.before.map { RecordEntryText.text($0, formatters: formatters, locale: locale) }
-            ?? LocalizedStringResource("beforeAfter.empty").resolved(in: locale)
-        let new = RecordEntryText.text(update.after, formatters: formatters, locale: locale)
-        return InlineNotice(
-            style: .info,
-            title: Text(LocalizedStringResource("formReview.updated.title", defaultValue: "\(field) updated")),
-            message: Text(LocalizedStringResource(
-                "formReview.updated.message",
-                defaultValue: """
-                    From “\(BidiIsolate.wrap(old))” to “\(BidiIsolate.wrap(new))”. \
-                    The record keeps the change and where it came from.
-                    """
-            ))
-        )
-        .accessibilityIdentifier("formReview.updated.\(update.key)")
+    // MARK: - Sheets
+
+    @ViewBuilder
+    private func sheetContent(_ sheet: FormReviewSheet) -> some View {
+        switch sheet {
+        case .points:
+            if let content = viewModel.content(words: words) {
+                FormPointsSheet(results: content.results)
+            }
+        case .comparison:
+            if let comparison = viewModel.content(words: words)?.comparison {
+                FormCompareSheet(
+                    comparison: comparison, showsIndicatorNames: comparison.indicators.count > 1, formatters: formatters
+                )
+            }
+        case .remember:
+            FormRememberSheet(viewModel: viewModel, words: words, formatters: formatters)
+        }
     }
 
     // MARK: - Helpers
 
-    /// The questions and answers the field update shows under "Where it came from".
-    private var sourceLines: [FormReviewContent.AnswerRow] {
-        viewModel.content(words: words)?.answers.filter { $0.answer != nil } ?? []
-    }
+    private var firstName: String { BidiIsolate.wrap(viewModel.client?.firstName ?? "") }
 
-    private var words: FormReviewContent.Words {
-        let locale = locale
-        return FormReviewContent.Words(
-            option: { FormsWording.optionText(id: $0, text: $1, locale: locale) },
-            number: { $0.formatted(.number.locale(locale)) },
-            rangeName: { FormsWording.rangeName($0, at: $1, locale: locale) }
-        )
-    }
+    private var words: FormReviewContent.Words { FormsWording.reviewWords(locale: locale) }
 
     private var formatters: Formatters {
         Formatters(locale: locale, timeZone: .current, currencyCode: "USD")
