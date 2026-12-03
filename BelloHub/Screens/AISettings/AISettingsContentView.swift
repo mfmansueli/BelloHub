@@ -132,7 +132,7 @@ struct AISettingsContentView: View {
                 NavigationLink {
                     RecordTemplateView(profile: profile, services: vault?.repository)
                 } label: {
-                    linkLabel(title: "aiSettings.fields.title", detail: "aiSettings.fields.detail")
+                    linkLabel(title: "recordField.screen.title", detail: "aiSettings.fields.detail")
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("aiSettings.fieldsRow")

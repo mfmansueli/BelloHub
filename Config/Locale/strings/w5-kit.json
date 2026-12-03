@@ -315,22 +315,6 @@
    "Simpan untuk lain kali",
    "अगली बार के लिए रखें",
    "الاحتفاظ به للمرات القادمة"
-  ],
-  [
-   "optionAdd.keep.detail",
-   "One short line under the optionAdd.keep switch: names the list in More › Clients where kept options live (the words table's Saved answers, which replaces Personalization). The list's name must be written exactly as that More row's title in each language. One line, at most about 40 characters.",
-   "Kept in Saved answers.",
-   "Fica em Respostas salvas.",
-   "Fica em Respostas guardadas.",
-   "Queda en Respuestas guardadas.",
-   "Queda en Respuestas guardadas.",
-   "Lo trovi in Risposte salvate.",
-   "À retrouver dans Réponses enregistrées.",
-   "Erscheint unter „Gespeicherte Antworten“.",
-   "Kayıtlı yanıtlar bölümünde saklanır.",
-   "Muncul di Jawaban tersimpan.",
-   "सहेजे गए जवाब में रहता है।",
-   "يظهر في الإجابات المحفوظة."
   ]
  ]
 }

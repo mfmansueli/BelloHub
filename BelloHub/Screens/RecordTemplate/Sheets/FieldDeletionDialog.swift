@@ -33,8 +33,8 @@ private struct FieldDeletionDialog: ViewModifier {
             }
             Button(role: .cancel) {} label: { Text("common.cancel") }
                 .accessibilityIdentifier("deletionDialog.cancelButton")
-        } message: { _ in
-            Text("fieldEditor.delete.message")
+        } message: { field in
+            Text(field.place == .client ? "recordField.delete.client.message" : "fieldEditor.delete.message")
         }
     }
 }

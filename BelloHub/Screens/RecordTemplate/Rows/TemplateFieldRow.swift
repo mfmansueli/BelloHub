@@ -13,9 +13,11 @@ import SwiftUI
 struct TemplateFieldRow: View {
     let name: String
     let details: [FieldDetail]
-    var isMine = false
+    /// In a list she can put in order: the handle says so, and stands aside while Edit shows the system's own.
+    var isMovable = false
 
     @Environment(\.locale) private var locale
+    @Environment(\.editMode) private var editMode
 
     private var summary: String {
         details.filter { !$0.isServices }.map { $0.text(in: locale) }.joined(separator: " · ")
@@ -26,8 +28,13 @@ struct TemplateFieldRow: View {
     }
 
     var body: some View {
-        ListRowContent(title: Text(verbatim: name), accessories: [.chevron]) {
-            IconTile(icon: isMine ? .pencil : .list, tint: isMine ? .peach : .sage)
+        ListRowContent(title: Text(verbatim: name), accessories: [.chevron], leadingIsGlyph: true) {
+            if isMovable, editMode?.wrappedValue.isEditing != true {
+                Image(icon: .grip)
+                    .font(Typography.body)
+                    .foregroundStyle(Palette.ink3)
+                    .accessibilityHidden(true)
+            }
         } details: {
             if !summary.isEmpty { Text(verbatim: summary) }
             if let services { Text(verbatim: services) }
@@ -59,7 +66,8 @@ extension FieldDetail {
 
 #Preview {
     List {
-        TemplateFieldRow(name: "Produtos e ativos", details: [.kind(.multiChoice), .answers(4), .required])
-        TemplateFieldRow(name: "Sensação relatada", details: [.kind(.choice), .answers(3), .mine], isMine: true)
+        TemplateFieldRow(name: "Produtos e ativos", details: [.kind(.multiChoice), .answers(4), .required],
+                         isMovable: true)
+        TemplateFieldRow(name: "Sensação relatada", details: [.kind(.choice), .answers(3), .mine])
     }
 }

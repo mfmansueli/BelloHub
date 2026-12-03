@@ -18,7 +18,17 @@ extension RecordTemplateViewModel {
         template.visitFields(for: profession).filter { !$0.isOn }
     }
 
-    /// "Ficha do cliente › Campos da ficha": her client fields, in her order (D130).
+    /// "Sobre o cliente › Seus campos": her client fields the record asks, in her order.
+    func clientFieldsInUse(for profession: ProfessionID) -> [RecordFieldSetting] {
+        clientFields(for: profession).filter(\.isOn)
+    }
+
+    /// "Sobre o cliente › Desligados": her client fields the record no longer asks; what was written stays (8I).
+    func switchedOffClientFields(for profession: ProfessionID) -> [RecordFieldSetting] {
+        clientFields(for: profession).filter { !$0.isOn }
+    }
+
+    /// Her client fields, on and off, in her order (D130).
     func clientFields(for profession: ProfessionID) -> [RecordFieldSetting] {
         template.clientFields(for: profession)
     }

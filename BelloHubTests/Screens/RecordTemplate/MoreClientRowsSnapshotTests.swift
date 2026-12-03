@@ -20,7 +20,7 @@ struct MoreClientRowsSnapshotTests {
                 TemplateFieldRow(
                     name: "Products and actives used during the session",
                     details: [.kind(.multiChoice), .answers(12), .required, .mine, .onlyFor("Peel, Lash lift")],
-                    isMine: true
+                    isMovable: true
                 )
             }
             .state("catalog, client record") { _ in

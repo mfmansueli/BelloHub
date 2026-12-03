@@ -406,22 +406,6 @@
    "%lld في سجل العميل · %lld في الزيارة"
   ],
   [
-   "recordTemplate.addField",
-   "Records and visits: last row of a field list, opens the new field sheet.",
-   "Adicionar campo",
-   "Adicionar campo",
-   "Agregar campo",
-   "Añadir campo",
-   "Add field",
-   "Aggiungi campo",
-   "Ajouter un champ",
-   "Feld hinzufügen",
-   "Alan ekle",
-   "Tambah kolom",
-   "फ़ील्ड जोड़ें",
-   "إضافة حقل"
-  ],
-  [
    "recordTemplate.answers.restore",
    "Field editor, under More options: replaces this field's answers with the ones her profession comes with.",
    "Voltar às respostas da profissão",
@@ -621,22 +605,6 @@
    "يبقى ما كُتب سابقًا عند إيقاف الحقل."
   ],
   [
-   "recordTemplate.section.clientFields",
-   "Section header on the Client record tab: the fields she keeps about each person. pt-PT and es avoid the phrase reserved by the LANG-02 check.",
-   "Campos da ficha",
-   "Campos na ficha",
-   "Campos en la ficha",
-   "Campos en la ficha",
-   "Record fields",
-   "Campi scheda",
-   "Champs du dossier",
-   "Aktenfelder",
-   "Dosya alanları",
-   "Kolom berkas",
-   "रिकॉर्ड फ़ील्ड",
-   "حقول سجل العميل"
-  ],
-  [
    "recordTemplate.section.inUse",
    "Section header on the Visit tab: fields every visit asks.",
    "Em uso",
@@ -715,22 +683,6 @@
    "Aktifkan",
    "चालू करें",
    "تفعيل"
-  ],
-  [
-   "recordTemplate.title",
-   "Inline nav title of the screen (More › Clients) that sets the fields of every client record and of each visit (D130).",
-   "Ficha e atendimento",
-   "Ficha e atendimento",
-   "Ficha y visita",
-   "Ficha y visita",
-   "Records and visits",
-   "Scheda cliente e visita",
-   "Dossier et visite",
-   "Akte und Besuch",
-   "Müşteri dosyası ve ziyaret",
-   "Berkas klien dan kunjungan",
-   "क्लाइंट रिकॉर्ड और विज़िट",
-   "سجل العميل والزيارة"
   ],
   [
    "savedAnswers.archive.message",
@@ -1097,22 +1049,6 @@
    "يمكن السحب للأرشفة أو الحذف. لا يتغيّر ما كُتب سابقًا."
   ],
   [
-   "savedAnswers.intro",
-   "One-line intro of Saved answers: these options are suggested while she fills in records and visits.",
-   "O que aparece como sugestão quando você registra.",
-   "Sugeridas ao preencher fichas e atendimentos.",
-   "Se sugieren al llenar fichas y visitas.",
-   "Se sugieren al rellenar fichas y visitas.",
-   "Suggested as you fill in records and visits.",
-   "Suggerite quando compili schede e visite.",
-   "Proposées quand vous remplissez dossiers et visites.",
-   "Vorschläge beim Ausfüllen von Akten und Besuchen.",
-   "Dosya ve ziyaret doldururken önerilir.",
-   "Disarankan saat kamu mengisi berkas dan kunjungan.",
-   "रिकॉर्ड और विज़िट भरते समय सुझाव में आते हैं।",
-   "تظهر كاقتراحات عند تعبئة السجلات والزيارات."
-  ],
-  [
    "savedAnswers.new",
    "Button and last row that adds an option to a saved answers list. Same words as optionAdd.chip (words table: Nova opção).",
    "Nova opção",
@@ -1145,22 +1081,6 @@
    "الخيارات"
   ],
   [
-   "savedAnswers.section.client",
-   "Saved answers: header of the lists that belong to client record fields.",
-   "Da ficha",
-   "Da ficha",
-   "De la ficha",
-   "De la ficha",
-   "Record fields",
-   "Campi scheda",
-   "Champs du dossier",
-   "Aktenfelder",
-   "Dosya alanları",
-   "Kolom berkas",
-   "रिकॉर्ड फ़ील्ड",
-   "حقول سجل العميل"
-  ],
-  [
    "savedAnswers.section.other",
    "Saved answers: header of the lists not tied to a field (techniques, products, aftercare...).",
    "Outras listas",
@@ -1175,38 +1095,6 @@
    "Daftar lain",
    "दूसरी सूचियाँ",
    "قوائم أخرى"
-  ],
-  [
-   "savedAnswers.section.visit",
-   "Saved answers: header of the lists that belong to visit fields.",
-   "Do atendimento",
-   "Do atendimento",
-   "De la visita",
-   "De la visita",
-   "Visit fields",
-   "Campi visita",
-   "Champs de visite",
-   "Besuchsfelder",
-   "Ziyaret alanları",
-   "Kolom kunjungan",
-   "विज़िट फ़ील्ड",
-   "حقول الزيارة"
-  ],
-  [
-   "savedAnswers.title",
-   "Inline nav title of Saved answers: the options she reuses, one list per field (glossary saved answers; the same words as optionAdd.keep.detail).",
-   "Respostas salvas",
-   "Respostas guardadas",
-   "Respuestas guardadas",
-   "Respuestas guardadas",
-   "Saved answers",
-   "Risposte salvate",
-   "Réponses enregistrées",
-   "Gespeicherte Antworten",
-   "Kayıtlı yanıtlar",
-   "Jawaban tersimpan",
-   "सहेजे गए जवाब",
-   "الإجابات المحفوظة"
   ],
   [
    "savedAnswers.usage.clients",
