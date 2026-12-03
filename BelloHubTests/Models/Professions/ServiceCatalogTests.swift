@@ -199,6 +199,27 @@ struct ServiceCatalogTests {
         }
     }
 
+    @Test("Names are generic: no brand, device, trademark sign or medicine", arguments: AppLocalization.allCases)
+    func genericNames(localization: AppLocalization) throws {
+        let names = try #require(try Self.shipped(localization).names[localization.rawValue])
+        let refused = ["®", "™", "hydrafacial", "botox", "dermapen", "dysport", "olaplex", "ozempic", "juvederm"]
+        for (key, name) in ([names.names, names.sharedNames] + Array(names.regional.values)).joined() {
+            #expect(!refused.contains { name.lowercased().contains($0) }, "\(key): \(name)")
+        }
+    }
+
+    @Test("The bundled lists hold no source, link or ranking: where they came from is in the plan, outside the app")
+    func noSourcesInTheApp() throws {
+        let files = ["service-markets"] + AppLocalization.allCases.map { "service-names-\($0.rawValue)" }
+        for name in files {
+            let url = try #require(Bundle.main.url(forResource: name, withExtension: "json"))
+            let text = try String(contentsOf: url, encoding: .utf8).lowercased()
+            for word in ["http", "www.", "\"source", "ranking", "bestseller", "best-seller"] {
+                #expect(!text.contains(word), "\(name) holds \(word)")
+            }
+        }
+    }
+
     @Test("Brows are not a profession, and lash lists offer lash services only")
     func noBrowProfession() throws {
         #expect(!ProfessionID.allCases.map(\.rawValue).contains { $0.contains("brow") })
