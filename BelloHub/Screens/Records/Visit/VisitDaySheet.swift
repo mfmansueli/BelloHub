@@ -54,7 +54,7 @@ struct VisitDaySheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                FlowBottomBar {
+                FloatingDock {
                     Button(action: save) { Text("visitDay.save") }
                         .buttonStyle(.belloPrimary)
                         .buttonLoading(viewModel.isWorking)
