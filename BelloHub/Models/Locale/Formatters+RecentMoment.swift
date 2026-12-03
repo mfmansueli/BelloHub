@@ -17,6 +17,12 @@ extension Formatters {
         relativeDay(date, now: now, midSentence: midSentence) ?? recentDate(date, now: now)
     }
 
+    /// "today" inside a sentence, or "Dec 1" on any other day.
+    func todayOrRecentDate(_ date: Date, now: Date) -> String {
+        let today = calendar.isDate(date, inSameDayAs: now) ? relativeDay(date, now: now, midSentence: true) : nil
+        return today ?? recentDate(date, now: now)
+    }
+
     /// iOS's own words for today and yesterday, in every language; nil for any other day.
     private func relativeDay(_ date: Date, now: Date, midSentence: Bool) -> String? {
         let days = calendar.dateComponents(

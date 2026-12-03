@@ -61,6 +61,9 @@ enum ClientHistoryRotorEntries {
             let state: LocalizedStringResource = link.isShared
                 ? "clientRecord.link.shared" : "clientRecord.link.created"
             return [link.formTitle, state.resolved(in: locale)]
+        case .change(let change, let firstName):
+            return [RecordChangeWording.title(firstName: firstName, locale: locale), change.name,
+                    formatters.recentDate(change.to.date, now: now)]
         }
     }
 

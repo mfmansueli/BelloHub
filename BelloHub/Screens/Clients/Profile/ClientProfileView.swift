@@ -208,7 +208,7 @@ struct ClientProfileView: View {
                     messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [], answers: formAnswers,
                     links: formLinks
                 ),
-                changes: viewModel.changes, unlinkedPhotos: viewModel.timeline.unlinkedPhotos,
+                unlinkedPhotos: viewModel.timeline.unlinkedPhotos,
                 filter: Binding(get: { viewModel.timelineFilter }, set: { viewModel.chooseFilter($0) }),
                 newFirst: viewModel.showsNewFirst, formatters: formatters, now: now,
                 actions: timelineActions(clientID: clientID), loadThumbnail: viewModel.thumbnail(for:)

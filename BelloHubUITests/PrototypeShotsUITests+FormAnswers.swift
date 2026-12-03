@@ -95,7 +95,7 @@ extension PrototypeShotsUITests {
             screen.shot("FC-71", bringing: "clientProfile.knowledge.field.custom-routine")
             screen.swipeDown()
             screen.segment("clientRecord.sections", 0)
-            screen.shot("FC-72", bringing: "clientRecord.changes")
+            screen.shot("FC-72", bringing: "clientRecord.timeline.change.custom-routine")
         }
     }
 

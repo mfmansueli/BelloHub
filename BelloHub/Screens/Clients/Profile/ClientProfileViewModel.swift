@@ -149,7 +149,8 @@ final class ClientProfileViewModel {
             timeline: timeline, checkins: snapshot?.checkins ?? [], waitingCheckins: waitingCheckins(in: messages),
             forms: snapshot?.forms ?? [], newFormIDs: Set(own.map(\.formID)),
             formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
-            answers: answers, newAnswerIDs: newAnswerIDs, links: links
+            answers: answers, newAnswerIDs: newAnswerIDs, links: links,
+            changes: changes, firstName: snapshot?.client.firstName ?? ""
         ))
     }
 

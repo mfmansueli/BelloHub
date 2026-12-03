@@ -59,6 +59,13 @@ struct ClientProfileViewModelTests {
         #expect(model.newFirstRequests == 2, "asking again scrolls again")
     }
 
+    @Test("A change in History opens About with its field marked (7G)")
+    func opensAboutFromAChange() async throws {
+        let model = makeModel(try await ClientsWorld.make(), client: makeListedClient(name: "Ana Costa"))
+        model.showAbout(fieldKey: "routine")
+        #expect(model.section == .info && model.highlightedField == "routine")
+    }
+
     @Test("A client field answer is kept on the client, and an emptied one is removed (D128)")
     func savesAClientField() async throws {
         let world = try await ClientsWorld.make()
