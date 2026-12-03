@@ -35,6 +35,8 @@ final class FormsService {
     private(set) var versions: [CustomForm] = []
     /// The current version of each form, in the order the forms were first made (the library's order).
     private(set) var forms: [CustomForm] = []
+    /// What she is building and has not saved (`CustomFormDraft`), one per form.
+    private(set) var drafts: [CustomFormDraft] = []
     /// Whether `load` has read the vault at least once, so a screen can tell "not read yet" from "no forms".
     private(set) var hasLoaded = false
     private(set) var isLoading = false
@@ -85,12 +87,26 @@ final class FormsService {
         defer { isLoading = false }
         let repository = try requireRepository()
         apply(try await repository.customForms())
+        // The forms show even when the drafts cannot be read.
+        drafts = (try? await repository.customFormDrafts()) ?? drafts
         hasLoaded = true
     }
 
     /// The current version of a form.
     func form(_ formID: UUID) -> CustomForm? {
         forms.first { $0.formID == formID }
+    }
+
+    /// Her forms in the list: those she has not archived.
+    var active: [CustomForm] { forms.filter { !$0.isArchived } }
+    /// The forms she archived.
+    var archived: [CustomForm] { forms.filter(\.isArchived) }
+    /// The drafts of forms never saved, the latest first.
+    var newFormDrafts: [CustomFormDraft] { CustomFormDraftRules.newForms(drafts, saved: forms) }
+
+    /// What she left half-done on a form, or on one never saved.
+    func draft(for formID: UUID) -> CustomFormDraft? {
+        drafts.first { $0.id == formID }
     }
 
     /// Every stored version of a form, oldest first.
@@ -161,6 +177,45 @@ final class FormsService {
         apply(try await repository.customForms())
         return edited.version == current.version ? .updated(edited) : .newVersion(edited)
     }
+
+    /// Her own copy of one of her forms, for the builder (not stored until she saves it).
+    func duplicateDraft(of form: CustomForm) -> CustomForm {
+        CustomFormRules.duplicate(of: form, existingTitles: forms.map(\.title) + drafts.map(\.form.title), now: now())
+    }
+
+    /// Archives a form, or brings it back: it leaves the list and the send sheet, and nothing of it is deleted.
+    func setArchived(_ isArchived: Bool, formID: UUID) async throws {
+        let repository = try requireRepository()
+        guard let current = form(formID) else { throw FormsServiceError.unavailable }
+        guard current.isArchived != isArchived else { return }
+        try await repository.save(CustomFormRules.archived(current, at: isArchived ? now() : nil))
+        apply(try await repository.customForms())
+    }
+
+    // MARK: - Drafts
+
+    /// Keeps what she wrote so far. Not a Pro check: what she already wrote is hers.
+    func keep(_ draft: CustomFormDraft) async throws {
+        try await requireRepository().save(draft)
+        drafts.removeAll { $0.id == draft.id }
+        drafts.append(draft)
+    }
+
+    /// She saved the form, discarded the draft, or left it as it was.
+    func forgetDraft(of formID: UUID) async throws {
+        try await requireRepository().deleteCustomFormDraft(formID: formID)
+        drafts.removeAll { $0.id == formID }
+    }
+
+    /// Sign-out: nothing she wrote stays in memory for the next account.
+    func clear() {
+        versions = []
+        forms = []
+        drafts = []
+        hasLoaded = false
+    }
+
+    // MARK: - Versions
 
     /// Marks a version as sent, before its first link is made (FORMS-B): from then on it is locked and a change saves
     /// the next version. Not a Pro check: the send itself is gated by `FormsAccess.canSend`.

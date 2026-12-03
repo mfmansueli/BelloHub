@@ -39,12 +39,10 @@ enum FormsWording {
     /// "One choice · Required · adds to Hydration": the type, whether it must be answered and, on a points form,
     /// which indicators its answers add to (only "adds points" when the form has one indicator).
     static func questionSummary(_ question: CustomFormQuestion, in form: CustomForm, locale: Locale) -> String {
-        var parts = [
-            kind(question.kind),
-            question.isRequired
-                ? LocalizedStringResource("formBuilder.question.required")
-                : LocalizedStringResource("formBuilder.question.optional")
-        ].map { $0.resolved(in: locale) }
+        var parts = [kind(question.kind).resolved(in: locale)]
+        if question.isRequired {
+            parts.append(LocalizedStringResource("formBuilder.question.required").resolved(in: locale))
+        }
         let counted = countedIndicators(question, in: form)
         if form.indicators.count == 1, !counted.isEmpty {
             parts.append(LocalizedStringResource("formBuilder.question.counts").resolved(in: locale))
@@ -85,14 +83,28 @@ enum FormsWording {
             .resolved(in: locale)
     }
 
-    /// "Calm skin · Needs hydration · Sensitised · up to 10 pts": the range names in order and the most the answers
-    /// can add up to today.
+    /// "From 0 to 10 · 3 ranges": the most the answers can add up to today, and her ranges.
     static func indicatorSummary(_ indicator: FormIndicator, in form: CustomForm, locale: Locale) -> String {
         let ranges = FormScoring.sortedRanges(indicator.ranges)
-        let names = ranges.enumerated().map { rangeName($1, at: $0, locale: locale) }
+        let count = ranges.count
         let most = FormScoring.maxPoints(for: indicator.id, in: form.questions)
-        let upTo = LocalizedStringResource("formBuilder.indicator.upTo", defaultValue: "up to \(most) pts")
-        return (names + [upTo.resolved(in: locale)]).joined(separator: " · ")
+        return [
+            LocalizedStringResource("formBuilder.indicator.span", defaultValue: "From 0 to \(most)"),
+            LocalizedStringResource("formBuilder.indicator.ranges", defaultValue: "\(count) ranges")
+        ].map { $0.resolved(in: locale) }.joined(separator: " · ")
+    }
+
+    /// What to fix on an indicator, under its row and in its editor.
+    static func issue(_ problem: FormIssue.IndicatorProblem, maxPoints: Int) -> LocalizedStringResource {
+        switch problem {
+        case .noName: LocalizedStringResource("formIndicator.issue.noName")
+        case .invalidRanges: LocalizedStringResource("formIndicator.issue.invalidRanges")
+        case .unreachableRange:
+            LocalizedStringResource(
+                "formIndicator.issue.unreachable",
+                defaultValue: "The answers add up to \(maxPoints) at most. Start this range at \(maxPoints) or less."
+            )
+        }
     }
 
     /// What to fix on a question, under its row and in its editor.

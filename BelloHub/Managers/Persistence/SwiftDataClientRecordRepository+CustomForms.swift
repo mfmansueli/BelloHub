@@ -19,4 +19,20 @@ extension SwiftDataClientRecordRepository {
         try upsert(merged)
         try commit()
     }
+
+    func customFormDrafts() throws -> [CustomFormDraft] {
+        try values(CustomFormDraft.self, from: items(kind: .customFormDraft))
+            .sorted { $0.id.uuidString < $1.id.uuidString }
+    }
+
+    func save(_ draft: CustomFormDraft) throws {
+        try upsert(draft)
+        try commit()
+    }
+
+    func deleteCustomFormDraft(formID: UUID) throws {
+        guard let item = try item(kind: .customFormDraft, id: formID) else { return }
+        delete([item])
+        try commit()
+    }
 }

@@ -41,13 +41,13 @@ final class FormSendViewModel {
     private(set) var client: Client?
     private(set) var choices: [FormSendChoice] = []
     private(set) var selectedID: String?
-    private(set) var isWorking = false
+    var isWorking = false
     private(set) var problem: Problem?
     /// What went wrong on a link's status, shown in place (never a client's name).
-    private(set) var errorMessage: String?
+    var errorMessage: String?
     /// The link's address, asked of the server when the status shows (never stored).
-    private(set) var address: FormLinkAddress?
-    private(set) var isLoadingAddress = false
+    var address: FormLinkAddress?
+    var isLoadingAddress = false
     /// The status shows a link that was already open: nothing new was made.
     private(set) var reusedOpenLink = false
     /// The form she just made from here: first in the list, with "New".
@@ -63,16 +63,16 @@ final class FormSendViewModel {
     /// The answer she opened from the status.
     var answer: FormLinkAnswer?
     /// "Link copied", for the toast and VoiceOver.
-    private(set) var copiedAt: Date?
+    var copiedAt: Date?
 
     private let initialLinkID: UUID?
-    private let links: FormLinkService
+    let links: FormLinkService
     private let vault: VaultService
     private let forms: (any FormVersionProviding)?
-    private let clipboard: any ClipboardWriting
+    let clipboard: any ClipboardWriting
     private let professions: [ProfessionID]
     private let localization: AppLocalization
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
 
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, links: FormLinkService, vault: VaultService,
@@ -265,67 +265,6 @@ final class FormSendViewModel {
         showsOnlySelected = false
     }
 
-    // MARK: - The link
-
-    func loadAddress() {
-        Task { await loadAddressAsync() }
-    }
-
-    func loadAddressAsync() async {
-        guard let link, linkState?.isOpen == true, !isLoadingAddress else { return }
-        isLoadingAddress = true
-        defer { isLoadingAddress = false }
-        do {
-            address = try await links.address(of: link)
-            errorMessage = nil
-        } catch {
-            errorMessage = Self.text(for: error)
-        }
-    }
-
-    func copy() {
-        guard let link, let address else { return }
-        clipboard.write(address.url.absoluteString)
-        copiedAt = now()
-        Task { await links.markShared(link, via: .copy) }
-    }
-
-    func share() {
-        guard let address else { return }
-        sharing = FormLinkShareRequest(url: address.url)
-    }
-
-    /// The share sheet closed: recorded only when she really shared (`channel` non-nil).
-    func didShare(via channel: FormLinkChannel?) {
-        sharing = nil
-        guard let channel, let link else { return }
-        Task { await links.markShared(link, via: channel) }
-    }
-
-    /// Turns the link on the status off. The status says the truth: ending until the server confirms, then ended.
-    func cancelLink() {
-        Task { await cancelLinkAsync() }
-    }
-
-    func cancelLinkAsync() async {
-        guard let link, !isWorking else { return }
-        isWorking = true
-        defer { isWorking = false }
-        do throws(FormLinkError) {
-            try await links.cancel(link)
-            address = nil
-            errorMessage = nil
-        } catch {
-            errorMessage = Self.text(for: error)
-        }
-    }
-
-    /// The answer the link brought, opened over the sheet's own stack.
-    func openAnswer() {
-        guard let link, let answerID = link.answerID else { return }
-        answer = FormLinkAnswer(clientID: link.clientID, answerID: answerID, isHealth: link.target.isHealth)
-    }
-
     // MARK: - Private
 
     private func show(_ link: FormLink, reused: Bool) {
@@ -351,34 +290,5 @@ final class FormSendViewModel {
         selectedID = FormSendChoices.preselected(in: choices, preferredID: preferredID)?.id
     }
 
-    private static func problem(for error: FormLinkError) -> Problem {
-        switch error {
-        case .server(.unreachable): .offline
-        case .server(.notPublishedYet): .pageNotOnline
-        case .noHealthForm: .noHealthForm
-        default: .other(text(for: error))
-        }
-    }
 
-    static func text(for error: FormLinkError) -> String {
-        switch error {
-        case .needsPro:
-            String(interface: LocalizedStringResource("formSend.error.needsPro"))
-        case .formUnavailable:
-            String(interface: LocalizedStringResource("formSend.error.formUnavailable"))
-        case .noHealthForm:
-            String(interface: LocalizedStringResource("formSend.error.noHealthForm"))
-        case .vaultUnavailable:
-            String(interface: LocalizedStringResource("formSend.error.load"))
-        case .server(.unreachable):
-            String(interface: LocalizedStringResource("formSend.error.offline"))
-        case .server(.notPublishedYet):
-            // The page opens on her booking site, which needs her inbox key published (D132).
-            String(interface: LocalizedStringResource("formSend.error.notPublished"))
-        case .server(.busy):
-            String(interface: LocalizedStringResource("inbox.error.busy"))
-        case .server:
-            String(interface: LocalizedStringResource("formSend.error.failed"))
-        }
-    }
 }

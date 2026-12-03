@@ -220,6 +220,7 @@ struct RootView: View {
             }
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {
+                dependencies.forms.clear()
                 navigation.reset()
                 NotificationTapService.shared.clear()
                 Task { await notifications.removeAll() }

@@ -11,6 +11,8 @@ struct FormRangeCard: View {
     @Binding var range: FormRange
     let index: Int
     let ranges: [FormRange]
+    /// What to fix, said on the range it is about.
+    var warning: LocalizedStringResource?
     let onMove: (Int) -> Void
     let onDelete: () -> Void
     @Environment(\.locale) private var locale
@@ -51,6 +53,10 @@ struct FormRangeCard: View {
                 prompt: Text("formIndicator.range.note.prompt"), axis: .vertical,
                 identifier: "formIndicator.range.\(index + 1).note"
             )
+            if let warning {
+                StatusLine(text: Text(warning), icon: .alert, tone: .attention)
+                    .accessibilityIdentifier("formIndicator.range.\(index + 1).warning")
+            }
         }
         .padding(Spacing.row)
         .belloCard(cornerRadius: Radius.tile)

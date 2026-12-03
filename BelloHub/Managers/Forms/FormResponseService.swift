@@ -32,7 +32,8 @@ final class FormResponseService {
     }
 
     init(
-        source: @escaping @MainActor () -> (any ClientRecordRepository)?, now: @escaping @Sendable () -> Date = { Date() }
+        source: @escaping @MainActor () -> (any ClientRecordRepository)?,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.source = source
         self.now = now

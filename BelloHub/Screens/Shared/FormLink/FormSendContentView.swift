@@ -9,19 +9,11 @@ import SwiftUI
 /// with the new form first), the one line that says nothing is sent yet, and "Create link". What stops a link is said
 /// where she is, with the way out; the client and the form stay chosen.
 struct FormSendContentView<NewForm: View>: View {
-    /// Where she goes to fix what stops a link, over the sheet's own stack, so she comes back to the same point.
-    private enum Fix: Hashable {
-        case bookingPage
-        case healthForm
-    }
-
     @State private var viewModel: FormSendViewModel
-    @State private var fix: Fix?
+    @State private var fix: FormSendFix?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(ToastService.self) private var toasts: ToastService?
-    @Environment(AgendaDigestService.self) private var digest: AgendaDigestService?
-    @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
 
     private let offersNewForm: Bool
@@ -117,7 +109,7 @@ struct FormSendContentView<NewForm: View>: View {
                 .accessibilityIdentifier("formSend.missing")
                 .centeredOnScreen()
         case .choosingClient:
-            ClientPickerList(recentIDs: recents.map(\.clientID), detail: detail, onPick: viewModel.pick)
+            FormSendClientStep(viewModel: viewModel)
         case .choosing:
             choosing
         case .link:
@@ -135,7 +127,7 @@ struct FormSendContentView<NewForm: View>: View {
                     recipient(client)
                 }
                 SectionHeader(title: "formSend.form")
-                choiceList
+                FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm)
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     if !viewModel.showsOnlySelected {
                         StatusLine(text: Text("formSend.notListed"), icon: .info)
@@ -146,7 +138,10 @@ struct FormSendContentView<NewForm: View>: View {
                         .accessibilityIdentifier("formSend.notice")
                 }
                 .padding(.top, Spacing.lg)
-                problem
+                if let problem = viewModel.problem {
+                    FormSendProblemNotice(problem: problem) { fix = $0 }
+                        .padding(.top, Spacing.row)
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.md)
@@ -176,105 +171,6 @@ struct FormSendContentView<NewForm: View>: View {
         }
     }
 
-    @ViewBuilder
-    private var choiceList: some View {
-        if viewModel.choices.isEmpty {
-            InlineNotice(style: .info, title: "formSend.empty.title", message: "formSend.empty.message")
-                .accessibilityIdentifier("formSend.empty")
-        }
-        if viewModel.showsOnlySelected, let choice = viewModel.selected {
-            chosenForm(choice)
-        } else {
-            VStack(spacing: Spacing.sm) {
-                ForEach(viewModel.visibleChoices) { choice in
-                    ChoiceCard(
-                        title: title(of: choice), subtitle: Text(details(of: choice)), detail: mark(of: choice),
-                        isSelected: viewModel.selectedID == choice.id,
-                        identifier: "formSend.choice.\(choice.target.isHealth ? "health" : choice.id)"
-                    ) { viewModel.select(choice) }
-                }
-                if offersNewForm { createRow }
-            }
-        }
-    }
-
-    /// The form she came with, one row that opens the others.
-    private func chosenForm(_ choice: FormSendChoice) -> some View {
-        ListCard {
-            Button { viewModel.showAllForms() } label: {
-                ListRowContent(title: title(of: choice), accessories: [.chevron]) {
-                    IconTile(icon: .document, tint: .peach)
-                } details: {
-                    Text(details(of: choice))
-                } badges: {
-                    if choice.needsPro { StatusChip(label: "formSend.pro", style: StatusPalette.pending) }
-                }
-                .padding(Spacing.md)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint(Text("formSend.form.change"))
-            .accessibilityIdentifier("formSend.chosenForm")
-        }
-    }
-
-    /// "Create new form": the last row (Pro). It opens the builder, which comes back with the new form chosen.
-    private var createRow: some View {
-        Button {
-            if viewModel.canCreateForms { viewModel.showsCreate = true } else { viewModel.showsPro = true }
-        } label: {
-            ListRowContent(
-                title: Text("formSend.create.title"), titleColor: Palette.roseText,
-                accessories: [.chevron]
-            ) {
-                IconTile(icon: .plus, tint: .neutral)
-            } details: {
-                Text("formSend.create.detail")
-            } badges: {
-                if !viewModel.canCreateForms { StatusChip(label: "formSend.pro", style: StatusPalette.pending) }
-            }
-            .padding(Spacing.md)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(ChoicePressStyle())
-        .belloCard()
-        .accessibilityIdentifier("formSend.createForm")
-    }
-
-    // MARK: - What stops a link
-
-    @ViewBuilder
-    private var problem: some View {
-        if let problem = viewModel.problem {
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                switch problem {
-                case .offline:
-                    InlineNotice(style: .warning, title: "formSend.offline.title", message: "formSend.offline.message")
-                case .pageNotOnline:
-                    InlineNotice(style: .warning, title: "formSend.noPage.title", message: "formSend.noPage.message")
-                    fixButton("formSend.noPage.open", .bookingPage)
-                case .noHealthForm:
-                    InlineNotice(
-                        style: .warning, title: "formSend.noHealth.title", message: "formSend.noHealth.message"
-                    )
-                    fixButton("formSend.noHealth.open", .healthForm)
-                case .other(let message):
-                    StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
-                }
-            }
-            .padding(.top, Spacing.row)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("formSend.error")
-        }
-    }
-
-    private func fixButton(_ title: LocalizedStringKey, _ target: Fix) -> some View {
-        Button { fix = target } label: { Text(title) }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("formSend.fixButton")
-    }
-
     private var createButton: some View {
         Button { viewModel.createLink() } label: {
             Text(viewModel.problem == .offline ? "formSend.tryAgain" : "formSend.createLink")
@@ -290,47 +186,10 @@ struct FormSendContentView<NewForm: View>: View {
 
     // MARK: - Words
 
-    private func title(of choice: FormSendChoice) -> Text {
-        guard let title = choice.title else { return Text("formSend.choice.health") }
-        return Text(verbatim: title)
-    }
-
-    /// "Free · version 1" for the health form, "6 questions · version 3" for hers: two strings, so the count's plural
-    /// never depends on the version.
-    private func details(of choice: FormSendChoice) -> String {
-        let first = choice.target.isHealth
-            ? words("formSend.choice.free") : FormLinkWords.questions(choice.questionCount, locale: locale)
-        return first + " · " + FormLinkWords.version(choice.target.version, locale: locale)
-    }
-
-    private func mark(of choice: FormSendChoice) -> Text? {
-        if choice.needsPro { return Text("formSend.pro") }
-        return choice.isNew ? Text("formSend.new") : nil
-    }
-
-    private var recents: [FormSendRecents.Entry] {
-        FormSendRecents.entries(digest?.appointments ?? [], now: viewModel.currentDate)
-    }
-
-    private func detail(_ client: Client) -> ClientPickerList.Detail? {
-        if viewModel.hasOpenLink(client.id) {
-            return ClientPickerList.Detail(text: words("formSend.client.hasLink"), isAttention: true)
-        }
-        guard let last = recents.first(where: { $0.clientID == client.id })?.lastVisit else { return nil }
-        let day = formatters.shortDate(last)
-        return ClientPickerList.Detail(text: String(localized: LocalizedStringResource(
-            "formSend.client.lastVisit", defaultValue: "Last visit: \(day)"
-        ).localized(in: locale)))
-    }
-
     private func words(_ resource: LocalizedStringResource) -> String {
         String(localized: resource.localized(in: locale))
     }
 
-    private var formatters: Formatters {
-        let timeZone = profile?.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: timeZone, currencyCode: "USD")
-    }
 }
 
 #if DEBUG
