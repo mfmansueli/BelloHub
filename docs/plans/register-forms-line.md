@@ -36,3 +36,4 @@ Builds on D158 to D161 and D164. Rules: `docs/plans/design-language.md`. Two del
 - One owner for the line (D161's `TimelineRow`): extend it, never copy it. Split before ~400 lines.
 - Identifiers stay when the element stays; list and fix the rest in the UI tests in the same change.
 - Contrast on the mist's worst frame, both themes; 14 localizations, right to left, AX5, snapshots for the line in each state. DESIGN.md in the same change.
+- In the same change: docs/09-MOTION.md and the rows of docs/flows that describe these screens. Registering is `Icon.register` (clipboard and pen) everywhere (D167).
