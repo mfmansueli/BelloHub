@@ -10,7 +10,7 @@ interface OptionProps {
   readonly value: string;
   readonly checked: boolean;
   readonly onChange: (checked: boolean) => void;
-  readonly title: string;
+  readonly title: ComponentChildren;
   readonly detail?: string;
   readonly price?: string | undefined;
   readonly testId?: string;

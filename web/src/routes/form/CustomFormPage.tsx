@@ -3,15 +3,17 @@
 // one question with the progress and whether it is required; the review shows every answer with a way back to change
 // it; "Send" seals the answers in this browser with her inbox key (docs/06 section 3) and only the envelope leaves.
 //
-// The answers live in this component's state only: no storage, no URL, no console, no error report. There are no
-// points or results on this page: the published form carries none, and the page computes none.
+// The answers live in this component's state only: no storage, no URL, no console, no error report. The browser's Back
+// goes to the step before, and leaving with answers written asks first (app/formHistory.ts). Her words (title, text,
+// questions, options) carry no language on the wire, so the page marks none and lets each one keep its own direction.
+// There are no points or results on this page: the published form carries none, and the page computes none.
 
 import type { JSX } from 'preact';
-import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
-import { ApiError } from '../../api/errors';
+import type { ApiError } from '../../api/errors';
+import { useFormHistory } from '../../app/formHistory';
 import type { FormLinkContext, InboxKey, PublicForm, PublicFormQuestion, SealedEnvelope } from '../../api/types';
-import { SealError } from '../../crypto/envelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button } from '../../components/Button';
 import { Option } from '../../components/Choices';
@@ -19,28 +21,34 @@ import { ErrorNotice, Notice, StatusLine } from '../../components/Feedback';
 import { TextArea, TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
-import { useI18n, type Translate } from '../../i18n';
+import { useI18n } from '../../i18n';
 import { useBringIntoView } from '../../lib/useBringIntoView';
 import { whatsAppUrl } from '../../lib/whatsapp';
+import { answerText, customLines, optionLabel } from './answerLines';
 import {
   INTRO,
-  answerOf,
   buildFormPayload,
   firstProblem,
   fixedAnswer,
+  hasDrafts,
   isChoice,
   minutesFor,
   nextStep,
   previousStep,
   problemOf,
+  sameStep,
   textLimit,
   toggleOption,
   type Drafts,
   type Problem,
   type Step,
 } from './customForm';
+import { LinkEnded } from './LinkEnded';
 import { LinkAnswered, LinkDone } from './LinkStates';
+import { sendOutcome, type LinkEnd } from './sendOutcome';
+import { useStepFocus } from './useStepFocus';
 
 interface Props {
   readonly token: string;
@@ -48,58 +56,55 @@ interface Props {
   readonly form: PublicForm;
 }
 
-/** Each step is a new screen to a screen reader: from the second one on, focus goes to its heading. */
-function useStepFocus(key: string): void {
-  const first = useRef(true);
-  useLayoutEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    window.scrollTo(0, 0);
-    document.getElementById('page-title')?.focus({ preventScroll: true });
-  }, [key]);
-}
-
-function optionLabel(t: Translate, id: string, text: string): string {
-  const fixed = fixedAnswer(id);
-  return fixed === 'yes' ? t('common.yes') : fixed === 'no' ? t('common.no') : text;
-}
-
-/** How an answer reads on the review: the option words, the number in the page's digits, or the text as typed. */
-function summaryOf(t: Translate, locale: string, question: PublicFormQuestion, draft: string | readonly string[] | undefined): string {
-  const value = answerOf(question, draft, locale);
-  if (value === null) return t('cl10.notAnswered');
-  if ('choices' in value) {
-    return value.choices.map((id) => optionLabel(t, id, question.options.find((option) => option.id === id)?.text ?? '')).join(', ');
-  }
-  if ('number' in value) return new Intl.NumberFormat(locale).format(value.number);
-  return value.text;
-}
-
 export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   const { t, locale } = useI18n();
   const pro = link.professional;
   const total = form.questions.length;
-  const [step, setStep] = useState<Step>(INTRO);
   const [drafts, setDrafts] = useState<Drafts>({});
   // She came from the review to change one answer: "Continue" takes her back there.
   const [returning, setReturning] = useState(false);
-  const [showProblem, setShowProblem] = useState(false);
+  // The question whose problem is shown: browser Back shows another question without it.
+  const [problemAt, setProblemAt] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<unknown>(null);
+  const [failure, setFailure] = useState<ApiError | null>(null);
   const [sealFailed, setSealFailed] = useState(false);
-  const problemRef = useBringIntoView(sealFailed || failure);
+  const [refused, setRefused] = useState(false);
+  const problemRef = useBringIntoView(sealFailed || refused || failure);
   const [done, setDone] = useState(false);
   const [answered, setAnswered] = useState(false);
+  const [ended, setEnded] = useState<LinkEnd | null>(null);
   const envelope = useRef<SealedEnvelope | null>(null);
   // The key the answers are sealed to: the link's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(link.inboxKey);
-  useStepFocus(step.kind === 'question' ? `q${String(step.index)}` : step.kind);
-  useDocumentTitle(done || answered ? null : step.kind === 'review' ? t('cl10.review.title') : form.title);
+  const steps = useFormHistory<Step>({
+    first: INTRO,
+    same: sameStep,
+    hasAnswers: hasDrafts(drafts),
+    onLeave: () => {
+      setDrafts({});
+      envelope.current = null;
+    },
+  });
+  const { step } = steps;
+  useStepFocus(ended !== null ? 'ended' : step.kind === 'question' ? `q${String(step.index)}` : step.kind);
+  // Back at the review, by its button or the browser's: the change is over.
+  useEffect(() => {
+    if (step.kind === 'review') setReturning(false);
+  }, [step]);
+  useDocumentTitle(done || answered || ended !== null ? null : step.kind === 'review' ? t('cl10.review.title') : form.title);
 
   if (answered) return <LinkAnswered professional={pro} />;
   if (done) return <LinkDone professional={pro} />;
+
+  const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
+  if (ended !== null) {
+    return (
+      <>
+        <LinkEnded professional={pro} link="form" end={ended} answers={customLines(t, locale, form, drafts)} />
+        {leaving}
+      </>
+    );
+  }
 
   const top = (
     <header class="topbar">
@@ -108,8 +113,8 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   );
 
   const go = (next: Step): void => {
-    setShowProblem(false);
-    setStep(next);
+    setProblemAt(null);
+    steps.move(next);
   };
 
   const setDraft = (id: string, value: string | readonly string[]): void => {
@@ -122,18 +127,15 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
     if (step.kind === 'question') {
       const question = form.questions[step.index];
       if (question !== undefined && problemOf(question, drafts[question.id], locale) !== null) {
-        setShowProblem(true);
+        setProblemAt(step.index);
         return;
       }
     }
-    const next = nextStep(step, total, returning);
-    if (next.kind === 'review') setReturning(false);
-    go(next);
+    go(nextStep(step, total, returning));
   };
 
   const back = (): void => {
     if (step.kind === 'question' && returning) {
-      setReturning(false);
       go({ kind: 'review' });
       return;
     }
@@ -149,13 +151,14 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
     const blocked = firstProblem(form, drafts, locale);
     if (blocked !== null) {
       setReturning(true);
-      setStep({ kind: 'question', index: blocked });
-      setShowProblem(true);
+      go({ kind: 'question', index: blocked });
+      setProblemAt(blocked);
       return;
     }
     setBusy(true);
     setFailure(null);
     setSealFailed(false);
+    setRefused(false);
     try {
       await sealAndSend({
         token,
@@ -173,11 +176,29 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
       // Done: nothing she typed stays in memory.
       setDrafts({});
       setDone(true);
+      steps.finish();
     } catch (error) {
-      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
-      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
-      else if (error instanceof ApiError && error.code === 'alreadyAnswered') setAnswered(true);
-      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      const outcome = sendOutcome(error, 'form');
+      switch (outcome.kind) {
+        case 'retry':
+          setFailure(outcome.error);
+          break;
+        case 'key':
+          setSealFailed(true);
+          break;
+        case 'refused':
+          setRefused(true);
+          break;
+        case 'answered':
+          setDrafts({});
+          setAnswered(true);
+          steps.finish();
+          break;
+        case 'ended':
+          setEnded(outcome.end);
+          steps.end();
+          break;
+      }
     } finally {
       setBusy(false);
     }
@@ -191,10 +212,11 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
 
   if (step.kind === 'intro') {
     return (
+      <>
       <Screen top={top} bar={<Button onClick={proceed} testId="cl10-start">{t('cl10.start')}</Button>} footer>
         <div data-testid="cl10-intro">
-          <Title>{form.title}</Title>
-          {form.details.trim() === '' ? null : <p class="lead">{form.details}</p>}
+          <Title><bdi dir="auto">{form.title}</bdi></Title>
+          {form.details.trim() === '' ? null : <p class="lead"><bdi dir="auto">{form.details}</bdi></p>}
           <p class="meta mt-sm" data-testid="cl10-length">
             {t('cl10.questions', { count: total })} · {t('cl10.minutes', { count: minutesFor(form) })}
           </p>
@@ -202,11 +224,14 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         {sealedNote}
         <p class="meta">{t('cl10.justYou')}</p>
       </Screen>
+      {leaving}
+      </>
     );
   }
 
   if (step.kind === 'review') {
     return (
+      <>
       <Screen
         top={top}
         bar={
@@ -222,13 +247,13 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
           {form.questions.map((question, index) => (
             <li key={question.id} class="list-row">
               <div class="grow">
-                <span class="review-question">{question.text}</span>
+                <span class="review-question"><bdi dir="auto">{question.text}</bdi></span>
                 {/* Her answer may be in another script than the page (Portuguese typed on an Arabic page): auto keeps its punctuation where she typed it. */}
-                <b class="review-answer" dir="auto" data-testid={`cl10-review-answer-${String(index)}`}>{summaryOf(t, locale, question, drafts[question.id])}</b>
+                <b class="review-answer" dir="auto" data-testid={`cl10-review-answer-${String(index)}`}>{answerText(t, locale, question, drafts[question.id]) ?? t('cl10.notAnswered')}</b>
               </div>
               <Button variant="link" disabled={busy} onClick={() => { change(index); }} testId={`cl10-change-${String(index)}`}>
                 {t('cl10.change')}
-                <span class="sr-only"> {question.text}</span>
+                <span class="sr-only"> <bdi dir="auto">{question.text}</bdi></span>
               </Button>
             </li>
           ))}
@@ -240,6 +265,12 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
             <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
           </div>
         ) : null}
+        {refused ? (
+          <div class="stack-sm" ref={problemRef}>
+            <Notice kind="warning" icon="alert" live="assertive" testId="send-refused">{t('cl10.err.refused', { name: pro.firstName })}</Notice>
+            <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+          </div>
+        ) : null}
         {failure === null ? null : (
           <div class="stack-sm" ref={problemRef}>
             <ErrorNotice error={failure} />
@@ -247,14 +278,17 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
           </div>
         )}
       </Screen>
+      {leaving}
+      </>
     );
   }
 
   const question = form.questions[step.index];
   if (question === undefined) return <Screen top={top}>{null}</Screen>;
   const draft = drafts[question.id];
-  const problem = showProblem ? problemOf(question, draft, locale) : null;
+  const problem = problemAt === step.index ? problemOf(question, draft, locale) : null;
   return (
+    <>
     <Screen
       top={top}
       bar={
@@ -273,7 +307,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         <p class="meta mt-md" data-testid="cl10-step">
           {t('cl10.step', { current: step.index + 1, total })} · {question.isRequired ? t('cl10.required') : t('cl10.optional')}
         </p>
-        <Title>{question.text}</Title>
+        <Title><bdi dir="auto">{question.text}</bdi></Title>
       </div>
       <Answer
         key={question.id}
@@ -286,6 +320,8 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         }}
       />
     </Screen>
+    {leaving}
+    </>
   );
 }
 
@@ -334,7 +370,7 @@ function Answer({ question, draft, problem, onChange, maxLength }: AnswerProps):
               onChange={() => {
                 onChange(toggleOption(question, draft, option.id));
               }}
-              title={optionLabel(t, option.id, option.text)}
+              title={<bdi dir="auto">{optionLabel(t, option.id, option.text)}</bdi>}
               testId={`cl10-option-${fixedAnswer(option.id) ?? option.id}`}
             />
           ))

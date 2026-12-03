@@ -534,5 +534,16 @@
   "where.homeNoteNoWhatsApp": "For a home visit, {name} will message you for your address.",
   "where.addressNext": "{name} will message you on WhatsApp for your address.",
   "where.addressNextNoWhatsApp": "{name} will message you for your address.",
-  "cl10.optional": "optional"
+  "cl10.optional": "optional",
+  "cl10.leave.title": "Leave without sending?",
+  "cl10.leave.text": "Your answers are only on this page. If you leave, they are lost.",
+  "cl10.leave.stay": "Keep answering",
+  "cl10.leave.go": "Leave",
+  "cl10.ended.kept": "Your answers were not sent. They are still here, so you can copy them.",
+  "cl10.ended.copy": "Copy answers",
+  "cl10.ended.copied": "Answers copied.",
+  "cl10.ended.manual": "Your browser would not copy them. They are selected: copy them by hand.",
+  "cl10.err.refused": "These answers cannot be sent from this page. They are still here. Please message {name}.",
+  "cl4.notActive.title": "This appointment is no longer active.",
+  "cl4.notActive.text": "Its form cannot be sent any more."
 }

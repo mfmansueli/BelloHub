@@ -222,6 +222,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
           {pick === null ? t('cl3.pickFirst') : t('cl3.rebook', { when })}
         </Button>
       }
+      barWaits={pick === null}
       help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>

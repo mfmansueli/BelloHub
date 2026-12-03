@@ -133,6 +133,8 @@ for (const locale of ['en-US', 'ar'] as const) {
       await page.locator('[data-testid^="slot-"]').first().click();
       await scan(page, 'Cl-9 reschedule, time chosen');
       await open(page, `/m/${token}/cancel`);
+      // The page, not its loading skeleton, which has no heading yet.
+      await expect(page.locator('#page-title')).toBeVisible();
       await scan(page, 'Cl-6 cancel');
       await open(page, `/m/${lateToken}/cancel`);
       await expect(page.getByTestId('confirm-cancel')).toBeVisible();

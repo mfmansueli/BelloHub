@@ -3,7 +3,8 @@
 // the envelope goes and what the page offers after it: a form link has no appointment to go back to.
 //
 //  - The questions come from the professional's template; the answers live in this component's state only.
-//    No localStorage, sessionStorage, cookie, URL, console or error report ever sees one.
+//    No localStorage, sessionStorage, cookie, URL, console or error report ever sees one. Leaving the page with answers
+//    written asks first (app/formHistory.ts), and a link that ends meanwhile keeps them on the screen (LinkEnded.tsx).
 //  - Autofill and spellcheck are off on every field that can hold a health answer.
 //  - On submit the answers become one JSON payload, sealed with the professional's public key by hpke-js (a lazy
 //    chunk), and the only thing that leaves the browser is the envelope.
@@ -13,12 +14,12 @@
 import type { JSX } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 
-import { ApiError } from '../../api/errors';
+import type { ApiError } from '../../api/errors';
 import type { FormContext } from '../../api/types';
+import { useFormHistory } from '../../app/formHistory';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { api } from '../../api/client';
-import { SealError } from '../../crypto/envelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import type { InboxKey, SealedEnvelope } from '../../api/types';
 import { Button, LinkButton } from '../../components/Button';
@@ -27,14 +28,19 @@ import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
 import { useBringIntoView } from '../../lib/useBringIntoView';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
+import { intakeLines } from './answerLines';
+import { LinkEnded } from './LinkEnded';
 import { LinkAnswered, LinkDone } from './LinkStates';
-import { EMPTY_INTAKE, buildIntakePayload, intakeProblems, visibleQuestions, type IntakeProblem, type IntakeState } from './payload';
+import { EMPTY_INTAKE, buildIntakePayload, hasIntakeAnswers, intakeProblems, visibleQuestions, type IntakeProblem, type IntakeState } from './payload';
 import { QuestionCard } from './QuestionCard';
+import { sendOutcome, type LinkEnd } from './sendOutcome';
+import { useStepFocus } from './useStepFocus';
 
 export function IntakePage({ token }: { token: string }): JSX.Element {
   return (
@@ -43,6 +49,9 @@ export function IntakePage({ token }: { token: string }): JSX.Element {
     </TokenLayout>
   );
 }
+
+/** The form is one step: the browser's Back leaves it. */
+const sameForm = (): boolean => true;
 
 function problemId(problem: IntakeProblem): string {
   switch (problem.field) {
@@ -68,17 +77,29 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
   const [redo, setRedo] = useState(false);
   const [showErrors, setShowErrors] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [failure, setFailure] = useState<unknown>(null);
+  const [failure, setFailure] = useState<ApiError | null>(null);
   const [sealFailed, setSealFailed] = useState(false);
-  const problemRef = useBringIntoView(sealFailed || failure);
+  const [refused, setRefused] = useState(false);
+  const problemRef = useBringIntoView(sealFailed || refused || failure);
   const [done, setDone] = useState(false);
   // FORMS-B: the link took another answer meanwhile (one per link).
   const [answered, setAnswered] = useState(false);
+  const [ended, setEnded] = useState<LinkEnd | null>(null);
   const envelope = useRef<SealedEnvelope | null>(null);
   // The key the answers are sealed to: the page's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
+  const steps = useFormHistory({
+    first: 'form',
+    same: sameForm,
+    hasAnswers: hasIntakeAnswers(state),
+    onLeave: () => {
+      setState(EMPTY_INTAKE);
+      envelope.current = null;
+    },
+  });
+  useStepFocus(ended === null ? 'form' : 'ended');
   // The form link's own end pages name the tab themselves.
-  useDocumentTitle(answered || (done && target.link === 'form') ? null : done ? t('cl4.thanks') : t('cl4.title'));
+  useDocumentTitle(answered || ended !== null || (done && target.link === 'form') ? null : done ? t('cl4.thanks') : t('cl4.title'));
 
   const questions = context.intake.questions;
   const problems = intakeProblems(state, questions);
@@ -98,6 +119,16 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
 
   if (answered) return <LinkAnswered professional={pro} />;
   if (done && target.link === 'form') return <LinkDone professional={pro} />;
+
+  const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
+  if (ended !== null) {
+    return (
+      <>
+        <LinkEnded professional={pro} link={target.link} end={ended} answers={intakeLines(t, locale, pro.defaultLocale, questions, state)} />
+        {leaving}
+      </>
+    );
+  }
 
   if (done) {
     return (
@@ -139,6 +170,7 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
     setBusy(true);
     setFailure(null);
     setSealFailed(false);
+    setRefused(false);
     try {
       await sealAndSend({
         token,
@@ -156,11 +188,29 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
       // Done: nothing she typed stays in memory.
       setState(EMPTY_INTAKE);
       setDone(true);
+      steps.finish();
     } catch (error) {
-      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
-      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
-      else if (error instanceof ApiError && error.code === 'alreadyAnswered') setAnswered(true);
-      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      const outcome = sendOutcome(error, target.link);
+      switch (outcome.kind) {
+        case 'retry':
+          setFailure(outcome.error);
+          break;
+        case 'key':
+          setSealFailed(true);
+          break;
+        case 'refused':
+          setRefused(true);
+          break;
+        case 'answered':
+          setState(EMPTY_INTAKE);
+          setAnswered(true);
+          steps.finish();
+          break;
+        case 'ended':
+          setEnded(outcome.end);
+          steps.end();
+          break;
+      }
     } finally {
       setBusy(false);
     }
@@ -169,6 +219,7 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
   const error = (problem: IntakeProblem['field'], text: string): string | undefined => (showErrors && problems.some((p) => p.field === problem) ? text : undefined);
 
   return (
+    <>
     <Screen top={<header class="topbar"><ProHeader professional={pro} /></header>} bar={<Button busy={busy} onClick={() => { void submit(); }} testId="submit-intake">{busy ? t('cl4.sealing') : t('cl4.submit', { name: pro.firstName })}</Button>}>
       <div>
         <Title>{t('cl4.title')}</Title>
@@ -213,6 +264,12 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
           <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
         </div>
       ) : null}
+      {refused ? (
+        <div class="stack-sm" ref={problemRef}>
+          <Notice kind="warning" icon="alert" live="assertive" testId="send-refused">{t('cl10.err.refused', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
       {/* D125: one card says both what did not happen and why (the separate hint line under it repeated "try again"). */}
       {failure === null ? null : (
         <div ref={problemRef}>
@@ -227,6 +284,8 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
         </span>
       </p>
     </Screen>
+    {leaving}
+    </>
   );
 }
 

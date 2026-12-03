@@ -15,6 +15,15 @@ export type Step = { readonly kind: 'intro' } | { readonly kind: 'question'; rea
 
 export const INTRO: Step = { kind: 'intro' };
 
+export function sameStep(a: Step, b: Step): boolean {
+  return a.kind === 'question' && b.kind === 'question' ? a.index === b.index : a.kind === b.kind;
+}
+
+/** Something is written or chosen that leaving the page would lose. */
+export function hasDrafts(drafts: Drafts): boolean {
+  return Object.values(drafts).some((draft) => (typeof draft === 'string' ? draft.trim() !== '' : draft.length > 0));
+}
+
 /** Why "Continue" does not move on: a required question left blank, or a number the page cannot read. */
 export type Problem = 'required' | 'number';
 

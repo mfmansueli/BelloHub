@@ -534,5 +534,16 @@
   "where.homeNoteNoWhatsApp": "Se for ao domicílio, {name} entra em contacto consigo para pedir a morada.",
   "where.addressNext": "{name} vai enviar-lhe uma mensagem no WhatsApp a pedir a morada.",
   "where.addressNextNoWhatsApp": "{name} vai entrar em contacto consigo para pedir a morada.",
-  "cl10.optional": "opcional"
+  "cl10.optional": "opcional",
+  "cl10.leave.title": "Sair sem enviar?",
+  "cl10.leave.text": "As suas respostas estão apenas nesta página. Se sair, perdem-se.",
+  "cl10.leave.stay": "Continuar a responder",
+  "cl10.leave.go": "Sair",
+  "cl10.ended.kept": "As suas respostas não foram enviadas. Continuam aqui para as copiar.",
+  "cl10.ended.copy": "Copiar respostas",
+  "cl10.ended.copied": "Respostas copiadas.",
+  "cl10.ended.manual": "O seu navegador não deixou copiar. As respostas estão selecionadas: copie-as manualmente.",
+  "cl10.err.refused": "Não é possível enviar estas respostas a partir desta página. Continuam aqui. Envie mensagem a {name}.",
+  "cl4.notActive.title": "Esta marcação já não está ativa.",
+  "cl4.notActive.text": "O respetivo questionário já não pode ser enviado."
 }

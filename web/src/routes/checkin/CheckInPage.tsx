@@ -1,6 +1,6 @@
 // Cl-5: the skin check-in after a visit (docs/10 section 5). One tap says how it feels; a note and a photo are
 // optional. The answer, the note and the photo are sealed in her browser like the health form: nothing she says
-// here is readable by the server. The photo is re-encoded in a canvas (JPEG, at most 1.5 MB), which drops EXIF.
+// here is readable by the server. Leaving the page with any of them unsent asks first (app/formHistory.ts). The photo is re-encoded in a canvas (JPEG, at most 1.5 MB), which drops EXIF.
 
 import type { JSX } from 'preact';
 import { useRef, useState } from 'preact/hooks';
@@ -8,6 +8,7 @@ import { useRef, useState } from 'preact/hooks';
 import { ApiError } from '../../api/errors';
 import { api } from '../../api/client';
 import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
+import { useFormHistory } from '../../app/formHistory';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { SealError, type Feeling } from '../../crypto/envelope';
@@ -17,6 +18,7 @@ import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
@@ -29,6 +31,9 @@ const FEELINGS: readonly { value: Feeling; key: string; tone: 'good' | 'okay' | 
   { value: 'irritated', key: 'cl5.irritated', tone: 'irritated' },
   { value: 'reaction', key: 'cl5.reaction', tone: 'reaction' },
 ];
+
+/** The check-in is one step: the browser's Back leaves it. */
+const sameCheckIn = (): boolean => true;
 
 export function CheckInPage({ token }: { token: string }): JSX.Element {
   return (
@@ -54,6 +59,17 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   // The key the answer is sealed to: the page's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
   const fileInput = useRef<HTMLInputElement>(null);
+  const steps = useFormHistory({
+    first: 'checkin',
+    same: sameCheckIn,
+    hasAnswers: feeling !== null || note.trim() !== '' || photo !== null,
+    onLeave: () => {
+      setFeeling(null);
+      setNote('');
+      setPhoto(null);
+      envelope.current = null;
+    },
+  });
   useDocumentTitle(done === null ? t('cl5.title') : t('cl5.thanks', { name: context.client.firstName }));
 
   if (!context.checkIn.available) {
@@ -125,9 +141,11 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
           setInboxKey(key);
         },
       });
+      setFeeling(null);
       setNote('');
       setPhoto(null);
       setDone(feeling);
+      steps.finish();
     } catch (error) {
       // A seal that cannot be made, or her key changed and her page does not name the new one yet.
       if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
@@ -139,6 +157,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
 
   const worried = feeling === 'irritated' || feeling === 'reaction';
   return (
+    <>
     <Screen
       top={<header class="topbar"><ProHeader professional={pro} /></header>}
       bar={<Button busy={busy} onClick={() => { void send(); }} testId="send-checkin">{t('cl5.send', { name: pro.firstName })}</Button>}
@@ -220,5 +239,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
         </span>
       </p>
     </Screen>
+    <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />
+    </>
   );
 }

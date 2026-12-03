@@ -1003,6 +1003,8 @@ export class MockApi {
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
+    // As the server does: a form for a visit that was cancelled or declined is refused, a data request is not.
+    if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.status)) throw new MockError('BOOKING_NOT_ACTIVE');
     const inbox = this.keyOf(booking.slug);
     if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
     const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
@@ -1093,6 +1095,14 @@ export class MockApi {
       ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' } } : {}),
     });
     return { token: value, linkId };
+  }
+
+  /** The link ends while the client has it open: she turns it off, or its 30 days pass. */
+  endFormLink(token: string, how: 'cancelled' | 'expired', now = Date.now()): void {
+    const link = this.formLinks.get(token);
+    if (link === undefined) throw new MockError('NOT_FOUND');
+    if (how === 'cancelled') this.formLinks.delete(token);
+    else link.expiresAt = now - DAY;
   }
 
   // MARK: Test controls

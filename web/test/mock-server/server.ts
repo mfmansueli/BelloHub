@@ -159,6 +159,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return send(response, 200, { ok: true });
       case '/__test/seed-form-link':
         return send(response, 200, api.seedFormLink(body as never));
+      case '/__test/end-form-link':
+        api.endFormLink(String(body['token']), body['how'] === 'expired' ? 'expired' : 'cancelled');
+        return send(response, 200, { ok: true });
       case '/__test/seed-expired':
         return send(response, 200, { token: api.seedExpired(String(body['slug'])) });
       case '/__test/config':
