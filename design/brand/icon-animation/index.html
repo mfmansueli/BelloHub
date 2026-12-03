@@ -14,7 +14,7 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
 </style>
 <main>
 <h1>Ícone animado</h1><p>A gota nasce como a ponta do b e preenche a letra. O resto cresce como antes. No fim, o ícone sobe e as duas palavras se empilham.</p>
-<div class="row" role="group" aria-label="Letra do nome"><button data-k="face" data-v="rubik" aria-pressed="true">1. Quadradinha</button><button data-k="face" data-v="mplus" aria-pressed="false">2. Redonda</button><button data-k="face" data-v="fraunces" aria-pressed="false">3. Com serifa</button></div><div class="row" role="group" aria-label="Formato do nome"><button data-k="same" data-v="" aria-pressed="true">Bloco quadrado</button><button data-k="same" data-v="1" aria-pressed="false">Letras do mesmo tamanho</button></div><p id="why"></p><div class="stage" id="stage"><canvas id="c" width="1080" height="1080"></canvas></div>
+<div class="row" role="group" aria-label="Letra do nome"><button data-k="face" data-v="rubik" aria-pressed="true">1. Quadradinha</button><button data-k="face" data-v="mplus" aria-pressed="false">2. Redonda</button><button data-k="face" data-v="fraunces" aria-pressed="false">3. Com serifa</button></div><div class="row" role="group" aria-label="Formato do nome"><button data-k="same" data-v="" aria-pressed="false">Bloco quadrado</button><button data-k="same" data-v="1" aria-pressed="true">Letras do mesmo tamanho</button></div><p id="why"></p><div class="stage" id="stage"><canvas id="c" width="1080" height="1080"></canvas></div>
 <div class="row"><button data-k="name" data-v="1" aria-pressed="true">Com o nome</button><button data-k="name" data-v="" aria-pressed="false">Só o ícone</button><button data-k="len" data-v="full" aria-pressed="true">Completa</button><button data-k="len" data-v="short" aria-pressed="false">Curta</button><button data-k="g" data-v="dark" aria-pressed="true">Fundo escuro</button><button data-k="g" data-v="light" aria-pressed="false">Fundo claro</button><button data-k="g" data-v="none" aria-pressed="false">Sem fundo</button><button id="play">Pausar</button><button id="slow" aria-pressed="false">Câmera lenta</button></div>
 <input type="range" id="t" min="0" max="1000" value="0" aria-label="Tempo da animação">
 <h2>Os seis passos</h2><div class="st5" id="steps"></div>
@@ -219,7 +219,7 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
   window.BelloIcon = { draw, load, FULL, SHORT, lengthOf };
 })();
 (async function(){
-const art=await BelloIcon.load(''),$=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');let len='full',ground='dark',face='rubik',same=false,name=true,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=1,t=play?0:9,last=0;
+const art=await BelloIcon.load(''),$=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');let len='full',ground='dark',face='rubik',same=true,name=true,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=1,t=play?0:9,last=0;
 const why={rubik:'Cantos retos e suaves, como o corpo do b. É a que eu recomendo.',mplus:'Todas as pontas redondas. Mais leve e amiga.',fraunces:'A letra dos títulos do app, mais cheia e macia.'};
 const opt=()=>({short:len==='short',ground,face,same,name,scale:ground==='none'?.8:.56}),T=()=>BelloIcon.lengthOf(opt());
 function paint(){const e=Math.min(t,T());BelloIcon.draw(g,c.width,c.height,e,art,opt());$('t').value=1000*e/T()}
