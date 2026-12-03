@@ -13,7 +13,7 @@ extension PrototypeShotsUITests {
     func walkAbout() {
         walkDay("line", ["-uiToastHold"]) { screen in
             guard openPerson("Marina", screen) else { return }
-            screen.shot("FC-75", "clientProfile.summary")
+            screen.shot("FC-75", "clientProfile.name")
             showSection(screen, 2)
             screen.shot("FC-77", bringing: "clientProfile.knowledge.header")
             screen.tap("clientProfile.knowledge.note")
@@ -102,6 +102,7 @@ extension PrototypeShotsUITests {
         walkDay("plain", more) { screen in
             guard openPerson("Marina", screen) else { return }
             showSection(screen, 2)
+            screen.tap("clientRecord.about.add")
             guard screen.tap("clientRecord.remember.newField") else { return }
             fillChoice(Self.field, Self.choices, screen)
             if shots {

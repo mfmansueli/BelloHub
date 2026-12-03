@@ -16,13 +16,15 @@ extension PrototypeShotsUITests {
             screen.peek("FC-40", "clientProfile.photoMenu")
             screen.strayed()
             for (filter, code) in [("visits", "FC-41"), ("answers", "FC-42"), ("checkins", "FC-43")] {
+                screen.tap("clientRecord.timeline.filters")
                 screen.tap("clientRecord.timeline.filter.\(filter)")
-                screen.shot(code, "clientRecord.timeline.filter.\(filter)")
+                screen.shot(code, "clientRecord.timeline.filters")
             }
+            screen.tap("clientRecord.timeline.filters")
             screen.tap("clientRecord.timeline.filter.all")
             showSection(screen, 2)
             screen.shot("FC-03", "clientRecord.info")
-            screen.tap("clientProfile.knowledge.allergies")
+            screen.app.openKnowledgeLists()
             screen.shot("FC-05", "clientKnowledge.lists")
             screen.tap("clientKnowledge.newOption.allergies")
             screen.shot("FC-07", "optionAdd.field")
@@ -36,10 +38,11 @@ extension PrototypeShotsUITests {
     func walkRecordPhotos() {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 1)
-            screen.shot("FC-08", "clientRecord.photos.filter.all")
+            screen.shot("FC-08", "clientRecord.photos.filters")
             for (filter, code) in [("before", "FC-44"), ("after", "FC-45"), ("progress", "FC-46")] {
+                screen.tap("clientRecord.photos.filters")
                 screen.tap("clientRecord.photos.filter.\(filter)")
-                screen.shot(code, "clientRecord.photos.filter.\(filter)")
+                screen.shot(code, "clientRecord.photos.filters")
             }
         }
         walkProfile(["-uiRecordPhotos"]) { screen in
@@ -58,6 +61,7 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 1)
             screen.tap("clientRecord.photos.compare")
+            screen.tap("photoCompare.chooseOthers")
             screen.shot("FC-47", "clientRecord.photos.compareCancel")
             let before = "clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B001"
             let after = "clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B002"

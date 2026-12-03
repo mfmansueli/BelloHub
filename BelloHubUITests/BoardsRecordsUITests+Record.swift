@@ -11,7 +11,7 @@ extension BoardsRecordsUITests {
     func shootRecord() {
         walk("line") { screen in
             screen.app.openBoardClient("Marina")
-            board("14A", screen, "clientProfile.summary")
+            board("14A", screen, "clientProfile.name")
             screen.app.showRecordSection(2)
             board("14C", screen, bringing: screen.app.element("clientProfile.knowledge.header"))
             screen.tap("clientProfile.knowledge.note")
@@ -22,7 +22,7 @@ extension BoardsRecordsUITests {
         }
         walk { screen in
             guard openSection(2, of: "Renata", screen) else { return }
-            board("14N", screen, bringing: screen.app.element("clientProfile.knowledge.header"))
+            board("14N", screen, bringing: screen.app.element("clientRecord.about.add"))
         }
         walkNewField { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")

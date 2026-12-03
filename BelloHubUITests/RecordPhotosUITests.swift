@@ -17,16 +17,16 @@ final class RecordPhotosUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testAPairOnTheClientsPhotosOpensThePost() {
+    /// The visit whose pair is the latest result has its post at the top, so it offers none again (D161 P1).
+    func testTheLatestPairIsFirstAndItsVisitOffersNoSecondPost() {
         let app = launchOnPhotos()
-        let create = app.buttons["clientRecord.photos.createPost.\(XCUIApplication.lockedRecordID)"]
-        XCTAssertTrue(app.scrollUntilExists(create), "the visit's pair offers no post")
-        app.bringIntoView(create)
-        // Why the label: VoiceOver tells this visit's post from another's.
-        XCTAssertTrue(create.label.contains("Deep cleansing facial"), create.label)
+        XCTAssertTrue(app.element("clientRecord.photos.latest").exists, "no result at the top")
+        XCTAssertTrue(app.buttons["clientRecord.photos.photo.\(lockedBeforeID)"].exists, "not the latest pair")
+        let visit = app.buttons["clientRecord.photos.openVisit.\(XCUIApplication.lockedRecordID)"]
+        XCTAssertTrue(app.scrollUntilExists(visit), "the visit has no title")
+        XCTAssertTrue(visit.label.contains("Deep cleansing facial"), visit.label)
         shot("1-pair")
-        create.tap()
-        assertPostOpened(app, over: create)
+        XCTAssertFalse(app.buttons["clientRecord.photos.createPost.\(XCUIApplication.lockedRecordID)"].exists)
     }
 
     /// D143q: one tap from Photos to the post of the latest before and after. The seed also has an older pair and a
@@ -78,22 +78,19 @@ final class RecordPhotosUITests: XCTestCase {
         assertPostOpened(app, over: create)
     }
 
-    /// The filter and Compare keep working on the new cards, and while she picks no post is offered.
+    /// The filter and Compare keep working, and while she picks no post is offered.
     func testFilterAndCompareOnTheCards() {
         let app = launchOnPhotos()
-        let create = app.buttons["clientRecord.photos.createPost.\(XCUIApplication.lockedRecordID)"]
-        XCTAssertTrue(app.scrollUntilExists(create))
-        let compare = app.buttons["clientRecord.photos.compare"]
-        app.swipeDown()
-        app.swipeDown()
-        app.bringIntoView(compare)
-        compare.tap()
+        let create = app.buttons["clientRecord.photos.createLatestPost"]
+        app.bringIntoView(app.buttons["clientRecord.photos.compare"])
+        app.tapButton("clientRecord.photos.compare")
+        // Compare opens with the first and the last photo; other two are one tap away.
+        app.scrollToAndTap("photoCompare.chooseOthers")
         XCTAssertTrue(app.buttons["clientRecord.photos.compareCancel"].waitToExist(timeout: 5))
         let before = app.buttons["clientRecord.photos.photo.\(lockedBeforeID)"]
         XCTAssertTrue(app.scrollUntilExists(before))
         app.bringIntoView(before)
         XCTAssertFalse(create.exists, "Create post shows while she picks photos to compare")
-        XCTAssertFalse(app.buttons["clientRecord.photos.createLatestPost"].exists, "and so does the one beside Compare")
         before.tap()
         XCTAssertTrue(before.isSelected, "the picked photo is not marked")
         let after = app.buttons["clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B002"]
@@ -102,15 +99,11 @@ final class RecordPhotosUITests: XCTestCase {
         app.buttons["photoCompare.done"].tap()
         XCTAssertTrue(app.buttons["photoCompare.done"].waitToVanish(timeout: 10))
 
-        let filter = app.buttons["clientRecord.photos.filter.before"]
-        for _ in 0..<4 where !filter.isHittable { app.swipeDown() }
-        filter.tap()
+        app.chooseFilter("clientRecord.photos.filter.before", in: "clientRecord.photos.filters")
         XCTAssertTrue(app.scrollUntilExists(before))
         XCTAssertFalse(after.exists, "the Before filter shows an After")
-        XCTAssertFalse(create.exists, "one side of a pair offers a post")
-        let latest = app.buttons["clientRecord.photos.createLatestPost"]
-        for _ in 0..<4 where !latest.exists { app.swipeDown() }
-        XCTAssertTrue(latest.exists, "the filter hid the post of the latest pair")
+        for _ in 0..<4 where !create.exists { app.swipeDown() }
+        XCTAssertTrue(create.exists, "the filter hid the post of the latest pair")
     }
 
     /// A long press on a saved photo, on a visit still open and alone: After, then its label says so.
@@ -229,7 +222,7 @@ final class RecordPhotosUITests: XCTestCase {
     private func launchOnPhotos() -> XCUIApplication {
         let app = XCUIApplication.launchedOnSeededProfile(locale: "en", arguments: ["-uiRecordPhotos"])
         app.showRecordSection(1)
-        XCTAssertTrue(app.buttons["clientRecord.photos.filter.all"].waitToExist(timeout: 10), "no Photos")
+        XCTAssertTrue(app.buttons["clientRecord.photos.filters"].waitToExist(timeout: 10), "no Photos")
         return app
     }
 

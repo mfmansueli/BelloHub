@@ -93,7 +93,7 @@ final class ClientsAuditUITests: XCTestCase {
         app.swipeDown()
         app.showRecordSection(0)
 
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         XCTAssertTrue(app.textFields["clientEdit.nameField"].waitToExist(timeout: 5), "\(tag) edit")
         try audit(app, "\(tag) edit")
         app.swipeUp()
@@ -106,7 +106,7 @@ final class ClientsAuditUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
-        app.tapRow("clientProfile.knowledge.allergies", expecting: "clientKnowledge.lists")
+        app.openKnowledgeLists()
         try audit(app, "\(tag) knowledge")
     }
 

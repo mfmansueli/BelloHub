@@ -261,7 +261,7 @@ extension SheetSurfaceAuditUITests {
         ) { app in
             app.openClientsTab()
             app.clientRows.firstMatch.tap()
-            app.tapButton("clientProfile.editAction")
+            app.openClientEdit()
             app.swipeUp()
             app.tapButton("clientEdit.mergeRow")
         }

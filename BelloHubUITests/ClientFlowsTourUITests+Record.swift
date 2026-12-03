@@ -47,7 +47,7 @@ extension ClientFlowsTourUITests {
             }
             close(app, ["clientKnowledge.cancelButton"])
         }
-        if tap(app, "clientProfile.habits", timeout: 3) {
+        if tap(app, "clientProfile.habits.toggle", timeout: 3) {
             shot(app, "habits")
             close(app)
         }
@@ -81,9 +81,12 @@ extension ClientFlowsTourUITests {
         shot(app, "history-with-photos")
         app.showRecordSection(1)
         shot(app, "photos-with-content")
+        tap(app, "clientRecord.photos.filters", timeout: 3)
         if tap(app, "clientRecord.photos.filter.before", timeout: 3) { shot(app, "photos-filter-before") }
+        tap(app, "clientRecord.photos.filters", timeout: 2)
         tap(app, "clientRecord.photos.filter.all", timeout: 2)
-        if tap(app, "clientRecord.photos.compare", timeout: 3) {
+        tap(app, "clientRecord.photos.compare", timeout: 3)
+        if tap(app, "photoCompare.chooseOthers", timeout: 5) {
             shot(app, "photos-compare-mode")
             let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'clientRecord.photos.photo.'"))
             if tiles.count >= 2 {

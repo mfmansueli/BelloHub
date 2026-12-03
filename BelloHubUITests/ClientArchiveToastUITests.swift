@@ -22,7 +22,7 @@ final class ClientArchiveToastUITests: XCTestCase {
         let rowID = row.identifier
         row.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         app.scrollToAndTap("clientEdit.archiveRow")
         app.tapButton("clientEdit.archiveConfirmButton")
 

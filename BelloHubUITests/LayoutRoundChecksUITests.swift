@@ -91,7 +91,7 @@ final class LayoutRoundChecksUITests: XCTestCase {
         let client = app.clientRows.firstMatch
         XCTAssertTrue(client.waitToExist(timeout: 15), "no client")
         client.tap()
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         checkOneTap(on: app.textFields["clientEdit.nameField"], in: app, named: "clientEdit.nameField")
     }
 

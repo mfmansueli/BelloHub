@@ -32,17 +32,18 @@ final class ClientRecordUITests: XCTestCase {
     }
 
     /// D128: Documents holds Health and consents. A patch test is recorded right on the record and lands in its list;
-    /// Information opens on "What to remember", with a way in on every empty row.
+    /// About opens on what she has noted, with one Add for the rest.
     @MainActor
-    func testDocumentsRecordAPatchTestAndInformationOpensOnWhatToRemember() {
+    func testDocumentsRecordAPatchTestAndAboutOffersWhatIsEmpty() {
         let app = XCUIApplication.launchedOnSeededProfile()
         XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
 
         app.showRecordSection(3)
-        let record = app.buttons["clientRecord.documents.recordPatchTest"]
-        XCTAssertTrue(app.scrollUntilExists(record))
-        app.scrollUntilHittable(record)
-        record.tap()
+        let add = app.buttons["clientRecord.documents.add"]
+        XCTAssertTrue(app.scrollUntilExists(add))
+        app.scrollUntilHittable(add)
+        add.tap()
+        app.tapButton("clientRecord.documents.recordPatchTest")
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         app.typeIntoField("Calming serum", identifier: "patch.productField")
         app.dismissKeyboard()
@@ -55,7 +56,8 @@ final class ClientRecordUITests: XCTestCase {
 
         app.showRecordSection(2)
         XCTAssertTrue(app.element("clientProfile.knowledge").waitToExist(timeout: 10))
-        XCTAssertTrue(app.buttons["clientProfile.knowledge.note"].exists)
+        app.scrollToAndTap("clientRecord.about.add")
+        XCTAssertTrue(app.buttons["clientRecord.remember.newField"].waitToExist(timeout: 5))
     }
 
     @MainActor

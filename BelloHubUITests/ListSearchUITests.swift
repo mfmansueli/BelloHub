@@ -35,7 +35,7 @@ final class ListSearchUITests: XCTestCase {
         let ana = app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", "Ana Costa")).firstMatch
         XCTAssertTrue(ana.waitToExist(timeout: 10), "no Ana Costa")
         ana.tap()
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         XCTAssertTrue(app.textFields["clientEdit.nameField"].waitToExist(timeout: 5))
         app.swipeUp()
         app.tapButton("clientEdit.mergeRow")

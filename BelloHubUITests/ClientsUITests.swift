@@ -46,7 +46,7 @@ final class ClientsUITests: XCTestCase {
         app.clientRows.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
-        app.tapRow("clientProfile.knowledge.allergies", expecting: "clientKnowledge.lists")
+        app.openKnowledgeLists()
         // One way to add (the prototype's editor): the dashed "+ New option" chip asks for the word.
         app.tapButton("clientKnowledge.newOption.allergies")
         app.type("Latex", intoField: "optionAdd.field")
@@ -74,7 +74,7 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(ana.waitToExist(timeout: 5), "no Ana Costa")
         ana.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         XCTAssertTrue(app.textFields["clientEdit.nameField"].waitToExist(timeout: 5))
         app.swipeUp()
         app.tapButton("clientEdit.mergeRow")
@@ -114,7 +114,7 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
 
         // Stop first (the phone keyboard has no key to put it away), then clear her phone.
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         let stop = app.switches["clientEdit.stopBookingToggle"]
         XCTAssertTrue(stop.waitToExist(timeout: 5))
         for _ in 0 ..< 8 where !stop.isHittable { app.swipeUp() }
@@ -216,7 +216,7 @@ final class ClientsUITests: XCTestCase {
         // Open her profile from the list and edit her name.
         row.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         app.replaceText(inField: "clientEdit.nameField", with: "Ana Maria Costa")
         app.tapButton("clientEdit.saveButton")
 

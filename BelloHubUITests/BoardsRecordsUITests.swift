@@ -88,6 +88,7 @@ final class BoardsRecordsUITests: XCTestCase {
     func walkNewField(shots: Bool = true, more: [String] = [], _ steps: (PrototypeWalk) -> Void) {
         walk(more: more) { screen in
             guard openSection(2, of: "Marina", screen) else { return }
+            screen.tap("clientRecord.about.add")
             screen.tap("clientRecord.remember.newField")
             screen.type("Durante o atendimento", "fieldEditor.nameField")
             screen.tap("fieldEditor.kind.choice")

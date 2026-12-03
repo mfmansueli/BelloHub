@@ -86,4 +86,34 @@ extension XCUIApplication {
     func showRecordSection(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
         chooseSegment("clientRecord.sections", index: index, file: file, line: line)
     }
+
+    /// Edit client is in the record's menu (D161).
+    @MainActor
+    func openClientEdit(file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("clientRecord.menu", file: file, line: line)
+        tapButton("clientRecord.menu.edit", file: file, line: line)
+    }
+
+    /// Chooses an option of a filter menu, which sits at the end of a section's title.
+    @MainActor
+    func chooseFilter(_ option: String, in menu: String, file: StaticString = #filePath, line: UInt = #line) {
+        scrollUntilHittable(buttons[menu].firstMatch)
+        tapButton(menu, file: file, line: line)
+        tapButton(option, file: file, line: line)
+    }
+
+    /// The lists of what she remembers (allergies and the rest): from the row on About, or from Add while it is empty.
+    @MainActor
+    func openKnowledgeLists(file: StaticString = #filePath, line: UInt = #line) {
+        let row = buttons["clientProfile.knowledge.allergies"]
+        if row.waitToExist(timeout: 2) {
+            scrollUntilHittable(row)
+            row.tap()
+        } else {
+            scrollUntilHittable(buttons["clientRecord.about.add"].firstMatch)
+            tapButton("clientRecord.about.add", file: file, line: line)
+            tapButton("clientRecord.about.add.allergies", file: file, line: line)
+        }
+        XCTAssertTrue(element("clientKnowledge.lists").waitToExist(timeout: 10), "no lists", file: file, line: line)
+    }
 }

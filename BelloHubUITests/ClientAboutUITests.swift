@@ -16,7 +16,8 @@ final class ClientAboutUITests: XCTestCase {
     func testAFieldMadeInTheRecordIsThereToFillAndKeepsTheAnswer() {
         let app = XCUIApplication.launchedOnBoardClient()
         app.showRecordSection(2)
-        app.scrollToAndTap("clientRecord.remember.newField")
+        app.scrollToAndTap("clientRecord.about.add")
+        app.tapButton("clientRecord.remember.newField")
         app.type("Durante o atendimento", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.saveButton")
 

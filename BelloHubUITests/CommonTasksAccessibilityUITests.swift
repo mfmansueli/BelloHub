@@ -119,7 +119,7 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
             let row = app.clientRows.firstMatch
             XCTAssertTrue(row.waitToExist(timeout: 8), "\(name(hook)): not in the list")
             row.tap()
-            app.tapButton("clientProfile.editAction")
+            app.openClientEdit()
             app.replaceText(inField: "clientEdit.nameField", with: "Ana Maria Costa")
             app.tapButton("clientEdit.saveButton")
             XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 8), name(hook))

@@ -27,7 +27,7 @@ final class ClientDataDeletionUITests: XCTestCase {
         app.tapButton("newClient.saveButton")
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
 
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         let export = app.buttons["clientEdit.exportDataRow"]
         XCTAssertTrue(export.waitToExist(timeout: 5), "no export row")
         app.bringIntoView(export)

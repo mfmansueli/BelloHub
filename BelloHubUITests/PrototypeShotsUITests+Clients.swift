@@ -90,7 +90,8 @@ extension PrototypeShotsUITests {
             screen.tab(1)
             let ana = screen.app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", "Ana Costa")).firstMatch
             screen.tap(ana, named: "Ana Costa")
-            screen.tap("clientProfile.editAction")
+            screen.tap("clientRecord.menu")
+            screen.tap("clientRecord.menu.edit")
             screen.tap("clientEdit.mergeRow")
             screen.shot("CL-16", "clientMerge.list")
             let beatriz = screen.app.buttons.matching(NSPredicate(
@@ -140,7 +141,8 @@ extension PrototypeShotsUITests {
     private func openEdit(_ screen: PrototypeWalk) {
         screen.tab(1)
         screen.tap(screen.app.clientRows.firstMatch, named: "client row")
-        screen.tap("clientProfile.editAction")
+        screen.tap("clientRecord.menu")
+        screen.tap("clientRecord.menu.edit")
         screen.waits("clientEdit.nameField")
     }
 }
