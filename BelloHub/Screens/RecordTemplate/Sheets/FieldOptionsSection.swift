@@ -23,8 +23,9 @@ struct FieldOptionsSection: View {
         } header: {
             Text("recordField.options.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
         } footer: {
-            footer
+            footer.listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: 0, trailing: 0))
         }
         Section {
             Button(action: add) { AddRowLabel(title: "recordField.options.add") }

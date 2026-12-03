@@ -56,7 +56,7 @@ extension BoardsRecordsUITests {
 
     func shootAfterTheVisit() {
         walkSaved { screen in
-            board("10Q", screen, bringing: screen.app.element("rememberAlways.card"))
+            board("10Q", screen, bringing: screen.app.buttons["treatmentFlow.saved.completeBooking"])
             screen.tap(prefix: "rememberAlways.chip.")
             board("10R", screen, "rememberAlways.undo")
             screen.tap("rememberAlways.undo")

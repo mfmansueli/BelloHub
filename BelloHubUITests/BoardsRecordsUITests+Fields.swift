@@ -29,8 +29,11 @@ extension BoardsRecordsUITests {
             guard screen.settings("more.recordFieldsRow"),
                   screen.tap("recordTemplate.field.custom-boards-skin") else { return }
             board("8G", screen, "fieldEditor.inUseToggle")
-            screen.app.flip(screen.app.switches["fieldEditor.inUseToggle"].firstMatch)
+            screen.app.flipSwitch("fieldEditor.inUseToggle")
             screen.tap("fieldEditor.saveButton")
+            if !screen.app.staticTexts["Campo desligado"].firstMatch.waitToExist(timeout: 10) {
+                screen.miss("board 8I: no message that the field is off")
+            }
             board("8I", screen, "toast.message.done")
         }
         // A field still on: the question offers to turn it off instead.

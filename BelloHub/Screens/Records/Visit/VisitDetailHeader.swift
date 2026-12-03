@@ -24,7 +24,7 @@ struct VisitDetailHeader: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("visitDetail.day")
             Text(verbatim: record.serviceName)
-                .font(Typography.title)
+                .font(Typography.subtitle)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)

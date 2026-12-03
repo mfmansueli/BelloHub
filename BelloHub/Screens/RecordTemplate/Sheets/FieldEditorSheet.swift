@@ -23,6 +23,9 @@ struct FieldEditorSheet: View {
 
     @State private var draft: RecordFieldDraft
     private static let topID = "fieldEditor.top"
+    /// The list rounds the corners of every section, also with no card behind it: a label at the very edge lost its
+    /// first letter.
+    private static let clearInsets = EdgeInsets(top: Spacing.lg, leading: 0, bottom: Spacing.lg, trailing: 0)
 
     /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
     private let initialDraft: RecordFieldDraft
@@ -78,7 +81,8 @@ struct FieldEditorSheet: View {
                 .onChange(of: failedSaves) { scroll.scrollTo(Self.topID, anchor: .top) }
             }
             .listStyle(.insetGrouped)
-            .listSectionSpacing(Spacing.md)
+            .listSectionSpacing(Spacing.sm)
+            .contentMargins(.top, 0, for: .scrollContent)
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
@@ -242,7 +246,7 @@ struct FieldEditorSheet: View {
             content()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
+                .listRowInsets(Self.clearInsets)
                 .listRowSeparator(.hidden)
         }
     }
