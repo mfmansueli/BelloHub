@@ -262,7 +262,6 @@
 {"label":"Tipo, Folga","id":"availability.dayOffSheet.kindPicker","to":"MA-104","from":"MA-34","frame":[36,148,330,56]},
 {"label":"Intervalo, 15 min","id":"availability.bufferPicker","to":"MA-105","frame":[16,750,370,56]},
 {"frame":[134,279,114,44],"to":"MA-106","from":"MA-42","id":"fieldEditor.kind.choice","label":"Uma opção"},
-{"frame":[314,66,68,36],"to":"MA-108","from":"MA-41","id":"recordTemplate.editButton","label":"Editar"},
 {"from":"MA-10","frame":[20,463,362,52],"label":"Entrar no ar","to":"MA-11","id":"shareLink.goOnlineButton"},
 {"from":"MA-49","frame":[314,66,68,36],"label":"Editar","to":"MA-112","id":"tags.editButton"},
 {"from":"MA-52","frame":[36,285,330,56],"label":"Tipo, Sérum","to":"MA-113","id":"productEditor.categoryMenu"},
