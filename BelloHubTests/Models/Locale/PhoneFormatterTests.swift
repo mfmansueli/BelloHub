@@ -48,6 +48,14 @@ struct PhoneFormatterTests {
         #expect(formatter.national("+55119123456789") == "119 123 456 789")
     }
 
+    @Test("On screen a stored number is grouped, left to right; what is not a whole number stays as typed", arguments: [
+        ("+5511981234410", "+55 (11) 98123-4410"), ("+351912345678", "+351 912 345 678"),
+        ("11 98123", "11 98123"), ("+55 (11) 98123-4410", "+55 (11) 98123-4410"), ("", "")
+    ])
+    func shown(number: String, expected: String) {
+        #expect(PhoneFormatter.shown(number) == BidiIsolate.wrapLeftToRight(expected))
+    }
+
     @Test("Normalizing then formatting round-trips the digits")
     func roundTrip() throws {
         let catalog = try RegionCatalogTests.bundled()

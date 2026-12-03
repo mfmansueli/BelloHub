@@ -22,8 +22,13 @@ extension VisitDetailViewModel {
         return RecordEditRules.currentValue(of: draft.field, in: record, corrections: corrections)
     }
 
+    /// Why the draft cannot be saved as it stands now; nil when it can, or no sheet is open.
+    var draftProblem: RecordEditRules.Problem? {
+        guard let draft, let record else { return nil }
+        return RecordEditRules.problem(for: draft, record: record, corrections: corrections, now: now())
+    }
+
     func beginCorrection(field: RecordEditableField = .standard(.notes)) {
-        draftProblem = nil
         actionErrorMessage = nil
         draft = RecordCorrectionDraft(recordID: recordID, field: field)
         syncDraftText()
@@ -32,13 +37,11 @@ extension VisitDetailViewModel {
     /// Picking another field starts from what that field says now.
     func selectField(_ field: RecordEditableField) {
         draft?.field = field
-        draftProblem = nil
         syncDraftText()
     }
 
     func cancelCorrection() {
         draft = nil
-        draftProblem = nil
     }
 
     func saveCorrection() {
@@ -53,10 +56,7 @@ extension VisitDetailViewModel {
             return
         }
         let moment = now()
-        if let problem = RecordEditRules.problem(for: draft, record: record, corrections: corrections, now: moment) {
-            draftProblem = problem
-            return
-        }
+        guard draftProblem == nil else { return }
         isWorking = true
         defer { isWorking = false }
         do {
@@ -69,7 +69,6 @@ extension VisitDetailViewModel {
                 ))
             }
             self.draft = nil
-            draftProblem = nil
             actionErrorMessage = nil
             await loadAsync()
             // W53: the sheet closes; the log is append-only by design, so no Undo.

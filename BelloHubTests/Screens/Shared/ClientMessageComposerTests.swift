@@ -17,9 +17,11 @@ struct ClientMessageComposerTests {
 
     private func text(
         _ kind: ClientMessageRequest.Kind, comeBack: QuickReply? = nil, lastService: String? = nil,
-        link: String? = "https://bellohub.app/maria", localization: AppLocalization = .en
+        link: String? = "https://bellohub.app/maria", business: String? = nil, localization: AppLocalization = .en
     ) -> String {
-        let values = ClientMessageComposer.values(for: kind, client: ana, lastServiceName: lastService, link: link)
+        let values = ClientMessageComposer.values(
+            for: kind, client: ana, lastServiceName: lastService, link: link, business: business
+        )
         return ClientMessageComposer.text(
             for: kind, comeBack: comeBack, values: values, localization: localization,
             formatters: formatters(localization)
@@ -62,6 +64,19 @@ struct ClientMessageComposerTests {
 
         let winBack = text(.winBack, comeBack: own, lastService: "Peeling")
         #expect(winBack == "Ana, miss you! Peeling again?\nhttps://bellohub.app/maria")
+    }
+
+    @Test("Her own reply signs with her business, in a follow-up and in a win-back", arguments: [
+        ClientMessageRequest.Kind.followUp(serviceName: "Peeling"), .winBack
+    ])
+    func signsWithBusiness(kind: ClientMessageRequest.Kind) {
+        let own = QuickReply(
+            id: BuiltInQuickReply.comeBack.id, builtInKey: "comeBack", title: "Come back soon",
+            text: "Hi {name}! See you soon.\n{business}", position: 5, updatedAt: TestClock.now
+        )
+
+        #expect(text(kind, comeBack: own, business: "Maria Beauty") == "Hi Ana! See you soon.\nMaria Beauty")
+        #expect(text(kind, comeBack: own) == "Hi Ana! See you soon.", "never the raw word")
     }
 
     @Test("A win-back message names the service of the last visit; without one the gap stays visible")

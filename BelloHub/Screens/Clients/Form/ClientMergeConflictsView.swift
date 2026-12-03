@@ -74,7 +74,7 @@ struct ClientMergeConflictsView: View {
     private func value(_ field: ClientMergeField, of client: Client) -> String {
         switch field {
         case .name: client.name
-        case .phone: client.phoneE164.map(BidiIsolate.wrapLeftToRight) ?? ""
+        case .phone: client.phoneE164.map(PhoneFormatter.shown) ?? ""
         case .email: client.email.map(BidiIsolate.wrapLeftToRight) ?? ""
         case .birthday: client.birthday.map { formatters.birthday($0) } ?? ""
         }

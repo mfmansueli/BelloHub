@@ -25,6 +25,8 @@ final class QuickRepliesViewModel {
     /// What she just did, said once (docs/plans/toasts.md S48, S49); nil in previews and in tests that do not look.
     private let toasts: ToastService?
     private let timeZone: TimeZone
+    /// What her messages sign with: the business name, or hers.
+    private let businessName: String?
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
 
@@ -42,6 +44,7 @@ final class QuickRepliesViewModel {
         replies = service.quickReplies
         localization = profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
         timeZone = profile.map { TimeZone(identifier: $0.timeZoneID) ?? .current } ?? .current
+        businessName = profile?.publicName
     }
 
     // MARK: - Reading
@@ -166,7 +169,8 @@ final class QuickRepliesViewModel {
         }
     }
 
-    /// An example client: her first name, a service, the day after tomorrow at 15:00, her link and her address.
+    /// An example client: her first name, a service, the day after tomorrow at 15:00, her link, her address and the
+    /// name her messages sign with.
     private var sampleValues: QuickReplyValues {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
@@ -177,7 +181,8 @@ final class QuickRepliesViewModel {
         return QuickReplyValues(
             name: string("quickReplies.sample.name", default: "Ana"),
             service: string("quickReplies.sample.service", default: "Glow Facial"),
-            startsAt: visit, link: link, address: BusinessLocationFormat.messageBlock(service.setup.location)
+            startsAt: visit, link: link, address: BusinessLocationFormat.messageBlock(service.setup.location),
+            business: businessName
         )
     }
 

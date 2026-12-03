@@ -23,18 +23,26 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
         // The lazy list builds a row only once it scrolls near the screen.
         XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
-        // The correction sheet: the original stays; a new text without a reason is refused.
+        // The correction sheet: the original stays; Save waits, and the line under it says what is missing (FC-24):
+        // first a change, then, with a new text, the reason.
         app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
         XCTAssertTrue(app.element("changeConfirm.reason").exists)
+        let save = app.buttons["recordHistory.correction.saveButton"]
+        let missing = app.element("recordHistory.correction.problem")
+        XCTAssertTrue(missing.waitToExist(timeout: 5), "nothing says why Save is off")
+        XCTAssertFalse(save.isEnabled)
+        let firstLine = missing.label
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
-        app.tapButton("recordHistory.correction.saveButton")
-        XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
+        XCTAssertTrue(missing.waitToExist(timeout: 5))
+        XCTAssertNotEqual(missing.label, firstLine, "with a new text only the reason is missing")
+        XCTAssertFalse(save.isEnabled, "a locked record was savable with no reason")
 
         // A quick reason fills the reason (the prototype's chips, under the field: scrolled above the Save bar first).
         let quickReason = app.buttons["changeConfirm.reason.1"].firstMatch
         app.scrollAboveBottomBar(quickReason)
         quickReason.tap()
         XCTAssertTrue(quickReason.isSelected, "the quick reason did not fill the reason")
+        XCTAssertFalse(missing.exists, "nothing is missing any more")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 

@@ -58,7 +58,7 @@ enum Palette {
     /// always pairs it with a `selectionInk` ring or a check: the fill alone never carries the state.
     static let selectionFill = Color(light: 0xFFDCC9, dark: 0x4A2414)
     /// Label of a selected element and its ring; also the tab bar tint (the native bar draws its own selection
-    /// pill).
+    /// pill) and the app's accent color (`AccentColor` in the asset catalog holds the same four values).
     static let selectionInk = Color(light: 0x141414, dark: 0xF5F5F4, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
 
     // MARK: Brand identity

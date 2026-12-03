@@ -99,7 +99,6 @@ extension ClientFlowsTourUITests {
         scrollShots(app, "record-history", pages: 2)
         app.tapRow("recordHistory.change.\(Self.ana)", expecting: "recordHistory.correction.form")
         shot(app, "history-correction")
-        tap(app, "recordHistory.correction.saveButton", scroll: false)
         if app.element("recordHistory.correction.problem").waitToExist(timeout: 5) {
             shot(app, "history-correction-no-reason")
         }

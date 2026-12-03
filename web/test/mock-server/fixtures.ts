@@ -84,7 +84,7 @@ export const CUSTOM_FORM: PublicForm = {
         { id: 'F0F00000-0000-4000-8000-000000000002', text: '' },
       ],
     },
-    { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many glasses of water do you drink a day?', kind: 'number', isRequired: false, options: [] },
+    { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many hours a day are you in the sun?', kind: 'number', isRequired: false, options: [] },
     { id: '4f5a6b7c-8d9e-4f0a-9b2c-3d4e5f6a7b8c', text: 'Did you start a new product? Which one?', kind: 'text', isRequired: false, options: [] },
   ],
 };

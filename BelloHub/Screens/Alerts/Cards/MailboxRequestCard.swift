@@ -203,7 +203,7 @@ struct MailboxRequestCard: View {
     /// The name and phone she typed, and what is left to do.
     private func requestText(name: String, phone: String, matched: Bool, mismatch: Bool, looksLike: Bool) -> String {
         let who = BidiIsolate.wrap(name)
-        let number = BidiIsolate.wrapLeftToRight(phone)
+        let number = PhoneFormatter.shown(phone)
         if mismatch, !matched {
             return LocalizedStringResource(
                 "alerts.mailbox.request.numberMismatch",

@@ -55,7 +55,7 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 | `ink3` | `#858582` | `#7E7E7B` | Tertiary icons only, never text |
 | `fieldBorder` | `#7A7A77` | `#858582` | Input and secondary-button borders (3:1) |
 | `action` / `onAction` | `#E84A10` / `#141414` | `#FF6B33` / `#141414` | The one primary action (orange, near-black label); check discs, radios, filled progress |
-| `selectionFill` / `selectionInk` | `#FFDCC9` / `#141414` | `#4A2414` / `#F5F5F4` | Selected chip, day, option (always with a `selectionInk` ring or a check); `selectionInk` is the tab bar tint |
+| `selectionFill` / `selectionInk` | `#FFDCC9` / `#141414` | `#4A2414` / `#F5F5F4` | Selected chip, day, option (always with a `selectionInk` ring or a check); `selectionInk` is the tab bar tint and the app's accent color (`AccentColor`, for what no screen tints: before sign-in, the lock window, alerts, text carets) |
 | `sageFill` / `peachFill` / `roseFill` | `#C9E8D3` / `#D3D8E6` / `#FFC4A8` | `#1F4A30` / `#2A3045` / `#6A2E14` | Solid brand card and illustration fills, green / slate / orange (insight tiles, empty-state shapes, avatar gradient ends) |
 | `onBrandCard` | `#141414` | `#F5F5F4` | Text on a brand card fill |
 | `sageBadge` / `peachBadge` / `roseBadge` | `#FFFFFF` | `#163322` / `#222638` / `#4A2414` | Icon discs on a brand card; the icon is the family accent |
@@ -180,6 +180,7 @@ weight, the label in the secondary ink) decided the row pair: the record's Detai
 | Card meta (when, what kind, beside a chip) | `footnoteStrong` | `ink2` | `CardMetaLine` |
 | Footnote, a header's note | `footnote` | `ink2` | `FooterNote`, `SectionHeader` `.note` |
 
+A phone number is always `PhoneFormatter.shown` (grouped as people write it, left to right; rule 14 fails a stored number on screen).
 `check-ui-patterns.py` rule 10 fails a `LabelValueLayout` under `Screens/` outside the shared components (a pair
 is `LabeledValueRow`, a title with its end `SectionHeader` / `FieldHeader`, a card's first line `CardMetaLine`), and
 rule 11 a `Typography.section` there (a section title is `SectionHeader`).
@@ -374,8 +375,8 @@ version of them.
 |---|---|---|
 | `ClientSummaryHeader` | `Screens/Shared/Client` | The compact top of a flow about one client: avatar, name, one "Important to know" line in `coralText` with the alert mark, chevron to her record. `style: .card` alone, `.embedded` as the first row of the flow's card; without `onOpen` a plain row. The line comes from `ImportantToKnow` (`Models/Client`), the one owner of "Important to know", which the record's `ImportantNoteCard` reads too: allergies, sensitivities, her record fields marked "show in Important to know" (`FieldEntry`, fed by RECORD-1), then the note; about two lines (90 characters), lists cut between words, then "and N more" counting what is left out; VoiceOver reads all of it. No line when there is nothing to know. Used in Record a visit (opens the record in a sheet over the flow, so the draft stays) `showsImportantCard` (visit form, appointment) puts the record's `ImportantNoteCard` under it instead of the line (D142b). |
 | `BeforeAfterView` | `DesignSystem/Components` | A field's name, the old value struck through in `ink2` with a reading-direction arrow, the new value under it in `bodyStrong` `ink`, on `sunken`. "Empty" for an empty old value. VoiceOver: "Before: … After: …" (it does not read the strike) |
-| `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes), the Reason field when the change needs one (a correction of a locked record, where it is required: the prompt says "Why it changed", never "optional"), one bottom primary (`sheetPrimaryAction`); `fitsContent` sizes a short one (Rename) to its content. For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
-| `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. With `SheetHeader` it is the head and foot every client-flow sheet shares |
+| `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes), the Reason field when the change needs one (a correction of a locked record, where it is required: the prompt says "Why it changed", never "optional"), one bottom primary (`sheetPrimaryAction`), with what is missing under it while it is off (`note`: a correction says "The text is the same as now" or "Write the reason" before any tap, FC-24); `fitsContent` sizes a short one (Rename) to its content. For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
+| `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. While the button is off because something is missing, `note` says what in one footnote line under it (as the incident form does). With `SheetHeader` it is the head and foot every client-flow sheet shares |
 | `OptionChipsPicker` | `Screens/Shared/Options` | Her options as chips (one or several, `OptionChipsRules`), wrapping between whole words, ending in "+ New option" (`AddOptionChip`), which opens the small New option sheet (`OptionAddSheet`) and hands the word back with "keep for next time"; where it is kept is the screen's (`SavedOptionStoring` in `Managers/Options`, `NewOption.saving(to:context:...)` for her Respostas salvas). Replaced `TreatmentChipGroup` in the visit form A long press on a chip of her saved answers offers Rename and Delete from list, also as VoiceOver actions (`Manage`, D137). |
 | `removalDialog` + `RemovalRequest` | `Screens/Shared/Confirmation` | The one archive/delete confirmation: `anchoredConfirmation` on what asked (`.control`, or `.removalRow(key)` for a swipe or a menu), destructive "Archive" or "Delete" and Cancel, the caller's title and one message line. Identifiers `removalDialog.archive` / `.delete` / `.cancel` (or the screen's own). Respostas salvas' Delete uses it; the older per-feature `deletionDialog`s move to it as MORE-1 touches them. Archive is reversible: ask before it only when archiving hides something she relies on |
 | `SettingsRow` | `DesignSystem/Components` | Promoted from `MoreRow`: icon tile, title, optional line, chevron. With `ScreenIntro` (intro line), a native `Section` or `SettingsSection` (section header), `AddRowLabel` (the last row "+ Add …"), `EmptyState` and the system `EditButton` (reorder) it is the settings-list pattern of More and every Mais › Clientes screen |
@@ -797,7 +798,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Availability**: a starting week (Monday to Friday, 09:00 to 18:00) shown with a notice until she saves; a day can have several stretches (hours sheet); days off from here do not touch booked visits (the cancel-or-invite choice is 6.6, S6).
 - **Booking page**: the link says "Ready once you go online"; the pause sheet has an optional return date; the address (slug) is a local preference until the server claims it (S8); no preview, WhatsApp auto-reply or profile section yet.
 - **Policies**: the client-facing rule text comes from one pure owner (`PolicyRuleText`) in all 14 localizations; saved policies apply to bookings made afterwards ("Bookings already made keep the rules they were made under"); no-show counting period is 3, 6 or 12 months.
-- **Quick replies**: six built-in replies in the business language with fixed ids, editable and restorable; variables `{name} {service} {date} {time} {link}` are rendered locale-aware.
+- **Quick replies**: six built-in replies in the business language with fixed ids, editable and restorable; variables `{name} {service} {date} {time} {link} {address} {business} {aftercare}` are rendered locale-aware. She reads and types the words in her language (`{Nome}`, `QuickReplyWords`, names reused from labels the app already has): the list, the message sheets' list, the editor's chips (`QuickReplyWordChips`, the bare word) and the note; the stored message keeps the tokens, so another language or iPhone reads it the same. A sample or a message never shows a raw `{business}`: the line signs with her business name, or goes when there is none.
 - **More**: Business and Messages sections with subtitles under Booking page and Availability.
 
 ### Changes from the prototype (S4)
@@ -970,7 +971,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   forced left to right, `privacySensitive`), Save to Files and Print once revealed, and "When you need it". No "I saved
   it" step and no saved status anywhere. Restore lives on the Locked screen, as a tertiary action under the note that
   the key usually arrives on its own.
-- **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat.
+- **7.10 Help**: six questions as rows, "Write to support" and "Send feedback" as `mailto:` links; no chat. With no
+  mail app, `HelpNoMailNotice` above the rows gives the address and "Copy address" (`help.noMail.notice`,
+  `help.noMail.copyButton`); it comes on screen, takes VoiceOver's focus and goes once copied (a toast says it).
 - Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108; was `RegionPresetRow`), `WeekClockCard`, the 12-word grid, the preview
   bubbles. No new tokens, colors or fonts.
 
@@ -1329,8 +1332,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   first letter capitalized, with its CLDR city in her language after " · " only when another offered zone has the
   same name, and the catalog's own name for London, Dublin, Istanbul and Rio Branco, `TimeZoneLabel`, SEG-1) and,
   with unsaved changes, Cancel with a
-  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
-  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`). When
+  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro once, in
+  the action line that ends in Manage subscription (`deleteAccount.manageSubscriptionButton`), with what to do about it
+  as a status line under it (`deleteAccount.subscriptionNotice`). When
   confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
   gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
   nothing when there are none or the server cannot say).
@@ -1764,8 +1768,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   after the 24-hour lock), "Message {name}" (primary) and "Book a check" (secondary). A pending follow-up shows the
   chip "To follow up" on the row. Saving with Follow up on schedules a generic reminder for tomorrow at 10:00 when
   notifications are on; without them the toggle subtitle says it only marks the note.
-- **Edit appointment**: add-ons (toggles) and guests (name fields, Remove, "Add a guest", up to 4) next to the
-  service; the length row follows. On a visit the booking page holds, the footer says the change reaches it.
+- **Edit appointment**: add-ons (toggles) and guests (name fields, Remove, "Add a guest" as the shared `AddRowLabel`,
+  up to 4) next to the service; the length row follows, and "Change the time" is a `.belloLink` under the time. On a visit the booking page holds, the footer says the change reaches it.
 - **Send health form**: in the record's menu and, on the appointment, under the pre-visit checks when there is no
   health form or one is due for review (`.belloSecondary`). The client-message sheet carries the client's own form
   link; with none it shows an info notice ("No link for the form yet") with the next step and no send button.

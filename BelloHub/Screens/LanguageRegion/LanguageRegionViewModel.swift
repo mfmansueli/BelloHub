@@ -19,6 +19,7 @@ final class LanguageRegionViewModel {
 
     let regions: RegionCatalog
     let professionalName: String
+    private let businessName: String
     /// The iPhone's zone, offered in the time-zone menu next to the region's.
     let phoneZoneID: String
 
@@ -44,6 +45,7 @@ final class LanguageRegionViewModel {
             timeZoneID: phoneZoneID
         )
         professionalName = stored?.firstName ?? ""
+        businessName = stored?.publicName ?? ""
     }
 
     // MARK: - Reading
@@ -73,7 +75,8 @@ final class LanguageRegionViewModel {
 
     var preview: LocalePreview {
         LocalePreview.make(
-            draft: draft, preset: selectedPreset, professionalName: professionalName, timeZone: timeZone, now: now(),
+            draft: draft, preset: selectedPreset,
+            names: LocalePreview.Names(first: professionalName, business: businessName), timeZone: timeZone, now: now(),
             policy: bookingSetup.hasLoaded
                 ? (bookingSetup.setup.cancellation, bookingSetup.setup.noShow) : nil
         )

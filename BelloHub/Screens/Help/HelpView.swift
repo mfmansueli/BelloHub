@@ -19,35 +19,33 @@ struct HelpView: View {
     @Environment(ProfileService.self) private var profile: ProfileService?
     /// The problem reports MetricKit left on this iPhone; optional so the preview builds without it.
     @Environment(DiagnosticsService.self) private var diagnostics: DiagnosticsService?
-    /// Says "Address copied" once the no-mail alert closes; optional so the preview builds without the root.
+    /// Says "Address copied" once the no-mail notice goes; optional so the preview builds without the root.
     @Environment(ToastService.self) private var toasts: ToastService?
     @State private var expanded: Set<String> = []
-    /// No mail app took the address (Mail removed or no account): the alert gives her the address to copy (SET-20).
+    /// No mail app took the address (Mail removed or no account): the notice gives her the address to copy (SET-20).
     @State private var showsNoMail = false
+    /// Counts the times no mail app opened, so a second try brings the notice on screen again.
+    @State private var noMailCount = 0
+    @AccessibilityFocusState private var isNoMailFocused: Bool
     private let clipboard: any ClipboardWriting = SystemClipboard()
+    private static let noMailID = "help.noMail"
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                questions
-                contact
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) {
+                    questions
+                    contact
+                }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.top, Spacing.md)
+                .padding(.bottom, Spacing.xl)
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.md)
-            .padding(.bottom, Spacing.xl)
+            .onChange(of: noMailCount) { _, _ in showNoMail(with: proxy) }
         }
         .background(Palette.bg)
         .navigationTitle(Text("help.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .alert(Text("help.noMail.title"), isPresented: $showsNoMail) {
-            Button(action: copyAddress) { Text("help.noMail.copy") }
-                .accessibilityIdentifier("help.noMail.copyButton")
-            Button(role: .cancel) {} label: { Text("common.done") }
-        } message: {
-            Text(LocalizedStringResource(
-                "help.noMail.message", defaultValue: "Write to \(SupportContact.email) from any email app."
-            ).localized(in: locale))
-        }
     }
 
     // MARK: - Sections
@@ -98,6 +96,11 @@ struct HelpView: View {
 
     private var contact: some View {
         SettingsSection(title: "help.section.person") {
+            if showsNoMail {
+                HelpNoMailNotice(onCopy: copyAddress)
+                    .accessibilityFocused($isNoMailFocused)
+                    .id(Self.noMailID)
+            }
             ListCard(dividerInset: 72) {
                 Button { mail(subject: String(interface: LocalizedStringResource(
                     "help.mail.supportSubject"
@@ -169,8 +172,18 @@ struct HelpView: View {
         }
     }
 
-    /// The alert closes as she taps, so nothing on screen shows the copy: a toast says it (toasts.md S34).
+    /// Above the rows she tapped, brought on screen each time no mail app opens; VoiceOver goes to it.
+    private func showNoMail(with proxy: ScrollViewProxy) {
+        Task {
+            // The notice is in the list by the next turn; a jump, so nothing moves under Reduce Motion.
+            proxy.scrollTo(Self.noMailID)
+            isNoMailFocused = true
+        }
+    }
+
+    /// The notice goes as she taps, so nothing on screen shows the copy: a toast says it (toasts.md S34).
     private func copyAddress() {
+        showsNoMail = false
         clipboard.write(SupportContact.email)
         toasts?.show(String(interface: LocalizedStringResource(
             "toast.help.addressCopied", defaultValue: "Address copied"
@@ -180,7 +193,9 @@ struct HelpView: View {
     private func mail(subject: String, body: String? = nil) {
         guard let url = SupportContact.mailURL(subject: subject, body: body) else { return }
         openURL(url) { accepted in
-            if !accepted { showsNoMail = true }
+            guard !accepted else { return }
+            showsNoMail = true
+            noMailCount += 1
         }
     }
 }

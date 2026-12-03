@@ -15,6 +15,7 @@ protocol RecordCorrecting: AnyObject, Observable {
     var draft: RecordCorrectionDraft? { get set }
     var draftPath: RecordLockPolicy.EditPath { get }
     var draftCurrentValue: String? { get }
+    /// Why the draft cannot be saved as it stands now; Save waits and the sheet says it.
     var draftProblem: RecordEditRules.Problem? { get }
     var editableFields: [RecordEditableField] { get }
     var isWorking: Bool { get }

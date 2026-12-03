@@ -24,8 +24,6 @@ final class RecordHistoryViewModel: RecordCorrecting {
     private(set) var isWorking = false
     /// The correction (or edit) she is writing, nil when the sheet is closed.
     var draft: RecordCorrectionDraft?
-    /// Why the draft cannot be saved yet, set only after she tried.
-    private(set) var draftProblem: RecordEditRules.Problem?
 
     private let vault: VaultService
     private let profile: ProfileService
@@ -65,6 +63,12 @@ final class RecordHistoryViewModel: RecordCorrecting {
     /// Whether saving the draft edits the record (still open) or logs a correction (locked).
     var draftPath: RecordLockPolicy.EditPath {
         draftItem.map { RecordEditRules.path(for: $0.record, now: now()) } ?? .addCorrection
+    }
+
+    /// Why the draft cannot be saved as it stands now; nil when it can, or no sheet is open.
+    var draftProblem: RecordEditRules.Problem? {
+        guard let draft, let item = draftItem else { return nil }
+        return RecordEditRules.problem(for: draft, record: item.record, corrections: item.corrections, now: now())
     }
 
     /// Every field of the open draft's record she can change, including her template's own fields.
@@ -115,7 +119,6 @@ final class RecordHistoryViewModel: RecordCorrecting {
     // MARK: - Corrections
 
     func beginCorrection(for recordID: UUID) {
-        draftProblem = nil
         actionErrorMessage = nil
         draft = RecordCorrectionDraft(recordID: recordID)
         syncDraftText()
@@ -124,13 +127,11 @@ final class RecordHistoryViewModel: RecordCorrecting {
     /// Picking another field starts from what that field says now.
     func selectField(_ field: RecordEditableField) {
         draft?.field = field
-        draftProblem = nil
         syncDraftText()
     }
 
     func cancelCorrection() {
         draft = nil
-        draftProblem = nil
     }
 
     func saveCorrection() {
@@ -145,12 +146,7 @@ final class RecordHistoryViewModel: RecordCorrecting {
             return
         }
         let moment = now()
-        if let problem = RecordEditRules.problem(
-            for: draft, record: item.record, corrections: item.corrections, now: moment
-        ) {
-            draftProblem = problem
-            return
-        }
+        guard draftProblem == nil else { return }
         isWorking = true
         defer { isWorking = false }
         do {
@@ -165,7 +161,6 @@ final class RecordHistoryViewModel: RecordCorrecting {
                 ))
             }
             self.draft = nil
-            draftProblem = nil
             actionErrorMessage = nil
             await loadAsync()
             // W53: the sheet closes; the log is append-only by design, so no Undo.

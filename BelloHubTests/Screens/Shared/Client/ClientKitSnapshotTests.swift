@@ -53,7 +53,28 @@ struct ClientKitSnapshotTests {
             .state("empty before") { _ in
                 BeforeAfterView(before: nil, after: "Gentle cleanser")
             }
+            .state("emptied") { _ in
+                BeforeAfterView(label: "Aftercare", before: "Gentle cleanser", after: "")
+            }
             .sweep()
+    }
+
+    @Test("The foot of a sheet with what is missing fits in every language, theme, text size and width")
+    func sheetFootNote() async {
+        await ComponentSnapshot("SheetPrimaryBar")
+            .state("the change is missing", inset: 0) { context in Self.foot("unchanged", context) }
+            .state("the reason is missing", inset: 0) { context in Self.foot("reasonMissing", context) }
+            .sweep()
+    }
+
+    private static func foot(_ missing: String, _ context: SnapshotContext) -> some View {
+        SheetPrimaryBar(
+            title: Text(verbatim: context.string("recordHistory.correction.save")), identifier: "snapshot.save",
+            isEnabled: false,
+            note: SheetPrimaryBar.Note(
+                text: Text(verbatim: context.string("recordHistory.correction.\(missing)")), identifier: "snapshot.note"
+            )
+        ) {}
     }
 
     @Test("Option chips wrap between whole words in every language, theme, text size and width")

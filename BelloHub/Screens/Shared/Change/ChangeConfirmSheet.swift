@@ -20,7 +20,7 @@ struct ChangeConfirmSheet<Content: View>: View {
     /// The field's name over the block; nil when the content already names it.
     var label: String?
     let before: String?
-    /// The new value as it stands now; the block hides while it is empty or the same as `before`.
+    /// The new value as it stands now; the block hides while it is the same as `before`, or empty when it cannot be.
     let after: String
     /// Why it changed, which a correction of a locked record needs (its prompt never says "optional", VISIT-2 item 10);
     /// nil hides the field.
@@ -30,8 +30,12 @@ struct ChangeConfirmSheet<Content: View>: View {
     let confirmTitle: Text
     let confirmIdentifier: String
     var isSaving = false
-    /// False while the change cannot be saved yet (nothing typed); the block says why by not showing.
+    /// False while the change cannot be saved yet (nothing typed, a reason missing).
     var canConfirm = true
+    /// What is missing while the button is off, under it; nil where the block says it by not showing.
+    var note: SheetPrimaryBar.Note?
+    /// An emptied field is a change too (a correction may clear one); a rename to nothing is not.
+    var allowsEmpty = false
     /// A short change (a rename): the sheet takes the height of its content (`fitsSheetToContent`) instead of the
     /// caller's detents.
     var fitsContent = false
@@ -42,7 +46,7 @@ struct ChangeConfirmSheet<Content: View>: View {
     private var changes: Bool {
         let new = after.trimmingCharacters(in: .whitespacesAndNewlines)
         let old = before?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return !new.isEmpty && new != old
+        return (allowsEmpty || !new.isEmpty) && new != old
     }
 
     var body: some View {
@@ -72,7 +76,7 @@ struct ChangeConfirmSheet<Content: View>: View {
         }
         .sheetPrimaryAction(
             confirmTitle, identifier: confirmIdentifier, isLoading: isSaving, isEnabled: canConfirm && changes,
-            action: onConfirm
+            note: note, action: onConfirm
         )
         .fitsSheetToContent(fitsContent)
         .background(Palette.bg)
