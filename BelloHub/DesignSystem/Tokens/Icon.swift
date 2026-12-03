@@ -137,6 +137,12 @@ enum Icon: String, CaseIterable {
     case layers = "square.stack.3d.up"
     case calendarCheck = "calendar.badge.checkmark"
     case smile = "face.smiling"
+    /// Register a visit: the clipboard with the pen (D161).
+    case register = "pencil.and.list.clipboard"
+    /// The Filter menu over a timeline or a grid (`FilterMenu`).
+    case filter = "line.3.horizontal.decrease"
+    /// A patch test.
+    case drop = "drop"
 
     var symbolName: String { rawValue }
 }

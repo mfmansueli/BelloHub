@@ -1,0 +1,113 @@
+//
+//  TimelineRow.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// One moment of a timeline (D161): its day and month at the start, the dot of its area on a line that joins the rows,
+/// and what happened. The words are the caller's. At the accessibility sizes it is one column: the date, in the area's
+/// color, above the words, with a divider under it, because the date column would leave the words no room.
+///
+/// Rows stand in a stack with no spacing between them, so the line is unbroken.
+struct TimelineRow<Content: View>: View {
+    /// "3", and "Dec" under it; nil for a moment with no day.
+    let day: String?
+    let month: String?
+    /// The date in one piece, where it stands on its own line.
+    let date: String
+    let dot: TimelineDot
+    /// The last row of its group: the line ends at its dot.
+    var isLast = false
+    @ViewBuilder let content: Content
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric(relativeTo: .title3) private var dateWidth: CGFloat = 36
+
+    static var dotSide: CGFloat { 10 }
+    /// The dot's top, level with the first line of the words.
+    @ScaledMetric(relativeTo: .body) private var dotTop: CGFloat = 6
+
+    var body: some View {
+        if dynamicTypeSize.isAccessibilitySize { oneColumn } else { columns }
+    }
+
+    private var columns: some View {
+        HStack(alignment: .top, spacing: Spacing.row) {
+            VStack(spacing: 0) {
+                if let day {
+                    Text(verbatim: day).font(Typography.emphasis).foregroundStyle(Palette.ink)
+                }
+                if let month {
+                    Text(verbatim: month).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                }
+            }
+            .lineLimit(1)
+            .fixedSize()
+            .frame(minWidth: dateWidth)
+            .accessibilityHidden(true)
+            marker
+            content
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, Spacing.lg)
+        }
+    }
+
+    private var marker: some View {
+        ZStack(alignment: .top) {
+            if !isLast {
+                Rectangle().fill(Palette.hairline).frame(width: 1).padding(.top, dotTop)
+            }
+            dotMark.padding(.top, dotTop)
+        }
+        .frame(width: Self.dotSide)
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var dotMark: some View {
+        if dot == .hollow {
+            // The page inside the ring, so the line does not show through it.
+            Circle().fill(Palette.surface).frame(width: Self.dotSide, height: Self.dotSide)
+                .overlay { Circle().strokeBorder(dot.color, lineWidth: 2) }
+        } else {
+            Circle().fill(dot.color).frame(width: Self.dotSide, height: Self.dotSide)
+        }
+    }
+
+    private var oneColumn: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            if !date.isEmpty {
+                Text(verbatim: date)
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(dot.color)
+                    .accessibilityHidden(true)
+            }
+            content
+            if !isLast {
+                Rectangle().fill(Palette.hairline).frame(height: 1).padding(.top, Spacing.row)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, Spacing.row)
+    }}
+
+#if DEBUG
+#Preview {
+    VStack(spacing: 0) {
+        TimelineRow(day: "3", month: "Dec", date: "3 Dec", dot: .area(.clients)) {
+            Text(verbatim: "Lash lifting").font(Typography.bodyStrong)
+            Text(verbatim: "90 min, two photos").font(Typography.meta)
+        }
+        TimelineRow(day: "8", month: "Nov", date: "8 Nov", dot: .alert) {
+            Text(verbatim: "Reaction").font(Typography.bodyStrong)
+        }
+        TimelineRow(day: nil, month: nil, date: "", dot: .hollow, isLast: true) {
+            Text(verbatim: "Written that day").font(Typography.bodyStrong)
+        }
+    }
+    .padding()
+    .background(Palette.bg)
+}
+#endif

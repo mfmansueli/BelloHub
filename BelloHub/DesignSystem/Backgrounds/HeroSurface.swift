@@ -9,7 +9,7 @@ import SwiftUI
 /// trailing corner, sage from the bottom leading corner). With `isAnimated` the glows drift slowly and
 /// a sheen crosses the card once (docs/09-MOTION.md section 3.7). The drift runs only while the view is on
 /// screen and the scene is active, stops after 60 s, and never runs with Reduce Motion or Low Power Mode. Each time the
-/// screen shows again it moves for another 60 s, from where it stopped (`AmbientClock`). The animated
+/// screen shows again it moves for another 60 s, from where it stopped (`AmbientTimeline`). The animated
 /// card also carries a "mist": a second, fainter orange cloud on its own slow path, so the glow seems to breathe and
 /// roam instead of only sliding. It uses the same limits, and it freezes where it is when the 60 s end.
 /// `showsSheen: false` keeps the drift and the mist without the sheen, on a screen whose one shining element is
@@ -18,13 +18,10 @@ struct HeroSurface: View {
     var isAnimated = false
     var showsSheen = true
     @Environment(\.motionPolicy) private var policy
-    @Environment(\.scenePhase) private var scenePhase
     @Environment(\.tabVisits) private var tabVisits
-    @State private var clock = AmbientClock()
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: Motion.ambientFrame, paused: !clock.isRunning)) { context in
-            let elapsed = clock.elapsed(at: context.date)
+        AmbientTimeline(isOn: isAnimated) { elapsed in
             let drift = Self.drift(elapsed: elapsed)
             ZStack {
                 LinearGradient(
@@ -39,20 +36,7 @@ struct HeroSurface: View {
         .overlay {
             if isAnimated, showsSheen, policy.allowsTravel { HeroSheen(visit: tabVisits) }
         }
-        .task(id: moves) { await move() }
         .accessibilityHidden(true)
-    }
-
-    private var moves: Bool {
-        isAnimated && policy.allowsAmbient && scenePhase == .active
-    }
-
-    /// Leaving the screen, or `moves` turning false, ends the task and stops the clock where it is.
-    private func move() async {
-        guard moves else { return }
-        let run = clock.start(at: .now)
-        try? await Task.sleep(for: .seconds(Motion.ambientLimit))
-        clock.stop(run, at: .now)
     }
 
     /// -1 to 1, a sine over the 28 s period (14 s each way); 0 at rest.
