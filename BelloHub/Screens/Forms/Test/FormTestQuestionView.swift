@@ -22,7 +22,7 @@ struct FormTestQuestionView: View {
                         .font(Typography.footnote)
                         .foregroundStyle(Palette.ink2)
                     Text(verbatim: question.text)
-                        .font(Typography.title)
+                        .font(Typography.subtitle)
                         .foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("formTest.question")

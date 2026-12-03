@@ -14,6 +14,14 @@ struct FormIndicatorEditorSheet: View {
     let onChange: (FormIndicator) -> Void
     let onSave: (FormIndicator) -> Void
     let onDelete: () -> Void
+    /// What turning the result by points off and adding another indicator do; nil for a new one.
+    let points: Points?
+
+    struct Points {
+        let turnOff: () -> Void
+        /// Nil when the form has as many as it can.
+        let addIndicator: (() -> Void)?
+    }
 
     @State private var indicator: FormIndicator
     @State private var showsIssue = false
@@ -26,13 +34,14 @@ struct FormIndicatorEditorSheet: View {
     init(
         edit: FormBuilderViewModel.IndicatorEdit, maxPoints: Int, canDelete: Bool,
         onChange: @escaping (FormIndicator) -> Void, onSave: @escaping (FormIndicator) -> Void,
-        onDelete: @escaping () -> Void
+        onDelete: @escaping () -> Void, points: Points? = nil
     ) {
         self.maxPoints = maxPoints
         self.canDelete = canDelete
         self.onChange = onChange
         self.onSave = onSave
         self.onDelete = onDelete
+        self.points = points
         _indicator = State(initialValue: Self.sorted(edit.indicator))
         original = Self.sorted(edit.original)
     }
@@ -45,8 +54,8 @@ struct FormIndicatorEditorSheet: View {
     /// A range nobody reaches is said at once and stops the save; a missing name only after she tried.
     private var canSave: Bool { problem == nil || problem == .noName }
     private var title: Text {
-        let name = original.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return name.isEmpty ? Text("formIndicator.title.new") : Text(verbatim: name)
+        let isNew = original.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        return Text(isNew ? "formIndicator.title.new" : "formIndicator.title")
     }
 
     var body: some View {
@@ -73,6 +82,7 @@ struct FormIndicatorEditorSheet: View {
                         )
                         .accessibilityIdentifier("formIndicator.hint")
                     }
+                    if let points { pointsActions(points) }
                     if canDelete { deleteButton }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -103,16 +113,16 @@ struct FormIndicatorEditorSheet: View {
                 )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(role: .confirm, action: save) { Text("formBuilder.save") }
-                .disabled(!canSave)
-                .accessibilityIdentifier("formIndicator.save")
-                .keyboardShortcut(.defaultAction)
+            SheetConfirmButton(
+                title: Text("formBuilder.save"), busyTitle: Text("formBuilder.save"), isEnabled: canSave,
+                identifier: "formIndicator.save", action: save
+            )
         }
     }
 
     private var ranges: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            SectionHeader(title: Text("formIndicator.section.ranges"), placement: .inline)
+            FieldHeader("formIndicator.section.ranges")
             ForEach(Array(indicator.ranges.enumerated()), id: \.element.id) { index, range in
                 FormRangeCard(
                     range: binding(for: range.id), index: index, ranges: indicator.ranges,
@@ -127,14 +137,30 @@ struct FormIndicatorEditorSheet: View {
                 )
             }
             if indicator.ranges.count < CustomFormRules.maxRanges {
-                Button {
+                AddLinkButton(title: "formIndicator.addRange", identifier: "formIndicator.addRange") {
                     indicator.ranges = CustomFormRules.addingRange(to: indicator.ranges, maxPoints: maxPoints)
-                } label: {
-                    AddRowLabel(title: "formIndicator.addRange")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("formIndicator.addRange")
             }
+        }
+    }
+
+    /// What the board leaves to the form itself: another indicator, and the result by points off.
+    private func pointsActions(_ points: Points) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            if let add = points.addIndicator {
+                AddLinkButton(title: "formBuilder.addIndicator", identifier: "formBuilder.addIndicator") {
+                    guard problem == nil else { return showsIssue = true }
+                    onSave(indicator)
+                    add()
+                }
+            }
+            ToggleRow(
+                title: LocalizedStringResource("formBuilder.points.toggle").resolved(in: locale),
+                subtitle: LocalizedStringResource("formBuilder.points.hint").resolved(in: locale),
+                isOn: Binding(get: { true }, set: { if !$0 { turnOff(points) } }),
+                identifier: "formBuilder.pointsToggle"
+            )
+            .belloCard()
         }
     }
 
@@ -168,6 +194,11 @@ struct FormIndicatorEditorSheet: View {
     }
 
     // MARK: - Actions
+
+    private func turnOff(_ points: Points) {
+        points.turnOff()
+        dismiss()
+    }
 
     private func save() {
         guard problem == nil else {

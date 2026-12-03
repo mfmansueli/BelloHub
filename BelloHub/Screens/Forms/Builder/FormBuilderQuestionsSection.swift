@@ -21,6 +21,12 @@ struct FormBuilderQuestionsSection: View {
                 empty
             } else {
                 list
+                if viewModel.canAddQuestion, !viewModel.isReadOnly {
+                    AddLinkButton(
+                        title: "formBuilder.addQuestion", identifier: "formBuilder.addQuestion",
+                        action: viewModel.addQuestion
+                    )
+                }
             }
         }
     }
@@ -47,7 +53,6 @@ struct FormBuilderQuestionsSection: View {
                     editableRow(question, index: index)
                 }
             }
-            if viewModel.canAddQuestion, !viewModel.isReadOnly { addRow }
         }
         .removalDialog(
             $removal, anchor: .row { (request: RemovalRequest<CustomFormQuestion>) in request.item.id },
@@ -76,14 +81,6 @@ struct FormBuilderQuestionsSection: View {
             )
             .confirmationRow(question.id)
             .accessibilityIdentifier("formBuilder.question.\(index + 1)")
-    }
-
-    private var addRow: some View {
-        Button(action: viewModel.addQuestion) {
-            AddRowLabel(title: "formBuilder.addQuestion").padding(.horizontal, Spacing.md)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("formBuilder.addQuestion")
     }
 
     /// No question yet: what that stops, and the two ways on.

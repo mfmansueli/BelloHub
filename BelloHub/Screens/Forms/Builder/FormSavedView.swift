@@ -19,14 +19,15 @@ struct FormSavedView: View {
                     .font(Typography.title)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text(verbatim: summary).font(Typography.body).foregroundStyle(Palette.ink)
-                Text("forms.saved.where").font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(verbatim: summary).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text("forms.saved.where").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity)
             .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.xl)
+            .padding(.top, Spacing.xl * 2)
+            .padding(.bottom, Spacing.xl)
         }
         .accessibilityIdentifier("formSaved.scroll")
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -43,6 +44,7 @@ struct FormSavedView: View {
             .background(Palette.bg)
         }
         .navigationBarBackButtonHidden()
+        .presentationDragIndicator(.visible)
     }
 
     private var summary: String {

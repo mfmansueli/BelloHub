@@ -41,9 +41,9 @@ struct FormOrderSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { dismiss() } label: { Text("common.done") }
-                        .accessibilityIdentifier("formOrder.done")
-                        .keyboardShortcut(.defaultAction)
+                    SheetConfirmButton(
+                        title: Text("common.done"), busyTitle: Text("common.done"), identifier: "formOrder.done"
+                    ) { dismiss() }
                 }
             }
         }

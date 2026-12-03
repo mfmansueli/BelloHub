@@ -121,9 +121,10 @@ struct FormQuestionEditorSheet: View {
                 )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(role: .confirm, action: save) { Text("formBuilder.save") }
-                .accessibilityIdentifier("formQuestion.save")
-                .keyboardShortcut(.defaultAction)
+            SheetConfirmButton(
+                title: Text("formBuilder.save"), busyTitle: Text("formBuilder.save"), identifier: "formQuestion.save",
+                action: save
+            )
         }
     }
 
@@ -131,7 +132,7 @@ struct FormQuestionEditorSheet: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             BelloNoteField(
                 title: Text("formQuestion.field.text"), text: $question.text,
-                prompt: "formQuestion.field.text.prompt", identifier: "formQuestion.textField"
+                prompt: "formQuestion.field.text.prompt", lines: 1...8, identifier: "formQuestion.textField"
             )
             if problem == .noText { issueLine(.noText) }
         }
@@ -145,10 +146,8 @@ struct FormQuestionEditorSheet: View {
             Section {
                 options
             } header: {
-                SectionHeader(
-                    title: counts ? Text("formQuestion.section.answersValues") : Text("formQuestion.section.answers"),
-                    placement: .inline
-                )
+                FieldHeader(counts ? "formQuestion.section.answersValues" : "formQuestion.section.answers")
+                .textCase(nil)
                 .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
             } footer: {
                 if let problem, problem != .noText {
@@ -204,13 +203,11 @@ struct FormQuestionEditorSheet: View {
 
     private var addAnswer: some View {
         Section {
-            Button { question.options.append(FormOption(text: "")) } label: {
-                AddRowLabel(title: "formQuestion.addAnswer")
+            AddLinkButton(title: "formQuestion.addAnswer", identifier: "formQuestion.addAnswer") {
+                question.options.append(FormOption(text: ""))
             }
-            .buttonStyle(.plain)
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
-            .accessibilityIdentifier("formQuestion.addAnswer")
         }
     }
 

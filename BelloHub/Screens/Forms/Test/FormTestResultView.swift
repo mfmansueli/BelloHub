@@ -31,7 +31,9 @@ struct FormTestResultView: View {
                         .accessibilityIdentifier("formTest.noPoints")
                 }
                 ForEach(results) { result in
-                    FormResultCard(result: result, showsName: results.count > 1, eyebrow: "formTest.end.result")
+                    FormResultCard(
+                        result: result, showsName: results.count > 1, eyebrow: "formTest.end.result", showsNote: false
+                    )
                     FormCountedList(result: result, title: "formReview.counted.title")
                 }
             }
@@ -42,7 +44,7 @@ struct FormTestResultView: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: Spacing.sm) {
                 Button(action: again) {
-                    Label { Text("formTest.again") } icon: { Image(icon: .repeatArrows) }
+                    Label { Text("formTest.again") } icon: { Image(icon: .refresh) }
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("formTest.again")

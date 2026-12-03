@@ -14,6 +14,8 @@ enum NoticeTone: Sendable {
     case accent
     /// Something to fix or know now ("Not saved", "iCloud is full").
     case attention
+    /// What to change before she goes on, where nothing failed ("Start this range at 10 or less").
+    case caution
     /// Good news that needs no action.
     case info
 
@@ -23,12 +25,17 @@ enum NoticeTone: Sendable {
         case .neutral: Palette.ink2
         case .accent: Palette.roseText
         case .attention: Palette.coralText
+        case .caution: Palette.amberText
         case .info: Palette.sageText
         }
     }
 
-    /// A status line's words: `ink2`, or `coralText` when something failed.
+    /// A status line's words: `ink2`, `coralText` when something failed, or `amberText` when something must change.
     var text: Color {
-        self == .attention ? Palette.coralText : Palette.ink2
+        switch self {
+        case .attention: Palette.coralText
+        case .caution: Palette.amberText
+        case .neutral, .accent, .info: Palette.ink2
+        }
     }
 }

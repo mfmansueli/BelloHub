@@ -25,7 +25,8 @@ struct FormBuilderSheets: ViewModifier {
                     canDelete: !edit.isNew && viewModel.canRemoveIndicator,
                     onChange: { viewModel.indicatorDraftChanged($0, isNew: edit.isNew) },
                     onSave: { viewModel.save($0) },
-                    onDelete: { viewModel.deleteIndicator(edit.indicator.id) }
+                    onDelete: { viewModel.deleteIndicator(edit.indicator.id) },
+                    points: edit.isNew ? nil : points
                 )
             }
             .belloSheet(isPresented: $viewModel.showsOrder) {
@@ -39,6 +40,13 @@ struct FormBuilderSheets: ViewModifier {
                 FormTestView(form: viewModel.testedForm, onBack: viewModel.isReadOnly ? nil : { viewModel.save() })
             }
             .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet(reason: .edit) }
+    }
+
+    private var points: FormIndicatorEditorSheet.Points {
+        let canAdd = viewModel.canAddIndicator
+        return FormIndicatorEditorSheet.Points(
+            turnOff: { viewModel.turnOffPoints() }, addIndicator: canAdd ? { viewModel.addIndicator() } : nil
+        )
     }
 }
 

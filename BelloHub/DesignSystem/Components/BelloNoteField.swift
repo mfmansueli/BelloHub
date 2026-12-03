@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// A field for a few lines of free text (a note, an answer in the client's own words): the look of `BelloTextField`
-/// with a minimum of three lines that grows as she types. `BelloTextField` stays one line, which suits names and phone
-/// numbers; this one exists because a note that scrolls sideways cannot be read back.
+/// with a minimum of three lines (`lines`) that grows as she types. `BelloTextField` stays one line, which suits names
+/// and phone numbers; this one exists because a note that scrolls sideways cannot be read back.
 /// `title` is also the field's accessibility label; `showsTitle: false` hides it when the screen already shows the
 /// question above. `isSensitive` turns off autocorrection and autocapitalization, so the keyboard never learns
 /// clinical text.
@@ -21,6 +21,8 @@ struct BelloNoteField: View {
     var prompt: LocalizedStringKey?
     var showsTitle = true
     var isSensitive = false
+    /// One line for a short text that may wrap (a form's question), which then looks like a one-line field.
+    var lines = 3...8
     /// Goes on the text field itself: an identifier on the surrounding stack would overwrite its children's.
     var identifier: String?
     @FocusState private var isFocused: Bool
@@ -34,7 +36,7 @@ struct BelloNoteField: View {
                     .accessibilityHidden(true)
             }
             TextField(text: $text, prompt: Text.spokenPrompt(prompt), axis: .vertical) { title }
-                .lineLimit(3...8)
+                .lineLimit(lines)
                 .wrappingPrompt(prompt.map { Text($0) }, isShown: text.isEmpty)
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)

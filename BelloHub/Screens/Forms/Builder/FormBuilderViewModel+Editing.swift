@@ -70,6 +70,12 @@ extension FormBuilderViewModel {
         changed()
     }
 
+    /// From an indicator's sheet: her indicators and values stay for when she turns it on again.
+    func turnOffPoints() {
+        openIndicator = nil
+        setScoresPoints(false)
+    }
+
     func addIndicator() {
         guard canAddIndicator else { return }
         let blank = FormIndicator(name: "")

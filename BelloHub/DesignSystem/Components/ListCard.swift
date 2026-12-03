@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// A card of rows with inset dividers that start at the text edge (72 pt after an avatar).
+/// A card of rows with dividers that start at the card's inner margin, as the approved drawings have them.
 /// Rows are the caller's views; each row should be one combined accessibility element.
 struct ListCard<Content: View>: View {
-    /// Where the dividers start, measured from the leading edge. 72 pt aligns with the text after an avatar.
-    var dividerInset: CGFloat = 72
+    /// Where the dividers start, measured from the leading edge.
+    var dividerInset: CGFloat = Spacing.md
     @ViewBuilder var content: Content
 
     var body: some View {
