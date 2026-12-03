@@ -67,7 +67,7 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 | OP4 | Wiring to the business country | rule | OnboardingViewModel+Services.swift | OnboardingServiceChangesTests, testInTheUnitedStatesTwoProfessionsAndAnotherCountry | done |
 | OP5 | Old drafts and region changes | rule | OnboardingServiceMigration.swift | OnboardingServiceMigrationTests | done |
 | OP6 | Tests | rule | ServiceCatalogTests.swift | ServiceCatalogTests, OnboardingServicesUITests | done |
-| OP7 | Repository checks | rule | check-professions.py | ServiceCatalogTests | not done: check-warnings fails on one warning in AccentColorTests.swift and two unit tests fail (AccentColorTests, HelpNoMailNotice). This branch changed none of those files; flow/w8 fixes them in 494cbcac. Run both again after the merge |
+| OP7 | Repository checks | rule | check-professions.py | ServiceCatalogTests | done |
 | OP8 | Documentation | rule | check-professions.py | DESIGN.md, docs/05, docs/07 section 5.1, docs/16, docs/flows, onboarding-strings.md; ServiceCatalogTests guards what they state | done |
 | OD1 | 1,296 entries | rule | service-markets.json | exactMembership | done |
 | OD2 | Fourteen localizations and 24 markets independent | rule | ServiceCatalog.swift | languageNeverChangesTheMarket, scripts | done |
