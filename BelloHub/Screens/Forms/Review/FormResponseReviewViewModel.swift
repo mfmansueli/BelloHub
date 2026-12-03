@@ -101,12 +101,14 @@ final class FormResponseReviewViewModel {
         return FormReviewContent.make(response: response, form: form, previous: previous, words: words)
     }
 
-    /// The fields she can update from this answer: her client fields (MORE-1, D130) with what this client has now.
+    /// The fields she can update from this answer: her client fields (MORE-1, D130) with what this client has now. A
+    /// field switched off or deleted keeps what it says and is not offered: it is no longer asked.
     var fieldRows: [ClientFieldRows.Row] {
         guard let client else { return [] }
         return ClientFieldRows.rows(
             client: client, template: profile.template, professions: profile.profile?.professions ?? []
         )
+        .filter { $0.setting != nil }
     }
 
     /// The fields updated from this answer, oldest first.
@@ -157,14 +159,16 @@ final class FormResponseReviewViewModel {
     func finishAsync() async {
         guard let response, !isSaving else { return }
         let wasNew = response.isNew
+        let written = note
         isSaving = true
         defer { isSaving = false }
         do {
             let stored = try await responses.review(
-                response, note: note, decision: response.decision ?? .historyOnly
+                response, note: written, decision: response.decision ?? .historyOnly
             )
             self.response = stored
-            note = stored.note ?? ""
+            // What she went on writing during the save stays, as a note not saved yet.
+            if note == written { note = stored.note ?? "" }
         } catch {
             saveFailed = true
             return
@@ -173,7 +177,7 @@ final class FormResponseReviewViewModel {
         if wasNew {
             toasts?.show(String(interface: LocalizedStringResource("formReview.toast.reviewed")))
         } else {
-            noteSaved = true
+            noteSaved = !hasUnsavedNote
         }
     }
 

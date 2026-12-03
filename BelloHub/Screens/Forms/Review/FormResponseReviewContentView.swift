@@ -27,6 +27,8 @@ struct FormResponseReviewContentView: View {
             .navigationTitle(Text("formReview.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(viewModel.hasUnsavedNote)
+            // Also opened inside the send sheet, where a swipe down would drop the note.
+            .interactiveDismissDisabled(viewModel.hasUnsavedNote)
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
             .belloSheet(item: $sheet) { sheet in sheetContent(sheet) }

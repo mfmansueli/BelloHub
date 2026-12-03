@@ -73,8 +73,9 @@ struct FormReviewContent: Equatable, Sendable {
         let question: String
         let before: String?
         let after: String?
-
-        var isSame: Bool { before == after }
+        /// The same answer, even when she corrected its words between the two versions or it was picked in another
+        /// order (`FormScoring.compare`).
+        let isSame: Bool
     }
 
     struct Comparison: Equatable, Sendable {
@@ -198,6 +199,7 @@ struct FormReviewContent: Equatable, Sendable {
                 wholeTotal: total == item.points ? nil : total
             )
         }
+        let changed = Set(compared.changedQuestionIDs)
         let now = values(response.answers)
         let before = values(previous.response.answers)
         let rows = compared.sharedQuestionIDs.compactMap { id -> ComparedRow? in
@@ -206,7 +208,7 @@ struct FormReviewContent: Equatable, Sendable {
             return ComparedRow(
                 id: id, question: question.text,
                 before: answerText(before[id], question: oldQuestion, words: words),
-                after: answerText(now[id], question: question, words: words)
+                after: answerText(now[id], question: question, words: words), isSame: !changed.contains(id)
             )
         }
         return Comparison(

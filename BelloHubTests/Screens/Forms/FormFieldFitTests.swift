@@ -33,6 +33,13 @@ struct FormFieldFitTests {
         #expect(fit(choices(12), "a bit tight", in: row(.text, value: "A bit tight")) == .fits(value: "A bit tight"))
     }
 
+    @Test("Only the whole answer counts as already there, not a word that contains it")
+    func wholeAnswer() {
+        #expect(fit(choices(12), "No", in: row(.text, value: "None known")) == .fits(value: "None known; No"))
+        #expect(fit(choices(12), "Happy", in: row(.text, value: "Unhappy")) == .fits(value: "Unhappy; Happy"))
+        #expect(fit(choices(12), "no", in: row(.text, value: "Soap; No; Gel")) == .fits(value: "Soap; No; Gel"))
+    }
+
     @Test("A number field takes only a number")
     func number() {
         #expect(fit(.number(2.5), "2.5", in: row(.number)) == .fits(value: "2.5"))
@@ -53,6 +60,14 @@ struct FormFieldFitTests {
         let field = row(.multiChoice, value: "Cheeks", options: ["Forehead", "Cheeks"])
         let fitted = fit(choices(21, 24), "Forehead, Nowhere", in: field)
         #expect(TreatmentAnswerFormat.items(fitted.value ?? "") == ["Cheeks", "Forehead"])
+    }
+
+    @Test("An option with a comma inside is one option")
+    func commaInside() {
+        let field = row(.multiChoice, options: ["Yes", "Yes, often", "Cheeks"])
+        let fitted = fit(choices(21, 24), "Yes, often, cheeks", in: field)
+        #expect(TreatmentAnswerFormat.items(fitted.value ?? "") == ["Yes, often", "Cheeks"])
+        #expect(TreatmentAnswerFormat.items(fit(choices(21), "Yes", in: field).value ?? "") == ["Yes"])
     }
 
     @Test("A yes or no field takes only yes or no")
