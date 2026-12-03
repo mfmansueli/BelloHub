@@ -6,9 +6,9 @@ import { useId, useState } from 'preact/hooks';
 
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
-import { asksAreaCode } from '../../lib/phone/areaCode';
 import { callingCodeOfCountry, countryNames } from '../../lib/phone/countries';
 import type { PhoneEntry } from '../../lib/phone/entry';
+import { asksAreaCode, unbroken } from '../../lib/phone/hint';
 import { describedBy, FieldFrame } from '../FieldFrame';
 import { Icon } from '../Icon';
 import { CountrySheet } from './CountrySheet';
@@ -48,8 +48,8 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
   const hint = ((): string | undefined => {
     if (country === null || example === null || code !== ownCode) return undefined;
     return asksAreaCode(country)
-      ? t('phone.hint.area', { country: name(country), example: ltr(example) })
-      : t('phone.hint', { country: name(country), example: ltr(example) });
+      ? t('phone.hint.area', { country: name(country), example: ltr(unbroken(example)) })
+      : t('phone.hint', { country: name(country), example: ltr(unbroken(example)) });
   })();
 
   return (

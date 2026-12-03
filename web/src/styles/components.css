@@ -163,9 +163,11 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 /* The calling code beside the number; with a narrow screen or large text (rem) the number moves under it, whole. */
 .input-phone { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 /* Less padding at the sides: a whole number fits at 320 px with the text at 200 %. */
-.input-phone > .input[type='tel'] { flex: 1 1 11rem; inline-size: auto; min-inline-size: 0; padding-inline: var(--space-sm); }
+.input-phone > .input[type='tel'] { flex: 1 1 11rem; inline-size: auto; min-inline-size: 0; padding-inline: clamp(var(--space-sm), 4vw, var(--space-md)); }
 .phone-country { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-xs); flex: none; inline-size: auto; min-inline-size: 5.5rem; }
 .phone-country-chevron { inline-size: 1em; block-size: 1em; rotate: 90deg; color: var(--ink-2); }
+/* The icon is mirrored there, so the same quarter turn would point it up. */
+[dir='rtl'] .phone-country-chevron { rotate: -90deg; }
 /* The list keeps its height while it is searched, so the search field and Done stay where they are. */
 .country-list { block-size: 46dvh; min-block-size: 168px; overflow-y: auto; overscroll-behavior: contain; }
 .country-list .sheet-row { padding-block: var(--space-sm); }
