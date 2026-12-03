@@ -7,7 +7,7 @@ import Foundation
 
 /// Which of the client's bookings a visit record belongs to when she writes it without starting from the booking (from
 /// the profile, Home or Alerts), and which bookings a record left without one can still be linked to. A record tied to
-/// its booking is what clears "Record pending" and lets the agenda's "Open record" find it. Pure: `now` and the
+/// its booking is what clears "Visit with no record" and lets the agenda's "Open record" find it. Pure: `now` and the
 /// calendar are parameters.
 enum BookingForVisit {
     enum Match: Equatable, Sendable {

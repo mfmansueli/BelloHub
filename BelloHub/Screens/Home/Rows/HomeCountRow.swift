@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// A row of Home's "Today" card and of its secondary cards: an icon tile, a title, an optional line under it, a
-/// count and a chevron. The label of a `Button` or `NavigationLink`; VoiceOver reads it as one element ("Reminders
-/// ready to send, 3"). The count stands apart from the sentence so no plural has to be built.
+/// A line of Home's "To sort out" (D162), and the requests row of "To contact": an icon tile, a title, an optional line
+/// under it, a count and a chevron. The label of a `Button` or `NavigationLink`; VoiceOver reads it as one element
+/// ("Reminders ready to send, 3"). The count stands apart from the sentence so no plural has to be built.
 struct HomeCountRow: View {
     let icon: Icon
     let area: IconTile.Area

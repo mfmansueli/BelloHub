@@ -10,6 +10,15 @@ enum LaunchOpeningRule {
         !isUITesting || isAsked
     }
 
+    /// Only the tests of the opening find it on the screen: VoiceOver goes to the screen under it.
+    @MainActor static var isSeenByTests: Bool {
+        #if DEBUG
+        LaunchOptions.current.showsOpening
+        #else
+        false
+        #endif
+    }
+
     @MainActor static var plays: Bool {
         #if DEBUG
         plays(isUITesting: LaunchOptions.current.isUITesting, isAsked: LaunchOptions.current.showsOpening)

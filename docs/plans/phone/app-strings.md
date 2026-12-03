@@ -1,5 +1,7 @@
 # App words of the phone field (slices I3, I5, I6)
 
+> **Reviewed by the copywriter on 2026-12-04.** The final words are in the string files, not here. Where this draft and the files differ, the files win.
+
 Drafts in 12 languages, in Config/Locale/strings/phone.json. es-419 and en-GB are derived.
 The copywriter and the translator review them later. No number is ever quoted.
 
@@ -22,6 +24,22 @@ The copywriter and the translator review them later. No number is ever quoted.
 | phone.error.notAContact | Phone field: an emergency, premium or other number that is not a person's. | This kind of number can't be a contact. |
 | phone.error.notChecked | Phone field: the app could not check the number (nothing is wrong with the number). | Couldn't check the number. Try again. |
 | help.licenses.title | Help: row and screen with the license texts of the software the app uses. | Software licenses |
+
+## New key of the review fixes (4 December 2026)
+
+| Key | Where it shows | English draft |
+|---|---|---|
+| phone.country.ownCode | Under the phone field when she picks a country but the number has its own code. | The number starts with %@. Delete this code to choose another country. |
+
+## New keys of the import (slice I4)
+
+| Key | Where it shows | English draft |
+|---|---|---|
+| import.issue.phoneExtraText | Import, why a row or contact is skipped: its phone has an extension, a pause or other text. | The phone has an extension or other text |
+| import.issue.phoneSpreadsheet | Import, why a row is skipped: the spreadsheet changed the phone (5.51E+12 or 11987654321.0). | The spreadsheet changed this phone. Set the column to text. |
+| import.issue.phoneNotChecked | Import, why a row is skipped: the app could not check the phone. | Couldn't check the phone. Try again. |
+
+Slice I2 has no new words.
 
 ## Keys taken out
 

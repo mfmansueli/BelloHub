@@ -32,10 +32,11 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
   const horizon = addDays(today, profile.booking.maxDaysAhead);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState(emptyPhone(toPhoneCountry(profile.regionCode)));
-  const phoneNow = useRef(phone);
-  phoneNow.current = phone;
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(addDays(today, 14));
+  // What is on the screen now, read again after the number was checked.
+  const screen = useRef({ name, phone, from, to });
+  screen.current = { name, phone, from, to };
   const [errors, setErrors] = useState<{ name?: string; phone?: string; days?: string }>({});
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
@@ -44,17 +45,17 @@ export function WaitlistSheet({ open, onClose, profile, serviceId }: Props): JSX
 
   const join = async (): Promise<void> => {
     const next: { name?: string; phone?: string; days?: string } = {};
-    if (name.trim().length < 2) next.name = t('bk5.err.name');
-    const checked = await checkCurrentPhone(() => ({ entry: phoneNow.current, confirm: null }));
-    if (checked === null) return;
-    if (!checked.ok) next.phone = phoneErrorText(t, locale, checked, phoneNow.current.country);
-    if (to < from) next.days = t('wait.err.days');
+    const checked = await checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: null }));
+    const now = screen.current;
+    if (now.name.trim().length < 2) next.name = t('bk5.err.name');
+    if (!checked.ok) next.phone = phoneErrorText(t, locale, checked, now.phone.country);
+    if (now.to < now.from) next.days = t('wait.err.days');
     setErrors(next);
     if (Object.keys(next).length > 0) focusFirstInvalid();
     if (Object.keys(next).length > 0 || !checked.ok || serviceId === null) return;
     setFailure(null);
     try {
-      await api.joinWaitlist({ slug: profile.slug, serviceId, name: name.trim(), phone: checked.e164, locale, dayFrom: from, dayTo: to });
+      await api.joinWaitlist({ slug: profile.slug, serviceId, name: now.name.trim(), phone: checked.e164, locale, dayFrom: now.from, dayTo: now.to });
       setDone(true);
     } catch (error) {
       setFailure(error);

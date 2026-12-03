@@ -26,6 +26,7 @@ export function PhoneConfirmField({ label, value, onChange, country, optional = 
       onChange(entry.text);
     },
     confirms: true,
+    suggested: null,
   });
   return (
     <FieldFrame id={id} label={label} optional={optional} error={error} hint={undefined}>

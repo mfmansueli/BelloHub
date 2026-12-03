@@ -27,9 +27,8 @@ struct RequestNextSteps: Equatable, Sendable {
     static let none = RequestNextSteps(openVisitID: nil, message: nil)
 
     static func make(phase: InboxRequestPhase, visitID: UUID?, clientID: UUID?, phone: String) -> RequestNextSteps {
-        let number = phone.trimmingCharacters(in: .whitespaces)
         // Only a number WhatsApp can open: a malformed one offers no chat rather than a button that does nothing.
-        let chat: Message? = MessageLinks.digits(ofE164: number) == nil ? nil : .whatsApp(phoneE164: number)
+        let chat: Message? = MessageLinks.digits(ofE164: phone) == nil ? nil : .whatsApp(phoneE164: phone)
         switch phase {
         case .accepted:
             return RequestNextSteps(

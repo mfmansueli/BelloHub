@@ -12,7 +12,7 @@ import SwiftUI
 /// 1. **Primary** (`.belloPrimary`): prominent glass (`.glassProminent`) in `Palette.action` with the `onAction` label.
 ///    At most one per screen or sheet.
 /// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
-///    border. The hero's one main button (`.belloOnHeroPrimary`, Home's Open) is the primary level in white (9A).
+///    border. The hero's one main button (`.belloOnHeroPrimary`, no screen now) is the primary level in white (9A).
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
 ///    text only in `roseText`, for light actions (See all, Skip, Not now, links); red with `role: .destructive`, where
 ///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.
@@ -49,6 +49,8 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
     }
 
     var variant: Variant = .primary
+    /// A link that stands second beside another ("Not now" after "See plans"): ink instead of the accent.
+    var isQuiet = false
 
     /// The height of a one-line glass level at the regular size (52 pt): the primary capsule, and the Sign in with
     /// Apple capsule beside it (`AppleSignInButton`), so the two read as one hierarchy (D114). Measured by
@@ -56,7 +58,7 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
     static let standardHeight: CGFloat = Spacing.touchTarget + Spacing.sm
 
     func makeBody(configuration: Configuration) -> some View {
-        StyledButton(configuration: configuration, variant: variant)
+        StyledButton(configuration: configuration, variant: variant, isQuiet: isQuiet)
     }
 }
 
@@ -65,6 +67,7 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloSecondary: BelloButtonStyle { BelloButtonStyle(variant: .secondary) }
     static var belloTertiary: BelloButtonStyle { BelloButtonStyle(variant: .tertiary) }
     static var belloLink: BelloButtonStyle { BelloButtonStyle(variant: .link) }
+    static var belloQuietLink: BelloButtonStyle { BelloButtonStyle(variant: .link, isQuiet: true) }
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
     static var belloOnHeroPrimary: BelloButtonStyle { BelloButtonStyle(variant: .onHeroPrimary) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
@@ -86,6 +89,7 @@ extension BelloButtonStyle {
     struct StyledButton: View {
         let configuration: Configuration
         let variant: Variant
+        var isQuiet = false
 
         @State private var taps = 0
         @Environment(\.isEnabled) private var isEnabled
@@ -216,7 +220,11 @@ extension BelloButtonStyle {
             case .primary: Palette.onAction
             case .secondary, .chip: Palette.ink
             case .tertiary, .link:
-                if configuration.role == .destructive { Palette.coralText } else {
+                if configuration.role == .destructive {
+                    Palette.coralText
+                } else if isQuiet {
+                    Palette.ink
+                } else {
                     isOnMist ? Palette.roseDeepText : Palette.roseText
                 }
             case .onHero: HeroPalette.ink

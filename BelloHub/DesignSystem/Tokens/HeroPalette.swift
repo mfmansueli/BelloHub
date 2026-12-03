@@ -30,6 +30,8 @@ enum HeroPalette {
     static let ink2 = Color(hex: 0xD6D6D3)
     /// An allergy or a sensitivity on the raised block of the hero: its words and its mark.
     static let alert = Color(hex: 0xFFD9D2)
+    /// The clients' color (D158) on the hero, which is dark in both appearances: "Last time" and its bar.
+    static let clients = Color(hex: 0xD2BBFF)
     /// The one filled button on the hero (Home's Open) and its label.
     static let action = Color(hex: 0xF4F4F3)
     static let onAction = Color(hex: 0x141414)

@@ -68,7 +68,7 @@ enum OnboardingFeedback: CaseIterable, Equatable {
         case .suggestionsUpdatedWithoutPrices:
             LocalizedStringResource(
                 "toast.onboarding.suggestionsUpdatedWithoutPrices",
-                defaultValue: "Suggestions updated. Your services stay, without prices: the currency changed."
+                defaultValue: "Suggestions updated. New currency: set your prices again."
             )
         }
     }

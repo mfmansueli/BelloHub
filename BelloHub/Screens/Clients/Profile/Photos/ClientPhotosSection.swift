@@ -75,7 +75,7 @@ struct ClientPhotosSection: View {
             VStack(alignment: .leading, spacing: Spacing.row) {
                 if let latest {
                     ClientPhotosLatest(photos: latest.photos, caption: caption) {
-                        tile($0, aspect: $1, showsKind: false)
+                        tile($0, aspect: $1, showsKind: false, prefix: "clientRecord.photos.latest")
                     }
                 }
                 ClientPhotosCompareBar(
@@ -96,7 +96,8 @@ struct ClientPhotosSection: View {
 
     @ViewBuilder
     private var groupList: some View {
-        let groups = shownGroups
+        // The result at the top shows again in its visit, as drawn.
+        let groups = PhotoGroup.groups(from: timeline, kind: kind)
         if groups.isEmpty, let kind {
             SectionHeader(
                 title: Text(kind.title), trailing: .control(AnyView(filterMenu)), placement: .inline
@@ -125,16 +126,6 @@ struct ClientPhotosSection: View {
         }
     }
 
-    /// The photos the result at the top does not show already, so each photo is on screen once.
-    private var shownGroups: [PhotoGroup] {
-        let shown = Set((latest?.photos ?? []).map(\.id))
-        return PhotoGroup.groups(from: timeline, kind: kind).compactMap { group in
-            let photos = group.displayed.filter { !shown.contains($0.id) }
-            // A visit that is all at the top keeps its title, which opens it.
-            return photos.isEmpty && group.visit == nil ? nil : PhotoGroup(visit: group.visit, photos: photos)
-        }
-    }
-
     private var showsFilter: Bool { !isPicking && timeline.photos.count > 1 }
 
     private var filterMenu: some View {
@@ -150,7 +141,7 @@ struct ClientPhotosSection: View {
     private func groupView(_ group: PhotoGroup, filter: AnyView?) -> some View {
         if let visit = group.visit {
             ClientPhotoVisitGroup(
-                visit: visit, photos: group.photos,
+                visit: visit, photos: group.displayed,
                 day: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
                 filter: filter, onOpenVisit: { actions.openVisit(visit) }, onCreatePost: createPost(visit, group),
                 isSingle: timeline.photos.count == 1, caption: caption,
@@ -167,7 +158,7 @@ struct ClientPhotosSection: View {
                     ),
                     placement: .inline
                 )
-                PhotoTileGrid { ForEach(group.photos) { photo in tile(photo, aspect: 1) } }
+                PhotoTileGrid { ForEach(group.displayed) { photo in tile(photo, aspect: 1) } }
             }
         }
     }
@@ -209,11 +200,13 @@ struct ClientPhotosSection: View {
 
     // MARK: - Tiles
 
-    private func tile(_ photo: Photo, aspect: CGFloat, showsKind: Bool = true) -> RecordPhotoTile {
+    private func tile(
+        _ photo: Photo, aspect: CGFloat, showsKind: Bool = true, prefix: String = "clientRecord.photos.photo"
+    ) -> RecordPhotoTile {
         RecordPhotoTile(
             photo: photo, aspect: aspect, showsKind: showsKind, pick: pick(photo), label: label(photo),
             hint: isPicking ? nil : Text("clientRecord.photos.openHint"),
-            identifier: "clientRecord.photos.photo.\(photo.id.uuidString)", load: loadThumbnail,
+            identifier: "\(prefix).\(photo.id.uuidString)", load: loadThumbnail,
             // While she picks, a press only picks.
             onChangeKind: isPicking ? nil : { actions.changeKind($0, photo) }, onTap: { tap(photo) }
         )

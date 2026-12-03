@@ -88,7 +88,7 @@ struct JSPhoneEngineTests {
             let answer = engine.edit(PhoneEditRequest(
                 text: before.text, start: whole?.start ?? before.start, end: whole?.end ?? before.end,
                 replacement: whole?.text ?? replacement, action: action, country: row.country,
-                chosen: try #require(row.chosen as Bool?)
+                chosen: try #require(row.chosen as Bool?), suggested: row.suggested
             ))
             #expect(PhoneMarkedText(text: answer.text, start: answer.start, end: answer.end)
                 == PhoneMarkedText(try #require(row.after)), "\(row.id)")

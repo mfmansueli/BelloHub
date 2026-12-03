@@ -484,8 +484,8 @@
    "notification.closeDay.body",
    "Body of the evening notification (JOURNEY-04): %lld counts the day's visits still open plus the records still owed. Lock screen: never a name, service or time.",
    {
-    "one": "%lld visit to close or record.",
-    "other": "%lld visits to close or record."
+    "one": "%lld visit to close or register.",
+    "other": "%lld visits to close or register."
    },
    {
     "one": "%lld atendimento para encerrar ou registrar.",
@@ -508,12 +508,12 @@
     "other": "%lld visite da chiudere o registrare."
    },
    {
-    "one": "%lld visite à clôturer ou à compléter.",
-    "other": "%lld visites à clôturer ou à compléter."
+    "one": "%lld visite à clôturer ou à enregistrer.",
+    "other": "%lld visites à clôturer ou à enregistrer."
    },
    {
-    "one": "%lld Besuch abzuschließen oder einzutragen.",
-    "other": "%lld Besuche abzuschließen oder einzutragen."
+    "one": "%lld Besuch abzuschließen oder zu erfassen.",
+    "other": "%lld Besuche abzuschließen oder zu erfassen."
    },
    {
     "*": "Kapatılacak veya kaydedilecek %lld ziyaret."

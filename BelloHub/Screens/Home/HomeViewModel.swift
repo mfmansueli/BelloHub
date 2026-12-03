@@ -8,8 +8,7 @@ import Observation
 
 /// State and actions of Home (2.1). The data is `AgendaDigestService`'s and the follow-up queue's (one observation
 /// shared with Alerts and the queue); this class starts them, reads her hours, and turns the raw data into the day at
-/// the moment the screen asks, so "in 1 h 20 min" stays true as the minutes pass (routine-a item 4: next visit, today's
-/// pending items and the agenda first; one secondary card for everyone to reach out to).
+/// the moment the screen asks, so "in 1 h 20 min" stays true as the minutes pass.
 @MainActor
 @Observable
 final class HomeViewModel {
@@ -25,6 +24,8 @@ final class HomeViewModel {
     private let publishing: PublishingService?
     /// Her clients' messages, synced with the inbox on pull to refresh (HOME-09); nil in tests of the local part.
     private let mailbox: MailboxService?
+    /// Answers to her own forms, for "Answers to see"; nil in tests of the agenda part.
+    private let formResponses: FormResponseService?
     /// The free-registration count and the plan, for the card once 3 or fewer are left (FT-12); nil in tests of the
     /// agenda part.
     private let registration: ClientRegistrationService?
@@ -46,7 +47,8 @@ final class HomeViewModel {
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, inbox: BookingSyncService? = nil, permissions: PermissionService? = nil,
         notifications: NotificationService? = nil, publishing: PublishingService? = nil,
-        mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
+        mailbox: MailboxService? = nil, formResponses: FormResponseService? = nil,
+        registration: ClientRegistrationService? = nil,
         subscription: (any SubscriptionStatusProviding)? = nil,
         prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         toasts: ToastService? = nil, settingsOpener: any SettingsOpening = SystemSettingsOpener(),
@@ -64,6 +66,7 @@ final class HomeViewModel {
         self.notifications = notifications
         self.publishing = publishing
         self.mailbox = mailbox
+        self.formResponses = formResponses
         source = AgendaDigestSource(service: digest, bookingSetup: bookingSetup, settings: settings, prefs: prefs)
         queueSource = FollowUpQueueSource(digest: source, queue: queue)
     }
@@ -74,14 +77,29 @@ final class HomeViewModel {
         source.digest(now: now)
     }
 
-    func pending(digest: AgendaDigest, now: Date) -> HomePending {
+    /// "To sort out": everything that waits for her, in one list. Visits to close and records are the same lists as
+    /// Alerts'.
+    func toSort(now: Date) -> HomeToSort {
         let requests = inboxAlerts(now: now)
-        return HomePending.make(
-            queue: queueSource.make(now: now),
+        return HomeToSort.make(HomeToSort.Input(
             requestCount: (requests?.bookingRequests.count ?? 0) + (requests?.reschedules.count ?? 0),
-            notificationsUndecided: permissions?.status(of: .notifications) == .notDetermined,
-            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false,
-            waitlistCount: requests?.canTakeOpenTime ?? 0
+            waitlistCount: requests?.canTakeOpenTime ?? 0,
+            toClose: source.toClose(now: now),
+            records: source.records(now: now),
+            queue: queueSource.make(now: now),
+            answerClients: (formResponses?.newResponses ?? []).map(\.clientID)
+                + (mailbox?.imports ?? []).map(\.clientID)
+        ))
+    }
+
+    /// The one offer of the moment, or nil.
+    func offer(digest: AgendaDigest, now: Date) -> HomeOffer? {
+        HomeOffer.current(
+            registration: registrationCard(now: now), page: showsPageOffer ? pageOfferStep : nil,
+            notifications: NotificationOffer.shows(
+                undecided: permissions?.status(of: .notifications) == .notDetermined,
+                hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false
+            )
         )
     }
 
@@ -128,23 +146,9 @@ final class HomeViewModel {
     /// How many registrations are free, for the card's "You've used your 10 free registrations".
     var registrationLimit: Int { registration?.usage.limit ?? RegistrationQuota.freeLimit }
 
-    /// Records still owed: completed bookings with nothing written, and drafts (`RecordPending`).
-    func records(now: Date) -> RecordPending {
-        source.records(now: now)
-    }
-
-    /// Past visits still booked (`VisitsToClose`): the same list as Alerts'.
-    func toClose(now: Date) -> [Appointment] {
-        source.toClose(now: now)
-    }
-
     var clientNames: [UUID: String] { source.clientNames }
 
     var recordMarks: [RecordMark] { source.service.recordMarks }
-
-    func reachOut(now: Date) -> HomeReachOut {
-        HomeReachOut.make(queue: queueSource.make(now: now))
-    }
 
     /// Loading until the visits arrived once, an error when the vault is not available, otherwise content (an empty day
     /// is a state of the content, because the queue below may still have something to say).

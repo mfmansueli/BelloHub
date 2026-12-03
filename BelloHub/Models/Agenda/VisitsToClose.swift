@@ -6,7 +6,7 @@
 import Foundation
 
 /// The visits whose time has passed and that still say "booked" or "confirmed": nobody marked them completed, a
-/// no-show or cancelled. Follow-ups, plan progress and "Records to complete" count only closed visits, so these are
+/// no-show or cancelled. Follow-ups, plan progress and "Records to finish" count only closed visits, so these are
 /// listed on Home and in Alerts until she closes them, instead of staying "booked" in the past for ever. Pure: `now`
 /// and the calendar are parameters.
 enum VisitsToClose {

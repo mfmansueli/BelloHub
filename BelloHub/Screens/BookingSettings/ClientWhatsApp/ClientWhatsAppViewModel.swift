@@ -22,8 +22,6 @@ final class ClientWhatsAppViewModel {
 
     let editor: BookingSetupEditor
     private let signInPhone: String?
-    /// Her business country: where an empty field starts.
-    let suggestedCountry: String
     let phoneEditor: PhoneFieldEditor
     /// The app's toasts; nil in previews and older tests. The Save label already says Saved, so a save is said to
     /// VoiceOver only (S24).
@@ -36,11 +34,10 @@ final class ClientWhatsAppViewModel {
         self.editor = editor
         self.toasts = toasts
         self.signInPhone = signInPhone
-        self.suggestedCountry = regionCode
-        let phoneEditor = PhoneFieldEditor(phones: phones, purpose: .business)
+        let phoneEditor = PhoneFieldEditor(phones: phones, purpose: .business, suggestedCountry: regionCode)
         self.phoneEditor = phoneEditor
         let number = ClientWhatsApp.prefill(stored: editor.setup.clientWhatsAppE164, signInPhone: signInPhone)
-        phone = number.isEmpty ? phoneEditor.empty(in: regionCode) : phoneEditor.showing(number)
+        phone = number.isEmpty ? phoneEditor.empty() : phoneEditor.showing(number)
         // A number kept from before that her page cannot show stays here, with why, until she changes it.
         failure = notShownReason
     }
@@ -56,10 +53,10 @@ final class ClientWhatsAppViewModel {
 
     /// Why her page cannot show the number in the untouched field; nil when it can, or with none there.
     private var notShownReason: PhoneFailureReason? {
-        guard let stored = phone.stored, !PhoneShape.isCanonical(stored) else { return nil }
+        guard let stored = phone.stored, !ClientWhatsApp.canPublish(stored) else { return nil }
         guard case .failure(let refused) = phoneEditor.phones.parse(
-            stored, country: suggestedCountry, purpose: .business
-        ) else { return .unsupportedText }
+            stored, country: phoneEditor.suggestedCountry, purpose: .business
+        ) else { return PhoneShape.isCanonical(stored) ? .tooShort : .unsupportedText }
         return refused.reason
     }
 
@@ -67,7 +64,10 @@ final class ClientWhatsAppViewModel {
     private var number: Result<String, PhoneFailureReason> {
         if let notShownReason { return .failure(notShownReason) }
         return phoneEditor.number(in: phone).flatMap { number in
-            if let number { .success(number) } else { .failure(.empty) }
+            guard let number else { return .failure(.empty) }
+            // A short line the rules know but her page cannot show yet: never saved and then left out in silence.
+            if phone.stored == nil, !ClientWhatsApp.canPublish(number) { return .failure(.tooShort) }
+            return .success(number)
         }
     }
 
@@ -80,6 +80,7 @@ final class ClientWhatsAppViewModel {
     /// Checks the number and saves it in E.164; a wrong number stays in the field with why.
     func saveAsync() async {
         guard !isSaving else { return }
+        phone = phoneEditor.refreshed(phone)
         switch number {
         case .failure(.engineUnavailable):
             // The phone rules could not be read, so the number cannot be checked: the field says to try again, and
@@ -114,7 +115,7 @@ final class ClientWhatsAppViewModel {
         defer { isSaving = false }
         failure = nil
         if await editor.apply({ $0.clientWhatsAppE164 = "" }) {
-            phone = phoneEditor.empty(in: suggestedCountry)
+            phone = phoneEditor.empty()
             didSave = true
             toasts?.announce(BookingSettingsToast.whatsAppHidden.message, haptic: true)
         }

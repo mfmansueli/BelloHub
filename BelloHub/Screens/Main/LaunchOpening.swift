@@ -49,7 +49,9 @@ struct LaunchOpening: ViewModifier {
         .ignoresSafeArea()
         .contentShape(Rectangle())
         .onTapGesture { model.end() }
-        .accessibilityHidden(true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityIdentifier("launch.opening")
+        .accessibilityHidden(!LaunchOpeningRule.isSeenByTests)
     }
 }
 

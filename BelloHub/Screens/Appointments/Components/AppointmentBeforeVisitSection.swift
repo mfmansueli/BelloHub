@@ -33,7 +33,7 @@ struct AppointmentBeforeVisitSection: View {
             )
             if let unwritten {
                 Button { onNoteVisit(unwritten) } label: {
-                    Label { Text("beforeVisit.noteThatDay") } icon: { Image(icon: .pencil) }
+                    Label { Text("beforeVisit.noteThatDay") } icon: { Image(icon: .register) }
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("appointment.beforeVisit.noteButton")

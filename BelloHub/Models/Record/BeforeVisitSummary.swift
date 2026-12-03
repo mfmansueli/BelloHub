@@ -83,7 +83,7 @@ struct BeforeVisitSummary: Equatable, Sendable {
         self.init(
             important: important,
             remember: [today].compactMap { $0 } + client.recurringRequests + client.preferences,
-            last: Self.last(previousVisit: visits.previousVisit, lastBooking: visits.lastBooking)
+            last: Self.last(visits)
         )
     }
 
@@ -134,6 +134,15 @@ struct BeforeVisitSummary: Equatable, Sendable {
         return LastVisitDetails.rows(for: visit.record, locale: locale, list: list).first?.value ?? visit.summary
     }
 
+    /// The written visit; a completed booking more than a day after it, with nothing written, comes first.
+    static func last(_ visits: Visits) -> [LastTime] {
+        guard let visit = visits.previousVisit else { return visits.lastBooking.map { [.unwritten($0)] } ?? [] }
+        let written = LastTime.written(visit)
+        guard let lastBooking = visits.lastBooking, visit.record.appointmentID != lastBooking.id,
+              lastBooking.startsAt.timeIntervalSince(visit.visitDate.date) > 86_400 else { return [written] }
+        return [.unwritten(lastBooking), written]
+    }
+
     // MARK: - Private
 
     private var alwaysWhole: [ImportantToKnow.Part] {
@@ -151,15 +160,6 @@ struct BeforeVisitSummary: Equatable, Sendable {
             .map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
         return important.fields.map(ImportantToKnow.Part.field)
             + (important.lines.reversed() + noteLines).map(ImportantToKnow.Part.note)
-    }
-
-    /// The written visit; a completed booking more than a day after it, with nothing written, comes first.
-    private static func last(previousVisit: VisitSummary?, lastBooking: Appointment?) -> [LastTime] {
-        guard let visit = previousVisit else { return lastBooking.map { [.unwritten($0)] } ?? [] }
-        let written = LastTime.written(visit)
-        guard let lastBooking, visit.record.appointmentID != lastBooking.id,
-              lastBooking.startsAt.timeIntervalSince(visit.visitDate.date) > 86_400 else { return [written] }
-        return [.unwritten(lastBooking), written]
     }
 
     private static func key(_ text: String) -> String {

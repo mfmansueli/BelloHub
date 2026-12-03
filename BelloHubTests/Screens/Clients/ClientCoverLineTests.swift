@@ -11,12 +11,12 @@ import Testing
 struct ClientCoverLineTests {
     private let client = Client(name: "Ana Costa", createdAt: TestClock.days(-100))
 
-    private func line(_ appointments: [Appointment], lastWritten: Date? = nil) -> ClientCoverLine {
+    private func line(_ appointments: [Appointment], written: VisitSummary? = nil) -> ClientCoverLine {
         ClientCoverLine.make(
             snapshot: ClientProfileBuilder.make(
                 .init(client: client, appointments: appointments), now: TestClock.now, calendar: TestClock.calendar()
             ),
-            lastWritten: lastWritten
+            visits: .init(previousVisit: written)
         )
     }
 
@@ -32,15 +32,30 @@ struct ClientCoverLineTests {
         let confirmed = makeAppointment(clientID: client.id, daysFromNow: 5, status: .confirmed)
         #expect(line([confirmed]) == .next(at: confirmed.startsAt, isConfirmed: true))
         let booked = makeAppointment(clientID: client.id, daysFromNow: 5, status: .booked)
-        #expect(line([booked], lastWritten: TestClock.days(-3)) == .next(at: booked.startsAt, isConfirmed: false))
+        let written = makeVisitSummary(performedAt: TestClock.days(-3))
+        #expect(line([booked], written: written) == .next(at: booked.startsAt, isConfirmed: false))
     }
 
-    @Test("With nothing booked, the last time is the latest of her bookings and what was written")
+    @Test("With nothing booked, the last time opens what was written, or the booking with nothing written")
     func last() {
         let past = makeAppointment(clientID: client.id, daysFromNow: -30)
-        #expect(line([past]) == .last(past.startsAt))
-        #expect(line([past], lastWritten: TestClock.days(-3)) == .last(TestClock.days(-3)))
-        #expect(line([], lastWritten: TestClock.days(-3)) == .last(TestClock.days(-3)))
+        let written = makeVisitSummary(performedAt: TestClock.days(-3))
+        #expect(line([past]) == .last(.unwritten(past)))
+        #expect(line([past], written: written) == .last(.written(written)))
+        #expect(line([], written: written) == .last(.written(written)))
+    }
+
+    @Test("A booking after the last written visit, with nothing written, is the last time")
+    func unwrittenAfter() {
+        let written = makeVisitSummary(performedAt: TestClock.days(-30))
+        let booking = makeAppointment(clientID: client.id, daysFromNow: -3)
+        let snapshot = ClientProfileBuilder.make(
+            .init(client: client, appointments: [booking]), now: TestClock.now, calendar: TestClock.calendar()
+        )
+        let made = ClientCoverLine.make(
+            snapshot: snapshot, visits: .init(previousVisit: written, lastBooking: booking)
+        )
+        #expect(made == .last(.unwritten(booking)))
     }
 
     @Test("Never seen: first time with you")

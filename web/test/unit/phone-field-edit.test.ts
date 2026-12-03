@@ -36,7 +36,7 @@ describe('fieldEdit', () => {
       const before = marked(row.before);
       const after = browser(before, row.action, row.replacement);
       const edit = fieldEdit({ ...before, inputType: after.inputType }, after);
-      const answer = engine.edit({ ...edit, country: row.country, chosen: row.chosen });
+      const answer = engine.edit({ ...edit, country: row.country, chosen: row.chosen, suggested: row.suggested ?? null });
       const expected = marked(row.after);
       expect({ text: answer.text, start: answer.start, country: answer.country, chosen: answer.chosen }).toEqual({
         text: expected.text,

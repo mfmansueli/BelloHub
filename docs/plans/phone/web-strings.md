@@ -1,5 +1,7 @@
 # Web texts of the phone work (W1 to W3)
 
+> **Reviewed by the copywriter on 2026-12-04.** The final words are in the string files, not here. Where this draft and the files differ, the files win.
+
 Drafts in all 14 localizations, for the copywriter and the translator. English is the master; es-419 and en-GB were derived with `scripts/derive-locales.py`. Checked: no override of es-419 or en-GB touches these keys.
 
 ## New
@@ -26,6 +28,7 @@ Drafts in all 14 localizations, for the copywriter and the translator. English i
 | `phone.search.none` | No country found. | Country list, nothing found |
 | `info.licenses.lead` | This site uses the work of other people. Here are their licenses, in English. | License page, first line |
 | `info.link.licenses` | Licenses | License page title and its link |
+| `phone.country.ownCode` | The number starts with {code}. Delete this code to choose another country. | Under the field, when she picks a country but the number has its own code (4 December 2026) |
 
 Placeholders: `{country}` is the country's name from the browser, `{code}` is "+55", `{example}` is a number formatted for that country. Errors never show the number.
 

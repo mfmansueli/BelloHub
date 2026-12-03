@@ -25,7 +25,8 @@ import { isEmail } from '../../lib/email';
 import { ltr } from '../../lib/bidi';
 import { focusFirstInvalid } from '../../lib/focusInvalid';
 import { checkCurrentPhone, type PhoneRefused } from '../../lib/phone/checkPhone';
-import type { PhoneEntry } from '../../lib/phone/entry';
+import { toPhoneCountry } from '../../lib/phone/countries';
+import { keptPhone, type PhoneEntry } from '../../lib/phone/entry';
 import { phoneErrorText } from '../../lib/phone/errorText';
 import { trustedDeviceFor } from '../../lib/trustedDevice';
 import { useRules } from '../../components/RuleList';
@@ -62,8 +63,11 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
 
   const [name, setName] = useState(draft.name);
   // With a checked number the country came with it: a typed code does not replace it.
-  const [phone, setPhone] = useState<PhoneEntry>({ text: draft.phoneInput, country: draft.phoneCountry, chosen: draft.phoneE164 !== null });
-  const [confirmPhone, setConfirmPhone] = useState(draft.phoneInput);
+  const [phone, setPhone] = useState<PhoneEntry>(() =>
+    keptPhone({ text: draft.phoneInput, country: draft.phoneCountry, chosen: draft.phoneE164 !== null }, toPhoneCountry(profile.regionCode)),
+  );
+  // Only a number that was confirmed before is not asked for twice again.
+  const [confirmPhone, setConfirmPhone] = useState(draft.phoneE164 === null ? '' : draft.phoneInput);
   const [email, setEmail] = useState(draft.email);
   const [confirmEmail, setConfirmEmail] = useState(draft.email);
   const [errors, setErrors] = useState<Errors>({});
@@ -72,8 +76,14 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   const [sending, setSending] = useState(false);
   const busy = useRef(false);
   // What is on the screen now, read again after the number was checked.
-  const screen = useRef({ phone, confirmPhone, rest: '' });
-  screen.current = { phone, confirmPhone, rest: JSON.stringify([name, email, confirmEmail]) };
+  const screen = useRef({ phone, confirmPhone, name, email, confirmEmail });
+  screen.current = { phone, confirmPhone, name, email, confirmEmail };
+
+  const editPhone = (next: PhoneEntry): void => {
+    setPhone(next);
+    // Only a draft that already holds a phone: there is no checked number before the first send.
+    if (draft.phoneInput !== '') dispatch({ type: 'editPhone', phoneCountry: next.country, phoneInput: next.text.trim() });
+  };
 
   const phoneErrors = (refused: PhoneRefused): Errors => {
     const text = phoneErrorText(t, locale, refused, screen.current.phone.country);
@@ -84,8 +94,11 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   // wrong, instead of a screen that silently sends her back.
   useEffect(() => {
     if (draft.phoneE164 !== null || draft.phoneInput.trim() === '') return;
-    void checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: null })).then((check) => {
-      if (check !== null && !check.ok) setErrors((shown) => ({ ...shown, ...phoneErrors(check) }));
+    const opened = screen.current.phone;
+    const digits = (entry: PhoneEntry): string => entry.text.replace(/\D/g, '');
+    void checkCurrentPhone(() => ({ entry: opened, confirm: null })).then((check) => {
+      // Never about a text she is already writing. The engine may have grouped it meanwhile.
+      if (!check.ok && digits(opened) === digits(screen.current.phone)) setErrors((shown) => ({ ...shown, ...phoneErrors(check) }));
     });
   }, []);
 
@@ -94,25 +107,25 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
   const summary = service === undefined ? null : totals(service, selectedAddOns(profile.addOns, draft.addOnIds), draft.guests);
 
-  /** The details when everything on the screen is right; null after showing what is not, or when it changed meanwhile. */
+  /** The details when everything on the screen is right; null after showing what is not. */
   const check = async (): Promise<Details | null> => {
-    const { rest } = screen.current;
+    const checked = await checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: screen.current.confirmPhone }));
+    // Read after the wait: what is on the screen now is what is judged and sent.
+    const now = screen.current;
     const next: Errors = {};
-    if (name.trim().length < 2) next.name = t('bk5.err.name');
-    if (!isEmail(email)) next.email = t('bk5.err.email');
-    if (!confirmEmail.trim() || email.trim().toLowerCase() !== confirmEmail.trim().toLowerCase()) {
+    if (now.name.trim().length < 2) next.name = t('bk5.err.name');
+    if (!isEmail(now.email)) next.email = t('bk5.err.email');
+    if (!now.confirmEmail.trim() || now.email.trim().toLowerCase() !== now.confirmEmail.trim().toLowerCase()) {
       next.confirmEmail = t('bk5.err.emailMismatch');
     }
-    const checked = await checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: screen.current.confirmPhone }));
-    if (checked === null || rest !== screen.current.rest) return null;
     if (!checked.ok) Object.assign(next, phoneErrors(checked));
     setErrors(next);
     if (!checked.ok || Object.keys(next).length > 0) {
       focusFirstInvalid();
       return null;
     }
-    const { text, country } = screen.current.phone;
-    return { name: name.trim(), phoneCountry: country, phoneInput: text.trim(), phoneE164: checked.e164, email: email.trim() };
+    const { text, country } = now.phone;
+    return { name: now.name.trim(), phoneCountry: country, phoneInput: text.trim(), phoneE164: checked.e164, email: now.email.trim() };
   };
 
   const send = async (): Promise<void> => {
@@ -166,7 +179,7 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
         }}
       >
         <TextField label={t('bk5.name')} value={name} onInput={setName} autoComplete="name" error={errors.name} testId="name" />
-        <PhoneField label={t('bk5.phone')} value={phone} onChange={setPhone} suggested={profile.regionCode} error={errors.phone} />
+        <PhoneField label={t('bk5.phone')} value={phone} onChange={editPhone} suggested={profile.regionCode} error={errors.phone} />
         <PhoneConfirmField label={t('bk5.confirmPhone')} value={confirmPhone} onChange={setConfirmPhone} country={phone.country} error={errors.confirmPhone} testId="confirm-phone" />
         <TextField label={t('bk5.email')} value={email} onInput={setEmail} type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" error={errors.email} testId="email" dir="ltr" />
         <TextField

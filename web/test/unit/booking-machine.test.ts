@@ -103,6 +103,29 @@ describe('booking state machine (docs/10 section 3)', () => {
     }
   });
 
+  it('an edited number that was not sent never reaches the later steps, also with the browser Forward (P7.10)', () => {
+    const checked = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot, details]);
+    const proven = run([{ type: 'verified', proof, target: proofTarget(checked.draft) }], checked);
+    expect(run([{ type: 'editPhone', phoneCountry: 'BR', phoneInput: details.phoneInput }], proven)).toBe(proven);
+    for (const edit of [
+      { type: 'editPhone', phoneCountry: 'BR', phoneInput: '11 96123 4567' },
+      { type: 'editPhone', phoneCountry: 'US', phoneInput: details.phoneInput },
+      { type: 'editPhone', phoneCountry: 'BR', phoneInput: '' },
+    ] as const) {
+      const edited = run([edit], proven);
+      expect(edited.draft.phoneE164).toBeNull();
+      expect(edited.draft.phoneInput).toBe(edit.phoneInput);
+      expect(allowedStep('verify', edited)).toBe('you');
+      expect(allowedStep('questions', edited)).toBe('you');
+      expect(allowedStep('you', edited)).toBe('you');
+    }
+    // Put back and sent again, it is the number the proof was for.
+    const back = run([{ type: 'editPhone', phoneCountry: 'BR', phoneInput: '1' }, details], proven);
+    expect(allowedStep('questions', back)).toBe('questions');
+    const other = run([{ type: 'editPhone', phoneCountry: 'BR', phoneInput: '1' }, { ...details, phoneE164: '+5511961234567' }], proven);
+    expect(other.proof).toBeNull();
+  });
+
   it('a proof is never kept without a checked number', () => {
     const state = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot]);
     expect(proofTarget(state.draft)).toBeNull();

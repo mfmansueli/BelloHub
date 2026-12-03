@@ -75,7 +75,7 @@ struct ClientWhatsAppViewModelTests {
 
     @Test("A stored number her page cannot show stays in the field with why, and is never removed by itself (P7.4b)")
     func oddStoredNumber() async throws {
-        for stored in ["+0123456789", "5511977771234", "+55 11 97777-1234"] {
+        for stored in ["+0123456789", "+99912345678", "5511977771234", "+55 11 97777-1234"] {
             let (model, service) = try await makeModel(stored: stored)
             #expect(!model.phone.isEmpty && model.failure != nil, "\(stored)")
 

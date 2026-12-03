@@ -40,29 +40,30 @@ States: loading - six skeleton rows ✅ · empty - "No clients yet" + "Add clien
 Friction: none on the main path.
 Copy issues: "Due to return" chip and "Not back in 2+ months" strip name the same idea twice in different words; "No one fits this filter." gives no next step.
 
-### 4.1 Client record  (`Clients/Profile/ClientProfileView.swift`, `ClientProfileHero.swift`, `ClientProfileViewModel.swift`; from other tabs `Shared/ClientRecord/ClientRecordScreen.swift`)
+### 4.1 Client record  (`Clients/Profile/ClientProfileView.swift`, `Cover/`, `ClientProfileViewModel.swift`; from other tabs `Shared/ClientRecord/ClientRecordScreen.swift`)
 
 #### RECORD-1 (D128, 2026-11-30): prototype coverage, "Ficha" and "Clientes"
 
+Rebuilt by D161 (2026-12-03): where every element went is in `docs/plans/client-record-cover-map.md`.
 Every function of the prototype's coverage table and of this inventory is kept; where it moved is said.
 
 | Function (prototype coverage) | Status | Where now |
 |---|---|---|
-| Photo, Message, Call, Edit | kept | hero (`ClientProfileHero`), mist animated (D128a) |
-| Next step | refined | `ClientRecordNextStep`, under "Para ver" |
+| Photo, Message, Call, Edit | moved (D161) | photo on the cover, Message and Call in the round actions, Edit in ⋯ and in About › Details |
+| Next step | refined | `ClientRecordNextStep`: the orange one of the round actions (D161) |
 | ⋯ menu | refined | `ClientRecordActionsMenu`: Edit, New appointment, New treatment plan, Send form, then Log a reaction, Export record |
-| Plans | kept, moved | Information › Treatment plans |
+| Plans | kept, moved | About › Treatment plans, with a progress bar |
 | History and photos without a visit | refined | History: one timeline (`RecordTimelineSection`), unlinked photos card on top |
-| Photos by kind and compare | kept | Photos: chips, Compare, plus "First and last photo" and the one-photo notice |
-| Details, next booking, habits | kept | Information |
-| What you know / "From your list" | refined, joined | About › About <client> (rows with Add; a row opens what it shows: the lists editor, the note line by line, or the field) |
-| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: Forms and answers (with the review line), Consents, Patch tests, Photos and export |
+| Photos by kind and compare | kept | Photos: Filter menu, latest before and after, one Compare, the one-photo notice (D161) |
+| Details, next booking, habits | kept, moved (D161) | About › Details and Habits; next booking: first line of History |
+| What you know / "From your list" | refined, joined | About › About <client> (only filled rows; one Add lists the rest; a row opens what it shows: the lists editor, the note line by line, or the field) |
+| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161) |
 | Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
-| Pending from the agenda: Fill in | kept | History line "Record pending" › Fill in |
+| Pending from the agenda: Register | kept | History line "Visit with no record" › Register |
 | Appointment open / register | kept | History lines and Next step |
 | Loading, error, record removed | kept | `ClientProfileView` states |
-| Client photo and Edit client | kept | hero avatar menu, Edit |
-| Paper health form and review period | refined | Consents (paper health form kind) and the review line |
+| Client photo and Edit client | kept | cover photo menu, ⋯ Edit |
+| Paper health form and review period | refined | Documents list (paper health form kind) and the review line |
 | Health form answers (minor, who answered) | kept | Health screen, opened from a form row or line |
 | New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
 | New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
@@ -74,19 +75,20 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Not done: list Forms button, "Send form" in the list's + menu, link status sheet | open | FORMS-A / FORMS-B own them; the record's hooks are in place |
 Reached from: 2.2 row, an appointment's client name, Home, a notification, New client saved.
 Purpose: everything about one client at hand, and the next job (register the visit, book, message).
-Next step shown: the primary follows the day (`Clients/Support/ClientRecordNextStep.swift`, `ClientProfileView.swift:137-150`): "Register visit" on her visit day, "Message about next visit" with one ahead, "Book next visit" otherwise, with "Register visit" always beside it - 🔧 f3ac4c15 (CLI-20).
+Next step shown: the primary follows the day (`Clients/Support/ClientRecordNextStep.swift`, `ClientProfileView.swift:137-150`): Register on her visit day, Message with one ahead, Book otherwise: the orange one of four round actions, always in the same order (D161) - 🔧 f3ac4c15 (CLI-20).
 Taps from Home / appointment / client: 2 / 1 / 0
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Hero Message (`ClientProfileHero.swift:67-70`) | `AgendaSheet.clientMessage(.general)` (`ClientProfileView.swift:106`) | yes | ✅ | Hidden without a phone |
-| Hero Call (`:71-74`) | `PhoneLauncher`; failure alert (`ClientProfileView.swift:56-60`) | yes | ✅ | |
-| Hero Edit (`:75-76`) | 4.3 push | yes | ✅ | Same as menu "Edit details" and Info "Edit": three doors, three labels |
-| Hero chips: tags, Cancels often, N no-shows, Online booking stopped, Archived (`ClientProfileHero.swift:66-82`) | N no-shows → No-show history (`AgendaRoute.noShowHistory`); Online booking stopped / Archived → 4.3 Edit | yes | 🔧 f3ac4c15 | The chips that lead somewhere are buttons; tags and Cancels often stay labels (CLI-07) |
-| Summary at the top (`Shared/Client/BeforeVisit/BeforeVisitCard.swift`, one rule `BeforeVisitSummary`; the same on Home, the appointment and, in a sheet, the visit form) | the About tab | yes | 🔧 W8 | Allergies whole, what to remember, last time; nothing while locked |
-| Register visit (`:113-117`) | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
-| Session plan cards (`Clients/Profile/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
+| Round Message (`Cover/ClientCoverActions.swift`) | `AgendaSheet.clientMessage(.general)` (`ClientProfileView.swift:106`) | yes | ✅ | Without a phone it is in the ⋯ menu (D167) |
+| Round Call | `PhoneLauncher`; failure alert (`ClientProfileView.swift:56-60`) | yes | ✅ | |
+| Cover line "Last time" (`ClientCoverWords.swift`) | that visit, or the form when nothing is written | yes | 🔧 D161 | Today and next booking are plain words: the booking is the first line of History |
+| Cover chips: tags, Cancels often, N no-shows, Online booking stopped, Archived (`Cover/ClientCoverChips.swift`) | N no-shows → No-show history (`AgendaRoute.noShowHistory`); Online booking stopped / Archived → 4.3 Edit | yes | 🔧 f3ac4c15 | The chips that lead somewhere are buttons; tags and Cancels often stay labels (CLI-07) |
+| Allergy line (`Cover/ClientCoverNotices.swift`) | the About tab | yes | 🔧 D161 | Allergies and sensitivities; the card before a visit stays on Home, the appointment and the visit form |
+| Round Register, and in the bar once scrolled | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
+| Session plan cards (`Clients/Profile/Info/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
-| Menu "Edit details" (`:169-172`) | 4.3 | yes | ✅ | |
+| Menu "Edit" | 4.3 | yes | ✅ | |
+| Menu "Message" | client message sheet, no phone | yes | 🔧 D167 | Only for a client with no phone (CLI-21) |
 | Menu "New appointment" (`ClientProfileView.swift:240-243`) | 3.1 sheet with the client | yes | 🔧 f3ac4c15 | On a day with no visit "Book next visit" is now the record's primary action, so booking no longer hides in the ⋯ menu (CLI-20) |
 | Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: who → health form or her own form → Create link → status (Copy, Share, Turn off link; wave 8: an open link is shown again, an ended one stays listed, a failed one is tried again with the same id) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Entry for RECORD-1 (Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` → `ClientFormsStatus` |
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
@@ -101,9 +103,9 @@ Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "N
 #### 4.1a History section  (`Clients/Profile/History/RecordTimelineSection.swift`, one timeline since D128)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Last visit row (`Profile/History/VisitTimelineRow.swift`; W8: every kind is a row of one list card, nothing cut) | Visit details (`RecordRoute.visit`) | yes | ✅ | |
+| Last visit row (`Profile/History/VisitTimelineRow.swift`; D161: rows of a timeline) | Visit details (`RecordRoute.visit`) | yes | ✅ | |
 | Earlier visit cards (`:66-68`) | Visit details | yes | ✅ | A draft card opens the details, not the form: continuing a draft is one more tap (Visit details → Complete); `ClientProfileViewModel.continueRequest` (`:87-90`) has no caller |
-| Record pending row + "Fill in" (`TimelineBookingRow.swift`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
+| Visit with no record row + "Register" (`TimelineBookingRow.swift`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
 | Cancelled / No-show row (`:72-73`) | nothing | partly | 🟡 | No way to the appointment (rebook, message about the no-show) |
 | Incident row (`ClientHistorySection.swift:79-81`, `Records/Components/IncidentRow.swift`) | Incident detail sheet (`RecordSheet.incidentDetail`) | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
 | Photos without a visit card → Organize photos (`UnlinkedPhotosCard.swift:27-31`) | Organize sheet | yes | ✅ | |
@@ -112,11 +114,11 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 #### 4.1b Photos section  (`Clients/Profile/Photos/ClientPhotosSection.swift`)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Kind filter chips (`:51-68`) | narrow | yes | ✅ | |
-| Compare → pick two (`:71-92`, `:166-182`) | `PhotoCompareSheet` | yes | ✅ | |
-| Visit card header (`ClientPhotoVisitCard.swift`) | Visit details | yes | ✅ | |
+| Filter menu (`clientRecord.photos.filters`) | narrow | yes | ✅ | |
+| Compare | `PhotoCompareSheet` with the first and the last; "Choose other photos" picks two | yes | 🔧 D161 | |
+| Visit title (`ClientPhotoVisitGroup.swift`) | Visit details | yes | ✅ | |
 | Create post beside Compare (`ClientPhotosCompareBar.swift`) | `PhotoPostView` with the latest before and after | yes | 🔧 D143q | no picking; only with such a pair, not while comparing; every photo counts, whatever the filter shows |
-| Create post under a visit's before and after (PHOTOS-1) | `PhotoPostView` | yes | ✅ | D143j; not while comparing |
+| Create post under a visit's before and after (PHOTOS-1) | `PhotoPostView` | yes | ✅ | D143j; a link; not for the visit of the pair on top, nor while comparing |
 | In the post: Save | the finished post in Photos, and a toast | yes | 🔧 D143n | add-only access; refused offers Settings, failed offers Try again |
 | In the post: the format | Square (chosen when it opens), Feed, Story | yes | 🔧 D143p | the Story template switches to Story and gives her shape back |
 | In the post: Dates | the day of each photo, under its word | yes | 🔧 D143q | on in every post; the switch is for this post only |
@@ -131,19 +133,20 @@ States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 |---|---|---|---|---|
 | Details "Edit" (`:22-23`) | 4.3 | yes | ✅ | |
 | Phone / e-mail rows (`:44-49`) | selectable text only | partly | 🟡 | Not tappable to call, message or mail; the hero has Message and Call |
-| Next "Book" (`:25-26`) | 3.1 sheet with the client | yes | ✅ | |
-| Next tile (`ClientInfoSection.swift:58-69`, `VisitTile.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
+| Next "Book" | - | - | 🔧 D161 | Gone: the round Book does it |
+| Next booking, first line of History (`History/NextBookingRow.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
 | About rows (allergies, sensitivities, preferences, requests) | 4.4, open on the lists | yes | 🔧 W8 | The note has its own sheet |
-| About <client> (`Info/AboutClientCard.swift`, a table of two columns: label, value in bold) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted; a value kept from an answer says since when | yes | 🔧 W8 | |
+| About <client> (`Info/AboutClientCard.swift`, only what is filled in; Add lists the rest) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted; a value kept from an answer says since when | yes | 🔧 W8 | |
 | Habits (`HabitsCard.swift`) | "No-shows" row → No-show history (4.11) | yes | 🔧 f3ac4c15 | The no-shows row opens their history when there is one (CLI-07) |
-States: no next booking - "Nothing booked" next to Book ✅.
+States: nothing noted - empty state with Add ✅.
 
 #### 4.1d Documents section  (`Clients/Profile/Documents/ClientDocumentsSection.swift`)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Consent row (`:50-54`) | 4.5 folder top, not that record (`onOpenHealth`) | partly | 🟡 | Should open its own record sheet |
+| Consent row (`ClientDocumentRow.swift`) | its own sheet | yes | 🔧 D161 | |
+| Add | form, consent or patch test | yes | 🔧 D161 | One Add (`AddChoicesSheet`) |
 | Health form row (`ClientDocumentsSection.swift:121-126`) | 4.5 on that form's answers (`ClientsRoute.health(formID:)`) | yes | 🔧 841d513a | Opens Health and consents on that form; with several, a menu there picks the one to read (CLI-08) |
-| Sharing card, Portfolio card (`:79-106`) | counts only | partly | 🟡 | No way to see or change which photos are shared or in the portfolio |
+| Photo counts | in Photos, under the privacy note | partly | 🟡 | Counts only |
 | "Manage health and consents" (`ClientDocumentsSection.swift:34-39`) | 4.5 push | yes | 🟡 | 🔧 841d513a made the form rows open 4.5 too (CLI-08); left: every door to 4.5 is still inside Documents, none in the record menu (wave 5 AL-02) |
 | (dead code) `HealthConsentRow`, `ClientHealthSummary`, `ClientProfileSnapshot.health` | removed | - | 🔧 b90544f1, 96722e98 | The unused row, summary and snapshot field are deleted (CLI-23) |
 States: each part has an empty line ✅.
@@ -314,7 +317,7 @@ Taps from client: 1 + typing + 1.
 | Text field | prefilled "Hi {name}! " for `.general`, or one of her quick replies | yes | 🔧 52be3f6b | Her quick replies that need no visit sit above the text as chips, filled in for this client with her booking link (CLI-21) |
 | Open WhatsApp (`:124-138`) | `MessageService.send` → wa.me / sms / share | yes | ✅ | |
 | Opened / share fallback (`:106-122`) | confirmation line, `ShareFallbackCard` | yes | ✅ | Sheet stays open after WhatsApp opened; Close is the only way out (fine) |
-| Hero "Message" (`ClientProfileViewModel.swift:70-73`) | client message sheet, also without a phone | yes | 🔧 52be3f6b | The button always shows; without a number the sheet shares the text another way (CLI-21) |
+| Round "Message", or ⋯ "Message" without a phone | client message sheet, also without a phone | yes | 🔧 52be3f6b, D167 | Without a number the sheet shares the text another way (CLI-21) |
 States: loading ✅ · missing ✅ · error Try again ✅.
 Copy issues: the field label is "Message" (`messageClient.replies`) right under the title "Message Ana".
 
@@ -364,7 +367,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 | CLI-18 | Clients | After "New client" and on the empty list, no "Save and book" / "Send my booking link" (`NewClientView.swift:10-11` header comment out of date, CH-14) | P2 | 🔧 f3ac4c15 (Save and book on New client from the Clients tab; Share your booking link on the empty list; Send your booking link on a never-seen client's record) | clients.md |
 | CLI-19 | Clients | Client picker sheet (new appointment) has no "New client": she must leave the flow to add one | P2 | 🔧 e81613b9 (New client on top of the picker and in its empty state; saving her picks her) | clients.md |
 | CLI-20 | Clients | Record primary action is always "Register visit"; on a non-visit day the next job (book her next one, message her) is not the obvious one | P2 | 🔧 f3ac4c15 (`ClientRecordNextStep`: Register visit on her visit day, Message about next visit with one ahead, Book next visit otherwise; Register visit always beside it) | clients.md |
-| CLI-21 | Clients | General "Message" from the record offers no quick replies; the hero Message button hides without a phone although the sheet can share without one (`ClientProfileViewModel.swift:71-73`, `ClientMessageComposer.swift:26-28`) | P3 | 🔧 52be3f6b (quick replies without a visit as chips; the hero Message button stays without a phone and the sheet shares the text another way) | clients.md |
+| CLI-21 | Clients | General "Message" from the record offers no quick replies; the hero Message button hides without a phone although the sheet can share without one (`ClientProfileViewModel.swift:71-73`, `ClientMessageComposer.swift:26-28`) | P3 | 🔧 52be3f6b (quick replies without a visit as chips; without a phone Message is in the ⋯ menu and the sheet shares the text another way; D167) | clients.md |
 | CLI-22 | Clients | Search on "All" never finds archived clients and says nothing (`ClientListFilter.swift:33`); "no matches" has no "Clear search" | P3 | 🔧 b90544f1 | clients.md |
 | CLI-23 | Clients | Dead code: `HealthConsentRow`, `ClientHealthSummary`, `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader (CH-12) | P3 | 🔧 b90544f1, 96722e98 | clients.md |
 | CLI-24 | Clients | Row swipe / long-press actions (Call, Message, New appointment) with native `swipeActions` / `contextMenu` | P3 | 🔧 17e705ff, f3ac4c15 (Book, Message, Call as swipe actions and long-press menu; archived rows have none) | clients.md |

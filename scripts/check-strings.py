@@ -84,6 +84,8 @@ PT_FEMININE_CLIENT = (
 # edited is recognized by it (QuickReplyUpgrade), so the rule skips it.
 ES_HOUR = r"(?i)\blas? (%(\d+\$)?@|\{(time|end)\})"
 OLD_DEFAULT = re.compile(r"^quickReplies\.default\.\w+\.text\.v\d$")
+VISIT_VERB_KEYS = (r"^(clientRecord\.(register|action\.register|pending\.fill)|home\.(quick\.registerVisit|records\.register)"
+                   r"|visitForm\.navTitle|beforeVisit\.noteThatDay|appointment\.register\.now)$")
 BEFORE_AFTER_KEYS = (r"^(beforeAfter\.(before|after|spoken|title)|formRemember\.after|formReview\.compare\.spoken"
                      r"|treatmentFlow\.photos\.(before|after|title))$")
 STYLE_RULES = [
@@ -270,6 +272,10 @@ STYLE_RULES = [
     ("es-MX", "all", ES_HOUR, "LANG-36 es-MX: no article before a time (la 1:00, las 2:00): (%@), límite: %@, fin: %@"),
     # LANG-37 (docs/07 §4.13, glossary "version"): iOS's word.
     ("hi", "all", r"वर्ज़?न|वर्शन", "LANG-37 hi: version is संस्करण (glossary)"),
+    # LANG-40 (docs/07 §4.14, glossary "country"): one word for country.
+    ("ar", "all", r"(?<![ء-ي])[وبل]?(ال|لل)?دولة(?![ء-ي])", "LANG-40 ar: country is البلد (glossary), code رمز البلد"),
+    # LANG-43 (docs/07 §4.14, glossary "appointment"): hi अपॉइंटमेंट is feminine.
+    ("hi", "all", r"नया अपॉइंटमेंट", "LANG-43 hi: अपॉइंटमेंट is feminine: नई अपॉइंटमेंट"),
 ]
 
 
@@ -370,6 +376,34 @@ KEY_RULES = [
      "LANG-39 fr: a no-break space (U+00A0) before : ? ! ; » and after «"),
     (r"^clientRecord\.timeline\.change\.", ("hi",), r"खाली से|एक जवाब", False, "LANG-39 hi: पहले खाली, फिर and जवाब से"),
     (r"^clientRecord\.timeline\.change\.", ("ar",), r"من فارغ", False, "LANG-39 ar: من حقل فارغ إلى"),
+    # LANG-40 (docs/07 §4.14): in these languages "the phone" is the device, so the import names the number.
+    (r"^import\.issue\.phone(ExtraText|Spreadsheet|NotChecked)$", ("it", "fr", "de", "tr", "id", "hi", "ar"),
+     r"(?i)num|nomor|नंबर|رقم", True, "LANG-40: the import names the phone number, not the phone"),
+    # LANG-41 (docs/07 §4.14): what she left with Finish later is not a moved or canceled appointment.
+    (r"^home\.today\.unfinished$", ("de", "id", "ar"), r"(?i)aufgehoben|verschoben|ditunda|مؤج", False,
+     "LANG-41: left for later is not a moved or canceled appointment"),
+    # LANG-41 es: "cerrar una cita" is to arrange one.
+    (r"^(toClose\.title|home\.toSort\.visitToClose)$", ("es", "es-MX"), r"(?i)\bcitas?\b", False,
+     "LANG-41 es: Visita por cerrar (cerrar una cita means to arrange it)"),
+    # LANG-42 (docs/07 §4.14, glossary "register (a visit)"): one verb for registering a visit.
+    (VISIT_VERB_KEYS, ("fr",), r"(?i)\b(not(er|ez|ée?)|remplir|complét)", False,
+     "LANG-42 fr: a visit is enregistrée; noter beside a client reads as rating"),
+    (VISIT_VERB_KEYS, ("de",), r"(?i)ein(zu|ge)?trag(en|t)|ausfüll|notier", False,
+     "LANG-42 de: a visit is erfasst; eintragen is for a value or a booking made by hand"),
+    (VISIT_VERB_KEYS, ("pt-BR", "pt-PT"), r"(?i)anot|preench|complet", False,
+     "LANG-42 pt: registrar / registar a visit; preencher is for a field, anotar for a note"),
+    (r"^clientRecord\.visit\.writtenThatDay$", ("pt-BR", "pt-PT"), r"(?i)anot", False,
+     "LANG-42 pt: registrado / registado, never anotado, for a visit"),
+    # LANG-44: a visit with no day of its own was registered, not written, in every language.
+    (r"^clientRecord\.visit\.written(On|ThatDay)$", tuple(lib.LOCALIZATIONS),
+     r"(?i)\bwritten|\bescrit|\bscritt|\bécrit|\bgeschrieben|yazıldı|\bditulis|लिखा गया|كُتب", False,
+     "LANG-44: a visit is registered (LANG-42), not written"),
+    # LANG-44 id: "Pesan" is the word of Message beside it.
+    (r"^(clientRecord|followUpQueue)\.action\.book$", ("id",), r"^Pesan$", False,
+     "LANG-44 id: Booking or Buat janji (Pesan is Message)"),
+    # LANG-44 hi: देय is an amount to pay.
+    (r"^(health\.review\.wasDueOn|clientRecord\.documents\.reviewDue)$", ("hi",), r"देय", False,
+     "LANG-44 hi: a review होनी थी; देय is an amount to pay"),
 ]
 
 

@@ -104,7 +104,8 @@ LEGAL_EXEMPT = {
     "de": [r"(?i)\bgesundheitsb[oö]gen"],
     # The accessibility statement 2026-11 was written before LANG-31; its next version says सेटिंग.
     "hi": [r"सेटिंग्स"],
-    "ar": [r"النموذج الصحي|نموذجك الصحي|النماذج الصحية"],
+    # دولة: in law a State, not the country of a phone number (LANG-40).
+    "ar": [r"النموذج الصحي|نموذجك الصحي|النماذج الصحية", r"[وبل]?(ال|لل)?دولة"],
 }
 OPERATOR_JSON = os.path.join(ROOT, "Config", "Legal", "operator.json")
 OPERATOR_SWIFT = os.path.join(ROOT, "BelloHub", "Models", "Legal", "LegalOperator.swift")

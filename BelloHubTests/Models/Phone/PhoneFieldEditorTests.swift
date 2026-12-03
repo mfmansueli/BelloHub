@@ -124,6 +124,56 @@ struct PhoneFieldEditorTests {
         #expect(editor.choosing("PT", in: stored).stored == nil)
     }
 
+    @Test("A foreign number typed after 00 shows its own country, and the same number is saved")
+    func foreignAfterZeros() {
+        let typed = type("0033612345678", in: editor.empty(in: "PT"))
+        #expect(typed.country == "FR" && typed.callingCode == "33" && typed.text == "+33 6 12 34 56 78")
+        #expect(editor.number(in: typed) == .success("+33612345678"))
+        let pasted = paste("0033 6 12 34 56 78", in: editor.empty(in: "PT"))
+        #expect(pasted.country == "FR" && pasted.text == "06 12 34 56 78")
+        #expect(editor.number(in: pasted) == .success("+33612345678"))
+        let confirmation = confirm("0033 6 12 34 56 78", typed)
+        #expect(editor.isConfirmed(typed, by: confirmation))
+    }
+
+    @Test("A shared code typed and deleted leaves the suggested country, also after a whole number is cleared")
+    func emptyFieldHasACountry() {
+        let brazil = PhoneFieldEditor(phones: JSPhoneEngine.shared, suggestedCountry: "BR")
+        var value = brazil.empty()
+        for character in "+1" {
+            let end = value.text.utf16.count
+            value = brazil.edited(value, by: change(.insert, end, end, String(character))).value
+        }
+        #expect(value.country == nil && value.callingCode == "1")
+        while !value.text.isEmpty {
+            let end = value.text.utf16.count
+            value = brazil.edited(value, by: change(.backspace, end, end)).value
+        }
+        #expect(value.country == "BR" && value.callingCode == "55")
+        let shared = brazil.showing("+393123456789")
+        let cleared = brazil.edited(shared, by: change(.cut, 0, shared.text.utf16.count)).value
+        #expect(cleared.isEmpty && cleared.country == "BR")
+    }
+
+    @Test("A text with its own code keeps its country when she picks another one")
+    func choosingAgainstTheText() {
+        let french = type("+33612345678", in: editor.empty(in: "BR"))
+        let chosen = editor.choosing("BR", in: french)
+        #expect(chosen.country == "FR" && chosen.text == french.text, "the field says why (PhoneNumberField)")
+    }
+
+    @Test("What she typed while the engine could not be loaded is read again when it can")
+    func refreshed() {
+        let offline = PhoneFieldValue(text: "0033612345678", country: "PT")
+        let phone = editor.refreshed(offline)
+        #expect(phone.country == "FR" && phone.callingCode == "33")
+        #expect(editor.number(in: phone) == .success("+33612345678"))
+        let confirmation = editor.refreshed(offline, confirming: phone)
+        #expect(confirmation.country == "FR" && editor.isConfirmed(phone, by: confirmation))
+        let stored = editor.showing("+5511123")
+        #expect(editor.refreshed(stored) == stored && editor.refreshed(phone) == phone)
+    }
+
     // MARK: - Confirmation
 
     private func confirm(

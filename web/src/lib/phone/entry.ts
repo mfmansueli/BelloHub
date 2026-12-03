@@ -13,4 +13,9 @@ export function emptyPhone(country: string | null): PhoneEntry {
   return { text: '', country, chosen: false };
 }
 
+/** A field opened again with what was kept: an empty one always has the country it starts in. */
+export function keptPhone(entry: PhoneEntry, suggested: string | null): PhoneEntry {
+  return entry.country === null && entry.text.trim() === '' ? emptyPhone(suggested) : entry;
+}
+
 export const samePhoneEntry = (a: PhoneEntry, b: PhoneEntry): boolean => a.text === b.text && a.country === b.country;

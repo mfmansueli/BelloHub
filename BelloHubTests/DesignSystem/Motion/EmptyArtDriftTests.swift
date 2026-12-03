@@ -4,6 +4,7 @@
 //
 
 @testable import BelloHub
+import CoreFoundation
 import Testing
 
 @Suite("EmptyArtDrift")

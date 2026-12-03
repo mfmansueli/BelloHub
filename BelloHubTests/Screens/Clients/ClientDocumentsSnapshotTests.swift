@@ -24,7 +24,7 @@ struct ClientDocumentsSnapshotTests {
             .answer(.init(id: UUID(), formTitle: "Satisfação", version: 1, at: TestClock.days(-1), isReviewed: false)),
             .answer(.init(id: UUID(), formTitle: "Satisfação", version: 1, at: TestClock.days(-3), isReviewed: true)),
             .healthForm(form), .healthForm(unsigned),
-            .consent(makeConsentRecord(clientID: clientID, kind: .photo)),
+            .consent(makeConsentRecord(clientID: clientID, kind: .photos)),
             .patchTest(PatchTest(
                 id: UUID(), clientID: clientID, testedAt: TestClock.days(-40), observedHours: 24, product: "Henna",
                 area: nil, result: .mildReaction, notes: nil

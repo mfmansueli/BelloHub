@@ -46,7 +46,7 @@
   ["workplace.city", "Address field: city.",
    "City", "Cidade", "Localidade", "Ciudad", "Ciudad", "Città", "Ville", "Ort", "Şehir", "Kota", "शहर", "المدينة"],
   ["workplace.country", "Address field: country menu.",
-   "Country", "País", "País", "País", "País", "Paese", "Pays", "Land", "Ülke", "Negara", "देश", "الدولة"],
+   "Country", "País", "País", "País", "País", "Paese", "Pays", "Land", "Ülke", "Negara", "देश", "البلد"],
   ["workplace.directions", "Address field: optional note on how to find the place.",
    "How to find us (optional)", "Como chegar (opcional)", "Como chegar (opcional)", "Cómo llegar (opcional)", "Cómo llegar (opcional)", "Come arrivare (facoltativo)", "Comment venir (facultatif)", "Anfahrt (optional)", "Nasıl bulunur (isteğe bağlı)", "Petunjuk arah (opsional)", "कैसे पहुँचें (वैकल्पिक)", "كيفية الوصول (اختياري)"],
   ["workplace.directions.prompt", "Address field: prompt of the how-to-find-us note.",

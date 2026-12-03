@@ -52,7 +52,7 @@ struct ClientWhatsAppView: View {
     private var field: some View {
         PhoneNumberField(
             title: "clientWhatsApp.field", value: Binding(get: { viewModel.phone }, set: viewModel.edit),
-            editor: viewModel.phoneEditor, suggestedCountry: viewModel.suggestedCountry,
+            editor: viewModel.phoneEditor,
             error: PhoneFailureText.resource(
                 viewModel.failure, country: viewModel.phone.country, locale: locale
             ),

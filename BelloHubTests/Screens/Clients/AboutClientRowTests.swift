@@ -31,7 +31,7 @@ struct AboutClientRowTests {
         #expect(found.map(\.id)
             == ["allergies", "sensitivities", "preferences", "recurringRequests", "note", "field.skin"])
         #expect(found.allSatisfy { lines($0).isEmpty && $0.hint == nil })
-        #expect(found.allSatisfy(\.isEmpty))
+        #expect(found.allSatisfy { $0.isEmpty })
         #expect(AboutClientRow.missing(found).count == 6)
         #expect(found.last?.isHighlighted("skin") == true && found.first?.isHighlighted("skin") == false)
     }

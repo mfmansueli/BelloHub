@@ -235,7 +235,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         }
     }
 
-    private static let spokenLongerThanShown: Set<String> = ["home.next.when"]
+    private static let spokenLongerThanShown: Set<String> = ["home.next.client"]
 
     /// The Calendar's title shares its bar with the "This week" button, so the system draws it small at the leading
     /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it

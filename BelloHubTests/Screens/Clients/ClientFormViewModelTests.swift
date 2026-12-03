@@ -24,7 +24,7 @@ struct ClientFormViewModelTests {
     private func fillValidContact(
         _ model: ClientFormViewModel, phone: String = "11 98123-4410", email: String = "ana@example.com"
     ) {
-        let country = model.rules.suggestedCountry
+        let country = model.rules.editor.suggestedCountry
         model.setPhone(.typed(phone, in: country))
         model.draft.confirmPhone = .typed(phone, in: country)
         model.draft.email = email

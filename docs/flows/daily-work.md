@@ -367,16 +367,16 @@ Taps from Home / appointment / client: 1 / - / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Booking requests line | Alerts tab (`FollowUpsContentView.swift:96`) | yes | ✅ | |
-| Filter chips (All, Reminders, After visits, Returns, Not back, Birthdays) | filter (`:112`) | yes | ✅ | |
+| Filter menu in the bar (All, Reminders, After visits, Returns, Not back, Birthdays) | filter (`FilterMenu`) | yes | 🔧 D162 | was a row of chips; the list is in families |
 | Reminder: Send reminder | 3.6 Message for the visit (`FollowUpAction.swift:17-18`) | yes | ✅ | |
 | After visit: Check in | 3.6 Message, aftercare reply preselected (`Appointments/Support/MessageSuggestion.swift:16`) | yes | 🔧 cd6e9e02 | the button says "Check in", the message chosen is "Aftercare" (BS-06); 🔧 ded76e96 put the service's own aftercare text in that reply; cd6e9e02 the queue's Check in opens with the aftercare reply picked (wave 5 FT-11) |
 | Unfinished visit: Continue | visit form of the draft (`FollowUpAction.swift:19-23`) | yes | ✅ | |
 | Return due / Not back: Message | client message sheet, follow-up or win-back (`:24-30`) | yes | ✅ | |
 | Return due / Not back: Book | 3.1 with the client only (`FollowUpsContentView.swift:128`) | partly | 🔧 c3720f4b | the service that is due is known (`item.serviceName`) but not passed; she picks it again (w4-work: the service of the last visit is chosen) |
 | Birthday: Send wishes | client message sheet (`:31-32`) | yes | ✅ | |
-| I sent it | marks delivery, then a toast (`FollowUps/Rows/FollowUpRowCard.swift:78`) | yes | 🔧 w5-ts3 | the seal is gone: "Marked as sent" only after the mark is kept, with Undo for the queue's own messages; a reminder that cannot be marked is a problem toast with Try again (C27, C28) |
-| ... menu: Mark as done / Later (one week) / Dismiss | (`FollowUpRowCard.swift:94-99`) | yes | 🔧 w5-ts3 | "Set aside" and "Removed from the list" toasts with Undo; "Marked as done" or a problem toast (C29, C30, C32) |
-| Set aside: Bring back | restores (`FollowUpRowCard.swift:61`) | yes | ✅ | |
+| I sent it | marks delivery, then a toast (`FollowUps/Rows/FollowUpRow.swift:78`) | yes | 🔧 w5-ts3 | the seal is gone: "Marked as sent" only after the mark is kept, with Undo for the queue's own messages; a reminder that cannot be marked is a problem toast with Try again (C27, C28) |
+| ... menu: Mark as done / Later (one week) / Dismiss | (`FollowUpRow.swift:94-99`) | yes | 🔧 w5-ts3 | "Set aside" and "Removed from the list" toasts with Undo; "Marked as done" or a problem toast (C29, C30, C32) |
+| Set aside: Bring back | restores (`FollowUpRow.swift:61`) | yes | ✅ | |
 | Pull to refresh | (`:54`) | yes | ✅ | |
 States: loading / error - `ScreenStateView` with retry (`:36`); empty - "No follow-ups due" (`:39`); filter empty - "Nobody here right now." (`:75`); save error - a problem toast (w5-ts3); chats or notes not read - an `ErrorNotice` with Try again (C33).
 Friction and gaps (what never reaches the queue): the record's "Come back in N weeks" (RT-04); visits written without a booking (walk-ins) never count as a last visit (`FollowUpPlanner.swift:71-73` reads completed bookings only); incident follow-ups (RT-07); treatment plan "Remind me to rebook" (CA-02, 🔧 15bdb651: a plan's session due is a return); "Not back" is a fixed 60 days for every service (`FollowUpPlanner.swift:12`), so a 12-week service shows as "Not back" before its return is due.

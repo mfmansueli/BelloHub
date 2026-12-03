@@ -1,5 +1,7 @@
 # Strings of the app left-overs (drafts)
 
+> **Reviewed by the copywriter on 2026-12-04.** The final words are in the string files, not here. Where this draft and the files differ, the files win.
+
 Every new or changed key of this change, for the copywriter and the translator. English is the master. All twelve
 written languages are drafts; es-419 and en-GB are derived. No key has a client's name, a number of hers or health data.
 

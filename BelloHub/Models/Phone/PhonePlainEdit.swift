@@ -10,9 +10,12 @@ import Foundation
 enum PhonePlainEdit {
     static func result(of request: PhoneEditRequest) -> PhoneEditResult {
         let edited = edited(request)
+        let isInternational = edited.text.hasPrefix("+")
+        // As the engine does it: a field with no plus goes back to the country it started in.
+        let suggested = isInternational ? nil : request.suggested
         return PhoneEditResult(
-            text: edited.text, start: edited.caret, end: edited.caret, country: request.country,
-            chosen: request.chosen, isInternational: edited.text.hasPrefix("+"), callingCode: nil
+            text: edited.text, start: edited.caret, end: edited.caret, country: request.country ?? suggested,
+            chosen: request.chosen, isInternational: isInternational, callingCode: nil
         )
     }
 

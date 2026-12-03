@@ -21,29 +21,33 @@ HOME-INBOX-17 the Alerts tab badge (4abd555; mailbox items not counted, HOME-03)
 ### 2.1 Home  (Home/)
 Reached from: the Home tab (the app opens here); the follow-up notifications (they open 2.7 on the Home stack).
 Purpose: today at a glance, and the one thing to do next.
-Next step shown: the next visit card (Open / Running late; D127); while her page is not online the "Put my page online" card; once live, a clear day shows nothing - 🟡 (HOME-01: 🔧 dddcdb95 did the offline card; left: "Share your link" on a clear day)
+Next step shown: the orange round action (D162, `HomePrimaryAction`): Open before a visit of today, Register during it, Book with nothing left today; while her page is not online the "Put my page online" offer - 🟡 (HOME-01: 🔧 dddcdb95; left: "Share your link" on a clear day once live)
 Taps from Home: 0.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| New appointment | 3.1 (`HomeContentView` `shortcuts`) | yes | 🔧 HOME-3 | daily-work.md 3.1; the full-width primary under the next visit, Register visit under it (D123; tiles dropped) |
-| Register visit | client picker → visit form (`shortcuts`) | yes | 🔧 HOME-3 | The hero glow no longer takes the taps (49baca1); the full-width secondary under New appointment (D123) |
-| New clients waiting card (D61, w5-waiting): See plans / See requests / Not now | Plan sheet / the one request (2.10) or Alerts / away until a new held request | yes | 🔧 w5-waiting | All free registrations used and no plan: "2 new clients want to book", "R$ 240 in visits waiting for your approval" (`HeldNewClients`, never a name), in the place of the used-up card |
+| Book (round action) | 3.1 | yes | 🔧 D162 | daily-work.md 3.1; was New appointment; also while the day loads or fails |
+| Register (round action) | during a visit, its form; otherwise client picker → visit form | yes | 🔧 D162 | Was Register visit, always the picker |
+| Offer: new clients waiting (D61): See plans / See requests / Not now | Plan sheet / the one request (2.10) or Alerts / away until a new held request | yes | 🔧 w5-waiting, D162 | First of the offers; one offer shows at a time (`HomeOffer`). A count and a sum, never a name |
+| Offer: free registrations: See plans / Not now | Plan sheet / away for that count | yes | 🔧 D162 | Same place in the order as new clients waiting |
+| Offer: page not online: Put my page online / Open | goes online / Booking page | yes | 🔧 dddcdb95, D162 | Before the card; the others go after the list |
 | Avatar | Quick access sheet: profile (with the iCloud-full line that opens Privacy and security while iCloud is full, D123), booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
 | Sync line | what has not reached the server | informs; page out of date opens Booking page | 🔧 4abd555, D125 | One place for notices under the greeting (`home.notices`, `HomeNotices`): offline / waiting are status lines, a page out of date an action line; server lines only; iCloud full is the avatar's amber badge, on its outer edge so it never covers the initials (HOME-2, HOME-3, D123) |
 | Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09); D125: the card became Calendar's row with its menu, first in Home's notice place |
-| Next visit card | Open (Appointment) / Running late | yes | 🔧 APPT-1 | daily-work.md 3.2; leads Home; one full-width button since D127 removed Before you start |
+| Next visit card | Appointment (its first row opens the client) | yes | 🔧 D162 | The client row used to open the record; now the whole card opens the visit. "Last time" in the ten minutes before |
+| Open / Late (round actions) | Appointment / Running late | yes | 🔧 D162 | Late only for a visit of today that holds its time |
 | Clear day: "Your day is clear / New bookings will show up here." | the "Put my page online" card above it while the page is not live; nothing once live | partly | 🟡 | HOME-01 (HOME-INBOX-18): 🔧 dddcdb95 did "Put my page online" (opens Booking page); left: "Share your link" on a clear day once live |
-| Today: booking requests | one request opens itself, several switch to Alerts | yes | 🔧 a13554ed | HOME-09 |
-| Today: reminders / unfinished visits | 2.7 on its filter | yes | ✅ | |
-| Today: Turn on notifications | system prompt, then reminders planned | yes | 🔧 baabac9a | When a visit is coming or her page is online; the same offer on Booking page and Share your link (ENTRY-02) |
-| Visits to close (No-show, Cancel, Mark completed, See all) | sheets / Alerts | yes | 🔧 a66c7cf | daily-work.md wave-1 list |
-| Records to complete / See all | visit form / Alerts | yes | ✅ | |
+| To sort out: booking requests | one request opens itself, several switch to Alerts | yes | 🔧 a13554ed | HOME-09 |
+| To sort out: time for the waiting list | 2.9 | yes | 🔧 789d675d | HOME-08; the clock (D167) |
+| To sort out: reminders / unfinished visits / people to reach out to / birthdays | 2.7 on its filter | yes | 🔧 D162 | Birthdays have their own line |
+| Offer: turn on notifications | system prompt, then reminders planned | yes | 🔧 baabac9a, D162 | Last of the offers. When a visit is coming or her page is online; the same offer on Booking page and Share your link (ENTRY-02); Alerts keeps it while another offer shows |
+| To sort out: visits to close | one: opens in place (Completed, No-show, Cancel); several: Alerts | yes | 🔧 D162 | daily-work.md wave-1 list |
+| To sort out: records to finish | one: visit form; several: Alerts | yes | 🔧 D162 | Up to three were one tap away; several are two |
 | Rest of today rows | Appointment | yes | ✅ | |
-| To reach out: preview rows | the queue's main action for that row | yes | 🔧 a13554ed | HOME-09 (HOME-INBOX-20) |
-| To reach out: open | 2.7 All | yes | ✅ | |
+| To sort out: answers to see | one client: her record; several: Clients on To review | yes | 🔧 D162 | New |
+| To sort out: See all | Alerts, or the pushed list while there are answers to see | yes | 🔧 D162 | |
 | This week row | 2.6 | yes | ✅ | daily-work.md 2.6 |
 | Pull to refresh | digest, message logs, the inbox and the mailbox | yes | 🔧 a13554ed | HOME-09 |
-States: loading - three skeleton rows; error - Try again (`ScreenStateView`); empty - the clear day (🟡 above: "Share your link" left, HOME-01);
+States: loading - the new shape in grey, with Book and Register; error - Try again, Book and Register; empty - the clear day (🟡 above: "Share your link" left, HOME-01);
 offline - the sync banner says what waits; done - n/a.
 Friction: on the first day Home leads with "Put my page online" (HOME-01, 🔧 dddcdb95); once the page is live a clear day has no action.
 Copy issues: `home.empty.message` promises bookings while the page may be offline.
@@ -65,7 +69,7 @@ Next step shown: per card (Review, Open, Log a reaction, Export their data...) -
 | Requests: waitlist card | 2.9 | yes | ✅ | |
 | Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
 | From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D99 (per-market deadlines, w5-lg1), D74 (Tell after a confirmed deletion) |
-| Visits to close / Records to complete | sheets / visit form | yes | ✅ | Scroll target of "Records to complete" taps |
+| Visits to close / Records to finish | sheets / visit form | yes | ✅ | Scroll target of "Records to finish" taps |
 | Coming up: Open | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
 | To reach out: open | 2.7 | yes | ✅ | |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
@@ -95,7 +99,7 @@ Purpose: accept or decline a move the client asked for after her window.
 Next step shown: Accept / Decline - ✅; when the time is taken Choose another time (Reschedule of her visit) with a free/busy line - 🔧 905592a0 HOME-06. A decline is e-mailed (🔧 daa7f55).
 
 ### 2.9 Waitlist  (Inbox/Waitlist/)
-Reached from: the Alerts waitlist card; the "Waitlist update" push; the Home "Today" waitlist row (HOME-08, 🔧 789d675d); Cancel and Block time offer the freed time (WORK-09, 🔧 0002ccc6, c6736a2e).
+Reached from: the Alerts waitlist card; the "Waitlist update" push; the Home "To sort out" waitlist row (HOME-08, 🔧 789d675d); Cancel and Block time offer the freed time (WORK-09, 🔧 0002ccc6, c6736a2e).
 Purpose: offer a freed time to the people waiting.
 Next step shown: Offer / Offer to everyone, then Send (WhatsApp with the hold link) - ✅; the offer is kept until it expires, also after she leaves (HOME-05, 🔧 0fbadc6d).
 Friction: none for the offer itself (Send again, Offer again: HOME-05, 🔧 0fbadc6d); every open time, each person's own
@@ -122,7 +126,7 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | Your next visit is about to start | local, planned | before each visit | the Appointment | ✅ | |
 | Your day | local, daily summary switch | once a day | Calendar today | ✅ | |
 | Reminders ready | local | the day before, her hour | 2.7 Reminders | ✅ | She sends them herself (D57) |
-| Records to complete | local | records owed | Alerts, scrolled to "Records to complete" | ✅ | |
+| Records to finish | local | records owed | Alerts, scrolled to "Records to finish" | ✅ | |
 | Birthdays tomorrow | local | the day before | 2.7 Birthdays | ✅ | |
 | Follow-ups due | local, switch | returns due | 2.7 Returns | ✅ | |
 | Time to check in | local, "Remind me tomorrow" on the Saved step | the next day 10:00 | the client's record | ✅ | No switch: she asked for it |

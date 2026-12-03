@@ -10,18 +10,19 @@ enum ClientCoverLine: Equatable, Sendable {
     /// Her visit is today, booked, under way or done.
     case today(at: Date, service: String)
     case next(at: Date, isConfirmed: Bool)
-    case last(Date)
+    /// Opens that visit, or the form when nothing is written.
+    case last(BeforeVisitSummary.LastTime)
     case firstTime
 
-    /// `lastWritten` is the last visit she wrote, with or without a booking.
-    static func make(snapshot: ClientProfileSnapshot, lastWritten: Date?) -> ClientCoverLine {
+    /// `visits` are the ones so far, with or without a booking: the same rule as the card before a visit.
+    static func make(snapshot: ClientProfileSnapshot, visits: BeforeVisitSummary.Visits) -> ClientCoverLine {
         if let today = snapshot.todayAppointment {
             return .today(at: today.startsAt, service: today.serviceName)
         }
         if let next = snapshot.nextAppointment {
             return .next(at: next.startsAt, isConfirmed: next.status == .confirmed)
         }
-        if let last = [snapshot.lastVisit?.startsAt, lastWritten].compactMap({ $0 }).max() {
+        if let last = BeforeVisitSummary.last(visits).first ?? snapshot.lastVisit.map({ .unwritten($0) }) {
             return .last(last)
         }
         return .firstTime
@@ -36,8 +37,8 @@ enum ClientCoverLine: Equatable, Sendable {
             let state: LocalizedStringResource = isConfirmed
                 ? "clientProfile.next.confirmed" : "clientProfile.next.booked"
             return [day(date, formatters: formatters, locale: locale, now: now), state.resolved(in: locale)]
-        case .last(let date):
-            let day = formatters.recentDate(date, now: now)
+        case .last(let last):
+            let day = formatters.recentDate(last.date, now: now)
             let last = LocalizedStringResource("beforeVisit.lastTime", defaultValue: "Last time · \(day)")
             return [last.resolved(in: locale)]
         case .firstTime:

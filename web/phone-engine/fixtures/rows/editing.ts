@@ -107,6 +107,38 @@ const international: EditingCase[] = [
   edits('plus-middle', 'insert', '+33 6 |2', '+33 6 1|2', { replacement: '1', ...PLUS, country: 'FR', chosen: true }),
 ];
 
+const PT_FRENCH = { country: 'PT', countryAfter: 'FR', chosenAfter: true } as const;
+
+// The control shows the country of the number that will be saved, also when its code came after 00 or 011.
+const prefixed: EditingCase[] = [
+  edits('idd-typed-unfinished', 'insert', '00336123456|', '00 3361234567|', { replacement: '7', country: 'PT' }),
+  edits('idd-typed-complete', 'insert', '003361234567|', '+33 6 12 34 56 78|', { replacement: '8', ...PT_FRENCH, ...PLUS }),
+  edits('idd-typed-complete-chosen', 'insert', '003361234567|', '+33 6 12 34 56 78|', { replacement: '8', ...PT_FRENCH, chosen: true, ...PLUS }),
+  edits('idd-typed-in-the-middle', 'insert', '00336|2345678', '+33 6 1|2 34 56 78', { replacement: '1', ...PT_FRENCH, ...PLUS }),
+  edits('idd-typed-us', 'insert', '0113361234567|', '+33 6 12 34 56 78|', { replacement: '8', ...PT_FRENCH, country: 'US', ...PLUS }),
+  edits('idd-typed-arabic-indic', 'insert', '٠٠٣٣٦١٢٣٤٥٦٧|', '+33 6 12 34 56 78|', { replacement: '٨', ...PT_FRENCH, ...PLUS }),
+  edits('idd-typed-own-code', 'insert', '0035191234567|', '00 351 912 345 678|', { replacement: '8', country: 'PT' }),
+  edits('idd-typed-shared', 'insert', '0039312345678|', '+39 312 345 6789|', { replacement: '9', country: 'PT', countryAfter: null, ...PLUS }),
+  edits('idd-pasted', 'paste', '|', '06 12 34 56 78|', { replacement: '0033 6 12 34 56 78', ...PT_FRENCH }),
+  edits('idd-pasted-with-zero', 'paste', '|', '06 12 34 56 78|', { replacement: '0033 (0)6 12 34 56 78', ...PT_FRENCH }),
+  edits('idd-autofilled', 'autofill', '|', '06 12 34 56 78|', { replacement: '0033612345678', ...PT_FRENCH }),
+  edits('idd-country-change', 'insert', '0033612345678|', '+33 6 12 34 56 78|', { ...PT_FRENCH, chosen: true, ...PLUS }),
+  edits('idd-br-is-not-guessed', 'paste', '|', '0033612345678|', { replacement: '0033612345678' }),
+];
+
+// A shared code leaves no country; the suggestion comes back when its plus is gone.
+const suggestion: EditingCase[] = [
+  edits('suggested-after-plus-1', 'backspace', '+1|', '+|', { country: null, suggested: 'BR', ...PLUS }),
+  edits('suggested-after-plus', 'backspace', '+|', '|', { country: null, suggested: 'BR', countryAfter: 'BR' }),
+  edits('suggested-after-clear', 'cut', '|+44 7700 900123|', '|', { country: null, suggested: 'BR', countryAfter: 'BR' }),
+  edits('suggested-after-the-plus-only', 'backspace', '+|1 1', '|(11)', { country: null, suggested: 'BR', countryAfter: 'BR' }),
+  edits('suggested-typed', 'insert', '(11)|', '(11) 9|', { replacement: '9', country: null, suggested: 'BR', countryAfter: 'BR' }),
+  edits('suggested-typed-over', 'insert', '|+44 7700 900123|', '1|', { replacement: '1', country: null, suggested: 'BR', countryAfter: 'BR' }),
+  edits('suggested-unreadable', 'insert', '1|', '1a|', { replacement: 'a', country: null, suggested: 'BR', countryAfter: 'BR' }),
+  edits('suggested-unknown', 'backspace', '+|', '|', { country: null, suggested: 'ZZ' }),
+  edits('suggested-never-replaces', 'backspace', '+|', '|', { country: 'FR', chosen: true, suggested: 'BR' }),
+];
+
 const whole: EditingCase[] = [
   edits('country-change-keeps-digits', 'replaceAll', '|', '912 34 56 78|', { replacement: '912 345 678|', country: 'ES', chosen: true }),
   edits('country-change-long', 'replaceAll', '|', '0612345678|', { replacement: '06 12 34 56 78|', country: 'BR', chosen: true }),
@@ -124,4 +156,4 @@ const undo: EditingCase[] = [
   edits('undo-paste-then-again', 'paste', '(11) 9|', '(11) 91234-5678|', { replacement: '12345678' }),
 ];
 
-export const editingRows: readonly EditingCase[] = [...digits, ...removing, ...pasting, ...international, ...whole, ...undo];
+export const editingRows: readonly EditingCase[] = [...digits, ...removing, ...pasting, ...international, ...prefixed, ...suggestion, ...whole, ...undo];

@@ -10,7 +10,7 @@ import Foundation
 enum AlertsFocus: Hashable, Sendable {
     /// One card of "From your clients", by its mailbox item id.
     case mailboxItem(id: String)
-    /// "Visits to close" and "Records to complete", where the records she owes are listed.
+    /// "Visits to close" and "Records to finish", where the records she owes are listed.
     case recordsOwed
 
     /// Whether the place is on the list now: a card she can see, or at least one visit to close or record owed.

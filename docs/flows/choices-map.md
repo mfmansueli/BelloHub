@@ -86,7 +86,7 @@ row in the same commit that changes the screen.
 | Export record | copy for (the client / a health professional) | single | 2 | segmented | `SegmentedChoiceRow` (two rows when a word does not fit its segment, menu row only past that; SEG-1, SEG-2) | done | n.a. | n.a. | two rows on a 375 pt iPhone in de, it, fr |
 | Client knowledge | allergies, sensitivities, preferences, requests | multi | grows | chips + "+ Add" | per list a row → multi list | done | yes (New …, saved to her list) | yes (list swipe; management: Personalization) | |
 | Photos | kind filter | single | fixed | chips | same | already right | n.a. | n.a. | a filter |
-| Photos / timeline | Compare, Fill in | – | actions | chips | buttons | done | n.a. | n.a. | rule 7 |
+| Photos / timeline | Compare, Register | – | actions | chips | buttons | done | n.a. | n.a. | rule 7 |
 | Photos / compare | side by side / slider | single | 2 | segmented | `SegmentedChoiceRow` (two rows when a word does not fit its segment, menu row only past that; SEG-1, SEG-2) | done | n.a. | n.a. | record and compare sheet |
 | Treatment plan | service | single | grows | menu | row → list ("No service") | done | yes | yes | |
 | Treatment plan | sessions, interval | – | numbers | steppers | same | already right | n.a. | n.a. | |

@@ -38,9 +38,9 @@ enum UnprovenBookings {
         bookings
             .filter { isUnconfirmed($0, answered: answered) && inCalendar($0) && $0.endsAt > now - lookBack }
             .compactMap { booking -> Question? in
-                let digits = MailboxClientMatcher.digits(booking.client.phone)
-                guard !digits.isEmpty,
-                      let client = clients.first(where: { MailboxClientMatcher.digits($0.phoneE164) == digits }),
+                // The importer's own comparison, so the question is about the client it really put the visit on.
+                guard let phone = BookingImporter.normalized(booking.client.phone),
+                      let client = clients.first(where: { BookingImporter.normalized($0.phoneE164) == phone }),
                       client.createdAt < booking.createdAt
                 else { return nil }
                 return Question(

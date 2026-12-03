@@ -20,6 +20,7 @@ struct ClientCover: View {
     /// The bar above, plus how far she pulls the page down: the photo goes up to the edge behind both.
     let topInset: CGFloat
     let onEdit: () -> Void
+    let onOpenLast: (BeforeVisitSummary.LastTime) -> Void
 
     @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
     @Environment(\.locale) private var locale
@@ -71,7 +72,7 @@ struct ClientCover: View {
     private func words(onPhoto: Bool) -> some View {
         ClientCoverWords(
             client: client, line: line, suggestedReturn: suggestedReturn, chips: chips, formatters: formatters,
-            now: now, onPhoto: onPhoto, onEdit: onEdit
+            now: now, onPhoto: onPhoto, onEdit: onEdit, onOpenLast: onOpenLast
         )
     }
 }

@@ -928,6 +928,64 @@ client address of §1 (de *Sie / Ihre*, id *Anda*, tr *siz*).
 `scripts/check-strings.py` checks the hi and ar words and the fr spaces of LANG-39, the French spaces, the closed link and the source (LANG-38). It also checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
 form screens, *internet* in tr, the Spanish article (app, web and message templates), hi *संस्करण*, and Before and After in tr and hi. No native person has reviewed these texts; every one stays `needs_review`.
 
+### 4.14 Phone, Home and registering a visit (LANG-40 to LANG-44, translator, decided 2026-12-04)
+
+**LANG-40: the country and its codes.**
+
+- **Country** is one word per language, app and web. ar is always *البلد* (code *رمز البلد*), never *الدولة*: the list also has
+  territories, and the rest of the app already said *بلدك*. Legal texts are not changed.
+- **A country's name in a sentence** stands alone, after a colon or in parentheses (*… coincide con el país: %@.*). Then it needs no
+  article (*les États-Unis*, *a Suíça*), no case (*in der Schweiz*) and no suffix (tr). In ar the app and the web isolate it.
+- **The calling code and the area code** have different names: es *prefijo* / *prefijo de zona*, pt-PT *indicativo* / *indicativo da
+  zona*, it *prefisso internazionale* / *prefisso della zona*, fr *indicatif du pays* / *indicatif régional*, de *Landesvorwahl* /
+  *Vorwahl*, hi *देश कोड* / *एरिया कोड*, ar *رمز البلد* / *رمز المنطقة*. The bare *prefisso* or *prefijo* is the calling code in a list.
+- **The import names the number** in it, fr, de, tr, id, hi and ar: there "the phone" is the device (*Telefon kontrol edilemedi*). pt and
+  es keep *telefone / teléfono*, which is also the number.
+- A control that opens a list is a verbal noun in ar (*اختيار البلد*), as in §4.1.
+
+**LANG-41: the lines of Home's To do.** A line says a state or what is left to do, and agrees with nobody.
+
+- **Left for later** uses the words of its button, Finish later: it *Da completare dopo*, fr *À finir plus tard*, id *Diselesaikan nanti*,
+  hi *बाद में पूरा करने के लिए*, ar *للإكمال لاحقًا*. de is *Für später zurückgestellt*: *aufgehoben* also means canceled, *verschoben* is
+  a moved appointment, and *abschließen* is the visit to close. Never *ditunda* or *مؤجل* (postponed).
+- **Visit to close.** es and es-MX *Visita por cerrar*: *cerrar una cita* means to arrange one. de *Termin ohne Abschluss*.
+- **Record to finish.** de *Unfertiger Eintrag*: *offen* is the opposite of locked. hi *अधूरा रिकॉर्ड*, ar *سجل جلسة غير مكتمل*.
+- **Answers to see** keeps the word of the To see chip (LANG-34): de *Ungelesene Antworten*, tr *Okunmamış yanıtlar*, id *Jawaban belum
+  dilihat*, ar *إجابات للاطلاع*. hi is *बिना देखे जवाब*, because *देखना बाकी* would have to agree.
+- **The title** in ar is *مهام للإنجاز*, the words of a to-do list.
+
+**LANG-42: one verb for registering a visit** (glossary "register (a visit)"; the words of every key are in
+`docs/plans/words-register.md`; applied 2026-12-04).
+
+- **fr *Enregistrer*.** *Noter* alone, beside a client's name, reads as rating the client. *Noter* stays for a reaction or a note.
+- **de *Erfassen*.** *Eintragen* stays for a value in a field and for a booking made by hand; *festhalten* for a reaction.
+- The verb is also Save in fr and tr, to record a sound in it, to note in id and to sign up in ar. So the form's title keeps the noun
+  there (*Enregistrer la visite, Ziyareti kaydet, Registra visita, Catat kunjungan, تسجيل الزيارة*), and in de and hi. A round button
+  or a chip has the verb alone, with the full name for VoiceOver.
+- A visit with no day of its own is *registered that day*, and the word agrees with the visit (es *Registrada*, fr *Enregistrée*).
+- A thing not finished has one adjective: de *unfertig*, hi *अधूरा*, ar *غير مكتمل*, for a record and for a draft.
+
+**LANG-43: small rules.** hi *अपॉइंटमेंट* is feminine (glossary): *नई अपॉइंटमेंट*. de writes a capital after a colon before a whole sentence.
+de *verlassen* needs its object (*Seite verlassen*). es "as you write them" is *tal como las escribes* (*como las escribas* means any way).
+
+**LANG-44: the words of the client record (D161).**
+
+- **A visit with no day of its own was registered, not written**, in every language (`clientRecord.visit.writtenOn`, `writtenThatDay`),
+  and the word agrees with the visit (LANG-42). it says *Registrata in data %@*: *il* changes before 8 and 11. hi uses *दर्ज* alone, which
+  agrees with nothing, and *इस दिन* for the date it stands beside.
+- **The health form's review.** The line names the form as the row under it does (de *Anamnesebogen*) and uses the words of the chip: fr *à
+  revoir depuis le*, id *perlu ditinjau sejak*. hi is *होनी थी*, because *देय* is an amount to pay. tr *gözden geçirme tarihi geçti (%@)* stays.
+- **A photo that did not open.** de *Ladefehler*: *lesbar* is said of handwriting and *nicht geöffnet* reads as not opened yet. ar *تعذّر
+  الفتح*, as in every other failure.
+- **Book (id).** The round button is *Booking* and a wider one *Buat janji*, never *Pesan*, the word of Message beside it.
+- **Good to remember** is a title of the Remember family: pt-PT *Para lembrar*. pt-BR *Bom lembrar* is the owner's drawing.
+- **The patch test keeps its whole name** in a sentence (*prueba de alergia, uji alergi, Allergietest*); *tes* in id is trying a form (LANG-34).
+  pt-BR *testes* is the owner's drawing.
+- ar *المستندات المحفوظة* stays: *المحفوظات* alone means archives.
+
+`scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later, es *cita* in Visit to close and
+the verb of LANG-42 (pt, fr, de), and of LANG-44 the registered visit, *Pesan* (id) and *देय* (hi). No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, the category of its services, suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

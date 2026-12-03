@@ -87,6 +87,8 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             identifier: "recordHistory.correction.discardField",
             onDiscard: { pendingField.map(viewModel.selectField) }
         )
+        // Contain, then name: without it the chips lose their own identifiers.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
     }
 

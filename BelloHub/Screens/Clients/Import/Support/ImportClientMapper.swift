@@ -34,7 +34,7 @@ struct ImportClientMapper: Sendable {
         switch ImportPhoneRules.pick(from: candidate.phoneNumbers, normalizer: phones, region: region) {
         case .none: phone = nil
         case .valid(let e164): phone = e164
-        case .invalid: return malformed(.invalidPhone)
+        case .invalid(let issue): return malformed(issue)
         }
 
         let email: String?

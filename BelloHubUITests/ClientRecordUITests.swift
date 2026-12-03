@@ -31,6 +31,17 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.buttons["clientRecord.pending.fill.\(pendingAppointmentID)"].exists)
     }
 
+    /// The "last time" line of the cover opens that visit (here the one finished an hour ago).
+    @MainActor
+    func testTheLastTimeLineOpensTheVisit() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        let line = app.buttons["clientProfile.line"]
+        XCTAssertTrue(line.waitToExist(timeout: 10), "the last time is not a button")
+        XCTAssertGreaterThanOrEqual(line.frame.height, 44)
+        line.tap()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10), "the visit did not open")
+    }
+
     /// D128: Documents holds Health and consents. A patch test is recorded right on the record and lands in its list;
     /// About opens on what she has noted, with one Add for the rest.
     @MainActor

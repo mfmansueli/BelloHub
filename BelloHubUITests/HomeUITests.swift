@@ -7,7 +7,7 @@ import XCTest
 
 /// The Home flow (routine-a item 4): the seeded visits are on Home, one of them opens the visit detail, today's
 /// reminders open the follow-up queue and its message sheet (nothing is sent by the app itself), and the two starts
-/// ("New appointment", "Register visit") sit one above the other right under the next visit (HOME-2, HOME-3, D123).
+/// (Book, Register) are two of the round actions right under the next visit (D162).
 @MainActor
 final class HomeUITests: XCTestCase {
     override func setUp() async throws {
@@ -26,8 +26,8 @@ final class HomeUITests: XCTestCase {
         app.goBack()
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
 
-        // "Today" lists the reminder that is ready; the queue opens on its reminders, and "Send reminder" opens the
-        // message sheet. She presses send in WhatsApp herself; the row then says the chat was opened, not sent.
+        // "To sort out" lists the reminder that is ready; the queue opens on its reminders, and "Send reminder" opens
+        // the message sheet. She presses send in WhatsApp herself; the row then says the chat was opened, not sent.
         app.scrollToAndTap(prefix: "home.today.reminders")
         XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5), "the queue did not open")
         XCTAssertTrue(app.elements(prefix: "followUps.reason.reminder:").firstMatch.waitToExist(timeout: 5))
@@ -75,22 +75,21 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(next.waitToExist(timeout: 10), "the next visit is not on Home")
         XCTAssertTrue(newAppointment.waitToExist(timeout: 5))
         let open = app.buttons["home.next.open"]
-        XCTAssertGreaterThan(newAppointment.frame.minY, open.frame.maxY, "the starts are not under the next visit")
-        // 9A: the rest of the day comes between the next visit and the starts.
+        // D162: four round actions on one line right under the card, always in this order, then the rest of the day.
+        let late = app.buttons["home.next.runningLate"]
+        XCTAssertTrue(late.waitToExist(timeout: 5), "no Late for a visit of today")
+        XCTAssertGreaterThanOrEqual(open.frame.minY, next.frame.maxY - 1, "the actions are not under the card")
+        XCTAssertEqual(open.frame.midY, late.frame.midY, accuracy: 24, "the actions are not on one line")
+        let order = [open, newAppointment, registerVisit, late].map(\.frame.midX)
+        XCTAssertEqual(order, order.sorted(), "the actions are not in their order")
         let left = app.buttons["home.rest.left"]
         XCTAssertTrue(left.waitToExist(timeout: 5), "no rest of the day")
-        XCTAssertLessThan(left.frame.maxY, newAppointment.frame.minY, "the rest of the day is not above the starts")
-        XCTAssertGreaterThanOrEqual(registerVisit.frame.minY, newAppointment.frame.maxY, "the starts are not stacked")
-        XCTAssertEqual(newAppointment.frame.width, registerVisit.frame.width, accuracy: 1, "the starts differ in width")
-        // D127: the card's one way into the visit; Before you start is gone.
-        XCTAssertFalse(app.buttons["home.next.beforeYouStart"].exists, "Before you start is still on the card")
-        if !newAppointment.isHittable { app.swipeUp() }
-        XCTAssertTrue(newAppointment.isHittable, "New appointment is not within one swipe")
+        XCTAssertGreaterThan(left.frame.minY, newAppointment.frame.maxY, "the rest of the day is above the actions")
         app.scrollToAndTap(prefix: "home.reachOut.open")
         XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5))
         XCTAssertTrue(app.elements(prefix: "followUps.reason.").firstMatch.waitToExist(timeout: 5),
                       "every suggestion says why it is there")
-        app.tapButton("followUps.filter.birthdays")
+        app.chooseFollowUps(.birthdays)
         XCTAssertTrue(app.elements(prefix: "followUps.reason.birthday:").firstMatch.waitToExist(timeout: 5))
         app.goBack()
         app.scrollToTop()
@@ -101,7 +100,7 @@ final class HomeUITests: XCTestCase {
 
     func testRecordsToFollowUpAndRegisterVisitOpenTheVisitForm() {
         let app = XCUIApplication.launchedOnHome()
-        // Julia's visit earlier today is completed with nothing written: it waits under "To follow up".
+        // Julia's visit earlier today is completed with nothing written: it waits under "To sort out".
         app.scrollToAndTap(prefix: "home.records.unwritten:")
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")
         // Nothing written: the form closes at once and leaves no draft.
@@ -118,9 +117,10 @@ final class HomeUITests: XCTestCase {
     func testAPastVisitStillBookedIsClosedFromHome() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiVisitToClose"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
-        let complete = "toClose.visit.\(Self.larissaOpenVisit).complete"
-        app.scrollToAndTap(prefix: complete)
-        let card = app.element("toClose.visit.\(Self.larissaOpenVisit)")
+        // One of several lines: a tap opens it in place.
+        let card = app.buttons["toClose.visit.\(Self.larissaOpenVisit)"]
+        app.scrollToAndTap("toClose.visit.\(Self.larissaOpenVisit)")
+        app.scrollToAndTap("toClose.visit.\(Self.larissaOpenVisit).complete")
         let gone = NSPredicate(format: "exists == false")
         expectation(for: gone, evaluatedWith: card)
         waitForExpectations(timeout: 10)

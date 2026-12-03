@@ -79,22 +79,6 @@
    "آخر مرة · %@"
   ],
   [
-   "beforeVisit.lastTime.words",
-   "One line on Home about the last visit. %@ is what was written that day.",
-   "Last time: %@",
-   "Última vez: %@",
-   "Última vez: %@",
-   "Última vez: %@",
-   "Última vez: %@",
-   "Ultima volta: %@",
-   "Dernière fois : %@",
-   "Letztes Mal: %@",
-   "Son sefer: %@",
-   "Terakhir kali: %@",
-   "पिछली बार: %@",
-   "آخر مرة: %@"
-  ],
-  [
    "beforeVisit.more",
    "Under the first lines of the summary: the rest is in the About tab. %1$lld is how many, %2$@ the first name.",
    "See %1$lld more in About %2$@",
@@ -112,19 +96,19 @@
   ],
   [
    "beforeVisit.noteThatDay",
-   "Button: write the notes of the last visit, which has none.",
-   "Write that day's notes",
-   "Anotar aquele dia agora",
-   "Anotar esse dia agora",
-   "Anotar ese día ahora",
-   "Anotar ese día ahora",
-   "Annota ora quel giorno",
-   "Écrire les notes de ce jour-là",
-   "Diesen Tag jetzt notieren",
-   "O günün notlarını yaz",
-   "Tulis catatan hari itu",
-   "उस दिन के नोट लिखें",
-   "تدوين ملاحظات ذلك اليوم"
+   "Button: register the last visit, which has no record. Opens the visit form (LANG-42)",
+   "Register that visit",
+   "Registrar aquele atendimento",
+   "Registar esse atendimento",
+   "Registrar esa visita",
+   "Registrar esa visita",
+   "Registra quella visita",
+   "Enregistrer cette visite",
+   "Diesen Besuch erfassen",
+   "O ziyareti kaydet",
+   "Catat kunjungan itu",
+   "वह विज़िट दर्ज करें",
+   "تسجيل تلك الزيارة"
   ],
   [
    "beforeVisit.nothingAbout",
@@ -712,7 +696,7 @@
    "Lo rellenas cada vez. Aparece al registrar la visita y en el Historial.",
    "Lo compili ogni volta. Compare quando registri la visita e nello Storico.",
    "À remplir à chaque fois. S’affiche à l’enregistrement et dans l’Historique.",
-   "Du füllst es jedes Mal aus. Erscheint beim Eintragen und im Verlauf.",
+   "Du füllst es jedes Mal aus. Erscheint beim Erfassen und im Verlauf.",
    "Her seferinde doldurursunuz. Kayıt sırasında ve Geçmiş’te görünür.",
    "Diisi setiap kali. Tampil saat mencatat dan di Riwayat.",
    "हर बार भरा जाता है। विज़िट दर्ज करते समय और इतिहास में दिखता है।",
@@ -1294,6 +1278,21 @@
    "विज़िट सहेजी गई",
    "تم حفظ الزيارة"
   ],
-  ["visitForm.service.ask","Register visit form: title of the service row while no service is chosen and there is no booking. A friendly question, never required; the row's end action is choice.choose (Choose). Keep it short, one line.","Which service was it?","Qual foi o serviço?","Qual foi o serviço?","¿Qué servicio fue?","¿Qué servicio fue?","Quale servizio hai fatto?","Quelle prestation ?","Welche Leistung war es?","Hangi hizmetti?","Layanan yang mana?","कौन-सी सेवा थी?","ما الخدمة المقدَّمة؟"]
+  [
+   "visitForm.service.ask",
+   "Register visit form: title of the service row while no service is chosen and there is no booking. A friendly question, never required; the row's end action is choice.choose (Choose). Keep it short, one line.",
+   "Which service was it?",
+   "Qual foi o serviço?",
+   "Qual foi o serviço?",
+   "¿Qué servicio fue?",
+   "¿Qué servicio fue?",
+   "Quale servizio hai fatto?",
+   "Quelle prestation ?",
+   "Welche Leistung war es?",
+   "Hangi hizmetti?",
+   "Layanan yang mana?",
+   "कौन-सी सेवा थी?",
+   "ما الخدمة المقدَّمة؟"
+  ]
  ]
 }

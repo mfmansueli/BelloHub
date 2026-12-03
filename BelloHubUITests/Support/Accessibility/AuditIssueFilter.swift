@@ -22,7 +22,7 @@ enum AuditIssueFilter {
     /// default size and 220 x 172 pt at AX5 in the wave 5 Full run, narrower than the ~255 pt its row leaves and with
     /// no line limit, so the drawn line had room. `reschedule.service` (the same line on Reschedule's visit card, "Glow
     /// Facial · 1 h" read "1 hora"; w5-cal): 107 x 20 pt in pt-BR at the default size, wrapped whole at AX5.
-    static let spokenLongerThanShown: Set<String> = ["home.next.when", "appointment.service", "reschedule.service"]
+    static let spokenLongerThanShown: Set<String> = ["home.next.client", "appointment.service", "reschedule.service"]
 
     /// A pinned Continue bar covers the lower cards of a setup step while the audit enlarges the text in place, so it
     /// cannot see them grow (S12: Other, Barber, Massage on the profession step); the same cards pass at AX5.

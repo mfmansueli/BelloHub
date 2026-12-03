@@ -13,6 +13,13 @@ enum PhoneShape {
         callingCode(of: text) != nil
     }
 
+    /// The digits a call, a message or her page is built from; nil when the stored text is not exactly a number. It is
+    /// checked, never cleaned: taking characters out would reach another person.
+    static func linkDigits(of stored: String?) -> String? {
+        guard let stored, isCanonical(stored) else { return nil }
+        return String(stored.dropFirst())
+    }
+
     /// The calling code of a stored number, digits only; nil when the shape is wrong.
     static func callingCode(of text: String) -> String? {
         // Byte by byte: a character with a joined mark (a digit and a combining accent) is not a digit.

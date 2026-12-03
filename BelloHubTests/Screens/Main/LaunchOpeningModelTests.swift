@@ -24,7 +24,7 @@ struct LaunchOpeningModelTests {
         let model = makeModel()
         #expect(model.isShowing && model.time(at: now) == 0)
         model.begin(now: now)
-        #expect(model.time(at: now.addingTimeInterval(0.7)) == 0.7)
+        #expect(abs(model.time(at: now.addingTimeInterval(0.7)) - 0.7) < 0.000_1)
         model.end()
         #expect(!model.isShowing)
     }

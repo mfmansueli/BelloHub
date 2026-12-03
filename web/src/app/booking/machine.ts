@@ -70,6 +70,8 @@ export type BookingEvent =
       readonly phoneE164: string;
       readonly email: string;
     }
+  /** The phone was edited on Bk-5 and not sent: the number checked before is not hers any more. */
+  | { readonly type: 'editPhone'; readonly phoneCountry: string | null; readonly phoneInput: string }
   | { readonly type: 'verified'; readonly proof: BookingProof; readonly target: string | null }
   /** The server would not take the trusted device this time (API.md 5.8): back to the e-mail code. */
   | { readonly type: 'needsCode' }
@@ -226,6 +228,12 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
       const stale = state.proof !== null && state.proofFor !== proofTarget(nextDraft);
       return { ...state, draft: nextDraft, ...(stale ? { proof: null, proofFor: null } : {}) };
     }
+    case 'editPhone':
+      // Without its number the later steps send her back here, so the browser's Forward cannot use the old one. The
+      // proof stays until the details are sent: the same number written another way keeps it.
+      return draft.phoneInput === event.phoneInput && draft.phoneCountry === event.phoneCountry
+        ? state
+        : { ...state, draft: { ...draft, phoneCountry: event.phoneCountry, phoneInput: event.phoneInput, phoneE164: null } };
     case 'verified':
       if (event.target === null) return state;
       return { ...state, phase: 'questions', proof: event.proof, proofFor: event.target };
@@ -312,7 +320,7 @@ export function allowedStep(step: FlowStep, state: BookingState): FlowStep {
     case 'verify':
       return !hasService ? 'service' : !hasSlot ? 'time' : hasDetails ? 'verify' : 'you';
     case 'questions':
-      return state.proof !== null ? 'questions' : !hasService ? 'service' : !hasSlot ? 'time' : hasDetails ? 'verify' : 'you';
+      return state.proof !== null && draft.phoneE164 !== null ? 'questions' : !hasService ? 'service' : !hasSlot ? 'time' : hasDetails ? 'verify' : 'you';
     case 'booked':
       return state.result?.status === 'confirmed' ? 'booked' : 'service';
     case 'review':

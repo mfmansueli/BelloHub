@@ -37,6 +37,8 @@ enum PhoneFailureText {
     private static func notUsed(in country: String?, locale: Locale) -> LocalizedStringResource {
         guard let country else { return "phone.error.notUsed" }
         let name = BidiIsolate.wrap(PhoneCountryChoices.name(of: country, locale: locale))
-        return LocalizedStringResource("phone.error.notUsedIn", defaultValue: "This number isn't used in \(name).")
+        return LocalizedStringResource(
+            "phone.error.notUsedIn", defaultValue: "This number doesn't fit the country: \(name). Check both."
+        )
     }
 }

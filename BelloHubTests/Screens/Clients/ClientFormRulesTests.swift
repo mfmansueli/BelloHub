@@ -192,6 +192,10 @@ struct ClientFormRulesTests {
         #expect(issues(draft, original: client) == [.phone(.incomplete)])
 
         draft.phone = .typed("")
+        draft.confirmPhone = brazil.draft(for: client).confirmPhone
+        #expect(issues(draft, original: client) == [.phoneMismatch], "one field cleared can be a slip")
+        #expect(brazil.updated(client, from: draft, now: TestClock.now, calendar: calendar) == nil)
+
         draft.confirmPhone = .typed("")
         let cleared = try #require(brazil.updated(client, from: draft, now: TestClock.now, calendar: calendar))
         #expect(cleared.phoneE164 == nil)

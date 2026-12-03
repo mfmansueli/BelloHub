@@ -188,10 +188,10 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
         case .count(let text):
             Text(verbatim: text)
                 .font(Typography.metaStrong)
-                .foregroundStyle(Palette.roseDeepText)
+                .foregroundStyle(Palette.ink)
                 .padding(.horizontal, Spacing.sm)
                 .frame(minWidth: 28, minHeight: 28)
-                .background(Palette.roseWash, in: Capsule())
+                .background(Palette.neutralWash, in: Capsule())
                 .fixedSize()
                 .motionNumber(text)
         case .icon(let icon, let color):

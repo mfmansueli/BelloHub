@@ -106,9 +106,21 @@ struct ImportClientMapperTests {
     }
 
     @Test("A phone that is there but is not a number makes the row malformed",
-          arguments: ["123", "abc123", "99999999999999999"])
-    func invalidPhone(raw: String) throws {
-        #expect(try entry(for: makeCandidate(phones: [ImportPhoneNumber(raw)])).issue == .invalidPhone)
+          arguments: [
+        ("123", ImportRowIssue.invalidPhone), ("abc", .invalidPhone), ("99999999999999999", .invalidPhone),
+        ("abc123", .phoneExtraText), ("(11) 3123-4567 ramal 9", .phoneExtraText), ("5.51199E+12", .phoneSpreadsheet)
+    ])
+    func invalidPhone(raw: String, issue: ImportRowIssue) throws {
+        let result = try entry(for: makeCandidate(phones: [ImportPhoneNumber(raw)], row: 7))
+        #expect(result.issue == issue)
+        #expect(result.displayName == "Ana Costa" && result.rowNumber == 7, "the row stays, with her name and number")
+    }
+
+    @Test("Each reason has its own words")
+    func issueWords() {
+        let words = ImportRowIssue.allCases.map { String(localized: $0.message) }
+        #expect(Set(words).count == ImportRowIssue.allCases.count)
+        #expect(words.allSatisfy { !$0.hasPrefix("import.issue") })
     }
 
     @Test("A contact with several numbers is imported with the first mobile one that is valid")

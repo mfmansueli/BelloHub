@@ -15,4 +15,6 @@ struct PhoneEditRequest: Hashable, Sendable {
     var country: String?
     /// The person picked the country, or a stored number set it, so the text changes it only when it must.
     var chosen: Bool
+    /// The country the field starts in: what it goes back to when a text without its plus names none.
+    var suggested: String?
 }
