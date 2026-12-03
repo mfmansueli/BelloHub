@@ -20,7 +20,7 @@ server.listen(0, async () => {
   let areas = 0;
   const all = {};
   for (const [mode, part] of [['hoje', '.pl-hot'], ['propostas', '[data-to]']]) {
-    await p.click('button[value=' + mode + ']');
+    await p.evaluate((m) => document.querySelector('button[value=' + m + ']')?.click(), mode);   // no switch when nothing waits
     all[mode] = await p.evaluate((m) => {
       const D = JSON.parse(document.getElementById('pl-data').textContent);
       return m === 'hoje' ? Object.keys(D.screens).filter((c) => D.screens[c].f) : Object.keys(D.boards);

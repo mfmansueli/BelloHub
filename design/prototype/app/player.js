@@ -325,13 +325,13 @@
     info.replaceChildren();
     if (walk) info.append(stepper());
     info.append(el('span', { className: 'pl-code' + (board && board.tag !== 'same' ? ' new' : ''), textContent: code }),
-      el('span', { className: 'pl-tag' + (board && board.tag !== 'same' ? '' : ' old'), textContent: board ? D.tagName[board.tag] : 'no app hoje' }),
+      el('span', { className: 'pl-tag' + (board && board.tag !== 'same' ? '' : ' old'), textContent: board ? D.tagName[board.tag] : D.waiting ? 'no app hoje' : 'no app' }),
       el('h2', { textContent: title(code) }));
     const text = el('p');
     text.textContent = board ? board.n : screen?.c ?? '';
     info.append(text);
     const pair = board ? origin[code] : D.replaces[code];
-    if (pair) {
+    if (pair && D.waiting) {
       info.append(el('h3', { textContent: board ? 'No lugar da tela de hoje' : 'Tem proposta para esta tela' }), el('ul', { className: 'pl-chips' }, chipOf(pair)));
     }
     const states = Object.keys(D.screens).filter((c) => D.screens[c].of === code)
@@ -411,7 +411,8 @@
     d.append(el('ul', { className: 'pl-list' }, ...rows));
     lists.append(d);
   }
-  for (const [name, rows, isOpen] of [['Caminhos do app', D.paths.filter((p) => !p.new), false], ['Caminhos das propostas', D.paths.filter((p) => p.new), true]]) {
+  for (const [name, rows, isOpen] of [['Caminhos do app', D.paths.filter((p) => !p.new), !D.waiting], ['Caminhos das propostas', D.paths.filter((p) => p.new), true]]) {
+  if (!rows.length) continue;
   const paths = el('details', { open: isOpen }, el('summary', {}, name, el('span', { textContent: String(rows.length) })));
   paths.append(el('ul', { className: 'pl-list' }, ...rows.map((p) => {
     const b = el('button', { type: 'button' }, el('b', { textContent: p.steps.length + ' telas' }), el('span', { textContent: p.title }));

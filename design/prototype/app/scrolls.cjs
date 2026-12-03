@@ -27,7 +27,7 @@ async function page(browser, mode, errors) {
   });
   await p.goto('http://localhost:' + server.address().port + '/');
   await p.waitForSelector('.pl-layer');
-  await p.click('button[value=' + mode + ']');
+  await p.evaluate((m) => document.querySelector('button[value=' + m + ']')?.click(), mode);   // no switch when nothing waits
   return { p, cdp: await context.newCDPSession(p) };
 }
 const state = (p) => p.evaluate(() => {
