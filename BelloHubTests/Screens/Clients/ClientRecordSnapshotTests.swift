@@ -7,26 +7,53 @@
 import SwiftUI
 import Testing
 
-/// The client record's new cards and rows (D128) in every snapshot cell (`ComponentSnapshot`): a History event card
-/// with each chip, "What changed in your records", and the "Para ver" line with one and with several new things.
+/// The client record's cards and rows (D128) in every snapshot cell (`ComponentSnapshot`): the lines of History,
+/// "What changed in your records", and the "Para ver" line with one and with several new things.
 @MainActor
 @Suite("Client record snapshots")
 struct ClientRecordSnapshotTests {
-    @Test("A History event card fits in every language, theme, text size and width")
-    func eventCard() async {
-        await ComponentSnapshot("RecordEventCard")
-            .state("check-in to see") { _ in
-                RecordEventCard(
-                    kindAndDay: "Check-in · Nov 12", title: Text(CheckinFeeling.irritated.title),
-                    detail: "“A little red around the eyes in the evening”", chip: .toSee, identifier: "card",
-                    onOpen: {}
-                )
-            }
-            .state("answer reviewed") { _ in
-                RecordEventCard(
-                    kindAndDay: "Answer · Oct 3", title: Text(verbatim: "Skin assessment"),
-                    detail: "Version 2 · Combination skin", chip: .reviewed, identifier: "card", onOpen: nil
-                )
+    /// A visit, a draft, a visit with no record yet, a check-in to see and a reaction.
+    private static var lines: [RecordTimelineItem] {
+        let record = TreatmentRecord(
+            clientID: UUID(), serviceName: "Deep cleansing facial", createdAt: TestClock.days(-20)
+        )
+        let day = RecordVisitDate(date: TestClock.days(-20), source: .recorded)
+        let visit = VisitSummary(
+            record: record, visitDate: day, photos: [], incidents: [], state: .locked,
+            summary: "Extraction, LED · Mandelic acid, Niacinamide · Calmer skin · Mild stinging"
+        )
+        let draft = VisitSummary(
+            record: record, visitDate: day, photos: [], incidents: [], state: .draft, summary: nil
+        )
+        let booking = Appointment(
+            id: UUID(), clientID: UUID(), serviceID: UUID(), serviceName: "Glow Facial",
+            startsAt: TestClock.days(-30), endsAt: TestClock.days(-30).addingTimeInterval(3_600), status: .completed,
+            createdAt: TestClock.days(-40)
+        )
+        let reaction = Incident(
+            id: UUID(), clientID: UUID(), recordID: nil, occurredAt: TestClock.days(-3), severity: .mild,
+            lockedAt: TestClock.days(-2), needsFollowUp: true, symptoms: "Redness on the cheeks", area: nil,
+            actionTaken: nil, followUp: nil
+        )
+        let contents: [RecordTimelineItem.Content] = [
+            .visit(visit), .visit(draft), .pendingRecord(booking), .incident(reaction),
+            .waitingCheckin(id: "a", feeling: .irritated, note: "A little red in the evening", sentAt: TestClock.now)
+        ]
+        return contents.map { RecordTimelineItem(content: $0, isNew: false, date: TestClock.days(-3)) }
+    }
+
+    @Test("The lines of History fit in every language, theme, text size and width")
+    func historyLines() async {
+        await ComponentSnapshot("RecordTimelineRow")
+            .state("every kind of line") { context in
+                ListCard {
+                    ForEach(Self.lines) { item in
+                        RecordTimelineLine(
+                            item: item, formatters: context.formatters, now: TestClock.now,
+                            actions: RecordTimelineActions(), loadThumbnail: { _ in nil }
+                        )
+                    }
+                }
             }
             .sweep()
     }

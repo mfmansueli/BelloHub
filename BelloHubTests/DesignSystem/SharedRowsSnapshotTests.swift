@@ -79,6 +79,25 @@ struct SharedRowsSnapshotTests {
             .sweep()
     }
 
+    @Test("An answer under its question wraps between whole words, with its lock and its correction")
+    func labelOverValue() async {
+        await ComponentSnapshot("LabelOverValueRow")
+            .state("plain and private") { context in
+                ListCard(dividerInset: Spacing.md) {
+                    LabelOverValueRow(label: Text(verbatim: context.string("record.field.products"))) {
+                        Text(verbatim: "Mandelic acid, Niacinamide, Hyaluronic acid")
+                    }
+                    LabelOverValueRow(
+                        label: Text(verbatim: context.string("record.field.notes")),
+                        lockLabel: Text(verbatim: context.string("visitDetail.privateField")),
+                        value: { Text(verbatim: "Skin a little sensitive today") },
+                        detail: { Text(verbatim: context.string("clientRecord.about.fieldOff")) }
+                    )
+                }
+            }
+            .sweep()
+    }
+
     @Test("The photo add tiles never split a word, as tiles and as rows at the accessibility sizes")
     func photoAddTiles() async {
         await ComponentSnapshot("PhotoAddTile")

@@ -101,9 +101,9 @@ Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "N
 #### 4.1a History section  (`Clients/Profile/History/RecordTimelineSection.swift`, one timeline since D128)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Last visit card (`:28-37`, `Shared/ClientRecord/VisitTimelineCard.swift`) | Visit details (`RecordRoute.visit`) | yes | ✅ | |
+| Last visit row (`Profile/History/VisitTimelineRow.swift`; W8: every kind is a row of one list card, nothing cut) | Visit details (`RecordRoute.visit`) | yes | ✅ | |
 | Earlier visit cards (`:66-68`) | Visit details | yes | ✅ | A draft card opens the details, not the form: continuing a draft is one more tap (Visit details → Complete); `ClientProfileViewModel.continueRequest` (`:87-90`) has no caller |
-| Record pending row + "Fill in" (`TimelineBookingRow.swift:35-39`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
+| Record pending row + "Fill in" (`TimelineBookingRow.swift`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
 | Cancelled / No-show row (`:72-73`) | nothing | partly | 🟡 | No way to the appointment (rebook, message about the no-show) |
 | Incident row (`ClientHistorySection.swift:79-81`, `Records/Components/IncidentRow.swift`) | Incident detail sheet (`RecordSheet.incidentDetail`) | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
 | Photos without a visit card → Organize photos (`UnlinkedPhotosCard.swift:27-31`) | Organize sheet | yes | ✅ | |
@@ -134,7 +134,7 @@ States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 | Next "Book" (`:25-26`) | 3.1 sheet with the client | yes | ✅ | |
 | Next tile (`ClientInfoSection.swift:58-69`, `VisitTile.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
 | About rows (allergies, sensitivities, preferences, requests) | 4.4, open on the lists | yes | 🔧 W8 | The note has its own sheet |
-| About <client> (`Info/AboutClientCard.swift`) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted | yes | 🔧 W8 | |
+| About <client> (`Info/AboutClientCard.swift`, a table of two columns: label, value in bold) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted | yes | 🔧 W8 | |
 | Habits (`HabitsCard.swift`) | "No-shows" row → No-show history (4.11) | yes | 🔧 f3ac4c15 | The no-shows row opens their history when there is one (CLI-07) |
 States: no next booking - "Nothing booked" next to Book ✅.
 
@@ -260,13 +260,13 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Menu "Always remember" (`visitDetail.menu.remember`) | `RememberAlwaysSheet`: chips from this visit or her own words; a dated line in About, toast with Undo | yes | 🔧 W8 | Also the optional card of the Saved step |
-| Header "Set visit day" (`VisitDetailHeader.swift`, menu `:189-191`) | Visit day sheet | yes | ✅ | |
+| Header "Set visit day" (`VisitDetailHeader.swift`, the menu; W8: the state chips under the title) | Visit day sheet | yes | ✅ | |
 | Add photo (`VisitPhotosCard.swift:35-39`) | the whole visit form (`openFlow`) | yes | 🟡 | Opens the full form for one photo |
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
 | Create post (only with a before and an after) | `PhotoPostView` | yes | ✅ | D143j |
 | Long press on a photo: Type | changes its kind | yes | ✅ | D143d |
 | Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it, the permission box and Share for any photo (D143m), also on a locked visit (CLI-09) |
-| Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
+| "What was done" and "Result and reaction" (`VisitFieldsCard.swift`, rows from `VisitDetailRows`), then "Add or correct", then the photos | read; a correction | yes | 🔧 W8 | label over value, in the order of the boards |
 | "After the visit": reaction rows (`VisitLinksCard.swift`) | Incident detail sheet | yes | 🔧 VISIT-2 | one list card as in the prototype (D140f); opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14, d7eba0d) |
 | "+ Log a reaction" (the card's add row, was a secondary button and "No reaction logged") | 4.9 tied to this visit | yes | 🔧 VISIT-2 | `AddRowLabel`, like every list's add row |
 | Document row (`:57-77`) | nothing | no | 🟡 | The signed paper of this visit cannot be opened from here |
@@ -285,7 +285,7 @@ Reached from: record menu and Visit details, both "Log a reaction" (CLI-25).
 |---|---|---|---|---|
 | What happened, area, severity, what you did, notes | - | yes | ✅ | |
 | "Follow up with the client" (`IncidentContentView.swift:160-166`) | stored as `Incident.needsFollowUp`, generic reminder tomorrow | yes | 🔧 d7eba0d | Saving with it on asks the check-in reminder for tomorrow when alerts are allowed, and the row shows "To follow up" (CLI-14) |
-| Saved → "Book a check visit" | 3.1 with a reaction-check prefill (🔧 d7cbba0) | yes | ✅ | |
+| Saved → "Log a reaction" → "Book a check visit" | 3.1 with a reaction-check prefill (🔧 d7cbba0) | yes | ✅ | |
 | Saved → Done | closes | yes | ✅ | |
 Copy issues: title "Log a reaction" while the entry points say "incident"; `incident.saved.message` "…It cannot be edited." while `incident.lockNote` says it locks after 24 hours: one of them is wrong.
 

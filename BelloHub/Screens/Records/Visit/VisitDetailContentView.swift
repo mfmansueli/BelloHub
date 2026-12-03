@@ -251,9 +251,11 @@ struct VisitDetailContentView: View {
         )
         .toastHost(inPresentation: true)
     }
+}
 
-    // MARK: - Actions
+// MARK: - Actions
 
+extension VisitDetailContentView {
     /// "15:00 · Glow facial", in the business time zone.
     private func bookingLabel(_ booking: Appointment) -> String {
         let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current

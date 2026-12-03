@@ -116,21 +116,24 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(field))
         field.tap()
         XCTAssertTrue(app.element("fieldEditor.catalogName").waitToExist(timeout: 5), "a catalog field's name")
-        let first = app.textFields["fieldEditor.answer.0"]
+        let first = app.element("fieldEditor.answer.0")
         XCTAssertTrue(first.waitToExist(timeout: 5), "the profession's answers are listed")
+        app.scrollAboveBottomBar(first)
         let removed = (first.value as? String) ?? ""
+        first.swipeLeft()
         app.tapButton("fieldEditor.answer.0.delete")
+        XCTAssertNotEqual(first.value as? String, removed, "the swipe did not take the option out")
         app.tapButton("fieldEditor.saveButton")
-        XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToVanish(timeout: 5))
+        XCTAssertTrue(app.element("fieldEditor.answer.0").waitToVanish(timeout: 5))
 
         // Opened again, the removed answer stays removed and the profession's answers can come back.
         field.tap()
-        XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToExist(timeout: 5))
-        XCTAssertNotEqual(app.textFields["fieldEditor.answer.0"].value as? String, removed)
+        XCTAssertTrue(app.element("fieldEditor.answer.0").waitToExist(timeout: 5))
+        XCTAssertNotEqual(app.element("fieldEditor.answer.0").value as? String, removed)
         XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "in the same sheet")
         // Restoring saves at once and closes the editor.
         app.tapButton("recordTemplate.answers.restore")
-        XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToVanish(timeout: 5))
+        XCTAssertTrue(app.element("fieldEditor.answer.0").waitToVanish(timeout: 5))
 
         // A new field with a name typed asks before Cancel drops it.
         XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))

@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// One row of a two-column table (the prototype's `.qa.kv`): the label in a column as wide as the table's longest label
-/// word needs, the value in the rest, both on one first baseline. Every row of a table takes the same numbers, so all of
-/// them stand side by side or all of them stack, and no word is ever split (`ValueTableColumns`).
+/// One row of a two-column table (the prototype's `.qa.kv`): the label in a column as wide as the table's longest
+/// label word needs, the value in the rest, both on one first baseline. Every row of a table takes the same numbers, so
+/// all of them stand side by side or all of them stack, and no word is ever split (`ValueTableColumns`).
 ///
 /// Subviews, in order: the label, the value.
 struct ValueTableLayout: Layout {
@@ -53,14 +53,20 @@ struct ValueTableLayout: Layout {
 
     private func valueWidth(in width: CGFloat) -> CGFloat { max(width - columns.label - spacing, 0) }
 
-    private func sideBySide(
-        width: CGFloat, subviews: Subviews
-    ) -> (labelTop: CGFloat, valueTop: CGFloat, height: CGFloat) {
+    private struct Place {
+        let labelTop: CGFloat
+        let valueTop: CGFloat
+        let height: CGFloat
+    }
+
+    private func sideBySide(width: CGFloat, subviews: Subviews) -> Place {
         let label = subviews[0].dimensions(in: ProposedViewSize(width: columns.label, height: nil))
         let value = subviews[1].dimensions(in: ProposedViewSize(width: valueWidth(in: width), height: nil))
         let baseline = max(label[.firstTextBaseline], value[.firstTextBaseline])
         let labelTop = baseline - label[.firstTextBaseline]
         let valueTop = baseline - value[.firstTextBaseline]
-        return (labelTop, valueTop, max(labelTop + label.height, valueTop + value.height))
+        return Place(
+            labelTop: labelTop, valueTop: valueTop, height: max(labelTop + label.height, valueTop + value.height)
+        )
     }
 }

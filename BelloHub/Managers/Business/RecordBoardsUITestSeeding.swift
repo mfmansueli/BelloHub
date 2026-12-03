@@ -23,6 +23,7 @@ enum RecordBoardsUITestSeeding {
     static let draftRecord = fixed(0x203)
     static let skinField = RecordFieldSetting.customKeyPrefix + "boards-skin"
     static let routineField = RecordFieldSetting.customKeyPrefix + "boards-routine"
+    static let feelingField = RecordFieldSetting.customKeyPrefix + "boards-feeling"
     static let serviceName = "Limpeza de pele profunda"
 
     @MainActor
@@ -46,7 +47,7 @@ enum RecordBoardsUITestSeeding {
         try? await repository.save(deep)
         try? await repository.save(glow)
         for client in clients(words: words, now: now) { _ = try? await repository.save(client) }
-        for visit in visits(deep: deep, glow: glow, now: now) { try? await repository.save(visit) }
+        for visit in visits(deep: deep, glow: glow, words: words, now: now) { try? await repository.save(visit) }
         for record in records(service: deep, words: words, now: now) { try? await repository.save(record) }
     }
 
@@ -83,6 +84,11 @@ enum RecordBoardsUITestSeeding {
                 place: .client
             )
         ]
+        if words.contains("draft") {
+            template.fields.append(RecordFieldSetting(
+                profession: .esthetician, key: feelingField, customName: "Sensação relatada", isOn: true, kind: .text
+            ))
+        }
         template.updatedAt = now
         try? await repository.save(template)
     }
@@ -118,7 +124,9 @@ enum RecordBoardsUITestSeeding {
         ]
     }
 
-    private static func visits(deep: Service, glow: Service, now: Date) -> [Appointment] {
+    private static func visits(deep: Service, glow: Service, words: Set<String>, now: Date) -> [Appointment] {
+        // With a draft, Marina's visit is over and only waits to be finished (10M, 10Q).
+        let marinaStart = now.addingTimeInterval((words.contains("draft") ? -80 : 25) * 60)
         func visit(_ id: UUID, _ client: UUID, _ service: Service, _ start: Date, _ status: AppointmentStatus)
             -> Appointment {
             Appointment(
@@ -128,7 +136,7 @@ enum RecordBoardsUITestSeeding {
             )
         }
         return [
-            visit(marinaVisit, marina, deep, now.addingTimeInterval(25 * 60), .confirmed),
+            visit(marinaVisit, marina, deep, marinaStart, .confirmed),
             visit(juliaVisit, julia, glow, now.addingTimeInterval(115 * 60), .confirmed),
             visit(renataVisit, renata, deep, now.addingTimeInterval(175 * 60), .booked),
             visit(fixed(0x104), julia, glow, day(-58, now), .completed)
@@ -153,14 +161,25 @@ enum RecordBoardsUITestSeeding {
             ))
         }
         if words.contains("draft") {
-            found.append(TreatmentRecord(
-                id: draftRecord, clientID: marina, serviceID: service.id, serviceName: service.name,
-                createdAt: now.addingTimeInterval(-900), performedAt: now.addingTimeInterval(-900), status: .draft,
-                technique: "Limpeza de pele profunda, Extração", productsUsed: ["Ácido mandélico", "Niacinamida"],
-                resultDetail: "Pele mais calma", reaction: "Leve ardência"
-            ))
+            found.append(draft(service: service, now: now))
         }
         return found
+    }
+
+    /// What she felt is a field of hers here, as on the board: the app's own "Reaction" would add its two steps.
+    private static func draft(service: Service, now: Date) -> TreatmentRecord {
+        let start = now.addingTimeInterval(-80 * 60)
+        return TreatmentRecord(
+            id: draftRecord, clientID: marina, appointmentID: marinaVisit, serviceID: service.id,
+            serviceName: service.name, createdAt: start, performedAt: start, status: .draft,
+            technique: "Limpeza de pele profunda, Extração", productsUsed: ["Ácido mandélico", "Niacinamida"],
+            resultDetail: "Pele mais calma",
+            fieldEntries: [
+                RecordFieldEntry(
+                    key: feelingField, name: "Sensação relatada", kind: .text, value: "Leve ardência"
+                )
+            ]
+        )
     }
 
     private static func day(_ days: Int, _ now: Date) -> Date { now.addingTimeInterval(TimeInterval(days * 86_400)) }

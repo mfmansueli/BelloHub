@@ -309,7 +309,7 @@ Next step shown: "+ Adicionar campo" ends each list; changes save at once - ✅
 | Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | the one new-field sheet, place fixed; a field opens its editor (client), where it can be switched off | yes | 🔧 W8 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
 | Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
 | Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |
-| Field editor: name (catalog name read-only), type chips locked after creation, Respostas list, Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
+| Field editor: name (catalog name read-only), type chips locked after creation, the options as list rows written in place (W8, swipe deletes), Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
 States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
 Friction: none known.
 ### 6.14 Client forms  (Health/FormTemplates/)

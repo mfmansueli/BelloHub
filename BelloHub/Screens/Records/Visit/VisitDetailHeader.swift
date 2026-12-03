@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The top of a visit's details (10V, 14O): the day it happened (with a way to set it), the service and where the record
-/// stands. An old record with no visit day says so instead of showing a guessed one.
+/// The top of a visit's details (10V, 14O): the day it happened (with a way to set it), the service and where the
+/// record stands. An old record with no visit day says so instead of showing a guessed one.
 struct VisitDetailHeader: View {
     let record: TreatmentRecord
     let visitDate: RecordVisitDate

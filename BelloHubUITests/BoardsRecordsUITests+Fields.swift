@@ -32,7 +32,11 @@ extension BoardsRecordsUITests {
             screen.app.flip(screen.app.switches["fieldEditor.inUseToggle"].firstMatch)
             screen.tap("fieldEditor.saveButton")
             board("8I", screen, "toast.message.done")
-            screen.tap("recordTemplate.field.custom-boards-skin")
+        }
+        // A field still on: the question offers to turn it off instead.
+        walk { screen in
+            guard screen.settings("more.recordFieldsRow"),
+                  screen.tap("recordTemplate.field.custom-boards-skin") else { return }
             screen.tap("fieldEditor.deleteButton")
             board("8O", screen, "recordTemplate.deleteConfirmButton")
         }

@@ -16,6 +16,9 @@ language, waiting for review.
 | Always remember | `rememberAlways.*` |
 | Visit details and History | `visitDetail.title.on`, `clientRecord.history.visitLine` |
 | Toasts (never a name) | `toast.clientRecord.*`, `toast.recordField.*` |
+| Saved state under the title (waiting for review) | `visitForm.autosave.byItself`, `visitForm.autosave.notSaved` |
+| "Visit saved" and the chips (waiting for review) | `visitForm.next.markDone.detail`, `record.editableUntil.today` |
+| History (waiting for review) | `clientRecord.timeline.kind.reaction` |
 
 ## Words to decide
 
@@ -35,4 +38,5 @@ language, waiting for review.
 
 `clientRecord.remember.title`, `clientRecord.section.info`, `clientRecord.remember.field.editHint`,
 `clientProfile.knowledge.edit`, `visitForm.saved.registered`, `appointment.rememberToday`,
-`clientRecord.history.last`, `recordTemplate.detail.answers`, `reuseVisit.intro.emptyOnly` and the old record-field texts replaced by `recordField.*`.
+`clientRecord.history.last`, `recordTemplate.detail.answers`, `reuseVisit.intro.emptyOnly`, `visitForm.next.markDone.title`,
+`visitDetail.status.draft`, `visitDetail.status.open`, `visitDetail.status.locked` and the old record-field texts replaced by `recordField.*`.

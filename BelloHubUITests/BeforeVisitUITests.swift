@@ -28,5 +28,7 @@ final class BeforeVisitUITests: XCTestCase {
         app.bringIntoView(first)
         first.tap()
         XCTAssertTrue(app.element("appointment.beforeVisit.firstTime").waitToExist(timeout: 10), "no first-time card")
+        XCTAssertTrue(app.element("preVisit.checks").exists || app.scrollUntilExists(app.element("preVisit.checks")))
+        XCTAssertFalse(app.element("preVisit.line.healthForm").exists, "the health form is offered twice")
     }
 }

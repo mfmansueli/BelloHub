@@ -49,15 +49,21 @@ struct FieldOptionsSection: View {
         .focused($focused, equals: index)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        // A long press on a text field places the cursor: no menu. VoiceOver gets Delete from the swipe.
+        // A long press on a text field places the cursor: no menu. The named action is the swipe's twin.
+        .accessibilityAction(named: deleteTitle(number)) { remove(index) }
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-            SwipeDeleteButton(
-                title: Text(spoken: LocalizedStringResource(
-                    "recordField.options.delete", defaultValue: "Delete option \(number)"
-                ), locale: locale),
-                icon: .trash, identifier: "fieldEditor.answer.\(index).delete"
-            ) { remove(index) }
+            Button(role: .destructive) { remove(index) } label: {
+                Label { deleteTitle(number) } icon: { Image(icon: .trash) }
+            }
+            .tint(SwipePalette.destructive)
+            .accessibilityIdentifier("fieldEditor.answer.\(index).delete")
         }
+    }
+
+    private func deleteTitle(_ number: Int) -> Text {
+        Text(spoken: LocalizedStringResource(
+            "recordField.options.delete", defaultValue: "Delete option \(number)"
+        ), locale: locale)
     }
 
     @ViewBuilder
