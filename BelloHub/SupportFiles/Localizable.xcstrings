@@ -155599,6 +155599,186 @@
         }
       }
     },
+    "formSend.notOffered.message" : {
+      "comment" : "Why, and what to do",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قد يكون مؤرشفًا أو بلا أسئلة. يُرجى اختيار نموذج آخر."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vielleicht ist es archiviert oder hat keine Fragen. Wähle ein anderes Formular."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It may be archived or have no questions. Choose another form."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It may be archived or have no questions. Choose another form."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puede estar archivado o no tener preguntas. Elige otro formulario."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puede estar archivado o no tener preguntas. Elige otro formulario."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puede estar archivado o no tener preguntas. Elige otro formulario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il est peut-être archivé ou sans question. Choisissez-en un autre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हो सकता है यह आर्काइव में हो या इसमें सवाल न हों। कोई दूसरा फ़ॉर्म चुनें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mungkin sudah diarsipkan atau belum ada pertanyaannya. Pilih formulir lain."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forse è archiviato o non ha domande. Scegli un altro modulo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ele pode estar arquivado ou sem perguntas. Escolha outro formulário."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pode estar arquivado ou sem perguntas. Escolha outro formulário."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arşivde olabilir ya da sorusu olmayabilir. Başka bir form seçin."
+          }
+        }
+      }
+    },
+    "formSend.notOffered.title" : {
+      "comment" : "Notice on Send form: the form she came with is not in the list any more",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن إرسال هذا النموذج الآن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses Formular kann gerade nicht gesendet werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This form can't be sent now"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This form can't be sent now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulario no se puede enviar ahora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulario no se puede enviar ahora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulario no se puede enviar ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce formulaire ne peut pas être envoyé pour le moment"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ॉर्म अभी नहीं भेजा जा सकता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulir ini tidak bisa dikirim saat ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ora questo modulo non si può inviare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulário não pode ser enviado agora"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulário não pode ser enviado agora"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu form şu an gönderilemiyor"
+          }
+        }
+      }
+    },
     "formSend.notice.message" : {
       "comment" : "Send form info notice: the client answers in a web browser; the answers are sealed and open only on her iPhone (privacy; never 'safe' or 'secure' claims beyond this).",
       "extractionState" : "manual",

@@ -13,6 +13,8 @@ final class FakeFormVersions: FormVersionProviding {
     var stored: [CustomForm]
     private(set) var used: [String] = []
     private(set) var loads = 0
+    /// Her forms cannot be read (a locked iPhone).
+    var loadError: (any Error)?
 
     init(forms: [CustomForm] = [makeSkinForm()], hasPro: Bool = true) {
         stored = forms
@@ -26,6 +28,7 @@ final class FakeFormVersions: FormVersionProviding {
 
     func load() async throws {
         loads += 1
+        if let loadError { throw loadError }
     }
 
     func version(_ version: Int, of formID: UUID) -> CustomForm? {

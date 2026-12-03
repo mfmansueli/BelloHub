@@ -93,7 +93,9 @@ struct ClientDataDeletionServiceTests {
             return try await repository.formLinks()
         })
 
-        await #expect(throws: VaultRepositoryError.unreadable) { try await service.deleteClientData(clientID: clientID) }
+        await #expect(throws: VaultRepositoryError.unreadable) {
+            try await service.deleteClientData(clientID: clientID)
+        }
 
         #expect(try await repository.client(id: clientID) != nil && !service.isDeleting)
         #expect(rig.queue.pending.isEmpty)
