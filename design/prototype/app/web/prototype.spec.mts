@@ -44,7 +44,7 @@ const WORDS: Readonly<Record<string, string>> = {
   Cheeks: 'Bochechas',
   'Around the mouth': 'Em volta da boca',
   'Did a product sting or redden your skin in the last weeks?': 'Algum produto ardeu ou deixou a pele vermelha nas últimas semanas?',
-  'How many glasses of water do you drink a day?': 'Quantos copos de água você bebe por dia?',
+  'How many hours a day are you in the sun?': 'Quantas horas por dia você fica no sol?',
   'Did you start a new product? Which one?': 'Começou a usar um produto novo? Qual?',
   'Optional. Skin that reacts easily, products you avoid, a recent procedure.': 'Opcional. Pele que reage fácil, produtos que você evita, um procedimento recente.',
 };
