@@ -1,33 +1,64 @@
 #!/usr/bin/env python3
 """Usage: scripts/check-professions.py
 
-Checks the profession catalogs in BelloHub/Resources/Professions (docs/07-LOCALIZATION.md section 5): all fourteen
-localizations exist, every profession is present in the same order, every localization has the same keys, every name
-is filled, keys are unique within each kind (services, tags, fields), and every profession preselects at least one service and one record field.
-Quick answers (a field's `tags`, a profession's `reactionTags` and `aftercareTags`) come in the same number as in English,
-each filled, at most 32 characters and once per list (spaces and letter case aside).
-Structure (minutes, follow-up weeks, defaults, colors) must match the English file so a translation cannot change
-behavior. When a language genuinely needs different services (henna brows in `hi`, threading), relax the key check
-for that language here and say why in the commit.
+Two checks.
+
+1. The profession catalogs in BelloHub/Resources/Professions (docs/07-LOCALIZATION.md section 5): all fourteen
+   localizations exist, every profession is present in the same order, every localization has the same keys, every name
+   is filled, keys are unique within each kind (tags, fields), and every profession has a category for its new services
+   and at least one record field on. Quick answers (a field's `tags`, a profession's `reactionTags` and
+   `aftercareTags`) come in the same number as in English, each filled, at most 32 characters and once per list (spaces
+   and letter case aside). Structure (defaults, colors) must match the English file.
+
+2. The suggested services in BelloHub/Resources/Services (docs/07-LOCALIZATION.md section 5.1): 24 countries x 9
+   professions x 6 services = 1,296 suggestions, each a known concept of that profession, once per list, with its minutes;
+   the preselected ones are among the six; every concept is offered somewhere and has a name in all fourteen
+   localizations; regional wordings belong to a country and an offered concept; no two services a professional can see
+   together read the same, even with two professions chosen; follow-up weeks and photo reminders exist only where they
+   came from a service that existed before. `--differences` prints what each country has that the others do not.
 """
 import json
 import os
 import sys
+from itertools import combinations
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DIR = os.path.join(ROOT, "BelloHub", "Resources", "Professions")
+SERVICES = os.path.join(ROOT, "BelloHub", "Resources", "Services")
+REGIONS = os.path.join(ROOT, "BelloHub", "Resources", "Regions", "regions.json")
 LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it", "fr", "de", "tr", "id", "hi", "ar"]
 PROFESSIONS = ["esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "other"]
 COLORS = {"rose", "sage", "peach", "sand"}
 INTAKE = {"healthHistory", "consentForm", "patchTestLog"}
+MARKETS = 24
+SERVICES_EACH = 6
+TOTAL = 1296
+NAME_LIMIT = 48
+LONG_DASH = chr(0x2014)
+SHARP_S = chr(0xDF)
+# The services that existed before the catalog by country keep their follow-up and photo reminder; a new one has none
+# until somebody checks it (nothing is guessed). Changing this list is a product decision.
+CARRIED = {
+    "esthetician.hydra", "esthetician.deep", "esthetician.acne", "esthetician.peel", "hair.cut", "lash.classic",
+    "lash.hybrid", "lash.volume", "lash.lift", "nail.manicure", "nail.pedicure", "nail.gel", "makeup.bridal",
+    "makeup.event", "tattoo.brows", "tattoo.lips", "barber.cut", "barber.beard", "barber.combo", "barber.fade",
+    "massage.relax", "massage.deep",
+}
 
 
-def load(code):
-    path = os.path.join(DIR, f"professions-{code}.json")
+def load(directory, name):
+    path = os.path.join(directory, name)
     if not os.path.exists(path):
         return None
     with open(path, encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def fold(text):
+    return " ".join(text.split()).casefold()
+
+
+# --- The profession catalogs -----------------------------------------------------------------------------------------
 
 
 def shape(data):
@@ -35,7 +66,6 @@ def shape(data):
     return [
         (
             p["id"],
-            [(s["key"], s["minutes"], s["followUpWeeks"], s["selected"], s["photos"]) for s in p["services"]],
             [(t["key"], t["color"], t["selected"]) for t in p["tags"]],
             [(f["key"], f["on"], len(f.get("tags", []))) for f in p["fields"]],
             p["intake"],
@@ -46,15 +76,14 @@ def shape(data):
     ]
 
 
-def main():
-    errors = []
-    reference = load("en")
+def check_professions(errors):
+    reference = load(DIR, "professions-en.json")
     if reference is None:
-        print("error: professions-en.json is missing", file=sys.stderr)
-        sys.exit(1)
+        errors.append("professions-en.json is missing")
+        return
     expected = shape(reference)
     for code in LOCALIZATIONS:
-        data = load(code)
+        data = load(DIR, f"professions-{code}.json")
         if data is None:
             errors.append(f"missing: professions-{code}.json")
             continue
@@ -64,24 +93,24 @@ def main():
             errors.append(f"{code}: professions are not {PROFESSIONS}")
             continue
         if shape(data) != expected:
-            errors.append(f"{code}: structure (keys, minutes, weeks, defaults, colors, answer counts) differs from en")
-        # Keys are unique within a kind (a service and a tag may both be `makeup.bridal`): selections are kept per kind.
-        seen = {"services": set(), "tags": set(), "fields": set()}
+            errors.append(f"{code}: structure (keys, defaults, colors, answer counts) differs from en")
+        # Keys are unique within a kind: selections are kept per kind.
+        seen = {"tags": set(), "fields": set()}
         for p in data["professions"]:
-            for field in ("name", "plural"):
-                if not p[field].strip():
+            for field in ("name", "plural", "serviceCategory"):
+                if not p.get(field, "").strip():
                     errors.append(f"{code}/{p['id']}: empty {field}")
-            for kind in ("services", "tags", "fields"):
+            if "services" in p:
+                errors.append(f"{code}/{p['id']}: services live in BelloHub/Resources/Services now")
+            for kind in ("tags", "fields"):
                 for item in p[kind]:
                     if not item["name"].strip():
                         errors.append(f"{code}/{item['key']}: empty name")
-                    if len(item["name"]) > 48:
-                        errors.append(f"{code}/{item['key']}: name longer than 48 characters")
+                    if len(item["name"]) > NAME_LIMIT:
+                        errors.append(f"{code}/{item['key']}: name longer than {NAME_LIMIT} characters")
                     if item["key"] in seen[kind]:
                         errors.append(f"{code}: duplicate {kind} key {item['key']}")
                     seen[kind].add(item["key"])
-            if not any(s["selected"] for s in p["services"]):
-                errors.append(f"{code}/{p['id']}: no preselected service")
             if not any(f["on"] for f in p["fields"]):
                 errors.append(f"{code}/{p['id']}: no record field on")
             if any(t["color"] not in COLORS for t in p["tags"]):
@@ -90,19 +119,169 @@ def main():
             lists += [(f"{p['id']}.reactionTags", p.get("reactionTags", [])),
                       (f"{p['id']}.aftercareTags", p.get("aftercareTags", []))]
             for name, answers in lists:
-                folded = [" ".join(a.split()).lower() for a in answers]
+                folded = [fold(a) for a in answers]
                 if any(not a.strip() or len(a) > 32 for a in answers):
                     errors.append(f"{code}/{name}: a quick answer is empty or longer than 32 characters")
                 if len(set(folded)) != len(folded):
                     errors.append(f"{code}/{name}: a quick answer repeats")
             if not set(p["intake"]) <= INTAKE:
                 errors.append(f"{code}/{p['id']}: unknown intake item")
-            if any(s["category"].strip() == "" for s in p["services"]):
-                errors.append(f"{code}/{p['id']}: empty category")
+
+
+# --- The suggested services by country -------------------------------------------------------------------------------
+
+
+def app_regions():
+    """The countries the app offers."""
+    with open(REGIONS, encoding="utf-8") as handle:
+        return {region["code"] for region in json.load(handle)}
+
+
+def check_structure(data, errors):
+    concepts, retired, aliases = data["concepts"], data["retired"], data["aliases"]
+    for key, concept in concepts.items():
+        if concept["profession"] not in PROFESSIONS or key.split(".")[0] != concept["profession"]:
+            errors.append(f"{key}: profession is {concept['profession']}")
+        if concept["followUpWeeks"] is not None and key not in CARRIED:
+            errors.append(f"{key}: follow-up weeks nobody checked")
+        if concept["photos"] and key not in CARRIED:
+            errors.append(f"{key}: a photo reminder nobody checked")
+    if set(concepts) & set(retired) or set(concepts) & set(aliases) or set(retired) & set(aliases):
+        errors.append("a key is in two of concepts, retired and aliases: a removed key is never used again")
+    for old, new in aliases.items():
+        if new not in concepts:
+            errors.append(f"alias {old} points to {new}, which does not exist")
+    markets = data["markets"]
+    if len(markets) != MARKETS:
+        errors.append(f"{len(markets)} countries, not {MARKETS}")
+    if set(markets) != app_regions():
+        errors.append(f"countries differ from regions.json: {sorted(set(markets) ^ app_regions())}")
+    total, used = 0, set()
+    for region, market in markets.items():
+        if market["localization"] not in LOCALIZATIONS:
+            errors.append(f"{region}: unknown localization {market['localization']}")
+        if list(market["professions"]) != PROFESSIONS:
+            errors.append(f"{region}: professions are not {PROFESSIONS}")
+            continue
+        for profession, entry in market["professions"].items():
+            keys = [s["key"] for s in entry["services"]]
+            total += len(keys)
+            used |= set(keys)
+            where = f"{region}/{profession}"
+            if len(keys) != SERVICES_EACH or len(set(keys)) != len(keys):
+                errors.append(f"{where}: {len(set(keys))} different services, not {SERVICES_EACH}")
+            for service in entry["services"]:
+                if concepts.get(service["key"], {}).get("profession") != profession:
+                    errors.append(f"{where}: {service['key']} is not a service of {profession}")
+                minutes = service["minutes"]
+                if not isinstance(minutes, int) or not 5 <= minutes <= 480 or minutes % 5:
+                    errors.append(f"{where}/{service['key']}: {minutes} minutes")
+            selected = entry["selected"]
+            if not 1 <= len(selected) <= 2 or len(set(selected)) != len(selected) or not set(selected) <= set(keys):
+                errors.append(f"{where}: preselected services are not one or two of the six")
+    if total != TOTAL:
+        errors.append(f"{total} suggestions, not {TOTAL}")
+    for key in sorted(set(concepts) - used):
+        errors.append(f"{key}: no country offers it")
+    for code in LOCALIZATIONS:
+        if data["fallbackRegions"].get(code) not in markets:
+            errors.append(f"{code}: no country to fall back to")
+
+
+def shown_name(key, code, region, names):
+    regional = names[code]["regional"].get(region, {})
+    return regional.get(key) or names[code]["names"].get(key, "")
+
+
+def check_names(data, errors):
+    names = {}
+    for code in LOCALIZATIONS:
+        entry = load(SERVICES, f"service-names-{code}.json")
+        if entry is None:
+            errors.append(f"missing: service-names-{code}.json")
+            return
+        names[code] = entry
+        if entry.get("localization") != code:
+            errors.append(f"service-names-{code}: 'localization' says {entry.get('localization')}")
+        if list(entry["names"]) != list(data["concepts"]):
+            errors.append(f"{code}: service names are not the {len(data['concepts'])} services, in their order")
+        if set(entry["retired"]) != set(data["retired"]):
+            errors.append(f"{code}: names of retired services differ")
+        for key in entry["sharedNames"]:
+            if key not in data["concepts"]:
+                errors.append(f"{code}: shared name of {key}, which does not exist")
+        for region, wording in entry["regional"].items():
+            market = data["markets"].get(region)
+            if market is None:
+                errors.append(f"{code}: wording for {region}, which is not a country of the app")
+                continue
+            offered = {s["key"] for p in market["professions"].values() for s in p["services"]}
+            for key in sorted(set(wording) - offered):
+                errors.append(f"{code}/{region}: wording for {key}, which {region} does not offer")
+        for table in [entry["names"], entry["sharedNames"], entry["retired"], *entry["regional"].values()]:
+            for key, name in table.items():
+                if not name.strip() or name != " ".join(name.split()):
+                    errors.append(f"{code}/{key}: empty name or stray spaces")
+                if len(name) > NAME_LIMIT:
+                    errors.append(f"{code}/{key}: name longer than {NAME_LIMIT} characters")
+                if LONG_DASH in name:
+                    errors.append(f"{code}/{key}: a long dash in the name")
+    check_no_twins(data, names, errors)
+
+
+def check_no_twins(data, names, errors):
+    """What she sees together never reads the same: two services of one profession, or of two she chose (then one of
+    them takes its shared wording)."""
+    for code in LOCALIZATIONS:
+        shared = names[code]["sharedNames"]
+        for region, market in data["markets"].items():
+            lists = {
+                p: {s["key"]: shown_name(s["key"], code, region, names) for s in entry["services"]}
+                for p, entry in market["professions"].items()
+            }
+            for profession, rows in lists.items():
+                if len({fold(n) for n in rows.values()}) != len(rows):
+                    errors.append(f"{code}/{region}/{profession}: two services read the same")
+                if code == "de" and region == "CH" and any(SHARP_S in n for n in rows.values()):
+                    errors.append(f"de/CH/{profession}: Switzerland writes ss")
+            for left, right in combinations(PROFESSIONS, 2):
+                taken = {fold(n) for n in [*lists[left].values(), *lists[right].values()]}
+                for a, name in lists[left].items():
+                    for b, other in lists[right].items():
+                        if fold(name) != fold(other):
+                            continue
+                        wording = shared.get(b) or shared.get(a)
+                        if not wording or fold(wording) in taken:
+                            errors.append(f"{code}/{region}: {a} and {b} read the same and nothing parts them")
+
+
+def differences(data):
+    """Services only some countries offer, so a difference between markets is always on purpose."""
+    for profession in PROFESSIONS:
+        offered = {r: {s["key"] for s in m["professions"][profession]["services"]} for r, m in data["markets"].items()}
+        common = set.intersection(*offered.values())
+        print(f"{profession}: everywhere {sorted(common)}")
+        for region, keys in offered.items():
+            print(f"  {region}: {sorted(keys - common)}")
+
+
+def main():
+    errors = []
+    check_professions(errors)
+    data = load(SERVICES, "service-markets.json")
+    if data is None:
+        errors.append("service-markets.json is missing")
+    else:
+        check_structure(data, errors)
+        check_names(data, errors)
     if errors:
         print("\n".join(f"error: {e}" for e in errors), file=sys.stderr)
         sys.exit(1)
+    if "--differences" in sys.argv:
+        differences(data)
     print(f"{len(LOCALIZATIONS)} profession catalogs, {len(PROFESSIONS)} professions each: ok", file=sys.stderr)
+    print(f"{MARKETS} countries x {len(PROFESSIONS)} professions x {SERVICES_EACH} services = {TOTAL} suggestions, "
+          f"{len(data['concepts'])} services named in {len(LOCALIZATIONS)} localizations: ok", file=sys.stderr)
 
 
 if __name__ == "__main__":
