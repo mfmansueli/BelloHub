@@ -6,10 +6,10 @@
 import SwiftUI
 
 /// "Add correction" (and, while a record is still open, "Edit"), on the kit's change sheet (D126, the approved
-/// prototype's "Correct"): the field as chips, what it should say, the before → after block with "Nothing changes until
-/// you confirm", and for a locked record the reason, with three quick reasons as chips under it. Once a record is
-/// locked the original never changes: the new text is saved as a correction with the reason, logged with date and
-/// time. While it is open the text is replaced.
+/// prototype's "Correct"): the field as a list with a check, what it should say, the before → after block with
+/// "Nothing changes until you confirm", and for a locked record the reason, with three quick reasons as a list under
+/// it. Once a record is locked the original never changes: the new text is saved as a correction with the reason,
+/// logged with date and time. While it is open the text is replaced.
 struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     let viewModel: Model
     /// The field she tapped while the text of another was typed and not saved.
@@ -59,7 +59,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             )
             .accessibilityIdentifier("recordHistory.correction.saveError")
         }
-        fieldChips(draft)
+        fieldList(draft)
         BelloNoteField(
             title: Text("recordHistory.correction.newValue"),
             text: Binding(get: { draft.newValue }, set: { viewModel.draft?.newValue = $0 }),
@@ -67,8 +67,8 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
         )
     }
 
-    /// Which field, as chips (the prototype): every field the record can correct, one tap each.
-    private func fieldChips(_ draft: RecordCorrectionDraft) -> some View {
+    /// Which field, as a list with a check (D163, V3): every field the record can correct, one tap each.
+    private func fieldList(_ draft: RecordCorrectionDraft) -> some View {
         let fields = viewModel.editableFields
         return OptionCheckList(
             title: Text("recordHistory.correction.field"),

@@ -86,7 +86,7 @@ final class RecordUITests: XCTestCase {
         // Nothing is chosen for her (CLI-05): the save waits for a symptom and a severity.
         XCTAssertFalse(app.buttons["incident.saveButton"].isEnabled, "an incident with nothing chosen was savable")
         app.selectChip("incident.symptom.swelling")
-        app.selectSegment(1, in: "incident.severityPicker") // moderate
+        app.selectChip("incident.severity.moderate")
         app.tapButton("incident.saveButton")
 
         XCTAssertTrue(app.element("incident.saved").waitToExist(timeout: 10))
@@ -110,7 +110,7 @@ final class RecordUITests: XCTestCase {
         app.tapButton("incidentDetail.editButton")
         XCTAssertTrue(app.element("incidentDetail.editForm").waitToExist(timeout: 5))
         app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")
-        app.selectSegment(2, in: "incidentDetail.edit.severityPicker") // severe
+        app.selectChip("incidentDetail.edit.severity.severe")
         app.tapButton("incidentDetail.edit.saveButton")
         XCTAssertTrue(app.element("incidentDetail.what").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))

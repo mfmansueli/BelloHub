@@ -30,6 +30,18 @@ struct IncidentRulesTests {
         #expect(IncidentRules.canSave(draft) == false)
     }
 
+    @Test("The next thing to choose is what happened, then how strong it was, then nothing")
+    func next() {
+        var draft = IncidentDraft()
+        #expect(IncidentRules.next(draft) == .symptoms)
+        draft.severity = .mild
+        #expect(IncidentRules.next(draft) == .symptoms)
+        draft.symptoms = [.redness]
+        #expect(IncidentRules.next(draft) == nil)
+        draft.severity = nil
+        #expect(IncidentRules.next(draft) == .severity)
+    }
+
     @Test("The incident carries the choices in a fixed order, locks 24 hours later and keeps the visit")
     func incidentContent() {
         let visit = UUID()

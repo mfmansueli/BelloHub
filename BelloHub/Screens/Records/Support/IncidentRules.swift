@@ -13,6 +13,18 @@ enum IncidentRules {
         !draft.symptoms.isEmpty && draft.severity != nil
     }
 
+    /// What a note cannot be saved without, in the order of its line.
+    enum Part: Equatable {
+        case symptoms
+        case severity
+    }
+
+    /// What she still has to choose, first things first; nil when the note can be saved.
+    static func next(_ draft: IncidentDraft) -> Part? {
+        if draft.symptoms.isEmpty { return .symptoms }
+        return draft.severity == nil ? .severity : nil
+    }
+
     /// `resolve` turns a title into the text in her language; the vault keeps those words, encrypted, as she read them.
     /// Her notes go after the symptoms, so one field holds what happened.
     static func incident(

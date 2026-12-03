@@ -20,7 +20,7 @@ struct SavedRecap: View {
             DisclosureGroup(isExpanded: $isOpen) {
                 list(rows).padding(.top, Spacing.sm)
             } label: {
-                Text("visitForm.saved.summary").font(Typography.section).foregroundStyle(Palette.ink)
+                Text("visitForm.saved.summary").font(Typography.emphasis).foregroundStyle(Palette.ink)
                     .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                     .accessibilityIdentifier("treatmentFlow.saved.summaryToggle")
             }

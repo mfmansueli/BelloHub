@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The body of 4.9: a clear, neutral note of a reaction (what happened, how serious, where, what she did, the visit it
-/// belongs to), saved to the client's record. After saving it offers a check visit, which opens the agenda's new
-/// appointment sheet for the same client.
+/// The body of 4.9: a clear, neutral note of a reaction on a line (D163, V2: what happened, how serious, where, what
+/// she did, the visit it belongs to), saved to the client's record. After saving it offers a check visit, which opens
+/// the agenda's new appointment sheet for the same client.
 struct IncidentContentView: View {
     @State private var viewModel: IncidentViewModel
     @State private var agendaSheet: AgendaSheet?
@@ -28,7 +28,7 @@ struct IncidentContentView: View {
     var body: some View {
         NavigationStack {
             content
-                .background(Palette.bg)
+                .onClientMist(viewModel.clientID)
                 .navigationTitle(Text("incident.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -73,16 +73,7 @@ struct IncidentContentView: View {
                     .accessibilityIdentifier("incident.saveError")
                 }
                 clientRow
-                symptoms
-                severity
-                area
-                actions
-                visit
-                BelloNoteField(
-                    title: Text("incident.notes"), text: $viewModel.draft.notes, prompt: "incident.notesPrompt",
-                    isSensitive: true, identifier: "incident.notesField"
-                )
-                followUp
+                line
                 FooterNote(text: "incident.lockNote", icon: .lock)
             }
             .padding(.horizontal, Spacing.gutter)
@@ -102,28 +93,52 @@ struct IncidentContentView: View {
         }
     }
 
+    /// Each part with its dot: orange on what she still has to choose, so the next step is the first thing seen.
+    private var line: some View {
+        let draft = viewModel.draft
+        return VStack(alignment: .leading, spacing: 0) {
+            IncidentLineSection(title: "incident.what", dot: dot(.symptoms, isFilled: !draft.symptoms.isEmpty)) {
+                symptoms
+            }
+            IncidentLineSection(title: "incident.severity", dot: dot(.severity, isFilled: draft.severity != nil)) {
+                IncidentSeverityList(
+                    severity: $viewModel.draft.severity, identifierPrefix: "incident.severity"
+                )
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("incident.severityPicker")
+            }
+            IncidentLineSection(title: "incident.area", dot: dot(nil, isFilled: draft.area != nil)) { area }
+            IncidentLineSection(title: "incident.did", dot: dot(nil, isFilled: !draft.actions.isEmpty)) { actions }
+            IncidentLineSection(dot: dot(nil, isFilled: draft.recordID != nil)) { visit }
+            IncidentLineSection(dot: dot(nil, isFilled: !draft.notes.isEmpty)) {
+                BelloNoteField(
+                    title: Text("incident.notes"), text: $viewModel.draft.notes, prompt: "incident.notesPrompt",
+                    isSensitive: true, identifier: "incident.notesField"
+                )
+            }
+            IncidentLineSection(dot: dot(nil, isFilled: draft.followUp), isLast: true) {
+                followUp
+            }
+        }
+    }
+
+    private func dot(_ part: IncidentRules.Part?, isFilled: Bool) -> TimelineDot {
+        if isFilled { return .area(.clients) }
+        return part != nil && part == IncidentRules.next(viewModel.draft) ? .open : .hollow
+    }
+
     private var symptoms: some View {
         OptionCheckList(
             title: Text("incident.what"), options: IncidentSymptom.allCases.map(\.rawValue),
             isSelected: { raw in viewModel.draft.symptoms.contains { $0.rawValue == raw } },
             label: { IncidentSymptom(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
             identifier: { "incident.symptom.\($0)" },
-            onTap: { if let symptom = IncidentSymptom(rawValue: $0) { viewModel.toggle(symptom) } }
+            onTap: { if let symptom = IncidentSymptom(rawValue: $0) { viewModel.toggle(symptom) } },
+            showsTitle: false
         )
     }
 
-    /// Three peers (D108 rule 3): segmented; the inline menu at the accessibility text sizes.
-    private var severity: some View {
-        // None is chosen for her (CLI-05): no segment is on until she picks one; the menu row reads "Choose".
-        SegmentedChoiceRow(
-            title: "incident.severity", selection: $viewModel.draft.severity,
-            options: IncidentSeverity.allCases.map(Optional.some),
-            label: { $0?.title.resolved(in: locale) ?? LocalizedStringResource("choice.choose").resolved(in: locale) },
-            identifier: "incident.severityPicker"
-        )
-    }
-
-    /// Five fixed places, optional: chips like the prototype's reaction sheet; tapping the chosen one clears it.
+    /// Five fixed places, optional; tapping the chosen one clears it.
     private var area: some View {
         OptionCheckList(
             title: Text("incident.area"), options: IncidentArea.allCases.map(\.rawValue),
@@ -133,8 +148,10 @@ struct IncidentContentView: View {
             onTap: { tapped in
                 let chosen = OptionChipsRules.tappedSingle(tapped, current: viewModel.draft.area?.rawValue)
                 viewModel.draft.area = chosen.flatMap(IncidentArea.init(rawValue:))
-            }
+            },
+            showsTitle: false
         )
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("incident.areaPicker")
     }
 
@@ -144,7 +161,8 @@ struct IncidentContentView: View {
             isSelected: { raw in viewModel.draft.actions.contains { $0.rawValue == raw } },
             label: { IncidentAction(rawValue: $0)?.title.resolved(in: locale) ?? $0 },
             identifier: { "incident.action.\($0)" },
-            onTap: { if let action = IncidentAction(rawValue: $0) { viewModel.toggle(action) } }
+            onTap: { if let action = IncidentAction(rawValue: $0) { viewModel.toggle(action) } },
+            showsTitle: false
         )
     }
 
@@ -158,6 +176,7 @@ struct IncidentContentView: View {
             visitList
         }
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
     }
 
     private var visitList: some View {
@@ -196,18 +215,23 @@ struct IncidentContentView: View {
             isOn: $viewModel.draft.followUp, identifier: "incident.followUpToggle"
         )
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
     }
 
     private var saveBar: some View {
-        FlowBottomBar {
-            Button { viewModel.save() } label: { Text("incident.save") }
-                .buttonStyle(.belloPrimary)
-                .buttonLoading(viewModel.isWorking)
-                // The choices only: while it saves, the loading button ignores taps without looking greyed out.
-                .disabled(!IncidentRules.canSave(viewModel.draft))
-                .accessibilityIdentifier("incident.saveButton")
-            if !IncidentRules.canSave(viewModel.draft) {
-                Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
+        FloatingDock {
+            VStack(spacing: Spacing.xs) {
+                Button { viewModel.save() } label: { Text("incident.save") }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isWorking)
+                    // The choices only: while it saves, the loading button ignores taps without looking greyed out.
+                    .disabled(!IncidentRules.canSave(viewModel.draft))
+                    .accessibilityIdentifier("incident.saveButton")
+                if !IncidentRules.canSave(viewModel.draft) {
+                    Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
     }

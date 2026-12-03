@@ -95,7 +95,7 @@ extension PrototypeShotsUITests {
             screen.waits("incident.form")
             screen.swipeDown()
             screen.tap("incident.symptom.swelling")
-            screen.segment("incident.severityPicker", 1)
+            screen.tap("incident.severity.moderate")
             screen.tap("incident.saveButton")
             screen.shot("FC-27", "incident.saved")
             screen.tap("incident.doneButton")
