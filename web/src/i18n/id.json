@@ -488,7 +488,7 @@
   "phone.country.button": "Negara: {country}, {code}",
   "phone.country.code": "Kode negara {code}. Pilih negaranya.",
   "phone.country.none": "Pilih negara",
-  "phone.country.ownCode": "Nomor ini diawali {code}. Hapus kode ini untuk memilih negara lain.",
+  "phone.country.ownCode": "Nomor ini diawali dengan {code}. Hapus kode ini untuk memilih negara lain.",
   "phone.err.empty": "Tulis nomor telepon.",
   "phone.err.extra": "Tulis nomornya saja, tanpa ekstensi atau teks lain.",
   "phone.err.incomplete": "Nomor belum lengkap.",

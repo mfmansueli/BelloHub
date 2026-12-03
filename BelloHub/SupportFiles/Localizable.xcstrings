@@ -250784,7 +250784,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يبدأ الرقم بـ %@. احذف هذا الرمز لاختيار بلد آخر."
+            "value" : "يبدأ الرقم بـ %@. يُرجى حذف هذا الرمز لاختيار بلد آخر."
           }
         },
         "de" : {
@@ -250838,7 +250838,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomor ini diawali %@. Hapus kode ini untuk memilih negara lain."
+            "value" : "Nomor ini diawali dengan %@. Hapus kode ini untuk memilih negara lain."
           }
         },
         "it" : {

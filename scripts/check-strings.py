@@ -52,7 +52,7 @@ MIXED_ADDRESS: set[str] = set()
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
 ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
 H = "[ً-ْ]*"  # any harakat (shadda included) between two letters
-COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
+COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احذفي?(?![{ARABIC}])|احتفظ(?=\s+ب(هذ|ال)))"
                     rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])"
                     # w5-left (docs/07 §4.7): "Before you start" is قبل البدء; the client "if you are late" is عند التأخر.
                     rf"|قبل\s+أن\s+تبدأ(?![{ARABIC}])|إذا\s+تأخرت(?![{ARABIC}])"
