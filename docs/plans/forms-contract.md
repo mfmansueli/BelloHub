@@ -56,9 +56,9 @@ only together.
   library order), `versions(of:)`, `version(_:of:)`, `load()`, `save(_ draft:) async throws -> CustomForm` (applies
   `edited`), `markUsed(formID:version:) async throws -> CustomForm`, `templates` (`FormTemplateLibrary` for her
   professions and language), `copy(templateKey:)`.
-- Wave 8: `archive` / `restore` (`archivedAt` on the current version), `duplicate` (new form, new ids, kept as a draft
-  at once), and drafts (`customFormDrafts`, `saveDraft`, `discardDraft`; vault kind `customFormDraft`). Saving a form
-  removes its draft in the same write.
+- Wave 8: `setArchived` (`archivedAt` on the current version), `duplicateDraft` (new form, new ids, kept as a draft at
+  once), and drafts (`drafts`, `keep`, `forgetDraft`; vault kind `customFormDraft`). Saving a form removes its draft
+  right after the form is stored.
 - Pro: `FormsAccess` (pure, from `SubscriptionState`): `canCreate`, `canEdit`, `canSend` need an active plan; reading,
   exporting, previewing and links already sent are never locked; the health form is always free (D121).
 

@@ -28,6 +28,7 @@ import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessagePro } from '../../components/MessagePro';
+import { useBringIntoView } from '../../lib/useBringIntoView';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
@@ -69,6 +70,7 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
+  const problemRef = useBringIntoView(sealFailed || failure);
   const [done, setDone] = useState(false);
   // FORMS-B: the link took another answer meanwhile (one per link).
   const [answered, setAnswered] = useState(false);
@@ -206,13 +208,17 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
       </fieldset>
 
       {sealFailed ? (
-        <div class="stack-sm">
+        <div class="stack-sm" ref={problemRef}>
           <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
           <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
         </div>
       ) : null}
       {/* D125: one card says both what did not happen and why (the separate hint line under it repeated "try again"). */}
-      <ErrorNotice error={failure} title={t('cl4.err.send')} />
+      {failure === null ? null : (
+        <div ref={problemRef}>
+          <ErrorNotice error={failure} title={t('cl4.err.send')} />
+        </div>
+      )}
 
       <p class="well well-icon">
         <Icon name="lock" />
