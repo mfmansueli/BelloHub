@@ -24,7 +24,7 @@ struct FormsLibraryContentView: View {
                     Skeleton(height: 160, cornerRadius: Radius.card)
                 } else if viewModel.isEmpty {
                     emptyState
-                } else {
+                } else if viewModel.hasLoaded {
                     FormsLibraryList(viewModel: viewModel)
                 }
                 healthForm

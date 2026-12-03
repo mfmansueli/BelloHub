@@ -25,6 +25,12 @@ struct FormLinksContentView: View {
                     if viewModel.waiting.isEmpty, viewModel.ended.isEmpty { empty }
                     section(waitingTitle, links: viewModel.waiting)
                     section(Text("formLinks.ended"), links: viewModel.ended)
+                } else if viewModel.failed {
+                    ErrorNotice(
+                        message: LocalizedStringResource("formSend.error.load").resolved(in: locale),
+                        actionTitle: "health.retry", action: viewModel.reload
+                    )
+                    .accessibilityIdentifier("formLinks.error")
                 } else {
                     Skeleton(height: 160, cornerRadius: Radius.card)
                 }

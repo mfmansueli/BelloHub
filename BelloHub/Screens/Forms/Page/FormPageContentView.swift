@@ -99,7 +99,10 @@ struct FormPageContentView: View {
 
     private func rows(_ form: CustomForm) -> some View {
         ListCard {
-            row(icon: .link, title: "forms.page.links", detail: Text(verbatim: linksText), id: "formPage.links") {
+            row(
+                icon: .link, title: "forms.page.links", detail: linksText.map { Text(verbatim: $0) },
+                id: "formPage.links"
+            ) {
                 viewModel.host.route = .links(formID: form.formID)
             }
             row(
@@ -118,7 +121,7 @@ struct FormPageContentView: View {
     }
 
     private func row(
-        icon: Icon, title: LocalizedStringKey, detail: Text, id: String, action: @escaping () -> Void
+        icon: Icon, title: LocalizedStringKey, detail: Text?, id: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             SettingsRow(icon: icon, tint: .neutral, title: Text(title), subtitle: detail, showsChevron: true)
@@ -127,13 +130,14 @@ struct FormPageContentView: View {
         .accessibilityIdentifier(id)
     }
 
-    private var linksText: String {
-        let waiting = viewModel.waitingLinks
+    /// Nothing while the links are not known.
+    private var linksText: String? {
+        guard let waiting = viewModel.waitingLinks, let count = viewModel.linkCount else { return nil }
         if waiting > 0 {
             return LocalizedStringResource("forms.page.links.waiting", defaultValue: "\(waiting) waiting for an answer")
                 .resolved(in: locale)
         }
-        return words(viewModel.linkCount > 0 ? "forms.page.links.noneWaiting" : "forms.page.links.none")
+        return words(count > 0 ? "forms.page.links.noneWaiting" : "forms.page.links.none")
     }
 
     // MARK: - Bar

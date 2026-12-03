@@ -38,6 +38,24 @@ struct FormsLibraryViewModelTests {
         #expect(viewModel.planEnded)
     }
 
+    @Test("Not read yet is not empty: the templates of a first visit show only once she is known to have no form")
+    func emptyOnlyOnceRead() async {
+        let viewModel = makeViewModel()
+        #expect(viewModel.isLoading && !viewModel.isEmpty)
+        await viewModel.load()
+        #expect(!viewModel.isLoading && viewModel.isEmpty)
+    }
+
+    @Test("A first reading that fails says so and is not an empty library")
+    func firstReadingFails() async {
+        let viewModel = FormsLibraryViewModel(
+            forms: FormsService(vault: VaultService(repository: nil), subscription: makeSubscriptionService()),
+            professions: { [.esthetician] }, localization: .en
+        )
+        await viewModel.load()
+        #expect(viewModel.errorMessage != nil && !viewModel.isEmpty && !viewModel.isLoading)
+    }
+
     @Test("A plan not known yet is never said to have ended")
     func unknownPlan() async throws {
         try await repository.save(makeSkinForm())
