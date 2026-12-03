@@ -54,7 +54,8 @@ enum RecordExportSelector {
         let health = RecordExportContent.Health(
             allergies: client.allergies, sensitivities: client.sensitivities,
             importantNote: isDoctor ? client.importantNote : nil,
-            rememberedLines: isDoctor ? client.rememberedLines ?? [] : []
+            rememberedLines: isDoctor ? RememberedLines.dated(of: client) : [],
+            fields: isDoctor ? client.fieldEntries ?? [] : []
         )
         return health.isEmpty ? nil : health
     }

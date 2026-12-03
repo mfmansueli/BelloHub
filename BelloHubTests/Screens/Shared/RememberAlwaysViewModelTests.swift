@@ -68,6 +68,22 @@ struct RememberAlwaysViewModelTests {
         #expect(!world.probe.spoken.contains { $0.contains("Ana") })
     }
 
+    @Test("A visit with no day of its own takes the day of its booking, not the day it was written")
+    func bookingDay() async throws {
+        let world = try await makeWorld()
+        let booking = makeAppointment(clientID: world.client.id, daysFromNow: -9)
+        await world.repository.save(booking)
+        let late = TreatmentRecord(
+            clientID: world.client.id, appointmentID: booking.id, serviceName: "Peel", createdAt: TestClock.now,
+            reaction: "Slight redness"
+        )
+        try await world.repository.save(late)
+        let model = makeModel(late.id, world.repository, world.probe)
+        await model.load()
+        await model.tapAsync(try #require(model.candidates.first))
+        #expect(await world.storedClient()?.rememberedLines?.map(\.since) == [booking.startsAt])
+    }
+
     @Test("Tapping it again, or Undo, takes the line out")
     func undo() async throws {
         let world = try await makeWorld()

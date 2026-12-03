@@ -31,8 +31,15 @@ enum RememberedLines {
     /// Everything remembered about the client, the undated text first, then the dated lines, oldest first.
     static func items(of client: Client) -> [Item] {
         let note = cleaned(client.importantNote ?? "")
-        let lines = (client.rememberedLines ?? []).filter { !cleaned($0.text).isEmpty }
-        return (note.isEmpty ? [] : [.note(note)]) + lines.map(Item.line)
+        return (note.isEmpty ? [] : [.note(note)]) + dated(of: client).map(Item.line)
+    }
+
+    /// The dated lines, oldest first, however they were stored: a line kept from an old visit or a merge comes after
+    /// newer ones in the list.
+    static func dated(of client: Client) -> [RememberedLine] {
+        (client.rememberedLines ?? []).filter { !cleaned($0.text).isEmpty }.enumerated()
+            .sorted { ($0.element.since, $0.offset) < ($1.element.since, $1.offset) }
+            .map(\.element)
     }
 
     /// The client with `text` remembered since `since`; unchanged when it is blank or already there.
@@ -91,7 +98,7 @@ enum RememberedLines {
         return result
     }
 
-    /// Where a line sits among the dated ones, to put it back by Undo.
+    /// Where a line sits in the stored list, to put it back by Undo.
     static func index(of item: Item, in client: Client) -> Int {
         guard case .line(let line) = item else { return 0 }
         return client.rememberedLines?.firstIndex { $0.id == line.id } ?? 0

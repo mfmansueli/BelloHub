@@ -9,9 +9,10 @@ extension VisitDetailViewModel {
     /// The sheet closed after keeping a line: the pill says so, with Undo (14D).
     func remembered(_ line: RememberedLine?) {
         guard let line else { return }
+        // Held until the toast goes: Undo is still there once she leaves this page, and must still take the line out.
         toasts.showOnReturn(
             ClientRecordToast.remembered.message,
-            action: ToastAction(.undo) { [weak self] in Task { await self?.forgetAsync(line) } }
+            action: ToastAction(.undo) { [self] in Task { await forgetAsync(line) } }
         )
     }
 
@@ -23,7 +24,7 @@ extension VisitDetailViewModel {
             try await repository.save(RememberedLines.removing(.line(line), from: fresh))
             toasts.show(ClientRecordToast.forgotten.message)
         } catch {
-            let again = ToastAction(.tryAgain) { [weak self] in Task { await self?.forgetAsync(line) } }
+            let again = ToastAction(.tryAgain) { [self] in Task { await forgetAsync(line) } }
             toasts.show(ClientRecordToast.notForgotten.message, kind: .problem, action: again)
         }
     }

@@ -34,7 +34,7 @@ struct ImportantToKnow: Hashable, Sendable {
     let sensitivities: [String]
     let fields: [FieldEntry]
     let note: String?
-    /// The dated lines she remembers always, after the note, in her order.
+    /// The dated lines she remembers always, after the note, oldest first.
     let lines: [String]
 
     init(
@@ -57,7 +57,7 @@ struct ImportantToKnow: Hashable, Sendable {
     init(_ client: Client, fields: [FieldEntry] = []) {
         self.init(
             allergies: client.allergies, sensitivities: client.sensitivities, fields: fields,
-            note: client.importantNote, lines: (client.rememberedLines ?? []).map(\.text)
+            note: client.importantNote, lines: RememberedLines.dated(of: client).map(\.text)
         )
     }
 

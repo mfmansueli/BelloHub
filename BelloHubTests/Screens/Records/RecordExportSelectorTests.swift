@@ -26,6 +26,7 @@ struct RecordExportSelectorTests {
         client.sensitivities = ["Fragrance"]
         client.importantNote = "Prefers a quiet room"
         client.rememberedLines = [RememberedLine(text: "Mild stinging", since: TestClock.days(-20))]
+        client.fieldEntries = [makeFieldEntry(value: "Soap")]
         self.client = client
         recent = makeRecord(clientID: client.id, createdAt: TestClock.days(-20), notes: "Private observation")
         old = makeRecord(clientID: client.id, createdAt: TestClock.days(-500), notes: "Old private note")
@@ -79,10 +80,12 @@ struct RecordExportSelectorTests {
         options.audience = .client
         #expect(content(options).health?.importantNote == nil)
         #expect(content(options).health?.rememberedLines.isEmpty == true, "the client's own copy has no private line")
+        #expect(content(options).health?.fields.isEmpty == true, "nor what she keeps in her own fields")
         #expect(content(options).health?.allergies == ["Latex"])
         options.audience = .healthProfessional
         #expect(content(options).health?.importantNote == "Prefers a quiet room")
         #expect(content(options).health?.rememberedLines.map(\.text) == ["Mild stinging"])
+        #expect(content(options).health?.fields.map(\.value) == ["Soap"])
     }
 
     @Test("Consent records carry their kind, label and date but never the photo or file of the paper (D55)")
@@ -150,6 +153,7 @@ struct RecordExportSelectorTests {
         bare.sensitivities = []
         bare.importantNote = nil
         bare.rememberedLines = nil
+        bare.fieldEntries = nil
         let emptySource = RecordExportSource(
             client: bare, records: [old, recent], corrections: [], incidents: [], photos: [], consents: []
         )

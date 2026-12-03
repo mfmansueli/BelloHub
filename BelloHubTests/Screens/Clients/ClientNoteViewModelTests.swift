@@ -84,6 +84,39 @@ struct ClientNoteViewModelTests {
         #expect(await world.stored()?.rememberedLines == lines)
     }
 
+    @Test("Undo still puts the line back after the sheet is closed, and a failed one says so with Try again")
+    func undoAfterClosing() async throws {
+        let lines = [makeLine("One"), makeLine("Two")]
+        let world = try await makeWorld(lines: lines)
+        var model: ClientNoteViewModel? = ClientNoteViewModel(
+            clientID: world.client.id, repository: world.repository, toasts: world.probe.service
+        )
+        await model?.load()
+        await model?.removeAsync(.line(lines[0]))
+        // The sheet is gone, with the only owner of its model.
+        model = nil
+        await world.repository.setFailsClientWrites(true)
+        world.probe.tapAction()
+        #expect(await Wait.untilMain { world.probe.message == ClientRecordToast.notRestored.message })
+        #expect(await world.stored()?.rememberedLines == [lines[1]])
+        #expect(world.probe.kind == .problem && world.probe.actionTitle == .tryAgain)
+
+        await world.repository.setFailsClientWrites(false)
+        world.probe.tapAction()
+        #expect(await Wait.until { await world.stored()?.rememberedLines == lines })
+    }
+
+    @Test("Tapping the trash again while the first one is saved does nothing")
+    func removeTwice() async throws {
+        let lines = [makeLine("One"), makeLine("Two")]
+        let world = try await makeWorld(lines: lines)
+        async let first: Void = world.model.removeAsync(.line(lines[1]))
+        async let second: Void = world.model.removeAsync(.line(lines[1]))
+        _ = await (first, second)
+        world.probe.tapAction()
+        #expect(await Wait.until { await world.stored()?.rememberedLines == lines })
+    }
+
     @Test("A failed save says so and keeps what she typed")
     func failedSave() async throws {
         let line = makeLine("Mild stinging")

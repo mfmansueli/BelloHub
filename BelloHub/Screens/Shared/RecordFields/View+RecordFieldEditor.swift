@@ -7,7 +7,7 @@ import SwiftUI
 
 private struct RecordFieldEditorPresenter: ViewModifier {
     @Binding var field: RecordFieldSetting?
-    /// Made fresh each time it opens, so it never writes back an older copy of her fields.
+    /// Made fresh and read again each time it opens, so it never writes back an older copy of her fields.
     @State private var viewModel: RecordTemplateViewModel?
     @State private var mode: FieldEditorMode?
     @Environment(ProfileService.self) private var profile: ProfileService?
@@ -29,8 +29,8 @@ private struct RecordFieldEditorPresenter: ViewModifier {
         )
         viewModel = model
         Task {
-            await model.loadServices()
-            mode = .edit(field)
+            await model.loadAsync()
+            mode = .edit(model.current(field.key) ?? field)
         }
     }
 }

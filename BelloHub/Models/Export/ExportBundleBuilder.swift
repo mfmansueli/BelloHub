@@ -34,6 +34,7 @@ struct ExportBundleBuilder: Sendable {
                 client.allergies.joined(separator: "; "),
                 client.sensitivities.joined(separator: "; "),
                 client.preferences.joined(separator: "; "),
+                client.recurringRequests.joined(separator: "; "),
                 client.isArchived ? text("export.csv.yes") : text("export.csv.no"),
                 formatters.shortDate(client.createdAt)
             ]
@@ -41,7 +42,8 @@ struct ExportBundleBuilder: Sendable {
         return CSVTable(header: [
             "export.csv.name", "export.csv.phone", "export.csv.email", "export.csv.birthday", "export.csv.tags",
             "export.csv.visits", "export.csv.lastVisit", "export.csv.importantNote", "export.csv.allergies",
-            "export.csv.sensitivities", "export.csv.preferences", "export.csv.archived", "export.csv.createdAt"
+            "export.csv.sensitivities", "export.csv.preferences", "clientKnowledge.section.recurringRequests",
+            "export.csv.archived", "export.csv.createdAt"
         ].map(text), rows: rows)
     }
 
@@ -125,7 +127,7 @@ struct ExportBundleBuilder: Sendable {
             ExportEntry(name: "appointments.csv", data: appointmentsTable(snapshot).data),
             ExportEntry(name: "records.csv", data: recordsTable(snapshot).data),
             ExportEntry(name: "summary.pdf", data: pdf)
-        ] + accountEntries(snapshot) + formEntries(snapshot)
+        ] + aboutEntries(snapshot) + accountEntries(snapshot) + formEntries(snapshot)
         if contents.includesPhotos {
             let names = clientNames(snapshot)
             for (photo, data) in snapshot.photos {
@@ -170,7 +172,7 @@ struct ExportBundleBuilder: Sendable {
     /// Her note as she wrote it, then each line she remembers always with the day it has been true since.
     private func remembered(of client: Client) -> String {
         let note = client.importantNote.map { [$0] } ?? []
-        let lines = (client.rememberedLines ?? []).map {
+        let lines = RememberedLines.dated(of: client).map {
             "\($0.text) · \($0.sinceText(formatters: formatters, locale: locale))"
         }
         return (note + lines).joined(separator: "\n")
@@ -186,7 +188,7 @@ struct ExportBundleBuilder: Sendable {
         return birthday.year.map { "\($0)-\(monthDay)" } ?? "--\(monthDay)"
     }
 
-    private static func byName(_ lhs: Client, _ rhs: Client) -> Bool {
+    static func byName(_ lhs: Client, _ rhs: Client) -> Bool {
         lhs.name.localizedStandardCompare(rhs.name) == .orderedAscending
     }
 

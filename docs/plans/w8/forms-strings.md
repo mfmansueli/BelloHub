@@ -91,6 +91,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formRemember.another` | The same row after one answer was kept | Remember one more | Lembrar mais uma |
 | `formRemember.answer` | Section and menu: which answer | Answer | Resposta |
 | `formRemember.change` | Small action: choose another answer | Change | Trocar |
+| `formRemember.changeAnswer` | VoiceOver name of that action (waiting for review) | Change answer | Trocar resposta |
 | `formRemember.changed.message` | What to do | Check what it says now and try again. | Confira o que ele diz agora e tente de novo. |
 | `formRemember.changed.title` | The field changed while she was choosing | This field just changed | Este campo acabou de mudar |
 | `formRemember.createField` | Button when she has no client field | Create field | Criar campo |

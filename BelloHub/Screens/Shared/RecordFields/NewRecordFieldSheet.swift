@@ -30,6 +30,8 @@ struct NewRecordFieldSheet: View {
             mode: .add, viewModel: viewModel, place: request.place, start: request.draft,
             note: request.note.map { Text(verbatim: $0) }, onSaved: onCreated
         )
-        .task { await viewModel.loadServices() }
+        // Her fields as the vault has them now: another iPhone may have changed them since the app read them, and
+        // adding one field saves the whole list.
+        .task { await viewModel.loadAsync() }
     }
 }
