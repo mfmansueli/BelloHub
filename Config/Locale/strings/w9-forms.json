@@ -1,0 +1,360 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formReview.header.reviewed",
+   "An answer's page, under the client's name, once she has reviewed it. %1$@ is the form's name, %2$@ the day in the middle of a sentence ('today', 'Dec 3').",
+   "%1$@ · reviewed %2$@",
+   "%1$@ · revisada %2$@",
+   "%1$@ · revista %2$@",
+   "%1$@ · revisada %2$@",
+   "%1$@ · revisada %2$@",
+   "%1$@ · rivista %2$@",
+   "%1$@ · vue %2$@",
+   "%1$@ · gesehen %2$@",
+   "%1$@ · incelendi: %2$@",
+   "%1$@ · ditinjau %2$@",
+   "%1$@ · देख लिया: %2$@",
+   "%1$@ · تمت المراجعة %2$@"
+  ],
+  [
+   "formReview.ring.most",
+   "Inside the score ring of an answer, under the big number: the most the form can add ('6' over 'of 10'). Very short.",
+   "of %lld",
+   "de %lld",
+   "de %lld",
+   "de %lld",
+   "de %lld",
+   "di %lld",
+   "sur %lld",
+   "von %lld",
+   "/ %lld",
+   "dari %lld",
+   "%lld में से",
+   "من %lld"
+  ],
+  [
+   "formReview.change.more",
+   "An answer's page, beside the score ring: how many points more than the answer compared with. Never says better or worse. %1$lld points, %2$@ the day ('Oct 15').",
+   {
+    "one": "%1$lld point more than on %2$@",
+    "other": "%1$lld points more than on %2$@"
+   },
+   {
+    "one": "%1$lld ponto a mais que em %2$@",
+    "other": "%1$lld pontos a mais que em %2$@"
+   },
+   {
+    "one": "%1$lld ponto a mais do que em %2$@",
+    "other": "%1$lld pontos a mais do que em %2$@"
+   },
+   {
+    "one": "%1$lld punto más que el %2$@",
+    "other": "%1$lld puntos más que el %2$@"
+   },
+   {
+    "one": "%1$lld punto más que el %2$@",
+    "other": "%1$lld puntos más que el %2$@"
+   },
+   {
+    "one": "%1$lld punto in più rispetto a %2$@",
+    "other": "%1$lld punti in più rispetto a %2$@"
+   },
+   {
+    "one": "%1$lld point de plus que le %2$@",
+    "other": "%1$lld points de plus que le %2$@"
+   },
+   {
+    "one": "%1$lld Punkt mehr als am %2$@",
+    "other": "%1$lld Punkte mehr als am %2$@"
+   },
+   {
+    "one": "%2$@ tarihinden %1$lld puan fazla",
+    "other": "%2$@ tarihinden %1$lld puan fazla"
+   },
+   {
+    "*": "%1$lld poin lebih banyak daripada %2$@"
+   },
+   {
+    "one": "%2$@ से %1$lld अंक ज़्यादा",
+    "other": "%2$@ से %1$lld अंक ज़्यादा"
+   },
+   {
+    "*": "زيادة النقاط عن %2$@: %1$lld"
+   }
+  ],
+  [
+   "formReview.change.less",
+   "An answer's page, beside the score ring: how many points fewer than the answer compared with. Never says better or worse. %1$lld points, %2$@ the day.",
+   {
+    "one": "%1$lld point less than on %2$@",
+    "other": "%1$lld points less than on %2$@"
+   },
+   {
+    "one": "%1$lld ponto a menos que em %2$@",
+    "other": "%1$lld pontos a menos que em %2$@"
+   },
+   {
+    "one": "%1$lld ponto a menos do que em %2$@",
+    "other": "%1$lld pontos a menos do que em %2$@"
+   },
+   {
+    "one": "%1$lld punto menos que el %2$@",
+    "other": "%1$lld puntos menos que el %2$@"
+   },
+   {
+    "one": "%1$lld punto menos que el %2$@",
+    "other": "%1$lld puntos menos que el %2$@"
+   },
+   {
+    "one": "%1$lld punto in meno rispetto a %2$@",
+    "other": "%1$lld punti in meno rispetto a %2$@"
+   },
+   {
+    "one": "%1$lld point de moins que le %2$@",
+    "other": "%1$lld points de moins que le %2$@"
+   },
+   {
+    "one": "%1$lld Punkt weniger als am %2$@",
+    "other": "%1$lld Punkte weniger als am %2$@"
+   },
+   {
+    "one": "%2$@ tarihinden %1$lld puan az",
+    "other": "%2$@ tarihinden %1$lld puan az"
+   },
+   {
+    "*": "%1$lld poin lebih sedikit daripada %2$@"
+   },
+   {
+    "one": "%2$@ से %1$lld अंक कम",
+    "other": "%2$@ से %1$lld अंक कम"
+   },
+   {
+    "*": "نقص النقاط عن %2$@: %1$lld"
+   }
+  ],
+  [
+   "formReview.change.same",
+   "An answer's page, beside the score ring: the same points as the answer compared with. %@ is the day.",
+   "The same points as on %@",
+   "Os mesmos pontos de %@",
+   "Os mesmos pontos de %@",
+   "Los mismos puntos que el %@",
+   "Los mismos puntos que el %@",
+   "Gli stessi punti di %@",
+   "Les mêmes points que le %@",
+   "Gleiche Punkte wie am %@",
+   "%@ ile aynı puan",
+   "Poin sama seperti %@",
+   "%@ जितने ही अंक",
+   "نفس نقاط %@"
+  ],
+  [
+   "formReview.before",
+   "Under a changed answer on its line: what the client answered the time before. %@ is that answer.",
+   "Before: %@",
+   "Antes: %@",
+   "Antes: %@",
+   "Antes: %@",
+   "Antes: %@",
+   "Prima: %@",
+   "Avant : %@",
+   "Vorher: %@",
+   "Önce: %@",
+   "Sebelumnya: %@",
+   "पहले: %@",
+   "سابقًا: %@"
+  ],
+  [
+   "formReview.answers.optional",
+   "A question the client could leave empty, on the answer's line. %@ is the question.",
+   "%@ (optional)",
+   "%@ (opcional)",
+   "%@ (opcional)",
+   "%@ (opcional)",
+   "%@ (opcional)",
+   "%@ (facoltativa)",
+   "%@ (facultatif)",
+   "%@ (optional)",
+   "%@ (isteğe bağlı)",
+   "%@ (opsional)",
+   "%@ (वैकल्पिक)",
+   "%@ (اختياري)"
+  ],
+  [
+   "formReview.filter.all",
+   "Filter menu of an answer: every question. Short.",
+   "All",
+   "Todas",
+   "Todas",
+   "Todas",
+   "Todas",
+   "Tutte",
+   "Toutes",
+   "Alle",
+   "Tümü",
+   "Semua",
+   "सभी",
+   "الكل"
+  ],
+  [
+   "formReview.filter.changed",
+   "Filter menu of an answer, and the title while it is chosen: only the questions whose answer changed.",
+   "Only what changed",
+   "Só o que mudou",
+   "Só o que mudou",
+   "Solo lo que cambió",
+   "Solo lo que ha cambiado",
+   "Solo cosa è cambiato",
+   "Ce qui a changé",
+   "Nur Änderungen",
+   "Yalnızca değişenler",
+   "Hanya yang berubah",
+   "सिर्फ़ जो बदला",
+   "ما تغيّر فقط"
+  ],
+  [
+   "formReview.filter.changedShort",
+   "The Filter button of an answer while 'Only what changed' is chosen. One short word.",
+   "Changed",
+   "Mudou",
+   "Mudou",
+   "Cambió",
+   "Cambió",
+   "Cambiato",
+   "Changé",
+   "Geändert",
+   "Değişen",
+   "Berubah",
+   "बदला",
+   "تغيّر"
+  ],
+  [
+   "formReview.filter.show",
+   "Filter menu of an answer: name of the first group, what the line shows.",
+   "Show",
+   "Mostrar",
+   "Mostrar",
+   "Mostrar",
+   "Mostrar",
+   "Mostra",
+   "Afficher",
+   "Anzeigen",
+   "Göster",
+   "Tampilkan",
+   "दिखाएँ",
+   "عرض"
+  ],
+  [
+   "formReview.filter.compareWith",
+   "Filter menu of an answer: name of the second group, the earlier answer it is compared with ('Oct 15 · 3 points').",
+   "Compare with",
+   "Comparar com",
+   "Comparar com",
+   "Comparar con",
+   "Comparar con",
+   "Confronta con",
+   "Comparer avec",
+   "Vergleichen mit",
+   "Karşılaştır",
+   "Bandingkan dengan",
+   "इससे तुलना करें",
+   "مقارنة بـ"
+  ],
+  [
+   "formReview.sameCount",
+   "Under the changed answers while 'Only what changed' is chosen: how many stayed the same.",
+   {
+    "one": "%lld answer stayed the same.",
+    "other": "%lld answers stayed the same."
+   },
+   {
+    "one": "%lld resposta ficou igual.",
+    "other": "%lld respostas ficaram iguais."
+   },
+   {
+    "one": "%lld resposta ficou igual.",
+    "other": "%lld respostas ficaram iguais."
+   },
+   {
+    "one": "%lld respuesta quedó igual.",
+    "other": "%lld respuestas quedaron iguales."
+   },
+   {
+    "one": "%lld respuesta sigue igual.",
+    "other": "%lld respuestas siguen igual."
+   },
+   {
+    "one": "%lld risposta è rimasta uguale.",
+    "other": "%lld risposte sono rimaste uguali."
+   },
+   {
+    "one": "%lld réponse n'a pas changé.",
+    "other": "%lld réponses n'ont pas changé."
+   },
+   {
+    "one": "%lld Antwort ist gleich geblieben.",
+    "other": "%lld Antworten sind gleich geblieben."
+   },
+   {
+    "one": "%lld cevap aynı kaldı.",
+    "other": "%lld cevap aynı kaldı."
+   },
+   {
+    "*": "%lld jawaban tetap sama."
+   },
+   {
+    "one": "%lld जवाब वैसा ही रहा।",
+    "other": "%lld जवाब वैसे ही रहे।"
+   },
+   {
+    "*": "إجابات لم تتغيّر: %lld"
+   }
+  ],
+  [
+   "formReview.inRecord",
+   "Green mark under an answer she kept in the client's record (Always remember).",
+   "In the record",
+   "Na ficha",
+   "Na ficha",
+   "En la ficha",
+   "En la ficha",
+   "Nella scheda",
+   "Dans la fiche",
+   "In der Kartei",
+   "Kayıtta",
+   "Di catatan",
+   "रिकॉर्ड में",
+   "في السجل"
+  ],
+  [
+   "formReview.next",
+   "Bar of a reviewed answer, over the name of the client whose answer waits next.",
+   "Next answer",
+   "Próxima resposta",
+   "Próxima resposta",
+   "Siguiente respuesta",
+   "Siguiente respuesta",
+   "Prossima risposta",
+   "Réponse suivante",
+   "Nächste Antwort",
+   "Sıradaki cevap",
+   "Jawaban berikutnya",
+   "अगला जवाब",
+   "الإجابة التالية"
+  ]
+ ]
+}

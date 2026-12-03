@@ -41,6 +41,26 @@ struct FormReviewRulesTests {
         #expect(found?.response.id == newer.id)
     }
 
+    @Test("Compare with offers every earlier answer that can be compared, the newest first")
+    func comparableAnswers() {
+        let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
+        let older = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-200))
+        let newer = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-100))
+        let missing = makeAnswer(earlierAnswers, version: 7, submittedAt: formsNow.addingTimeInterval(-50))
+        let found = FormReviewRules.comparable(
+            with: current, form: makeSkinForm(), among: [older, current, missing, newer],
+            version: versions([makeSkinForm()])
+        )
+        #expect(found.map(\.response.id) == [newer.id, older.id])
+    }
+
+    @Test("The next answer is the newest that waits, never this one")
+    func nextAnswer() {
+        let first = makeAnswer(reviewedAnswers), second = makeAnswer(earlierAnswers, clientID: makeID(501))
+        #expect(FormReviewRules.next(after: first.id, among: [first, second])?.id == second.id)
+        #expect(FormReviewRules.next(after: first.id, among: [first]) == nil)
+    }
+
     @Test func neverComparesWithAnotherClientAnotherFormOrALaterAnswer() {
         let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
         let otherClient = makeAnswer(

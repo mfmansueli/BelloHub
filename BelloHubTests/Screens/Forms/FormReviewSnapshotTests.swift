@@ -49,6 +49,33 @@ struct FormReviewSnapshotTests {
         )
     }
 
+    /// The same form with two scores.
+    private static var severalScores: FormReviewContent {
+        var form = longForm(version: 1)
+        form.indicators.append(FormIndicator(id: makeID(98), name: "Skin barrier", ranges: makeRanges([0, 4])))
+        return FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: form, previous: (makeAnswer(earlierAnswers), form),
+            words: reviewWords
+        )
+    }
+
+    private static var filter: some View {
+        FilterMenu(
+            selection: .constant(FormAnswerShows.changed), all: .all, options: [.changed],
+            label: { Text($0 == .all ? "formReview.filter.all" : "formReview.filter.changed") },
+            identifier: "preview", optionIdentifier: { $0.rawValue },
+            shortLabel: { Text($0 == .all ? "formReview.filter.all" : "formReview.filter.changedShort") }
+        )
+    }
+
+    private static func results(
+        _ content: FormReviewContent, gap: FormComparisonGap?, _ context: SnapshotContext
+    ) -> some View {
+        FormReviewResults(
+            content: content, gap: gap, firstName: "Ana", formatters: context.formatters, openPoints: {}
+        )
+    }
+
     @Test("The result, the comparison and the answers fit in every language, theme, text size and width")
     func cards() async {
         let content = Self.content
@@ -56,17 +83,51 @@ struct FormReviewSnapshotTests {
             .state("result with her text") { _ in
                 FormResultCard(result: content.results[0], showsName: false)
             }
-            .state("result, points and what changed") { _ in
-                FormReviewResults(content: content, gap: nil, firstName: "Ana", open: { _ in })
+            .state("result, points and what changed") { context in
+                Self.results(content, gap: nil, context)
             }
-            .state("first answer, nothing to compare") { _ in
-                FormReviewResults(content: Self.alone, gap: .firstAnswer, firstName: "Ana", open: { _ in })
+            .state("first answer, nothing to compare") { context in
+                Self.results(Self.alone, gap: .firstAnswer, context)
             }
-            .state("other questions, nothing to compare") { _ in
-                FormReviewResults(content: Self.alone, gap: .otherQuestions, firstName: "Ana", open: { _ in })
+            .state("other questions, nothing to compare") { context in
+                Self.results(Self.alone, gap: .otherQuestions, context)
             }
-            .state("questions and answers") { _ in
-                FormAnswersCard(rows: Array(content.answers.prefix(4)))
+            .state("the version of the answer before is missing") { context in
+                Self.results(Self.alone, gap: .missingVersion, context)
+            }
+            .sweep()
+    }
+
+    @Test("The line of answers, her note and the next answer fit in every language, theme, text size and width")
+    func line() async {
+        let content = Self.content
+        await ComponentSnapshot("FormAnswersLine")
+            .state("several scores, the first one big") { context in
+                Self.results(Self.severalScores, gap: nil, context)
+            }
+            .state("questions and answers, with what changed and the points") { _ in
+                FormAnswersLine(lines: FormAnswerLine.make(content), rememberTitle: "formRemember.title")
+            }
+            .state("only what changed, with Filter and what stayed the same") { _ in
+                FormAnswersLine(
+                    lines: FormAnswerLine.make(content), shows: .changed, filter: AnyView(Self.filter),
+                    rememberTitle: "formRemember.another"
+                )
+            }
+            .state("an answer kept in the record") { _ in
+                FormAnswersLine(
+                    lines: FormAnswerLine.make(content), keptQuestionIDs: [content.answers[0].id],
+                    rememberTitle: "formRemember.another"
+                )
+            }
+            .state("a reviewed answer's note") { _ in
+                FormReviewNote(
+                    note: .constant("Talk about sunscreen on the 10th."), isReviewed: true, hasUnsavedNote: false,
+                    isSaved: true
+                )
+            }
+            .state("the next answer") { _ in
+                FloatingDock { FormNextAnswerBar(clientID: makeID(1), clientName: "Bia Lima", action: {}) }
             }
             .state("an answer that changed, in Latin letters") { _ in
                 FormComparedAnswerRow(row: .init(
@@ -85,9 +146,6 @@ struct FormReviewSnapshotTests {
             }
             .state("what added no points") { _ in
                 FormUncountedList(result: Self.empty.results[0])
-            }
-            .state("the version of the answer before is missing") { _ in
-                FormReviewResults(content: Self.alone, gap: .missingVersion, firstName: "Ana", open: { _ in })
             }
             .sweep()
     }

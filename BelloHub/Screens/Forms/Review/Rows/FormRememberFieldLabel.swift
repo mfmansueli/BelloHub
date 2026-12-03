@@ -15,9 +15,9 @@ struct FormRememberFieldLabel: View {
     var body: some View {
         ListRowContent(
             title: Text(verbatim: row.name), titleColor: fit?.value == nil ? Palette.ink2 : Palette.ink,
-            leadingIsGlyph: true
+            accessories: fit?.value == nil ? [] : [.mark(isOn: isOn)]
         ) {
-            ChoiceMark(kind: .one, isOn: isOn)
+            EmptyView()
         } details: {
             Text((row.setting?.kind ?? row.entry?.kind ?? .text).title)
             if let reason = fit?.reason(locale: locale) {

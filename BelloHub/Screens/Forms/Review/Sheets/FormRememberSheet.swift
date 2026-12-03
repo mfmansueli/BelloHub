@@ -12,6 +12,8 @@ struct FormRememberSheet: View {
     let viewModel: FormResponseReviewViewModel
     let words: FormReviewContent.Words
     let formatters: Formatters
+    /// The answer she asked to keep; nil is the first one.
+    var startsAt: UUID?
 
     @State private var questionID: UUID?
     @State private var fieldKey: String?
@@ -256,7 +258,7 @@ struct FormRememberSheet: View {
     /// The first answer, and the first field that takes it.
     private func start() {
         guard questionID == nil else { return }
-        questionID = viewModel.answeredQuestions.first?.id
+        questionID = startsAt ?? viewModel.answeredQuestions.first?.id
         choose(firstFitting)
     }
 
@@ -284,7 +286,7 @@ struct FormRememberSheet: View {
     private func confirm() {
         guard let field = selectedField else { return }
         Task {
-            if await viewModel.updateField(field, value: value) {
+            if await viewModel.updateField(field, value: value, questionID: questionID) {
                 dismiss()
             } else if viewModel.fieldFailure == .changedMeanwhile {
                 value = selectedField.flatMap { fit($0)?.value } ?? value

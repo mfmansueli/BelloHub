@@ -21,6 +21,20 @@ final class FormResponseReviewViewModel {
         case changedMeanwhile
     }
 
+    /// The answer that comes after this one.
+    struct Next: Equatable {
+        let clientID: UUID
+        let responseID: UUID
+        let clientName: String
+    }
+
+    /// An answer she may compare with: its day and its points (the first score's; nil with no points).
+    struct Candidate: Identifiable, Equatable {
+        let id: UUID
+        let date: Date
+        let points: Int?
+    }
+
     let clientID: UUID
     let responseID: UUID
 
@@ -41,11 +55,16 @@ final class FormResponseReviewViewModel {
     private(set) var remembered: RecordFieldEntry?
     var note = "" { didSet { if note != oldValue { noteSaved = false } } }
 
-    private var previous: (response: FormResponse, form: CustomForm)?
-    /// An earlier answer to the same form exists, even when nothing in it can be compared.
-    private var hasEarlier = false
-    /// A more recent earlier answer is left out: its version is not on this iPhone.
-    private var skipsMissingVersion = false
+    /// The questions whose answers she kept while the screen was open.
+    private(set) var keptQuestionIDs: Set<UUID> = []
+    /// The newest answer that waits for her after this one, of any form and any client.
+    private(set) var next: Next?
+    /// The answer she chose to compare with; nil is the newest one that can be compared.
+    var comparedID: UUID?
+
+    /// The client's answers, for the comparison.
+    private var answers: [FormResponse] = []
+    private var comparable: [(response: FormResponse, form: CustomForm)] = []
     private let vault: VaultService
     private let forms: FormsService
     private let profile: ProfileService
@@ -81,6 +100,19 @@ final class FormResponseReviewViewModel {
         return hasEarlier ? .otherQuestions : .firstAnswer
     }
 
+    /// What "Compare with" offers, the newest first.
+    var candidates: [Candidate] {
+        comparable.map { item in
+            Candidate(
+                id: item.response.id, date: item.response.submittedAt,
+                points: FormScoring.score(item.form, answers: item.response.answers).indicators.first?.points
+            )
+        }
+    }
+
+    /// The answer she compares with now.
+    var chosenCandidateID: UUID? { previous?.response.id }
+
     /// The form to set points up on, as it is now; nil when the screen offers nothing (`FormPointsOffer`).
     var formWithoutPoints: CustomForm? {
         form.flatMap {
@@ -103,6 +135,23 @@ final class FormResponseReviewViewModel {
 
     func answer(to questionID: UUID) -> FormAnswerValue? {
         response?.answers.first { $0.questionID == questionID }?.value
+    }
+
+    private var previous: (response: FormResponse, form: CustomForm)? {
+        comparable.first { $0.response.id == comparedID } ?? comparable.first
+    }
+
+    /// An earlier answer to the same form exists, even when nothing in it can be compared.
+    private var hasEarlier: Bool {
+        response.map { !FormReviewRules.earlier(of: $0, among: answers).isEmpty } ?? false
+    }
+
+    /// A more recent earlier answer is left out: its version is not on this iPhone.
+    private var skipsMissingVersion: Bool {
+        guard let response else { return false }
+        return FormReviewRules.skipsMissingVersion(
+            of: response, compared: previous?.response, among: answers
+        ) { [forms] in forms.version($1, of: $0) }
     }
 
     /// What the screen shows, in the reader's words.
@@ -147,16 +196,14 @@ final class FormResponseReviewViewModel {
             response = found
             form = version
             client = owner
-            previous = FormReviewRules.previousCompatible(of: found, form: version, among: answers) { [forms] in
+            self.answers = answers
+            comparable = FormReviewRules.comparable(with: found, form: version, among: answers) { [forms] in
                 forms.version($1, of: $0)
             }
-            hasEarlier = !FormReviewRules.earlier(of: found, among: answers).isEmpty
-            skipsMissingVersion = FormReviewRules.skipsMissingVersion(
-                of: found, compared: previous?.response, among: answers
-            ) { [forms] in forms.version($1, of: $0) }
             // What she is writing stays when the answer is read again.
             if !hadUnsavedNote { note = found.note ?? "" }
             errorMessage = nil
+            await loadNext()
         } catch {
             fail()
         }
@@ -188,6 +235,7 @@ final class FormResponseReviewViewModel {
             return
         }
         saveFailed = false
+        await loadNext()
         if wasNew {
             toasts?.show(String(interface: LocalizedStringResource("formReview.toast.reviewed")))
         } else {
@@ -198,7 +246,7 @@ final class FormResponseReviewViewModel {
     /// Writes `value` into one of her client fields and records the change on the answer, with what it said before:
     /// one write, both or neither. False when nothing was written (`fieldFailure` says why).
     @discardableResult
-    func updateField(_ row: ClientFieldRows.Row, value: String) async -> Bool {
+    func updateField(_ row: ClientFieldRows.Row, value: String, questionID: UUID? = nil) async -> Bool {
         guard let response, !isSaving else { return false }
         let entry = ClientFieldRows.entry(for: row, value: value)
         guard let made = FormReviewRules.update(
@@ -225,6 +273,7 @@ final class FormResponseReviewViewModel {
         }
         pendingUpdate = nil
         remembered = update.after
+        if let questionID { keptQuestionIDs.insert(questionID) }
         fieldFailure = nil
         return true
     }
@@ -246,6 +295,13 @@ final class FormResponseReviewViewModel {
         let needed = [response] + FormReviewRules.earlier(of: response, among: answers)
         guard needed.contains(where: { forms.version($0.version, of: $0.formID) == nil }) else { return }
         try? await forms.load()
+    }
+
+    /// Best effort: with no client to name, the bar offers nothing.
+    private func loadNext() async {
+        guard let waiting = FormReviewRules.next(after: responseID, among: responses.newResponses),
+              let owner = try? await vault.repository?.client(id: waiting.clientID) else { return next = nil }
+        next = Next(clientID: waiting.clientID, responseID: waiting.id, clientName: owner.name)
     }
 
     private func reloadClient() async {

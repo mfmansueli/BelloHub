@@ -16,6 +16,23 @@ extension FormsWording {
         ].joined(separator: " · ")
     }
 
+    /// "3 points more than on Oct 15", with no word that says better or worse.
+    static func scoreChange(_ change: Int, since day: String, locale: Locale) -> String {
+        let count = abs(change)
+        if change > 0 {
+            return LocalizedStringResource(
+                "formReview.change.more", defaultValue: "\(count) points more than on \(day)"
+            ).resolved(in: locale)
+        }
+        if change < 0 {
+            return LocalizedStringResource(
+                "formReview.change.less", defaultValue: "\(count) points less than on \(day)"
+            ).resolved(in: locale)
+        }
+        return LocalizedStringResource("formReview.change.same", defaultValue: "The same points as on \(day)")
+            .resolved(in: locale)
+    }
+
     private static func changes(_ comparison: FormReviewContent.Comparison, locale: Locale) -> String {
         guard !comparison.indicators.isEmpty else {
             let changed = comparison.changedRows.count

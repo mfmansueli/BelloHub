@@ -5,11 +5,15 @@
 
 import SwiftUI
 
-/// An answer, in the order she reads it: the result, where it came from and what changed, every answer, her note, and
-/// what she wants to remember always. Finishing marks it reviewed; nothing is sent to the client.
+/// An answer on one page (D163, F1), in the order she reads it: the score and what changed, every answer on a line with
+/// Filter at the top, and her note. "Always remember" stands under an answer. Finishing marks it reviewed and offers
+/// the next one; nothing is sent to the client.
 struct FormResponseReviewContentView: View {
     @State private var viewModel: FormResponseReviewViewModel
     @State private var sheet: FormReviewSheet?
+    @State private var shows = FormAnswerShows.all
+    /// The question she tapped "Always remember" under.
+    @State private var rememberedQuestionID: UUID?
     @State private var asksDiscard = false
     /// The form whose points she is setting up.
     @State private var edited: CustomForm?
@@ -18,15 +22,21 @@ struct FormResponseReviewContentView: View {
     @Environment(\.dismiss) private var dismiss
     /// "See in About", with the key of the field she kept.
     private let onSeeAbout: ((String) -> Void)?
+    /// Opens the next answer that waits; nil where it cannot be opened (inside a sheet).
+    private let onNext: ((FormResponseReviewViewModel.Next) -> Void)?
 
-    init(viewModel: @autoclosure () -> FormResponseReviewViewModel, onSeeAbout: ((String) -> Void)? = nil) {
+    init(
+        viewModel: @autoclosure () -> FormResponseReviewViewModel, onSeeAbout: ((String) -> Void)? = nil,
+        onNext: ((FormResponseReviewViewModel.Next) -> Void)? = nil
+    ) {
         _viewModel = State(initialValue: viewModel())
         self.onSeeAbout = onSeeAbout
+        self.onNext = onNext
     }
 
     var body: some View {
         content
-            .background(Palette.bg)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text("formReview.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(viewModel.hasUnsavedNote)
@@ -69,35 +79,7 @@ struct FormResponseReviewContentView: View {
     private var content: some View {
         if let content = viewModel.content(words: words), let response = viewModel.response,
            let form = viewModel.form {
-            ScrollView {
-                StaggeredStack(spacing: 0) {
-                    FormReviewHeader(
-                        clientName: viewModel.client?.name ?? "", response: response, form: form, formatters: formatters
-                    )
-                    FormReviewResults(content: content, gap: viewModel.comparisonGap, firstName: firstName) {
-                        sheet = $0
-                    }
-                    if let form = viewModel.formWithoutPoints {
-                        FormPointsOfferLine { edited = form }.padding(.top, Spacing.row)
-                    }
-                    SectionHeader(title: "formReview.answers.title")
-                    FormAnswersCard(rows: content.answers)
-                    if let kept = viewModel.remembered { rememberedNotice(kept).padding(.top, Spacing.lg) }
-                    note
-                    remember
-                    FooterNote(text: "formReview.onlyYou", icon: .lock).padding(.top, Spacing.md)
-                }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.bottom, Spacing.lg)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            .accessibilityIdentifier("formReview.scroll")
-            .sheetPrimaryAction(
-                Text(viewModel.isNew ? "formReview.finish" : "formReview.saveNote"),
-                identifier: "formReview.finish", isLoading: viewModel.isSaving,
-                note: viewModel.noteSaved ? noteSaved : nil, style: viewModel.isNew ? .belloPrimary : .belloSecondary,
-                action: viewModel.finish
-            )
+            page(content: content, response: response, form: form)
         } else if let message = viewModel.errorMessage {
             ErrorNotice(message: message, actionTitle: "clientProfile.error.retry", action: viewModel.load)
                 .padding(Spacing.gutter)
@@ -114,43 +96,93 @@ struct FormResponseReviewContentView: View {
         }
     }
 
-    // MARK: - Sections
+    // MARK: - Page
 
-    private var note: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            SectionHeader(title: "formReview.note.title")
-            BelloNoteField(
-                title: Text("formReview.note.title"), text: $viewModel.note, prompt: "formReview.note.prompt",
-                showsTitle: false, isSensitive: true, identifier: "formReview.note"
-            )
+    private func page(content: FormReviewContent, response: FormResponse, form: CustomForm) -> some View {
+        ScrollView {
+            StaggeredStack(spacing: 0) {
+                FormReviewHeader(
+                    clientID: response.clientID, clientName: viewModel.client?.name ?? "", response: response,
+                    form: form, formatters: formatters
+                )
+                if let offered = viewModel.formWithoutPoints {
+                    FormPointsOfferLine { edited = offered }.padding(.top, Spacing.row)
+                }
+                FormReviewResults(
+                    content: content, gap: viewModel.comparisonGap, firstName: firstName, formatters: formatters
+                ) { sheet = .points }
+                if !viewModel.isNew { note }
+                answers(content)
+                if let kept = viewModel.remembered { rememberedNotice(kept).padding(.top, Spacing.lg) }
+                if let comparison = content.comparison { compareRow(comparison) }
+                if viewModel.isNew { note }
+                FooterNote(text: "formReview.onlyYou", icon: .lock).padding(.top, Spacing.md)
+            }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.bottom, Spacing.lg)
+        }
+        .scrollDismissesKeyboard(.interactively)
+        .accessibilityIdentifier("formReview.scroll")
+        .safeAreaInset(edge: .bottom) { bar }
+    }
+
+    private func answers(_ content: FormReviewContent) -> some View {
+        FormAnswersLine(
+            lines: FormAnswerLine.make(content), shows: content.comparison == nil ? .all : shows,
+            filter: content.comparison == nil ? nil : AnyView(filter), keptQuestionIDs: viewModel.keptQuestionIDs,
+            rememberTitle: viewModel.remembered == nil && viewModel.fieldUpdates.isEmpty
+                ? "formRemember.title" : "formRemember.another"
+        ) { id in
+            rememberedQuestionID = id
+            sheet = .remember
         }
     }
 
-    private var noteSaved: SheetPrimaryBar.Note {
-        SheetPrimaryBar.Note(
-            text: Text("formReview.toast.noteSaved"), identifier: "formReview.noteSaved", isDone: true
+    /// What the line shows, and which earlier answer it is compared with.
+    private var filter: some View {
+        FilterMenu(
+            selection: $shows, all: .all, options: [.changed],
+            label: { Text($0 == .all ? "formReview.filter.all" : "formReview.filter.changed") },
+            identifier: "formReview.filter", optionIdentifier: { "formReview.filter.\($0.rawValue)" },
+            shortLabel: { Text($0 == .all ? "formReview.filter.all" : "formReview.filter.changedShort") },
+            title: Text("formReview.filter.show"), more: AnyView(compareWith)
         )
     }
 
-    /// "Always remember": one answer kept in the client's fields, optional, one at a time.
-    private var remember: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            if viewModel.remembered != nil {
-                AddLinkButton(title: "formRemember.another", identifier: "formReview.remember") { sheet = .remember }
-            } else {
-                rememberCard
+    private var compareWith: some View {
+        Section {
+            Picker(selection: Binding(get: { viewModel.chosenCandidateID }, set: { viewModel.comparedID = $0 })) {
+                ForEach(viewModel.candidates) { candidate in
+                    Text(verbatim: candidateWords(candidate))
+                        .tag(Optional(candidate.id))
+                        .accessibilityIdentifier("formReview.compareWith.\(candidate.id.uuidString)")
+                }
+            } label: {
+                Text("formReview.filter.compareWith")
             }
+            .pickerStyle(.inline)
+        } header: {
+            Text("formReview.filter.compareWith")
         }
-        .padding(.top, Spacing.lg)
     }
 
-    private var rememberCard: some View {
+    /// "Oct 15 · 3 points".
+    private func candidateWords(_ candidate: FormResponseReviewViewModel.Candidate) -> String {
+        let day = formatters.recentDay(candidate.date, now: Date())
+        guard let points = candidate.points else { return day }
+        let total = LocalizedStringResource("formReview.compare.pointsOnly", defaultValue: "\(points) points")
+            .resolved(in: locale)
+        return "\(day) · \(total)"
+    }
+
+    /// The versions, what could not be compared and both totals: the details behind what the line shows.
+    private func compareRow(_ comparison: FormReviewContent.Comparison) -> some View {
         ListCard {
-            Button { sheet = .remember } label: {
-                ListRowContent(title: rememberTitle, accessories: [.chevron]) {
-                    IconTile(icon: .user, area: .clients)
+            Button { sheet = .comparison } label: {
+                ListRowContent(title: Text("formReview.compare.title"), accessories: [.chevron]) {
+                    EmptyView()
                 } details: {
-                    Text(spoken: rememberDetail, locale: locale)
+                    Text(verbatim: FormsWording.comparisonSummary(comparison, locale: locale))
                 }
                 .padding(.horizontal, Spacing.md)
                 .padding(.vertical, Spacing.row)
@@ -158,20 +190,39 @@ struct FormResponseReviewContentView: View {
                 .accessibilityElement(children: .combine)
             }
             .buttonStyle(.belloRow)
-            .disabled(viewModel.answeredQuestions.isEmpty)
-            .accessibilityIdentifier("formReview.remember")
+            .accessibilityIdentifier("formReview.compareRow")
+        }
+        .environment(\.isOnMist, false)
+        .padding(.top, Spacing.lg)
+    }
+
+    private var note: some View {
+        FormReviewNote(
+            note: $viewModel.note, isReviewed: !viewModel.isNew, hasUnsavedNote: viewModel.hasUnsavedNote,
+            isSaved: viewModel.noteSaved
+        )
+    }
+
+    /// Finish, then the note she changed, then the next answer: one step at a time.
+    @ViewBuilder
+    private var bar: some View {
+        if viewModel.isNew || viewModel.hasUnsavedNote || viewModel.isSaving {
+            FloatingDock {
+                Button(action: viewModel.finish) {
+                    Text(viewModel.isNew ? "formReview.finish" : "formReview.saveNote")
+                }
+                .buttonStyle(viewModel.isNew ? .belloPrimary : .belloSecondary)
+                .buttonLoading(viewModel.isSaving)
+                .accessibilityIdentifier("formReview.finish")
+            }
+        } else if let next = viewModel.next, let onNext {
+            FloatingDock {
+                FormNextAnswerBar(clientID: next.clientID, clientName: next.clientName) { onNext(next) }
+            }
         }
     }
 
-    private var rememberTitle: Text {
-        viewModel.fieldUpdates.isEmpty ? Text("formRemember.title") : Text("formRemember.another")
-    }
-
-    private var rememberDetail: String {
-        LocalizedStringResource(
-            "formRemember.detail", defaultValue: "Keeps an answer in About \(firstName). Optional."
-        ).resolved(in: locale)
-    }
+    // MARK: - Remembered
 
     private func rememberedNotice(_ entry: RecordFieldEntry) -> some View {
         let value = RecordEntryText.text(entry, formatters: formatters, locale: locale)
@@ -214,7 +265,9 @@ struct FormResponseReviewContentView: View {
                 )
             }
         case .remember:
-            FormRememberSheet(viewModel: viewModel, words: words, formatters: formatters)
+            FormRememberSheet(
+                viewModel: viewModel, words: words, formatters: formatters, startsAt: rememberedQuestionID
+            )
         }
     }
 
