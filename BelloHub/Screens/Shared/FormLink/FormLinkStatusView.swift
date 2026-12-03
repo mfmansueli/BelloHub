@@ -157,7 +157,7 @@ struct FormLinkStatusView: View {
                 .disabled(viewModel.message == nil)
                 .accessibilityIdentifier("formLink.shareButton")
                 Button(role: .destructive) { confirmsCancel = true } label: { Text("formLink.cancel") }
-                    .buttonStyle(.belloDestructive)
+                    .buttonStyle(.belloTertiary)
                     .buttonLoading(viewModel.isWorking)
                     .accessibilityIdentifier("formLink.cancelButton")
                     .anchoredConfirmation(Text("formLink.cancel.confirmTitle"), isPresented: $confirmsCancel) {

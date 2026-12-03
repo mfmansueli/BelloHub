@@ -31,7 +31,7 @@ struct FormTestView: View {
                             .accessibilityIdentifier("formTest.close")
                             .keyboardShortcut(.cancelAction)
                     }
-                    if !run.isFirst || run.hasEnded {
+                    if !run.isFirst, !run.hasEnded {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button { run.goBack() } label: { Text("common.back") }
                                 .accessibilityIdentifier("formTest.back")

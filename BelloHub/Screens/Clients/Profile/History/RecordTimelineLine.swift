@@ -130,10 +130,7 @@ struct RecordTimelineLine: View {
     private func formDetail(_ form: HealthForm) -> String {
         let who: LocalizedStringResource = form.filledBy == .client
             ? "clientRecord.documents.healthForm.byClient" : "clientRecord.documents.healthForm.byYou"
-        let version = form.formVersion
-        let versionText = LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
-            .resolved(in: locale)
-        return "\(who.resolved(in: locale)) · \(versionText)"
+        return "\(who.resolved(in: locale)) · \(FormLinkWords.version(form.formVersion, locale: locale))"
     }
 
     private func answerDetail(_ answer: ClientFormAnswerLine) -> String {

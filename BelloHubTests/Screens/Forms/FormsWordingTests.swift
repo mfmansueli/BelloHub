@@ -31,17 +31,17 @@ struct FormsWordingTests {
     func questionSummary() throws {
         let form = makeSkinForm()
         let first = try #require(form.questions.first)
-        #expect(FormsWording.questionSummary(first, in: form, locale: english) == "One choice · Required · adds points")
+        #expect(FormsWording.questionSummary(first, in: form, locale: english) == "One choice · required · with points")
         let text = try #require(form.question(makeID(40)))
         #expect(FormsWording.questionSummary(text, in: form, locale: english) == "Free text")
         let both = twoIndicators()
         #expect(
             FormsWording.questionSummary(first, in: both, locale: english)
-                == "One choice · Required · adds to Total and Hydration"
+                == "One choice · required · adds to Total and Hydration"
         )
         var off = form
         off.scoresPoints = false
-        #expect(FormsWording.questionSummary(first, in: off, locale: english) == "One choice · Required")
+        #expect(FormsWording.questionSummary(first, in: off, locale: english) == "One choice · required")
     }
 
     @Test("Range headers show where each range starts and ends; the last is or more")

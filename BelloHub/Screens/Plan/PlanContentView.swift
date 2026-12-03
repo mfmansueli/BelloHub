@@ -158,7 +158,7 @@ struct PlanContentView: View {
     /// page fits.
     private var features: some View {
         VStack(alignment: .leading, spacing: PlanLayout.featureSpacing(density)) {
-            ForEach(PlanPresentation.features, id: \.self) { key in
+            ForEach(PlanPresentation.features(leading: intro?.feature), id: \.self) { key in
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
                     Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
                     Text(LocalizedStringKey(key)).font(PlanLayout.featureFont(density))

@@ -41,6 +41,10 @@ struct PlanPresentationTests {
         #expect(!PlanPresentation(offers: [], state: .unknown).isActive)
         #expect(PlanPresentation.features.count == 5)
         #expect(Set(PlanPresentation.features).count == 5)
+        #expect(PlanPresentation.features(leading: nil) == PlanPresentation.features)
+        let forForms = PlanPresentation.features(leading: "plan.feature.forms")
+        #expect(forForms.first == "plan.feature.forms")
+        #expect(Set(forForms).count == 6)
     }
 
     @Test("Billing retry offers Manage instead of the cards; a refund offers the cards again")

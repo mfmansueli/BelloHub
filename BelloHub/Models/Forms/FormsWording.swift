@@ -59,12 +59,12 @@ enum FormsWording {
         LocalizedStringResource("forms.row.responses", defaultValue: "\(count) answers")
     }
 
-    /// "One choice · Required · adds to Hydration": the type, whether it must be answered and, on a points form,
-    /// which indicators its answers add to (only "adds points" when the form has one indicator).
+    /// "One choice · required · adds to Hydration": the type, whether it must be answered and, on a points form,
+    /// which indicators its answers add to (only "with points" when the form has one indicator).
     static func questionSummary(_ question: CustomFormQuestion, in form: CustomForm, locale: Locale) -> String {
         var parts = [kind(question.kind).resolved(in: locale)]
         if question.isRequired {
-            parts.append(LocalizedStringResource("formBuilder.question.required").resolved(in: locale))
+            parts.append(LocalizedStringResource("formBuilder.question.requiredPart").resolved(in: locale))
         }
         let counted = countedIndicators(question, in: form)
         if form.indicators.count == 1, !counted.isEmpty {

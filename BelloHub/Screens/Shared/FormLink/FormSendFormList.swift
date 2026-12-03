@@ -38,7 +38,9 @@ struct FormSendFormList: View {
     private func choiceRow(_ choice: FormSendChoice) -> some View {
         let isOn = viewModel.selectedID == choice.id
         return Button { viewModel.select(choice) } label: {
-            FormSendRow(title: title(of: choice), details: Text(details(of: choice))) {
+            FormSendRow(
+                title: title(of: choice), details: Text(details(of: choice)), wordIsTag: !choice.needsPro
+            ) {
                 ChoiceMark(kind: .one, isOn: isOn, size: FormSendRowMetrics.mark)
             } word: {
                 if choice.needsPro {

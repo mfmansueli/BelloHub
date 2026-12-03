@@ -13,7 +13,7 @@ struct FormsProSheet: View {
 
     var body: some View {
         PaywallSheet(intro: PlanIntro(
-            title: reason.title, message: "formsPro.body", notNow: "formsPro.notNow",
+            title: reason.title, message: "formsPro.body", feature: "plan.feature.forms", notNow: "formsPro.notNow",
             notNowIdentifier: "formsPro.notNow"
         ))
     }

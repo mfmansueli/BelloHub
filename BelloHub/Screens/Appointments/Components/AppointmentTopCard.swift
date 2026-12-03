@@ -19,6 +19,8 @@ struct AppointmentTopCard: View {
     let onOpenClient: () -> Void
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// The chevron's room, growing with its icon.
+    @ScaledMetric(relativeTo: .body) private var chevronWidth: CGFloat = 10
 
     /// The words start here, after the avatar.
     private static let textInset = IconTile.side + Spacing.row
@@ -42,27 +44,31 @@ struct AppointmentTopCard: View {
     }
 
     private var card: some View {
-        HStack(spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Button(action: onOpenClient) {
-                    ListRowContent(title: Text(verbatim: client.name)) {
-                        PhotoAvatar(name: client.name, ownerID: client.id, size: IconTile.side)
-                    } details: {
-                        AppointmentWhenLine(appointment: appointment, formatters: formatters, now: now)
-                    }
-                    .frame(minHeight: Spacing.touchTarget)
-                    .contentShape(Rectangle())
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Button(action: onOpenClient) {
+                ListRowContent(title: Text(verbatim: client.name)) {
+                    PhotoAvatar(name: client.name, ownerID: client.id, size: IconTile.side)
+                } details: {
+                    AppointmentWhenLine(appointment: appointment, formatters: formatters, now: now)
                 }
-                .buttonStyle(.plain)
-                .accessibilityElement(children: .combine)
-                .accessibilityHint(Text("clientSummary.hint"))
-                .accessibilityIdentifier("appointment.clientRecordLink")
-                AppointmentChips(
-                    appointment: appointment, isFirstVisit: isFirstVisit, clientID: client.id, plan: plan,
-                    formatters: formatters
-                )
-                .padding(.leading, Self.textInset)
+                .frame(minHeight: Spacing.touchTarget)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(Text("clientSummary.hint"))
+            .accessibilityIdentifier("appointment.clientRecordLink")
+            AppointmentChips(
+                appointment: appointment, isFirstVisit: isFirstVisit, clientID: client.id, plan: plan,
+                formatters: formatters
+            )
+            .padding(.leading, Self.textInset)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // Over the column's free edge, not beside the column in a row: the row measured the plan's chip in one width
+        // and drew it in a narrower one, and at xxxLarge it ran over the chip above.
+        .padding(.trailing, chevronWidth + Spacing.row)
+        .overlay(alignment: .trailing) {
             Image(icon: .forward)
                 .iconFont(14, weight: .semibold)
                 .foregroundStyle(Palette.ink3)

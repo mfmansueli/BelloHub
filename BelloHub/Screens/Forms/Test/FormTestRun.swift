@@ -76,11 +76,7 @@ struct FormTestRun: Equatable, Sendable {
 
     mutating func goBack() {
         problem = nil
-        if hasEnded {
-            hasEnded = false
-        } else if index > 0 {
-            index -= 1
-        }
+        if index > 0 { index -= 1 }
     }
 
     mutating func restart() {

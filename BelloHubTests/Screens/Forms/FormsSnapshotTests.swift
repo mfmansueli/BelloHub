@@ -81,9 +81,12 @@ struct FormsSnapshotTests {
                 AddLinkButton(title: "formBuilder.addQuestion", identifier: "snapshot.add") {}
             }
             .state("the marks of a link's history") { _ in
-                HStack {
-                    ForEach([FormLinkStep.Mark.done, .current, .later, .stopped], id: \.self) {
-                        FormLinkStepMark(mark: $0)
+                VStack(alignment: .leading) {
+                    ForEach([FormLinkStep.Mark.done, .current, .later, .stopped], id: \.self) { mark in
+                        HStack {
+                            FormLinkStepMark(mark: mark)
+                            Text("formLink.step.closed").fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                 }
             }

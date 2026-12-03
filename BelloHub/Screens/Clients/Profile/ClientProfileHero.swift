@@ -93,15 +93,21 @@ struct ClientProfileHero: View {
     /// long title wraps inside the card and the row's own edge says where it ends.
     private func linkRow(_ link: ClientFormLinkStatus) -> some View {
         let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
+        // Over the words at the accessibility sizes, where beside the icon a long word breaks.
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Spacing.row))
         return Button { onOpenLink?() } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .link).iconFont(15, weight: .semibold).accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: link.formTitle).font(Typography.metaStrong)
-                    Text(state.localized(in: locale)).font(Typography.footnote).foregroundStyle(HeroPalette.ink2)
+                layout {
+                    Image(icon: .link).iconFont(15, weight: .semibold).accessibilityHidden(true)
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(verbatim: link.formTitle).font(Typography.metaStrong)
+                        Text(state.localized(in: locale)).font(Typography.footnote).foregroundStyle(HeroPalette.ink2)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if onOpenLink != nil {
                     Image(icon: .forward).iconFont(13, weight: .semibold).accessibilityHidden(true)

@@ -6,11 +6,14 @@
 import SwiftUI
 
 /// One row of the form to send: its mark (a circle, or the plus of "Create new form"), the words and, at the end, its
-/// one short word ("Pro"). At the accessibility sizes that word goes under the others, so they keep the row's width.
+/// one short word ("Pro"). Under the others when it is a tag ("New", 2E), and at the accessibility sizes, so they keep
+/// the row's width.
 struct FormSendRow<Mark: View, Word: View>: View {
     let title: Text
     var titleColor = Palette.ink
     let details: Text
+    /// The word is a tag of the form, under its lines, not what the tap asks for.
+    var wordIsTag = false
     @ViewBuilder let mark: Mark
     @ViewBuilder let word: Word
 
@@ -23,11 +26,13 @@ struct FormSendRow<Mark: View, Word: View>: View {
             } details: {
                 details
             } badges: {
-                if typeSize.isAccessibilitySize { word }
+                if wordIsUnder { word }
             }
-            if !typeSize.isAccessibilitySize { word }
+            if !wordIsUnder { word }
         }
         .padding(Spacing.md)
         .contentShape(Rectangle())
     }
+
+    private var wordIsUnder: Bool { wordIsTag || typeSize.isAccessibilitySize }
 }

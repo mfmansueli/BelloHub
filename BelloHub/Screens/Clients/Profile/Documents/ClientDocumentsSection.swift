@@ -210,9 +210,7 @@ struct ClientDocumentsSection: View {
     }
 
     private func answerRow(_ answer: ClientFormAnswerLine) -> some View {
-        let version = answer.version
-        let detail = LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
-            .resolved(in: locale)
+        let detail = FormLinkWords.version(answer.version, locale: locale)
         return Button { onOpenAnswer?(answer.id) } label: {
             ListRowContent(title: Text(verbatim: answer.formTitle), accessories: [.chevron]) {
                 Text(verbatim: "\(formatters.shortDate(answer.at)) · \(detail)")

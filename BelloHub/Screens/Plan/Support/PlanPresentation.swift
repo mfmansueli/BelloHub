@@ -41,4 +41,9 @@ struct PlanPresentation: Equatable, Sendable {
         "plan.feature.unlimited", "plan.feature.booking", "plan.feature.followUps", "plan.feature.photos",
         "plan.feature.records"
     ]
+
+    /// The same lines, after the one she came for when something that needs the plan opened it (`PlanIntro`).
+    static func features(leading feature: String?) -> [String] {
+        [feature].compactMap(\.self) + features
+    }
 }

@@ -133388,91 +133388,91 @@
       }
     },
     "formBuilder.question.counts" : {
-      "comment" : "Question row subtitle part: one of its answers adds points (one indicator only)",
+      "comment" : "Question row subtitle part: its answers add points (one indicator only). Short: after the type and \"required\" in one line",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يضيف نقاطًا"
+            "value" : "بنقاط"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "gibt Punkte"
+            "value" : "mit Punkten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "adds points"
+            "value" : "with points"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "adds points"
+            "value" : "with points"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "suma puntos"
+            "value" : "con puntos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "suma puntos"
+            "value" : "con puntos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "suma puntos"
+            "value" : "con puntos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "rapporte des points"
+            "value" : "avec points"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अंक जोड़ता है"
+            "value" : "अंकों के साथ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "menambah poin"
+            "value" : "dengan poin"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "assegna punti"
+            "value" : "con punti"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "soma pontos"
+            "value" : "com pontos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "soma pontos"
+            "value" : "com pontos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "puan ekler"
+            "value" : "puanlı"
           }
         }
       }
@@ -133653,6 +133653,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Zorunlu"
+          }
+        }
+      }
+    },
+    "formBuilder.question.requiredPart" : {
+      "comment" : "Question row subtitle part, after the type (\"One choice · required · with points\"), small letters (pt: feminine, agrees with pergunta)",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مطلوب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pflicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "required"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "required"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "obligatoria"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "obligatoria"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "obligatoria"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "obligatoire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ज़रूरी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "wajib"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "obbligatoria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "necessária"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "obrigatória"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "zorunlu"
           }
         }
       }
@@ -148802,7 +148892,7 @@
       }
     },
     "formReview.compare.bothVersion" : {
-      "comment" : "Top of the comparison. %lld is the version",
+      "comment" : "Top of the comparison, after the two days (\"Today and Nov 20 · both on version 2\"): small letters. %lld is the version",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -148814,43 +148904,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beide mit Version %lld"
+            "value" : "beide mit Version %lld"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Both on version %lld"
+            "value" : "both on version %lld"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Both on version %lld"
+            "value" : "both on version %lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las dos en la versión %lld"
+            "value" : "las dos en la versión %lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las dos en la versión %lld"
+            "value" : "las dos en la versión %lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las dos en la versión %lld"
+            "value" : "las dos en la versión %lld"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les deux en version %lld"
+            "value" : "les deux en version %lld"
           }
         },
         "hi" : {
@@ -148862,31 +148952,31 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keduanya versi %lld"
+            "value" : "keduanya versi %lld"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entrambe sulla versione %lld"
+            "value" : "entrambe sulla versione %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As duas na versão %lld"
+            "value" : "as duas na versão %lld"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As duas na versão %lld"
+            "value" : "as duas na versão %lld"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İkisi de sürüm %lld"
+            "value" : "ikisi de sürüm %lld"
           }
         }
       }
@@ -250287,6 +250377,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Takip, bekleme listesi ve durum bildirimleri"
+          }
+        }
+      }
+    },
+    "plan.feature.forms" : {
+      "comment" : "Plan feature, first line when a form asked for Pro (12A): the forms she builds herself, with points and ready templates.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نماذجك مع النقاط والقوالب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Formulare, mit Punkten und Vorlagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own forms, with points and templates"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your own forms, with points and templates"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus formularios, con puntos y plantillas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus formularios, con puntos y plantillas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus formularios, con puntos y plantillas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos formulaires, avec points et modèles"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके फ़ॉर्म, अंकों और टेम्प्लेट के साथ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulir Anda, dengan poin dan templat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi moduli, con punti e modelli"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus formulários, com pontos e modelos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus formulários, com pontos e modelos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formlarınız, puanlar ve şablonlarla"
           }
         }
       }

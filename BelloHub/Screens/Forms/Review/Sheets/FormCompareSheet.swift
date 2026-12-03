@@ -51,13 +51,16 @@ struct FormCompareSheet: View {
 
     private var sameVersionLine: some View {
         let version = comparison.version
-        let dates = [comparison.date, comparison.previousDate].map { formatters.recentDate($0, now: Date()) }
+        let dates = [
+            formatters.recentDay(comparison.date, now: Date()),
+            formatters.recentDay(comparison.previousDate, now: Date(), midSentence: true)
+        ]
         return Text(verbatim: [
             dates.formatted(.list(type: .and).locale(locale)),
             comparison.previousVersion == version
-                ? LocalizedStringResource("formReview.compare.bothVersion", defaultValue: "Both on version \(version)")
+                ? LocalizedStringResource("formReview.compare.bothVersion", defaultValue: "both on version \(version)")
                     .resolved(in: locale)
-                : versionText(comparison.previousVersion)
+                : FormLinkWords.version(comparison.previousVersion, locale: locale)
         ].joined(separator: " · "))
         .font(Typography.meta)
         .foregroundStyle(Palette.ink2)
@@ -90,8 +93,8 @@ struct FormCompareSheet: View {
             label: showsIndicatorNames ? indicator.name : nil,
             before: points(indicator.previousPoints, range: indicator.previousRange),
             after: points(indicator.points, range: indicator.range),
-            beforeTitle: formatters.recentDate(comparison.previousDate, now: Date()),
-            afterTitle: formatters.recentDate(comparison.date, now: Date()),
+            beforeTitle: formatters.recentDay(comparison.previousDate, now: Date()),
+            afterTitle: formatters.recentDay(comparison.date, now: Date()),
             look: .outlined
         )
         .accessibilityElement(children: .contain)
@@ -143,10 +146,5 @@ struct FormCompareSheet: View {
                 }
             }
         }
-    }
-
-    private func versionText(_ version: Int) -> String {
-        LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
-            .resolved(in: locale)
     }
 }
