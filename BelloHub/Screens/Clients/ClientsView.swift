@@ -205,7 +205,7 @@ struct ClientsView: View {
             context: [AnyHashable(viewModel.filter), AnyHashable(viewModel.searchText)]
         )
         .refreshable { await viewModel.refreshAsync() }
-        .searchable(text: searchText, prompt: Text(verbatim: searchPrompt))
+        .belloSearch(text: searchText, prompt: Text(verbatim: searchPrompt))
         .accessibilityIdentifier("clients.list")
     }
 

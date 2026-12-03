@@ -304,10 +304,7 @@ extension CreateAndDeleteUITests {
     /// Narrows a long list with its system search, so the row is in view (a list builds only the rows near the screen,
     /// and the floating search bar covers the top one).
     private func search(_ text: String, in app: XCUIApplication) {
-        let field = app.searchFields.firstMatch
-        guard field.waitToExist(timeout: 2) else { return }
-        field.tap()
-        field.typeText(text)
+        app.searchList(text)
     }
 
     /// Closes an active search, which hides the bar's Done and Back while it is open.

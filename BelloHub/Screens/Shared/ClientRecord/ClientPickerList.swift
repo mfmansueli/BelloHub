@@ -51,9 +51,7 @@ struct ClientPickerList: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .searchable(
-                text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("clientPicker.search")
-            )
+            .belloSearch(text: $query, prompt: Text("clientPicker.search"))
             .toolbar { newClientButton }
             .belloSheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
     }
@@ -93,7 +91,7 @@ struct ClientPickerList: View {
     @ToolbarContentBuilder
     private var newClientButton: some ToolbarContent {
         if !clients.isEmpty {
-            ToolbarItem(placement: .primaryAction) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Button { addsClient = true } label: { Image(icon: .plus) }
                     .accessibilityLabel(Text("newAppointment.client.new"))
                     .accessibilityIdentifier("clientPicker.newClientButton")

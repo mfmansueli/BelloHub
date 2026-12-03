@@ -26,9 +26,7 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tab(1)
             screen.waits("clients.list")
-            let search = screen.app.searchFields.firstMatch
-            if !search.waitToExist(timeout: 2) { screen.swipeDown(1) }
-            guard screen.tap(search, named: "search") else { return }
+            guard let search = screen.app.openSearch() else { return screen.miss("CL-03: no search") }
             search.typeText("Ana")
             screen.strayed()
             screen.shot("CL-03", prefix: "clients.row.")

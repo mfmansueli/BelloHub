@@ -74,10 +74,6 @@ struct ClientProfileView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: isHeroVisible ? "" : viewModel.snapshot?.client.name ?? ""))
-            // Choosing a section parks the page's orange button under the bar: the bar's glass would glow with it
-            // behind the name, so it takes the page's own ground once the hero left.
-            .toolbarBackground(Palette.bg, for: .navigationBar)
-            .toolbarBackgroundVisibility(isHeroVisible ? .automatic : .visible, for: .navigationBar)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.snapshot != nil {

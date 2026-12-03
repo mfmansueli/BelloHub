@@ -67,12 +67,11 @@ struct ChangeConfirmSheet<Content: View>: View {
             .padding(.vertical, Spacing.md)
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .safeAreaBar(edge: .top, spacing: 0) {
             SheetHeader(
                 title: title, closeLabel: "common.close", closeIdentifier: "changeConfirm.close", onClose: onClose
             )
                 .padding(.bottom, Spacing.sm)
-                .background(Palette.bg)
         }
         .sheetPrimaryAction(
             confirmTitle, identifier: confirmIdentifier, isLoading: isSaving, isEnabled: canConfirm && changes,

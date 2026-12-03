@@ -253,12 +253,14 @@ of text inside one accessibility element (the plus of `AddRowLabel`, the icon of
 takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
 narrower than its icon, so nothing outgrows it).
 
-### Scroll edge (D139d)
+### Scroll edge (D152)
 
-Every scroll view under a system navigation bar slides under it with the system's hard top edge effect
-(`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`): iOS 26's soft edge only
-blurred the status bar's strip on the dark background, and the record's "Dados  Editar" read between the floating
-glass back and ⋯ buttons (owner, 2026-11-30). No screen sets a scroll edge by hand.
+Nothing at the top while a page is at its top. Once content goes under the navigation bar it blurs away in the
+system's soft edge (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`) and the
+bar gets its veil (`BarVeil`, installed once): the page's own ground at 92 %, fading out under the title. No box and no
+line (the hard edge of D139d had both), and the title stays readable over the dark hero cards
+(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `safeAreaBar`, so the same edge applies. No
+screen sets a scroll edge or a bar background by hand.
 
 ## Motion
 
@@ -454,8 +456,12 @@ Rules every pushed list follows:
   menu. Delete asks with the same words and runs the same Service call as the item's management screen, and the form's
   choice drops it; a single choice that goes back to none keeps the list open. Everything she can create also has a
   management screen with edit and delete.
-- **Search:** the system `.searchable`, always visible, from 8 options (`ChoiceSearch.threshold`); clients search by
-  name, phone and tag (`ClientSearch`), the rest by title and the line under it, ignoring case and accents.
+- **Search:** `belloSearch`, the one search of every list (owner, 2026-12-03, D151): the system's search as a
+  magnifying glass at the top trailing corner, after the screen's other buttons; a tap opens the field (in the bar on a
+  tab, above the keyboard in a sheet, as iOS places it) and the system's X ends it. Choice lists have it from 8 options
+  (`ChoiceSearch.threshold`); clients search by name, phone and tag (`ClientSearch`), the rest by title and the line
+  under it, ignoring case and accents. Only the address search keeps its field open: it has nothing to show before she
+  types.
 - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
 - **The row never clips:** `ChoiceRow` keeps the value beside the title only while each fits on one line; in any
   language where they don't (and at the accessibility sizes) the value goes under the title and the row grows

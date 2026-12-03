@@ -253,7 +253,7 @@ private struct ChoiceSearchable: ViewModifier {
 
     func body(content: Content) -> some View {
         if isOn {
-            content.searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
+            content.belloSearch(text: $query)
         } else {
             content
         }

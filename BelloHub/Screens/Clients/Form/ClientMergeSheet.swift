@@ -112,7 +112,7 @@ struct ClientMergeSheet: View {
         } message: { other in
             Text(confirmMessage(other))
         }
-        .searchable(text: $viewModel.searchText, prompt: Text("clientMerge.search"))
+        .belloSearch(text: $viewModel.searchText, prompt: Text("clientMerge.search"))
         .accessibilityIdentifier("clientMerge.list")
     }
 
