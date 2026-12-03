@@ -75,7 +75,8 @@ final class FormAnswerReviewUITests: XCTestCase {
         let name = app.element("fieldEditor.nameField")
         XCTAssertTrue(name.waitToExist(timeout: 10), "no new-field sheet")
         XCTAssertFalse((name.value as? String ?? "").isEmpty, "the name did not come from the question")
-        XCTAssertTrue(app.element("fieldEditor.note").exists, "it does not say where it comes back")
+        // The note is the last line of the sheet, below the options.
+        XCTAssertTrue(app.scrollUntilExists(app.element("fieldEditor.note")), "it does not say where it comes back")
         app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "it did not come back")
         let chosen = app.buttons.matching(
