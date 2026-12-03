@@ -47,39 +47,76 @@ struct OnboardingWhatsAppTests {
         #expect(try makeRig(signInPhone: "+5511987654321").model.readyReadiness.state(of: .whatsApp) == .done)
         let apple = try makeRig()
         #expect(apple.model.readyReadiness.state(of: .whatsApp) == .open)
-        apple.model.setClientWhatsApp("+5511977771234")
+        apple.model.setClientWhatsApp(.typed("+5511977771234"))
         #expect(apple.model.readyReadiness.state(of: .whatsApp) == .done)
     }
 
-    @Test("The code menu starts in her sign-in phone's country and the field holds the national number")
+    @Test("The field starts in her sign-in phone's country with the national number, else in her business country")
     func countryCode() throws {
-        let rig = try makeRig(signInPhone: "+351912345678")
-        #expect(rig.model.whatsAppRegion?.code == "PT")
-        #expect(!rig.model.clientWhatsAppText.hasPrefix("+"))
-        let dutch = try makeRig(signInPhone: "+31612345678")
-        #expect(dutch.model.clientWhatsAppText == "+31 6 12345678", "its country is not in the menu")
-        let apple = try makeRig()
-        let pt = try #require(apple.model.regions.preset(for: "PT"))
-        apple.model.setWhatsAppRegion(pt)
-        apple.model.setClientWhatsApp("912 345 678")
-        #expect(apple.model.clientWhatsAppChoice == "+351912345678")
+        let portuguese = try makeRig(signInPhone: "+351912345678").model.clientWhatsApp
+        #expect(portuguese.country == "PT" && !portuguese.text.contains("+"))
+        let dutch = try makeRig(signInPhone: "+31612345678").model.clientWhatsApp
+        #expect(dutch.country == "NL" && !dutch.text.contains("+"), "every country is in the list")
+        let apple = try makeRig().model
+        #expect(apple.clientWhatsApp.country == apple.draft.regionCode)
+        apple.setClientWhatsApp(apple.phoneEditor.choosing("PT", in: apple.clientWhatsApp))
+        apple.setClientWhatsApp(.typed("912 345 678", in: "PT"))
+        #expect(apple.clientWhatsAppChoice == "+351912345678")
+    }
+
+    @Test("Changing the business country never rewrites or drops a typed number (P3.14)")
+    func countryIsTheNumbersOwn() throws {
+        let model = try makeRig().model
+        model.setClientWhatsApp(.typed("912 345 678", in: "PT"))
+        model.setRegion(try #require(model.regions.preset(for: "ES")))
+        #expect(model.clientWhatsApp.country == "PT" && model.clientWhatsAppChoice == "+351912345678")
+    }
+
+    @Test("A setup saved before the number had a country reads it in the business country saved with it, once")
+    func oldProgress() throws {
+        let suite = "onboarding-whatsapp-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = OnboardingProgressStore(defaults: defaults, userID: "user-1")
+        var draft = makeDraft(professions: [.hair], name: "Maria")
+        draft.clientWhatsApp = "11 97777-1234"
+        store.save(OnboardingProgress(stepName: OnboardingStep.workplace.name, draft: draft))
+
+        let model = OnboardingViewModel(
+            draft: makeDraft(professions: [], name: ""), catalog: makeSetupCatalog(),
+            profile: ProfileService(vault: VaultService(repository: InMemoryClientRecordRepository())),
+            regions: try RegionCatalog.loadBundled(), progress: store, now: { TestClock.now }, onFinished: {}
+        )
+        #expect(model.clientWhatsApp.country == draft.regionCode && model.clientWhatsAppChoice == "+5511977771234")
+        model.setRegion(try #require(model.regions.preset(for: "PT")))
+        #expect(model.clientWhatsAppChoice == "+5511977771234")
+    }
+
+    @Test("A kept number that does not pass any more sends her back to see why; nothing is lost or saved without it")
+    func badNumberAtTheEnd() async throws {
+        let rig = try makeRig()
+        rig.model.goNext()
+        rig.model.setClientWhatsApp(.typed("123"))
+        await rig.model.finishAsync()
+        #expect(rig.model.step == .about && rig.model.clientWhatsAppFailure == .incomplete && rig.model.result == nil)
+        #expect(rig.model.clientWhatsApp.text == "123")
     }
 
     @Test("With a phone sign-in the field starts with her number; with Apple it starts empty")
     func prefill() throws {
-        #expect(try makeRig(signInPhone: "+5511987654321").model.clientWhatsAppText.contains("98765"))
-        #expect(try makeRig().model.clientWhatsAppText.isEmpty)
+        #expect(try makeRig(signInPhone: "+5511987654321").model.clientWhatsApp.text.contains("98765"))
+        #expect(try makeRig().model.clientWhatsApp.isEmpty)
     }
 
     @Test("A number that cannot be right keeps her on About you with the reason; typing clears it")
     func wrongNumberStops() throws {
         let model = try makeRig().model
-        model.setClientWhatsApp("123")
+        model.setClientWhatsApp(.typed("123"))
         model.goNext()
         #expect(model.step == .about)
-        #expect(model.clientWhatsAppFailure != nil)
+        #expect(model.clientWhatsAppFailure == .incomplete && model.clientWhatsAppFocusRequest == 1)
 
-        model.setClientWhatsApp("")
+        model.setClientWhatsApp(.typed(""))
         #expect(model.clientWhatsAppFailure == nil)
         model.goNext()
         #expect(model.step == .workplace, "the field is optional")
@@ -88,7 +125,7 @@ struct OnboardingWhatsAppTests {
     @Test("The number she typed is stored in her booking setup with the workspace")
     func numberIsStored() async throws {
         let rig = try makeRig()
-        rig.model.setClientWhatsApp("(11) 97777-1234")
+        rig.model.setClientWhatsApp(.typed("(11) 97777-1234"))
         rig.model.goNext()
 
         await rig.model.finishAsync()
