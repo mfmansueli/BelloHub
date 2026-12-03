@@ -15,8 +15,10 @@ struct RememberedLinesTests {
         Client(name: "Ana Costa", createdAt: TestClock.now, importantNote: note, rememberedLines: lines)
     }
 
-    private func makeLine(_ text: String, recordID: UUID? = nil) -> RememberedLine {
-        RememberedLine(text: text, since: day, recordID: recordID)
+    private func makeLine(_ text: String, recordID: UUID? = nil, daysLater: Int = 0) -> RememberedLine {
+        RememberedLine(
+            text: text, since: day.addingTimeInterval(TimeInterval(daysLater * 86_400)), recordID: recordID
+        )
     }
 
     @Test("The text kept before lines had dates reads as one line, first, and is never rewritten by a new line")
@@ -69,6 +71,20 @@ struct RememberedLinesTests {
             #expect(RememberedLines.restoring(item, at: index, in: removed) == client)
             #expect(RememberedLines.restoring(item, at: index, in: client) == client)
         }
+    }
+
+    @Test("Dated lines read oldest first wherever they show, however they were stored; Undo keeps the stored place")
+    func oldestFirst() {
+        let newer = makeLine("Newer", daysLater: 30)
+        let older = makeLine("Older, kept later from an old visit")
+        let sameDay = makeLine("Same day as newer", daysLater: 30)
+        let client = makeClient(lines: [newer, older, sameDay])
+        #expect(RememberedLines.dated(of: client) == [older, newer, sameDay])
+        #expect(RememberedLines.items(of: client) == [.line(older), .line(newer), .line(sameDay)])
+        #expect(ImportantToKnow(client).lines == [older.text, newer.text, sameDay.text])
+        let index = RememberedLines.index(of: .line(older), in: client)
+        let removed = RememberedLines.removing(.line(older), from: client)
+        #expect(RememberedLines.restoring(.line(older), at: index, in: removed) == client)
     }
 
     @Test("Importante saber reads the note and then the lines, in her order")

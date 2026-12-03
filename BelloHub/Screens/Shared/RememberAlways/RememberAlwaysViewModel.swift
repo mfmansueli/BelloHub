@@ -60,7 +60,11 @@ final class RememberAlwaysViewModel {
         let values = RecordCurrentValues(
             record: record, corrections: (try? await repository.corrections(for: recordID)) ?? []
         )
-        since = values.performedAt ?? record.createdAt
+        var booking: [UUID: Appointment] = [:]
+        if let id = record.appointmentID, let appointment = try? await repository.appointment(id: id) {
+            booking[id] = appointment
+        }
+        since = values.visitDate(appointments: booking).date
         client = loaded
         candidates = RememberCandidates.make(values: values, client: loaded, locale: locale) { entry in
             RecordEntryText.text(entry, formatters: formatters, locale: locale)
