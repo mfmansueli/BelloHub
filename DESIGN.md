@@ -389,10 +389,10 @@ version of them.
 | `ClientSummaryHeader` | `Screens/Shared/Client` | The compact top of a flow about one client: avatar, name, one "Important to know" line in `coralText` with the alert mark, chevron to her record. `style: .card` alone, `.embedded` as the first row of the flow's card; without `onOpen` a plain row. The line comes from `ImportantToKnow` (`Models/Client`), the one owner of "Important to know", which `BeforeVisitSummary` reads too: allergies, sensitivities, her record fields marked "show in Important to know" (`FieldEntry`, fed by RECORD-1), then the note; about two lines (90 characters), lists cut between words, then "and N more" counting what is left out; VoiceOver reads all of it. No line when there is nothing to know. Used in Record a visit (opens the record in a sheet over the flow, so the draft stays) |
 | `BeforeVisitCard`, `BeforeVisitPart` | `Screens/Shared/Client/BeforeVisit` | What to read before a visit (W8), from one rule (`Models/Record/BeforeVisitSummary`): Important (allergies and sensitivities, always whole, attention tone), Remember (two lines, the newest dated first, then "See N more in About"), Last time (three lines at most). Home's next visit, the appointment and the record's top draw it; nothing shows while the app is locked. `AboutClientStrip` is its one-line door in the visit form: it opens `AboutClientSheet`, read only, over the form, so the draft stays |
 | `NewRecordFieldSheet` (`.newRecordField`) | `Screens/Shared/RecordFields` | The one new-field sheet. The door (More, the record, the visit form, a form question) fixes the place, about the client or each visit, which `FieldPlaceNotice` says before anything is typed; it stays open, with what she typed, until the save is confirmed (busy, error, ask before leaving), then hands the field back |
-| `RememberAlwaysCard`, `RememberAlwaysSheet` | `Screens/Shared/RememberAlways` | "Always remember about <client>?", optional, after a visit: chips from what that visit says (`RememberCandidates`; nothing chosen, never what About already says), or her own words. One tap keeps a line dated on the visit day, with Undo. A failed save says that the visit is saved and the line is not. Same content in the visit details' menu, in a sheet |
+| `RememberAlwaysCard`, `RememberAlwaysSheet` | `Screens/Shared/RememberAlways` | "Always remember about <client>?", optional, after a visit: chips from what that visit says (`RememberCandidates`; nothing chosen, never what About already says), or her own words. One tap keeps a line dated on the visit day, with Undo. A failed save says that the visit is saved and the line is not. A visit that could not be read says so, with Try again (`rememberAlways.unreadable`). Same content in the visit details' menu, in a sheet |
 | `BeforeAfterView` | `DesignSystem/Components` | A change in two boxes (`BeforeAfterBoxes`): the old value in a gray box (`sunken`, `ink2`), a reading-direction arrow, the new value in a green box (`metaStrong` `sageText` on `sageWash`, 8L), a small title over each ("Before", "After", or a date and "This answer"). The boxes stand side by side; `BeforeAfterLayout` puts one above the other at the accessibility sizes or when a word would not fit whole. `look: .outlined` (gray, 1.5 pt `selectionInk`) is for a second box that is a field she types in (it takes the orange focus border) and for two answers side by side. "Empty" for an empty value. VoiceOver: "Before: … After: …" |
 | `NumberBadge` | `DesignSystem/Components` | The number of a row in an ordered list (the questions of a form): a gray circle (`sunken`, `footnoteStrong` `ink2`), wider for two digits, as large as the text asks |
-| `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes), the Reason field when the change needs one (a correction of a locked record, where it is required: the prompt says "Why it changed", never "optional"), one bottom primary (`sheetPrimaryAction`), with what is missing under it while it is off (`note`: a correction says "The text is the same as now" or "Write the reason" before any tap, FC-24); `fitsContent` sizes a short one (Rename) to its content. For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
+| `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes; once she typed, ✕ asks before it drops the words and a swipe does not close it, `changeConfirm.discard`), the Reason field when the change needs one (a correction of a locked record, where it is required: the prompt says "Why it changed", never "optional"), one bottom primary (`sheetPrimaryAction`), with what is missing under it while it is off (`note`: a correction says "The text is the same as now" or "Write the reason" before any tap, FC-24); `fitsContent` sizes a short one (Rename) to its content. For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
 | `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. While the button is off because something is missing, `note` says what in one footnote line under it (as the incident form does); `Note.isDone` says with a check what was just saved. `style` makes it the second button. With `SheetHeader` it is the head and foot every client-flow sheet shares |
 | `OptionChipsPicker` | `Screens/Shared/Options` | Her options as chips (one or several, `OptionChipsRules`), wrapping between whole words, ending in "+ New option" (`AddOptionChip`), which opens the small New option sheet (`OptionAddSheet`) and hands the word back with "keep for next time"; where it is kept is the screen's (`SavedOptionStoring` in `Managers/Options`, `NewOption.saving(to:context:...)` for her Respostas salvas). Replaced `TreatmentChipGroup` in the visit form A long press on a chip of her saved answers offers Rename and Delete from list, also as VoiceOver actions (`Manage`, D137). |
 | `removalDialog` + `RemovalRequest` | `Screens/Shared/Confirmation` | The one archive/delete confirmation: `anchoredConfirmation` on what asked (`.control`, or `.removalRow(key)` for a swipe or a menu), destructive "Archive" or "Delete" and Cancel, the caller's title and one message line. Identifiers `removalDialog.archive` / `.delete` / `.cancel` (or the screen's own). Respostas salvas' Delete uses it; the older per-feature `deletionDialog`s move to it as MORE-1 touches them. Archive is reversible: ask before it only when archiving hides something she relies on |
@@ -460,7 +460,8 @@ Rules every pushed list follows:
   magnifying glass at the top trailing corner, after the screen's other buttons; a tap opens the field (in the bar on a
   tab, above the keyboard in a sheet, as iOS places it) and the system's X ends it. Choice lists have it from 8 options
   (`ChoiceSearch.threshold`); clients search by name, phone and tag (`ClientSearch`), the rest by title and the line
-  under it, ignoring case and accents. Only the address search keeps its field open: it has nothing to show before she
+  under it, ignoring case and accents. Forms and the list of forms to send have it from 8 too; the form she chose stays
+  in sight, and a search that finds none says so. Only the address search keeps its field open: it has nothing to show before she
   types.
 - **States:** loading (skeleton rows), error with Try again, empty with the add action as the primary button.
 - **The row never clips:** `ChoiceRow` keeps the value beside the title only while each fits on one line; in any
@@ -1087,7 +1088,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   links yet". Waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
   Expired, Turning off, Turned off (chips: Answered `confirmed`, Shared `pending`, Created, Copied and Turning off
   `info`, the ended ones `completed`). Turning a link off asks first, says "Turning off" until the server answers, and
-  stays in the list as ended. An answer that came in first is kept and said.
+  stays in the list as ended. When the server refuses, a notice says the link still opens, with Try again
+  (`formLink.ending.refused.*`). An answer that came in first is kept and said.
 - **Archive** (11E to 11G): asks, deletes nothing (answers, versions and links stay), leaves the library and the send
   list; Restore, at the end of its row, brings it back.
 - **Delete** (owner, 2026-12-03): only a form never sent: no version used, no link, no answer. The page's ⋯ menu, holding
@@ -1101,7 +1103,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
   closing never asks and loses nothing. Sections: title, questions ("Reorder" opens a sheet with native drag; a long
   press has Move up, Move down, Duplicate and Delete, also as VoiceOver actions; "Add question" is an `AddLinkButton`),
-  points (one row with the range and how many ranges; off is a toggle), the description, Test. Save is orange.
+  points (one row with the range and how many ranges; off is a toggle), the description (with one line: the client reads
+  her words as she writes them, nothing is translated), Test. Save is orange.
   A form with no question says what is missing with the button to fix it; a used form says what saving makes (the next
   version, with how many answers and open links stay as they are).
 - **Question editor**: a native `List`: question (note field), answer type (five chips, the same as a record field's
@@ -1111,11 +1114,14 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Indicator editor**: name, ranges as compact cards (`FormRangeCard`: "4 to 7 points" with the native stepper on one
   line, the name and "Your text" edited in place). The stepper moves where a range starts; the first starts at 0, so
   its stepper moves where it ends. Delete is in the span's menu and in the accessibility actions. A range nobody can
-  reach says so in amber on its own card (`NoticeTone.caution`), with the highest start that works. "Add indicator" and
+  reach says so in amber on its own card (`NoticeTone.caution`), with the highest start that works. Two more amber lines
+  do not stop the save: no answer adds points yet, and no combination of answers lands in a range. "Add indicator" and
   "Turn off points" are at the foot of the sheet.
-- **Test** (1N to 1P): one question per page as the client gets it (built from `PublicForm`, the same checks), then the
-  result with the points and where they came from. Nothing is sent or kept: the answers live in memory and go on
-  closing, locking or signing out.
+- **Test** (1N to 1P): the steps of the client's page (built from `PublicForm`, the same limits and checks): the
+  introduction with how many questions and about how many minutes, one question per page, "Check your answers" with
+  Change on each, then the result only she sees, with the points and where they came from. From the result she goes back
+  and changes any answer. Nothing is sent or kept: the answers live in memory and go on closing, signing out or locking
+  (the test stays open, at its introduction).
 - **Form saved** (1Q): after the first save, "Send to a client" or "Send later", which opens the page.
 - **Send** (1R to 1T, 1X, 1Y, 2A to 2F, 12D): who, which form, Create link, then the link and its history. From the
   record the client comes filled in; from the form she is asked who (`ClientPickerList`: search and + in the bar), with the clients that already have an
@@ -1476,7 +1482,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Large title = main tab; small centered title = inner screen or sheet (owner, 2026-12-03, D153).** Calendar, Clients,
   Alerts and More have the large title at the leading edge, on the row of the bar's buttons (`inlineLarge`), so it costs
   no height; Home has none (its greeting is the title). It must fit in all fourteen localizations on the smallest
-  supported iPhone (34 pt bold within 343 pt, less the two buttons on Clients). Settings-like pushed screens (Booking
+  supported iPhone (34 pt bold within 343 pt, less the two buttons on Clients, and Today, the menu and + on
+  Calendar). `check-ui-patterns.py` keeps the rules: the search only through `belloSearch`, no bar or scroll edge set by
+  hand, a `SheetHeader` only inside `pinnedHeader`, `inlineLarge` only on the tabs. Settings-like pushed screens (Booking
   page, Cancellations and changes, No-show
   protection, Credentials, Privacy and security, Recovery key, Export all, Help), the request screens (2.10, 2.11) and
   long sheet titles use **inline** titles, as iOS Settings does. The prototype shows large titles; the German, French,
@@ -1709,15 +1717,21 @@ hidden.
 - **Header:** "<client> · answered today, 18:47" (meta, ink2), the form's title (`Typography.title`), chips To see
   (attention) or Reviewed (finalized, green) and "Version N" (place), "Saved with the questions of version N." (footnote).
 - **Result by your rules** (points forms only): her range and points, one look whatever the range (no color for good or
-  bad), her text for the range. "Where the points come from" opens a sheet with the whole sum ("1 + 2 + 1 + 2 = 6").
+  bad), her text for the range. "Where the points come from" opens a sheet with the whole sum ("1 + 2 + 1 + 2 = 6"), then
+  "Added no points": the questions that could add and did not, an answer worth zero told apart from no answer.
 - **Compare with the previous answer**: a row that opens a sheet, the changes first; both answers carry their date; partial says how many questions
-  both versions share and why the rest does not compare; with nothing to compare the row says the reason instead.
+  both versions share, and the row says "Part of the questions" before she opens it; with nothing to compare the row says
+  the reason instead (first answer, other questions, or the version not on this iPhone yet). The sheet also says: a
+  question or an answer she reworded, with how it read before; other ranges since then; questions taken out; and a more
+  recent answer left out because its version has not arrived.
 - **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
   ink2. "Always remember" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
-  does not take the answer is grey, with the reason), see what it says now and what it will say, confirm. No field
+  does not take the answer is grey, with the reason, also a field of several answers when none matches), see what it says now and what it will say, confirm. No field
   yet: "New field" opens the one new-field sheet (`.newRecordField`) with the question's name, type and answers
   (`FormFieldDraft`), and comes back with the new field chosen. What it says and will say are `BeforeAfterBoxes`; the
-  second one is edited in place. Words she keeps grow with the text, and a failed save scrolls to its notice.
+  second one is edited in place. Words she keeps grow with the text, and a failed save scrolls to its notice. Words she
+  typed are asked about before another field, another answer, a new field or ✕ drops them (`formRemember.discard`), and
+  when the field already says the answer the line under the button says it.
   The field and its trail are written together or not at all; a field changed
   meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About", above the note. "Change" sits at the end of the answer,
   and "Where it came from" opens the answer inside the sheet (`FormRememberSourceView`).
@@ -1746,7 +1760,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Visit details** (W8 order, as on the boards): the service and day with the state chips under the title (Finalized
   and Editable until, or Locked; Draft), "What was done" and "Result and reaction" as list cards (`VisitFieldsCard` with
   `LabelOverValueRow`, rows from `VisitDetailRows`: label over value, a lock on a private one), "Add or correct", the
-  photos, the next steps, then the links and the change history. The header's first line is "Today, 16:00" or "Nov 12, 16:00";
+  photos, the next steps, then the links and the change history. The header's first line is "Today, 16:00" or "Nov 12, 16:00", and under the service "With LED mask and brow tint" when
+  the booking had add-ons (`VisitAddOns`; the History row says it too, and the exports);
   the photos stand on the page, not in a card, with their actions full width, one under the other. The menu (10W): Always
   remember; Log a reaction and Add correction; then Set the day and Link to a booking. "How did it go?" is a row only when she answered it.
   They show everything the record holds with corrections applied, the photos ("Create post" beside
@@ -1755,13 +1770,16 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   documents follow under their own title. Actions: Add photo, Complete (the visit form), Use as the
   base of a new visit (choose parts; never photos, result, reaction, day or signed documents). Add correction / Edit
   is the kit's change sheet (✕ and title, the field as chips, the new text, before → after, the reason with three
-  quick-reason chips, "Save correction"); a corrected field reads "Corrected yesterday · I typed it wrong" under its
+  quick-reason chips, "Save correction"); another field asks first when she typed in this one
+  (`recordHistory.correction.discardField`); a corrected field reads "Corrected yesterday · I typed it wrong" under its
   value (footnote, `ink2`). The reaction note picks what happened, the area and what she did as chips (D129j).
 - **Visit form** (VISIT-1, the approved prototype `clientes-2026-11`, D129): one screen, any order. From the top:
   the client (`AboutClientStrip`: a person, "About <name>", the allergy in red, sensitivities in ink, what to remember
   quieter; it opens everything to read); one card with the
   service row ("Today · booked for 16:00", with its own time only when it differs; with no booking and
-  no service it asks "Which service was it?" with "Choose", and saving without one stays allowed; or "choose the appointment") and the plan row ("Session 3 of 6"), each with
+  no service it asks "Which service was it?" with "Choose", and saving without one stays allowed; or "choose the appointment".
+  The booking's service wins over one she had chosen, said as "instead of Peel"; Change puts hers back, and so does "no
+  booking") and the plan row ("Session 3 of 6"), each with
   "Change" (`VisitChangeRow`) opening `VisitServiceSheet` (service, booking link, day) or `VisitPlanSheet`; the
   saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves automatically", "Saving…", "Draft saved at
   HH:MM" on the iPhone's clock, "Draft saved" for a draft opened again, "Not saved"), and only a save that failed takes
@@ -2227,7 +2245,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   `formSend.failed`, never "gone"), her forms not read (`ErrorNotice` with Try again over the list, `formSend.formsError`),
   the form she came with not offered (warning notice `formSend.notOffered`, nothing chosen and every form listed; another
   one is never chosen for her), no form to send (info notice), server error in
-  place (`StatusLine` attention tone, never a client's name), link gone on another iPhone (`EmptyState`). Toasts: "Message and link
+  place (`StatusLine` attention tone, never a client's name; also a share this iPhone could not note), link gone on another iPhone (`EmptyState`). Toasts: "Message and link
   copied",
   "Link cancelled".
 - **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,
@@ -2530,7 +2548,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   changed something since). One tap on her own service removes it with "Service removed" and **Undo** (back in its
   place); Undo is announced "Restored". A service the rules refuse keeps the Add your service sheet open with "Couldn't
   add the service" over it (the sheet is a toast host). Go to Home that cannot save is a problem toast with Try again
-  (the inline notice stays). A WhatsApp number or address that did not reach Booking page is a toast on Home, "Couldn't
+  (the inline notice stays). A country with another currency that cleared prices she typed says "Suggestions updated. Your
+  services stay, without prices: the currency changed." once, on Services. A WhatsApp number or address that did not reach Booking page is a toast on Home, "Couldn't
   save your booking page details", with **Open** (More, Booking page); `RootViewModel` carries it across the
   stage change, which clears every other toast.
 - **Storage unavailable (1.12)**: a Try again that still fails says "Still couldn't open your records"; Write to support
