@@ -4,11 +4,12 @@
 //
 
 @testable import BelloHub
-import Foundation
 import Testing
 
 @Suite("PhoneNormalizer")
 struct PhoneNormalizerTests {
+    private let normalizer = PhoneNormalizer(phones: JSPhoneEngine.shared)
+
     struct Case: Sendable {
         let region: String
         let input: String
@@ -27,14 +28,14 @@ struct PhoneNormalizerTests {
         Case(region: "US", input: "(415) 555-2671", expected: "+14155552671"),
         Case(region: "AR", input: "011 1234-5678", expected: "+541112345678"),
         Case(region: "CO", input: "310 123 4567", expected: "+573101234567"),
-        Case(region: "CL", input: "9 1234 5678", expected: "+56912345678"),
+        Case(region: "CL", input: "9 8765 4321", expected: "+56987654321"),
         Case(region: "PE", input: "912 345 678", expected: "+51912345678"),
         Case(region: "IT", input: "312 345 6789", expected: "+393123456789"),
         Case(region: "FR", input: "06 12 34 56 78", expected: "+33612345678"),
         Case(region: "DE", input: "01512 3456789", expected: "+4915123456789"),
         Case(region: "AT", input: "0664 1234567", expected: "+436641234567"),
         Case(region: "CH", input: "078 123 45 67", expected: "+41781234567"),
-        Case(region: "GB", input: "07700 900123", expected: "+447700900123"),
+        Case(region: "GB", input: "07400 123456", expected: "+447400123456"),
         Case(region: "IE", input: "083 123 4567", expected: "+353831234567"),
         Case(region: "AU", input: "0412 345 678", expected: "+61412345678"),
         Case(region: "NZ", input: "021 123 4567", expected: "+64211234567"),
@@ -47,76 +48,55 @@ struct PhoneNormalizerTests {
     ]
 
     @Test("National numbers from every preset normalize to E.164", arguments: nationalCases)
-    func nationalNumbers(testCase: Case) throws {
-        let catalog = try RegionCatalogTests.bundled()
-        let region = try #require(catalog.preset(for: testCase.region))
-        let result = PhoneNormalizer(catalog: catalog).normalize(testCase.input, defaultRegion: region)
-
-        #expect(result == .success(testCase.expected), "\(testCase.region): \(testCase.input)")
+    func nationalNumbers(testCase: Case) {
+        #expect(normalizer.normalize(testCase.input, country: testCase.region) == .success(testCase.expected),
+                "\(testCase.region): \(testCase.input)")
     }
 
-    @Test("International numbers ignore the default region, with a plus or with 00",
+    @Test("A number with its own country code ignores the country, with a plus or with that country's 00",
           arguments: ["+55 11 91234-5678", "0055 11 91234-5678", "+55 (11) 91234-5678", "+5511912345678"])
-    func internationalNumbers(input: String) throws {
-        let catalog = try RegionCatalogTests.bundled()
-        let spain = try #require(catalog.preset(for: "ES"))
-
-        #expect(PhoneNormalizer(catalog: catalog).normalize(input, defaultRegion: spain) == .success("+5511912345678"))
+    func internationalNumbers(input: String) {
+        #expect(normalizer.normalize(input, country: "ES") == .success("+5511912345678"))
     }
 
-    @Test("A trunk prefix typed after the country code is dropped (+44 07700 900123)")
-    func trunkAfterCountryCode() throws {
-        let catalog = try RegionCatalogTests.bundled()
-        let brazil = try #require(catalog.preset(for: "BR"))
-
-        #expect(PhoneNormalizer(catalog: catalog).normalize("+44 07700 900123", defaultRegion: brazil)
-            == .success("+447700900123"))
+    @Test("A trunk prefix typed after the country code is dropped (+44 07400 123456)")
+    func trunkAfterCountryCode() {
+        #expect(normalizer.normalize("+44 07400 123456", country: "BR") == .success("+447400123456"))
     }
 
     @Test("Arabic-Indic, Extended Arabic-Indic and Devanagari digits are accepted")
-    func otherDigitSystems() throws {
-        let catalog = try RegionCatalogTests.bundled()
-        let normalizer = PhoneNormalizer(catalog: catalog)
-        let uae = try #require(catalog.preset(for: "AE"))
-        let india = try #require(catalog.preset(for: "IN"))
-        let saudi = try #require(catalog.preset(for: "SA"))
-
-        #expect(normalizer.normalize("٠٥٠ ١٢٣ ٤٥٦٧", defaultRegion: uae) == .success("+971501234567"))
-        #expect(normalizer.normalize("९८७६५ ४३२१०", defaultRegion: india) == .success("+919876543210"))
-        #expect(normalizer.normalize("۰۵ ۱۲۳۴ ۵۶۷۸", defaultRegion: saudi) == .success("+966512345678"))
-        #expect(normalizer.normalize("+٩٦٦ ٥ ١٢٣٤ ٥٦٧٨", defaultRegion: uae) == .success("+966512345678"))
+    func otherDigitSystems() {
+        #expect(normalizer.normalize("٠٥٠ ١٢٣ ٤٥٦٧", country: "AE") == .success("+971501234567"))
+        #expect(normalizer.normalize("९८७६५ ४३२१०", country: "IN") == .success("+919876543210"))
+        #expect(normalizer.normalize("۰۵ ۱۲۳۴ ۵۶۷۸", country: "SA") == .success("+966512345678"))
+        #expect(normalizer.normalize("+٩٦٦ ٥ ١٢٣٤ ٥٦٧٨", country: "AE") == .success("+966512345678"))
     }
 
-    @Test("Bad input is rejected with a reason, never silently accepted")
-    func rejections() throws {
-        let catalog = try RegionCatalogTests.bundled()
-        let normalizer = PhoneNormalizer(catalog: catalog)
-        let brazil = try #require(catalog.preset(for: "BR"))
-
-        #expect(normalizer.normalize("", defaultRegion: brazil) == .failure(.empty))
-        #expect(normalizer.normalize("   ", defaultRegion: brazil) == .failure(.empty))
-        #expect(normalizer.normalize("abc", defaultRegion: brazil) == .failure(.empty))
-        #expect(normalizer.normalize("12345", defaultRegion: brazil) == .failure(.tooShort))
-        #expect(normalizer.normalize("+55 11 91", defaultRegion: brazil) == .failure(.tooShort))
-        #expect(normalizer.normalize("+55 11 9123", defaultRegion: brazil) == .failure(.implausibleLength))
-        #expect(normalizer.normalize("(11) 9123-45678-99", defaultRegion: brazil) == .failure(.tooLong))
-        #expect(normalizer.normalize("(11) 9123-456", defaultRegion: brazil) == .failure(.implausibleLength))
-        #expect(normalizer.normalize("+5511912345678901234", defaultRegion: brazil) == .failure(.tooLong))
-    }
-
-    @Test("A country that has no preset is kept as typed")
-    func unknownCountry() throws {
-        let catalog = try RegionCatalogTests.bundled()
-        let brazil = try #require(catalog.preset(for: "BR"))
-
-        #expect(PhoneNormalizer(catalog: catalog).normalize("+31 6 12345678", defaultRegion: brazil)
-            == .success("+31612345678"))
-    }
-
-    @Test("wa.me digits are the E.164 number without the plus", arguments: [
-        ("+5511912345678", "5511912345678"), ("+351912345678", "351912345678"), ("+971501234567", "971501234567")
+    @Test("Bad input is rejected with a reason, never silently accepted", arguments: [
+        ("", PhoneFailureReason.empty), ("   ", .empty), ("abc", .unsupportedText), ("12345", .incomplete),
+        ("+55 11 91", .incomplete), ("(11) 9123-456", .incomplete), ("(11) 9123-45678-99", .tooLong),
+        ("+5511912345678901234", .tooLong), ("(11) 3123-4567 ramal 9", .extension),
+        ("+999 12345678", .unknownCallingCode), ("0011912345678", .ambiguousPrefix)
     ])
-    func whatsAppDigits(e164: String, expected: String) {
-        #expect(PhoneNormalizer.whatsAppDigits(fromE164: e164) == expected)
+    func rejections(input: String, reason: PhoneFailureReason) {
+        #expect(normalizer.normalize(input, country: "BR") == .failure(reason))
+    }
+
+    @Test("A country with no preset is read by its own rules")
+    func otherCountry() {
+        #expect(normalizer.normalize("+31 6 12345678", country: "BR") == .success("+31612345678"))
+        #expect(normalizer.normalize("06 12345678", country: "NL") == .success("+31612345678"))
+    }
+
+    @Test("With no known country only a number with its own code passes", arguments: [nil, "ZZ", "br"])
+    func noCountry(country: String?) {
+        #expect(normalizer.normalize("11 91234-5678", country: country) == .failure(.noCountry))
+        #expect(normalizer.normalize("+55 11 91234-5678", country: country) == .success("+5511912345678"))
+    }
+
+    @Test("A toll-free line can be her own WhatsApp for clients, but not a client's phone")
+    func purposes() {
+        #expect(normalizer.normalize("0800 123 4567", country: "BR", purpose: .business) == .success("+558001234567"))
+        #expect(normalizer.normalize("0800 123 4567", country: "BR") == .failure(.notAContactType))
     }
 }

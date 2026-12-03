@@ -12,7 +12,8 @@ struct ImportClientMapperTests {
     private func makeMapper(region: String = "BR") throws -> ImportClientMapper {
         let catalog = try RegionCatalogTests.bundled()
         let preset = try #require(catalog.preset(for: region))
-        return ImportClientMapper(region: preset, phones: PhoneNormalizer(catalog: catalog), now: TestClock.now)
+        let phones = PhoneNormalizer(phones: JSPhoneEngine.shared)
+        return ImportClientMapper(region: preset, phones: phones, now: TestClock.now)
     }
 
     private func makeCandidate(

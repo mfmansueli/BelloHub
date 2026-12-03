@@ -26,17 +26,19 @@ final class LanguageRegionViewModel {
     private let profile: ProfileService
     private let bookingSetup: BookingSetupService
     private let toasts: ToastService?
+    private let phones: any PhoneParsing
     private let now: @Sendable () -> Date
 
     init(
         profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog,
         phoneZoneID: String = TimeZone.current.identifier, toasts: ToastService? = nil,
-        now: @escaping @Sendable () -> Date = { Date() }
+        phones: any PhoneParsing = JSPhoneEngine.shared, now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.phoneZoneID = phoneZoneID
         self.profile = profile
         self.bookingSetup = bookingSetup
         self.toasts = toasts
+        self.phones = phones
         self.regions = regions
         self.now = now
         let stored = profile.profile
@@ -77,9 +79,16 @@ final class LanguageRegionViewModel {
         LocalePreview.make(
             draft: draft, preset: selectedPreset,
             names: LocalePreview.Names(first: professionalName, business: businessName), timeZone: timeZone, now: now(),
-            policy: bookingSetup.hasLoaded
+            samplePhone: samplePhone, policy: bookingSetup.hasLoaded
                 ? (bookingSetup.setup.cancellation, bookingSetup.setup.noShow) : nil
         )
+    }
+
+    /// The country's own example number, as people elsewhere write it.
+    private var samplePhone: String? {
+        phones.example(country: draft.regionCode, line: .mobile).flatMap {
+            try? phones.parse($0, country: draft.regionCode, purpose: .client).get().international
+        }
     }
 
     var canSave: Bool {

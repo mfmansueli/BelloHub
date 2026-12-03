@@ -144,6 +144,10 @@ struct LaunchOptions: Equatable {
     /// (`ScriptedPhotoLibrary`).
     var uiPhotoLibrary: String?
 
+    /// `-uiPhoneEngineMeasure`: writes the times and the memory of the telephone engine to the log, for the limits of
+    /// D154 (`PhoneEngineMeasure`).
+    var measuresPhoneEngine = false
+
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
 
@@ -196,6 +200,7 @@ struct LaunchOptions: Equatable {
         uiPostProcedure = Self.value(after: "-uiPostProcedure", in: arguments)
         uiFaces = Self.value(after: "-uiFaces", in: arguments)
         uiPhotoLibrary = Self.value(after: "-uiPhotoLibrary", in: arguments)
+        measuresPhoneEngine = arguments.contains("-uiPhoneEngineMeasure")
         enablesProTesting = arguments.contains("-devProTesting")
     }
 

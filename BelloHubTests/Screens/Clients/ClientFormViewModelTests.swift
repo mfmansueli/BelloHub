@@ -16,7 +16,7 @@ struct ClientFormViewModelTests {
         _ world: ClientsWorld, registrar: any ClientRegistering = FakeClientRegistrar()
     ) -> ClientFormViewModel {
         ClientFormViewModel(
-            mode: .new, registrar: registrar, vault: world.vault, profile: world.profile, regions: world.regions,
+            mode: .new, registrar: registrar, vault: world.vault, profile: world.profile,
             now: { TestClock.now }, makeID: { [fixedID] in fixedID }
         )
     }
@@ -71,7 +71,7 @@ struct ClientFormViewModelTests {
         fillValidContact(model, phone: "123")
 
         await model.saveAsync()
-        #expect(model.phoneFailure == .tooShort && registrar.registered.isEmpty)
+        #expect(model.phoneFailure == .incomplete && registrar.registered.isEmpty)
 
         model.draft.phone = "(11) 98123-4410"
         model.draft.confirmPhone = "(11) 98123-4410"

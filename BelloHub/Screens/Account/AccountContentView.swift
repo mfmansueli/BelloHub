@@ -249,10 +249,7 @@ struct AccountContentView: View {
     }
 
     private var phoneText: String {
-        guard let phone = viewModel.phoneE164, let catalog = try? RegionCatalog.loadBundled() else {
-            return viewModel.phoneE164 ?? ""
-        }
-        return PhoneFormatter(catalog: catalog).international(phone)
+        viewModel.phoneE164.map(PhoneFormatter.app.international) ?? ""
     }
 
     private var professionText: String {

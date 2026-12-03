@@ -63,8 +63,7 @@ struct ClientFormFields: View {
 
     private var phoneErrorMessage: LocalizedStringKey? {
         if viewModel.phoneMissing { return "clientForm.phone.missing" }
-        if let failure = viewModel.phoneFailure { return Self.message(for: failure) }
-        return nil
+        return PhoneFailureText.key(viewModel.phoneFailure)
     }
 
     private var confirmPhoneErrorMessage: LocalizedStringKey? {
@@ -90,13 +89,5 @@ struct ClientFormFields: View {
                 .accessibilityIdentifier("\(idPrefix).openExistingButton")
         }
         .accessibilityIdentifier("\(idPrefix).duplicateNotice")
-    }
-
-    /// The same two sentences the sign-in screen uses for a phone number that cannot be right.
-    private static func message(for failure: PhoneNormalizer.Failure) -> LocalizedStringKey {
-        switch failure {
-        case .empty, .tooShort: "onb.signIn.error.phoneShort"
-        case .tooLong, .implausibleLength: "onb.signIn.error.phone"
-        }
     }
 }

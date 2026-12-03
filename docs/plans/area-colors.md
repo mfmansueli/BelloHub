@@ -14,6 +14,21 @@ To do (one change in the whole app and the booking site where it has icon tiles)
 Not touched: buttons, status chips, client tags, avatars, notices.
 State: built on flow/colors (2026-12-03); tests still to run.
 
+## Initials (D159) and lists of people (D160)
+
+Gradient from top leading to bottom trailing, start / end / initials. A thin light rim at the top, a soft shade at the bottom; measured on the worst point.
+
+| Pair | Dark | Light |
+|---|---|---|
+| 1 | #4B2E83 / #1F4E8C / #F1EAFF | #DCCBFF / #BFDCFF / #2E1A66 |
+| 2 | #8A2F2A / #7A2460 / #FFE9EE | #FFC9C2 / #FFC3E3 / #6E1438 |
+| 3 | #0E5A5C / #1E4A86 / #E3F6FF | #B8ECE9 / #BFDCFF / #0A3F55 |
+| 4 | #7A4A0C / #8A2F2A / #FFF0DF | #FFDFA8 / #FFC9C2 / #6A2A0A |
+| 5 | #7E2465 / #4B2E83 / #FFE9F7 | #FFC3E3 / #DCCBFF / #551552 |
+| 6 | #1F5E38 / #0E5A5C / #E4FBEF | #C2EED0 / #B8ECE9 / #0C4535 |
+| 7 | #39435E / #1F4E8C / #EAF0FF | #D3DAEC / #BFDCFF / #1F3160 |
+| 8 | #5C2A5E / #7A4A0C / #FFEFE8 | #EFC9EE / #FFDFA8 / #56204A |
+
 ## Call sites (built 2026-12-03)
 
 Every icon tile under `BelloHub/Screens`: file:line, the icon and what it is (its string key, or the case), the area. The line numbers are of the commit that built it.

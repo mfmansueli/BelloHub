@@ -15,7 +15,7 @@ struct ClientEditViewModelTests {
         -> ClientFormViewModel {
         let model = ClientFormViewModel(
             mode: .edit(clientID: client.id), registrar: registrar, vault: world.vault, profile: world.profile,
-            regions: world.regions, now: { TestClock.now }
+            now: { TestClock.now }
         )
         await model.load()
         return model

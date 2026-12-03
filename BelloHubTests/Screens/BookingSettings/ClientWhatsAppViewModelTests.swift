@@ -28,6 +28,11 @@ struct ClientWhatsAppViewModelTests {
         #expect(service.setup.clientWhatsAppE164 == nil)
     }
 
+    @Test("With no number the field opens empty, not with a plus")
+    func opensEmpty() async throws {
+        #expect(try await makeModel(signIn: nil).0.number.isEmpty)
+    }
+
     @Test("A national number is saved in E.164 for her region")
     func savesNational() async throws {
         let (model, service) = try await makeModel()
@@ -46,7 +51,7 @@ struct ClientWhatsAppViewModelTests {
 
         await model.saveAsync()
 
-        #expect(model.failure == .tooShort)
+        #expect(model.failure == .incomplete)
         #expect(!model.didSave)
         #expect(service.setup.clientWhatsAppE164 == nil)
         model.edited()

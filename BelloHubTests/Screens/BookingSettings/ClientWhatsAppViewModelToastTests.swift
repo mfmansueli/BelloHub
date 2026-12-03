@@ -19,14 +19,14 @@ struct ClientWhatsAppViewModelToastTests {
     }
 
     private func make(
-        catalog: RegionCatalog? = try? RegionCatalog.loadBundled()
+        phones: any PhoneParsing = JSPhoneEngine.shared
     ) async throws -> Rig {
         let service = BookingSetupService(repository: FakeBookingSetupRepository(), now: { TestClock.now })
         try await service.load(timeZoneID: "America/Sao_Paulo")
         let editor = BookingSetupEditor(service: service)
         let probe = SettingsToastProbe()
         let model = ClientWhatsAppViewModel(
-            editor: editor, regionCode: "BR", signInPhone: "+5511981234410", catalog: catalog, toasts: probe.service
+            editor: editor, regionCode: "BR", signInPhone: "+5511981234410", phones: phones, toasts: probe.service
         )
         return Rig(model: model, probe: probe, service: service)
     }
@@ -43,8 +43,8 @@ struct ClientWhatsAppViewModelToastTests {
     }
 
     @Test("Without the phone rules the number is not saved and a problem toast says so")
-    func noCatalog() async throws {
-        let rig = try await make(catalog: nil)
+    func noPhoneRules() async throws {
+        let rig = try await make(phones: FakePhoneParsing())
         let (model, probe, service) = (rig.model, rig.probe, rig.service)
         model.number = "(11) 97777-1234"
         await model.saveAsync()
@@ -58,6 +58,6 @@ struct ClientWhatsAppViewModelToastTests {
         let (model, probe, _) = (rig.model, rig.probe, rig.service)
         model.number = "123"
         await model.saveAsync()
-        #expect(model.failure == .tooShort && probe.spoken.isEmpty)
+        #expect(model.failure == .incomplete && probe.spoken.isEmpty)
     }
 }
