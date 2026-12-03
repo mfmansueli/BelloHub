@@ -49,6 +49,8 @@ struct FormRangeCard: View {
         }
         .padding(Spacing.row)
         .belloCard(cornerRadius: Radius.tile)
+        // .contain keeps the buttons their own identifiers: on a plain container the card's id would replace them.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("formIndicator.range.\(index + 1)")
     }
 

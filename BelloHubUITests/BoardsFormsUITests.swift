@@ -19,6 +19,8 @@ final class BoardsFormsUITests: XCTestCase {
     func testLibrary() {
         let app = launch()
         openMore(app)
+        app.scrollUntilHittable(app.buttons["more.formsRow"])
+        app.swipeUp(velocity: .slow)
         shot(app, "1B", "more.formsRow")
         app.tapButton("more.formsRow")
         shot(app, "1E", "forms.scroll")
@@ -205,8 +207,8 @@ final class BoardsFormsUITests: XCTestCase {
     func shootLook(_ arguments: [String], locale: String, textSize: String?, codes: [String?]) {
         let app = launch(arguments, locale: locale, textSize: textSize)
         openMore(app)
-        if let code = codes[0] { shot(app, code, "more.formsRow") }
         app.scrollUntilHittable(app.buttons["more.formsRow"])
+        if let code = codes[0] { shot(app, code, "more.formsRow") }
         app.tapButton("more.formsRow")
         if let code = codes[1] { shot(app, code, "forms.scroll") }
         app.scrollUntilHittable(app.buttons["forms.form.\(XCUIApplication.boardFormID)"])
