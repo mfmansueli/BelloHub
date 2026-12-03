@@ -181,7 +181,7 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 | M3 | No new data leaves the iPhone | kept | VaultStorable+FormLinks.swift | FormsEncryptionTests (formAnswersAreNotOnDisk), PublicFormTests | done |
 | F3.1 | The seven things keep their own meaning and place (forms part) | refined | FormsWording.swift, FormRememberSheet.swift | FormsWordingTests | done |
 | F3.2 | Making a form fills nothing; an answer changes a record only after review and confirmation | kept | FormResponseReviewViewModel.swift | FormResponseReviewViewModelTests, FormFieldUpdateAtomicityTests | done |
-| F3.3 | Copywriter and translator in fourteen localizations | text | w8-forms.json |  | not done: the copywriter has reviewed every text, the last eighteen on 2026-12-03. The translator still has to answer the doubts in forms-strings.md |
+| F3.3 | Copywriter and translator in fourteen localizations | text | w8-forms.json, check-strings.py | FormsWordingTests, commit 12c8106e | done |
 | F7.9 | Drafts apart from sendable forms; title fixes need no version | new | CustomFormDraft.swift, CustomFormDraftRules.swift | CustomFormDraftRulesTests, CustomFormRulesTests | done |
 | F8.3 | Sample answers stay in memory only | new | FormTestRun.swift, FormsHost.swift | FormTestRunTests, FormsHostTests | done |
 | F8.4 | The DEBUG Pro tools stay and never ship | kept | ProTestingUITests.swift | ProTestingUITests | done |
