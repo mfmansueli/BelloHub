@@ -78,12 +78,9 @@ struct AvatarFramingView: View {
                 .keyboardShortcut(.cancelAction)
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(role: .confirm) { choose() } label: {
-                Label { Text("avatarFraming.choose") } icon: { Image(icon: .check) }
-            }
-            .disabled(framing == nil)
-            .accessibilityIdentifier("avatarFraming.choose")
-            .keyboardShortcut(.defaultAction)
+            ToolbarConfirmButton(spoken: Text("avatarFraming.choose")) { choose() }
+                .disabled(framing == nil)
+                .accessibilityIdentifier("avatarFraming.choose")
         }
     }
 

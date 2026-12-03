@@ -75,10 +75,9 @@ struct EditAppointmentContent: View {
         }
         if viewModel.phase == .editing {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) { viewModel.save() }
+                ToolbarConfirmButton { viewModel.save() }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("appointmentEdit.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
     }

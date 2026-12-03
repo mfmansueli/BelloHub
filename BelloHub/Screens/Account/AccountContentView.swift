@@ -53,10 +53,9 @@ struct AccountContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save)
+                ToolbarConfirmButton(action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
         .belloSheet(isPresented: deletionSheetBinding) {

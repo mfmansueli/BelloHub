@@ -47,7 +47,7 @@ struct ProfessionEditView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) { save() }
+                ToolbarConfirmButton { save() }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("profession.saveButton")
             }

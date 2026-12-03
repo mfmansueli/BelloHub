@@ -241,9 +241,8 @@ extension NewAppointmentContent {
             ServicesView()
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(role: .confirm) { showsServices = false }
+                        ToolbarConfirmButton { showsServices = false }
                             .accessibilityIdentifier("newAppointment.services.doneButton")
-                            .keyboardShortcut(.defaultAction)
                     }
                 }
         }

@@ -115,10 +115,9 @@ struct FormBuilderContentView: View {
         }
         if viewModel.savedForm == nil {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save) { Text(primaryTitle) }
+                ToolbarConfirmButton(title: Text(primaryTitle), action: viewModel.save)
                     .disabled(!viewModel.canSave || viewModel.isSaving)
                     .accessibilityIdentifier("formBuilder.save")
-                    .keyboardShortcut(.defaultAction)
             }
         }
     }

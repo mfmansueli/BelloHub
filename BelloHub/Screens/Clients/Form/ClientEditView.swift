@@ -80,10 +80,9 @@ struct ClientEditView: View {
                         )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { viewModel.save() }
+                    ToolbarConfirmButton { viewModel.save() }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("clientEdit.saveButton")
-                        .keyboardShortcut(.defaultAction)
                 }
             }
             // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.

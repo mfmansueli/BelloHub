@@ -16,9 +16,8 @@ struct SheetConfirmButton: View {
     let action: () -> Void
 
     var body: some View {
-        Button(role: .confirm, action: action) { isBusy ? busyTitle : title }
+        ToolbarConfirmButton(title: isBusy ? busyTitle : title, action: action)
             .disabled(isBusy || !isEnabled)
-            .keyboardShortcut(.defaultAction)
             .accessibilityIdentifier(identifier)
     }
 }

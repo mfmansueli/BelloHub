@@ -121,9 +121,8 @@ struct FormQuestionEditorSheet: View {
                 )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(role: .confirm, action: save) { Text("formBuilder.save") }
+            ToolbarConfirmButton(title: Text("formBuilder.save"), action: save)
                 .accessibilityIdentifier("formQuestion.save")
-                .keyboardShortcut(.defaultAction)
         }
     }
 
