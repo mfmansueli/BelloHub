@@ -135,6 +135,7 @@ struct IncidentContentView: View {
                 viewModel.draft.area = chosen.flatMap(IncidentArea.init(rawValue:))
             }
         )
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("incident.areaPicker")
     }
 
