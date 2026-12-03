@@ -12,6 +12,8 @@ struct CreatePostButton: View {
     /// What VoiceOver adds after the words, so several of these on one screen are told apart ("Deep cleansing, Dec 2").
     var context: [String] = []
     let identifier: String
+    /// A link under a visit's grid, where the result at the top has the button.
+    var isLink = false
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -26,7 +28,7 @@ struct CreatePostButton: View {
                 Label { Text(title) } icon: { Image(icon: .photoStack) }
             }
         }
-        .buttonStyle(.belloSecondary)
+        .buttonStyle(isLink ? .belloLink : .belloSecondary)
         .accessibilityLabel(
             Text(verbatim: SpokenLabel.join([title.resolved(in: locale)] + context, locale: locale))
         )

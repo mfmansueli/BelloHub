@@ -22,6 +22,8 @@ struct ClientProfileView: View {
 
     @State var viewModel: ClientProfileViewModel
     @State var comparing: ComparedPhotos?
+    /// She is picking two photos to compare.
+    @State private var isPickingPhotos = false
     @State var viewingPhotos: PhotoViewerRequest?
     @State var postRequest: PhotoPostRequest?
     @State var about = ClientAboutSheets()
@@ -95,8 +97,10 @@ struct ClientProfileView: View {
             }
             .onChange(of: answersRevision) { viewModel.refresh() }
             .belloSheet(item: $comparing) { pair in
-                PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
-                                  load: viewModel.fullPhoto(for:))
+                PhotoCompareSheet(
+                    first: pair.first, second: pair.second, formatters: formatters, load: viewModel.fullPhoto(for:),
+                    onChooseOthers: viewModel.timeline.photos.count > 2 ? { isPickingPhotos = true } : nil
+                )
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
@@ -226,7 +230,7 @@ struct ClientProfileView: View {
         case .photos:
             ClientPhotosSection(
                 timeline: viewModel.timeline, sessions: viewModel.photoSessions, formatters: formatters, now: now,
-                loadThumbnail: viewModel.thumbnail(for:), actions: photosActions
+                loadThumbnail: viewModel.thumbnail(for:), actions: photosActions, isPicking: $isPickingPhotos
             )
         case .info:
             ClientInfoSection(
@@ -278,6 +282,9 @@ private extension ClientProfileView {
             onEdit: { onOpen(.edit(clientID: clientID)) },
             onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
             onNewPlan: { onOpen(.sessionPlan(clientID: clientID, planID: nil)) },
+            onMessage: viewModel.canCall ? nil : {
+                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .general)))
+            },
             onSendForm: sendForm,
             onSendBookingLink: viewModel.snapshot.flatMap { step($0).offersBookingLink ? {
                 onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .bookingLink)))

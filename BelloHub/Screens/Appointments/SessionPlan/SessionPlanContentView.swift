@@ -53,7 +53,7 @@ struct SessionPlanContentView: View {
             form
         } else if viewModel.isMissing {
             EmptyState(
-                icon: .repeatArrows, title: Text("sessionPlan.missing.title"),
+                icon: .layers, title: Text("sessionPlan.missing.title"),
                 message: Text("sessionPlan.missing.message")
             )
             .accessibilityIdentifier("sessionPlan.missing")

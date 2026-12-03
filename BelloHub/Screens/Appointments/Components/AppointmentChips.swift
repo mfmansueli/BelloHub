@@ -55,7 +55,7 @@ struct AppointmentChips: View {
 
     private func planLabel(_ plan: PreVisitChecklist.Plan, wraps: Bool) -> some View {
         HStack(spacing: Spacing.xs) {
-            Image(icon: .repeatArrows).iconFont(13, weight: .semibold).accessibilityHidden(true)
+            Image(icon: .layers).iconFont(13, weight: .semibold).accessibilityHidden(true)
             planTitle(plan)
                 .font(Typography.metaStrong)
                 .multilineTextAlignment(.leading)

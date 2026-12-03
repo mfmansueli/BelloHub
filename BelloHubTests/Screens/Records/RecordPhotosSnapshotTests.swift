@@ -7,8 +7,8 @@
 import SwiftUI
 import Testing
 
-/// The photo pieces of D143 in every snapshot cell (`ComponentSnapshot`): the kind badge, a visit's card with its
-/// pair and "Create post", a treatment's sessions, the visit details' photos card and the Saved step's post row.
+/// The photo pieces of D143 in every snapshot cell (`ComponentSnapshot`): the kind badge, a visit's grid with its
+/// title and "Create post", a treatment's sessions, the visit details' photos card and the Saved step's post row.
 @MainActor
 @Suite("Record photos snapshots")
 struct RecordPhotosSnapshotTests {
@@ -29,10 +29,15 @@ struct RecordPhotosSnapshotTests {
         let record = UUID()
         let photos = kinds.map { makePhoto(clientID: clientID, recordID: record, kind: $0) }
         let visit = makeVisitSummary(performedAt: TestClock.days(-1), photos: photos)
-        return ClientPhotoVisitCard(
-            visit: visit, group: PhotoGroup(visit: visit, photos: photos),
-            day: context.formatters.shortDate(TestClock.days(-1)), onOpenVisit: {},
-            onCreatePost: comparing ? nil : {}, tile: { tile($0, aspect: $1) }
+        return ClientPhotoVisitGroup(
+            visit: visit, photos: photos, day: context.formatters.shortDate(TestClock.days(-1)), onOpenVisit: {},
+            onCreatePost: comparing ? nil : {},
+            tile: { photo, aspect in
+                RecordPhotoTile(
+                    photo: photo, aspect: aspect, pick: comparing ? .open : nil, label: Text(photo.kind.title),
+                    identifier: "tile", load: { _ in nil }, onTap: {}
+                )
+            }
         )
     }
 
@@ -66,12 +71,31 @@ struct RecordPhotosSnapshotTests {
 
     @Test("A visit's photos fit in every language, theme, text size and width")
     func visit() async {
-        await ComponentSnapshot("ClientPhotoVisitCard")
+        await ComponentSnapshot("ClientPhotoVisitGroup")
             .state("pair and more") { context in
                 visitCard([.before, .after, .progress, .before], context: context)
             }
             .state("no pair") { context in visitCard([.before], context: context) }
             .state("comparing") { context in visitCard([.before, .after], context: context, comparing: true) }
+            .sweep()
+    }
+
+    @Test("The latest before and after and the notice of a single photo fit (P1, P2)")
+    func latestAndNeedTwo() async {
+        let pair = [photo(.before, daysAgo: 90), photo(.after)]
+        await ComponentSnapshot("ClientPhotosLatest")
+            .state("pair") { context in
+                ClientPhotosLatest(
+                    photos: pair,
+                    caption: { photo in
+                        let kind = photo.kind.title.resolved(in: context.locale)
+                        return "\(kind) · \(context.formatters.shortDate(photo.takenAt))"
+                    },
+                    tile: { tile($0, aspect: $1, showsKind: false) }
+                )
+            }
+            .state("need two") { _ in ClientPhotosNeedTwo() }
+            .state("choosing") { context in visitCard([.before, .after], context: context, comparing: true) }
             .sweep()
     }
 

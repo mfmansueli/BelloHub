@@ -39,6 +39,14 @@ struct SectionHeader: View {
     var placement = Placement.page
     /// On the title, for the UI tests.
     var identifier: String?
+    /// The title opens something (a visit's photos open the visit): a button with a chevron.
+    var opening: Opening?
+
+    /// What the title opens, and what VoiceOver says about it.
+    struct Opening {
+        let hint: Text
+        let perform: () -> Void
+    }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -46,14 +54,37 @@ struct SectionHeader: View {
         LabelValueLayout {
             // Only a given identifier: an empty one would hide what a caller sets on the whole header.
             if let identifier {
-                styledTitle.accessibilityIdentifier(identifier)
+                tappableTitle.accessibilityIdentifier(identifier)
             } else {
-                styledTitle
+                tappableTitle
             }
             end
         }
         .padding(.top, placement == .page ? Spacing.section : 0)
         .padding(.bottom, placement == .page ? Spacing.row : 0)
+    }
+
+    @ViewBuilder
+    private var tappableTitle: some View {
+        if let opening {
+            Button(action: opening.perform) {
+                HStack(spacing: Spacing.xs) {
+                    styledTitle
+                    Image(icon: .forward)
+                        .iconFont(13, weight: .semibold)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: Spacing.touchTarget)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityElement(children: .combine)
+            .accessibilityHint(opening.hint)
+            .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
+        } else {
+            styledTitle
+        }
     }
 
     private var styledTitle: some View {

@@ -5,14 +5,12 @@
 
 import SwiftUI
 
-/// "Photos": every photo of the client, once, in one card per visit named by its service and day, the before and after
-/// large with "Create post" (D143j); a treatment in sessions adds its row after its newest visit. A kind filter narrows
-/// the photos; "Compare" lets her pick any two, from the same visit or from different ones, and opens them side by
-/// side; "Create post" beside it takes the latest before and after by itself, whatever the filter shows (D143q). Any
-/// other tap opens the photo viewer (CLI-09) on that photo, paging through the ones shown; a long press
-/// changes its kind. Photos stay private unless she shared one. D128: "First and last photo" compares the two ends at
-/// one tap, and with a single photo a notice says what comparing needs (the camera repeats this photo's framing at the
-/// next visit).
+/// "Photos" (P1, P2): the latest before and after first, with Compare and "Create post" under it (D143q), then every
+/// photo of the client once, in a grid per visit titled by its day and service; a treatment in sessions adds its row
+/// after its newest visit. Compare opens with the first and the last photo; "Choose other photos" there comes back to
+/// pick any two. One Filter menu narrows the photos to a kind. Any other tap opens the photo viewer (CLI-09) on that
+/// photo, paging through the ones shown; a long press changes its kind. With a single photo a notice says what
+/// comparing needs. Photos stay private unless she shared one: how many of each is said at the end.
 struct ClientPhotosSection: View {
     let timeline: ClientTimeline
     /// Her treatments in sessions (`PhotoSessionRules`).
@@ -21,35 +19,27 @@ struct ClientPhotosSection: View {
     let now: Date
     let loadThumbnail: (Photo) async -> Data?
     let actions: ClientPhotosActions
+    /// She is picking two photos to compare.
+    @Binding var isPicking: Bool
 
     @State private var kind: PhotoKind?
-    @State private var isComparing = false
     @State private var picked: [Photo] = []
     @Environment(\.locale) private var locale
 
+    /// A single photo stands tall.
+    private static let singleAspect: CGFloat = 4 / 5
+
     var body: some View {
-        let groups = PhotoGroup.groups(from: timeline, kind: kind)
-        VStack(alignment: .leading, spacing: Spacing.md) {
+        VStack(alignment: .leading, spacing: Spacing.lg) {
             if timeline.photos.isEmpty {
                 EmptyState(icon: .camera, title: "clientRecord.photos.empty.title",
                            message: "clientRecord.photos.empty.message")
                     .accessibilityIdentifier("clientRecord.photos.empty")
             } else {
-                filters
-                compareBar
-                if !isComparing { firstAndLast }
-                if groups.isEmpty {
-                    Text("clientRecord.photos.noneOfKind")
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                }
-                LazyVStack(alignment: .leading, spacing: Spacing.md) {
-                    ForEach(groups) { group in
-                        if !showsSessions || !PhotoSessionRules.covers(group, in: sessions) { groupView(group) }
-                        sessionsCard(after: group)
-                    }
-                }
-                FooterNote(text: "clientRecord.photos.privateNote", icon: .lock)
+                top
+                groupList
+                if timeline.photos.count == 1 { ClientPhotosNeedTwo() }
+                privacy
             }
         }
         // A container of its own: without it this identifier takes the place of the Compare button's.
@@ -57,127 +47,134 @@ struct ClientPhotosSection: View {
         .accessibilityIdentifier("clientRecord.photos")
     }
 
-    // MARK: - Sections
+    // MARK: - Top
 
-    private var filters: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Spacing.sm) {
-                filterChip(nil, title: Text("clientRecord.photos.filter.all"))
-                ForEach(PhotoKind.allCases, id: \.self) { kind in
-                    filterChip(kind, title: Text(kind.title))
-                }
-            }
-        }
-        .accessibilityIdentifier("clientRecord.photos.filters")
-    }
+    /// Every photo, so the result at the top and the sessions rows have their place: a filter or a pick is about
+    /// single photos.
+    private var showsEverything: Bool { kind == nil && !isPicking }
 
-    private func filterChip(_ value: PhotoKind?, title: Text) -> some View {
-        Button { kind = value } label: { title }
-            .buttonStyle(.belloChip(selected: kind == value))
-            .accessibilityAddTraits(kind == value ? .isSelected : [])
-            .accessibilityIdentifier("clientRecord.photos.filter.\(value?.rawValue ?? "all")")
+    private var latest: PhotoPostRequest? {
+        showsEverything && timeline.photos.count > 1 ? PhotoPostRequestRules.latest(in: timeline) : nil
     }
 
     @ViewBuilder
-    private var compareBar: some View {
-        Group {
-            if isComparing {
-                // Actions, not choices (D108 rule 7): Cancel is a link as wide as its word.
-                LineWithAction(action: .button(
-                    Text("common.cancel"), identifier: "clientRecord.photos.compareCancel", perform: stopComparing
-                )) {
-                    Text(LocalizedStringResource(
-                        "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
-                    ).localized(in: locale))
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
+    private var top: some View {
+        if isPicking {
+            // Actions, not choices (D108 rule 7): Cancel is a link as wide as its word.
+            LineWithAction(action: .button(
+                Text("common.cancel"), identifier: "clientRecord.photos.compareCancel", perform: stopPicking
+            )) {
+                Text(LocalizedStringResource(
+                    "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
+                ).localized(in: locale))
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        } else if timeline.photos.count > 1 {
+            VStack(alignment: .leading, spacing: Spacing.row) {
+                if let latest {
+                    ClientPhotosLatest(photos: latest.photos, caption: caption) {
+                        tile($0, aspect: $1, showsKind: false)
+                    }
                 }
-            } else if timeline.photos.count >= 2 {
                 ClientPhotosCompareBar(
                     latestPost: PhotoPostRequestRules.latest(in: timeline),
                     describe: { words(for: $0).resolved(in: locale) },
-                    onCompare: { isComparing = true }, onCreatePost: actions.createPost
+                    onCompare: compareEnds, onCreatePost: actions.createPost
                 )
             }
         }
     }
 
-    /// "First and last photo · Aug 20 → Nov 12, 84 days" with Compare; with one photo, what comparing needs.
+    /// "Before · Sep 8".
+    private func caption(_ photo: Photo) -> String {
+        "\(photo.kind.title.resolved(in: locale)) · \(formatters.recentDate(photo.takenAt, now: now))"
+    }
+
+    // MARK: - Visits
+
     @ViewBuilder
-    private var firstAndLast: some View {
-        if let pair = PhotoComparisonRules.firstAndLast(timeline.photos) {
-            let days = PhotoComparisonRules.days(from: pair.first, to: pair.last,
-                                                 calendar: formatters.calendar)
-            let (from, to) = (formatters.shortDate(pair.first.takenAt), formatters.shortDate(pair.last.takenAt))
-            let span = LocalizedStringResource(
-                "clientRecord.photos.firstLast.span", defaultValue: "\(from) → \(to) · Days: \(days)"
-            ).resolved(in: locale)
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("clientRecord.photos.firstLast.title")
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                Text(spoken: span, locale: locale)
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button { actions.compare(pair.first, pair.last) } label: {
-                    Label { Text("clientRecord.photos.compare") } icon: { Image(icon: .compare) }
+    private var groupList: some View {
+        let groups = shownGroups
+        if groups.isEmpty, kind != nil {
+            SectionHeader(
+                title: Text("clientRecord.section.photos"), trailing: .control(AnyView(filterMenu)), placement: .inline
+            )
+            Text("clientRecord.photos.noneOfKind")
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .accessibilityIdentifier("clientRecord.photos.noneOfKind")
+        } else {
+            let covered = { (group: PhotoGroup) in
+                showsEverything && PhotoSessionRules.covers(group, in: sessions)
+            }
+            // The filter goes on the first title there is; a sessions row has none.
+            let filtered = showsFilter ? groups.first { !covered($0) }?.id : nil
+            LazyVStack(alignment: .leading, spacing: Spacing.lg) {
+                if showsFilter, filtered == nil { filterMenu.frame(maxWidth: .infinity, alignment: .trailing) }
+                ForEach(groups) { group in
+                    if !covered(group) {
+                        groupView(group, filter: group.id == filtered ? AnyView(filterMenu) : nil)
+                    }
+                    sessionsCard(after: group)
                 }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("clientRecord.photos.firstLast.compare")
             }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard(cornerRadius: Radius.tile)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("clientRecord.photos.firstLast")
-        } else if timeline.photos.count == 1 {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("clientRecord.photos.needTwo.title")
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                Text("clientRecord.photos.needTwo.message")
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard(cornerRadius: Radius.tile)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("clientRecord.photos.needTwo")
         }
     }
 
+    /// The photos the result at the top does not show already, so each photo is on screen once.
+    private var shownGroups: [PhotoGroup] {
+        let shown = Set((latest?.photos ?? []).map(\.id))
+        return PhotoGroup.groups(from: timeline, kind: kind).compactMap { group in
+            let photos = group.displayed.filter { !shown.contains($0.id) }
+            // A visit that is all at the top keeps its title, which opens it.
+            return photos.isEmpty && group.visit == nil ? nil : PhotoGroup(visit: group.visit, photos: photos)
+        }
+    }
+
+    private var showsFilter: Bool { !isPicking && timeline.photos.count > 1 }
+
+    private var filterMenu: some View {
+        FilterMenu(
+            selection: $kind, all: nil, options: PhotoKind.allCases.map { $0 },
+            label: { kind in kind.map { Text($0.title) } ?? Text("clientRecord.photos.filter.all") },
+            identifier: "clientRecord.photos.filters",
+            optionIdentifier: { "clientRecord.photos.filter.\($0?.rawValue ?? "all")" }
+        )
+    }
+
     @ViewBuilder
-    private func groupView(_ group: PhotoGroup) -> some View {
+    private func groupView(_ group: PhotoGroup, filter: AnyView?) -> some View {
         if let visit = group.visit {
-            ClientPhotoVisitCard(
-                visit: visit, group: group,
+            ClientPhotoVisitGroup(
+                visit: visit, photos: group.photos,
                 day: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
-                onOpenVisit: { actions.openVisit(visit) }, onCreatePost: createPost(visit, group),
-                tile: { tile($0, aspect: $1) }
+                filter: filter, onOpenVisit: { actions.openVisit(visit) }, onCreatePost: createPost(visit, group),
+                tile: { tile($0, aspect: timeline.photos.count == 1 ? Self.singleAspect : $1) }
             )
         } else {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("clientRecord.photos.unlinked")
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink)
-                    .frame(minHeight: Spacing.touchTarget)
+                if let filter { filter.frame(maxWidth: .infinity, alignment: .trailing) }
+                SectionHeader(
+                    title: Text("clientRecord.photos.unlinked"),
+                    trailing: isPicking ? .none : .action(
+                        Text("clientRecord.unlinked.organize"), identifier: "clientRecord.photos.organize",
+                        perform: actions.organize
+                    ),
+                    placement: .inline
+                )
                 PhotoTileGrid { ForEach(group.photos) { photo in tile(photo, aspect: 1) } }
             }
         }
     }
 
-    /// The sessions rows show with every photo only: a filter or a comparison is about single photos. A visit whose
-    /// photos are all in one has no card of its own then.
-    private var showsSessions: Bool { kind == nil && !isComparing }
-
-    /// The treatment whose newest visit this is.
+    /// The treatment whose newest visit this is. A visit whose photos are all in one has no grid of its own.
     @ViewBuilder
     private func sessionsCard(after group: PhotoGroup) -> some View {
-        if showsSessions, let visit = group.visit,
+        if showsEverything, let visit = group.visit,
            let series = sessions.first(where: { $0.newestVisitID == visit.id }) {
             ClientPhotoSessionsCard(
                 series: series, formatters: formatters, now: now,
@@ -195,14 +192,34 @@ struct ClientPhotosSection: View {
         }
     }
 
-    private func tile(_ photo: Photo, aspect: CGFloat) -> RecordPhotoTile {
+    // MARK: - Privacy
+
+    private var privacy: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            FooterNote(text: "clientRecord.photos.privateNote", icon: .lock)
+            Text(spoken: ClientPhotoCounts.text(timeline.photos, locale: locale), locale: locale)
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityIdentifier("clientRecord.photos.counts")
+        }
+    }
+
+    // MARK: - Tiles
+
+    private func tile(_ photo: Photo, aspect: CGFloat, showsKind: Bool = true) -> RecordPhotoTile {
         RecordPhotoTile(
-            photo: photo, aspect: aspect, isPicked: picked.contains(photo), label: label(photo),
-            hint: isComparing ? nil : Text("clientRecord.photos.openHint"),
+            photo: photo, aspect: aspect, showsKind: showsKind, pick: pick(photo), label: label(photo),
+            hint: isPicking ? nil : Text("clientRecord.photos.openHint"),
             identifier: "clientRecord.photos.photo.\(photo.id.uuidString)", load: loadThumbnail,
             // While she picks, a press only picks.
-            onChangeKind: isComparing ? nil : { actions.changeKind($0, photo) }, onTap: { tap(photo) }
+            onChangeKind: isPicking ? nil : { actions.changeKind($0, photo) }, onTap: { tap(photo) }
         )
+    }
+
+    private func pick(_ photo: Photo) -> RecordPhotoTile.Pick? {
+        guard isPicking else { return nil }
+        return picked.firstIndex(of: photo).map { .number($0 + 1) } ?? .open
     }
 
     private func label(_ photo: Photo) -> Text { Text(words(for: photo).localized(in: locale)) }
@@ -218,14 +235,15 @@ struct ClientPhotosSection: View {
     // MARK: - Actions
 
     private func createPost(_ visit: VisitSummary, _ group: PhotoGroup) -> (() -> Void)? {
-        guard !isComparing, let request = PhotoPostRequestRules.request(
+        guard !isPicking, latest?.photos.first(where: { $0.recordID == visit.id }) == nil,
+              let request = PhotoPostRequestRules.request(
             visitPhotos: group.photos, procedure: visit.record.serviceName
         ) else { return nil }
         return { actions.createPost(request) }
     }
 
     private func tap(_ photo: Photo) {
-        guard isComparing else {
+        guard isPicking else {
             actions.openPhoto(photo, PhotoGroup.groups(from: timeline, kind: kind).flatMap(\.displayed))
             return
         }
@@ -238,12 +256,18 @@ struct ClientPhotosSection: View {
             // Oldest on the leading side, so the comparison always reads from earlier to later.
             let pair = picked.sorted { $0.takenAt < $1.takenAt }
             actions.compare(pair[0], pair[1])
-            stopComparing()
+            stopPicking()
         }
     }
 
-    private func stopComparing() {
-        isComparing = false
+    /// Compare starts with the first and the last photo (D128); she can choose others there.
+    private func compareEnds() {
+        guard let ends = PhotoComparisonRules.firstAndLast(timeline.photos) else { return }
+        actions.compare(ends.first, ends.last)
+    }
+
+    private func stopPicking() {
+        isPicking = false
         picked = []
     }
 }

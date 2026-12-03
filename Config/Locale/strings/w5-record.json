@@ -783,22 +783,6 @@
    "إجابة جديدة"
   ],
   [
-   "clientRecord.photos.firstLast.title",
-   "To the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Title of the card on top of the record's Photos tab: the client's first and latest photo side by side. A comparison of her photos, never a result. One line, about 30 characters.",
-   "First and last photo",
-   "Primeira e última foto",
-   "Primeira e última fotografia",
-   "Primera y última foto",
-   "Primera y última foto",
-   "Prima e ultima foto",
-   "Première et dernière photo",
-   "Erstes und letztes Foto",
-   "İlk ve son fotoğraf",
-   "Foto pertama dan terakhir",
-   "पहली और आख़िरी फ़ोटो",
-   "أول صورة وآخر صورة"
-  ],
-  [
    "clientRecord.photos.firstLast.span",
    "To the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Line under that title: %1$@ the first photo's date, %2$@ the last one's (\"Aug 20\"), %3$lld the days between them (1 or more). Keep the arrow (ar ← for the reading direction), the \" · \" and the \"Label: N\" shape (no plural variants). One line in 335 pt.",
    "%1$@ → %2$@ · Days: %3$lld",

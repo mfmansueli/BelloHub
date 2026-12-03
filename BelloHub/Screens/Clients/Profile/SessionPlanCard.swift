@@ -16,7 +16,7 @@ struct SessionPlanCard: View {
     var body: some View {
         Button(action: onOpen) {
             HStack(spacing: Spacing.row) {
-                Image(icon: .repeatArrows)
+                Image(icon: .layers)
                     .iconFont(17, weight: .medium)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
