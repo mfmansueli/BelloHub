@@ -32,7 +32,7 @@ struct SecondaryTextFitTests {
         "languageRegion.section.currency.subtitle", "languageRegion.section.messages.subtitle",
         "languageRegion.section.timeZone.subtitle", "languageRegion.section.words.subtitle", "locked.subtitle",
         "messageClient.subtitle.noNumber", "noShowPolicy.action.tell.subtitle", "noShowPolicy.period.footer",
-        "onb.about.subtitle", "onb.firstService.subtitle", "onb.profession.subtitle", "onb.ready.almost",
+        "onb.about.subtitle", "onb.profession.subtitle", "onb.ready.almost",
         "onb.workplace.subtitle", "organizePhotos.intro",
         "recordTemplate.intro.client", "recordTemplate.intro.visit", "savedAnswers.intro", "tags.intro",
         "products.subtitle", "quickReplies.subtitle",

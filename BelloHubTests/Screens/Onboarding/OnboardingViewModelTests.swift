@@ -28,7 +28,7 @@ struct OnboardingViewModelTests {
         let finished = FinishCounter()
         let draft = makeDraft(professions: [], name: "")
         let model = OnboardingViewModel(
-            draft: draft, catalog: makeCatalog(), profile: profile, now: { TestClock.now },
+            draft: draft, catalog: makeSetupCatalog(), profile: profile, now: { TestClock.now },
             makeID: { UUID() }, onFinished: { finished.calls += 1 }
         )
         // Through the ViewModel, so the catalog's preselected services and tags are applied as in the app.
@@ -41,7 +41,7 @@ struct OnboardingViewModelTests {
         let rig = makeRig(professions: [.hair])
         let regions = try RegionCatalog.loadBundled()
         let model = OnboardingViewModel(
-            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(), profile: rig.profile,
+            draft: makeDraft(professions: [], name: "Maria"), catalog: makeSetupCatalog(), profile: rig.profile,
             regions: regions, deviceTimeZoneID: "America/Sao_Paulo", onFinished: {}
         )
         #expect(model.region?.code == "BR")
@@ -78,43 +78,67 @@ struct OnboardingViewModelTests {
         #expect(model.step == .profession && !model.isMovingForward)
     }
 
-    @Test("Choosing a profession picks its first service and its preselected tags; dropping it removes them")
-    func professionChoice() {
+    @Test("Choosing a profession picks its preselected services and tags; dropping it removes them")
+    func professionChoice() throws {
         let model = makeRig().model
         model.toggle(.esthetician)
-        #expect(model.firstService?.key == "est.glow")
-        #expect(model.isServiceSelected("est.glow") && !model.isServiceSelected("shared.consult"))
+        #expect(model.draft.selectedServiceKeys == ["est.glow", "est.consult"])
         #expect(model.draft.selectedTagKeys.contains("est.sensitive"))
         #expect(!model.draft.selectedTagKeys.contains("est.vip"))
 
-        model.toggleService("est.peel")
+        model.toggleService(try #require(model.serviceList.row(.suggestion("est.peel"))))
         model.toggle(.hair)
-        #expect(model.isServiceSelected("est.peel") && !model.isServiceSelected("hair.cut"))
-        #expect(model.suggestedServices.count == 4)
+        #expect(model.draft.selectedServiceKeys == ["est.glow", "est.consult", "est.peel", "hair.cut"])
+        #expect(model.serviceList.rows.count == 5)
 
         model.toggle(.esthetician)
-        #expect(!model.isServiceSelected("est.peel") && !model.isServiceSelected("est.glow"))
-        #expect(model.firstService?.key == "hair.cut" && model.isServiceSelected("hair.cut"))
+        #expect(model.draft.selectedServiceKeys == ["hair.cut"])
         #expect(model.draft.professions == [.hair])
     }
 
-    @Test("The first service can be changed, timed and priced, but not switched off")
-    func firstService() throws {
+    @Test("A suggestion is edited and goes back to itself when the values are the suggestion's again")
+    func editSuggestion() throws {
         let model = makeRig(professions: [.esthetician]).model
-        let glow = try #require(model.firstService)
-        model.toggleService("est.glow")
-        #expect(model.isServiceSelected("est.glow"))
+        let row = try #require(model.serviceList.row(.suggestion("est.glow")))
+        var edited = row.service
+        edited.minutes = 75
+        edited.priceAmount = 120
+        #expect(model.saveService(edited, for: row))
 
-        model.setMinutes(75, of: glow)
-        model.setPrice(120, of: glow)
-        #expect(model.minutes(of: glow) == 75 && model.price(of: glow) == 120)
-        model.setMinutes(glow.minutes, of: glow)
-        #expect(model.draft.serviceMinutes.isEmpty)
+        let changed = try #require(model.serviceList.row(.suggestion("est.glow")))
+        #expect(changed.service.minutes == 75 && changed.service.priceAmount == 120 && changed.isChosen)
+        #expect(changed.service.name == "Glow Facial" && changed.suggestion?.minutes == 60)
 
-        model.chooseFirstService("est.peel")
-        #expect(model.firstService?.key == "est.peel")
-        #expect(!model.isServiceSelected("est.glow") && model.isServiceSelected("est.peel"))
-        #expect(model.otherServices.map(\.key) == ["est.glow", "shared.consult"])
+        #expect(model.saveService(row.service, for: changed))
+        #expect(model.draft.edits.isEmpty)
+    }
+
+    @Test("A service cannot take the name of another one on the list, its own name is fine")
+    func takenNames() throws {
+        let model = makeRig(professions: [.esthetician]).model
+        let row = try #require(model.serviceList.row(.suggestion("est.glow")))
+        var edited = row.service
+        edited.name = "consultation"
+        #expect(model.issues(in: edited, editing: row) == [.nameTaken])
+        #expect(!model.saveService(edited, for: row))
+        edited.name = "glow facial"
+        #expect(model.issues(in: edited, editing: row).isEmpty)
+        #expect(!model.addCustomService(DraftService(name: "Glow facial")))
+    }
+
+    @Test("Continue on the services step needs one chosen service, whatever kind")
+    func needsOneService() throws {
+        let model = makeRig(professions: [.esthetician]).model
+        model.setDisplayName("Maria")
+        for _ in 0..<3 { model.goNext() }
+        #expect(model.step == .services && model.canContinue)
+        for row in model.serviceList.chosen { model.toggleService(row) }
+        #expect(!model.canContinue && model.readyServiceCount == 0)
+        model.goNext()
+        #expect(model.step == .services)
+
+        #expect(model.addCustomService(DraftService(name: "Mine")))
+        #expect(model.canContinue && model.readyServiceCount == 1)
     }
 
     @Test("Custom services are added only when valid, and can be removed")
@@ -124,8 +148,11 @@ struct OnboardingViewModelTests {
         let service = DraftService(name: "Brazilian Glow", priceAmount: 120, minutes: 90)
         #expect(model.addCustomService(service))
         #expect(model.draft.customServices.map(\.name) == ["Brazilian Glow"])
-        model.removeCustomService(id: service.id)
-        #expect(model.draft.customServices.isEmpty)
+        let second = DraftService(name: "Lash Bath")
+        #expect(model.addCustomService(second))
+        #expect(model.serviceList.rows.prefix(2).map(\.service.name) == ["Lash Bath", "Brazilian Glow"], "newest on top")
+        if let row = model.serviceList.row(.own(service.id)) { model.removeService(row) }
+        #expect(model.draft.customServices.map(\.id) == [second.id])
     }
 
     @Test("Progress is saved after every change; a new ViewModel resumes on the same step with the same choices")
@@ -136,7 +163,7 @@ struct OnboardingViewModelTests {
         let store = OnboardingProgressStore(defaults: defaults, userID: "user-1")
         let profile = ProfileService(vault: VaultService(repository: InMemoryClientRecordRepository()))
         let first = OnboardingViewModel(
-            draft: makeDraft(professions: [], name: ""), catalog: makeCatalog(), profile: profile, progress: store,
+            draft: makeDraft(professions: [], name: ""), catalog: makeSetupCatalog(), profile: profile, progress: store,
             onFinished: {}
         )
         first.setDisplayName("Maria")
@@ -147,13 +174,13 @@ struct OnboardingViewModelTests {
         first.goNext()
 
         let resumed = OnboardingViewModel(
-            draft: makeDraft(professions: [], name: ""), catalog: makeCatalog(), profile: profile, progress: store,
+            draft: makeDraft(professions: [], name: ""), catalog: makeSetupCatalog(), profile: profile, progress: store,
             onFinished: {}
         )
         #expect(resumed.step == .services)
         #expect(resumed.draft.displayName == "Maria" && resumed.draft.professions == [.hair])
         #expect(resumed.workplaceMode == .clientHomes)
-        #expect(resumed.firstService?.key == "hair.cut")
+        #expect(resumed.draft.selectedServiceKeys == ["hair.cut"])
 
         await resumed.finishAsync()
         #expect(store.load() == nil)
@@ -165,7 +192,6 @@ struct OnboardingViewModelTests {
     func finish() async throws {
         let rig = makeRig(professions: [.esthetician])
         rig.model.setDisplayName("Maria Silva")
-        rig.model.toggleService("shared.consult")
 
         await rig.model.finishAsync()
 

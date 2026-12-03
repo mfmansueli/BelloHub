@@ -83,7 +83,7 @@ struct RepositoryBusinessContractTests {
         var draft = makeDraft(professions: [.esthetician])
         draft.selectedServiceKeys = ["est.glow", "est.peel"]
         draft.selectedTagKeys = ["est.vip"]
-        let result = OnboardingBuilder.build(draft: draft, catalog: makeCatalog(), now: TestClock.now)
+        let result = OnboardingBuilder.build(draft: draft, catalog: makeSetupCatalog(), now: TestClock.now)
 
         try await repository.saveOnboarding(result)
 
