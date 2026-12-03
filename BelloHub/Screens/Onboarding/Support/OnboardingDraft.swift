@@ -50,8 +50,11 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// "WhatsApp for clients" as she typed it on About you; nil while she has not touched the field (it then shows her
     /// sign-in phone). Optional, so progress saved before the field existed still reads.
     var clientWhatsApp: String?
-    /// The country of the WhatsApp number (its calling code); nil: her sign-in phone's, else her business region.
+    /// The country of the WhatsApp number, set with its first character: changing the business country later must not
+    /// read the same text as another number. Nil until then: her sign-in phone's, else her business country.
     var clientWhatsAppRegionCode: String?
+    /// She picked that country, or it came with the number. Nil in progress saved before the field had it.
+    var clientWhatsAppCountryChosen: Bool?
     /// Where she sees clients (D115); nil until she chose (read as her place). Every field below is optional, so
     /// progress saved before D115 still reads.
     var workplaceMode: WorkplaceMode?

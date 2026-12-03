@@ -11,6 +11,7 @@ struct ClientWhatsAppSection: View {
     let viewModel: BookingSettingsViewModel
     /// Her sign-in phone: the number until she chooses another.
     let signInPhone: String?
+    @Environment(\.locale) private var locale
 
     var body: some View {
         SettingsSection(title: "clientWhatsApp.section") {
@@ -36,6 +37,6 @@ struct ClientWhatsAppSection: View {
         guard let number = ClientWhatsApp.published(
             stored: viewModel.setup.clientWhatsAppE164, signInPhone: signInPhone
         ) else { return Text("clientWhatsApp.row.none") }
-        return Text(verbatim: PhoneFormatter.app.international(number))
+        return Text(spoken: PhoneFormatter.shown(number), locale: locale)
     }
 }

@@ -9,8 +9,9 @@ import Foundation
 /// `Client`, and whether a draft changed. One owner (CLAUDE.md section 2): the screens and the ViewModel only ask here.
 ///
 /// A name is required. A new client needs a phone, typed twice (D62-2); an edit may clear it. The phone has to be a
-/// real number: it is read in the **business region** (a number with its own country code keeps it) and kept in
-/// international form, and the problem is shown next to the field. The e-mail is optional (D62-2, CLI-02):
+/// real number of the country beside it, which starts as the **business region**, and is kept in international form.
+/// Its one problem is shown next to its field: first a bad number, then a confirmation that is another number. A stored
+/// number she does not touch is never read again (`PhoneFieldEditor`). The e-mail is optional (D62-2, CLI-02):
 /// only an e-mail she typed has to be confirmed, and it is only checked lightly, so a strict check never turns a
 /// harmless typo into a blocked save.
 struct ClientFormRules: Sendable {
@@ -24,23 +25,21 @@ struct ClientFormRules: Sendable {
         case birthday(BirthdayInput.Problem)
     }
 
-    private let normalizer: PhoneNormalizer
-    private let formatter: PhoneFormatter
-    /// The professional's business region: the country a national number is read in.
-    private let country: String?
+    /// The rules of the two phone fields, which draw with the same ones.
+    let editor: PhoneFieldEditor
+    /// The professional's business region: the country a phone field starts in.
+    let suggestedCountry: String?
 
-    /// `regionCode` is the business region (`ProfessionalProfile.regionCode`). Without a known one only numbers that
-    /// carry their own country code are accepted: guessing a country would save a number nobody can call.
+    /// `regionCode` is the business region (`ProfessionalProfile.regionCode`). Without a known one the field starts
+    /// with no country and asks for it: guessing one would save a number nobody can call.
     init(phones: any PhoneParsing, regionCode: String?) {
-        normalizer = PhoneNormalizer(phones: phones)
-        formatter = PhoneFormatter(phones: phones)
-        country = regionCode?.uppercased()
+        editor = PhoneFieldEditor(phones: phones)
+        suggestedCountry = regionCode?.uppercased()
     }
 
     // MARK: - Validation
 
-    /// Everything wrong with `draft`, in the order of the fields. `original` is the client being edited: her stored
-    /// number is accepted as it is while its text is not touched.
+    /// Everything wrong with `draft`, in the order of the fields. `original` is the client being edited.
     func issues(in draft: ClientFormDraft, original: Client? = nil, now: Date, calendar: Calendar) -> [Issue] {
         let draft = draft.trimmed
         var found: [Issue] = []
@@ -51,10 +50,10 @@ struct ClientFormRules: Sendable {
                 found.append(.phoneMissing)
             }
         } else {
-            if let failure = phoneFailure(draft.phone, original: original) { found.append(.phone(failure)) }
-            let phoneDigits = draft.phone.filter(\.isNumber)
-            let confirmDigits = draft.confirmPhone.filter(\.isNumber)
-            if draft.confirmPhone.isEmpty || phoneDigits != confirmDigits {
+            // One problem at a time: a number that cannot be read has nothing to compare.
+            if let failure = phoneIssue(in: draft) {
+                found.append(.phone(failure))
+            } else if draft.confirmPhone.isEmpty || !editor.isConfirmed(draft.phone, by: draft.confirmPhone) {
                 found.append(.phoneMismatch)
             }
         }
@@ -72,8 +71,13 @@ struct ClientFormRules: Sendable {
         return found
     }
 
-    func phoneIssue(in draft: ClientFormDraft, original: Client? = nil) -> PhoneFailureReason? {
-        phoneFailure(draft.phone.trimmingCharacters(in: .whitespacesAndNewlines), original: original)
+    func phoneIssue(in draft: ClientFormDraft) -> PhoneFailureReason? {
+        if case .failure(let reason) = editor.number(in: draft.phone) { reason } else { nil }
+    }
+
+    /// The stored form of the number in `draft`; nil while there is none.
+    func phone(in draft: ClientFormDraft) -> String? {
+        try? editor.number(in: draft.phone).get()
     }
 
     /// A light check: one `@`, something before it, and a dot inside the domain with letters on both sides.
@@ -95,7 +99,7 @@ struct ClientFormRules: Sendable {
     ) -> Client? {
         guard issues(in: draft, now: now, calendar: calendar).isEmpty else { return nil }
         let draft = draft.trimmed
-        guard case .success(let phone) = resolvedPhone(draft.phone, original: nil),
+        guard case .success(let phone) = editor.number(in: draft.phone),
               case .success(let birthday) = draft.birthday.resolve(currentYear: calendar.component(.year, from: now))
         else { return nil }
         return Client(
@@ -110,7 +114,7 @@ struct ClientFormRules: Sendable {
     func updated(_ client: Client, from draft: ClientFormDraft, now: Date, calendar: Calendar) -> Client? {
         guard issues(in: draft, original: client, now: now, calendar: calendar).isEmpty else { return nil }
         let draft = draft.trimmed
-        guard case .success(let phone) = resolvedPhone(draft.phone, original: client),
+        guard case .success(let phone) = editor.number(in: draft.phone),
               case .success(let birthday) = draft.birthday.resolve(currentYear: calendar.component(.year, from: now))
         else { return nil }
         var result = client
@@ -125,9 +129,15 @@ struct ClientFormRules: Sendable {
         return result
     }
 
-    /// The draft the edit form starts from.
+    /// The draft a new client starts from: empty, in the business region.
+    func newDraft() -> ClientFormDraft {
+        let phone = editor.empty(in: suggestedCountry)
+        return ClientFormDraft(phone: phone, confirmPhone: phone)
+    }
+
+    /// The draft the edit form starts from, with the stored number in both phone fields.
     func draft(for client: Client) -> ClientFormDraft {
-        let phone = client.phoneE164.map(displayPhone) ?? ""
+        let phone = client.phoneE164.map(editor.showing) ?? editor.empty(in: suggestedCountry)
         let email = client.email ?? ""
         return ClientFormDraft(
             name: client.name, phone: phone, confirmPhone: phone, email: email, confirmEmail: email,
@@ -135,6 +145,14 @@ struct ClientFormRules: Sendable {
             onlineBookingStopped: client.onlineBookingStopped, stopReason: client.stopReason ?? "",
             remindersEnabled: client.remindersEnabled
         )
+    }
+
+    /// `draft` with another value in the phone field: the confirmation follows its country.
+    func setting(phone: PhoneFieldValue, in draft: ClientFormDraft) -> ClientFormDraft {
+        var draft = draft
+        draft.phone = phone
+        draft.confirmPhone = editor.following(phone, in: draft.confirmPhone)
+        return draft
     }
 
     // MARK: - Tags
@@ -150,34 +168,20 @@ struct ClientFormRules: Sendable {
     // MARK: - Changes
 
     /// Whether `draft` differs from where the form started: what unsaved changes are, for the "discard?" question.
-    /// Spaces around a text and the order of the tags do not count; a stop reason only counts while booking is stopped.
-    static func isDirty(_ draft: ClientFormDraft, comparedTo initial: ClientFormDraft) -> Bool {
-        normalized(draft) != normalized(initial)
+    /// Spaces around a text, the order of the tags and another way to write the same number do not count; a stop reason
+    /// only counts while booking is stopped.
+    func isDirty(_ draft: ClientFormDraft, comparedTo initial: ClientFormDraft) -> Bool {
+        Self.normalized(draft) != Self.normalized(initial)
+            || !editor.isSame(draft.phone, initial.phone) || !editor.isSame(draft.confirmPhone, initial.confirmPhone)
     }
 
     private static func normalized(_ draft: ClientFormDraft) -> ClientFormDraft {
         var result = draft.trimmed
+        // Compared as numbers, not as text.
+        result.phone = PhoneFieldValue()
+        result.confirmPhone = PhoneFieldValue()
         result.tagIDs = result.tagIDs.sorted { $0.uuidString < $1.uuidString }
         if !result.onlineBookingStopped { result.stopReason = "" }
         return result
-    }
-
-    // MARK: - Phone
-
-    /// The number as the field shows it: international form with the country's own grouping.
-    func displayPhone(_ e164: String) -> String {
-        formatter.international(e164)
-    }
-
-    private func resolvedPhone(_ input: String, original: Client?) -> Result<String?, PhoneFailureReason> {
-        if input.isEmpty { return .success(nil) }
-        // Untouched text keeps the stored number: re-validating it could block an edit of something else.
-        if let stored = original?.phoneE164, input == displayPhone(stored) { return .success(stored) }
-        return normalizer.normalize(input, country: country).map { Optional($0) }
-    }
-
-    private func phoneFailure(_ input: String, original: Client?) -> PhoneFailureReason? {
-        if case .failure(let failure) = resolvedPhone(input, original: original) { return failure }
-        return nil
     }
 }

@@ -71,6 +71,7 @@ struct NewClientView: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.interactively)
+            .revealsFirstIssue(of: viewModel)
             .background(Palette.bg)
             .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)

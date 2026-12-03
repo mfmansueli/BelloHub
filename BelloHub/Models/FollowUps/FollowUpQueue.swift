@@ -36,6 +36,14 @@ struct FollowUpQueue: Equatable, Sendable {
         var followUpNotes: [IncidentFollowUpMark] = []
     }
 
+    /// The clients whose most urgent reason is of one family, under its title.
+    struct Section: Identifiable, Equatable, Sendable {
+        let filter: FollowUpFilter
+        let rows: [Row]
+
+        var id: FollowUpFilter { filter }
+    }
+
     /// How far back a completed visit still suggests a check-in: today and yesterday.
     static let postVisitDays = 1
 
@@ -47,6 +55,15 @@ struct FollowUpQueue: Equatable, Sendable {
     /// The active rows that have at least one reason of the filter, each keeping only those reasons.
     func rows(_ filter: FollowUpFilter) -> [Row] {
         Self.filtered(rows, filter)
+    }
+
+    /// The same rows in families, in the filter's own order.
+    func sections(_ filter: FollowUpFilter) -> [Section] {
+        let rows = rows(filter)
+        return FollowUpFilter.allCases.filter { $0 != .all }.compactMap { family in
+            let own = rows.filter { family.includes($0.primary.kind) }
+            return own.isEmpty ? nil : Section(filter: family, rows: own)
+        }
     }
 
     func setAside(_ filter: FollowUpFilter) -> [Row] {

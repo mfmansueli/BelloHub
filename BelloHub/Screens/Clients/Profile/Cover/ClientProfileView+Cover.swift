@@ -37,7 +37,7 @@ extension ClientProfileView {
     func coverActions(_ snapshot: ClientProfileSnapshot) -> some View {
         ClientCoverActions(
             step: step(snapshot),
-            phone: viewModel.canCall ? snapshot.client.phoneE164.map(PhoneFormatter.shown) : nil, perform: perform
+            phone: viewModel.canCall ? snapshot.client.phoneE164.map(PhoneFormatter.plain) : nil, perform: perform
         )
     }
 

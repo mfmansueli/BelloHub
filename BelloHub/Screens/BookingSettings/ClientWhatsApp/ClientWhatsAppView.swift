@@ -9,6 +9,7 @@ import SwiftUI
 /// a chat with her (a wa.me link: no WhatsApp API). Pushed from the booking page settings.
 struct ClientWhatsAppView: View {
     @State private var viewModel: ClientWhatsAppViewModel
+    @Environment(\.locale) private var locale
 
     init(editor: BookingSetupEditor, regionCode: String, signInPhone: String?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: ClientWhatsAppViewModel(
@@ -40,6 +41,7 @@ struct ClientWhatsAppView: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
+        .scrollDismissesKeyboard(.interactively)
         .background(Palette.bg)
         .navigationTitle(Text("clientWhatsApp.title"))
         .navigationBarTitleDisplayMode(.inline)
@@ -48,15 +50,15 @@ struct ClientWhatsAppView: View {
     // MARK: - Sections
 
     private var field: some View {
-        BelloTextField(
-            title: "clientWhatsApp.field", text: Binding(
-                get: { viewModel.number }, set: { viewModel.number = $0; viewModel.edited() }
+        PhoneNumberField(
+            title: "clientWhatsApp.field", value: Binding(get: { viewModel.phone }, set: viewModel.edit),
+            editor: viewModel.phoneEditor, suggestedCountry: viewModel.suggestedCountry,
+            error: PhoneFailureText.resource(
+                viewModel.failure, country: viewModel.phone.country, locale: locale
             ),
-            prompt: "clientForm.phone.prompt", errorMessage: PhoneFailureText.key(viewModel.failure),
             identifier: "clientWhatsApp.numberField"
         )
-        .keyboardType(.phonePad)
-        .textContentType(.telephoneNumber)
+        .environment(\.fieldFocusRequest, viewModel.focusRequest)
     }
 
     private var actions: some View {

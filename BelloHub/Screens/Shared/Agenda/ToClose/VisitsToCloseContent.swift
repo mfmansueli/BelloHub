@@ -13,30 +13,23 @@ struct VisitsToCloseContent: View {
     private let clientNames: [UUID: String]
     private let formatters: Formatters
     private let now: Date
-    private let limit: Int?
     private let onNoShow: (UUID) -> Void
     private let onCancel: (UUID) -> Void
-    private let onSeeAll: (() -> Void)?
 
     @Environment(\.locale) private var locale
 
     init(
         viewModel: VisitsToCloseViewModel, visits: [Appointment], clientNames: [UUID: String], formatters: Formatters,
-        now: Date, limit: Int?, onNoShow: @escaping (UUID) -> Void, onCancel: @escaping (UUID) -> Void,
-        onSeeAll: (() -> Void)?
+        now: Date, onNoShow: @escaping (UUID) -> Void, onCancel: @escaping (UUID) -> Void
     ) {
         _viewModel = State(initialValue: viewModel)
         self.visits = visits
         self.clientNames = clientNames
         self.formatters = formatters
         self.now = now
-        self.limit = limit
         self.onNoShow = onNoShow
         self.onCancel = onCancel
-        self.onSeeAll = onSeeAll
     }
-
-    private var shown: [Appointment] { limit.map { Array(visits.prefix($0)) } ?? visits }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
@@ -45,12 +38,7 @@ struct VisitsToCloseContent: View {
                 ErrorNotice(message: message, actionTitle: "appointment.error.dismiss", action: viewModel.dismissError)
                     .accessibilityIdentifier("toClose.error")
             }
-            ForEach(shown) { visit in card(visit).motionRow() }
-            if let onSeeAll, shown.count < visits.count {
-                Button(action: onSeeAll) { Text("home.records.seeAll") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("toClose.seeAll")
-            }
+            ForEach(visits) { visit in card(visit).motionRow() }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("toClose")

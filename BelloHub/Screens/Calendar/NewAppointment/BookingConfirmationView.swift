@@ -175,6 +175,9 @@ struct BookingConfirmationView: View {
 
     // MARK: - Message
 
+    /// A number no link can open offers no dead button; Share stays.
+    private var canMessage: Bool { MessageLinks.digits(ofE164: client.phoneE164) != nil }
+
     private var messageSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "messageClient.preview")
@@ -188,7 +191,7 @@ struct BookingConfirmationView: View {
                 }
                 .accessibilityIdentifier("newAppointment.booked.messagePreview")
             VStack(spacing: Spacing.sm) {
-                if client.phoneE164 != nil {
+                if canMessage {
                     // Side by side only while both labels fit whole; otherwise one under the other (ROW-1).
                     FittingRow(spacing: Spacing.sm, fillsWidth: true) {
                         Button(action: onSendWhatsApp) {
@@ -223,7 +226,7 @@ struct BookingConfirmationView: View {
                         Image(icon: .share)
                     }
                 }
-                .buttonStyle(client.phoneE164 != nil ? .belloTertiary : .belloSecondary)
+                .buttonStyle(canMessage ? .belloTertiary : .belloSecondary)
                 .accessibilityIdentifier("newAppointment.booked.shareButton")
             }
         }

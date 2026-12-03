@@ -24,6 +24,20 @@ struct MainNavigationTests {
         #expect(navigation.morePath == [.privacy], "More keeps its place for when she comes back")
     }
 
+    @Test("Answers of several clients open the Clients list on To review, with nothing above it (D162)")
+    func openClientsToReview() {
+        let navigation = MainNavigation(selection: .home)
+        navigation.openClientAbout(UUID())
+        navigation.selection = .home
+
+        navigation.openClientsToReview()
+
+        #expect(navigation.selection == .clients && navigation.clientsPath.isEmpty)
+        #expect(navigation.showsClientsToReview)
+        navigation.reset()
+        #expect(!navigation.showsClientsToReview)
+    }
+
     @Test("See in About opens the client's record on About with the kept field, once (7F)")
     func openClientAboutMarksTheField() throws {
         let navigation = MainNavigation(selection: .home)

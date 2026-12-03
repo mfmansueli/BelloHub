@@ -1,0 +1,211 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "home.toSort.title",
+   "Home: title of the one list of everything that waits for her (requests, visits to close, a record, reminders, answers, people to write to). Also the title of the screen See all opens.",
+   "To do",
+   "Para resolver",
+   "Para resolver",
+   "Por resolver",
+   "Por resolver",
+   "Da fare",
+   "À faire",
+   "Zu erledigen",
+   "Yapılacaklar",
+   "Perlu diurus",
+   "बाकी काम",
+   "مهام للإنجاز"
+  ],
+  [
+   "home.toSort.visitToClose",
+   "Home, To sort out: the line of the one past visit still marked as booked. Under it, the client and the day. A tap opens Completed, No-show and Cancel in place.",
+   "Visit to close",
+   "Atendimento para encerrar",
+   "Atendimento por fechar",
+   "Visita por cerrar",
+   "Visita por cerrar",
+   "Visita da chiudere",
+   "Visite à clôturer",
+   "Termin ohne Abschluss",
+   "Kapatılacak ziyaret",
+   "Kunjungan yang perlu ditutup",
+   "बंद करने वाली विज़िट",
+   "زيارة بانتظار الإغلاق"
+  ],
+  [
+   "home.toSort.record",
+   "Home, To sort out: the line of the one record with nothing written or left as a draft. Under it, the client and the service. Opens the form.",
+   "Record to finish",
+   "Registro para terminar",
+   "Registo por terminar",
+   "Registro por terminar",
+   "Registro por terminar",
+   "Scheda trattamento da finire",
+   "Fiche à terminer",
+   "Unfertiger Eintrag",
+   "Tamamlanacak kayıt",
+   "Catatan yang perlu diselesaikan",
+   "अधूरा रिकॉर्ड",
+   "سجل جلسة غير مكتمل"
+  ],
+  [
+   "home.toSort.records",
+   "Home, To sort out: line for several records with nothing written or left as drafts. A count is shown beside it. Opens Alerts.",
+   "Records to finish",
+   "Registros para terminar",
+   "Registos por terminar",
+   "Registros por terminar",
+   "Registros por terminar",
+   "Schede trattamento da finire",
+   "Fiches à terminer",
+   "Unfertige Einträge",
+   "Tamamlanacak kayıtlar",
+   "Catatan yang perlu diselesaikan",
+   "अधूरे रिकॉर्ड",
+   "سجلات جلسات غير مكتملة"
+  ],
+  [
+   "home.toSort.answers",
+   "Home, To sort out: answers and health forms clients sent that she has not seen. A count is shown beside it. One client opens her record; several open Clients on To see.",
+   "Answers to see",
+   "Respostas para ver",
+   "Respostas por ver",
+   "Respuestas por ver",
+   "Respuestas por ver",
+   "Risposte da vedere",
+   "Réponses à voir",
+   "Ungelesene Antworten",
+   "Okunmamış yanıtlar",
+   "Jawaban belum dilihat",
+   "बिना देखे जवाब",
+   "إجابات للاطلاع"
+  ],
+  [
+   "home.next.tomorrow",
+   "Home card: the next visit is tomorrow. %@ is the weekday alone, e.g. 'Friday'.",
+   "Tomorrow, %@",
+   "Amanhã, %@",
+   "Amanhã, %@",
+   "Mañana, %@",
+   "Mañana, %@",
+   "Domani, %@",
+   "Demain, %@",
+   "Morgen, %@",
+   "Yarın, %@",
+   "Besok, %@",
+   "कल, %@",
+   "غدًا، %@"
+  ],
+  [
+   "home.next.until",
+   "Home card: chip while the visit is under way. %@ is the time it ends, e.g. '17:30'.",
+   "until %@",
+   "até %@",
+   "até %@",
+   "fin: %@",
+   "fin: %@",
+   "fino alle %@",
+   "jusqu’à %@",
+   "bis %@",
+   "bitiş: %@",
+   "sampai %@",
+   "%@ तक",
+   "حتى %@"
+  ],
+  [
+   "home.action.late",
+   "Home: word under the round button that tells the client she is running late. One word, as short as possible.",
+   "Late",
+   "Atraso",
+   "Atraso",
+   "Retraso",
+   "Retraso",
+   "Ritardo",
+   "Retard",
+   "Verspätet",
+   "Gecikme",
+   "Telat",
+   "देरी",
+   "تأخير"
+  ],
+  [
+   "home.week.openSlots",
+   "Home, the week row: how many open times the week still has. %lld is the count.",
+   {
+    "one": "%lld open slot",
+    "other": "%lld open slots"
+   },
+   {
+    "one": "%lld horário livre",
+    "other": "%lld horários livres"
+   },
+   {
+    "one": "%lld horário livre",
+    "other": "%lld horários livres"
+   },
+   {
+    "one": "%lld horario libre",
+    "other": "%lld horarios libres"
+   },
+   {
+    "one": "%lld horario libre",
+    "other": "%lld horarios libres"
+   },
+   {
+    "one": "%lld orario libero",
+    "other": "%lld orari liberi"
+   },
+   {
+    "one": "%lld créneau libre",
+    "other": "%lld créneaux libres"
+   },
+   {
+    "one": "%lld freie Zeit",
+    "other": "%lld freie Zeiten"
+   },
+   {
+    "*": "%lld boş saat"
+   },
+   {
+    "*": "%lld slot kosong"
+   },
+   {
+    "one": "%lld खाली स्लॉट",
+    "other": "%lld खाली स्लॉट"
+   },
+   {
+    "*": "الأوقات المتاحة: %lld"
+   }
+  ],
+  [
+   "home.next.lastTime",
+   "Home card, ten minutes before a visit: title over what was written on the client's last visit.",
+   "Last time",
+   "Última vez",
+   "Última vez",
+   "Última vez",
+   "Última vez",
+   "Ultima volta",
+   "Dernière fois",
+   "Letztes Mal",
+   "Son sefer",
+   "Terakhir kali",
+   "पिछली बार",
+   "آخر مرة"
+  ]
+ ]
+}

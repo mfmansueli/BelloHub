@@ -54,10 +54,10 @@ final class AccessibilityAuditRulesTests: XCTestCase {
     }
 
     func testAListedDurationSpokenInFullMayMeasureLongerThanItsLine() {
-        let next = makeElement(identifier: "home.next.when", label: "Next up, in 31 minutes")
+        let next = makeElement(identifier: "home.next.client", label: "Next up, in 31 minutes")
         XCTAssertNotNil(dismissal(.clipped, next))
         XCTAssertNil(dismissal(.hitRegion, next))
-        let other = makeElement(identifier: "home.next.client", label: "Camila Rocha")
+        let other = makeElement(identifier: "home.visit.1", label: "Camila Rocha")
         XCTAssertNil(dismissal(.clipped, other))
     }
 

@@ -79,6 +79,24 @@ struct FollowUpQueueTests {
         #expect(clientID == ana.id && startsAt == nil && prefill.serviceID == glow.id)
     }
 
+    @Test("The rows stand in families, in the filter's order, and a filter leaves only its own")
+    func sections() {
+        let glow = makeService(followUpWeeks: 6)
+        let away = reachable("Ana Costa")
+        let due = reachable("Bia Lima")
+        let result = queue(
+            [completed(away, glow, daysAgo: 90), completed(due, glow, daysAgo: 50)], clients: [away, due],
+            services: [glow]
+        )
+
+        let sections = result.sections(.all)
+        #expect(sections.map(\.filter) == [.returns, .notBack])
+        #expect(sections.map { $0.rows.map(\.client.id) } == [[due.id], [away.id]])
+        #expect(sections.flatMap(\.rows) == result.rows, "no row is lost or moved")
+        #expect(result.sections(.notBack).map(\.filter) == [.notBack])
+        #expect(result.sections(.birthdays).isEmpty)
+    }
+
     @Test("Someone with a visit booked is not suggested a return")
     func bookedIsNotDue() {
         let glow = makeService(followUpWeeks: 4)
@@ -209,7 +227,7 @@ struct FollowUpQueueTests {
         #expect(item.kind == .reactionFollowUp && item.incidentID == note.id)
         #expect(result.count(.visits) == 1)
         #expect(FollowUpAction.primary(for: item) == .record(.incidentDetail(clientID: ana.id, incidentID: note.id)))
-        #expect(HomeReachOut.make(queue: result).count == 1)
+        #expect(HomeToSort.make(.init(queue: result)).lines == [.followUps(count: 1)])
 
         let closed = IncidentFollowUpMark(
             id: note.id, clientID: ana.id, occurredAt: note.occurredAt, needsFollowUp: false

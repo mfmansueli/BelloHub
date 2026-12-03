@@ -79,22 +79,6 @@
    "آخر مرة · %@"
   ],
   [
-   "beforeVisit.lastTime.words",
-   "One line on Home about the last visit. %@ is what was written that day.",
-   "Last time: %@",
-   "Última vez: %@",
-   "Última vez: %@",
-   "Última vez: %@",
-   "Última vez: %@",
-   "Ultima volta: %@",
-   "Dernière fois : %@",
-   "Letztes Mal: %@",
-   "Son sefer: %@",
-   "Terakhir kali: %@",
-   "पिछली बार: %@",
-   "آخر مرة: %@"
-  ],
-  [
    "beforeVisit.more",
    "Under the first lines of the summary: the rest is in the About tab. %1$lld is how many, %2$@ the first name.",
    "See %1$lld more in About %2$@",
@@ -1294,6 +1278,21 @@
    "विज़िट सहेजी गई",
    "تم حفظ الزيارة"
   ],
-  ["visitForm.service.ask","Register visit form: title of the service row while no service is chosen and there is no booking. A friendly question, never required; the row's end action is choice.choose (Choose). Keep it short, one line.","Which service was it?","Qual foi o serviço?","Qual foi o serviço?","¿Qué servicio fue?","¿Qué servicio fue?","Quale servizio hai fatto?","Quelle prestation ?","Welche Leistung war es?","Hangi hizmetti?","Layanan yang mana?","कौन-सी सेवा थी?","ما الخدمة المقدَّمة؟"]
+  [
+   "visitForm.service.ask",
+   "Register visit form: title of the service row while no service is chosen and there is no booking. A friendly question, never required; the row's end action is choice.choose (Choose). Keep it short, one line.",
+   "Which service was it?",
+   "Qual foi o serviço?",
+   "Qual foi o serviço?",
+   "¿Qué servicio fue?",
+   "¿Qué servicio fue?",
+   "Quale servizio hai fatto?",
+   "Quelle prestation ?",
+   "Welche Leistung war es?",
+   "Hangi hizmetti?",
+   "Layanan yang mana?",
+   "कौन-सी सेवा थी?",
+   "ما الخدمة المقدَّمة؟"
+  ]
  ]
 }

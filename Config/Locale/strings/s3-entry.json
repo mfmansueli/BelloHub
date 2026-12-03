@@ -220,7 +220,7 @@
    "Ülke kodu",
    "Kode negara",
    "देश कोड",
-   "رمز الدولة"
+   "رمز البلد"
   ],
   [
    "onb.signIn.hint",
@@ -413,22 +413,6 @@
    "Periksa nomor telepon lalu coba lagi.",
    "फ़ोन नंबर जाँचकर फिर कोशिश करें।",
    "يُرجى التحقق من رقم الهاتف والمحاولة مرة أخرى."
-  ],
-  [
-   "onb.signIn.error.phoneShort",
-   "Phone number too short.",
-   "That number is too short.",
-   "Esse número está curto demais.",
-   "Esse número é demasiado curto.",
-   "Ese número es demasiado corto.",
-   "Ese número es demasiado corto.",
-   "Quel numero è troppo corto.",
-   "Ce numéro est trop court.",
-   "Diese Nummer ist zu kurz.",
-   "Bu numara çok kısa.",
-   "Nomor itu terlalu pendek.",
-   "यह नंबर बहुत छोटा है।",
-   "هذا الرقم قصير جدًا."
   ],
   [
    "onb.signIn.error.code",

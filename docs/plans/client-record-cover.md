@@ -40,3 +40,7 @@ Builds on D158 (one color per area), D159 (initials gradient), D160 (lists). Sta
 ## Not in this change
 
 Other people headers (booking detail, home): only if the owner asks.
+- In the same change: docs/09-MOTION.md and the rows of docs/flows that describe these screens. Registering is `Icon.register` (clipboard and pen) everywhere (D167).
+- The line "Last time" of the cover opens the last visit, or registers it when it was not written (as today).
+- Write `client-record-cover-map.md` with every control and where it went. Attach the list of each board and the screen that builds it.
+- UI suites of the round: ClientsUITests, ClientAboutUITests, ClientRecordUITests, SegmentedChoiceUITests, ClientArchiveToastUITests, ClientDataDeletionUITests, TreatmentPlanUITests.

@@ -36,9 +36,12 @@ struct MessageLinksTests {
     }
 
     @Test("A number that is not in international form gives no link", arguments: [
-        nil, "", "5511981234410", "+55", "abc", "+1234567890123456"
+        nil, "", "5511981234410", "+55", "abc", "+1234567890123456", "+0123456789", "+99912345678",
+        "+55 11 98123-4410", "+55abc11981234410", "+5511981234410x9", "+5511981234410,9", "tel:+5511981234410",
+        "\u{2066}+5511981234410\u{2069}", " +5511981234410", "+5511981234410\n", "++5511981234410"
     ] as [String?])
     func invalidNumbers(phone: String?) {
+        #expect(MessageLinks.digits(ofE164: phone) == nil)
         #expect(MessageLinks.whatsApp(phoneE164: phone, text: "x") == nil)
         #expect(MessageLinks.sms(phoneE164: phone, text: "x") == nil)
     }
@@ -55,8 +58,15 @@ struct MessageLinksTests {
             == "sms:+5511981234410&body=Hi%20Ana")
     }
 
-    @Test("Arabic-Indic digits in a stored number are read as the digits they are")
+    @Test("A stored number is checked, never repaired: its digits are ASCII or there is no link")
     func arabicIndicDigits() {
-        #expect(MessageLinks.digits(ofE164: "+٩٦٦٥٠١٢٣٤٥٦٧") == "966501234567")
+        #expect(MessageLinks.digits(ofE164: "+٩٦٦٥٠١٢٣٤٥٦٧") == nil)
+        #expect(MessageLinks.digits(ofE164: "+966501234567") == "966501234567")
+    }
+
+    @Test("An old number its country refuses now keeps its link, with the same destination")
+    func historicalNumber() {
+        #expect(MessageLinks.whatsApp(phoneE164: "+8109012345678", text: "")?.absoluteString
+            == "https://wa.me/8109012345678")
     }
 }

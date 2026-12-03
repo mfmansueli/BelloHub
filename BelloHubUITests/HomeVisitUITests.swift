@@ -16,9 +16,10 @@ final class HomeVisitUITests: XCTestCase {
 
     func testAHomeVisitIsMarkedEverywhereAndAsksForTheAddress() throws {
         let app = try launchedWithBiancaNext()
-        let next = app.element("home.next")
-        XCTAssertTrue(next.descendants(matching: .any)["appointment.homeVisitChip"].waitToExist(timeout: 5),
-                      "Home's next visit has no Home visit chip")
+        // The chip is part of the card's one element.
+        let next = app.element("home.next.client")
+        XCTAssertTrue(next.waitToExist(timeout: 5) && next.label.contains("Home visit"),
+                      "Home's next visit has no Home visit chip: \(next.label)")
         keepScreenshot(app, named: "home-visit-home-dark")
 
         app.tapButton("home.next.open")

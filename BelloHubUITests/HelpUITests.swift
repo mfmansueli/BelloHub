@@ -81,6 +81,15 @@ final class HelpUITests: XCTestCase {
         XCTAssertTrue(waitUntil { app.tab(1).isSelected })
     }
 
+    /// The license texts of the phone rules are shown to people (MIT and Apache 2.0).
+    func testSoftwareLicensesAreShown() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openSettingsRow("more.helpRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["help.licensesButton"]))
+        app.tapButton("help.licensesButton")
+        XCTAssertTrue(app.staticTexts["help.licenses.paragraph.0"].waitToExist(timeout: 5))
+    }
+
     // MARK: - Helpers
 
     private func waitUntil(timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {

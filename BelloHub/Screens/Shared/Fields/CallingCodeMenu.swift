@@ -6,13 +6,14 @@
 import SwiftUI
 
 /// The country calling code next to a phone field: shows "+55" and opens a menu of the countries the product knows,
-/// each with its flag, name and code. Sign-in and every "WhatsApp for clients" field share it (`PhoneNumberField`).
+/// each with its flag, name and code. Only the hidden phone sign-in uses it; every other phone field is
+/// `PhoneNumberField`, whose list has every country.
 struct CallingCodeMenu: View {
     @Binding var region: RegionPreset
     let regions: [RegionPreset]
     var fill = Palette.surface
     var identifier = "signIn.countryMenu"
-    /// The height of the field beside it: sign-in's phone field is 56 pt, `BelloTextField` 52 pt.
+    /// The height of the field beside it.
     var height: CGFloat = 56
     @Environment(\.locale) private var locale
 
@@ -20,7 +21,8 @@ struct CallingCodeMenu: View {
         Menu {
             Picker(selection: $region) {
                 ForEach(regions) { preset in
-                    Text(verbatim: "\(Self.flag(preset.code))  \(name(of: preset.code))  +\(preset.callingCode)")
+                    Text(verbatim: "\(CountryFlag.emoji(preset.code))  \(name(of: preset.code))  "
+                        + "+\(preset.callingCode)")
                         .tag(preset)
                 }
             } label: { Text("onb.signIn.countryCode") }
@@ -46,12 +48,5 @@ struct CallingCodeMenu: View {
 
     private func name(of code: String) -> String {
         locale.localizedString(forRegionCode: code) ?? code
-    }
-
-    /// The flag emoji of an ISO region code, built from its two regional-indicator letters.
-    static func flag(_ code: String) -> String {
-        let base: UInt32 = 127_397
-        return code.uppercased().unicodeScalars.compactMap { Unicode.Scalar(base + $0.value) }
-            .map(String.init).joined()
     }
 }

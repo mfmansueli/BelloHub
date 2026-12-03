@@ -197,7 +197,7 @@ struct AccountContentView: View {
     private func factRow(_ title: LocalizedStringKey, value: String, identifier: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title).font(Typography.meta).foregroundStyle(Palette.ink2)
-            Text(verbatim: value.isEmpty ? "—" : value).font(Typography.body).foregroundStyle(Palette.ink)
+            Text(spoken: value.isEmpty ? "—" : value, locale: locale).font(Typography.body).foregroundStyle(Palette.ink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.md)
@@ -249,7 +249,7 @@ struct AccountContentView: View {
     }
 
     private var phoneText: String {
-        viewModel.phoneE164.map(PhoneFormatter.app.international) ?? ""
+        viewModel.phoneE164.map(PhoneFormatter.shown) ?? ""
     }
 
     private var professionText: String {

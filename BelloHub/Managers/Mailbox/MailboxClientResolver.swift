@@ -11,6 +11,7 @@ import Foundation
 struct MailboxClientResolver {
     let vault: VaultService
     let bookings: BookingSyncService
+    var phones = PhoneMatcher.app
 
     private static let anyTime = DateInterval(start: Date(timeIntervalSince1970: 0), end: .distantFuture)
 
@@ -22,6 +23,7 @@ struct MailboxClientResolver {
             bookingID: bookingID, typedPhone: typedPhone, name: name, booking: booking,
             appointments: try await repository.loadAppointments(in: Self.anyTime),
             clients: try await repository.allClients(),
+            phones: phones,
             unconfirmed: UnprovenBookings.isUnconfirmed(booking, answered: bookings.snapshot.identityAnswered)
         )
     }

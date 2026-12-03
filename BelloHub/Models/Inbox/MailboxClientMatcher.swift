@@ -14,24 +14,27 @@ import Foundation
 /// - **likely** (`likely`): the client whose phone is the booking's (the booking she has from the server, still a
 ///   request or not yet on her calendar), or, for an older form whose booking is gone from the phone, the only client
 ///   with its name. The card says "Looks like {name}" and nothing is filed until she confirms;
-/// - a data request's typed phone counts only when it is the found client's number on file or the booking's own, the
-///   same digits (never by its ending): otherwise the request names nobody and its card offers no answer.
+/// - a data request's typed phone counts only when it is the found client's number on file or the booking's own, as a
+///   whole international number (never by its ending, D157): otherwise the request names nobody and its card offers no
+///   answer.
 /// Pure.
 enum MailboxClientMatcher {
     /// Everything the inbox needs to know about one item. `typedPhone` is a data request's; `name` an older form's;
-    /// `unconfirmed`: the booking's phone is unproven and she has not answered whose it is (D82).
+    /// `unconfirmed`: the booking's phone is unproven and she has not answered whose it is (D82); `phones` compares the
+    /// numbers.
     static func find(
         bookingID: String, typedPhone: String? = nil, name: String? = nil, booking: IncomingBooking?,
-        appointments: [Appointment], clients: [Client], unconfirmed: Bool = false
+        appointments: [Appointment], clients: [Client], phones: PhoneMatcher, unconfirmed: Bool = false
     ) -> MailboxClientFinding {
         let visit = match(bookingID: bookingID, appointments: appointments, clients: clients)
         let sure = unconfirmed ? nil : visit
-        let likely = sure == nil ? (visit ?? likely(name: name, booking: booking, clients: clients)) : nil
+        let likely = sure == nil
+            ? visit ?? likely(name: name, booking: booking, clients: clients, phones: phones) : nil
         guard let typedPhone, let found = sure ?? likely else {
             return MailboxClientFinding(match: sure, likely: likely)
         }
         let client = clients.first { $0.id == found.clientID }
-        guard numberAgrees(typedPhone, client: client, booking: booking) else {
+        guard numberAgrees(typedPhone, client: client, booking: booking, phones: phones) else {
             return MailboxClientFinding(numberMismatch: true)
         }
         return MailboxClientFinding(match: sure, likely: likely)
@@ -48,11 +51,11 @@ enum MailboxClientMatcher {
 
     /// Likely, for her to confirm: the one client with the booking's phone; with no booking on the phone, the one
     /// client with `name` (ignoring case and accents). A booking whose phone is no client never falls back to the name.
-    static func likely(name: String?, booking: IncomingBooking?, clients: [Client]) -> MailboxClientMatch? {
+    static func likely(
+        name: String?, booking: IncomingBooking?, clients: [Client], phones: PhoneMatcher
+    ) -> MailboxClientMatch? {
         if let booking {
-            let wanted = digits(booking.client.phone)
-            guard !wanted.isEmpty else { return nil }
-            let same = clients.filter { digits($0.phoneE164) == wanted }
+            let same = matching(booking, in: clients, phones: phones)
             return same.count == 1 ? MailboxClientMatch(clientID: same[0].id) : nil
         }
         guard let name = name?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return nil }
@@ -62,23 +65,23 @@ enum MailboxClientMatcher {
         return named.count == 1 ? MailboxClientMatch(clientID: named[0].id) : nil
     }
 
+    /// Her clients with the booking's phone, for her to confirm one. The same text counts too, even when it is no
+    /// number any more: that is how the importer puts a booking on its client (`BookingImporter`).
+    private static func matching(
+        _ booking: IncomingBooking, in clients: [Client], phones: PhoneMatcher
+    ) -> [Client] {
+        guard let text = BookingImporter.normalized(booking.client.phone) else { return [] }
+        let wanted = phones.canonical(text)
+        return clients.filter { client in
+            guard let stored = BookingImporter.normalized(client.phoneE164) else { return false }
+            return stored == text || (wanted != nil && phones.canonical(stored) == wanted)
+        }
+    }
+
     /// SEC-04: a typed phone counts only when it is the client's number on file or the booking's own.
-    static func numberAgrees(_ typed: String, client: Client?, booking: IncomingBooking?) -> Bool {
-        samePhone(typed, client?.phoneE164) || samePhone(typed, booking?.client.phone)
+    static func numberAgrees(
+        _ typed: String, client: Client?, booking: IncomingBooking?, phones: PhoneMatcher
+    ) -> Bool {
+        phones.isSame(typed, client?.phoneE164) || phones.isSame(typed, booking?.client.phone)
     }
-
-    /// The same digits, both present. Never an ending: a missing country code is a different number here.
-    static func samePhone(_ first: String?, _ second: String?) -> Bool {
-        let wanted = digits(first)
-        return !wanted.isEmpty && wanted == digits(second)
-    }
-
-    /// The only digits of a phone number, as it was typed or stored.
-    static func digits(_ phone: String?) -> String {
-        String((phone ?? "").filter(\.isASCIIDigit))
-    }
-}
-
-private extension Character {
-    var isASCIIDigit: Bool { ("0"..."9").contains(self) }
 }

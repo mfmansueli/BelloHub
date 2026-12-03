@@ -1,0 +1,62 @@
+//
+//  HomeRegistrationCard.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// Home's free-registration card (FT-12, D42), once 3 or fewer are left (`RegistrationNudge.homeCard`): how many are
+/// left, that deleted clients still count, and "See plans", which opens Plan. At 0 it says the free registrations are
+/// used and that everything she has stays. "Not now" puts it away for that count. Plain words, no countdown or urgency.
+struct HomeRegistrationCard: View {
+    let card: RegistrationNudge.Card
+    let limit: Int
+    let onSeePlans: () -> Void
+    let onDismiss: () -> Void
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HomeOfferCard(
+            icon: .userPlus, area: .clients, title: Text(title), message: Text(message),
+            identifier: "home.registrationCard"
+        ) {
+            Button(action: onSeePlans) { Text("registration.nudge.seePlans") }
+                .accessibilityIdentifier("home.registrationCard.plansButton")
+            Button(action: onDismiss) { Text("registration.nudge.notNow") }
+                .buttonStyle(.belloQuietLink)
+                .accessibilityIdentifier("home.registrationCard.dismissButton")
+        }
+        .buttonStyle(.belloLink)
+    }
+
+    private var title: LocalizedStringResource {
+        switch card {
+        case .fewLeft(let remaining):
+            LocalizedStringResource(
+                "registration.nudge.fewLeft.title", defaultValue: "\(remaining) free registrations left"
+            ).localized(in: locale)
+        case .usedUp, .held:
+            LocalizedStringResource(
+                "registration.nudge.usedUp.title", defaultValue: "You've used your \(limit) free registrations"
+            ).localized(in: locale)
+        }
+    }
+
+    /// In the interface language like the title (`Text` of a resource alone reads the system's).
+    private var message: LocalizedStringResource {
+        let resource: LocalizedStringResource = switch card {
+        case .fewLeft: "registration.nudge.fewLeft.message"
+        case .usedUp, .held: "registration.nudge.usedUp.message"
+        }
+        return resource.localized(in: locale)
+    }
+}
+
+#Preview {
+    VStack {
+        HomeRegistrationCard(card: .fewLeft(remaining: 3), limit: 10, onSeePlans: {}, onDismiss: {})
+        HomeRegistrationCard(card: .usedUp, limit: 10, onSeePlans: {}, onDismiss: {})
+    }
+    .padding()
+    .background(Palette.bg)
+}

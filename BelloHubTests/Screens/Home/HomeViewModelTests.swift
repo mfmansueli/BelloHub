@@ -143,7 +143,7 @@ struct HomeViewModelTests {
         await Wait.untilMain { model.phase == .content && !digest.clients.isEmpty }
 
         let day = model.digest(now: TestClock.now)
-        #expect(model.pending(digest: day, now: TestClock.now).items.contains(.notifications))
+        #expect(model.offer(digest: day, now: TestClock.now) == .notifications)
         digest.stopListening()
     }
 

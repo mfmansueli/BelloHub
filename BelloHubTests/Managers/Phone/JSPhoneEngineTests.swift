@@ -80,13 +80,15 @@ struct JSPhoneEngineTests {
     func editing() throws {
         for row in try PhoneFixtureFile.rows("editing") {
             let before = PhoneMarkedText(try #require(row.before))
-            let action = try #require(PhoneEditAction(rawValue: try #require(row.action)))
+            // Two steps: one `#require` inside another does not compile.
+            let actionName = try #require(row.action)
+            let action = try #require(PhoneEditAction(rawValue: actionName))
             let replacement = try #require(row.replacement)
             let whole = action == .replaceAll ? PhoneMarkedText(replacement) : nil
             let answer = engine.edit(PhoneEditRequest(
                 text: before.text, start: whole?.start ?? before.start, end: whole?.end ?? before.end,
                 replacement: whole?.text ?? replacement, action: action, country: row.country,
-                chosen: try #require(row.chosen)
+                chosen: try #require(row.chosen as Bool?)
             ))
             #expect(PhoneMarkedText(text: answer.text, start: answer.start, end: answer.end)
                 == PhoneMarkedText(try #require(row.after)), "\(row.id)")

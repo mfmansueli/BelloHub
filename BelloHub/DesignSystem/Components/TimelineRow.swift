@@ -20,10 +20,13 @@ struct TimelineRow<Content: View>: View {
     let dot: TimelineDot
     /// The last row of its group: the line ends at its dot.
     var isLast = false
+    /// `day` is a time of day (Home's line of today): smaller, in a wider column.
+    var isTime = false
     @ViewBuilder let content: Content
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .title3) private var dateWidth: CGFloat = 36
+    @ScaledMetric(relativeTo: .body) private var timeWidth: CGFloat = 46
 
     static var dotSide: CGFloat { 10 }
     /// The dot's top, level with the first line of the words.
@@ -37,7 +40,8 @@ struct TimelineRow<Content: View>: View {
         HStack(alignment: .top, spacing: Spacing.row) {
             VStack(spacing: 0) {
                 if let day {
-                    Text(verbatim: day).font(Typography.emphasis).foregroundStyle(Palette.ink)
+                    Text(verbatim: day).font(isTime ? Typography.bodyStrong : Typography.emphasis)
+                        .foregroundStyle(Palette.ink)
                 }
                 if let month {
                     Text(verbatim: month).font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -45,10 +49,11 @@ struct TimelineRow<Content: View>: View {
             }
             .lineLimit(1)
             .fixedSize()
-            .frame(minWidth: dateWidth)
+            .frame(minWidth: isTime ? timeWidth : dateWidth)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: date))
-            .accessibilityHidden(date.isEmpty)
+            // A visit of the day says its own time; only a date is read here.
+            .accessibilityHidden(isTime || date.isEmpty)
             marker
             content
                 .frame(maxWidth: .infinity, alignment: .leading)

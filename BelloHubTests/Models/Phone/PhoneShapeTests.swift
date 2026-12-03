@@ -27,6 +27,16 @@ struct PhoneShapeTests {
         #expect(PhoneShape.isCanonical(text) == (code != nil))
     }
 
+    @Test("A link is built from the digits of a stored number as it is, or not at all", arguments: [
+        ("+5511912345678", "5511912345678"), ("+80012345678", "80012345678"), ("+55 11 91234 5678", nil),
+        ("+999123456789", nil), ("+0123456789", nil), ("+123456789012345", "123456789012345"), ("", nil),
+        ("+5511123", "5511123"), ("+551112", nil)
+    ] as [(String, String?)])
+    func links(text: String, digits: String?) {
+        #expect(PhoneShape.linkDigits(of: text) == digits)
+        #expect(PhoneShape.linkDigits(of: nil) == nil)
+    }
+
     @Test("No assigned code is the start of another, so a number has one code at most")
     func prefixFree() {
         let codes = PhoneCallingCodes.geographic.union(PhoneCallingCodes.nonGeographic)
