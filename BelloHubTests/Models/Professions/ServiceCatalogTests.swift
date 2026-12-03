@@ -139,8 +139,8 @@ struct ServiceCatalogTests {
     @Test("Countries with one language differ where their trade does; the language alone changes no list")
     func sharedLanguages() throws {
         let british = try Self.shipped(.enGB)
-        #expect(british.name(of: "nail.manicure", region: "GB") == "Manicure")
-        #expect(british.name(of: "nail.manicure", region: "AU") == "Manicure, No Colour")
+        #expect(british.name(of: "hair.rootColor", region: "GB") == "Root Colour")
+        #expect(british.name(of: "hair.rootColor", region: "AU") == "Regrowth Colour")
         let latin = try Self.shipped(.es419)
         #expect(latin.name(of: "nail.gel", region: "CO") != latin.name(of: "nail.gel", region: "AR"))
         #expect(latin.name(of: "hair.cut", region: "AR") == "Corte de pelo")

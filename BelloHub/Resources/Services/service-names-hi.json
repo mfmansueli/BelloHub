@@ -5,7 +5,7 @@
   "esthetician.customized": "कस्टम फ़ेशियल",
   "esthetician.hydra": "हाइड्रेटिंग फ़ेशियल",
   "esthetician.acne": "एक्ने फ़ेशियल",
-  "esthetician.blemishCare": "दानों वाली त्वचा का फ़ेशियल",
+  "esthetician.blemishCare": "कील-मुहांसों वाली त्वचा का फ़ेशियल",
   "esthetician.express": "एक्सप्रेस फ़ेशियल",
   "esthetician.peel": "केमिकल पील",
   "esthetician.enzymePeel": "एंज़ाइम पील",
@@ -13,15 +13,15 @@
   "esthetician.deep": "डीप क्लींज़िंग फ़ेशियल",
   "esthetician.consultation": "स्किन कंसल्टेशन",
   "esthetician.massage": "फ़ेस मसाज",
-  "esthetician.detox": "डिटॉक्स फ़ेशियल",
+  "esthetician.detox": "प्यूरीफ़ाइंग फ़ेशियल",
   "hair.cut": "हेयरकट",
   "hair.cutFinish": "हेयरकट और स्टाइलिंग",
   "hair.washCutStyle": "वॉश, हेयरकट और ब्लो-ड्राय",
   "hair.blowdry": "ब्लो-ड्राय",
   "hair.rootColor": "रूट टच-अप",
-  "hair.fullColor": "फ़ुल हेयर कलर",
+  "hair.fullColor": "ग्लोबल हेयर कलर",
   "hair.fullHighlights": "फ़ुल हेयर हाइलाइट्स",
-  "hair.updo": "अपडू हेयरस्टाइल",
+  "hair.updo": "जूड़ा हेयरस्टाइल",
   "hair.styling": "हेयर स्टाइलिंग",
   "hair.conditioning": "हेयर कंडीशनिंग ट्रीटमेंट",
   "hair.balayage": "बालायाज",
@@ -99,11 +99,7 @@
  "sharedNames": {
   "barber.cut": "बार्बर हेयरकट"
  },
- "regional": {
-  "IN": {
-   "esthetician.express": "फ़ेस क्लीनअप"
-  }
- },
+ "regional": {},
  "retired": {
   "esthetician.glow": "ग्लो फ़ेशियल",
   "esthetician.needle": "माइक्रोनीडलिंग",

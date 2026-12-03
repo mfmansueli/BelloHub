@@ -13,7 +13,7 @@
   "esthetician.deep": "Deep-Cleansing Facial",
   "esthetician.consultation": "Skin Consultation",
   "esthetician.massage": "Facial Massage",
-  "esthetician.detox": "Detox Facial",
+  "esthetician.detox": "Purifying Facial",
   "hair.cut": "Haircut",
   "hair.cutFinish": "Cut and Finish",
   "hair.washCutStyle": "Wash, Cut and Blow-dry",
@@ -101,16 +101,22 @@
  },
  "regional": {
   "AU": {
-   "nail.manicure": "Manicure, No Colour",
    "hair.fullHighlights": "Full-Head Foils",
-   "hair.blowdry": "Wash and Blow Wave"
+   "hair.blowdry": "Wash and Blow Wave",
+   "hair.rootColor": "Regrowth Colour"
   },
   "NZ": {
-   "hair.blowdry": "Wash and Blow Wave"
+   "hair.fullHighlights": "Full-Head Foils",
+   "hair.blowdry": "Wash and Blow Wave",
+   "hair.rootColor": "Regrowth Colour"
   },
   "ZA": {
-   "hair.blowdry": "Wash and Blow Wave",
-   "nail.manicure": "Express Manicure"
+   "hair.blowdry": "Wash and Blow Wave"
+  },
+  "IN": {
+   "hair.fullColor": "Global Hair Colour",
+   "lash.classicFill": "Classic Lash Refill",
+   "makeup.event": "Party Make-up"
   }
  },
  "retired": {

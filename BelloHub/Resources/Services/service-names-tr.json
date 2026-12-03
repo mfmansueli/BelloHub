@@ -10,10 +10,10 @@
   "esthetician.peel": "Kimyasal Peeling",
   "esthetician.enzymePeel": "Enzim Peeling",
   "esthetician.dermaplaning": "Dermaplaning Cilt Bakımı",
-  "esthetician.deep": "Derin Temizleyici Cilt Bakımı",
-  "esthetician.consultation": "Cilt Bakımı Görüşmesi",
+  "esthetician.deep": "Derin Cilt Temizliği",
+  "esthetician.consultation": "Cilt Bakımı Ön Görüşmesi",
   "esthetician.massage": "Yüz Masajı",
-  "esthetician.detox": "Detoks Cilt Bakımı",
+  "esthetician.detox": "Arındırıcı Cilt Bakımı",
   "hair.cut": "Saç Kesimi",
   "hair.cutFinish": "Saç Kesimi ve Şekillendirme",
   "hair.washCutStyle": "Yıkama, Kesim ve Fön",
@@ -30,11 +30,11 @@
   "lash.classic": "Klasik İpek Kirpik",
   "lash.hybrid": "Hibrit İpek Kirpik",
   "lash.volume": "Volume İpek Kirpik",
-  "lash.classicFill": "Klasik İpek Kirpik Bakımı",
-  "lash.volumeFill": "Volume İpek Kirpik Bakımı",
+  "lash.classicFill": "Klasik İpek Kirpik Dolgu",
+  "lash.volumeFill": "Volume İpek Kirpik Dolgu",
   "lash.liftTint": "Kirpik Lifting ve Boyama",
   "lash.lift": "Kirpik Lifting",
-  "lash.removal": "İpek Kirpik Çıkarma",
+  "lash.removal": "İpek Kirpik Söküm",
   "nail.manicure": "Manikür",
   "nail.pedicure": "Pedikür",
   "nail.gel": "Manikür ve Kalıcı Oje",
@@ -48,8 +48,8 @@
   "nail.gelPolishOnly": "Kalıcı Oje Uygulama",
   "nail.gelExtensions": "Jel Tırnak Uzatma",
   "nail.gelFill": "Jel Tırnak Dolgu",
-  "nail.gelRemoval": "Jel Çıkarma",
-  "nail.extensionRemoval": "Protez Tırnak Çıkarma",
+  "nail.gelRemoval": "Jel Söküm",
+  "nail.extensionRemoval": "Protez Tırnak Söküm",
   "makeup.natural": "Gündüz Makyajı",
   "makeup.softGlam": "Soft Glam Makyaj",
   "makeup.fullGlam": "Full Glam Makyaj",
@@ -99,12 +99,7 @@
  "sharedNames": {
   "barber.cut": "Berber Saç Kesimi"
  },
- "regional": {
-  "TR": {
-   "esthetician.customized": "Klasik Cilt Bakımı",
-   "hair.conditioning": "Saç Bakımı"
-  }
- },
+ "regional": {},
  "retired": {
   "esthetician.glow": "Glow Cilt Bakımı",
   "esthetician.needle": "Mikroiğneleme",

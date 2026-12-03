@@ -217652,7 +217652,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggestions pour %@. Choisissez et modifiez à votre goût."
+            "value" : "Suggestions pour %@. Choisissez et modifiez à votre guise."
           }
         },
         "hi" : {
@@ -217832,7 +217832,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggestions mises à jour pour %1$@. À présent hors de la liste : %2$@."
+            "value" : "Suggestions mises à jour pour %1$@. Désormais hors liste : %2$@."
           }
         },
         "hi" : {
@@ -217844,7 +217844,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saran diperbarui untuk %1$@. Tidak lagi di daftar: %2$@."
+            "value" : "Saran diperbarui untuk %1$@. Tidak ada lagi di daftar: %2$@."
           }
         },
         "it" : {
@@ -252776,7 +252776,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يغيّر اقتراحات سجل الجلسة، ولا يغيّر خدماتك."
+            "value" : "يغيّر اقتراحات سجل الجلسة، لا خدماتك."
           }
         },
         "de" : {
@@ -252800,19 +252800,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia lo que el registro sugiere, no tus servicios."
+            "value" : "Cambia lo que sugiere el registro, no tus servicios."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia lo que el registro sugiere, no tus servicios."
+            "value" : "Cambia lo que sugiere el registro, no tus servicios."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia lo que el registro sugiere, no tus servicios."
+            "value" : "Cambia lo que sugiere el registro, no tus servicios."
           }
         },
         "fr" : {
@@ -277364,7 +277364,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a França"
+            "value" : "França"
           }
         },
         "tr" : {
@@ -277814,7 +277814,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "a Itália"
+            "value" : "Itália"
           }
         },
         "tr" : {
@@ -327440,19 +327440,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas. Lo que has creado o editado se queda."
+            "value" : "Sugerencias actualizadas. Lo que has creado o editado se mantiene."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas. Lo que creaste o editaste se queda."
+            "value" : "Sugerencias actualizadas. Lo que creaste o editaste se mantiene."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas. Lo que creaste o editaste se queda."
+            "value" : "Sugerencias actualizadas. Lo que creaste o editaste se mantiene."
           }
         },
         "fr" : {

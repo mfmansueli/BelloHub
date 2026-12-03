@@ -13,12 +13,14 @@ Two checks.
 2. The suggested services in BelloHub/Resources/Services (docs/07-LOCALIZATION.md section 5.1): 24 countries x 9
    professions x 6 services = 1,296 suggestions, each a known concept of that profession, once per list, with its minutes;
    the preselected ones are among the six; every concept is offered somewhere and has a name in all fourteen
-   localizations; regional wordings belong to a country and an offered concept; no two services a professional can see
+   localizations; regional wordings belong to a country and an offered concept, in a language several countries speak
+   (LANG-32); the words LANG-32 refuses are in no name; no two services a professional can see
    together read the same, even with two professions chosen; follow-up weeks and photo reminders exist only where they
    came from a service that existed before. `--differences` prints what each country has that the others do not.
 """
 import json
 import os
+import re
 import sys
 from itertools import combinations
 
@@ -35,6 +37,16 @@ SERVICES_EACH = 6
 TOTAL = 1296
 NAME_LIMIT = 48
 LONG_DASH = chr(0x2014)
+# LANG-32 (docs/07 section 4.12): words no service name carries, by localization ("*" is every one).
+REFUSED = {
+    "*": (r"(?i)d[eé]to(x|ks)|डिटॉक्स|ديتوكس", "a health claim (detox); the service is the purifying facial"),
+    "it": (r"(?i)\b(uomo|donna|bambino)\b", "says who the client is; write Taglio capelli, Taglio bambini"),
+    "fr": (r"(?i)\b(homme|femme)\b|diagnostic", "says who the client is, or reads clinical (Bilan de peau)"),
+    "de": (r"(?i)\b(herren|damen)", "says who the client is; write Haarschnitt"),
+    "ar": (r"رجالي|نسائي|تدليك", "says who the client is (رجالي), or the massage word is not مساج"),
+    "tr": (r"(?i)kirpik bakım", "a lash fill is Dolgu, the word of the profession catalog"),
+    "id": (r"(?i)janggut", "the beard is Jenggot, the word of the profession catalog"),
+}
 SHARP_S = chr(0xDF)
 # The services that existed before the catalog by country keep their follow-up and photo reminder; a new one has none
 # until somebody checks it (nothing is guessed). Changing this list is a product decision.
@@ -210,6 +222,8 @@ def check_names(data, errors):
         for key in entry["sharedNames"]:
             if key not in data["concepts"]:
                 errors.append(f"{code}: shared name of {key}, which does not exist")
+        if entry["regional"] and sum(m["localization"] == code for m in data["markets"].values()) < 2:
+            errors.append(f"{code}: one country speaks it, so its words are the names themselves (LANG-32)")
         for region, wording in entry["regional"].items():
             market = data["markets"].get(region)
             if market is None:
@@ -226,6 +240,11 @@ def check_names(data, errors):
                     errors.append(f"{code}/{key}: name longer than {NAME_LIMIT} characters")
                 if LONG_DASH in name:
                     errors.append(f"{code}/{key}: a long dash in the name")
+                if table is entry["retired"]:
+                    continue
+                for pattern, why in [REFUSED[c] for c in ("*", code) if c in REFUSED]:
+                    if re.search(pattern, name):
+                        errors.append(f"{code}/{key}: {name}: LANG-32, {why}")
     check_no_twins(data, names, errors)
 
 
