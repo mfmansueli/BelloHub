@@ -153607,6 +153607,186 @@
         }
       }
     },
+    "formReview.noPoints" : {
+      "comment" : "Answer of a client: quiet line under the result area when the form's version adds up no points. Short; the button Set up points follows",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا النموذج لا يجمع النقاط. عند إعدادها، تُحتسب من الإرسالات القادمة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses Formular zählt keine Punkte. Wenn du sie einrichtest, gelten sie ab dem nächsten Senden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This form does not add up points. If you set them up, they count from the next sends."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This form does not add up points. If you set them up, they count from the next sends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulario no suma puntos. Si los configuras, cuentan a partir de los próximos envíos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulario no suma puntos. Si los configuras, cuentan desde los próximos envíos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulario no suma puntos. Si los configuras, cuentan desde los próximos envíos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce formulaire n’additionne pas de points. Si vous les configurez, ils comptent dès les prochains envois."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ॉर्म अंक नहीं गिनता। सेट करने पर अंक अगली बार भेजने से गिने जाएँगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulir ini tidak menjumlahkan poin. Jika kamu mengaturnya, poin berlaku mulai pengiriman berikutnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo modulo non somma punti. Se li imposti, contano dai prossimi invii."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulário não soma pontos. Se você configurar, eles valem a partir dos próximos envios."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulário não soma pontos. Se os configurar, contam a partir dos próximos envios."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu form puan toplamıyor. Ayarlarsanız sonraki gönderimlerden itibaren geçerli olur."
+          }
+        }
+      }
+    },
+    "formReview.noPoints.setUp" : {
+      "comment" : "Text button under the line: opens the form's editor at Add up points",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعداد النقاط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Punkte einrichten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set up points"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Set up points"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurar puntos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurar puntos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurar puntos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurer les points"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अंक सेट करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atur poin"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imposta i punti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurar pontos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Configurar pontos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puanları ayarla"
+          }
+        }
+      }
+    },
     "formReview.note.prompt" : {
       "comment" : "Placeholder of the note field",
       "extractionState" : "manual",

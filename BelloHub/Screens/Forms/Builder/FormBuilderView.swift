@@ -11,6 +11,8 @@ struct FormBuilderView: View {
     let draft: CustomForm
     /// A duplicate: the builder says it is a copy.
     var isCopy = false
+    /// Opens scrolled to "Add up points".
+    var startsAtPoints = false
     /// The client whose send waits for this form: the builder says she goes back to it.
     var returnsTo: String?
     /// After a new form is saved, where she goes; nil closes the builder.
@@ -27,7 +29,7 @@ struct FormBuilderView: View {
                 draft: draft, isCopy: isCopy, returnsTo: returnsTo, offersSend: onNext != nil, forms: forms,
                 responses: responses, links: links, toasts: toasts, onSaved: onSaved
             ),
-            onNext: onNext
+            startsAtPoints: startsAtPoints, onNext: onNext
         )
     }
 }

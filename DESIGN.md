@@ -1719,6 +1719,11 @@ hidden.
 - **Result by your rules** (points forms only): her range and points, one look whatever the range (no color for good or
   bad), her text for the range. "Where the points come from" opens a sheet with the whole sum ("1 + 2 + 1 + 2 = 6"), then
   "Added no points": the questions that could add and did not, an answer worth zero told apart from no answer.
+- **No points** (owner, 2026-12-03): an answer whose form adds up none and could gets one quiet line (`StatusLine`, no
+  card), "This form does not add up points. If you set them up, they count from the next sends.", and "Set up points"
+  (`belloLink`), which opens the form as it is now in the builder, at "Add up points". Not shown without Pro, for a form
+  archived, missing or already adding them up, or with no question that can (`FormPointsOffer`). This answer never
+  changes.
 - **Compare with the previous answer**: a row that opens a sheet, the changes first; both answers carry their date; partial says how many questions
   both versions share, and the row says "Part of the questions" before she opens it; with nothing to compare the row says
   the reason instead (first answer, other questions, or the version not on this iPhone yet). The sheet also says: a

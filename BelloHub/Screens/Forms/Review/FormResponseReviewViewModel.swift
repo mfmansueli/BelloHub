@@ -81,6 +81,13 @@ final class FormResponseReviewViewModel {
         return hasEarlier ? .otherQuestions : .firstAnswer
     }
 
+    /// The form to set points up on, as it is now; nil when the screen offers nothing (`FormPointsOffer`).
+    var formWithoutPoints: CustomForm? {
+        form.flatMap {
+            FormPointsOffer.form(answered: $0, current: forms.form($0.formID), access: forms.currentAccess)
+        }
+    }
+
     /// A note she wrote and has not saved.
     var hasUnsavedNote: Bool {
         let written = note.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -80,6 +80,9 @@ struct FormReviewSnapshotTests {
                     before: "On the cheeks", after: "Cheeks", answerReworded: true, isSame: true
                 ))
             }
+            .state("a form that adds up no points") { _ in
+                FormPointsOfferLine(setUp: {})
+            }
             .state("what added no points") { _ in
                 FormUncountedList(result: Self.empty.results[0])
             }

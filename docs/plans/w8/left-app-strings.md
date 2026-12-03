@@ -27,6 +27,8 @@ written languages are drafts; es-419 and en-GB are derived. No key has a client'
 - `formTest.review.title`: Check your answers (Test: the step before the result, as on the client page)
 - `formTest.review.change`: Change: %@ (VoiceOver for the Change button beside an answer. %@ is the question)
 - `formTest.seeResult`: See the result (Test: button that opens what the professional would get)
+- `formReview.noPoints`: This form does not add up points. If you set them up, they count from the next sends. (Answer of a client: quiet line when the form adds up no points; the first sentence is the owner's)
+- `formReview.noPoints.setUp`: Set up points (text button under that line, opens the form's editor at Add up points)
 - `rememberAlways.unreadable`: Couldn't read this visit. (Always remember: what the visit says could not be read; a Try again link follows)
 - `visit.addOns`: With %@ (Under the service of a visit: the add-ons of its booking. %@ is a list of names)
 - `visitForm.when.insteadOf`: instead of %@ (Register visit, after "booked for 16:00 · ": the booking put its own service in the place of the one she chose. %@ is that service)

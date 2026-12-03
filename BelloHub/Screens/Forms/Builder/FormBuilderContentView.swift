@@ -12,10 +12,15 @@ struct FormBuilderContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
+    private let startsAtPoints: Bool
     private let onNext: ((FormBuilderNext) -> Void)?
+    private static let pointsID = "points"
 
-    init(viewModel: FormBuilderViewModel, onNext: ((FormBuilderNext) -> Void)? = nil) {
+    init(
+        viewModel: FormBuilderViewModel, startsAtPoints: Bool = false, onNext: ((FormBuilderNext) -> Void)? = nil
+    ) {
         _viewModel = State(initialValue: viewModel)
+        self.startsAtPoints = startsAtPoints
         self.onNext = onNext
     }
 
@@ -27,7 +32,9 @@ struct FormBuilderContentView: View {
                     dismiss()
                 }
             } else {
-                editor
+                ScrollViewReader { proxy in
+                    editor.task { if startsAtPoints { proxy.scrollTo(Self.pointsID, anchor: .center) } }
+                }
             }
         }
         .background(Palette.bg)
@@ -53,7 +60,7 @@ struct FormBuilderContentView: View {
                 details
                 FormBuilderQuestionsSection(viewModel: viewModel)
                 if !viewModel.draft.questions.isEmpty {
-                    FormBuilderPointsSection(viewModel: viewModel)
+                    FormBuilderPointsSection(viewModel: viewModel).id(Self.pointsID)
                 }
                 introduction
                 if let message = viewModel.errorMessage {

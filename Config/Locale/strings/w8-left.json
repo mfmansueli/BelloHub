@@ -507,6 +507,38 @@
    "Saran diperbarui. Layananmu tetap ada, tanpa harga: mata uang berubah.",
    "सुझाव बदल गए। आपकी सेवाएँ रहेंगी, कीमतें नहीं: मुद्रा बदल गई।",
    "تم تحديث الاقتراحات. تبقى خدماتك بلا أسعار: تغيّرت العملة."
+  ],
+  [
+   "formReview.noPoints",
+   "Answer of a client: quiet line under the result area when the form's version adds up no points. Short; the button Set up points follows",
+   "This form does not add up points. If you set them up, they count from the next sends.",
+   "Este formulário não soma pontos. Se você configurar, eles valem a partir dos próximos envios.",
+   "Este formulário não soma pontos. Se os configurar, contam a partir dos próximos envios.",
+   "Este formulario no suma puntos. Si los configuras, cuentan desde los próximos envíos.",
+   "Este formulario no suma puntos. Si los configuras, cuentan a partir de los próximos envíos.",
+   "Questo modulo non somma punti. Se li imposti, contano dai prossimi invii.",
+   "Ce formulaire n’additionne pas de points. Si vous les configurez, ils comptent dès les prochains envois.",
+   "Dieses Formular zählt keine Punkte. Wenn du sie einrichtest, gelten sie ab dem nächsten Senden.",
+   "Bu form puan toplamıyor. Ayarlarsanız sonraki gönderimlerden itibaren geçerli olur.",
+   "Formulir ini tidak menjumlahkan poin. Jika kamu mengaturnya, poin berlaku mulai pengiriman berikutnya.",
+   "यह फ़ॉर्म अंक नहीं गिनता। सेट करने पर अंक अगली बार भेजने से गिने जाएँगे।",
+   "هذا النموذج لا يجمع النقاط. عند إعدادها، تُحتسب من الإرسالات القادمة."
+  ],
+  [
+   "formReview.noPoints.setUp",
+   "Text button under the line: opens the form's editor at Add up points",
+   "Set up points",
+   "Configurar pontos",
+   "Configurar pontos",
+   "Configurar puntos",
+   "Configurar puntos",
+   "Imposta i punti",
+   "Configurer les points",
+   "Punkte einrichten",
+   "Puanları ayarla",
+   "Atur poin",
+   "अंक सेट करें",
+   "إعداد النقاط"
   ]
  ]
 }
