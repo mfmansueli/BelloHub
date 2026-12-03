@@ -72,7 +72,8 @@ struct RecordTimelineGroupTests {
     @Test("A line with no day at all goes under its own header")
     func noDay() {
         let undated = RecordTimelineItem(
-            content: .pendingRecord(makeAppointment(clientID: client)), isNew: false, date: .distantPast
+            content: .pendingRecord(makeAppointment(clientID: client, daysFromNow: -3)),
+            isNew: false, date: .distantPast
         )
         #expect(make([item(-1), undated]).map(\.title).last == .noDay)
     }

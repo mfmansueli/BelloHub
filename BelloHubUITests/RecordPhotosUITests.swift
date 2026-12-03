@@ -21,7 +21,7 @@ final class RecordPhotosUITests: XCTestCase {
     func testTheLatestPairIsFirstAndItsVisitOffersNoSecondPost() {
         let app = launchOnPhotos()
         XCTAssertTrue(app.element("clientRecord.photos.latest").exists, "no result at the top")
-        XCTAssertTrue(app.buttons["clientRecord.photos.photo.\(lockedBeforeID)"].exists, "not the latest pair")
+        XCTAssertTrue(app.buttons["clientRecord.photos.latest.\(lockedBeforeID)"].exists, "not the latest pair")
         let visit = app.buttons["clientRecord.photos.openVisit.\(XCUIApplication.lockedRecordID)"]
         XCTAssertTrue(app.scrollUntilExists(visit), "the visit has no title")
         XCTAssertTrue(visit.label.contains("Deep cleansing facial"), visit.label)

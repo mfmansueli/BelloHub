@@ -60,6 +60,16 @@ The graphite hero card carries two slow-moving glows and one sheen.
 - Sheen: a 34 %-wide diagonal highlight (−18° skew, white at 11 % opacity in the middle) that crosses the card **once**, 1.5 s, delay 0.55 s, with the same strength from edge to edge, when the screen first appears and each time Home is chosen again in the tab bar (`HeroSheen`, `tabVisits`; not when coming back from a screen of the same tab).
 - Limits (deliberate refinements for battery and calm): run the glow only while the card is on screen and the scene is active; stop the drift, where it is, after 60 s on screen (each time the screen shows again it moves for another 60 s, from where it stopped: `AmbientClock`); at most one hero animates at a time; no glow with Low Power Mode or Reduce Motion (static gradient instead).
 
+### 3.7b Mist of a page (`MistBackdrop`, D164): the client record with no photo, and its empty parts
+Four soft round clouds (orange, the client's two colors, teal) drift over `Palette.bg`, each on its own closed path
+(`MistDrift`): 40 s for the orange one, and 48, 56 and 52 s for the others. It rests where it is after 60 s on screen
+(`Motion.ambientLimit`), and it is still with Reduce Motion, Low Power, the app inactive, UI tests and snapshots
+(`AmbientTimeline`). In Arabic the paths are mirrored.
+
+### 3.7c Empty state art (`EmptyArtDrift`, D161 E1): every `EmptyState`
+The shapes float there and back: the large circle in 7 s each way, the small one in 9 s, the tile in 8 s and the symbol in
+5 s, at most 10 pt and 8 degrees. The same limits as the mist.
+
 ### 3.8 Unread dot (`m-dot`)
 A 8 pt rose dot with an expanding ring (box-shadow 0 → 8 pt, opacity 0.6 → 0) every 2.5 s. Used on `Home` ("Next up" label), `Onb-1-Welcome` and the Alerts tab indicator (the system tab badge is static; the in-screen dot pulses). **Pulse budget (decided 2026-11-26, WCAG 2.2.2):** the dot carries information, so it pulses at most twice (5 s) after it appears, then rests; never with Reduce Motion, Low Power Mode or in UI tests (`UnreadPulse`, `UnreadDot`, `AccessibilityMotionTests`). The hero glow is a decorative background, not information, and keeps its 60 s limit.
 

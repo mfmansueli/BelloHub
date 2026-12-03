@@ -22,8 +22,8 @@ struct ClientCoverSnapshotTests {
         ClientCoverWords(
             client: makeListedClient(name: "Maria Aparecida dos Santos Oliveira"), line: line,
             suggestedReturn: suggestedReturn, chips: Self.labels, formatters: context.formatters, now: TestClock.now,
-            onPhoto: onPhoto
-        ) {}
+            onPhoto: onPhoto, onEdit: {}, onOpenLast: { _ in }
+        )
         .background(onPhoto ? CoverPalette.shade : Palette.bg)
     }
 
@@ -31,7 +31,10 @@ struct ClientCoverSnapshotTests {
     func cover() async {
         await ComponentSnapshot("ClientCoverWords")
             .state("on the mist, last time", inset: 0) { context in
-                words(context, line: .last(TestClock.days(-40)), suggestedReturn: TestClock.days(3), onPhoto: false)
+                words(
+                    context, line: .last(.written(makeVisitSummary(performedAt: TestClock.days(-40)))),
+                    suggestedReturn: TestClock.days(3), onPhoto: false
+                )
             }
             .state("over a photo, today", inset: 0) { context in
                 words(context, line: .today(at: TestClock.now, service: "Deep cleansing facial"), onPhoto: true)

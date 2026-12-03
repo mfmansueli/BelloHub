@@ -20,13 +20,18 @@ extension ClientProfileView {
     func cover(_ snapshot: ClientProfileSnapshot, now: Date) -> some View {
         ClientCover(
             client: snapshot.client,
-            line: ClientCoverLine.make(
-                snapshot: snapshot, lastWritten: viewModel.visitsSoFar.previousVisit?.visitDate.date
-            ),
+            line: ClientCoverLine.make(snapshot: snapshot, visits: viewModel.visitsSoFar),
             suggestedReturn: step(snapshot).primary == .book ? viewModel.suggestedReturn : nil,
             chips: viewModel.chips, formatters: formatters, now: now, topInset: coverReach,
-            onEdit: { onOpen(.edit(clientID: snapshot.client.id)) }
+            onEdit: { onOpen(.edit(clientID: snapshot.client.id)) }, onOpenLast: openLast
         )
+    }
+
+    private func openLast(_ last: BeforeVisitSummary.LastTime) {
+        switch last {
+        case .written(let visit): openVisit(visit)
+        case .unwritten(let booking): onVisitFlow(viewModel.pendingRecordRequest(for: booking))
+        }
     }
 
     func coverActions(_ snapshot: ClientProfileSnapshot) -> some View {
