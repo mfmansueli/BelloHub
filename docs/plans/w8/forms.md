@@ -210,3 +210,10 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 17. Tapping a notification for an answer already filed opens the client's record.
 18. Without Pro she can still read the links row and the archived page, and Test stays open.
 19. On the web page, a failed send scrolls into view on both form pages. This needs a web deploy later.
+20. Without Pro, "Send to a client" stays on the form's page with a lock. Tapping it opens the Pro sheet.
+21. If she tapped a Pro form and then subscribed, that form is chosen when she comes back.
+22. The answer type of a question is five chips, the same as a record field's type.
+23. Dates in the forms screens say "Today", "Yesterday" or the day, then the time. They follow the business time zone.
+24. A title she wrote gets smaller at very large text, so no word is split.
+25. In "Remember always", a field that does not take the answer shows its reason in readable amber text. A failed save scrolls to its notice.
+26. "Download all data" still leaves out the answers to her own forms, as on main. The export of one client includes them. The owner can decide to change this.
