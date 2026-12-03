@@ -4,7 +4,7 @@
 // professional can find her record. The page never offers to delete the professional's records itself.
 
 import type { JSX } from 'preact';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 
 import { api } from '../../api/client';
 import { ApiError } from '../../api/errors';
@@ -87,8 +87,9 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
       setOpen(null);
     },
   });
-  // The trail of the sheet writes its own entries, so what was sent is written again on each one this page shows.
-  useEffect(() => {
+  // The trail of the sheet writes its own entries, so what was sent is written again on each one this page shows. In the
+  // same task as the trail's own layout effect, so a reload right after finds it.
+  useLayoutEffect(() => {
     if (sent.size === 0) return;
     const path = window.location.pathname;
     const keep = (): void => {

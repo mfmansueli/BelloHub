@@ -11,10 +11,6 @@ import { Footer, Screen, Title, useDocumentTitle } from '../components/Layout';
 import { ManagePage } from '../routes/manage/ManagePage';
 import { ReschedulePage } from '../routes/manage/ReschedulePage';
 import { CancelPage } from '../routes/manage/CancelPage';
-import { CheckInPage } from '../routes/checkin/CheckInPage';
-import { IntakePage } from '../routes/form/IntakePage';
-import { FormLinkPage } from '../routes/form/FormLinkPage';
-import { MyDataPage } from '../routes/data/MyDataPage';
 import { PortalPage } from '../routes/portal/PortalPage';
 import { RebookPage } from '../routes/portal/RebookPage';
 import { BookingHome } from '../routes/booking/BookingHome';
@@ -33,9 +29,15 @@ import { LegalPage } from '../routes/info/LegalPage';
 import { LicensesPage } from '../routes/info/LicensesPage';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
+import { LazyPage } from './LazyPage';
 import { navigate, offerKeyOf, slugRoute, useRoute, type Route, type SlugStep } from './router';
 import { SlugLayout } from './pageData';
 import { TokenLayout } from './TokenLayout';
+
+const loadIntake = (): Promise<typeof import('../routes/form/IntakePage')> => import('../routes/form/IntakePage');
+const loadCheckIn = (): Promise<typeof import('../routes/checkin/CheckInPage')> => import('../routes/checkin/CheckInPage');
+const loadMyData = (): Promise<typeof import('../routes/data/MyDataPage')> => import('../routes/data/MyDataPage');
+const loadFormLink = (): Promise<typeof import('../routes/form/FormLinkPage')> => import('../routes/form/FormLinkPage');
 
 function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugStep }): JSX.Element {
   switch (step) {
@@ -144,17 +146,17 @@ function RouteView({ route }: { route: Route }): JSX.Element {
         case 'rebook':
           return <RebookPage token={route.token} kind="manage" />;
         case 'form':
-          return <IntakePage token={route.token} />;
+          return <LazyPage key="form" load={loadIntake}>{({ IntakePage }) => <IntakePage token={route.token} />}</LazyPage>;
         case 'checkin':
-          return <CheckInPage token={route.token} />;
+          return <LazyPage key="checkin" load={loadCheckIn}>{({ CheckInPage }) => <CheckInPage token={route.token} />}</LazyPage>;
         case 'data':
-          return <MyDataPage token={route.token} />;
+          return <LazyPage key="data" load={loadMyData}>{({ MyDataPage }) => <MyDataPage token={route.token} />}</LazyPage>;
       }
       break;
     case 'portal':
       return route.step === 'home' ? <PortalView token={route.token} /> : <RebookPage token={route.token} kind="portal" />;
     case 'formLink':
-      return <FormLinkPage token={route.token} />;
+      return <LazyPage key="formLink" load={loadFormLink}>{({ FormLinkPage }) => <FormLinkPage token={route.token} />}</LazyPage>;
   }
   return <NotFound />;
 }
