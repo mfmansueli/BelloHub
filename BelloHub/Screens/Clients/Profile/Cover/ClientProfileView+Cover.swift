@@ -1,0 +1,95 @@
+//
+//  ClientProfileView+Cover.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+// MARK: - The cover (C1 to C8)
+
+extension ClientProfileView {
+    /// No photo: the page is the mist in her colors. With one, the mist is only behind an empty part (E1).
+    func showsMist(_ snapshot: ClientProfileSnapshot) -> Bool {
+        photos?.hasPhoto(snapshot.client.id) != true
+    }
+
+    func pageMist(_ snapshot: ClientProfileSnapshot) -> AvatarPalette {
+        .pair(for: snapshot.client.id.uuidString)
+    }
+
+    func cover(_ snapshot: ClientProfileSnapshot, now: Date) -> some View {
+        ClientCover(
+            client: snapshot.client,
+            line: ClientCoverLine.make(
+                snapshot: snapshot, lastWritten: viewModel.visitsSoFar.previousVisit?.visitDate.date
+            ),
+            suggestedReturn: step(snapshot).primary == .book ? viewModel.suggestedReturn : nil,
+            chips: viewModel.chips, formatters: formatters, now: now, topInset: coverReach,
+            onEdit: { onOpen(.edit(clientID: snapshot.client.id)) }
+        )
+    }
+
+    func coverActions(_ snapshot: ClientProfileSnapshot) -> some View {
+        ClientCoverActions(
+            step: step(snapshot),
+            phone: viewModel.canCall ? snapshot.client.phoneE164.map(PhoneFormatter.shown) : nil, perform: perform
+        )
+    }
+
+    @ViewBuilder
+    func coverNotices(_ snapshot: ClientProfileSnapshot, now: Date) -> some View {
+        let care = ImportantToKnow(
+            allergies: snapshot.client.allergies, sensitivities: snapshot.client.sensitivities, note: nil
+        )
+        let news = ClientNews.line(news)
+        if !care.isEmpty || news != nil {
+            ClientCoverNotices(
+                important: care, news: news, formatters: formatters, now: now,
+                onOpenAbout: { viewModel.section = .info }, onOpenNews: openNews
+            )
+        }
+    }
+
+    /// The bar once the cover has left the screen (C8): her small photo and name, and Register.
+    @ToolbarContentBuilder
+    func coverBar(_ snapshot: ClientProfileSnapshot) -> some ToolbarContent {
+        if !isCoverVisible {
+            ToolbarItem(placement: .principal) {
+                HStack(spacing: Spacing.sm) {
+                    PhotoAvatar(name: snapshot.client.name, ownerID: snapshot.client.id, size: 28)
+                        .fixedAvatarText()
+                        .accessibilityHidden(true)
+                    Text(verbatim: snapshot.client.name)
+                        .font(Typography.barName)
+                        .foregroundStyle(Palette.ink)
+                        .lineLimit(1)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                .accessibilityIdentifier("clientRecord.bar.name")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { perform(.register) } label: { Image(icon: .register) }
+                    .accessibilityLabel(Text("clientRecord.register"))
+                    .accessibilityIdentifier("clientRecord.bar.registerButton")
+            }
+        }
+    }
+
+    func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {
+        ClientRecordNextStep.make(
+            snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
+            hasBookingLink: bookingSetup?.setup.slug != nil
+        )
+    }
+
+    private func perform(_ action: ClientCoverAction) {
+        let clientID = viewModel.clientID
+        switch action {
+        case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
+        case .register: onVisitFlow(viewModel.newVisitRequest)
+        case .message(let appointmentID?): onAgendaSheet(.message(appointmentID: appointmentID))
+        case .message: onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .general)))
+        case .call: viewModel.call()
+        }
+    }
+}

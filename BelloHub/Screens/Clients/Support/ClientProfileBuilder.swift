@@ -25,7 +25,9 @@ enum ClientProfileBuilder {
         let own = input.appointments.filter { $0.clientID == client.id }
         return ClientProfileSnapshot(
             client: client,
-            habits: HabitsCalculator.habits(for: client.id, appointments: own, now: now, calendar: calendar),
+            habits: HabitsCalculator.habits(
+                for: client.id, appointments: own, written: input.marks, now: now, calendar: calendar
+            ),
             lastVisit: own.filter { $0.status == .completed }.max { $0.startsAt < $1.startsAt },
             nextAppointment: own.filter { $0.status.holdsTime && $0.startsAt >= now }.min { $0.startsAt < $1.startsAt },
             todayAppointment: own

@@ -15,38 +15,6 @@
  ],
  "strings": [
   [
-   "clientRecord.hero.since",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Record hero, under the contact line, joined to clientRecord.hero.visits with \" · \" in a row 335 pt wide on iPhone SE (may wrap to 2 lines). %@ is the month and year the client was added (\"Mar 2025\"). Generic client noun (LANG-01); tr keeps the placeholder free of suffixes.",
-   "Client since %@",
-   "Cliente desde %@",
-   "Cliente desde %@",
-   "Cliente desde %@",
-   "Cliente desde %@",
-   "Cliente dal %@",
-   "Client depuis %@",
-   "Dabei seit %@",
-   "%@ itibarıyla müşteri",
-   "Klien sejak %@",
-   "%@ से क्लाइंट",
-   "عميل منذ %@"
-  ],
-  [
-   "clientRecord.hero.visits",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Record hero, after clientRecord.hero.since and \" · \". %lld is how many visits the client came to (0 or more). A \"Label: N\" shape so one form fits every count (no plural variants). Visit = the app's visit word (pt atendimento).",
-   "Visits: %lld",
-   "Atendimentos: %lld",
-   "Atendimentos: %lld",
-   "Visitas: %lld",
-   "Visitas: %lld",
-   "Visite: %lld",
-   "Visites : %lld",
-   "Besuche: %lld",
-   "Ziyaret sayısı: %lld",
-   "Kunjungan: %lld",
-   "विज़िट: %lld",
-   "الزيارات: %lld"
-  ],
-  [
    "clientRecord.link.shared",
    "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). State of a form link she created and shared from the iPhone share sheet. Shows after the form title in the hero chip (\"Health form · Link shared\", caption, short) and first in a History or Documents row (\"Link shared · no answer yet\"). Starts with a capital. Says only that she shared it, never that it was delivered or read.",
    "Link shared",

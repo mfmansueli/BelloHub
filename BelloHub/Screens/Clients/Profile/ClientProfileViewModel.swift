@@ -81,11 +81,6 @@ final class ClientProfileViewModel {
         snapshot?.client.phoneE164.flatMap(PhoneLauncher.telURL(forE164:)) != nil
     }
 
-    /// Message is always offered (CLI-21): without a number its sheet says so and shares the text another way.
-    var canMessage: Bool {
-        snapshot != nil
-    }
-
     /// Opens the visit flow for a visit with no appointment (a walk-in, an old visit she is writing now).
     var newVisitRequest: TreatmentFlowRequest {
         TreatmentFlowRequest(clientID: clientID)

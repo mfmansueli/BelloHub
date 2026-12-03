@@ -17,11 +17,15 @@ import SwiftUI
 enum Typography {
     // MARK: Fraunces (headings, hero times, numerals)
 
+    /// Her initials on a cover with no photo.
+    static let monogram = serif(64, relativeTo: .largeTitle)
     static let moment = serif(40, relativeTo: .largeTitle)
     static let screenTitle = serif(34, relativeTo: .largeTitle)
     static let title = serif(28, relativeTo: .title)
     static let subtitle = serif(24, relativeTo: .title2)
     static let numeral = serif(24, relativeTo: .title2)
+    /// A person's name in a navigation bar, once her cover has left the screen.
+    static let barName = serif(20, relativeTo: .headline)
     /// The big numeral of an insight tile.
     static let tileNumeral = serif(30, relativeTo: .title)
 

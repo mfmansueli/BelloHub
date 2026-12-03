@@ -96,28 +96,6 @@ struct ClientRecordSnapshotTests {
         }
     }
 
-    @Test("The client's card keeps every label and the form link inside it, however long")
-    func hero() async {
-        var client = makeListedClient(name: "Maria Aparecida dos Santos Oliveira")
-        client.phoneE164 = "+5511955550001"
-        let labels: [ClientProfileChip] = [
-            .tag("Prefers appointments in the late afternoon"), .cancelsOften, .noShows(3), .onlineBookingStopped,
-            .archived
-        ]
-        let link = ClientFormLinkStatus(
-            id: "link", formTitle: "Skin follow-up after the third session of the treatment", isShared: true,
-            at: TestClock.now
-        )
-        await ComponentSnapshot("ClientProfileHero")
-            .state("labels and a form link") { context in
-                ClientProfileHero(
-                    client: client, chips: labels, canCall: true, canMessage: true, onCall: {}, onMessage: {},
-                    onEdit: {}, visits: 12, formatters: context.formatters, link: link, onOpenLink: {}
-                )
-            }
-            .sweep()
-    }
-
     @Test("The Para ver line fits in every language, theme, text size and width")
     func newsLine() async {
         let item = ClientNewsItem(id: "a", kind: .healthForm, at: TestClock.days(-1),

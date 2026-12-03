@@ -5,11 +5,10 @@
 
 import SwiftUI
 
-/// 4.1 Client record: the center of following a client. The hero (name, contact, since when, chips and three small
-/// actions); "Important to know" when there is anything; one "Para ver" line when something new arrived (D128); one
-/// primary action that follows the day (`ClientRecordNextStep`, CLI-20: register today's visit, book the next one, or
-/// message about the one ahead), with "Register visit" always beside it; then History (one timeline, open by default),
-/// Photos, Information and Documents. Export, reactions, plans and editing sit in the actions menu.
+/// 4.1 Client record: the center of following a client (D161). The cover (her photo or her initials on the mist, the
+/// one line that matters now, her labels); the round actions Book, Register, Message and Call with the day's next step
+/// in orange (`ClientRecordNextStep`, CLI-20); at most two notices; then History (one timeline, open by default),
+/// Photos, About and Documents. Export, reactions, plans and editing sit in the actions menu.
 struct ClientProfileView: View {
     let onOpen: (ClientsRoute) -> Void
     /// Pushes a record screen (the visit details) on the tab's stack. Defaults to nothing so a preview needs none.
@@ -34,7 +33,7 @@ struct ClientProfileView: View {
     @Environment(ToastService.self) var toasts: ToastService?
     @Environment(\.photoProcessing) private var photoProcessing
     /// Whether she has a booking link, for "Send your booking link"; nil in previews.
-    @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
+    @Environment(BookingSetupService.self) var bookingSetup: BookingSetupService?
     /// Her form links and the answers not reviewed yet (FORMS-B/C); nil in previews.
     @Environment(FormLinkService.self) var formLinkService: FormLinkService?
     @Environment(FormResponseService.self) var formResponseService: FormResponseService?
@@ -43,13 +42,17 @@ struct ClientProfileView: View {
     @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// The bar takes the client's name once the hero that shows it has left the screen (14B, 14C).
-    @State private var isHeroVisible = true
+    /// Who has a photo, for the cover; nil in previews.
+    @Environment(AvatarPhotoService.self) var photos: AvatarPhotoService?
+    /// The bar takes her small photo, her name and Register once the cover has left the screen (C8).
+    @State var isCoverVisible = true
+    /// The bar's height plus how far she pulls the page down: the cover's photo reaches the top edge behind both.
+    @State var coverReach: CGFloat = 0
     /// The height a section needs so its switcher can reach the top of the screen, also with little in it (14N).
     @State private var sectionHeight: CGFloat = 0
     private static let sectionsID = "clientProfile.sections"
-    /// How much of the hero still on screen counts as showing the name.
-    private static let heroShare = 0.35
+    /// How much of the cover still on screen counts as showing the name.
+    private static let coverShare = 0.35
 
     init(
         clientID: UUID, section: ClientRecordSection = .history, vault: VaultService, profile: ProfileService,
@@ -72,11 +75,15 @@ struct ClientProfileView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
-            .navigationTitle(Text(verbatim: isHeroVisible ? "" : viewModel.snapshot?.client.name ?? ""))
+            .background { page }
+            .environment(\.isOnMist, viewModel.snapshot.map(showsMist) ?? true)
+            .navigationTitle(Text(verbatim: isCoverVisible ? "" : viewModel.snapshot?.client.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
+            // The status bar is light over a photo, whose top is shaded in both appearances.
+            .toolbarColorScheme(isOverPhoto ? .dark : nil, for: .navigationBar)
             .toolbar {
-                if viewModel.snapshot != nil {
+                if let snapshot = viewModel.snapshot {
+                    coverBar(snapshot)
                     ToolbarItem(placement: .topBarTrailing) { actionsMenu }
                 }
             }
@@ -131,41 +138,39 @@ struct ClientProfileView: View {
             .accessibilityIdentifier("clientProfile.error")
             .centeredOnScreen()
         } else {
-            VStack(spacing: Spacing.md) {
-                Skeleton(height: 180, cornerRadius: Radius.hero)
-                Skeleton(height: 56, cornerRadius: Radius.button)
-                Skeleton(height: 140, cornerRadius: Radius.card)
-                Spacer(minLength: 0)
-            }
-            .padding(Spacing.gutter)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("clientProfile.loading"))
-            .accessibilityIdentifier("clientProfile.loading")
+            ClientCoverSkeleton()
         }
+    }
+
+    @ViewBuilder
+    private var page: some View {
+        if let snapshot = viewModel.snapshot {
+            if showsMist(snapshot) {
+                MistBackdrop(pair: pageMist(snapshot))
+            } else {
+                Palette.bg.ignoresSafeArea()
+            }
+        } else {
+            MistBackdrop()
+        }
+    }
+
+    private var isOverPhoto: Bool {
+        isCoverVisible && viewModel.snapshot.map { photos?.hasPhoto($0.client.id) == true } == true
     }
 
     // MARK: - Overview
 
     private func overview(_ snapshot: ClientProfileSnapshot) -> some View {
         let now = Date()
-        let client = snapshot.client
         return ScrollViewReader { proxy in
             ScrollView {
+                // Outside the stagger: a rising cover would show the page above its photo.
+                cover(snapshot, now: now)
+                    .onScrollVisibilityChange(threshold: Self.coverShare) { isCoverVisible = $0 }
                 StaggeredStack(spacing: Spacing.md) {
-                    ClientProfileHero(
-                        client: client, chips: viewModel.chips, canCall: viewModel.canCall,
-                        canMessage: viewModel.canMessage, onCall: viewModel.call,
-                        onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
-                        onEdit: { onOpen(.edit(clientID: client.id)) },
-                        visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
-                        onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
-                    )
-                    .onScrollVisibilityChange(threshold: Self.heroShare) { isHeroVisible = $0 }
-                    beforeVisit(client, now: now)
-                    if let line = ClientNews.line(news) {
-                        ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
-                    }
-                    nextStep(snapshot)
+                    coverActions(snapshot)
+                    coverNotices(snapshot, now: now)
                     // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .padding(.top, Spacing.sm)
@@ -181,6 +186,11 @@ struct ClientProfileView: View {
             }
             .refreshable { await viewModel.refreshAsync() }
             .accessibilityIdentifier("clientProfile.overview")
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                max(geometry.contentInsets.top, -geometry.contentOffset.y)
+            } action: { _, reach in
+                coverReach = reach
+            }
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
             } action: { _, height in
@@ -256,82 +266,6 @@ struct ClientProfileView: View {
     var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
-    }
-}
-
-// MARK: - Next step
-
-private extension ClientProfileView {
-    private func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {
-        ClientRecordNextStep.make(
-            snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
-            hasBookingLink: bookingSetup?.setup.slug != nil
-        )
-    }
-
-    /// The canvas's pair (D142c): the main action as text alone, "+ Register visit" under it, then, with nothing
-    /// booked, the day her return is due.
-    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
-        let step = step(snapshot)
-        return VStack(spacing: Spacing.sm) {
-            actionButton(step.primary, isPrimary: true)
-            ForEach(Array(step.secondary.enumerated()), id: \.offset) { _, action in
-                actionButton(action, isPrimary: false)
-            }
-            if step.primary == .book, let date = viewModel.suggestedReturn {
-                Text(LocalizedStringResource(
-                    "clientRecord.next.suggestedReturn",
-                    defaultValue: "Suggested return by \(formatters.shortDate(date))"
-                ))
-                .font(Typography.meta)
-                .foregroundStyle(Palette.ink2)
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("clientRecord.next.suggestedReturn")
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("clientRecord.nextStep")
-    }
-
-    @ViewBuilder
-    private func actionButton(_ action: ClientRecordNextStep.Action, isPrimary: Bool) -> some View {
-        let button = Button { perform(action) } label: {
-            switch action {
-            case .registerVisit where isPrimary:
-                Text("clientRecord.register")
-            case .registerVisit:
-                Label { Text("clientRecord.register") } icon: { Image(icon: .plus) }
-            case .book:
-                Text("clientRecord.next.book")
-            case .messageAbout:
-                Text("clientRecord.next.message")
-            }
-        }
-        .accessibilityIdentifier(identifier(action))
-        if isPrimary {
-            button.buttonStyle(.belloPrimary)
-        } else {
-            button.buttonStyle(.belloSecondary)
-        }
-    }
-
-    private func identifier(_ action: ClientRecordNextStep.Action) -> String {
-        switch action {
-        case .registerVisit: "clientRecord.registerButton"
-        case .book: "clientRecord.next.bookButton"
-        case .messageAbout: "clientRecord.next.messageButton"
-        }
-    }
-
-    private func perform(_ action: ClientRecordNextStep.Action) {
-        let clientID = viewModel.clientID
-        switch action {
-        case .registerVisit: onVisitFlow(viewModel.newVisitRequest)
-        case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
-        case .messageAbout(let appointmentID): onAgendaSheet(.message(appointmentID: appointmentID))
-        }
     }
 }
 
