@@ -8,8 +8,8 @@ import SwiftUI
 import Testing
 
 /// Her forms' rows and cards (FORMS-A) in every snapshot cell (ComponentSnapshot): the library row with its responses
-/// badge, the template row with Use and the Pro badge, an answer with a value per indicator, and a range with its
-/// steppers, with the longest words each language gives them.
+/// badge, the template row with Use and the Pro badge, an answer with its points, and a range with its stepper,
+/// with the longest words each language gives them.
 @MainActor
 @Suite("Forms snapshots")
 struct FormsSnapshotTests {
@@ -39,6 +39,13 @@ struct FormsSnapshotTests {
                     form: CustomForm(title: "", createdAt: formsNow), baseVersion: nil, openQuestion: nil,
                     openIndicator: nil, updatedAt: formsNow
                 ))
+            }
+            .state("form to send, needs Pro") { context in
+                ChoiceCard(
+                    title: Text(verbatim: Self.longForm().title), subtitle: Text(verbatim: "6"),
+                    badge: LabelBadge(text: Text(verbatim: context.string("formSend.pro")), icon: .lock),
+                    isSelected: false
+                ) {}
             }
             .state("template, needs Pro") { _ in
                 FormTemplateRow(
@@ -72,16 +79,29 @@ struct FormsSnapshotTests {
     @Test("An answer with values and a range card fit in every language, theme, text size and width")
     func editors() async {
         await ComponentSnapshot("FormEditors")
+            .state("answer, its points at the end") { _ in
+                FormOptionRow(
+                    option: .constant(makeOption(12, "A bit tight after cleansing", total: 12, hydration: 3)),
+                    number: 2, isYesNo: false, indicators: [FormIndicator(id: totalID, name: "Total")], isMovable: true
+                )
+            }
             .state("answer, two indicators") { _ in
-                FormOptionCard(
+                FormOptionRow(
                     option: .constant(makeOption(12, "A bit tight after cleansing", total: 1, hydration: 3)),
                     number: 2, isYesNo: false,
                     indicators: [
                         FormIndicator(id: totalID, name: "Total"), FormIndicator(id: hydrationID, name: "Hydration")
                     ],
-                    canDelete: true, onDelete: {}
+                    isMovable: true
                 )
             }
+            .state("fixed yes, with points") { _ in
+                FormOptionRow(
+                    option: .constant(FormOption(id: FormOption.yesID, text: "")), number: 1, isYesNo: true,
+                    indicators: [FormIndicator(id: totalID, name: "Total")], isMovable: false
+                )
+            }
+            .state("question numbers") { _ in HStack { ForEach([1, 12], id: \.self) { NumberBadge(number: $0) } } }
             .state("middle range") { _ in
                 FormRangeCard(
                     range: .constant(FormRange(start: 4, name: "Needs hydration", note: "Start with a facial.")),

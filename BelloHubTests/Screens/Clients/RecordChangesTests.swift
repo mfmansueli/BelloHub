@@ -20,6 +20,7 @@ struct RecordChangesTests {
         #expect(changes.map(\.key) == ["skin"])
         #expect(changes.first?.from.entry.value == "Oily")
         #expect(changes.first?.to.entry.value == "Dry")
+        #expect(changes.first?.isFromAnswer == false, "a visit's change has no answer behind it")
     }
 
     @Test("Drafts and a field answered once are left out")

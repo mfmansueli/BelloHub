@@ -39,8 +39,13 @@ struct ClientRecordSnapshotTests {
             key: "skin", name: "Skin type", from: .init(date: TestClock.days(-84), entry: first),
             to: .init(date: TestClock.days(-1), entry: last)
         )
+        var kept = change
+        kept.isFromAnswer = true
         await ComponentSnapshot("RecordChangesCard")
             .state("one change") { context in RecordChangesCard(changes: [change], formatters: context.formatters) }
+            .state("kept from an answer") { context in
+                RecordChangesCard(changes: [kept], formatters: context.formatters)
+            }
             .sweep()
     }
 

@@ -20,7 +20,8 @@ extension BoardsFormsUITests {
         let several = launch(["-uiFormBoardsState", "several"])
         openClient(several, "Marina Costa")
         several.element("clientRecord.news").tap()
-        shot(several, "5D", "clientRecord.sections")
+        scrollToSections(several)
+        shot(several, "5D", "clientRecord.timeline.group.toSee")
     }
 
     func testAlerts() {
@@ -77,16 +78,31 @@ extension BoardsFormsUITests {
         shot(app, "7D", "formRemember.field.custom-skin")
         app.tapButton("formRemember.newField")
         shot(app, "7C", "fieldEditor.kindPicker", or: "fieldEditor.saveButton")
-        app.swipeDown(velocity: .fast)
-        if app.buttons["formRemember.confirm"].waitToExist(timeout: 3), app.buttons["formRemember.confirm"].isHittable {
-            app.tapButton("formRemember.confirm")
-            app.scrollUntilHittable(app.buttons["formReview.seeAbout"])
-            shot(app, "7E", "formReview.seeAbout")
-            app.tapButton("formReview.seeAbout")
+        app.tapButton("fieldEditor.cancelButton")
+        if app.buttons["fieldEditor.discardButton"].waitToExist(timeout: 2) {
+            app.tapButton("fieldEditor.discardButton")
+        }
+        XCTAssertTrue(app.buttons["formRemember.confirm"].waitToExist(timeout: 5), "the answer is gone")
+        app.tapButton("formRemember.confirm")
+        XCTAssertTrue(app.buttons["formReview.seeAbout"].waitToExist(timeout: 10), "not kept")
+        app.scrollUntilHittable(app.buttons["formReview.remember"].firstMatch)
+        shot(app, "7E", "formReview.seeAbout")
+        app.scrollUntilHittable(app.buttons["formReview.seeAbout"])
+        app.tapButton("formReview.seeAbout")
+        let field = app.element("clientProfile.knowledge.field.custom-routine")
+        _ = app.scrollUntilExists(field)
+        app.scrollAboveBottomBar(field)
+        shot(app, "7F", "clientProfile.knowledge.field.custom-routine")
+        app.showRecordSection(0)
+        app.scrollUntilHittable(app.element("clientRecord.changes"))
+        shot(app, "7G", "clientRecord.changes")
+    }
+
+    /// Brings the record's section picker to the top, with what the section shows under it.
+    private func scrollToSections(_ app: XCUIApplication) {
+        let sections = app.element("clientRecord.sections")
+        for _ in 0..<6 where !sections.exists || sections.frame.minY > 160 {
             app.swipeUp(velocity: .slow)
-            shot(app, "7F", "clientRecord.sections")
-            app.showRecordSection(0)
-            shot(app, "7G", "clientRecord.sections")
         }
     }
 

@@ -7,7 +7,7 @@ import SwiftUI
 
 /// One range of an indicator: "4–7 points" with the stepper that moves where it starts (the first always starts at 0,
 /// so its stepper moves where it ends), and its name and the text only she sees, edited in place. Delete is in the
-/// card's menu and among its accessibility actions.
+/// span's menu and among the card's accessibility actions.
 struct FormRangeCard: View {
     @Binding var range: FormRange
     let index: Int
@@ -28,12 +28,14 @@ struct FormRangeCard: View {
                 bounds
                     .font(Typography.metaStrong)
                     .foregroundStyle(Palette.ink2)
-                    .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+                    .contentShape(Rectangle())
+                    // On the span alone: a long press on the words under it places the cursor.
+                    .contextMenu { if canDelete { deleteButton } }
                     .accessibilityAddTraits(.isHeader)
                 if ranges.count > 1 { stepper }
             }
-            .frame(minHeight: Spacing.touchTarget)
             InlineTextField(
                 text: $range.name, label: Text("formIndicator.range.name"),
                 prompt: Text(verbatim: FormsWording.rangeName(FormRange(start: 0), at: index, locale: locale)),
@@ -49,7 +51,6 @@ struct FormRangeCard: View {
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.xs)
         .belloCard(cornerRadius: Radius.tile)
-        .contextMenu { if canDelete { deleteButton } }
         // .contain keeps the fields their own identifiers: on a plain container the card's id would replace them.
         .accessibilityElement(children: .contain)
         .accessibilityActions { if canDelete { deleteButton } }
@@ -104,10 +105,7 @@ struct FormRangeCard: View {
         FormsWording.rangeBounds(at: index, in: ranges).map { Text($0) } ?? Text(verbatim: "")
     }
 
-    /// The boundary this card's stepper moves: where it starts, or for the first one where the next starts.
-    static func boundary(of index: Int) -> Int { max(index, 1) }
-
     private func canMove(_ delta: Int) -> Bool {
-        CustomFormRules.canMoveStart(ofRangeAt: Self.boundary(of: index), by: delta, in: ranges)
+        CustomFormRules.canMoveStart(ofRangeAt: CustomFormRules.movableStart(ofRangeAt: index), by: delta, in: ranges)
     }
 }

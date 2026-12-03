@@ -42,6 +42,10 @@ extension CustomFormRules {
         movingStart(ofRangeAt: index, by: delta, in: ranges) != ranges
     }
 
+    /// The start that moves when she makes a range longer or shorter: its own, and for the first one, which always
+    /// starts at 0, the next one's.
+    static func movableStart(ofRangeAt index: Int) -> Int { max(index, 1) }
+
     /// Deletes a range; the one that becomes first starts at 0, so the points it covered go to its neighbour. The
     /// last range left stays.
     static func removingRange(at index: Int, from ranges: [FormRange]) -> [FormRange] {

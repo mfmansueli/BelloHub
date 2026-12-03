@@ -147,10 +147,8 @@ final class BoardsFormsUITests: XCTestCase {
         app.scrollAboveBottomBar(points)
         points.tap()
         shot(app, "1K", "formIndicator.nameField")
-        let later = app.buttons["formIndicator.range.3.later"]
-        app.scrollUntilHittable(later)
+        let later = app.steppers["formIndicator.range.3.start"].buttons.element(boundBy: 1)
         for _ in 0..<3 { later.tap() }
-        app.swipeUp(velocity: .slow)
         shot(app, "1L", "formIndicator.range.3.warning")
         app.tapButton("formIndicator.close")
         if app.buttons["formIndicator.discard"].waitToExist(timeout: 2) { app.tapButton("formIndicator.discard") }

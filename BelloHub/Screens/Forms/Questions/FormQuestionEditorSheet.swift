@@ -7,7 +7,7 @@ import SwiftUI
 
 /// One question: what it asks, the answer type, the answers with the points each adds, and whether it must be
 /// answered. What she writes is kept with the form's draft as she goes. A native `List`, for dragging the answers by
-/// their handle and swiping one away; the row's menu has the same steps without a drag.
+/// their handle and swiping one away; named actions have the same steps without a drag.
 struct FormQuestionEditorSheet: View {
     let number: Int?
     let scoresPoints: Bool
@@ -166,12 +166,11 @@ struct FormQuestionEditorSheet: View {
             .listRowBackground(Palette.surface)
             .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.row))
             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                if canDelete { delete(option, place: .swipe) }
+                if canDelete { delete(option) }
             }
-            .reorderActions(
-                index: index, count: canMove ? question.options.count : 1, showsMenu: canMove, move: move,
-                rowActions: { if canDelete { delete(option, place: .menu) } }
-            )
+            // A long press on a text field places the cursor: no menu, the same steps as named actions. VoiceOver gets
+            // Delete from the swipe.
+            .reorderActions(index: index, count: canMove ? question.options.count : 1, showsMenu: false, move: move)
         }
         .onMove(perform: dragging)
     }
@@ -189,11 +188,12 @@ struct FormQuestionEditorSheet: View {
         question.options = question.options.movingElements(at: offsets, to: destination)
     }
 
-    private func delete(_ option: FormOption, place: SwipeDeleteButton.Place) -> some View {
-        SwipeDeleteButton(
-            title: Text("formQuestion.answer.delete"), icon: .trash, place: place,
-            identifier: "formQuestion.answer.delete"
-        ) { question.options.removeAll { $0.id == option.id } }
+    private func delete(_ option: FormOption) -> some View {
+        Button(role: .destructive) { question.options.removeAll { $0.id == option.id } } label: {
+            Label { Text("formQuestion.answer.delete") } icon: { Image(icon: .trash) }
+        }
+        .tint(SwipePalette.destructive)
+        .accessibilityIdentifier("formQuestion.answer.delete")
     }
 
     private var addAnswer: some View {

@@ -136,6 +136,14 @@ struct CustomFormRulesTests {
         #expect(CustomFormRules.canMoveStart(ofRangeAt: 2, by: -3, in: ranges))
     }
 
+    @Test("The first range's stepper moves where it ends; every other moves where it starts")
+    func movableStart() {
+        let ranges = makeRanges([0, 4, 8])
+        #expect([0, 1, 2].map(CustomFormRules.movableStart) == [1, 1, 2])
+        let first = CustomFormRules.movableStart(ofRangeAt: 0)
+        #expect(CustomFormRules.movingStart(ofRangeAt: first, by: 1, in: ranges).map(\.start) == [0, 5, 8])
+    }
+
     @Test("Deleting a range gives its points to its neighbour; the last range stays")
     func removeRange() {
         let ranges = makeRanges([0, 4, 8])
