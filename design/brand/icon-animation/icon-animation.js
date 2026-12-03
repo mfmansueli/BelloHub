@@ -137,7 +137,7 @@
     const p = span(t, from, from + 1.15); if (p <= 0) return;
     const q = soft(span(p, 0.14, 0.78)), grow = spring(span(p, 0, 0.8)), sx = 0.14 + 0.86 * grow, sy = 0.42 + 0.58 * soft(span(p, 0.04, 0.6));
     g.save(); g.translate(0, -230 * (1 - spring(span(p, 0, 0.7)))); g.scale(sx, sy);
-    if (q >= 1) { g.fillStyle = ink; writeName(g, 0); } else g.drawImage(nameShape(250 * (1 - inOut(span(q, 0, 0.62))), 64 * (1 - q), Math.round(34 * LM * (1 - q)), ink), -NW / 2, -NH / 2 - SIZE_PT * 0.3, NW, NH);
+    if (q > 0.9) { g.fillStyle = g.strokeStyle = ink; g.lineJoin = 'round'; writeName(g, 64 * (1 - q)); } else g.drawImage(nameShape(250 * (1 - inOut(span(q, 0, 0.62))), 64 * (1 - q), Math.round(34 * LM * (1 - q)), ink), -NW / 2, -NH / 2 - SIZE_PT * 0.3, NW, NH);
     g.restore();
   }
 
