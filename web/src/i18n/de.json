@@ -534,5 +534,16 @@
   "where.homeNoteNoWhatsApp": "Bei einem Hausbesuch fragt {name} Sie nach Ihrer Adresse.",
   "where.addressNext": "{name} fragt Sie per WhatsApp noch nach Ihrer Adresse.",
   "where.addressNextNoWhatsApp": "{name} fragt Sie noch nach Ihrer Adresse.",
-  "cl10.optional": "optional"
+  "cl10.optional": "optional",
+  "cl10.leave.title": "Ohne Senden verlassen?",
+  "cl10.leave.text": "Ihre Antworten sind nur auf dieser Seite. Wenn Sie die Seite verlassen, gehen sie verloren.",
+  "cl10.leave.stay": "Weiter antworten",
+  "cl10.leave.go": "Verlassen",
+  "cl10.ended.kept": "Ihre Antworten wurden nicht gesendet. Sie sind noch da, damit Sie sie kopieren können.",
+  "cl10.ended.copy": "Antworten kopieren",
+  "cl10.ended.copied": "Antworten kopiert.",
+  "cl10.ended.manual": "Ihr Browser hat das Kopieren nicht erlaubt. Die Antworten sind markiert: Kopieren Sie sie von Hand.",
+  "cl10.err.refused": "Diese Antworten können von dieser Seite aus nicht gesendet werden. Sie sind noch da. Schreiben Sie {name}.",
+  "cl4.notActive.title": "Dieser Termin ist nicht mehr aktiv.",
+  "cl4.notActive.text": "Der Bogen dazu kann nicht mehr gesendet werden."
 }

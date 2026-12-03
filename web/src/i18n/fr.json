@@ -534,5 +534,16 @@
   "where.homeNoteNoWhatsApp": "Pour une prestation à domicile, {name} vous contactera pour vous demander votre adresse.",
   "where.addressNext": "{name} vous écrira sur WhatsApp pour vous demander votre adresse.",
   "where.addressNextNoWhatsApp": "{name} vous contactera pour vous demander votre adresse.",
-  "cl10.optional": "facultative"
+  "cl10.optional": "facultative",
+  "cl10.leave.title": "Quitter sans envoyer ?",
+  "cl10.leave.text": "Vos réponses sont seulement sur cette page. Si vous la quittez, elles seront perdues.",
+  "cl10.leave.stay": "Continuer à répondre",
+  "cl10.leave.go": "Quitter",
+  "cl10.ended.kept": "Vos réponses n'ont pas été envoyées. Elles sont toujours là pour que vous puissiez les copier.",
+  "cl10.ended.copy": "Copier les réponses",
+  "cl10.ended.copied": "Réponses copiées.",
+  "cl10.ended.manual": "Votre navigateur n'a pas permis la copie. Les réponses sont sélectionnées : copiez-les à la main.",
+  "cl10.err.refused": "Ces réponses ne peuvent pas être envoyées depuis cette page. Elles sont toujours là. Écrivez à {name}.",
+  "cl4.notActive.title": "Ce rendez-vous n'est plus actif.",
+  "cl4.notActive.text": "Son questionnaire ne peut plus être envoyé."
 }

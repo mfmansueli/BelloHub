@@ -10,7 +10,9 @@
 //      new Function) and nothing calls console.* (a logged answer would be a leak).
 //   3. The only absolute URLs in the source are the two links the page opens on the client's request.
 //   4. index.html loads nothing from another origin and has no inline script.
-//   5. D46: no Firebase SDK in the browser (no import, no dependency) and the CSP names no other origin.
+//   5. The sealed forms never write a history entry themselves (the browser may keep its state on disk): steps go
+//      through app/formHistory.ts, whose entries hold one number. Cl-7 (routes/data) keeps its two request names (WEB-19).
+//   6. D46: no Firebase SDK in the browser (no import, no dependency) and the CSP names no other origin.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,6 +33,7 @@ function walk(dir: string): string[] {
 
 const FIREBASE = /^(@firebase\/|firebase(\/|$))/;
 const STORAGE = new Set(['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'caches', 'openDatabase']);
+const HISTORY = new Set(['pushState', 'replaceState']);
 const MARKUP = new Set(['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'dangerouslySetInnerHTML', 'eval']);
 // The two links the page opens because the client tapped something: WhatsApp and the calendar.
 const ALLOWED_URL = /^https:\/\/(wa\.me\/|calendar\.google\.com\/calendar\/render)/;
@@ -40,10 +43,27 @@ function isSealed(file: string): boolean {
   return /^(routes\/(form|checkin|data)|crypto)\//.test(rel);
 }
 
+/** The forms with answers and the crypto folder: rule 5. */
+function writesNoHistory(file: string): boolean {
+  return /^(routes\/(form|checkin)|crypto)\//.test(relative(src, file));
+}
+
 function report(file: string, node: ts.Node, message: string): void {
   const source = node.getSourceFile();
   const { line } = source.getLineAndCharacterOfPosition(node.getStart());
   problems.push(`${relative(root, file)}:${line + 1}: ${message}`);
+}
+
+/** formHistory.ts writes `{ [PLACE]: ... }, ''` and nothing else: no other field and no URL. */
+function checkPlaceOnly(file: string, name: ts.Identifier): void {
+  const call = name.parent.parent;
+  const ok =
+    ts.isCallExpression(call) &&
+    call.arguments.length === 2 &&
+    call.arguments[0] !== undefined &&
+    ts.isObjectLiteralExpression(call.arguments[0]) &&
+    /^\{ \[PLACE\]: (\d|trail\.place) \}$/.test(call.arguments[0].getText());
+  if (!ok) report(file, name, `${name.text} may write only the place in the trail`);
 }
 
 for (const file of walk(src)) {
@@ -52,6 +72,8 @@ for (const file of walk(src)) {
   const visit = (node: ts.Node): void => {
     if (ts.isIdentifier(node)) {
       if (sealed && STORAGE.has(node.text)) report(file, node, `sealed code touches ${node.text}`);
+      if (HISTORY.has(node.text) && writesNoHistory(file)) report(file, node, `a sealed form calls ${node.text}: use app/formHistory.ts`);
+      if (HISTORY.has(node.text) && relative(src, file) === join('app', 'formHistory.ts')) checkPlaceOnly(file, node);
       if (MARKUP.has(node.text)) report(file, node, `${node.text} writes markup from a string`);
       if (node.text === 'console') report(file, node, 'console is never used: a logged value can be a leak');
     }

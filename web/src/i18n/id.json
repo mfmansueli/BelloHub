@@ -525,5 +525,16 @@
   "where.homeNoteNoWhatsApp": "Untuk layanan ke rumah, {name} akan menghubungi Anda untuk menanyakan alamat.",
   "where.addressNext": "{name} akan menanyakan alamat Anda lewat WhatsApp.",
   "where.addressNextNoWhatsApp": "{name} akan menghubungi Anda untuk menanyakan alamat.",
-  "cl10.optional": "opsional"
+  "cl10.optional": "opsional",
+  "cl10.leave.title": "Keluar tanpa mengirim?",
+  "cl10.leave.text": "Jawaban Anda hanya ada di halaman ini. Jika Anda keluar, jawaban akan hilang.",
+  "cl10.leave.stay": "Lanjut menjawab",
+  "cl10.leave.go": "Keluar",
+  "cl10.ended.kept": "Jawaban Anda tidak terkirim. Jawaban masih ada di sini agar bisa Anda salin.",
+  "cl10.ended.copy": "Salin jawaban",
+  "cl10.ended.copied": "Jawaban disalin.",
+  "cl10.ended.manual": "Browser Anda tidak mengizinkan penyalinan. Jawaban sudah dipilih: salin secara manual.",
+  "cl10.err.refused": "Jawaban ini tidak bisa dikirim dari halaman ini. Jawaban masih ada di sini. Kirim pesan ke {name}.",
+  "cl4.notActive.title": "Janji temu ini sudah tidak aktif.",
+  "cl4.notActive.text": "Formulirnya tidak bisa dikirim lagi."
 }

@@ -126,6 +126,11 @@ export class Mock {
     return this.post('/__test/seed-form-link', { slug, kind, ...state });
   }
 
+  /** The form link ends while the client has it open. */
+  async endFormLink(token: string, how: 'cancelled' | 'expired'): Promise<void> {
+    await this.post('/__test/end-form-link', { token, how });
+  }
+
   async seedExpired(slug: string): Promise<string> {
     return (await this.post<{ token: string }>('/__test/seed-expired', { slug })).token;
   }
