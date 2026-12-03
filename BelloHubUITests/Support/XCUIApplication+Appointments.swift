@@ -34,7 +34,7 @@ extension XCUIApplication {
     /// The visit's main action is pinned over the page: a button scrolled behind it still counts as hittable, and the
     /// tap would land on the pinned one (a long "Before you start" put Message there).
     private func isBehindPinnedAction(_ button: XCUIElement) -> Bool {
-        ["document", "complete", "bookAgain"].contains { action in
+        ["registerVisit", "continueRecord", "openRecord", "complete", "bookAgain"].contains { action in
             let identifier = "appointment.\(action)Button"
             let pinned = buttons[identifier].firstMatch
             guard identifier != button.identifier, pinned.exists else { return false }
