@@ -21,8 +21,8 @@ struct PostTemplateButton: View {
     /// iPhone's width. Story is drawn tall, the only shape its photos are stacked in.
     private var layout: PostLayout {
         PostLayout.make(
-            template, format: template == .story ? .story : .feed, photoCount: max(template.minimumPhotos, min(photoCount, 4)),
-            isRightToLeft: layoutDirection == .rightToLeft
+            template, format: template == .story ? .story : .feed,
+            photoCount: max(template.minimumPhotos, min(photoCount, 4)), isRightToLeft: layoutDirection == .rightToLeft
         )
     }
 
