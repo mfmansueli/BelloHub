@@ -32,7 +32,7 @@ struct RememberWriteSheet: View {
                         .accessibilityIdentifier("rememberWrite.error")
                     }
                     BelloNoteField(
-                        title: Text("rememberAlways.write.label"), text: $text, isSensitive: true,
+                        title: Text("rememberAlways.write.label"), text: $text, showsTitle: false, isSensitive: true,
                         identifier: "rememberWrite.field"
                     )
                     .focused($isFocused)

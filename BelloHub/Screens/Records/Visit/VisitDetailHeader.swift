@@ -19,7 +19,7 @@ struct VisitDetailHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(verbatim: dayText)
-                .font(Typography.meta)
+                .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("visitDetail.day")
@@ -43,13 +43,12 @@ struct VisitDetailHeader: View {
         .accessibilityElement(children: .contain)
     }
 
-    /// "Tuesday, September 29" for a known visit day (with the year when it is not this one); for an old record,
-    /// when it was written.
+    /// "Today, 16:00" or "Nov 12, 16:00" for a known visit day; for an old record, when it was written.
     private var dayText: String {
         guard visitDate.isVisitDay else {
             return VisitDateLabel.text(visitDate, formatters: formatters, now: now, locale: locale)
         }
-        return formatters.visitDay(visitDate.date, now: now)
+        return formatters.recentMoment(visitDate.date, now: now)
     }
 
     /// Where the record stands, under the title so the title keeps its line.

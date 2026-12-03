@@ -15,14 +15,14 @@ extension TreatmentFlowViewModel {
     /// The service row opens its sheet when anything in it can change: the service, the booking or the day.
     var canChangeServiceRow: Bool { !isLocked }
 
-    /// "Today · 16:00 · booked for 16:00".
+    /// "Today · booked for 16:00".
     var serviceSubtitle: String {
-        let today = LocalizedStringResource("calendar.today").resolved(in: locale)
-        let when = formatters.dayAndTime(performedAt, now: now(), today: today, tomorrow: today)
         let bookingTime = appointment.map { BidiIsolate.wrapLeftToRight(formatters.time($0.startsAt)) }
         let locale = locale
         return VisitServiceLine.make(
-            when: when, bookingTime: bookingTime, asksBooking: canChangeBooking && !bookingChoices.isEmpty,
+            day: formatters.recentDay(performedAt, now: now()),
+            time: BidiIsolate.wrapLeftToRight(formatters.time(performedAt)), bookingTime: bookingTime,
+            asksBooking: canChangeBooking && !bookingChoices.isEmpty,
             words: VisitServiceLine.Words(
                 bookedFor: { time in
                     LocalizedStringResource("visitForm.when.booking", defaultValue: "booked for \(time)")

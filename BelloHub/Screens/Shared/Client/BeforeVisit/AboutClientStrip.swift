@@ -8,9 +8,7 @@ import SwiftUI
 /// The client at the top of the visit form: what to be careful about and what to remember, in three lines. It opens
 /// everything about the client over the form, to read; the draft stays where it is.
 struct AboutClientStrip: View {
-    let name: String
     let firstName: String
-    let clientID: UUID
     let summary: BeforeVisitSummary
     let onOpen: () -> Void
     var identifier = "visitForm.client"
@@ -27,11 +25,13 @@ struct AboutClientStrip: View {
     var body: some View {
         Button(action: onOpen) {
             ListRowContent(title: Text(title.localized(in: locale)), accessories: [.chevron]) {
-                PhotoAvatar(name: name, ownerID: clientID, size: IconTile.side)
+                Image(icon: .user).iconFont(20).foregroundStyle(Palette.ink).accessibilityHidden(true)
             } details: {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                        self.line(line, isAlert: index == 0 && summary.startsWithAlert)
+                        self.line(
+                            line, isAlert: index == 0 && summary.startsWithAlert, isCareful: index < summary.briefAlerts
+                        )
                     }
                     if lines.isEmpty {
                         Text(spoken: LocalizedStringResource(
@@ -53,7 +53,8 @@ struct AboutClientStrip: View {
         .accessibilityIdentifier(identifier)
     }
 
-    private func line(_ text: String, isAlert: Bool) -> some View {
+    /// The first warning in red, the others in ink, what to remember quieter.
+    private func line(_ text: String, isAlert: Bool, isCareful: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
             if isAlert {
                 Image(icon: .alert).iconFont(12, weight: .semibold).accessibilityHidden(true)
@@ -63,6 +64,6 @@ struct AboutClientStrip: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .foregroundStyle(isAlert ? Palette.coralText : Palette.ink2)
+        .foregroundStyle(isAlert ? Palette.coralText : isCareful ? Palette.ink : Palette.ink2)
     }
 }

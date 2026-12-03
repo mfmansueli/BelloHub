@@ -59,7 +59,7 @@ struct HomeRecordsCard: View {
         let state = item.kind == .draft
             ? LocalizedStringResource("record.status.draft").resolved(in: locale)
             : LocalizedStringResource("clientRecord.pending.title").resolved(in: locale)
-        return [state, item.serviceName, formatters.recentDate(item.date, now: now)]
+        return [state, item.serviceName, formatters.recentDay(item.date, now: now)]
             .filter { !$0.isEmpty }
             .joined(separator: " · ")
     }

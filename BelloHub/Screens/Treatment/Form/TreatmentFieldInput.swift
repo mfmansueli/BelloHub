@@ -40,6 +40,8 @@ struct TreatmentFieldInput: View {
     @State private var editTarget: TreatmentOptionTarget?
     @State private var deleteTarget: TreatmentOptionTarget?
 
+    /// On the form a written field is one line that grows with the words (10B); the review's card opens with room.
+    private var noteLines: Int { alwaysChips ? 1 : 3 }
     private var identifier: String { "\(idPrefix).field.\(field.key)" }
 
     var body: some View {
@@ -153,7 +155,7 @@ struct TreatmentFieldInput: View {
         } else {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 BelloNoteField(title: Text(verbatim: field.name), text: $value, showsTitle: showsTitle,
-                               isSensitive: true, identifier: identifier)
+                               isSensitive: true, minLines: noteLines, identifier: identifier)
                 optionRow
             }
         }

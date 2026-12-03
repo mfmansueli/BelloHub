@@ -146,9 +146,7 @@ struct AppointmentSnapshotTests {
             }
             .state("nothing noted last time") { context in Self.beforeVisitSection(unwritten, context) }
             .state("top of the visit form") { context in
-                AboutClientStrip(
-                    name: "Marina Costa", firstName: "Marina", clientID: UUID(), summary: full, onOpen: {}
-                )
+                AboutClientStrip(firstName: "Marina", summary: full, onOpen: {})
                 .environment(\.locale, context.locale)
             }
             .sweep()

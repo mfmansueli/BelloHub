@@ -53,6 +53,7 @@ struct PaletteContrastTests {
         text("ink2 on roseWash", Palette.ink2, on: Palette.roseWash),
         text("coralText on roseWash", Palette.coralText, on: Palette.roseWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
+        text("amberText on bg", Palette.amberText, on: Palette.bg),
         text("amberText on surface", Palette.amberText, on: Palette.surface),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),

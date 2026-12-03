@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// One field of the visit form: its name with "Required" when her template needs it to finalize (`VisitFieldLabel`),
+/// One field of the visit form: its name with "needed" when her template needs it to finalize (`VisitFieldLabel`),
 /// the input as the record's fields draw it (her options as chips, with "+ New option" saving to Saved answers), and
 /// what is missing once she tried to finalize.
 struct VisitFormFieldView: View {

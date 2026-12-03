@@ -18,8 +18,8 @@ struct PhotoAddTile: View {
     @ScaledMetric(relativeTo: .footnote) private var width: CGFloat = PhotoAddTile.tileWidth
 
     /// The photo tiles' size the add tile matches at the default text size.
-    static let tileWidth: CGFloat = 96
-    static let tileHeight: CGFloat = 120
+    static let tileWidth: CGFloat = 104
+    static let tileHeight: CGFloat = 84
 
     /// At the accessibility sizes the tile is a row: the screen stacks the rows under the photos.
     static func isRow(_ size: DynamicTypeSize) -> Bool { size.isAccessibilitySize }
@@ -37,7 +37,7 @@ struct PhotoAddTile: View {
                 .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             } else {
                 VStack(spacing: Spacing.xs) {
-                    Image(icon: icon).font(Typography.bodyStrong).accessibilityHidden(true)
+                    Image(icon: icon).iconFont(22).accessibilityHidden(true)
                     title.font(Typography.footnoteStrong).multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -48,7 +48,7 @@ struct PhotoAddTile: View {
         }
         .foregroundStyle(Palette.roseText)
         .background(
-            RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
+            RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
                 .strokeBorder(Palette.ink3, style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
         )
         .contentShape(Rectangle())

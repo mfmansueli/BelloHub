@@ -314,7 +314,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `StatusChip` | 26 pt capsule and a word, as drawn (no dot); with Differentiate Without Color the status' symbol leads the word, and a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) always shows its symbol. Its tone follows the one table below ("Status tones", D140b) |
 | `SectionHeader` (D139a) | The one section title: `section` 18/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt without making the header taller, its identifier, optionally disabled) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1). `placement` `.page` (24 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). Every section title of every screen is this view (rule 11) |
 | `PhotoKindBadge` (D143) | What a photo shows (Before, After, Progress) over its top leading corner: `caption` white on the photo scrim (`FramingPalette`), a capsule, sentence case. 4.5:1 on a white photo, 7:1 with Increase Contrast (`PhotoKindBadgeTests`); the word is never cut: tiles are at least `minimumTileSide` (104 pt) wide, growing with the text. Screens use it through `RecordPhotoTile` |
-| `PhotoAddTile` (D139e) | The dashed tile that adds a photo (Take photo, Library), a photo tile's size at the default text size; its width grows with the text so a word never splits, and at the accessibility sizes it is a full-width row (icon + words) stacked under the photos. Every photo-adding place uses it (today the visit form). |
+| `PhotoAddTile` (D139e) | The dashed tile that adds a photo (Take photo, Library), a photo tile's size at the default text size (104 x 84, radius `tile`); its width grows with the text so a word never splits, and at the accessibility sizes it is a full-width row (icon + words) stacked under the photos. Every photo-adding place uses it (today the visit form). |
 | `LabeledValueRow` (D139a) | One fact of a card: label `body` `ink2` and value `body` `ink` (the prototype's `.kv`), at least 44 pt, 16 pt in from the card's edges (`.cardRow`) or none (`.inset`), 8 pt above and below; side by side only while both fit whole, otherwise the value under the label (`LabelValueLayout`). One element for VoiceOver. Details, Habits, health answers, import figures, Language and Region and every other label · value pair (rule 10). `.setting` (read-only among setting rows): title `bodyStrong` `ink`, value `body` `ink` (D139f). |
 | `FieldHeader` (D139a) | The heading over a field or a group of choices: `metaStrong` `ink2`, heading trait, with `SectionHeader.Trailing` at its end (Clear, Select all) |
 | `CardMetaLine` (D139a) | A card's first line (when, what kind) in `footnoteStrong` `ink2` with a status chip at its end, the chip under the words when both don't fit; an optional leading mark and a color for the hero surface |
@@ -393,7 +393,7 @@ Fewer, quieter, by priority, one at a time, where it matters, gone when resolved
 
 | Level | Component | When |
 |---|---|---|
-| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`coralText` when something failed); a spinner while it runs; an optional title (`footnoteStrong` `ink`) above the words for an explanation that used to be a titled card (D125, like the booking site's). "Not saved" with Try again (`VisitNotSavedLine`), offline (`SyncNoticeLine`), "Starting hours" |
+| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`amberText` for what is still to fill in, `coralText` when something failed, `sageText` when something just worked); a spinner while it runs; an optional title (`footnoteStrong` `ink`) above the words for an explanation that used to be a titled card (D125, like the booking site's). "Not saved" with Try again (`VisitNotSavedLine`), offline (`SyncNoticeLine`), "Starting hours" |
 | 2 | `ActionLine` | Something to look at that does not block her: one line, a colored dot (`NoticeTone`), a short action at the end ("View", `roseText`), the whole row the button, 44 pt, on `surface` with a hairline. "iCloud is full" in Quick access and More (`ICloudFullLine`), "2 new · answer and check-in" on the record (RECORD-1) |
 | 3 | `InlineNotice`, `ErrorNotice` (both the small size, D125) | Something that blocks, is at risk or failed: the tinted cards. Coral only for a client's safety; a save error sits next to the button that failed |
 | — | `NoticeStack` | Several notices in one place: the first (the caller orders by priority) and a quiet "3 notices" line that opens the rest ("Show less" closes). Tags' load and save errors use it |
@@ -1715,7 +1715,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Visit details** (W8 order, as on the boards): the service and day with the state chips under the title (Finalized
   and Editable until, or Locked; Draft), "What was done" and "Result and reaction" as list cards (`VisitFieldsCard` with
   `LabelOverValueRow`, rows from `VisitDetailRows`: label over value, a lock on a private one), "Add or correct", the
-  photos, the next steps, then the links and the change history. "How did it go?" is a row only when she answered it.
+  photos, the next steps, then the links and the change history. The header's first line is "Today, 16:00" or "Nov 12, 16:00";
+  the photos stand on the page, not in a card, with their actions full width, one under the other. The menu (10W): Always
+  remember; Log a reaction and Add correction; then Set the day and Link to a booking. "How did it go?" is a row only when she answered it.
   They show everything the record holds with corrections applied, the photos ("Create post" beside
   Compare when there is a before and an after, the kind on a long press; D143), incidents and linked documents, and the change history collapsed at the end. "After the visit" (D140f, the prototype) is one list card:
   the reactions noted for this visit (rows that open the note) and "+ Log a reaction" (`AddRowLabel`); the visit's
@@ -1725,19 +1727,21 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   quick-reason chips, "Save correction"); a corrected field reads "Corrected yesterday · I typed it wrong" under its
   value (footnote, `ink2`). The reaction note picks what happened, the area and what she did as chips (D129j).
 - **Visit form** (VISIT-1, the approved prototype `clientes-2026-11`, D129): one screen, any order. From the top:
-  the client (`ClientSummaryHeader` with Important to know, which opens her record over the flow); one card with the
-  service row (when, and "booked for 16:00" or "choose the appointment") and the plan row ("Session 3 of 6"), each with
+  the client (`AboutClientStrip`: a person, "About <name>", the allergy in red, sensitivities in ink, what to remember
+  quieter; it opens everything to read); one card with the
+  service row ("Today · booked for 16:00", with its own time only when it differs, or "choose the appointment") and the plan row ("Session 3 of 6"), each with
   "Change" (`VisitChangeRow`) opening `VisitServiceSheet` (service, booking link, day) or `VisitPlanSheet`; the
   saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves automatically", "Saving…", "Draft saved at
   HH:MM" on the iPhone's clock, "Draft saved" for a draft opened again, "Not saved"), and only a save that failed takes
   a line in the form, with Try again (`VisitNotSavedLine`); the
   notices by level (D125); "Dictate" and "Use as base" stacked full width (`belloSecondary`; Use as base copies a past
-  visit's chosen parts into the empty fields only); the photos as 96 x 120 tiles ending in dashed "Take photo" and
+  visit's chosen parts into the empty fields only); the photos as 104 x 84 tiles ending in dashed "Take photo" and
   "Library" tiles; then three sections, "What was done" (her fields, the quick note, "More fields (n)"), "How it went"
   ("How did it go?" as four chips, the reaction field only after Reaction or when it has words) and "Next steps"
   (aftercare, remember next time, "Come back in" as 2/4/6/8 weeks, the service's interval and "No return visit",
-  with "Around <day>" under them). Every field has its name above it (`VisitFieldLabel`) with a "Needed" capsule when
-  her template needs it to finalize, coral once she tried; her options are always chips (`OptionChipsPicker`, D129b)
+  with "Around <day>" under them). Every field has its name above it (`VisitFieldLabel`) with "· needed" after it when
+  her template needs it to finalize, amber once she tried (the amber line above "What was done" names what is missing and
+  Finalize scrolls to it); a written field is one line that grows; her options are always chips (`OptionChipsPicker`, D129b)
   with "+ New option". It saves a draft by itself; "Finalize" is the one primary action. Closing with a draft asks
   Keep draft / Delete draft / Keep writing (a plain button: the popover drops a cancel-role one).
 - **Appointment** (D127, the one screen about a booking; "Before you start" is no longer a sheet): top to bottom, the
@@ -1778,11 +1782,11 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   reaction check for the incident's visit service.
 - **Saved step ("Visit saved", VISIT-1; W8 adds `RememberAlwaysCard` and "Open visit")**: meta "Name · Today, 16:00", the title, chips "Finalized" (positive, with the check) and
   "Editable until 16:00 tomorrow" (neutral; the iPhone's clock); "Next steps" as the rows of one list card
-  (`SavedStepRow`, order from `SavedNextSteps`): with a before and an after first "Create a before and after post" /
-  "Ready for Instagram and WhatsApp" with its two photos (44 x 56) under the words (D143j; after a reaction it comes
-  last, id `treatmentFlow.saved.createPost`), Send aftercare and check-in (a visit with a booking), Book return visit
-  ("In 4 weeks · Dec 27"), "Mark as completed" over "16:00 appointment" (W8, while the booking is open and its time has come; a failure is the level 3 card under it, success the toast), and
-  after a reaction Log a reaction and Remind me tomorrow to talk to <name>; then "Summary"
+  (`SavedStepRow`, order from `SavedNextSteps`): Send aftercare and check-in (a visit with a booking), Book return visit
+  ("In 4 weeks · Dec 27"), "Mark as completed" over "16:00 appointment" (W8, while the booking is open and its time has come; a failure is the level 3 card under it, success the toast), 
+  after a reaction Log a reaction and Remind me tomorrow to talk to <name>, and last, with a before and an after, "Create a
+  before and after post" / "Ready for Instagram and WhatsApp" with its two photos (44 x 56) under the words (D143j, id
+  `treatmentFlow.saved.createPost`); then "Summary"
   (`VisitRecap`: how it went, every filled field, photos) with "Open record", and Done. Before VISIT-1 it was
   `SavedFollowUpCards`: after a reaction she
   noted, a card "You noted a reaction at this visit." with "Log a reaction", "Book a check visit" (secondary) and

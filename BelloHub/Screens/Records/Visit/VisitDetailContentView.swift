@@ -205,22 +205,23 @@ struct VisitDetailContentView: View {
                 .accessibilityIdentifier("visitDetail.menu.remember")
                 Divider()
             }
-            Button { isSettingDay = true } label: {
-                Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
-            }
             Button(action: reportIncident) {
                 Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
+            }
+            if viewModel.state == .locked {
+                Button { viewModel.beginCorrection() } label: {
+                    Label { Text("recordHistory.addCorrection") } icon: { Image(icon: .pencil) }
+                }
+            }
+            Divider()
+            Button { isSettingDay = true } label: {
+                Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
             }
             if !viewModel.bookingCandidates.isEmpty {
                 Button { isLinkingBooking = true } label: {
                     Label { Text("visitDetail.linkBooking") } icon: { Image(icon: .calendar) }
                 }
                 .accessibilityIdentifier("visitDetail.menu.linkBooking")
-            }
-            if viewModel.state == .locked {
-                Button { viewModel.beginCorrection() } label: {
-                    Label { Text("recordHistory.addCorrection") } icon: { Image(icon: .plus) }
-                }
             }
         } label: {
             Image(icon: .ellipsis)

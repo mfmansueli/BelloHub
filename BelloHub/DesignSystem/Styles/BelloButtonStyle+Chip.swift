@@ -18,7 +18,8 @@ extension BelloButtonStyle {
     }
 
     /// A filter chip: a choice, not an action, so it keeps its own capsule look beside the glass levels (BTN-1).
-    /// 44 pt high; under `.controlSize(.large)` it answers in the 56 pt glove size around the same 44 pt capsule, so
+    /// 44 pt high; under `.controlSize(.small)` a 36 pt capsule that still answers in 44 pt, for options inside a card;
+    /// under `.controlSize(.large)` it answers in the 56 pt glove size around the same 44 pt capsule, so
     /// the rows of a long list of answers stay as close as drawn. Pressing scales to 0.97 with the selection
     /// haptic; both respect Reduce Motion.
     struct ChipStyle: ButtonStyle {
@@ -35,9 +36,9 @@ extension BelloButtonStyle {
                 .font(Typography.metaStrong)
                 .foregroundStyle(ink)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, Spacing.md)
+                .padding(.horizontal, isSmall ? Spacing.row : Spacing.md)
                 // Wide as well as tall: a one-syllable answer ("रखें") was a 51 pt target in the glove-size flow.
-                .frame(minWidth: target, minHeight: Spacing.touchTarget)
+                .frame(minWidth: target, minHeight: isSmall ? Self.smallHeight : Spacing.touchTarget)
                 .background(fill, in: Capsule())
                 .overlay { border }
                 .frame(minHeight: target)
@@ -62,6 +63,10 @@ extension BelloButtonStyle {
                 configuration.label
             }
         }
+
+        static let smallHeight: CGFloat = 36
+
+        private var isSmall: Bool { controlSize <= .small }
 
         private var target: CGFloat {
             controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget

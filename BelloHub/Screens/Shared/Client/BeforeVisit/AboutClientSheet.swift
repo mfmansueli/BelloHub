@@ -80,10 +80,10 @@ struct AboutClientSheet: View {
         ListCard(dividerInset: Spacing.md) {
             ForEach(fields) { row in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: row.name).font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
+                    Text(verbatim: row.name).font(Typography.footnote).foregroundStyle(Palette.ink2)
                     if let entry = row.entry {
                         Text(verbatim: RecordEntryText.text(entry, formatters: formatters, locale: locale))
-                            .font(Typography.body)
+                            .font(Typography.bodyStrong)
                             .foregroundStyle(Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
                     }
