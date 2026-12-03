@@ -497,6 +497,7 @@
   "phone.country.button": "देश: {country}, {code}",
   "phone.country.code": "देश कोड {code}। देश चुनें।",
   "phone.country.none": "देश चुनें",
+  "phone.country.ownCode": "नंबर {code} से शुरू होता है। दूसरा देश चुनने के लिए यह कोड मिटाएँ।",
   "phone.err.empty": "फ़ोन नंबर लिखें।",
   "phone.err.extra": "सिर्फ़ नंबर लिखें, एक्सटेंशन या दूसरा टेक्स्ट नहीं।",
   "phone.err.incomplete": "नंबर पूरा नहीं है।",

@@ -42,6 +42,8 @@ extension OnboardingViewModel {
 
     /// False (with the reason on the field) when she typed a number that cannot be right.
     func checkClientWhatsApp() -> Bool {
+        let refreshed = phoneEditor.refreshed(clientWhatsApp)
+        if refreshed != clientWhatsApp { setClientWhatsApp(refreshed) }
         guard draft.clientWhatsApp != nil, case .failure(let reason) = phoneEditor.number(in: clientWhatsApp) else {
             clientWhatsAppFailure = nil
             return true

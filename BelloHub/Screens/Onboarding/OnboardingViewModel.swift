@@ -51,8 +51,11 @@ final class OnboardingViewModel {
     /// How she signed in: Back on About you asks "Use another Apple ID?" or "Use another phone number?".
     let signInMethod: SignInMethod?
     let regions: RegionCatalog
-    /// The rules of the WhatsApp field (+WhatsApp).
-    let phoneEditor: PhoneFieldEditor
+    private let phones: any PhoneParsing
+    /// The rules of the WhatsApp field (+WhatsApp), which starts in the business country of now.
+    var phoneEditor: PhoneFieldEditor {
+        PhoneFieldEditor(phones: phones, purpose: .business, suggestedCountry: draft.regionCode)
+    }
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
     let now: @Sendable () -> Date
@@ -101,7 +104,7 @@ final class OnboardingViewModel {
         self.catalog = catalog
         self.profile = profile
         self.regions = regions
-        self.phoneEditor = PhoneFieldEditor(phones: phones, purpose: .business)
+        self.phones = phones
         self.progress = progress
         self.bookingSetup = bookingSetup
         self.signInPhone = signInPhone

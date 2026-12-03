@@ -72,6 +72,17 @@ struct OnboardingWhatsAppTests {
         #expect(model.clientWhatsApp.country == "PT" && model.clientWhatsAppChoice == "+351912345678")
     }
 
+    @Test("A cleared field is back in the business country, whatever was in it")
+    func clearedField() throws {
+        let model = try makeRig().model
+        let shared = PhoneFieldValue.typed("+1", in: "BR")
+        #expect(shared.country == nil)
+        model.setClientWhatsApp(shared)
+        let change = PhoneFieldChange(action: .cut, start: 0, end: shared.text.utf16.count, replacement: "")
+        model.setClientWhatsApp(model.phoneEditor.edited(model.clientWhatsApp, by: change).value)
+        #expect(model.clientWhatsApp.isEmpty && model.clientWhatsApp.country == model.draft.regionCode)
+    }
+
     @Test("A setup saved before the number had a country reads it in the business country saved with it, once")
     func oldProgress() throws {
         let suite = "onboarding-whatsapp-\(UUID().uuidString)"

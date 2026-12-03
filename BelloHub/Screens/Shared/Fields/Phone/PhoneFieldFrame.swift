@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// What a phone field has around its box: the label above, the problem under it.
+/// What a phone field has around its box: the label above, a note and the problem under it.
 struct PhoneFieldFrame<Content: View>: View {
     let title: LocalizedStringResource
+    var note: LocalizedStringResource?
     let error: LocalizedStringResource?
     /// The number field's; the problem's text gets `<identifier>.error`.
     let identifier: String
@@ -23,6 +24,12 @@ struct PhoneFieldFrame<Content: View>: View {
                 .foregroundStyle(Palette.ink2)
                 .accessibilityHidden(true)
             content
+            if let note {
+                Text(note.localized(in: locale))
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("\(identifier).note")
+            }
             if let error {
                 Text(error.localized(in: locale))
                     .font(Typography.footnote)

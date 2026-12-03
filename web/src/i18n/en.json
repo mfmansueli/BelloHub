@@ -497,6 +497,7 @@
   "phone.country.button": "Country: {country}, {code}",
   "phone.country.code": "Country code {code}. Choose the country.",
   "phone.country.none": "Choose the country",
+  "phone.country.ownCode": "The number starts with {code}. Delete this code to choose another country.",
   "phone.err.empty": "Enter the phone number.",
   "phone.err.extra": "Type only the number, with no extension or other text.",
   "phone.err.incomplete": "The number is not complete.",

@@ -497,6 +497,7 @@
   "phone.country.button": "Ülke: {country}, {code}",
   "phone.country.code": "Ülke kodu {code}. Ülkeyi seçin.",
   "phone.country.none": "Ülkeyi seçin",
+  "phone.country.ownCode": "Numara {code} ile başlıyor. Başka bir ülke seçmek için bu kodu silin.",
   "phone.err.empty": "Telefon numarasını yazın.",
   "phone.err.extra": "Yalnızca numarayı yazın; dahili numara veya başka metin eklemeyin.",
   "phone.err.incomplete": "Numara eksik.",

@@ -497,6 +497,7 @@
   "phone.country.button": "País: {country}, {code}",
   "phone.country.code": "Código do país {code}. Escolha o país.",
   "phone.country.none": "Escolha o país",
+  "phone.country.ownCode": "O número começa com {code}. Apague esse código para escolher outro país.",
   "phone.err.empty": "Digite o número de telefone.",
   "phone.err.extra": "Digite só o número, sem ramal nem outro texto.",
   "phone.err.incomplete": "O número está incompleto.",

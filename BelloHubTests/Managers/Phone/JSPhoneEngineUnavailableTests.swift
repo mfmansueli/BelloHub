@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import Foundation
+import os
 import Testing
 
 /// The engine's files are missing or broken: every call answers, nothing is blocked and no text is lost.
@@ -40,6 +41,36 @@ struct JSPhoneEngineUnavailableTests {
             text: "11 9", start: 4, end: 4, replacement: "1", action: .insert, country: "BR", chosen: true
         ))
         #expect(edited.text == "11 91" && edited.start == 5 && edited.country == "BR" && edited.chosen)
+    }
+
+    @Test("A load that failed is tried again by the next call, but not by each call of a long list")
+    func triesAgain() {
+        let start = ContinuousClock.now
+        let state = OSAllocatedUnfairLock(initialState: (loads: 0, works: false, now: start))
+        let engine = JSPhoneEngine(
+            files: {
+                let works = state.withLock { state in
+                    state.loads += 1
+                    return state.works
+                }
+                return works ? PhoneEngineFiles.bundled() : nil
+            },
+            now: { state.withLock { $0.now } }
+        )
+        func parse() -> String? {
+            try? engine.parse("11 91234-5678", country: "BR", purpose: .client).get().e164
+        }
+
+        for _ in 0..<50 { #expect(parse() == nil) }
+        #expect(state.withLock { $0.loads } == 1, "an import of many rows does not load again for each one")
+
+        state.withLock { state in
+            state.works = true
+            state.now += JSPhoneEngine.pauseAfterFailure
+        }
+        #expect(parse() == "+5511912345678", "Try again does load it")
+        #expect(parse() == "+5511912345678")
+        #expect(state.withLock { $0.loads } == 2, "once it is there it stays")
     }
 
     @Test("A stored number is shown with its plus, its code and groups of three; links still know its shape")

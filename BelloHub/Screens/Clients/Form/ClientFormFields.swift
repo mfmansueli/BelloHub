@@ -29,8 +29,7 @@ struct ClientFormFields: View {
             PhoneNumberField(
                 title: "clientForm.phone",
                 value: Binding(get: { viewModel.draft.phone }, set: viewModel.setPhone),
-                editor: viewModel.rules.editor, suggestedCountry: viewModel.rules.suggestedCountry,
-                error: phoneError, identifier: "\(idPrefix).phoneField"
+                editor: viewModel.rules.editor, error: phoneError, identifier: "\(idPrefix).phoneField"
             )
             .revealed(as: .phone, by: viewModel)
             PhoneConfirmationField(

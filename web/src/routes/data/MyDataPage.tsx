@@ -215,8 +215,8 @@ function RequestSheet({ kind, token, context, onWritten, onClose, onSent }: Shee
   const kept = useRef(new KeptEnvelope()).current;
   const sending = useRef(false);
   // What is on the screen now, read again after the number was checked.
-  const screen = useRef({ phone, rest: '' });
-  screen.current = { phone, rest: JSON.stringify([name, note]) };
+  const screen = useRef({ phone, name, note });
+  screen.current = { phone, name, note };
   // The key the request is sealed to: the page's, or her new one after a rotation (WEB-09).
   const inboxKey = useRef<InboxKey | null>(context.inboxKey);
 
@@ -227,19 +227,18 @@ function RequestSheet({ kind, token, context, onWritten, onClose, onSent }: Shee
 
   const send = async (): Promise<void> => {
     const next: { name?: string; phone?: string } = {};
-    if (name.trim().length < 2) next.name = t('cl4.err.name');
-    const { rest } = screen.current;
     const checked = await checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: null }));
-    if (checked === null || rest !== screen.current.rest) return;
-    if (!checked.ok) next.phone = phoneErrorText(t, locale, checked, screen.current.phone.country);
+    const now = screen.current;
+    if (now.name.trim().length < 2) next.name = t('cl4.err.name');
+    if (!checked.ok) next.phone = phoneErrorText(t, locale, checked, now.phone.country);
     setErrors(next);
     if (Object.keys(next).length > 0) focusFirstInvalid();
     if (Object.keys(next).length > 0 || !checked.ok) return;
     setFailure(null);
     setSealFailed(false);
     try {
-      const trimmed = note.trim();
-      const request = { request: kind, name: name.trim(), phone: checked.e164, ...(trimmed === '' ? {} : { note: trimmed }) };
+      const trimmed = now.note.trim();
+      const request = { request: kind, name: now.name.trim(), phone: checked.e164, ...(trimmed === '' ? {} : { note: trimmed }) };
       // What is asked, not how it is typed: a number only written another way is the same request.
       const content = JSON.stringify(request);
       await sealAndSend({
