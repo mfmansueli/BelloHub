@@ -92,7 +92,8 @@ struct FormTestRunTests {
     func backAndAgain() throws {
         var run = try answered()
         run.goBack()
-        #expect(run.index == 2 && run.isPicked(FormOption.yesID, in: try #require(run.question)))
+        let shown = try #require(run.question)
+        #expect(run.index == 2 && run.isPicked(FormOption.yesID, in: shown))
         run.restart()
         #expect(run == FormTestRun(form: makeSkinForm()))
         #expect(run.answers(locale: english).isEmpty)

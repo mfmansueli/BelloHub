@@ -210,7 +210,6 @@ enum FormBoardsUITestSeeding {
     // MARK: - Answers
 
     private static func saveAnswers(in repository: any ClientRecordRepository, now: Date) async throws {
-        let today = now.addingTimeInterval(-600)
         // Her points, as the board adds them: 1 + 2 + 1 + 2 = 6 today, 3 before.
         var answers = [
             Answer(201, by: 1, [10: [12], 20: [21, 22], 30: [32], 40: [43]], daysAgo: 0.007, isNew: true),
