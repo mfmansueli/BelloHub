@@ -51,30 +51,32 @@ struct ArchivedFormsContentView: View {
     }
 
     private func row(_ form: CustomForm) -> some View {
-        HStack(spacing: 0) {
+        RowWithEnd(title: form.title, leadingWidth: IconTile.side + Spacing.row) {
             Button { host.route = .page(formID: form.formID) } label: {
                 ListRowContent(title: Text(verbatim: form.title)) {
-                    IconTile(icon: .document, tint: .neutral)
+                    IconTile(icon: .archive, tint: .neutral)
                 } details: {
                     Text(verbatim: FormsWording.librarySummary(form, responses: count(form), locale: locale))
                 }
-                .padding(.leading, Spacing.md)
-                .padding(.vertical, Spacing.sm)
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("forms.archived.\(form.formID.uuidString)")
+        } end: {
             Button { Task { await restoreNow(form) } } label: {
-                Text("forms.action.restore").frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                LabelBadge(text: Text("forms.action.restore"))
+                    .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(.belloLink)
-            .padding(.trailing, Spacing.md)
+            .buttonStyle(.plain)
             .accessibilityLabel(Text(LocalizedStringResource(
                 "forms.archived.restoreNamed", defaultValue: "Restore \(form.title)"
             )))
             .accessibilityIdentifier("forms.archived.restore.\(form.formID.uuidString)")
         }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.row)
     }
 
     private func restoreNow(_ form: CustomForm) async {

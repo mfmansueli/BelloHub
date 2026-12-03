@@ -44,6 +44,8 @@ final class FormAnswersViewModel {
     /// Changes when an answer is kept or reviewed anywhere, so the list reads again.
     var revision: Int { responses?.revision ?? 0 }
     var shown: [FormAnswerRow] { rows(for: filter) }
+    /// An answer says its version when it is not this one.
+    var currentVersion: Int? { forms.form(formID)?.version }
 
     /// Nil before the answers were read: a count is never a guess.
     func count(_ filter: Filter) -> Int? {

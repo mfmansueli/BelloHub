@@ -76,9 +76,9 @@ final class FormsLibraryViewModel {
         responses?.count(for: form.formID)
     }
 
-    /// Answers she has not reviewed.
+    /// Answers she has not reviewed; none while they could not be counted (the notice says so).
     func newResponses(for form: CustomForm) -> Int {
-        responses?.newCount(for: form.formID) ?? 0
+        countsFailed ? 0 : responses?.newCount(for: form.formID) ?? 0
     }
 
     /// Links the clients can still answer.

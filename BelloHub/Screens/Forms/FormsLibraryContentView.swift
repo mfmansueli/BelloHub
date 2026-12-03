@@ -18,7 +18,7 @@ struct FormsLibraryContentView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                ScreenIntro("forms.intro")
+                if !viewModel.planEnded { ScreenIntro("forms.intro") }
                 notices
                 if viewModel.isLoading {
                     Skeleton(height: 160, cornerRadius: Radius.card)
@@ -81,7 +81,7 @@ struct FormsLibraryContentView: View {
         }
         if viewModel.planEnded {
             FormNotice(
-                style: .info, title: "forms.ended.title", message: "forms.ended.message",
+                style: .info, title: "forms.ended.title", message: "forms.ended.message", icon: .lock,
                 actionTitle: "formsPro.seePlans", actionIdentifier: "forms.ended.seePlans"
             ) { viewModel.host.proReason = .create }
             .accessibilityIdentifier("forms.ended")
