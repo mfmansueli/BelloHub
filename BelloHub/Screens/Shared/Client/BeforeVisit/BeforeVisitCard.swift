@@ -116,9 +116,9 @@ struct BeforeVisitCard: View {
     @ViewBuilder
     private func more(_ hidden: Int) -> some View {
         if hidden > 0 {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "beforeVisit.more", defaultValue: "See \(hidden) more in About \(firstName)"
-            ).localized(in: locale))
+            ), locale: locale)
             .font(Typography.bodyStrong)
             .foregroundStyle(summary.remember.isEmpty || !showsRemember ? Palette.coralText : Palette.roseText)
             .accessibilityIdentifier("\(identifier).more")
