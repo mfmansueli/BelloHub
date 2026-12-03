@@ -150,12 +150,14 @@ final class BoardsFormsUITests: XCTestCase {
         let later = app.buttons["formIndicator.range.3.later"]
         app.scrollUntilHittable(later)
         for _ in 0..<3 { later.tap() }
+        app.swipeUp(velocity: .slow)
         shot(app, "1L", "formIndicator.range.3.warning")
         app.tapButton("formIndicator.close")
         if app.buttons["formIndicator.discard"].waitToExist(timeout: 2) { app.tapButton("formIndicator.discard") }
+        // A new title alone keeps the version: a question makes the next one.
+        app.scrollUntilHittable(app.buttons["formBuilder.addQuestion"])
+        app.addFormQuestion()
         app.scrollToTop()
-        app.type(" 2", intoField: "formBuilder.titleField")
-        app.dismissKeyboard()
         shot(app, "11C", "formBuilder.newVersion")
         app.tapButton("formBuilder.save")
         shot(app, "11D", "formPage.header")
@@ -210,7 +212,9 @@ final class BoardsFormsUITests: XCTestCase {
         let app = launch(arguments, locale: locale, textSize: textSize)
         openMore(app)
         app.scrollUntilHittable(app.buttons["more.formsRow"])
+        app.swipeUp(velocity: .slow)
         if let code = codes[0] { shot(app, code, "more.formsRow") }
+        app.scrollUntilHittable(app.buttons["more.formsRow"])
         app.tapButton("more.formsRow")
         if let code = codes[1] { shot(app, code, "forms.scroll") }
         app.scrollUntilHittable(app.buttons["forms.form.\(XCUIApplication.boardFormID)"])

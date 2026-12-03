@@ -45,6 +45,7 @@ struct PaletteContrastTests {
         text("sageText on sageDeepWash", Palette.sageText, on: Palette.sageDeepWash),
         text("peachText on peachWash", Palette.peachText, on: Palette.peachWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
+        text("amberText on surface", Palette.amberText, on: Palette.surface),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),
         text("coralText on coralBg", Palette.coralText, on: Palette.coralBg),

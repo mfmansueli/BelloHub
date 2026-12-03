@@ -646,38 +646,6 @@
    "انتهت صلاحية الرابط"
   ],
   [
-   "formLink.today",
-   "First word of a link history date line: 'Today · 14:30' (the date line starts with it, so it is capitalized as clientProfile.today).",
-   "Today",
-   "Hoje",
-   "Hoje",
-   "Hoy",
-   "Hoy",
-   "Oggi",
-   "Aujourd’hui",
-   "Heute",
-   "Bugün",
-   "Hari ini",
-   "आज",
-   "اليوم"
-  ],
-  [
-   "formLink.tomorrow",
-   "First word of a link history date line: 'Tomorrow · 09:30' (capitalized as clientProfile.tomorrow).",
-   "Tomorrow",
-   "Amanhã",
-   "Amanhã",
-   "Mañana",
-   "Mañana",
-   "Domani",
-   "Demain",
-   "Morgen",
-   "Yarın",
-   "Besok",
-   "कल",
-   "غدًا"
-  ],
-  [
    "formLink.share",
    "Link status: primary button, opens the share options (WhatsApp, share sheet).",
    "Share link",

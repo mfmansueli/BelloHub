@@ -135,28 +135,34 @@ struct FormRememberSheet: View {
         }
     }
 
+    @ViewBuilder
     private func fieldRow(_ row: ClientFieldRows.Row) -> some View {
-        let fits = fit(row)?.value != nil
-        return Button { choose(row.key) } label: {
-            ListRowContent(
-                title: Text(verbatim: row.name), titleColor: fits ? Palette.ink : Palette.ink2,
-                accessories: row.key == fieldKey ? [.check] : []
-            ) {
-                EmptyView()
-            } details: {
-                Text((row.setting?.kind ?? row.entry?.kind ?? .text).title)
-                if let reason = reason(row) { Text(verbatim: reason) }
-            }
-            .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.sm)
-            .frame(minHeight: Spacing.gloveTarget)
-            .contentShape(Rectangle())
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(row.key == fieldKey ? .isSelected : [])
+        if fit(row)?.value != nil {
+            Button { choose(row.key) } label: { fieldLabel(row, color: Palette.ink) }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("formRemember.field.\(row.key)")
+        } else {
+            // Text, not a disabled button: a disabled button fades the reason, which she needs to read.
+            fieldLabel(row, color: Palette.ink2)
+                .accessibilityIdentifier("formRemember.field.\(row.key)")
         }
-        .buttonStyle(.plain)
-        .disabled(!fits)
-        .accessibilityIdentifier("formRemember.field.\(row.key)")
+    }
+
+    private func fieldLabel(_ row: ClientFieldRows.Row, color: Color) -> some View {
+        ListRowContent(
+            title: Text(verbatim: row.name), titleColor: color, accessories: row.key == fieldKey ? [.check] : []
+        ) {
+            EmptyView()
+        } details: {
+            Text((row.setting?.kind ?? row.entry?.kind ?? .text).title)
+            if let reason = reason(row) { Text(verbatim: reason).foregroundStyle(Palette.amberText) }
+        }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
+        .frame(minHeight: Spacing.gloveTarget)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(row.key == fieldKey ? .isSelected : [])
     }
 
     // MARK: - Failure

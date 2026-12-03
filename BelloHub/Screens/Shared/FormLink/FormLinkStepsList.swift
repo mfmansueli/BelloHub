@@ -58,9 +58,7 @@ struct FormLinkStepsList: View {
 
     private func when(_ step: FormLinkStep) -> String {
         guard let date = step.date else { return "" }
-        return formatters.dayAndTime(
-            date, now: viewModel.currentDate, today: words("formLink.today"), tomorrow: words("formLink.tomorrow")
-        )
+        return formatters.recentMoment(date, now: viewModel.currentDate)
     }
 
     private func words(_ resource: LocalizedStringResource) -> String {
