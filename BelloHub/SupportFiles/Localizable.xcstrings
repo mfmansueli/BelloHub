@@ -95516,7 +95516,7 @@
       }
     },
     "clientRecord.timeline.change.title" : {
-      "comment" : "To the professional, in a client's History. Title of the line that says a field of About the client changed. %@ is the first name. Same words for About as clientRecord.about.title",
+      "comment" : "To the professional, in a client's History. Title of the line that says a field of About the client changed. %@ is the first name. Same words for About as clientRecord.about.title, except es and id, where that label cannot be the subject of a sentence",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -95546,19 +95546,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sobre %@ ha cambiado"
+            "value" : "Ha cambiado la información sobre %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sobre %@ cambió"
+            "value" : "Cambió la información sobre %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sobre %@ cambió"
+            "value" : "Cambió la información sobre %@"
           }
         },
         "fr" : {
@@ -95576,7 +95576,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tentang %@ berubah"
+            "value" : "Info tentang %@ berubah"
           }
         },
         "it" : {
@@ -95660,7 +95660,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट के बीच बदला"
+            "value" : "अलग-अलग विज़िट में बदला"
           }
         },
         "id" : {
@@ -133754,7 +133754,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بنقاط"
+            "value" : "بالنقاط"
           }
         },
         "de" : {
@@ -149300,7 +149300,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "les deux en version %lld"
+            "value" : "les deux avec la version %lld"
           }
         },
         "hi" : {
@@ -149318,7 +149318,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "entrambe sulla versione %lld"
+            "value" : "entrambe con la versione %lld"
           }
         },
         "pt-BR" : {
@@ -250754,19 +250754,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Formulare, mit Punkten und Vorlagen"
+            "value" : "Deine Formulare mit Punkten und Vorlagen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own forms, with points and templates"
+            "value" : "Your forms, with points and templates"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own forms, with points and templates"
+            "value" : "Your forms, with points and templates"
           }
         },
         "es" : {
@@ -250796,13 +250796,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके फ़ॉर्म, अंकों और टेम्प्लेट के साथ"
+            "value" : "अंकों और टेम्पलेट के साथ आपके फ़ॉर्म"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir Anda, dengan poin dan templat"
+            "value" : "Formulir buatanmu, dengan poin dan templat"
           }
         },
         "it" : {
@@ -250826,7 +250826,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formlarınız, puanlar ve şablonlarla"
+            "value" : "Puan ve şablonlarla kendi formlarınız"
           }
         }
       }
