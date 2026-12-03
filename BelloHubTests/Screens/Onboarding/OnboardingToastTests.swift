@@ -84,6 +84,27 @@ struct OnboardingToastTests {
         #expect(model.draft.businessName == "Studio M")
     }
 
+    @Test("E07: an edit she had switched off goes with its profession, so it is said too, and Undo brings it back")
+    func professionOffTakesAnEdit() throws {
+        let toasts = ToastRig()
+        let model = makeModel(toasts: toasts)
+        model.toggle(.esthetician)
+        model.toggle(.hair)
+        let row = try #require(model.serviceList.row(.suggestion("hair.cut")))
+        var edited = row.service
+        edited.priceAmount = 90
+        #expect(model.saveService(edited, for: row))
+        model.toggleService(try #require(model.serviceList.row(.suggestion("hair.cut"))))
+
+        model.toggle(.hair)
+        #expect(model.draft.edits.isEmpty && toasts.action == .undo)
+        model.setBusinessName("Studio M")
+        toasts.service.performAction()
+        let back = try #require(model.serviceList.row(.suggestion("hair.cut")))
+        #expect(back.service.priceAmount == 90 && !back.isChosen, "as she left it, not as it starts")
+        #expect(model.draft.businessName == "Studio M")
+    }
+
     @Test("E10: removing her own service is a toast whose Undo puts it back in its place")
     func customServiceUndo() throws {
         let toasts = ToastRig()

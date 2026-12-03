@@ -236,24 +236,30 @@ final class OnboardingViewModel {
             changed.recordProfession = nil
         }
         draft = changed
-        // E07: turning a profession off used to drop its service picks in silence.
+        // E07: turning a profession off used to drop its service picks (and an edit she had switched off) in silence.
         guard changed.professions.count < before.professions.count,
-              !OnboardingFeedback.droppedServiceKeys(before: before, after: changed).isEmpty else { return }
+              !OnboardingFeedback.droppedServiceKeys(before: before, after: changed).isEmpty
+                || changed.edits.count < before.edits.count else { return }
         toasts?.show(.servicesTakenOff, action: ToastAction(.undo) { [weak self] in
             self?.undoProfessionOff(profession, before: before, after: changed)
         })
     }
 
-    /// Puts the profession and its picks back. With nothing changed since, the draft as it was; otherwise the
-    /// profession again and the dropped picks still offered, so a later change is never undone with it.
+    /// Puts the profession, its picks and its edits back. With nothing changed since, the draft as it was; otherwise
+    /// the profession again with what it had, so a later change is never undone with it.
     private func undoProfessionOff(_ profession: ProfessionID, before: OnboardingDraft, after: OnboardingDraft) {
         if draft == after {
             draft = before
         } else {
-            if !draft.professions.contains(profession) { toggle(profession) }
+            let isOff = !draft.professions.contains(profession)
+            if isOff { toggle(profession) }
             let offered = catalog.menu(for: draft).keys(of: profession)
-            let dropped = OnboardingFeedback.droppedServiceKeys(before: before, after: after)
-            draft.selectedServiceKeys.formUnion(dropped.intersection(offered))
+            updateDraft {
+                // The profession came back with what starts chosen; she had chosen hers.
+                if isOff { $0.selectedServiceKeys.subtract(offered) }
+                $0.selectedServiceKeys.formUnion(before.selectedServiceKeys.intersection(offered))
+                $0.edits.merge(before.edits.filter { offered.contains($0.key) }) { now, _ in now }
+            }
         }
         toasts?.announce(OnboardingFeedback.putBack.text)
     }
