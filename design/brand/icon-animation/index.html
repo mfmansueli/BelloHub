@@ -13,8 +13,8 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
 .sm{display:flex;flex-wrap:wrap;gap:22px;align-items:center}.sm canvas{width:auto}
 </style>
 <main>
-<h1>Ícone animado</h1><p>Três começos novos, todos arredondados. No fim, o ícone sobe e o nome nasce embaixo. Toque em um começo para ver.</p>
-<div class="row" role="group" aria-label="Começo"><button data-k="start" data-v="gather" aria-pressed="true">1. As brumas se juntam</button><button data-k="start" data-v="meet" aria-pressed="false">2. Duas que se encontram</button><button data-k="start" data-v="drop" aria-pressed="false">3. Uma gota que cresce</button></div><p id="why"></p><div class="stage" id="stage"><canvas id="c" width="1080" height="1080"></canvas></div>
+<h1>Ícone animado</h1><p>A gota nasce como a ponta do b e preenche a letra. O resto cresce como antes. No fim, o ícone sobe e as duas palavras se empilham.</p>
+<div class="row" role="group" aria-label="Letra do nome"><button data-k="face" data-v="rubik" aria-pressed="true">1. Quadradinha</button><button data-k="face" data-v="mplus" aria-pressed="false">2. Redonda</button><button data-k="face" data-v="fraunces" aria-pressed="false">3. Com serifa</button></div><div class="row" role="group" aria-label="Formato do nome"><button data-k="same" data-v="" aria-pressed="true">Bloco quadrado</button><button data-k="same" data-v="1" aria-pressed="false">Letras do mesmo tamanho</button></div><p id="why"></p><div class="stage" id="stage"><canvas id="c" width="1080" height="1080"></canvas></div>
 <div class="row"><button data-k="name" data-v="1" aria-pressed="true">Com o nome</button><button data-k="name" data-v="" aria-pressed="false">Só o ícone</button><button data-k="len" data-v="full" aria-pressed="true">Completa</button><button data-k="len" data-v="short" aria-pressed="false">Curta</button><button data-k="g" data-v="dark" aria-pressed="true">Fundo escuro</button><button data-k="g" data-v="light" aria-pressed="false">Fundo claro</button><button data-k="g" data-v="none" aria-pressed="false">Sem fundo</button><button id="play">Pausar</button><button id="slow" aria-pressed="false">Câmera lenta</button></div>
 <input type="range" id="t" min="0" max="1000" value="0" aria-label="Tempo da animação">
 <h2>Os seis passos</h2><div class="st5" id="steps"></div>
@@ -22,7 +22,7 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
 </main>
 <script>
 // Bello Hub icon animation. Every frame is a pure function of time, so the page and the video files match.
-// Story: each visit is a dot on the line; the client who comes back closes the letter.
+// Story: one drop, the client, is born as the tip of the b and fills the whole letter; the rest of the icon grows from it.
 (function () {
   const N = 1024, ORANGE = '#E84A10', IVORY = '#FDF8EE';
   const clamp = (x) => Math.max(0, Math.min(1, x));
@@ -45,16 +45,13 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
   for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const total = len[len.length - 1];
   function at(f) { const L = clamp(f) * total; let i = 1; while (i < len.length - 1 && len[i] < L) i++; const u = (L - len[i - 1]) / (len[i] - len[i - 1] || 1); return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u]; }
-  function trace(g, f) { const L = clamp(f) * total; g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length && len[i] <= L; i++) g.lineTo(pts[i][0], pts[i][1]); const e = at(f); g.lineTo(e[0], e[1]); }
-  const STEM = (() => { let i = 0; while (pts[i][1] < 800) i++; return len[i] / total; })();
-  const VISITS = [0.15, 0.5, 0.86].map((v) => v * STEM);
   // The iOS icon outline (continuous corner).
   function squircle(g, s) { const r = 0.2237 * s * 1.18, k = 0.36; g.beginPath(); g.moveTo(r, 0); g.lineTo(s - r, 0); g.bezierCurveTo(s - r * k, 0, s, r * k, s, r); g.lineTo(s, s - r); g.bezierCurveTo(s, s - r * k, s - r * k, s, s - r, s); g.lineTo(r, s); g.bezierCurveTo(r * k, s, 0, s - r * k, 0, s - r); g.lineTo(0, r); g.bezierCurveTo(0, r * k, r * k, 0, r, 0); g.closePath(); }
   const layer = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
   const A = layer(), B = layer();
 
-  const FULL = { length: 3.6, start: [0.12, 1.78], drop: [0.1, 0.42], line: [0.4, 1.6], grow: [1.5, 2.02], relief: [1.78, 2.34], orange: [1.86, 2.5], settle: [2.2, 2.75] };
-  const SHORT = { length: 1.5, start: [-0.14, 0.5], drop: [-2, -1], line: [-0.34, 0.34], grow: [0.26, 0.56], relief: [0.44, 0.78], orange: [0.46, 0.86], settle: [0.66, 1.0] };
+  const FULL = { length: 3.6, start: [0.12, 1.78], relief: [1.78, 2.34], orange: [1.86, 2.5], settle: [2.2, 2.75] };
+  const SHORT = { length: 1.5, start: [-0.14, 0.5], relief: [0.44, 0.78], orange: [0.46, 0.86], settle: [0.66, 1.0] };
 
   function mist(g, W, H, t, k, light) {
     const m = Math.max(W, H), list = [['#B23A12', 0.18, 0.2, 0.5, 0], ['#5A2E9C', 0.82, 0.3, 0.45, 1.7], ['#7E2465', 0.3, 0.82, 0.4, 3.1], ['#0E5A5C', 0.78, 0.8, 0.45, 4.4]];
@@ -72,7 +69,6 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
   const LO = -420, SIZE = 1864;
   const spring = (x) => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(9 * x) * (1 - x);
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-  const MID = pts.findIndex((q) => q[1] >= 800);
   function blob(a, i0, i1, place, radius) {
     let o = null;
     for (let i = i0; i <= i1; i++) {
@@ -82,36 +78,19 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
     }
   }
   const disc = (a, x, y, rx, ry) => { if (rx > 0) { a.beginPath(); a.ellipse(x, y, rx, Math.max(0.1, ry == null ? rx : ry), 0, 0, 7); a.fill(); } };
-  // A drop of radius r at (cx, cy) that opens into the letter as k goes from 0 to 1 (a little over 1 is the bounce).
-  function open(a, w, k, cx, cy, r, plump) {
-    const m = 0.06 + 0.94 * k, q = clamp(k);
-    blob(a, 0, pts.length - 1, (i) => [cx + (pts[i][0] - cx) * m, cy + (pts[i][1] - cy) * m], (i) => (r + (w[i] * 0.97 - r) * q) * (1 + plump));
-  }
-  // Each start draws its shape for a moment p (0 to 1) and says how soft the melting is.
   const STARTS = {
-    // A. One drop is born, plumps up and opens into the letter.
+    // One drop is born as the tip of the b, runs inside the letter and fills it; behind it the letter plumps up.
     drop(a, p, w) {
-      const born = spring(span(p, 0, 0.46)), pull = Math.sin(Math.PI * span(p, 0.24, 0.5)), k = back(span(p, 0.36, 0.92));
-      if (k <= 0 || span(p, 0.36, 0.92) <= 0) disc(a, 500, 560, 165 * born * (1 + 0.1 * pull), 165 * born * (1 - 0.1 * pull));
-      else open(a, w, k, 500, 560, 165 * (1 - 0.0 * k), 0.1 * Math.sin(Math.PI * span(p, 0.4, 0.95)));
-      return { goo: 46 * (1 - span(p, 0.6, 0.95)), done: span(p, 0.8, 1) };
-    },
-    // B. Two drops: she stretches into the stem, the client arrives, they touch and the letter is made.
-    meet(a, p, w) {
-      const b1 = spring(span(p, 0, 0.34)), b2 = spring(span(p, 0.16, 0.5)), up = back(span(p, 0.12, 0.5)), near = inOut(span(p, 0.3, 0.6)), o = back(span(p, 0.54, 0.94));
-      const c = Math.round(MID * 0.5), q = clamp(up);
-      if (b1 > 0) blob(a, Math.max(0, Math.round(c - c * up)), Math.min(MID, Math.round(c + (MID - c) * up)), (i) => pts[i], (i) => (88 + (w[i] * 0.97 - 88) * q) * b1);
-      const cx = 590 + 330 * (1 - near), cy = 640, m = 0.06 + 0.94 * o, hit = Math.sin(Math.PI * span(p, 0.52, 0.66)) * 0.06;
-      if (b2 > 0) blob(a, MID, pts.length - 1, (i) => [cx + (pts[i][0] - 590) * m * (1 - hit), cy + (pts[i][1] - cy) * m * (1 + hit)], (i) => (146 * b2 + (w[i] * 0.97 - 146 * b2) * clamp(o)));
-      return { goo: 54 * (1 - span(p, 0.66, 0.95)), done: span(p, 0.82, 1) };
-    },
-    // C. The colors of the mist come in as drops, melt together and open into the letter.
-    gather(a, p, w) {
-      const list = [['#FF6B33', -330, -290, 0], ['#8E5BE0', 1350, -240, 0.03], ['#2AA5A0', 1330, 1350, 0.06], ['#D24AA0', -290, 1320, 0.09]], white = soft(span(p, 0.42, 0.66)), s = span(p, 0.5, 0.94), k = back(s);
-      const tight = inOut(span(p, 0.3, 0.52));
-      const drops = list.map(([c, x, y, d], n) => { const m = 1 - Math.pow(1 - span(p, d, 0.42 + d), 2.4), q = 1 - m, turn = q * 1.2, ang = n * 1.571 + 3.927 + 1.1 * span(p, 0.2, 0.6), far = 115 * (1 - 0.8 * tight), ex = 500 + far * Math.cos(ang), ey = 560 + far * Math.sin(ang), dx = (x - ex) * q, dy = (y - ey) * q; return { c: rgb(c), x: ex + dx * Math.cos(turn) - dy * Math.sin(turn), y: ey + dx * Math.sin(turn) + dy * Math.cos(turn), r: 118 * (0.62 + 0.38 * m) + 46 * tight }; });
-      if (s <= 0) drops.forEach((b) => disc(a, b.x, b.y, b.r)); else open(a, w, k, 500, 560, 165, 0.1 * Math.sin(Math.PI * span(p, 0.55, 0.97)));
-      return { goo: 54 * (1 - span(p, 0.7, 0.97)), done: span(p, 0.84, 1), white, drops };
+      const born = spring(span(p, 0, 0.24)), run = span(p, 0.11, 0.72), f = run * run * (3 - 2 * run), L = f * total;
+      const end = f >= 1 ? pts.length - 1 : Math.max(0, len.findIndex((v) => v > L) - 1), tip = at(f);
+      const when = new Array(end + 1); for (let i = 0; i <= end; i++) { const u = len[i] / total; let lo = 0, hi = 1; for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; m * m * (3 - 2 * m) < u ? lo = m : hi = m; } when[i] = 0.11 + lo * 0.61; }
+      const fill = (i) => 0.7 + 0.27 * spring(span(p, when[i], when[i] + 0.22)) + 0.07 * Math.sin(Math.PI * span(p, when[i] + 0.02, when[i] + 0.24));
+      blob(a, 0, end, (i) => pts[i], (i) => w[i] * fill(i) * Math.min(1, born));
+      // The drop at the head: round when it is born, a little longer while it runs, gone into the stem at the end.
+      const j = Math.max(0, end - 3), an = run > 0 ? Math.atan2(tip[1] - pts[j][1], tip[0] - pts[j][0]) : 1.5, v = Math.sin(Math.PI * run), gone = 1 - soft(span(run, 0.86, 1));
+      const R = (74 + (Math.max(w[end], 46) * 1.02 - 74) * span(run, 0.02, 0.2)) * born * (0.3 + 0.7 * gone);
+      a.save(); a.translate(tip[0], tip[1]); a.rotate(an); disc(a, 0, 0, R * (1 + 0.16 * v), R * (1 - 0.06 * v)); a.restore();
+      return { goo: 40 * (1 - span(p, 0.74, 0.98)), done: span(p, 0.82, 1) };
     }
   };
   function soften(v, W, H, r, tmp) {
@@ -140,28 +119,43 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
     g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(out, 0, 0); return S.c;
   }
 
-  // The name, in the app's own letter. Each letter comes out from under the icon as a fat round drop and slims down.
-  const FONT = 'd09GMgABAAAAAAXYAA8AAAAACxwAAAV/AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4E6HCoGYD9TVEFUfgBsEQgKiHSHTAE2AiQDJAsUAAQgBYUSByAMBxtYCSCuBuzGMSNBeAgXfdXevrUqGbZfHXFMW5UI4Pvz/TkXQSEzecuKu/YDxJHe97PBkZXAvBwEdaA+i0b++f2954tJa7txRrPzA1WHloTSlMqeHkNigUZcKwraWjt9nx/kcKCfDvSnZ1EgkATclraKkkTDiBI/+PsfIBz2/xxLvUw7zP+OTuDs9Mwq/jvKxIja2vZmE+ugCm/Q1ulsExwID5ims2Qe3uLP4LCUwvbYLQWU0oQmbMgwBw9or1mYkQRtCTwc2lYvTUuCKkBSIgqJORxD3qHTsMpSrtZBJhJEjTAS1IOyWCKEs0J7/ckRD6/ZjDxtoN9OT+Ivw78SaZXkBpwJFxLdo1M0iKsHf+rUwR4AD0AysxP/ReSbRAuBAPEjqQs0gAuCnBRV4OgDW78hPQ8Bk8dTHggTti+PyUBINH28kz3CxSu3hCYgYYSMWlRhgihUBoCaQCQmVAMABSKJKNQAFLD/fyJCPAAGExJm3LQSHrhIA5Z24CgihVU2HP4J/v8D/99t6JoSBe4PgsAHKY8gDyoBZQlFogiQAIjEIkEQiZrWSFq0qFWvdYsKFRo32l14YmsfOIOK1a8vn0f54hnZqzOoeJa97MFXnyF95am+GJ8ts6HSB19/zWWvvdTrOwuz7MBZ8bx45hYmZS5PQ+EUWxklxTTaXZzSZVdElYtLJmAnNbZ7p0cHTbt1+UQX27QDh0+YOEvS7myA0OuvNyaruXnNS+7GV3fs5pX8ksJ4uVD2oOmAwBOkefSudQp814RecplGdZBb0im4eXoefRPC9gg9Mb9fX7nVW4y/K9/vxZMzLp/jCkJpmUqpGZCRn+WqJA4mwyXNoGoP8Uva72PX/7u/K4MhMcuNUzm0KlT6rfXPpPjeV3PxkMz7Oz/ZSmZITO+xd31k8xuvvG7rj6/3Z2TZGR9anO6/MBYcFw2lBtVfqXM8ZJUL1RzUsjgPk8+J9OpuHcOp3GhKmf1scUrma+YiYX5wCodmnbJSZet0SrFzBWbMsgjJNmU7n1aiWyzpCOt/ReWld0C68iZ3t3YyWZqBdEbWK0cpDomJwQMR42QJkV1e8Yev0X6N9p7xU7FBB9Kxb5bkRVa5KQ7v9Q+3Tdukellu99QbPCz1sdTe0I/WQ+Xqz5QTKl9YqXPV4ikHc39XjQt3XM9r5KYU9pAqnaN4SErOXdI+5hmVtxYfdcIV87K1LGk0xGcaqnW9Q7q37PJDPWRN4EMyhYl1jE/dWH2wi9J6013W4OSSsvPM9FuLzKtrVJWdpaVeaUJPfWz29KI16btW4okKXv7Y2K00L5qkMr7rRZ4of1/+0PjtNB94beqnsVnvHCPVVhXQJa3WGV9X2fsnqJuSkuUr9XinHiuYp9LGIow+UfpcV6Sx87x8aJW5zf+amH70nGFbRmR5EQD6FwQEcqNv/xrMbfxrNc6+AHj7njUB4PPuuQJK/7/0Nn0MyIhA4LH4GekbSuqkBwX+S+TjL5DBESS/203fOIw/KcWLDYUPTcUfGU8yGkLIm6IAAj+rvLvEQpLHOf5CUMEQRMq5DmLdbEGiiV+Q6hSqyTMahRFKgRphFQRlQglEKoQjECsVzhErU6+AanjCTVAdR3jIVoN28+esU6g8Og6DZUI0qZ/84jxAInUURYexyAgU40V0ESt4lKHsMAsWE0uhU1LyonF2uAU3IZxCMilDJL+zjoAxUEweFWWy0fTDdpMzFIZFhNFNU6X+s3EjntZdWH23jjOQwrRWNjdBIFHRZPQJXqEuZX6OQoaalfrDLdINtlddqDkaAlvjMSTkEBeJEHccH+UadftbzyloJlkmaLgeoVTgOcdedkB1BPcnhbtMFMXx7EZ/GUZWAP57xQwvviP87yMOAwA=', NAME = 'Bello Hub', SIZE_PT = 264;
-  const NAMED = { full: { from: 2.62, length: 4.8 }, short: { from: 0.86, length: 2.4 } };
-  function placeName(g) { g.font = '500 ' + SIZE_PT + 'px BelloName'; const tr = -0.015 * SIZE_PT; const xs = []; let w = 0; for (let i = 0; i < NAME.length; i++) { xs.push(g.measureText(NAME.slice(0, i)).width + tr * i); w = g.measureText(NAME.slice(0, i + 1)).width + tr * i; } return { xs, w }; }
-  // One round drop comes out from under the icon, stretches and slims down into the name.
-  const NW = 1500, NH = 560, LM = 0.7; let nameSheet = null;
-  function nameShape(pill, fat, r, ink) {
+  // The name, two words stacked in a square block as wide as each other. Letters: OFL fonts, only the glyphs of the name.
+  const FONTS = {"rubik":"d09GMgABAAAAAAWIAA8AAAAACfQAAAUwAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgRIcOgZgP1NUQVREAHQRCAqHaIYvCxYAATYCJAMoBCAFhCoHIBscCMjEh75NezO72EziRHyT0ohLTagoIaYbUlHo+W7F9evEDOgXnKis1e+nNuHxERaFkMkG378Qv4QVKqSirrBAqhpYETkk5Sqs7Dg3owuwY7/VIAACwEUpCE1G+7oAQy6qQZtbZyxA7JDNMYIgiFWsf4WsYTtABrvlERgZk8lFmBoAnqcAjCyFNF6Zj1gYoOvESYGtnRVFUIh2VABhmJ5BmNJBHAwrJ0iH38Rik22dkOzr5SFIfd2dMqThCRIzPKyjAJHupk9AB1CFLpYd0931yUoUknJofaeROfoMpGWpzKzZs1p4fQmTwiVN3yZmkvck4I8hd1AjfQKANEwMHlMksy2yZNf29jl6W+h32IbIxMRmAHFKTPU6iclBdE0QkEhABwhclYjVLIS8iQgJjWhHJ7rRhyGMYnJiE+XcQvtKe1p7TDujndJOaEe1w9q+TsZrlQRE0xDsEyPFZhbCl+cDZGdVqegQBm45HLB/BgGCEG0yWSwRmTwtJDIsdaFCDC4eqELvZJ2Bur6NAVw5SHSuQzxQ9XjgvP2E5VH6RLebWbn6PHE9xRjh6tOsFaiWqwcATsT9ROd+xpSDhDBgZZvizUTKBva61+5y1fOuJ/mIM/q0+x23VX38Vtyx2KM3H2PKI9ejDztjjtx41KZ4rS4XuXsX83mAfniA04kjNx7l6qVrUYfq6TYfvv6GeyknLri5wTtIeEA7rhBczzHlnehIFYfYw7LXetQV19JDFx5xRrvdbqv6/JRDrsizzzHlGWm/M+LMswsVr5cIUCupk6vvxywTPuS6u9sRGbkxMvIb+9ePVUz+ffzlqH1kPVZxP1O4jxdYh/OKF9dYLtoNcyvnljVWrhwrnHfSpWbdkaa8nalu3ZahSNKDGduwivt45UoX/47/9PtPft7HFeZn/iU/++v3v9j3HOtMZdOnbpLY92yc+9l+7uMbuI97H2qTCgpnSMsTrGYhSYhKsA5NT+y9L2VZcHxiYnzwspSkDZVGahFiEzYh07RG3Uo3GyL1dFb9mFw5c7HcUrF2ZjT38Xoi0oC86XHm6yEtyvmATex1E7S3liXsabxCk3P742KX1CZjAfez/dzHncSBH9ycZSmuXFpUZJ8WNcTz2PcsNO+5rMywvFDm56gmXiPsT1wq37RALqnuElqEIiq01tnlkrnzsL3q7EIrLRKEluou7C0XrM+5b2pQYZDl/pysi+agwqCIC/jLVLG4qKCrI4r7+Gb+HQ/tXJRB80K5E3zcy/zcwb5nqfvmWa6AX3OepOPojDdv3++7f1Vw9W9GQfiSzn14/off3MNvVjdoef/r9MfE6SD3l+W0m2+QDeu3aXn/va8/diI/itGHMYc+g1b6FVrpWlTReUilCqpIIqqoHenUhVJ4bo2NMbwAAy7A0IRTvM2Fg6dVEG+axEn8HuKMO7/FcfM6P8U1AjLxmEaEGRc1OlRiSKOHGYvVQShFCp6AICLxWbrmaogRAWA4me6Wu8/DKIZhwwg64IANQ+iHHYvQjX70og8Os9WBMUygEnnMfhOwQ0Y/xuAgWa5swN9yCLkYhYxe5GE2WjED8zCJTvRjEDloxCiG0AUruiGD+kbxHtykELkoQj7yUYVe9MCBUaDeCSxDPnJRUTZ7RUNKaQRx87MwG7PQgqoure5QPmti+BjWT8E8QQzkr/koQAkkLEAfuiF1GJ0DmS0OoBt2QN6AyWXBhNeegIT0JeK96C8FOs+FfYmRg+mxXoJ3o2cJsICpPMjdUMZrY+Tn1Z5C4ecA","mplus":"d09GMgABAAAAAATkABAAAAAACPwAAASNAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbbBxABlYAdBEICoZEhTkLFgABNgIkAygEIAWDfAcgFyQYFhtEB8gEHujdrDeTUEJSy9rQ7kkqaivmXMtCDVYFeh5OxT7NJfN/Of1HvcNeIBsk0FS62785aS9di/K4wLKz/6I9KcASChTTEK+lHaAXbkQ5AkhH9UqEpA9E24BJIfXIaTPmLSNzJLQjJtjQ32HPiqLh8LYYRkYFfh1pQgP6cR9pAQtleBTIFwodH36U3/sWiQ8TA3Q9im66STu8vH/vthGKI9vCwxRHQ7FBiodDsRDF9euKZa4NpJsvtNM0Bx8C0pUPc8MpySviA+qENNKkZUgpNSn9CYhIGIIH5lc4Dk5x2Kmt83awRm8QvZvGicc/+GMkvKABTpD1AhKdTYdmo6HjMIVZHEOYKCPE2dmWVg8O8D7ynvAe9q7yrvAu8y72LvTOoWrp+oXn1UmOBsngBCbNAJHvFAs+Felkm4xyxoD8qoz03Mr0PPOI0mzDKF1LYuK1VuoNkTRNVyNhWSmRNN3Cc9Zdd5vwJR8vecM6lcSry1wS1muvkXjVdC33MeFLPm5ZqUd52yguCvXEI6bpPqYkTNMFhNeSeIl42H1x1S/plHrDSv1t6opJLlzwiBlxH3FExOur3NdF8g0rtRqIdHfila9ZqZnXPyiNvKXwGesfZmoFd+lflBo+IRt12Rfuq4nXUm8k33JfP/aN1Gtjy93XhUYRu9VKvVI2SCKQ+9nmhFd/brojkJx61My+xpZ155UYE882jJyzVi7dd2TD1tiGrb8FN+ToW+f75+Y/3LNo5VRLSCEXmOtC0+JnjVy6kOOVraLKVm1KqHcDgecDgXeVUG3KVlFlP8D/NnDj79l82ncg/97S6qbZ884bKL033C//pQNKqDol1IdCMqVzyfrR1Njhraet3tg92xbC8BPEuabq/VWG/8ZAQNvcfttJZ5183LFj7oHvNS3YG7TM4K5p1dOrOqcFJsqcL7dfRELZ6oCyVa2y1SdCMr1n0bqF0RO/UraqVLZ6bdEnFfk35f2nbMU5ylYHlK1ala0OKFux4oqB2tnX1c6O1IKb/jz5VE4+tYJPAqsWhHbze8Vv7V8XF1yQRw1LzlO2KgviN4Swe2cvRuoQmJOVe+GPT969MavzN7NM+/Je8KVT/lmaIF8d3xf2dv1/je8mvQFugx9+rDf8/wRrfD94u/6d47tpa7zPFCPkiQKQu5knn2WejDNTNnK0HGam2MRaOYejZYiun4SZ4l+UiJBFQR9pPoPNm6ZCDwDrRHuhEjSKNJUkkz9VGlHO6Ndfq3xUMqBKo5ZGkHkTEGUHO9hCOzXUsJ1+tjHIFnZAXM32fUaoJs42ItSwkBnMY8lBgSTGAGEGmM8WtvtOtlNHP1VMZw872EaIKcQZkVMrCLON5vA4MRzqqKaWJtqopp5a6mi6hPVK248XR+hgJnHiRBghzAwqspWD7WgPtkRYhJ2MEGLbj/2OoncUTU7pVOJsYe9Y6SNjaHRaC5v5ZMuIEsYhRVfgsIhtxBkirJC/lPaxkx1Ex5gcc4O2BMbwjqX+4F2ZjXbXf2Os0b70yrxa/YHVXOfOF9qX8iJtHXsYIybmEItsYhkAAA==","fraunces":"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"};
+  const WORDS = ['Bello', 'Hub'], BLOCK = 680, GAP = 46, PT = 200;
+  const NAMED = { full: { from: 2.62, length: 5.0 }, short: { from: 0.86, length: 2.6 } };
+  const measured = {};
+  // Real ink of each word, so both lines touch the same two edges.
+  function lines(face, same) {
+    const id = face + same; if (measured[id]) return measured[id];
+    const g = layer().getContext('2d'); g.font = PT + 'px BH-' + face; g.letterSpacing = '-3px';
+    const m = WORDS.map((w) => { const b = g.measureText(w); return { w: b.actualBoundingBoxLeft + b.actualBoundingBoxRight, left: b.actualBoundingBoxLeft, up: b.actualBoundingBoxAscent }; });
+    const k0 = BLOCK / m[0].w, ks = [k0, same ? k0 : BLOCK / m[1].w]; let y = 0;
+    const out = m.map((b, i) => { y += b.up * ks[i] + (i ? GAP : 0); return { word: WORDS[i], size: PT * ks[i], space: -3 * ks[i], x: -b.w * ks[i] / 2 + b.left * ks[i], base: y, up: b.up * ks[i], w: b.w * ks[i] }; });
+    return measured[id] = { out, h: y };
+  }
+  const NW = 1300, NH = 760, LM = 0.7; let nameSheet = null;
+  function write(g, face, l, fat, dy) { g.font = l.size + 'px BH-' + face; g.letterSpacing = l.space + 'px'; g.textBaseline = 'alphabetic'; if (fat > 0.5) { g.lineWidth = fat; g.strokeText(l.word, l.x, dy); } g.fillText(l.word, l.x, dy); }
+  function wordShape(face, l, pill, fat, r, ink) {
     const W = Math.round(NW * LM), H = Math.round(NH * LM);
     const S = nameSheet = nameSheet || (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); return { c, g, v: new Float32Array(W * H), tmp: new Float32Array(W * H), out: g.createImageData(W, H) }; })();
-    const g = S.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(LM, 0, 0, LM, W / 2, H / 2 + SIZE_PT * 0.3 * LM); g.fillStyle = g.strokeStyle = '#fff'; g.lineJoin = g.lineCap = 'round'; const { w } = placeName(g); if (pill > 1) { g.lineWidth = pill; g.beginPath(); const e = Math.max(0, w / 2 + 34 - pill / 2); g.moveTo(-e, -SIZE_PT * 0.36); g.lineTo(e, -SIZE_PT * 0.36); g.stroke(); } if (fat < 900) writeName(g, fat);
+    const g = S.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(LM, 0, 0, LM, W / 2, H / 2); g.fillStyle = g.strokeStyle = '#fff'; g.lineJoin = g.lineCap = 'round';
+    if (pill > 0.01) { const h = (l.up + 70) * pill, w = l.w + 70; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, Math.min(h / 2, 96)); g.fill(); }
+    write(g, face, l, fat, l.up / 2);
     const d = g.getImageData(0, 0, W, H).data; for (let i = 0; i < S.v.length; i++) S.v[i] = d[i * 4 + 3] / 255;
     if (r > 0) soften(S.v, W, H, r, S.tmp);
     const gain = 1 + r * 1.4, [c0, c1, c2] = rgb(ink), o = S.out.data; for (let i = 0; i < S.v.length; i++) { const k = i * 4; o[k] = c0; o[k + 1] = c1; o[k + 2] = c2; o[k + 3] = clamp(0.5 + (S.v[i] - 0.5) * gain) * 255; }
     g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(S.out, 0, 0); return S.c;
   }
-  function writeName(g, fat) { const { xs, w } = placeName(g); g.textBaseline = 'alphabetic'; for (let i = 0; i < NAME.length; i++) { if (fat > 0.5) { g.lineWidth = fat; g.strokeText(NAME[i], xs[i] - w / 2, 0); } g.fillText(NAME[i], xs[i] - w / 2, 0); } }
-  function drawName(g, t, from, ink) {
-    const p = span(t, from, from + 1.15); if (p <= 0) return;
-    const q = soft(span(p, 0.14, 0.78)), grow = spring(span(p, 0, 0.8)), sx = 0.14 + 0.86 * grow, sy = 0.42 + 0.58 * soft(span(p, 0.04, 0.6));
-    g.save(); g.translate(0, -230 * (1 - spring(span(p, 0, 0.7)))); g.scale(sx, sy);
-    if (q > 0.9) { g.fillStyle = g.strokeStyle = ink; g.lineJoin = 'round'; writeName(g, 64 * (1 - q)); } else g.drawImage(nameShape(250 * (1 - inOut(span(q, 0, 0.62))), 64 * (1 - q), Math.round(34 * LM * (1 - q)), ink), -NW / 2, -NH / 2 - SIZE_PT * 0.3, NW, NH);
-    g.restore();
+  // Each word comes out from under what is above it, as a round block, and slims down into letters.
+  function drawName(g, t, from, ink, face, same) {
+    const L = lines(face, same).out;
+    for (let i = L.length - 1; i >= 0; i--) {
+      const l = L[i], p = span(t, from + 0.24 * i, from + 0.24 * i + 1.1); if (p <= 0) continue;
+      const q = soft(span(p, 0.12, 0.72)), grow = spring(span(p, 0, 0.8)), s = 0.3 + 0.7 * grow;
+      g.save(); g.translate(0, l.base - l.up / 2 - 210 * (1 - spring(span(p, 0, 0.7)))); g.scale(s, 0.5 + 0.5 * soft(span(p, 0, 0.5)));
+      if (q > 0.92) { g.fillStyle = g.strokeStyle = ink; g.lineJoin = 'round'; write(g, face, l, 38 * (1 - q), l.up / 2); } else g.drawImage(wordShape(face, l, 1 - inOut(span(q, 0.22, 0.78)), 38 * (1 - q), Math.round(36 * LM * (1 - q)), ink), -NW / 2, -NH / 2, NW, NH);
+      g.restore();
+    }
   }
 
   function draw(g, W, H, t, art, opt) {
@@ -170,15 +164,16 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
     const ground = opt.ground || 'dark';
     if (ground !== 'none') { g.fillStyle = ground === 'light' ? '#FAFAF9' : '#0B0B0B'; g.fillRect(0, 0, W, H); if (ground === 'dark') mist(g, W, H, t, out(span(t, 0, 0.5)), false); }
     const named = opt.name ? (opt.short ? NAMED.short : NAMED.full) : null, lift = named ? spring(span(t, named.from - 0.1, named.from + 0.8)) : 0;
-    const side = Math.min(W, H) * (opt.scale || 0.56) * (1 - 0.12 * lift), s = side / N;
+    const face = opt.face || 'rubik', nameH = named ? lines(face, opt.same).h : 0;
+    const side = Math.min(W, H) * (opt.scale || 0.56) * (1 - (opt.scale > 0.7 ? 0.42 : 0.24) * lift), s = side / N;
     const settle = span(t, T.settle[0], T.settle[1]);
     const breathe = 1 + 0.035 * Math.sin(Math.PI * settle) * (1 - settle * 0.3);
     const nameInk = opt.nameColor || (ground === 'light' ? '#1A1A1A' : IVORY);
     // The icon goes up and the name is born under it: the two together stay centred.
-    const cy = H / 2 - 178 * s * lift;
-    if (named && t > named.from) { g.save(); g.translate(W / 2, cy); g.scale(s, s); g.translate(0, 512 + 300); drawName(g, t, named.from, nameInk); g.restore(); }
+    const cy = H / 2 - ((nameH + 96) / 2) * s * lift;
+    if (named && t > named.from) { g.save(); g.translate(W / 2, cy); g.scale(s, s); g.translate(0, 512 + 96); drawName(g, t, named.from, nameInk, face, opt.same); g.restore(); }
     g.translate(W / 2, cy); g.scale(s * breathe, s * breathe); g.translate(-N / 2, -N / 2);
-    const orange = inOut(span(t, T.orange[0], T.orange[1])), grow = inOut(span(t, T.grow[0], T.grow[1])), relief = back(span(t, T.relief[0], T.relief[1]));
+    const orange = inOut(span(t, T.orange[0], T.orange[1])), relief = back(span(t, T.relief[0], T.relief[1]));
     const line = opt.lineColor || (ground === 'light' ? '#E84A10' : IVORY);
     // 5. The orange opens from inside the bowl and fills the icon's outline.
     if (orange > 0) {
@@ -195,45 +190,17 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
       else if (relief >= 1 && span(t, T.relief[0], T.relief[1]) >= 1) { b.clearRect(0, 0, N, N); b.drawImage(art.relief, 0, 0); }
       g.globalAlpha = clamp(span(t, T.relief[0], T.relief[1]) * 4); g.drawImage(B, 0, 0); g.globalAlpha = 1;
     }
-    // 1 to 3. The line: down the stem (the visits light up), round the foot, and back to the stem.
-    const u = span(t, T.line[0], T.line[1]), f = opt.short ? Math.max(0.46, 0.5 - 0.5 * Math.cos(Math.PI * u)) : 0.5 - 0.5 * Math.cos(Math.PI * u);
-    if (STARTS[opt.start]) {
+    // 1 to 3. The drop is born as the tip, fills the letter, and the letter is the icon's own.
+    {
       const p = span(t, T.start[0], T.start[1]);
       if (p >= 1) {
         const a = A.getContext('2d'); a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, N, N); a.drawImage(art.front, 0, 0);
         const ink = 1 - span(orange, 0.12, 0.5); if (line !== IVORY && ink > 0) { a.globalCompositeOperation = 'source-atop'; a.globalAlpha = ink; a.fillStyle = line; a.fillRect(0, 0, N, N); a.globalAlpha = 1; a.globalCompositeOperation = 'source-over'; }
         g.drawImage(A, 0, 0);
-      } else if (p > 0) g.drawImage(paintStart(art, opt.start, p, line), LO, LO, SIZE, SIZE);
-    } else if (span(t, T.drop[0], T.drop[1]) > 0) {
-      const a = A.getContext('2d'); a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, N, N); a.lineCap = a.lineJoin = 'round';
-      if (grow < 1) {
-        a.fillStyle = a.strokeStyle = line; const L = clamp(f) * total;
-        if (grow <= 0) { if (f > 0) { a.lineWidth = 22; trace(a, f); a.stroke(); } }
-        else for (let i = 0; i < pts.length && len[i] <= L; i++) { const r = 11 + (art.widths[i] - 11) * Math.min(1, grow * 1.35); a.beginPath(); a.arc(pts[i][0], pts[i][1], Math.max(2, r), 0, 7); a.fill(); if (i) { a.lineWidth = 2 * Math.max(2, r); a.beginPath(); a.moveTo(pts[i - 1][0], pts[i - 1][1]); a.lineTo(pts[i][0], pts[i][1]); a.stroke(); } }
-        const full = span(grow, 0.55, 0.98); if (full > 0) { a.globalAlpha = full; a.drawImage(art.front, 0, 0); a.globalAlpha = 1; }
-        if (line !== IVORY && grow > 0) { a.globalCompositeOperation = 'source-atop'; a.globalAlpha = grow; a.fillStyle = IVORY; a.fillRect(0, 0, N, N); a.globalAlpha = 1; a.globalCompositeOperation = 'source-over'; }
-      } else a.drawImage(art.front, 0, 0);
-      g.drawImage(A, 0, 0);
-      const fade = 1 - span(t, T.grow[0], T.grow[0] + 0.22);
-      if (fade > 0) {
-        for (const v of VISITS) {
-          const on = clamp((f - v) / 0.05); if (on <= 0) continue;
-          const [x, y] = at(v), age = clamp((f - v) / 0.22);
-          g.globalAlpha = fade * (1 - age) * 0.7; g.strokeStyle = '#FF6B33'; g.lineWidth = 7; g.beginPath(); g.arc(x, y, 24 + 60 * age, 0, 7); g.stroke();
-          g.globalAlpha = fade; g.fillStyle = '#FF6B33'; g.beginPath(); g.arc(x, y, 27 * back(on), 0, 7); g.fill();
-          g.globalAlpha = fade; g.fillStyle = IVORY; g.beginPath(); g.arc(x, y, 10 * on, 0, 7); g.fill();
-        }
-        // The client: the dot at the head of the line.
-        const d = span(t, T.drop[0], T.drop[1]), [hx, hy] = at(f), y = hy - 300 * Math.pow(1 - d, 3);
-        const arrive = span(t, T.line[1], T.line[1] + 0.2);
-        g.globalAlpha = clamp(d * 3) * fade; const q = g.createRadialGradient(hx, y, 0, hx, y, 110); q.addColorStop(0, 'rgba(255,140,90,.55)'); q.addColorStop(1, 'rgba(255,140,90,0)'); g.fillStyle = q; g.fillRect(hx - 120, y - 120, 240, 240);
-        g.fillStyle = line; g.beginPath(); g.arc(hx, y, 34 * (0.6 + 0.4 * back(d)), 0, 7); g.fill();
-        if (arrive > 0) { g.globalAlpha = (1 - arrive) * fade; g.strokeStyle = '#FF6B33'; g.lineWidth = 8; g.beginPath(); g.arc(hx, y, 36 + 110 * arrive, 0, 7); g.stroke(); }
-        g.globalAlpha = 1;
-      }
+      } else if (p > 0) g.drawImage(paintStart(art, 'drop', p, line), LO, LO, SIZE, SIZE);
     }
     // Last: the two layers exactly as in the app icon.
-    if ((grow >= 1 || STARTS[opt.start]) && span(t, T.relief[0], T.relief[1]) >= 1 && orange >= 1) {
+    if (span(t, T.relief[0], T.relief[1]) >= 1 && orange >= 1) {
       g.save(); squircle(g, N); g.clip(); g.fillStyle = ORANGE; g.fillRect(0, 0, N, N); g.drawImage(art.relief, 0, 0); g.drawImage(art.front, 0, 0); g.restore();
     }
   }
@@ -247,19 +214,19 @@ input[type=range]{width:100%;max-width:620px;accent-color:var(--on);min-height:4
     const inStem = pts.findIndex((p, i) => i > 250 && p[0] < 452); for (let i = Math.max(0, inStem); i < w.length; i++) w[i] = 11;
     return w;
   }
-  async function load(base, detail) { try { const f = new FontFace('BelloName', Uint8Array.from(atob(FONT), (c) => c.charCodeAt(0)).buffer, { weight: '500' }); document.fonts.add(await f.load()); } catch (e) { console.warn('name font', e); }  const one = (n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = (base || '') + n; }); const front = await one('front.png'); return { front, relief: await one('relief.png'), widths: widths(front), sheet: sheet(detail || 560) }; }
+  async function load(base, detail) { await Promise.all(Object.entries(FONTS).map(async ([k, v]) => { try { document.fonts.add(await new FontFace('BH-' + k, Uint8Array.from(atob(v), (c) => c.charCodeAt(0)).buffer).load()); } catch (e) { console.warn('name font', k, e); } }));  const one = (n) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = (base || '') + n; }); const front = await one('front.png'); return { front, relief: await one('relief.png'), widths: widths(front), sheet: sheet(detail || 560) }; }
   const lengthOf = (o) => o && o.name ? (o.short ? NAMED.short : NAMED.full).length : (o && o.short ? SHORT : FULL).length;
   window.BelloIcon = { draw, load, FULL, SHORT, lengthOf };
 })();
 (async function(){
-const art=await BelloIcon.load(''),$=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');let len='full',ground='dark',start='gather',name=true,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=1,t=play?0:9,last=0;
-const why={gather:'As cores da bruma do app chegam como gotas, se misturam e viram a letra. É o que mais combina com o app novo. É a que eu recomendo.',meet:'Uma gota estica e vira a haste: a profissional. A outra chega e encosta: a cliente. Do encontro nasce a letra.',drop:'Uma gota nasce, engorda e se abre na letra. É a mais simples e limpa.'};
-const opt=()=>({short:len==='short',ground,start,name,scale:ground==='none'?.8:.56}),T=()=>BelloIcon.lengthOf(opt());
+const art=await BelloIcon.load(''),$=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');let len='full',ground='dark',face='rubik',same=false,name=true,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,slow=1,t=play?0:9,last=0;
+const why={rubik:'Cantos retos e suaves, como o corpo do b. É a que eu recomendo.',mplus:'Todas as pontas redondas. Mais leve e amiga.',fraunces:'A letra dos títulos do app, mais cheia e macia.'};
+const opt=()=>({short:len==='short',ground,face,same,name,scale:ground==='none'?.8:.56}),T=()=>BelloIcon.lengthOf(opt());
 function paint(){const e=Math.min(t,T());BelloIcon.draw(g,c.width,c.height,e,art,opt());$('t').value=1000*e/T()}
-function still(){document.querySelectorAll('.sz').forEach(z=>BelloIcon.draw(z.getContext('2d'),z.width,z.height,9,art,{ground:'none',start,scale:.96}));$('why').textContent=why[start];$('steps').replaceChildren();
-[[.62,'1. Começo',{gather:'As gotas chegam.',meet:'A haste e a gota.',drop:'A gota engorda.'}[start]],[.95,'2. Encontro',{gather:'As cores se misturam.',meet:'As duas encostam.',drop:'Ela começa a abrir.'}[start]],[1.2,'3. Letra','A forma abre e vira o b.'],[2.0,'4. Verde','O verde sai de trás.'],[2.2,'5. Laranja','Abre de dentro e forma o ícone.'],[4.8,'6. Nome','O ícone sobe e o nome nasce.']].forEach(([s,h,x])=>{const d=document.createElement('div'),k=document.createElement('canvas'),b=document.createElement('b'),sp=document.createElement('span');k.width=k.height=360;BelloIcon.draw(k.getContext('2d'),360,360,s,art,{start,name:true});b.textContent=h;sp.textContent=x;d.append(k,b,sp);$('steps').append(d)})}
+function still(){document.querySelectorAll('.sz').forEach(z=>BelloIcon.draw(z.getContext('2d'),z.width,z.height,9,art,{ground:'none',scale:.96}));$('why').textContent=why[face];$('steps').replaceChildren();
+[[.22,'1. Gota','Nasce como a ponta do b.'],[.74,'2. Haste','Desce e preenche a haste.'],[1.02,'3. Volta','Faz a curva e volta.'],[2.0,'4. Verde','O verde sai de trás.'],[2.2,'5. Laranja','Abre de dentro e forma o ícone.'],[4.9,'6. Nome','O ícone sobe e o nome se empilha.']].forEach(([s,h,x])=>{const d=document.createElement('div'),k=document.createElement('canvas'),b=document.createElement('b'),sp=document.createElement('span');k.width=k.height=360;BelloIcon.draw(k.getContext('2d'),360,360,s,art,{face,same,name:true});b.textContent=h;sp.textContent=x;d.append(k,b,sp);$('steps').append(d)})}
 function loop(n){const d=last?Math.min(.1,(n-last)/1000):0;last=n;if(play){t+=d*slow;if(t>T()+.9)t=0;paint()}requestAnimationFrame(loop)}
-document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button[data-k="'+b.dataset.k+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;({len:()=>len=v,g:()=>ground=v,start:()=>{start=v;still()},name:()=>name=!!v})[b.dataset.k]();$('stage').classList.toggle('chk',ground==='none');t=0;if(!play)t=T();paint()});
+document.querySelectorAll('button[data-k]').forEach(b=>b.onclick=()=>{document.querySelectorAll('button[data-k="'+b.dataset.k+'"]').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;({len:()=>len=v,g:()=>ground=v,face:()=>{face=v;still()},same:()=>{same=!!v;still()},name:()=>name=!!v})[b.dataset.k]();$('stage').classList.toggle('chk',ground==='none');t=0;if(!play)t=T();paint()});
 const lab=()=>$('play').textContent=play?'Pausar':'Tocar';$('play').onclick=()=>{play=!play;if(play&&t>=T())t=0;lab()};$('slow').onclick=e=>{slow=slow===1?.3:1;e.currentTarget.setAttribute('aria-pressed',slow!==1)};
 $('t').oninput=e=>{play=false;lab();t=T()*e.target.value/1000;paint()};
 lab();still();paint();requestAnimationFrame(loop);
