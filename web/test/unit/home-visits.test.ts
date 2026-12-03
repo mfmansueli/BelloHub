@@ -60,7 +60,7 @@ function readyState(atClientHome: boolean): BookingState {
     { type: 'chooseService', serviceId: 'a', addOnIds: [] },
     { type: 'setWhere', atClientHome },
     { type: 'chooseSlot', startsAt: '2026-10-02T13:00:00Z', holdExpiresAt: null },
-    { type: 'setDetails', name: 'Helena Duarte', phoneCountry: 'BR', phoneInput: '11 98765 4321', email: 'helena@example.com' },
+    { type: 'setDetails', name: 'Helena Duarte', phoneCountry: 'BR', phoneInput: '11 91234 5678', phoneE164: '+5511912345678', email: 'helena@example.com' },
     { type: 'verified', proof: { method: 'email', proof: 'p' }, target: 'x' },
   ];
   return events.reduce(reduce, initialState(emptyDraft('maria', 'BR', 'key')));
@@ -121,9 +121,9 @@ describe('reading the public profile (API.md section 4)', () => {
   });
 
   it('the address lines name WhatsApp only when her page has the number', () => {
-    expect(homeNoteKey({ whatsappE164: '+5511987654321' })).toBe('where.homeNote');
+    expect(homeNoteKey({ whatsappE164: '+5511912345678' })).toBe('where.homeNote');
     expect(homeNoteKey({})).toBe('where.homeNoteNoWhatsApp');
-    expect(addressNextKey({ whatsappE164: '+5511987654321' })).toBe('where.addressNext');
+    expect(addressNextKey({ whatsappE164: '+5511912345678' })).toBe('where.addressNext');
     expect(addressNextKey({})).toBe('where.addressNextNoWhatsApp');
   });
 });

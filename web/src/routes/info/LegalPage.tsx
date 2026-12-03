@@ -11,14 +11,14 @@ import { useT } from '../../i18n';
 import type { LegalDocument } from '../../legal';
 import { InfoLinks, type InfoPage } from './InfoLinks';
 
-const DOCUMENTS: Readonly<Record<Exclude<InfoPage, 'help'>, { readonly document: LegalDocument; readonly titleKey: string }>> = {
+const DOCUMENTS: Readonly<Record<Exclude<InfoPage, 'help' | 'licenses'>, { readonly document: LegalDocument; readonly titleKey: string }>> = {
   privacy: { document: 'privacy-policy', titleKey: 'legal.privacyLink' },
   terms: { document: 'terms-dpa', titleKey: 'info.link.terms' },
   accessibility: { document: 'accessibility-statement', titleKey: 'info.accessibility.title' },
   impressum: { document: 'impressum', titleKey: 'info.link.impressum' },
 };
 
-export function LegalPage({ page }: { page: Exclude<InfoPage, 'help'> }): JSX.Element {
+export function LegalPage({ page }: { page: Exclude<InfoPage, 'help' | 'licenses'> }): JSX.Element {
   const t = useT();
   const { document, titleKey } = DOCUMENTS[page];
   useDocumentTitle(t(titleKey));

@@ -260,13 +260,13 @@ test.describe('leaving a form', () => {
   });
 });
 
-test.describe('leaving the check-in', () => {
-  async function openCheckIn(page: Page, mock: Mock, slug: string): Promise<void> {
-    const { token } = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true });
-    await openAfterAnotherPage(page, `/m/${token}/checkin`);
-    await expect(page.getByTestId('checkin-note')).toBeVisible();
-  }
+async function openCheckIn(page: Page, mock: Mock, slug: string): Promise<void> {
+  const { token } = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true });
+  await openAfterAnotherPage(page, `/m/${token}/checkin`);
+  await expect(page.getByTestId('checkin-note')).toBeVisible();
+}
 
+test.describe('leaving the check-in', () => {
   test('Back with a note asks; staying keeps it, leaving goes to the page before', async ({ page, mock, slugFor }) => {
     const warnings = watchWarnings(page);
     await openCheckIn(page, mock, slugFor('maria'));
@@ -378,6 +378,30 @@ test.describe('the link ends while she is writing', () => {
     await expect(page.getByTestId('kept-answers')).toContainText(SECRET);
     await expect(page.getByTestId('message-pro')).toBeVisible();
     await expect(page.locator('main')).not.toContainText(/try again/i);
+  });
+
+  test('the check-in of a visit that is not on any more: what happened, what she wrote, never "try again"', async ({ page, mock, slugFor }) => {
+    await openCheckIn(page, mock, slugFor('maria'));
+    await tap(page, 'feeling-irritated');
+    await page.getByTestId('checkin-note').fill(SECRET);
+    await page.route('**/api/submitSealed', (route) => route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ error: { status: 'FAILED_PRECONDITION', message: 'NOT_ALLOWED' } }) }));
+    await page.getByTestId('send-checkin').click();
+    await expect(page.getByTestId('form-ended-notActive')).toBeVisible();
+    await expect(page.getByTestId('kept-answers')).toContainText(SECRET);
+    await expect(page.getByTestId('message-pro')).toBeVisible();
+    await expect(page.locator('main')).not.toContainText(/try again/i);
+    await page.goBack();
+    await expect(page.getByTestId('form-leave')).toBeVisible();
+  });
+
+  test('the check-in of a link that expired', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    await openCheckIn(page, mock, slug);
+    await tap(page, 'feeling-good');
+    await page.route('**/api/submitSealed', (route) => route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: { status: 'NOT_FOUND', message: 'TOKEN_EXPIRED', details: { slug } } }) }));
+    await page.getByTestId('send-checkin').click();
+    await expect(page.getByTestId('form-ended-expired')).toBeVisible();
+    await expect(page.getByTestId('kept-answers')).toContainText('Great');
   });
 
   test('the health form of a visit whose link expired leads to the booking page, and asks before it', async ({ page, mock, slugFor }) => {

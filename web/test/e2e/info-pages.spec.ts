@@ -51,6 +51,21 @@ test.describe('the info pages', () => {
     for (const id of ['start', 'records', 'price', 'cancel', 'delete']) await expect(page.getByTestId(`help-question-${id}`)).toBeVisible();
   });
 
+  test('the license texts are a page of their own, linked from the others, in English and left to right', async ({ page, browserName }) => {
+    // The page fades in: axe would measure the colours halfway.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await open(page, '/help');
+    await page.getByTestId('info-link-licenses').click();
+    await expect(page).toHaveURL(/\/legal\/licenses$/);
+    const text = page.getByTestId('license-text');
+    await expect(text).toContainText('libphonenumber-js');
+    await expect(text).toContainText('Apache License');
+    await expect(text).toHaveAttribute('dir', 'ltr');
+    if (browserName === 'chromium') await scan(page, 'licenses');
+    await page.setViewportSize({ width: 320, height: 640 });
+    await noHorizontalScroll(page);
+  });
+
   test('the accessibility statement gives the same address to report a barrier', async ({ page }) => {
     await open(page, '/help');
     const href = (await page.getByTestId('help-write').getAttribute('href')) ?? '';

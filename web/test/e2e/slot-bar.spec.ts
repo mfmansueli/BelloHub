@@ -20,7 +20,7 @@ const PAGES: Readonly<Record<string, (page: Page, mock: Mock, slug: string) => P
   },
   'Cl-3 rebook': async (page, mock, slug) => {
     await open(page, `/p/${await mock.seedPortal(slug)}`);
-    const { token } = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', phone: '+5511900000777' });
+    const { token } = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', phone: '+5511961234567' });
     await open(page, `/m/${token}/rebook`);
   },
 };

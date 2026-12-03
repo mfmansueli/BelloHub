@@ -19,7 +19,7 @@ test.describe('the published WhatsApp buttons (D62-1)', () => {
   test('the paused page messages her number, with her name in the text', async ({ page, slugFor }) => {
     await open(page, `/${slugFor('maria-paused')}`);
     const paused = await waTarget(page.getByTestId('message-pro'));
-    expect(paused.digits).toBe('5511987654321');
+    expect(paused.digits).toBe('5511912345678');
     expect(paused.text).toContain('Maria');
   });
 
@@ -27,7 +27,7 @@ test.describe('the published WhatsApp buttons (D62-1)', () => {
     const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 50 * 60 });
     await open(page, `/m/${token}`);
     const hello = await waTarget(page.getByTestId('message-pro'));
-    expect(hello.digits).toBe('5511987654321');
+    expect(hello.digits).toBe('5511912345678');
     expect(hello.text).toContain('Maria');
 
     const lisbon = await mock.seed({ slug: slugFor('maria-lisbon'), startsInMinutes: 50 * 60 });
@@ -42,7 +42,7 @@ test.describe('the published WhatsApp buttons (D62-1)', () => {
     await expect(rows.first()).toBeVisible();
     for (const row of await rows.all()) {
       const target = await waTarget(row);
-      expect(target.digits).toBe('5511987654321');
+      expect(target.digits).toBe('5511912345678');
       expect(target.text).toContain('Maria');
     }
   });

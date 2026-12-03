@@ -179,9 +179,9 @@ test.describe('keyboard', () => {
     await page.getByTestId('name').focus();
     await page.keyboard.type('Helena Duarte');
     await page.getByTestId('phone').focus();
-    await page.keyboard.type('11 98765 4321');
+    await page.keyboard.type('11 91234 5678');
     await page.getByTestId('confirm-phone').focus();
-    await page.keyboard.type('11 98765 4321');
+    await page.keyboard.type('11 91234 5678');
     await page.getByTestId('email').focus();
     await page.keyboard.type('helena@example.com');
     await page.getByTestId('confirm-email').focus();

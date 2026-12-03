@@ -28,6 +28,7 @@ import { totals } from '../../src/app/booking/summary';
 import { addDays, compareDateKeys, dayBounds, instantFromZoned, zonedDateKey } from '../../src/lib/datetime';
 import { cancelMode, freeUntil, rescheduleMode, type PolicyValues } from '../../src/lib/policy';
 import { decodeBase64Url } from '../../src/lib/base64url';
+import { PHONE_COUNTRIES } from '../../src/lib/phone/countries';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
 import { CUSTOM_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
@@ -229,6 +230,13 @@ function idsOf(value: unknown, field: string): string[] {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const E164 = /^\+[1-9]\d{7,14}$/;
+
+/** A number someone gives now (the server's NewPhone): E.164 with a calling code that a country uses. */
+function newPhone(value: unknown, field: string): string {
+  const phone = str(value, field);
+  if (!E164.test(phone) || !PHONE_COUNTRIES.some((country) => phone.startsWith(`+${country.callingCode}`))) throw new MockError('INVALID_ARGUMENT', { fields: [field] });
+  return phone;
+}
 
 export class MockApi {
   private readonly scenarioBySlug = new Map<string, Scenario>();
@@ -652,8 +660,7 @@ export class MockApi {
     const profile = this.profile(slug);
     const client = (typeof input['client'] === 'object' && input['client'] !== null ? input['client'] : {}) as Partial<CreateBookingRequest['client']>;
     const name = str(client.name, 'client.name');
-    const phone = str(client.phone, 'client.phone');
-    if (!E164.test(phone)) throw new MockError('INVALID_ARGUMENT', { fields: ['client.phone'] });
+    const phone = newPhone(client.phone, 'client.phone');
     const locale = str(client.locale, 'client.locale');
     const email = typeof client.email === 'string' ? client.email.trim().toLowerCase() : undefined;
     const note = input['note'];
@@ -746,12 +753,11 @@ export class MockApi {
       slug,
       ...(typeof input['serviceId'] === 'string' ? { serviceId: input['serviceId'] } : {}),
       name: str(input['name'], 'name'),
-      phone: str(input['phone'], 'phone'),
+      phone: newPhone(input['phone'], 'phone'),
       locale: str(input['locale'], 'locale'),
       dayFrom: localDate(input['dayFrom'], 'dayFrom'),
       dayTo: localDate(input['dayTo'], 'dayTo'),
     };
-    if (!E164.test(entry.phone)) throw new MockError('INVALID_ARGUMENT', { fields: ['phone'] });
     for (const forbidden of ['dateFrom', 'dateTo', 'email', 'note']) if (forbidden in input) throw new MockError('INVALID_ARGUMENT', { fields: [forbidden] });
     const same = this.waitlist.some((item) => item['slug'] === slug && item['phone'] === entry.phone && item['serviceId'] === entry.serviceId && item['dayFrom'] === entry.dayFrom && item['dayTo'] === entry.dayTo);
     if (!same) this.waitlist.push(entry);
@@ -792,10 +798,11 @@ export class MockApi {
   confirmPresence(input: Json, now = Date.now()): Json {
     this.maybeFail('confirmPresence');
     const booking = this.active(this.bookingByToken(input['token'], now), now);
-    booking.clientConfirmedAt = iso(now);
     const client = input['client'] as { email?: string; phone?: string } | undefined;
+    const phone = client?.phone === undefined ? undefined : newPhone(client.phone, 'client.phone');
+    booking.clientConfirmedAt = iso(now);
     if (client?.email) booking.client.email = client.email;
-    if (client?.phone) booking.client.phone = client.phone;
+    if (phone !== undefined) booking.client.phone = phone;
     return {
       clientConfirmedAt: booking.clientConfirmedAt,
       ...(booking.client.email ? { email: booking.client.email } : {}),
@@ -1127,7 +1134,7 @@ export class MockApi {
       startsAt: start,
       endsAt: start + minutes * MINUTE,
       durationMinutes: minutes,
-      client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511987654321', email: input.email ?? 'helena@example.com', locale: 'en' },
+      client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511912345678', email: input.email ?? 'helena@example.com', locale: 'en' },
       policy: { ...profile.policy, ...input.policy },
       ...(input.noShow === undefined ? {} : { noShow: input.noShow }),
       ...(input.atClientHome === true ? { atClientHome: true as const } : {}),

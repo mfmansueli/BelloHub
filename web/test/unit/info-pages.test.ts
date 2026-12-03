@@ -11,6 +11,7 @@ import { isValidSlug, parseRoute, routePath, type Route } from '../../src/app/ro
 import { LOCALE_IDS } from '../../src/lib/locales';
 import { hasLegal, SUPPORT_EMAIL } from '../../src/legal';
 import { supportMailto } from '../../src/routes/info/HelpPage';
+import { loadLicenses } from '../../src/lib/phone/licenses';
 import { offersInfoPage } from '../../src/routes/info/InfoLinks';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -34,6 +35,10 @@ describe('the info pages', () => {
   it('keep the /legal/terms and /legal/privacy addresses of the first store drafts', () => {
     expect(parseRoute('/legal/terms')).toEqual({ kind: 'terms' });
     expect(parseRoute('/legal/privacy')).toEqual({ kind: 'privacy' });
+    // The license texts (decision R) share the reserved word, so no professional's address is taken.
+    expect(parseRoute('/legal/licenses')).toEqual({ kind: 'licenses' });
+    expect(routePath({ kind: 'licenses' })).toBe('/legal/licenses');
+    expect(parseRoute('/licenses')).toEqual({ kind: 'slug', slug: 'licenses', step: 'home' });
     expect(parseRoute('/legal')).toEqual({ kind: 'notFound' });
     expect(parseRoute('/legal/help')).toEqual({ kind: 'notFound' });
     expect(parseRoute('/legal/terms/x')).toEqual({ kind: 'notFound' });
@@ -59,6 +64,20 @@ describe('the help page', () => {
     const link = supportMailto('support@example.com', 'Bello Hub: Help & support');
     expect(link).toBe('mailto:support@example.com?subject=Bello%20Hub%3A%20Help%20%26%20support');
     expect(link).not.toContain('body=');
+  });
+});
+
+describe('the license texts', () => {
+  const answer = (body: string, type: string): Response => new Response(body, { headers: { 'Content-Type': type } });
+
+  it('are the text file of the site, and never the page the site answers for a missing file', async () => {
+    expect(await loadLicenses(() => Promise.resolve(answer('MIT', 'text/plain; charset=utf-8')))).toBe('MIT');
+    await expect(loadLicenses(() => Promise.resolve(answer('<!doctype html>', 'text/html; charset=utf-8')))).rejects.toThrow();
+  });
+
+  it('name both libraries', () => {
+    const text = readFileSync(resolve(here, '../../public/phone/licenses.txt'), 'utf8');
+    for (const word of ['libphonenumber-js', 'MIT', 'Apache License']) expect(text).toContain(word);
   });
 });
 

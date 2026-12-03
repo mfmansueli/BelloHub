@@ -5,13 +5,12 @@
 import type { JSX } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 
-import { ApiError } from '../../api/errors';
 import { api } from '../../api/client';
 import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
 import { useFormHistory } from '../../app/formHistory';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
-import { SealError, type Feeling } from '../../crypto/envelope';
+import type { Feeling } from '../../crypto/envelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
@@ -21,9 +20,13 @@ import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../compon
 import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
 import { whatsAppUrl } from '../../lib/whatsapp';
-import { useI18n } from '../../i18n';
+import { useI18n, type Translate } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { reencodePhoto, type EncodedPhoto } from '../../lib/image';
+import type { AnswerLine } from '../form/answerLines';
+import { LinkEnded } from '../form/LinkEnded';
+import { sendOutcome, type LinkEnd } from '../form/sendOutcome';
+import { useStepFocus } from '../form/useStepFocus';
 
 const FEELINGS: readonly { value: Feeling; key: string; tone: 'good' | 'okay' | 'irritated' | 'reaction' }[] = [
   { value: 'good', key: 'cl5.good', tone: 'good' },
@@ -43,6 +46,16 @@ export function CheckInPage({ token }: { token: string }): JSX.Element {
   );
 }
 
+/** What she wrote, as words, for the end of a link that closed meanwhile. */
+function checkInLines(t: Translate, feeling: Feeling | null, note: string): AnswerLine[] {
+  const chosen = FEELINGS.find((option) => option.value === feeling);
+  const written = note.trim();
+  return [
+    ...(chosen === undefined ? [] : [{ key: 'feeling', question: t('cl5.title'), answer: t(chosen.key) }]),
+    ...(written === '' ? [] : [{ key: 'note', question: t('cl5.anything'), answer: written }]),
+  ];
+}
+
 function CheckIn({ token, context }: { token: string; context: FormContext }): JSX.Element {
   const { t } = useI18n();
   const pro = context.professional;
@@ -55,6 +68,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
   const [done, setDone] = useState<Feeling | null>(null);
+  const [ended, setEnded] = useState<LinkEnd | null>(null);
   const envelope = useRef<SealedEnvelope | null>(null);
   // The key the answer is sealed to: the page's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
@@ -70,7 +84,17 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
       envelope.current = null;
     },
   });
-  useDocumentTitle(done === null ? t('cl5.title') : t('cl5.thanks', { name: context.client.firstName }));
+  useStepFocus(ended === null ? 'checkin' : 'ended');
+  useDocumentTitle(ended !== null ? null : done === null ? t('cl5.title') : t('cl5.thanks', { name: context.client.firstName }));
+
+  if (ended !== null) {
+    return (
+      <>
+        <LinkEnded professional={pro} link="booking" end={ended} answers={checkInLines(t, feeling, note)} />
+        <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />
+      </>
+    );
+  }
 
   if (!context.checkIn.available) {
     return (
@@ -147,9 +171,13 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
       setDone(feeling);
       steps.finish();
     } catch (error) {
-      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
-      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
-      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      const outcome = sendOutcome(error, 'booking');
+      if (outcome.kind === 'key') setSealFailed(true);
+      else if (outcome.kind === 'ended') {
+        // Trying again cannot work: what happened, and what she wrote kept on the screen.
+        setEnded(outcome.end);
+        steps.end();
+      } else setFailure(outcome.kind === 'retry' ? outcome.error : error);
     } finally {
       setBusy(false);
     }

@@ -122,7 +122,7 @@ function base(slug: string, inboxKey: InboxKey, overrides: Partial<WireProfile> 
     slug,
     displayName: 'Maria Beauty',
     businessName: 'Studio Maria',
-    whatsappE164: '+5511987654321',
+    whatsappE164: '+5511912345678',
     locales: [...LOCALE_IDS],
     regionCode: 'BR',
     timeZoneID: 'America/Sao_Paulo',
@@ -168,7 +168,7 @@ function withoutWhatsApp(profile: WireProfile): WireProfile {
 }
 
 export function scenarios(): Scenario[] {
-  const known = ['+5511900000099'];
+  const known = ['+551123456789'];
   return [
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
@@ -217,7 +217,7 @@ export function scenarios(): Scenario[] {
       slug: 'maria-noshow',
       profile: (key) => base('maria-noshow', key),
       knownClients: known,
-      noShow: { '+5511900000001': 'approveNewBookings', '+5511900000002': 'pauseOnline', '+5511900000003': 'stopped' },
+      noShow: { '+5511961234567': 'approveNewBookings', '+551131234567': 'pauseOnline', '+5555991234567': 'stopped' },
     },
     {
       // WEB-19: a page with nothing to book online yet.

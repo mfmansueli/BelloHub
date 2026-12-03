@@ -22,8 +22,8 @@ import { Sheet } from '../../components/Sheet';
 import { NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
-import { isEmail } from '../../lib/email';
-import { maskEmail, normalizePhone, phoneRegion } from '../../lib/phone';
+import { isEmail, maskEmail } from '../../lib/email';
+import { hasWhatsApp } from '../../lib/whatsapp';
 import { submitUnverified } from './submit';
 import { useVerification } from './useVerification';
 
@@ -39,7 +39,6 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
     if (redirect) navigate(slugRoute(profile.slug, 'you'), true);
   }, [redirect, profile.slug]);
 
-  const phone = normalizePhone(draft.phoneInput, phoneRegion(draft.phoneCountry));
   const email = draft.email.trim();
   const verification = useVerification({ email, slug: profile.slug, locale, purpose: 'booking', holdKey: draft.holdKey });
 
@@ -51,12 +50,14 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
   const [sendingWa, setSendingWa] = useState(false);
   const [waFailure, setWaFailure] = useState<unknown>(null);
 
-  if (redirect || !phone.ok) return null;
+  // Nothing is drawn only on the way to Bk-5 (a draft without a checked number goes there, with its text).
+  if (redirect || draft.phoneE164 === null) return null;
+  const { phoneE164 } = draft;
 
   const via = t('bk6.viaEmail', { email: ltr(maskEmail(email)) });
   // The way out appears once the first wait is over (or she already asked again): never before a code had a chance.
   const offersHelp = verification.resends > 0 || (verification.status !== 'sending' && verification.seconds === 0);
-  const canConfirmOnWhatsApp = profile.whatsappE164 !== undefined;
+  const canConfirmOnWhatsApp = hasWhatsApp(profile.whatsappE164);
 
   const codeError = ((): string | undefined => {
     switch (verification.error?.code) {
@@ -97,7 +98,7 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
     setEditing(false);
     setCode('');
     if (next.toLowerCase() === email.toLowerCase()) return;
-    dispatch({ type: 'setDetails', name: draft.name, phoneCountry: draft.phoneCountry, phoneInput: draft.phoneInput, email: next });
+    dispatch({ type: 'setDetails', name: draft.name, phoneCountry: draft.phoneCountry, phoneInput: draft.phoneInput, phoneE164, email: next });
   };
 
   const confirmOnWhatsApp = async (): Promise<void> => {

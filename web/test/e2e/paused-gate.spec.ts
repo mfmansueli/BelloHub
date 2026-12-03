@@ -15,7 +15,7 @@ async function rememberDevice(page: Page, slug: string, device: { token: string;
 test.describe('the paused gate before the code (JOURNEY-08)', () => {
   test('a client paused at the no-show limit is told on the page, with a message and booking for someone else', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria-noshow');
-    await rememberDevice(page, slug, await mock.seedDevice(slug, DEFAULTS.email, '+5511900000002'));
+    await rememberDevice(page, slug, await mock.seedDevice(slug, DEFAULTS.email, '+551131234567'));
     await open(page, `/${slug}`);
 
     await expect(page.getByTestId('paused-for-you')).toBeVisible();
@@ -27,14 +27,14 @@ test.describe('the paused gate before the code (JOURNEY-08)', () => {
 
   test('a client she stopped by hand is told too', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria-noshow');
-    await rememberDevice(page, slug, await mock.seedDevice(slug, DEFAULTS.email, '+5511900000003'));
+    await rememberDevice(page, slug, await mock.seedDevice(slug, DEFAULTS.email, '+5555991234567'));
     await open(page, `/${slug}`);
     await expect(page.getByTestId('paused-for-you')).toBeVisible();
   });
 
   test('a returning client in good standing sees the usual page', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria-noshow');
-    await rememberDevice(page, slug, await mock.seedDevice(slug, DEFAULTS.email, '+5511987654321'));
+    await rememberDevice(page, slug, await mock.seedDevice(slug, DEFAULTS.email, '+5511912345678'));
     await open(page, `/${slug}`);
     await expect(page.getByTestId('book')).toBeVisible();
     await expect(page.getByTestId('paused-for-you')).toHaveCount(0);

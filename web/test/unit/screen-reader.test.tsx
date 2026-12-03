@@ -4,6 +4,8 @@
 // the real page talks to the in-process mock API. It checks that every step announces its heading, that a field left
 // empty is announced as an error, that the chosen time is said as pressed, and that the confirmation is spoken. A
 // nightly run with the real VoiceOver on macOS is the optional next step (§5, after launch).
+import { readFileSync } from 'node:fs';
+
 import { virtual } from '@guidepup/virtual-screen-reader';
 import { render } from 'preact';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -64,7 +66,12 @@ async function heard(phrase: string): Promise<number> {
 beforeAll(async () => {
   mock = await startMock(0, null);
   const { port } = mock.server.address() as { port: number };
-  globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => realFetch(new URL(String(input), `http://127.0.0.1:${port}`), init);
+  globalThis.fetch = (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+    const path = String(input);
+    // The mock serves no built site here, so the telephone data comes from the folder the site is built from.
+    if (path.startsWith('/phone/')) return Promise.resolve(new Response(readFileSync(`${process.cwd()}/public${path}`), { headers: { 'Content-Type': 'application/json' } }));
+    return realFetch(new URL(path, `http://127.0.0.1:${port}`), init);
+  };
   // jsdom has no scrolling; the page only asks for it to bring things into view.
   window.scrollTo = (): void => undefined;
   window.history.replaceState(null, '', `/${SLUG}`);
@@ -109,8 +116,8 @@ describe('the booking flow with a screen reader', () => {
     await click('send-code');
     const error = await heard(english('bk5.err.name'));
     await type('name', 'Helena Duarte');
-    await type('phone', '11 98765 4321');
-    if (byTestId('confirm-phone') !== null) await type('confirm-phone', '11 98765 4321');
+    await type('phone', '11 91234 5678');
+    if (byTestId('confirm-phone') !== null) await type('confirm-phone', '11 91234 5678');
     await type('email', 'helena@example.com');
     if (byTestId('confirm-email') !== null) await type('confirm-email', 'helena@example.com');
     await click('send-code');

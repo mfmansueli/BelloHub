@@ -5,6 +5,7 @@
 // visit is always the server's answer (`atClientHome` of createBooking and getBooking), never the draft alone.
 
 import type { ProfessionalLite, VisitMode } from '../../api/types';
+import { hasWhatsApp } from '../../lib/whatsapp';
 
 type Place = Pick<ProfessionalLite, 'visitMode' | 'city' | 'serviceArea'>;
 
@@ -65,10 +66,10 @@ export function isHomeVisit(answer: { readonly atClientHome?: true } | null | un
 
 /** Bk-2's info line: she messages on WhatsApp only when her page has the number. */
 export function homeNoteKey(pro: Pick<ProfessionalLite, 'whatsappE164'>): 'where.homeNote' | 'where.homeNoteNoWhatsApp' {
-  return pro.whatsappE164 === undefined ? 'where.homeNoteNoWhatsApp' : 'where.homeNote';
+  return hasWhatsApp(pro.whatsappE164) ? 'where.homeNote' : 'where.homeNoteNoWhatsApp';
 }
 
 /** The line under "At your home" on Bk-8, Bk-10 and Bk-9. */
 export function addressNextKey(pro: Pick<ProfessionalLite, 'whatsappE164'>): 'where.addressNext' | 'where.addressNextNoWhatsApp' {
-  return pro.whatsappE164 === undefined ? 'where.addressNextNoWhatsApp' : 'where.addressNext';
+  return hasWhatsApp(pro.whatsappE164) ? 'where.addressNext' : 'where.addressNextNoWhatsApp';
 }

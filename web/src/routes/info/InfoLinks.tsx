@@ -9,7 +9,7 @@ import { useI18n, useT } from '../../i18n';
 import { hasLegal } from '../../legal';
 import type { LocaleId } from '../../lib/locales';
 
-export type InfoPage = 'privacy' | 'terms' | 'help' | 'accessibility' | 'impressum';
+export type InfoPage = 'privacy' | 'terms' | 'help' | 'accessibility' | 'impressum' | 'licenses';
 
 const PAGES: readonly { readonly page: InfoPage; readonly key: string }[] = [
   { page: 'help', key: 'info.link.help' },
@@ -17,6 +17,7 @@ const PAGES: readonly { readonly page: InfoPage; readonly key: string }[] = [
   { page: 'terms', key: 'info.link.terms' },
   { page: 'accessibility', key: 'info.link.accessibility' },
   { page: 'impressum', key: 'info.link.impressum' },
+  { page: 'licenses', key: 'info.link.licenses' },
 ];
 
 /** Whether a page is offered in this language: the Impressum only where its text exists (German), the rest always. */

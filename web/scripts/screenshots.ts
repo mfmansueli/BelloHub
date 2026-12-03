@@ -67,16 +67,18 @@ await page.locator('[data-testid^="slot-"]').first().click();
 await page.getByTestId('continue').click();
 await page.waitForSelector('[data-testid="name"]');
 await page.getByTestId('name').fill('Helena Duarte');
-await page.getByTestId('phone').fill('11 98765 4321');
+await page.getByTestId('phone').fill('11 91234 5678');
 if (await page.getByTestId('confirm-phone').isVisible()) {
-  await page.getByTestId('confirm-phone').fill('11 98765 4321');
+  await page.getByTestId('confirm-phone').fill('11 91234 5678');
 }
 await page.getByTestId('email').fill('helena@example.com');
 if (await page.getByTestId('confirm-email').isVisible()) {
   await page.getByTestId('confirm-email').fill('helena@example.com');
 }
-await page.getByTestId('guest-name-0').fill('Ana');
 await shot('bk5-you');
+await page.getByTestId('phone-country').click();
+await shot('bk5-countries');
+await page.keyboard.press('Escape');
 await page.getByTestId('send-code').click();
 await page.waitForSelector('[data-testid="code"]');
 await page.getByTestId('code').fill('123456');

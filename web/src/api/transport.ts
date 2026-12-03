@@ -1,4 +1,4 @@
-// The only place that calls `fetch`. Every function is a Firebase callable spoken by hand (API.md section 1, "Web"):
+// The only place that calls the server's functions (lib/phone reads two kinds of static file of our own site). Every function is a Firebase callable spoken by hand (API.md section 1, "Web"):
 //
 //   POST <base>/<name>      { "data": <request> }        -> 200 { "result": <response> }
 //                                                        -> 4xx/5xx { "error": { "status", "message": CODE, "details"? } }

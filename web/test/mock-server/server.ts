@@ -145,7 +145,7 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       case '/__test/seed':
         return send(response, 200, api.seedBooking(body as never));
       case '/__test/seed-portal':
-        return send(response, 200, { portalToken: api.seedPortal(String(body['slug']), String(body['name'] ?? 'Ana'), String(body['phone'] ?? '+5511987654321'), (body['mode'] as 'direct' | 'approval' | 'paused' | undefined) ?? 'direct') });
+        return send(response, 200, { portalToken: api.seedPortal(String(body['slug']), String(body['name'] ?? 'Ana'), String(body['phone'] ?? '+5511912345678'), (body['mode'] as 'direct' | 'approval' | 'paused' | undefined) ?? 'direct') });
       case '/__test/seed-offer':
         return send(response, 200, api.seedOffer(String(body['slug']), { expired: body['expired'] === true }));
       case '/__test/seed-device':
@@ -194,7 +194,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
     let file = join(distDirectory, requested);
     const isAsset = /\.[a-z0-9]+$/i.test(requested);
     if (!file.startsWith(distDirectory) || !existsSync(file) || statSync(file).isDirectory()) {
-      if (isAsset) {
+      // Hosting answers index.html with 200 for any missing file. The tests want a plain 404 for the build's own files,
+      // but the telephone data must survive what Hosting really does.
+      if (isAsset && !requested.startsWith('/phone/')) {
         response.writeHead(404, { 'Content-Type': 'text/plain' });
         response.end('not found');
         return;

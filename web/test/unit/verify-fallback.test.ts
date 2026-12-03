@@ -105,7 +105,7 @@ describe('trusted device storage', () => {
 });
 
 describe('the booking machine with a trusted device', () => {
-  const details: BookingEvent = { type: 'setDetails', name: 'Helena Duarte', phoneCountry: 'BR', phoneInput: '11 98765 4321', email: 'helena@example.com' };
+  const details = { type: 'setDetails', name: 'Helena Duarte', phoneCountry: 'BR', phoneInput: '11 91234 5678', phoneE164: '+5511912345678', email: 'helena@example.com' } as const;
 
   function atYou(): BookingState {
     return [
@@ -146,7 +146,7 @@ describe('the request of "Confirm on WhatsApp"', () => {
     const state = [
       { type: 'chooseService', serviceId: 'brazilian', addOnIds: [] },
       { type: 'chooseSlot', startsAt: '2026-10-02T13:00:00Z', holdExpiresAt: null },
-      { type: 'setDetails', name: ' Helena Duarte ', phoneCountry: 'BR', phoneInput: '11 98765 4321', email: 'helena@example.com' },
+      { type: 'setDetails', name: ' Helena Duarte ', phoneCountry: 'BR', phoneInput: '11 91234 5678', phoneE164: '+5511912345678', email: 'helena@example.com' },
     ].reduce<BookingState>((current, event) => reduce(current, event as BookingEvent), initialState(emptyDraft('maria', 'BR', 'key')));
 
     const request = buildCreateRequest({ slug: 'maria' } as PublicProfile, state, 'pt-BR', { note: '' }, { method: 'whatsapp' });
@@ -154,8 +154,16 @@ describe('the request of "Confirm on WhatsApp"', () => {
     expect(request).toMatchObject({
       slug: 'maria',
       verification: { method: 'whatsapp' },
-      client: { name: 'Helena Duarte', phone: '+5511987654321', email: 'helena@example.com', locale: 'pt-BR' },
+      client: { name: 'Helena Duarte', phone: '+5511912345678', email: 'helena@example.com', locale: 'pt-BR' },
     });
     expect(request).not.toHaveProperty('note');
+  });
+
+  it('is not made from a number that was not checked, whatever the text says', () => {
+    const draft = { ...emptyDraft('maria', 'BR', 'key'), serviceId: 'brazilian', startsAt: '2026-10-02T13:00:00Z', name: 'Helena Duarte', phoneInput: '11 91234 5678', email: 'helena@example.com' };
+    const ask = (phoneE164: string | null): unknown => buildCreateRequest({ slug: 'maria' } as PublicProfile, initialState({ ...draft, phoneE164 }), 'pt-BR', { note: '' }, { method: 'whatsapp' });
+    expect(ask(null)).toBeNull();
+    expect(ask('5511912345678')).toBeNull();
+    expect(ask('+5511912345678')).not.toBeNull();
   });
 });
