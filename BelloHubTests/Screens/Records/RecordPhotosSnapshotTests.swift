@@ -32,10 +32,11 @@ struct RecordPhotosSnapshotTests {
         return ClientPhotoVisitGroup(
             visit: visit, photos: photos, day: context.formatters.shortDate(TestClock.days(-1)), onOpenVisit: {},
             onCreatePost: comparing ? nil : {},
-            tile: { photo, aspect in
+            isSingle: kinds.count == 1 && !comparing, caption: { $0.kind.title.resolved(in: context.locale) },
+            tile: { photo, aspect, showsKind in
                 RecordPhotoTile(
-                    photo: photo, aspect: aspect, pick: comparing ? .open : nil, label: Text(photo.kind.title),
-                    identifier: "tile", load: { _ in nil }, onTap: {}
+                    photo: photo, aspect: aspect, showsKind: showsKind, pick: comparing ? .open : nil,
+                    label: Text(photo.kind.title), identifier: "tile", load: { _ in nil }, onTap: {}
                 )
             }
         )

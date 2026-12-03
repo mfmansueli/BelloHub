@@ -24,9 +24,7 @@ struct RecordThumbnail: View {
             } else {
                 ZStack {
                     Palette.sunken
-                    Image(icon: didFail ? .alert : .image)
-                        .iconFont((size ?? 60) / 3)
-                        .foregroundStyle(didFail ? Palette.coralText : Palette.ink2)
+                    if didFail { failed } else { waiting }
                 }
             }
         }
@@ -38,5 +36,26 @@ struct RecordThumbnail: View {
             didFail = data == nil
         }
         .accessibilityHidden(true)
+    }
+
+    private var waiting: some View {
+        Image(icon: .image).iconFont((size ?? 60) / 3).foregroundStyle(Palette.ink2)
+    }
+
+    /// With its words where they fit: a small square has only the sign.
+    private var failed: some View {
+        ViewThatFits {
+            VStack(spacing: Spacing.xs) {
+                failureSign
+                Text("clientRecord.photos.didNotOpen").font(Typography.footnote).fixedSize()
+            }
+            .padding(Spacing.xs)
+            failureSign
+        }
+        .foregroundStyle(Palette.coralText)
+    }
+
+    private var failureSign: some View {
+        Image(icon: .alert).iconFont((size ?? 60) / 3)
     }
 }

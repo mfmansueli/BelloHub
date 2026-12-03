@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// What she can make of the record's photos: Compare and, once there is a result to show, "Create post" with the latest
-/// before and after (D143q). The two have the same rank: side by side while both fit on one line, one under the other
-/// when they do not. Compare stands alone at the trailing edge until then.
+/// before and after (D143q), in orange (D161 P1). Side by side while both fit on one line, one under the other when
+/// they do not. Compare stands alone at the trailing edge until then.
 struct ClientPhotosCompareBar: View {
     /// Nil while she has no before and after.
     let latestPost: PhotoPostRequest?
@@ -24,7 +24,8 @@ struct ClientPhotosCompareBar: View {
                 compare { pairedLabel }
                     .fittingRowFlexible()
                 CreatePostButton(
-                    context: latestPost.photos.map(describe), identifier: "clientRecord.photos.createLatestPost"
+                    context: latestPost.photos.map(describe), identifier: "clientRecord.photos.createLatestPost",
+                    rank: .primary
                 ) { onCreatePost(latestPost) }
                     .fittingRowFlexible()
             }

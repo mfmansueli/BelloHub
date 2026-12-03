@@ -34,11 +34,13 @@ struct ClientPlansSection: View {
                 ForEach(snapshot.pastPlans) { entry in pastRow(entry) }
             }
         } label: {
-            Text(LocalizedStringResource(
+            ListRowContent(title: Text(LocalizedStringResource(
                 "clientProfile.plans.past", defaultValue: "Past plans (\(snapshot.pastPlans.count))"
-            ).localized(in: locale))
-            .font(Typography.bodyStrong)
-            .foregroundStyle(Palette.ink)
+            ).localized(in: locale))) {
+                if !showsPast, let newest = snapshot.pastPlans.first {
+                    Text(spoken: ended(newest), locale: locale)
+                }
+            }
             .frame(minHeight: Spacing.touchTarget)
         }
         .tint(Palette.ink2)

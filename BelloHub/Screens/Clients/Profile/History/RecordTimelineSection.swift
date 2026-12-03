@@ -24,7 +24,7 @@ struct RecordTimelineSection: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if items.isEmpty && unlinkedPhotos.isEmpty && next == nil {
                 EmptyState(
-                    icon: .document, title: "clientRecord.history.empty.title",
+                    icon: .history, title: "clientRecord.history.empty.title",
                     message: "clientRecord.history.empty.message"
                 )
                 .accessibilityIdentifier("clientRecord.history.empty")

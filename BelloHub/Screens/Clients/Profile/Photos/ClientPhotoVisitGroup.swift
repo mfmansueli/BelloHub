@@ -18,9 +18,14 @@ struct ClientPhotoVisitGroup: View {
     let onOpenVisit: () -> Void
     /// Nil while she picks photos to compare, and for the visit whose result is already at the top.
     let onCreatePost: (() -> Void)?
-    let tile: (Photo, CGFloat) -> RecordPhotoTile
+    /// Her only photo: the width of the screen, named under it.
+    var isSingle = false
+    var caption: (Photo) -> String = { _ in "" }
+    let tile: (Photo, CGFloat, Bool) -> RecordPhotoTile
 
     @Environment(\.locale) private var locale
+
+    private static let singleAspect: CGFloat = 4 / 5
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -30,11 +35,23 @@ struct ClientPhotoVisitGroup: View {
                 identifier: "clientRecord.photos.openVisit.\(visit.id.uuidString)",
                 opening: .init(hint: Text("clientRecord.visit.openHint"), perform: onOpenVisit)
             )
-            PhotoTileGrid { ForEach(photos) { photo in tile(photo, 1) } }
+            if isSingle {
+                ForEach(photos) { photo in
+                    tile(photo, Self.singleAspect, false)
+                    Text(spoken: caption(photo), locale: locale)
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .frame(maxWidth: .infinity)
+                        // The photo already says both.
+                        .accessibilityHidden(true)
+                }
+            } else {
+                PhotoTileGrid { ForEach(photos) { photo in tile(photo, 1, true) } }
+            }
             if let onCreatePost {
                 CreatePostButton(
                     context: [visit.record.serviceName, day],
-                    identifier: "clientRecord.photos.createPost.\(visit.id.uuidString)", isLink: true,
+                    identifier: "clientRecord.photos.createPost.\(visit.id.uuidString)", rank: .link,
                     action: onCreatePost
                 )
             }

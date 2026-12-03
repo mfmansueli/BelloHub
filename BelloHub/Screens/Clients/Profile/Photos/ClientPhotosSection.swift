@@ -28,9 +28,6 @@ struct ClientPhotosSection: View {
     @State private var picked: [Photo] = []
     @Environment(\.locale) private var locale
 
-    /// A single photo stands tall.
-    private static let singleAspect: CGFloat = 4 / 5
-
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             if timeline.photos.isEmpty {
@@ -70,8 +67,8 @@ struct ClientPhotosSection: View {
                 Text(LocalizedStringResource(
                     "clientRecord.photos.pickTwo", defaultValue: "Pick two photos (\(picked.count) of 2)"
                 ).localized(in: locale))
-                    .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
             }
         } else if timeline.photos.count > 1 {
@@ -100,9 +97,9 @@ struct ClientPhotosSection: View {
     @ViewBuilder
     private var groupList: some View {
         let groups = shownGroups
-        if groups.isEmpty, kind != nil {
+        if groups.isEmpty, let kind {
             SectionHeader(
-                title: Text("clientRecord.section.photos"), trailing: .control(AnyView(filterMenu)), placement: .inline
+                title: Text(kind.title), trailing: .control(AnyView(filterMenu)), placement: .inline
             )
             Text("clientRecord.photos.noneOfKind")
                 .font(Typography.meta)
@@ -156,7 +153,8 @@ struct ClientPhotosSection: View {
                 visit: visit, photos: group.photos,
                 day: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
                 filter: filter, onOpenVisit: { actions.openVisit(visit) }, onCreatePost: createPost(visit, group),
-                tile: { tile($0, aspect: timeline.photos.count == 1 ? Self.singleAspect : $1) }
+                isSingle: timeline.photos.count == 1, caption: caption,
+                tile: { photo, aspect, showsKind in tile(photo, aspect: aspect, showsKind: showsKind) }
             )
         } else {
             VStack(alignment: .leading, spacing: Spacing.sm) {

@@ -271,6 +271,22 @@
    "المحفوظات"
   ],
   [
+   "clientRecord.documents.reviewDue",
+   "Client record, Documents: amber line at the top when the health form should be asked again. %@ is a date.",
+   "Health form: review was due on %@",
+   "Formulário de saúde: revisão venceu em %@",
+   "Formulário de saúde: revisão em falta desde %@",
+   "Formulario de salud: la revisión venció el %@",
+   "Formulario de salud: la revisión venció el %@",
+   "Modulo salute: revisione scaduta il %@",
+   "Formulaire de santé : révision due le %@",
+   "Gesundheitsformular: Überprüfung war am %@ fällig",
+   "Sağlık formu: gözden geçirme tarihi %@ idi",
+   "Formulir kesehatan: tinjauan jatuh tempo %@",
+   "स्वास्थ्य फ़ॉर्म: समीक्षा की तारीख़ %@ थी",
+   "نموذج الصحة: كان موعد المراجعة في %@"
+  ],
+  [
    "clientRecord.documents.waiting",
    "Client record, Documents: title over the form links with no answer yet.",
    "Waiting for an answer",
@@ -301,6 +317,22 @@
    "Persetujuan foto ditandatangani.",
    "फ़ोटो की सहमति पर दस्तख़त हो चुके हैं।",
    "تم توقيع الموافقة على الصور."
+  ],
+  [
+   "clientRecord.photos.didNotOpen",
+   "On a photo tile whose picture could not be read.",
+   "Didn’t open",
+   "Não abriu",
+   "Não abriu",
+   "No abrió",
+   "No se abrió",
+   "Non si è aperta",
+   "Échec d’ouverture",
+   "Nicht geöffnet",
+   "Açılmadı",
+   "Tidak terbuka",
+   "नहीं खुली",
+   "لم تُفتح"
   ],
   [
    "clientRecord.timeline.checkin.title",

@@ -22,6 +22,7 @@ struct ClientDocumentsSection: View {
 
     @State private var health: ClientHealthViewModel
     @State private var showsAdd = false
+    @Environment(\.locale) private var locale
 
     init(
         forms: [HealthForm], formatters: Formatters, health: @autoclosure () -> ClientHealthViewModel,
@@ -89,7 +90,7 @@ struct ClientDocumentsSection: View {
 
     @ViewBuilder
     private func list(_ groups: ClientDocumentGroups) -> some View {
-        if isReviewDue { reviewLine.padding(Spacing.md).belloCard() }
+        if case .due(let dueAt)? = health.reviewStatus { reviewDue(dueAt) }
         if !groups.waiting.isEmpty {
             SectionHeader(title: Text("clientRecord.documents.waiting"), placement: .inline)
             card(groups.waiting)
@@ -118,6 +119,21 @@ struct ClientDocumentsSection: View {
     }
 
     private var isReviewDue: Bool { health.reviewStatus?.isDue == true }
+
+    /// Amber, at the top: the form to ask for again. It opens the one she has.
+    private func reviewDue(_ dueAt: Date) -> some View {
+        let words = LocalizedStringResource(
+            "clientRecord.documents.reviewDue",
+            defaultValue: "Health form: review was due on \(formatters.shortDate(dueAt))"
+        )
+        return ActionLine(
+            text: Text(words.localized(in: locale)), isFilled: true, identifier: "clientRecord.documents.review"
+        ) {
+            if let newest = forms.max(by: { ($0.signedAt ?? .distantPast) < ($1.signedAt ?? .distantPast) }) {
+                actions.openForm(newest.id)
+            }
+        }
+    }
 
     private var reviewLine: some View {
         HealthReviewLine(months: health.reviewMonths, status: health.reviewStatus, formatters: formatters)
