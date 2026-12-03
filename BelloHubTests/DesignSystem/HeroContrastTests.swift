@@ -72,6 +72,14 @@ struct HeroContrastTests {
         }
     }
 
+    @Test("The edge of a chip or a row on the hero keeps 3:1 at every point of the surface")
+    func raisedEdgeIsVisible() {
+        for point in Self.worstPoints {
+            let ratio = ContrastRatio.between(UIColor(HeroPalette.raisedEdge), point.color)
+            #expect(ratio >= 3, "raised edge on \(point.name) is \(ratio):1")
+        }
+    }
+
     @Test("A count ring's arc keeps 3:1 at every point of the surface, at both ends of its gradient")
     func countRingArcIsVisible() {
         for stop in [HeroPalette.ringStart, HeroPalette.ringEnd] {

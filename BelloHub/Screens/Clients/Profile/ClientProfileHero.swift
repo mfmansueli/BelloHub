@@ -14,7 +14,7 @@ import SwiftUI
 ///
 /// D128: the hero is the record's, on today's structure: the mist drifts as on Home (`HeroCard(isAnimated:)`, still
 /// after a minute, with Reduce Motion or Low Power Mode); under the name, how long she has been a client and how
-/// many visits; and the latest form link's status as a chip that opens it (FORMS-B fills `link`). D138: no written
+/// many visits; and the latest form link's status as a row that opens it (FORMS-B fills `link`). D138: no written
 /// phone or e-mail here, since Message and Call already reach her; the number is in Information › Contact (copyable)
 /// and is the hint VoiceOver reads on Message and Call.
 struct ClientProfileHero: View {
@@ -28,7 +28,7 @@ struct ClientProfileHero: View {
     /// "Client since Mar 2025" and the visits she came to.
     var visits: Int = 0
     var formatters: Formatters?
-    /// The latest form link sent to her, and where its status opens; nil hides the chip.
+    /// The latest form link sent to her, and where its status opens; nil hides the row.
     var link: ClientFormLinkStatus?
     var onOpenLink: (() -> Void)?
 
@@ -54,12 +54,10 @@ struct ClientProfileHero: View {
                         since
                     }
                 }
-                if !chips.isEmpty || link != nil {
-                    FlowLayout {
-                        ForEach(chips, id: \.self) { chip in chipView(chip) }
-                        if let link { linkChip(link) }
-                    }
+                if !chips.isEmpty {
+                    FlowLayout { ForEach(chips, id: \.self) { chip in chipView(chip) } }
                 }
+                if let link { linkRow(link) }
                 actions
             }
         }
@@ -91,24 +89,30 @@ struct ClientProfileHero: View {
         }
     }
 
-    /// "Health form · Link shared ›": the form link's status, opened with a tap once FORMS-B is in.
-    private func linkChip(_ link: ClientFormLinkStatus) -> some View {
+    /// The form link's status, opened with a tap: a row as wide as the card's content, the form over its state, so a long
+    /// title wraps inside the card and the row's own edge says where it ends.
+    private func linkRow(_ link: ClientFormLinkStatus) -> some View {
         let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
-        let label = "\(BidiIsolate.wrap(link.formTitle)) · \(state.resolved(in: locale))"
         return Button { onOpenLink?() } label: {
-            HStack(spacing: Spacing.xs + Spacing.xxs) {
-                Image(icon: .link).iconFont(11, weight: .semibold).accessibilityHidden(true)
-                Text(verbatim: label).font(Typography.caption)
+            HStack(spacing: Spacing.row) {
+                Image(icon: .link).iconFont(15, weight: .semibold).accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(verbatim: link.formTitle).font(Typography.metaStrong)
+                    Text(state.localized(in: locale)).font(Typography.footnote).foregroundStyle(HeroPalette.ink2)
+                }
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 if onOpenLink != nil {
-                    Image(icon: .forward).iconFont(10, weight: .semibold).accessibilityHidden(true)
+                    Image(icon: .forward).iconFont(13, weight: .semibold).accessibilityHidden(true)
                 }
             }
             .foregroundStyle(HeroPalette.ink)
             .padding(.horizontal, Spacing.row)
-            .frame(minHeight: 28)
-            .background(HeroPalette.raised, in: Capsule())
+            .padding(.vertical, Spacing.sm)
             .frame(minHeight: Spacing.touchTarget)
-            .contentShape(Rectangle())
+            .heroRaised(cornerRadius: Radius.tile)
+            .contentShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         }
         .buttonStyle(.plain)
         .disabled(onOpenLink == nil)
@@ -207,9 +211,12 @@ private struct HeroChip: View {
                     .accessibilityHidden(true)
             }
         }
+        .multilineTextAlignment(.leading)
         .padding(.horizontal, Spacing.row)
+        .padding(.vertical, Spacing.xs)
         .frame(minHeight: 28)
-        .background(HeroPalette.raised, in: Capsule())
+        // A rounded rectangle, not a capsule: a long word of hers wraps onto a second line inside it.
+        .heroRaised(cornerRadius: Radius.control)
         .accessibilityElement(children: .combine)
     }
 
