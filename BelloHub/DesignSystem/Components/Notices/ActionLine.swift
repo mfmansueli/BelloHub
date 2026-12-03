@@ -24,7 +24,7 @@ struct ActionLine: View {
         Button(action: action) {
             ActionLineLabel(text: text, tone: tone, actionTitle: actionTitle)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(hint ?? Text(verbatim: ""))

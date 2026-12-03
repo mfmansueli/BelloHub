@@ -61,7 +61,7 @@ struct ClientPlansSection: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("clientProfile.pastPlan.\(entry.plan.id.uuidString)")
     }

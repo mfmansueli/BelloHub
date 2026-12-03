@@ -48,7 +48,7 @@ struct CustomServiceSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
         }
         .presentationDetents([.large])
         .toastHost(inPresentation: true)

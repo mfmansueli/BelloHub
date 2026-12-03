@@ -31,6 +31,10 @@ struct SegmentGrid<Value: Hashable>: View {
 
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
     @Environment(\.controlSize) private var controlSize
+    @Environment(\.motionPolicy) private var policy
+    /// The one thumb, which slides from the old option to the new as the system's does.
+    @Namespace private var track
+    private static var thumbID: String { "thumb" }
 
     /// The system control's track height and the thumb's inset in it (iOS 26, measured).
     static var trackHeight: CGFloat { 32 }
@@ -53,6 +57,7 @@ struct SegmentGrid<Value: Hashable>: View {
         .background {
             Capsule().fill(SegmentPalette.track).padding(.vertical, reach)
         }
+        .animation(MotionChange.animation(.settle, policy: policy), value: selection)
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: accessibilityTitle))
@@ -100,7 +105,7 @@ struct SegmentGrid<Value: Hashable>: View {
             .padding(.horizontal, Spacing.sm)
             .padding(.vertical, Spacing.xs)
             .frame(maxWidth: .infinity, minHeight: Self.trackHeight - 2 * Self.thumbInset)
-            .background { if selected { thumb } }
+            .background { if selected { thumb.matchedGeometryEffect(id: Self.thumbID, in: track) } }
             .padding(.vertical, reach + Self.thumbInset)
             .contentShape(Rectangle())
         }

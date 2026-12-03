@@ -81,7 +81,7 @@ struct BreakSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .onDisappear { viewModel.dismissSaveError() }
         }
         // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.

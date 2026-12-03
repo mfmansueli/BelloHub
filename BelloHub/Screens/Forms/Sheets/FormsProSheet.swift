@@ -38,7 +38,7 @@ struct FormsProSheet: View {
             }
             .background(Palette.bg)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { actions }
+        .safeAreaInset(edge: .bottom, spacing: 0) { actions.motionBar() }
         .background(Palette.bg)
         // Full height: at the accessibility sizes a half sheet hid the title and the line behind the two buttons.
         .presentationDetents([.large])

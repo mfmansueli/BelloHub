@@ -23,7 +23,7 @@ struct HomePendingRow: View {
                     subtitle: Text("home.today.requests.subtitle"), count: formatters.number(count)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.today.requests")
         case .waitlist(let count):
             NavigationLink(value: AgendaRoute.waitlist) {
@@ -32,13 +32,13 @@ struct HomePendingRow: View {
                     subtitle: Text("home.today.waitlist.subtitle"), count: formatters.number(count)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.today.waitlist")
         case .reminders(let count):
             NavigationLink(value: AgendaRoute.followUps(.reminders)) {
                 HomeCountRow(icon: .chat, title: Text("home.today.reminders"), count: formatters.number(count))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.today.reminders")
         case .unfinishedVisits(let count):
             NavigationLink(value: AgendaRoute.followUps(.visits)) {
@@ -47,7 +47,7 @@ struct HomePendingRow: View {
                     count: formatters.number(count)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.today.unfinished")
         case .notifications:
             // The system dialog is only asked from this button, once a visit is coming or her page is online and the

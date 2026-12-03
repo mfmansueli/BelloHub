@@ -56,6 +56,11 @@ enum Motion {
     static let barDelay = 0.18
     static let pressScale: CGFloat = 0.97
     static let pressScaleRow: CGFloat = 0.985
+    /// How much a pressed row or chip dims, and how much when nothing may shrink (Reduce Motion).
+    static let pressOpacity = 0.97
+    static let pressOpacityStill = 0.6
+    /// A row or a card that cannot be used now.
+    static let disabledOpacity = 0.5
     /// Peak opacity of the white capture flash.
     static let flashOpacity = 0.2
     /// How many times the unread dot pulses after it appears, then it rests (decided 2026-11-26: at most twice, 5 s).
@@ -71,6 +76,13 @@ enum Motion {
     static let shinePeakOpacity = 0.35
     /// Decoration that repeats by itself (the hero's drift, the shine) stops after this long on screen.
     static let ambientLimit: TimeInterval = 60
+    /// Between two frames of the hero's drift: the mist covers about 33 pt a second, and at 20 frames its steps showed.
+    static let ambientFrame: TimeInterval = 1.0 / 30
+    /// The hero's sheen waits for the screen to arrive, and how bright its middle is.
+    static let sheenDelay = 0.55
+    static let sheenPeakOpacity = 0.11
+    /// How long a screen's first blocks take to be in place; a block that comes later is not part of the arrival.
+    static let arrivalWindow = lateDelay + Duration.rise
 
     /// Delay for the block at `index` of a screen's top-level blocks.
     static func arrivalDelay(index: Int) -> Double {

@@ -48,7 +48,7 @@ struct FormBuilderContentView: View {
 
     private var editor: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.section) {
+            StaggeredStack(spacing: Spacing.section) {
                 FormBuilderNotices(viewModel: viewModel)
                 details
                 FormBuilderQuestionsSection(viewModel: viewModel)
@@ -66,7 +66,7 @@ struct FormBuilderContentView: View {
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("formBuilder.form")
         .safeAreaInset(edge: .bottom) {
-            if viewModel.canTest { testButton }
+            if viewModel.canTest { testButton.motionBar() }
         }
         .navigationTitle(Text("formBuilder.title"))
         .navigationSubtitle(Text(subtitle))

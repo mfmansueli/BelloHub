@@ -130,11 +130,11 @@ struct NoShowPolicyView: View {
                             openedFrom: .noShow, toasts: toasts
                         )
                     } label: { freePeriodLabel }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("noShowPolicy.freePeriodRow")
                 case .back:
                     Button { dismiss() } label: { freePeriodLabel }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("noShowPolicy.freePeriodRow")
                 }
             }
@@ -207,7 +207,7 @@ struct NoShowPolicyView: View {
                     subtitle: Text("noShowPolicy.messages.subtitle"), showsChevron: true
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("noShowPolicy.messagesRow")
         }
     }

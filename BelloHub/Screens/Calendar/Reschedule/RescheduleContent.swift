@@ -95,7 +95,7 @@ struct RescheduleContent: View {
             ScrollView {
                 choosingContent
             }
-            .safeAreaInset(edge: .bottom) { confirmBar(proxy) }
+            .safeAreaInset(edge: .bottom) { confirmBar(proxy).motionBar() }
         }
     }
 

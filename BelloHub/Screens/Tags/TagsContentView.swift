@@ -134,7 +134,7 @@ struct TagsContentView: View {
                 Button { editor = .edit(tag) } label: {
                     TagRow(tag: tag, countText: countText(for: tag))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 // Its own Delete swipe, on the readable red (`SwipePalette.destructive`); the system one took the tab
@@ -163,7 +163,7 @@ struct TagsContentView: View {
             Button { editor = .add } label: {
                 AddRowLabel(title: "tags.new")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .listRowBackground(Palette.surface)
             .listRowInsets(rowInsets)
             .accessibilityIdentifier("tags.newButton")

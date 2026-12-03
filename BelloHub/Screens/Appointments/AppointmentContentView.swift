@@ -96,7 +96,7 @@ struct AppointmentContentView: View {
         let now = viewModel.now()
         let formatters = viewModel.business.formatters(displayLocale: locale)
         return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
+            StaggeredStack(spacing: Spacing.lg) {
                 ClientSummaryHeader(
                     name: visit.client.name, clientID: visit.client.id, important: .nothing,
                     onOpen: { opensClientRecord = .history }, identifier: "appointment.clientRecordLink"
@@ -130,7 +130,7 @@ struct AppointmentContentView: View {
         .refreshable { await viewModel.refreshAsync() }
         // The identifier goes on the scroll view before the inset: after it, it would rename the bar's button too.
         .accessibilityIdentifier("appointment.detail")
-        .safeAreaInset(edge: .bottom) { primaryBar(visit) }
+        .safeAreaInset(edge: .bottom) { primaryBar(visit).motionBar() }
     }
 
     @ViewBuilder
@@ -241,7 +241,7 @@ struct AppointmentContentView: View {
             .belloCard(cornerRadius: Radius.tile, elevation: .e1)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("appointment.noShowHistoryRow")
     }
 }

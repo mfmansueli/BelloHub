@@ -45,7 +45,7 @@ struct NoticeStack<Notice: Identifiable, Row: View>: View {
             .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("\(identifier).more")
     }
 

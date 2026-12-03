@@ -27,7 +27,7 @@ struct ProductRow: View {
             .frame(minHeight: 56)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("products.row.hint"))
         .accessibilityIdentifier("products.row.\(product.id.uuidString)")

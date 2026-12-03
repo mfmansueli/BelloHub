@@ -302,7 +302,7 @@ extension VisitFormStepView {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .belloCard()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("visitForm.newField")
     }

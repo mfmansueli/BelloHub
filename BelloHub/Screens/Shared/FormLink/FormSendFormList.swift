@@ -54,7 +54,7 @@ struct FormSendFormList: View {
                 .padding(Spacing.md)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityHint(Text("formSend.form.change"))
             .accessibilityIdentifier("formSend.chosenForm")

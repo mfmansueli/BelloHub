@@ -106,7 +106,7 @@ struct SavedAnswerListView: View {
                 Button { editing = SavedAnswerItem(name: answer) } label: {
                     SavedAnswerRow(name: answer, detail: usageText(answer))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .confirmationRow(answer)
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
@@ -125,7 +125,7 @@ struct SavedAnswerListView: View {
             }
             .onMove { viewModel.move(in: list, from: $0, to: $1) }
             Button { isAdding = true } label: { AddRowLabel(title: "savedAnswers.new") }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .accessibilityIdentifier("personalization.addButton")
         } header: {

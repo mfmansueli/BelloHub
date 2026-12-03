@@ -167,7 +167,7 @@ struct ChoiceListView<ID: Hashable>: View {
             .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)

@@ -93,7 +93,7 @@ struct MoreView: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("more.profileCard")
     }
@@ -211,7 +211,7 @@ struct MoreView: View {
                         subtitle: Text("more.row.import.subtitle"), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("more.importRow")
             }
         }
@@ -248,7 +248,7 @@ struct MoreView: View {
         _ route: MoreRoute, identifier: String, @ViewBuilder label: () -> Label
     ) -> some View {
         NavigationLink(value: route, label: label)
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier(identifier)
     }
 

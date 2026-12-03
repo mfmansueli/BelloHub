@@ -17,7 +17,7 @@ struct FormPageContentView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.section) {
+            StaggeredStack(spacing: Spacing.section) {
                 if let form = viewModel.form {
                     header(form)
                     if let message = viewModel.errorMessage {
@@ -103,7 +103,7 @@ struct FormPageContentView: View {
                 Button { viewModel.host.route = .links(formID: form.formID) } label: {
                     row(.clock, tint: .peach, title: "forms.page.links", detail: linksText.map { Text(verbatim: $0) })
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("formPage.links")
             }
             ListCard {
@@ -113,7 +113,7 @@ struct FormPageContentView: View {
                         detail: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("formPage.test")
                 if !viewModel.isLocked, !form.isArchived {
                     Button { viewModel.host.edit(form) } label: {
@@ -122,7 +122,7 @@ struct FormPageContentView: View {
                             detail: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint")
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("formPage.edit")
                 }
             }

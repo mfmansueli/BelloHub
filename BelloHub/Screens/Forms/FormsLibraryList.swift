@@ -21,14 +21,14 @@ struct FormsLibraryList: View {
                             toSee: viewModel.newResponses(for: form)
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .contextMenu { FormActionItems(actions: viewModel.actions(for: form)) }
                     .confirmationRow(form.id)
                     .accessibilityIdentifier("forms.form.\(form.formID.uuidString)")
                 }
                 ForEach(viewModel.drafts) { draft in
                     Button { viewModel.host.resume(draft) } label: { FormDraftRow(draft: draft) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .contextMenu {
                             Button { viewModel.host.resume(draft) } label: {
                                 Label { Text("forms.draft.continue") } icon: { Image(icon: .pencil) }

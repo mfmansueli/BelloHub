@@ -31,7 +31,7 @@ struct ConsentRecordRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("health.consent.openHint"))
         .accessibilityIdentifier(identifier)

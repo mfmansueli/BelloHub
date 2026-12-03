@@ -39,7 +39,7 @@ struct ClientSummaryHeader: View {
         Group {
             if let onOpen {
                 Button(action: onOpen) { content }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityHint(Text("clientSummary.hint"))
             } else {
                 content

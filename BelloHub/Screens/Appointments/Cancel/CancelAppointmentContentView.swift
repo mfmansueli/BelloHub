@@ -91,7 +91,7 @@ struct CancelAppointmentContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("cancelAppointment.form")
-        .safeAreaInset(edge: .bottom) { if viewModel.canCancel { buttons } }
+        .safeAreaInset(edge: .bottom) { if viewModel.canCancel { buttons.motionBar() } }
     }
 
     private func who(_ visit: VisitContext) -> some View {

@@ -202,7 +202,7 @@ struct EditAppointmentContent: View {
                 }
                 if viewModel.canAddGuest {
                     Button { viewModel.addGuest() } label: { AddRowLabel(title: "newAppointment.guests.add") }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("appointmentEdit.addGuestButton")
                 }
             } header: {

@@ -74,7 +74,7 @@ struct QuickRepliesContentView: View {
                 }
                 ForEach(viewModel.replies) { reply in
                     Button { editor = .edit(reply) } label: { QuickReplyRow(reply: reply) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .listRowBackground(Palette.surface)
                         .listRowInsets(rowInsets)
                         .accessibilityHint(Text("quickReplies.row.hint"))
@@ -87,7 +87,7 @@ struct QuickRepliesContentView: View {
                 }
                 if viewModel.hasLoaded && viewModel.errorMessage == nil {
                     Button { editor = .add } label: { AddRowLabel(title: "quickReplies.new") }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .listRowBackground(Palette.surface)
                         .listRowInsets(rowInsets)
                         .accessibilityIdentifier("quickReplies.newButton")

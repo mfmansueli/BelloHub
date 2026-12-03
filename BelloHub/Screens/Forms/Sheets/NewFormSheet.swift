@@ -24,7 +24,7 @@ struct NewFormSheet: View {
                             subtitle: Text("formsNew.blank.hint"), showsChevron: true
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("formsNew.blank")
                 }
                 if !templates.isEmpty {
@@ -38,7 +38,7 @@ struct NewFormSheet: View {
                                         showsChevron: true
                                     )
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.belloRow)
                                 .accessibilityHint(Text("forms.template.use.hint"))
                                 .accessibilityIdentifier("formsNew.template.\(template.key)")
                             }

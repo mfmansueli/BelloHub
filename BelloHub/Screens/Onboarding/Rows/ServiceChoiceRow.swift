@@ -36,7 +36,7 @@ struct ServiceChoiceRow: View {
                 .iconFrame(Spacing.touchTarget)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .padding(.trailing, Spacing.xs)
         .accessibilityLabel(Text(LocalizedStringResource("onb.services.editLabel \(row.service.name)")))
         .accessibilityIdentifier("onboarding.services.edit.\(row.id)")

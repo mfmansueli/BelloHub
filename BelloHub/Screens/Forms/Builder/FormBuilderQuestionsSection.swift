@@ -58,7 +58,7 @@ struct FormBuilderQuestionsSection: View {
 
     private func editableRow(_ question: CustomFormQuestion, index: Int) -> some View {
         Button { viewModel.edit(question) } label: { row(question, number: index + 1) }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .reorderActions(
                 index: index, count: viewModel.draft.questions.count, move: viewModel.moveQuestions,
                 rowActions: {
@@ -82,7 +82,7 @@ struct FormBuilderQuestionsSection: View {
         Button(action: viewModel.addQuestion) {
             AddRowLabel(title: "formBuilder.addQuestion").padding(.horizontal, Spacing.md)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("formBuilder.addQuestion")
     }
 

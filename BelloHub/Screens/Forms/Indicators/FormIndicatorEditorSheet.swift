@@ -132,7 +132,7 @@ struct FormIndicatorEditorSheet: View {
                 } label: {
                     AddRowLabel(title: "formIndicator.addRange")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("formIndicator.addRange")
             }
         }

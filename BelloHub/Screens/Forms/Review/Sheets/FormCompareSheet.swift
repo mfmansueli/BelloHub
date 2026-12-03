@@ -17,7 +17,7 @@ struct FormCompareSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                StaggeredStack(spacing: Spacing.lg) {
                     if comparison.coversWholeForm { sameVersionLine } else { partialNotice }
                     ForEach(comparison.indicators) { indicatorCards($0) }
                     if comparison.coversWholeForm {

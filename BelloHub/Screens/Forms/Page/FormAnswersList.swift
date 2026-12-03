@@ -59,7 +59,7 @@ struct FormAnswersList: View {
         ListCard {
             ForEach(limit.map { Array(viewModel.shown.prefix($0)) } ?? viewModel.shown) { row in
                 Button { open(.review(clientID: row.clientID, responseID: row.id)) } label: { answer(row) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("formAnswers.row.\(row.id.uuidString)")
             }
             if let limit, viewModel.shown.count > limit {
@@ -77,7 +77,7 @@ struct FormAnswersList: View {
                     .frame(minHeight: Spacing.gloveTarget)
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("formAnswers.seeAll")
             }
         }

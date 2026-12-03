@@ -113,7 +113,7 @@ struct VisitDetailContentView: View {
         -> some View {
         let now = Date()
         return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
+            StaggeredStack(spacing: Spacing.lg) {
                 VisitDetailHeader(record: values.record, visitDate: visitDate, state: state, formatters: formatters,
                                   now: now, onSetDay: { isSettingDay = true })
                 if let message = viewModel.actionErrorMessage {

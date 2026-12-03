@@ -96,7 +96,7 @@ struct NoShowMarkContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("noShowMark.form")
-        .safeAreaInset(edge: .bottom) { if viewModel.canMark { buttons } }
+        .safeAreaInset(edge: .bottom) { if viewModel.canMark { buttons.motionBar() } }
     }
 
     private func question(name: String) -> some View {

@@ -73,7 +73,7 @@ struct RecordPhotosSection: View {
             LazyHStack(alignment: .top, spacing: Spacing.row) {
                 ForEach(timeline) { photo in
                     Button { onOpen(photo) } label: { thumbnail(photo) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("recordHistory.photo.\(photo.id.uuidString)")
                 }
             }

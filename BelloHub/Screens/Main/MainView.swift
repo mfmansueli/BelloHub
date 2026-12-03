@@ -25,12 +25,15 @@ struct MainView: View {
     @Environment(AppLockService.self) private var lock
     @Environment(AvatarPhotoService.self) private var avatarPhotos: AvatarPhotoService?
     @State private var taps = NotificationTapService.shared
+    /// How many times Home was chosen again: its hero's sheen crosses once each time.
+    @State private var homeVisits = 0
 
     var body: some View {
         @Bindable var navigation = navigation
         TabView(selection: $navigation.selection) {
             Tab(value: MainTab.home) {
                 NavigationStack(path: $navigation.homePath) { HomeView().agendaDestinations() }
+                    .environment(\.tabVisits, homeVisits)
             } label: {
                 Label("main.tab.home", systemImage: Icon.home.symbolName)
             }
@@ -68,6 +71,9 @@ struct MainView: View {
                 Label("main.tab.more", systemImage: "ellipsis")
             }
             .accessibilityIdentifier("main.tab.more")
+        }
+        .onChange(of: navigation.selection) { _, tab in
+            if tab == .home { homeVisits += 1 }
         }
         // The glass bar draws its own selection pill; only the selected item's foreground takes the selection ink.
         .tint(Palette.selectionInk)

@@ -79,7 +79,7 @@ struct QuickReplyEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             // Saving writes the cleaned reply back in the fields: that is not a change of hers.
             .onChange(of: text) { _, _ in if hasChanges { justSaved = false } }
             .onChange(of: title) { _, _ in if hasChanges { justSaved = false } }

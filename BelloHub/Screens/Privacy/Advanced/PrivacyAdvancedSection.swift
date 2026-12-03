@@ -32,7 +32,7 @@ struct PrivacyAdvancedSection: View {
                             subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("privacy.recoveryKeyRow")
                     if showsReplace, let inboxKey {
                         replaceRow(inboxKey)
@@ -61,7 +61,7 @@ struct PrivacyAdvancedSection: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .disabled(model.isReplacing)
         .accessibilityIdentifier("privacy.replaceInboxKeyRow")
         .anchoredConfirmation(Text("privacy.inboxKey.replace.confirm.title"), isPresented: $confirmsReplace) {

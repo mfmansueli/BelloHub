@@ -85,7 +85,7 @@ struct NewClientView: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveBar }
+            .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
         }
         // A tag that could not be added, or a plan still missing after the paywall, is said here while it stays open.
         .toastHost(inPresentation: true)

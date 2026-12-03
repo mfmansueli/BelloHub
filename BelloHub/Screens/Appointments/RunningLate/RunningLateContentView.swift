@@ -79,7 +79,7 @@ struct RunningLateContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("runningLate.form")
-        .safeAreaInset(edge: .bottom) { doneButton }
+        .safeAreaInset(edge: .bottom) { doneButton.motionBar() }
     }
 
     private var delay: some View {

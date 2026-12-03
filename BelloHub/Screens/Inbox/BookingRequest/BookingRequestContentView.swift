@@ -100,7 +100,7 @@ struct BookingRequestContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) { answerBar }
+        .safeAreaInset(edge: .bottom) { answerBar.motionBar() }
     }
 
     /// Approve and Decline while the request can be answered. The question goes on the bar's Decline button, so it

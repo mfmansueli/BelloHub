@@ -50,7 +50,7 @@ struct VisitBlock: View {
             ))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityLabel(
             Text(verbatim: text.accessibilityLabel(
                 withAttentionFor: appointment, clientName: clientName, reminder: reminder

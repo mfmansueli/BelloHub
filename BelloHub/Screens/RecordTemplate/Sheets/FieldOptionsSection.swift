@@ -29,7 +29,7 @@ struct FieldOptionsSection: View {
         }
         Section {
             Button(action: add) { AddRowLabel(title: "recordField.options.add") }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
                 .accessibilityIdentifier("fieldEditor.answers.addButton")

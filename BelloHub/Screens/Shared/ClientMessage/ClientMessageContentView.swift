@@ -123,7 +123,7 @@ struct ClientMessageContentView: View {
         .accessibilityIdentifier("clientMessage.form")
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            if !viewModel.hasNoFormLink { openButton }
+            if !viewModel.hasNoFormLink { openButton.motionBar() }
         }
     }
 

@@ -134,7 +134,7 @@ struct AccountContentView: View {
                         subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("account.languageRegionRow")
             }
         }
@@ -190,7 +190,7 @@ struct AccountContentView: View {
             .padding(.vertical, Spacing.sm)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("account.professionRow")
     }

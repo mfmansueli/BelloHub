@@ -144,7 +144,7 @@ struct ClientProfileView: View {
         let client = snapshot.client
         return ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                StaggeredStack(spacing: Spacing.lg) {
                     ClientProfileHero(
                         client: client, chips: viewModel.chips, canCall: viewModel.canCall,
                         canMessage: viewModel.canMessage, onCall: viewModel.call,
@@ -161,7 +161,7 @@ struct ClientProfileView: View {
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .padding(.top, Spacing.sm)
                         .id(Self.sectionsID)
-                    section(snapshot, now: now)
+                    section(snapshot, now: now).motionSwap(viewModel.section)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.top, Spacing.sm)

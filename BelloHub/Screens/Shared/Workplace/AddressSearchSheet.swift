@@ -31,7 +31,7 @@ struct AddressSearchSheet: View {
                             if !suggestion.subtitle.isEmpty { Text(verbatim: suggestion.subtitle) }
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("addressSearch.result.\(index)")
                     .listRowBackground(Palette.surface)

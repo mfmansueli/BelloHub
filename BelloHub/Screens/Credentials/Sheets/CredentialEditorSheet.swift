@@ -58,7 +58,7 @@ struct CredentialEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .onAppear { isFocused = mode.credential == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }

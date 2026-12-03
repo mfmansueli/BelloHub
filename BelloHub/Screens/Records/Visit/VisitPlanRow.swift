@@ -25,7 +25,7 @@ struct VisitPlanRow: View {
             .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("visitDetail.plan")
     }
 

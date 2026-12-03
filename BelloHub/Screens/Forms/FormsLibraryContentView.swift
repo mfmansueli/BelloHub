@@ -17,7 +17,7 @@ struct FormsLibraryContentView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.section) {
+            StaggeredStack(spacing: Spacing.section) {
                 ScreenIntro("forms.intro")
                 notices
                 if viewModel.isLoading {
@@ -116,7 +116,7 @@ struct FormsLibraryContentView: View {
                         Button { viewModel.host.create(template) } label: {
                             FormTemplateRow(template: template, needsPro: !viewModel.access.canCreate)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityHint(Text("forms.template.use.hint"))
                         .accessibilityIdentifier("forms.template.\(template.key)")
                     }
@@ -138,7 +138,7 @@ struct FormsLibraryContentView: View {
                         subtitle: Text(verbatim: healthSubtitle), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("forms.healthRow")
             }
         }

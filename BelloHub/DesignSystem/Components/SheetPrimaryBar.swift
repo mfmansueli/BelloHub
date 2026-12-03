@@ -44,6 +44,7 @@ struct SheetPrimaryBar: View {
         // Takes the height its words need: a two-line label at the largest sizes is never squeezed into one.
         .fixedSize(horizontal: false, vertical: true)
         .background(Palette.bg)
+        .motionBar()
     }
 }
 

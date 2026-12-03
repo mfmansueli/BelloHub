@@ -121,7 +121,7 @@ struct ProductsContentView: View {
         Button { editor = .add } label: {
             AddRowLabel(title: "products.new")
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .accessibilityIdentifier("products.newButton")

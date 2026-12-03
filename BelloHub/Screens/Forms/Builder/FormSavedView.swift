@@ -41,6 +41,7 @@ struct FormSavedView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
             .background(Palette.bg)
+            .motionBar()
         }
         .navigationBarBackButtonHidden()
     }

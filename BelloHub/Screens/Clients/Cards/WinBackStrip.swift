@@ -24,7 +24,7 @@ struct WinBackStrip: View {
 
     var body: some View {
         Button(action: onOpen) { label }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .padding(.horizontal, Spacing.gutter)
             .accessibilityIdentifier("clients.winBack")
     }

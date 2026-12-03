@@ -40,7 +40,7 @@ struct RecordPhotoTile: View {
                 }
                 .contentShape(shape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .contentShape(.contextMenuPreview, shape)
         .photoKindMenu(photo, onChange: onChangeKind)
         .accessibilityLabel(label)

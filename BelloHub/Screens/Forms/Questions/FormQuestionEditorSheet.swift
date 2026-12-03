@@ -207,7 +207,7 @@ struct FormQuestionEditorSheet: View {
             Button { question.options.append(FormOption(text: "")) } label: {
                 AddRowLabel(title: "formQuestion.addAnswer")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
             .accessibilityIdentifier("formQuestion.addAnswer")

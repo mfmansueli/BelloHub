@@ -68,7 +68,7 @@ struct ConsentRecordSheet: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) { saveBar }
+        .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
         .background(Palette.bg)
         .systemFullScreenCover(isPresented: $isScanning) {
             DocumentScannerSheet { pages in

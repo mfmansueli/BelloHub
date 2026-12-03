@@ -132,7 +132,7 @@ struct FormSendContentView<NewForm: View>: View {
 
     private var choosing: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
+            StaggeredStack(spacing: 0) {
                 if let client = viewModel.client {
                     SectionHeader(title: "formSend.to")
                     recipient(client)
@@ -160,7 +160,7 @@ struct FormSendContentView<NewForm: View>: View {
             .padding(.bottom, Spacing.md)
         }
         .accessibilityIdentifier("formSend.choose")
-        .safeAreaInset(edge: .bottom) { createButton }
+        .safeAreaInset(edge: .bottom) { createButton.motionBar() }
     }
 
     /// Why the form she came with is not chosen: her forms could not be read, or it is not offered any more.
@@ -193,7 +193,7 @@ struct FormSendContentView<NewForm: View>: View {
                 .frame(minHeight: Spacing.touchTarget)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .disabled(viewModel.isWorking)
             .accessibilityElement(children: .combine)
             .accessibilityHint(Text("formSend.client.change"))

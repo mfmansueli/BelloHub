@@ -28,7 +28,7 @@ struct FormBuilderPointsSection: View {
                             row(indicator)
                         } else {
                             Button { viewModel.edit(indicator) } label: { row(indicator) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.belloRow)
                                 .accessibilityIdentifier("formBuilder.indicator.\(indicator.id.uuidString)")
                         }
                     }
@@ -36,7 +36,7 @@ struct FormBuilderPointsSection: View {
                         Button(action: viewModel.addIndicator) {
                             AddRowLabel(title: "formBuilder.addIndicator").padding(.horizontal, Spacing.md)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("formBuilder.addIndicator")
                     }
                 }

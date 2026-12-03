@@ -102,7 +102,7 @@ struct QuickAccessSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("home.quickAccess.profile")
         }
@@ -148,7 +148,7 @@ struct QuickAccessSheet: View {
                             subtitle: subtitle(of: item), showsChevron: true
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier(item.identifier)
                 }
             }
@@ -163,12 +163,12 @@ struct QuickAccessSheet: View {
             } label: {
                 SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.lockNow")
             Button { open([]) } label: {
                 SettingsRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.allSettings")
         }
     }

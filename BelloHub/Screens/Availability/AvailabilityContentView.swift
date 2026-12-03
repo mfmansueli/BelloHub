@@ -160,7 +160,7 @@ struct AvailabilityContentView: View {
                 Button { editor = .editBreak(index: entry.index, rule: entry.rule) } label: {
                     detailRow(title: entry.rule.label, detail: text.detail(of: entry.rule))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 .accessibilityIdentifier("availability.break.\(entry.index)")
@@ -175,7 +175,7 @@ struct AvailabilityContentView: View {
             }
             if viewModel.canAddBreak {
                 Button { editor = .addBreak } label: { AddRowLabel(title: "availability.break.add") }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .listRowBackground(Palette.surface)
                     .listRowInsets(rowInsets)
                     .accessibilityIdentifier("availability.addBreakButton")
@@ -214,7 +214,7 @@ struct AvailabilityContentView: View {
                         detail: text.range(of: dayOff)
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 .swipeActions { deleteDayOffAction(dayOff) }
@@ -232,7 +232,7 @@ struct AvailabilityContentView: View {
                     .accessibilityIdentifier("availability.daysOff.empty")
             }
             Button { editor = .addDayOff } label: { AddRowLabel(title: "availability.dayOff.add") }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 .accessibilityIdentifier("availability.addDayOffButton")

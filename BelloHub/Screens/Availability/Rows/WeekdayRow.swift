@@ -40,7 +40,7 @@ struct WeekdayRow: View {
                 .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .disabled(hours == nil)
             .accessibilityHint(hours == nil ? Text(verbatim: "") : Text("availability.day.hint"))
             .accessibilityIdentifier("availability.day.\(weekday)")

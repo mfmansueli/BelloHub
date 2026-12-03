@@ -29,7 +29,7 @@ struct HomeTodayCard: View {
                             count: formatters.number(pending.items.count)
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("home.today.seeAll")
                 }
             }

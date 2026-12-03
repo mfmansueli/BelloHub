@@ -118,7 +118,7 @@ struct BlockTimeContent: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) { saveBar }
+        .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
     }
 
     private var daysChips: some View {

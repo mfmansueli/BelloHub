@@ -87,7 +87,7 @@ struct AboutClientCard: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(row.hint.map { Text($0) } ?? Text(verbatim: ""))
         .accessibilityIdentifier("clientProfile.knowledge.\(row.id)")
@@ -130,7 +130,7 @@ struct AboutClientCard: View {
                 .padding(.horizontal, Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("clientRecord.remember.newField")
     }
 

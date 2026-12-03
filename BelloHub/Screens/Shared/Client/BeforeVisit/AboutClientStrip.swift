@@ -47,7 +47,7 @@ struct AboutClientStrip: View {
             .belloCard()
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("clientRecord.about.readOnly"))
         .accessibilityIdentifier(identifier)

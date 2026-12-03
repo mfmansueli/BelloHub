@@ -17,7 +17,7 @@ struct FormLinkStatusView: View {
     var body: some View {
         if let link = viewModel.link {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                StaggeredStack(spacing: Spacing.lg) {
                     header(link)
                     notice(link)
                     if viewModel.linkState?.isOpen == true { addressCard }
@@ -36,7 +36,7 @@ struct FormLinkStatusView: View {
                 .padding(.vertical, Spacing.md)
             }
             .accessibilityIdentifier("formLink.status")
-            .safeAreaInset(edge: .bottom) { actions }
+            .safeAreaInset(edge: .bottom) { actions.motionBar() }
         } else {
             // The link was cancelled on another iPhone, or the client's data deleted.
             EmptyState(icon: .link, title: "formLink.gone.title", message: "formLink.gone.message")
