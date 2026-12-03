@@ -119,7 +119,8 @@ struct FormRememberSheet: View {
             SectionHeader(title: "formRemember.where", placement: .inline)
             if viewModel.fieldRows.isEmpty {
                 InlineNotice(
-                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message"
+                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message",
+                    icon: .document
                 )
                 .accessibilityIdentifier("formRemember.noFields")
                 Button(action: addField) { Text("formRemember.createField") }

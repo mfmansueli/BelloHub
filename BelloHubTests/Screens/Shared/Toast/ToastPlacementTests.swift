@@ -12,11 +12,18 @@ struct ToastPlacementTests {
     @Test("The pill keeps 96 pt from the bottom of the screen, with or without a home indicator",
           arguments: [CGFloat(0), 34])
     func clearsTheTabBar(safeArea: CGFloat) {
-        #expect(ToastPlacement.padding(safeArea: safeArea) + safeArea == ToastPlacement.clearance)
+        let padding = ToastPlacement.padding(safeArea: safeArea, inPresentation: false)
+        #expect(padding + safeArea == 96)
+    }
+
+    @Test("In a sheet it keeps 118 pt, above its one button")
+    func clearsTheSheetButton() {
+        let padding = ToastPlacement.padding(safeArea: 34, inPresentation: true)
+        #expect(padding + 34 == 118)
     }
 
     @Test("Over the keyboard it sits right above it")
     func keyboard() {
-        #expect(ToastPlacement.padding(safeArea: 336) == Spacing.md)
+        #expect(ToastPlacement.padding(safeArea: 336, inPresentation: false) == Spacing.md)
     }
 }

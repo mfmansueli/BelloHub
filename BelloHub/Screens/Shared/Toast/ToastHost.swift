@@ -36,7 +36,9 @@ struct ToastHost: ViewModifier {
                     if isTop, let toast = toasts.current {
                         pill(for: toast)
                             .padding(.horizontal, Spacing.gutter)
-                            .padding(.bottom, ToastPlacement.padding(safeArea: bottomSafeArea))
+                            .padding(.bottom, ToastPlacement.padding(
+                                safeArea: bottomSafeArea, inPresentation: inPresentation
+                            ))
                             .id(toast.id)
                             .transition(ToastMotion.transition(for: entrance))
                     }

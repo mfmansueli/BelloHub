@@ -62,9 +62,10 @@ struct FormTestQuestionView: View {
         case .singleChoice, .multipleChoice, .yesNo:
             VStack(spacing: Spacing.sm) {
                 ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
-                    ChoiceCard(
+                    AnswerOption(
                         title: FormsWording.optionText(id: option.id, text: option.text, locale: locale),
-                        isSelected: run.isPicked(option.id, in: question),
+                        kind: question.kind == .multipleChoice ? .any : .one,
+                        isOn: run.isPicked(option.id, in: question),
                         identifier: "formTest.option.\(index + 1)"
                     ) { run.pick(option.id, in: question) }
                 }

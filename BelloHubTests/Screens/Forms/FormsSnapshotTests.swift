@@ -41,11 +41,17 @@ struct FormsSnapshotTests {
                 ))
             }
             .state("form to send, needs Pro") { context in
-                ChoiceCard(
-                    title: Text(verbatim: Self.longForm().title), subtitle: Text(verbatim: "6"),
-                    badge: LabelBadge(text: Text(verbatim: context.string("formSend.pro")), icon: .lock),
-                    isSelected: false
-                ) {}
+                FormSendRow(title: Text(verbatim: Self.longForm().title), details: Text(verbatim: "6")) {
+                    ChoiceMark(kind: .one, isOn: false, size: FormSendRowMetrics.mark)
+                } word: {
+                    LabelBadge(text: Text(verbatim: context.string("formSend.pro")), icon: .lock)
+                }
+            }
+            .state("answer of one, chosen") { _ in
+                AnswerOption(title: Self.longForm().title, kind: .one, isOn: true) {}
+            }
+            .state("answer of several, not chosen") { _ in
+                AnswerOption(title: Self.longForm().title, kind: .any, isOn: false) {}
             }
             .state("template, needs Pro") { _ in
                 FormTemplateRow(
@@ -60,7 +66,7 @@ struct FormsSnapshotTests {
         await ComponentSnapshot("FormNotices")
             .state("plan ended") { _ in
                 FormNotice(
-                    style: .info, title: "forms.ended.title", message: "forms.ended.message",
+                    style: .info, title: "forms.ended.title", message: "forms.ended.message", icon: .lock,
                     actionTitle: "formsPro.seePlans", actionIdentifier: "forms.ended.seePlans", action: {}
                 )
             }

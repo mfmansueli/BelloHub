@@ -140,6 +140,7 @@ struct FormSendViewModelTests {
         rig.forms.currentAccess = FormsAccess(hasPro: true)
         await viewModel.accessChangedAsync()
         #expect(viewModel.selectedID == wanted.id && viewModel.canCreateLink)
+        #expect(viewModel.showsOnlySelected, "the form she wanted is the one row, ready to send (12E)")
     }
 
     @Test("While a link is being made the client and the form cannot change: it is never shown for another client")

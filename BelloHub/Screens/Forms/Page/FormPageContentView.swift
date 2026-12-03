@@ -89,7 +89,7 @@ struct FormPageContentView: View {
 
     private var archivedNotice: some View {
         FormNotice(
-            style: .info, title: "forms.archived.notice", actionTitle: "forms.action.restore",
+            style: .info, title: "forms.archived.notice", icon: .archive, actionTitle: "forms.action.restore",
             actionIdentifier: "formPage.restore"
         ) { viewModel.setArchived(false) }
         .accessibilityIdentifier("formPage.archived")

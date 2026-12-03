@@ -52,8 +52,8 @@ bars, sheets, the native `ProgressView` for work under way, `.sensoryFeedback` f
   mode also reads as "a message from the app", not as one more card on the page. Exact values are set by the
   contrast tests in slice T1 (section 1.14).
 - **Where (changed by D147, the approved prototype):** centered near the bottom, 96 pt from the bottom of the screen, so
-  it clears the system tab bar and a screen's one bottom button; 16 pt above the keyboard while it is up
-  (`ToastPlacement`). Over a bar with two buttons it covers the upper one for a few seconds, so any toast can be swiped
+  it clears the system tab bar (118 pt in a sheet or a cover, so it clears the one bottom button); 16 pt above the
+  keyboard while it is up (`ToastPlacement`). Over a bar with two buttons it covers the upper one for a few seconds, so any toast can be swiped
   down to go (section 1.8).
 - **Which screen draws it (hosts):** one `ToastHost` modifier draws the current toast. It is applied (a) once in
   `RootView`, around the stage content and **under** `PrivacyCover` and the Locked screen, so a toast is never shown

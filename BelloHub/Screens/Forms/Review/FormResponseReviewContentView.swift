@@ -165,7 +165,7 @@ struct FormResponseReviewContentView: View {
         let value = RecordEntryText.text(entry, formatters: formatters, locale: locale)
         let field = entry.name
         return InlineNotice(
-            style: .info,
+            style: .done,
             title: Text(LocalizedStringResource(
                 "formRemember.kept.title", defaultValue: "It's now in About \(firstName)"
             )),
