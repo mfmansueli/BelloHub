@@ -1,11 +1,11 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-03 11:30):** the owner approved the prototype and ordered everything in both prompts built, one delivery, one round of full tests; every small reversible decision is delegated. Plan and rules: docs/plans/prototype-to-app-2026-12.md (read it first). Checklist: scripts/check-prototype-rows.py (347 rows: 189 boards + 157 requirements; only process rows of docs/plans/w8/shared.md are open).
-**Branches (none pushed):** flow/w8 (worktree w5-camera) = everything: onboarding, forms, records, post, defects, copy and language passes, the reviews' fixes, the prototype tooling (flow/proto). flow/w8-int (worktree w8-onboarding) = flow/w8 plus small fixes made while a run uses w5-camera; merge it back before the re-run.
-**Reviewed:** all four streams by someone who did not write them (M4). Fixes are on flow/w8; what existed before is under "Found, existed before" in the plan.
-**Tested:** per stream, unit, UI classes, board pictures and snapshots passed (the numbers are in docs/plans/w8/*.md). Full plan, warnings and snapshots of the merged branch started at 11:23 (scratchpad final1.sh, z-*.txt).
-**Order left:** full plan > one fix batch and one re-run > M5 on the Mansuelli iPhone 15 Pro (wired; the upgrade test M1 must be green first) > audit > prototype recaptured and published > layout-tweaks and the PR to main (the owner merges).
+**RESUME HERE (2026-12-03 20:05):** everything of the two big prompts and the approved prototype is built (338 of 347 rows; the rest are process rows F13.1, F13.3, F13.8, F13.9, F13.10, M5 and the human-only F12.3, JA-A, JA-O). The owner is checking the installed version and sending changes; large tab titles (D153), the soft top (D152) and the magnifying glass (D151) are approved.
+**Branches (none pushed):** flow/w8-fix (worktree w6-photos) = the work; flow/w8-int (worktree w8-onboarding) follows it and holds the running prototype capture; flow/w8 is older. Installed on the three iPhones: ce012c99 (15 Pro 19:05, iago Lima iphone 19:26, 18 Pro Max 19:34).
+**Running:** the prototype capture (`scripts/prototype.sh app`, w8-onboarding, since 19:08). Then retake CL-26, FT-29, FT-30 (walk fixed in e81d4897, not run), `prototype.sh test`, compare, publish to the same link.
+**New order (owner, 2026-12-03 20:00):** international phone input, docs/plans/international-phone-input-Claude-Code-prompt.md (owner's untracked file in the main checkout). Plan first, check again that nothing was left behind, then build. No deploy, no SMS, no WhatsApp API.
+**Order left:** phone plan and build > one fix batch > full plan, snapshots, warnings, audit once > M5 on the wired 15 Pro when the owner leaves it unlocked > prototype recaptured where screens changed > layout-tweaks and the PR to main (the owner merges).
 **Later, not with this delivery (the prompts withhold it):** deploy of the booking pages (4F, Spanish times at one o'clock) and of anything in firebase/.
-**Waiting for the owner:** keep the iPhone on the cable; then turn the Face ID lock and Auto-Lock on again. Asked: install on the other two iPhones?
+**Waiting for the owner:** the list of screens not good yet; the ok for the long tests; then turn the Face ID lock and Auto-Lock on again.
 <!-- /RESUME HERE -->
 
 # PROGRESS
