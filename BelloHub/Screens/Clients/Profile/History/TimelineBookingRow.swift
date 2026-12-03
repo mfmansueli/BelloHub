@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// A booking on the History that is not a recorded visit. A completed one with no record yet says "Visit with no record"
+/// A booking on the History that is not a recorded visit. A completed one with no record says "Visit with no record"
 /// and offers to register it (never required). A cancelled booking or a no-show is a quiet line with a gray dot, so it
 /// never looks like a treatment that happened.
 struct TimelineBookingRow: View {
