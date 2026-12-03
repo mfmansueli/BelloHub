@@ -1,0 +1,93 @@
+//
+//  FormPageViewModel.swift
+//  BelloHub
+//
+
+import Foundation
+import Observation
+
+/// A saved form's own page: sending it, its answers, its links, testing and editing, with the rest in the menu.
+@MainActor
+@Observable
+final class FormPageViewModel {
+    private(set) var errorMessage: String?
+    var archiving: CustomForm?
+    let formID: UUID
+    let answers: FormAnswersViewModel
+    let host: FormsHost
+
+    private let forms: FormsService
+    private let links: FormLinkService?
+    private let toasts: ToastService?
+
+    init(
+        formID: UUID, forms: FormsService, responses: FormResponseService?, links: FormLinkService?,
+        clients: (any ClientRepository)?, toasts: ToastService?
+    ) {
+        self.formID = formID
+        self.forms = forms
+        self.links = links
+        self.toasts = toasts
+        host = FormsHost(forms: forms)
+        answers = FormAnswersViewModel(formID: formID, forms: forms, responses: responses, clients: clients)
+    }
+
+    // MARK: - State
+
+    var form: CustomForm? { forms.form(formID) }
+    var hasLoaded: Bool { forms.hasLoaded }
+    var access: FormsAccess { forms.currentAccess }
+    /// She changed it and has not saved: Edit says so and goes on from there.
+    var hasDraft: Bool { forms.draft(for: formID) != nil }
+    var linkCount: Int { links?.links(ofForm: formID).count ?? 0 }
+    var waitingLinks: Int {
+        guard let links else { return 0 }
+        return links.links(ofForm: formID).count { !links.state(of: $0).isClosed }
+    }
+
+    // MARK: - Loading
+
+    func load() async {
+        errorMessage = nil
+        do {
+            try await forms.load()
+        } catch {
+            errorMessage = String(interface: LocalizedStringResource("forms.error.load"))
+        }
+        await links?.load()
+        await answers.load()
+    }
+
+    func reload() {
+        Task { await load() }
+    }
+
+    // MARK: - Actions
+
+    var actions: FormActions? {
+        guard let form else { return nil }
+        return FormActions(
+            test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form }
+        )
+    }
+
+    func openLinks(of form: CustomForm) -> Int {
+        guard let links else { return 0 }
+        return links.links(ofForm: form.formID).count { links.state(of: $0).isOpen }
+    }
+
+    func setArchived(_ isArchived: Bool) {
+        Task { await setArchivedNow(isArchived) }
+    }
+
+    func setArchivedNow(_ isArchived: Bool) async {
+        do {
+            try await forms.setArchived(isArchived, formID: formID)
+            let toast: LocalizedStringResource = isArchived ? "forms.archive.done" : "forms.archive.restored"
+            toasts?.show(String(interface: toast))
+        } catch {
+            errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
+        }
+    }
+}

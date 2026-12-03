@@ -50,6 +50,11 @@ enum FormsWording {
         LocalizedStringResource("forms.row.questions", defaultValue: "\(count) questions")
     }
 
+    /// "2 to see".
+    static func toSee(_ count: Int) -> LocalizedStringResource {
+        LocalizedStringResource("forms.row.toSee", defaultValue: "\(count) to see")
+    }
+
     /// "1 response".
     static func responses(_ count: Int) -> LocalizedStringResource {
         LocalizedStringResource("forms.row.responses", defaultValue: "\(count) responses")

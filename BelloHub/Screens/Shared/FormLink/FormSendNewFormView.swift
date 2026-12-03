@@ -24,13 +24,14 @@ struct FormSendNewFormView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        // The builder takes the chooser's place, so its X closes back to the send.
+        if let draft {
+            NavigationStack {
+                FormBuilderView(draft: draft, returnsTo: clientName, onSaved: onSaved)
+            }
+        } else {
             NewFormSheet(templates: templates) { template in
                 draft = template.map(forms.draft(from:)) ?? forms.blankDraft()
-            }
-            .toolbarVisibility(.hidden, for: .navigationBar)
-            .navigationDestination(item: $draft) { draft in
-                FormBuilderView(draft: draft, returnsTo: clientName, onSaved: onSaved)
             }
         }
     }
