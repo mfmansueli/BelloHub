@@ -132,6 +132,22 @@ struct FormsServiceTests {
         #expect(service.active.count == 1 && service.archived.isEmpty)
     }
 
+    @Test("Two callers share one reading; a sign-out during it brings nothing back for the next account")
+    func sharedReading() async throws {
+        let repository = InMemoryClientRecordRepository()
+        try await repository.save(makeSkinForm())
+        let service = makeService(repository: repository)
+        let first = Task.immediate { try await service.load() }
+        try await service.load()
+        #expect(service.hasLoaded && service.forms.count == 1, "the second caller has the forms too")
+        try await first.value
+
+        let leaving = Task.immediate { try await service.load() }
+        service.clear()
+        try await leaving.value
+        #expect(service.forms.isEmpty && !service.hasLoaded)
+    }
+
     @Test("A duplicate takes the next free name among her forms and drafts")
     func duplicate() async throws {
         let service = makeService()

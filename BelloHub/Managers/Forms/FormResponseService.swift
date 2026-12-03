@@ -16,7 +16,7 @@ final class FormResponseService {
     private(set) var newResponses: [FormResponse] = []
     /// Answers received per form. Nil when they could not be counted: never shown as zero.
     private(set) var counts: [UUID: Int]?
-    /// The last reading of the counts failed: the library says so, with Try again.
+    /// The last reading of the counts, or of what waits for her, failed: the library says so, with Try again.
     private(set) var countsFailed = false
     private(set) var hasLoaded = false
     /// Changes with every answer kept or reviewed, so a screen that shows answers knows to read them again.
@@ -25,6 +25,8 @@ final class FormResponseService {
     @ObservationIgnored private let source: @MainActor () -> (any ClientRecordRepository)?
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var loadTask: Task<Void, Never>?
+    /// Changes with every lock or sign-out, so a reading that began before it brings nothing back.
+    @ObservationIgnored private var generation = 0
 
     init(vault: VaultService, now: @escaping @Sendable () -> Date = { Date() }) {
         source = { vault.repository }
@@ -46,9 +48,10 @@ final class FormResponseService {
     func load() async {
         // Two callers share one reading, and one that starts during it waits for a fresh one.
         let previous = loadTask
+        let started = generation
         let task = Task { [weak self] in
             await previous?.value
-            await self?.read()
+            await self?.read(started)
         }
         loadTask = task
         await task.value
@@ -105,7 +108,7 @@ final class FormResponseService {
 
     /// Lock or sign-out: nothing stays in memory.
     func clear() {
-        loadTask?.cancel()
+        generation += 1
         loadTask = nil
         newResponses = []
         counts = nil
@@ -121,18 +124,18 @@ final class FormResponseService {
         return repository
     }
 
-    private func read() async {
-        guard !Task.isCancelled else { return }
+    private func read(_ started: Int) async {
+        guard started == generation else { return }
         let fresh = try? await repository().newFormResponses()
         let counted = try? await readCounts()
         // Cleared meanwhile (locked or signed out): nothing comes back into memory.
-        guard !Task.isCancelled else { return }
+        guard started == generation else { return }
         if let fresh {
             newResponses = fresh
             hasLoaded = true
         }
         if let counted { counts = counted }
-        countsFailed = counted == nil
+        countsFailed = counted == nil || fresh == nil
         revision += 1
     }
 

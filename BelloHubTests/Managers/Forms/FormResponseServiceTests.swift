@@ -81,6 +81,18 @@ struct FormResponseServiceTests {
         #expect(service.revision > before)
     }
 
+    @Test("A lock while two readings are under way leaves nothing in memory")
+    func clearsDuringReadings() async {
+        _ = await repository.importFormResponse(makeFormResponse())
+        let service = makeService()
+        let first = Task.immediate { await service.load() }
+        let second = Task.immediate { await service.load() }
+        service.clear()
+        await first.value
+        await second.value
+        #expect(service.newResponses.isEmpty && service.counts == nil && !service.hasLoaded)
+    }
+
     @Test("A lock or a sign-out leaves nothing in memory")
     func clears() async {
         _ = await repository.importFormResponse(makeFormResponse())
