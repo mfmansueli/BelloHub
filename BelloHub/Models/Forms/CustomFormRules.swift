@@ -249,7 +249,8 @@ enum CustomFormRules {
 
     /// The version a repository stores when `incoming` arrives over `existing` (the same form and version), or nil
     /// when it must refuse: a used version keeps its content for good. `usedAt` is never cleared, so an old copy
-    /// saved from another phone cannot unlock it, and the archive state is the one that changed last. Both repository implementations ask this: one owner.
+    /// saved from another phone cannot unlock it, and the archive state is the one that changed last. Both repository
+    /// implementations ask this: one owner.
     static func merged(_ incoming: CustomForm, over existing: CustomForm?) -> CustomForm? {
         guard let existing else { return incoming }
         if existing.isUsed && existing.content != incoming.content { return nil }

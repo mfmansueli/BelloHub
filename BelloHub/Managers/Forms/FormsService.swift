@@ -29,6 +29,16 @@ final class FormsService {
             case .created(let form), .updated(let form), .newVersion(let form), .unchanged(let form): form
             }
         }
+
+        /// What two saves in a row did, told as one: still created, or still a new version, with the later form.
+        func followed(by later: SaveOutcome) -> SaveOutcome {
+            switch (self, later) {
+            case (.created, _): .created(later.form)
+            case (.newVersion, _): .newVersion(later.form)
+            case (.updated, .unchanged): self
+            case (.updated, _), (.unchanged, _): later
+            }
+        }
     }
 
     /// Every stored version of every form.

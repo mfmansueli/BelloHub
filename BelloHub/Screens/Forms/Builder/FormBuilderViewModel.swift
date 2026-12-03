@@ -189,10 +189,8 @@ final class FormBuilderViewModel {
         autosaveTask?.cancel()
         _ = await runningKeep?.value
         do {
-            let outcome = try await forms.save(draft, basedOn: stored == nil ? nil : baseVersion ?? 0)
+            let outcome = try await saveWhatSheWrote()
             draft = outcome.form
-            stored = outcome.form
-            baseVersion = outcome.form.version
             if case .created = outcome, offersSend { savedForm = outcome.form } else { didSave = true }
             autosave = .idle
             // The form is saved: its draft must not come back. One that could not be removed equals the form, and the
@@ -210,6 +208,20 @@ final class FormBuilderViewModel {
     }
 
     // MARK: - Private
+
+    /// Saves the draft, and again while she went on writing during the save: the form closes with her last words.
+    private func saveWhatSheWrote() async throws -> FormsService.SaveOutcome {
+        var outcome: FormsService.SaveOutcome?
+        while true {
+            let sent = draft
+            let saved = try await forms.save(sent, basedOn: stored == nil ? nil : baseVersion ?? 0)
+            stored = saved.form
+            baseVersion = saved.form.version
+            let whole = outcome?.followed(by: saved) ?? saved
+            if draft == sent { return whole }
+            outcome = whole
+        }
+    }
 
     /// A new form says so in the saved sheet or in the send she goes back to; an edit says it with a toast.
     private func announce(_ outcome: FormsService.SaveOutcome) {
