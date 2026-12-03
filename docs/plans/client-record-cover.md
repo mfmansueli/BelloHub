@@ -40,3 +40,4 @@ Builds on D158 (one color per area), D159 (initials gradient), D160 (lists). Sta
 ## Not in this change
 
 Other people headers (booking detail, home): only if the owner asks.
+- In the same change: docs/09-MOTION.md and the rows of docs/flows that describe these screens. Registering is `Icon.register` (clipboard and pen) everywhere (D167).
