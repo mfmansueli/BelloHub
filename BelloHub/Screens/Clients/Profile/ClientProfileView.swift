@@ -75,16 +75,13 @@ struct ClientProfileView: View {
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
-            .belloSheet(item: $fillingField) { row in ClientFieldFillSheet(row: row, onSave: viewModel.saveField) }
+            .belloSheet(item: $fillingField) { row in
+                ClientFieldFillSheet(row: row) { await viewModel.saveField($0, toasts: toasts) }
+            }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
                 Text("clientProfile.call.failedMessage")
-            }
-            .alert(Text("clientRecord.fillField.failedTitle"), isPresented: fieldSaveFailed) {
-                Button(role: .cancel) {} label: { Text("common.close") }
-            } message: {
-                Text("clientRecord.fillField.failedMessage")
             }
     }
 
@@ -212,10 +209,6 @@ struct ClientProfileView: View {
 
     func openVisit(_ visit: VisitSummary) {
         onRecord(.visit(recordID: visit.id))
-    }
-
-    private var fieldSaveFailed: Binding<Bool> {
-        Binding(get: { viewModel.fieldSaveFailed }, set: { if !$0 { viewModel.dismissFieldSaveFailure() } })
     }
 
     private var callFailed: Binding<Bool> {

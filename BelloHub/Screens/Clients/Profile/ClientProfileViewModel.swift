@@ -32,8 +32,6 @@ final class ClientProfileViewModel {
     private(set) var errorMessage: String?
     /// The phone could not place the call (an iPhone without a SIM, the simulator): the screen says so.
     private(set) var callFailed = false
-    /// Her answer to a client field could not be kept: the screen says so.
-    private(set) var fieldSaveFailed = false
     /// The answers this client sent to her own forms, newest first (FORMS-C).
     private(set) var formResponses: [FormResponse] = []
 
@@ -174,27 +172,6 @@ final class ClientProfileViewModel {
         showsNewFirst = false
     }
 
-    /// Keeps her answer to one of her client fields on the client, in the vault (an empty answer removes it).
-    func saveField(_ entry: RecordFieldEntry) {
-        Task { await saveFieldAsync(entry) }
-    }
-
-    func saveFieldAsync(_ entry: RecordFieldEntry) async {
-        guard let repository = vault.repository, var client = snapshot?.client else { return }
-        client.fieldEntries = ClientFieldRows.updating(client.fieldEntries, with: entry)
-        do {
-            _ = try await repository.save(client)
-            fieldSaveFailed = false
-        } catch {
-            fieldSaveFailed = true
-        }
-        await reload()
-    }
-
-    func dismissFieldSaveFailure() {
-        fieldSaveFailed = false
-    }
-
     private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
 
     // MARK: - Listening
@@ -264,7 +241,7 @@ final class ClientProfileViewModel {
 
     /// One reload at a time; a change that arrives while one runs asks for exactly one more, so the screen always ends
     /// on the latest state without queueing a reload per emission.
-    private func reload() async {
+    func reload() async {
         if isReloading {
             needsReload = true
             return

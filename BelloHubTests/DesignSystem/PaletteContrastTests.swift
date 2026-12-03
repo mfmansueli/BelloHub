@@ -44,6 +44,9 @@ struct PaletteContrastTests {
         text("sageText on sageWash", Palette.sageText, on: Palette.sageWash),
         text("sageText on sageDeepWash", Palette.sageText, on: Palette.sageDeepWash),
         text("peachText on peachWash", Palette.peachText, on: Palette.peachWash),
+        // What a field's place means (`FieldPlaceNotice`).
+        text("ink on peachWash", Palette.ink, on: Palette.peachWash),
+        text("ink2 on peachWash", Palette.ink2, on: Palette.peachWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),

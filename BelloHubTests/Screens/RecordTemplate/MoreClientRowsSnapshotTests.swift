@@ -31,6 +31,14 @@ struct MoreClientRowsSnapshotTests {
             .sweep()
     }
 
+    @Test("What a field's place means fits in every language, theme, text size and width (8E, 8F)")
+    func fieldPlace() async {
+        await ComponentSnapshot("FieldPlaceNotice")
+            .state("about the client") { _ in FieldPlaceNotice(place: .client) }
+            .state("each visit") { _ in FieldPlaceNotice(place: .visit) }
+            .sweep()
+    }
+
     @Test("An answer row fits in every language, theme, text size and width")
     func answerRow() async {
         await ComponentSnapshot("SavedAnswerRow")

@@ -192,9 +192,12 @@ final class RecordTemplateViewModel {
 
     /// A catalog field or one of hers switched on or off. Switching off only stops it being asked: what saved
     /// treatment records hold for it stays.
+    /// The row moves to the other list, so the toast says what happened (board 8I).
     func setField(_ key: String, on: Bool) {
         guard let profession = selectedProfession else { return }
-        change { [now] in RecordTemplateEditor.setting(key, on: on, for: profession, in: $0, now: now()) }
+        change(saying: (on ? RecordTemplateToast.fieldOn : .fieldOff).message) { [now] in
+            RecordTemplateEditor.setting(key, on: on, for: profession, in: $0, now: now())
+        }
     }
 
     func setRequired(_ key: String, _ required: Bool) {
@@ -234,24 +237,31 @@ final class RecordTemplateViewModel {
     }
 
     /// "Adicionar" or "Salvar" in the field editor: a new field of `place`, or every change to `field` at once
-    /// (D130). Returns whether it was saved, like `addField`.
+    /// (D130). Returns the field as the vault now holds it, or nil when nothing was saved (like `addField`).
     func saveField(
         _ draft: RecordFieldDraft, editing field: RecordFieldSetting?, place: RecordFieldPlace
-    ) async -> Bool {
-        if let field { return await updateField(field.key, with: draft) }
-        return await addField(draft, place: place)
+    ) async -> RecordFieldSetting? {
+        guard let field else { return await createField(draft, place: place) }
+        return await updateField(field.key, with: draft) ? current(field.key) : nil
     }
 
     /// Adds a field of hers to the selected profession. Returns whether it was saved: false when the draft is not
     /// valid (the sheet shows why) or the vault refused the write (the sheet, which stays open, shows the error).
     func addField(_ draft: RecordFieldDraft, place: RecordFieldPlace = .visit) async -> Bool {
-        guard var scope = selectedScope else { return false }
+        await createField(draft, place: place) != nil
+    }
+
+    /// `addField`, with the field it made: the door the new-field sheet was opened from fills it or shows it.
+    func createField(_ draft: RecordFieldDraft, place: RecordFieldPlace) async -> RecordFieldSetting? {
+        guard var scope = selectedScope else { return nil }
         scope.place = place
+        let known = Set(template.fields.map(\.id))
         let result = RecordTemplateEditor.adding(draft, to: template, scope: scope, makeID: makeID, now: now())
-        guard case .success(let updated) = result else { return false }
+        guard case .success(let updated) = result,
+              let created = updated.fields.first(where: { !known.contains($0.id) }) else { return nil }
         errorMessage = nil
         template = updated
-        return await persistForm(saying: RecordTemplateToast.fieldSaved.message)
+        return await persistForm(saying: RecordTemplateToast.fieldAdded.message) ? created : nil
     }
 
     /// Renames one of her fields or changes its options or unit. Same result as `addField`.
@@ -273,7 +283,7 @@ final class RecordTemplateViewModel {
         guard let profession = selectedProfession else { return false }
         errorMessage = nil
         template = RecordTemplateEditor.removing(key, for: profession, from: template, now: now())
-        return await persistForm(saying: RecordTemplateToast.fieldDeleted.message)
+        return await persistForm(saying: RecordTemplateToast.fieldDeleted.message, failure: Self.saveFailure)
     }
 
     /// Entry point for the drag handles over one list the screen shows (the fields in use, or her client fields).
@@ -328,12 +338,14 @@ extension RecordTemplateViewModel {
 
     /// A write from the field sheet (which stays open on failure) or the list's confirmed delete: a failure shows the
     /// notice both draw; a success says `message` once the sheet closes.
-    private func persistForm(saying message: String) async -> Bool {
+    private func persistForm(
+        saying message: String, failure: String = RecordTemplateViewModel.fieldSaveFailure
+    ) async -> Bool {
         let saved = await persist()
         if saved {
             toasts?.showOnReturn(message)
         } else {
-            errorMessage = Self.saveFailure
+            errorMessage = failure
         }
         return saved
     }
@@ -369,13 +381,6 @@ extension RecordTemplateViewModel {
     }
 
     // MARK: - Helpers
-
-    static var saveFailure: String {
-        String(interface: LocalizedStringResource(
-            "recordTemplate.error.save",
-            defaultValue: "Couldn't save this change. Check your iPhone's storage and try again."
-        ))
-    }
 
     /// The selected profession with the names of its catalog fields, which a field of hers may not repeat.
     private var selectedScope: RecordTemplateEditor.Scope? {

@@ -50,6 +50,7 @@ struct RecordTemplateContentView: View {
             }
             .fieldDeletionDialog(
                 $pendingDeletion, anchor: .row, name: viewModel.name(of:),
+                onSwitchOff: { field in viewModel.setField(field.key, on: false) },
                 onConfirm: { field in Task { await viewModel.deleteField(field.key) } }
             )
     }
@@ -110,7 +111,7 @@ struct RecordTemplateContentView: View {
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
         } footer: {
-            ScreenIntro(tab == .client ? "recordTemplate.intro.client" : "recordTemplate.intro.visit")
+            ScreenIntro(tab.line)
                 .accessibilityIdentifier("recordTemplate.intro")
         }
     }
