@@ -29,6 +29,7 @@ extension PrototypeShotsUITests {
             screen.shot("RA-08", prefix: "visitForm.service.")
         }
         walkVisit { screen in
+            screen.app.openVisitRow("esthetician.skinCondition")
             let add = screen.app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch
             guard screen.app.scrollUntilExists(add, limit: 8) else { return screen.miss("RA-09: no new option") }
             screen.tap(add, named: "new option")
@@ -51,6 +52,7 @@ extension PrototypeShotsUITests {
         walkVisit { screen in
             screen.app.typeNotes("Vermelhidão na bochecha esquerda.")
             screen.strayed()
+            screen.app.openVisitRow("result")
             screen.tap("treatmentFlow.form.result.reaction")
             screen.shot("RA-12", "treatmentFlow.form.result.reaction")
             screen.tap("treatmentFlow.form.saveButton")

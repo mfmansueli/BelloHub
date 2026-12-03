@@ -21,14 +21,32 @@ extension XCUIApplication {
         return launchedForUITests(locale: locale, largestText: largestText, arguments: arguments)
     }
 
-    /// Types into the notes field of the form.
+    /// Opens a field of the visit's line (its key, or "result" and "return").
+    @MainActor
+    func openVisitRow(_ key: String, file: StaticString = #filePath, line: UInt = #line) {
+        let row = buttons["visitForm.row.\(key)"].firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "no \(key) on the line", file: file, line: line)
+        scrollAboveBottomBar(row)
+        row.tap()
+    }
+
+    /// The row of the field with this name.
+    @MainActor
+    func visitRow(named name: String) -> XCUIElement {
+        buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'visitForm.row.' AND label CONTAINS %@", name
+        )).firstMatch
+    }
+
+    /// Writes the notes on the writing page and comes back to the line.
     @MainActor
     func typeNotes(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
+        openVisitRow("notes", file: file, line: line)
         let field = descendants(matching: .any).matching(identifier: "treatmentFlow.form.field.notes").firstMatch
         XCTAssertTrue(field.waitToExist(timeout: 10), "no notes field", file: file, line: line)
-        scrollAboveBottomBar(field)
         field.tap()
         field.typeText(text)
-        dismissKeyboard()
+        tapButton("visitWriting.doneButton")
+        XCTAssertTrue(field.waitToVanish(timeout: 10), "the writing page did not close", file: file, line: line)
     }
 }

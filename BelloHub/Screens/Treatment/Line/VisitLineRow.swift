@@ -90,25 +90,28 @@ struct VisitLineRow<Panel: View>: View {
 
     private var open: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Button(action: onTap) {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
-                    VisitFieldLabel(
-                        name: name, isRequired: isRequired, isMissing: isMissing, identifier: markIdentifier
-                    )
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if isNew { LabelBadge(text: Text("visitForm.row.new"), isQuiet: true) }
+            // The whole line closes it; the button is the part VoiceOver and Switch Control reach.
+            HStack(alignment: .center, spacing: Spacing.sm) {
+                VisitFieldLabel(
+                    name: name, isRequired: isRequired, isMissing: isMissing, identifier: markIdentifier
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if isNew { LabelBadge(text: Text("visitForm.row.new"), isQuiet: true) }
+                Button(action: onTap) {
                     Image(icon: .chevronDown)
                         .iconFont(13, weight: .semibold)
                         .foregroundStyle(Palette.ink2)
                         .rotationEffect(.degrees(180))
-                        .accessibilityHidden(true)
+                        .frame(width: Spacing.touchTarget, height: Spacing.touchTarget, alignment: .trailing)
+                        .contentShape(Rectangle())
                 }
-                .frame(minHeight: Spacing.touchTarget)
-                .contentShape(Rectangle())
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(verbatim: name))
+                .accessibilityHint(Text("visitForm.row.close"))
+                .accessibilityIdentifier(identifier)
             }
-            .buttonStyle(.belloRow)
-            .accessibilityHint(Text("visitForm.row.close"))
-            .accessibilityIdentifier(identifier)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onTap)
             panel
         }
         .padding(.horizontal, Spacing.md)

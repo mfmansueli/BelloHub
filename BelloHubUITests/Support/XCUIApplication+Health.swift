@@ -166,7 +166,7 @@ extension XCUIApplication {
         guard screen.height > 0 else { return }
         let bar = [
             "healthForm.saveButton", "patch.saveButton", "consent.saveButton", "formTemplates.saveButton",
-            "treatmentFlow.form.saveButton",
+            "visitForm.nextField", "treatmentFlow.form.saveButton",
             "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton",
             "photoPost.shareButton"
         ].map { buttons[$0] }

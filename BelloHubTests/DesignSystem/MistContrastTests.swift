@@ -76,7 +76,8 @@ struct MistContrastTests {
         let minimum = appearance.isIncreasedContrast ? 7.0 : 4.5
         let tokens: [(String, Color)] = [
             ("ink", Palette.ink), ("ink2", Palette.ink2), ("coralText", Palette.coralText),
-            ("roseDeepText", Palette.roseDeepText)
+            ("roseDeepText", Palette.roseDeepText), ("amberDeepText", Palette.amberDeepText),
+            ("sageText", Palette.sageText)
         ] + IconTile.Area.allCases.map { ("\($0.rawValue) date", $0.icon) }
         let meetings = meetings()
         for pair in Self.pairs {
@@ -89,6 +90,23 @@ struct MistContrastTests {
                 // The area colors are the dates of the accessibility sizes: large text.
                 let needed = name.hasSuffix("date") ? 4.5 : minimum
                 #expect(ratio >= needed, "\(place): \(ratio)")
+            }
+        }
+    }
+
+    @Test("Every dot of a line reads on its worst frame", arguments: Appearance.all)
+    func dots(appearance: Appearance) {
+        let dots: [TimelineDot] = [
+            .alert, .quiet, .hollow, .open, .needed, .repeated, .changed, .add, .area(.clients), .area(.agenda)
+        ]
+        let meetings = meetings()
+        for pair in Self.pairs {
+            let background = worst(meetings, pair: pair, in: appearance)
+            for dot in dots {
+                let ratio = ContrastRatio.between(
+                    UIColor(dot.color).resolvedColor(with: appearance.traits), background
+                )
+                #expect(ratio >= 3, "\(dot) on \(pair.map { "\($0)" } ?? "brand"): \(ratio)")
             }
         }
     }

@@ -7,35 +7,26 @@
 import SwiftUI
 import Testing
 
-/// The rows VISIT-1 added to "Register visit" in every snapshot cell (`ComponentSnapshot`): the top card's service and
-/// plan rows with "Change", a field's label with "Needed", a dictation review card and the Saved step's next-step rows,
+/// The rows VISIT-1 added to "Register visit" in every snapshot cell (`ComponentSnapshot`): the service and plan pills,
+/// a field's label with "Needed", a dictation review card and the Saved step's next-step rows,
 /// with the longest words each language gives them.
 @MainActor
 @Suite("Visit form rows snapshots")
 struct VisitFormRowsSnapshotTests {
-    @Test("The top card's rows keep Change whole in every language, theme, text size and width")
-    func changeRows() async {
-        await ComponentSnapshot("VisitChangeRow")
-            .state("service with its booking") { context in
-                ListCard(dividerInset: Spacing.md) {
-                    VisitChangeRow(
-                        icon: .scissors, area: .rest, title: "Limpeza de pele profunda com extração",
-                        subtitle: "\(context.string("calendar.today")), 16:00 · "
-                            + context.string("visitForm.when.chooseBooking"),
-                        identifier: "snapshot.service"
-                    ) {}
-                    VisitChangeRow(icon: .layers, area: .clients, title: "Limpeza mensal", subtitle: "3 / 6",
-                                   identifier: "snapshot.plan") {}
+    @Test("The service and the plan stay whole in their pills in every language, theme, text size and width")
+    func pills() async {
+        await ComponentSnapshot("VisitPill")
+            .state("service and plan") { _ in
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                    VisitPill(title: "Limpeza de pele profunda com extração", identifier: "snapshot.service") {}
+                    VisitPill(title: "Limpeza mensal · 3 / 6", identifier: "snapshot.plan") {}
                 }
             }
             .state("asks which service") { context in
-                VisitChangeRow(icon: .scissors, area: .rest, title: context.string("visitForm.service.ask"),
-                               subtitle: "\(context.string("calendar.today")) · 16:00", isUnset: true,
-                               identifier: "snapshot.ask") {}
+                VisitPill(title: context.string("visitForm.service.ask"), identifier: "snapshot.ask") {}
             }
             .state("locked") { _ in
-                VisitChangeRow(icon: .scissors, area: .rest, title: "Glow facial", subtitle: nil, canChange: false,
-                               identifier: "snapshot.locked") {}
+                VisitPill(title: "Glow facial", canChange: false, identifier: "snapshot.locked") {}
             }
             .sweep()
     }

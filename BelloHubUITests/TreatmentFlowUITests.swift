@@ -38,7 +38,9 @@ final class TreatmentFlowUITests: XCTestCase {
 
         // Then the note, the next visit, and Finalize.
         app.typeNotes("Skin a little sensitive around the cheeks.")
+        app.openVisitRow("return")
         let sixWeeks = app.buttons["treatmentFlow.next.weeks.6"]
+        XCTAssertTrue(sixWeeks.waitToExist(timeout: 5), "the return did not open")
         app.scrollAboveBottomBar(sixWeeks)
         sixWeeks.tap()
         app.tapButton("treatmentFlow.form.saveButton")
@@ -194,9 +196,13 @@ final class TreatmentFlowUITests: XCTestCase {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         app.typeNotes("Redness on the left cheek.")
+        app.openVisitRow("result")
         let reaction = app.buttons["treatmentFlow.form.result.reaction"]
+        XCTAssertTrue(reaction.waitToExist(timeout: 5), "how it went did not open")
         app.scrollAboveBottomBar(reaction)
         reaction.tap()
+        // How strong it was and the follow up show right there (D163, R8).
+        XCTAssertTrue(app.buttons["visitForm.reaction.severity.mild"].waitToExist(timeout: 5), "no severity")
         app.tapButton("treatmentFlow.form.saveButton")
 
         let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
@@ -205,6 +211,37 @@ final class TreatmentFlowUITests: XCTestCase {
         app.bringIntoView(logReaction)
         logReaction.tap()
         XCTAssertTrue(app.element("incident.form").waitToExist(timeout: 10), "the reaction note did not open")
+    }
+
+    /// D163, R1, R2 and R5: one field is open at a time, its answer shows on the line, and the count moves.
+    func testOneFieldIsOpenAndTheCountMoves() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        let next = app.buttons["visitForm.nextField"]
+        XCTAssertTrue(next.waitToExist(timeout: 10), "no Next")
+        app.openVisitRow("result")
+        let good = app.buttons["treatmentFlow.form.result.good"]
+        XCTAssertTrue(good.waitToExist(timeout: 5), "how it went did not open")
+        app.scrollAboveBottomBar(good)
+        let before = next.label
+        good.tap()
+        XCTAssertTrue(good.isSelected)
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { next.label != before }, "the count did not move")
+        app.openVisitRow("return")
+        XCTAssertTrue(app.buttons["treatmentFlow.next.weeks.6"].waitToExist(timeout: 5), "the return did not open")
+        XCTAssertTrue(good.waitToVanish(timeout: 5), "two fields are open")
+    }
+
+    /// D163, R9: with no service chosen the form asks for it first.
+    func testTheServiceIsChosenFirst() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiAskService"
+        ])
+        XCTAssertTrue(app.buttons["visitForm.service.0"].waitToExist(timeout: 30), "the service is not asked")
+        XCTAssertFalse(app.buttons["treatmentFlow.form.saveButton"].exists)
+        app.tapButton("visitForm.service.0")
+        XCTAssertTrue(app.buttons["treatmentFlow.form.saveButton"].waitToExist(timeout: 5), "no fields")
+        XCTAssertTrue(app.buttons["visitForm.servicePicker"].exists)
     }
 
     func testVoicePathUsesWhatSheKeepsAfterTheReview() {

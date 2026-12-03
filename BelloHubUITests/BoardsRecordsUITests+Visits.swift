@@ -20,7 +20,7 @@ extension BoardsRecordsUITests {
             ).firstMatch
             if !saved.waitToExist(timeout: 10) { screen.miss("board 10O: no saved line under the title") }
             board("10O", screen, "treatmentFlow.form", fromTop: true)
-            board("10C", screen, bringing: screen.app.element("visitForm.section.profession"))
+            board("10C", screen, bringing: screen.app.element("visitForm.line"))
             board("10D", screen, bringing: screen.app.element("visitForm.newField"))
             screen.tap("visitForm.newField")
             screen.type("Tipo de extração", "fieldEditor.nameField")
@@ -28,13 +28,14 @@ extension BoardsRecordsUITests {
             answers(["Manual", "Espátula ultrassônica"], screen)
             board("10I", screen, "fieldEditor.saveButton", fromTop: true)
             screen.tap("fieldEditor.saveButton")
-            board("10J", screen, bringing: screen.app.staticTexts["Tipo de extração"].firstMatch)
+            board("10J", screen, bringing: screen.app.visitRow(named: "Tipo de extração"))
             screen.app.scrollToTop()
             screen.tap("treatmentFlow.register.cancelButton")
             board("10L", screen, "treatmentFlow.stayButton")
         }
         walkForm { screen in
-            screen.tap("treatmentFlow.form.reuseButton")
+            screen.tap("treatmentFlow.register.menu")
+            screen.tap("treatmentFlow.form.chooseReuseButton")
             board("10G", screen, prefix: "reuseVisit.part.")
         }
         walkForm("required") { screen in

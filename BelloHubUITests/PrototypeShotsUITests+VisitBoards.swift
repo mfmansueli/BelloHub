@@ -22,7 +22,7 @@ extension PrototypeShotsUITests {
             screen.shot("RA-25", "fieldEditor.saveButton")
             screen.tap("fieldEditor.saveButton")
             _ = screen.app.buttons["fieldEditor.saveButton"].waitToVanish(timeout: 8)
-            let made = screen.app.staticTexts["Tipo de extração"].firstMatch
+            let made = screen.app.visitRow(named: "Tipo de extração")
             guard made.waitToExist(timeout: 5) || screen.app.scrollUntilExists(made, limit: 12) else {
                 return screen.miss("RA-26: no new field in the form")
             }
@@ -30,7 +30,8 @@ extension PrototypeShotsUITests {
             screen.shot("RA-26", made, named: "the new field")
         }
         walkDayForm { screen in
-            screen.tap("treatmentFlow.form.reuseButton")
+            screen.tap("treatmentFlow.register.menu")
+            screen.tap("treatmentFlow.form.chooseReuseButton")
             screen.shot("RA-27", prefix: "reuseVisit.part.")
         }
     }

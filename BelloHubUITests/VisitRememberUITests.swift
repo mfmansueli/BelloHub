@@ -25,10 +25,11 @@ final class VisitRememberUITests: XCTestCase {
         app.type("Tipo de extração", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.kind.text")
         app.tapButton("fieldEditor.saveButton")
-        XCTAssertTrue(app.staticTexts["Tipo de extração"].firstMatch.waitToExist(timeout: 5), "the field is not there")
-        let notes = app.descendants(matching: .any).matching(identifier: "treatmentFlow.form.field.notes").firstMatch
-        XCTAssertTrue(app.scrollUntilExists(notes) || app.scrollUpUntilVisible(notes))
-        XCTAssertTrue((notes.value as? String ?? "").contains("Pele calma"), "what she wrote is gone")
+        let made = app.visitRow(named: "Tipo de extração")
+        XCTAssertTrue(made.waitToExist(timeout: 5), "the field is not there")
+        let notes = app.buttons["visitForm.row.notes"]
+        XCTAssertTrue(notes.waitToExist(timeout: 5))
+        XCTAssertTrue(notes.label.contains("Pele calma"), "what she wrote is gone")
     }
 
     func testAfterSavingOneTapRemembersAndUndoTakesItOut() {

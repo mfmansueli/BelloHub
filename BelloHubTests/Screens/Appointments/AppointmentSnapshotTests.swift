@@ -146,7 +146,10 @@ struct AppointmentSnapshotTests {
             }
             .state("nothing noted last time") { context in Self.beforeVisitSection(unwritten, context) }
             .state("top of the visit form") { context in
-                AboutClientStrip(firstName: "Marina", summary: full, onOpen: {})
+                AboutClientHeader(
+                    name: "Maria Aparecida dos Santos", firstName: "Maria", summary: full, onOpen: {},
+                    pills: { VisitPill(title: "Glow facial", identifier: "snapshot.service") {} }
+                )
                 .environment(\.locale, context.locale)
             }
             .sweep()
