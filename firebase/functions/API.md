@@ -152,7 +152,8 @@ type LocaleId = "pt-BR" | "pt-PT" | "es-MX" | "es-419" | "es" | "en" | "en-GB" |
 type Instant   = string;  // ISO-8601, e.g. "2026-10-08T17:30:00.000Z". Responses always use UTC with milliseconds.
                           // Requests accept any ISO-8601 with "Z" or a numeric offset.
 type LocalDate = string;  // "YYYY-MM-DD" in the professional's timeZoneID
-type E164      = string;  // "+5511987654321" (digits only after "+", 8 to 15 digits)
+type E164      = string;  // "+5511987654321": "+", then 8 to 15 ASCII digits, the first not 0. The shape of a stored number
+type NewPhone  = E164;    // E164 that also starts with the calling code of a country (a number given now on a public page)
 type Token     = string;  // 22 characters of base64url = 128 random bits
 type Uuid      = string;  // lowercase UUID v4
 type Slug      = string;  // /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/, 3 to 30 chars, not in the reserved list
@@ -160,8 +161,21 @@ type Slug      = string;  // /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/, 3 to 30 chars,
 
 - Slug reserved list: `m p api admin app www help support static assets login auth bookings book status privacy terms legal about`
   (and anything with `--`).
-- Phones are normalized by the app (`PhoneNormalizer`) and the browser before they reach the server. The server
-  rejects anything that is not E.164 and never "fixes" it.
+- Phones are read by the telephone engine of the app and the browser (D154) before they reach the server. The server
+  checks plain text and never "fixes" it (D155): no spaces, no letters, no other digits, no number type in JSON.
+  - `NewPhone` (`createBooking`, `joinWaitlist`, the phone `confirmPresence` fills in) also needs the calling code of a
+    country, from `lib/callingCodes.generated.ts` (the engine's own list; `scripts/sync-phone-engine.sh --check` and
+    `contracts.test.ts` fail when it drifts). A code no country uses (+999) and the codes of no country (+800, +870, ...)
+    are refused. Emergency and short numbers are refused by their length. The server holds no number plans.
+  - `E164` (everything else: owner calls, `findBookings`, answers) is the shape only, so an old number with a code no
+    country uses can still be read, marked, stopped, published and deleted. A stored number is never rewritten.
+  - A refusal is `INVALID_ARGUMENT` with the field's path. It comes before any document is read, so it is the same
+    whether or not the number belongs to a client, and it uses no allowance.
+  - The floor of 8 digits is `PHONE_MIN_DIGITS` in `contracts/common.ts`. Its copies: `contracts/schemas.json` (generated)
+    and `BelloHubTests/Resources/ServerContract/schemas.json` (`scripts/sync-server-contract.sh`), this section,
+    `web/test/mock-server/api.ts`. The engine, the links and `PhoneShape` already take 7.
+- A data request is sealed: the server never sees its phone, so comparing it with the one on file (D157) happens only in
+  the app. No request carries a phone to compare.
 - Email is trimmed and lower-cased by the server.
 - Strings are NFC-normalized and stripped of control characters; lengths are caps (extra is rejected, not cut).
 - Times are instants. Calendar days (`LocalDate`) are in the professional's `timeZoneID`. Slots are returned as instants;
@@ -342,7 +356,7 @@ client code path requires the phone provider. `features.smsCallingCodes` is stil
 req: {
   slug: Slug; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2;
   startsAt: Instant;
-  client: { name: string /* <= 80 */; phone: E164; email?: string; locale: LocaleId };   // nothing else about her: no first-visit answers (D45)
+  client: { name: string /* <= 80 */; phone: NewPhone; email?: string; locale: LocaleId };   // nothing else about her: no first-visit answers (D45)
   guests?: 0 | 1 | 2;                             // a COUNT; guest names are never sent or stored (D48)
   note?: string;                                  // <= 300, shown only to the professional; the only free text
   atClientHome?: boolean;                         // D116: "At your home" on a "both" page (below)
@@ -442,7 +456,7 @@ Limits: 10/hour per IP, 5/hour per phone.
 
 ### 5.10 `joinWaitlist`  (public)
 ```ts
-req: { slug: Slug; serviceId?: Uuid; name: string; phone: E164; locale: LocaleId; dayFrom: LocalDate; dayTo: LocalDate }
+req: { slug: Slug; serviceId?: Uuid; name: string; phone: NewPhone; locale: LocaleId; dayFrom: LocalDate; dayTo: LocalDate }
 res: { ok: true }
 ```
 Same person, service and range twice is one entry. Limits: 5/hour per IP, 3/day per phone, 100 waiting per professional.
@@ -488,7 +502,7 @@ Errors: `NOT_FOUND`, `TOKEN_EXPIRED`. Limits: 60/min per token, 120/min per IP.
 
 ### 5.12 `confirmPresence`, `reportLate`, `cancelBooking`, `rescheduleBooking`, `requestReschedule`  (token)
 ```ts
-confirmPresence:    req { token; client?: { email?; phone? } }       res { clientConfirmedAt: Instant; email?; phone? }
+confirmPresence:    req { token; client?: { email?; phone?: NewPhone } }   res { clientConfirmedAt: Instant; email?; phone?: E164 }
                     // D82: `client` only fills in an address or phone the booking lacks; it never replaces one
 reportLate:         req { token; minutes: 10 | 15 | 20 | 30 }         res { lateByMinutes: number; reportedAt: Instant }
 cancelBooking:      req { token; reason?: string /* <= 200 */; acceptLateWarning?: boolean }

@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 
+import { hasCountryCallingCode } from '../lib/callingCode.js';
 import { cleanText } from '../lib/sanitize.js';
 import { isLocalDate, isValidTimeZone } from '../lib/time.js';
 
@@ -48,7 +49,19 @@ export const looseText = (max: number, multiline = false) =>
 
 export const Instant = z.iso.datetime({ offset: true });
 export const LocalDateSchema = z.string().refine(isLocalDate, 'invalid local date');
-export const E164 = z.string().regex(/^\+[1-9]\d{7,14}$/);
+/** Digits of a number, its country code included. The floor has copies in other layers: API.md section 4 lists them. */
+export const PHONE_MIN_DIGITS = 8;
+export const PHONE_MAX_DIGITS = 15;
+/**
+ * The shape of a number that is already stored somewhere (owner calls, answers). It stays this loose on purpose: an old
+ * client whose number has a code no country uses must still be found, stopped, marked and deleted.
+ */
+export const E164 = z.string().regex(new RegExp(`^\\+[1-9]\\d{${PHONE_MIN_DIGITS - 1},${PHONE_MAX_DIGITS - 1}}$`));
+/**
+ * A number someone gives now on a public page: also the calling code of a country. Checked before any document is read,
+ * so the refusal is the same whoever the number belongs to (D82), and never repaired into another number (D155).
+ */
+export const NewPhone = E164.refine(hasCountryCallingCode, 'unknown country code');
 export const Email = z
   .email()
   .max(254)
