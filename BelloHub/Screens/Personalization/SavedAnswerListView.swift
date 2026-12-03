@@ -47,14 +47,12 @@ struct SavedAnswerListView: View {
             .belloSheet(item: $editing) { item in
                 SavedAnswerEditSheet(
                     listName: viewModel.name(of: list), answer: item.name, uses: viewModel.uses(of: item.name),
-                    countsClients: list.countsClients, canRemove: viewModel.canRemove(from: list),
+                    countsClients: list.countsClients,
                     onSave: { name in
                         guard await viewModel.rename(item.name, to: name, in: list) else { return false }
                         Task { await viewModel.loadUsage(of: list) }
                         return true
-                    },
-                    onArchive: { await viewModel.archive(item.name, in: list) },
-                    onDelete: { await viewModel.delete(item.name, in: list) }
+                    }
                 )
             }
             .removalDialog(

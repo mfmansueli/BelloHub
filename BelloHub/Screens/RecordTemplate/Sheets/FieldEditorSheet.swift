@@ -16,6 +16,8 @@ struct FieldEditorSheet: View {
     let viewModel: RecordTemplateViewModel
     /// Where a new field goes; an existing field keeps its own.
     let place: RecordFieldPlace
+    /// Off from the visit form (10I): which services ask the field is set in What to record.
+    var showsServices = true
     /// What happens after adding, when the door has something to say ("you return to the answer").
     var note: Text?
     /// The field as the vault now holds it, once it is saved.
@@ -32,6 +34,7 @@ struct FieldEditorSheet: View {
     @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var choosingServices = false
+    @State private var editsOptions = false
     @State private var pendingDeletion: RecordFieldSetting?
     /// Each save that did not work brings the notice at the top back on screen.
     @State private var failedSaves = 0
@@ -42,11 +45,13 @@ struct FieldEditorSheet: View {
     /// `start`: a new field already named, with its options (made from a question of a form); nil for an empty one.
     init(
         mode: FieldEditorMode, viewModel: RecordTemplateViewModel, place: RecordFieldPlace = .visit,
-        start: RecordFieldDraft? = nil, note: Text? = nil, onSaved: @escaping (RecordFieldSetting) -> Void = { _ in }
+        showsServices: Bool = true, start: RecordFieldDraft? = nil, note: Text? = nil,
+        onSaved: @escaping (RecordFieldSetting) -> Void = { _ in }
     ) {
         self.mode = mode
         self.viewModel = viewModel
         self.place = mode.field?.place ?? place
+        self.showsServices = showsServices
         self.note = note
         self.onSaved = onSaved
         let opened = mode.field.map { RecordFieldDraft(editing: $0, answers: viewModel.answers(of: $0)) }
@@ -67,13 +72,11 @@ struct FieldEditorSheet: View {
                             FieldPlaceNotice(place: place)
                             notices
                             nameSection
-                            kindChoice
+                            FieldKindChoice(draft: $draft, isNew: field == nil)
                         }
                         .id(Self.topID)
                     }
-                    if FieldAnswerRules.hasAnswers(draft.kind) {
-                        FieldOptionsSection(answers: $draft.answers, error: answersError)
-                    }
+                    if FieldAnswerRules.hasAnswers(draft.kind) { options }
                     if draft.kind == .number { plain { unitField } }
                     switches
                     ending
@@ -91,10 +94,12 @@ struct FieldEditorSheet: View {
             .toolbar { toolbar }
             .onAppear { isFocused = field == nil && initialDraft.name.isEmpty }
             .onDisappear { viewModel.dismissError() }
+            .navigationDestination(isPresented: $editsOptions) {
+                FieldOptionsPage(answers: $draft.answers, error: answersError)
+            }
             .belloSheet(isPresented: $choosingServices) {
                 FieldServicesSheet(
-                    fieldName: displayName, services: viewModel.servicesToChoose(chosen: draft.serviceIDs),
-                    selected: draft.serviceIDs
+                    services: viewModel.servicesToChoose(chosen: draft.serviceIDs), selected: draft.serviceIDs
                 ) { draft.serviceIDs = $0 }
             }
         }
@@ -142,13 +147,10 @@ struct FieldEditorSheet: View {
     @ViewBuilder
     private var nameSection: some View {
         if let field, isCatalogField {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("fieldEditor.name").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Text(verbatim: viewModel.name(of: field)).font(Typography.emphasis).foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("fieldEditor.catalogName")
-            }
-            .accessibilityElement(children: .combine)
+            ReadOnlyField(
+                title: "fieldEditor.name", value: Text(verbatim: viewModel.name(of: field)),
+                identifier: "fieldEditor.catalogName"
+            )
         } else {
             BelloTextField(
                 title: "fieldEditor.name", text: $draft.name, prompt: "fieldEditor.namePrompt",
@@ -158,28 +160,35 @@ struct FieldEditorSheet: View {
         }
     }
 
-    /// "Tipo de resposta" as chips: all five stay visible, so she sees the choice at once (a menu hid them). Once the
-    /// field exists only its own kind shows as chosen and the others are dimmed, with the note why.
-    private var kindChoice: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("fieldEditor.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout {
-                ForEach(RecordFieldKind.allCases) { kind in
-                    Button { draft.choose(kind) } label: { Text(spoken: kind.title, locale: locale) }
-                        .buttonStyle(.belloChip(selected: draft.kind == kind))
-                        .disabled(field != nil && draft.kind != kind)
-                        .accessibilityAddTraits(draft.kind == kind ? .isSelected : [])
-                        .accessibilityIdentifier("fieldEditor.kind.\(kind.rawValue)")
+    /// A new field's options are written here; a field that exists has them one step in (8G).
+    @ViewBuilder
+    private var options: some View {
+        if field == nil {
+            FieldOptionsSection(answers: $draft.answers, error: answersError)
+        } else {
+            Section { optionsRow }
+                .listRowBackground(Palette.surface)
+                .listRowInsets(EdgeInsets())
+        }
+    }
+
+    private var optionsRow: some View {
+        Button { editsOptions = true } label: {
+            ListRowContent(title: Text("recordField.options.title"), accessories: [.chevron]) {
+                if let answersError {
+                    Text(answersError).foregroundStyle(Palette.coralText)
+                } else if draft.options.isEmpty {
+                    Text("savedAnswers.empty.title")
+                } else {
+                    Text(verbatim: draft.options.joined(separator: ", "))
                 }
             }
-            // `.contain` keeps each chip's own identifier: on a plain container the id would replace theirs.
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("fieldEditor.kindPicker")
-            if field != nil {
-                Text("fieldEditor.kind.locked").font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("fieldEditor.optionsRow")
     }
 
     /// What the place offers: "Em uso" for a field that exists (switching off keeps what was written), and then
@@ -206,7 +215,7 @@ struct FieldEditorSheet: View {
                     subtitle: LocalizedStringResource("recordField.required.hint").resolved(in: locale),
                     isOn: $draft.isRequired, identifier: "fieldEditor.requiredToggle"
                 )
-                if !viewModel.services.isEmpty { servicesRow }
+                if showsServices, !viewModel.services.isEmpty { servicesRow }
             }
         }
         .listRowBackground(Palette.surface)
@@ -268,7 +277,7 @@ struct FieldEditorSheet: View {
 
     private func deleteButton(for field: RecordFieldSetting) -> some View {
         Button(role: .destructive) { pendingDeletion = field } label: { Text("fieldEditor.delete") }
-            .buttonStyle(.belloDestructive)
+            .buttonStyle(.belloTertiary)
             .accessibilityIdentifier("fieldEditor.deleteButton")
             .fieldDeletionDialog(
                 $pendingDeletion, name: viewModel.name(of:), onSwitchOff: switchOff, onConfirm: delete
@@ -279,11 +288,6 @@ struct FieldEditorSheet: View {
 // MARK: - Rules and actions
 
 extension FieldEditorSheet {
-    private var displayName: String {
-        if let field, isCatalogField { return viewModel.name(of: field) }
-        return OnboardingRules.cleaned(draft.name)
-    }
-
     private var servicesValue: String {
         viewModel.servicesSummary(of: draft.serviceIDs, locale: locale)
             ?? LocalizedStringResource("recordTemplate.services.all").resolved(in: locale)

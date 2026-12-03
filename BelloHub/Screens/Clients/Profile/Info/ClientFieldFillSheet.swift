@@ -26,12 +26,19 @@ struct ClientFieldFillSheet: View {
         _value = State(initialValue: row.entry?.value ?? "")
     }
 
+    /// Held while it saves, without dimming what she chose (14J).
+    private var answer: Binding<String> {
+        Binding(get: { value }, set: { if !isSaving { value = $0 } })
+    }
+
     private var isChanged: Bool { value != (row.entry?.value ?? "") }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
+                    TreatmentFieldInput(field: ClientFieldRows.formField(for: row), value: answer,
+                                        idPrefix: "clientRecord.fillField")
                     if hasFailed {
                         InlineNotice(
                             style: .warning, title: "clientRecord.fillField.error.title",
@@ -39,10 +46,7 @@ struct ClientFieldFillSheet: View {
                         )
                         .accessibilityIdentifier("clientRecord.fillField.error")
                     }
-                    TreatmentFieldInput(field: ClientFieldRows.formField(for: row), value: $value,
-                                        idPrefix: "clientRecord.fillField")
-                        .disabled(isSaving)
-                    FooterNote(text: "clientRecord.about.subtitle", icon: .lock)
+                    FooterNote(text: "clientRecord.about.subtitle", icon: nil)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
@@ -69,7 +73,7 @@ struct ClientFieldFillSheet: View {
         }
         ToolbarItem(placement: .confirmationAction) {
             SheetConfirmButton(
-                title: Text(hasFailed ? "clientProfile.error.retry" : "clientRecord.fillField.save"),
+                title: Text("clientRecord.fillField.save"),
                 busyTitle: Text("clientRecord.fillField.saving"), isBusy: isSaving,
                 identifier: "clientRecord.fillField.save", action: save
             )

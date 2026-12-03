@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// "Editar opção" in "Respostas salvas" (D130): rename an answer, seeing the change before saving when records already
-/// use it ("Usada em 1 registro. Eles mantêm as palavras antigas."), and, under "Mais opções", archive or delete it.
+/// use it ("Usada em 1 registro. Eles mantêm as palavras antigas."; 8L). Archive and Delete are on the list's row.
 /// Records keep the words they were written with whatever she does here.
 struct SavedAnswerEditSheet: View {
     let listName: String
@@ -14,33 +14,23 @@ struct SavedAnswerEditSheet: View {
     /// How many records (or clients) use it; nil while not known.
     let uses: Int?
     let countsClients: Bool
-    /// False when a choice field would be left with fewer than two answers.
-    let canRemove: Bool
     let onSave: (String) async -> Bool
-    let onArchive: () async -> Bool
-    let onDelete: () async -> Bool
 
     @State private var name: String
     @State private var isSaving = false
-    @State private var showsMore = false
-    @State private var removal: RemovalRequest<SavedAnswerItem>?
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
-        listName: String, answer: String, uses: Int?, countsClients: Bool, canRemove: Bool,
-        onSave: @escaping (String) async -> Bool, onArchive: @escaping () async -> Bool,
-        onDelete: @escaping () async -> Bool
+        listName: String, answer: String, uses: Int?, countsClients: Bool,
+        onSave: @escaping (String) async -> Bool
     ) {
         self.listName = listName
         self.answer = answer
         self.uses = uses
         self.countsClients = countsClients
-        self.canRemove = canRemove
         self.onSave = onSave
-        self.onArchive = onArchive
-        self.onDelete = onDelete
         _name = State(initialValue: answer)
     }
 
@@ -56,7 +46,6 @@ struct SavedAnswerEditSheet: View {
                         identifier: "personalization.renameField"
                     )
                     if hasChange { change(uses) }
-                    if canRemove { moreOptions }
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
@@ -98,35 +87,6 @@ struct SavedAnswerEditSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("savedAnswers.edit.keeps")
             }
-        }
-    }
-
-    private var moreOptions: some View {
-        MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "savedAnswers.edit.moreButton") {
-            VStack(spacing: Spacing.sm) {
-                Button { removal = .archive(SavedAnswerItem(name: answer)) } label: {
-                    Text("personalization.archive")
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("savedAnswers.edit.archiveButton")
-                Button(role: .destructive) { removal = .delete(SavedAnswerItem(name: answer)) } label: {
-                    Text("personalization.delete")
-                }
-                .buttonStyle(.belloDestructive)
-                .accessibilityIdentifier("savedAnswers.edit.deleteButton")
-                .removalDialog(
-                    $removal,
-                    title: { item, kind in SavedAnswerListView.removalTitle(item.name, kind: kind, locale: locale) },
-                    message: { _, kind in SavedAnswerListView.removalMessage(kind) },
-                    onConfirm: { _, kind in
-                        Task {
-                            let done = kind == .archive ? await onArchive() : await onDelete()
-                            if done { dismiss() }
-                        }
-                    }
-                )
-            }
-            .padding(.top, Spacing.sm)
         }
     }
 

@@ -17,6 +17,7 @@ enum Icon: String, CaseIterable {
     case plus = "plus"
     case minus = "minus"
     case play = "play"
+    case power = "power"
     case archive = "archivebox"
     case restore = "arrow.uturn.backward"
     /// An empty round choice (one answer of several), as a client sees it.
@@ -47,7 +48,7 @@ enum Icon: String, CaseIterable {
     case chat = "bubble.left"
     case clock = "clock"
     /// A row that can be dragged to another place in its list.
-    case grip = "line.3.horizontal"
+    case grip = "equal"
     case user = "person"
     /// One client's record (Welcome's "Every client, remembered" row): a person beside the lines of her notes.
     case record = "person.text.rectangle"

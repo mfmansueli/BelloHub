@@ -9,8 +9,9 @@ import SwiftUI
 /// two halves under one switch. "Ficha do cliente" holds the fields she keeps about the person ("Campos da ficha") and
 /// what a new client is asked before the first visit; "Atendimento" holds what every visit asks, the fields in use
 /// first and the switched-off ones after. Every field opens the one field editor (`FieldEditorSheet`); a field of hers
-/// can be deleted with a swipe (asked first), any field switched off or on with the other swipe, and Edit reorders.
-/// Every change is saved at once. A native `List`, for the drag handles, swipe actions and edit mode.
+/// can be deleted with a swipe (asked first), any field switched off or on with the other swipe, and a row is put in
+/// order by dragging it or from its menu (8B, 8H). Every change is saved at once. A native `List`, for the drag and the
+/// swipe actions.
 struct RecordTemplateContentView: View {
     @State var viewModel: RecordTemplateViewModel
     @State var tab: RecordTemplateTab
@@ -90,30 +91,29 @@ struct RecordTemplateContentView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .listSectionSpacing(Spacing.sm)
+        .contentMargins(.top, Spacing.sm, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .refreshable { await viewModel.loadAsync() }
-        .toolbar {
-            if movableCount(for: profession) > 1 {
-                ToolbarItem(placement: .primaryAction) {
-                    EditButton().accessibilityIdentifier("recordTemplate.editButton")
-                }
-            }
-        }
     }
 
-    /// The switch between the two halves, with the line that says what the open one holds.
+    /// The switch between the two halves, with the line under it, centered, that says what the open one holds.
     private var switcherSection: some View {
         Section {
-            SegmentedChoiceRow(
-                title: "recordField.screen.title", selection: $tab, options: RecordTemplateTab.allCases,
-                label: { $0.title.resolved(in: locale) }, identifier: "recordTemplate.tabs", titleStyle: .menuOnly
-            )
+            VStack(spacing: Spacing.sm) {
+                SegmentedChoiceRow(
+                    title: "recordField.screen.title", selection: $tab, options: RecordTemplateTab.allCases,
+                    label: { $0.title.resolved(in: locale) }, identifier: "recordTemplate.tabs", titleStyle: .menuOnly
+                )
+                ScreenIntro(tab.line)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .accessibilityIdentifier("recordTemplate.intro")
+            }
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
-        } footer: {
-            ScreenIntro(tab.line)
-                .accessibilityIdentifier("recordTemplate.intro")
         }
     }
 
@@ -180,14 +180,6 @@ struct RecordTemplateContentView: View {
         }
     }
 
-    /// The rows Edit can reorder in the open half.
-    private func movableCount(for profession: ProfessionID) -> Int {
-        switch tab {
-        case .client: viewModel.clientFieldsInUse(for: profession).count
-        case .visit: viewModel.fieldsInUse(for: profession).count
-        }
-    }
-
     // MARK: - Shared parts
 
     /// A field's row: opens the editor; its swipes and long-press menu are the caller's.
@@ -231,8 +223,16 @@ struct RecordTemplateContentView: View {
         }
     }
 
+    /// Flush with the card under it, as every section title of the app.
     func sectionTitle(_ key: LocalizedStringKey) -> some View {
         SectionHeader(title: Text(key), placement: .inline)
+            .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
+    }
+
+    /// The small line under a card, in line with its title.
+    func sectionNote(_ key: LocalizedStringKey) -> some View {
+        Text(key).font(Typography.footnote).foregroundStyle(Palette.ink2)
+            .listRowInsets(EdgeInsets(top: Spacing.sm, leading: Spacing.xs, bottom: 0, trailing: Spacing.xs))
     }
 
     private func open(_ field: RecordFieldSetting) {

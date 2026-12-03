@@ -33,13 +33,6 @@ extension ClientFlowsTourUITests {
         shot(app, "record-fields")
         scrollShots(app, "record-fields", pages: 4)
         for _ in 0..<8 { app.swipeDown() }
-        if tap(app, "recordTemplate.editButton", scroll: false) {
-            shot(app, "record-fields-edit-mode")
-            app.swipeUp()
-            shot(app, "record-fields-edit-mode-lower")
-            tap(app, "recordTemplate.editButton", scroll: false)
-        }
-        for _ in 0..<8 { app.swipeDown() }
         if tap(app, "recordTemplate.addFieldButton") {
             shot(app, "field-editor-new")
             softType(app, "fieldEditor.nameField", "Área tratada")

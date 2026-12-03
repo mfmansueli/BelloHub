@@ -39,6 +39,18 @@ struct MoreClientRowsSnapshotTests {
             .sweep()
     }
 
+    @Test("The kind of answer fits, as chips to choose and, once the field exists, as a field that only reads (8G)")
+    func fieldKind() async {
+        await ComponentSnapshot("FieldKindChoice")
+            .state("new field") { _ in
+                FieldKindChoice(draft: .constant(RecordFieldDraft(newIn: .visit)), isNew: true)
+            }
+            .state("existing field") { _ in
+                FieldKindChoice(draft: .constant(RecordFieldDraft(newIn: .visit)), isNew: false)
+            }
+            .sweep()
+    }
+
     @Test("An answer row fits in every language, theme, text size and width")
     func answerRow() async {
         await ComponentSnapshot("SavedAnswerRow")

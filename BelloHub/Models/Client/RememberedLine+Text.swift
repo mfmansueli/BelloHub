@@ -6,9 +6,10 @@
 import Foundation
 
 extension RememberedLine {
-    /// "Since 2 Dec, from the visit": since when, and where it came from.
-    func since(formatters: Formatters) -> LocalizedStringResource {
-        let day = formatters.shortDate(since)
+    /// "Since 2 Dec, from the visit": since when, and where it came from. With `now` the year shows only when it is not
+    /// this one (a screen); without it, always (a document).
+    func since(formatters: Formatters, now: Date? = nil) -> LocalizedStringResource {
+        let day = now.map { formatters.recentDate(since, now: $0) } ?? formatters.shortDate(since)
         return if recordID != nil {
             LocalizedStringResource("clientRecord.line.since.visit", defaultValue: "Since \(day), from the visit")
         } else if responseID != nil {

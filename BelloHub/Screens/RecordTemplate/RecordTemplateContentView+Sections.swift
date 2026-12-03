@@ -18,8 +18,7 @@ extension RecordTemplateContentView {
             sectionTitle("recordTemplate.section.yours")
         } footer: {
             let isFull = !viewModel.canAddField(for: profession, place: .client)
-            Text(isFull ? "recordTemplate.limit" : "recordField.yours.builtIn")
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+            sectionNote(isFull ? "recordTemplate.limit" : "recordField.yours.builtIn")
                 .accessibilityIdentifier("recordTemplate.builtIn")
         }
     }
@@ -47,13 +46,13 @@ extension RecordTemplateContentView {
             ForEach(IntakeItem.allCases) { item in
                 ToggleRow(
                     title: String(localized: item.title.localized(in: locale)),
-                    subtitle: String(localized: item.hint.localized(in: locale)),
                     isOn: Binding(
                         get: { viewModel.isIntakeOn(item, for: profession) },
                         set: { viewModel.setIntake(item, on: $0) }
                     ),
                     identifier: "recordTemplate.intake.\(item.rawValue)"
                 )
+                .accessibilityHint(Text(item.hint.localized(in: locale)))
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
             }
@@ -76,7 +75,7 @@ extension RecordTemplateContentView {
             sectionTitle("recordTemplate.section.inUse")
         } footer: {
             if !viewModel.canAddField(for: profession) {
-                Text("recordTemplate.limit").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                sectionNote("recordTemplate.limit")
             }
         }
     }
@@ -98,7 +97,7 @@ extension RecordTemplateContentView {
             } header: {
                 sectionTitle("recordTemplate.section.off")
             } footer: {
-                Text(note).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                sectionNote(note)
             }
         }
     }
@@ -109,7 +108,7 @@ extension RecordTemplateContentView {
             Label {
                 Text(field.isOn ? "recordTemplate.switchOff" : "recordTemplate.switchOn")
             } icon: {
-                Image(icon: field.isOn ? .moon : .bolt)
+                Image(icon: .power)
             }
         }
         .tint(SwipePalette.neutral)

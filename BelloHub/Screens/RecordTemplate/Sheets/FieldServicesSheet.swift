@@ -7,15 +7,13 @@ import SwiftUI
 
 /// "Aparece em" (board 8Q): which services ask a visit field, one switch each, with every service on top.
 struct FieldServicesSheet: View {
-    let fieldName: String
     let services: [Service]
     let onSave: ([UUID]) -> Void
     @State private var choice: FieldServicesChoice
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(fieldName: String, services: [Service], selected: [UUID], onSave: @escaping ([UUID]) -> Void) {
-        self.fieldName = fieldName
+    init(services: [Service], selected: [UUID], onSave: @escaping ([UUID]) -> Void) {
         self.services = services
         self.onSave = onSave
         _choice = State(initialValue: FieldServicesChoice(services: services.map(\.id), selected: selected))
@@ -37,10 +35,6 @@ struct FieldServicesSheet: View {
                             isOn: Binding(get: { choice.isOn(service.id) }, set: { choice.set(service.id, on: $0) })
                         )
                     }
-                } header: {
-                    if !fieldName.isEmpty {
-                        SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
-                    }
                 } footer: {
                     Text(choice.isValid ? "recordField.services.footer" : "recordField.services.none")
                         .font(Typography.footnote)
@@ -61,10 +55,10 @@ struct FieldServicesSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { save() }
-                        .disabled(!choice.isValid)
-                        .accessibilityIdentifier("recordTemplate.services.save")
-                        .keyboardShortcut(.defaultAction)
+                    SheetConfirmButton(
+                        title: Text("common.done"), busyTitle: Text("common.done"), isEnabled: choice.isValid,
+                        identifier: "recordTemplate.services.save", action: save
+                    )
                 }
             }
         }

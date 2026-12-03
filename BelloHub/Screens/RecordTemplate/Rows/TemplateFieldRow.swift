@@ -13,11 +13,11 @@ import SwiftUI
 struct TemplateFieldRow: View {
     let name: String
     let details: [FieldDetail]
-    /// In a list she can put in order: the handle says so, and stands aside while Edit shows the system's own.
+    /// In a list she can put in order: the handle says so, except at the accessibility sizes, where it would stand
+    /// alone above the name (13I); the row's menu and actions move it there too.
     var isMovable = false
 
     @Environment(\.locale) private var locale
-    @Environment(\.editMode) private var editMode
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var summary: String {
@@ -34,7 +34,7 @@ struct TemplateFieldRow: View {
             title: Text(verbatim: name), accessories: dynamicTypeSize.isAccessibilitySize ? [] : [.chevron],
             leadingIsGlyph: true
         ) {
-            if isMovable, editMode?.wrappedValue.isEditing != true {
+            if isMovable, !dynamicTypeSize.isAccessibilitySize {
                 Image(icon: .grip)
                     .font(Typography.body)
                     .foregroundStyle(Palette.ink3)

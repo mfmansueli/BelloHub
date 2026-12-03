@@ -26,18 +26,16 @@ struct SavedAnswersContentView: View {
             ForEach(SavedAnswerList.Group.allCases, id: \.self) { group in
                 let place = group.place
                 Section {
-                    ForEach(viewModel.lists(in: group)) { list in
-                        NavigationLink(value: MoreRoute.savedAnswerList(list)) {
-                            row(list, place: place)
-                        }
-                        .listRowBackground(Palette.surface)
-                        .accessibilityIdentifier("savedAnswers.list.\(list.id)")
-                    }
+                    ForEach(viewModel.lists(in: group).filter { !isEmpty($0) }) { link($0, place: place) }
                 } header: {
-                    SectionHeader(title: Text(place.title.localized(in: locale)), placement: .inline)
+                    header(Text(place.title.localized(in: locale)))
                 }
             }
+            // The lists with nothing yet wait at the end (8K), where each says so.
             Section {
+                ForEach(SavedAnswerList.Group.allCases, id: \.self) { group in
+                    ForEach(viewModel.lists(in: group).filter(isEmpty)) { link($0, place: group.place) }
+                }
                 NavigationLink(value: MoreRoute.products) {
                     SettingsRow(icon: .box, tint: .peach, title: Text("personalization.products"))
                 }
@@ -45,7 +43,7 @@ struct SavedAnswersContentView: View {
                 .listRowInsets(EdgeInsets())
                 .accessibilityIdentifier("personalization.productsLink")
             } header: {
-                sectionTitle("savedAnswers.section.other")
+                header(Text("savedAnswers.section.other"))
             }
         }
         .listStyle(.insetGrouped)
@@ -84,7 +82,19 @@ struct SavedAnswersContentView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        SectionHeader(title: Text(key), placement: .inline)
+    private func isEmpty(_ list: SavedAnswerList) -> Bool {
+        viewModel.active(in: list).isEmpty && viewModel.archived(in: list).isEmpty
+    }
+
+    private func link(_ list: SavedAnswerList, place: RecordFieldPlace) -> some View {
+        NavigationLink(value: MoreRoute.savedAnswerList(list)) { row(list, place: place) }
+            .listRowBackground(Palette.surface)
+            .accessibilityIdentifier("savedAnswers.list.\(list.id)")
+    }
+
+    /// Flush with the card under it.
+    private func header(_ title: Text) -> some View {
+        SectionHeader(title: title, placement: .inline)
+            .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
     }
 }
