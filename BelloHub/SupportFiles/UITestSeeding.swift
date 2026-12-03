@@ -16,6 +16,13 @@ enum UITestSeeding {
     /// The client `-uiSeed clientWithHealth` creates, so `-uiRoute health` can open her Health and consent screen.
     static let healthClientID = UUID(uuidString: "C0FFEE00-0000-4000-8000-000000000001") ?? UUID()
 
+    /// The services of the seeded workspace. Not the catalog's, so a change of the suggestions never changes what hundreds
+    /// of tests look for.
+    private static let services = [
+        DraftService(name: "Glow Facial", category: "Facial", minutes: 60, sharesAftercare: false),
+        DraftService(name: "Deep Cleansing", category: "Facial", minutes: 75, sharesAftercare: false)
+    ]
+
     /// A signed-in professional with her workspace set up, so a test can start on the locked screen or the app.
     /// `clientWithHealth` adds one client with nothing in her health record yet; `clients` adds the demo clients.
     @MainActor
@@ -35,18 +42,19 @@ enum UITestSeeding {
         defaults.set(userID, forKey: DefaultsKey.setupCompletedUserID)
 
         // The profile's language is the one the test launched in (`-uiLocale`), as after a real onboarding, so screens
-        // that read it (profession name, record fields, quick replies) speak that language. The services stay the
-        // English catalog's: tests in every localization look for "Glow Facial".
+        // that read it (profession name, record fields, quick replies) speak that language. The services are fixed, in
+        // English, whatever the catalog suggests: tests in every localization look for "Glow Facial".
         let localization = options.uiLocaleID.flatMap(AppLocalization.init(rawValue:)) ?? .en
-        guard let catalog = try? ProfessionCatalog.loadBundled(localization: .en),
+        guard let professions = try? ProfessionCatalog.loadBundled(localization: .en),
+              let suggestions = try? ServiceCatalog.loadBundled(localization: .en),
               let preset = try? RegionCatalog.loadBundled().preset(for: "BR") else { return }
         var draft = OnboardingDraft(preset: preset, timeZoneID: "America/Sao_Paulo", localization: localization)
         draft.displayName = "Maria Silva"
         draft.professions = [.esthetician]
-        draft.selectedServiceKeys = Set(OnboardingSuggestions.services(for: draft.professions, in: catalog)
+        draft.customServices = Self.services
+        draft.selectedTagKeys = Set(OnboardingSuggestions.tags(for: draft.professions, in: professions)
             .filter(\.selected).map(\.key))
-        draft.selectedTagKeys = Set(OnboardingSuggestions.tags(for: draft.professions, in: catalog)
-            .filter(\.selected).map(\.key))
+        let catalog = SetupCatalog(professions: professions, services: suggestions)
         let result = OnboardingBuilder.build(draft: draft, catalog: catalog, now: Date())
         try? dependencies.keyManager.prepare(createIfMissing: true)
         try? await dependencies.vault.repository?.saveOnboarding(result)

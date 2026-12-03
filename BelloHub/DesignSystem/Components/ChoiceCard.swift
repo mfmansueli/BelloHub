@@ -11,13 +11,17 @@ import SwiftUI
 /// ("75 min") sits at its end. The change of state animates with the Motion tokens (a fade; the check also grows in
 /// when motion is allowed) and gives the selection haptic. Reads as one element ("Esthetician, selected").
 ///
-/// Two layouts: `.row` (the icon beside the words) for a list of choices, and `.tile` (the icon over the title, the
-/// check at the top corner) for a grid, where the title wraps between words and the card asks for the width of its
-/// longest word only (`WordFitLayout`), so a `FittingGrid` keeps two columns while every word fits one.
+/// Three layouts: `.row` (the icon beside the words) for a list of choices; `.tile` (the icon over the title, the check at
+/// the top corner) for a grid, where the title wraps between words and the card asks for the width of its longest word
+/// only (`WordFitLayout`), so a `FittingGrid` keeps two columns while every word fits one; and `.checklist` (a ring before
+/// the words that fills with the check) for a list where several are chosen and each row can carry a control at its end
+/// (`reservesTrailing` keeps its place). At the accessibility text sizes the checklist's words go under the ring, so they
+/// keep the card's whole width.
 struct ChoiceCard: View {
     enum Layout: Sendable {
         case row
         case tile
+        case checklist
     }
 
     let title: Text
@@ -30,11 +34,14 @@ struct ChoiceCard: View {
     /// Something short at the card's end, in every language (a duration in digits).
     var detail: Text?
     var layout = Layout.row
+    /// Keeps the place of a control drawn over the card's end (`.checklist` only).
+    var reservesTrailing = false
     /// The title's words, measured by the `.tile` layout; empty for a `Text` title.
     var words: [String] = []
     let action: () -> Void
 
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     init(
         title: String, subtitle: String? = nil, emphasizesSubtitle: Bool = false, icon: Icon? = nil,
@@ -54,13 +61,16 @@ struct ChoiceCard: View {
     /// without its bidi isolates), or a localized key.
     init(
         title: Text, subtitle: Text? = nil, emphasizesSubtitle: Bool = false, icon: Icon? = nil, detail: Text? = nil,
-        isSelected: Bool, identifier: String? = nil, action: @escaping () -> Void
+        layout: Layout = .row, reservesTrailing: Bool = false, isSelected: Bool, identifier: String? = nil,
+        action: @escaping () -> Void
     ) {
         self.title = title
         self.subtitle = subtitle
         self.emphasizesSubtitle = emphasizesSubtitle
         self.icon = icon
         self.detail = detail
+        self.layout = layout
+        self.reservesTrailing = reservesTrailing
         self.isSelected = isSelected
         self.identifier = identifier
         self.action = action
@@ -72,11 +82,12 @@ struct ChoiceCard: View {
                 switch layout {
                 case .row: rowContent
                 case .tile: tileContent
+                case .checklist: checklistContent
                 }
             }
             // A tile takes its grid row's height (`FittingGrid` proposes it), so the cards of a row line up.
             .frame(
-                maxWidth: .infinity, minHeight: layout == .row ? 64 : nil,
+                maxWidth: .infinity, minHeight: layout == .tile ? nil : 64,
                 maxHeight: layout == .tile ? .infinity : nil, alignment: layout == .tile ? .topLeading : .leading
             )
             .background(isSelected ? Palette.surface : Palette.sunken, in: shape)
@@ -95,18 +106,7 @@ struct ChoiceCard: View {
     private var rowContent: some View {
         HStack(spacing: Spacing.row) {
             if let icon { IconTile(icon: icon, tint: tileTint) }
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                title
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.leading)
-                if let subtitle {
-                    subtitle
-                        .font(Typography.meta)
-                        .foregroundStyle(emphasizesSubtitle ? Palette.roseText : Palette.ink2)
-                        .multilineTextAlignment(.leading)
-                }
-            }
+            texts
             Spacer(minLength: Spacing.sm)
             if let detail {
                 detail.font(Typography.meta).foregroundStyle(Palette.ink2).fixedSize()
@@ -140,7 +140,39 @@ struct ChoiceCard: View {
         .padding(Spacing.row)
     }
 
+    private var checklistContent: some View {
+        checklistStack {
+            check.overlay { Circle().strokeBorder(Palette.fieldBorder, lineWidth: 1.5).opacity(isSelected ? 0 : 1) }
+            texts
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.trailing, reservesTrailing && !dynamicTypeSize.isAccessibilitySize ? Spacing.touchTarget : 0)
+        }
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.row)
+    }
+
+    private var checklistStack: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Spacing.row))
+    }
+
     // MARK: - Parts
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            title
+                .font(Typography.bodyStrong)
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.leading)
+            if let subtitle {
+                subtitle
+                    .font(Typography.meta)
+                    .foregroundStyle(emphasizesSubtitle ? Palette.roseText : Palette.ink2)
+                    .multilineTextAlignment(.leading)
+            }
+        }
+    }
 
     /// The check's place is kept when it is off, so selecting a card never changes its width (a `FittingGrid` would
     /// otherwise switch columns under her finger). It grows in when motion is allowed, and only fades otherwise.
@@ -171,6 +203,8 @@ struct ChoiceCard: View {
         ) {}
         ChoiceCard(title: "Home visits", subtitle: "You go to your clients", icon: .homeVisit, isSelected: false) {}
         ChoiceCard(title: "Deep cleansing", detail: "75 min", isSelected: true) {}
+        ChoiceCard(title: "Custom facial", subtitle: "60 min", layout: .checklist, isSelected: true) {}
+        ChoiceCard(title: "Chemical peel", subtitle: "30 min", layout: .checklist, isSelected: false) {}
         FittingGrid(spacing: Spacing.sm) {
             ChoiceCard(title: "Esthetician", icon: .sparkle, layout: .tile, isSelected: true) {}
             ChoiceCard(title: "Tattoo / PMU", icon: .tattoo, layout: .tile, isSelected: false) {}

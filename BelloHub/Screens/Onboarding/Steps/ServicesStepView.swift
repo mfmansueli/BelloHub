@@ -5,145 +5,76 @@
 
 import SwiftUI
 
-/// 1.4 Onb-3, "Your first service" (routine-a item 3). One service is enough to start: the most common one of her
-/// first profession is chosen, with its usual duration and an optional price in her region's currency. Other
-/// suggestions are offered as optional extras, and her own service is one sheet away (1.5). Everything else about
-/// services waits in More, Services.
+/// 1.4 Onb-3, "Your services". Six suggestions per profession, the ones usual in her business country, some already
+/// chosen: a tap chooses, the pencil edits name, time and price, and her own service is one sheet away (1.5). At least one
+/// is needed. Her own and the ones she edited that left the list come first, as hers.
 struct ServicesStepView: View {
     @Bindable var viewModel: OnboardingViewModel
-    @State private var showsCustomService = false
-    @State private var priceText = ""
+    @State private var sheet: ServiceSheetMode?
     @Environment(\.locale) private var locale
 
     var body: some View {
+        let list = viewModel.serviceList
         OnboardingStepLayout(
-            title: Text("onb.firstService.title"), subtitle: Text("onb.firstService.subtitle"),
-            canContinue: canContinue, identifier: "services", onContinue: viewModel.goNext
+            title: Text("onb.services.title"), subtitle: subtitle, canContinue: viewModel.canContinue,
+            identifier: "services", status: status(count: list.chosen.count),
+            statusNeedsAttention: list.chosen.isEmpty, onContinue: viewModel.goNext
         ) {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                if let first = viewModel.firstService { firstServiceCard(first) }
-                customServices
-                if !viewModel.otherServices.isEmpty { extras }
-                Button { showsCustomService = true } label: {
+                if let dropped = viewModel.draft.droppedServiceNames { droppedLine(dropped) }
+                ForEach(list.groups) { group in section(group) }
+                Button { sheet = .add } label: {
                     Label { Text("onb.services.addOwn") } icon: { Image(icon: .plus) }
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("onboarding.services.addCustomButton")
             }
         }
-        .belloSheet(isPresented: $showsCustomService) {
-            CustomServiceSheet(currencyCode: viewModel.draft.currencyCode) { viewModel.addCustomService($0) }
+        .belloSheet(item: $sheet) { mode in
+            CustomServiceSheet(mode: mode, viewModel: viewModel)
         }
-        .onAppear(perform: showStoredPrice)
-        .onChange(of: viewModel.draft.firstServiceKey) { showStoredPrice() }
+        .onAppear(perform: viewModel.servicesShown)
     }
 
-    // MARK: - First service
+    // MARK: - Sections
 
-    private func firstServiceCard(_ service: SuggestedService) -> some View {
-        ListCard(dividerInset: Spacing.md) {
-            // F2-09: the whole row is the menu (56 pt, spoken "Service, Brow design"), not the system's 34 pt capsule.
-            MenuRow(
-                title: "onb.firstService.service", selection: firstServiceBinding, value: service.name,
-                titleFont: Typography.body, titleColor: Palette.ink2
-            ) {
-                ForEach(viewModel.suggestedServices) { item in
-                    Text(verbatim: item.name).tag(item.key)
-                }
+    private func section(_ group: OnboardingServiceGroup) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            if let title = group.title {
+                Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("onboarding.services.section.\(group.id)")
             }
-            .padding(.horizontal, Spacing.md)
-            .accessibilityIdentifier("onboarding.services.firstMenu")
-            MenuRow(
-                title: "onb.service.duration", selection: minutesBinding(service),
-                value: formatters.minutes(minutesBinding(service).wrappedValue),
-                titleFont: Typography.body, titleColor: Palette.ink2
-            ) {
-                ForEach(durationOptions(for: service), id: \.self) { minutes in
-                    Text(verbatim: formatters.minutes(minutes)).tag(minutes)
-                }
-            }
-            .padding(.horizontal, Spacing.md)
-            .accessibilityIdentifier("onboarding.services.durationMenu")
-            // "Optional", not "R$ 0,00": a zero price read as free (D115).
-            LabeledFieldRow(label: "onb.firstService.priceLabel") {
-                PriceField(
-                    text: $priceText, label: "onb.firstService.price", prompt: "onb.firstService.pricePrompt",
-                    isInvalid: parsedPrice.isInvalid
+            ForEach(group.rows) { row in
+                ServiceChoiceRow(
+                    row: row, formatters: formatters, onToggle: { viewModel.toggleService(row) },
+                    onEdit: { sheet = .edit(row) }
                 )
-                .onChange(of: priceText) { viewModel.setPrice(parsedPrice.amount, of: service) }
-                .accessibilityIdentifier("onboarding.services.priceField")
             }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("onboarding.services.firstCard")
-    }
-
-    // MARK: - Her own and the extras
-
-    @ViewBuilder
-    private var customServices: some View {
-        ForEach(viewModel.draft.customServices) { service in
-            ChoiceCard(
-                title: service.name, subtitle: customSubtitle(for: service), emphasizesSubtitle: true,
-                isSelected: true, identifier: "onboarding.services.custom.\(service.id.uuidString)"
-            ) { viewModel.removeCustomService(id: service.id) }
-                .accessibilityHint(Text("onb.services.removeHint"))
         }
     }
 
-    private var extras: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            Text("onb.firstService.more").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            ForEach(viewModel.otherServices) { service in
-                // The duration at the card's end: digits, short in every language (ROW-1).
-                ChoiceCard(
-                    title: service.name, detail: formatters.minutes(service.minutes),
-                    isSelected: viewModel.isServiceSelected(service.key),
-                    identifier: "onboarding.services.choice.\(service.key)"
-                ) { viewModel.toggleService(service.key) }
-            }
-        }
+    /// After a country change: which of her picks that country does not suggest.
+    private func droppedLine(_ names: [String]) -> some View {
+        let country = RegionPhrase.text(for: viewModel.draft.regionCode, locale: locale)
+        let names = formatters.list(names)
+        let text = LocalizedStringResource("onb.services.updatedDropped \(country) \(names)").resolved(in: locale)
+        return StatusLine(text: Text(verbatim: text), icon: .info)
+            .accessibilityIdentifier("onboarding.services.droppedLine")
     }
 
     // MARK: - Helpers
 
-    /// A first service is needed to continue, unless she added one of her own.
-    private var canContinue: Bool {
-        (viewModel.firstService != nil || !viewModel.draft.customServices.isEmpty) && !parsedPrice.isInvalid
+    private var subtitle: Text {
+        let country = RegionPhrase.text(for: viewModel.draft.regionCode, locale: locale)
+        return Text(verbatim: LocalizedStringResource("onb.services.subtitle \(country)").resolved(in: locale))
     }
 
-    private var parsedPrice: PriceInput { PriceInput(priceText, locale: locale) }
+    private func status(count: Int) -> Text {
+        count == 0 ? Text("onb.services.needOne") : Text("onb.services.chosen \(count)")
+    }
 
     private var formatters: Formatters {
         Formatters(locale: locale, timeZone: .current, currencyCode: viewModel.draft.currencyCode)
-    }
-
-    private var firstServiceBinding: Binding<String> {
-        Binding(get: { viewModel.draft.firstServiceKey ?? "" }, set: viewModel.chooseFirstService)
-    }
-
-    private func minutesBinding(_ service: SuggestedService) -> Binding<Int> {
-        Binding(get: { viewModel.minutes(of: service) }, set: { viewModel.setMinutes($0, of: service) })
-    }
-
-    /// The menu's durations, with the catalog's own value even when it is not one of the usual steps.
-    private func durationOptions(for service: SuggestedService) -> [Int] {
-        Array(Set(OnboardingRules.durationOptions + [service.minutes, viewModel.minutes(of: service)])).sorted()
-    }
-
-    /// The price field shows what is stored for the chosen service (after a relaunch, or after switching back).
-    private func showStoredPrice() {
-        guard let service = viewModel.firstService else { return }
-        priceText = viewModel.price(of: service).map { $0.formatted(.number.locale(locale).grouping(.never)) } ?? ""
-    }
-
-    /// "Your service · R$120 · 90 min".
-    private func customSubtitle(for service: DraftService) -> String {
-        let yours = LocalizedStringResource("onb.services.yourService", defaultValue: "Your service")
-        var parts = [yours.resolved(in: locale)]
-        if let price = service.priceAmount { parts.append(formatters.money(price)) }
-        parts.append(formatters.minutes(service.minutes))
-        return parts.joined(separator: " · ")
     }
 }

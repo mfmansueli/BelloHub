@@ -3,8 +3,8 @@
 //  BelloHub
 //
 
-/// A service the catalog suggests for a profession. Keys are unique across the whole catalog (`esthetician.glow`),
-/// so choosing two professions never lists the same service twice under different keys.
+/// A service the catalog suggests for a profession in a country. The key names the technique (`esthetician.hydra`) and is
+/// stored only in a setup in progress, never on a saved service.
 struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     let key: String
     let name: String
@@ -18,4 +18,12 @@ struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     let photos: Bool
 
     var id: String { key }
+
+    /// The same service under another wording.
+    func named(_ name: String) -> SuggestedService {
+        SuggestedService(
+            key: key, name: name, category: category, minutes: minutes, followUpWeeks: followUpWeeks,
+            selected: selected, photos: photos
+        )
+    }
 }

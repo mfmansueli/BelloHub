@@ -16,8 +16,14 @@ struct OnboardingStepLayout<Content: View>: View {
     var identifier: String
     /// The success seal above the title (Ready).
     var showsSeal = false
+    /// One centered line above Continue ("2 chosen"). At the accessibility text sizes it ends the content instead, so the
+    /// bar leaves room for the list.
+    var status: Text?
+    /// The line says why Continue is off.
+    var statusNeedsAttention = false
     let onContinue: () -> Void
     @ViewBuilder var content: Content
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
@@ -34,6 +40,7 @@ struct OnboardingStepLayout<Content: View>: View {
                     }
                 }
                 content
+                if dynamicTypeSize.isAccessibilitySize { statusLine }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -44,17 +51,33 @@ struct OnboardingStepLayout<Content: View>: View {
         .safeAreaPadding(.bottom, Spacing.lg)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            Button(action: onContinue) {
-                Text(continueTitle)
+            VStack(spacing: Spacing.sm) {
+                if !dynamicTypeSize.isAccessibilitySize { statusLine }
+                Button(action: onContinue) {
+                    Text(continueTitle)
+                }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(isWorking)
+                .disabled(!canContinue)
+                .accessibilityIdentifier("onboarding.\(identifier).continueButton")
             }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(isWorking)
-            .disabled(!canContinue)
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
             .background(Palette.bg)
-            .accessibilityIdentifier("onboarding.\(identifier).continueButton")
             .motionBar()
+        }
+    }
+
+    @ViewBuilder
+    private var statusLine: some View {
+        if let status {
+            status
+                .font(Typography.footnote)
+                .foregroundStyle(statusNeedsAttention ? Palette.roseText : Palette.ink2)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .contentTransition(.numericText())
+                .accessibilityIdentifier("onboarding.\(identifier).status")
         }
     }
 }

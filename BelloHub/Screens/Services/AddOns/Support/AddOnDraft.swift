@@ -20,7 +20,7 @@ struct AddOnDraft: Equatable, Sendable {
     init(_ addOn: AddOn, locale: Locale) {
         name = addOn.name
         minutes = addOn.minutes
-        priceText = addOn.priceAmount.map { $0.formatted(.number.locale(locale).grouping(.never)) } ?? ""
+        priceText = PriceInput.text(for: addOn.priceAmount, locale: locale)
         isOffered = addOn.isOffered
     }
 }

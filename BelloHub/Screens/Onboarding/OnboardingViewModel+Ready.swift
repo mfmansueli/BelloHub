@@ -82,10 +82,7 @@ extension OnboardingViewModel {
     }
 
     /// How many services the workspace starts with.
-    var readyServiceCount: Int {
-        let offered = Set(suggestedServices.map(\.key))
-        return draft.selectedServiceKeys.intersection(offered).count + draft.customServices.count
-    }
+    var readyServiceCount: Int { serviceList.chosen.count }
 
     /// The link stored at the end: hers from the server, else Ready's unless the server said it is taken.
     var slugToStore: String? {
