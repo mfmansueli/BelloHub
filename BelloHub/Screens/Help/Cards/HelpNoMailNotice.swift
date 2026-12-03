@@ -16,7 +16,9 @@ struct HelpNoMailNotice: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             InlineNotice(
-                style: .warning, title: Text("help.noMail.title"), message: Text(verbatim: message)
+                style: .warning, title: Text("help.noMail.title"),
+                message: Text(verbatim: message(address: breakableAddress))
+                    .accessibilityLabel(Text(verbatim: message(address: SupportContact.email)))
             )
             .accessibilityIdentifier("help.noMail.notice")
             Button(action: onCopy) { Text("help.noMail.copy") }
@@ -27,9 +29,12 @@ struct HelpNoMailNotice: View {
 
     /// The address reads left to right in every language. It may only break after its @: at the largest text sizes it
     /// is wider than the card, and a break anywhere else cuts a word in two.
-    private var message: String {
-        let breakable = SupportContact.email.replacingOccurrences(of: "@", with: "@\u{200B}")
-        let address = BidiIsolate.wrapLeftToRight(breakable)
+    private var breakableAddress: String {
+        SupportContact.email.replacingOccurrences(of: "@", with: "@\u{200B}")
+    }
+
+    private func message(address: String) -> String {
+        let address = BidiIsolate.wrapLeftToRight(address)
         return LocalizedStringResource(
             "help.noMail.message", defaultValue: "Write to \(address) from any email app."
         ).resolved(in: locale)
