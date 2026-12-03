@@ -104,10 +104,15 @@ struct FormTestQuestionView: View {
         return [place, need].map { $0.resolved(in: locale) }.joined(separator: " · ")
     }
 
+    /// A number as it is written in her language, like the page's example.
+    private var example: String { 2.5.formatted(.number.locale(locale)) }
+
     private func words(for problem: FormTestRun.Problem) -> LocalizedStringResource {
         switch problem {
-        case .required: "formTest.problem.required"
-        case .number: "formTest.problem.number"
+        case .required:
+            return LocalizedStringResource("formTest.problem.required")
+        case .number:
+            return LocalizedStringResource("formTest.problem.number", defaultValue: "Enter a number, like \(example).")
         }
     }
 }

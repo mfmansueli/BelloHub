@@ -73,9 +73,9 @@ struct FormPageContentView: View {
                 Label { Text("forms.page.send") } icon: { Image(icon: .send) }
             }
             .buttonStyle(.belloPrimary)
-            .disabled(viewModel.access.hasEnded(ownsForms: true))
+            .disabled(viewModel.isLocked)
             .accessibilityIdentifier("formPage.send")
-            if viewModel.access.hasEnded(ownsForms: true) {
+            if viewModel.isLocked {
                 Text("forms.page.sendLocked")
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
@@ -105,10 +105,10 @@ struct FormPageContentView: View {
             }
             row(
                 icon: .play, title: "forms.action.test",
-                detail: Text(viewModel.access.hasEnded(ownsForms: true) ? "forms.page.test.open" : "forms.page.test.hint"),
+                detail: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint"),
                 id: "formPage.test"
             ) { viewModel.host.test(form) }
-            if !viewModel.access.hasEnded(ownsForms: true), !form.isArchived {
+            if !viewModel.isLocked, !form.isArchived {
                 row(
                     icon: .pencil, title: "forms.action.edit",
                     detail: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint"),

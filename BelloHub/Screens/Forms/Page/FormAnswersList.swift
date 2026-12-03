@@ -122,7 +122,8 @@ struct FormAnswersList: View {
         let count = viewModel.count(filter)
         switch (filter, count) {
         case (.toSee, let count?):
-            return LocalizedStringResource("formAnswers.toSee.count", defaultValue: "To see (\(count))").resolved(in: locale)
+            return LocalizedStringResource("formAnswers.toSee.count", defaultValue: "To see (\(count))")
+                .resolved(in: locale)
         case (.toSee, nil):
             return LocalizedStringResource("formAnswers.toSee").resolved(in: locale)
         case (.all, let count?):

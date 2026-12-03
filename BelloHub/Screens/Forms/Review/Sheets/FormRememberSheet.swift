@@ -98,8 +98,10 @@ struct FormRememberSheet: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             SectionHeader(title: "formRemember.where", placement: .inline)
             if viewModel.fieldRows.isEmpty {
-                InlineNotice(style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message")
-                    .accessibilityIdentifier("formRemember.noFields")
+                InlineNotice(
+                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message"
+                )
+                .accessibilityIdentifier("formRemember.noFields")
                 Button { addsField = true } label: { Text("formRemember.createField") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("formRemember.newField")

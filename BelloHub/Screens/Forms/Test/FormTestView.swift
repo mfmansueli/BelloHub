@@ -46,7 +46,9 @@ struct FormTestView: View {
     @ViewBuilder
     private var content: some View {
         if run.hasEnded {
-            FormTestResultView(form: run.form, answers: run.answers(locale: locale), again: { run.restart() }, back: back)
+            FormTestResultView(
+                form: run.form, answers: run.answers(locale: locale), again: { run.restart() }, back: back
+            )
         } else if let question = run.question {
             FormTestQuestionView(run: $run, question: question)
                 .id(question.id)

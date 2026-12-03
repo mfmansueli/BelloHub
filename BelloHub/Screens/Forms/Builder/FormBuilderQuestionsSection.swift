@@ -50,7 +50,8 @@ struct FormBuilderQuestionsSection: View {
             if viewModel.canAddQuestion, !viewModel.isReadOnly { addRow }
         }
         .removalDialog(
-            $removal, anchor: .removalRow { $0.id }, title: { _, _ in Text("formQuestion.delete.confirm") },
+            $removal, anchor: .removalRow { (question: CustomFormQuestion) in question.id },
+            title: { _, _ in Text("formQuestion.delete.confirm") },
             identifier: "formBuilder.deleteConfirm", onConfirm: { question, _ in viewModel.deleteQuestion(question.id) }
         )
     }
@@ -88,7 +89,9 @@ struct FormBuilderQuestionsSection: View {
     /// No question yet: what that stops, and the two ways on.
     private var empty: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            InlineNotice(style: .warning, title: "formBuilder.noQuestions.title", message: "formBuilder.noQuestions.message")
+            InlineNotice(
+                style: .warning, title: "formBuilder.noQuestions.title", message: "formBuilder.noQuestions.message"
+            )
                 .accessibilityIdentifier("formBuilder.noQuestions")
             Button(action: viewModel.addQuestion) {
                 Label { Text("formBuilder.addQuestion") } icon: { Image(icon: .plus) }

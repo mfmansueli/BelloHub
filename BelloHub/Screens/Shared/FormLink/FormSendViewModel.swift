@@ -289,6 +289,4 @@ final class FormSendViewModel {
         )
         selectedID = FormSendChoices.preselected(in: choices, preferredID: preferredID)?.id
     }
-
-
 }

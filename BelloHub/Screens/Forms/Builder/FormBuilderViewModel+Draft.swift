@@ -20,7 +20,8 @@ extension FormBuilderViewModel {
         guard !isReadOnly else { return }
         if let open = kept.openQuestion {
             openQuestion = open
-            let original = draft.question(open.question.id) ?? CustomFormQuestion(id: open.question.id, text: "", kind: .text)
+            let original = draft.question(open.question.id)
+                ?? CustomFormQuestion(id: open.question.id, text: "", kind: .text)
             editedQuestion = QuestionEdit(question: open.question, original: original, number: open.number)
         } else if let open = kept.openIndicator {
             openIndicator = open

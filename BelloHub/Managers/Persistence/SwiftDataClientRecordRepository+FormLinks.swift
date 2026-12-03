@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import SwiftData
 
 extension SwiftDataClientRecordRepository {
     func formLinks() throws -> [FormLink] {

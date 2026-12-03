@@ -158,8 +158,9 @@ enum FormsWording {
     static func comparisonSummary(_ comparison: FormReviewContent.Comparison, locale: Locale) -> String {
         guard !comparison.indicators.isEmpty else {
             let changed = comparison.changedRows.count
-            return LocalizedStringResource("formReview.compare.changedCount", defaultValue: "\(changed) answers changed")
-                .resolved(in: locale)
+            return LocalizedStringResource(
+                "formReview.compare.changedCount", defaultValue: "\(changed) answers changed"
+            ).resolved(in: locale)
         }
         return comparison.indicators.map { indicator in
             let before = indicator.previousPoints

@@ -69,7 +69,8 @@ struct FormBuilderNotices: View {
         let open = viewModel.openLinkCount
         if open > 0 {
             lines.append(LocalizedStringResource(
-                "formBuilder.newVersion.links", defaultValue: "The \(open) open links keep the version they were sent with."
+                "formBuilder.newVersion.links",
+                defaultValue: "The \(open) open links keep the version they were sent with."
             ))
         }
         if lines.isEmpty { lines.append(LocalizedStringResource("formBuilder.newVersion.none")) }

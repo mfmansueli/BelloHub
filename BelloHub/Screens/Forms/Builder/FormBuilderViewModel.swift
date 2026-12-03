@@ -72,7 +72,8 @@ final class FormBuilderViewModel {
     private let onSaved: ((CustomForm) -> Void)?
 
     init(
-        draft: CustomForm, isCopy: Bool = false, returnsTo: String? = nil, offersSend: Bool = false, forms: FormsService,
+        draft: CustomForm, isCopy: Bool = false, returnsTo: String? = nil, offersSend: Bool = false,
+        forms: FormsService,
         responses: FormResponseService? = nil, links: FormLinkService? = nil, toasts: ToastService? = nil,
         autosaveDelay: Duration = .milliseconds(800), now: @escaping @Sendable () -> Date = { Date() },
         onSaved: ((CustomForm) -> Void)? = nil
@@ -84,7 +85,8 @@ final class FormBuilderViewModel {
         // What she had not saved wins over the saved form: it is where she stopped.
         self.draft = kept?.form ?? base
         // A draft already kept is compared with an empty form, so it stays kept even when she changes nothing now.
-        initial = stored ?? (kept == nil && !isCopy ? base : .init(formID: base.formID, title: "", createdAt: base.createdAt))
+        let untouched = CustomForm(formID: base.formID, title: "", createdAt: base.createdAt)
+        initial = stored ?? (kept == nil && !isCopy ? base : untouched)
         resumed = kept
         self.isCopy = isCopy
         self.returnsTo = returnsTo

@@ -37,6 +37,8 @@ final class FormPageViewModel {
     var form: CustomForm? { forms.form(formID) }
     var hasLoaded: Bool { forms.hasLoaded }
     var access: FormsAccess { forms.currentAccess }
+    /// Her Pro ended: everything reads, and Send says when it comes back.
+    var isLocked: Bool { access.hasEnded(ownsForms: true) }
     /// She changed it and has not saved: Edit says so and goes on from there.
     var hasDraft: Bool { forms.draft(for: formID) != nil }
     var linkCount: Int { links?.links(ofForm: formID).count ?? 0 }

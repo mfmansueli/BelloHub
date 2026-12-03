@@ -46,8 +46,8 @@ enum FormFieldFit: Equatable, Sendable {
     /// Added after what the field says, so nothing is lost; never twice.
     private static func joined(_ current: String, _ words: String) -> String {
         guard !current.isEmpty else { return words }
-        guard current.range(of: words, options: [.caseInsensitive, .diacriticInsensitive]) == nil else { return current }
-        return "\(current); \(words)"
+        let already = current.range(of: words, options: [.caseInsensitive, .diacriticInsensitive]) != nil
+        return already ? current : "\(current); \(words)"
     }
 
     private static func number(_ answer: FormAnswerValue, words: String, locale: Locale) -> String? {
