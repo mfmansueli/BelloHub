@@ -37,13 +37,22 @@ struct SavedAnswerListView: View {
                 OptionAddSheet(
                     title: Text(verbatim: viewModel.name(of: list)),
                     existing: viewModel.active(in: list) + viewModel.archived(in: list), canSave: false
-                ) { name, _ in Task { await viewModel.add(name, to: list) } }
+                ) { name, _ in
+                    Task {
+                        // The counts were read when the list opened; a new word may already be in her records.
+                        if await viewModel.add(name, to: list) { await viewModel.loadUsage(of: list) }
+                    }
+                }
             }
             .belloSheet(item: $editing) { item in
                 SavedAnswerEditSheet(
                     listName: viewModel.name(of: list), answer: item.name, uses: viewModel.uses(of: item.name),
                     countsClients: list.countsClients, canRemove: viewModel.canRemove(from: list),
-                    onSave: { await viewModel.rename(item.name, to: $0, in: list) },
+                    onSave: { name in
+                        guard await viewModel.rename(item.name, to: name, in: list) else { return false }
+                        Task { await viewModel.loadUsage(of: list) }
+                        return true
+                    },
                     onArchive: { await viewModel.archive(item.name, in: list) },
                     onDelete: { await viewModel.delete(item.name, in: list) }
                 )

@@ -63,7 +63,7 @@ extension BoardsRecordsUITests {
             screen.type("Extração", "optionAdd.field")
             screen.tap("optionAdd.confirm")
             screen.tap("personalization.option.Extração")
-            screen.type(" manual", "personalization.renameField")
+            screen.type("Extração manual", "personalization.renameField")
             board("8L", screen, "personalization.renameField")
         }
         walk("fieldOff") { screen in

@@ -35,7 +35,8 @@ extension BoardsRecordsUITests {
             screen.tap("clientRecord.fillField.save")
             // Not waited still: the sheet says it is saving, and closes in three seconds.
             keepScreenshot(screen.app, named: "board-14J")
-            board("14M", screen, "clientProfile.knowledge", timeout: 10)
+            _ = screen.app.element("clientRecord.fillField.save").waitToVanish(timeout: 10)
+            board("14M", screen, "toast.message.done")
         }
         walkNewField(shots: false, more: ["-uiVaultWrites", "failClient"]) { screen in
             screen.tap(prefix: "clientRecord.fillField.field.")
