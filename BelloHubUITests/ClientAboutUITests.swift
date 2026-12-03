@@ -30,8 +30,8 @@ final class ClientAboutUITests: XCTestCase {
             ])
         ).firstMatch
         XCTAssertTrue(field.waitToExist(timeout: 5), "nothing to type in")
-        field.tap()
-        field.typeText("Prefere silêncio")
+        // The sheet is still taking its height when the field appears, so a first tap can be lost.
+        app.typeIntoField("Prefere silêncio", identifier: field.identifier)
         app.tapButton("clientRecord.fillField.save")
         XCTAssertTrue(app.element("clientRecord.fillField.save").waitToVanish(timeout: 5), "the sheet did not close")
         XCTAssertTrue(app.button(
