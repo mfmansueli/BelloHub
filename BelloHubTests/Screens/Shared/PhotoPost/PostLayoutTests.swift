@@ -80,6 +80,13 @@ struct PostLayoutTests {
         }
     }
 
+    @Test("Three sessions in a square stand side by side, the same size and taller than wide")
+    func progressSquare() {
+        let layout = PostLayout.make(.progress, format: .square, photoCount: 3)
+        #expect(Set(layout.slots.map(\.clip.size.width)).count == 1 && Set(layout.slots.map(\.clip.minY)).count == 1)
+        #expect(layout.slots.allSatisfy { $0.clip.height > $0.clip.width })
+    }
+
     @Test("Three sessions: two and a wide one, stacked in a story; four: two by two")
     func progress() {
         let three = PostLayout.make(.progress, format: .feed, photoCount: 3)

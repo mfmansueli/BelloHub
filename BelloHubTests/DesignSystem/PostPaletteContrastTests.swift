@@ -23,7 +23,7 @@ struct PostPaletteContrastTests {
         }
     }
 
-    @Test("The word on a photo is on its own solid capsule", arguments: Appearance.all)
+    @Test("The word on a photo and the day under it are on their own solid label", arguments: Appearance.all)
     func label(appearance: Appearance) {
         let pair = ContrastPair(
             name: "label", foreground: PostPalette.labelInk, background: PostPalette.label, minimum: 4.5

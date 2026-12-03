@@ -19,8 +19,10 @@ final class PhotoPostViewModel {
     /// Some photos could not be opened; the post shows the others, and says so.
     private(set) var isMissingPhotos = false
     private(set) var template = PostTemplate.sideBySide
-    var format = PostFormat.feed
+    var format = PostFormat.square
     private(set) var hiding = FaceHiding.none
+    /// The day each photo was taken, under its word (D143q). Like every switch of the signature card, on in each post.
+    var showsDates = true
     var showsMark = true
     var showsName = true
     var showsHandle = true
@@ -223,9 +225,13 @@ final class PhotoPostViewModel {
     }
 
     private func page(_ index: Int, images: [UUID: CGImage], locale: Locale) -> PostPage {
+        let formatters = CalendarSettings(profile: profile.profile).formatters(locale: locale)
         let pictures = choices.compactMap { choice in
             images[choice.photo.id].map {
-                PostPage.Picture(photoID: choice.photo.id, image: $0, label: choice.label.text(in: locale))
+                PostPage.Picture(
+                    photoID: choice.photo.id, image: $0, label: choice.label.text(in: locale),
+                    date: showsDates ? formatters.shortDate(choice.photo.takenAt) : nil
+                )
             }
         }
         let procedure = request.procedure.trimmingCharacters(in: .whitespacesAndNewlines)

@@ -15,6 +15,8 @@ enum PostTypography {
     static let footerSizes: [CGFloat] = [35, 32, 29, 26, 23, 20]
     static let subtitleSize: CGFloat = 38
     static let labelSize: CGFloat = 31
+    /// The day under the word: smaller than it, and still about 10 pt where an iPhone shows the post full width.
+    static let dateSize: CGFloat = 27
     static let labelTracking: CGFloat = 2.4
     static let pillSize: CGFloat = 36
 

@@ -17,6 +17,12 @@ struct PostTemplateTests {
         #expect(PostTemplate.available(photoCount: 3) == PostTemplate.allCases)
     }
 
+    @Test("Square is listed first, then Feed and Story, and the stored names stay")
+    func formatOrder() {
+        #expect(PostFormat.allCases == [.square, .feed, .story])
+        #expect(PostFormat.allCases.map(\.rawValue) == ["square", "feed", "story"])
+    }
+
     @Test("Every format is 1080 pixels wide, in its ratio")
     func formats() {
         for format in PostFormat.allCases { #expect(format.size.width == 1080) }

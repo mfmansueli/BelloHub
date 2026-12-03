@@ -29,6 +29,37 @@ final class RecordPhotosUITests: XCTestCase {
         assertPostOpened(app, over: create)
     }
 
+    /// D143q: one tap from Photos to the post of the latest before and after. The seed also has an older pair and a
+    /// before taken after the newest after, which must not be in it.
+    func testCreatePostBesideCompareOpensTheLatestPair() {
+        let app = launchOnPhotos()
+        let create = app.buttons["clientRecord.photos.createLatestPost"]
+        XCTAssertTrue(create.waitToExist(timeout: 10), "no Create post beside Compare")
+        app.bringIntoView(create)
+        let compare = app.buttons["clientRecord.photos.compare"]
+        XCTAssertEqual(create.frame.midY, compare.frame.midY, accuracy: 1, "not side by side")
+        XCTAssertEqual(create.frame.height, compare.frame.height, accuracy: 1)
+        XCTAssertGreaterThanOrEqual(create.frame.height, 44)
+        XCTAssertTrue(create.label.contains("Before") && create.label.contains("After"), create.label)
+        XCTAssertEqual(create.spokenYears, 2, "the day of each photo: \(create.label)")
+        shot("7-create-beside-compare")
+        create.tap()
+        assertPostOpened(app, over: create)
+
+        let preview = app.element("photoPost.preview.1")
+        XCTAssertTrue(preview.waitToExist(timeout: 15))
+        XCTAssertEqual(preview.frame.width, preview.frame.height, accuracy: 1, "not a square")
+        let format = app.segmentedControls["photoPost.format"]
+        XCTAssertTrue(format.buttons.element(boundBy: 0).isSelected, "Square is not the one chosen")
+        XCTAssertTrue((preview.value as? String)?.contains("Before") == true)
+        XCTAssertEqual(preview.spokenYears, 2, "the day of each photo: \(preview.value ?? "")")
+        shot("8-latest-post")
+        let dates = app.switches["photoPost.dates"]
+        app.scrollAboveBottomBar(dates)
+        XCTAssertEqual(dates.value as? String, "1")
+        shot("9-dates-switch")
+    }
+
     func testATreatmentInSessionsOpensItsPost() {
         let app = launchOnPhotos()
         let create = app.buttons["clientRecord.photos.createPost.sessions.\(newestSessionID)"]
@@ -62,6 +93,7 @@ final class RecordPhotosUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(before))
         app.bringIntoView(before)
         XCTAssertFalse(create.exists, "Create post shows while she picks photos to compare")
+        XCTAssertFalse(app.buttons["clientRecord.photos.createLatestPost"].exists, "and so does the one beside Compare")
         before.tap()
         XCTAssertTrue(before.isSelected, "the picked photo is not marked")
         let after = app.buttons["clientRecord.photos.photo.C0FFEE00-0000-4000-8000-00000000B002"]
@@ -76,6 +108,9 @@ final class RecordPhotosUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(before))
         XCTAssertFalse(after.exists, "the Before filter shows an After")
         XCTAssertFalse(create.exists, "one side of a pair offers a post")
+        let latest = app.buttons["clientRecord.photos.createLatestPost"]
+        for _ in 0..<4 where !latest.exists { app.swipeDown() }
+        XCTAssertTrue(latest.exists, "the filter hid the post of the latest pair")
     }
 
     /// A long press on a saved photo, on a visit still open and alone: After, then its label says so.

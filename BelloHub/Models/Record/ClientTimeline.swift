@@ -23,6 +23,9 @@ struct ClientTimeline: Equatable, Sendable {
         }
     }
 
+    /// Every photo of the client, with a visit or without one.
+    var photos: [Photo] { visits.flatMap(\.photos) + unlinkedPhotos }
+
     var pendingRecords: [Appointment] {
         entries.compactMap { entry -> Appointment? in
             guard case .pendingRecord(let appointment) = entry else { return nil }

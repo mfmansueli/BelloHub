@@ -18,13 +18,14 @@ final class PhotoPostUITests: XCTestCase {
         XCTAssertFalse(app.buttons["photoPost.template.progress"].exists, "Progress needs three photos")
         let preview = app.element("photoPost.preview.1")
         XCTAssertTrue(preview.waitToExist(timeout: 10))
-        let feed = preview.frame
+        let square = preview.frame
+        XCTAssertEqual(square.width, square.height, accuracy: 1, "it opens on Square")
 
         app.tapButton("photoPost.template.story")
         XCTAssertTrue(app.buttons["photoPost.template.story"].isSelected)
         XCTAssertTrue(XCUIElement.poll(timeout: 5) {
-            preview.frame.height / preview.frame.width > feed.height / feed.width + 0.3
-        }, "the story is taller than the feed")
+            preview.frame.height / preview.frame.width > square.height / square.width + 0.3
+        }, "the story is taller than the square")
 
         app.tapButton("photoPost.template.carousel")
         XCTAssertTrue(app.element("photoPost.preview.2").waitToExist(timeout: 5), "a carousel is two pictures")
@@ -141,6 +142,24 @@ final class PhotoPostUITests: XCTestCase {
         XCTAssertTrue(preview.waitToExist(timeout: 20))
         XCTAssertTrue(XCUIElement.poll(timeout: 5) { (preview.value as? String)?.contains("@studiomarina") == true },
                       "kept in her profile")
+    }
+
+    /// D143q: every post opens with the day of each photo on it; the switch takes them off this post only.
+    func testTheDatesAreOnThePostAndCanBeTurnedOff() {
+        let app = launch(photos: 2)
+        let preview = app.element("photoPost.preview.1")
+        XCTAssertTrue(preview.waitToExist(timeout: 10))
+        XCTAssertEqual(preview.spokenYears, 2, "the day of each photo: \(preview.value ?? "")")
+        let dates = app.switches["photoPost.dates"]
+        app.scrollAboveBottomBar(dates)
+        XCTAssertEqual(dates.value as? String, "1")
+        app.flipSwitch("photoPost.dates")
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { preview.spokenYears == 0 }, "still on the post")
+
+        app.tapButton("photoPost.closeButton")
+        app.tapButton("photoPost.debug.open")
+        XCTAssertTrue(preview.waitToExist(timeout: 20))
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { preview.spokenYears == 2 }, "on again in the next post")
     }
 
     func testShareStaysInReachAtTheLargestSize() {

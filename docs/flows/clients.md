@@ -115,8 +115,11 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 | Kind filter chips (`:51-68`) | narrow | yes | ✅ | |
 | Compare → pick two (`:71-92`, `:166-182`) | `PhotoCompareSheet` | yes | ✅ | |
 | Visit card header (`ClientPhotoVisitCard.swift`) | Visit details | yes | ✅ | |
+| Create post beside Compare (`ClientPhotosCompareBar.swift`) | `PhotoPostView` with the latest before and after | yes | 🔧 D143q | no picking; only with such a pair, not while comparing; every photo counts, whatever the filter shows |
 | Create post under a visit's before and after (PHOTOS-1) | `PhotoPostView` | yes | ✅ | D143j; not while comparing |
 | In the post: Save | the finished post in Photos, and a toast | yes | 🔧 D143n | add-only access; refused offers Settings, failed offers Try again |
+| In the post: the format | Square (chosen when it opens), Feed, Story | yes | 🔧 D143p | the Story template switches to Story and gives her shape back |
+| In the post: Dates | the day of each photo, under its word | yes | 🔧 D143q | on in every post; the switch is for this post only |
 | In the post: Add your @ | sheet with the field, then the @ on the post | yes | 🔧 D143o | only without an @; the same field is in Account |
 | Create progress post under a treatment's sessions (`ClientPhotoSessionsCard.swift`) | `PhotoPostView` | yes | ✅ | up to four photos, one per session (`PhotoSessionRules`) |
 | Long press on a photo: Type | changes its kind in place | yes | ✅ | D143d; VoiceOver actions too; locked visits too |

@@ -7,9 +7,9 @@
 import SwiftUI
 import Testing
 
-/// Every template and format of the published picture, with the longest names: the longest words, right to left, and
-/// the two first markets in the everyday run, every localization in the full sweep. The picture never follows the theme
-/// or the text size, which the cells (light and dark, default and AX3) hold it to.
+/// Every template and format of the published picture, with the longest names and the day under each word (D143q): the
+/// longest words, right to left, and the two first markets in the everyday run, every localization in the full sweep.
+/// The picture never follows the theme or the text size, which the cells (light and dark, default and AX3) hold it to.
 @MainActor
 @Suite("Post canvas snapshots")
 struct PostCanvasSnapshotTests {
@@ -20,7 +20,7 @@ struct PostCanvasSnapshotTests {
         [DynamicTypeSize.large, .accessibility3].flatMap { size in
             [SnapshotConfiguration.Theme.light, .dark].map { theme in
                 SnapshotConfiguration(
-                    localization: localization, theme: theme, typeSize: size, screenWidth: PostFormat.feed.size.width
+                    localization: localization, theme: theme, typeSize: size, screenWidth: PostFormat.width
                 )
             }
         }
@@ -42,7 +42,28 @@ struct PostCanvasSnapshotTests {
                 }
             }
         }
-        await component.sweep(Self.cells)
+        await component
+            .state("progress, three sessions", inset: 0) { context in
+                Self.post(
+                    .progress, format: format, page: 0, image: image, context: context,
+                    labels: [1, 3, 12].map(PostLabel.session)
+                )
+            }
+            .state("progress, three kinds", inset: 0) { context in
+                Self.post(
+                    .progress, format: format, page: 0, image: image, context: context,
+                    labels: PhotoKind.allCases.map(PostLabel.kind)
+                )
+            }
+            .state("one photo", inset: 0) { context in
+                Self.post(
+                    .sideBySide, format: format, page: 0, image: image, context: context, labels: [.kind(.progress)]
+                )
+            }
+            .state("without dates", inset: 0) { context in
+                Self.post(.sideBySide, format: format, page: 0, image: image, context: context, showsDates: false)
+            }
+            .sweep(Self.cells)
     }
 
     @Test("The longest @, alone and under the longest name, is whole in every format", arguments: PostFormat.allCases)
@@ -63,12 +84,17 @@ struct PostCanvasSnapshotTests {
     /// Thirty wide characters, the most `SocialHandle` takes.
     private static let handle = "@" + String(repeating: "wm", count: 15)
 
+    /// Two digits and the longest month of most languages ("23 de set. de 2026").
+    private static let day = TestClock.date("2026-09-23 12:00")
+
     private static func post(
         _ template: PostTemplate, format: PostFormat, page index: Int, image: CGImage, context: SnapshotContext,
-        name: String = "Studio Marina Albuquerque de Vasconcelos", handle: String? = nil
+        name: String = "Studio Marina Albuquerque de Vasconcelos", handle: String? = nil, labels: [PostLabel]? = nil,
+        showsDates: Bool = true
     ) -> some View {
-        let labels: [PostLabel] = template == .progress
-            ? (1...4).map { .session($0) } : [.kind(.before), .kind(.after)]
+        let labels = labels ?? (
+            template == .progress ? (1...4).map { .session($0) } : [.kind(.before), .kind(.after)]
+        )
         let page = PostPage(
             template: template,
             layout: PostLayout.make(
@@ -79,7 +105,10 @@ struct PostCanvasSnapshotTests {
             subtitle: template == .progress ? context.string(template.title) : nil,
             name: name, handle: handle, showsMark: true,
             pictures: labels.map {
-                PostPage.Picture(photoID: UUID(), image: image, label: $0.text(in: context.locale))
+                PostPage.Picture(
+                    photoID: UUID(), image: image, label: $0.text(in: context.locale),
+                    date: showsDates ? context.formatters.shortDate(day) : nil
+                )
             },
             number: index + 1, count: PostLayout.pageCount(template), locale: context.locale
         )
