@@ -10,7 +10,7 @@ import SwiftUI
 extension ClientProfileView {
     /// No photo: the page is the mist in her colors. With one, the mist is only behind an empty part (E1).
     func showsMist(_ snapshot: ClientProfileSnapshot) -> Bool {
-        photos?.hasPhoto(snapshot.client.id) != true
+        isPartEmpty || photos?.hasPhoto(snapshot.client.id) != true
     }
 
     func pageMist(_ snapshot: ClientProfileSnapshot) -> AvatarPalette {

@@ -74,6 +74,7 @@ struct ClientDocumentsSection: View {
                         }
                     ]
                 )
+                .emptyRecordPart()
             } else {
                 list(groups)
             }

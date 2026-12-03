@@ -48,6 +48,8 @@ struct ClientProfileView: View {
     @Environment(AvatarPhotoService.self) var photos: AvatarPhotoService?
     /// The bar takes her small photo, her name and Register once the cover has left the screen (C8).
     @State var isCoverVisible = true
+    /// The section on screen has nothing in it, so it sits on the mist (E1).
+    @State var isPartEmpty = false
     /// The bar's height plus how far she pulls the page down: the cover's photo reaches the top edge behind both.
     @State var coverReach: CGFloat = 0
     /// The height a section needs so its switcher can reach the top of the screen, also with little in it (14N).
@@ -77,6 +79,7 @@ struct ClientProfileView: View {
 
     var body: some View {
         content
+            .onPreferenceChange(RecordEmptyPart.self) { isPartEmpty = $0 }
             .background { page }
             .environment(\.isOnMist, viewModel.snapshot.map(showsMist) ?? true)
             .navigationTitle(Text(verbatim: isCoverVisible ? "" : viewModel.snapshot?.client.name ?? ""))

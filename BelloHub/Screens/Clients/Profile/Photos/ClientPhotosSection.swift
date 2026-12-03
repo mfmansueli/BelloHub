@@ -37,6 +37,7 @@ struct ClientPhotosSection: View {
                 EmptyState(icon: .camera, title: "clientRecord.photos.empty.title",
                            message: "clientRecord.photos.empty.message")
                     .accessibilityIdentifier("clientRecord.photos.empty")
+                    .emptyRecordPart()
             } else {
                 top
                 groupList

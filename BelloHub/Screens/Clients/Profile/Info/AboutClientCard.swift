@@ -50,5 +50,6 @@ struct AboutClientCard: View {
                 .secondary(Text("common.add"), icon: .plus, id: "clientRecord.about.add", action: actions.add)
             ]
         )
+        .emptyRecordPart()
     }
 }

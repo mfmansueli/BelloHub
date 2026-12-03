@@ -60,7 +60,7 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             switch artwork {
-            case .brand: illustration
+            case .brand: EmptyStateArt(icon: icon)
             case .neutral:
                 IconTile(icon: icon, isChosen: false, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
             }
@@ -137,21 +137,5 @@ struct EmptyState: View {
         case .secondary: .belloSecondary
         case .tertiary: .belloTertiary
         }
-    }
-
-    // MARK: - Illustration
-
-    private var illustration: some View {
-        ZStack {
-            Circle().fill(Palette.roseFill).frame(width: 84, height: 84).directionalOffset(x: -18, y: 6)
-            Circle().fill(Palette.sageFill).frame(width: 64, height: 64).directionalOffset(x: 22, y: -8)
-            RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-                .fill(Palette.peachFill).frame(width: 56, height: 56).directionalOffset(x: 4, y: 20)
-            Image(icon: icon)
-                .iconFont(26, weight: .medium)
-                .foregroundStyle(Palette.roseDeepText)
-        }
-        .frame(height: 110)
-        .accessibilityHidden(true)
     }
 }

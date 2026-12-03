@@ -28,6 +28,7 @@ struct RecordTimelineSection: View {
                     message: "clientRecord.history.empty.message"
                 )
                 .accessibilityIdentifier("clientRecord.history.empty")
+                .emptyRecordPart()
             } else {
                 if !unlinkedPhotos.isEmpty {
                     UnlinkedPhotosCard(photos: unlinkedPhotos, loadThumbnail: loadThumbnail,
