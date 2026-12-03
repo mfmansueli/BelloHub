@@ -9,9 +9,9 @@ import Foundation
 /// into one, validate it and tell whether it changed are in `ClientFormRules`.
 struct ClientFormDraft: Equatable, Sendable {
     var name = ""
-    /// As typed ("11 98123-4410"); normalized to international form on save.
-    var phone = ""
-    var confirmPhone = ""
+    /// As shown in the field, with its country; read into the stored form on save.
+    var phone = PhoneFieldValue()
+    var confirmPhone = PhoneFieldValue()
     var email = ""
     var confirmEmail = ""
     /// In the order she chose them.
@@ -22,12 +22,11 @@ struct ClientFormDraft: Equatable, Sendable {
     var stopReason = ""
     var remindersEnabled = true
 
-    /// The same draft with surrounding spaces removed from every text, the form the rules compare and save.
+    /// The same draft with surrounding spaces removed from every text, the form the rules compare and save. The phones
+    /// stay as they are: the engine reads the whole text.
     var trimmed: ClientFormDraft {
         var copy = self
         copy.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        copy.phone = phone.trimmingCharacters(in: .whitespacesAndNewlines)
-        copy.confirmPhone = confirmPhone.trimmingCharacters(in: .whitespacesAndNewlines)
         copy.email = email.trimmingCharacters(in: .whitespacesAndNewlines)
         copy.confirmEmail = confirmEmail.trimmingCharacters(in: .whitespacesAndNewlines)
         copy.importantNote = importantNote.trimmingCharacters(in: .whitespacesAndNewlines)
