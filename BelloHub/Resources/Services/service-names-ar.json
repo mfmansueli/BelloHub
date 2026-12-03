@@ -99,14 +99,7 @@
  "sharedNames": {
   "barber.cut": "قص شعر رجالي"
  },
- "regional": {
-  "SA": {
-   "esthetician.express": "تنظيف سريع للبشرة"
-  },
-  "AE": {
-   "esthetician.express": "تنظيف سريع للبشرة"
-  }
- },
+ "regional": {},
  "retired": {
   "esthetician.glow": "فيشال التوهج",
   "esthetician.needle": "الميكرونيدلنج",

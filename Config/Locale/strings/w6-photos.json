@@ -16,7 +16,7 @@
  "strings": [
   [
    "recordPhotos.createPost",
-   "Client record Photos and visit details: button under a visit's before and after photos. Opens the post editor, which makes a picture for social networks. Verb first, one line, about 22 characters.",
+   "Client record Photos and visit details: button for a visit's before and after photos; in the client record it sits right beside Compare. Opens the post editor, which makes a picture for social networks. Verb first, one line, about 22 characters.",
    "Create post",
    "Criar post",
    "Criar publicação",
