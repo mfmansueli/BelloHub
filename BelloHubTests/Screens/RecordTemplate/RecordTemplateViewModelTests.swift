@@ -233,7 +233,7 @@ struct RecordTemplateViewModelTests {
         for name in ["A", "B", "C"] { #expect(await rig.model.addField(draft(name))) }
         #expect(names(rig) == ["A", "B", "C"])
 
-        rig.model.moveFields(from: [0], to: 3)
+        rig.model.moveFields(rig.model.customFields(for: .esthetician), from: [0], to: 3)
 
         #expect(names(rig) == ["B", "C", "A"])
         #expect(await Wait.until {

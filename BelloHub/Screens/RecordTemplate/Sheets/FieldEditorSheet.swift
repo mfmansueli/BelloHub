@@ -93,7 +93,8 @@ struct FieldEditorSheet: View {
             .onDisappear { viewModel.dismissError() }
             .belloSheet(isPresented: $choosingServices) {
                 FieldServicesSheet(
-                    fieldName: displayName, services: servicesToChoose, selected: draft.serviceIDs
+                    fieldName: displayName, services: viewModel.servicesToChoose(chosen: draft.serviceIDs),
+                    selected: draft.serviceIDs
                 ) { draft.serviceIDs = $0 }
             }
         }
@@ -283,17 +284,9 @@ extension FieldEditorSheet {
         return OnboardingRules.cleaned(draft.name)
     }
 
-    private var servicesToChoose: [Service] {
-        viewModel.services + viewModel.switchedOffServices.filter { draft.serviceIDs.contains($0.id) }
-    }
-
     private var servicesValue: String {
-        let known = viewModel.services + viewModel.switchedOffServices
-        let names = draft.serviceIDs.compactMap { id in known.first { $0.id == id }?.name }
-        guard !names.isEmpty else {
-            return LocalizedStringResource("recordTemplate.services.all").resolved(in: locale)
-        }
-        return names.formatted(.list(type: .and, width: .short).locale(locale))
+        viewModel.servicesSummary(of: draft.serviceIDs, locale: locale)
+            ?? LocalizedStringResource("recordTemplate.services.all").resolved(in: locale)
     }
 
     private func canRestore(_ field: RecordFieldSetting) -> Bool {

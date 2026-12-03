@@ -36,10 +36,6 @@ struct PreVisitChecklist: Equatable, Sendable {
         let thisVisitsSession: Int?
     }
 
-    let allergies: [String]
-    let importantNote: String?
-    let sensitivities: [String]
-    let preferences: [String]
     let contraindications: ContraindicationStatus
     let patchTest: PatchTestStatus
     /// When the client last gave her health history (a signed paper form or an older answered one); nil when never.
@@ -57,11 +53,6 @@ struct PreVisitChecklist: Equatable, Sendable {
     /// start.
     let remindsPhotos: Bool
 
-    /// Something she should read before starting: an allergy, a note, a warning or a missing patch test.
-    var hasAttention: Bool {
-        !allergies.isEmpty || importantNote != nil || contraindications.hasWarnings || patchTest.needsAttention
-    }
-
     static func make(_ input: Input, now: Date, calendar: Calendar) -> PreVisitChecklist {
         let form = HealthFormTemplateRules.latestForm(in: input.forms)
         let signed = HealthFormTemplateRules.lastHealthFormDate(forms: input.forms, records: input.consents)
@@ -70,10 +61,6 @@ struct PreVisitChecklist: Equatable, Sendable {
         }
         let own = input.appointments.filter { $0.clientID == input.client.id }
         return PreVisitChecklist(
-            allergies: input.client.allergies,
-            importantNote: input.client.importantNote.flatMap { $0.isEmpty ? nil : $0 },
-            sensitivities: input.client.sensitivities,
-            preferences: input.client.preferences,
             contraindications: ContraindicationStatus.make(service: input.service, form: form, catalog: input.catalog),
             patchTest: PatchTestStatus.make(service: input.service, patchTests: input.patchTests, now: now),
             healthFormSignedAt: signed,

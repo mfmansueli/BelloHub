@@ -29,11 +29,14 @@ struct RecordTemplateSwitchedOffServicesTests {
         )
         await model.loadAsync()
 
-        model.setServices("est.skin", [lashes.id, gone])
+        let skin = try #require(model.standardFields(for: .esthetician).first { $0.key == "est.skin" })
+        var draft = RecordFieldDraft(editing: skin, answers: model.quickAnswers(of: skin))
+        draft.serviceIDs = [lashes.id, gone]
+        #expect(await model.updateField("est.skin", with: draft))
         let field = try #require(model.standardFields(for: .esthetician).first { $0.key == "est.skin" })
 
         #expect(model.services.map(\.id) == [facial.id], "only active services are offered to add")
-        #expect(model.sheetServices(for: field).map(\.id) == [facial.id, lashes.id])
+        #expect(model.servicesToChoose(chosen: field.serviceIDs).map(\.id) == [facial.id, lashes.id])
         #expect(model.servicesSummary(of: field) == "Lash lift", "a deleted service is not named")
         #expect(field.applies(toService: facial.id, existing: [facial.id, lashes.id]) == false)
     }

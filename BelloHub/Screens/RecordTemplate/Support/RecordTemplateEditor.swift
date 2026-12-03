@@ -67,22 +67,6 @@ enum RecordTemplateEditor {
         return updated
     }
 
-    /// A field marked as needed (or not) to finalize a record. Drafts never need it.
-    static func settingRequired(
-        _ key: String, required: Bool, for profession: ProfessionID, in template: RecordTemplate, now: Date
-    ) -> RecordTemplate {
-        updatingField(key, for: profession, in: template, now: now) { $0.isRequired = required }
-    }
-
-    /// The services a field is asked for; empty means every service. Duplicates are dropped, her order kept.
-    static func settingServices(
-        _ key: String, serviceIDs: [UUID], for profession: ProfessionID, in template: RecordTemplate, now: Date
-    ) -> RecordTemplate {
-        var seen: Set<UUID> = []
-        let unique = serviceIDs.filter { seen.insert($0).inserted }
-        return updatingField(key, for: profession, in: template, now: now) { $0.serviceIDs = unique }
-    }
-
     /// A written field's quick answers set to `answers` (SET-23): the profession's she keeps and any she added, in her
     /// order. An empty list means none at all, not the profession's again; `restoringAnswers` brings those back.
     static func settingAnswers(
@@ -269,25 +253,6 @@ enum RecordTemplateEditor {
         var updated = template
         updated.fields.removeAll { $0.profession == profession && $0.key == key && $0.isCustom }
         guard updated.fields.count != template.fields.count else { return template }
-        updated.updatedAt = now
-        return updated
-    }
-
-    /// Her own fields rearranged. `source` and `destination` follow `onMove` over the list `customFields` returns; the
-    /// catalog's fields keep their place.
-    static func movingCustomFields(
-        from source: IndexSet, to destination: Int, for profession: ProfessionID, in template: RecordTemplate,
-        now: Date
-    ) -> RecordTemplate {
-        let custom = customFields(in: template, for: profession)
-        let rearranged = custom.movingElements(at: source, to: destination)
-        guard rearranged != custom else { return template }
-        var updated = template
-        var next = rearranged.makeIterator()
-        for index in updated.fields.indices where updated.fields[index].profession == profession
-            && updated.fields[index].isCustom {
-            if let field = next.next() { updated.fields[index] = field }
-        }
         updated.updatedAt = now
         return updated
     }

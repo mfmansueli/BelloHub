@@ -102,7 +102,9 @@ struct RecordTemplateViewModelToastTests {
     func tryAgainKeepsTheProfession() async {
         let rig = await makeRig(professions: [.esthetician, .hair])
         await rig.repository.setFailsWrites(true)
-        rig.model.setRequired("est.skin", true)
+        let wasOn = rig.model.current("est.skin")?.isOn ?? false
+        let formulaWasOn = await rig.repository.storedRecordTemplate()?.fields.first { $0.key == "hair.formula" }?.isOn
+        rig.model.setField("est.skin", on: !wasOn)
         #expect(await Wait.untilMain { rig.probe.actionTitle == .tryAgain })
         await rig.repository.setFailsWrites(false)
         rig.model.select(.hair)
@@ -111,10 +113,10 @@ struct RecordTemplateViewModelToastTests {
 
         let repository = rig.repository
         #expect(await Wait.until {
-            await repository.storedRecordTemplate()?.fields.first { $0.key == "est.skin" }?.isRequired == true
+            await repository.storedRecordTemplate()?.fields.first { $0.key == "est.skin" }?.isOn == !wasOn
         })
         let formula = await repository.storedRecordTemplate()?.fields.first { $0.key == "hair.formula" }
-        #expect(formula?.isRequired == false)
+        #expect(formula?.isOn == formulaWasOn)
     }
 
     // MARK: - Sheets that close (S52-S54)

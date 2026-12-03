@@ -13,26 +13,34 @@ private typealias Fixtures = RecordTemplateFixtures
 struct RecordTemplateRequiredTests {
     private let later = Fixtures.later
 
+    /// The field as the editor saves it: the draft she opened with, changed.
+    private func saving(
+        _ key: String, in template: RecordTemplate, at now: Date, _ change: (inout RecordFieldDraft) -> Void
+    ) throws -> RecordTemplate {
+        let field = try #require(template.fields.first { $0.key == key })
+        var draft = RecordFieldDraft(editing: field)
+        change(&draft)
+        return try RecordTemplateEditor.updating(
+            key, with: draft, in: template, scope: Fixtures.scope, now: now
+        ).get()
+    }
+
     @Test("A field is marked as needed to finalize, and marking it again changes nothing")
-    func markRequired() {
+    func markRequired() throws {
         let template = Fixtures.makeTemplate()
-        let marked = RecordTemplateEditor.settingRequired("est.skin", required: true, for: .esthetician,
-                                                          in: template, now: later)
+        let marked = try saving("est.skin", in: template, at: later) { $0.isRequired = true }
         #expect(marked.fields.first { $0.key == "est.skin" }?.isRequired == true)
         #expect(marked.updatedAt == later)
-        let again = RecordTemplateEditor.settingRequired("est.skin", required: true, for: .esthetician,
-                                                         in: marked, now: TestClock.days(2))
+        let again = try saving("est.skin", in: marked, at: TestClock.days(2)) { $0.isRequired = true }
         #expect(again == marked)
     }
 
     @Test("A field narrowed to services keeps her order without duplicates; empty means every service")
-    func services() {
+    func services() throws {
         let brow = UUID()
         let facial = UUID()
         let template = Fixtures.makeTemplate()
-        let narrowed = RecordTemplateEditor.settingServices(
-            "est.skin", serviceIDs: [brow, facial, brow], for: .esthetician, in: template, now: later
-        )
+        let narrowed = try saving("est.skin", in: template, at: later) { $0.serviceIDs = [brow, facial, brow] }
         let field = narrowed.fields.first { $0.key == "est.skin" }
         #expect(field?.serviceIDs == [brow, facial])
         #expect(field?.applies(toService: brow) == true)

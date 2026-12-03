@@ -93,30 +93,6 @@ struct RecordTemplateChangesTests {
         #expect(standard == template && otherProfession == template && missing == template)
     }
 
-    @Test("Her fields move among themselves; the catalog's fields and the other professions stay where they are")
-    func movesCustomFields() {
-        let template = Fixtures.makeTemplate(custom: [
-            Fixtures.custom("A", key: "custom-a"), Fixtures.custom("B", key: "custom-b"),
-            Fixtures.custom("C", key: "custom-c")
-        ])
-
-        let moved = RecordTemplateEditor.movingCustomFields(
-            from: [0], to: 3, for: .esthetician, in: template, now: later
-        )
-
-        #expect(Fixtures.keys(moved) == [
-            "est.skin", "est.technique", "custom-b", "custom-c", "custom-a", "hair.formula"
-        ])
-        #expect(moved.updatedAt == later)
-        let nowhere = RecordTemplateEditor.movingCustomFields(
-            from: [1], to: 1, for: .esthetician, in: template, now: later
-        )
-        let otherProfession = RecordTemplateEditor.movingCustomFields(
-            from: [0], to: 2, for: .hair, in: template, now: later
-        )
-        #expect(nowhere == template && otherProfession == template)
-    }
-
     // MARK: - Completing
 
     @Test("A profession she has but never saved gets the catalog's fields and intake, as the catalog says")

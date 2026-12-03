@@ -200,20 +200,6 @@ final class RecordTemplateViewModel {
         }
     }
 
-    func setRequired(_ key: String, _ required: Bool) {
-        guard let profession = selectedProfession else { return }
-        change { [now] in
-            RecordTemplateEditor.settingRequired(key, required: required, for: profession, in: $0, now: now())
-        }
-    }
-
-    func setServices(_ key: String, _ serviceIDs: [UUID]) {
-        guard let profession = selectedProfession else { return }
-        change { [now] in
-            RecordTemplateEditor.settingServices(key, serviceIDs: serviceIDs, for: profession, in: $0, now: now())
-        }
-    }
-
     /// Keeps only `answers` as the field's quick answers (SET-23: the profession's she does not use, removed).
     func setAnswers(_ key: String, _ answers: [String]) {
         guard let profession = selectedProfession else { return }
@@ -292,16 +278,6 @@ final class RecordTemplateViewModel {
         let ids = list.map(\.id)
         change { [now] in
             RecordTemplateEditor.movingFields(ids, from: source, to: destination, in: $0, now: now())
-        }
-    }
-
-    /// Entry point for the drag handles over her own fields.
-    func moveFields(from source: IndexSet, to destination: Int) {
-        guard let profession = selectedProfession else { return }
-        change { [now] in
-            RecordTemplateEditor.movingCustomFields(
-                from: source, to: destination, for: profession, in: $0, now: now()
-            )
         }
     }
 }
