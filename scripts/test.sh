@@ -117,6 +117,7 @@ if [[ "$mode" == fast || "$mode" == full ]]; then
     "$ROOT/scripts/check-legal-status.sh" > /dev/null
     "$ROOT/scripts/check-legal-resources.sh" > /dev/null
     "$ROOT/scripts/check-server-contract.sh" > /dev/null
+    "$ROOT/scripts/sync-phone-engine.sh" --check-copies > /dev/null
     "$ROOT/scripts/check-professions.sh" > /dev/null
     "$ROOT/scripts/check-health-forms.sh" > /dev/null
     "$ROOT/scripts/check-form-templates.sh" > /dev/null

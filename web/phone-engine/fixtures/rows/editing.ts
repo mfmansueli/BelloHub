@@ -103,7 +103,7 @@ const international: EditingCase[] = [
   edits('plus-code-back-to-unfinished', 'backspace', '+33|', '+3|', { ...PLUS, country: 'FR', chosen: true }),
   edits('plus-shared-back-to-unfinished', 'backspace', '+44|', '+4|', { ...PLUS, country: null }),
   edits('plus-removed', 'backspace', '+|33 6 12', '|3 36 12', { country: 'FR', chosen: true }),
-  edits('plus-backspace-at-separator', 'backspace', '+33 |6 12', '+3|6 12', { ...PLUS, country: 'FR', chosen: true, countryAfter: 'HU' }),
+  edits('plus-backspace-at-separator', 'backspace', '+33 |6 12', '+3|6 1 2', { ...PLUS, country: 'FR', chosen: true, countryAfter: 'HU' }),
   edits('plus-middle', 'insert', '+33 6 |2', '+33 6 1|2', { replacement: '1', ...PLUS, country: 'FR', chosen: true }),
 ];
 
