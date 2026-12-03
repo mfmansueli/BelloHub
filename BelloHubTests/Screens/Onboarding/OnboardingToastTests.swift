@@ -160,6 +160,27 @@ struct OnboardingToastTests {
         #expect(toasts.current == nil)
     }
 
+    @Test("Prices lost to another currency are said once, on the Services step")
+    func countryChangedWithoutPrices() throws {
+        let toasts = ToastRig()
+        let model = makeModel(toasts: toasts)
+        let regions = try RegionCatalog.loadBundled()
+        model.toggle(.esthetician)
+        model.setRegion(try #require(regions.preset(for: "PT")))
+        model.servicesShown()
+        var priced = makeService()
+        priced.priceAmount = 100
+        #expect(model.addCustomService(priced))
+
+        model.setRegion(try #require(regions.preset(for: "BR")))
+        model.servicesShown()
+        #expect(toasts.message == OnboardingFeedback.suggestionsUpdatedWithoutPrices.text)
+        #expect(model.draft.clearedPrices == nil)
+        toasts.service.dismiss()
+        model.servicesShown()
+        #expect(toasts.current == nil)
+    }
+
     @Test("E09: a service the rules refuse is not added and the toast says so")
     func customServiceRefused() {
         let toasts = ToastRig()

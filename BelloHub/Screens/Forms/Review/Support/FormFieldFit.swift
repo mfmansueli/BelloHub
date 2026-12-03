@@ -13,6 +13,8 @@ enum FormFieldFit: Equatable, Sendable {
     case onlyOptions([String])
     case onlyNumber
     case onlyYesNo
+    /// A field of several answers, and none of the client's is one of them (or it has none to choose).
+    case nothingMatches([String])
 
     var value: String? {
         if case .fits(let value) = self { return value }
@@ -35,7 +37,10 @@ enum FormFieldFit: Equatable, Sendable {
             let options = field.setting?.options ?? []
             return matching(words, in: options).map { .fits(value: $0) } ?? .onlyOptions(options)
         case .multiChoice:
-            return .fits(value: several(words, current: current, options: field.setting?.options ?? []))
+            let options = field.setting?.options ?? []
+            // With nothing to add the button would stay off with no reason said.
+            return several(words, current: current, options: options).map { .fits(value: $0) }
+                ?? .nothingMatches(options)
         case .yesNo:
             return yesNo(answer).map { .fits(value: $0) } ?? .onlyYesNo
         }
@@ -81,8 +86,8 @@ enum FormFieldFit: Equatable, Sendable {
         options.first { $0.compare(words, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame }
     }
 
-    /// What she already marked, plus the answers that are also this field's options.
-    private static func several(_ words: String, current: String, options: [String]) -> String {
+    /// What she already marked, plus the answers that are also this field's options. Nil when none is.
+    private static func several(_ words: String, current: String, options: [String]) -> String? {
         var rest = words
         var found: Set<String> = []
         // The longest first, so "Yes, often" is not read as "Yes".
@@ -91,6 +96,7 @@ enum FormFieldFit: Equatable, Sendable {
             found.insert(option)
             rest = bounded(rest, ", ").replacingCharacters(in: place, with: ", ")
         }
+        guard !found.isEmpty else { return nil }
         let items = options.filter(found.contains).reduce(TreatmentAnswerFormat.items(current)) {
             TreatmentAnswerFormat.adding($1, to: $0)
         }

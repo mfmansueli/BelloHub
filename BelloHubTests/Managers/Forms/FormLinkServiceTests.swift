@@ -10,7 +10,7 @@ import Testing
 @MainActor
 @Suite("FormLinkService")
 struct FormLinkServiceTests {
-    private struct Rig {
+    struct Rig {
         let service: FormLinkService
         let inbox: FakeInboxRepository
         let vault: VaultService
@@ -19,7 +19,7 @@ struct FormLinkServiceTests {
         let suite: String
     }
 
-    private func makeRig(hasPro: Bool = true, health: Bool = true) async throws -> Rig {
+    func makeRig(hasPro: Bool = true, health: Bool = true) async throws -> Rig {
         let inbox = FakeInboxRepository()
         await inbox.setFormLinkNow(formsNow)
         let vault = VaultService(repository: InMemoryClientRecordRepository())
@@ -36,8 +36,8 @@ struct FormLinkServiceTests {
         return Rig(service: service, inbox: inbox, vault: vault, forms: forms, queue: queue, suite: suite)
     }
 
-    private let client = makeID(500)
-    private let skin = FormLinkTarget.custom(formID: makeID(1), version: 1)
+    let client = makeID(500)
+    let skin = FormLinkTarget.custom(formID: makeID(1), version: 1)
 
     @Test("Her own form: the version is locked, only its questions are published, and the link is kept")
     func createsCustom() async throws {
@@ -190,6 +190,7 @@ struct FormLinkServiceTests {
         }
         #expect(rig.service.links.isEmpty)
         #expect(try await rig.vault.repository?.formLinks().isEmpty == true)
+        #expect(rig.forms.used.isEmpty, "the version stays hers to edit")
     }
 
     @Test("After a lock the link already open is found in the vault: never a second one for the same client")
@@ -198,6 +199,7 @@ struct FormLinkServiceTests {
         defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
         let first = try await rig.service.create(for: client, target: skin)
         rig.service.clear()
+        #expect(await rig.service.hasOpenLink(for: client, target: skin), "read from the vault, not from memory")
 
         let again = try await rig.service.create(for: client, target: skin)
         #expect(again.id == first.id && rig.service.link(id: first.id) != nil)

@@ -11,8 +11,10 @@ import SwiftUI
 /// One scaffold for updating a field from a client's answer, a correction after 24 h and renaming a saved answer in
 /// use, so the three look and read alike.
 ///
-/// Identifiers: `changeConfirm.close`, `changeConfirm.reason`, the primary's own (`confirmIdentifier`), and the
-/// block's `beforeAfter`.
+/// Closing asks first while something typed would be lost (`discardChangesDialog`), and a swipe cannot drop it.
+///
+/// Identifiers: `changeConfirm.close`, `changeConfirm.discard`, `changeConfirm.reason`, the primary's own
+/// (`confirmIdentifier`), and the block's `beforeAfter`.
 struct ChangeConfirmSheet<Content: View>: View {
     let title: LocalizedStringKey
     /// The one line under the title, only when the title cannot say it alone.
@@ -42,11 +44,17 @@ struct ChangeConfirmSheet<Content: View>: View {
     let onConfirm: () -> Void
     let onClose: () -> Void
     @ViewBuilder var content: Content
+    @State private var asksDiscard = false
 
     private var changes: Bool {
         let new = after.trimmingCharacters(in: .whitespacesAndNewlines)
         let old = before?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return (allowsEmpty || !new.isEmpty) && new != old
+    }
+
+    /// What she typed and has not saved: the new value or the reason.
+    private var hasTyped: Bool {
+        changes || !(reason?.wrappedValue ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     var body: some View {
@@ -69,7 +77,11 @@ struct ChangeConfirmSheet<Content: View>: View {
         .scrollDismissesKeyboard(.interactively)
         .pinnedHeader {
             SheetHeader(
-                title: title, closeLabel: "common.close", closeIdentifier: "changeConfirm.close", onClose: onClose
+                title: title, closeLabel: "common.close", closeIdentifier: "changeConfirm.close",
+                closeQuestion: DiscardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "changeConfirm.discard", onDiscard: onClose
+                ),
+                onClose: { if hasTyped { asksDiscard = true } else { onClose() } }
             )
         }
         .sheetPrimaryAction(
@@ -78,6 +90,7 @@ struct ChangeConfirmSheet<Content: View>: View {
         )
         .fitsSheetToContent(fitsContent)
         .background(Palette.bg)
+        .interactiveDismissDisabled(isSaving || hasTyped)
     }
 
     /// The field above names them, so the chips carry no title of their own.

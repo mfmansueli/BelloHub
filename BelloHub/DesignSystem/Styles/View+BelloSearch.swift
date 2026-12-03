@@ -14,4 +14,10 @@ extension View {
             .searchToolbarBehavior(.minimize)
             .toolbar { DefaultToolbarItem(kind: .search, placement: .topBarTrailing) }
     }
+
+    /// The search of a list that has one only once it is long (`ChoiceSearch.threshold`).
+    @ViewBuilder
+    func belloSearch(text: Binding<String>, isOn: Bool) -> some View {
+        if isOn { belloSearch(text: text) } else { self }
+    }
 }

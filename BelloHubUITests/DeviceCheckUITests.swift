@@ -124,7 +124,7 @@ final class DeviceCheckUITests: XCTestCase {
         keep(app, "05.4 New appointment")
         // Client and service are rows that push their lists (D108); the client list's search finds her.
         app.tapButton("newAppointment.clientRow")
-        app.searchList(name)
+        app.searchList(name, isExpected: false)
         app.tapButton("newAppointment.client.0")
         app.tapButton("newAppointment.serviceRow")
         if app.buttons["newAppointment.service.0"].waitToExist(timeout: 5) {

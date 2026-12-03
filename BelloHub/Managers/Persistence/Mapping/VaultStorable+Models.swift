@@ -42,7 +42,7 @@ extension TreatmentRecord: VaultStorable {
     static var kind: VaultKind { .treatmentRecord }
     static var sensitiveKeys: Set<String> {
         ["notes", "technique", "productsUsed", "resultDetail", "reaction", "aftercare", "nextSessionSuggestion",
-         "nextVisitReminder", "fieldEntries"]
+         "nextVisitReminder", "fieldEntries", "addOns"]
     }
 
     var index: VaultIndex {

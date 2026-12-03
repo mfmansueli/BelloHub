@@ -37,22 +37,22 @@ struct QuickAccessSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                SheetHeader(
-                    title: "quickAccess.title", closeLabel: "common.close",
-                    closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
-                )
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    profileCard
-                    linkCard
-                    section("more.section.business", items: QuickAccessItem.business)
-                    section("more.section.preferences", items: QuickAccessItem.preferences)
-                    footer
-                }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.top, Spacing.lg)
-                .padding(.bottom, Spacing.xl)
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                profileCard
+                linkCard
+                section("more.section.business", items: QuickAccessItem.business)
+                section("more.section.preferences", items: QuickAccessItem.preferences)
+                footer
             }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.md)
+            .padding(.bottom, Spacing.xl)
+        }
+        .pinnedHeader {
+            SheetHeader(
+                title: "quickAccess.title", closeLabel: "common.close",
+                closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
+            )
         }
         .background(Palette.bg)
         .presentationDetents([.large])

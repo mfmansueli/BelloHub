@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// What making a link needs from her own forms (`FormsService`, FORMS-A): the stored version to publish, the lock
-/// before the first link, and her plan's rights. A protocol so the link service can be tested with a fake.
+/// What making a link needs from her own forms (`FormsService`, FORMS-A): the stored version to publish, its lock
+/// once the server has the first link, and her plan's rights. A protocol so the link service can be tested with a fake.
 @MainActor
 protocol FormVersionProviding: AnyObject {
     var currentAccess: FormsAccess { get }
@@ -14,7 +14,7 @@ protocol FormVersionProviding: AnyObject {
     var forms: [CustomForm] { get }
     func load() async throws
     func version(_ version: Int, of formID: UUID) -> CustomForm?
-    /// Locks the version before its first link is made (`CustomForm.usedAt`).
+    /// Locks the version once the server has its first link (`CustomForm.usedAt`).
     @discardableResult
     func markUsed(formID: UUID, version: Int) async throws -> CustomForm
 }

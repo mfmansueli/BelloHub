@@ -19,12 +19,7 @@ enum FormReviewRules {
         of response: FormResponse, form: CustomForm, among responses: [FormResponse],
         version: (_ formID: UUID, _ version: Int) -> CustomForm?
     ) -> (response: FormResponse, form: CustomForm)? {
-        let earlier = responses.filter {
-            $0.id != response.id && $0.clientID == response.clientID && $0.formID == response.formID
-                && ($0.submittedAt, $0.id.uuidString) < (response.submittedAt, response.id.uuidString)
-        }
-        .sorted { ($0.submittedAt, $0.id.uuidString) > ($1.submittedAt, $1.id.uuidString) }
-        for candidate in earlier {
+        for candidate in earlier(of: response, among: responses) {
             guard let candidateForm = version(candidate.formID, candidate.version),
                   FormScoring.compare(
                       current: form, answers: response.answers, previous: candidateForm,
@@ -33,6 +28,27 @@ enum FormReviewRules {
             return (candidate, candidateForm)
         }
         return nil
+    }
+
+    /// The client's answers to the same form before this one, the newest first.
+    static func earlier(of response: FormResponse, among responses: [FormResponse]) -> [FormResponse] {
+        responses.filter {
+            $0.id != response.id && $0.clientID == response.clientID && $0.formID == response.formID
+                && ($0.submittedAt, $0.id.uuidString) < (response.submittedAt, response.id.uuidString)
+        }
+        .sorted { ($0.submittedAt, $0.id.uuidString) > ($1.submittedAt, $1.id.uuidString) }
+    }
+
+    /// Whether an earlier answer was left out because the version it was given on is not on this iPhone: one newer
+    /// than `compared`, or any of them when nothing is compared. The screen says it, so an older answer (or none) is
+    /// never taken for the last one.
+    static func skipsMissingVersion(
+        of response: FormResponse, compared: FormResponse?, among responses: [FormResponse],
+        version: (_ formID: UUID, _ version: Int) -> CustomForm?
+    ) -> Bool {
+        earlier(of: response, among: responses)
+            .prefix { $0.id != compared?.id }
+            .contains { version($0.formID, $0.version) == nil }
     }
 
     /// The answer once she finishes (or later edits) the review: her note (trimmed; empty is none) and decision.

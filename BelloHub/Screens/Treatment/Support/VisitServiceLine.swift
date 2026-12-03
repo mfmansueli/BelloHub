@@ -15,6 +15,8 @@ enum VisitServiceLine {
         let bookedFor: (String) -> String
         /// "Choose the booking".
         let chooseBooking: String
+        /// "instead of %@", with the service she had chosen before the booking.
+        let insteadOf: (String) -> String
     }
 
     /// Whether the row asks which service it was: no booking says it, none was chosen, and a visit saved without one
@@ -26,11 +28,15 @@ enum VisitServiceLine {
         return [nil, "", fallback].contains(saved)
     }
 
-    /// `time` is the visit's own, written unless the booking already says it.
-    static func make(day: String, time: String, bookingTime: String?, asksBooking: Bool, words: Words) -> String {
+    /// `time` is the visit's own, written unless the booking already says it. `replaced` is the service the booking
+    /// took the place of, so the change is never silent.
+    static func make(
+        day: String, time: String, bookingTime: String?, replaced: String? = nil, asksBooking: Bool, words: Words
+    ) -> String {
         var parts = bookingTime == time ? [day] : ["\(day) · \(time)"]
         if let bookingTime {
             parts.append(words.bookedFor(bookingTime))
+            if let replaced { parts.append(words.insteadOf(replaced)) }
         } else if asksBooking {
             parts.append(words.chooseBooking)
         }

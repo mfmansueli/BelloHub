@@ -24,10 +24,12 @@ struct RememberAlwaysSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.md) {
-                    Text(viewModel.candidates.isEmpty ? "rememberAlways.hint.empty" : "rememberAlways.hint")
-                        .font(Typography.body)
-                        .foregroundStyle(Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
+                    if !viewModel.loadFailed {
+                        Text(viewModel.candidates.isEmpty ? "rememberAlways.hint.empty" : "rememberAlways.hint")
+                            .font(Typography.body)
+                            .foregroundStyle(Palette.ink2)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     RememberAlwaysChips(viewModel: viewModel, firstName: firstName)
                     RememberAlwaysFootnote(firstName: firstName)
                 }

@@ -66,6 +66,31 @@ struct FormsLibraryViewModelTests {
         #expect(viewModel.actions(for: makeSkinForm()).delete == nil)
     }
 
+    @Test("Only a long list has a search, over her forms and her drafts")
+    func search() async throws {
+        for number in 1...7 {
+            try await repository.save(CustomForm(
+                formID: makeID(number), title: "Skin \(number)", questions: [makeQuestion(10)], createdAt: formsNow
+            ))
+        }
+        let few = makeViewModel()
+        await few.load()
+        few.query = "Skin 3"
+        #expect(!few.showsSearch && few.shownForms.count == 7, "a search that cannot be seen filters nothing")
+
+        await repository.save(makeDraft(makeID(90), title: "Lashes"))
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        #expect(viewModel.showsSearch && viewModel.shownForms.count == 7 && viewModel.shownDrafts.count == 1)
+        viewModel.query = " skin 3 "
+        #expect(viewModel.shownForms.map(\.formID) == [makeID(3)] && viewModel.shownDrafts.isEmpty)
+        viewModel.query = "lash"
+        #expect(viewModel.shownForms.isEmpty && viewModel.shownDrafts.map(\.id) == [makeID(90)])
+        #expect(!viewModel.hasNoMatch)
+        viewModel.query = "zzz"
+        #expect(viewModel.hasNoMatch)
+    }
+
     @Test("A plan not known yet is never said to have ended")
     func unknownPlan() async throws {
         try await repository.save(makeSkinForm())

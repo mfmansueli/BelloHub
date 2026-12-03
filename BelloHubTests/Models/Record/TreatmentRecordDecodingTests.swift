@@ -35,6 +35,7 @@ struct TreatmentRecordDecodingTests {
         #expect(record.reaction == nil)
         #expect(record.nextVisitReminder == nil)
         #expect(record.sessionPlanID == nil)
+        #expect(record.addOns == nil)
         #expect(record.notes == "old note")
         #expect(record.result == .good)
     }

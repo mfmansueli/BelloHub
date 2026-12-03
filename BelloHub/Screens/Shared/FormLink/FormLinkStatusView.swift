@@ -81,9 +81,19 @@ struct FormLinkStatusView: View {
     }
 
     /// Offline says both that there is no internet and that the link still opens; online, only what is waited for.
+    /// Refused by the server, that it still opens, with Try again.
     @ViewBuilder
     private var endingNotice: some View {
-        if viewModel.isOffline {
+        if viewModel.cancellationWasRefused {
+            InlineNotice(
+                style: .warning, title: Text("formLink.ending.refused.title"),
+                message: Text("formLink.ending.refused.message"), icon: .alert,
+                action: InlineNotice.Action(
+                    title: Text("formSend.tryAgain"), identifier: "formLink.ending.retry",
+                    perform: viewModel.retryCancel
+                )
+            )
+        } else if viewModel.isOffline {
             InlineNotice(
                 style: .warning, title: Text("formLink.ending.title"), message: Text("formLink.ending.offline"),
                 icon: .wifiSlash

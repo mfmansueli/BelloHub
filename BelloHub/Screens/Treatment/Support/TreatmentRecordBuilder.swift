@@ -15,6 +15,8 @@ enum TreatmentRecordBuilder {
         var appointmentID: UUID?
         var serviceID: UUID?
         var serviceName: String
+        /// The booking's add-ons, by name; nil or empty when there are none.
+        var addOns: [String]?
         /// Fixed when the flow starts, so a retry updates the same record.
         var id = UUID()
         var createdAt = Date()
@@ -68,6 +70,7 @@ enum TreatmentRecordBuilder {
             result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted,
             sessionPlanID: context.sessionPlanID
         )
+        record.addOns = context.addOns.flatMap { $0.isEmpty ? nil : $0 }
         carry(context.carried, into: &record, fields: fields)
         var entries: [RecordFieldEntry] = []
         for field in fields {

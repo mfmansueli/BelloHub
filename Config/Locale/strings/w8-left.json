@@ -1,0 +1,544 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formReview.compare.earlierQuestion",
+   "Comparison: under a question she reworded in a later version. %@ is how the question read then",
+   "You reworded this question. Before: %@",
+   "Você mudou o texto desta pergunta. Antes: %@",
+   "Mudou o texto desta pergunta. Antes: %@",
+   "Cambiaste el texto de esta pregunta. Antes: %@",
+   "Has cambiado el texto de esta pregunta. Antes: %@",
+   "Hai cambiato il testo di questa domanda. Prima: %@",
+   "Vous avez reformulé cette question. Avant : %@",
+   "Du hast diese Frage umformuliert. Vorher: %@",
+   "Bu sorunun metnini değiştirdiniz. Öncesi: %@",
+   "Kamu mengubah teks pertanyaan ini. Sebelumnya: %@",
+   "आपने इस सवाल के शब्द बदले। पहले: %@",
+   "تغيّرت صياغة هذا السؤال. سابقًا: %@"
+  ],
+  [
+   "formReview.compare.earlierAnswer",
+   "Comparison: the client chose the same answer, whose words she changed. %@ is how the answer read then",
+   "You reworded this answer. Before: %@",
+   "Você mudou o texto desta resposta. Antes: %@",
+   "Mudou o texto desta resposta. Antes: %@",
+   "Cambiaste el texto de esta respuesta. Antes: %@",
+   "Has cambiado el texto de esta respuesta. Antes: %@",
+   "Hai cambiato il testo di questa risposta. Prima: %@",
+   "Vous avez reformulé cette réponse. Avant : %@",
+   "Du hast diese Antwort umformuliert. Vorher: %@",
+   "Bu yanıtın metnini değiştirdiniz. Öncesi: %@",
+   "Kamu mengubah teks jawaban ini. Sebelumnya: %@",
+   "आपने इस जवाब के शब्द बदले। पहले: %@",
+   "تغيّرت صياغة هذه الإجابة. سابقًا: %@"
+  ],
+  [
+   "formReview.compare.skipped",
+   "Top of the comparison: a newer answer was left out because iCloud has not brought its form version yet",
+   "A more recent answer isn't compared: its version isn't on this iPhone yet.",
+   "Uma resposta mais recente ficou fora: a versão dela ainda não está neste iPhone.",
+   "Uma resposta mais recente ficou de fora: a versão dela ainda não está neste iPhone.",
+   "Una respuesta más reciente quedó fuera: su versión aún no está en este iPhone.",
+   "Una respuesta más reciente se ha quedado fuera: su versión aún no está en este iPhone.",
+   "Una risposta più recente non è confrontata: la sua versione non è ancora su questo iPhone.",
+   "Une réponse plus récente n’est pas comparée : sa version n’est pas encore sur cet iPhone.",
+   "Eine neuere Antwort fehlt im Vergleich: Ihre Version ist noch nicht auf diesem iPhone.",
+   "Daha yeni bir yanıt karşılaştırılmadı: Sürümü henüz bu iPhone’da değil.",
+   "Jawaban yang lebih baru tidak dibandingkan: versinya belum ada di iPhone ini.",
+   "एक नया जवाब तुलना में नहीं है: उसका संस्करण अभी इस iPhone पर नहीं है।",
+   "لم تُقارن إجابة أحدث: نسختها ليست على هذا iPhone بعد."
+  ],
+  [
+   "formReview.compare.rangesChanged",
+   "Comparison: she changed the ranges between the two versions",
+   "Your ranges changed since then. Both answers show with today's ranges.",
+   "Suas faixas mudaram desde então. As duas respostas aparecem com as faixas de hoje.",
+   "Os seus intervalos mudaram desde então. As duas respostas aparecem com os intervalos de hoje.",
+   "Tus rangos cambiaron desde entonces. Las dos respuestas se muestran con los rangos de hoy.",
+   "Tus tramos han cambiado desde entonces. Las dos respuestas se muestran con los tramos de hoy.",
+   "Da allora le tue fasce sono cambiate. Entrambe le risposte usano le fasce di oggi.",
+   "Vos tranches ont changé depuis. Les deux réponses utilisent les tranches d’aujourd’hui.",
+   "Deine Bereiche haben sich seitdem geändert. Beide Antworten nutzen die heutigen Bereiche.",
+   "Aralıklarınız o zamandan beri değişti. İki yanıt da bugünkü aralıklarla gösterilir.",
+   "Rentangmu berubah sejak itu. Kedua jawaban memakai rentang hari ini.",
+   "तब से आपकी रेंज बदल गई हैं। दोनों जवाब आज की रेंज से दिखते हैं।",
+   "تغيّرت النطاقات منذ ذلك الحين. تظهر الإجابتان وفق نطاقات اليوم."
+  ],
+  [
+   "formReview.compare.removed",
+   "Comparison: questions she took out since the previous answer. %lld how many",
+   {
+    "one": "The previous answer had %lld more question",
+    "other": "The previous answer had %lld more questions"
+   },
+   {
+    "one": "A anterior tinha %lld pergunta a mais",
+    "other": "A anterior tinha %lld perguntas a mais"
+   },
+   {
+    "one": "A anterior tinha mais %lld pergunta",
+    "other": "A anterior tinha mais %lld perguntas"
+   },
+   {
+    "one": "La anterior tenía %lld pregunta más",
+    "other": "La anterior tenía %lld preguntas más"
+   },
+   {
+    "one": "La anterior tenía %lld pregunta más",
+    "other": "La anterior tenía %lld preguntas más"
+   },
+   {
+    "one": "La precedente aveva %lld domanda in più",
+    "other": "La precedente aveva %lld domande in più"
+   },
+   {
+    "one": "La précédente avait %lld question de plus",
+    "other": "La précédente avait %lld questions de plus"
+   },
+   {
+    "one": "Die vorherige hatte %lld Frage mehr",
+    "other": "Die vorherige hatte %lld Fragen mehr"
+   },
+   {
+    "one": "Önceki yanıtta %lld soru daha vardı",
+    "other": "Önceki yanıtta %lld soru daha vardı"
+   },
+   {
+    "other": "Jawaban sebelumnya punya %lld pertanyaan lebih"
+   },
+   {
+    "one": "पिछले जवाब में %lld सवाल और था",
+    "other": "पिछले जवाब में %lld सवाल और थे"
+   },
+   {
+    "zero": "لا أسئلة إضافية في الإجابة السابقة",
+    "one": "في الإجابة السابقة سؤال إضافي واحد",
+    "two": "في الإجابة السابقة سؤالان إضافيان",
+    "few": "في الإجابة السابقة %lld أسئلة إضافية",
+    "many": "في الإجابة السابقة %lld سؤالًا إضافيًا",
+    "other": "في الإجابة السابقة %lld سؤال إضافي"
+   }
+  ],
+  [
+   "formReview.compare.wholeTotal.points",
+   "When a newer version changed points without adding questions. %1$lld version, %2$lld total",
+   "With the points of version %1$lld, today's total is %2$lld.",
+   "Com os pontos da versão %1$lld, o total de hoje é %2$lld.",
+   "Com os pontos da versão %1$lld, o total de hoje é %2$lld.",
+   "Con los puntos de la versión %1$lld, el total de hoy es %2$lld.",
+   "Con los puntos de la versión %1$lld, el total de hoy es %2$lld.",
+   "Con i punti della versione %1$lld, il totale di oggi è %2$lld.",
+   "Avec les points de la version %1$lld, le total d’aujourd’hui est de %2$lld.",
+   "Mit den Punkten aus Version %1$lld liegt die Summe heute bei %2$lld.",
+   "Sürüm %1$lld puanlarıyla bugünkü toplam %2$lld.",
+   "Dengan poin versi %1$lld, total hari ini %2$lld.",
+   "संस्करण %1$lld के अंकों के साथ आज का कुल %2$lld है।",
+   "بنقاط الإصدار %1$lld، مجموع اليوم %2$lld."
+  ],
+  [
+   "formReview.compare.partialRow",
+   "Short words on the Compare row when only part of the questions is compared",
+   "Part of the questions",
+   "Parte das perguntas",
+   "Parte das perguntas",
+   "Parte de las preguntas",
+   "Parte de las preguntas",
+   "Parte delle domande",
+   "Une partie des questions",
+   "Ein Teil der Fragen",
+   "Soruların bir kısmı",
+   "Sebagian pertanyaan",
+   "सवालों का कुछ हिस्सा",
+   "جزء من الأسئلة"
+  ],
+  [
+   "formReview.compare.missingVersion",
+   "Row Compare: the form version of the previous answer has not arrived from iCloud",
+   "The previous answer's version isn't on this iPhone yet, so there's nothing to compare.",
+   "A versão da resposta anterior ainda não está neste iPhone, então não dá para comparar.",
+   "A versão da resposta anterior ainda não está neste iPhone, por isso não há o que comparar.",
+   "La versión de la respuesta anterior aún no está en este iPhone, así que no hay nada que comparar.",
+   "La versión de la respuesta anterior aún no está en este iPhone, así que no hay nada que comparar.",
+   "La versione della risposta precedente non è ancora su questo iPhone, quindi non si può confrontare.",
+   "La version de la réponse précédente n’est pas encore sur cet iPhone : rien à comparer.",
+   "Die Version der vorherigen Antwort ist noch nicht auf diesem iPhone, daher kein Vergleich.",
+   "Önceki yanıtın sürümü henüz bu iPhone’da değil, bu yüzden karşılaştırılamaz.",
+   "Versi jawaban sebelumnya belum ada di iPhone ini, jadi tidak bisa dibandingkan.",
+   "पिछले जवाब का संस्करण अभी इस iPhone पर नहीं है, इसलिए तुलना नहीं हो सकती।",
+   "نسخة الإجابة السابقة ليست على هذا iPhone بعد، لذا لا يمكن المقارنة."
+  ],
+  [
+   "formReview.uncounted.title",
+   "Points sheet: section of the answers that added no points (a zero or no answer)",
+   "Added no points",
+   "Não somaram pontos",
+   "Não somaram pontos",
+   "No sumaron puntos",
+   "No han sumado puntos",
+   "Non hanno aggiunto punti",
+   "N’ont pas ajouté de points",
+   "Ohne Punkte",
+   "Puan eklemeyenler",
+   "Tidak menambah poin",
+   "अंक नहीं जुड़े",
+   "لم تُضف نقاطًا"
+  ],
+  [
+   "formIndicator.caution.noPoints",
+   "Warning on an indicator (she can still save): no counted answer is worth points",
+   "No answer adds points yet.",
+   "Nenhuma resposta soma pontos ainda.",
+   "Ainda nenhuma resposta soma pontos.",
+   "Ninguna respuesta suma puntos todavía.",
+   "Ninguna respuesta suma puntos todavía.",
+   "Nessuna risposta aggiunge punti per ora.",
+   "Aucune réponse n’ajoute encore de points.",
+   "Noch keine Antwort ergibt Punkte.",
+   "Henüz hiçbir yanıt puan eklemiyor.",
+   "Belum ada jawaban yang menambah poin.",
+   "अभी किसी जवाब से अंक नहीं जुड़ते।",
+   "لا توجد إجابة تضيف نقاطًا بعد."
+  ],
+  [
+   "formIndicator.caution.emptyRange",
+   "Warning on a range (she can still save): no possible sum of points falls in it",
+   "No combination of answers lands in this range.",
+   "Nenhuma combinação de respostas cai nesta faixa.",
+   "Nenhuma combinação de respostas cai neste intervalo.",
+   "Ninguna combinación de respuestas cae en este rango.",
+   "Ninguna combinación de respuestas cae en este tramo.",
+   "Nessuna combinazione di risposte rientra in questa fascia.",
+   "Aucune combinaison de réponses ne tombe dans cette tranche.",
+   "Keine Kombination von Antworten fällt in diesen Bereich.",
+   "Hiçbir yanıt kombinasyonu bu aralığa düşmüyor.",
+   "Tidak ada kombinasi jawaban yang masuk rentang ini.",
+   "जवाबों का कोई भी मेल इस रेंज में नहीं आता।",
+   "لا توجد مجموعة إجابات تقع في هذا النطاق."
+  ],
+  [
+   "formBuilder.language",
+   "Under the form introduction in the builder: her words are not translated for the client",
+   "The client reads your words as you write them. Bello Hub doesn't translate them.",
+   "O cliente lê suas palavras como você escrever. O Bello Hub não traduz.",
+   "O cliente lê as suas palavras tal como as escrever. O Bello Hub não traduz.",
+   "El cliente lee tus palabras como las escribas. Bello Hub no las traduce.",
+   "El cliente lee tus palabras como las escribas. Bello Hub no las traduce.",
+   "Il cliente legge le tue parole come le scrivi. Bello Hub non le traduce.",
+   "Le client lit vos mots tels que vous les écrivez. Bello Hub ne les traduit pas.",
+   "Deine Kundschaft liest deine Worte, wie du sie schreibst. Bello Hub übersetzt sie nicht.",
+   "Müşteri, yazdıklarınızı olduğu gibi okur. Bello Hub çevirmez.",
+   "Klien membaca kata-katamu seperti yang kamu tulis. Bello Hub tidak menerjemahkannya.",
+   "क्लाइंट आपके शब्द वैसे ही पढ़ता है जैसे आप लिखें। Bello Hub अनुवाद नहीं करता।",
+   "يقرأ العميل كلماتك كما كُتبت. لا يترجمها Bello Hub."
+  ],
+  [
+   "formLink.error.shareNotKept",
+   "Link status: she shared the link but the iPhone could not keep that she did",
+   "You shared the link, but this iPhone couldn't note it.",
+   "Você compartilhou o link, mas este iPhone não conseguiu anotar.",
+   "Partilhou o link, mas este iPhone não conseguiu registá-lo.",
+   "Compartiste el enlace, pero este iPhone no pudo anotarlo.",
+   "Has compartido el enlace, pero este iPhone no ha podido anotarlo.",
+   "Hai condiviso il link, ma questo iPhone non è riuscito ad annotarlo.",
+   "Vous avez partagé le lien, mais cet iPhone n’a pas pu le noter.",
+   "Du hast den Link geteilt, aber dieses iPhone konnte es nicht vermerken.",
+   "Bağlantıyı paylaştınız ama bu iPhone bunu kaydedemedi.",
+   "Kamu sudah membagikan tautan, tapi iPhone ini tidak bisa mencatatnya.",
+   "आपने लिंक शेयर किया, पर यह iPhone इसे दर्ज नहीं कर सका।",
+   "تمت مشاركة الرابط، لكن تعذّر تسجيل ذلك على هذا iPhone."
+  ],
+  [
+   "formLink.ending.refused.title",
+   "Notice on a link status: the server refused to turn the link off",
+   "Couldn't turn the link off",
+   "Não foi possível desativar o link",
+   "Não foi possível desativar o link",
+   "No se pudo desactivar el enlace",
+   "No se ha podido desactivar el enlace",
+   "Impossibile disattivare il link",
+   "Impossible de désactiver le lien",
+   "Link konnte nicht deaktiviert werden",
+   "Bağlantı kapatılamadı",
+   "Tautan tidak bisa dinonaktifkan",
+   "लिंक बंद नहीं हो सका",
+   "تعذّر إيقاف الرابط"
+  ],
+  [
+   "formLink.ending.refused.message",
+   "Under \"Couldn't turn the link off\"; the button is Try again",
+   "It still opens. Try again.",
+   "Ele ainda abre. Tente de novo.",
+   "Ainda abre. Tente novamente.",
+   "Todavía se abre. Inténtalo de nuevo.",
+   "Todavía se abre. Inténtalo de nuevo.",
+   "Si apre ancora. Riprova.",
+   "Il s’ouvre encore. Réessayez.",
+   "Er lässt sich noch öffnen. Versuche es noch einmal.",
+   "Hâlâ açılıyor. Tekrar deneyin.",
+   "Masih bisa dibuka. Coba lagi.",
+   "यह अभी भी खुलता है। फिर कोशिश करें।",
+   "لا يزال يعمل. يُرجى المحاولة مرة أخرى."
+  ],
+  [
+   "formRemember.noOptions",
+   "Why a choice field cannot take the answer: it has no options",
+   "It has no options yet.",
+   "Ainda não tem opções.",
+   "Ainda não tem opções.",
+   "Aún no tiene opciones.",
+   "Aún no tiene opciones.",
+   "Non ha ancora opzioni.",
+   "Il n’a pas encore d’options.",
+   "Es hat noch keine Optionen.",
+   "Henüz seçeneği yok.",
+   "Belum ada pilihan.",
+   "इसमें अभी कोई विकल्प नहीं है।",
+   "لا توجد خيارات فيه بعد."
+  ],
+  [
+   "formRemember.unchanged",
+   "Always remember: why the button is off, the field already says this answer",
+   "The field already says this.",
+   "O campo já diz isso.",
+   "O campo já diz isto.",
+   "El campo ya dice esto.",
+   "El campo ya dice esto.",
+   "Il campo lo dice già.",
+   "Le champ l’indique déjà.",
+   "Das Feld sagt das schon.",
+   "Alanda bu zaten yazıyor.",
+   "Kolom ini sudah berisi jawaban ini.",
+   "फ़ील्ड में यह पहले से है।",
+   "الحقل يقول هذا بالفعل."
+  ],
+  [
+   "formTest.start",
+   "Test, first screen: button that opens the first question (the client page says the same)",
+   "Start",
+   "Começar",
+   "Começar",
+   "Empezar",
+   "Empezar",
+   "Inizia",
+   "Commencer",
+   "Beginnen",
+   "Başla",
+   "Mulai",
+   "शुरू करें",
+   "البدء"
+  ],
+  [
+   "formTest.minutes",
+   "Test, first screen, after \"6 questions · \": how long the client needs",
+   {
+    "one": "about %lld minute",
+    "other": "about %lld minutes"
+   },
+   {
+    "one": "cerca de %lld minuto",
+    "other": "cerca de %lld minutos"
+   },
+   {
+    "one": "cerca de %lld minuto",
+    "other": "cerca de %lld minutos"
+   },
+   {
+    "one": "alrededor de %lld minuto",
+    "other": "alrededor de %lld minutos"
+   },
+   {
+    "one": "alrededor de %lld minuto",
+    "other": "unos %lld minutos"
+   },
+   {
+    "one": "circa %lld minuto",
+    "other": "circa %lld minuti"
+   },
+   {
+    "one": "environ %lld minute",
+    "other": "environ %lld minutes"
+   },
+   {
+    "one": "etwa %lld Minute",
+    "other": "etwa %lld Minuten"
+   },
+   {
+    "one": "yaklaşık %lld dakika",
+    "other": "yaklaşık %lld dakika"
+   },
+   {
+    "other": "sekitar %lld menit"
+   },
+   {
+    "one": "लगभग %lld मिनट",
+    "other": "लगभग %lld मिनट"
+   },
+   {
+    "zero": "نحو %lld دقيقة",
+    "one": "نحو دقيقة واحدة",
+    "two": "نحو دقيقتين",
+    "few": "نحو %lld دقائق",
+    "many": "نحو %lld دقيقة",
+    "other": "نحو %lld دقيقة"
+   }
+  ],
+  [
+   "formTest.review.title",
+   "Test: the step before the result, as on the client page",
+   "Check your answers",
+   "Confira suas respostas",
+   "Reveja as suas respostas",
+   "Revisa tus respuestas",
+   "Revisa tus respuestas",
+   "Controlla le tue risposte",
+   "Vérifiez vos réponses",
+   "Prüfe deine Antworten",
+   "Yanıtlarınızı kontrol edin",
+   "Periksa jawabanmu",
+   "अपने जवाब जाँच लें",
+   "مراجعة الإجابات"
+  ],
+  [
+   "formTest.review.change",
+   "VoiceOver for the Change button beside an answer. %@ is the question",
+   "Change: %@",
+   "Trocar: %@",
+   "Trocar: %@",
+   "Cambiar: %@",
+   "Cambiar: %@",
+   "Cambia: %@",
+   "Changer : %@",
+   "Ändern: %@",
+   "Değiştir: %@",
+   "Ganti: %@",
+   "बदलें: %@",
+   "تغيير: %@"
+  ],
+  [
+   "formTest.seeResult",
+   "Test: button that opens what the professional would get",
+   "See the result",
+   "Ver o resultado",
+   "Ver o resultado",
+   "Ver el resultado",
+   "Ver el resultado",
+   "Vedi il risultato",
+   "Voir le résultat",
+   "Ergebnis ansehen",
+   "Sonucu gör",
+   "Lihat hasil",
+   "नतीजा देखें",
+   "عرض النتيجة"
+  ],
+  [
+   "rememberAlways.unreadable",
+   "Always remember: what the visit says could not be read; a Try again link follows",
+   "Couldn't read this visit.",
+   "Não foi possível ler este atendimento.",
+   "Não foi possível ler este atendimento.",
+   "No se pudo leer esta visita.",
+   "No se ha podido leer esta visita.",
+   "Impossibile leggere questa visita.",
+   "Impossible de lire cette visite.",
+   "Dieser Besuch konnte nicht gelesen werden.",
+   "Bu ziyaret okunamadı.",
+   "Kunjungan ini tidak bisa dibaca.",
+   "यह विज़िट पढ़ी नहीं जा सकी।",
+   "تعذّرت قراءة هذه الزيارة."
+  ],
+  [
+   "visit.addOns",
+   "Under the service of a visit: the add-ons of its booking. %@ is a list of names",
+   "With %@",
+   "Com %@",
+   "Com %@",
+   "Con %@",
+   "Con %@",
+   "Con %@",
+   "Avec %@",
+   "Mit %@",
+   "Ek hizmetler: %@",
+   "Dengan %@",
+   "साथ में %@",
+   "مع %@"
+  ],
+  [
+   "visitForm.when.insteadOf",
+   "Register visit, after \"booked for 16:00 · \": the booking put its own service in the place of the one she chose. %@ is that service",
+   "instead of %@",
+   "no lugar de %@",
+   "em vez de %@",
+   "en lugar de %@",
+   "en vez de %@",
+   "invece di %@",
+   "à la place de %@",
+   "statt %@",
+   "%@ yerine",
+   "menggantikan %@",
+   "%@ की जगह",
+   "بدلًا من %@"
+  ],
+  [
+   "toast.onboarding.suggestionsUpdatedWithoutPrices",
+   "Setup toast on Services after a new country with another currency cleared prices she typed. No text argument",
+   "Suggestions updated. Your services stay, without prices: the currency changed.",
+   "Sugestões atualizadas. Seus serviços continuam, sem preço: a moeda mudou.",
+   "Sugestões atualizadas. Os seus serviços continuam, sem preço: a moeda mudou.",
+   "Sugerencias actualizadas. Tus servicios se mantienen sin precio: cambió la moneda.",
+   "Sugerencias actualizadas. Tus servicios se mantienen sin precio: ha cambiado la moneda.",
+   "Suggerimenti aggiornati. I tuoi servizi restano, senza prezzo: la valuta è cambiata.",
+   "Suggestions mises à jour. Vos services restent, sans prix : la devise a changé.",
+   "Vorschläge aktualisiert. Deine Leistungen bleiben, ohne Preise: Die Währung ist neu.",
+   "Öneriler güncellendi. Hizmetleriniz kalır, fiyatlar silindi: Para birimi değişti.",
+   "Saran diperbarui. Layananmu tetap ada, tanpa harga: mata uang berubah.",
+   "सुझाव बदल गए। आपकी सेवाएँ रहेंगी, कीमतें नहीं: मुद्रा बदल गई।",
+   "تم تحديث الاقتراحات. تبقى خدماتك بلا أسعار: تغيّرت العملة."
+  ],
+  [
+   "formReview.noPoints",
+   "Answer of a client: quiet line under the result area when the form's version adds up no points. Short; the button Set up points follows",
+   "This form does not add up points. If you set them up, they count from the next sends.",
+   "Este formulário não soma pontos. Se você configurar, eles valem a partir dos próximos envios.",
+   "Este formulário não soma pontos. Se os configurar, contam a partir dos próximos envios.",
+   "Este formulario no suma puntos. Si los configuras, cuentan desde los próximos envíos.",
+   "Este formulario no suma puntos. Si los configuras, cuentan a partir de los próximos envíos.",
+   "Questo modulo non somma punti. Se li imposti, contano dai prossimi invii.",
+   "Ce formulaire n’additionne pas de points. Si vous les configurez, ils comptent dès les prochains envois.",
+   "Dieses Formular zählt keine Punkte. Wenn du sie einrichtest, gelten sie ab dem nächsten Senden.",
+   "Bu form puan toplamıyor. Ayarlarsanız sonraki gönderimlerden itibaren geçerli olur.",
+   "Formulir ini tidak menjumlahkan poin. Jika kamu mengaturnya, poin berlaku mulai pengiriman berikutnya.",
+   "यह फ़ॉर्म अंक नहीं गिनता। सेट करने पर अंक अगली बार भेजने से गिने जाएँगे।",
+   "هذا النموذج لا يجمع النقاط. عند إعدادها، تُحتسب من الإرسالات القادمة."
+  ],
+  [
+   "formReview.noPoints.setUp",
+   "Text button under the line: opens the form's editor at Add up points",
+   "Set up points",
+   "Configurar pontos",
+   "Configurar pontos",
+   "Configurar puntos",
+   "Configurar puntos",
+   "Imposta i punti",
+   "Configurer les points",
+   "Punkte einrichten",
+   "Puanları ayarla",
+   "Atur poin",
+   "अंक सेट करें",
+   "إعداد النقاط"
+  ]
+ ]
+}

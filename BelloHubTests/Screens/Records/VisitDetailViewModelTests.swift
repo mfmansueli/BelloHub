@@ -65,6 +65,28 @@ struct VisitDetailViewModelTests {
         #expect(world.model.trail.contains { if case .correction = $0.kind { true } else { false } })
     }
 
+    @Test("Linking a booking brings its service and add-ons; a service she chose on a locked record stays")
+    func linkBrings() async throws {
+        func booking(_ client: Client) -> Appointment {
+            var booking = makeAppointment(clientID: client.id, daysFromNow: -3, serviceID: UUID(), serviceName: "Peel")
+            booking.addOns = [AppointmentAddOn(addOnID: UUID(), name: "LED mask", minutes: 10)]
+            return booking
+        }
+        let open = try await makeWorld {
+            TreatmentRecord(clientID: $0, serviceID: UUID(), serviceName: "Glow", createdAt: TestClock.now)
+        }
+        #expect(await open.model.linkBooking(booking(open.client)))
+        #expect(open.model.record?.serviceName == "Peel" && open.model.record?.addOns == ["LED mask"])
+
+        let mine = UUID()
+        let locked = try await makeWorld {
+            TreatmentRecord(clientID: $0, serviceID: mine, serviceName: "Glow", createdAt: TestClock.days(-3))
+        }
+        #expect(await locked.model.linkBooking(booking(locked.client)))
+        #expect(locked.model.record?.serviceID == mine && locked.model.record?.serviceName == "Glow")
+        #expect(locked.model.record?.addOns == ["LED mask"])
+    }
+
     @Test("A line kept from the details is said once, without a name, and Undo takes it out of About only")
     func rememberedLater() async throws {
         let probe = SettingsToastProbe()

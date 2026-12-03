@@ -11,6 +11,8 @@ struct FormResponseReviewContentView: View {
     @State private var viewModel: FormResponseReviewViewModel
     @State private var sheet: FormReviewSheet?
     @State private var asksDiscard = false
+    /// The form whose points she is setting up.
+    @State private var edited: CustomForm?
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.dismiss) private var dismiss
@@ -35,6 +37,10 @@ struct FormResponseReviewContentView: View {
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
             .belloSheet(item: $sheet) { sheet in sheetContent(sheet) }
+            .belloSheet(item: $edited) { form in
+                NavigationStack { FormBuilderView(draft: form, startsAtPoints: true) }
+                    .presentationDetents([.large])
+            }
             .alert(Text("formReview.error.saveTitle"), isPresented: saveFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
@@ -70,6 +76,9 @@ struct FormResponseReviewContentView: View {
                     )
                     FormReviewResults(content: content, gap: viewModel.comparisonGap, firstName: firstName) {
                         sheet = $0
+                    }
+                    if let form = viewModel.formWithoutPoints {
+                        FormPointsOfferLine { edited = form }.padding(.top, Spacing.row)
                     }
                     SectionHeader(title: "formReview.answers.title")
                     FormAnswersCard(rows: content.answers)

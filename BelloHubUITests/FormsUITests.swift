@@ -51,7 +51,9 @@ final class FormsUITests: XCTestCase {
         let app = launchedOnForms(plan: "active", arguments: ["-uiFormBoards"])
         app.openBoardForm()
         app.tapButton("formPage.test")
-        XCTAssertTrue(app.element("formTest.question").waitToExist(timeout: 10), "the test did not open")
+        XCTAssertTrue(app.element("formTest.intro.title").waitToExist(timeout: 10), "the test did not open")
+        app.tapButton("formTest.start")
+        XCTAssertTrue(app.element("formTest.question").waitToExist(timeout: 5), "no first question")
         app.tapButton("formTest.continue")
         XCTAssertTrue(app.element("formTest.problem").waitToExist(timeout: 5), "a required question let go on")
         for option in [2, 1, 2, 3] {
@@ -59,7 +61,15 @@ final class FormsUITests: XCTestCase {
             app.tapButton("formTest.continue")
         }
         app.tapButton("formTest.continue")
+        XCTAssertTrue(app.element("formTest.review.title").waitToExist(timeout: 5), "no check of the answers")
+        app.tapButton("formTest.change.1")
+        XCTAssertTrue(app.element("formTest.question").waitToExist(timeout: 5), "Change opened no question")
+        app.tapButton("formTest.continue")
+        app.tapButton("formTest.seeResult")
         XCTAssertTrue(app.element("formTest.result").waitToExist(timeout: 10), "no result at the end")
+        app.tapButton("formTest.back")
+        XCTAssertTrue(app.element("formTest.review.title").waitToExist(timeout: 5), "the answers cannot be changed")
+        app.tapButton("formTest.seeResult")
         app.tapButton("formTest.close")
         XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "closing did not go back to the page")
     }

@@ -31,6 +31,25 @@ struct UnsentChangesTests {
         #expect(rig.sync.unsentChangeCount(userID: InboxRig.userID) == 0)
     }
 
+    @Test("A form link still to turn off outlives the sign-out, is not counted, and goes at her next sign-in")
+    func formLinkOutlivesTheSignOut() async {
+        let rig = InboxRig(repository: FakeInboxRepository())
+        await rig.start()
+        defer { rig.cleanUp() }
+        await rig.repository.setWriteFailure(.unreachable)
+        rig.queue.enqueue(.cancelFormLink(linkId: "link-1"))
+        rig.queue.enqueue(.resetNoShowCount(phone: "+5511981234410"))
+        #expect(await Wait.untilMain { rig.queue.waitingOn != nil })
+        #expect(rig.sync.unsentChangeCount(userID: InboxRig.userID) == 1)
+
+        rig.sync.clearForSignOut(userID: InboxRig.userID)
+        await rig.repository.setWriteFailure(nil)
+        await rig.start()
+        let repository = rig.repository
+        #expect(await Wait.until { await repository.writes.contains("cancelFormLink:link-1") })
+        #expect(await !repository.writes.contains { $0.contains("+5511981234410") })
+    }
+
     @Test("The device's own bookkeeping is not one of her changes")
     func bookkeepingIsNotCounted() {
         #expect(!OutboundAction.Kind.registerDevice(fcmToken: "t", locale: nil).isHerChange)

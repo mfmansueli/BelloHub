@@ -43,6 +43,8 @@ enum OnboardingServiceChanges {
         changed.edits = pinned(in: draft, catalog: catalog)
         changed.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
         if changed.currencyCode != draft.currencyCode {
+            let hers = changed.customServices + changed.edits.values.map(\.service)
+            if hers.contains(where: { $0.priceAmount != nil }) { changed.clearedPrices = true }
             changed.customServices = changed.customServices.map(withoutPrice)
             changed.edits = changed.edits.mapValues { edit in
                 SuggestionEdit(

@@ -169,7 +169,8 @@ final class CreateAndDeleteUITests: XCTestCase {
         app.type("Peptide Serum UI", intoField: "productEditor.nameField")
         app.tapButton("productEditor.saveButton")
         let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")
-        search("Peptide Serum UI", in: app)
+        // Products has no search: a list builds only the rows near the screen.
+        app.scrollUntilVisible(row)
         XCTAssertTrue(row.waitToExist(timeout: 5), "the product made on the form is not on Products")
         swipeDeleteProduct(row, in: app, screenshot: "product-swipe")
         app.cancelDeletion(confirm: "products.deleteConfirmButton")
@@ -299,18 +300,6 @@ extension CreateAndDeleteUITests {
         XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         save(app, screenshot)
         delete.tap()
-    }
-
-    /// Narrows a long list with its system search, so the row is in view (a list builds only the rows near the screen,
-    /// and the floating search bar covers the top one).
-    private func search(_ text: String, in app: XCUIApplication) {
-        app.searchList(text)
-    }
-
-    /// Closes an active search, which hides the bar's Done and Back while it is open.
-    private func endSearch(in app: XCUIApplication) {
-        let close = app.buttons.matching(NSPredicate(format: "label IN %@", ["Cancel", "Close"])).firstMatch
-        if close.waitToExist(timeout: 2), close.isHittable { close.tap() }
     }
 
     /// Leaving a form with changes asks first; this test means to leave.

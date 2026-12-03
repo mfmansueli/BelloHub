@@ -16,27 +16,42 @@ struct RememberAlwaysChips: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            // The capsules are 36 pt high inside 44 pt targets, so the rows need no space of their own.
-            FlowLayout(spacing: Spacing.sm, lineSpacing: 0, wrapsLongChildren: true) {
-                ForEach(viewModel.candidates) { candidate in
-                    let isOn = viewModel.isRemembered(candidate)
-                    Button { viewModel.tap(candidate) } label: { Text(verbatim: candidate.value) }
-                        .buttonStyle(.belloOptionChip(selected: isOn))
-                        .accessibilityAddTraits(isOn ? .isSelected : [])
-                        .accessibilityIdentifier("rememberAlways.chip.\(candidate.id)")
-                }
-                Button { writes = true } label: {
-                    Label { Text("rememberAlways.write") } icon: { Image(icon: .plus) }
-                }
-                .buttonStyle(.belloAddChip)
-                .accessibilityIdentifier("rememberAlways.write")
-            }
-            .controlSize(.small)
+            if viewModel.loadFailed { unreadable } else { chips }
             status
         }
         .task { await viewModel.load() }
         .belloSheet(isPresented: $writes, onDismiss: viewModel.dismissFailure) {
             RememberWriteSheet(firstName: firstName) { await viewModel.write($0) }
+        }
+    }
+
+    private var chips: some View {
+        // The capsules are 36 pt high inside 44 pt targets, so the rows need no space of their own.
+        FlowLayout(spacing: Spacing.sm, lineSpacing: 0, wrapsLongChildren: true) {
+            ForEach(viewModel.candidates) { candidate in
+                let isOn = viewModel.isRemembered(candidate)
+                Button { viewModel.tap(candidate) } label: { Text(verbatim: candidate.value) }
+                    .buttonStyle(.belloOptionChip(selected: isOn))
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                    .accessibilityIdentifier("rememberAlways.chip.\(candidate.id)")
+            }
+            Button { writes = true } label: {
+                Label { Text("rememberAlways.write") } icon: { Image(icon: .plus) }
+            }
+            .buttonStyle(.belloAddChip)
+            .accessibilityIdentifier("rememberAlways.write")
+        }
+        .controlSize(.small)
+    }
+
+    private var unreadable: some View {
+        line {
+            StatusLine(text: Text("rememberAlways.unreadable"), icon: .alert, tone: .attention)
+                .frame(minHeight: Spacing.touchTarget)
+                .accessibilityIdentifier("rememberAlways.unreadable")
+            Button { viewModel.reload() } label: { Text("clientProfile.error.retry") }
+                .buttonStyle(.belloLink)
+                .accessibilityIdentifier("rememberAlways.reload")
         }
     }
 

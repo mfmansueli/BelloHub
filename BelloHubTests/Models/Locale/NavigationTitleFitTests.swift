@@ -20,6 +20,8 @@ struct NavigationTitleFitTests {
     static let inlineTitleWidth: CGFloat = 250
     /// What + and the magnifying glass leave of the row a tab's large title shares with them (Clients).
     static let besideTwoButtonsWidth: CGFloat = 343 - 92 - 12
+    /// What the menu and + leave of it on Calendar; Today's own width (its word and 24 pt around it) comes off too.
+    static let besideCalendarButtonsWidth: CGFloat = 343 - 88 - 8 - 8 - 24
 
     /// Screens whose title is large (explicitly, or by default in their navigation stack).
     static let largeTitleKeys = [
@@ -78,6 +80,13 @@ struct NavigationTitleFitTests {
                 Self.width(text, font) <= Self.besideTwoButtonsWidth, "\(term) in \(localization.rawValue): \(text)"
             )
         }
+    }
+
+    @Test("Calendar's title fits beside Today, the menu and +", arguments: AppLocalization.allCases)
+    func calendarTitle(localization: AppLocalization) {
+        let title = Self.width(Self.text("main.tab.calendar", in: localization), .systemFont(ofSize: 34, weight: .bold))
+        let today = Self.width(Self.text("calendar.today", in: localization), .systemFont(ofSize: 17, weight: .medium))
+        #expect(title + today <= Self.besideCalendarButtonsWidth, "\(localization.rawValue): \(title) and \(today)")
     }
 
     @Test("Inline titles fit at 17 pt in every localization", arguments: AppLocalization.allCases)

@@ -73,7 +73,7 @@ struct ChoiceListView<ID: Hashable>: View {
         .background(Palette.bg)
         .navigationTitle(Text(title.localized(in: locale)))
         .navigationBarTitleDisplayMode(.inline)
-        .modifier(ChoiceSearchable(isOn: ChoiceSearch.showsSearch(optionCount: options.count), query: $query))
+        .belloSearch(text: $query, isOn: ChoiceSearch.showsSearch(optionCount: options.count))
         .toolbar {
             if case .multiple = selection {
                 ToolbarItem(placement: .confirmationAction) {
@@ -242,20 +242,6 @@ private struct ChoiceRowActions: ViewModifier {
             }
             .tint(SwipePalette.neutral)
             .accessibilityIdentifier("\(identifier).editAction")
-        }
-    }
-}
-
-/// The system search on a choice list, only once the list is long enough to need it (`ChoiceSearch.threshold`).
-private struct ChoiceSearchable: ViewModifier {
-    let isOn: Bool
-    @Binding var query: String
-
-    func body(content: Content) -> some View {
-        if isOn {
-            content.belloSearch(text: $query)
-        } else {
-            content
         }
     }
 }

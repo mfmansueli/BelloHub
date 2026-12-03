@@ -36,36 +36,36 @@ struct ConsentRecordSheet: View {
 
     private var form: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                SheetHeader(
-                    title: title,
-                    subtitle: "consent.subtitle", closeLabel: "common.close",
-                    closeIdentifier: "consent.closeButton",
-                    closeQuestion: DiscardChangesDialog(
-                        isPresented: $confirmsDiscard, identifier: "consent.discardConfirmButton",
-                        onDiscard: { dismiss() }
-                    ),
-                    onClose: close
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                kindRow
+                BelloTextField(
+                    title: "consent.label", text: $viewModel.draft.label, prompt: "consent.label.prompt",
+                    isSensitive: true, identifier: "consent.labelField"
                 )
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    kindRow
-                    BelloTextField(
-                        title: "consent.label", text: $viewModel.draft.label, prompt: "consent.label.prompt",
-                        isSensitive: true, identifier: "consent.labelField"
-                    )
-                    signedSection
-                    BelloNoteField(
-                        title: Text("consent.note"), text: $viewModel.draft.note, prompt: "healthForm.optional",
-                        isSensitive: true, identifier: "consent.noteField"
-                    )
-                    documentSection
-                    if !viewModel.visits.isEmpty { visitPicker }
-                    if viewModel.isEditing { deleteButton }
-                }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.top, Spacing.lg)
-                .padding(.bottom, Spacing.lg)
+                signedSection
+                BelloNoteField(
+                    title: Text("consent.note"), text: $viewModel.draft.note, prompt: "healthForm.optional",
+                    isSensitive: true, identifier: "consent.noteField"
+                )
+                documentSection
+                if !viewModel.visits.isEmpty { visitPicker }
+                if viewModel.isEditing { deleteButton }
             }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.md)
+            .padding(.bottom, Spacing.lg)
+        }
+        .pinnedHeader {
+            SheetHeader(
+                title: title,
+                subtitle: "consent.subtitle", closeLabel: "common.close",
+                closeIdentifier: "consent.closeButton",
+                closeQuestion: DiscardChangesDialog(
+                    isPresented: $confirmsDiscard, identifier: "consent.discardConfirmButton",
+                    onDiscard: { dismiss() }
+                ),
+                onClose: close
+            )
         }
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) { saveBar.motionBar() }

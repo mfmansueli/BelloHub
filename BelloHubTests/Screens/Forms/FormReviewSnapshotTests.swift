@@ -41,6 +41,14 @@ struct FormReviewSnapshotTests {
         )
     }
 
+    /// An answer worth zero and questions left empty.
+    private static var empty: FormReviewContent {
+        FormReviewContent.make(
+            response: makeAnswer(makeAnswers([(30, .choices([FormOption.noID]))])), form: longForm(version: 1),
+            previous: nil, words: reviewWords
+        )
+    }
+
     @Test("The result, the comparison and the answers fit in every language, theme, text size and width")
     func cards() async {
         let content = Self.content
@@ -62,9 +70,24 @@ struct FormReviewSnapshotTests {
             }
             .state("an answer that changed, in Latin letters") { _ in
                 FormComparedAnswerRow(row: .init(
-                    id: totalID, question: "Where does it feel driest?", before: "Cheeks", after: "Forehead, Cheeks",
-                    isSame: false
+                    id: totalID, question: "Where does it feel driest?", earlierQuestion: nil, before: "Cheeks",
+                    after: "Forehead, Cheeks", answerReworded: false, isSame: false
                 ))
+            }
+            .state("a question and an answer she reworded") { _ in
+                FormComparedAnswerRow(row: .init(
+                    id: totalID, question: "Where does it feel driest?", earlierQuestion: "Where is it dry?",
+                    before: "On the cheeks", after: "Cheeks", answerReworded: true, isSame: true
+                ))
+            }
+            .state("a form that adds up no points") { _ in
+                FormPointsOfferLine(setUp: {})
+            }
+            .state("what added no points") { _ in
+                FormUncountedList(result: Self.empty.results[0])
+            }
+            .state("the version of the answer before is missing") { _ in
+                FormReviewResults(content: Self.alone, gap: .missingVersion, firstName: "Ana", open: { _ in })
             }
             .sweep()
     }

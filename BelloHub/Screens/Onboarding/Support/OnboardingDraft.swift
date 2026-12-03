@@ -35,6 +35,8 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     var servicesRegionCode: String?
     /// The picks her new country does not suggest; nil when there is none.
     var droppedPicks: [DroppedPick]?
+    /// A price she typed went with the old country's currency, and she was not told yet.
+    var clearedPrices: Bool?
     var clientTerm: ClientTerm = .client
     var vocabulary: [VocabularyTerm] = []
     var selectedTagKeys: Set<String> = []

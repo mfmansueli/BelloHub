@@ -11,12 +11,20 @@ extension OnboardingViewModel {
 
     /// Called when the list is on screen: says once that another country's suggestions took the place of the ones she
     /// saw. When some of her picks are not suggested there, the notice on the step says it instead, with their names.
+    /// A price that went with the old currency is always said, also when she came back to the first country.
     func servicesShown() {
         let seen = draft.servicesRegionCode
-        guard seen != draft.regionCode else { return }
-        updateDraft { $0.servicesRegionCode = draft.regionCode }
-        guard seen != nil, draft.droppedServiceNames == nil else { return }
-        toasts?.show(.suggestionsUpdated)
+        let lostPrices = draft.clearedPrices ?? false
+        guard seen != draft.regionCode || lostPrices else { return }
+        updateDraft {
+            $0.servicesRegionCode = $0.regionCode
+            $0.clearedPrices = nil
+        }
+        if lostPrices {
+            toasts?.show(.suggestionsUpdatedWithoutPrices)
+        } else if seen != nil, draft.droppedServiceNames == nil {
+            toasts?.show(.suggestionsUpdated)
+        }
     }
 
     func toggleService(_ row: OnboardingServiceRow) {

@@ -22,6 +22,7 @@ struct FormBuilderSheets: ViewModifier {
             .belloSheet(item: $viewModel.editedIndicator) { edit in
                 FormIndicatorEditorSheet(
                     edit: edit, maxPoints: viewModel.maxPoints(for: edit.indicator),
+                    possiblePoints: viewModel.possiblePoints(for: edit.indicator),
                     canDelete: !edit.isNew && viewModel.canRemoveIndicator,
                     onChange: { viewModel.indicatorDraftChanged($0, isNew: edit.isNew) },
                     onSave: { viewModel.save($0) },

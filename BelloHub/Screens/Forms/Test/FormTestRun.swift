@@ -5,8 +5,9 @@
 
 import Foundation
 
-/// A try at answering one of her forms as the client would: the questions come from the same public form the page
-/// shows, the same rules stop "Continue", and the answers are read and scored with the code that reads the real ones.
+/// A try at answering one of her forms as the client would: the same introduction, questions and check of the answers
+/// as the page (web/src/routes/form/customForm.ts), the same limits and rules that stop "Continue", and the answers are
+/// read and scored with the code that reads the real ones. After the result she can go back and change any answer.
 /// Only in memory: it is never a response, a count, a write or a request.
 struct FormTestRun: Equatable, Sendable {
     /// Why "Continue" does not move on, the same two as the page.
@@ -15,25 +16,42 @@ struct FormTestRun: Equatable, Sendable {
         case number
     }
 
+    enum Step: Equatable, Sendable {
+        /// The title and the introduction.
+        case intro
+        case question(Int)
+        /// "Check your answers".
+        case review
+        /// What only she sees.
+        case result
+    }
+
     let form: CustomForm
     let page: PublicForm
-    private(set) var index = 0
-    private(set) var hasEnded = false
+    private(set) var step = Step.intro
     /// Set when she tried to go on; answering clears it.
     private(set) var problem: Problem?
     private(set) var texts: [UUID: String] = [:]
     private(set) var choices: [UUID: [UUID]] = [:]
+    /// She came from the check to change one answer: "Continue" and "Back" take her there again.
+    private var isReturning = false
 
     init(form: CustomForm) {
         self.form = form
         page = PublicForm(form)
     }
 
-    var question: PublicForm.Question? {
-        page.questions.indices.contains(index) ? page.questions[index] : nil
+    var index: Int {
+        if case .question(let index) = step { index } else { 0 }
     }
 
-    var isFirst: Bool { index == 0 }
+    var question: PublicForm.Question? {
+        guard case .question(let index) = step, page.questions.indices.contains(index) else { return nil }
+        return page.questions[index]
+    }
+
+    var isFirst: Bool { step == .intro }
+    var hasEnded: Bool { step == .result }
 
     func text(of question: PublicForm.Question) -> String { texts[question.id] ?? "" }
 
@@ -44,7 +62,8 @@ struct FormTestRun: Equatable, Sendable {
     // MARK: - Answering
 
     mutating func write(_ text: String, for question: PublicForm.Question) {
-        texts[question.id] = text
+        let limit = question.kind == .number ? FormPageRules.numberLimit : FormPageRules.textLimit(page)
+        texts[question.id] = FormPageRules.limited(text, to: limit)
         problem = nil
     }
 
@@ -62,25 +81,60 @@ struct FormTestRun: Equatable, Sendable {
         problem = nil
     }
 
-    /// The next question, or the end after the last one; stays and says why when the answer is missing.
+    /// The next step; stays and says why when the answer is missing.
     mutating func goOn(locale: Locale) {
-        guard let question else { return }
-        problem = problem(of: question, locale: locale)
-        guard problem == nil else { return }
-        if index + 1 < page.questions.count {
-            index += 1
-        } else {
-            hasEnded = true
+        switch step {
+        case .intro:
+            step = page.questions.isEmpty ? .review : .question(0)
+        case .question(let index):
+            problem = question.flatMap { problem(of: $0, locale: locale) }
+            guard problem == nil else { return }
+            let isLast = index + 1 >= page.questions.count
+            step = isReturning || isLast ? .review : .question(index + 1)
+            if step == .review { isReturning = false }
+        case .review:
+            // The page also takes her to the first answer that stops the send.
+            guard let index = page.questions.firstIndex(where: { problem(of: $0, locale: locale) != nil }) else {
+                step = .result
+                return
+            }
+            change(index)
+            problem = problem(of: page.questions[index], locale: locale)
+        case .result:
+            break
         }
     }
 
     mutating func goBack() {
         problem = nil
-        if index > 0 { index -= 1 }
+        switch step {
+        case .intro: break
+        case .question(let index):
+            if isReturning {
+                isReturning = false
+                step = .review
+            } else {
+                step = index > 0 ? .question(index - 1) : .intro
+            }
+        case .review: step = page.questions.isEmpty ? .intro : .question(page.questions.count - 1)
+        case .result: step = .review
+        }
+    }
+
+    /// "Change" beside an answer on the check.
+    mutating func change(_ index: Int) {
+        guard page.questions.indices.contains(index) else { return }
+        isReturning = true
+        step = .question(index)
     }
 
     mutating func restart() {
         self = FormTestRun(form: form)
+    }
+
+    /// The sample answers go when the app locks; the lock covers the test and keeps it open under it.
+    mutating func lockChanged(isLocked: Bool) {
+        if isLocked { restart() }
     }
 
     // MARK: - Reading
@@ -111,21 +165,11 @@ struct FormTestRun: Equatable, Sendable {
             let words = trimmed(question)
             return words.isEmpty ? nil : .text(words)
         case .number:
-            return Self.number(trimmed(question), locale: locale).map { .number($0) }
+            return FormNumberReader.read(trimmed(question), locale: locale).map { .number($0) }
         case .singleChoice, .multipleChoice, .yesNo:
             let picked = choices[question.id] ?? []
             let known = question.options.map(\.id).filter(picked.contains)
             return known.isEmpty ? nil : .choices(known)
         }
-    }
-
-    /// A number as typed in her language, with the minus the page also takes.
-    private static func number(_ text: String, locale: Locale) -> Double? {
-        let isNegative = text.hasPrefix("-") || text.hasPrefix("\u{2212}")
-        guard let amount = PriceInput(isNegative ? String(text.dropFirst()) : text, locale: locale).amount else {
-            return nil
-        }
-        let value = NSDecimalNumber(decimal: amount).doubleValue
-        return isNegative ? -value : value
     }
 }

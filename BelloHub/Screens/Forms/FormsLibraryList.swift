@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// Her forms, then what she left half-done. Tapping a draft opens it where she stopped; holding a form or a
-/// draft gives its menu.
+/// Her forms, then what she left half-done; a search that finds none says so. Tapping a draft opens it where she
+/// stopped; holding a form or a draft gives its menu.
 struct FormsLibraryList: View {
     @Bindable var viewModel: FormsLibraryViewModel
     @Environment(\.locale) private var locale
@@ -14,7 +14,8 @@ struct FormsLibraryList: View {
     var body: some View {
         SettingsSection(title: "forms.section.yours") {
             ListCard {
-                ForEach(viewModel.yours) { form in
+                if viewModel.hasNoMatch { noMatch }
+                ForEach(viewModel.shownForms) { form in
                     Button { viewModel.open(form) } label: {
                         FormLibraryRow(
                             form: form, responses: viewModel.responses(for: form),
@@ -29,7 +30,7 @@ struct FormsLibraryList: View {
                     .confirmationRow(form.id)
                     .accessibilityIdentifier("forms.form.\(form.formID.uuidString)")
                 }
-                ForEach(viewModel.drafts) { draft in
+                ForEach(viewModel.shownDrafts) { draft in
                     Button { viewModel.host.resume(draft) } label: { FormDraftRow(draft: draft) }
                         .buttonStyle(.belloRow)
                         .contextMenu {
@@ -61,5 +62,14 @@ struct FormsLibraryList: View {
                 onConfirm: { draft, _ in viewModel.discard(draft) }
             )
         }
+    }
+
+    private var noMatch: some View {
+        Text("clients.noMatches.search")
+            .font(Typography.meta)
+            .foregroundStyle(Palette.ink2)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .padding(.horizontal, Spacing.md)
+            .accessibilityIdentifier("forms.noMatch")
     }
 }

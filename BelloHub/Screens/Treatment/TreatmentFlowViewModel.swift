@@ -121,6 +121,8 @@ final class TreatmentFlowViewModel {
     /// The booking this visit was linked to by itself, or the ones she is asked to choose from
     /// (`TreatmentFlowViewModel+BookingLink`).
     var bookingAutoLinked = false
+    /// The service she had chosen before the booking brought its own; nil when the booking replaced none.
+    var replacedService: Service?
     var bookingChoices: [Appointment] = []
     let now: @Sendable () -> Date
     /// The iPhone's own time zone, for the moments that happen on it (`phoneClock`).
@@ -231,10 +233,11 @@ final class TreatmentFlowViewModel {
             }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
             if let serviceID { service = allServices.first { $0.id == serviceID } }
+            takeServiceOfAutoLink()
             hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id)) != nil
             products = (try? await repository.products()) ?? []
             productNames = products.map(\.name)
-            rememberPastVisits(records, serviceID: serviceID)
+            rememberPastVisits(records, serviceID: service?.id ?? serviceID)
             if profile.template == nil { await profile.load() }
             await options?.loadIfNeeded()
             buildFields()

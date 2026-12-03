@@ -23,6 +23,8 @@ enum OnboardingFeedback: CaseIterable, Equatable {
     case bookingSetupNotSaved
     /// The Services step lists another country's suggestions than the ones she saw.
     case suggestionsUpdated
+    /// The same, and the prices she had typed went with the old currency.
+    case suggestionsUpdatedWithoutPrices
 
     /// The service keys a draft change dropped: what Undo has to put back.
     static func droppedServiceKeys(before: OnboardingDraft, after: OnboardingDraft) -> Set<String> {
@@ -32,7 +34,7 @@ enum OnboardingFeedback: CaseIterable, Equatable {
     /// The result it stands for: the pill and the haptic (`FeedbackKind`).
     var feedback: FeedbackKind {
         switch self {
-        case .servicesTakenOff, .serviceRemoved, .suggestionsUpdated: .saved
+        case .servicesTakenOff, .serviceRemoved, .suggestionsUpdated, .suggestionsUpdatedWithoutPrices: .saved
         case .putBack: .undone
         case .serviceNotAdded, .finishFailed: .failed
         case .bookingSetupNotSaved: .needsAttention
@@ -62,6 +64,11 @@ enum OnboardingFeedback: CaseIterable, Equatable {
             LocalizedStringResource(
                 "toast.onboarding.suggestionsUpdated",
                 defaultValue: "Suggestions updated. What you added or edited stays."
+            )
+        case .suggestionsUpdatedWithoutPrices:
+            LocalizedStringResource(
+                "toast.onboarding.suggestionsUpdatedWithoutPrices",
+                defaultValue: "Suggestions updated. Your services stay, without prices: the currency changed."
             )
         }
     }

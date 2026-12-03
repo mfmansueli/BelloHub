@@ -50,6 +50,18 @@ struct FormReviewContentTests {
         #expect(result.ranges.map(\.upper) == [3, 7, nil])
         #expect(result.counted.map(\.answer) == ["Tight and flaky", "Forehead, Cheeks", "Yes"])
         #expect(result.counted.map(\.points) == [2, 2, 3], "one row per question, its answers together")
+        #expect(result.uncounted.isEmpty)
+    }
+
+    @Test func whatAddedNothingIsListedWithAnAnswerWorthZeroApartFromNoAnswer() throws {
+        let content = FormReviewContent.make(
+            response: makeAnswer(makeAnswers([(10, choices(12)), (30, .choices([FormOption.noID]))])), form: form,
+            previous: nil, words: reviewWords
+        )
+        let result = try #require(content.results.first)
+        #expect(result.counted.map(\.id) == [makeID(10)])
+        #expect(result.uncounted.map(\.id) == [makeID(20), makeID(30)], "not the text or the number: they never count")
+        #expect(result.uncounted.map(\.answer) == [nil, "No"])
     }
 
     @Test func herTextForTheRangeShowsOnlyWhenSheWroteOne() throws {
@@ -140,5 +152,41 @@ struct FormReviewContentTests {
         ).comparison)
         #expect(comparison.rows.first?.before != comparison.rows.first?.after, "each side keeps its own words")
         #expect(comparison.changedRows.map(\.id) == [makeID(30)])
+        #expect(comparison.rows.prefix(3).map(\.answerReworded) == [true, false, false], "another order is no change")
+    }
+
+    @Test func aQuestionSheRewroteSaysHowItReadThen() throws {
+        var rewritten = form
+        rewritten.questions[0].text = "How does your skin feel today?"
+        rewritten.questions[1].text = " Question "
+        let comparison = try #require(FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: rewritten, previous: (makeAnswer(earlierAnswers), form),
+            words: reviewWords
+        ).comparison)
+        #expect(comparison.rows.map(\.earlierQuestion) == ["Question", nil, nil, nil, nil], "spaces are no rewriting")
+    }
+
+    @Test func otherRangesThanBeforeAreSaid() throws {
+        let moved = makeSkinForm(indicators: [FormIndicator(id: totalID, name: "Total", ranges: makeRanges([0, 5, 8]))])
+        func changed(_ previous: CustomForm) throws -> Bool {
+            let comparison = try #require(FormReviewContent.make(
+                response: makeAnswer(reviewedAnswers), form: form, previous: (makeAnswer(earlierAnswers), previous),
+                words: reviewWords
+            ).comparison)
+            return try #require(comparison.indicators.first).rangesChanged
+        }
+        #expect(try changed(moved))
+        #expect(try !changed(form))
+    }
+
+    @Test func questionsTakenOutAndAnAnswerLeftOutAreSaid() throws {
+        var shorter = form
+        shorter.questions.removeLast()
+        let comparison = try #require(FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: shorter, previous: (makeAnswer(earlierAnswers), form),
+            skipsMissingVersion: true, words: reviewWords
+        ).comparison)
+        #expect(comparison.removedCount == 1 && !comparison.hasNewQuestions)
+        #expect(comparison.skipsMissingVersion)
     }
 }

@@ -53,6 +53,8 @@ struct FormBuilderPointsSection: View {
             if let problem = viewModel.problem(ofIndicator: indicator.id) {
                 Text(FormsWording.issue(problem, maxPoints: viewModel.maxPoints(for: indicator)))
                     .foregroundStyle(Palette.coralText)
+            } else if let caution = viewModel.caution(aboutIndicator: indicator.id) {
+                Text(FormsWording.caution(caution)).foregroundStyle(Palette.amberText)
             }
         }
         .padding(.horizontal, Spacing.md)

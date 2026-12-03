@@ -26,6 +26,8 @@ final class RememberAlwaysViewModel {
     private(set) var lastLine: RememberedLine?
     private(set) var failed: Attempt?
     private(set) var isWorking = false
+    /// The visit or the client could not be read: said with Try again, never as if there were nothing to remember.
+    private(set) var loadFailed = false
 
     private var since = Date()
     private let repository: (any ClientRecordRepository)?
@@ -55,20 +57,32 @@ final class RememberAlwaysViewModel {
     /// Reads the visit and the client once. The chips do not move while she chooses; the next time, what About already
     /// says is not offered.
     func load() async {
-        guard client == nil, let repository, let record = try? await repository.record(id: recordID),
-              let loaded = try? await repository.client(id: record.clientID) else { return }
-        let values = RecordCurrentValues(
-            record: record, corrections: (try? await repository.corrections(for: recordID)) ?? []
-        )
-        var booking: [UUID: Appointment] = [:]
-        if let id = record.appointmentID, let appointment = try? await repository.appointment(id: id) {
-            booking[id] = appointment
+        guard client == nil else { return }
+        do {
+            guard let repository else { throw VaultRepositoryError.unavailable }
+            // Both gone (deleted on her other iPhone): nothing to remember, and nothing failed.
+            guard let record = try await repository.record(id: recordID),
+                  let loaded = try await repository.client(id: record.clientID) else { return loadFailed = false }
+            let values = RecordCurrentValues(
+                record: record, corrections: try await repository.corrections(for: recordID)
+            )
+            var booking: [UUID: Appointment] = [:]
+            if let id = record.appointmentID, let appointment = try await repository.appointment(id: id) {
+                booking[id] = appointment
+            }
+            since = values.visitDate(appointments: booking).date
+            client = loaded
+            candidates = RememberCandidates.make(values: values, client: loaded, locale: locale) { entry in
+                RecordEntryText.text(entry, formatters: formatters, locale: locale)
+            }
+            loadFailed = false
+        } catch {
+            loadFailed = true
         }
-        since = values.visitDate(appointments: booking).date
-        client = loaded
-        candidates = RememberCandidates.make(values: values, client: loaded, locale: locale) { entry in
-            RecordEntryText.text(entry, formatters: formatters, locale: locale)
-        }
+    }
+
+    func reload() {
+        Task { await load() }
     }
 
     // MARK: - Actions

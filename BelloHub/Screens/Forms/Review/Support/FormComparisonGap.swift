@@ -9,4 +9,6 @@ enum FormComparisonGap: Equatable, Sendable {
     case firstAnswer
     /// The earlier answers are to versions with none of these questions.
     case otherQuestions
+    /// The version of an earlier answer is not on this iPhone (yet).
+    case missingVersion
 }

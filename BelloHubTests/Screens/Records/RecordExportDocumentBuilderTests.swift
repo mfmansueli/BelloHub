@@ -96,6 +96,7 @@ struct RecordExportDocumentBuilderTests {
         var client = makeClient()
         client.fieldEntries = [RecordFieldEntry(key: "s", name: "Smokes", kind: .yesNo, value: RecordFieldEntry.no)]
         var record = makeRecord(clientID: client.id)
+        record.addOns = ["LED mask"]
         record.fieldEntries = [
             RecordFieldEntry(key: "p", name: "Patch done", kind: .yesNo, value: RecordFieldEntry.yes),
             RecordFieldEntry(key: "c", name: "Curl", kind: .number, value: "2.5", unit: "mm")
@@ -109,6 +110,7 @@ struct RecordExportDocumentBuilderTests {
             from: source, options: options, now: TestClock.now, calendar: calendar
         )
         let lines = texts(builder().document(for: content, photoData: [:]))
+        #expect(lines.contains { $0.hasSuffix(": LED mask") })
         #expect(lines.contains("Smokes: No") && lines.contains("Patch done: Yes") && lines.contains("Curl: 2.5 mm"))
     }
 

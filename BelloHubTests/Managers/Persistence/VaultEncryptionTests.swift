@@ -177,7 +177,7 @@ struct VaultEncryptionTests {
         #expect(Appointment.sensitiveKeys == ["cancellationReason", "privateNote", "atClientHome"])
         #expect(TreatmentRecord.sensitiveKeys == ["notes", "technique", "productsUsed", "resultDetail", "reaction",
                                                   "aftercare", "nextSessionSuggestion", "nextVisitReminder",
-                                                  "fieldEntries"])
+                                                  "fieldEntries", "addOns"])
         #expect(RecordCorrection.sensitiveKeys == ["oldValue", "newValue", "reason"])
         #expect(Incident.sensitiveKeys == ["symptoms", "area", "actionTaken", "followUp"])
         #expect(ClientCheckin.sensitiveKeys == ["feeling", "note"])

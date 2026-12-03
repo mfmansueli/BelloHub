@@ -8,10 +8,16 @@ import Testing
 
 @Suite("VisitServiceLine")
 struct VisitServiceLineTests {
-    private let words = VisitServiceLine.Words(bookedFor: { "booked for \($0)" }, chooseBooking: "Choose the booking")
+    private let words = VisitServiceLine.Words(
+        bookedFor: { "booked for \($0)" }, chooseBooking: "Choose the booking", insteadOf: { "instead of \($0)" }
+    )
 
-    private func line(time: String = "16:00", booking: String?, asks: Bool = false) -> String {
-        VisitServiceLine.make(day: "Today", time: time, bookingTime: booking, asksBooking: asks, words: words)
+    private func line(
+        time: String = "16:00", booking: String?, replaced: String? = nil, asks: Bool = false
+    ) -> String {
+        VisitServiceLine.make(
+            day: "Today", time: time, bookingTime: booking, replaced: replaced, asksBooking: asks, words: words
+        )
     }
 
     @Test("The day, then which booking; the time is written once")
@@ -22,6 +28,12 @@ struct VisitServiceLineTests {
     @Test("A visit at another time than its booking says both")
     func anotherTime() {
         #expect(line(time: "16:40", booking: "16:00") == "Today · 16:40 · booked for 16:00")
+    }
+
+    @Test("The service the booking took the place of is said, only with a booking")
+    func replaced() {
+        #expect(line(booking: "16:00", replaced: "Peel") == "Today · booked for 16:00 · instead of Peel")
+        #expect(line(booking: nil, replaced: "Peel") == "Today · 16:00")
     }
 
     private func asks(

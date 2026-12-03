@@ -33,6 +33,7 @@ struct VisitTimelineRow: View {
     @ViewBuilder
     private var details: some View {
         Text(verbatim: visit.record.serviceName)
+        if let addOns { Text(verbatim: addOns) }
         if let summary = visit.summary {
             Text(verbatim: summary)
         } else if visit.state == .draft {
@@ -55,6 +56,10 @@ struct VisitTimelineRow: View {
         }
     }
 
+    private var addOns: String? {
+        VisitAddOns.text(visit.record.addOns, formatters: formatters, locale: locale)
+    }
+
     /// "Nov 12 · Visit": when, and the word for what the line is (14B).
     private var dayAndKind: String {
         let day = VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale)
@@ -64,7 +69,7 @@ struct VisitTimelineRow: View {
 
     /// One sentence for VoiceOver: day, service, state, summary and how many photos.
     private var accessibilityText: Text {
-        var parts = [dayAndKind, visit.record.serviceName]
+        var parts = [dayAndKind, visit.record.serviceName] + (addOns.map { [$0] } ?? [])
         if visit.state == .draft { parts.append(RecordStatus.draft.title.resolved(in: locale)) }
         if let summary = visit.summary { parts.append(summary) }
         if !visit.photos.isEmpty {

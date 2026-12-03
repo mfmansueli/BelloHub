@@ -106,6 +106,18 @@ struct RecordHistoryViewModelTests {
         #expect(world.model.draftCurrentValue == "Original")
     }
 
+    @Test("Choosing another field asks only when she typed something the field does not say")
+    func typedValue() async throws {
+        let world = try await makeWorld()
+        world.model.beginCorrection(for: world.locked.id)
+        world.model.selectField(.standard(.aftercare))
+        #expect(!world.model.hasTypedValue)
+        world.model.draft?.newValue = " Original "
+        #expect(!world.model.hasTypedValue, "spaces are nothing typed")
+        world.model.draft?.newValue = "Gentle cleansing"
+        #expect(world.model.hasTypedValue)
+    }
+
     @Test("On a locked record a correction without a reason is turned away and nothing is written")
     func correctionNeedsReason() async throws {
         let world = try await makeWorld()

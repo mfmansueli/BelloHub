@@ -62,6 +62,18 @@ struct FormFieldFitTests {
         #expect(TreatmentAnswerFormat.items(fitted.value ?? "") == ["Cheeks", "Forehead"])
     }
 
+    @Test("A field of several options with none of the answers says why instead of staying silent")
+    func severalWithNoMatch() {
+        let field = row(.multiChoice, value: "Cheeks", options: ["Forehead", "Cheeks"])
+        let none = fit(choices(24), "Nowhere", in: field)
+        #expect(none == .nothingMatches(["Forehead", "Cheeks"]) && none.value == nil)
+        let onlyOne = FormFieldFit.onlyOptions(["Forehead", "Cheeks"])
+        #expect(none.reason(locale: english) == onlyOne.reason(locale: english))
+        let empty = FormFieldFit.nothingMatches([]).reason(locale: english)
+        #expect(empty == LocalizedStringResource("formRemember.noOptions").resolved(in: english))
+        #expect(FormFieldFit.fits(value: "Soap").reason(locale: english) == nil)
+    }
+
     @Test("An option with a comma inside is one option")
     func commaInside() {
         let field = row(.multiChoice, options: ["Yes", "Yes, often", "Cheeks"])

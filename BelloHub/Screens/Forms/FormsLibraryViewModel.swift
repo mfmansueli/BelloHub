@@ -19,6 +19,8 @@ final class FormsLibraryViewModel {
     var archiving: CustomForm?
     var discarding: RemovalRequest<CustomFormDraft>?
     var deleting: RemovalRequest<CustomForm>?
+    /// What she is looking for among her forms.
+    var query = ""
     let host: FormsHost
 
     private let forms: FormsService
@@ -61,6 +63,11 @@ final class FormsLibraryViewModel {
     var yours: [CustomForm] { forms.active }
     /// Forms she is building and has never saved.
     var drafts: [CustomFormDraft] { forms.newFormDrafts }
+    /// Only a long list has a search (D151).
+    var showsSearch: Bool { ChoiceSearch.showsSearch(optionCount: yours.count + drafts.count) }
+    var shownForms: [CustomForm] { isSearching ? yours.filter { matches($0.title) } : yours }
+    var shownDrafts: [CustomFormDraft] { isSearching ? drafts.filter { matches($0.form.title) } : drafts }
+    var hasNoMatch: Bool { isSearching && shownForms.isEmpty && shownDrafts.isEmpty }
     var archivedCount: Int { forms.archived.count }
     /// She has no form: known only once they were read.
     var isEmpty: Bool { hasLoaded && yours.isEmpty && drafts.isEmpty }
@@ -163,6 +170,14 @@ final class FormsLibraryViewModel {
     }
 
     // MARK: - Private
+
+    private var isSearching: Bool {
+        showsSearch && !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func matches(_ title: String) -> Bool {
+        ChoiceSearch.matches([title], query: query.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
 
     /// The health form's version for its row. A failure leaves the row without it: the health screen says why.
     private func loadHealthVersion() async {

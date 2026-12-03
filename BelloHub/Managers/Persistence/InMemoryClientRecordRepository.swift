@@ -372,6 +372,10 @@ extension InMemoryClientRecordRepository {
         healthFormsByID = reassigned(healthFormsByID, from: mergedID, to: keptID, owner: \.clientID)
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)
         plansByID = reassigned(plansByID, from: mergedID, to: keptID, owner: \.clientID)
+        patchTestsByID = reassigned(patchTestsByID, from: mergedID, to: keptID, owner: \.clientID)
+        bookingSetupMemory.messageLogsByID = reassigned(
+            bookingSetupMemory.messageLogsByID, from: mergedID, to: keptID, owner: \.clientID
+        )
         mergeAvatarPhotos(keeping: keptID, merging: mergedID)
         formLinkMemory.moveClient(from: mergedID, to: keptID)
         clientsByID[keptID] = combined

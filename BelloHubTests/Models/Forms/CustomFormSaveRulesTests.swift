@@ -27,6 +27,23 @@ struct CustomFormSaveRulesTests {
         #expect(CustomFormRules.unreachableRangeIDs(indicator.ranges, maxPoints: 0).isEmpty, "no points yet")
     }
 
+    @Test("No points yet, or a range no answers land in, is said and does not stop the save")
+    func cautions() throws {
+        let form = makeSkinForm()
+        let total = try #require(form.indicators.first)
+        #expect(CustomFormRules.caution(about: total, in: form.questions) == nil)
+        let written = form.questions.filter { !$0.kind.canScore }
+        #expect(CustomFormRules.caution(about: total, in: written) == .noPoints)
+
+        var gap = makeSkinForm(indicators: [FormIndicator(id: totalID, name: "Total", ranges: makeRanges([0, 2, 3]))])
+        gap.questions = gap.questions.filter { $0.kind == .yesNo }
+        let between = try #require(gap.indicators.first)
+        #expect(CustomFormRules.caution(about: between, in: gap.questions) == .emptyRange)
+        #expect(CustomFormRules.saveIssues(gap).isEmpty)
+        #expect(CustomFormRules.emptyRangeIDs(between.ranges, possiblePoints: [0, 3]) == [between.ranges[1].id])
+        #expect(CustomFormRules.emptyRangeIDs(between.ranges, possiblePoints: nil).isEmpty, "too many to tell")
+    }
+
     @Test("Only a change in the words or the content counts as a change")
     func differs() {
         let form = makeSkinForm()

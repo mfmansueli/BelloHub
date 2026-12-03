@@ -52,6 +52,20 @@ struct FormsWordingTests {
         #expect(FormsWording.rangeBounds(at: 3, in: ranges) == nil)
     }
 
+    @Test("The comparison row says when only part of the questions is compared")
+    func partialComparison() throws {
+        func summary(_ form: CustomForm, version: Int) throws -> String {
+            let comparison = try #require(FormReviewContent.make(
+                response: makeAnswer(reviewedAnswers, version: version), form: form,
+                previous: (makeAnswer(earlierAnswers), makeSkinForm()), words: reviewWords
+            ).comparison)
+            return FormsWording.comparisonSummary(comparison, locale: english)
+        }
+        let words = LocalizedStringResource("formReview.compare.partialRow").resolved(in: english)
+        #expect(try summary(makeSkinFormV2(), version: 2).hasSuffix(" · \(words)"))
+        #expect(try !summary(makeSkinForm(), version: 1).contains(words))
+    }
+
     @Test("An indicator's line says what the answers can reach and how many ranges it has")
     func indicatorSummary() throws {
         let form = makeSkinForm()

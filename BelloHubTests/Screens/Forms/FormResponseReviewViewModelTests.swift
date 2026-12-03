@@ -21,6 +21,12 @@ struct FormResponseReviewViewModelTests {
         let answer: FormResponse
     }
 
+    /// The vault, shut while the app is locked.
+    @MainActor
+    private final class Door {
+        var isOpen = true
+    }
+
     private func makeRig(
         _ answer: FormResponse? = nil, earlier: [FormResponse] = [], responses: FormResponseService? = nil
     ) async throws -> Rig {
@@ -134,6 +140,32 @@ struct FormResponseReviewViewModelTests {
         #expect(compared.viewModel.comparisonGap == nil)
         let content = try #require(compared.viewModel.content(words: reviewWords))
         #expect(content.comparison?.coversWholeForm == true)
+    }
+
+    @Test("An earlier answer whose version is not here is said, and compared once the version arrives")
+    func missingVersion() async throws {
+        let before = formsNow.addingTimeInterval(-86_400)
+        let rig = try await makeRig(earlier: [makeAnswer(earlierAnswers, version: 3, submittedAt: before)])
+        #expect(rig.viewModel.comparisonGap == .missingVersion)
+        try await repository.save(makeSkinForm(version: 3))
+        await rig.viewModel.loadAsync()
+        #expect(rig.viewModel.comparisonGap == nil && rig.viewModel.errorMessage == nil)
+    }
+
+    @Test("A note she is writing stays through a reading that failed, and after it")
+    func keepsWritingThroughALock() async throws {
+        let door = Door()
+        let rig = try await makeRig(responses: FormResponseService(
+            source: { [repository] in door.isOpen ? repository : nil }, now: { formsNow }
+        ))
+        rig.viewModel.note = "Half writ"
+        door.isOpen = false
+        await rig.viewModel.loadAsync()
+        #expect(rig.viewModel.errorMessage != nil && rig.viewModel.note == "Half writ")
+        door.isOpen = true
+        await rig.viewModel.loadAsync()
+        #expect(rig.viewModel.errorMessage == nil && rig.viewModel.note == "Half writ")
+        #expect(rig.viewModel.hasUnsavedNote)
     }
 
     @Test("A note she is writing stays when the answer is read again")

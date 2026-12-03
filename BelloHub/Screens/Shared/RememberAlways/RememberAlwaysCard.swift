@@ -25,10 +25,12 @@ struct RememberAlwaysCard: View {
                 Image(icon: .user).iconFont(17, weight: .semibold).foregroundStyle(Palette.peachText)
             }
             .accessibilityAddTraits(.isHeader)
-            Text(viewModel.candidates.isEmpty ? "rememberAlways.hint.empty" : "rememberAlways.hint")
-                .font(Typography.meta)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
+            if !viewModel.loadFailed {
+                Text(viewModel.candidates.isEmpty ? "rememberAlways.hint.empty" : "rememberAlways.hint")
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             RememberAlwaysChips(viewModel: viewModel, firstName: firstName, onSee: onSee)
         }
         .padding(Spacing.md)

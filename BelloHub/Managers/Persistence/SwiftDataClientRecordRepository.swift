@@ -128,8 +128,15 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
         return existing == nil
     }
 
+    /// Saves what was changed, all or nothing: a save that failed is undone in memory too, or the next one would store
+    /// it later, after she was told it was not kept.
     func commit() throws {
-        try modelContext.save()
+        do {
+            try modelContext.save()
+        } catch {
+            modelContext.rollback()
+            throw error
+        }
         changes.notify()
     }
 

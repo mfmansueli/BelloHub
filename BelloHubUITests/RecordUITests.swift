@@ -52,6 +52,32 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(corrections.element(boundBy: 1).waitToExist(timeout: 10))
     }
 
+    func testACorrectionTypedAsksBeforeAnotherFieldOrCloseDropsIt() {
+        let app = XCUIApplication.launchedOnRecordHistory()
+        let locked = XCUIApplication.lockedRecordID
+        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
+        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
+        app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
+        app.typeIntoNote(" Typed and not saved.", identifier: "recordHistory.correction.newValueField")
+
+        let chips = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'recordHistory.correction.field.' AND isSelected == false")
+        )
+        app.scrollUntilHittable(chips.firstMatch)
+        chips.firstMatch.tap()
+        let discardField = app.buttons["recordHistory.correction.discardField"].firstMatch
+        XCTAssertTrue(discardField.waitToExist(timeout: 5), "another field dropped the text without asking")
+        discardField.tap()
+        XCTAssertTrue(discardField.waitToVanish(timeout: 5))
+
+        app.typeIntoNote(" Typed again.", identifier: "recordHistory.correction.newValueField")
+        app.tapButton("changeConfirm.close")
+        let discard = app.buttons["changeConfirm.discard"].firstMatch
+        XCTAssertTrue(discard.waitToExist(timeout: 5), "Close dropped the text without asking")
+        discard.tap()
+        XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
+    }
+
     func testIncidentFromTheProfileIsSaved() {
         let app = XCUIApplication.launchedOnSeededProfile()
 
