@@ -16,6 +16,7 @@ struct LockedView: View {
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isLaunchOpening) private var isLaunchOpening
     @Environment(\.openURL) private var openURL
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
@@ -41,14 +42,16 @@ struct LockedView: View {
                 }
             }
         }
-        .task(id: scenePhase) {
-            // One automatic prompt per appearance, only while the app is in front: the system sheet cannot show
-            // over an app that is going to the background.
-            guard scenePhase == .active, !didAutoPrompt else { return }
+        .task(id: canPrompt) {
+            guard canPrompt, !didAutoPrompt else { return }
             didAutoPrompt = true
             await lock.unlock()
         }
     }
+
+    /// One automatic prompt per appearance, only while the app is in front (the system sheet cannot show over an app
+    /// that is going to the background) and after the animated icon of a cold launch, never over it (D165).
+    private var canPrompt: Bool { scenePhase == .active && !isLaunchOpening }
 
     private var content: some View {
         VStack(spacing: Spacing.lg) {
