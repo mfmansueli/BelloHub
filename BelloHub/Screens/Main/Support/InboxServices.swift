@@ -71,16 +71,19 @@ struct InboxServices {
         )
         let formLinks = FormLinkService(vault: vault, inbox: repository, queue: queue)
         let formResponses = FormResponseService(vault: vault)
-        mailbox.formLinkAnswered = { [weak formLinks, weak formResponses] in
+        let reloadForms: @MainActor () -> Void = { [weak formLinks, weak formResponses] in
             formLinks?.reload()
             formResponses?.reload()
         }
+        mailbox.formLinkAnswered = reloadForms
+        let clientDeletion = ClientDataDeletionService(vault: vault, queue: queue)
+        clientDeletion.clientDeleted = reloadForms
         let push = PushService(
             provider: pushProvider, queue: queue, bookings: bookings, mailbox: mailbox, defaults: defaults
         )
         return InboxServices(
             queue: queue, bookings: bookings, mailbox: mailbox, push: push,
-            clientDeletion: ClientDataDeletionService(vault: vault, queue: queue),
+            clientDeletion: clientDeletion,
             clientLinks: clientLinks, formLinks: formLinks, formResponses: formResponses, manualBookings: manualBooking
         )
     }
@@ -92,7 +95,7 @@ struct InboxServices {
         formResponses.clear()
     }
 
-    /// The app opened unlocked: her form links and the answers waiting for her.
+    /// The app opened unlocked, or came back: her form links and the answers waiting for her.
     func loadForms() async {
         await formLinks.load()
         await formResponses.load()
