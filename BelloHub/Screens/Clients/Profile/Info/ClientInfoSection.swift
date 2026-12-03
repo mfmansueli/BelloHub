@@ -52,10 +52,10 @@ struct ClientInfoSection: View {
         let client = snapshot.client
         return ListCard(dividerInset: Spacing.md) {
             if let phone = client.phoneE164 {
-                infoRow("clientRecord.info.phone", value: PhoneFormatter.shown(phone))
+                copyRow("clientRecord.info.phone", value: PhoneFormatter.plain(phone))
             }
             if let email = client.email {
-                infoRow("clientRecord.info.email", value: BidiIsolate.wrapLeftToRight(email))
+                copyRow("clientRecord.info.email", value: email)
             }
             if let birthday = client.birthday {
                 infoRow("clientRecord.info.birthday", value: formatters.birthday(birthday))
@@ -101,6 +101,14 @@ struct ClientInfoSection: View {
     }
 
     // MARK: - Pieces
+
+    /// Her phone and e-mail: what she copies is the plain text, so pasted in a phone field it is the same number.
+    private func copyRow(_ label: LocalizedStringKey, value: String) -> some View {
+        LabeledValueRow(label) {
+            LeftToRightText(value)
+                .accessibilityIdentifier("clientRecord.info.value")
+        }
+    }
 
     /// One fact on the shared row (D139a). The value stays selectable and its own element, so it can be copied and
     /// the audit finds it by its identifier.

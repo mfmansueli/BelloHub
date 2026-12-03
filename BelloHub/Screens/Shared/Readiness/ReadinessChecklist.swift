@@ -96,7 +96,7 @@ struct ReadinessChecklist: View {
         case .whatsApp:
             return ChecklistRow(
                 icon: .chat, area: .messages, title: Text("clientWhatsApp.title"),
-                value: values.whatsApp.map { Text(verbatim: $0) },
+                value: values.whatsApp.map { Text(spoken: $0, locale: locale) },
                 note: values.whatsApp == nil ? Text("readiness.whatsApp.optional") : nil, status: status,
                 showsChevron: opensSomething
             )

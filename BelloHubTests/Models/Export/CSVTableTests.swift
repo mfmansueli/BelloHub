@@ -24,8 +24,8 @@ struct CSVTableTests {
     }
 
     @Test("Phones, numbers, birthdays and ordinary words stay as they are, so the import reads them back", arguments: [
-        "+5511987654321", "+55 (11) 98765-4321", "-5", "--05-14", "1990-05-14", "Ana", "a=b", "ana@example.com", "",
-        "  "
+        "+5511987654321", "+8109012345678", "+0123456789", "11 98765", "+55 (11) 98765-4321", "-5", "--05-14",
+        "1990-05-14", "Ana", "a=b", "ana@example.com", "", "  "
     ])
     func untouched(_ cell: String) {
         #expect(CSVTable.escaped(cell) == cell)

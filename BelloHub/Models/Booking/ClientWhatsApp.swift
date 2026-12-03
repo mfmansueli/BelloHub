@@ -37,11 +37,13 @@ enum ClientWhatsApp {
         return normalized
     }
 
-    /// The server takes E.164 only (`+` and 8 to 15 digits); anything else is not sent rather than refused.
+    /// Whether the server and the page's link take the number as it is. The same rule as every other link
+    /// (`PhoneShape`): a number the server refuses would stop the whole page, so it is not sent.
+    static func canPublish(_ number: String) -> Bool {
+        PhoneShape.linkDigits(of: number) != nil
+    }
+
     private static func valid(_ number: String?) -> String? {
-        guard let number, number.hasPrefix("+") else { return nil }
-        let digits = number.dropFirst()
-        guard (8...15).contains(digits.count), digits.allSatisfy({ $0.isASCII && $0.isNumber }) else { return nil }
-        return number
+        number.flatMap { canPublish($0) ? $0 : nil }
     }
 }

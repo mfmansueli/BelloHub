@@ -8,9 +8,20 @@
 /// so links and lists do not need the engine. The web and the server check the same.
 enum PhoneShape {
     static let digitCount = 7...15
+    /// How many digits a link, her page and the server take. The one place of this floor in the app: it goes from 8 to
+    /// 7 together with the booking site and the server (decision C of docs/plans/phone/plan.md).
+    static let linkDigitCount = 8...15
 
     static func isCanonical(_ text: String) -> Bool {
         callingCode(of: text) != nil
+    }
+
+    /// The digits a call, a message or her page is built from; nil when the stored text is not exactly a number. It is
+    /// checked, never cleaned: taking characters out would reach another person.
+    static func linkDigits(of stored: String?) -> String? {
+        guard let stored, isCanonical(stored) else { return nil }
+        let digits = stored.dropFirst()
+        return linkDigitCount.contains(digits.count) ? String(digits) : nil
     }
 
     /// The calling code of a stored number, digits only; nil when the shape is wrong.

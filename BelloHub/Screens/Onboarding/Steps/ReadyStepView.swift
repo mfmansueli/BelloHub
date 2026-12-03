@@ -46,7 +46,7 @@ struct ReadyStepView: View {
         return ReadinessChecklist.Values(
             link: slug.isEmpty ? nil : BookingLink(slug: slug).display, linkCheck: viewModel.readyLinkCheck,
             setup: viewModel.readySetup, serviceCount: viewModel.readyServiceCount, hours: hours,
-            whatsApp: whatsApp.map { PhoneFormatter.app.international($0) }
+            whatsApp: whatsApp.map(PhoneFormatter.shown)
         )
     }
 

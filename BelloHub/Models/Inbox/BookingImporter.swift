@@ -216,7 +216,8 @@ enum BookingImporter {
         }
     }
 
-    private static func normalized(_ phone: String?) -> String? {
+    /// How a booking finds its client: the same text with the spaces around it gone. Nothing is read or repaired.
+    static func normalized(_ phone: String?) -> String? {
         guard let phone = phone?.trimmingCharacters(in: .whitespaces), !phone.isEmpty else { return nil }
         return phone
     }

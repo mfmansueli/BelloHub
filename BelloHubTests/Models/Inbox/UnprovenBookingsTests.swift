@@ -52,6 +52,17 @@ struct UnprovenBookingsTests {
         #expect(!UnprovenBookings.isUnconfirmed(nil, answered: []))
     }
 
+    @Test("The question is about the client the importer put the visit on: the same text, and no other number")
+    func sameClientAsTheImporter() {
+        let spaced = Client(name: "Spaced", phoneE164: "+55 11 98123-4410", createdAt: TestClock.days(-200))
+        func asked(_ clients: [Client]) -> [UUID] {
+            UnprovenBookings.questions(bookings: [booking()], answered: [], clients: clients, now: TestClock.now)
+                .map(\.clientID)
+        }
+        #expect(asked([spaced, ana]) == [ana.id])
+        #expect(asked([spaced]).isEmpty, "the importer made a new client")
+    }
+
     @Test("Somebody else becomes a new client from the page, as a booking from the link")
     func newClientFromThePage() {
         let client = UnprovenBookings.newClient(for: booking())
