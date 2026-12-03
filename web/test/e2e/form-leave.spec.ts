@@ -260,6 +260,51 @@ test.describe('leaving a form', () => {
   });
 });
 
+test.describe('leaving the check-in', () => {
+  async function openCheckIn(page: Page, mock: Mock, slug: string): Promise<void> {
+    const { token } = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true });
+    await openAfterAnotherPage(page, `/m/${token}/checkin`);
+    await expect(page.getByTestId('checkin-note')).toBeVisible();
+  }
+
+  test('Back with a note asks; staying keeps it, leaving goes to the page before', async ({ page, mock, slugFor }) => {
+    const warnings = watchWarnings(page);
+    await openCheckIn(page, mock, slugFor('maria'));
+    await page.getByTestId('checkin-note').fill(SECRET);
+    await page.goBack();
+    await expect(page.getByTestId('form-leave')).toBeVisible();
+    await page.getByTestId('form-leave-stay').click();
+    await expect(page.getByTestId('form-leave')).toBeHidden();
+    await expect(page.getByTestId('checkin-note')).toHaveValue(SECRET);
+    await expectNothingKept(page);
+    await page.goBack();
+    await page.getByTestId('form-leave-go').click();
+    await page.waitForURL(`**${BEFORE}`);
+    expect(warnings).toEqual([]);
+  });
+
+  test('a feeling alone counts; a page left untouched does not', async ({ page, mock, slugFor }) => {
+    await openCheckIn(page, mock, slugFor('maria'));
+    await page.goBack();
+    await page.waitForURL(`**${BEFORE}`);
+    await openCheckIn(page, mock, slugFor('maria'));
+    await tap(page, 'feeling-okay');
+    await page.goBack();
+    await expect(page.getByTestId('form-leave')).toBeVisible();
+  });
+
+  test('once sent, one Back leaves', async ({ page, mock, slugFor }) => {
+    await openCheckIn(page, mock, slugFor('maria'));
+    await tap(page, 'feeling-good');
+    await page.getByTestId('checkin-note').fill(SECRET);
+    await page.getByTestId('send-checkin').click();
+    await expect(page.getByTestId('checkin-reply')).toBeVisible();
+    await expect.poll(() => page.evaluate(() => (window.history.state as { bhStep?: number } | null)?.bhStep)).toBe(0);
+    await page.goBack();
+    await page.waitForURL(`**${BEFORE}`);
+  });
+});
+
 test.describe('the link ends while she is writing', () => {
   for (const how of ['cancelled', 'expired'] as const) {
     test(`her own form, ${how}: the words of the link's end, her answers to copy, the way to the professional`, async ({ page, mock, slugFor }) => {

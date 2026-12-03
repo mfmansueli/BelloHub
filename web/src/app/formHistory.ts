@@ -11,7 +11,7 @@
 // refresh) goes to the first entry. Nothing is stored, and nothing here needs storage or a pop-up, so the in-app
 // browsers behave the same.
 
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 
 import { guardLeaving } from './router';
 
@@ -188,8 +188,9 @@ export function useFormHistory<S>({ first, same, hasAnswers, onLeave }: Options<
     };
   }, []);
 
-  // A form with one step has nothing to move to: its first answer sets the guard.
-  useEffect(() => {
+  // A form with one step has nothing to move to: its first answer sets the guard, in the same task as the render, so
+  // a Back right after it already asks.
+  useLayoutEffect(() => {
     if (hasAnswers) arm();
   }, [hasAnswers]);
 

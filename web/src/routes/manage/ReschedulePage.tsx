@@ -164,6 +164,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           {pick === null ? t('cl9.pickFirst') : cta.trim()}
         </Button>
       }
+      barWaits={pick === null}
       help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>

@@ -21,6 +21,7 @@ import { ErrorNotice, Notice, StatusLine } from '../../components/Feedback';
 import { TextArea, TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { useBringIntoView } from '../../lib/useBringIntoView';
@@ -44,7 +45,6 @@ import {
   type Problem,
   type Step,
 } from './customForm';
-import { LeaveSheet } from './LeaveSheet';
 import { LinkEnded } from './LinkEnded';
 import { LinkAnswered, LinkDone } from './LinkStates';
 import { sendOutcome, type LinkEnd } from './sendOutcome';

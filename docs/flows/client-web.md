@@ -281,7 +281,7 @@ Next step shown: "Send to {name}" (`:138`) - ✅
 | Irritated / reaction → safety notice (`:159-163`) | read only | yes | ✅ | Signals, does not judge |
 | Note, Add / Remove photo (`:165-200`) | re-encoded JPEG, EXIF dropped | yes | ✅ | |
 | Send | "Thank you" + reply + "Back to my appointment" | yes | 🟡 | 🔧 d1463521 did `cl5.reply.care` "{name} has your message." (JOURNEY-11) and b509ce8f names the client on the app card; left: the check-in never reaches her record (CLI-01, wave 5 FT-10) |
-States: closed ✅ · seal / key failure - sealed again to her current key, as Cl-4 (🔧 a5d844ca) ✅ · photo error ✅.
+States: closed ✅ · seal / key failure - sealed again to her current key, as Cl-4 (🔧 a5d844ca) ✅ · photo error ✅ · leaving with an unsent feeling, note or photo asks first, as Cl-4 ✅.
 
 ### Cl-10 Her form by link  (`routes/form/FormLinkPage.tsx`, `CustomFormPage.tsx`, `LinkStates.tsx`, `/f/{token}`)
 Reached from: the individual link she shares from the app ("Send form", D132); never from the booking page.

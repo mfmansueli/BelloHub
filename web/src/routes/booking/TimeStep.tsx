@@ -187,7 +187,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const noneThisMonth = load.status === 'ready' && byDay.size === 0;
 
   return (
-    <Screen top={<TopBar back={slugRoute(profile.slug, 'service')} step={{ current: 2, total: FLOW_STEPS }} />} bar={bar}>
+    <Screen top={<TopBar back={slugRoute(profile.slug, 'service')} step={{ current: 2, total: FLOW_STEPS }} />} bar={bar} barWaits={pick === null}>
       <div>
         <Title>{t('bk4.title')}</Title>
         <p class="lead">

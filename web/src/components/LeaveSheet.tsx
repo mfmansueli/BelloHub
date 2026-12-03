@@ -1,11 +1,11 @@
-// Asked before a form with answers written is left (app/formHistory.ts): the answers are nowhere else.
+// Asked before a sealed page with answers written is left (app/formHistory.ts): the answers are nowhere else.
 
 import type { JSX } from 'preact';
 
-import type { FormHistory } from '../../app/formHistory';
-import { Button } from '../../components/Button';
-import { Sheet } from '../../components/Sheet';
-import { useT } from '../../i18n';
+import type { FormHistory } from '../app/formHistory';
+import { useT } from '../i18n';
+import { Button } from './Button';
+import { Sheet } from './Sheet';
 
 type Props = Pick<FormHistory<unknown>, 'asking' | 'stay' | 'leave'>;
 

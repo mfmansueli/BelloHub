@@ -80,6 +80,11 @@ export function TopBar({ back, backLabel, step, children }: TopBarProps): JSX.El
 interface ScreenProps {
   readonly top?: ComponentChildren;
   readonly bar?: ComponentChildren;
+  /**
+   * The bar's action cannot be done yet (no time chosen): the bar stays at the end of the page instead of lying over
+   * it, so it never hides the choices it waits for. It sticks once there is something to confirm.
+   */
+  readonly barWaits?: boolean;
   readonly children: ComponentChildren;
   /**
    * The one help slot (WCAG 3.2.6 Consistent Help): the way to reach the professional when it is not the page's own
@@ -119,11 +124,11 @@ function useBarSize(barRef: RefObject<HTMLDivElement>, present: boolean): void {
   }, [barRef, present]);
 }
 
-export function Screen({ top, bar, children, help, footer = false, rise = true }: ScreenProps): JSX.Element {
+export function Screen({ top, bar, barWaits = false, children, help, footer = false, rise = true }: ScreenProps): JSX.Element {
   const t = useT();
   const barRef = useRef<HTMLDivElement>(null);
   const hasBar = bar !== undefined && bar !== null;
-  useBarSize(barRef, hasBar);
+  useBarSize(barRef, hasBar && !barWaits);
   // A new step announces itself: focus goes to its heading. In a layout effect, so it lands in the same task as the
   // render and never after she (or an autofill) is already in a field: as a plain effect it ran after paint, which on
   // a slow or busy device could be after the first keystroke, moving focus out of the field and losing what she typed
@@ -150,7 +155,7 @@ export function Screen({ top, bar, children, help, footer = false, rise = true }
       </main>
       {hasBar ? (
         // A named region, so the action bar is a landmark like the header and the main area (axe "region").
-        <div ref={barRef} class="bar bar-rise" role="region" aria-label={t('common.actions')}>
+        <div ref={barRef} class={`bar bar-rise${barWaits ? ' bar-waiting' : ''}`} role="region" aria-label={t('common.actions')}>
           {bar}
         </div>
       ) : null}

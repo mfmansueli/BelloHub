@@ -1425,6 +1425,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   date, start/end time, duration, add-ons, guests, workplace address), a preview of the ready-to-send confirmation
   message, and quick-action buttons to open the message directly in WhatsApp or Messages (iMessage / SMS), plus a
   system share sheet option.
+- **Web, the action bar on the pages with times** (Bk-4, Cl-3, Cl-9): at the end of the page until a time is chosen,
+  then stuck to the screen; no row of times is left half under it.
 - **Web Bk-4, Cl-3 rebook and Cl-9 reschedule** (`SlotChoices`): the same "Show all times" link
   (`data-testid="show-all-times"`, `link-button` style, 44 px tall) under the time list; a time already picked from
   the hidden ones keeps the list open.

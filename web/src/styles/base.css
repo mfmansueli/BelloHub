@@ -223,6 +223,8 @@ bdi {
   background: var(--surface);
   border-block-start: 1px solid var(--hairline);
 }
+/* Nothing to confirm yet: at the end of the page, over nothing (Layout.tsx barWaits). */
+.bar-waiting { position: static; }
 .bar > * + * { margin-block-start: var(--space-sm); }
 .bar-note { font-size: var(--fs-footnote); color: var(--ink-2); text-align: center; margin-block-end: var(--space-sm); }
 
