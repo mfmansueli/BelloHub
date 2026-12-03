@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// "Questions and answers" (FORMS-C, D133): every question of the version the client answered, in order and
-/// numbered, with what the client answered ("No answer" in the secondary ink when there is none) and "(optional)" on
+/// numbered, with what the client answered ("No answer" when there is none) and "(optional)" on
 /// the ones she did not require. Read-only: the client's answers are never rewritten.
 struct FormAnswersCard: View {
     let rows: [FormReviewContent.AnswerRow]
@@ -14,7 +14,7 @@ struct FormAnswersCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
-                if index > 0 { Divider().overlay(Palette.hairline) }
+                if index > 0 { Divider().overlay(Palette.hairline).padding(.leading, Spacing.md) }
                 answerRow(row)
             }
         }
@@ -43,16 +43,17 @@ struct FormAnswersCard: View {
             .fixedSize(horizontal: false, vertical: true)
             if let answer = row.answer {
                 Text(verbatim: answer)
-                    .font(Typography.bodyStrong)
+                    .font(Typography.calloutStrong)
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
             } else {
                 Text("formReview.noAnswer")
-                    .font(Typography.body)
-                    .foregroundStyle(Palette.ink2)
+                    .font(Typography.calloutStrong)
+                    .foregroundStyle(Palette.ink)
             }
         }
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.row)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("formReview.answer.\(row.id.uuidString)")

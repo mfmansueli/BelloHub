@@ -62,7 +62,7 @@ final class FormsReviewUITests: XCTestCase {
                 let app = launch(locale, mode, plan: nil)
                 save(app, "library-free-\(mode)-\(locale)")
                 app.tapButton("forms.createButton")
-                _ = app.buttons["formsPro.seePlans"].waitToExist(timeout: 5)
+                _ = app.buttons["formsPro.notNow"].waitToExist(timeout: 5)
                 saveOnePage(app, "pro-sheet-\(mode)-\(locale)")
                 app.terminate()
             }

@@ -37,29 +37,39 @@ struct AppointmentChips: View {
         }
     }
 
-    /// A chip that is a link: the capsule stays chip-sized, the tap area is 44 pt high.
+    /// A chip that is a link: it stays chip-sized, the tap area is 44 pt high. A plan whose words do not fit on one
+    /// line takes the whole width: a chip as wide as its own wrapped words was measured with fewer lines than it drew,
+    /// and ran over the chips above it.
     private func planChip(_ plan: PreVisitChecklist.Plan) -> some View {
         NavigationLink(value: AgendaRoute.sessionPlan(clientID: clientID, planID: plan.planID)) {
-            HStack(spacing: Spacing.xs) {
-                Image(icon: .repeatArrows).iconFont(13, weight: .semibold).accessibilityHidden(true)
-                planTitle(plan)
-                    .font(Typography.metaStrong)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Image(icon: .forward)
-                    .iconFont(11, weight: .semibold)
-                    .flipsForRightToLeftLayoutDirection(true)
-                    .accessibilityHidden(true)
+            ViewThatFits(in: .horizontal) {
+                planLabel(plan, wraps: false)
+                planLabel(plan, wraps: true)
             }
-            .foregroundStyle(Palette.sageText)
-            .padding(.horizontal, Spacing.row)
-            .padding(.vertical, Spacing.xs)
-            .background(Palette.sageWash, in: Capsule())
             .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.belloRow)
         .accessibilityIdentifier("appointment.sessionPlanRow")
+    }
+
+    private func planLabel(_ plan: PreVisitChecklist.Plan, wraps: Bool) -> some View {
+        HStack(spacing: Spacing.xs) {
+            Image(icon: .repeatArrows).iconFont(13, weight: .semibold).accessibilityHidden(true)
+            planTitle(plan)
+                .font(Typography.metaStrong)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: !wraps, vertical: true)
+                .frame(maxWidth: wraps ? .infinity : nil, alignment: .leading)
+            Image(icon: .forward)
+                .iconFont(11, weight: .semibold)
+                .flipsForRightToLeftLayoutDirection(true)
+                .accessibilityHidden(true)
+        }
+        .foregroundStyle(Palette.sageText)
+        .padding(.horizontal, Spacing.row)
+        .padding(.vertical, Spacing.xs)
+        .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
     }
 
     /// "Legs, session 3 of 6" for a visit booked into the plan; "Legs: next is session 3 of 6" for the plan she is in

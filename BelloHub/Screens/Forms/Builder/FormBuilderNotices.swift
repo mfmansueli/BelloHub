@@ -5,44 +5,48 @@
 
 import SwiftUI
 
-/// What she should know before she changes or saves: the plan ended, where she goes back to, that it is a copy, what
-/// saving does to a form already sent, or that the draft could not be kept.
+/// What she should know before she changes or saves: the plan ended, where she goes back to, what saving does to a form
+/// already sent, or that the draft could not be kept.
 struct FormBuilderNotices: View {
     let viewModel: FormBuilderViewModel
     @Environment(\.locale) private var locale
 
+    /// Nothing to say takes no place in the page.
+    private var isShown: Bool {
+        viewModel.isReadOnly || viewModel.autosave == .failed || viewModel.returnsTo != nil || viewModel.createsVersion
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            if viewModel.isReadOnly {
-                StatusLine(text: Text("formBuilder.readOnly.note"), icon: .lock)
-                    .accessibilityIdentifier("formBuilder.readOnly")
-            }
-            if viewModel.autosave == .failed {
-                ErrorNotice(
-                    message: LocalizedStringResource("formBuilder.draft.failed.message").resolved(in: locale),
-                    actionTitle: "formSend.tryAgain", action: viewModel.retryKeep
-                )
-                .accessibilityIdentifier("formBuilder.draftFailed")
-            }
-            if let client = viewModel.returnsTo {
-                let name = BidiIsolate.wrap(client)
-                InlineNotice(
-                    style: .info, title: Text("formBuilder.returns.title"),
-                    message: Text(LocalizedStringResource(
-                        "formBuilder.returns.message", defaultValue: "Sending to \(name) is still open."
-                    )),
-                    icon: .user
-                )
-                .accessibilityIdentifier("formBuilder.returns")
-            }
-            if viewModel.isCopy {
-                InlineNotice(
-                    style: .info, title: "formBuilder.copy.title", message: "formBuilder.copy.message", icon: .copy
-                )
-                .accessibilityIdentifier("formBuilder.copy")
-            }
-            if viewModel.createsVersion { nextVersion }
+        if isShown {
+            VStack(alignment: .leading, spacing: Spacing.row) { notices }
         }
+    }
+
+    @ViewBuilder
+    private var notices: some View {
+        if viewModel.isReadOnly {
+            StatusLine(text: Text("formBuilder.readOnly.note"), icon: .lock)
+                .accessibilityIdentifier("formBuilder.readOnly")
+        }
+        if viewModel.autosave == .failed {
+            ErrorNotice(
+                message: LocalizedStringResource("formBuilder.draft.failed.message").resolved(in: locale),
+                actionTitle: "formSend.tryAgain", action: viewModel.retryKeep
+            )
+            .accessibilityIdentifier("formBuilder.draftFailed")
+        }
+        if let client = viewModel.returnsTo {
+            let name = BidiIsolate.wrap(client)
+            InlineNotice(
+                style: .info, title: Text("formBuilder.returns.title"),
+                message: Text(LocalizedStringResource(
+                    "formBuilder.returns.message", defaultValue: "Sending to \(name) is still open."
+                )),
+                icon: .user
+            )
+            .accessibilityIdentifier("formBuilder.returns")
+        }
+        if viewModel.createsVersion { nextVersion }
     }
 
     private var nextVersion: some View {
@@ -52,8 +56,7 @@ struct FormBuilderNotices: View {
             title: Text(LocalizedStringResource(
                 "formBuilder.newVersion.title", defaultValue: "Saving makes version \(next)"
             )),
-            message: Text(verbatim: nextVersionDetail),
-            icon: .document
+            message: Text(verbatim: nextVersionDetail), icon: .note
         )
         .accessibilityIdentifier("formBuilder.newVersion")
     }

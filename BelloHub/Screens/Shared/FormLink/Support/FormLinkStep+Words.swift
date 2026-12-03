@@ -5,18 +5,23 @@
 
 import Foundation
 
-/// How each step shows: its picture and its line. The detail under it needs the client and the clock, so it is the
+/// How each step shows: its circle and its line. The detail under it needs the client and the clock, so it is the
 /// list's (`FormLinkStepsList`).
 extension FormLinkStep {
-    var icon: Icon {
+    /// Done is a green check, what is waited for now an amber clock; what comes later or never came is neutral.
+    enum Mark {
+        case done
+        case current
+        case later
+        case stopped
+    }
+
+    func mark(isNext: Bool) -> Mark {
         switch kind {
-        case .created: .link
-        case .shared(.copy): .copy
-        case .shared, .notSent: .share
-        case .waiting, .waitingToEnd: .clock
-        case .answered: .checkCircle
-        case .expired: .alert
-        case .cancelRequested, .ended: .close
+        case .created, .shared, .answered, .cancelRequested: .done
+        case .notSent, .waiting, .waitingToEnd: isNext ? .current : .later
+        case .expired: .later
+        case .ended, .closed: .stopped
         }
     }
 
@@ -31,6 +36,7 @@ extension FormLinkStep {
         case .cancelRequested: "formLink.step.cancelRequested"
         case .waitingToEnd: "formLink.step.waitingToEnd"
         case .ended: "formLink.step.ended"
+        case .closed: "formLink.step.closed"
         }
     }
 

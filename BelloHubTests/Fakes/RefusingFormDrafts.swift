@@ -15,4 +15,5 @@ struct RefusingFormDrafts: CustomFormRepository {
     func customFormDrafts() async throws -> [CustomFormDraft] { [] }
     func save(_ draft: CustomFormDraft) async throws { throw Refused() }
     func deleteCustomFormDraft(formID: UUID) async throws { throw Refused() }
+    func deleteCustomForm(formID: UUID) async throws { throw Refused() }
 }

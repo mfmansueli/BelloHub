@@ -20,7 +20,7 @@ struct FormLinksContentView: View {
 
     var body: some View {
         ScrollView {
-            StaggeredStack(spacing: 0) {
+            StaggeredStack(spacing: Spacing.row) {
                 if viewModel.hasLoaded {
                     if viewModel.waiting.isEmpty, viewModel.ended.isEmpty { empty }
                     section(waitingTitle, links: viewModel.waiting)
@@ -61,7 +61,7 @@ struct FormLinksContentView: View {
     @ViewBuilder
     private func section(_ title: Text, links: [FormLink]) -> some View {
         if !links.isEmpty {
-            SectionHeader(title: title)
+            SectionHeader(title: title, placement: .inline)
             ListCard {
                 ForEach(links) { link in
                     Button { host.open(link, formID: viewModel.formID) } label: { row(link) }
@@ -84,7 +84,7 @@ struct FormLinksContentView: View {
             StatusChip(text: Text(verbatim: state.label), style: style(state))
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
+        .padding(.vertical, Spacing.row)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -111,8 +111,7 @@ struct FormLinksContentView: View {
     private func style(_ state: FormLinkState) -> StatusStyle {
         switch state {
         case .answered: StatusPalette.confirmed
-        case .shared: StatusPalette.pending
-        case .created, .copied, .ending: StatusPalette.info
+        case .shared, .created, .copied, .ending: StatusPalette.info
         case .expired, .ended: StatusPalette.completed
         }
     }

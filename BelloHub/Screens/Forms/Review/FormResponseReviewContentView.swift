@@ -28,6 +28,8 @@ struct FormResponseReviewContentView: View {
             .navigationTitle(Text("formReview.title"))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(viewModel.hasUnsavedNote)
+            // As drawn (6A): one answer and its button, with no tabs.
+            .toolbarVisibility(.hidden, for: .tabBar)
             // Also opened inside the send sheet, where a swipe down would drop the note.
             .interactiveDismissDisabled(viewModel.hasUnsavedNote)
             .toolbar { toolbar }
@@ -71,6 +73,7 @@ struct FormResponseReviewContentView: View {
                     }
                     SectionHeader(title: "formReview.answers.title")
                     FormAnswersCard(rows: content.answers)
+                    if let kept = viewModel.remembered { rememberedNotice(kept).padding(.top, Spacing.lg) }
                     note
                     remember
                     FooterNote(text: "formReview.onlyYou", icon: .lock).padding(.top, Spacing.md)
@@ -83,7 +86,8 @@ struct FormResponseReviewContentView: View {
             .sheetPrimaryAction(
                 Text(viewModel.isNew ? "formReview.finish" : "formReview.saveNote"),
                 identifier: "formReview.finish", isLoading: viewModel.isSaving,
-                isEnabled: viewModel.isNew || viewModel.hasUnsavedNote, action: viewModel.finish
+                note: viewModel.noteSaved ? noteSaved : nil, style: viewModel.isNew ? .belloPrimary : .belloSecondary,
+                action: viewModel.finish
             )
         } else if let message = viewModel.errorMessage {
             ErrorNotice(message: message, actionTitle: "clientProfile.error.retry", action: viewModel.load)
@@ -110,21 +114,20 @@ struct FormResponseReviewContentView: View {
                 title: Text("formReview.note.title"), text: $viewModel.note, prompt: "formReview.note.prompt",
                 showsTitle: false, isSensitive: true, identifier: "formReview.note"
             )
-            if viewModel.noteSaved {
-                StatusLine(text: Text("formReview.toast.noteSaved"), icon: .check)
-                    .accessibilityIdentifier("formReview.noteSaved")
-            }
         }
+    }
+
+    private var noteSaved: SheetPrimaryBar.Note {
+        SheetPrimaryBar.Note(
+            text: Text("formReview.toast.noteSaved"), identifier: "formReview.noteSaved", isDone: true
+        )
     }
 
     /// "Always remember": one answer kept in the client's fields, optional, one at a time.
     private var remember: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            if let kept = viewModel.remembered {
-                rememberedNotice(kept)
-                Button { sheet = .remember } label: { AddRowLabel(title: "formRemember.another") }
-                    .buttonStyle(.belloRow)
-                    .accessibilityIdentifier("formReview.remember")
+            if viewModel.remembered != nil {
+                AddLinkButton(title: "formRemember.another", identifier: "formReview.remember") { sheet = .remember }
             } else {
                 rememberCard
             }
@@ -136,12 +139,12 @@ struct FormResponseReviewContentView: View {
         ListCard {
             Button { sheet = .remember } label: {
                 ListRowContent(title: rememberTitle, accessories: [.chevron]) {
-                    IconTile(icon: .record, tint: .sage)
+                    IconTile(icon: .user, tint: .neutral)
                 } details: {
                     Text(spoken: rememberDetail, locale: locale)
                 }
                 .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
+                .padding(.vertical, Spacing.row)
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
             }
@@ -173,6 +176,7 @@ struct FormResponseReviewContentView: View {
                 "formRemember.kept.message",
                 defaultValue: "\(BidiIsolate.wrap(field)): \(BidiIsolate.wrap(value))"
             )),
+            icon: .check,
             action: onSeeAbout.map { open in
                 InlineNotice.Action(
                     title: Text(LocalizedStringResource(

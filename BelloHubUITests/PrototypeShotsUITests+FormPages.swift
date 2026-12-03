@@ -71,12 +71,10 @@ extension PrototypeShotsUITests {
 
     func walkFormAnswersAndLinks() {
         walkFormPage { screen in
-            screen.segment("formAnswers.filter", 1)
-            screen.shot("FO-83", "formPage.header")
-            let seeAll = screen.app.buttons["formAnswers.seeAll"]
-            guard screen.app.scrollUntilExists(seeAll) else { return screen.miss("FO-40: no See all") }
             screen.tap("formAnswers.seeAll")
             screen.shot("FO-40", "formResponses.scroll")
+            screen.tap("formAnswers.filter.toSee")
+            screen.shot("FO-83", "formResponses.scroll")
         }
         walkFormPage { screen in
             screen.tap("formPage.links")

@@ -12,6 +12,8 @@ struct FormResultCard: View {
     /// The form has several indicators: the card says which one it is.
     let showsName: Bool
     var eyebrow: LocalizedStringKey = "formReview.result.title"
+    /// Her own text for the range: on an answer, not in a test (1P).
+    var showsNote = true
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -23,17 +25,17 @@ struct FormResultCard: View {
             .foregroundStyle(Palette.ink2)
             if let range = result.rangeName {
                 Text(verbatim: range)
-                    .font(Typography.title)
+                    .font(Typography.subtitle)
                     .foregroundStyle(Palette.ink)
             }
             Text(points)
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)
             bar
-            if let note = result.rangeNote {
+            if showsNote, let note = result.rangeNote {
                 Text(LocalizedStringResource("formReview.result.yourText", defaultValue: "Your text: \(note)"))
-                    .font(Typography.callout)
-                    .foregroundStyle(Palette.ink)
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
             }
         }
         .fixedSize(horizontal: false, vertical: true)

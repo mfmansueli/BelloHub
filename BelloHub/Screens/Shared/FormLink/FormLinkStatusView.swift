@@ -89,7 +89,7 @@ struct FormLinkStatusView: View {
                 icon: .wifiSlash
             )
         } else {
-            InlineNotice(style: .warning, title: Text("formLink.ending.message"))
+            InlineNotice(style: .warning, title: Text("formLink.ending.message"), icon: .clock)
         }
     }
 
@@ -178,9 +178,12 @@ struct FormLinkStatusView: View {
                         .buttonStyle(.belloPrimary)
                         .accessibilityIdentifier("formLink.openAnswerButton")
                 }
-                Button { viewModel.chooseAnother() } label: { Text("formLink.sendAnother") }
-                    .buttonStyle(sendAnotherStyle)
-                    .accessibilityIdentifier("formLink.sendAnotherButton")
+                // An answer that came first is the one thing to see (3I); another form starts from the record.
+                if !answerCameFirst {
+                    Button { viewModel.chooseAnother() } label: { Text("formLink.sendAnother") }
+                        .buttonStyle(sendAnotherStyle)
+                        .accessibilityIdentifier("formLink.sendAnotherButton")
+                }
             }
         }
         .padding(.horizontal, Spacing.gutter)
@@ -200,12 +203,16 @@ struct FormLinkStatusView: View {
         BidiIsolate.wrap(viewModel.client?.firstName ?? "")
     }
 
+    private var answerCameFirst: Bool {
+        viewModel.linkState == .answered && viewModel.link?.cancelRequestedAt != nil
+    }
+
     private func summary(_ link: FormLink) -> String {
         let name = BidiIsolate.wrap(viewModel.client?.name ?? "")
         let form = FormLinkWords.title(of: link, locale: locale)
-        let version = FormLinkWords.version(link.target.version, locale: locale)
+        guard viewModel.linkState?.isClosed != true else { return form + " · " + name }
         return String(localized: LocalizedStringResource(
-            "formLink.summary", defaultValue: "\(form) · \(version) · for \(name)"
+            "formLink.summary", defaultValue: "\(form) · for \(name)"
         ).localized(in: locale))
     }
 
@@ -229,7 +236,7 @@ struct FormLinkStatusView: View {
 
     /// An answer that came while she was turning the link off says so; the rest is the state's own name.
     private func headerTitle(_ link: FormLink) -> String {
-        guard viewModel.linkState == .answered, link.cancelRequestedAt != nil else {
+        guard answerCameFirst else {
             return viewModel.linkState?.label ?? ""
         }
         return String(localized: LocalizedStringResource("formLink.step.answered").localized(in: locale))

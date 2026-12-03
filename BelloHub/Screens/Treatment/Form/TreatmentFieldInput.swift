@@ -155,7 +155,7 @@ struct TreatmentFieldInput: View {
         } else {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 BelloNoteField(title: Text(verbatim: field.name), text: $value, showsTitle: showsTitle,
-                               isSensitive: true, minLines: noteLines, identifier: identifier)
+                               isSensitive: true, lines: noteLines...8, identifier: identifier)
                 optionRow
             }
         }

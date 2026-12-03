@@ -22,8 +22,7 @@ struct ReorderActions<RowActions: View>: ViewModifier {
     func body(content: Content) -> some View {
         if showsMenu {
             named(content.contextMenu {
-                ReorderMenuItems(index: index, count: count, move: move)
-                Divider()
+                Section { ReorderMenuItems(index: index, count: count, move: move) }
                 rowActions
             })
         } else {
@@ -54,7 +53,7 @@ extension View {
         modifier(ReorderActions(index: index, count: count, showsMenu: showsMenu, move: move, rowActions: rowActions))
     }
 
-    /// The same with no actions of the row's own before the steps.
+    /// The same with no actions of the row's own after the steps.
     func reorderActions(
         index: Int, count: Int, showsMenu: Bool = true, move: @escaping (IndexSet, Int) -> Void
     ) -> some View {

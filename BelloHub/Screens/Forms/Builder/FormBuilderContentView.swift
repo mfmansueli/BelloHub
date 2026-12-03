@@ -55,6 +55,7 @@ struct FormBuilderContentView: View {
                 if !viewModel.draft.questions.isEmpty {
                     FormBuilderPointsSection(viewModel: viewModel)
                 }
+                introduction
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message)
                         .accessibilityIdentifier("formBuilder.error")
@@ -75,19 +76,31 @@ struct FormBuilderContentView: View {
     }
 
     private var details: some View {
-        VStack(alignment: .leading, spacing: Spacing.lg) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             BelloTextField(
                 title: "formBuilder.field.title", text: $viewModel.draft.title,
                 errorMessage: viewModel.hasTitleIssue ? "formBuilder.issue.noTitle" : nil,
                 identifier: "formBuilder.titleField"
             )
-            BelloNoteField(
-                title: Text("formBuilder.field.details"), text: $viewModel.draft.details,
-                prompt: "formBuilder.field.details.prompt", identifier: "formBuilder.detailsField"
-            )
+            if viewModel.isCopy {
+                InlineNotice(
+                    style: .info, title: "formBuilder.copy.title", message: "formBuilder.copy.message", icon: .copy
+                )
+                .accessibilityIdentifier("formBuilder.copy")
+            }
         }
         .disabled(viewModel.isReadOnly)
         .onChange(of: viewModel.draft.title) { viewModel.changed() }
+    }
+
+    /// What clients read before the questions: after what every form needs (the board draws the title, the questions
+    /// and the points).
+    private var introduction: some View {
+        BelloNoteField(
+            title: Text("formBuilder.field.details"), text: $viewModel.draft.details,
+            prompt: "formBuilder.field.details.prompt", identifier: "formBuilder.detailsField"
+        )
+        .disabled(viewModel.isReadOnly)
         .onChange(of: viewModel.draft.details) { viewModel.changed() }
     }
 

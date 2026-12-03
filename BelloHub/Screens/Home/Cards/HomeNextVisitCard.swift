@@ -19,6 +19,7 @@ struct HomeNextVisitCard: View {
     /// What to read before it (`BeforeVisitSummary`); nil until read, and then the card shows no line.
     var summary: BeforeVisitSummary?
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var appointment: Appointment { visit.appointment }
     private var clientName: String { visit.clientName }
@@ -139,7 +140,7 @@ struct HomeNextVisitCard: View {
     private var beforeVisit: some View {
         let lines = summaryLines
         return NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            summaryLayout {
                 Image(icon: summary?.startsWithAlert == true ? .alert : .user)
                     .iconFont(15, weight: .semibold)
                     .foregroundStyle(alertInk)
@@ -164,6 +165,14 @@ struct HomeNextVisitCard: View {
         .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.next.summary")
+    }
+
+    /// At the accessibility sizes the icon goes over the words, as in `InlineNotice`: beside them it takes the width a
+    /// long word needs ("Sensibilidades").
+    private var summaryLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
     }
 
     private var alertInk: Color { summary?.startsWithAlert == true ? HeroPalette.alert : HeroPalette.ink }

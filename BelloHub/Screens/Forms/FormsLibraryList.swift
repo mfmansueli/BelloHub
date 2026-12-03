@@ -23,6 +23,9 @@ struct FormsLibraryList: View {
                     }
                     .buttonStyle(.belloRow)
                     .contextMenu { FormActionItems(actions: viewModel.actions(for: form)) }
+                    .accessibilityActions {
+                        if let delete = viewModel.actions(for: form).delete { FormDeleteItem(action: delete) }
+                    }
                     .confirmationRow(form.id)
                     .accessibilityIdentifier("forms.form.\(form.formID.uuidString)")
                 }
@@ -45,6 +48,10 @@ struct FormsLibraryList: View {
             }
             .formArchiveDialog(
                 $viewModel.archiving, anchor: .row, openLinks: viewModel.openLinks, onConfirm: viewModel.archive
+            )
+            .formDeleteDialog(
+                $viewModel.deleting, anchor: .row { (request: RemovalRequest<CustomForm>) in request.item.id },
+                onConfirm: viewModel.delete
             )
             .removalDialog(
                 $viewModel.discarding, anchor: .row { (request: RemovalRequest<CustomFormDraft>) in request.item.id },

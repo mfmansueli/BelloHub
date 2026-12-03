@@ -43,14 +43,32 @@ final class FormPageUITests: XCTestCase {
         XCTAssertTrue(app.element("formBuilder.copy").exists, "it does not say it is a copy")
     }
 
+    func testOnlyAFormNeverSentIsDeleted() {
+        let app = launchedOnPage(plan: "active")
+        app.tapButton("formPage.menu")
+        XCTAssertTrue(app.buttons["forms.action.archive"].waitToExist(timeout: 5), "no menu")
+        XCTAssertFalse(app.buttons["forms.action.delete"].exists, "a sent form can only be archived")
+        app.tapButton("forms.action.duplicate")
+        app.tapButton("formBuilder.save")
+        app.tapButton("formSaved.later")
+        let copy = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele 2'")).firstMatch
+        XCTAssertTrue(copy.waitToExist(timeout: 10), "the copy's page did not open")
+        app.tapButton("formPage.menu")
+        app.tapButton("forms.action.delete")
+        app.tapButton("forms.delete.confirm")
+        XCTAssertTrue(copy.waitToVanish(timeout: 10), "the deleted form is still on screen")
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "it did not go back")
+    }
+
     func testWithoutAPlanThePageReadsAndSendIsLocked() {
         let app = launchedOnPage(plan: "none")
         XCTAssertTrue(app.element("formPage.sendLocked").waitToExist(timeout: 10))
         XCTAssertTrue(app.buttons["formPage.test"].exists, "testing stays open")
         app.tapButton("formPage.send")
-        XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToExist(timeout: 5), "sending needs the plan")
+        XCTAssertTrue(app.buttons["formsPro.notNow"].waitToExist(timeout: 5), "sending needs the plan")
         app.tapButton("formsPro.notNow")
-        XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToVanish(timeout: 5), "the Pro sheet stayed")
+        XCTAssertTrue(app.buttons["formsPro.notNow"].waitToVanish(timeout: 5), "the Pro sheet stayed")
         app.openBoardAnswer()
     }
 

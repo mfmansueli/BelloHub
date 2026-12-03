@@ -318,7 +318,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `LabeledValueRow` (D139a) | One fact of a card: label `body` `ink2` and value `body` `ink` (the prototype's `.kv`), at least 44 pt, 16 pt in from the card's edges (`.cardRow`) or none (`.inset`), 8 pt above and below; side by side only while both fit whole, otherwise the value under the label (`LabelValueLayout`). One element for VoiceOver. Details, Habits, health answers, import figures, Language and Region and every other label · value pair (rule 10). `.setting` (read-only among setting rows): title `bodyStrong` `ink`, value `body` `ink` (D139f). |
 | `FieldHeader` (D139a) | The heading over a field or a group of choices: `metaStrong` `ink2`, heading trait, with `SectionHeader.Trailing` at its end (Clear, Select all) |
 | `CardMetaLine` (D139a) | A card's first line (when, what kind) in `footnoteStrong` `ink2` with a status chip at its end, the chip under the words when both don't fit; an optional leading mark and a color for the hero surface |
-| `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
+| `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the card's text edge (16 pt) |
 | `InsightTile` | Solid brand fill (`sageFill`, `peachFill`, `roseFill`), a family badge with the family accent icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
 | `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
 | `CountRing` | A count out of a total as a ring on the hero, drawing in on appear (Plan's free registrations left) |
@@ -329,6 +329,9 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `fitsSheetToContent()` (`SheetContentFit`, D140e) | On a small sheet's scroll view (`ScrollView` or `List`): the sheet opens at its content's height (header, bars and insets included) and can be pulled to `.large`; past the screen it is `.large` and scrolls. No sheet keeps a fixed `.medium` detent (it cut "New option" at AX3); only the system share sheet does. The sheets the W8 boards draw full height stay `.large`: Appears in (8Q), Always remember and its Write (10S, 14Q), Fill in (14I) |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | Level 3 only (D125): `.safety` (coral) and `.warning` (amber); `.info` (slate, with an icon for what it is about: the client, a document, a copy, the clock; D147) is for the client areas and the forms, `.done` (sage, a check) for what she has just kept and stays on screen (7E). One size, the small one (title `metaStrong`, message `meta`, `Spacing.row` padding, 15 pt icon; `isCompact` is gone). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1). It can hold one short underlined link under the words (`Action`: "See in About Marina"), in its own color, 44 pt tall, read as its own element |
+| `FormNotice` (`Screens/Forms/Components`) | An `InlineNotice` with the one way out as a link inside the box; used by every forms notice |
+| `AddLinkButton` | "+ Add …" centered under a card, 44 pt tall: what adds one more of what the card lists |
+| `RowWithEnd` | A row with an action at its end (Use, Restore, Change); the action goes under the words when both don't fit, so no word breaks |
 | Notice levels (D125) | Every notice has a level: 1, a status line with no box (icon + `ink2`, the icon carries the tone); 2, an action line (dot, words, the action word, the whole row a button; several fold into "N notices"); 3, a card (`InlineNotice`/`ErrorNotice`, smaller, coral only for safety) for what blocks or is risky. One notice per place, the most serious first; gone when resolved. Each notice's level: `docs/plans/notice-levels.md`. The booking site uses the same levels (`StatusLine`, `Notice`, `pickNotice`) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's booking page, free registrations and new clients waiting cards (SNAP-1) |
 | `WarningBadge` (`.warningBadge(_:isShown:diameter:)`) | A 22 pt amber disc with an icon on a round picture's outer edge at its bottom corner (like an iOS badge), ringed in `bg`; only the ring overlaps the circle, so it never covers initials or a face (HOME-3, `WarningBadgeTests`); grows with the text up to xxxLarge. Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
@@ -361,7 +364,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
 | `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it (the picker's label hidden, read by VoiceOver once) when not; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
 | `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
-| `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4) |
+| `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4); `lines` sets how tall it opens and how far it grows |
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
@@ -388,7 +391,7 @@ version of them.
 | `BeforeAfterView` | `DesignSystem/Components` | A change in two boxes (`BeforeAfterBoxes`): the old value in a gray box (`sunken`, `ink2`), a reading-direction arrow, the new value in a green box (`metaStrong` `sageText` on `sageWash`, 8L), a small title over each ("Before", "After", or a date and "This answer"). The boxes stand side by side; `BeforeAfterLayout` puts one above the other at the accessibility sizes or when a word would not fit whole. `look: .outlined` (gray, 1.5 pt `selectionInk`) is for a second box that is a field she types in (it takes the orange focus border) and for two answers side by side. "Empty" for an empty value. VoiceOver: "Before: … After: …" |
 | `NumberBadge` | `DesignSystem/Components` | The number of a row in an ordered list (the questions of a form): a gray circle (`sunken`, `footnoteStrong` `ink2`), wider for two digits, as large as the text asks |
 | `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes), the Reason field when the change needs one (a correction of a locked record, where it is required: the prompt says "Why it changed", never "optional"), one bottom primary (`sheetPrimaryAction`), with what is missing under it while it is off (`note`: a correction says "The text is the same as now" or "Write the reason" before any tap, FC-24); `fitsContent` sizes a short one (Rename) to its content. For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
-| `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. While the button is off because something is missing, `note` says what in one footnote line under it (as the incident form does). With `SheetHeader` it is the head and foot every client-flow sheet shares |
+| `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. While the button is off because something is missing, `note` says what in one footnote line under it (as the incident form does); `Note.isDone` says with a check what was just saved. `style` makes it the second button. With `SheetHeader` it is the head and foot every client-flow sheet shares |
 | `OptionChipsPicker` | `Screens/Shared/Options` | Her options as chips (one or several, `OptionChipsRules`), wrapping between whole words, ending in "+ New option" (`AddOptionChip`), which opens the small New option sheet (`OptionAddSheet`) and hands the word back with "keep for next time"; where it is kept is the screen's (`SavedOptionStoring` in `Managers/Options`, `NewOption.saving(to:context:...)` for her Respostas salvas). Replaced `TreatmentChipGroup` in the visit form A long press on a chip of her saved answers offers Rename and Delete from list, also as VoiceOver actions (`Manage`, D137). |
 | `removalDialog` + `RemovalRequest` | `Screens/Shared/Confirmation` | The one archive/delete confirmation: `anchoredConfirmation` on what asked (`.control`, or `.removalRow(key)` for a swipe or a menu), destructive "Archive" or "Delete" and Cancel, the caller's title and one message line. Identifiers `removalDialog.archive` / `.delete` / `.cancel` (or the screen's own). Respostas salvas' Delete uses it; the older per-feature `deletionDialog`s move to it as MORE-1 touches them. Archive is reversible: ask before it only when archiving hides something she relies on |
 | `ReadOnlyField` | `DesignSystem/Components` | A value she cannot change here, in a field's shape: no fill, a hairline outline, `ink2` words (8G: the kind of answer, a catalog field's name). |
@@ -1069,40 +1072,48 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   form of her own the templates show in full, with one primary "Create form". A count that could not be read is never
   a zero: the count goes and a notice with Try again says so.
 - **A form's page** (5E, 12C): name, "5 questions · adds points · version 2", the primary "Send to a client", then its
-  answers (`FormAnswersList`: To see / All, up to three, then "See all"), its links in a card of their own (peach
-  clock), then Test (sage) and Edit (peach); the ⋯ menu has
-  Duplicate and Archive (or Restore). Opening a list marks nothing as seen. Without Pro, Send is secondary with a lock
-  and opens `FormsProSheet`. The name is a `WordFitTitle`.
+  answers (`FormAnswersList`: "To see (2)", up to three, with "All (6)" at the end of the title; the list it opens has
+  To see / All as chips), its links in a card of their own (peach clock), then Test (sage) and Edit (peach); with
+  nothing to edit (no Pro, archived) one card holds Links and Test. The ⋯ menu has Duplicate and Archive (or Restore)
+  and, for a form never sent, Delete. Opening a list marks nothing as seen. Without Pro, Send is secondary with a lock
+  and opens `FormsProSheet`. The name is a `WordFitTitle`. An answer to an older version says which.
 - **Links** (3A to 3I): links that could not be read are an `ErrorNotice` with Try again (`formLinks.error`), never "no
   links yet". Waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
   Expired, Turning off, Turned off (chips: Answered `confirmed`, Shared `pending`, Created, Copied and Turning off
   `info`, the ended ones `completed`). Turning a link off asks first, says "Turning off" until the server answers, and
   stays in the list as ended. An answer that came in first is kept and said.
 - **Archive** (11E to 11G): asks, deletes nothing (answers, versions and links stay), leaves the library and the send
-  list; Restore brings it back.
-- **Without Pro** (D121, 12A to 12E): create, edit and send open `FormsProSheet`, which comes back to the same place;
+  list; Restore, at the end of its row, brings it back.
+- **Delete** (owner, 2026-12-03): only a form never sent: no version used, no link, no answer. The page's ⋯ menu, holding
+  its row in the library or in the archive, and a VoiceOver action; `removalDialog` asks beside the control, then the
+  page leaves with a toast that names no one. Links or answers that could not be read hide Delete. The vault checks again
+  in the same write (`CustomFormRules.canDelete`). Only the versions and the draft go.
+- **Without Pro** (D121, 12A to 12E): create, edit and send open `FormsProSheet`: the plan screen with the reason as its title (`PlanIntro`) and "Not
+  now", which comes back to the same place;
   reading, reviewing, notes and testing stay. "Your Pro ended" is one notice with See plans.
 - **Builder** (1H to 1L, 1U to 1W, 11B to 11D): a full-screen cover with close, "Draft saved" and Save at the top. What
   she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
-  closing never asks and loses nothing. Sections: title and description, questions ("Reorder" opens a sheet with
-  native drag; a long press has Move up, Move down, Duplicate and Delete, also as VoiceOver actions), points, Test.
+  closing never asks and loses nothing. Sections: title, questions ("Reorder" opens a sheet with native drag; a long
+  press has Move up, Move down, Duplicate and Delete, also as VoiceOver actions; "Add question" is an `AddLinkButton`),
+  points (one row with the range and how many ranges; off is a toggle), the description, Test. Save is orange.
   A form with no question says what is missing with the button to fix it; a used form says what saving makes (the next
   version, with how many answers and open links stay as they are).
 - **Question editor**: a native `List`: question (note field), answer type (five chips, the same as a record field's
   type), the answers in one card (`FormOptionRow`: drag handle, the words edited in place with no box, the points at
-  the end of the row; several indicators and the accessibility sizes put the points under the words), "Add answer",
+  the end of the row; several indicators and the accessibility sizes put the points under the words), "Add answer" (link),
   Required, Delete (`removalDialog`). Swipe deletes an answer; VoiceOver has Delete, Move up and Move down as actions.
 - **Indicator editor**: name, ranges as compact cards (`FormRangeCard`: "4 to 7 points" with the native stepper on one
   line, the name and "Your text" edited in place). The stepper moves where a range starts; the first starts at 0, so
   its stepper moves where it ends. Delete is in the span's menu and in the accessibility actions. A range nobody can
-  reach says so on its own card, with the highest start that works.
+  reach says so in amber on its own card (`NoticeTone.caution`), with the highest start that works. "Add indicator" and
+  "Turn off points" are at the foot of the sheet.
 - **Test** (1N to 1P): one question per page as the client gets it (built from `PublicForm`, the same checks), then the
   result with the points and where they came from. Nothing is sent or kept: the answers live in memory and go on
   closing, locking or signing out.
 - **Form saved** (1Q): after the first save, "Send to a client" or "Send later", which opens the page.
 - **Send** (1R to 1T, 1X, 1Y, 2A to 2F, 12D): who, which form, Create link, then the link and its history. From the
-  record the client comes filled in; from the form she is asked who, with the clients that already have an open link
-  marked. An open link is shown again instead of making a second one, and the notice says so. Offline, the same link
+  record the client comes filled in; from the form she is asked who (`ClientPickerList`: search and + in the bar), with the clients that already have an
+  open link marked by a chip. An open link is shown again instead of making a second one, and the notice says so. Offline, the same link
   is tried again. What is missing (page not online, no health form) has the button to fix it.
 
 ### Changes from D60 (health forms are her own papers too)
@@ -1683,13 +1694,14 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
 ### Answer review (FORMS-C, 2026-11-30, D133)
 
 From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title "Answer", one primary at the bottom
-(`sheetPrimaryAction`): "Finish review" while new, "Save note" once reviewed (with a toast; the screen stays).
+(`sheetPrimaryAction`): "Finish review" while new, then "Save note" as the second button, with a line that says it was saved. The tab bar is
+hidden.
 
 - **Header:** "<client> · answered today, 18:47" (meta, ink2), the form's title (`Typography.title`), chips To see
-  (attention) or Reviewed (completed) and "Version N" (place), "Saved with the questions of version N." (footnote).
+  (attention) or Reviewed (finalized, green) and "Version N" (place), "Saved with the questions of version N." (footnote).
 - **Result by your rules** (points forms only): her range and points, one look whatever the range (no color for good or
   bad), her text for the range. "Where the points come from" opens a sheet with the whole sum ("1 + 2 + 1 + 2 = 6").
-- **Compare with the previous answer**: a row that opens a sheet, the changes first; partial says how many questions
+- **Compare with the previous answer**: a row that opens a sheet, the changes first; both answers carry their date; partial says how many questions
   both versions share and why the rest does not compare; with nothing to compare the row says the reason instead.
 - **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
   ink2. "Always remember" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
@@ -1698,7 +1710,8 @@ From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title 
   (`FormFieldDraft`), and comes back with the new field chosen. What it says and will say are `BeforeAfterBoxes`; the
   second one is edited in place. Words she keeps grow with the text, and a failed save scrolls to its notice.
   The field and its trail are written together or not at all; a field changed
-  meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About".
+  meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About", above the note. "Change" sits at the end of the answer,
+  and "Where it came from" opens the answer inside the sheet (`FormRememberSourceView`).
 - **Your note:** `BelloNoteField` (sensitive), sealed with the answer.
 - **States:** skeletons while loading; `ErrorNotice` with Try again when the answer or its version cannot be read; a
   failed save says so on the screen and keeps what she wrote; "Finish review" stays on the answer and shows Reviewed
@@ -2194,10 +2207,10 @@ One screen, native skeleton, the brand on top. From top to bottom:
   plus, `roseText` title, "Pro" pill without Pro; it opens the FORMS-A builder and comes back with the form chosen);
   the level-1 `StatusLine` (lock) "The client answers in the browser…" (D125: it only informs); one primary "Create link" in the bottom inset, busy while the server
   answers. A form she cannot send opens the Pro sheet (`PaywallSheet`), never a dead button.
-- **Link status** (`linkCreated`, `linkShared`): the state as title, "form · version · for
+- **Link status** (`linkCreated`, `linkShared`): the state as title, "form · for
   client" under it, both at the leading edge with no icon (D147), a `StatusChip` (No answer yet / Answered / Expired); the message card (the sentence the client reads, then the
   address, monospaced, left-to-right in RTL, selectable) with Copy (`belloLink`) for both (`FormLinkMessage`); "Individual: just for <first name>'s answer."; the history (created, shared by
-  channel, waiting / answered / expired, each an `IconTile` row combined for VoiceOver); the footnote that creating the
+  channel, waiting / answered / expired / closed, each a small circle, `FormLinkStepMark`, combined for VoiceOver); the footnote that creating the
   link sends nothing and Bello Hub cannot know if it was delivered or read. Bottom: "Share link" / "Share again"
   (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Turn off link" (`belloDestructive`, anchored
   confirmation); after an answer or expiry, "Send another form" (`belloSecondary`).
@@ -2353,7 +2366,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   - **Reorder without dragging** (WCAG 2.5.7): every reorderable list (Services, Add-ons, Tags, Record fields,
     a field's Options, Personalization, Client knowledge) gives each row `.reorderActions(index:count:move:)`
     (`DesignSystem/Accessibility/ReorderActions`, pure `ReorderStep`): Move up, Move down and, from three rows, Move to
-    top in the row's long-press menu under the row's own actions (disabled where they do nothing; identifiers
+    top in the row's long-press menu, before the row's own actions (disabled where they do nothing; identifiers
     `reorder.moveUp`, `.moveDown`, `.moveToTop`), and the same steps as named accessibility actions (VoiceOver
     actions, Switch Control, Voice Control). A row that is a text field (Client knowledge) gets only the named actions:
     a long press there places the cursor. The drag handle in Edit stays.

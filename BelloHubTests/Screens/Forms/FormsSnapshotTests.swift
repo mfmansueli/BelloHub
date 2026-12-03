@@ -77,6 +77,16 @@ struct FormsSnapshotTests {
                 )
             }
             .state("no connection") { _ in FormSendProblemNotice(problem: .offline, onFix: { _ in }) }
+            .state("an add link") { _ in
+                AddLinkButton(title: "formBuilder.addQuestion", identifier: "snapshot.add") {}
+            }
+            .state("the marks of a link's history") { _ in
+                HStack {
+                    ForEach([FormLinkStep.Mark.done, .current, .later, .stopped], id: \.self) {
+                        FormLinkStepMark(mark: $0)
+                    }
+                }
+            }
             .state("page not online") { _ in FormSendProblemNotice(problem: .pageNotOnline, onFix: { _ in }) }
             .state("no health form") { _ in FormSendProblemNotice(problem: .noHealthForm, onFix: { _ in }) }
             .sweep()

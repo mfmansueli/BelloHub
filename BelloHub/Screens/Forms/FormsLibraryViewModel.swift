@@ -15,9 +15,10 @@ final class FormsLibraryViewModel {
     private(set) var errorMessage: String?
     /// The version of the health form she asks today; nil until it is read.
     private(set) var healthVersion: Int?
-    /// The form she asked to archive, and the draft she asked to discard.
+    /// The form she asked to archive, the draft she asked to discard, and the form (never sent) she asked to delete.
     var archiving: CustomForm?
     var discarding: RemovalRequest<CustomFormDraft>?
+    var deleting: RemovalRequest<CustomForm>?
     let host: FormsHost
 
     private let forms: FormsService
@@ -27,6 +28,7 @@ final class FormsLibraryViewModel {
     private let localization: AppLocalization
     private let health: (any HealthRepository)?
     private let responses: FormResponseService?
+    private let deletion: FormDeletion
     private let catalogProvider: any HealthFormCatalogProviding
     private let now: @Sendable () -> Date
 
@@ -48,6 +50,7 @@ final class FormsLibraryViewModel {
         self.responses = responses
         self.links = links
         self.toasts = toasts
+        deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
         host = FormsHost(forms: forms)
         self.catalogProvider = catalogProvider
         self.now = now
@@ -76,9 +79,9 @@ final class FormsLibraryViewModel {
         responses?.count(for: form.formID)
     }
 
-    /// Answers she has not reviewed.
+    /// Answers she has not reviewed; none while they could not be counted (the notice says so).
     func newResponses(for form: CustomForm) -> Int {
-        responses?.newCount(for: form.formID) ?? 0
+        countsFailed ? 0 : responses?.newCount(for: form.formID) ?? 0
     }
 
     /// Links the clients can still answer.
@@ -101,6 +104,7 @@ final class FormsLibraryViewModel {
             errorMessage = String(interface: LocalizedStringResource("forms.error.load"))
         }
         await responses?.load()
+        await links?.load()
         await loadHealthVersion()
     }
 
@@ -119,8 +123,17 @@ final class FormsLibraryViewModel {
     func actions(for form: CustomForm) -> FormActions {
         FormActions(
             test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
-            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form }
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form },
+            delete: deletion.canDelete(form) ? { [weak self] in self?.deleting = .delete(form) } : nil
         )
+    }
+
+    func delete(_ form: CustomForm) {
+        Task { await deleteNow(form) }
+    }
+
+    func deleteNow(_ form: CustomForm) async {
+        errorMessage = await deletion.delete(form)
     }
 
     func archive(_ form: CustomForm) {

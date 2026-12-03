@@ -29,10 +29,10 @@ struct FormCountedList: View {
 
     private func row(_ row: FormReviewContent.CountedRow) -> some View {
         let points = row.points
-        return HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
+        return HStack(spacing: Spacing.row) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: row.question).font(Typography.meta).foregroundStyle(Palette.ink2)
-                Text(verbatim: row.answer).font(Typography.callout).foregroundStyle(Palette.ink)
+                Text(verbatim: row.answer).font(Typography.calloutStrong).foregroundStyle(Palette.ink)
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -41,7 +41,8 @@ struct FormCountedList: View {
                 .foregroundStyle(Palette.roseText)
                 .monospacedDigit()
         }
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.row)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(LocalizedStringResource(
             "formReview.counted.spoken", defaultValue: "\(row.question), \(row.answer). Points: \(points)"

@@ -116,6 +116,13 @@ final class FormLinkService {
             .sorted { ($0.createdAt, $0.id.uuidString) > ($1.createdAt, $1.id.uuidString) }
     }
 
+    /// How many links a form ever had, the ones the server has not confirmed included. Nil while they are not read:
+    /// never taken as none.
+    func linkCount(ofForm formID: UUID) -> Int? {
+        guard hasLoaded else { return nil }
+        return (links + unconfirmed).count { $0.target.formID == formID }
+    }
+
     func state(of link: FormLink) -> FormLinkState {
         FormLinkRules.state(of: link, now: now())
     }

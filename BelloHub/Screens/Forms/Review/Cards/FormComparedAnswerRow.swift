@@ -27,14 +27,14 @@ struct FormComparedAnswerRow: View {
                     // With the screen, not with the first letter: in Arabic, answers in Latin letters put the new one
                     // where the old one is read.
                     .writingDirection(strategy: .layoutBased)
-                    .fontWeight(.semibold)
                 }
             }
-            .font(Typography.callout)
+            .font(Typography.calloutStrong)
             .foregroundStyle(Palette.ink)
         }
         .fixedSize(horizontal: false, vertical: true)
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.row)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(LocalizedStringResource(

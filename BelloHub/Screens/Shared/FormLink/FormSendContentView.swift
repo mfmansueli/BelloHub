@@ -53,6 +53,7 @@ struct FormSendContentView<NewForm: View>: View {
         }
         .task { await viewModel.loadAsync() }
         .presentationDetents([.large])
+        .presentationDragIndicator(.visible)
         .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet(reason: .send) }
         .belloSheet(isPresented: $viewModel.showsCreate) {
             newForm(viewModel.client?.name) { saved in
@@ -139,11 +140,14 @@ struct FormSendContentView<NewForm: View>: View {
                 }
                 SectionHeader(title: "formSend.form")
                 formsNotice
-                FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm)
+                FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms)
                     .disabled(viewModel.isWorking)
                 VStack(alignment: .leading, spacing: Spacing.sm) {
-                    if !viewModel.showsOnlySelected {
-                        StatusLine(text: Text("formSend.notListed"), icon: .info)
+                    if !viewModel.showsOnlySelected, viewModel.canCreateForms {
+                        Text("formSend.notListed")
+                            .font(Typography.footnote)
+                            .foregroundStyle(Palette.ink2)
+                            .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("formSend.notListed")
                     }
                     // Level 1 (D125): it only informs, so a line with no box.
@@ -185,7 +189,7 @@ struct FormSendContentView<NewForm: View>: View {
                 ListRowContent(title: Text(verbatim: client.name), accessories: [.chevron]) {
                     PhotoAvatar(name: client.name, ownerID: client.id, size: 44)
                 } details: {
-                    Text("formSend.client.change").foregroundStyle(Palette.roseText)
+                    Text("formSend.client.change")
                 } badges: {
                     EmptyView()
                 }
@@ -203,7 +207,11 @@ struct FormSendContentView<NewForm: View>: View {
 
     private var createButton: some View {
         Button { viewModel.createLink() } label: {
-            Text(viewModel.problem == .offline ? "formSend.tryAgain" : "formSend.createLink")
+            if viewModel.problem == .offline {
+                Label { Text("formSend.tryAgain") } icon: { Image(icon: .refresh) }
+            } else {
+                Text("formSend.createLink")
+            }
         }
         .buttonStyle(.belloPrimary)
         .buttonLoading(viewModel.isWorking)

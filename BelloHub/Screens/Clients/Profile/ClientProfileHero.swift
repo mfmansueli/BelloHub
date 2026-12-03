@@ -144,9 +144,13 @@ struct ClientProfileHero: View {
             .contentShape(Rectangle())
     }
 
-    /// Message, call and edit, small and side by side: the record's main action is the next step below.
+    /// Message, call and edit, small and side by side: the record's main action is the next step below. At the
+    /// accessibility sizes one under the other, each word beside its icon, so no word breaks.
     private var actions: some View {
-        HStack(spacing: Spacing.md) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Spacing.md))
+        return layout {
             if canMessage {
                 heroAction(icon: .chat, title: "clientProfile.message", identifier: "clientProfile.messageButton",
                            hint: phoneHint, action: onMessage)
@@ -157,8 +161,8 @@ struct ClientProfileHero: View {
             }
             heroAction(icon: .pencil, title: "clientProfile.edit", identifier: "clientProfile.editAction",
                        action: onEdit)
-            Spacer(minLength: 0)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Her number as VoiceOver's hint on Message and Call (D138), left to right inside a right-to-left language.
@@ -169,8 +173,10 @@ struct ClientProfileHero: View {
     private func heroAction(
         icon: Icon, title: LocalizedStringKey, identifier: String, hint: String? = nil, action: @escaping () -> Void
     ) -> some View {
-        Button(action: action) {
-            VStack(spacing: Spacing.xs) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(HStackLayout(spacing: Spacing.row)) : AnyLayout(VStackLayout(spacing: Spacing.xs))
+        return Button(action: action) {
+            layout {
                 Image(icon: icon)
                     .iconFont(17, weight: .medium)
                     .foregroundStyle(HeroPalette.ink)

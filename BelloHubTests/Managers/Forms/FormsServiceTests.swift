@@ -164,6 +164,25 @@ struct FormsServiceTests {
         #expect(service.active.count == 1 && service.archived.isEmpty)
     }
 
+    @Test("A form never sent is deleted with its draft, on any plan; one sent from another iPhone is refused")
+    func delete() async throws {
+        let repository = InMemoryClientRecordRepository()
+        try await repository.save(makeSkinForm())
+        let service = makeService(repository: repository, hasPro: false)
+        try await service.load()
+        try await service.keep(CustomFormDraft(
+            form: makeSkinForm(), baseVersion: 1, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+        ))
+        try await repository.save(makeSkinForm(usedAt: formsNow))
+        await #expect(throws: FormTemplateError.inUse) { try await service.delete(formID: makeID(1)) }
+        #expect(service.forms.count == 1 && service.drafts.count == 1)
+
+        let other = CustomForm(formID: makeID(2), title: "Other", createdAt: formsNow)
+        try await repository.save(other)
+        try await service.delete(formID: makeID(2))
+        #expect(service.forms.map(\.formID) == [makeID(1)])
+    }
+
     @Test("Two callers share one reading; a sign-out during it brings nothing back for the next account")
     func sharedReading() async throws {
         let repository = InMemoryClientRecordRepository()

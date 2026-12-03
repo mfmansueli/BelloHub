@@ -65,10 +65,6 @@ final class BoardsFormsUITests: XCTestCase {
         let app = launch()
         openForms(app)
         app.openBoardForm()
-        app.chooseSegment("formAnswers.filter", index: 1)
-        let seeAll = app.buttons["formAnswers.seeAll"]
-        _ = app.scrollUntilExists(seeAll)
-        app.scrollAboveBottomBar(seeAll)
         app.tapButton("formAnswers.seeAll")
         shot(app, "5F", "formResponses.scroll")
         app.navigationBars.buttons.firstMatch.tap()

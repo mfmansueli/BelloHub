@@ -18,7 +18,7 @@ struct FormsLibraryContentView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.section) {
-                ScreenIntro("forms.intro")
+                if !viewModel.planEnded { ScreenIntro("forms.intro") }
                 notices
                 if viewModel.isLoading {
                     Skeleton(height: 160, cornerRadius: Radius.card)
@@ -101,7 +101,6 @@ struct FormsLibraryContentView: View {
     private var emptyState: some View {
         Button { viewModel.host.create() } label: {
             HStack(spacing: Spacing.sm) {
-                Image(icon: .plus).accessibilityHidden(true)
                 Text("forms.create")
                 if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), tint: .neutral) }
             }

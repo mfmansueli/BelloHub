@@ -19,7 +19,7 @@ struct FormDraftRow: View {
             LabelBadge(text: Text("forms.draft.badge"), tint: .neutral)
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
+        .padding(.vertical, Spacing.row)
         .frame(minHeight: 64)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)

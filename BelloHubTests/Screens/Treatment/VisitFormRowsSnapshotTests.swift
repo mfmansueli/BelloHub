@@ -45,6 +45,7 @@ struct VisitFormRowsSnapshotTests {
         await ComponentSnapshot("VisitFieldLabel")
             .state("needed") { _ in VisitFieldLabel(name: "Produtos e ativos utilizados", isRequired: true) }
             .state("missing") { _ in VisitFieldLabel(name: "Áreas", isRequired: true, isMissing: true) }
+            .knownIssue("مطلوب” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 

@@ -12,6 +12,9 @@ import Observation
 final class FormPageViewModel {
     private(set) var errorMessage: String?
     var archiving: CustomForm?
+    var deleting: RemovalRequest<CustomForm>?
+    /// She deleted it: the page leaves.
+    private(set) var isDeleted = false
     let formID: UUID
     let answers: FormAnswersViewModel
     let host: FormsHost
@@ -19,6 +22,7 @@ final class FormPageViewModel {
     private let forms: FormsService
     private let links: FormLinkService?
     private let toasts: ToastService?
+    private let deletion: FormDeletion
 
     init(
         formID: UUID, forms: FormsService, responses: FormResponseService?, links: FormLinkService?,
@@ -28,6 +32,7 @@ final class FormPageViewModel {
         self.forms = forms
         self.links = links
         self.toasts = toasts
+        deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
         host = FormsHost(forms: forms)
         answers = FormAnswersViewModel(formID: formID, forms: forms, responses: responses, clients: clients)
     }
@@ -74,7 +79,8 @@ final class FormPageViewModel {
         guard let form else { return nil }
         return FormActions(
             test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
-            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form }
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form },
+            delete: deletion.canDelete(form) ? { [weak self] in self?.deleting = .delete(form) } : nil
         )
     }
 
@@ -95,5 +101,14 @@ final class FormPageViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
         }
+    }
+
+    func delete(_ form: CustomForm) {
+        Task { await deleteNow(form) }
+    }
+
+    func deleteNow(_ form: CustomForm) async {
+        errorMessage = await deletion.delete(form)
+        isDeleted = errorMessage == nil
     }
 }

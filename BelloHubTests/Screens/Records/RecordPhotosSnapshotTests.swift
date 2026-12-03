@@ -109,6 +109,7 @@ struct RecordPhotosSnapshotTests {
                     onCompare: { _, _ in }, onCreatePost: nil, onChangeKind: { _, _ in }, onOpen: { _ in }
                 )
             }
+            .knownIssue("باختيارك.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 

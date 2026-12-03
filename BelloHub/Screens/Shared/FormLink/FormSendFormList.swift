@@ -44,7 +44,7 @@ struct FormSendFormList: View {
                 if choice.needsPro {
                     proBadge
                 } else if choice.isNew {
-                    Text("formSend.new").font(Typography.meta).foregroundStyle(Palette.ink2).fixedSize()
+                    LabelBadge(text: Text("formSend.new"))
                 }
             }
         }

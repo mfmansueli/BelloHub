@@ -9,4 +9,6 @@ struct FormActions {
     let edit: () -> Void
     let duplicate: () -> Void
     let archive: () -> Void
+    /// Nil unless the form was never sent.
+    let delete: (() -> Void)?
 }

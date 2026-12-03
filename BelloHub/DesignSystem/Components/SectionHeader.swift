@@ -36,6 +36,8 @@ struct SectionHeader: View {
     /// On the title, for the UI tests.
     var identifier: String?
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         LabelValueLayout {
             // Only a given identifier: an empty one would hide what a caller sets on the whole header.
@@ -70,8 +72,9 @@ struct SectionHeader: View {
                 .buttonStyle(.belloLink)
                 .disabled(isDisabled)
                 .accessibilityIdentifier(identifier ?? "")
-                // The 44 pt target reaches past the line; the header stays one line high, with or without an action.
-                .padding(.vertical, -Spacing.sm)
+                // The 44 pt target reaches past the line; the header stays one line high, with or without an action. At
+                // the accessibility sizes the words fill the target, and under the title they would touch it.
+                .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
         case let .note(text, icon, identifier):
             Group {
                 if let icon {

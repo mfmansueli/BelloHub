@@ -43,7 +43,7 @@ struct FormRangeCard: View {
             )
             note
             if let warning {
-                StatusLine(text: Text(warning), icon: .alert, tone: .attention)
+                StatusLine(text: Text(warning), icon: .alert, tone: .warning)
                     .padding(.vertical, Spacing.xs)
                     .accessibilityIdentifier("formIndicator.range.\(number).warning")
             }
@@ -51,6 +51,12 @@ struct FormRangeCard: View {
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.xs)
         .belloCard(cornerRadius: Radius.tile)
+        .overlay {
+            if warning != nil {
+                RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
+                    .strokeBorder(Palette.amberText, lineWidth: 1.5)
+            }
+        }
         // .contain keeps the fields their own identifiers: on a plain container the card's id would replace them.
         .accessibilityElement(children: .contain)
         .accessibilityActions { if canDelete { deleteButton } }
