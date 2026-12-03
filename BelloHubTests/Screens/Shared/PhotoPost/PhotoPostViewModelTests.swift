@@ -249,13 +249,20 @@ struct PhotoPostViewModelTests {
                 let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
                 let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
                 #expect(CGSize(width: image.width, height: image.height) == format.size)
-                if ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SHEETS"] == "1" {
-                    let folder = SnapshotImages.directory("PostPictures")
-                    try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                    let name = "\(template.rawValue)-\(format.rawValue)-\(photoCount).jpg"
-                    try data.write(to: folder.appending(path: name))
-                }
+                if SnapshotSweep.writesSheets { try writePictures(of: setup.model, photoCount: photoCount) }
             }
+        }
+    }
+
+    /// The post as a file per language, for a person to look at.
+    private func writePictures(of model: PhotoPostViewModel, photoCount: Int) throws {
+        let folder = SnapshotImages.directory("PostPictures")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for localization in [AppLocalization.en, .ptBR, .de, .hi, .ar] {
+            let page = model.page(0, in: localization.locale)
+            let name = [model.template.rawValue, model.format.rawValue, "\(photoCount)", localization.rawValue]
+            try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+                .write(to: folder.appending(path: name.joined(separator: "-") + ".jpg"))
         }
     }
 }

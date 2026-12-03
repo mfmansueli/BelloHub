@@ -32,7 +32,7 @@ struct PostPhotoTile: View {
     }
 
     private func label(_ picture: PostPage.Picture) -> some View {
-        let padding = isNarrow ? PostMetrics.narrowLabelPadding : PostMetrics.labelPadding
+        let padding = isSmall ? PostMetrics.smallPhotoLabelPadding : PostMetrics.labelPadding
         return VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: picture.label)
                 .textCase(.uppercase)
@@ -50,12 +50,12 @@ struct PostPhotoTile: View {
         .padding(.horizontal, padding.width)
         .padding(.vertical, padding.height)
         .background(PostPalette.label, in: RoundedRectangle(cornerRadius: PostMetrics.labelRadius, style: .circular))
-        .padding(isNarrow ? PostMetrics.narrowLabelInset : PostMetrics.labelInset)
+        .padding(isSmall ? PostMetrics.smallPhotoLabelInset : PostMetrics.labelInset)
         .frame(width: slot.clip.width, height: slot.clip.height, alignment: alignment)
         .environment(\.layoutDirection, direction)
     }
 
-    private var isNarrow: Bool { slot.clip.width < PostMetrics.narrowPhoto }
+    private var isSmall: Bool { min(slot.clip.width, slot.clip.height) < PostMetrics.smallPhoto }
 
     /// Letter spacing breaks joined scripts apart (Arabic, Devanagari).
     private var tracking: CGFloat {

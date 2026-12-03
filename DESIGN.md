@@ -2154,8 +2154,9 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 - **Format** (D143p): Square, Feed, Story, in that order; the editor opens on Square. The template strip draws every
   template in 4:5 whatever the format: the drawings show the arrangement, and narrow ones fit a pair's five templates.
 - **The label of a photo**: its word in capitals (31 px) and, under it, the date it was taken ("Aug 12, 2026", 27 px,
-  D143q), never in capitals. Both in the same ink on the same solid ground, with 34 px corners. In a photo narrower than
-  400 px (three sessions in a square) the label has smaller margins, so a long date fits.
+  D143q), never in capitals. Both in the same ink on the same solid ground, with 34 px corners. In a photo narrower or
+  shorter than 400 px (three or four sessions in a square) the label has smaller margins, so a long date fits and more of
+  the photo shows.
 - **Tokens of their own**: `PostPalette` (paper `F4F1EC` / `121212`, the same with every accessibility setting),
   `PostTypography` (Fraunces and DM Sans at fixed pixel sizes: no Dynamic Type, no Bold Text) and `PostMetrics`.
 - **Names are never cut or split**: `PostTextFit` measures the procedure's name and hers and takes the largest size at
