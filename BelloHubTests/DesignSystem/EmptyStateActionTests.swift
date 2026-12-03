@@ -11,13 +11,12 @@ import Testing
 @Suite("EmptyStateAction")
 struct EmptyStateActionTests {
     @Test("Glass buttons come primary first whatever the host's order; tertiary ones go under them in order")
-    func arranged() throws {
-        let url = try #require(URL(string: "https://example.com"))
+    func arranged() {
         let actions: [EmptyStateAction] = [
             .tertiary(Text(verbatim: "Contact us"), id: "contact") {},
             .secondary(Text(verbatim: "Import clients"), id: "import") {},
             .primary(Text(verbatim: "Add client"), id: "add") {},
-            .share(Text(verbatim: "Share your booking link"), url: url, id: "share")
+            .share(Text(verbatim: "Share your booking link"), text: "Book online:\nhttps://example.com", id: "share")
         ]
         let arranged = EmptyStateAction.arranged(actions)
         #expect(arranged.glass.map(\.id) == ["add", "import"])

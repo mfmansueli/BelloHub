@@ -13,8 +13,7 @@ import Testing
 @Suite("EmptyState snapshots")
 struct EmptyStateSnapshotTests {
     @Test("Every empty state fits in every language, theme, text size and width")
-    func sweep() async throws {
-        let url = try #require(URL(string: "https://bellohub.app/b/ana-costa-estetica"))
+    func sweep() async {
         await ComponentSnapshot("EmptyState")
             .state("clients, three actions") { context in
                 let plural = BidiIsolate.wrap(ClientTerm.patient.plural.resolved(in: context.locale))
@@ -32,7 +31,7 @@ struct EmptyStateSnapshotTests {
                         .secondary(Text(verbatim: context.string(LocalizedStringResource(
                             "clients.importClients", defaultValue: "Import \(plural)"
                         ))), id: "import") {},
-                        .share(Text(verbatim: context.string("clients.empty.shareLink")), url: url, id: "share")
+                        .share(Text(verbatim: context.string("clients.empty.shareLink")), text: "", id: "share")
                     ]
                 )
             }
