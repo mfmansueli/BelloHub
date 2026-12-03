@@ -44,6 +44,32 @@ struct ImportClientsViewModelSpreadsheetTests {
         #expect(model.selection.count == 2)
     }
 
+    @Test("Rows with an extension or a damaged number stay visible, in the order of the file, and are never imported")
+    func unsureNumbers() async throws {
+        let rig = try ImportViewModelRig(text: [
+            "Nome;Telefone", "Ana;+55 11 98765-4321", "Bia;+55 11 3123-4567 ramal 9", "Carla;5.51199E+12",
+            "\"Dani\";\"+55 11 3123-4567,9\"", "Eva;+55 21 99888-7766"
+        ].joined(separator: "\n"))
+        await rig.model.openSpreadsheet(at: fileURL)
+
+        await rig.model.confirmMapping()
+
+        #expect(rig.model.readyEntries.map(\.displayName) == ["Ana", "Eva"])
+        #expect(rig.model.readyEntries.compactMap(\.client?.phoneE164) == ["+5511987654321", "+5521998887766"])
+        #expect(rig.model.skippedEntries.map(\.displayName) == ["Bia", "Carla", "Dani"])
+        #expect(rig.model.skippedEntries.map(\.issue) == [.phoneExtraText, .phoneSpreadsheet, .phoneExtraText])
+    }
+
+    @Test("A column of damaged numbers with no title is still the phone column")
+    func damagedColumnIsFound() async throws {
+        let rig = try ImportViewModelRig(text: "Ana;5.51199E+12\nBia;5.51198E+12\nCarla;5.52199E+12")
+        await rig.model.openSpreadsheet(at: fileURL)
+        #expect(rig.model.mapping.phone == 1)
+
+        await rig.model.confirmMapping()
+        #expect(rig.model.readyEntries.isEmpty && rig.model.skippedEntries.count == 3, "no phone is lost in silence")
+    }
+
     @Test("Changing a column changes what is imported, and a file with no name column cannot continue")
     func mappingCanBeChanged() async throws {
         let rig = try ImportViewModelRig(text: "A;B\nAna;Bia\nCarla;Dani")

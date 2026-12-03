@@ -31,7 +31,9 @@ struct MailboxRequestCard: View {
         if case .dataRequest(let id, let isDeletion, let name, let phone, let note, let who, let likely, let mismatch)
             = item {
             let progress = mailbox?.dataRequests[id] ?? DataRequestProgress()
-            let tellPhone = who?.phoneE164 ?? (progress.typedPhoneOnFile == true ? phone : nil)
+            // The client's own writing of it may have spaces: a chat opens only with the number itself.
+            let tellPhone = who?.phoneE164
+                ?? (progress.typedPhoneOnFile == true ? PhoneMatcher.app.canonical(phone) : nil)
             AlertCard(
                 icon: .shield, area: .clients,
                 title: Text(isDeletion ? "alerts.mailbox.delete.title" : "alerts.mailbox.copy.title"),
@@ -113,7 +115,7 @@ struct MailboxRequestCard: View {
                 onDeleted: {
                     mailbox?.noteDeletion(
                         itemID: id, serverActions: $0,
-                        typedPhoneOnFile: MailboxClientMatcher.samePhone(typedPhone, who.phoneE164)
+                        typedPhoneOnFile: PhoneMatcher.app.isSame(typedPhone, who.phoneE164)
                     )
                     // I26: the card's lines show it; VoiceOver hears it. Never an Undo: a legal deletion.
                     toasts?.announce(

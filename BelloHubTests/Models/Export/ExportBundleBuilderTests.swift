@@ -65,6 +65,18 @@ struct ExportBundleBuilderTests {
         #expect(CSVTable.escaped("a\nb") == "\"a\nb\"")
     }
 
+    @Test("Her client's phone is written as it is stored, byte for byte, also one the rules refuse now", arguments: [
+        "+5511987654321", "+8109012345678", "+0123456789", "11 98765", "+55 11 98765-4321"
+    ])
+    func phoneAsStored(phone: String) throws {
+        var snapshot = ExportSnapshot()
+        snapshot.clients = [Client(name: "Ana", phoneE164: phone, createdAt: TestClock.now)]
+        let table = builder.clientsTable(snapshot)
+        #expect(table.rows.map { $0[1] } == [phone])
+        let line = try #require(table.text.components(separatedBy: "\r\n").dropFirst().first)
+        #expect(line.hasPrefix("Ana,\(phone),"))
+    }
+
     @Test("Appointments and records carry the client's name, never her id")
     func appointmentsAndRecords() {
         let snapshot = makeSnapshot()

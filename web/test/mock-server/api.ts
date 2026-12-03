@@ -231,7 +231,7 @@ function idsOf(value: unknown, field: string): string[] {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 /** The server's floor (PHONE_MIN_DIGITS, firebase/functions/src/contracts/common.ts): the two change together. */
-const PHONE_MIN_DIGITS = 8;
+const PHONE_MIN_DIGITS = 7;
 const E164 = new RegExp(`^\\+[1-9]\\d{${PHONE_MIN_DIGITS - 1},14}$`);
 
 /** A number someone gives now (the server's NewPhone): E.164 with a calling code that a country uses. */

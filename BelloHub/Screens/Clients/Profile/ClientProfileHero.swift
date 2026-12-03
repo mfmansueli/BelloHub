@@ -171,9 +171,9 @@ struct ClientProfileHero: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Her number as VoiceOver's hint on Message and Call (D138), left to right inside a right-to-left language.
+    /// Her number as VoiceOver's hint on Message and Call (D138). Only spoken, so it carries no direction marks.
     private var phoneHint: String? {
-        client.phoneE164.map(PhoneFormatter.shown)
+        client.phoneE164.map(PhoneFormatter.plain)
     }
 
     private func heroAction(

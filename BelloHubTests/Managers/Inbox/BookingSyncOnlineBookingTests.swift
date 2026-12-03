@@ -67,6 +67,23 @@ struct BookingSyncOnlineBookingTests {
         #expect(writes.suffix(2) == ["resetNoShowCount:\(phone)", "setOnlineBookingStopped:\(phone):false"])
     }
 
+    @Test("A queued phone is sent byte for byte, even one the rules refuse now (P7.5b)", arguments: [
+        "+8109012345678", "+0123456789", "+55 11 98123-4410"
+    ])
+    func oddPhoneIsSentAsItIs(odd: String) async throws {
+        let rig = await started()
+        defer { rig.cleanUp() }
+        rig.sync.setOnlineBookingStopped(phone: odd, stopped: true)
+        await rig.sendQueued()
+        #expect(await rig.repository.writes.contains("setOnlineBookingStopped:\(odd):true"))
+
+        let action = OutboundAction(
+            kind: .setOnlineBookingStopped(phone: odd, stopped: true), createdAt: TestClock.now
+        )
+        let read = try JSONDecoder().decode(OutboundAction.self, from: JSONEncoder().encode(action))
+        #expect(read == action && read.aggregate == "contact:\(odd)")
+    }
+
     @Test("Without a phone there is nothing the server can stop")
     func noPhone() async {
         let rig = await started()

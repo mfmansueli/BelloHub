@@ -7,7 +7,7 @@ import XCTest
 
 /// The client import (4.6), opened from the Clients tab right after setup. The system's contact picker and file
 /// importer cannot be driven by a UI test, so DEBUG launch arguments swap them for fixtures: `-uiContacts four` answers
-/// with four contacts and `-uiSpreadsheet clients` with a CSV of six rows. `-uiRegisteredClients 8` registers eight
+/// with four contacts and `-uiSpreadsheet clients` with a CSV of seven rows. `-uiRegisteredClients 8` registers eight
 /// clients first, so only two free registrations are left.
 @MainActor
 final class ImportClientsUITests: XCTestCase {
@@ -91,6 +91,7 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["importClients.row.row-2"].exists, "Ana Beatriz Costa")
         XCTAssertTrue(app.buttons["importClients.row.row-4"].exists, "the quoted name with a comma is one name")
         XCTAssertFalse(app.buttons["importClients.row.row-5"].exists, "a phone that is not valid is not offered")
+        XCTAssertFalse(app.buttons["importClients.row.row-8"].exists, "a phone with an extension is not offered")
 
         // The new people start selected; the repeated phone is marked and unticked, so the first tap selects all,
         // the second clears and the button says why it is off.
@@ -100,12 +101,13 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertFalse(app.buttons["importClients.importButton"].isEnabled)
         app.tapButton("importClients.selectAllButton")
         XCTAssertTrue(app.buttons["importClients.importButton"].isEnabled)
+        XCTAssertTrue(app.scrollUntilExists(app.element("importClients.skipped.row-8")), "its row stays, with why")
         app.tapButton("importClients.importButton")
 
         let title = app.staticTexts["importClients.result.title"]
         XCTAssertTrue(title.waitToExist(timeout: 5))
         XCTAssertTrue(app.element("importClients.result.duplicates").exists, "the repeated phone is skipped")
-        XCTAssertTrue(app.element("importClients.result.malformed").exists, "two rows could not be read")
+        XCTAssertTrue(app.element("importClients.result.malformed").exists, "three rows could not be read")
         XCTAssertFalse(app.element("importClients.result.blocked").exists, "nothing needed a plan")
 
         app.tapButton("importClients.result.viewClientsButton")

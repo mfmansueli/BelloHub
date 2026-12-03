@@ -152,7 +152,7 @@ type LocaleId = "pt-BR" | "pt-PT" | "es-MX" | "es-419" | "es" | "en" | "en-GB" |
 type Instant   = string;  // ISO-8601, e.g. "2026-10-08T17:30:00.000Z". Responses always use UTC with milliseconds.
                           // Requests accept any ISO-8601 with "Z" or a numeric offset.
 type LocalDate = string;  // "YYYY-MM-DD" in the professional's timeZoneID
-type E164      = string;  // "+5511987654321": "+", then 8 to 15 ASCII digits, the first not 0. The shape of a stored number
+type E164      = string;  // "+5511987654321": "+", then 7 to 15 ASCII digits, the first not 0. The shape of a stored number
 type NewPhone  = E164;    // E164 that also starts with the calling code of a country (a number given now on a public page)
 type Token     = string;  // 22 characters of base64url = 128 random bits
 type Uuid      = string;  // lowercase UUID v4
@@ -171,9 +171,10 @@ type Slug      = string;  // /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/, 3 to 30 chars,
     country uses can still be read, marked, stopped, published and deleted. A stored number is never rewritten.
   - A refusal is `INVALID_ARGUMENT` with the field's path. It comes before any document is read, so it is the same
     whether or not the number belongs to a client, and it uses no allowance.
-  - The floor of 8 digits is `PHONE_MIN_DIGITS` in `contracts/common.ts`. Its copies: `contracts/schemas.json` (generated)
+  - The floor of 7 digits is `PHONE_MIN_DIGITS` in `contracts/common.ts`. Its copies: `contracts/schemas.json` (generated)
     and `BelloHubTests/Resources/ServerContract/schemas.json` (`scripts/sync-server-contract.sh`), this section,
-    `web/test/mock-server/api.ts`. The engine, the links and `PhoneShape` already take 7.
+    `web/test/mock-server/api.ts`, `PhoneShape.digitCount` in the app and the engine. Deploy order: the server takes 7 before
+    an app or a page that sends 7.
 - A data request is sealed: the server never sees its phone, so comparing it with the one on file (D157) happens only in
   the app. No request carries a phone to compare.
 - Email is trimmed and lower-cased by the server.

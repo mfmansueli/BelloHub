@@ -56,10 +56,10 @@ final class ClientWhatsAppViewModel {
 
     /// Why her page cannot show the number in the untouched field; nil when it can, or with none there.
     private var notShownReason: PhoneFailureReason? {
-        guard let stored = phone.stored, !PhoneShape.isCanonical(stored) else { return nil }
+        guard let stored = phone.stored, !ClientWhatsApp.canPublish(stored) else { return nil }
         guard case .failure(let refused) = phoneEditor.phones.parse(
             stored, country: suggestedCountry, purpose: .business
-        ) else { return .unsupportedText }
+        ) else { return PhoneShape.isCanonical(stored) ? .tooShort : .unsupportedText }
         return refused.reason
     }
 
@@ -67,7 +67,10 @@ final class ClientWhatsAppViewModel {
     private var number: Result<String, PhoneFailureReason> {
         if let notShownReason { return .failure(notShownReason) }
         return phoneEditor.number(in: phone).flatMap { number in
-            if let number { .success(number) } else { .failure(.empty) }
+            guard let number else { return .failure(.empty) }
+            // A short line the rules know but her page cannot show yet: never saved and then left out in silence.
+            if phone.stored == nil, !ClientWhatsApp.canPublish(number) { return .failure(.tooShort) }
+            return .success(number)
         }
     }
 
