@@ -99,8 +99,8 @@ struct ClientMergeViewModelTests {
 
         await model.mergeAsync(other)
 
-        #expect(await Wait.until { links.links.map(\.clientID) == [kept.id] })
-        #expect(await Wait.until { responses.newResponses.map(\.clientID) == [kept.id] })
+        #expect(await Wait.untilMain { links.links.map(\.clientID) == [kept.id] })
+        #expect(await Wait.untilMain { responses.newResponses.map(\.clientID) == [kept.id] })
     }
 
     @Test("Choosing another profile forgets the answers given for the first one")

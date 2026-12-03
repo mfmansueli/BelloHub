@@ -12,6 +12,12 @@ import Testing
 @MainActor
 @Suite("ClientDataDeletionService")
 struct ClientDataDeletionServiceTests {
+    /// Whether reading her links fails, which the test changes.
+    @MainActor
+    private final class LinksReading {
+        var fails = true
+    }
+
     private static let phone = "+5511981234410"
 
     private func seed(_ rig: InboxRig, bookingIDs: [String] = ["bk-1", "bk-2"]) async throws -> UUID {
@@ -87,9 +93,9 @@ struct ClientDataDeletionServiceTests {
         let clientID = try await seed(rig)
         let link = makeFormLink(clientID: clientID, createdAt: TestClock.now)
         try await repository.save(link)
-        var fails = true
+        let reading = LinksReading()
         let service = ClientDataDeletionService(vault: rig.vault, queue: rig.queue, readLinks: { repository in
-            if fails { throw VaultRepositoryError.unreadable }
+            if reading.fails { throw VaultRepositoryError.unreadable }
             return try await repository.formLinks()
         })
 
@@ -101,7 +107,7 @@ struct ClientDataDeletionServiceTests {
         #expect(rig.queue.pending.isEmpty)
         #expect(await rig.repository.writes.isEmpty)
 
-        fails = false
+        reading.fails = false
         try await service.deleteClientData(clientID: clientID)
 
         #expect(try await repository.client(id: clientID) == nil)
