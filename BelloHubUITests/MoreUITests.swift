@@ -110,23 +110,27 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(field))
         field.tap()
         XCTAssertTrue(app.element("fieldEditor.catalogName").waitToExist(timeout: 5), "a catalog field's name")
+        app.scrollToAndTap("fieldEditor.optionsRow")
         let first = app.element("fieldEditor.answer.0")
         XCTAssertTrue(first.waitToExist(timeout: 5), "the profession's answers are listed")
         app.scrollAboveBottomBar(first)
         let removed = (first.value as? String) ?? ""
         first.swipeLeft()
         app.tapButton("fieldEditor.answer.0.delete")
+        app.goBack()
         app.tapButton("fieldEditor.saveButton")
-        XCTAssertTrue(app.element("fieldEditor.answer.0").waitToVanish(timeout: 5))
+        XCTAssertTrue(app.element("fieldEditor.optionsRow").waitToVanish(timeout: 5))
 
         // Opened again, the removed answer stays removed and the profession's answers can come back.
         field.tap()
+        app.scrollToAndTap("fieldEditor.optionsRow")
         XCTAssertTrue(app.element("fieldEditor.answer.0").waitToExist(timeout: 5))
         XCTAssertNotEqual(app.element("fieldEditor.answer.0").value as? String, removed)
+        app.goBack()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "in the same sheet")
         // Restoring saves at once and closes the editor.
         app.tapButton("recordTemplate.answers.restore")
-        XCTAssertTrue(app.element("fieldEditor.answer.0").waitToVanish(timeout: 5))
+        XCTAssertTrue(app.element("fieldEditor.optionsRow").waitToVanish(timeout: 5))
 
         // A new field with a name typed asks before Cancel drops it.
         XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))

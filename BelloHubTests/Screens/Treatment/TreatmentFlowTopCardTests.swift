@@ -47,7 +47,7 @@ struct TreatmentFlowTopCardTests {
     func pickingAndLocking() async throws {
         let world = try await makeWorld()
         #expect(world.model.canChangeServiceRow)
-        #expect(world.model.canPickService == !world.model.services.isEmpty)
+        #expect(world.model.canPickService == (world.model.appointment == nil))
     }
 
     @Test("The plan row says No plan when none is chosen")

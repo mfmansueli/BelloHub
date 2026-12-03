@@ -32,7 +32,7 @@ struct RememberWriteSheet: View {
                         .accessibilityIdentifier("rememberWrite.error")
                     }
                     BelloNoteField(
-                        title: Text("rememberAlways.write.label"), text: $text, isSensitive: true,
+                        title: Text("rememberAlways.write.label"), text: $text, showsTitle: false, isSensitive: true,
                         identifier: "rememberWrite.field"
                     )
                     .focused($isFocused)
@@ -42,7 +42,6 @@ struct RememberWriteSheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
-            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("rememberAlways.sheet.title"))
             .navigationBarTitleDisplayMode(.inline)

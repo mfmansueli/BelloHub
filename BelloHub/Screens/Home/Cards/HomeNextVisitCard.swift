@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The one hero card of Home: the visit that is happening or comes next, with the time, who and what, the status, and
-/// what she does next: open the visit (one full-width button; the appointment screen holds everything to know before
-/// she starts since D127 deleted Before you start), tell the client she is late (the link under it, today only).
+/// The one hero card of Home: the visit that is happening or comes next (9A), with the time, who and what, what to
+/// read before it, a chip only when there is something to say (not confirmed, at the client's), and what she does
+/// next: open the visit (one full-width button; the appointment screen holds everything to know before she starts
+/// since D127 deleted Before you start), tell the client she is late (the link under it, today only).
 struct HomeNextVisitCard: View {
     let digest: AgendaDigest
     let visit: AgendaDigest.Visit
@@ -24,13 +25,15 @@ struct HomeNextVisitCard: View {
     private var firstName: String { visit.client?.firstName ?? clientName }
 
     var body: some View {
-        HeroCard(isAnimated: true) {
-            VStack(alignment: .leading, spacing: Spacing.md) {
+        HeroCard(isAnimated: true, padding: Spacing.gutter) {
+            VStack(alignment: .leading, spacing: Spacing.row) {
                 header
                 clientRow
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
-                    AppointmentStatusChip(status: appointment.status)
-                    if appointment.isHomeVisit { HomeVisitChip() }
+                if appointment.status != .confirmed || appointment.isHomeVisit {
+                    FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
+                        if appointment.status != .confirmed { AppointmentStatusChip(status: appointment.status) }
+                        if appointment.isHomeVisit { HomeVisitChip() }
+                    }
                 }
                 if !summaryLines.isEmpty { beforeVisit }
                 actions
@@ -56,15 +59,12 @@ struct HomeNextVisitCard: View {
     /// "Next up · in 25 min" and the time on one line only while both fit whole; otherwise the time under it (ROW-1).
     private var header: some View {
         LabelValueLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-            HStack(spacing: Spacing.sm) {
-                Circle().fill(HeroPalette.glowRose).frame(width: 8, height: 8).accessibilityHidden(true)
-                label
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(HeroPalette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .motionNumber(digest.minutesUntilNext, countsDown: true)
-                    .accessibilityIdentifier("home.next.when")
-            }
+            label
+                .font(Typography.metaStrong)
+                .foregroundStyle(HeroPalette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .motionNumber(digest.minutesUntilNext, countsDown: true)
+                .accessibilityIdentifier("home.next.when")
             Text(verbatim: formatters.time(appointment.startsAt))
                 .font(Typography.title)
                 .foregroundStyle(HeroPalette.ink)
@@ -88,15 +88,29 @@ struct HomeNextVisitCard: View {
         return Text(spoken: LocalizedStringResource("home.next.on", defaultValue: "Next up · \(day)"), locale: locale)
     }
 
+    /// Who and what; it opens the client's record, as drawn (9A).
+    @ViewBuilder
     private var clientRow: some View {
+        if visit.client == nil {
+            clientWords
+        } else {
+            NavigationLink(value: AgendaRoute.clientRecord(clientID: appointment.clientID)) { clientWords }
+                .buttonStyle(.plain)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("home.next.client")
+                .rotorStop(HomeRotorEntries.stopID(appointment.id))
+        }
+    }
+
+    private var clientWords: some View {
         HStack(spacing: Spacing.row) {
-            // 72 pt: the one hero card shows her client's face clearly (PHOTO-1).
-            PhotoAvatar(name: clientName, ownerID: appointment.clientID, size: 72)
+            // 68 pt, as drawn: the one hero card shows her client's face clearly (PHOTO-1).
+            PhotoAvatar(name: clientName, ownerID: appointment.clientID, size: 68)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: clientName)
-                    .font(Typography.subtitle)
+                    .font(Typography.emphasis)
                     .foregroundStyle(HeroPalette.ink)
-                    .accessibilityIdentifier("home.next.client")
+                    .multilineTextAlignment(.leading)
                 Text(
                     verbatim: "\(appointment.serviceName) · \(formatters.minutes(appointment.totalMinutes))",
                     spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
@@ -104,20 +118,21 @@ struct HomeNextVisitCard: View {
                 )
                     .font(Typography.meta)
                     .foregroundStyle(HeroPalette.ink2)
+                    .multilineTextAlignment(.leading)
             }
             Spacer(minLength: 0)
         }
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .rotorStop(HomeRotorEntries.stopID(appointment.id))
     }
 
     /// Two lines of what is important or to remember (allergies always whole), then one about the last time (9A).
-    private var summaryLines: [String] {
-        guard let summary else { return [] }
-        let words = summary.lastWords(in: locale, list: formatters.list).map {
+    private var summaryLines: [String] { (summary?.brief(limit: 2, in: locale) ?? []) + [lastLine].compactMap(\.self) }
+
+    private var lastLine: String? {
+        summary?.lastWords(in: locale, list: formatters.list).map {
             LocalizedStringResource("beforeVisit.lastTime.words", defaultValue: "Last time: \($0)").resolved(in: locale)
         }
-        return summary.brief(limit: 2, in: locale) + [words].compactMap { $0 }
     }
 
     /// Opens the visit, where the summary is whole.
@@ -127,18 +142,20 @@ struct HomeNextVisitCard: View {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
                 Image(icon: summary?.startsWithAlert == true ? .alert : .user)
                     .iconFont(15, weight: .semibold)
+                    .foregroundStyle(alertInk)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                    ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                        let isLast = index == lines.count - 1 && lastLine != nil
                         Text(spoken: line, locale: locale)
-                            .font(Typography.meta)
+                            .font(isLast ? Typography.meta : Typography.metaStrong)
+                            .foregroundStyle(isLast ? HeroPalette.ink2 : alertInk)
                             .multilineTextAlignment(.leading)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .foregroundStyle(HeroPalette.ink)
             .padding(Spacing.row)
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .background(HeroPalette.raised, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
@@ -149,10 +166,12 @@ struct HomeNextVisitCard: View {
         .accessibilityIdentifier("home.next.summary")
     }
 
-    /// A full-width button (D123); the one way into the visit since D127.
+    private var alertInk: Color { summary?.startsWithAlert == true ? HeroPalette.alert : HeroPalette.ink }
+
+    /// A full-width white button (9A); the one way into the visit since D127.
     private var actions: some View {
         NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) { Text("home.next.open") }
-            .buttonStyle(.belloOnHero)
+            .buttonStyle(.belloOnHeroPrimary)
             .accessibilityIdentifier("home.next.open")
     }
 }

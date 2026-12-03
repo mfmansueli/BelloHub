@@ -16,13 +16,13 @@ struct FieldPlaceNotice: View {
     var body: some View {
         layout {
             Image(icon: place.icon)
-                .font(Typography.emphasis)
+                .font(Typography.body)
                 .foregroundStyle(Palette.peachText)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(place.title.localized(in: locale))
                     .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
+                    .foregroundStyle(Palette.peachText)
                 Text(place.meaning.localized(in: locale))
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)

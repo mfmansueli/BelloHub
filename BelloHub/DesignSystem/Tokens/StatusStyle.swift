@@ -18,6 +18,4 @@ struct StatusStyle {
     /// The symbol always leads instead of the dot: a chip that says where or what (D116 "Home visit"), not how a visit
     /// stands, so it never looks like one of the status dots.
     var leadsWithSymbol = false
-    /// Words alone: nothing to tell apart by a dot. Its symbol still shows with Differentiate Without Color.
-    var hasDot = true
 }

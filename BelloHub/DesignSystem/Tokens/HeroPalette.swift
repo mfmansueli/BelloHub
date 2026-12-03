@@ -28,6 +28,11 @@ enum HeroPalette {
     static let ink = Color(hex: 0xFFFFFF)
     /// Secondary text on the hero. A solid color, so no `.opacity` is ever applied to text.
     static let ink2 = Color(hex: 0xD6D6D3)
+    /// An allergy or a sensitivity on the raised block of the hero: its words and its mark.
+    static let alert = Color(hex: 0xFFD9D2)
+    /// The one filled button on the hero (Home's Open) and its label.
+    static let action = Color(hex: 0xF4F4F3)
+    static let onAction = Color(hex: 0x141414)
     /// Quiet chips and secondary buttons on the hero (a lighter graphite).
     static let raised = Color(hex: 0x3A3A3A)
     /// The edge of a chip or a row on the hero: 3:1 over the surface and the glow at its peak (`HeroContrastTests`).

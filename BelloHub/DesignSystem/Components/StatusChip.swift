@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// A 26 pt capsule with a 6 pt dot and a word. Always a word, never color alone; with Differentiate Without Color the
-/// dot becomes the status' symbol, so two chips side by side differ in shape too. A style that is not a status
-/// (`leadsWithSymbol`, the place of a visit) always shows its symbol, at the same size and in the same capsule.
+/// A 26 pt capsule with a word. Always a word, never color alone; with Differentiate Without Color the status' symbol
+/// leads it, so two chips side by side differ in shape too. A style that is not a status (`leadsWithSymbol`, the place
+/// of a visit) always shows its symbol, at the same size and in the same capsule.
 struct StatusChip: View {
     let label: Text
     let style: StatusStyle
@@ -31,8 +31,6 @@ struct StatusChip: View {
                     .font(Typography.caption)
                     .foregroundStyle(style.foreground)
                     .accessibilityHidden(true)
-            } else if style.hasDot {
-                Circle().fill(style.dot).frame(width: 6, height: 6).accessibilityHidden(true)
             }
             label
                 .font(Typography.caption)

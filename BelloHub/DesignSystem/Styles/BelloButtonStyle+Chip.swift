@@ -10,7 +10,7 @@ extension BelloButtonStyle {
     enum ChipLook: Equatable {
         /// The filter chip.
         case plain
-        /// An option picker's saved answer: a chosen one shows a check before its word, always (the prototype).
+        /// Something she keeps with one tap ("Always remember"): a chosen one shows a check before its word, always.
         case checked
         /// "+ New option": a dashed outline and the accent ink, no fill, so it reads as an action at the end of the
         /// options rather than one more option.
@@ -18,7 +18,9 @@ extension BelloButtonStyle {
     }
 
     /// A filter chip: a choice, not an action, so it keeps its own capsule look beside the glass levels (BTN-1).
-    /// 44 pt high, 56 pt (the glove size) under `.controlSize(.large)`. Pressing scales to 0.97 with the selection
+    /// 44 pt high; under `.controlSize(.small)` a 36 pt capsule that still answers in 44 pt, for options inside a card;
+    /// under `.controlSize(.large)` it answers in the 56 pt glove size around the same 44 pt capsule, so
+    /// the rows of a long list of answers stay as close as drawn. Pressing scales to 0.97 with the selection
     /// haptic; both respect Reduce Motion.
     struct ChipStyle: ButtonStyle {
         let selected: Bool
@@ -34,15 +36,13 @@ extension BelloButtonStyle {
                 .font(Typography.metaStrong)
                 .foregroundStyle(ink)
                 .multilineTextAlignment(.center)
-                .padding(.horizontal, Spacing.md)
+                .padding(.horizontal, isSmall ? Spacing.row : Spacing.md)
                 // Wide as well as tall: a one-syllable answer ("रखें") was a 51 pt target in the glove-size flow.
-                .frame(
-                    minWidth: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget,
-                    minHeight: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
-                )
+                .frame(minWidth: target, minHeight: isSmall ? Self.smallHeight : Spacing.touchTarget)
                 .background(fill, in: Capsule())
                 .overlay { border }
-                .contentShape(Capsule())
+                .frame(minHeight: target)
+                .contentShape(Rectangle())
                 .scaleEffect(isPressed && policy.allowsMovement ? Motion.pressScale : 1)
                 .opacity(isPressed && policy.allowsFade ? 0.97 : 1)
                 .animation(policy.allowsMovement ? Motion.ease(Motion.Duration.press) : nil, value: isPressed)
@@ -62,6 +62,14 @@ extension BelloButtonStyle {
             } else {
                 configuration.label
             }
+        }
+
+        static let smallHeight: CGFloat = 36
+
+        private var isSmall: Bool { controlSize <= .small }
+
+        private var target: CGFloat {
+            controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
         }
 
         private var ink: Color {

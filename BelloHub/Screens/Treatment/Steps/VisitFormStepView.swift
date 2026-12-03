@@ -8,7 +8,7 @@ import SwiftUI
 /// "Register visit", the root of the flow, as the approved prototype draws it (VISIT-1, 2026-11-30): who it is for,
 /// with what is important to know; the service and the plan, each with "Change"; "Dictate" and "Use as base" stacked
 /// full width; the photos; then what was done, how it went and the next steps, each field
-/// labeled like the record's own fields, with "Required" on the ones her template needs to finalize. Every change is
+/// labeled like the record's own fields, with "needed" on the ones her template needs to finalize. Every change is
 /// saved as a draft a moment later; "Finalize" is her decision and starts the 24-hour lock. Nothing is required to save
 /// a draft.
 struct VisitFormStepView: View {
@@ -25,6 +25,8 @@ struct VisitFormStepView: View {
     @State private var reuses = false
     @State private var showsAbout = false
     @State private var newField: NewRecordFieldRequest?
+
+    private static let missingAnchor = "visitForm.missing"
 
     var body: some View {
         content
@@ -66,12 +68,14 @@ struct VisitFormStepView: View {
 
     private var form: some View {
         ScrollViewReader { scroll in
-            fields.onChange(of: viewModel.newFieldKey) { _, key in reveal(key, in: scroll) }
+            fields(scroll)
+                .onChange(of: viewModel.newFieldKey) { _, key in reveal(key, in: scroll) }
+                .onChange(of: showsMissing) { _, shows in if shows { revealMissing(in: scroll) } }
         }
         .newRecordField($newField) { field in viewModel.fieldCreated(field) }
     }
 
-    private var fields: some View {
+    private func fields(_ scroll: ScrollViewProxy) -> some View {
         let sections = viewModel.sections
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -81,6 +85,7 @@ struct VisitFormStepView: View {
                 notices
                 actions
                 VisitPhotosSection(viewModel: viewModel)
+                if showsMissing { missingNotice }
                 doneSection(sections)
                 howItWentSection(sections.result)
                 nextSection(sections.guidance)
@@ -95,7 +100,7 @@ struct VisitFormStepView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("treatmentFlow.form")
-        .safeAreaInset(edge: .bottom) { bottomBar }
+        .safeAreaInset(edge: .bottom) { bottomBar(scroll) }
     }
 
     /// Who the visit is for, with what to be careful about and to remember, so it is never missed while she writes
@@ -104,8 +109,7 @@ struct VisitFormStepView: View {
     private var clientHeader: some View {
         if let client = viewModel.client, let summary = viewModel.summary {
             AboutClientStrip(
-                name: client.name, firstName: client.firstName, clientID: client.id, summary: summary,
-                onOpen: { showsAbout = true }
+                firstName: client.firstName, summary: summary, onOpen: { showsAbout = true }
             )
             .belloSheet(isPresented: $showsAbout, onDismiss: viewModel.refreshClient) {
                 AboutClientSheet(
@@ -120,8 +124,9 @@ struct VisitFormStepView: View {
     private var topCard: some View {
         ListCard(dividerInset: Spacing.md) {
             VisitChangeRow(
-                icon: .scissors, title: viewModel.serviceName, subtitle: viewModel.serviceSubtitle,
-                canChange: viewModel.canChangeServiceRow, identifier: "visitForm.servicePicker"
+                icon: .scissors, title: viewModel.serviceRowTitle, subtitle: viewModel.serviceSubtitle,
+                canChange: viewModel.canChangeServiceRow, isUnset: viewModel.asksService,
+                identifier: "visitForm.servicePicker"
             ) { changesService = true }
             if !viewModel.planChoices.isEmpty {
                 VisitChangeRow(
@@ -136,9 +141,6 @@ struct VisitFormStepView: View {
     /// call on its own: the long builder with a method reference in a ternary was "ambiguous use of init".
     @ViewBuilder
     private var notices: some View {
-        if viewModel.showsValidation, !viewModel.missingFieldNames.isEmpty, !viewModel.isFinalized {
-            missingNotice
-        }
         // Level 2 (D125): the lock needs an action, not urgently; the row sends her to the visit's details, where a
         // correction is one tap (WORK-26). What the lock still allows is its VoiceOver hint.
         if viewModel.isLocked {
@@ -163,16 +165,22 @@ struct VisitFormStepView: View {
         }
     }
 
-    /// "Still to fill in: Procedure and Products". The draft is saved either way. A validation line, never a box
-    /// (level 1, D125); each field's "Required" mark turns the same color.
+    private var showsMissing: Bool {
+        viewModel.showsValidation && !viewModel.missingFieldNames.isEmpty && !viewModel.isFinalized
+    }
+
+    /// "Still to fill in: Procedure and Products", right above what was done, where the form scrolls to (10K). The
+    /// draft is saved either way. A validation line, never a box (level 1, D125); each field's "needed" turns the same
+    /// color.
     private var missingNotice: some View {
         let names = viewModel.formatters.list(viewModel.missingFieldNames.map(BidiIsolate.wrap))
         let title = LocalizedStringResource("visitForm.missing.title", defaultValue: "Still to fill in: \(names)")
         let message = LocalizedStringResource("visitForm.required.missing")
         return StatusLine(
             text: Text(verbatim: "\(title.resolved(in: locale)) \(message.resolved(in: locale))"),
-            icon: .alert, tone: .attention
+            icon: .alert, tone: .warning
         )
+        .id(Self.missingAnchor)
         .accessibilityIdentifier("visitForm.missingNotice")
     }
 
@@ -224,7 +232,7 @@ struct VisitFormStepView: View {
     }
 
     @ViewBuilder
-    private var bottomBar: some View {
+    private func bottomBar(_ scroll: ScrollViewProxy) -> some View {
         if viewModel.isLocked {
             FlowBottomBar {
                 Button(action: onCancel) { Text("treatmentFlow.saved.done") }
@@ -233,7 +241,10 @@ struct VisitFormStepView: View {
             }
         } else {
             FlowBottomBar {
-                Button { viewModel.finalizeTapped() } label: {
+                Button {
+                    viewModel.finalizeTapped()
+                    if showsMissing { revealMissing(in: scroll) }
+                } label: {
                     Text(viewModel.isFinalized ? "visitForm.saveChanges" : "visitForm.finalizeShort")
                 }
                 .buttonStyle(.belloPrimary)
@@ -314,6 +325,13 @@ extension VisitFormStepView {
         // After the sheet is gone and the fold is open, so the field has its place.
         Task {
             withAnimation(reduceMotion ? nil : .default) { scroll.scrollTo(key, anchor: .center) }
+        }
+    }
+
+    /// Finalize takes her to what is missing (10K), on the first tap and on every other.
+    private func revealMissing(in scroll: ScrollViewProxy) {
+        Task {
+            withAnimation(reduceMotion ? nil : .default) { scroll.scrollTo(Self.missingAnchor, anchor: .top) }
         }
     }
 

@@ -76,6 +76,10 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(newAppointment.waitToExist(timeout: 5))
         let open = app.buttons["home.next.open"]
         XCTAssertGreaterThan(newAppointment.frame.minY, open.frame.maxY, "the starts are not under the next visit")
+        // 9A: the rest of the day comes between the next visit and the starts.
+        let left = app.buttons["home.rest.left"]
+        XCTAssertTrue(left.waitToExist(timeout: 5), "no rest of the day")
+        XCTAssertLessThan(left.frame.maxY, newAppointment.frame.minY, "the rest of the day is not above the starts")
         XCTAssertGreaterThanOrEqual(registerVisit.frame.minY, newAppointment.frame.maxY, "the starts are not stacked")
         XCTAssertEqual(newAppointment.frame.width, registerVisit.frame.width, accuracy: 1, "the starts differ in width")
         // D127: the card's one way into the visit; Before you start is gone.
@@ -127,7 +131,7 @@ final class HomeUITests: XCTestCase {
         // Camila's visit starts in half an hour: the appointment's pinned button already opens her record (D127).
         app.tapButton("home.next.open")
         XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "no appointment")
-        XCTAssertTrue(app.element("appointment.beforeYouStart").waitToExist(timeout: 10), "no Before you start part")
+        XCTAssertTrue(app.element("appointment.beforeVisit").waitToExist(timeout: 10), "no summary before the visit")
         XCTAssertTrue(app.buttons["appointment.registerVisitButton"].waitToExist(timeout: 10), "no Register visit")
         app.tapButton("appointment.registerVisitButton")
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")

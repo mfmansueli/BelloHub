@@ -90,7 +90,7 @@ struct ClientNoteSheet: View {
                 .textInputAutocapitalization(.never)
                 .focused($focused, equals: item.id)
                 if case .line(let line) = item {
-                    Text(spoken: line.since(formatters: formatters), locale: locale)
+                    Text(spoken: line.since(formatters: formatters, now: Date()), locale: locale)
                         .font(Typography.meta)
                         .foregroundStyle(Palette.ink2)
                         .fixedSize(horizontal: false, vertical: true)

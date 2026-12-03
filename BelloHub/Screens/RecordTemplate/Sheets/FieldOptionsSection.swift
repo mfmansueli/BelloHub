@@ -6,13 +6,15 @@
 import SwiftUI
 
 /// "Options" in the field editor (8E, D130): one list row per option, its words edited in place, as the answers of a
-/// form question; a swipe deletes one, and so does its action for VoiceOver. "Add option" follows. What she writes here
-/// is what the visit form and the client's record offer, and it is listed in "Saved options". The rows are her draft
-/// until she saves; blanks are dropped then.
+/// form question; a swipe deletes one, and so does its action for VoiceOver. "Add option" follows, centered. What she
+/// writes here is what the visit form and the client's record offer, and it is listed in "Saved options". The rows are
+/// her draft until she saves; blanks are dropped then.
 struct FieldOptionsSection: View {
     @Binding var answers: [String]
-    /// Shown under the list instead of the hint, once something is wrong.
+    /// Shown under the list, once something is wrong.
     let error: LocalizedStringKey?
+    /// Off where the screen's own title already says "Options".
+    var showsTitle = true
 
     @FocusState private var focused: Int?
     @Environment(\.locale) private var locale
@@ -21,15 +23,19 @@ struct FieldOptionsSection: View {
         Section {
             ForEach(answers.indices, id: \.self) { index in row(index) }
         } header: {
-            Text("recordField.options.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
+            if showsTitle {
+                Text("recordField.options.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                    .accessibilityAddTraits(.isHeader)
+                    .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
+            }
         } footer: {
-            footer.listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: 0, trailing: 0))
+            problem.listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: 0, trailing: 0))
         }
         Section {
-            Button(action: add) { AddRowLabel(title: "recordField.options.add") }
-                .buttonStyle(.belloRow)
+            Button(action: add) {
+                Label { Text("recordField.options.add") } icon: { Image(icon: .plus) }
+            }
+                .buttonStyle(.belloTertiary)
                 .listRowBackground(Color.clear)
                 .listRowInsets(EdgeInsets())
                 .accessibilityIdentifier("fieldEditor.answers.addButton")
@@ -68,14 +74,12 @@ struct FieldOptionsSection: View {
     }
 
     @ViewBuilder
-    private var footer: some View {
+    private var problem: some View {
         if let error {
             Text(error)
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.coralText)
                 .accessibilityIdentifier("fieldEditor.answers.error")
-        } else {
-            Text("recordField.options.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
     }
 

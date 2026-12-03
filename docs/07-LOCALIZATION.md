@@ -781,8 +781,8 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 
 ### 4.10 Who sees the photos (LANG-30, D143m, translator, decided 2026-12-02)
 
-- **One sentence, five places.** "Only you see each photo until you choose to share it." is the same text in
-  `recordHistory.photos.private`, `visitForm.photos.private` and `clientRecord.documents.sharing.private`, and closes
+- **One sentence, four places.** "Only you see each photo until you choose to share it." is the same text in
+  `recordHistory.photos.private` and `clientRecord.documents.sharing.private`, and closes
   `clientRecord.documents.sharing.consented` and opens `clientRecord.photos.privateNote`. hi starts with the *जब तक … न करें* clause (after the main clause it is English
   order); id *yang bisa melihat*; fr *visible que par vous* and pt-PT *visível para si*, never *vous seul(e)* or *sozinho/a*.
 - **A quoted visibility label is the label itself**, letter for letter, in the app's quotation marks for that language: « »

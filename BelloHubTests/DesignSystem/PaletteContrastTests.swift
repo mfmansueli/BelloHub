@@ -53,6 +53,7 @@ struct PaletteContrastTests {
         text("ink2 on roseWash", Palette.ink2, on: Palette.roseWash),
         text("coralText on roseWash", Palette.coralText, on: Palette.roseWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
+        text("amberText on bg", Palette.amberText, on: Palette.bg),
         text("amberText on surface", Palette.amberText, on: Palette.surface),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),
@@ -64,7 +65,7 @@ struct PaletteContrastTests {
         text("StatusPalette.info", StatusPalette.info.foreground, on: StatusPalette.info.background),
         text("StatusPalette.completed", StatusPalette.completed.foreground, on: StatusPalette.completed.background),
         text("StatusPalette.finalized", StatusPalette.finalized.foreground, on: StatusPalette.finalized.background),
-        text("StatusPalette.fact", StatusPalette.fact.foreground, on: StatusPalette.fact.background),
+        text("StatusPalette.editable", StatusPalette.editable.foreground, on: StatusPalette.editable.background),
         text("StatusPalette.locked", StatusPalette.locked.foreground, on: StatusPalette.locked.background),
         text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background),
         text("StatusPalette.place", StatusPalette.place.foreground, on: StatusPalette.place.background)

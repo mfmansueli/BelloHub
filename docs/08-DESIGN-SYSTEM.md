@@ -75,7 +75,7 @@ One scale, nothing outside it. All through `Font.custom(_:size:relativeTo:)` so 
 | `Typography.caption` | DM Sans | 12 / 600 | `.caption` |
 | `Typography.tabLabel` | DM Sans | 11 / 600 | `.caption2` (system tab bar controls its own label) |
 
-Fraunces letter-spacing −0.015 em at display sizes (`tracking`). Times and durations use monospaced digits (`.monospacedDigit()`). Nothing under 11 pt, no light weights, **no all-caps tracked eyebrows**: section titles are sentence case 20/600. Do not cap Dynamic Type for primary text; cap only dense decorative numerals with `.dynamicTypeSize(...DynamicTypeSize.accessibility2)` and verify layouts reflow (stack vertically) at AX5.
+Fraunces letter-spacing −0.015 em at display sizes (`tracking`). Times and durations use monospaced digits (`.monospacedDigit()`). Nothing under 11 pt, no light weights, **no all-caps tracked eyebrows**: section titles are sentence case 18/600. Do not cap Dynamic Type for primary text; cap only dense decorative numerals with `.dynamicTypeSize(...DynamicTypeSize.accessibility2)` and verify layouts reflow (stack vertically) at AX5.
 
 ## 4. Spacing, radius, elevation
 
@@ -103,8 +103,8 @@ Custom (documented with a "why" comment): `HeroCard` surface, status chips, avat
 
 - **`BelloButtonStyle(variant:)`**: superseded by D107 (BTN-1, 2026-11-28): the native iOS 26 hierarchy, primary prominent glass in `action`, secondary neutral glass, tertiary and link as `roseText` text, destructive neutral glass with a red label and a red prominent final confirmation. DESIGN.md, "Buttons", is the reference. Chips keep their capsule (`ChipStyle(selected:)`).
 - **`Avatar`**: 44 pt circle with a 145° gradient from one of four wash pairs (rose `#F6E4E8→#E8C6CF`, sage `#E6ECE0→#C9D6C0`, sand `#F3E7DA→#E2CDB6`, peach `#FBE9DD→#EDC7B2`), initials 15/600 in the pair's deep text colour, inner 1.5 pt ring white 70 %. Pair chosen by a stable hash of the id. Shows a photo when present.
-- **`StatusChip`**: 26 pt capsule, 6 pt dot, 12.5/600 label. Confirmed = sage; Pending = amber; Next up = rose; Completed = neutral; Needs attention = coral. **Always a word, never colour alone.**
-- **`SectionHeader`**: baseline-aligned title (20/600) + trailing action (14/600 `roseText`), margins 30 top, 12 bottom.
+- **`StatusChip`**: 26 pt capsule, no dot, 12.5/600 label. Confirmed = sage; Pending = amber; Next up = rose; Completed = neutral; Needs attention = coral. **Always a word, never colour alone.**
+- **`SectionHeader`**: baseline-aligned title (18/600) + trailing action (14/600 `roseText`), margins 24 top, 12 bottom.
 - **`ListCard`**: `surface`, hairline, `e1`, radius 24; rows with **inset dividers** starting at the text edge (72 pt leading for avatar rows).
 - **`InsightTile`**: radius 20, wash background, 36 pt white-55 % icon disc, Fraunces numeral 30, label 13; the whole tile is one accessibility element and one tap target.
 - **`HeroCard`**: radius 30, graphite surface, glow, avatar with ring, Fraunces time 40, service line, chips, primary `.onHero` action and quiet secondary. One per key screen (Home next-up, ClientProfile, BeforeYouStart).

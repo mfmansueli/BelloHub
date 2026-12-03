@@ -16,17 +16,21 @@ struct VisitChangeRow: View {
     let subtitle: String?
     /// False on a locked record: the row only reads.
     var canChange = true
+    /// Nothing chosen yet: "Choose" instead of "Change".
+    var isUnset = false
     let identifier: String
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
+    private var actionTitle: Text { Text(isUnset ? "choice.choose" : "visitForm.change") }
+
     var body: some View {
         Button(action: action) {
             HStack(alignment: .center, spacing: Spacing.row) {
                 if !dynamicTypeSize.isAccessibilitySize { IconTile(icon: icon, tint: tint) }
-                LineWithAction(action: canChange ? .word(Text("visitForm.change")) : nil) {
+                LineWithAction(action: canChange ? .word(actionTitle) : nil) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: title)
                             .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -52,7 +56,7 @@ struct VisitChangeRow: View {
         .accessibilityElement(children: .ignore)
         // Spoken without the visual "·" between the day and the time (`SpokenLabel`).
         .accessibilityLabel(Text(verbatim: SpokenLabel.join([title, subtitle], locale: locale)))
-        .accessibilityHint(canChange ? Text("visitForm.change") : Text(verbatim: ""))
+        .accessibilityHint(canChange ? actionTitle : Text(verbatim: ""))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifier)
     }

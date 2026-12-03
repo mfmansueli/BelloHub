@@ -90,7 +90,8 @@ struct FormCompareSheet: View {
             before: points(indicator.previousPoints, range: indicator.previousRange),
             after: points(indicator.points, range: indicator.range),
             beforeTitle: formatters.recentDate(comparison.previousDate, now: Date()),
-            afterTitle: LocalizedStringResource("formReview.compare.now").resolved(in: locale)
+            afterTitle: LocalizedStringResource("formReview.compare.now").resolved(in: locale),
+            look: .outlined
         )
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("formReview.compare.indicator.\(indicator.id.uuidString)")

@@ -7,9 +7,9 @@
 import SwiftUI
 import Testing
 
-/// The appointment screen's parts (D127) in every snapshot cell (`ComponentSnapshot`): the visit's title block with
-/// its chips and plan chip, Before you start (her note for today, the photo reminder, the checks with their steps), the
-/// last visit with what she wrote, the reminder line, and the share fallback row, with long names and words.
+/// The appointment screen's parts (D127) in every snapshot cell (`ComponentSnapshot`): the top card with its chips and
+/// plan chip, Before you start (the photo reminder, the checks with their steps, a signed consent), the last visit
+/// with what she wrote, the action rows, the reminder line, and the share fallback row, with long names and words.
 @MainActor
 @Suite("Appointment snapshots")
 struct AppointmentSnapshotTests {
@@ -33,13 +33,15 @@ struct AppointmentSnapshotTests {
         )
     }
 
-    private static func makeChecklist(_ visit: Appointment) -> PreVisitChecklist {
+    private static func makeChecklist(_ visit: Appointment, consents: [ConsentRecord] = []) -> PreVisitChecklist {
         let service = Service(
             name: visit.serviceName, durationMinutes: 90, remindBeforeAfterPhotos: true, requiresPatchTest: true
         )
         return PreVisitChecklist.make(
-            PreVisitChecklist.Input(client: makeClient(), appointment: visit, service: service), now: TestClock.now,
-            calendar: TestClock.calendar()
+            PreVisitChecklist.Input(
+                client: makeClient(), appointment: visit, service: service, consents: consents
+            ),
+            now: TestClock.now, calendar: TestClock.calendar()
         )
     }
 
@@ -56,15 +58,50 @@ struct AppointmentSnapshotTests {
         ).previousVisit
     }
 
-    @Test("The visit's title block fits in every language, theme, text size and width")
-    func titleBlock() async {
-        await ComponentSnapshot("AppointmentTitleBlock")
+    @Test("The visit's top card fits in every language, theme, text size and width")
+    func topCard() async {
+        await ComponentSnapshot("AppointmentTopCard")
             .state("home visit, late, plan") { context in
-                AppointmentTitleBlock(
-                    appointment: Self.makeVisit(home: true), clientID: UUID(), plan: Self.makePlan(),
-                    formatters: context.formatters, now: TestClock.now
-                )
+                Self.top(Self.makeVisit(home: true), plan: Self.makePlan(), context)
             }
+            .state("first visit") { context in Self.top(Self.makeVisit(), isFirst: true, context) }
+            .sweep()
+    }
+
+    private static func top(
+        _ visit: Appointment, isFirst: Bool = false, plan: PreVisitChecklist.Plan? = nil, _ context: SnapshotContext
+    ) -> some View {
+        let client = makeClient(name: "Maria Aparecida dos Santos")
+        return VStack(spacing: Spacing.row) {
+            AppointmentTopCard(
+                client: client, appointment: visit, isFirstVisit: isFirst, plan: plan, formatters: context.formatters,
+                now: TestClock.now, onOpenClient: {}
+            )
+            AppointmentTopDetails(
+                client: client, appointment: visit, isFirstVisit: isFirst, plan: plan, formatters: context.formatters,
+                now: TestClock.now
+            )
+        }
+        .environment(\.locale, context.locale)
+    }
+
+    @Test("The action rows fit in every language, theme, text size and width")
+    func actions() async {
+        let layouts = [
+            AppointmentActionLayout(
+                primary: .registerVisit, quick: [.complete, .message],
+                secondary: [.runningLate, .reschedule, .noShow, .cancel]
+            ),
+            AppointmentActionLayout(primary: .bookAgain, quick: [.message], secondary: [.undoNoShow])
+        ]
+        await ComponentSnapshot("AppointmentActionsSection")
+            .state("during the visit") { _ in
+                AppointmentActionsSection(layout: layouts[0], isWorking: false, onAction: { _ in })
+            }
+            .state("after a no-show") { _ in
+                AppointmentActionsSection(layout: layouts[1], isWorking: false, onAction: { _ in })
+            }
+            .state("health, consent missing") { _ in AppointmentHealthRow(isConsentMissing: true, onOpen: {}) }
             .sweep()
     }
 
@@ -81,7 +118,7 @@ struct AppointmentSnapshotTests {
             }
             .state("a first visit: the form is offered above") { context in
                 AppointmentBeforeYouStartSection(
-                    checklist: Self.makeChecklist(visit), serviceName: visit.serviceName,
+                    checklist: Self.makeChecklist(visit, consents: [makeConsent()]), serviceName: visit.serviceName,
                     showsPhotoReminder: false, formatters: context.formatters, now: TestClock.now,
                     onRecord: { _ in }, onSendHealthForm: nil, showsHealthForm: false, onOpenHealth: {}
                 )
@@ -109,9 +146,7 @@ struct AppointmentSnapshotTests {
             }
             .state("nothing noted last time") { context in Self.beforeVisitSection(unwritten, context) }
             .state("top of the visit form") { context in
-                AboutClientStrip(
-                    name: "Marina Costa", firstName: "Marina", clientID: UUID(), summary: full, onOpen: {}
-                )
+                AboutClientStrip(firstName: "Marina", summary: full, onOpen: {})
                 .environment(\.locale, context.locale)
             }
             .sweep()

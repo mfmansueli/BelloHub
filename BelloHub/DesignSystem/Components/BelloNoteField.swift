@@ -6,11 +6,10 @@
 import SwiftUI
 
 /// A field for a few lines of free text (a note, an answer in the client's own words): the look of `BelloTextField`
-/// with a minimum of three lines that grows as she types. `BelloTextField` stays one line, which suits names and phone
-/// numbers; this one exists because a note that scrolls sideways cannot be read back.
-/// `title` is also the field's accessibility label; `showsTitle: false` hides it when the screen already shows the
-/// question above. `isSensitive` turns off autocorrection and autocapitalization, so the keyboard never learns
-/// clinical text.
+/// with a minimum of three lines (or `minLines`) that grows as she types. `BelloTextField` stays one line, which suits
+/// names and phone numbers; this one exists because a note that scrolls sideways cannot be read back. `title` is also
+/// the field's accessibility label; `showsTitle: false` hides it when the screen already shows the question above.
+/// `isSensitive` turns off autocorrection and autocapitalization, so the keyboard never learns clinical text.
 ///
 /// The prompt is drawn by the field itself, not by `TextField`: a vertical text field cuts its prompt to the lines it
 /// has, so at the accessibility sizes "Allergies, what to check before…" lost its end (RECORD-3). Drawn behind the
@@ -21,6 +20,8 @@ struct BelloNoteField: View {
     var prompt: LocalizedStringKey?
     var showsTitle = true
     var isSensitive = false
+    /// One for a field that starts as a line and grows as she writes, among many others (the visit form).
+    var minLines = 3
     /// Goes on the text field itself: an identifier on the surrounding stack would overwrite its children's.
     var identifier: String?
     @FocusState private var isFocused: Bool
@@ -34,7 +35,7 @@ struct BelloNoteField: View {
                     .accessibilityHidden(true)
             }
             TextField(text: $text, prompt: Text.spokenPrompt(prompt), axis: .vertical) { title }
-                .lineLimit(3...8)
+                .lineLimit(minLines...8)
                 .wrappingPrompt(prompt.map { Text($0) }, isShown: text.isEmpty)
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)

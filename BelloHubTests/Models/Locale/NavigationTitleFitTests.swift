@@ -53,6 +53,7 @@ struct NavigationTitleFitTests {
         "sessionPlan.newTitle", "tags.editor.addTitle", "tags.editor.editTitle", "treatmentFlow.form.title",
         "treatmentFlow.register.title", "visitDetail.title", "reuseVisit.title", "visitDay.title",
         "organizePhotos.title", "photoCompare.title", "clientPicker.title",
+        "recordField.options.title",
         "recordTemplate.services.title", "recordTemplate.answers.title", "availability.review.title",
         "optionAdd.chip", "waitlist.chooseTime.title", "weekGlance.title", "products.title", "waitlist.title",
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",

@@ -2084,22 +2084,6 @@
    "تعذّرت قراءة مواعيد اليوم."
   ],
   [
-   "appointment.openHealth",
-   "Last row of the pre-visit checks card on the appointment screen: opens the client's Health and consents (D127).",
-   "Open health and consents",
-   "Abrir saúde e consentimentos",
-   "Abrir saúde e consentimentos",
-   "Abrir salud y consentimientos",
-   "Abrir salud y consentimientos",
-   "Apri salute e consensi",
-   "Ouvrir santé et consentements",
-   "Gesundheit und Einwilligungen öffnen",
-   "Sağlık ve onamları aç",
-   "Buka kesehatan dan persetujuan",
-   "स्वास्थ्य और सहमतियाँ खोलें",
-   "فتح الصحة والموافقات"
-  ],
-  [
    "preVisit.contra.noForm",
    "Check line: the service has points she flagged (contraindications) but the client has no health form to compare them with. %@ is the service name.",
    "No health form on record to compare with what you flagged for %@.",
@@ -2180,22 +2164,6 @@
    "لا توجد استمارة صحية بعد."
   ],
   [
-   "preVisit.form.signed",
-   "Check line: the health form was signed. %@ is the date.",
-   "Health form filled in %@.",
-   "Formulário de saúde preenchido em %@.",
-   "Questionário de saúde preenchido em %@.",
-   "Cuestionario de salud llenado el %@.",
-   "Cuestionario de salud rellenado el %@.",
-   "Questionario salute compilato il %@.",
-   "Questionnaire santé rempli le %@.",
-   "Anamnesebogen am %@ ausgefüllt.",
-   "Sağlık formu %@ tarihinde dolduruldu.",
-   "Formulir kesehatan diisi %@.",
-   "स्वास्थ्य फ़ॉर्म %@ को भरा गया।",
-   "عُبّئت الاستمارة الصحية في %@."
-  ],
-  [
    "preVisit.form.due",
    "Check line: the health form is old and due for a review. %@ is the date.",
    "Health form filled in %@. It is time to ask for a review.",
@@ -2226,22 +2194,6 @@
    "Belum ada persetujuan.",
    "अभी तक कोई सहमति नहीं है।",
    "لا توجد موافقة بعد."
-  ],
-  [
-   "preVisit.consent.signed",
-   "Check line: consent signed. %@ is the date.",
-   "Consent signed %@.",
-   "Consentimento assinado em %@.",
-   "Consentimento assinado em %@.",
-   "Consentimiento firmado el %@.",
-   "Consentimiento firmado el %@.",
-   "Consenso firmato il %@.",
-   "Consentement signé le %@.",
-   "Einwilligung am %@ unterschrieben.",
-   "Onam %@ tarihinde imzalandı.",
-   "Persetujuan ditandatangani %@.",
-   "सहमति %@ को हस्ताक्षरित।",
-   "وُقّعت الموافقة في %@."
   ],
   [
    "preVisit.patch.missing",

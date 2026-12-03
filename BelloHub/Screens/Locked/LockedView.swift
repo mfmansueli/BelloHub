@@ -32,7 +32,7 @@ struct LockedView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background { GlowBackdrop() }
+        .background(Palette.bg)
         .belloSheet(isPresented: $showsRestore) {
             if let recoveryKey {
                 RestoreKeySheet(service: recoveryKey) {
@@ -53,7 +53,7 @@ struct LockedView: View {
     private var content: some View {
         VStack(spacing: Spacing.lg) {
             Spacer(minLength: Spacing.xl)
-            BrandMark(size: 64)
+            lockSeal
             VStack(spacing: Spacing.sm) {
                 Text("locked.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
@@ -62,7 +62,6 @@ struct LockedView: View {
                 ScreenIntro("locked.subtitle")
                     .multilineTextAlignment(.center)
             }
-            biometryTile
             if let failure = lock.failure { failureNotice(failure) }
             if lock.failure == .keyMissing, recoveryKey != nil {
                 // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
@@ -82,17 +81,16 @@ struct LockedView: View {
 
     // MARK: - Parts
 
-    private var biometryTile: some View {
-        Image(systemName: tileSymbol)
-            .iconFont(44, weight: .light)
-            .foregroundStyle(Palette.ink)
-            .iconFrame(96)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
-            .belloElevation(.e1, cornerRadius: Radius.hero)
+    private var lockSeal: some View {
+        Image(icon: .lock)
+            .iconFont(34)
+            .foregroundStyle(Palette.peachText)
+            .iconFrame(76)
+            .background(Palette.peachWash, in: Circle())
             .accessibilityHidden(true)
     }
 
-    private var tileSymbol: String {
+    private var biometrySymbol: String {
         switch lock.biometryKind {
         case .faceID: "faceid"
         case .touchID: "touchid"
@@ -106,7 +104,7 @@ struct LockedView: View {
             Button { Task { await lock.unlock() } } label: {
                 HStack(spacing: Spacing.sm) {
                     if lock.biometryKind != .passcodeOnly {
-                        Image(systemName: tileSymbol).accessibilityHidden(true)
+                        Image(systemName: biometrySymbol).accessibilityHidden(true)
                     }
                     Text(unlockTitle)
                 }

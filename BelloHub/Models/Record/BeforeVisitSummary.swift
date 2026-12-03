@@ -14,6 +14,11 @@ struct BeforeVisitSummary: Equatable, Sendable {
         /// The last visit has nothing written.
         case unwritten(Appointment)
 
+        /// There is something to read that day.
+        var isWritten: Bool {
+            if case .written = self { true } else { false }
+        }
+
         var date: Date {
             switch self {
             case .written(let visit): visit.visitDate.date
@@ -107,6 +112,9 @@ struct BeforeVisitSummary: Equatable, Sendable {
         let rest = remember.map(ImportantToKnow.Part.note) + importantRest
         return (alwaysWhole + rest).prefix(limit).map { ImportantToKnow.text(of: $0, in: locale) }
     }
+
+    /// How many of the short version's first lines are allergies and sensitivities.
+    var briefAlerts: Int { alwaysWhole.count }
 
     /// The short version starts with something to be careful about (an allergy or a sensitivity).
     var startsWithAlert: Bool { !alwaysWhole.isEmpty }

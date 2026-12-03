@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The action area at the bottom of a step: the primary button (and a quiet one under it), on the screen's background
-/// with a hairline above. Put it in `safeAreaInset(edge: .bottom)`.
+/// The action area at the bottom of a step: the primary button (and a quiet one under it), on the screen's background,
+/// with no line above it (10B). Put it in `safeAreaInset(edge: .bottom)`.
 struct FlowBottomBar<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -21,7 +21,6 @@ struct FlowBottomBar<Content: View>: View {
         // two-line label ("Foto aufnehmen" at the largest sizes) was squeezed into one line and cut.
         .fixedSize(horizontal: false, vertical: true)
         .background(Palette.bg)
-        .overlay(alignment: .top) { Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true) }
         .motionBar()
     }
 }

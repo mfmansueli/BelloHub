@@ -17,7 +17,7 @@ struct RememberAlwaysFootnote: View {
             ), locale: locale)
             .fixedSize(horizontal: false, vertical: true)
         } icon: {
-            Image(icon: .lock)
+            Image(icon: .user)
         }
         .font(Typography.footnote)
         .foregroundStyle(Palette.ink2)

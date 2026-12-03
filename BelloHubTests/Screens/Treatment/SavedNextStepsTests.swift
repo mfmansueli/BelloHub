@@ -28,11 +28,11 @@ struct SavedNextStepsTests {
             == [.bookReturn, .logReaction])
     }
 
-    @Test("A before and after offers the post first; after a reaction it comes last (D143j)")
+    @Test("A before and after offers the post last: what the client needs goes first (10Q)")
     func createPost() {
         #expect(SavedNextSteps.make(
             hasPair: true, hasBooking: true, offersMarkDone: true, withReaction: false, canRemind: true
-        ) == [.createPost, .sendAftercare, .bookReturn, .markDone])
+        ) == [.sendAftercare, .bookReturn, .markDone, .createPost])
         #expect(SavedNextSteps.make(
             hasPair: true, hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: true
         ) == [.bookReturn, .logReaction, .remindTomorrow, .createPost])

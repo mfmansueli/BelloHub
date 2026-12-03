@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// The photos of this visit, each named by its kind, with "Add photo" and, when there is a "before" and an "after",
-/// a one-tap comparison and "Create post" (D143j). A tap on a photo opens the photo viewer (WORK-11), where she can
-/// zoom, change who can see it and share it; a long press changes its kind (D143d). Photos are private unless she
-/// shared one.
+/// The photos of this visit, on the page (10V), each named by its kind, with "Add photo" and, when there is a "before"
+/// and an "after", a one-tap comparison and "Create post" (D143j), one under the other. A tap on a photo opens the
+/// photo viewer (WORK-11), where she can zoom, change who can see it and share it; a long press changes its kind
+/// (D143d). Photos are private unless she shared one.
 struct VisitPhotosCard: View {
     let photos: [Photo]
     let formatters: Formatters
@@ -23,7 +23,7 @@ struct VisitPhotosCard: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
+        VStack(alignment: .leading, spacing: Spacing.row) {
             SectionHeader("visitDetail.photos", placement: .inline)
             if photos.isEmpty {
                 Text("visitDetail.photos.empty")
@@ -32,7 +32,7 @@ struct VisitPhotosCard: View {
             } else {
                 PhotoTileGrid { ForEach(photos) { photo in tile(photo) } }
             }
-            FittingRow {
+            VStack(spacing: Spacing.sm) {
                 Button(action: onAdd) {
                     Label { Text("visitDetail.photos.add") } icon: { Image(icon: .camera) }
                 }
@@ -49,11 +49,9 @@ struct VisitPhotosCard: View {
                     CreatePostButton(identifier: "visitDetail.createPost", action: onCreatePost)
                 }
             }
-            FooterNote(text: "recordHistory.photos.private", icon: .lock)
+            FooterNote(text: "recordHistory.photos.private", icon: nil)
         }
-        .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitDetail.photosCard")
     }

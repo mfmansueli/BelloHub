@@ -1,43 +1,28 @@
 //
-//  AppointmentTitleBlock.swift
+//  AppointmentChips.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// The visit under the client header (D127, the prototype's "Atendimento" top): the day and time, the service as the
-/// title, the chips (status, home visit, late) and, when the client is in a treatment plan, the plan's chip, which
-/// opens the plan. The plan chip replaced the plan rows of the appointment and of Before you start.
-struct AppointmentTitleBlock: View {
+/// The pills of a visit: how it stands ("First visit" while a first one is confirmed, 9E), at the client's, late, and
+/// the treatment plan it counts for, which is a link.
+struct AppointmentChips: View {
     let appointment: Appointment
+    let isFirstVisit: Bool
     let clientID: UUID
     let plan: PreVisitChecklist.Plan?
     let formatters: Formatters
-    let now: Date
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(spoken: formatters.visitWhen(
-                appointment, now: now, today: LocalizedStringResource("appointment.today").resolved(in: locale),
-                tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)
-            ), locale: locale)
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("appointment.when")
-            Text(
-                verbatim: appointment.serviceName,
-                spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
-                locale: locale
-            )
-            .font(Typography.title)
-            .foregroundStyle(Palette.ink)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier("appointment.service")
-            FlowLayout(spacing: Spacing.row, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                AppointmentStatusChip(status: appointment.status)
+        VStack(alignment: .leading, spacing: 0) {
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                if isFirstVisit, appointment.status == .confirmed {
+                    FirstVisitChip()
+                } else {
+                    AppointmentStatusChip(status: appointment.status)
+                }
                 if appointment.isHomeVisit { HomeVisitChip() }
                 if let late = appointment.lateByMinutes, late > 0, appointment.status.holdsTime {
                     HStack(spacing: Spacing.sm) {
@@ -50,7 +35,6 @@ struct AppointmentTitleBlock: View {
             }
             if let plan { planChip(plan) }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// A chip that is a link: the capsule stays chip-sized, the tap area is 44 pt high.

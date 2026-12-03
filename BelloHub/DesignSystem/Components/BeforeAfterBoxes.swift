@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The two boxes of a change: what it says on the sunken gray, an arrow, and what it will say in an outline. The second
-/// box holds a text or a field she can type in (`BeforeAfterView` is the read-only block).
+/// The two boxes of a change: what it says on the sunken gray, an arrow, and what it will say. The second box holds a
+/// text (`BeforeAfterView` is the read-only block) or a field she can type in.
 struct BeforeAfterBoxes<After: View>: View {
     let beforeTitle: String
     let before: String
@@ -17,6 +17,7 @@ struct BeforeAfterBoxes<After: View>: View {
     var stacks = false
     var isFocused = false
     var beforeIdentifier = ""
+    var look = BeforeAfterView.AfterLook.outlined
     @ViewBuilder let after: After
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -27,7 +28,7 @@ struct BeforeAfterBoxes<After: View>: View {
         BeforeAfterLayout(
             column: column, arrowSide: arrowSide, stacks: stacks || dynamicTypeSize.isAccessibilitySize
         ) {
-            box(beforeTitle) {
+            box(beforeTitle, ink: Palette.ink2) {
                 Text(verbatim: before)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
@@ -38,19 +39,21 @@ struct BeforeAfterBoxes<After: View>: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(beforeIdentifier)
             arrow
-            box(afterTitle) { after }
-                .background(Palette.sunken, in: shape)
-                .overlay { shape.strokeBorder(outline, lineWidth: 1.5) }
+            box(afterTitle, ink: look == .change ? Palette.sageText : Palette.ink2) { after }
+                .background(look == .change ? Palette.sageWash : Palette.sunken, in: shape)
+                .overlay {
+                    if look == .outlined { shape.strokeBorder(outline, lineWidth: 1.5) }
+                }
         }
     }
 
     // MARK: - Parts
 
-    private func box(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+    private func box(_ title: String, ink: Color, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(verbatim: title)
                 .font(Typography.footnoteStrong)
-                .foregroundStyle(Palette.ink2)
+                .foregroundStyle(ink)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             content()

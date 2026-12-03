@@ -12,9 +12,10 @@ import SwiftUI
 /// 1. **Primary** (`.belloPrimary`): prominent glass (`.glassProminent`) in `Palette.action` with the `onAction` label.
 ///    At most one per screen or sheet.
 /// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
-///    border.
+///    border. The hero's one main button (`.belloOnHeroPrimary`, Home's Open) is the primary level in white (9A).
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
-///    text only in `roseText`, for light actions (See all, Skip, Not now, links).
+///    text only in `roseText`, for light actions (See all, Skip, Not now, links); red with `role: .destructive`, where
+///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.
 /// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
 ///    opens the confirmation); `.belloDestructiveConfirm` is the prominent red glass of the final confirmation only.
 ///
@@ -36,6 +37,8 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
         case link
         /// Secondary on the dark hero surface: neutral glass kept dark in both appearances, hero ink label.
         case onHero
+        /// The hero card's main button: prominent glass in the hero's white with a dark label.
+        case onHeroPrimary
         /// First step of a destructive action: neutral glass, red label.
         case destructive
         /// Final confirmation of a destructive action: prominent red glass, white label.
@@ -63,10 +66,11 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloTertiary: BelloButtonStyle { BelloButtonStyle(variant: .tertiary) }
     static var belloLink: BelloButtonStyle { BelloButtonStyle(variant: .link) }
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
+    static var belloOnHeroPrimary: BelloButtonStyle { BelloButtonStyle(variant: .onHeroPrimary) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
-    /// One of her saved answers in an option picker: a chosen one shows a check before its word, as in the prototype.
+    /// Something she keeps with one tap: a chosen one shows a check before its word (10R).
     static func belloOptionChip(selected: Bool) -> BelloButtonStyle {
         BelloButtonStyle(variant: .chip(selected: selected, look: .checked))
     }
@@ -177,7 +181,7 @@ extension BelloButtonStyle {
         }
 
         private var isProminent: Bool {
-            variant == .primary || variant == .destructiveConfirm
+            variant == .primary || variant == .onHeroPrimary || variant == .destructiveConfirm
         }
 
         /// The tertiary text button keeps the 56 pt row it always had under a primary; the glass levels get their
@@ -210,15 +214,20 @@ extension BelloButtonStyle {
             switch variant {
             case .primary: Palette.onAction
             case .secondary, .chip: Palette.ink
-            case .tertiary, .link: Palette.roseText
+            case .tertiary, .link: configuration.role == .destructive ? Palette.coralText : Palette.roseText
             case .onHero: HeroPalette.ink
+            case .onHeroPrimary: HeroPalette.onAction
             case .destructive: Palette.coralText
             case .destructiveConfirm: Palette.onDestructive
             }
         }
 
         private var prominentTint: Color {
-            variant == .destructiveConfirm ? Palette.destructiveFill : Palette.action
+            switch variant {
+            case .destructiveConfirm: Palette.destructiveFill
+            case .onHeroPrimary: HeroPalette.action
+            default: Palette.action
+            }
         }
 
         /// Reduce Transparency: the glass levels become opaque fills, each pair measured by the contrast tests.
@@ -227,6 +236,7 @@ extension BelloButtonStyle {
             case .primary: Palette.action
             case .destructiveConfirm: Palette.destructiveFill
             case .onHero: HeroPalette.raised
+            case .onHeroPrimary: HeroPalette.action
             default: Palette.surface
             }
         }

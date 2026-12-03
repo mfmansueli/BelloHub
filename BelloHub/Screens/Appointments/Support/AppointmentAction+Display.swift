@@ -15,6 +15,23 @@ extension AppointmentAction {
         Self.icons[self] ?? .chat
     }
 
+    /// The tile of its row: green to talk, rose to book, slate for the rest (9C).
+    var tint: IconTile.Tint {
+        switch self {
+        case .message, .complete: .sage
+        case .reschedule, .bookAgain, .registerVisit, .continueRecord, .openRecord: .rose
+        default: .peach
+        }
+    }
+
+    /// The row opens a sheet or a screen; the others act at once.
+    var opensSomething: Bool {
+        switch self {
+        case .complete, .undoComplete, .undoNoShow, .undoCancel: false
+        default: true
+        }
+    }
+
     /// No-show and Cancel open a sheet that confirms a destructive step.
     var isDestructive: Bool {
         self == .noShow || self == .cancel
@@ -33,7 +50,7 @@ extension AppointmentAction {
 
     private static let icons: [AppointmentAction: Icon] = [
         .complete: .check, .message: .chat, .runningLate: .clock, .reschedule: .calendar, .noShow: .alert,
-        .cancel: .close, .registerVisit: .compose, .continueRecord: .compose, .openRecord: .document,
+        .cancel: .close, .registerVisit: .pencil, .continueRecord: .pencil, .openRecord: .document,
         .bookAgain: .calendar, .undoComplete: .history, .undoNoShow: .history, .undoCancel: .history
     ]
 }

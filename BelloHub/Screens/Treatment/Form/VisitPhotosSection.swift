@@ -45,10 +45,12 @@ struct VisitPhotosSection: View {
                 }
                 .accessibilityElement(children: .combine)
             }
-            Text(viewModel.hasPhotoConsent ? "treatmentFlow.photos.consent.signed" : "visitForm.photos.private")
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("treatmentFlow.photos.consent")
+            if viewModel.hasPhotoConsent {
+                Text("treatmentFlow.photos.consent.signed")
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("treatmentFlow.photos.consent")
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("treatmentFlow.photos")
@@ -94,7 +96,7 @@ struct VisitPhotosSection: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 DataImage(data: photo.data.thumbnail)
                     .frame(width: Self.tileWidth, height: Self.tileHeight)
-                    .clipShape(RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+                    .clipShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                 Text(photo.photo.kind.title).font(Typography.footnoteStrong).foregroundStyle(Palette.ink)
             }
         }

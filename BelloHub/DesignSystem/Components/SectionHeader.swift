@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The one section header of the app (D139a): a sentence-case title in `Typography.section` (20/600, `ink`, a heading
+/// The one section header of the app (D139a): a sentence-case title in `Typography.section` (18/600, `ink`, a heading
 /// for VoiceOver's rotor) and, at its trailing end, either an action (Edit, Book, New field: `.belloLink`, 44 pt) or a
 /// note (a count, "Only you", a date: `footnote` `ink2`, with an optional icon). The title and its end share the line
 /// only while both fit whole; otherwise the end goes under the title (`LabelValueLayout`, ROW-1). Every screen's
@@ -24,7 +24,7 @@ struct SectionHeader: View {
 
     /// Where the header sits, which decides its outer spacing only.
     enum Placement {
-        /// A section of a scrolling page: 30 pt above, 12 pt below (`Spacing.section`, `Spacing.row`).
+        /// A section of a scrolling page: 24 pt above, 12 pt below (`Spacing.section`, `Spacing.row`).
         case page
         /// Spaced by what holds it (a stack with its own spacing, a card, a native list's section header): none.
         case inline
@@ -70,6 +70,8 @@ struct SectionHeader: View {
                 .buttonStyle(.belloLink)
                 .disabled(isDisabled)
                 .accessibilityIdentifier(identifier ?? "")
+                // The 44 pt target reaches past the line; the header stays one line high, with or without an action.
+                .padding(.vertical, -Spacing.sm)
         case let .note(text, icon, identifier):
             Group {
                 if let icon {

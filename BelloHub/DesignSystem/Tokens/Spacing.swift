@@ -16,7 +16,7 @@ enum Spacing {
     static let gutter: CGFloat = 20
     static let lg: CGFloat = 24
     /// Between the sections of a screen.
-    static let section: CGFloat = 30
+    static let section: CGFloat = 24
     static let xl: CGFloat = 32
     /// Minimum touch target (CLAUDE.md section 5).
     static let touchTarget: CGFloat = 44

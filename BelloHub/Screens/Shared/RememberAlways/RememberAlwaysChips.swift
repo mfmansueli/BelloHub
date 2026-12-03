@@ -16,7 +16,8 @@ struct RememberAlwaysChips: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+            // The capsules are 36 pt high inside 44 pt targets, so the rows need no space of their own.
+            FlowLayout(spacing: Spacing.sm, lineSpacing: 0, wrapsLongChildren: true) {
                 ForEach(viewModel.candidates) { candidate in
                     let isOn = viewModel.isRemembered(candidate)
                     Button { viewModel.tap(candidate) } label: { Text(verbatim: candidate.value) }
@@ -30,6 +31,7 @@ struct RememberAlwaysChips: View {
                 .buttonStyle(.belloAddChip)
                 .accessibilityIdentifier("rememberAlways.write")
             }
+            .controlSize(.small)
             status
         }
         .task { await viewModel.load() }
@@ -41,8 +43,9 @@ struct RememberAlwaysChips: View {
     @ViewBuilder
     private var status: some View {
         if viewModel.failed != nil, !writes {
-            VStack(alignment: .leading, spacing: 0) {
+            line {
                 StatusLine(text: Text("rememberAlways.failed"), icon: .alert, tone: .attention)
+                    .frame(minHeight: Spacing.touchTarget)
                     .accessibilityIdentifier("rememberAlways.failed")
                 Button { viewModel.retry() } label: { Text("clientProfile.error.retry") }
                     .buttonStyle(.belloLink)
@@ -50,25 +53,29 @@ struct RememberAlwaysChips: View {
                     .accessibilityIdentifier("rememberAlways.retry")
             }
         } else if viewModel.lastLine != nil {
-            VStack(alignment: .leading, spacing: 0) {
+            line {
                 StatusLine(
                     text: Text(spoken: LocalizedStringResource(
                         "rememberAlways.done", defaultValue: "It's now in About \(firstName)."
                     ), locale: locale),
-                    icon: .check
+                    icon: .check, tone: .info
                 )
+                .frame(minHeight: Spacing.touchTarget)
                 .accessibilityIdentifier("rememberAlways.done")
-                FlowLayout(spacing: Spacing.lg, lineSpacing: 0) {
-                    Button { viewModel.undo() } label: { Text("toast.action.undo") }
+                Button { viewModel.undo() } label: { Text("toast.action.undo") }
+                    .buttonStyle(.belloLink)
+                    .accessibilityIdentifier("rememberAlways.undo")
+                if let onSee {
+                    Button(action: onSee) { Text("rememberAlways.see") }
                         .buttonStyle(.belloLink)
-                        .accessibilityIdentifier("rememberAlways.undo")
-                    if let onSee {
-                        Button(action: onSee) { Text("rememberAlways.see") }
-                            .buttonStyle(.belloLink)
-                            .accessibilityIdentifier("rememberAlways.see")
-                    }
+                        .accessibilityIdentifier("rememberAlways.see")
                 }
             }
         }
+    }
+
+    /// What happened and what she can do about it, on one line while they fit (10R, 10U).
+    private func line(@ViewBuilder _ content: () -> some View) -> some View {
+        FlowLayout(spacing: Spacing.sm, lineSpacing: 0, wrapsLongChildren: true) { content() }
     }
 }

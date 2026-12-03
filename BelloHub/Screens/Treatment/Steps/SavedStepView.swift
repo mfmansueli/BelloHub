@@ -27,14 +27,14 @@ struct SavedStepView: View {
 
     var body: some View {
         ScrollView {
-            StaggeredStack(spacing: Spacing.lg) {
+            StaggeredStack(spacing: Spacing.md) {
                 header
                 if let remember, let client = viewModel.client {
                     RememberAlwaysCard(
                         viewModel: remember, firstName: client.firstName, onSee: { showsAbout = true }
                     )
                 }
-                VStack(alignment: .leading, spacing: Spacing.row) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     SectionHeader("visitForm.section.next", placement: .inline)
                     ListCard(dividerInset: Spacing.md) {
                         ForEach(steps, id: \.self) { step in row(step) }
@@ -75,7 +75,7 @@ struct SavedStepView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(spoken: meta, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: meta, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
             // The visit is saved: the one confirmation the clinical steps allow (docs/09-MOTION.md section 3.6), said
             // to VoiceOver as the screen opens; it never delays the rows below.
@@ -150,7 +150,7 @@ struct SavedStepView: View {
                 if let id = viewModel.visitAppointmentID { onBook(.message(appointmentID: id, suggested: .aftercare)) }
             }
         case .bookReturn:
-            SavedStepRow(icon: .calendar, tint: .peach, title: Text("visitForm.saved.book"), subtitle: returnDetail,
+            SavedStepRow(icon: .calendar, tint: .rose, title: Text("visitForm.saved.book"), subtitle: returnDetail,
                     identifier: "treatmentFlow.next.bookButton") {
                 onBook(.newAppointment(
                     clientID: viewModel.clientID, startsAt: viewModel.suggestedDate(calendar: calendar),
@@ -212,7 +212,7 @@ struct SavedStepView: View {
     // MARK: - Summary
 
     private var recap: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(
                 "visitForm.saved.summary",
                 trailing: .action(Text("visitForm.saved.openVisit"), identifier: "treatmentFlow.saved.historyButton") {

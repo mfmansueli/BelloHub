@@ -5,34 +5,48 @@
 
 import SwiftUI
 
-/// The visit's other actions, under its content, in the order `AppointmentActionRules` gives: one group of
-/// full-width buttons one above the other (the owner chose stacked buttons over tiles, D123, D127), all in the same
-/// secondary look; No-show and Cancel take its destructive tone, since their sheets confirm a destructive step
-/// (VISIT-2 item 44, D140d: three looks in one group read as three kinds of thing). The main action is not here:
-/// `AppointmentPrimaryBar` pins it to the bottom. It decides nothing: it draws the layout it is given and reports
-/// the tap.
+/// The visit's other actions, under its content, in the order `AppointmentActionRules` gives (9C): the safe ones as
+/// rows of one card with their icon tile, then No-show and Cancel as red words, since their sheets confirm a
+/// destructive step. The main action is not here: `AppointmentPrimaryBar` pins it to the bottom. It decides nothing:
+/// it draws the layout it is given and reports the tap.
 struct AppointmentActionsSection: View {
     let layout: AppointmentActionLayout
     let isWorking: Bool
     let onAction: (AppointmentAction) -> Void
 
     var body: some View {
-        if !actions.isEmpty {
-            VStack(spacing: Spacing.sm) {
-                ForEach(actions, id: \.self) { action in
-                    Button(role: action.isDestructive ? .destructive : nil) { onAction(action) } label: {
-                        Label { Text(action.title) } icon: { Image(icon: action.icon) }
+        VStack(spacing: Spacing.sm) {
+            if !safe.isEmpty {
+                ListCard {
+                    ForEach(safe, id: \.self) { action in
+                        button(action) {
+                            SettingsRow(
+                                icon: action.icon, tint: action.tint, title: Text(action.title),
+                                showsChevron: action.opensSomething
+                            )
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(action.isDestructive ? .belloDestructive : .belloSecondary)
-                    .disabled(isWorking)
-                    .accessibilityIdentifier("appointment.\(action.rawValue)Button")
+                }
+            }
+            VStack(spacing: 0) {
+                ForEach(destructive, id: \.self) { action in
+                    button(action) { Text(action.title) }.buttonStyle(.belloTertiary)
                 }
             }
         }
+        .disabled(isWorking)
     }
 
-    /// The quick ones first, then the rest, with the destructive ones last so a slip lands on a safe button.
-    private var actions: [AppointmentAction] {
-        layout.quick + layout.secondary.filter { !$0.isDestructive } + layout.secondary.filter(\.isDestructive)
+    private func button(_ action: AppointmentAction, @ViewBuilder label: () -> some View) -> some View {
+        Button(role: action.isDestructive ? .destructive : nil, action: { onAction(action) }, label: label)
+            .accessibilityIdentifier("appointment.\(action.rawValue)Button")
     }
+
+    /// The quick ones first, then the rest.
+    private var safe: [AppointmentAction] {
+        layout.quick + layout.secondary.filter { !$0.isDestructive }
+    }
+
+    private var destructive: [AppointmentAction] { layout.secondary.filter(\.isDestructive) }
 }

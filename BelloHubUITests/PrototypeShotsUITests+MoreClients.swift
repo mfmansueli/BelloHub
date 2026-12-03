@@ -20,9 +20,6 @@ extension PrototypeShotsUITests {
             screen.settings("more.recordFieldsRow")
             guard screen.segment("recordTemplate.tabs", 1) else { return }
             screen.shot("MA-41", prefix: "recordTemplate.field.")
-            screen.tap("recordTemplate.editButton")
-            screen.shot("MA-108", prefix: "recordTemplate.field.")
-            screen.tap("recordTemplate.editButton")
             screen.tap(prefix: "recordTemplate.field.")
             screen.shot("MA-43", "fieldEditor.catalogName")
         }
