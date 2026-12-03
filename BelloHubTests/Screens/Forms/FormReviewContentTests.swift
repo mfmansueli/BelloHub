@@ -48,8 +48,8 @@ struct FormReviewContentTests {
         #expect(result.ranges.map(\.name) == ["R1", "R2", "R3"])
         #expect(result.ranges.map(\.lower) == [0, 4, 8])
         #expect(result.ranges.map(\.upper) == [3, 7, nil])
-        #expect(result.counted.map(\.answer) == ["Tight and flaky", "Forehead", "Cheeks", "Yes"])
-        #expect(result.counted.map(\.points) == [2, 1, 1, 3])
+        #expect(result.counted.map(\.answer) == ["Tight and flaky", "Forehead, Cheeks", "Yes"])
+        #expect(result.counted.map(\.points) == [2, 2, 3], "one row per question, its answers together")
     }
 
     @Test func herTextForTheRangeShowsOnlyWhenSheWroteOne() throws {
@@ -126,5 +126,7 @@ struct FormReviewContentTests {
         #expect(comparison.rows.map(\.before) == ["A bit tight", "Cheeks", "No", nil, nil])
         #expect(comparison.rows.map(\.after) == ["Tight and flaky", "Forehead, Cheeks", "Yes", nil, nil])
         #expect(comparison.rows.map(\.isSame) == [false, false, false, true, true])
+        #expect(comparison.changedRows.map(\.id) == [10, 20, 30].map(makeID))
+        #expect(comparison.sameRows.map(\.id) == [40, 50].map(makeID))
     }
 }

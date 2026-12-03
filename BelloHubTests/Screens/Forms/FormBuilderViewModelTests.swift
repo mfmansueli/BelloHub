@@ -32,7 +32,7 @@ struct FormBuilderViewModelTests {
     func saveNew() async {
         let forms = makeService()
         var saved: CustomForm?
-        let viewModel = FormBuilderViewModel(draft: makeSkinForm(), forms: forms) { saved = $0 }
+        let viewModel = FormBuilderViewModel(draft: makeSkinForm(), forms: forms, onSaved: { saved = $0 })
         await viewModel.saveNow()
         #expect(viewModel.didSave)
         #expect(!viewModel.isNew)

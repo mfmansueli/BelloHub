@@ -120,4 +120,28 @@ struct FormsServiceTests {
         #expect(draft.templateKey == first.key)
         #expect(draft.formID != first.form.formID)
     }
+
+    @Test("Archiving leaves the list and the send sheet's forms, keeps the version, and bringing back undoes it")
+    func archive() async throws {
+        let service = makeService()
+        try await service.save(makeSkinForm())
+        try await service.setArchived(true, formID: makeID(1))
+        #expect(service.active.isEmpty && service.archived.map(\.formID) == [makeID(1)])
+        #expect(service.form(makeID(1))?.version == 1)
+        try await service.setArchived(false, formID: makeID(1))
+        #expect(service.active.count == 1 && service.archived.isEmpty)
+    }
+
+    @Test("A duplicate takes the next free name among her forms and drafts")
+    func duplicate() async throws {
+        let service = makeService()
+        try await service.save(makeSkinForm())
+        let first = service.duplicateDraft(of: makeSkinForm())
+        #expect(first.title == "Skin follow-up 2")
+        try await service.keep(CustomFormDraft(
+            form: first, baseVersion: nil, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+        ))
+        #expect(service.duplicateDraft(of: makeSkinForm()).title == "Skin follow-up 3")
+        #expect(service.forms.count == 1, "a draft is not a form")
+    }
 }

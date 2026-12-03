@@ -10,61 +10,88 @@ import Testing
 @MainActor
 @Suite("FormsLibraryViewModel")
 struct FormsLibraryViewModelTests {
+    private let repository = InMemoryClientRecordRepository()
+
     private func makeViewModel(
-        hasPro: Bool, repository: InMemoryClientRecordRepository = InMemoryClientRecordRepository()
+        hasPro: Bool = true, isKnown: Bool = true, responses: FormResponseService? = nil, toasts: ToastService? = nil
     ) -> FormsLibraryViewModel {
         let forms = FormsService(
-            repository: repository, access: { FormsAccess(hasPro: hasPro) }, now: { formsNow }
+            repository: repository, access: { FormsAccess(hasPro: hasPro, isKnown: isKnown) }, now: { formsNow }
         )
-        return FormsLibraryViewModel(forms: forms, professions: { [.esthetician] }, localization: .en)
+        return FormsLibraryViewModel(
+            forms: forms, professions: { [.esthetician] }, localization: .en, responses: responses, toasts: toasts
+        )
     }
 
-    @Test("Create opens the New form sheet with Pro and the Pro sheet without")
-    func create() {
-        let pro = makeViewModel(hasPro: true)
-        pro.create()
-        #expect(pro.showsNewForm && !pro.showsPro)
-        let free = makeViewModel(hasPro: false)
-        free.create()
-        #expect(free.showsPro && !free.showsNewForm)
-    }
-
-    @Test("Use makes her own copy of a template in the builder; without Pro it opens the Pro sheet")
-    func useTemplate() throws {
-        let pro = makeViewModel(hasPro: true)
-        let template = try #require(pro.templates.first)
-        pro.use(template)
-        #expect(pro.builder?.draft.templateKey == template.key)
-        #expect(pro.builder?.draft.formID != template.form.formID)
-        let free = makeViewModel(hasPro: false)
-        free.use(template)
-        #expect(free.builder == nil && free.showsPro)
-    }
-
-    @Test("What she picks in the New form sheet opens once the sheet has gone")
-    func pickThenOpen() {
-        let viewModel = makeViewModel(hasPro: true)
-        viewModel.create()
-        viewModel.pick(nil)
-        #expect(!viewModel.showsNewForm)
-        #expect(viewModel.builder == nil)
-        viewModel.newFormSheetDismissed()
-        #expect(viewModel.builder?.draft.questions.isEmpty == true)
-        viewModel.builder = nil
-        viewModel.newFormSheetDismissed()
-        #expect(viewModel.builder == nil)
-    }
-
-    @Test("Her forms load and stay open without Pro")
-    func loadsWithoutPro() async throws {
-        let repository = InMemoryClientRecordRepository()
+    @Test("Her forms, drafts and archived ones are told apart, with or without Pro")
+    func loads() async throws {
         try await repository.save(makeSkinForm())
-        let viewModel = makeViewModel(hasPro: false, repository: repository)
+        let old = CustomForm(formID: makeID(2), title: "Old", questions: [makeQuestion(10)], createdAt: formsNow)
+        try await repository.save(CustomFormRules.archived(old, at: formsNow))
+        await repository.save(makeDraft(makeID(90), title: "Half done"))
+        let viewModel = makeViewModel(hasPro: false)
         await viewModel.load()
         #expect(viewModel.errorMessage == nil)
         #expect(viewModel.yours.map(\.formID) == [makeID(1)])
-        let form = try #require(viewModel.yours.first)
-        viewModel.open(form)
-        #expect(viewModel.builder?.draft.formID == makeID(1))
+        #expect(viewModel.drafts.map(\.id) == [makeID(90)])
+        #expect(viewModel.archivedCount == 1 && !viewModel.isEmpty)
+        #expect(viewModel.planEnded)
+    }
+
+    @Test("A plan not known yet is never said to have ended")
+    func unknownPlan() async throws {
+        try await repository.save(makeSkinForm())
+        let viewModel = makeViewModel(hasPro: false, isKnown: false)
+        await viewModel.load()
+        #expect(!viewModel.planEnded)
+    }
+
+    @Test("A form opens its own page, never the builder")
+    func opens() {
+        let viewModel = makeViewModel()
+        viewModel.open(makeSkinForm())
+        #expect(viewModel.host.route == .page(formID: makeID(1)) && viewModel.host.builder == nil)
+    }
+
+    @Test("Counts that could not be read are unknown, and said once")
+    func unknownCounts() async throws {
+        try await repository.save(makeSkinForm())
+        let responses = FormResponseService(source: { nil }, now: { formsNow })
+        let viewModel = makeViewModel(responses: responses)
+        await viewModel.load()
+        #expect(viewModel.countsFailed)
+        #expect(viewModel.responses(for: makeSkinForm()) == nil)
+    }
+
+    @Test("Archiving takes the form out of the list and keeps its versions and answers")
+    func archives() async throws {
+        try await repository.save(makeSkinForm(usedAt: formsNow))
+        _ = await repository.importFormResponse(makeFormResponse())
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        viewModel.actions(for: makeSkinForm()).archive()
+        #expect(viewModel.archiving?.formID == makeID(1))
+        await viewModel.archiveNow(makeSkinForm())
+        #expect(viewModel.yours.isEmpty && viewModel.archivedCount == 1)
+        #expect(await repository.customForms().count == 1)
+        #expect(await repository.formResponses(for: makeID(500)).count == 1)
+    }
+
+    @Test("Discarding a draft removes only the draft")
+    func discards() async throws {
+        try await repository.save(makeSkinForm())
+        await repository.save(makeDraft(makeID(90), title: "Half done"))
+        let viewModel = makeViewModel()
+        await viewModel.load()
+        await viewModel.discardNow(try #require(viewModel.drafts.first))
+        #expect(viewModel.drafts.isEmpty && viewModel.yours.count == 1)
+        #expect(await repository.customFormDrafts().isEmpty)
+    }
+
+    private func makeDraft(_ id: UUID, title: String) -> CustomFormDraft {
+        CustomFormDraft(
+            form: CustomForm(formID: id, title: title, createdAt: formsNow), baseVersion: nil, openQuestion: nil,
+            openIndicator: nil, updatedAt: formsNow
+        )
     }
 }
