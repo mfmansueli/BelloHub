@@ -13,7 +13,7 @@ import XCTest
 /// It proves nothing: a step it cannot reach is written to `missed-<area>.txt` in the same folder and the walk goes
 /// on, so one run keeps every picture it can. Skipped unless the folder is set.
 @MainActor
-final class PrototypeShotsUITests: XCTestCase {
+class PrototypeShotsUITests: XCTestCase {
     static let locale = "pt-BR"
     static let treatmentFlow = [
         "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiCamera", "scripted"

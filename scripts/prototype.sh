@@ -28,12 +28,22 @@ usage() {
 # that made no picture at all stops here.
 capture_app() {
     local ids=()
+    local names=()
     local name
     local flags=()
     for name in "$@"; do
-        if [[ "$name" == -* ]]; then flags+=("$name"); else ids+=("$CLASS/$name"); fi
+        if [[ "$name" == -* ]]; then flags+=("$name"); else names+=("$name"); fi
     done
-    if [[ ${#ids[@]} -eq 0 ]]; then ids=("$CLASS"); fi
+    if [[ ${#names[@]} -eq 0 ]]; then
+        while read -r name; do names+=("$name"); done < <(sed -nE 's/^    func (test[A-Za-z]+)\(\).*/\1/p' "$ROOT/BelloHubUITests/PrototypeShotsUITests.swift")
+    fi
+    # Two simulators: every other walk goes to the second class (see PrototypeShotsSecondUITests).
+    if [[ ${#names[@]} -gt 1 ]]; then flags+=(--parallel 2); fi
+    local second=0
+    for name in "${names[@]}"; do
+        if [[ $second -eq 1 ]]; then ids+=("${CLASS/PrototypeShotsUITests/PrototypeShotsSecondUITests}/$name"); else ids+=("$CLASS/$name"); fi
+        second=$((1 - second))
+    done
     rm -rf "$RAW/app"
     mkdir -p "$RAW/app"
     TEST_RUNNER_PROTOTYPE_DIR="$RAW/app" "$ROOT/scripts/test.sh" only "${ids[@]}" ${flags[@]+"${flags[@]}"} || echo "warning: the capture run was not clean"
