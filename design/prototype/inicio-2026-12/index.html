@@ -160,6 +160,21 @@ ul{margin:0 0 16px;padding-left:20px;color:var(--fg2);max-width:62ch}
 .sks.l{align-items:flex-start;display:flex;flex-direction:column;gap:10px;margin-top:26px}.sks.l i{display:block;border-radius:16px;margin:0!important}.sks.l i:last-child{width:100%}.lt .avb .ava,.lt.ho .hel .ava{color:#fff!important}.avb>i{right:-9px!important;bottom:-7px!important}.lt .fl{color:#5A5A57!important}
 .qlk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.1);border-radius:24px;padding:16px;margin:20px 0 14px}.qlk div{flex:1 0 100%}.qlk span{font-size:13.5px;color:#D6D6D3;display:block}.qlk b{font-size:17px}.qlk em{font-style:normal;font-weight:600;font-size:15px;border-radius:99px;background:rgba(255,255,255,.14);padding:12px 20px}.qlk em.m{background:#FF6B33;color:#141414}
 .hero2.hc{margin-top:20px}.hc .nxt.c{color:#fff}.hc .rem{margin:14px 0 0}.hc .cch.l em{background:rgba(255,255,255,.16)}.lt .hc .nxt .wh{color:#FFC4A6!important}.lt .hc .who span:not(.pf):not(.ava){color:#E4E2EA!important}.lt .hc .alx{color:#FF9C92!important}.hc .alx.h{border:0}.lt .tl .tx{border-color:#E2E2DF!important}.lt .tl{border-color:#E2E2DF!important}
+/* mist, second version: discreet, wanders over the whole screen, leaves the plain background in view */
+.mist{container-type:size;background:#0B0B0B!important}
+.mist i,.mist i:nth-child(n){left:0!important;top:0!important;width:min(64cqw,290px)!important;height:min(64cqw,290px)!important;filter:blur(64px)!important;opacity:.34!important;animation:none}
+.mist i:nth-child(1){background:#B23A12!important;animation:w1 40s ease-in-out infinite!important}
+.mist i:nth-child(2){background:#5A2E9C!important;animation:w2 48s ease-in-out infinite!important}
+.mist i:nth-child(3){background:#7E2465!important;opacity:.28!important;animation:w3 56s ease-in-out infinite!important}
+.mist i:nth-child(4){background:#0E5A5C!important;opacity:.36!important;animation:w4 52s ease-in-out infinite!important}
+@keyframes w1{0%,100%{transform:translate(-18cqw,-8cqh)}22%{transform:translate(52cqw,6cqh)}46%{transform:translate(60cqw,58cqh)}70%{transform:translate(-12cqw,74cqh)}86%{transform:translate(8cqw,30cqh)}}
+@keyframes w2{0%,100%{transform:translate(58cqw,0cqh)}25%{transform:translate(30cqw,40cqh)}48%{transform:translate(-20cqw,66cqh)}72%{transform:translate(-14cqw,12cqh)}88%{transform:translate(30cqw,-6cqh)}}
+@keyframes w3{0%,100%{transform:translate(10cqw,40cqh)}24%{transform:translate(-16cqw,2cqh)}50%{transform:translate(56cqw,22cqh)}76%{transform:translate(44cqw,80cqh)}}
+@keyframes w4{0%,100%{transform:translate(50cqw,70cqh)}28%{transform:translate(-14cqw,48cqh)}54%{transform:translate(20cqw,-4cqh)}80%{transform:translate(62cqw,30cqh)}}
+.lt .mist,.mist.ltm{background:#FAFAF9!important}
+.lt .mist i:nth-child(n),.mist.ltm i:nth-child(n){mix-blend-mode:normal;opacity:.62!important}
+.lt .mist i:nth-child(1){background:#FFD2BD!important}.lt .mist i:nth-child(2){background:#E2D5FF!important}.lt .mist i:nth-child(3){background:#FFDCEC!important}.lt .mist i:nth-child(4){background:#CBEDEA!important}
+@media (prefers-reduced-motion:reduce){.mist i:nth-child(n){animation:none!important}.mist i:nth-child(1){transform:translate(-18cqw,-8cqh)}.mist i:nth-child(2){transform:translate(58cqw,8cqh)}.mist i:nth-child(3){transform:translate(10cqw,44cqh)}.mist i:nth-child(4){transform:translate(50cqw,72cqh)}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="bg1" cx=".62" cy=".3" r=".9"><stop offset="0" stop-color="#9A7BE0"/><stop offset=".55" stop-color="#5B3F98"/><stop offset="1" stop-color="#241A3C"/></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C7A6"/><stop offset="1" stop-color="#B97F5E"/></linearGradient><linearGradient id="hr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A2E2A"/><stop offset="1" stop-color="#140D12"/></linearGradient><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2437"/><stop offset="1" stop-color="#120F18"/></linearGradient><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC4A6"/><stop offset="1" stop-color="#D2BBFF"/></linearGradient></defs></svg>
 <main>
