@@ -31,7 +31,14 @@ struct HomeContrastTests {
         ContrastPair(name: "message sent notice: sageText on the screen", foreground: Palette.sageText,
                      background: Palette.bg, minimum: 4.5),
         ContrastPair(name: "New appointment: onAction on action", foreground: Palette.onAction,
-                     background: Palette.action, minimum: 4.5)
+                     background: Palette.action, minimum: 4.5),
+        // Words on the mist are `MistContrastTests`'; these are what sits on a surface of its own there.
+        ContrastPair(name: "offer links: roseDeepText on the surface", foreground: Palette.roseDeepText,
+                     background: Palette.surface, minimum: 4.5),
+        ContrastPair(name: "failed page offer: coralText on the surface", foreground: Palette.coralText,
+                     background: Palette.surface, minimum: 4.5),
+        ContrastPair(name: "more notices: ink on roundFill", foreground: Palette.ink,
+                     background: Palette.roundFill, minimum: 4.5)
     ]
 
     private static let parts: [ContrastPair] = [

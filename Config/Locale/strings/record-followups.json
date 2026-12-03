@@ -47,22 +47,6 @@
    "تسجيل زيارة"
   ],
   [
-   "home.records.title",
-   "Home: section of records still owed (completed visits with nothing written, drafts)",
-   "To follow up",
-   "Para acompanhar",
-   "Para acompanhar",
-   "Por completar",
-   "Por completar",
-   "Da completare",
-   "À compléter",
-   "Noch offen",
-   "Takip edilecekler",
-   "Perlu ditindaklanjuti",
-   "आगे देखना है",
-   "للمتابعة"
-  ],
-  [
    "home.records.register",
    "Button: open the visit form for a completed visit with nothing written",
    "Register",
@@ -125,22 +109,6 @@
    "Membuka draf untuk dilanjutkan.",
    "ड्राफ़्ट को जारी रखने के लिए खोलता है।",
    "يفتح المسودة لمتابعتها."
-  ],
-  [
-   "home.records.seeAll",
-   "Home: row that opens Alerts with every record still owed",
-   "See all in Alerts",
-   "Ver todos em Alertas",
-   "Ver todos em Alertas",
-   "Ver todo en Alertas",
-   "Ver todo en Alertas",
-   "Vedi tutto in Avvisi",
-   "Tout voir dans Alertes",
-   "Alle in Hinweisen ansehen",
-   "Tümünü Uyarılar'da gör",
-   "Lihat semua di Peringatan",
-   "सभी अलर्ट में देखें",
-   "عرض الكل في التنبيهات"
   ],
   [
    "alerts.section.records",

@@ -223,22 +223,6 @@
    "أصبح موعد متاحًا لقائمة الانتظار"
   ],
   [
-   "home.today.waitlist.subtitle",
-   "Home, under \"A time opened up for your waitlist\": the count beside it is the number of people who can take it.",
-   "Offer it to the people who can come.",
-   "Ofereça a quem pode vir.",
-   "Ofereça-o a quem pode vir.",
-   "Ofrécelo a quienes pueden venir.",
-   "Ofrécela a quienes pueden venir.",
-   "Offrilo a chi può venire.",
-   "Proposez-le aux personnes qui peuvent venir.",
-   "Biete ihn den Wartenden an, die kommen können.",
-   "Gelebilecek kişilere teklif edin.",
-   "Tawarkan kepada yang bisa datang.",
-   "जो आ सकते हैं, उन्हें इसकी पेशकश करें।",
-   "يمكن عرضه على من يناسبهم."
-  ],
-  [
    "rescheduleRequest.chooseOther",
    "Reschedule request, when the asked time was taken: primary button. Opens Reschedule for the visit so she picks another time herself (the client is told).",
    "Choose another time",

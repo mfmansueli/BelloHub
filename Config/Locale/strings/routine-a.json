@@ -79,22 +79,6 @@
    "تتبع التصنيفات وحقول السجل وتسمية العملاء المهنةَ المختارة. يمكن تغييرها من المزيد."
   ],
   [
-   "home.today.title",
-   "Home: header of today's pending items (reminders, requests, visits to finish).",
-   "Today",
-   "Hoje",
-   "Hoje",
-   "Hoy",
-   "Hoy",
-   "Oggi",
-   "Aujourd’hui",
-   "Heute",
-   "Bugün",
-   "Hari ini",
-   "आज",
-   "اليوم"
-  ],
-  [
    "home.today.requests",
    "Home and queue: row that opens Alerts, where booking and reschedule requests are answered. A count is shown beside it.",
    "Booking requests to answer",

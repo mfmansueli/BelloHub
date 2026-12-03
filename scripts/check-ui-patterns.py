@@ -35,12 +35,10 @@ TOGGLE_ALLOWED = {
     "Screens/Services/AddOns/Rows/AddOnRow.swift": "two controls; stacks at the accessibility sizes",
     "Screens/Availability/Rows/WeekdayRow.swift": "two controls; stacks at the accessibility sizes",
 }
-# The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. Two
-# exceptions, each one of a kind: Home's next-visit hero puts a display-size time beside its label, and a service row's
-# price may be a word ("On request") beside the name, which no shared row draws.
+# The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. One
+# exception: a service row's price may be a word ("On request") beside the name, which no shared row draws.
 PAIR_OWNERS = ("Screens/Shared/Fields/MenuRow.swift", "Screens/Shared/Fields/LabeledFieldRow.swift",
-               "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Home/Cards/HomeNextVisitCard.swift",
-               "Screens/Services/Rows/ServiceRow.swift")
+               "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Services/Rows/ServiceRow.swift")
 # The one search (rule 15), and the one screen that keeps its field open because it is empty before she types.
 SEARCH_OWNERS = ("DesignSystem/Styles/View+BelloSearch.swift", "Screens/Shared/Workplace/AddressSearchSheet.swift")
 # An icon on a wash of its own is an icon tile, which names its area (rule 19). What a screen may still draw by hand,
@@ -61,7 +59,7 @@ RAW_TINT = (r"\btint:\s*\.(?:rose|sage|peach|neutral|sand|coral)\b|\btone:\s*\.(
 PERSON_ROW_ALLOWED = (
     "Screens/Shared/Avatar/", "Screens/Welcome/WelcomeSampleCard.swift",
     "Screens/Shared/FormLink/FormSendContentView.swift", "Screens/Shared/Client/ClientSummaryHeader.swift",
-    "Screens/Appointments/Components/AppointmentTopCard.swift", "Screens/Home/Rows/HomeVisitRow.swift",
+    "Screens/Appointments/Components/AppointmentTopCard.swift",
 )
 PERSON_ROW = r"\bListRowContent\((?:[^\n]*\n){1,4}?\s*(?:Photo)?Avatar\("
 # What only the design system may set on a bar or a scroll edge (rule 16).

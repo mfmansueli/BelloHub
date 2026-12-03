@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The body of the follow-up queue (routine-a items 5, 6 and 12): booking requests kept apart with the way to Alerts,
-/// the filters, one card per client with every reason she is here, the suggestions she set aside, and a footer that
+/// the filter (`FilterMenu`), one card per client with every reason she is here, what she set aside, and a footer that
 /// says where the suggestions come from and that she decides. Every message opens as a sheet with the text ready;
 /// nothing is sent by the app (D14). Empty, loading and error states are `ScreenStateView`'s.
 struct FollowUpsContentView: View {
@@ -38,6 +38,8 @@ struct FollowUpsContentView: View {
                     EmptyState(icon: .repeatArrows, title: "followUps.empty.title", message: "followUps.empty.message")
                         .accessibilityIdentifier("followUps.empty")
                 }
+                .environment(\.isOnMist, true)
+                .background { MistBackdrop() }
                 // What UI tests wait on to know the queue is open; it was on the intro line, which went (COPY-1).
                 .accessibilityIdentifier("followUps.screen")
             } else {
@@ -132,20 +134,14 @@ struct FollowUpsContentView: View {
     }
 
     private func filters(_ queue: FollowUpQueue) -> some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-            ForEach(FollowUpFilter.allCases) { filter in
-                let count = queue.count(filter)
-                Button { viewModel.filter = filter } label: {
-                    HStack(spacing: Spacing.xs) {
-                        Text(filter.label)
-                        Text(verbatim: formatters.number(count)).motionNumber(count)
-                    }
-                }
-                .buttonStyle(.belloChip(selected: viewModel.filter == filter))
-                .accessibilityAddTraits(viewModel.filter == filter ? .isSelected : [])
-                .accessibilityIdentifier("followUps.filter.\(filter.rawValue)")
-            }
-        }
+        FilterMenu(
+            selection: $viewModel.filter, all: .all, options: FollowUpFilter.allCases.filter { $0 != .all },
+            label: { filter in
+                Text(verbatim: "\(filter.label.resolved(in: locale)) \(formatters.number(queue.count(filter)))")
+            },
+            identifier: "followUps.filter", optionIdentifier: { "followUps.filter.\($0.rawValue)" }
+        )
+        .frame(maxWidth: .infinity, alignment: .trailing)
     }
 
     private func card(_ row: FollowUpQueue.Row, isSetAside: Bool = false) -> some View {

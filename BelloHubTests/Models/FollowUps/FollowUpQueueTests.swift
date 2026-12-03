@@ -209,7 +209,7 @@ struct FollowUpQueueTests {
         #expect(item.kind == .reactionFollowUp && item.incidentID == note.id)
         #expect(result.count(.visits) == 1)
         #expect(FollowUpAction.primary(for: item) == .record(.incidentDetail(clientID: ana.id, incidentID: note.id)))
-        #expect(HomeReachOut.make(queue: result).count == 1)
+        #expect(HomeToSort.make(.init(queue: result)).lines == [.followUps(count: 1)])
 
         let closed = IncidentFollowUpMark(
             id: note.id, clientID: ana.id, occurredAt: note.occurredAt, needsFollowUp: false

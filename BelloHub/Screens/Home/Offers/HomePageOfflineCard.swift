@@ -14,28 +14,13 @@ struct HomePageOfflineCard: View {
     let onOpenBookingPage: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            IconBesideText {
-                IconTile(icon: .globe, area: .agenda)
-            } words: {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text("home.pageOffline.title")
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    Text(message)
-                        .font(Typography.meta).foregroundStyle(step == .failed ? Palette.coralText : Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityIdentifier("home.pageOffline.message")
-                }
-            }
-            button
+        HomeOfferCard(
+            icon: step == .failed ? .alert : .globe, area: .agenda, title: Text("home.pageOffline.title"),
+            message: Text(message), messageColor: step == .failed ? Palette.coralText : Palette.ink2,
+            identifier: "home.pageOffline"
+        ) {
+            button.buttonStyle(.belloLink)
         }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("home.pageOffline")
     }
 
     private var message: LocalizedStringKey {
@@ -51,13 +36,11 @@ struct HomePageOfflineCard: View {
         switch step {
         case .goOnline, .working:
             Button(action: onGoOnline) { Text("home.pageOffline.action") }
-                .buttonStyle(.belloSecondary)
                 .buttonLoading(step == .working)
                 .disabled(step == .working)
                 .accessibilityIdentifier("home.pageOffline.button")
         case .needsLink, .failed:
             Button(action: onOpenBookingPage) { Text("home.pageOffline.open") }
-                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("home.pageOffline.openButton")
         }
     }

@@ -25,6 +25,7 @@ struct ClientsView: View {
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
 
     init(
@@ -53,6 +54,7 @@ struct ClientsView: View {
             }
             .onChange(of: profile.tags) { viewModel.tagsChanged() }
             .onChange(of: clientNews, initial: true) { viewModel.setNews(clientNews) }
+            .onChange(of: navigation?.showsClientsToReview, initial: true) { showToReview() }
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
@@ -326,6 +328,14 @@ private extension ClientsView {
 // MARK: - Toolbar and button titles
 
 private extension ClientsView {
+    /// Home's "Answers to see" asked for the list on To review.
+    func showToReview() {
+        guard navigation?.showsClientsToReview == true else { return }
+        navigation?.showsClientsToReview = false
+        viewModel.setSearchText("")
+        viewModel.select(.toReview)
+    }
+
     /// Who has something new she has not looked at, from the mailbox (D128) and her forms' answers (FORMS-C).
     var clientNews: [UUID: Set<ClientNewsItem.Kind>] {
         ClientNews.clientsWithNews(

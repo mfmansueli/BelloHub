@@ -16,10 +16,10 @@ Read with `home-card.md`. "Same" means the same words, rule, identifier and dest
 | Today | Identifier | New place |
 |---|---|---|
 | Card | `home.next` | Same container |
-| When ("Happening now", "Next up · in 31 min", "Next up · Friday, 2 October") and time | `home.next.when`, `home.next.time` | Same; a visit tomorrow says "Tomorrow, Friday". Parts of the card's main element |
+| When ("Happening now", "Next up · in 31 min", "Next up · Friday, 2 October") and time | `home.next.when`, `home.next.time` | Same words; a visit tomorrow says "Tomorrow, Friday". Part of `home.next.client`, so the two identifiers go |
 | Client row: opened the client's record | `home.next.client` | Same identifier, now the whole upper part of the card (time, face, name, service, chips); opens the booking, whose first row opens the record |
 | Chips (not confirmed, at home) | `appointment.statusChip`, `appointment.homeVisitChip` | Inside `home.next.client` (VoiceOver reads them there); during the visit also "until 17:30" |
-| What to read: allergies, sensitivities, what to remember; opens the booking | `home.next.summary` | Same; "Last time" joins ten minutes before |
+| What to read: allergies, sensitivities, what to remember, last time; opens the booking | `home.next.summary` | Same; "Last time" only in the ten minutes before (the booking shows it always) |
 | Open | `home.next.open` | Round action, same identifier; orange before the visit |
 | "Running late? Tell Ana" (today only) | `home.next.runningLate` | Round action Late, same identifier and rule; the sentence is its hint |
 | New appointment | `home.quick.newAppointment` | Round action Book, same identifier, also while loading and after an error; orange with nothing today |
@@ -41,8 +41,8 @@ Read with `home-card.md`. "Same" means the same words, rule, identifier and dest
 | Booking requests: one opens itself, several open Alerts | `home.today.requests` | Line 1, same |
 | Time for the waiting list | `home.today.waitlist` | Line 2, same |
 | Visits to close: up to three cards with Completed, No-show, Cancel | `toClose.visit.<id>` and `.complete`, `.noShow`, `.cancel`, `toClose.error` | Line 3. One visit opens in place with the three buttons (already open when it is the only line); several are a line to Alerts (`home.toSort.visitsToClose`), where each card is |
-| "See all in Alerts" (visits, records) | `toClose.seeAll`, `home.records.seeAll` | Gone on Home: the lines of several open Alerts |
-| Records: up to three rows, each opens the form | `home.records.<kind>:<id>` | Line 4. One record is its own line and opens the form; with several, the line names the first to write (a draft first) and opens it, and the count opens Alerts through See all |
+| "See all in Alerts" (visits) | `toClose.seeAll` | Gone on Home: the line of several opens Alerts |
+| Records: up to three rows, each opens the form | `home.records.<kind>:<id>` | Line 4. One record is its own line, same identifier, and opens the form; several are a line to Alerts on the records (`home.toSort.records`, was `home.records.seeAll`) |
 | Visits left with Finish later | `home.today.unfinished` | Line 5, same |
 | Reminders ready | `home.today.reminders` | Line 6, same |
 | (none) | `home.toSort.answers` | New, line 7: answers to see. One client opens her record, several open Clients on To see |
@@ -50,7 +50,7 @@ Read with `home-card.md`. "Same" means the same words, rule, identifier and dest
 | "See everyone" | `home.reachOut.open` | Line 8, same identifier and destination |
 | (inside the line above) | `home.reachOut.birthdays` | New, line 9: the queue on Birthdays |
 | "See all" (pushed list) | `home.today.seeAll`, `home.todayList` | In the header: Alerts, or the pushed list while there is a line Alerts does not have (answers) |
-| A draft put "To follow up" above the rest of the day | | The order of the list is fixed: the draft is the record its line names |
+| A draft put "To follow up" above the rest of the day | | The order of the list is fixed; a draft is a record to finish |
 
 ## Offers, one at a time
 

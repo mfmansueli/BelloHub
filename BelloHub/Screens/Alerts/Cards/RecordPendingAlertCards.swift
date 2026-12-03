@@ -27,7 +27,7 @@ struct RecordPendingAlertCards: View {
         let day = formatters.recentDate(item.date, now: now)
         let isDraft = item.kind == .draft
         return AlertCard(
-            icon: isDraft ? .compose : .document, area: .clients,
+            icon: .register, area: .clients,
             title: Text(isDraft ? "alerts.records.draft.title" : "alerts.records.unwritten.title"),
             message: Text(spoken: isDraft
                 ? LocalizedStringResource(

@@ -16,37 +16,16 @@ struct HomeRegistrationCard: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            IconBesideText {
-                IconTile(icon: .userPlus, area: .rest)
-            } words: {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(title)
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityIdentifier("home.registrationCard.title")
-                    Text(message)
-                        .font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            // The held clients card's structure, which takes this card's place once new clients wait: the plan full
-            // width, then the quiet way out under it. Side by side, the pair stacked in German and "Not now" alone at
-            // the end left a taller band under its words than the card's top (w5-waiting review).
-            Button(action: onSeePlans) { Text("registration.nudge.seePlans").frame(maxWidth: .infinity) }
-                .buttonStyle(.belloSecondary)
+        HomeOfferCard(
+            icon: .userPlus, area: .clients, title: Text(title), message: Text(message),
+            identifier: "home.registrationCard"
+        ) {
+            Button(action: onSeePlans) { Text("registration.nudge.seePlans") }
                 .accessibilityIdentifier("home.registrationCard.plansButton")
-            Button(action: onDismiss) { Text("registration.nudge.notNow").frame(maxWidth: .infinity) }
-                .buttonStyle(.belloTertiary)
+            Button(action: onDismiss) { Text("registration.nudge.notNow") }
                 .accessibilityIdentifier("home.registrationCard.dismissButton")
-                .textButtonsAtCardEnd()
         }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("home.registrationCard")
+        .buttonStyle(.belloLink)
     }
 
     private var title: LocalizedStringResource {

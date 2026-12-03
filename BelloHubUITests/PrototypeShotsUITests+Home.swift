@@ -36,7 +36,9 @@ extension PrototypeShotsUITests {
         walk(Self.home + ["-uiVisitToClose"]) { screen in
             let visit = screen.app.element(withPrefix: "toClose.visit.")
             guard visit.waitToExist(timeout: 10) else { return screen.miss("IN-09: no visit to close") }
-            screen.shot("IN-09", bringing: visit.identifier)
+            let identifier = visit.identifier
+            screen.tap(identifier)
+            screen.shot("IN-09", bringing: identifier)
         }
         walk(Self.more + ["-uiTimeZoneNotice", "-uiTab", "home"], environment: ["TZ": "Europe/Rome"]) { screen in
             screen.shot("IN-10", "home.timeZoneNotice", timeout: 15)
@@ -57,15 +59,15 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.today.reminders")
             screen.shot("IN-14", "followUps.screen")
-            screen.tap("followUps.filter.all")
+            screen.app.chooseFollowUps(.all)
             screen.shot("IN-24", "followUps.screen")
-            screen.tap("followUps.filter.visits")
+            screen.app.chooseFollowUps(.visits)
             screen.shot("IN-25", "followUps.screen")
-            screen.tap("followUps.filter.returns")
+            screen.app.chooseFollowUps(.returns)
             screen.shot("IN-26", "followUps.screen")
-            screen.tap("followUps.filter.notBack")
+            screen.app.chooseFollowUps(.notBack)
             screen.shot("IN-27", "followUps.screen")
-            screen.tap("followUps.filter.reminders")
+            screen.app.chooseFollowUps(.reminders)
             screen.tap(prefix: "followUps.action.reminder:")
             screen.shot("IN-17", "messageClient.form")
             screen.tap("messageClient.replyRow")
@@ -76,7 +78,7 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.reachOut.open")
             screen.waits("followUps.screen")
-            screen.tap("followUps.filter.birthdays")
+            screen.app.chooseFollowUps(.birthdays)
             screen.shot("IN-15", prefix: "followUps.reason.birthday:")
         }
         walk(Self.home) { screen in
