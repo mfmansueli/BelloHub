@@ -42,4 +42,5 @@ The copywriter and the translator review them later. No number is ever quoted.
 ## Questions for the translator
 
 - phone.error.notUsedIn puts the country after a colon where the article would change with the country.
-- phone.error.incompleteAreaCode shows only for a Brazilian number, in every language.
+- phone.error.incompleteAreaCode shows only for a Brazilian number, in every language. Arabic leaves "(DDD)"
+  out: with Latin letters at the end the last line measured 9 pt past the edge at the largest text size.

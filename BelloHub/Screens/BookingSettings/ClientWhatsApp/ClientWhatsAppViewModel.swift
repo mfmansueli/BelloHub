@@ -42,7 +42,7 @@ final class ClientWhatsAppViewModel {
         let number = ClientWhatsApp.prefill(stored: editor.setup.clientWhatsAppE164, signInPhone: signInPhone)
         phone = number.isEmpty ? phoneEditor.empty(in: regionCode) : phoneEditor.showing(number)
         // A number kept from before that her page cannot show stays here, with why, until she changes it.
-        failure = isShown ? nil : notShownReason
+        failure = notShownReason
     }
 
     // MARK: - Reading
@@ -54,9 +54,9 @@ final class ClientWhatsAppViewModel {
 
     var saveErrorMessage: String? { editor.saveErrorMessage }
 
-    /// Why the number in the untouched field is not on her page; nil with none there.
+    /// Why her page cannot show the number in the untouched field; nil when it can, or with none there.
     private var notShownReason: PhoneFailureReason? {
-        guard let stored = phone.stored else { return nil }
+        guard let stored = phone.stored, !PhoneShape.isCanonical(stored) else { return nil }
         guard case .failure(let refused) = phoneEditor.phones.parse(
             stored, country: suggestedCountry, purpose: .business
         ) else { return .unsupportedText }
@@ -65,9 +65,7 @@ final class ClientWhatsAppViewModel {
 
     /// The number to save: an untouched one as it is, when her page can show it.
     private var number: Result<String, PhoneFailureReason> {
-        if let stored = phone.stored, !PhoneShape.isCanonical(stored) {
-            return .failure(notShownReason ?? .unsupportedText)
-        }
+        if let notShownReason { return .failure(notShownReason) }
         return phoneEditor.number(in: phone).flatMap { number in
             if let number { .success(number) } else { .failure(.empty) }
         }

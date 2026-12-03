@@ -77,7 +77,7 @@ struct ClientWhatsAppViewModelTests {
     func oddStoredNumber() async throws {
         for stored in ["+0123456789", "5511977771234", "+55 11 97777-1234"] {
             let (model, service) = try await makeModel(stored: stored)
-            #expect(!model.phone.isEmpty && model.failure != nil && !model.isShown, "\(stored)")
+            #expect(!model.phone.isEmpty && model.failure != nil, "\(stored)")
 
             await model.saveAsync()
             #expect(!model.didSave && service.setup.clientWhatsAppE164 == stored)

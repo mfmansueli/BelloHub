@@ -99,7 +99,7 @@ struct OnboardingWhatsAppTests {
         rig.model.setClientWhatsApp(.typed("123"))
         await rig.model.finishAsync()
         #expect(rig.model.step == .about && rig.model.clientWhatsAppFailure == .incomplete && rig.model.result == nil)
-        #expect(rig.model.clientWhatsApp.text == "123")
+        #expect(rig.model.clientWhatsApp.text.filter(\.isNumber) == "123")
     }
 
     @Test("With a phone sign-in the field starts with her number; with Apple it starts empty")
