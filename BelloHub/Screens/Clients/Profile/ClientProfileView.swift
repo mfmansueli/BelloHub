@@ -166,7 +166,7 @@ struct ClientProfileView: View {
                         ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
                     }
                     nextStep(snapshot)
-                    // Parked a little below the bar, clear of the soft edge; the padding is taken back outside the target.
+                    // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .padding(.top, Spacing.sm)
                         .id(Self.sectionsID)
