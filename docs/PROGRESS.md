@@ -1,10 +1,11 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-03 02:00):** the owner approved the prototype and ordered everything in both prompts built, one delivery, one round of full tests; he is asleep and delegated every small reversible decision. Plan and rules: docs/plans/prototype-to-app-2026-12.md (read it first). Checklist: scripts/check-prototype-rows.py (189 boards + 157 requirements; 0 done at 01:30).
-**Branches (none pushed):** flow/w8 (worktree w5-camera) = integration: main a70b504d + approved prototype + flow/w7-fixes (nine defects) + flow/w7-post (D143p, D143q, dates, Story template) + device-check fix; flow/w8-forms (w6-photos), flow/w8-records (w8-records), flow/w8-onboarding (w8-onboarding), one agent each. flow/proto d580baeb (w6-post) = clickable prototype tooling, published (91/113 screens scroll; final capture with the new app still to do).
-**Tested on flow/w8 (4585f0d3):** unit 4411 passed, 2 failed (both fixed in 494cbcac, re-run queued); 12 UI tests passed. Real iPhone (Mansuelli iPhone 15 Pro, wired, app lock off by the owner for the night): DeviceCheckUITests on main's app 4 passed, 1 skipped on purpose.
-**Rules learned tonight:** `$(date)` before `$?` loses the exit code: read the Result lines. The lock is not first come, first served.
-**Gates before merging to a PR:** upgrade test M1 green before any install of the merged app on a real iPhone; independent review of each stream; copy and language pass; full plan, snapshots, web, emulators, check-warnings, audit; board pictures compared twice; device tests of the new screens on the iPhone 15 Pro; prototype recaptured; PR (owner merges). No deploy with this delivery (the prompts forbid it).
-**Waiting for the owner:** nothing; tell him to turn the Face ID lock on again and to set Auto-Lock back.
+**RESUME HERE (2026-12-03 11:30):** the owner approved the prototype and ordered everything in both prompts built, one delivery, one round of full tests; every small reversible decision is delegated. Plan and rules: docs/plans/prototype-to-app-2026-12.md (read it first). Checklist: scripts/check-prototype-rows.py (347 rows: 189 boards + 157 requirements; only process rows of docs/plans/w8/shared.md are open).
+**Branches (none pushed):** flow/w8 (worktree w5-camera) = everything: onboarding, forms, records, post, defects, copy and language passes, the reviews' fixes, the prototype tooling (flow/proto). flow/w8-int (worktree w8-onboarding) = flow/w8 plus small fixes made while a run uses w5-camera; merge it back before the re-run.
+**Reviewed:** all four streams by someone who did not write them (M4). Fixes are on flow/w8; what existed before is under "Found, existed before" in the plan.
+**Tested:** per stream, unit, UI classes, board pictures and snapshots passed (the numbers are in docs/plans/w8/*.md). Full plan, warnings and snapshots of the merged branch started at 11:23 (scratchpad final1.sh, z-*.txt).
+**Order left:** full plan > one fix batch and one re-run > M5 on the Mansuelli iPhone 15 Pro (wired; the upgrade test M1 must be green first) > audit > prototype recaptured and published > layout-tweaks and the PR to main (the owner merges).
+**Later, not with this delivery (the prompts withhold it):** deploy of the booking pages (4F, Spanish times at one o'clock) and of anything in firebase/.
+**Waiting for the owner:** keep the iPhone on the cable; then turn the Face ID lock and Auto-Lock on again. Asked: install on the other two iPhones?
 <!-- /RESUME HERE -->
 
 # PROGRESS
