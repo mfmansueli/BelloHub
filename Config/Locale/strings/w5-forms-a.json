@@ -541,22 +541,6 @@
    "إضافة سؤال"
   ],
   [
-   "formBuilder.section.points",
-   "Section header: scoring (prototype word; glossary: points)",
-   "Result by points",
-   "Resultado por pontos",
-   "Resultado por pontos",
-   "Resultado por puntos",
-   "Resultado por puntos",
-   "Risultato a punti",
-   "Résultat par points",
-   "Ergebnis nach Punkten",
-   "Puana göre sonuç",
-   "Hasil berdasarkan poin",
-   "अंकों से नतीजा",
-   "النتيجة بالنقاط"
-  ],
-  [
    "formBuilder.points.toggle",
    "Switch: turn scoring on",
    "Add up points",
@@ -1748,22 +1732,6 @@
    "Nanti saja",
    "अभी नहीं",
    "ليس الآن"
-  ],
-  [
-   "formsPro.sheetTitle",
-   "Navigation title of the Pro sheet; the plan name, never translated",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro"
   ],
   [
    "forms.moreRow.subtitle",
