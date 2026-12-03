@@ -28,13 +28,13 @@ struct NewClientView: View {
     @Environment(ProfileService.self) private var profile
 
     init(
-        vault: VaultService, profile: ProfileService, registrar: any ClientRegistering, regions: RegionCatalog,
+        vault: VaultService, profile: ProfileService, registrar: any ClientRegistering,
         toasts: ToastService? = nil,
         onFinish: @escaping (ClientFormViewModel.Finish) -> Void, onOpenExisting: @escaping (UUID) -> Void,
         onViewClients: @escaping () -> Void, onSaveAndBook: ((UUID) -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .new, registrar: registrar, vault: vault, profile: profile, regions: regions, toasts: toasts
+            mode: .new, registrar: registrar, vault: vault, profile: profile, toasts: toasts
         ))
         self.onFinish = onFinish
         self.onOpenExisting = onOpenExisting
@@ -174,7 +174,7 @@ struct NewClientView: View {
 #Preview {
     ClientsPreviewHost { world in
         NewClientView(
-            vault: world.vault, profile: world.profile, registrar: world.registration, regions: world.regions,
+            vault: world.vault, profile: world.profile, registrar: world.registration,
             onFinish: { _ in }, onOpenExisting: { _ in }, onViewClients: {}
         )
     }

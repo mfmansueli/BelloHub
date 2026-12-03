@@ -3,54 +3,45 @@
 //  BelloHub
 //
 
-import Foundation
-
-/// Display formatting of an E.164 number from the region's patterns in `regions.json`. Numbers are
-/// always shown left-to-right: wrap the result with `BidiIsolate.wrapLeftToRight` inside right-to-left text.
+/// A stored number as people read it, with no hidden marks: the plain text that is also right to copy. On screen a
+/// number is always left to right: `PhoneFormatter.shown` adds the marks.
 struct PhoneFormatter: Sendable {
-    let catalog: RegionCatalog
+    private let phones: any PhoneParsing
+    private let cache = PhoneDisplayCache()
 
-    /// `+55 (11) 91234-5678`. An unknown country keeps the digits after the plus, in groups of three.
+    init(phones: any PhoneParsing) {
+        self.phones = phones
+    }
+
+    /// `+55 11 91234 5678`. What is not a whole stored number stays as it is.
     func international(_ e164: String) -> String {
-        let digits = DigitNormalizer.digitsOnly(e164)
-        guard let region = catalog.preset(matchingInternationalDigits: digits) else {
-            return "+" + Self.group(digits, size: 3)
-        }
-        let national = String(digits.dropFirst(region.callingCode.count))
-        return "+\(region.callingCode) \(format(national: national, region: region))"
+        display(e164)?.international ?? e164
     }
 
-    /// The number as people in the region write it, without the country code.
+    /// `(11) 91234-5678`: the number as people in its country write it. Only beside its country.
     func national(_ e164: String) -> String {
-        let digits = DigitNormalizer.digitsOnly(e164)
-        guard let region = catalog.preset(matchingInternationalDigits: digits) else { return international(e164) }
-        return format(national: String(digits.dropFirst(region.callingCode.count)), region: region)
+        display(e164)?.national ?? e164
     }
 
-    private func format(national: String, region: RegionPreset) -> String {
-        guard let pattern = region.phonePatterns[String(national.count)] else {
-            return Self.group(national, size: 3)
-        }
-        var result = ""
-        var digits = national.makeIterator()
-        for character in pattern {
-            if character == "#" {
-                guard let digit = digits.next() else { break }
-                result.append(digit)
-            } else {
-                result.append(character)
-            }
-        }
-        return result
+    private func display(_ e164: String) -> PhoneDisplay? {
+        guard let code = PhoneShape.callingCode(of: e164) else { return nil }
+        if let kept = cache[e164] { return kept }
+        // Not kept: without the engine the groups cost nothing, and the engine may answer later.
+        guard let display = phones.format(e164) else { return Self.grouped(e164, callingCode: code) }
+        cache.keep(display, for: e164)
+        return display
     }
 
-    private static func group(_ digits: String, size: Int) -> String {
-        stride(from: 0, to: digits.count, by: size)
-            .map { start -> String in
-                let begin = digits.index(digits.startIndex, offsetBy: start)
-                let end = digits.index(begin, offsetBy: size, limitedBy: digits.endIndex) ?? digits.endIndex
-                return String(digits[begin..<end])
-            }
-            .joined(separator: " ")
+    /// Without the engine: the plus, the code, and groups of three, as the booking site shows it.
+    private static func grouped(_ e164: String, callingCode: String) -> PhoneDisplay {
+        let digits = e164.dropFirst(1 + callingCode.count)
+        var national = ""
+        for (index, digit) in digits.enumerated() {
+            if index > 0, index.isMultiple(of: 3) { national.append(" ") }
+            national.append(digit)
+        }
+        return PhoneDisplay(
+            country: nil, callingCode: callingCode, national: national, international: "+\(callingCode) \(national)"
+        )
     }
 }

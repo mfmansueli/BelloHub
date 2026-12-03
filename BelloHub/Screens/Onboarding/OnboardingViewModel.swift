@@ -26,7 +26,7 @@ final class OnboardingViewModel {
     private(set) var errorMessage: String?
     private(set) var result: OnboardingResult?
     /// Why the "WhatsApp for clients" number cannot be right; set when she tries to continue, cleared as she types.
-    private(set) var clientWhatsAppFailure: PhoneNormalizer.Failure?
+    private(set) var clientWhatsAppFailure: PhoneFailureReason?
     /// ENTRY-05: the server already knows this account (a reinstall or a new iPhone): About you says welcome back.
     /// Set only by `checkAccountAsync()` (+Returning), which needs it settable outside this file.
     var returningAccount: AccountInfo?
@@ -46,6 +46,7 @@ final class OnboardingViewModel {
     /// How she signed in: Back on About you asks "Use another Apple ID?" or "Use another phone number?".
     let signInMethod: SignInMethod?
     let regions: RegionCatalog
+    private let phones: any PhoneParsing
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
     let now: @Sendable () -> Date
@@ -72,6 +73,7 @@ final class OnboardingViewModel {
         catalog: SetupCatalog,
         profile: ProfileService,
         regions: RegionCatalog = RegionCatalog(presets: []),
+        phones: any PhoneParsing = JSPhoneEngine.shared,
         progress: OnboardingProgressStore? = nil,
         bookingSetup: BookingSetupService? = nil,
         signInPhone: String? = nil,
@@ -93,6 +95,7 @@ final class OnboardingViewModel {
         self.catalog = catalog
         self.profile = profile
         self.regions = regions
+        self.phones = phones
         self.progress = progress
         self.bookingSetup = bookingSetup
         self.signInPhone = signInPhone
@@ -162,18 +165,21 @@ final class OnboardingViewModel {
     var clientWhatsAppText: String {
         if let typed = draft.clientWhatsApp { return typed }
         guard let signInPhone else { return "" }
-        return PhoneFormatter(catalog: regions).national(signInPhone)
+        let formatter = PhoneFormatter(phones: phones)
+        // With no such country in the code menu the national form would be read in another country.
+        return signInPhoneRegion == nil ? formatter.international(signInPhone) : formatter.national(signInPhone)
     }
 
     /// The country of the number (the code menu): hers when she chose one, else her sign-in phone's, else her business
     /// region's.
     var whatsAppRegion: RegionPreset? {
         if let chosen = regions.preset(for: draft.clientWhatsAppRegionCode) { return chosen }
-        if draft.clientWhatsApp == nil, let signInPhone,
-           let preset = regions.preset(matchingInternationalDigits: String(signInPhone.dropFirst())) {
-            return preset
-        }
+        if draft.clientWhatsApp == nil, let signInPhoneRegion { return signInPhoneRegion }
         return region
+    }
+
+    private var signInPhoneRegion: RegionPreset? {
+        signInPhone.flatMap { regions.preset(matchingInternationalDigits: String($0.dropFirst())) }
     }
 
     func setClientWhatsApp(_ text: String) {
@@ -192,10 +198,10 @@ final class OnboardingViewModel {
     }
 
     /// The number in E.164 in her business region, or why it cannot be right. Empty is fine: the field is optional.
-    private var normalizedClientWhatsApp: Result<String, PhoneNormalizer.Failure>? {
+    private var normalizedClientWhatsApp: Result<String, PhoneFailureReason>? {
         guard let typed = draft.clientWhatsApp, !typed.trimmingCharacters(in: .whitespaces).isEmpty,
               let whatsAppRegion else { return nil }
-        return PhoneNormalizer(catalog: regions).normalize(typed, defaultRegion: whatsAppRegion)
+        return PhoneNormalizer(phones: phones).normalize(typed, country: whatsAppRegion.code, purpose: .business)
     }
 
     /// False (with the reason on the field) when she typed a number that cannot be right.

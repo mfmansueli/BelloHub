@@ -39,7 +39,7 @@ struct ClientEditView: View {
     ///   - outbound: the booking server's queue, so a saved online-booking switch says whether it went out.
     init(
         clientID: UUID, vault: VaultService, profile: ProfileService, registrar: any ClientRegistering,
-        regions: RegionCatalog, toasts: ToastService? = nil, outbound: OutboundQueue? = nil,
+        toasts: ToastService? = nil, outbound: OutboundQueue? = nil,
         onFinish: @escaping (ClientFormViewModel.Finish) -> Void,
         onOpenExisting: @escaping (UUID) -> Void, onMerged: @escaping () -> Void,
         onDeleted: @escaping () -> Void = {}
@@ -49,7 +49,7 @@ struct ClientEditView: View {
             networkWaits = { outbound.waitsForNetwork }
         }
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile, regions: regions,
+            mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile,
             toasts: toasts, networkWaits: networkWaits
         ))
         self.toasts = toasts
@@ -263,7 +263,7 @@ struct ClientEditView: View {
         NavigationStack {
             ClientEditView(
                 clientID: world.seeded.ana, vault: world.vault, profile: world.profile, registrar: world.registration,
-                regions: world.regions, onFinish: { _ in }, onOpenExisting: { _ in }, onMerged: {}
+                onFinish: { _ in }, onOpenExisting: { _ in }, onMerged: {}
             )
         }
     }

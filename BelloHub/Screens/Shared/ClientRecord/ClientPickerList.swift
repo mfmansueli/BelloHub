@@ -29,7 +29,6 @@ struct ClientPickerList: View {
     @State private var addsClient = false
     /// The client just added, picked once the new-client sheet is gone.
     @State private var added: UUID?
-    @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     private var clients: [Client] {
         ClientSearch.filter(
@@ -114,7 +113,7 @@ struct ClientPickerList: View {
 
     private var newClient: some View {
         NewClientView(
-            vault: vault, profile: profile, registrar: registration, regions: regions, toasts: toasts,
+            vault: vault, profile: profile, registrar: registration, toasts: toasts,
             onFinish: { finish in
                 if case .registered(let id) = finish { added = id }
                 addsClient = false

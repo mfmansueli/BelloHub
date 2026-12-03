@@ -33,8 +33,6 @@ struct ClientsTabView: View {
     @State private var sheet: Sheet?
     /// "Save and book": New appointment opens for this client once the new-client sheet is gone (one sheet at a time).
     @State private var booksNext: UUID?
-    // Why here: the phone normalizer needs the region table, and this is the one place that reads it for the tab.
-    @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     var body: some View {
         NavigationStack(path: pathBinding) {
@@ -85,7 +83,7 @@ struct ClientsTabView: View {
             )
         case .edit(let clientID):
             ClientEditView(
-                clientID: clientID, vault: vault, profile: profile, registrar: registration, regions: regions,
+                clientID: clientID, vault: vault, profile: profile, registrar: registration,
                 toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing,
                 onOpenExisting: { path.append(ClientsRoute.profile(clientID: $0)) },
                 onMerged: { path.removeLast() }, onDeleted: { path = NavigationPath() }
@@ -104,7 +102,7 @@ struct ClientsTabView: View {
 
     private var newClient: some View {
         NewClientView(
-            vault: vault, profile: profile, registrar: registration, regions: regions, toasts: toasts,
+            vault: vault, profile: profile, registrar: registration, toasts: toasts,
             onFinish: didFinishAdding,
             onOpenExisting: { existingID in
                 sheet = nil

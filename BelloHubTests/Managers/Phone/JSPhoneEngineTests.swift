@@ -27,12 +27,15 @@ struct JSPhoneEngineTests {
 
     @Test("What is typed is read as the same number on every side, or refused", arguments: ["identity", "plan"])
     func parse(kind: String) throws {
+        let noCountry = try PhoneFixtureFile.idsWithNoCountry()
         for row in try PhoneFixtureFile.rows(kind) {
             let input = try #require(row.input)
             switch engine.parse(input, country: row.region, purpose: row.purpose) {
             case .success(let number):
                 #expect(row.ok == true && number.e164 == row.e164, "\(row.id)")
-                if let country = row.country { #expect(number.country == country, "\(row.id)") }
+                if row.country != nil || noCountry.contains(row.id) {
+                    #expect(number.country == row.country, "\(row.id)")
+                }
                 if let numberKind = row.numberKind { #expect(number.kind.rawValue == numberKind, "\(row.id)") }
                 if let national = row.national { #expect(number.national == national, "\(row.id)") }
                 if let international = row.international {

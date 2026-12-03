@@ -64,7 +64,7 @@ final class ClientFormViewModel {
         registrar: any ClientRegistering,
         vault: VaultService,
         profile: ProfileService,
-        regions: RegionCatalog = RegionCatalog(presets: []),
+        phones: any PhoneParsing = JSPhoneEngine.shared,
         toasts: ToastService? = nil,
         networkWaits: (@MainActor () -> Bool)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
@@ -76,7 +76,7 @@ final class ClientFormViewModel {
         self.registrar = registrar
         self.vault = vault
         self.profile = profile
-        self.rules = ClientFormRules(catalog: regions, regionCode: profile.profile?.regionCode)
+        self.rules = ClientFormRules(phones: phones, regionCode: profile.profile?.regionCode)
         self.now = now
         self.makeID = makeID
         self.newClientID = makeID()
@@ -104,7 +104,7 @@ final class ClientFormViewModel {
     /// What to say next to each field. Empty until she first tries to save.
     var nameIssue: ClientFormRules.Issue? { shown.first { $0 == .nameMissing } }
     var phoneMissing: Bool { shown.contains(.phoneMissing) }
-    var phoneFailure: PhoneNormalizer.Failure? {
+    var phoneFailure: PhoneFailureReason? {
         shown.lazy.compactMap { if case .phone(let failure) = $0 { failure } else { nil } }.first
     }
     var phoneMismatch: Bool { shown.contains(.phoneMismatch) }

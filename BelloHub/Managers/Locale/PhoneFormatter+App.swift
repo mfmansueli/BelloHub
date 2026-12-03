@@ -1,20 +1,20 @@
 //
-//  PhoneFormatter+Bundle.swift
+//  PhoneFormatter+App.swift
 //  BelloHub
 //
 
-import Foundation
-
 extension PhoneFormatter {
-    /// Read from the bundle once. Reading the bundle is IO, which is why this is in `Managers/`.
-    private static let bundled = (try? RegionCatalog.loadBundled()).map(PhoneFormatter.init(catalog:))
+    /// The app's one formatter, so every screen shares its cache.
+    static let app = PhoneFormatter(phones: JSPhoneEngine.shared)
 
-    /// A number as every screen shows it to her: `+55 (11) 91234-5678`, left to right in every language. What is not a
-    /// whole E.164 number (a client can type anything in a request) stays as it was typed.
+    /// A number as every screen shows it to her: `+55 11 91234 5678`, left to right in every language. What is not a
+    /// whole stored number (a client can type anything in a request) stays as it was typed.
     static func shown(_ number: String) -> String {
-        guard number.wholeMatch(of: /\+[0-9]{8,15}/) != nil, let bundled else {
-            return BidiIsolate.wrapLeftToRight(number)
-        }
-        return BidiIsolate.wrapLeftToRight(bundled.international(number))
+        BidiIsolate.wrapLeftToRight(plain(number))
+    }
+
+    /// The same text with no hidden marks, for copying: pasted in a phone field it is the same number.
+    static func plain(_ number: String) -> String {
+        app.international(number)
     }
 }

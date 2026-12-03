@@ -251,7 +251,6 @@ extension NewAppointmentContent {
     private var newClientSheet: some View {
         NewClientView(
             vault: vault, profile: profile, registrar: registration,
-            regions: (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: []),
             onFinish: { finish in
                 showsNewClient = false
                 if case .registered(let id) = finish { Task { await viewModel.clientWasAdded(id) } }
