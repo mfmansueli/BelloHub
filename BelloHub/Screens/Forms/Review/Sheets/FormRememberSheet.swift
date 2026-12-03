@@ -105,7 +105,8 @@ struct FormRememberSheet: View {
                 .foregroundStyle(Palette.roseText)
                 .frame(minHeight: Spacing.touchTarget)
         }
-        // "Change" alone says nothing: the question it is about follows.
+        // "Change" alone says nothing: the name says what, and the question it is about follows.
+        .accessibilityLabel(Text("formRemember.changeAnswer"))
         .accessibilityValue(Text(verbatim: questionText))
         .accessibilityIdentifier("formRemember.changeAnswer")
         .onChange(of: questionID) { choose(firstFitting) }
