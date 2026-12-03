@@ -10,9 +10,7 @@ import Testing
 @Suite("ClientFormRules")
 struct ClientFormRulesTests {
     private let calendar = TestClock.calendar()
-    private let brazil = ClientFormRules(
-        catalog: (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: []), regionCode: "BR"
-    )
+    private let brazil = ClientFormRules(phones: JSPhoneEngine.shared, regionCode: "BR")
 
     private func issues(_ draft: ClientFormDraft, original: Client? = nil) -> [ClientFormRules.Issue] {
         brazil.issues(in: draft, original: original, now: TestClock.now, calendar: calendar)
@@ -72,17 +70,16 @@ struct ClientFormRulesTests {
             email: "ana@example.com", confirmEmail: "ana@example.com"
         )
 
-        #expect(issues(draft) == [.phone(.tooShort)])
-        #expect(brazil.phoneIssue(in: draft) == .tooShort)
+        #expect(issues(draft) == [.phone(.incomplete)])
+        #expect(brazil.phoneIssue(in: draft) == .incomplete)
         #expect(brazil.newClient(from: draft, id: UUID(), now: TestClock.now, calendar: calendar) == nil)
     }
 
     @Test("Without a known business region only numbers with a country code pass")
     func noRegion() {
-        let catalog = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
-        let rules = ClientFormRules(catalog: catalog, regionCode: nil)
+        let rules = ClientFormRules(phones: JSPhoneEngine.shared, regionCode: nil)
 
-        #expect(rules.phoneIssue(in: ClientFormDraft(name: "A", phone: "11 98123-4410")) != nil)
+        #expect(rules.phoneIssue(in: ClientFormDraft(name: "A", phone: "11 98123-4410")) == .noCountry)
         #expect(rules.phoneIssue(in: ClientFormDraft(name: "A", phone: "+55 11 98123-4410")) == nil)
     }
 
@@ -174,9 +171,11 @@ struct ClientFormRulesTests {
         #expect(updated.phoneE164 == "+5511981234410")
         #expect(updated.name == "Ana C.")
 
-        let odd = makeListedClient(name: "Odd", phone: "+5511123")
-        let oddDraft = brazil.draft(for: odd)
-        #expect(brazil.updated(odd, from: oddDraft, now: TestClock.now, calendar: calendar)?.phoneE164 == "+5511123")
+        for stored in ["+5511123", "+99912345678", "+8109012345678"] {
+            let odd = makeListedClient(name: "Odd", phone: stored)
+            let oddDraft = brazil.draft(for: odd)
+            #expect(brazil.updated(odd, from: oddDraft, now: TestClock.now, calendar: calendar)?.phoneE164 == stored)
+        }
     }
 
     @Test("Changing the number to a bad one is refused, and clearing it removes it")
@@ -187,7 +186,7 @@ struct ClientFormRulesTests {
         draft.phone = "12"
         draft.confirmPhone = "12"
         #expect(brazil.updated(client, from: draft, now: TestClock.now, calendar: calendar) == nil)
-        #expect(issues(draft, original: client) == [.phone(.tooShort)])
+        #expect(issues(draft, original: client) == [.phone(.incomplete)])
 
         draft.phone = ""
         draft.confirmPhone = ""

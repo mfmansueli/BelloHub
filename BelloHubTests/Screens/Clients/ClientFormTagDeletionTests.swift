@@ -17,7 +17,7 @@ struct ClientFormTagDeletionTests {
         let world = try await ClientsWorld.make()
         let model = ClientFormViewModel(
             mode: .new, registrar: FakeClientRegistrar(), vault: world.vault, profile: world.profile,
-            regions: world.regions, now: { TestClock.now }
+            now: { TestClock.now }
         )
         model.toggleTag(world.tags[0].id)
         model.toggleTag(world.tags[1].id)
@@ -34,7 +34,7 @@ struct ClientFormTagDeletionTests {
         try await world.repository.save(ana)
         let model = ClientFormViewModel(
             mode: .edit(clientID: ana.id), registrar: FakeClientRegistrar(), vault: world.vault,
-            profile: world.profile, regions: world.regions, now: { TestClock.now }
+            profile: world.profile, now: { TestClock.now }
         )
         await model.load()
 

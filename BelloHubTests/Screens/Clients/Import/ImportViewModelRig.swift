@@ -34,7 +34,7 @@ struct ImportViewModelRig {
         let files = FakeImportFileReader(text: text, presetFile: presetFile)
         let settings = FakeSettingsOpener()
         self.model = ImportClientsViewModel(
-            registrar: registrar, region: brazil, regions: catalog, contacts: fakeContacts, files: files,
+            registrar: registrar, region: brazil, contacts: fakeContacts, files: files,
             settings: settings, now: { TestClock.now }
         )
         self.registrar = registrar

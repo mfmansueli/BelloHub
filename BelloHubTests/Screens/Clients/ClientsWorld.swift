@@ -15,7 +15,6 @@ struct ClientsWorld {
     let vault: VaultService
     let profile: ProfileService
     let tags: [Tag]
-    let regions: RegionCatalog
 
     static func make(
         tagNames: [String] = ["Sensitive Skin", "VIP", "Bridal"], clientTerm: ClientTerm = .client,
@@ -35,10 +34,7 @@ struct ClientsWorld {
         }
         for tag in tags { try await repository.save(tag) }
         await profile.load()
-        return ClientsWorld(
-            repository: repository, vault: vault, profile: profile, tags: tags,
-            regions: try RegionCatalog.loadBundled()
-        )
+        return ClientsWorld(repository: repository, vault: vault, profile: profile, tags: tags)
     }
 
     /// A vault that cannot be opened (the store failed), for the error states.

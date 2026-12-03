@@ -56,6 +56,8 @@ struct OnboardingWhatsAppTests {
         let rig = try makeRig(signInPhone: "+351912345678")
         #expect(rig.model.whatsAppRegion?.code == "PT")
         #expect(!rig.model.clientWhatsAppText.hasPrefix("+"))
+        let dutch = try makeRig(signInPhone: "+31612345678")
+        #expect(dutch.model.clientWhatsAppText == "+31 6 12345678", "its country is not in the menu")
         let apple = try makeRig()
         let pt = try #require(apple.model.regions.preset(for: "PT"))
         apple.model.setWhatsAppRegion(pt)

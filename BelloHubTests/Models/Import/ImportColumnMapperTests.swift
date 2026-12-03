@@ -264,7 +264,7 @@ struct ImportColumnMapperTests {
         let catalog = try RegionCatalogTests.bundled()
         let brazil = try #require(catalog.preset(for: "BR"))
         let mapper = ImportClientMapper(
-            region: brazil, phones: PhoneNormalizer(catalog: catalog), now: TestClock.now
+            region: brazil, phones: PhoneNormalizer(phones: JSPhoneEngine.shared), now: TestClock.now
         )
 
         var entries: [ImportEntry] = []
