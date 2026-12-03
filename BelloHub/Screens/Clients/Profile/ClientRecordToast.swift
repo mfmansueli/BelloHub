@@ -12,6 +12,8 @@ enum ClientRecordToast: CaseIterable {
     case remembered
     case forgotten
     case notForgotten
+    /// Undo of a removed line that could not be saved.
+    case notRestored
 
     var message: String {
         String(interface: resource)
@@ -27,6 +29,9 @@ enum ClientRecordToast: CaseIterable {
         case .forgotten: LocalizedStringResource("toast.clientRecord.forgotten", defaultValue: "No longer remembered")
         case .notForgotten: LocalizedStringResource(
             "toast.clientRecord.notForgotten", defaultValue: "Couldn't undo. The line is still there."
+        )
+        case .notRestored: LocalizedStringResource(
+            "toast.visit.changeFailed", defaultValue: "Couldn't save that change"
         )
         }
     }

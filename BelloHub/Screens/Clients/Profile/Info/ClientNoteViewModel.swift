@@ -79,6 +79,7 @@ final class ClientNoteViewModel {
 
     /// Out at once, with Undo. The visit a line came from is not touched.
     func removeAsync(_ item: RememberedLines.Item) async {
+        guard !isSaving else { return }
         var place = 0
         let typed = texts[item.id]
         let removed = await write { client in
@@ -86,15 +87,25 @@ final class ClientNoteViewModel {
             return RememberedLines.removing(item, from: client)
         }
         guard removed else { return }
-        toasts?.show(ClientRecordToast.removed.message, action: ToastAction(.undo) { [weak self] in
-            Task { await self?.restore(item, at: place, typed: typed) }
+        // Held until the toast goes: Undo is still there once the sheet is closed, and must still put the line back.
+        toasts?.show(ClientRecordToast.removed.message, action: ToastAction(.undo) { [self] in
+            Task { await restore(item, at: place, typed: typed) }
         })
     }
 
     /// Undo: the line back where it was, with what she had typed over it.
     func restore(_ item: RememberedLines.Item, at index: Int, typed: String? = nil) async {
         let restored = await write { RememberedLines.restoring(item, at: index, in: $0) }
-        if restored { texts[item.id] = typed }
+        if restored {
+            texts[item.id] = typed
+        } else {
+            // The sheet may be closed by now: the toast says it, with the way to try again.
+            hasFailed = false
+            let again = ToastAction(.tryAgain) { [self] in
+                Task { await restore(item, at: index, typed: typed) }
+            }
+            toasts?.show(ClientRecordToast.notRestored.message, kind: .problem, action: again)
+        }
     }
 
     // MARK: - Private

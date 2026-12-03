@@ -88,6 +88,32 @@ struct VisitDetailViewModelTests {
         #expect(try await world.repository.record(id: record.id) == record)
     }
 
+    @Test("Undo still takes the line out after she left the visit's details")
+    func undoAfterLeaving() async throws {
+        let probe = SettingsToastProbe()
+        let repository: any ClientRecordRepository = InMemoryClientRecordRepository(clock: { TestClock.now })
+        let vault = VaultService(repository: repository)
+        let record = TreatmentRecord(clientID: UUID(), serviceName: "Glow", createdAt: TestClock.days(-40))
+        let client = Client(id: record.clientID, name: "Ana Costa", createdAt: TestClock.now)
+        let noted = RememberedLines.adding(
+            "Stinging", since: record.createdAt, recordID: record.id, id: UUID(), to: client
+        )
+        try await repository.save(noted)
+        try await repository.save(record)
+        var model: VisitDetailViewModel? = VisitDetailViewModel(
+            recordID: record.id, vault: vault, profile: ProfileService(vault: vault), toasts: probe.service,
+            now: { TestClock.now }
+        )
+        await model?.loadAsync()
+        model?.remembered(noted.rememberedLines?.first)
+        // The page is gone, with the only owner of its model.
+        model = nil
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.remembered.message })
+        probe.tapAction()
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.forgotten.message })
+        #expect(try await repository.client(id: client.id)?.rememberedLines == nil)
+    }
+
     @Test("An old record gets a visit day by a logged correction, never by guessing")
     func visitDayOnLockedRecord() async throws {
         let world = try await makeWorld {
