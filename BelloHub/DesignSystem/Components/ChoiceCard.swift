@@ -26,8 +26,6 @@ struct ChoiceCard: View {
 
     let title: Text
     let subtitle: Text?
-    /// Draws the subtitle in the accent color, for a line that says "this one is yours".
-    let emphasizesSubtitle: Bool
     let isSelected: Bool
     let identifier: String?
     var icon: Icon?
@@ -45,14 +43,12 @@ struct ChoiceCard: View {
     @Environment(\.legibilityWeight) private var legibilityWeight
 
     init(
-        title: String, subtitle: String? = nil, emphasizesSubtitle: Bool = false, icon: Icon? = nil,
-        detail: String? = nil, layout: Layout = .row, isSelected: Bool, identifier: String? = nil,
-        action: @escaping () -> Void
+        title: String, subtitle: String? = nil, icon: Icon? = nil, detail: String? = nil, layout: Layout = .row,
+        isSelected: Bool, identifier: String? = nil, action: @escaping () -> Void
     ) {
         self.init(
-            title: Text(verbatim: title), subtitle: subtitle.map { Text(verbatim: $0) },
-            emphasizesSubtitle: emphasizesSubtitle, icon: icon, detail: detail.map { Text(verbatim: $0) },
-            isSelected: isSelected, identifier: identifier, action: action
+            title: Text(verbatim: title), subtitle: subtitle.map { Text(verbatim: $0) }, icon: icon,
+            detail: detail.map { Text(verbatim: $0) }, isSelected: isSelected, identifier: identifier, action: action
         )
         self.layout = layout
         self.words = layout == .row ? [] : WordFitLayout.words(of: title)
@@ -61,13 +57,12 @@ struct ChoiceCard: View {
     /// For a title whose spoken form differs from what it shows (a screen's `Text(spoken:locale:)`: a name read
     /// without its bidi isolates), or a localized key.
     init(
-        title: Text, subtitle: Text? = nil, emphasizesSubtitle: Bool = false, icon: Icon? = nil, detail: Text? = nil,
-        layout: Layout = .row, reservesTrailing: Bool = false, words: [String] = [], isSelected: Bool,
-        identifier: String? = nil, action: @escaping () -> Void
+        title: Text, subtitle: Text? = nil, icon: Icon? = nil, detail: Text? = nil, layout: Layout = .row,
+        reservesTrailing: Bool = false, words: [String] = [], isSelected: Bool, identifier: String? = nil,
+        action: @escaping () -> Void
     ) {
         self.title = title
         self.subtitle = subtitle
-        self.emphasizesSubtitle = emphasizesSubtitle
         self.icon = icon
         self.detail = detail
         self.layout = layout
@@ -193,7 +188,7 @@ struct ChoiceCard: View {
         if let subtitle {
             subtitle
                 .font(Typography.meta)
-                .foregroundStyle(emphasizesSubtitle ? Palette.roseText : Palette.ink2)
+                .foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.leading)
         }
     }

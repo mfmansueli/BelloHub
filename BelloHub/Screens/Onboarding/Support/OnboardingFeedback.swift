@@ -32,8 +32,7 @@ enum OnboardingFeedback: CaseIterable, Equatable {
     /// The result it stands for: the pill and the haptic (`FeedbackKind`).
     var feedback: FeedbackKind {
         switch self {
-        case .servicesTakenOff, .serviceRemoved: .saved
-        case .suggestionsUpdated: .saved
+        case .servicesTakenOff, .serviceRemoved, .suggestionsUpdated: .saved
         case .putBack: .undone
         case .serviceNotAdded, .finishFailed: .failed
         case .bookingSetupNotSaved: .needsAttention

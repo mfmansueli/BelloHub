@@ -9,9 +9,6 @@ import Foundation
 extension OnboardingViewModel {
     var serviceList: OnboardingServiceList { catalog.list(for: draft) }
 
-    /// The country as she reads it in a sentence ("the United States").
-    var countryPhrase: String { RegionPhrase.text(for: draft.regionCode) }
-
     /// Called when the list is on screen: says once that another country's suggestions took the place of the ones she
     /// saw. When some of her picks are not suggested there, the notice on the step says it instead, with their names.
     func servicesShown() {
