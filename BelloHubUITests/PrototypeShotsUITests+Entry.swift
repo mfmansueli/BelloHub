@@ -171,9 +171,11 @@ extension PrototypeShotsUITests {
 
     // MARK: - Steps
 
-    private func signIn(_ screen: PrototypeWalk) -> Bool {
+    static let phone = "+5511987654321"
+
+    func signIn(_ screen: PrototypeWalk, phone: String = PrototypeShotsUITests.phone) -> Bool {
         screen.tap("welcome.phoneButton")
-            && screen.type("+5511987654321", "signIn.phoneField")
+            && screen.type(phone, "signIn.phoneField")
             && screen.tap("signIn.sendButton")
             && screen.type(XCUIApplication.developmentCode, "signIn.codeField")
     }

@@ -15,7 +15,6 @@ extension PrototypeShotsUITests {
             screen.shot("MA-42", "fieldEditor.nameField")
             screen.tap("fieldEditor.kind.choice")
             screen.shot("MA-106", "fieldEditor.kind.choice")
-            screen.scrolled("MA-107")
         }
         walk(Self.more) { screen in
             screen.settings("more.recordFieldsRow")
