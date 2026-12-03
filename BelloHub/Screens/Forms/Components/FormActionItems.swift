@@ -15,6 +15,7 @@ struct FormActionItems: View {
         item("forms.action.duplicate", icon: .copy, identifier: "forms.action.duplicate", action: actions.duplicate)
         Divider()
         item("forms.action.archive", icon: .archive, identifier: "forms.action.archive", action: actions.archive)
+        if let delete = actions.delete { FormDeleteItem(action: delete) }
     }
 
     private func item(

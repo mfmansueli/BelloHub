@@ -56,6 +56,16 @@ struct FormsLibraryViewModelTests {
         #expect(viewModel.errorMessage != nil && !viewModel.isEmpty && !viewModel.isLoading)
     }
 
+    @Test("Holding a form offers no Delete while its links are not known")
+    func noDelete() async throws {
+        try await repository.save(makeSkinForm())
+        let viewModel = makeViewModel(responses: FormResponseService(
+            source: { [repository] in repository }, now: { formsNow }
+        ))
+        await viewModel.load()
+        #expect(viewModel.actions(for: makeSkinForm()).delete == nil)
+    }
+
     @Test("A plan not known yet is never said to have ended")
     func unknownPlan() async throws {
         try await repository.save(makeSkinForm())

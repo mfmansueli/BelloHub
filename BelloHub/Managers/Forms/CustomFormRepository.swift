@@ -22,4 +22,8 @@ protocol CustomFormRepository: Sendable {
     func save(_ draft: CustomFormDraft) async throws
     /// She saved the form or discarded the draft. Deleting one that is gone is a no-op.
     func deleteCustomFormDraft(formID: UUID) async throws
+    /// Deletes a form that was never sent: every version and its draft, nothing else. Checked in the same write: a used
+    /// version, a link or an answer throws `FormTemplateError.inUse`, and what cannot be read throws too. Deleting one
+    /// that is gone is a no-op.
+    func deleteCustomForm(formID: UUID) async throws
 }

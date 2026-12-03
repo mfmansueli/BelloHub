@@ -222,6 +222,16 @@ final class FormsService {
         apply(try await repository.customForms())
     }
 
+    /// Deletes a form that was never sent, its versions and its draft. The vault counts its links and answers again
+    /// in the same write (`CustomFormRules.canDelete`) and refuses with `FormTemplateError.inUse`; what it cannot read
+    /// throws too, and nothing is deleted. Not a Pro check: what she made is hers to remove.
+    func delete(formID: UUID) async throws {
+        let repository = try await freshRepository()
+        try await repository.deleteCustomForm(formID: formID)
+        apply(try await repository.customForms())
+        drafts.removeAll { $0.id == formID }
+    }
+
     // MARK: - Drafts
 
     /// Keeps what she wrote so far. Not a Pro check: what she already wrote is hers.

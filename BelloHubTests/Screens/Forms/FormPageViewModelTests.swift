@@ -84,6 +84,33 @@ struct FormPageViewModelTests {
         #expect(page.form?.isArchived == false && page.errorMessage == nil)
     }
 
+    @Test("Delete is offered only once links and answers are known to be none; deleting leaves the page")
+    func delete() async throws {
+        try await repository.save(makeSkinForm())
+        let unread = makePage()
+        await unread.load()
+        #expect(unread.actions != nil && unread.actions?.delete == nil, "its links are not known")
+        let page = makePage(links: makeLinks())
+        await page.load()
+        let delete = try #require(page.actions?.delete)
+        delete()
+        let asked = try #require(page.deleting?.item)
+        await page.deleteNow(asked)
+        #expect(page.isDeleted && page.errorMessage == nil && page.form == nil)
+        #expect(await repository.customForms().isEmpty)
+    }
+
+    @Test("A sent form has no Delete, and one sent meanwhile is kept and said")
+    func keepsSent() async throws {
+        try await repository.save(makeSkinForm())
+        await repository.save(makeFormLink())
+        let page = makePage(links: makeLinks())
+        await page.load()
+        #expect(page.actions != nil && page.actions?.delete == nil)
+        await page.deleteNow(makeSkinForm())
+        #expect(!page.isDeleted && page.errorMessage != nil && page.form != nil)
+    }
+
     @Test("The list of links says whose each one is, the waiting ones apart from the ended")
     func links() async throws {
         _ = try await repository.save(makeClient(id: makeID(500), name: "Ana"))

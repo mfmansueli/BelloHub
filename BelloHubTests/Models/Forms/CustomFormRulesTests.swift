@@ -234,6 +234,20 @@ struct CustomFormRulesTests {
         #expect(CustomFormRules.merged(laterUse, over: used)?.usedAt == formsNow)
     }
 
+    @Test("Only a form known to have no use, no link and no answer can be deleted; unknown is never none")
+    func canDelete() {
+        let unsent = [makeSkinForm(version: 1), makeSkinForm(version: 2)]
+        #expect(CustomFormRules.canDelete(versions: unsent, links: 0, answers: 0))
+        #expect(!CustomFormRules.canDelete(
+            versions: [makeSkinForm(version: 1, usedAt: formsNow), makeSkinForm(version: 2)], links: 0, answers: 0
+        ))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: 1, answers: 0))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: 0, answers: 1))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: nil, answers: 0))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: 0, answers: nil))
+        #expect(!CustomFormRules.canDelete(versions: [], links: 0, answers: 0))
+    }
+
     @Test("Marking a version used keeps the first date")
     func markingUsed() {
         let used = CustomFormRules.markingUsed(makeSkinForm(), now: formsNow)

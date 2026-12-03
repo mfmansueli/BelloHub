@@ -10,26 +10,27 @@ struct ArchivedFormsContentView: View {
     @State private var host: FormsHost
     let count: (CustomForm) -> Int?
     let restore: (CustomForm) async throws -> Void
-    @State private var failed = false
+    let deletion: FormDeletion
+    @State private var deleting: RemovalRequest<CustomForm>?
+    @State private var errorMessage: String?
     @Environment(\.locale) private var locale
 
     init(
         forms: FormsService, host: @autoclosure () -> FormsHost, count: @escaping (CustomForm) -> Int?,
-        restore: @escaping (CustomForm) async throws -> Void
+        restore: @escaping (CustomForm) async throws -> Void, deletion: FormDeletion
     ) {
         self.forms = forms
         _host = State(initialValue: host())
         self.count = count
         self.restore = restore
+        self.deletion = deletion
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
                 ScreenIntro("forms.archived.intro")
-                if failed {
-                    ErrorNotice(message: LocalizedStringResource("forms.error.save").resolved(in: locale))
-                }
+                if let errorMessage { ErrorNotice(message: errorMessage) }
                 if forms.archived.isEmpty {
                     EmptyState(
                         icon: .archive, title: "forms.archived.empty.title", message: "forms.archived.empty.message"
@@ -38,6 +39,11 @@ struct ArchivedFormsContentView: View {
                 } else {
                     ListCard {
                         ForEach(forms.archived) { row($0) }
+                    }
+                    .formDeleteDialog(
+                        $deleting, anchor: .row { (request: RemovalRequest<CustomForm>) in request.item.id }
+                    ) { form in
+                        Task { errorMessage = await deletion.delete(form) }
                     }
                 }
             }
@@ -62,6 +68,8 @@ struct ArchivedFormsContentView: View {
                 .accessibilityElement(children: .combine)
             }
             .buttonStyle(.plain)
+            .contextMenu { deleteItem(form) }
+            .accessibilityActions { deleteItem(form) }
             .accessibilityIdentifier("forms.archived.\(form.formID.uuidString)")
         } end: {
             Button { Task { await restoreNow(form) } } label: {
@@ -77,14 +85,22 @@ struct ArchivedFormsContentView: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)
+        .confirmationRow(form.id)
+    }
+
+    @ViewBuilder
+    private func deleteItem(_ form: CustomForm) -> some View {
+        if deletion.canDelete(form) {
+            FormDeleteItem { deleting = .delete(form) }
+        }
     }
 
     private func restoreNow(_ form: CustomForm) async {
         do {
             try await restore(form)
-            failed = false
+            errorMessage = nil
         } catch {
-            failed = true
+            errorMessage = LocalizedStringResource("forms.error.save").resolved(in: locale)
         }
     }
 }

@@ -283,6 +283,14 @@ enum CustomFormRules {
         versions.first { $0.formID == formID && $0.version == version }
     }
 
+    // MARK: - Deleting
+
+    /// Whether a form may be deleted: no version of it was ever sent, and no link and no answer points at it. What
+    /// could not be read (nil) is never taken as none, so a form that may have been sent is only archived.
+    static func canDelete(versions: [CustomForm], links: Int?, answers: Int?) -> Bool {
+        !versions.isEmpty && versions.allSatisfy { !$0.isUsed } && links == 0 && answers == 0
+    }
+
     // MARK: - Words
 
     static func trimmed(_ text: String) -> String {

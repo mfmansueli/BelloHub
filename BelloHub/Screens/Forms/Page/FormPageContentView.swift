@@ -5,11 +5,12 @@
 
 import SwiftUI
 
-/// The form's name and what it is, Send, its answers (to see first), its links, Test and Edit. Duplicate and Archive
-/// are in the menu. Without Pro everything reads: Send says when it comes back and Test stays open.
+/// The form's name and what it is, Send, its answers (to see first), its links, Test and Edit. Duplicate, Archive and
+/// (never sent) Delete are in the menu. Without Pro everything reads: Send says when it comes back and Test stays open.
 struct FormPageContentView: View {
     @State private var viewModel: FormPageViewModel
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
     init(viewModel: @autoclosure () -> FormPageViewModel) {
         _viewModel = State(initialValue: viewModel())
@@ -25,6 +26,8 @@ struct FormPageContentView: View {
                     }
                     FormAnswersList(viewModel: viewModel.answers, limit: 3) { viewModel.host.route = $0 }
                     rows(form)
+                } else if viewModel.isDeleted {
+                    EmptyView()
                 } else if viewModel.hasLoaded || viewModel.errorMessage != nil {
                     ErrorNotice(
                         message: viewModel.errorMessage ?? words("forms.page.gone"), actionTitle: "health.retry",
@@ -44,6 +47,7 @@ struct FormPageContentView: View {
         .toolbar { toolbar }
         .task(id: viewModel.answers.revision) { await viewModel.load() }
         .refreshable { await viewModel.load() }
+        .onChange(of: viewModel.isDeleted) { _, isDeleted in if isDeleted { dismiss() } }
         .formsHost(viewModel.host)
     }
 
@@ -171,6 +175,7 @@ struct FormPageContentView: View {
                             Label { Text("forms.action.restore") } icon: { Image(icon: .restore) }
                         }
                         .accessibilityIdentifier("forms.action.restore")
+                        if let delete = actions.delete { FormDeleteItem(action: delete) }
                     } else {
                         FormActionItems(actions: actions)
                     }
@@ -183,6 +188,7 @@ struct FormPageContentView: View {
                     $viewModel.archiving, openLinks: { viewModel.openLinks(of: $0) },
                     onConfirm: { _ in viewModel.setArchived(true) }
                 )
+                .formDeleteDialog($viewModel.deleting, onConfirm: viewModel.delete)
             }
         }
     }

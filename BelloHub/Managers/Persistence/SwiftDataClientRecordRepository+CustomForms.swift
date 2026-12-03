@@ -35,4 +35,20 @@ extension SwiftDataClientRecordRepository {
         delete([item])
         try commit()
     }
+
+    func deleteCustomForm(formID: UUID) throws {
+        let stored = try items(kind: .customForm, ownerID: formID)
+        guard !stored.isEmpty else { return }
+        // Links and answers are counted without opening them, so one that cannot be read still counts.
+        let links = try items(kind: .formLink).count { $0.secondaryID == formID }
+        let answers = try items(kind: .formResponse).count { $0.secondaryID == formID }
+        // A version that cannot be read may have been sent: reading it throws and nothing is deleted.
+        let versions = try stored.map { try value(CustomForm.self, from: $0) }
+        guard CustomFormRules.canDelete(versions: versions, links: links, answers: answers) else {
+            throw FormTemplateError.inUse
+        }
+        let draft = try item(kind: .customFormDraft, id: formID)
+        delete(stored + [draft].compactMap(\.self))
+        try commit()
+    }
 }
