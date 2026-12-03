@@ -44,6 +44,18 @@ The More rows (1B) belong to Forms. Strings: each stream adds keys under its own
 - While working: `scripts/test.sh only` or `fast`. Not the full plan. One xcodebuild at a time: queue batches, write first.
 - No push, no deploy, no new simulators, synthetic data only.
 
+## What the review of the plan added (2026-12-03, the owner asked for it)
+1. Every requirement of both prompts is numbered (docs/plans/w8/requirements.json, 157) and needs a row like a board does;
+   scripts/check-prototype-rows.py --final fails on any board or requirement without a row, or open without a reason.
+2. Upgrade safety (M1): a vault written by main opens in the new app with everything in it, proved by a test that starts from a store
+   made by the main schema. No build of the merged branch is installed on a real iPhone before that test is green.
+3. An independent code review of each stream (M4) before the merge, by an agent that did not write it: correctness, privacy (docs/06),
+   data loss, concurrency, duplicated components.
+4. The xcodebuild lock is the bottleneck: type-check outside it first, then one queued batch. Agents waiting only for tests end; the
+   coordinator runs their batch with the merged code.
+5. Post and defects are merged into the streams that have not started, so they are tested once with the rest and conflict less.
+6. Copy and language passes start as each stream's strings are ready, not after all of them.
+
 ## Finish (once, all streams together)
 1. Merge the five branches into one; 2. copy and language pass; 3. `scripts/test.sh full`, snapshots, web and emulator tests,
 check-project-settings, check-warnings (simulator, device, Release), catalog validators; 4. one fix batch and the re-run of what failed;

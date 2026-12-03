@@ -1,0 +1,787 @@
+[
+ {
+  "code": "F4.1",
+  "text": "More must distinguish Forms, client/visit fields, reusable options and tags by purpose.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F4.2",
+  "text": "The field area must make the client-versus-visit distinction visible before creation, including where the result will be read. Avoid asking users to u",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F4.3",
+  "text": "The client record keeps History, Photos, Information and Documents discoverable, respecting the shared section switcher's current text-size behavior. ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F4.4",
+  "text": "Client news is a concise contextual action. One response opens it; several lead to the relevant filtered timeline. The same review state must be refle",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F4.5",
+  "text": "Photos remain tied to visits and dates, with the existing comparison and privacy controls. Record changes and form comparisons must identify their dif",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5.1",
+  "text": "New fields start in the context chosen by the user. Expose field name/type and essential input first; retain service applicability, required-before-fi",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5.2",
+  "text": "Retain current five field kinds and reusable option controls. Use explicit reorder controls with accessible alternatives. Hiding or removing a definit",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5.3",
+  "text": "Avoid empty field walls: keep a modest relevant default, progressively reveal additions, and expose Add field where the professional needs it. Never a",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5.4",
+  "text": "Client-field Save currently calls a void callback that starts an async task and dismisses the sheet immediately. Correct this: keep the typed value an",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5.5",
+  "text": "Visit recording needs a clear “saved here” destination. After saving, the existing completion/return path should make it easy to open that visit's det",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5.6",
+  "text": "Verify repeated visits keep separate values, and changing a definition or reusable answer never silently rewrites past sessions. Do not backfill unkno",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.1",
+  "text": "More: the existing compact settings rows, with short role-based subtitles only where they resolve ambiguity. Avoid another configuration dashboard bet",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.2",
+  "text": "Field configuration: visible Client / Visit scope, relevant profession only when needed, active fields and a clear Add field action. Field creation st",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.3",
+  "text": "Client record: compact identity, essential Important to know and relevant news, then the familiar content switch. No pile of identical score/booking/p",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.4",
+  "text": "Form library: owned forms first, a clear Create action, concise profession templates, the free health form in its own recognizable place. Prefer conte",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.5",
+  "text": "Saved form: introduce a compact reusable form summary/detail when that materially clarifies the default row action: title, question count/version/read",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.6",
+  "text": "Builder: name/purpose, ordered questions, optional scoring section, preview/test tools and one Save action. Nested editing has consistent close/save s",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.7",
+  "text": "Send: identify the person and form, then create/reuse the individual link; the following screen gives one clear share action and honest status. Use pr",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F5a.8",
+  "text": "Response: person/form/date and review state, a concise optional result, original answers, compatible comparison and professional note/decision. Detail",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F6.1",
+  "text": "Give each saved form clear distinct access to edit, preview, send and its responses. The current row and response count only open the builder; impleme",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F6.2",
+  "text": "Distinguish true zero from a failed/loading/stale response-count read. FormsService currently suppresses count-read errors and missing counts become z",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F6.3",
+  "text": "Provide simple duplication and archive/restore for reusable forms, with version/provenance semantics. These are new refinements, not existing APIs to ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F6.4",
+  "text": "Keep creation choices concise: start from one relevant profession template or Blank. Do not display every niche's library at once. A professional can ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F6.5",
+  "text": "Review loading, empty, search/no-results (where list size justifies search), archived and read-only states.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.1",
+  "text": "Support accessible question and option reordering while preserving stable identities. The current builder exposes add/edit/delete but no explicit ques",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.2",
+  "text": "Reconcile the nested save levels: saving a question updates the form draft; saving the form persists it. Make this understandable without adding a tut",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.3",
+  "text": "Saving and sending have different readiness. A saved incomplete form may be a useful draft; a form with no sendable questions needs a clear corrective",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.4",
+  "text": "First save from the library should allow continuing to Send with a recipient picker. Saving alone sends nothing. Recipient-first creation already exis",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.5",
+  "text": "Make optional scoring progressively available. Questions/options, points, indicators and output ranges must have clear roles. Current text/number inpu",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.6",
+  "text": "Help configure ranges and thresholds using neutral labels and examples. Surface invalid/unreachable settings before sending, preserving existing rule ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.7",
+  "text": "A used version stays readable and historically meaningful. Show the consequence of an edit before saving. Keep old links and replies attached to their",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.8",
+  "text": "User-authored question text is not automatically translated by changing app language. Clearly distinguish the language of authored content from the lo",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F8.1",
+  "text": "Interactive client preview: real input/validation/navigation behavior derived from PublicForm, showing what the client can see. No network publication",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F8.2",
+  "text": "Professional test-result mode: enter sample answers against the draft's real FormScoring rules, see the points, indicators, range text and contributin",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.1",
+  "text": "Add the missing library-first recipient path, carrying form identity/version into the same send flow. After creation show the exact intended client an",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.2",
+  "text": "Expose a useful next action when page/key/account/network prerequisites are missing. Preserve draft, form and recipient through the correction path. N",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.3",
+  "text": "Busy feedback starts at the tap. Guard reentrancy. A timeout after server success must reconcile using a stable operation/link identity; don't generat",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.4",
+  "text": "Distinguish created, copied/shared, waiting, answered, expired, cancellation queued and remotely cancelled where meaningful. Copy is not delivered; di",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.5",
+  "text": "Current cancellation removes a local link and queues the server operation. Offline cancellation does not prove immediate remote revocation. Keep suffi",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.6",
+  "text": "Existing sent links/received answers do not become unreadable when Pro expires. Renewing restores create/edit/send. Reconcile entitlement changes duri",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F9.7",
+  "text": "Expired/answered links offer the appropriate next step; sending another response uses the legitimate next link, not a fabricated fresh answer on a sin",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F10.1",
+  "text": "Make professional identity, authored form title, short purpose, progress, required/optional and error recovery clear. No account or app install requir",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F10.2",
+  "text": "Ensure keyboard-safe actions, sensible input types, locale-aware numbers, screen reader focus and in-app browser behavior (WhatsApp/Instagram where ap",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F10.3",
+  "text": "Answers remain in memory. An exit warning where supported may protect unsent work, but do not persist clinical input to localStorage, sessionStorage, ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F10.4",
+  "text": "Test expired, cancelled, already-answered, malformed, incompatible-key, unknown-professional and transient-network states with understandable recovery",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F10.5",
+  "text": "Seal before egress. Publish only PublicForm; never points, indicators, ranges, professional notes or results. Completion confirms receipt of the form ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F11.1",
+  "text": "Show a concise professional summary followed by original answers and optional detailed calculation. Display provenance and counted answers without mak",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F11.2",
+  "text": "Explain no comparison, partial comparison, missing version and changed scales explicitly. Compare only compatible questions/weights; never equate tota",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F11.3",
+  "text": "Reviewing is a deliberate action. Merely opening a response list must not mark every answer reviewed. Preserve edits/notes through failed saves and pr",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F11.4",
+  "text": "Update a field only after selecting the destination and confirming before/after. Offer contextual creation if no client fields exist, then return to t",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F11.5",
+  "text": "Fix paired-write reliability: the current client save and response-trail save are separate awaits. Prefer an atomic repository operation covering both",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F11.6",
+  "text": "Preserve dates, prior values, original answers and correct version identity; don't change the source answer to match the new client value. Preserve ex",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.1",
+  "text": "Baseline: inventory and reproduce current paths; record failures already present before changes. Coordinate with existing runs/worktrees. One xcodebui",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.2",
+  "text": "Shared reliability: async save recovery, paired write, cancellation acknowledgement, unknown counts, stable creation retries. These are foundational t",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.3",
+  "text": "Information architecture/copy and contextual field/visit destinations; no loss of existing features.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.4",
+  "text": "Form library lifecycle, response browsing, save-to-send continuation and recipient preservation.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.5",
+  "text": "Builder ordering, draft recovery, scoring comprehension, interactive preview and professional test mode.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.6",
+  "text": "Response-to-field workflow, history/provenance and version-safe comparisons.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.7",
+  "text": "Browser/real-link path, offline/error recovery and all Pro-state transitions.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.8",
+  "text": "One consolidated visual/task review, batched fixes in shared components, then targeted recapture/retest.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.9",
+  "text": "Relevant repository validators, unit/UI/web/emulator tests, required Fast/Full and warning/project-settings gates. Record actual commands/results and ",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F13.10",
+  "text": "Update DESIGN.md, data/privacy/contracts when changed, traceability and progress. Deliver working code and an honest report of implemented behavior, t",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-A",
+  "text": "A new esthetician distinguishes client field, visit field, client form, reusable option and tag without being",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-B",
+  "text": "Create a field for a person, fill it, find it under Information, mark it important, change the definition without",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-C",
+  "text": "Record two visits with different custom values, find each in History, and retain prior details after edits or",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-D",
+  "text": "Use one profession template, reorder/add questions, leave and resume its draft, preview as client, test scoring,",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-E",
+  "text": "Start from a client, create a new form in that context, save and return with the right form and same client chosen.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-F",
+  "text": "Receive an answer once, review it through both client and form routes, and keep new/reviewed status consistent.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-G",
+  "text": "Create a destination field from review, confirm the update, inspect provenance and recover from injected write",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-H",
+  "text": "Send a later version, compare only compatible inputs and clearly show an unavailable or partial comparison.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-I",
+  "text": "Copy/share cancellation, expired link, answered link, offline cancellation and server retry all have honest states.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-J",
+  "text": "Lose/recover connectivity during creation/submission; retry and relaunch without duplicate links/answers or false success.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-K",
+  "text": "Non-Pro, active, grace, ended-Pro and DEBUG-test access produce the correct gates; saved data stays readable.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-L",
+  "text": "Browser client completes required/optional, multi-choice, text, number and yes/no, edits from review and submits",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-M",
+  "text": "Simulation produces no real response, count, field update, external request or client notification; clearing it",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-N",
+  "text": "Duplicate/archive/restore a form without copying responses, breaking old links or deleting history.",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-O",
+  "text": "Sign-out, lock, background, account change, process termination and iCloud/version arrival preserve the intended",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "JA-P",
+  "text": "Visual checks cover English and pt-BR plus stress languages such as German and Arabic; all fourteen languages",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "R01",
+  "text": "A field editor closes before its asynchronous save finishes",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R02",
+  "text": "Client-field update and its provenance can diverge",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R03",
+  "text": "Offline cancel cannot instantly revoke the remote link",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R04",
+  "text": "Unknown response count can look like zero",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R05",
+  "text": "Retry after ambiguous network completion needs an explicit scenario",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R06",
+  "text": "Form construction has no explicit question reordering controls",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R07",
+  "text": "New and nested drafts are memory-only in the inspected VMs",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R08",
+  "text": "Preview is visual, not interactive completion",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R09",
+  "text": "Form library lacks explicit duplicate/archive lifecycle",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R10",
+  "text": "New, saved and sendable are different states",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R11",
+  "text": "Saved answers versus received answers can be mistaken for the same data",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R12",
+  "text": "Field configuration versus field value needs scope cues",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R13",
+  "text": "Results require comprehensibility, not only correct arithmetic",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R14",
+  "text": "Timeline and form comparison have different baselines",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R15",
+  "text": "Browser lifecycle is privacy-sensitive",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R16",
+  "text": "Version and language claims must reflect published content",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R17",
+  "text": "Pro access can change during an open flow",
+  "stream": "forms-review"
+ },
+ {
+  "code": "R18",
+  "text": "No visual audit establishes award-level quality yet",
+  "stream": "forms-review"
+ },
+ {
+  "code": "OO1",
+  "text": "Offer exactly SIX editable service suggestions for EACH of the nine existing professional profiles in EACH of the 24 configured business regions. Resp",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OO2",
+  "text": "This task concerns onboarding service suggestions and their shared consumers. Do not expand it into implementing the earlier forms/canvas redesign, ad",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OO3",
+  "text": "Research snapshot: 30 November 2026. These are editorial shortlists informed by real provider menus. They are NOT statistically ranked national bestse",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF1",
+  "text": "The app currently loads profession catalogs by interface localization, falling back to English. That cannot express different services or durations fo",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF2",
+  "text": "The current profession validator compares service keys, minutes, follow-up and selection across languages. Preserve language invariants for the SAME m",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF3",
+  "text": "Existing catalog sources generally have six services per specific profession and only three generic Other starters. This task intentionally expands Ot",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF4",
+  "text": "The requested quantity is six SUGGESTIONS, not six automatically created services. Keep the professional's choice, editable names/minutes and custom-s",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF5",
+  "text": "Full service, maintenance/refill, removal and add-on are distinct concepts. Never assign a full booking slot to an add-on without identifying its scop",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF6",
+  "text": "Separate root color from full color and full from partial highlights. Length, density and finishing affect duration. Do not infer processing gaps from",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF7",
+  "text": "Brazilian fiber nail extensions, acrylic, builder gel and soft-gel tips are different systems. Never translate one into another under the same concept",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF8",
+  "text": "Brazilian volume lashes are not automatically US hybrid lashes. Full sets and technique-specific fills need separate concepts. Lift alone differs from",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF9",
+  "text": "Social Makeup is an awkward literal US preset; use locally appropriate makeup-application vocabulary. Bridal application, trial and bridal-party makeu",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF10",
+  "text": "PMU initial touch-up differs from annual color refresh; name the procedure. Nanoblading and machine nano brows must not be treated as guaranteed techn",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF11",
+  "text": "Massage menus commonly sell 30/60/90-minute variants. Brazilian body-contouring massage is not deep-tissue massage. Avoid couples treatments as defaul",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF12",
+  "text": "Use generic service names; do not imply the professional owns a branded device, holds specialist certification or may perform medical procedures. Adva",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF13",
+  "text": "Portugal needs its own vocabulary, including pestanas, verniz gel and maquilhagem. Italian, French, German, Spanish variants and regional English need",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OF14",
+  "text": "Brow design is relevant to the audience but is not currently a separate profile. Do not silently add a brow profession or overload lash with unrelated",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OB1",
+  "text": "Separate the service concept from its localized label and market availability. A practical design is a stable concept dictionary, per-market six-item ",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OB2",
+  "text": "The appendix gives each region's default commercial labels, NOT a complete translation matrix of every regional concept into every UI language. Finish",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OB3",
+  "text": "Do not change saved services' names, minutes, prices, identifiers, follow-up settings or photo preferences when the owner changes locale or region. Re",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OB4",
+  "text": "Concept labels in the research appendix are not persisted-key migration instructions. Map them to existing stable keys when truly equivalent, document",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OB5",
+  "text": "Existing categories, tags, fields, reactions and aftercare presets remain intact except for necessary wiring fixes. Do not fabricate followUpWeeks or ",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP1",
+  "text": "Audit and checklist: inspect current checkout, instructions and call sites. Record a compact plan with each requested behavior, data file, test and mi",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP2",
+  "text": "Data contract: implement the smallest region-aware service-catalog representation. Author English master concept definitions first, then adapt names u",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP3",
+  "text": "Catalog generation and review: import the appendix's selections and suggested minutes as curated input. Ensure all 24 configured regions and nine curr",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP4",
+  "text": "Wiring: update onboarding and legitimate shared suggestion consumers to resolve the professional's business region. Preserve normal profession/catalog",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP5",
+  "text": "Compatibility: existing users and in-progress onboarding must retain owned data. Handle stored selection keys, restored drafts, region changes and int",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP6",
+  "text": "Verification: extend meaningful Swift Testing and relevant UI tests. Validate exact 6×9×24 membership, unique stable keys, nonempty localized names/ca",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP7",
+  "text": "Run repository wrappers: scripts/check-professions.sh and updated catalog validators, required localization checks, scripts/build.sh, scripts/test.sh ",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OP8",
+  "text": "Documentation and handoff: update the relevant source-of-truth docs, DESIGN.md if visible behavior changes, and progress notes. Report exact completed",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OD1",
+  "text": "Exactly six editable suggestions per existing profile in every configured region: 24 × 9 × 6 = 1,296 market/profile entries, including 144 explicitly ",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OD2",
+  "text": "The fourteen localizations and twenty-four market assignments work without conflating business region and UI language.",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OD3",
+  "text": "Existing user services remain untouched; custom creation, draft recovery and multi-profession onboarding work.",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OD4",
+  "text": "Names are reviewed through the project's copy/language workflow; review limitations are reported honestly.",
+  "stream": "onboarding"
+ },
+ {
+  "code": "OD5",
+  "text": "Source provenance and editorial timing are documented outside the product UI; relevant tests and required gates pass, with actual results reported.",
+  "stream": "onboarding"
+ },
+ {
+  "code": "P1",
+  "text": "Formats in the order Square, Feed, Story; Square chosen when the editor opens (D143p)",
+  "stream": "post"
+ },
+ {
+  "code": "P2",
+  "text": "Create post beside Compare in Photos, with the latest before and after (D143q)",
+  "stream": "post"
+ },
+ {
+  "code": "P3",
+  "text": "The date of each photo on the post, with a switch (D143q)",
+  "stream": "post"
+ },
+ {
+  "code": "X1",
+  "text": "Defect 1 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X2",
+  "text": "Defect 2 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X3",
+  "text": "Defect 3 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X4",
+  "text": "Defect 4 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X5",
+  "text": "Defect 5 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X6",
+  "text": "Defect 6 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X7",
+  "text": "Defect 7 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X8",
+  "text": "Defect 8 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "X9",
+  "text": "Defect 9 of the list of flow/w7-fixes",
+  "stream": "fixes"
+ },
+ {
+  "code": "M1",
+  "text": "A vault, defaults and drafts written by main (PR #24) open in the new app with every client, visit, photo, form, link and answer intact: an upgrade te",
+  "stream": "all"
+ },
+ {
+  "code": "M2",
+  "text": "Export, backup, client merge, client deletion and account deletion carry or remove every new piece of data",
+  "stream": "all"
+ },
+ {
+  "code": "M3",
+  "text": "No new data leaves the iPhone; nothing new in logs, analytics, notifications or URLs",
+  "stream": "all"
+ },
+ {
+  "code": "M4",
+  "text": "Code review of each stream by someone who did not write it, findings fixed",
+  "stream": "all"
+ },
+ {
+  "code": "M5",
+  "text": "The seeded new-screen UI tests pass on the owner's wired iPhone 15 Pro",
+  "stream": "all"
+ },
+ {
+  "code": "F3.1",
+  "text": "The seven concepts (client field, visit field, form question, health form, reusable option, tag, indicator) keep their own meaning, place and filler everywhere",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F3.2",
+  "text": "Defining a field or a form fills nothing and changes no history; an answer changes a record only after explicit review and confirmation",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F3.3",
+  "text": "Copywriter and translator in fourteen localizations; her client/patient word; options never called client replies",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F7.9",
+  "text": "Recoverable draft storage is separate from a validated sendable form; harmless title and description fixes need no new version",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F8.3",
+  "text": "Sample answers stay in memory, are cleared on leave, lock and sign-out, and are never responses, counts, writes, notifications or exports",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F8.4",
+  "text": "The DEBUG Pro tools stay as they are and never ship in Release",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F12.1",
+  "text": "One clear primary action, natural sheet sizes, stable return, kit controls, existing motion",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F12.2",
+  "text": "Small, standard and large iPhone, light and dark, large text, Increase Contrast, Reduce Motion, long names, long numbers, empty and full records",
+  "stream": "forms-prompt"
+ },
+ {
+  "code": "F12.3",
+  "text": "VoiceOver, keyboard, Switch Control and Voice Control: distinct meanings, no drag-only action, focus kept, contrast measured, no green/red score cards",
+  "stream": "forms-prompt"
+ }
+]
