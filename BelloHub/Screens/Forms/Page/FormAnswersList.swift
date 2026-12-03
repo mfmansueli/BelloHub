@@ -15,6 +15,7 @@ struct FormAnswersList: View {
     let open: (FormsRoute) -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
@@ -104,8 +105,7 @@ struct FormAnswersList: View {
     // MARK: - Words
 
     private func details(_ row: FormAnswerRow) -> String {
-        let day = formatters.recentDate(row.date, now: Date())
-        var parts = ["\(day), \(formatters.time(row.date))"]
+        var parts = [formatters.recentMoment(row.date, now: Date())]
         if showsPoints {
             parts += row.points.map { score in
                 let points = score.points
@@ -134,6 +134,6 @@ struct FormAnswersList: View {
     }
 
     private var formatters: Formatters {
-        Formatters(locale: locale, timeZone: .current, currencyCode: "USD")
+        .forms(profile: profile, locale: locale)
     }
 }

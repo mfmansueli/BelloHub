@@ -52,10 +52,7 @@ struct FormPageContentView: View {
     private func header(_ form: CustomForm) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(verbatim: form.title)
-                    .font(Typography.title)
-                    .foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
+                WordFitTitle(text: form.title)
                 Text(verbatim: FormsWording.pageSummary(form, locale: locale))
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
@@ -69,21 +66,23 @@ struct FormPageContentView: View {
 
     private func send(_ form: CustomForm) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Button { viewModel.host.send(form) } label: {
-                Label { Text("forms.page.send") } icon: { Image(icon: .send) }
-            }
-            .buttonStyle(.belloPrimary)
-            .disabled(viewModel.isLocked)
-            .accessibilityIdentifier("formPage.send")
             if viewModel.isLocked {
+                Button { viewModel.host.proReason = .send } label: {
+                    Label { Text("forms.page.send") } icon: { Image(icon: .lock) }
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("formPage.send")
                 Text("forms.page.sendLocked")
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("formPage.sendLocked")
-                Button { viewModel.host.proReason = .send } label: { Text("formsPro.seePlans") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("formPage.seePlans")
+            } else {
+                Button { viewModel.host.send(form) } label: {
+                    Label { Text("forms.page.send") } icon: { Image(icon: .send) }
+                }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("formPage.send")
             }
         }
     }

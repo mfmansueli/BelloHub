@@ -12,6 +12,7 @@ struct FormResponseReviewContentView: View {
     @State private var sheet: FormReviewSheet?
     @State private var asksDiscard = false
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.dismiss) private var dismiss
     private let onSeeAbout: (() -> Void)?
 
@@ -199,7 +200,7 @@ struct FormResponseReviewContentView: View {
     private var words: FormReviewContent.Words { FormsWording.reviewWords(locale: locale) }
 
     private var formatters: Formatters {
-        Formatters(locale: locale, timeZone: .current, currencyCode: "USD")
+        .forms(profile: profile, locale: locale)
     }
 
     private var saveFailed: Binding<Bool> {

@@ -68,7 +68,6 @@ struct FormLinkStepsList: View {
     }
 
     private var formatters: Formatters {
-        let timeZone = profile?.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile?.profile?.currencyCode ?? "USD")
+        .forms(profile: profile, locale: locale)
     }
 }

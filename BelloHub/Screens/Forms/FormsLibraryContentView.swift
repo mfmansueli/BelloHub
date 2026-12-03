@@ -151,6 +151,7 @@ struct FormsLibraryContentView: View {
                 .frame(minHeight: Spacing.touchTarget)
         }
         .buttonStyle(.belloLink)
+        .frame(maxWidth: .infinity)
         .accessibilityIdentifier("forms.archivedLink")
     }
 

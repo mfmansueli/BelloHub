@@ -11,7 +11,7 @@ struct FormDraftRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        ListRowContent(title: title) {
+        ListRowContent(title: title, accessories: [.chevron]) {
             IconTile(icon: .pencil, tint: .neutral)
         } details: {
             Text(spoken: stoppedAt, locale: locale)

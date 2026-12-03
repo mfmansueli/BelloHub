@@ -13,8 +13,7 @@ struct FormReviewHeader: View {
     let formatters: Formatters
 
     var body: some View {
-        let day = formatters.recentDate(response.submittedAt, now: Date())
-        let when = "\(day), \(formatters.time(response.submittedAt))"
+        let when = formatters.recentMoment(response.submittedAt, now: Date(), midSentence: true)
         let version = response.version
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(LocalizedStringResource(
@@ -22,11 +21,7 @@ struct FormReviewHeader: View {
             ))
             .font(Typography.meta)
             .foregroundStyle(Palette.ink2)
-            Text(verbatim: form.title)
-                .font(Typography.title)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            WordFitTitle(text: form.title)
             FlowLayout(spacing: Spacing.xs) {
                 if response.isNew {
                     StatusChip(label: "clientRecord.timeline.toReview", style: StatusPalette.pending)
@@ -37,7 +32,7 @@ struct FormReviewHeader: View {
                     text: Text(LocalizedStringResource(
                         "clientRecord.timeline.version", defaultValue: "Version \(version)"
                     )),
-                    style: StatusPalette.place
+                    style: StatusPalette.completed
                 )
             }
         }

@@ -53,7 +53,7 @@ struct FormCompareSheet: View {
     private var sameVersionLine: some View {
         let version = comparison.version
         return Text(verbatim: [
-            formatters.shortDate(comparison.previousDate),
+            formatters.recentDate(comparison.previousDate, now: Date()),
             comparison.previousVersion == version
                 ? LocalizedStringResource("formReview.compare.bothVersion", defaultValue: "Both on version \(version)")
                     .resolved(in: locale)
@@ -91,7 +91,7 @@ struct FormCompareSheet: View {
             }
             arranged {
                 pointsCard(
-                    formatters.shortDate(comparison.previousDate), points: indicator.previousPoints,
+                    formatters.recentDate(comparison.previousDate, now: Date()), points: indicator.previousPoints,
                     range: comparison.coversWholeForm ? indicator.previousRange : nil
                 )
                 pointsCard(

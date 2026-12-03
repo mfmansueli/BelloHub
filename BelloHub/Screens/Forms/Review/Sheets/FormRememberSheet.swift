@@ -216,9 +216,8 @@ struct FormRememberSheet: View {
 
     private var sourceText: String {
         guard let response = viewModel.response, let form = viewModel.form else { return "" }
-        let day = formatters.recentDate(response.submittedAt, now: Date())
         let title = BidiIsolate.wrap(form.title)
-        let when = "\(day), \(formatters.time(response.submittedAt))"
+        let when = formatters.recentMoment(response.submittedAt, now: Date(), midSentence: true)
         return LocalizedStringResource(
             "formRemember.source", defaultValue: "Where it came from: \(title) · \(when)"
         ).resolved(in: locale)

@@ -46,8 +46,11 @@ final class FormPageUITests: XCTestCase {
     func testWithoutAPlanThePageReadsAndSendIsLocked() {
         let app = launchedOnPage(plan: "none")
         XCTAssertTrue(app.element("formPage.sendLocked").waitToExist(timeout: 10))
-        XCTAssertFalse(app.buttons["formPage.send"].isEnabled, "sending needs the plan")
         XCTAssertTrue(app.buttons["formPage.test"].exists, "testing stays open")
+        app.tapButton("formPage.send")
+        XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToExist(timeout: 5), "sending needs the plan")
+        app.tapButton("formsPro.notNow")
+        XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToVanish(timeout: 5), "the Pro sheet stayed")
         app.openBoardAnswer()
     }
 

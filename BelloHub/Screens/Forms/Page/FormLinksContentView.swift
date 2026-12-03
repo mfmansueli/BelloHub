@@ -9,6 +9,7 @@ struct FormLinksContentView: View {
     @State private var viewModel: FormLinksViewModel
     @State private var host: FormsHost
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
     private let title: String
 
     init(viewModel: @autoclosure () -> FormLinksViewModel, host: @autoclosure () -> FormsHost, title: String) {
@@ -88,28 +89,29 @@ struct FormLinksContentView: View {
     private func when(_ link: FormLink, state: FormLinkState) -> String {
         switch state {
         case .created, .copied, .shared:
-            let day = formatters.shortDate(link.expiresAt)
+            let day = formatters.recentDate(link.expiresAt, now: Date())
             return LocalizedStringResource("formLinks.until", defaultValue: "Works until \(day)").resolved(in: locale)
         case .answered: return moment(link.answeredAt ?? link.createdAt)
-        case .expired: return formatters.shortDate(link.expiresAt)
+        case .expired: return formatters.recentDate(link.expiresAt, now: Date())
         case .ending: return moment(link.cancelRequestedAt ?? link.createdAt)
         case .ended: return moment(link.cancelledAt ?? link.createdAt)
         }
     }
 
     private func moment(_ date: Date) -> String {
-        "\(formatters.recentDate(date, now: Date())), \(formatters.time(date))"
+        formatters.recentMoment(date, now: Date())
     }
 
     private func style(_ state: FormLinkState) -> StatusStyle {
         switch state {
-        case .answered: StatusPalette.completed
+        case .answered: StatusPalette.confirmed
         case .shared: StatusPalette.pending
-        case .created, .copied, .ending, .expired, .ended: StatusPalette.place
+        case .created, .copied, .ending: StatusPalette.info
+        case .expired, .ended: StatusPalette.completed
         }
     }
 
     private var formatters: Formatters {
-        Formatters(locale: locale, timeZone: .current, currencyCode: "USD")
+        .forms(profile: profile, locale: locale)
     }
 }

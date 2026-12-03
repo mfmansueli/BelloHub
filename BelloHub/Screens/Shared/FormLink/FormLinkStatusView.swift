@@ -67,18 +67,26 @@ struct FormLinkStatusView: View {
     @ViewBuilder
     private func notice(_ link: FormLink) -> some View {
         if viewModel.linkState == .ending {
-            InlineNotice(
-                style: .warning,
-                title: Text(viewModel.isOffline ? "formLink.ending.offline" : "formLink.ending.title"),
-                message: Text("formLink.ending.message")
-            )
-            .accessibilityIdentifier("formLink.endingNotice")
+            endingNotice
+                .accessibilityIdentifier("formLink.endingNotice")
         } else if viewModel.linkState == .answered, link.cancelRequestedAt != nil {
             InlineNotice(style: .info, title: "formLink.raced.title", message: "formLink.raced.message")
                 .accessibilityIdentifier("formLink.racedNotice")
         } else if viewModel.reusedOpenLink, viewModel.linkState?.isOpen == true {
             InlineNotice(style: .info, title: "formLink.reused.title", message: "formLink.reused.message")
                 .accessibilityIdentifier("formLink.reusedNotice")
+        }
+    }
+
+    /// Offline says both that there is no internet and that the link still opens; online, only what is waited for.
+    @ViewBuilder
+    private var endingNotice: some View {
+        if viewModel.isOffline {
+            InlineNotice(
+                style: .warning, title: Text("formLink.ending.title"), message: Text("formLink.ending.offline")
+            )
+        } else {
+            InlineNotice(style: .warning, title: Text("formLink.ending.message"))
         }
     }
 
@@ -151,13 +159,19 @@ struct FormLinkStatusView: View {
                         .accessibilityIdentifier("formLink.openAnswerButton")
                 }
                 Button { viewModel.chooseAnother() } label: { Text("formLink.sendAnother") }
-                    .buttonStyle(.belloSecondary)
+                    .buttonStyle(sendAnotherStyle)
                     .accessibilityIdentifier("formLink.sendAnotherButton")
             }
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
         .background(Palette.bg)
+    }
+
+    /// The one thing left to do on an ended link is the main button; beside "See answer", or while the link still
+    /// opens, it is the second one.
+    private var sendAnotherStyle: BelloButtonStyle {
+        viewModel.linkState == .ending || viewModel.link?.answerID != nil ? .belloSecondary : .belloPrimary
     }
 
     // MARK: - Words

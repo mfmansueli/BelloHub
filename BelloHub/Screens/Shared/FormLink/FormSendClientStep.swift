@@ -26,7 +26,7 @@ struct FormSendClientStep: View {
             return ClientPickerList.Detail(text: words("formSend.client.hasLink"), isAttention: true)
         }
         guard let last = recents.first(where: { $0.clientID == client.id })?.lastVisit else { return nil }
-        let day = formatters.shortDate(last)
+        let day = formatters.recentDate(last, now: viewModel.currentDate)
         return ClientPickerList.Detail(text: String(localized: LocalizedStringResource(
             "formSend.client.lastVisit", defaultValue: "Last visit: \(day)"
         ).localized(in: locale)))
@@ -37,7 +37,6 @@ struct FormSendClientStep: View {
     }
 
     private var formatters: Formatters {
-        let timeZone = profile?.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: timeZone, currencyCode: "USD")
+        .forms(profile: profile, locale: locale)
     }
 }
