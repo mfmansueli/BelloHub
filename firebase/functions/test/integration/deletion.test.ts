@@ -1,6 +1,5 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 
-import type { Firestore } from 'firebase-admin/firestore';
 import { beforeEach, describe, expect, it } from 'vitest';
 
 import { base64url } from '../../src/lib/crypto.js';
@@ -18,6 +17,7 @@ import { submitSealed } from '../../src/public/submitSealed.js';
 import { holdSlot } from '../../src/public/holdSlot.js';
 import { requestReschedule } from '../../src/token/requestReschedule.js';
 import { ANA, asBooked, BIA, book, bookingDoc } from '../support/booking.js';
+import { everything } from '../support/everything.js';
 import { createTestEnv, envelopeBlobs, PEPPER, resetEmulators } from '../support/env.js';
 import { ownerContext, publishProfileWithIntake, seedProfessional, SERVICE } from '../support/seed.js';
 import type { Professional } from '../support/seed.js';
@@ -35,27 +35,6 @@ beforeEach(async () => {
   pro = await seedProfessional(env);
   other = await seedProfessional(env, { uid: 'pro-other', slug: 'other-pro' });
 });
-
-interface Found {
-  path: string;
-  text: string;
-}
-
-/** Every document in the database, at any depth, as a path and its JSON. */
-async function everything(db: Firestore): Promise<Found[]> {
-  const found: Found[] = [];
-  const walk = async (collections: FirebaseFirestore.CollectionReference[]): Promise<void> => {
-    for (const collection of collections) {
-      for (const ref of await collection.listDocuments()) {
-        const snapshot = await ref.get();
-        if (snapshot.exists) found.push({ path: ref.path, text: JSON.stringify(snapshot.data()) });
-        await walk(await ref.listCollections());
-      }
-    }
-  };
-  await walk(await db.listCollections());
-  return found;
-}
 
 const sealedEnvelope = (kind: 'intake' | 'checkin', bytes: number) => ({
   v: 1,

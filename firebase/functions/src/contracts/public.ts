@@ -13,6 +13,7 @@ import {
   Instant,
   LocalDateSchema,
   LocaleSchema,
+  NewPhone,
   OkSchema,
   SlotResultAlternatives,
   SlugSchema,
@@ -113,7 +114,7 @@ export const verifyEmailCode = {
 
 // MARK: - Booking
 
-const ClientSchema = z.strictObject({ name: text(80), phone: E164, email: Email.optional(), locale: LocaleSchema });
+const ClientSchema = z.strictObject({ name: text(80), phone: NewPhone, email: Email.optional(), locale: LocaleSchema });
 
 export const createBooking = {
   input: z.strictObject({
@@ -189,6 +190,7 @@ export const checkBookingGate = {
 export const findBookings = {
   input: z.strictObject({
     slug: SlugSchema,
+    // A lookup of what is stored, not new data: an old number with a code no country uses can still be looked for.
     phone: E164.optional(),
     email: Email.optional(),
     verification: VerificationSchema
@@ -213,7 +215,7 @@ export const joinWaitlist = {
     slug: SlugSchema,
     serviceId: Uuid.optional(),
     name: text(80),
-    phone: E164,
+    phone: NewPhone,
     locale: LocaleSchema,
     dayFrom: LocalDateSchema,
     dayTo: LocalDateSchema
@@ -282,7 +284,7 @@ export const confirmPresence = {
     token: Token,
     client: z.strictObject({
       email: Email.optional(),
-      phone: E164.optional()
+      phone: NewPhone.optional()
     }).optional()
   }),
   output: z.strictObject({
