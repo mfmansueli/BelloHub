@@ -46,7 +46,7 @@ struct TreatmentFlowNewFieldTests {
         changed.allergies = ["Latex"]
         _ = try await world.repository.save(changed)
 
-        await world.model.refreshClient()
+        await world.model.refreshClientAsync()
 
         #expect(world.model.client?.allergies == ["Latex"])
         #expect(world.model.draft.value(for: written.key) == "Light pressure")

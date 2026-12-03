@@ -18,6 +18,7 @@ struct AppointmentBeforeVisitSection: View {
     /// Nil when it is not time to ask for the health form.
     let onSendHealthForm: (() -> Void)?
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// The last visit, when nothing was written about it.
     private var unwritten: Appointment? {
@@ -38,7 +39,12 @@ struct AppointmentBeforeVisitSection: View {
                 .accessibilityIdentifier("appointment.beforeVisit.noteButton")
             } else if summary.isFirstTime, let onSendHealthForm {
                 Button(action: onSendHealthForm) {
-                    Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
+                    // No icon at the accessibility sizes: the longest word needs the whole width.
+                    if dynamicTypeSize.isAccessibilitySize {
+                        Text("appointment.sendHealthForm")
+                    } else {
+                        Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
+                    }
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("appointment.sendHealthFormButton")

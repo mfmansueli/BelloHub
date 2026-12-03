@@ -16,6 +16,7 @@ struct AboutClientCard: View {
     let actions: AboutClientActions
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var title: LocalizedStringResource {
         LocalizedStringResource("clientRecord.about.title", defaultValue: "About \(client.firstName)")
@@ -128,38 +129,43 @@ struct AboutClientCard: View {
     private func row(
         _ title: Text, identifier: String, action: @escaping () -> Void, @ViewBuilder content: () -> some View
     ) -> some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                title
-                    .font(Typography.footnoteStrong)
-                    .foregroundStyle(Palette.ink2)
-                content()
-            }
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .contentShape(Rectangle())
-        }
+        Button(action: action) { rowLabel(title, content: content) }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("clientRecord.about.editHint"))
         .accessibilityIdentifier(identifier)
     }
 
-    /// A row with nothing yet: the name, and the step that fills it. The whole row is the button.
+    /// A row with nothing yet: the name, and the step that fills it. The whole row is the button. At the accessibility
+    /// sizes it takes the look of a filled row, whose smaller name fits the longest word whole ("Empfindlichkeiten").
     private func emptyRow(
         _ title: Text, step: LocalizedStringKey, identifier: String, action: @escaping () -> Void
     ) -> some View {
-        Button(action: action) {
-            LabeledValueRow(label: title) {
-                Text(step).font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
+        let stepText = Text(step).font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
+        return Button(action: action) {
+            if dynamicTypeSize.isAccessibilitySize {
+                rowLabel(title) { stepText }
+            } else {
+                LabeledValueRow(label: title) { stepText }.contentShape(Rectangle())
             }
-            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier(identifier)
+    }
+
+    private func rowLabel(_ title: Text, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            title
+                .font(Typography.footnoteStrong)
+                .foregroundStyle(Palette.ink2)
+            content()
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+        .contentShape(Rectangle())
     }
 
     private func value(_ text: Text) -> some View {
