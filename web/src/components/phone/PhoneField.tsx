@@ -49,8 +49,9 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
         ? t('phone.country.button', { country: name(country), code: shownCode })
         : t('phone.country.code', { code: shownCode });
   const example = country === null ? null : (engine?.example(country, 'mobile') ?? null);
+  const keptNote = kept === value.text && shownCode !== null ? t('phone.country.ownCode', { code: shownCode }) : undefined;
   const hint = ((): string | undefined => {
-    if (kept === value.text && shownCode !== null) return t('phone.country.ownCode', { code: shownCode });
+    if (keptNote !== undefined) return keptNote;
     if (country === null || example === null || code !== ownCode) return undefined;
     return asksAreaCode(country)
       ? t('phone.hint.area', { country: name(country), example: ltr(unbroken(example)) })
@@ -92,6 +93,8 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
             {...handlers}
           />
         </div>
+        {/* Focus goes back to the country control, which the hint does not describe. */}
+        <span class="sr-only" role="status">{keptNote}</span>
         <CountrySheet
           open={open}
           onClose={() => {

@@ -25,6 +25,12 @@ The copywriter and the translator review them later. No number is ever quoted.
 | phone.error.notChecked | Phone field: the app could not check the number (nothing is wrong with the number). | Couldn't check the number. Try again. |
 | help.licenses.title | Help: row and screen with the license texts of the software the app uses. | Software licenses |
 
+## New key of the review fixes (4 December 2026)
+
+| Key | Where it shows | English draft |
+|---|---|---|
+| phone.country.ownCode | Under the phone field when she picks a country but the number has its own code. | The number starts with %@. Delete this code to choose another country. |
+
 ## New keys of the import (slice I4)
 
 | Key | Where it shows | English draft |

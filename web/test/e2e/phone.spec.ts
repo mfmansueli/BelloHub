@@ -108,6 +108,8 @@ test.describe('typing a phone', () => {
   test('a 00 number shows its own country, a deleted +1 gives the country back, and a country not taken is explained', async ({ page, slugFor }) => {
     const phone = await openYou(page, slugFor('maria'));
     const code = page.getByTestId('phone-country');
+    // In Brazil 00 is followed by a carrier, so it is tried in Portugal.
+    await chooseCountry(page, 'phone', 'portugal', 'PT');
     await phone.focus();
     await page.keyboard.type('0033612345678');
     await expect(code).toHaveText('+33');

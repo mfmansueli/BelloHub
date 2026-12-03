@@ -511,9 +511,11 @@ problem: `PhoneFailureText`, one owner; the number is never quoted.
   the accessibility text sizes the control goes above the number, and a long number gets smaller before it is cut.
 - **Typing:** the number groups itself in the country beside it; the caret stays with its digit. Nothing is ever dropped.
   A whole pasted "+33 …" moves its code to the control; an unfinished "+" stays in the field. No problem shows per key.
-- **Empty:** the prompt is an example number of the country, never put in as data.
+- **Empty:** the prompt is an example number of the country, never put in as data. An empty field always has its country.
+- **After 00:** a whole foreign number shows its own country, the one it is saved with.
 - **Country list:** a sheet (a written exception to D108, so the form stays in place): `ChoiceListView` with flag, name and
-  code, the business country first, `belloSearch` by name or code. Another country keeps every digit.
+  code, the business country first, `belloSearch` by name or code. Another country keeps every digit. A number with its
+  own code keeps its country: a note under the field says why, and VoiceOver reads it.
 - **Confirmation:** no control of its own. It is read in the first field's country unless its text has its own code.
 - **Stored number:** shown and never read again until she touches it.
 - **On Save:** one phone problem at a time (a bad number, then a confirmation that is another number). The first field
@@ -521,7 +523,8 @@ problem: `PhoneFailureText`, one owner; the number is never quoted.
 - **WhatsApp for clients:** a kept number her page cannot show stays in the field with the reason; it is never removed by
   itself.
 - **Right to left:** the form mirrors; the number and the code stay left to right, at the leading edge.
-- **Identifiers:** `<id>`, `<id>.countryMenu`, `<id>.countryList.list`, `<id>.countryList.<country code>`, `<id>.error`.
+- **Identifiers:** `<id>`, `<id>.countryMenu`, `<id>.countryList.list`, `<id>.countryList.<country code>`, `<id>.error`,
+  `<id>.note`.
 
 ### Setup and where she sees clients (ONB-1, D115, 2026-11-28)
 
