@@ -83,6 +83,44 @@ struct MailboxFormLinkTests {
         #expect(kept.answerID == stored.first?.id && kept.cancelRequestedAt != nil)
     }
 
+    @Test("The app closed between keeping the answer and marking its link: the next try points the link at that answer")
+    func retryPointsAtTheStoredAnswer() async throws {
+        let rig = try await MailboxRig.make(withVisit: false)
+        defer { rig.cleanUp() }
+        let forms = FakeFormVersions()
+        rig.mailbox.forms = forms
+        defer { withExtendedLifetime(forms) {} }
+        let made = try await link(rig)
+        let kept = makeFormResponse(clientID: rig.clientID, source: itemID, receivedAt: TestClock.now)
+        _ = try await rig.vaultRepository().importFormResponse(kept)
+        let sealed = try rig.keys.seal(answers(linkID: made.wireID), kind: .form, itemId: itemID)
+        await rig.repository.setMailbox([item(sealed, kind: .form, linkID: made.wireID)])
+        await rig.start()
+
+        #expect(try await rig.vaultRepository().formResponses(for: rig.clientID).map(\.id) == [kept.id])
+        #expect(try await rig.vaultRepository().formLinks().first?.answerID == kept.id)
+    }
+
+    @Test("The same for a health form: the link points at the one already in the record")
+    func retryPointsAtTheStoredHealthForm() async throws {
+        let rig = try await MailboxRig.make(withVisit: false)
+        defer { rig.cleanUp() }
+        let made = try await link(rig, target: .health(version: 3))
+        let kept = HealthForm(
+            id: makeID(700), clientID: rig.clientID, formVersion: 3, filledBy: .client, isForMinor: false,
+            signedAt: TestClock.now, importedFromItemID: itemID, answers: [:], minorName: nil
+        )
+        _ = try await rig.vaultRepository().importHealthForm(kept)
+        var payload = MailboxRig.intake(bookingID: "")
+        payload["linkId"] = made.wireID
+        let sealed = try rig.keys.seal(payload, kind: .intake, itemId: itemID)
+        await rig.repository.setMailbox([item(sealed, kind: .intake, linkID: made.wireID)])
+        await rig.start()
+
+        #expect(try await rig.healthForms().map(\.id) == [kept.id])
+        #expect(try await rig.vaultRepository().formLinks().first?.answerID == kept.id)
+    }
+
     @Test("An envelope naming another link than the one the server tied it to is never filed")
     func forgedLinkIsUnmatched() async throws {
         let rig = try await MailboxRig.make(withVisit: false)

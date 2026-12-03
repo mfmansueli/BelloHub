@@ -192,6 +192,59 @@ struct FormLinkServiceTests {
         #expect(try await rig.vault.repository?.formLinks().isEmpty == true)
     }
 
+    @Test("After a lock the link already open is found in the vault: never a second one for the same client")
+    func openLinkSurvivesTheLock() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        let first = try await rig.service.create(for: client, target: skin)
+        rig.service.clear()
+
+        let again = try await rig.service.create(for: client, target: skin)
+        #expect(again.id == first.id && rig.service.link(id: first.id) != nil)
+        #expect(try await rig.vault.repository?.formLinks().count == 1)
+        #expect(Set(await rig.inbox.publishedForms.keys) == [first.wireID])
+    }
+
+    @Test("Sharing from a screen that holds an older copy keeps the answer that arrived meanwhile")
+    func sharedAfterTheAnswer() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        let link = try await rig.service.create(for: client, target: skin)
+        try await rig.vault.repository?.save(FormLinkRules.answered(link, answerID: makeID(7), at: formsNow))
+        await rig.service.load()
+
+        await rig.service.markShared(link, via: .whatsApp)
+        let kept = try #require(rig.service.link(id: link.id))
+        #expect(rig.service.state(of: kept) == .answered && kept.answerID == makeID(7))
+    }
+
+    @Test("A reading that a lock interrupted brings nothing back into memory, and the next one works")
+    func lockDuringTheReading() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        try await rig.vault.repository?.save(makeFormLink(clientID: client))
+        let service = rig.service
+        let reading = Task.immediate { await service.load() }
+        service.clear()
+        await reading.value
+        #expect(service.links.isEmpty && !service.hasLoaded)
+
+        await service.load()
+        #expect(service.links.count == 1 && service.hasLoaded)
+    }
+
+    @Test("A caller that comes while the list is being read goes on only once it is read")
+    func secondCallerWaits() async throws {
+        let rig = try await makeRig()
+        defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite) }
+        try await rig.vault.repository?.save(makeFormLink(clientID: client))
+        let service = rig.service
+        let first = Task.immediate { await service.load() }
+        await service.load()
+        #expect(service.hasLoaded && service.links.count == 1)
+        await first.value
+    }
+
     @Test("Correcting a sent form's title keeps asking the server for what the link was made with")
     func correctedTitleKeepsTheLink() async throws {
         let rig = try await makeRig()

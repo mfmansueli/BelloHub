@@ -19,7 +19,6 @@ final class FormLinkService {
     /// Every link she made, oldest first.
     private(set) var links: [FormLink] = []
     private(set) var hasLoaded = false
-    private(set) var isLoading = false
 
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let inbox: any InboxRepository
@@ -31,7 +30,12 @@ final class FormLinkService {
     /// Asked for and never confirmed, kept so a retry asks for the same id (`FormLink.pendingSince`). Not links yet.
     @ObservationIgnored private var unconfirmed: [FormLink] = []
     @ObservationIgnored private var queueToken: UUID?
+    @ObservationIgnored private var loadTask: Task<Void, Never>?
     @ObservationIgnored private var readsAgain = false
+    /// Changes with every lock or sign-out, so a reading that began before it brings nothing back.
+    @ObservationIgnored private var generation = 0
+    /// The generation of the latest `load`.
+    @ObservationIgnored private var askedIn = 0
 
     init(
         vault: VaultService, inbox: any InboxRepository, queue: OutboundQueue?,
@@ -55,22 +59,26 @@ final class FormLinkService {
     /// not confirmed is sent again: a link turned off while offline, and a link that was asked for and never confirmed
     /// is forgotten there too once it is too old to retry.
     func load() async {
-        guard let repository = vault.repository else { return }
-        guard !isLoading else {
-            // Something changed while the list was being read: read it once more.
+        askedIn = generation
+        if let loadTask {
+            // Something may have changed while the list was being read: it is read once more, and this waits for it.
             readsAgain = true
-            return
+            return await loadTask.value
         }
-        isLoading = true
-        repeat {
-            readsAgain = false
-            await read(repository)
-        } while readsAgain
-        isLoading = false
+        let task = Task {
+            repeat {
+                readsAgain = false
+                await read(askedIn)
+            } while readsAgain
+            loadTask = nil
+        }
+        loadTask = task
+        await task.value
     }
 
-    private func read(_ repository: any ClientRecordRepository) async {
-        guard let stored = try? await repository.formLinks() else { return }
+    private func read(_ started: Int) async {
+        guard started == generation, let repository = vault.repository,
+              let stored = try? await repository.formLinks(), started == generation else { return }
         links = stored.filter { !$0.isPending }
         unconfirmed = stored.filter(\.isPending)
         hasLoaded = true
@@ -84,7 +92,7 @@ final class FormLinkService {
     }
 
     /// The iPhone cannot reach the server, so what she asked for waits.
-    var isOffline: Bool { queue?.waitingOn == .unreachable }
+    var isOffline: Bool { queue?.waitsForNetwork ?? false }
 
     func link(id: UUID) -> FormLink? {
         links.first { $0.id == id }
@@ -127,8 +135,14 @@ final class FormLinkService {
         if let open = openLink(for: clientID, target: target) { return open }
         guard let repository = vault.repository else { throw .vaultUnavailable }
         let draft = try await prepare(target, repository: repository)
-        if let open = openLink(for: clientID, target: draft.target) { return open }
-        let attempt = try await startAttempt(draft, clientID: clientID, repository: repository)
+        let attempt: FormLink
+        switch try await startAttempt(draft, clientID: clientID, repository: repository) {
+        case .open(let link):
+            replace(link)
+            return link
+        case .unconfirmed(let link):
+            attempt = link
+        }
         let address: FormLinkAddress
         do {
             address = try await publish(attempt, form: publishedForm(of: attempt))
@@ -159,8 +173,10 @@ final class FormLinkService {
     /// She shared the link (WhatsApp, the share sheet, or copied it). Only what she did: Bello Hub never knows
     /// whether it was delivered or read.
     func markShared(_ link: FormLink, via channel: FormLinkChannel) async {
-        let shared = FormLinkRules.shared(link, via: channel, now: now())
-        guard shared != link, let repository = vault.repository else { return }
+        // The link as it is now: the copy her screen holds may be older than the answer it brought.
+        let current = self.link(id: link.id) ?? link
+        let shared = FormLinkRules.shared(current, via: channel, now: now())
+        guard shared != current, let repository = vault.repository else { return }
         guard (try? await repository.save(shared)) != nil else { return }
         replace(shared)
     }
@@ -183,6 +199,7 @@ final class FormLinkService {
 
     /// Lock or sign-out: nothing stays in memory.
     func clear() {
+        generation += 1
         links = []
         unconfirmed = []
         hasLoaded = false
@@ -225,16 +242,28 @@ final class FormLinkService {
         }
     }
 
-    /// The attempt this creation continues: the unconfirmed one for the same client and version, or a new one kept
+    private enum Attempt {
+        /// Already made and still open.
+        case open(FormLink)
+        /// Asked for, or about to be, and not confirmed yet.
+        case unconfirmed(FormLink)
+    }
+
+    /// What this creation continues, read from the vault (a lock empties the list in memory, and her other iPhone may
+    /// have made the link): the open link, the unconfirmed one for the same client and version, or a new one kept
     /// before the server is asked, so a timeout, a retry or a relaunch always uses the same id.
     private func startAttempt(
         _ draft: Draft, clientID: UUID, repository: any ClientRecordRepository
-    ) async throws(FormLinkError) -> FormLink {
+    ) async throws(FormLinkError) -> Attempt {
         do {
             let stored = try await repository.formLinks()
+            let made = stored.filter { !$0.isPending }
+            if let open = FormLinkRules.openLink(for: clientID, target: draft.target, among: made, now: now()) {
+                return .open(open)
+            }
             if let kept = FormLinkRules.pendingLink(
                 for: clientID, target: draft.target, among: stored, now: now()
-            ) { return kept }
+            ) { return .unconfirmed(kept) }
             let attempt = FormLink(
                 clientID: clientID, target: draft.target, title: draft.title, questionCount: draft.questionCount,
                 createdAt: now(), expiresAt: FormLinkRules.expiry(createdAt: now()), publishedDetails: draft.details,
@@ -242,7 +271,7 @@ final class FormLinkService {
             )
             try await repository.save(attempt)
             unconfirmed.append(attempt)
-            return attempt
+            return .unconfirmed(attempt)
         } catch {
             throw .vaultUnavailable
         }

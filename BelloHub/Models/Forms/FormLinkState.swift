@@ -6,8 +6,8 @@
 import Foundation
 
 /// Where an individual form link stands, as the app knows it (D132): made but not shared yet, shared by her, answered
-/// (the sealed answer arrived and opened), or past its lifetime without an answer. A cancelled link is deleted, so it
-/// has no state.
+/// (the sealed answer arrived and opened), past its lifetime without an answer, or turned off: asked for first, ended
+/// only once the server confirmed. A link turned off stays in the list.
 enum FormLinkState: String, CaseIterable, Identifiable, Sendable {
     case created
     /// Only copied: Bello Hub does not know whether she pasted it anywhere.

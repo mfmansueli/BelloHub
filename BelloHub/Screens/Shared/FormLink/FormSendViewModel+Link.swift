@@ -11,14 +11,21 @@ extension FormSendViewModel {
         Task { await loadAddressAsync() }
     }
 
+    /// The address of the link on the status is on its way.
+    var isLoadingAddress: Bool { addressAskedFor != nil && addressAskedFor == link?.id }
+
     func loadAddressAsync() async {
         guard let link, linkState?.isOpen == true, !isLoadingAddress else { return }
-        isLoadingAddress = true
-        defer { isLoadingAddress = false }
+        addressAskedFor = link.id
+        defer { if addressAskedFor == link.id { addressAskedFor = nil } }
         do {
-            address = try await links.address(of: link)
+            let found = try await links.address(of: link)
+            // She went on to another link meanwhile: this address is not that one's.
+            guard self.link?.id == link.id else { return }
+            address = found
             errorMessage = nil
         } catch {
+            guard self.link?.id == link.id else { return }
             errorMessage = Self.text(for: error)
         }
     }
