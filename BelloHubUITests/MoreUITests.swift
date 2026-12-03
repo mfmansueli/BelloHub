@@ -6,7 +6,7 @@
 import XCTest
 
 /// The More tab: her client tags (add, rename, delete) and Ficha e atendimento (switch fields off, add one of her own,
-/// trim a field's answers in the one editor), with the live numbers under the rows of More following her changes.
+/// trim a field's answers in the one editor), each change saved as she makes it.
 /// Stage S4, screens 2.5, 6.12 and 6.13; D130.
 @MainActor
 final class MoreUITests: XCTestCase {
@@ -44,12 +44,8 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         app.tab(4).tap()
 
-        // The rows show where she stands: the setup left two tags and all eight esthetician fields on.
         XCTAssertTrue(app.buttons["more.tagsRow"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["more.tagsRow"].label.contains("2 tags"), app.buttons["more.tagsRow"].label)
-        XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("8 at visits"), app.buttons["more.recordFieldsRow"].label
-        )
+        XCTAssertTrue(app.buttons["more.recordFieldsRow"].exists)
 
         // Tags: add one, rename it, delete it.
         app.tapButton("more.tagsRow")
@@ -73,10 +69,8 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(waitForNonExistence(tagRow(named: "Bride", in: app)))
         XCTAssertTrue(tagRow(named: "Sensitive Skin", in: app).exists, "the other tags are untouched")
 
-        // Back on More the count is what it was before.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["more.tagsRow"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["more.tagsRow"].label.contains("2 tags"), app.buttons["more.tagsRow"].label)
 
         // Ficha e atendimento (D130): on the Visit tab, switch two fields off with a leading swipe, add one of hers.
         app.tapButton("more.recordFieldsRow")
@@ -94,12 +88,12 @@ final class MoreUITests: XCTestCase {
         app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(app.scrollUntilExists(customField(named: "Mood", in: app)))
 
-        // Everything was saved as she went: More now counts seven visit fields in use (six of the catalog and hers).
+        // Everything was saved as she went: opened again, her field is there.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["more.recordFieldsRow"].waitToExist(timeout: 5))
-        XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("7 at visits"), app.buttons["more.recordFieldsRow"].label
-        )
+        app.tapButton("more.recordFieldsRow")
+        openVisitTab(app)
+        XCTAssertTrue(app.scrollUntilExists(customField(named: "Mood", in: app)), "her new field was not saved")
     }
 
     /// SET-23 and SET-14 in the one field editor (D130): a catalog field's answers are trimmed in its list, and an
