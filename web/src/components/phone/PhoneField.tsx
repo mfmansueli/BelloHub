@@ -2,7 +2,7 @@
 // that formats as she types. The text is never judged while she types; the form checks it when it is sent.
 
 import type { JSX } from 'preact';
-import { useEffect, useId, useRef, useState } from 'preact/hooks';
+import { useId, useState } from 'preact/hooks';
 
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
@@ -28,15 +28,7 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
   const { t, locale } = useI18n();
   const id = useId();
   const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
   const { ref, engine, choose, handlers } = usePhoneInput({ entry: value, onChange, confirms: false });
-
-  // Safari does not focus a tapped button, so the closed sheet would give focus back to nothing.
-  const wasOpen = useRef(false);
-  useEffect(() => {
-    if (wasOpen.current && !open) button.current?.focus();
-    wasOpen.current = open;
-  }, [open]);
 
   const { country } = value;
   const ownCode = callingCodeOfCountry(country);
@@ -65,14 +57,15 @@ export function PhoneField({ label, value, onChange, suggested, error, testId = 
       <>
         <div class="input-phone" role="group" aria-label={label}>
           <button
-            ref={button}
             type="button"
             class="input phone-country"
             aria-label={buttonLabel}
             aria-haspopup="dialog"
             data-testid={`${testId}-country`}
             data-country={country ?? ''}
-            onClick={() => {
+            onClick={(event) => {
+              // Safari does not focus a tapped button, and the closed list gives focus back to what had it.
+              event.currentTarget.focus();
               setOpen(true);
             }}
           >

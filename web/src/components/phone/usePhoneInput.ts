@@ -2,14 +2,15 @@
 // that should be there, and both are written in the same task, so nothing flickers and the caret never jumps. While a
 // keyboard composes, the field is left alone. Undo is the field's own (lib/phone/fieldHistory.ts).
 
-import type { RefObject, TargetedCompositionEvent, TargetedInputEvent, TargetedKeyboardEvent } from 'preact';
-import { useCallback, useEffect, useRef } from 'preact/hooks';
+import type { RefObject, TargetedInputEvent, TargetedKeyboardEvent } from 'preact';
+import { useCallback, useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 import type { EditAction, EditResult } from '../../../phone-engine/src/engine';
 import { callingCodeOfCountry } from '../../lib/phone/countries';
 import type { PhoneEntry } from '../../lib/phone/entry';
 import { confirmEdit, fieldEdit, wholeEdit, type FieldBefore, type FieldEdit } from '../../lib/phone/fieldEdit';
 import { FieldHistory, type FieldMoment } from '../../lib/phone/fieldHistory';
+import { phones } from '../../lib/phone/phones';
 import { usePhoneEngine } from './usePhoneEngine';
 
 interface Options {
@@ -25,10 +26,7 @@ export interface PhoneInput {
   /** She picked a country in the list. */
   readonly choose: (country: string) => void;
   readonly handlers: {
-    readonly onBeforeInput: (event: InputEvent) => void;
     readonly onInput: (event: TargetedInputEvent<HTMLInputElement>) => void;
-    readonly onCompositionStart: () => void;
-    readonly onCompositionEnd: (event: TargetedCompositionEvent<HTMLInputElement>) => void;
     readonly onKeyDown: (event: TargetedKeyboardEvent<HTMLInputElement>) => void;
     readonly onFocus: () => void;
   };
@@ -76,13 +74,12 @@ export function usePhoneInput({ entry, onChange, confirms }: Options): PhoneInpu
 
   const code = callingCodeOfCountry(entry.country);
   const { engine, need, retry } = usePhoneEngine(code, onReady);
-  const engineNow = useRef(engine);
-  engineNow.current = engine;
 
   /** One edit through the engine, with the country and the choice it starts from. */
   function apply(raw: FieldEdit, from: PhoneEntry): void {
     const edit = confirms ? confirmEdit(raw) : raw;
-    const answer: EditResult | undefined = engineNow.current?.edit({ ...edit, country: from.country, chosen: from.chosen });
+    // Not the state: this also runs the moment the engine arrives, before the render that shows it.
+    const answer: EditResult | undefined = phones.current()?.edit({ ...edit, country: from.country, chosen: from.chosen });
     if (answer === undefined) {
       // No engine yet: the text as the browser has it, and nothing is lost.
       const text = edit.text.slice(0, edit.start) + edit.replacement + edit.text.slice(edit.end);
@@ -124,30 +121,67 @@ export function usePhoneInput({ entry, onChange, confirms }: Options): PhoneInpu
     show(next, found.start, found.end);
   };
 
+  const beforeInput = (event: InputEvent): void => {
+     const input = ref.current;
+     if (input === null || composing.current || event.isComposing) {
+       before.current = null;
+       return;
+     }
+     if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
+       // The browser's own undo holds texts without their mask.
+       event.preventDefault();
+       restore(event.inputType === 'historyUndo' ? history.undo(moment()) : history.redo(moment()));
+       return;
+     }
+     before.current = {
+       text: live.current.text,
+       start: input.selectionStart ?? input.value.length,
+       end: input.selectionEnd ?? input.value.length,
+       inputType: event.inputType,
+     };
+  };
+
+  const compositionStart = (): void => {
+    composing.current = true;
+    history.record(moment());
+  };
+
+  const compositionEnd = (): void => {
+    composing.current = false;
+    const input = ref.current;
+    if (input !== null) apply(wholeEdit({ text: input.value, caret: input.selectionStart ?? input.value.length }), live.current);
+  };
+
+  // Listened to on the element: Preact names an event by its `on` property, and these have none in every browser.
+  const native = useRef({ beforeInput, compositionStart, compositionEnd });
+  native.current = { beforeInput, compositionStart, compositionEnd };
+  useLayoutEffect(() => {
+    const input = ref.current;
+    if (input === null) return;
+    const onBefore = (event: InputEvent): void => {
+      native.current.beforeInput(event);
+    };
+    const onStart = (): void => {
+      native.current.compositionStart();
+    };
+    const onEnd = (): void => {
+      native.current.compositionEnd();
+    };
+    input.addEventListener('beforeinput', onBefore);
+    input.addEventListener('compositionstart', onStart);
+    input.addEventListener('compositionend', onEnd);
+    return () => {
+      input.removeEventListener('beforeinput', onBefore);
+      input.removeEventListener('compositionstart', onStart);
+      input.removeEventListener('compositionend', onEnd);
+    };
+  }, []);
+
   return {
     ref,
     engine,
     choose,
     handlers: {
-      onBeforeInput: (event) => {
-        const input = ref.current;
-        if (input === null || composing.current || event.isComposing) {
-          before.current = null;
-          return;
-        }
-        if (event.inputType === 'historyUndo' || event.inputType === 'historyRedo') {
-          // The browser's own undo holds texts without their mask.
-          event.preventDefault();
-          restore(event.inputType === 'historyUndo' ? history.undo(moment()) : history.redo(moment()));
-          return;
-        }
-        before.current = {
-          text: live.current.text,
-          start: input.selectionStart ?? input.value.length,
-          end: input.selectionEnd ?? input.value.length,
-          inputType: event.inputType,
-        };
-      },
       onInput: (event) => {
         const input = event.currentTarget;
         if (composing.current || event.isComposing) {
@@ -159,15 +193,6 @@ export function usePhoneInput({ entry, onChange, confirms }: Options): PhoneInpu
         before.current = null;
         history.record({ entry: live.current, start: known?.start ?? live.current.text.length, end: known?.end ?? live.current.text.length });
         apply(fieldEdit(known, { text: input.value, caret: input.selectionStart ?? input.value.length }), live.current);
-      },
-      onCompositionStart: () => {
-        composing.current = true;
-        history.record(moment());
-      },
-      onCompositionEnd: (event) => {
-        composing.current = false;
-        const input = event.currentTarget;
-        apply(wholeEdit({ text: input.value, caret: input.selectionStart ?? input.value.length }), live.current);
       },
       onKeyDown: (event) => {
         // Writing the value makes the browser forget its undo, so the keys are the field's own.

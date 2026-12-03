@@ -304,7 +304,7 @@ test.describe('her key changed while the page was open (WEB-09)', () => {
     await expect(page.getByTestId('ask-delete')).toBeEnabled();
     const kept = await page.evaluate(() => JSON.stringify(window.history.state));
     expect(kept).not.toContain(NAME);
-    expect(kept).not.toMatch(/98765/);
+    expect(kept).not.toMatch(/91234/);
     expect(await page.evaluate(() => window.sessionStorage.length + window.localStorage.length)).toBe(0);
     await page.goBack();
     await page.goForward();
@@ -348,11 +348,58 @@ test.describe('my data (Cl-7)', () => {
     await page.getByTestId('send-request').click();
     await expect(page.getByTestId('ask-copy')).toBeDisabled();
 
-    expectNoClearText(guard, [NAME, SECRET, '987654321']);
+    expectNoClearText(guard, [NAME, SECRET, '912345678']);
     const item = onlyItem(await mock.inbox(slug));
     expect(item.kind).toBe('datarequest');
     expect(item.payload).toMatchObject({ request: 'copy', name: NAME, note: SECRET });
     expect((item.sizeBytes - 16) % 1024).toBe(0);
+  });
+
+  test('a retry after only the format changed sends the same bytes; another number is sealed again (P7.9)', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/data`);
+    await page.getByTestId('ask-copy').click();
+    await page.getByTestId('request-name').fill(NAME);
+    await page.getByTestId('request-phone').fill('11 91234 5678');
+    await page.route('**/api/submitSealed', (route) => route.abort());
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('error')).toBeVisible();
+    await page.getByTestId('request-phone').fill('+55 11 91234 5678');
+    await page.getByTestId('send-request').click();
+    await expect.poll(() => envelopes(guard).length).toBe(2);
+    await page.getByTestId('request-phone').fill('11 96123 4567');
+    await page.unroute('**/api/submitSealed');
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    const [first, second, third] = envelopes(guard);
+    expect(second).toEqual(first);
+    expect(third?.itemId).not.toBe(first?.itemId);
+    expect(onlyItem(await mock.inbox(slug)).payload).toMatchObject({ phone: '+5511961234567' });
+  });
+
+  test('Back with a request being written asks first, keeps it, and "sent" stays after another sheet', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/data`);
+    await page.getByTestId('ask-copy').click();
+    await page.getByTestId('request-name').fill(NAME);
+    await page.getByTestId('request-phone').fill('11 91234 5678');
+    await page.goBack();
+    await expect(page.getByTestId('form-leave')).toBeVisible();
+    await page.getByTestId('form-leave-stay').click();
+    await expect(page.getByTestId('request-name')).toHaveValue(NAME);
+    await expect(page.getByTestId('request-phone')).toHaveValue('(11) 91234-5678');
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await page.getByTestId('ask-delete').click();
+    await page.getByTestId('request-name').fill(NAME);
+    await page.reload();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await expect.poll(() => page.evaluate(() => (window.history.state as { bhStep?: number } | null)?.bhStep)).toBe(0);
+    await page.reload();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await expect(page.getByTestId('ask-delete')).toBeEnabled();
   });
 
   test('a deletion request is sent the same way and is confirmed on the page', async ({ page, mock, slugFor }) => {
