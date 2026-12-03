@@ -45,7 +45,7 @@ extension FormSendViewModel {
         guard let link, let message else { return }
         clipboard.write(message.text)
         copiedAt = now()
-        Task { await links.markShared(link, via: .copy) }
+        Task { await recordShare(of: link, via: .copy) }
     }
 
     func share() {
@@ -57,7 +57,23 @@ extension FormSendViewModel {
     func didShare(via channel: FormLinkChannel?) {
         sharing = nil
         guard let channel, let link else { return }
-        Task { await links.markShared(link, via: channel) }
+        Task { await recordShare(of: link, via: channel) }
+    }
+
+    /// Kept, or said: the steps under it would go on saying it was not sent.
+    func recordShare(of link: FormLink, via channel: FormLinkChannel) async {
+        guard await !links.markShared(link, via: channel), self.link?.id == link.id else { return }
+        errorMessage = String(interface: LocalizedStringResource("formLink.error.shareNotKept"))
+    }
+
+    /// The server refused to turn it off: it still opens.
+    var cancellationWasRefused: Bool {
+        link.map { links.refusedCancellations.contains($0.id) } ?? false
+    }
+
+    func retryCancel() {
+        guard let link else { return }
+        links.retryCancel(link)
     }
 
     /// Turns the link on the status off. The status says the truth: ending until the server confirms, then ended.

@@ -261,8 +261,8 @@ final class FormsService {
 
     // MARK: - Versions
 
-    /// Marks a version as sent, before its first link is made (FORMS-B): from then on it is locked and a change saves
-    /// the next version. Not a Pro check: the send itself is gated by `FormsAccess.canSend`.
+    /// Marks a version as sent, once the server has its first link (FORMS-B): from then on it is locked and a change
+    /// saves the next version. Not a Pro check: the send itself is gated by `FormsAccess.canSend`.
     @discardableResult
     func markUsed(formID: UUID, version: Int) async throws -> CustomForm {
         let repository = try await freshRepository()

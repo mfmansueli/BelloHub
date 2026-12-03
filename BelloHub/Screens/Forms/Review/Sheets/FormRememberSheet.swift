@@ -18,6 +18,8 @@ struct FormRememberSheet: View {
     @State private var value = ""
     @State private var newField: NewRecordFieldRequest?
     @State private var showsSource = false
+    /// What she asked for while words she typed were not saved.
+    @State private var pending: FormRememberStep?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -55,7 +57,7 @@ struct FormRememberSheet: View {
             }
             .sheetPrimaryAction(
                 confirmTitle, identifier: "formRemember.confirm", isLoading: viewModel.isSaving,
-                isEnabled: canConfirm, action: confirm
+                isEnabled: canConfirm, note: note, action: confirm
             )
             .background(Palette.bg)
             .navigationTitle(Text("formRemember.title"))
@@ -64,14 +66,16 @@ struct FormRememberSheet: View {
             .navigationDestination(isPresented: $showsSource) { source }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) { dismiss() }
+                    Button(role: .close) { ask(.close) }
                         .accessibilityIdentifier("formRemember.close")
                         .keyboardShortcut(.cancelAction)
+                        .modifier(discard(.close))
                 }
             }
         }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(hasTyped || viewModel.isSaving)
         .onAppear(perform: start)
         .onDisappear { viewModel.dismissFieldFailure() }
         .onChange(of: value) { viewModel.dismissFieldFailure() }
@@ -93,9 +97,10 @@ struct FormRememberSheet: View {
 
     private var answerSection: some View {
         FormRememberAnswerSection(
-            questionID: $questionID, questions: viewModel.answeredQuestions, answer: answerWords, question: questionText
+            questionID: Binding(get: { questionID }, set: { if let id = $0, id != questionID { ask(.answer(id)) } }),
+            questions: viewModel.answeredQuestions, answer: answerWords, question: questionText
         )
-        .onChange(of: questionID) { choose(firstFitting) }
+        .modifier(discard(pending?.isAnswer == true ? pending : nil))
     }
 
     // MARK: - Field
@@ -109,7 +114,7 @@ struct FormRememberSheet: View {
                     icon: .note
                 )
                 .accessibilityIdentifier("formRemember.noFields")
-                Button(action: addField) {
+                Button { ask(.newField) } label: {
                     Label { Text("formRemember.createField") } icon: { Image(icon: .plus) }
                 }
                     .buttonStyle(.belloSecondary)
@@ -117,10 +122,11 @@ struct FormRememberSheet: View {
             } else {
                 ListCard(dividerInset: Spacing.md) {
                     ForEach(viewModel.fieldRows) { fieldRow($0) }
-                    Button(action: addField) {
+                    Button { ask(.newField) } label: {
                         AddRowLabel(title: "formRemember.newField").padding(.horizontal, Spacing.md)
                     }
                     .buttonStyle(.belloRow)
+                    .modifier(discard(.newField))
                     .accessibilityIdentifier("formRemember.newField")
                 }
             }
@@ -130,29 +136,19 @@ struct FormRememberSheet: View {
     @ViewBuilder
     private func fieldRow(_ row: ClientFieldRows.Row) -> some View {
         if fit(row)?.value != nil {
-            Button { choose(row.key) } label: { fieldLabel(row, color: Palette.ink) }
+            Button { ask(.field(row.key)) } label: { fieldLabel(row) }
                 .buttonStyle(.belloRow)
+                .modifier(discard(.field(row.key)))
                 .accessibilityIdentifier("formRemember.field.\(row.key)")
         } else {
             // Text, not a disabled button: a disabled button fades the reason, which she needs to read.
-            fieldLabel(row, color: Palette.ink2)
+            fieldLabel(row)
                 .accessibilityIdentifier("formRemember.field.\(row.key)")
         }
     }
 
-    private func fieldLabel(_ row: ClientFieldRows.Row, color: Color) -> some View {
-        ListRowContent(title: Text(verbatim: row.name), titleColor: color, leadingIsGlyph: true) {
-            ChoiceMark(kind: .one, isOn: row.key == fieldKey)
-        } details: {
-            Text((row.setting?.kind ?? row.entry?.kind ?? .text).title)
-            if let reason = reason(row) { Text(verbatim: reason).foregroundStyle(Palette.amberText) }
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(minHeight: Spacing.gloveTarget)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(row.key == fieldKey ? .isSelected : [])
+    private func fieldLabel(_ row: ClientFieldRows.Row) -> FormRememberFieldLabel {
+        FormRememberFieldLabel(row: row, fit: fit(row), isOn: row.key == fieldKey)
     }
 
     // MARK: - Words
@@ -189,24 +185,14 @@ struct FormRememberSheet: View {
         return "\(title) · \(when)"
     }
 
-    /// Why the field does not take this answer.
-    private func reason(_ row: ClientFieldRows.Row) -> String? {
-        switch fit(row) {
-        case .onlyOptions(let options):
-            let list = options.formatted(.list(type: .or).locale(locale))
-            return LocalizedStringResource("formRemember.onlyOptions", defaultValue: "It only takes \(list).")
-                .resolved(in: locale)
-        case .onlyNumber:
-            return LocalizedStringResource("formRemember.onlyNumber").resolved(in: locale)
-        case .onlyYesNo:
-            return LocalizedStringResource("formRemember.onlyYesNo").resolved(in: locale)
-        case .fits, nil:
-            return nil
-        }
-    }
-
     private var confirmTitle: Text {
         viewModel.fieldFailure == .notSaved ? Text("formSend.tryAgain") : Text("formRemember.title")
+    }
+
+    /// Why the button is off: the field says it already.
+    private var note: SheetPrimaryBar.Note? {
+        guard !canConfirm, selectedField?.entry != nil, !hasTyped else { return nil }
+        return SheetPrimaryBar.Note(text: Text("formRemember.unchanged"), identifier: "formRemember.unchanged")
     }
 
     // MARK: - Choosing
@@ -228,6 +214,43 @@ struct FormRememberSheet: View {
     private func fit(_ row: ClientFieldRows.Row) -> FormFieldFit? {
         guard let question, let answer = viewModel.answer(to: question.id) else { return nil }
         return FormFieldFit.make(answer: answer, words: answerWords, field: row, locale: locale)
+    }
+
+    /// What the chosen field would say with the answer as it is: anything else is hers.
+    private var hasTyped: Bool {
+        guard let field = selectedField else { return false }
+        return value.trimmingCharacters(in: .whitespacesAndNewlines) != (fit(field)?.value ?? "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// Does `step`, or asks first when words she typed would be lost.
+    private func ask(_ step: FormRememberStep) {
+        guard step != .field(fieldKey ?? "") else { return }
+        if hasTyped { pending = step } else { perform(step) }
+    }
+
+    private func perform(_ step: FormRememberStep) {
+        switch step {
+        case .close:
+            dismiss()
+        case .field(let key):
+            choose(key)
+        case .answer(let id):
+            questionID = id
+            choose(firstFitting)
+        case .newField:
+            addField()
+        }
+    }
+
+    /// The question on the control that asked for `step`.
+    private func discard(_ step: FormRememberStep?) -> DiscardChangesDialog {
+        DiscardChangesDialog(
+            isPresented: Binding(
+                get: { step != nil && pending == step }, set: { if !$0, pending == step { pending = nil } }
+            ),
+            identifier: "formRemember.discard", onDiscard: { if let step { perform(step) } }
+        )
     }
 
     /// The first answer, and the first field that takes it.

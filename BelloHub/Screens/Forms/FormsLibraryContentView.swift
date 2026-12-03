@@ -43,6 +43,7 @@ struct FormsLibraryContentView: View {
         .toolbar { toolbar }
         .task { await viewModel.load() }
         .refreshable { await viewModel.load() }
+        .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch)
         .formsHost(viewModel.host)
     }
 

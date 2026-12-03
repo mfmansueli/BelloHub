@@ -153,6 +153,7 @@ extension PrototypeShotsUITests {
     func walkFormTest() {
         walkFormPage { screen in
             screen.tap("formPage.test")
+            screen.tap("formTest.start")
             screen.waits("formTest.question")
             screen.tap("formTest.continue")
             screen.shot("FO-58", "formTest.problem")
@@ -161,6 +162,7 @@ extension PrototypeShotsUITests {
                 screen.tap("formTest.continue")
             }
             screen.tap("formTest.continue")
+            screen.tap("formTest.seeResult")
             screen.shot("FO-59", "formTest.result")
         }
     }

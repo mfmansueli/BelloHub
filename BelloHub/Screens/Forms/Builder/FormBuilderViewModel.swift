@@ -163,6 +163,17 @@ final class FormBuilderViewModel {
         FormScoring.maxPoints(for: indicator.id, in: draft.questions)
     }
 
+    /// Said while nothing has to be fixed first.
+    func caution(aboutIndicator id: UUID) -> FormIssue.Caution? {
+        guard !draft.questions.isEmpty, problem(ofIndicator: id) == nil,
+              let indicator = draft.indicator(id) else { return nil }
+        return CustomFormRules.caution(about: indicator, in: draft.questions)
+    }
+
+    func possiblePoints(for indicator: FormIndicator) -> Set<Int>? {
+        FormScoring.possiblePoints(for: indicator.id, in: draft.questions)
+    }
+
     /// Nothing more to keep: it is a form now.
     var isFinished: Bool { didSave || savedForm != nil }
 

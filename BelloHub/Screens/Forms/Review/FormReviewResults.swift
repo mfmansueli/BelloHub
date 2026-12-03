@@ -85,6 +85,8 @@ struct FormReviewResults: View {
             ).resolved(in: locale)
         case .otherQuestions:
             LocalizedStringResource("formReview.compare.otherQuestions").resolved(in: locale)
+        case .missingVersion:
+            LocalizedStringResource("formReview.compare.missingVersion").resolved(in: locale)
         }
     }
 }

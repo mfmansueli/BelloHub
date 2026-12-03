@@ -96,12 +96,17 @@ struct FormBuilderContentView: View {
     /// What clients read before the questions: after what every form needs (the board draws the title, the questions
     /// and the points).
     private var introduction: some View {
-        BelloNoteField(
-            title: Text("formBuilder.field.details"), text: $viewModel.draft.details,
-            prompt: "formBuilder.field.details.prompt", identifier: "formBuilder.detailsField"
-        )
-        .disabled(viewModel.isReadOnly)
-        .onChange(of: viewModel.draft.details) { viewModel.changed() }
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            BelloNoteField(
+                title: Text("formBuilder.field.details"), text: $viewModel.draft.details,
+                prompt: "formBuilder.field.details.prompt", identifier: "formBuilder.detailsField"
+            )
+            .disabled(viewModel.isReadOnly)
+            .onChange(of: viewModel.draft.details) { viewModel.changed() }
+            // The page around her words is in the client's language; her own words are never translated.
+            StatusLine(text: Text("formBuilder.language"), icon: .info)
+                .accessibilityIdentifier("formBuilder.language")
+        }
     }
 
     private var testButton: some View {

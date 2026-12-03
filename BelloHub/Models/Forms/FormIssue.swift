@@ -24,6 +24,14 @@ enum FormIssue: Hashable, Sendable {
         case unreachableRange
     }
 
+    /// Something that does not stop the save and that she should know before she sends.
+    enum Caution: Hashable, Sendable {
+        /// The form adds up points and no answer gives any.
+        case noPoints
+        /// A range no combination of answers lands in.
+        case emptyRange
+    }
+
     case noTitle
     case noQuestions
     case tooManyQuestions

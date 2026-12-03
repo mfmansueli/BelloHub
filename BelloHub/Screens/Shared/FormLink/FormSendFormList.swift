@@ -29,6 +29,7 @@ struct FormSendFormList: View {
             chosenForm(choice)
         } else {
             ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
+                if viewModel.hasNoMatch { noMatch }
                 ForEach(viewModel.visibleChoices) { choiceRow($0) }
                 if offersNewForm { createRow }
             }
@@ -54,6 +55,15 @@ struct FormSendFormList: View {
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityAddTraits(isOn ? .isSelected : [])
         .accessibilityIdentifier("formSend.choice.\(choice.target.isHealth ? "health" : choice.id)")
+    }
+
+    private var noMatch: some View {
+        Text("clients.noMatches.search")
+            .font(Typography.meta)
+            .foregroundStyle(Palette.ink2)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .padding(.horizontal, Spacing.md)
+            .accessibilityIdentifier("formSend.noMatch")
     }
 
     /// The form she came with, one row that opens the others.

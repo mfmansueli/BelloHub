@@ -140,6 +140,9 @@ final class FormsReviewUITests: XCTestCase {
             app.scrollAboveBottomBar(test)
             test.tap()
             _ = app.buttons["formTest.close"].waitToExist(timeout: 5)
+            save(app, "test-intro-\(mode)-\(locale)")
+            app.tapButton("formTest.start")
+            _ = app.element("formTest.question").waitToExist(timeout: 5)
             save(app, "test-\(mode)-\(locale)")
         }
     }

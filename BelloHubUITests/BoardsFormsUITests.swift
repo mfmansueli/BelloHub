@@ -174,6 +174,7 @@ final class BoardsFormsUITests: XCTestCase {
         app.openBoardForm()
         app.tapButton("formPage.edit")
         app.tapButton("formBuilder.test")
+        app.tapButton("formTest.start")
         shot(app, "1N", "formTest.question")
         app.tapButton("formTest.continue")
         shot(app, "1O", "formTest.problem")
@@ -182,6 +183,7 @@ final class BoardsFormsUITests: XCTestCase {
             app.tapButton("formTest.continue")
         }
         app.tapButton("formTest.continue")
+        app.tapButton("formTest.seeResult")
         shot(app, "1P", "formTest.result")
     }
 

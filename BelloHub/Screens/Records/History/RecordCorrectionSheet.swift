@@ -12,6 +12,8 @@ import SwiftUI
 /// time. While it is open the text is replaced.
 struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     let viewModel: Model
+    /// The field she tapped while the text of another was typed and not saved.
+    @State private var pendingField: RecordEditableField?
     @Environment(\.locale) private var locale
 
     /// The prototype's reasons, one tap each; she can still write her own.
@@ -27,7 +29,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             if let draft = viewModel.draft { sheet(draft) } else { Color.clear }
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(viewModel.isWorking)
     }
 
     private var isCorrection: Bool { viewModel.draftPath == .addCorrection }
@@ -78,10 +79,21 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
                 return "recordHistory.correction.field.\(index)"
             },
             onTap: { title in
-                if let field = fields.first(where: { $0.title(in: locale) == title }) { viewModel.selectField(field) }
+                if let field = fields.first(where: { $0.title(in: locale) == title }) { choose(field, from: draft) }
             }
         )
+        .discardChangesDialog(
+            isPresented: Binding(get: { pendingField != nil }, set: { if !$0 { pendingField = nil } }),
+            identifier: "recordHistory.correction.discardField",
+            onDiscard: { pendingField.map(viewModel.selectField) }
+        )
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
+    }
+
+    /// Another field starts from what it says now: the text typed for this one goes, so it asks first.
+    private func choose(_ field: RecordEditableField, from draft: RecordCorrectionDraft) {
+        guard field != draft.field else { return }
+        if viewModel.hasTypedValue { pendingField = field } else { viewModel.selectField(field) }
     }
 
     /// What is missing, under the Save that waits for it: it used to wait for a tap on a Save that was off (FC-24).

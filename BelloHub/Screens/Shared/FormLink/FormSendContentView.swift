@@ -164,6 +164,7 @@ struct FormSendContentView<NewForm: View>: View {
             .padding(.bottom, Spacing.md)
         }
         .accessibilityIdentifier("formSend.choose")
+        .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch)
         .safeAreaInset(edge: .bottom) { createButton.motionBar() }
     }
 

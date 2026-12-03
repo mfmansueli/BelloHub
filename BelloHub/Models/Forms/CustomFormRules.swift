@@ -151,6 +151,23 @@ enum CustomFormRules {
         return Set(ranges.filter { $0.start > maxPoints }.map(\.id))
     }
 
+    /// The ranges no answers add up to exactly, though they start within reach: between two totals, or below the least
+    /// the required questions give. Said, never a reason not to save.
+    static func emptyRangeIDs(_ ranges: [FormRange], possiblePoints: Set<Int>?) -> Set<UUID> {
+        guard let possiblePoints, let most = possiblePoints.max(), most > 0 else { return [] }
+        let sorted = FormScoring.sortedRanges(ranges)
+        let landed = Set(possiblePoints.compactMap { FormScoring.rangeIndex(for: $0, in: sorted) })
+        return Set(sorted.enumerated().filter { !landed.contains($0.offset) && $0.element.start <= most }
+            .map(\.element.id))
+    }
+
+    /// What to tell her about an indicator before she sends, without stopping the save.
+    static func caution(about indicator: FormIndicator, in questions: [CustomFormQuestion]) -> FormIssue.Caution? {
+        if FormScoring.maxPoints(for: indicator.id, in: questions) == 0 { return .noPoints }
+        let possible = FormScoring.possiblePoints(for: indicator.id, in: questions)
+        return emptyRangeIDs(indicator.ranges, possiblePoints: possible).isEmpty ? nil : .emptyRange
+    }
+
     // MARK: - Save and send
 
     /// What stops a save, in the order the builder shows them. A saved form can always be sent; one with no question

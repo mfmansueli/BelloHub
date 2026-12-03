@@ -44,6 +44,8 @@ final class FormResponseReviewViewModel {
     private var previous: (response: FormResponse, form: CustomForm)?
     /// An earlier answer to the same form exists, even when nothing in it can be compared.
     private var hasEarlier = false
+    /// A more recent earlier answer is left out: its version is not on this iPhone.
+    private var skipsMissingVersion = false
     private let vault: VaultService
     private let forms: FormsService
     private let profile: ProfileService
@@ -75,6 +77,7 @@ final class FormResponseReviewViewModel {
     /// Why there is no comparison; nil when there is one.
     var comparisonGap: FormComparisonGap? {
         if previous != nil { return nil }
+        if skipsMissingVersion { return .missingVersion }
         return hasEarlier ? .otherQuestions : .firstAnswer
     }
 
@@ -98,7 +101,9 @@ final class FormResponseReviewViewModel {
     /// What the screen shows, in the reader's words.
     func content(words: FormReviewContent.Words) -> FormReviewContent? {
         guard let response, let form else { return nil }
-        return FormReviewContent.make(response: response, form: form, previous: previous, words: words)
+        return FormReviewContent.make(
+            response: response, form: form, previous: previous, skipsMissingVersion: skipsMissingVersion, words: words
+        )
     }
 
     /// The fields she can update from this answer: her client fields (MORE-1, D130) with what this client has now. A
@@ -127,8 +132,9 @@ final class FormResponseReviewViewModel {
         do {
             if !forms.hasLoaded { try? await forms.load() }
             let answers = try await responses.responses(of: clientID)
-            guard let found = answers.first(where: { $0.id == responseID }),
-                  let version = forms.version(found.version, of: found.formID),
+            guard let found = answers.first(where: { $0.id == responseID }) else { return fail() }
+            await readMissingVersions(of: found, among: answers)
+            guard let version = forms.version(found.version, of: found.formID),
                   let owner = try await repository.client(id: clientID) else { return fail() }
             let hadUnsavedNote = hasUnsavedNote
             response = found
@@ -137,9 +143,10 @@ final class FormResponseReviewViewModel {
             previous = FormReviewRules.previousCompatible(of: found, form: version, among: answers) { [forms] in
                 forms.version($1, of: $0)
             }
-            hasEarlier = answers.contains {
-                $0.id != found.id && $0.formID == found.formID && $0.submittedAt < found.submittedAt
-            }
+            hasEarlier = !FormReviewRules.earlier(of: found, among: answers).isEmpty
+            skipsMissingVersion = FormReviewRules.skipsMissingVersion(
+                of: found, compared: previous?.response, among: answers
+            ) { [forms] in forms.version($1, of: $0) }
             // What she is writing stays when the answer is read again.
             if !hadUnsavedNote { note = found.note ?? "" }
             errorMessage = nil
@@ -225,6 +232,14 @@ final class FormResponseReviewViewModel {
     }
 
     // MARK: - Private
+
+    /// A version her other iPhone made may have arrived after the forms were read: without this, Try again could never
+    /// find it.
+    private func readMissingVersions(of response: FormResponse, among answers: [FormResponse]) async {
+        let needed = [response] + FormReviewRules.earlier(of: response, among: answers)
+        guard needed.contains(where: { forms.version($0.version, of: $0.formID) == nil }) else { return }
+        try? await forms.load()
+    }
 
     private func reloadClient() async {
         guard let stored = try? await vault.repository?.client(id: clientID) else { return }

@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The whole sum behind a result: each answer that added points, her ranges, and that they are hers and not a
-/// diagnosis.
+/// The whole sum behind a result: each answer that added points, what added none (a zero, or no answer), her ranges,
+/// and that they are hers and not a diagnosis.
 struct FormPointsSheet: View {
     let results: [FormReviewContent.Result]
     @Environment(\.dismiss) private var dismiss
@@ -19,6 +19,7 @@ struct FormPointsSheet: View {
                     ForEach(results) { result in
                         FormResultCard(result: result, showsName: results.count > 1)
                         FormCountedList(result: result)
+                        FormUncountedList(result: result)
                         Text(rangesLine(result))
                             .font(Typography.footnote)
                             .foregroundStyle(Palette.ink2)

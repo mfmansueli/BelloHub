@@ -74,20 +74,7 @@ struct FormTestQuestionView: View {
     }
 
     private var footer: some View {
-        VStack(spacing: Spacing.sm) {
-            Text("formTest.nothingSent")
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("formTest.nothingSent")
-            Button { run.goOn(locale: locale) } label: { Text("formTest.continue") }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("formTest.continue")
-        }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
+        FormTestFooter(title: "formTest.continue", identifier: "formTest.continue") { run.goOn(locale: locale) }
     }
 
     // MARK: - Words
@@ -106,7 +93,7 @@ struct FormTestQuestionView: View {
     }
 
     /// A number as it is written in her language, like the page's example.
-    private var example: String { 2.5.formatted(.number.locale(locale)) }
+    private var example: String { 1.5.formatted(.number.locale(locale)) }
 
     private func words(for problem: FormTestRun.Problem) -> LocalizedStringResource {
         switch problem {

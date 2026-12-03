@@ -130,6 +130,14 @@ enum FormsWording {
         }
     }
 
+    /// What she should know about an indicator, under its row and in its editor. Nothing is stopped by it.
+    static func caution(_ caution: FormIssue.Caution) -> LocalizedStringResource {
+        switch caution {
+        case .noPoints: LocalizedStringResource("formIndicator.caution.noPoints")
+        case .emptyRange: LocalizedStringResource("formIndicator.caution.emptyRange")
+        }
+    }
+
     /// What archiving keeps, and the links still open when there are any.
     static func archiveMessage(openLinks: Int) -> LocalizedStringResource {
         guard openLinks > 0 else { return LocalizedStringResource("forms.archive.message") }

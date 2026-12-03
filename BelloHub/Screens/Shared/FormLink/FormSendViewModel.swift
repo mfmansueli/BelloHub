@@ -49,6 +49,8 @@ final class FormSendViewModel {
     /// Her own forms could not be read: said with Try again, never as if she had none.
     private(set) var formsFailed = false
     var isWorking = false
+    /// What she is looking for among the forms.
+    var query = ""
     private(set) var problem: Problem?
     /// What went wrong on a link's status, shown in place (never a client's name).
     var errorMessage: String?
@@ -120,12 +122,6 @@ final class FormSendViewModel {
 
     var selected: FormSendChoice? {
         choices.first { $0.id == selectedID }
-    }
-
-    /// The choices to show: the one chosen when she came from a form's page, else all.
-    var visibleChoices: [FormSendChoice] {
-        guard showsOnlySelected, let selected else { return choices }
-        return [selected]
     }
 
     /// The link on the status, as the service has it now (shared, answered).
@@ -293,7 +289,7 @@ final class FormSendViewModel {
         }
         isWorking = true
         defer { isWorking = false }
-        let wasOpen = links.openLink(for: clientID, target: choice.target) != nil
+        let wasOpen = await links.hasOpenLink(for: clientID, target: choice.target)
         do {
             let made = try await links.create(for: clientID, target: choice.target)
             problem = nil

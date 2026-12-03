@@ -10,6 +10,8 @@ import SwiftUI
 /// today. Ranges never leave a gap or overlap (CustomFormRules ranges): she moves a start one point at a time.
 struct FormIndicatorEditorSheet: View {
     let maxPoints: Int
+    /// Every total the answers can give; nil when there are too many to list.
+    let possiblePoints: Set<Int>?
     let canDelete: Bool
     let onChange: (FormIndicator) -> Void
     let onSave: (FormIndicator) -> Void
@@ -32,11 +34,12 @@ struct FormIndicatorEditorSheet: View {
     @Environment(\.locale) private var locale
 
     init(
-        edit: FormBuilderViewModel.IndicatorEdit, maxPoints: Int, canDelete: Bool,
+        edit: FormBuilderViewModel.IndicatorEdit, maxPoints: Int, possiblePoints: Set<Int>? = nil, canDelete: Bool,
         onChange: @escaping (FormIndicator) -> Void, onSave: @escaping (FormIndicator) -> Void,
         onDelete: @escaping () -> Void, points: Points? = nil
     ) {
         self.maxPoints = maxPoints
+        self.possiblePoints = possiblePoints
         self.canDelete = canDelete
         self.onChange = onChange
         self.onSave = onSave
@@ -50,6 +53,9 @@ struct FormIndicatorEditorSheet: View {
     private var problem: FormIssue.IndicatorProblem? { CustomFormRules.issue(of: indicator, maxPoints: maxPoints) }
     private var unreachable: Set<UUID> {
         CustomFormRules.unreachableRangeIDs(indicator.ranges, maxPoints: maxPoints)
+    }
+    private var empty: Set<UUID> {
+        CustomFormRules.emptyRangeIDs(indicator.ranges, possiblePoints: possiblePoints)
     }
     /// A range nobody reaches is said at once and stops the save; a missing name only after she tried.
     private var canSave: Bool { problem == nil || problem == .noName }
@@ -125,8 +131,7 @@ struct FormIndicatorEditorSheet: View {
             ForEach(Array(indicator.ranges.enumerated()), id: \.element.id) { index, range in
                 FormRangeCard(
                     range: binding(for: range.id), index: index, ranges: indicator.ranges,
-                    warning: unreachable.contains(range.id)
-                        ? FormsWording.issue(.unreachableRange, maxPoints: maxPoints) : nil,
+                    warning: warning(for: range.id),
                     onMove: { delta in
                         indicator.ranges = CustomFormRules.movingStart(
                             ofRangeAt: CustomFormRules.movableStart(ofRangeAt: index), by: delta, in: indicator.ranges
@@ -175,6 +180,11 @@ struct FormIndicatorEditorSheet: View {
                     dismiss()
                 }
             )
+    }
+
+    private func warning(for id: UUID) -> LocalizedStringResource? {
+        if unreachable.contains(id) { return FormsWording.issue(.unreachableRange, maxPoints: maxPoints) }
+        return empty.contains(id) ? FormsWording.caution(.emptyRange) : nil
     }
 
     private func binding(for id: UUID) -> Binding<FormRange> {

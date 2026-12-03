@@ -66,6 +66,36 @@ enum FormScoring {
         }
     }
 
+    /// Every total `questions` can give one indicator: one answer of each single choice or yes/no, any answers of each
+    /// multiple choice, and none of an optional question. Nil when there are more than `limit` (then nothing is said
+    /// about them).
+    static func possiblePoints(
+        for indicatorID: UUID, in questions: [CustomFormQuestion], limit: Int = 5_000
+    ) -> Set<Int>? {
+        var totals: Set<Int> = [0]
+        for question in questions where question.kind.canScore {
+            let values = question.options.map { $0.points(for: indicatorID) }
+            var adds: Set<Int> = []
+            if question.kind == .multipleChoice {
+                for value in values {
+                    adds.formUnion(adds.map { $0 + value })
+                    adds.insert(value)
+                    guard adds.count <= limit else { return nil }
+                }
+            } else {
+                adds = Set(values)
+            }
+            if !question.isRequired || adds.isEmpty { adds.insert(0) }
+            var next: Set<Int> = []
+            for total in totals {
+                next.formUnion(adds.map { $0 + total })
+                guard next.count <= limit else { return nil }
+            }
+            totals = next
+        }
+        return totals
+    }
+
     // MARK: - Ranges
 
     /// The position of the range `points` land in: the last range whose start is at most the points. Ranges are
