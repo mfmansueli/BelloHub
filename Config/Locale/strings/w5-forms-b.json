@@ -146,7 +146,7 @@
    "Version %lld",
    "sürüm %lld",
    "versi %lld",
-   "वर्ज़न %lld",
+   "संस्करण %lld",
    "الإصدار %lld"
   ],
   [
@@ -306,7 +306,7 @@
    "Diese Version des Formulars ist nicht auf diesem iPhone. Wähle ein anderes Formular.",
    "Formun bu sürümü bu iPhone'da yok. Başka bir form seçin.",
    "Versi formulir ini tidak ada di iPhone ini. Pilih formulir lain.",
-   "फ़ॉर्म का यह वर्ज़न इस iPhone पर नहीं है। कोई दूसरा फ़ॉर्म चुनें।",
+   "फ़ॉर्म का यह संस्करण इस iPhone पर नहीं है। कोई दूसरा फ़ॉर्म चुनें।",
    "هذا الإصدار من النموذج غير موجود على هذا الـ iPhone. يُرجى اختيار نموذج آخر."
   ],
   [

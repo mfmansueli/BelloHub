@@ -1724,7 +1724,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   the client (`ClientSummaryHeader` with Important to know, which opens her record over the flow); one card with the
   service row (when, and "booked for 16:00" or "choose the appointment") and the plan row ("Session 3 of 6"), each with
   "Change" (`VisitChangeRow`) opening `VisitServiceSheet` (service, booking link, day) or `VisitPlanSheet`; the
-  saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves by itself", "Saving…", "Draft saved at
+  saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves automatically", "Saving…", "Draft saved at
   HH:MM" on the iPhone's clock, "Draft saved" for a draft opened again, "Not saved"), and only a save that failed takes
   a line in the form, with Try again (`VisitNotSavedLine`); the
   notices by level (D125); "Dictate" and "Use as base" stacked full width (`belloSecondary`; Use as base copies a past
@@ -1958,8 +1958,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   server could not delete it" with Try again (`.belloSecondary`, `alerts.mailbox.<id>.retryDeletion`) under it. The card
   stays after a deletion until Mark as handled. Privacy, Clients' data lists
   "Data requests you answered" (kind, received, answered).
-- **Export all**: three more rows say it holds health forms, consents, patch tests and reactions; her forms (drafts,
-  links and answers with her notes); and services, products, credentials and messages.
+- **Export all**: the Clients row also names what she remembers about each client and her own fields. Three more rows say
+  it holds health forms, consents, patch tests and reactions; her forms (drafts, links and answers with her notes); and
+  services, products, credentials and messages.
 - **Setup, About you**: a "Welcome back" info notice when the server knows the account, with "How to restore a
   backup" (Apple's article). D102: while the vault syncs with an iCloud account, the notice says the records come
   back from iCloud on their own, with a spinner row "Looking for your records in iCloud"

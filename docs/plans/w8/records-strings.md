@@ -16,9 +16,9 @@ language, waiting for review.
 | Always remember | `rememberAlways.*` |
 | Visit details and History | `visitDetail.title.on`, `clientRecord.history.visitLine` |
 | Toasts (never a name) | `toast.clientRecord.*`, `toast.recordField.*` |
-| Saved state under the title (waiting for review) | `visitForm.autosave.byItself`, `visitForm.autosave.notSaved` |
-| "Visit saved" and the chips (waiting for review) | `visitForm.next.markDone.detail`, `record.editableUntil.today` |
-| History (waiting for review) | `clientRecord.timeline.kind.reaction` |
+| Saved state under the title | `visitForm.autosave.byItself`, `visitForm.autosave.notSaved` |
+| "Visit saved" and the chips | `visitForm.next.markDone.detail`, `record.editableUntil.today` |
+| History | `clientRecord.timeline.kind.reaction` |
 
 ## Words to decide
 

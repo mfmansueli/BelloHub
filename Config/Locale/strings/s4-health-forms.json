@@ -976,7 +976,7 @@
    "Geänderte Fragen ergeben eine neue Version; ausgefüllte Fragebögen bleiben unverändert.",
    "Soruları değiştirmek yeni bir sürüm oluşturur; doldurulmuş formlar değişmez.",
    "Mengubah pertanyaan membuat versi baru; formulir yang sudah diisi tidak berubah.",
-   "सवाल बदलने पर नया वर्ज़न बनता है; भरे हुए फ़ॉर्म नहीं बदलते।",
+   "सवाल बदलने पर नया संस्करण बनता है; भरे हुए फ़ॉर्म नहीं बदलते।",
    "تغيير الأسئلة ينشئ إصدارًا جديدًا، ولا تتغير الاستمارات المعبأة."
   ],
   [
@@ -992,7 +992,7 @@
    "Aktuelle Version: %lld",
    "Geçerli sürüm: %lld",
    "Versi saat ini: %lld",
-   "मौजूदा वर्ज़न: %lld",
+   "मौजूदा संस्करण: %lld",
    "الإصدار الحالي: %lld"
   ],
   [

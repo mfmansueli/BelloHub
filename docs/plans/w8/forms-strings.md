@@ -10,6 +10,10 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 - The German lines of the form test use "du", the same address the client sees on the web page.
 - clients.filter.toReview now says "To see N" / "Para ver N", the same word as the rest of the app.
 
+- Settled by the translator (2026-12-03, docs/07 §4.13): hi "version" is संस्करण in every key (LANG-37); hi `beforeAfter.after` is
+  बाद and tr `formRemember.after` is Sonrası (LANG-29); in Spanish no article stands before a time (LANG-36).
+- `export.include.clients.subtitle` also says what to remember and her fields (2026-12-03).
+
 ## New keys (198)
 
 | Key | Where | English | pt-BR |
@@ -18,7 +22,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `beforeAfter.before` | Title of the box with the old value of a change | Before | Antes |
 | `clientPicker.all` | Section with every client | Everyone | Todos |
 | `clientPicker.recent` | Section of the clients seen last | Recent | Recentes |
-| `clientRecord.timeline.before` | Heading in a client's History, under "To see": what she had already seen | Before | Antes |
+| `clientRecord.timeline.before` | Heading in a client's History, under "To see": what she had already seen | Earlier | Antes |
 | `formAnswers.all` | Choice: every answer | All | Todas |
 | `formAnswers.all.count` | Choice: every answer. %lld is how many | All (%lld) | Todas (%lld) |
 | `formAnswers.empty.all` | No answers to this form | No answers yet. They show here when a client answers. | Nenhuma resposta ainda. Elas aparecem aqui quando um cliente responder. |
@@ -91,7 +95,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formRemember.another` | The same row after one answer was kept | Remember one more | Lembrar mais uma |
 | `formRemember.answer` | Section and menu: which answer | Answer | Resposta |
 | `formRemember.change` | Small action: choose another answer | Change | Trocar |
-| `formRemember.changeAnswer` | VoiceOver name of that action (waiting for review) | Change answer | Trocar resposta |
+| `formRemember.changeAnswer` | VoiceOver name of that action | Change to another answer | Trocar de resposta |
 | `formRemember.changed.message` | What to do | Check what it says now and try again. | Confira o que ele diz agora e tente de novo. |
 | `formRemember.changed.title` | The field changed while she was choosing | This field just changed | Este campo acabou de mudar |
 | `formRemember.createField` | Button when she has no client field | Create field | Criar campo |
@@ -258,6 +262,6 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `more.row.recordFields` | Ficha e atendimento | O que anotar | Ficha e atendimento | O que anotar |
 | `recordTemplate.answers.restore` | Voltar às respostas da profissão | Voltar às opções da profissão | Repor as respostas da profissão | Repor as opções da profissão |
 
-## Keys no longer used, removed from the batches (79)
+## Keys no longer used, removed from the batches (80)
 
-`clientRecord.fillField.failedMessage`, `clientRecord.fillField.failedTitle`, `clientRecord.remember.field.editHint`, `clientRecord.remember.title`, `fieldEditor.answers`, `fieldEditor.answers.add`, `fieldEditor.answers.delete`, `fieldEditor.answers.hint`, `fieldEditor.answers.prompt`, `fieldEditor.important.hint`, `fieldEditor.title.client`, `fieldEditor.title.newClient`, `fieldEditor.title.newVisit`, `fieldEditor.title.visit`, `formBuilder.indicator.upTo`, `formBuilder.preview`, `formBuilder.question.number`, `formBuilder.question.optional`, `formBuilder.responses.where`, `formBuilder.section.responses`, `formBuilder.section.version`, `formBuilder.version.current`, `formBuilder.version.next`, `formBuilder.version.note`, `formIndicator.range.earlier`, `formIndicator.range.later`, `formIndicator.range.start`, `formLink.chip.answered`, `formLink.chip.expired`, `formLink.chip.waiting`, `formLink.footnote`, `formLink.step.answered.detail`, `formLink.step.waiting.detail`, `formLink.toast.cancelled`, `formLink.today`, `formLink.tomorrow`, `formPreview.empty`, `formPreview.footer`, `formPreview.note`, `formPreview.title`, `formReview.compare.points`, `formReview.compare.ranges`, `formReview.decision.choose`, `formReview.decision.history`, `formReview.decision.history.detail`, `formReview.decision.title`, `formReview.decision.update`, `formReview.decision.update.detail`, `formReview.keptAs`, `formReview.result.headline`, `formReview.results.title`, `formReview.update.confirm`, `formReview.update.field`, `formReview.update.noFields`, `formReview.update.noFieldsHint`, `formReview.update.source`, `formReview.update.title`, `formReview.update.value`, `formReview.updated.message`, `formReview.updated.title`, `formSend.intro`, `forms.create.hint`, `forms.empty.body`, `forms.empty.title`, `forms.row.noResponses`, `forms.row.withoutPoints`, `formsPro.title`, `recordTemplate.addField`, `recordTemplate.detail.answers`, `recordTemplate.intro.client`, `recordTemplate.intro.visit`, `recordTemplate.section.clientFields`, `recordTemplate.tab.client`, `recordTemplate.tab.visit`, `recordTemplate.title`, `savedAnswers.intro`, `savedAnswers.section.client`, `savedAnswers.section.visit`, `savedAnswers.title`
+`clientRecord.fillField.failedMessage`, `clientRecord.fillField.failedTitle`, `clientRecord.history.timeline`, `clientRecord.remember.field.editHint`, `clientRecord.remember.title`, `fieldEditor.answers`, `fieldEditor.answers.add`, `fieldEditor.answers.delete`, `fieldEditor.answers.hint`, `fieldEditor.answers.prompt`, `fieldEditor.important.hint`, `fieldEditor.title.client`, `fieldEditor.title.newClient`, `fieldEditor.title.newVisit`, `fieldEditor.title.visit`, `formBuilder.indicator.upTo`, `formBuilder.preview`, `formBuilder.question.number`, `formBuilder.question.optional`, `formBuilder.responses.where`, `formBuilder.section.responses`, `formBuilder.section.version`, `formBuilder.version.current`, `formBuilder.version.next`, `formBuilder.version.note`, `formIndicator.range.earlier`, `formIndicator.range.later`, `formIndicator.range.start`, `formLink.chip.answered`, `formLink.chip.expired`, `formLink.chip.waiting`, `formLink.footnote`, `formLink.step.answered.detail`, `formLink.step.waiting.detail`, `formLink.toast.cancelled`, `formLink.today`, `formLink.tomorrow`, `formPreview.empty`, `formPreview.footer`, `formPreview.note`, `formPreview.title`, `formReview.compare.points`, `formReview.compare.ranges`, `formReview.decision.choose`, `formReview.decision.history`, `formReview.decision.history.detail`, `formReview.decision.title`, `formReview.decision.update`, `formReview.decision.update.detail`, `formReview.keptAs`, `formReview.result.headline`, `formReview.results.title`, `formReview.update.confirm`, `formReview.update.field`, `formReview.update.noFields`, `formReview.update.noFieldsHint`, `formReview.update.source`, `formReview.update.title`, `formReview.update.value`, `formReview.updated.message`, `formReview.updated.title`, `formSend.intro`, `forms.create.hint`, `forms.empty.body`, `forms.empty.title`, `forms.row.noResponses`, `forms.row.withoutPoints`, `formsPro.title`, `recordTemplate.addField`, `recordTemplate.detail.answers`, `recordTemplate.intro.client`, `recordTemplate.intro.visit`, `recordTemplate.section.clientFields`, `recordTemplate.tab.client`, `recordTemplate.tab.visit`, `recordTemplate.title`, `savedAnswers.intro`, `savedAnswers.section.client`, `savedAnswers.section.visit`, `savedAnswers.title`

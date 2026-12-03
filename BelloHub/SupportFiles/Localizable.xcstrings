@@ -19868,19 +19868,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@. Reservado hasta las %2$@."
+            "value" : "%1$@ · Reservado (límite: %2$@)"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@. Apartado hasta las %2$@."
+            "value" : "%1$@ · Apartado (límite: %2$@)"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@. Apartado hasta las %2$@."
+            "value" : "%1$@ · Apartado (límite: %2$@)"
           }
         },
         "fr" : {
@@ -20048,19 +20048,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ a las %2$@. Revisa lo importante antes de empezar."
+            "value" : "%2$@ · %1$@. Revisa lo importante antes de empezar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ a las %2$@. Revisa lo importante antes de empezar."
+            "value" : "%2$@ · %1$@. Revisa lo importante antes de empezar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ a las %2$@. Revisa lo importante antes de empezar."
+            "value" : "%2$@ · %1$@. Revisa lo importante antes de empezar."
           }
         },
         "fr" : {
@@ -23288,19 +23288,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes enviar tu dirección?"
+            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} ({time}), ¿me puedes enviar tu dirección?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes mandar tu dirección?"
+            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} ({time}), ¿me puedes mandar tu dirección?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} a las {time}, ¿me puedes mandar tu dirección?"
+            "value" : "¡Hola, {name}! Para tu cita de {service} del {date} ({time}), ¿me puedes mandar tu dirección?"
           }
         },
         "fr" : {
@@ -23378,19 +23378,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Lo siento, tengo que cancelar tu {service} del {date} a las {time}. Dime qué nuevo horario te viene bien."
+            "value" : "¡Hola, {name}! Lo siento, tengo que cancelar tu {service} del {date} ({time}). Dime qué nuevo horario te viene bien."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Lo siento, tengo que cancelar tu {service} del {date} a las {time}. Dime qué nuevo horario te funciona."
+            "value" : "¡Hola, {name}! Lo siento, tengo que cancelar tu {service} del {date} ({time}). Dime qué nuevo horario te funciona."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Lo siento, tengo que cancelar tu {service} del {date} a las {time}. Dime qué nuevo horario te funciona."
+            "value" : "¡Hola, {name}! Lo siento, tengo que cancelar tu {service} del {date} ({time}). Dime qué nuevo horario te funciona."
           }
         },
         "fr" : {
@@ -35012,7 +35012,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बाद में"
+            "value" : "बाद"
           }
         },
         "id" : {
@@ -35042,7 +35042,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonra"
+            "value" : "Sonrası"
           }
         }
       }
@@ -35132,7 +35132,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce"
+            "value" : "Öncesi"
           }
         }
       }
@@ -35282,7 +35282,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पहले: %1$@। बाद में: %2$@।"
+            "value" : "पहले: %1$@। बाद: %2$@।"
           }
         },
         "id" : {
@@ -35312,7 +35312,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce: %1$@. Sonra: %2$@."
+            "value" : "Öncesi: %1$@. Sonrası: %2$@."
           }
         }
       }
@@ -43394,19 +43394,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reservado para %1$@ hasta las %2$@. Envía el enlace de nuevo si no le llegó."
+            "value" : "Reservado para %1$@ (límite: %2$@). Envía el enlace de nuevo si no le llegó."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apartado para %1$@ hasta las %2$@. Envía el enlace de nuevo si no le llegó."
+            "value" : "Apartado para %1$@ (límite: %2$@). Envía el enlace de nuevo si no le llegó."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apartado para %1$@ hasta las %2$@. Envía el enlace de nuevo si no le llegó."
+            "value" : "Apartado para %1$@ (límite: %2$@). Envía el enlace de nuevo si no le llegó."
           }
         },
         "fr" : {
@@ -48278,19 +48278,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya reservado en esta muestra: %1$@ a las %2$@"
+            "value" : "Ya reservado en esta muestra: %1$@, %2$@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya reservado en esta muestra: %1$@ a las %2$@"
+            "value" : "Ya reservado en esta muestra: %1$@, %2$@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya reservado en esta muestra: %1$@ a las %2$@"
+            "value" : "Ya reservado en esta muestra: %1$@, %2$@"
           }
         },
         "fr" : {
@@ -55670,19 +55670,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir cita a las %@"
+            "value" : "Añadir cita, %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agregar cita a las %@"
+            "value" : "Agregar cita, %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agregar cita a las %@"
+            "value" : "Agregar cita, %@"
           }
         },
         "fr" : {
@@ -56195,13 +56195,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld horario libre, a las %2$@"
+                  "value" : "%1$lld horario libre: %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld horarios libres, el primero a las %2$@"
+                  "value" : "%1$lld horarios libres, el primero: %2$@"
                 }
               }
             }
@@ -56213,13 +56213,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld horario libre, a las %2$@"
+                  "value" : "%1$lld horario libre: %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld horarios libres, el primero a las %2$@"
+                  "value" : "%1$lld horarios libres, el primero: %2$@"
                 }
               }
             }
@@ -56231,13 +56231,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld horario libre, a las %2$@"
+                  "value" : "%1$lld horario libre: %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld horarios libres, el primero a las %2$@"
+                  "value" : "%1$lld horarios libres, el primero: %2$@"
                 }
               }
             }
@@ -89845,96 +89845,6 @@
         }
       }
     },
-    "clientRecord.history.timeline" : {
-      "comment" : "Client record history: small heading above the list of earlier visits and bookings",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "السابقة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Früher"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Earlier"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Earlier"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anteriores"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anteriores"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anteriores"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Avant"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "पहले"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sebelumnya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Precedenti"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anteriores"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anteriores"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Önceki"
-          }
-        }
-      }
-    },
     "clientRecord.history.visitLine" : {
       "comment" : "Top line of a visit in History: its day, then the word for what the line is. %@ is the day.",
       "extractionState" : "manual",
@@ -95438,43 +95348,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorher"
+            "value" : "Früher"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Before"
+            "value" : "Earlier"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Before"
+            "value" : "Earlier"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes"
+            "value" : "Anteriores"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes"
+            "value" : "Anteriores"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antes"
+            "value" : "Anteriores"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avant"
+            "value" : "Précédemment"
           }
         },
         "hi" : {
@@ -95492,7 +95402,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prima"
+            "value" : "Precedenti"
           }
         },
         "pt-BR" : {
@@ -95510,7 +95420,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce"
+            "value" : "Daha önce"
           }
         }
       }
@@ -111224,7 +111134,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Läuft ab"
+            "value" : "Läuft ab am"
           }
         },
         "en" : {
@@ -111242,19 +111152,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Caduca"
+            "value" : "Caduca el"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vence"
+            "value" : "Vence el"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vence"
+            "value" : "Vence el"
           }
         },
         "fr" : {
@@ -111266,13 +111176,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समाप्ति"
+            "value" : "समाप्ति की तारीख़"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kedaluwarsa"
+            "value" : "Berlaku sampai"
           }
         },
         "it" : {
@@ -111296,7 +111206,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geçerlilik sonu"
+            "value" : "Son geçerlilik tarihi"
           }
         }
       }
@@ -111566,7 +111476,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arşivlendi"
+            "value" : "Arşivde"
           }
         }
       }
@@ -114686,7 +114596,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वर्ज़न"
+            "value" : "संस्करण"
           }
         },
         "id" : {
@@ -115718,85 +115628,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بيانات الاتصال والوسوم والملاحظات، في جدول بيانات"
+            "value" : "بيانات الاتصال والوسوم والملاحظات وما يجب تذكّره وحقولك، في جداول بيانات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontaktdaten, Tags und Notizen als Tabelle"
+            "value" : "Kontaktdaten, Tags, Notizen, Gemerktes und deine Felder als Tabellen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contact details, tags and notes, as a spreadsheet"
+            "value" : "Contact details, tags, notes, what to remember and your fields, as spreadsheets"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contact details, tags and notes, as a spreadsheet"
+            "value" : "Contact details, tags, notes, what to remember and your fields, as spreadsheets"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contacto, etiquetas y notas, en una hoja de cálculo"
+            "value" : "Contacto, etiquetas, notas, lo que quieres recordar y tus campos, en hojas de cálculo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contacto, etiquetas y notas, en una hoja de cálculo"
+            "value" : "Contacto, etiquetas, notas, lo que quieres recordar y tus campos, en hojas de cálculo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contacto, etiquetas y notas, en una hoja de cálculo"
+            "value" : "Contacto, etiquetas, notas, lo que quieres recordar y tus campos, en hojas de cálculo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Coordonnées, étiquettes et notes, en tableur"
+            "value" : "Coordonnées, étiquettes, notes, ce qu’il faut retenir et vos champs, en tableur"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संपर्क विवरण, टैग और नोट, स्प्रेडशीट के रूप में"
+            "value" : "संपर्क विवरण, टैग, नोट, याद रखने की बातें और आपके फ़ील्ड, स्प्रेडशीट के रूप में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Detail kontak, tag, dan catatan, sebagai spreadsheet"
+            "value" : "Detail kontak, tag, catatan, hal yang perlu diingat, dan isi kolommu, sebagai spreadsheet"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contatti, etichette e note, in un foglio di calcolo"
+            "value" : "Contatti, etichette, note, cose da ricordare e i tuoi campi, in fogli di calcolo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contatos, etiquetas e notas, em planilha"
+            "value" : "Contatos, etiquetas, notas, o que lembrar e seus campos, em planilhas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Contactos, etiquetas e notas, em folha de cálculo"
+            "value" : "Contactos, etiquetas, notas, o que lembrar e os seus campos, em folhas de cálculo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İletişim bilgileri, etiketler ve notlar, tablo olarak"
+            "value" : "İletişim bilgileri, etiketler, notlar, hatırlanacaklar ve alanlarınız, tablo olarak"
           }
         }
       }
@@ -115808,85 +115718,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نماذجك ومسوداتك والروابط والإجابات مع ملاحظاتك، في جداول بيانات"
+            "value" : "المسودات والروابط والإجابات وملاحظاتك، في جداول بيانات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Formulare und Entwürfe, die Links und die Antworten mit deinen Notizen als Tabellen"
+            "value" : "Entwürfe, Links, Antworten und deine Notizen als Tabellen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your forms and drafts, the links and the answers with your notes, as spreadsheets"
+            "value" : "Drafts, links, answers and your notes, as spreadsheets"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your forms and drafts, the links and the answers with your notes, as spreadsheets"
+            "value" : "Drafts, links, answers and your notes, as spreadsheets"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus formularios y borradores, los enlaces y las respuestas con tus notas, en hojas de cálculo"
+            "value" : "Borradores, enlaces, respuestas y tus notas, en hojas de cálculo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus formularios y borradores, los enlaces y las respuestas con tus notas, en hojas de cálculo"
+            "value" : "Borradores, enlaces, respuestas y tus notas, en hojas de cálculo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus formularios y borradores, los enlaces y las respuestas con tus notas, en hojas de cálculo"
+            "value" : "Borradores, enlaces, respuestas y tus notas, en hojas de cálculo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos formulaires et brouillons, les liens et les réponses avec vos notes, en tableur"
+            "value" : "Brouillons, liens, réponses et vos notes, en tableur"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके फ़ॉर्म और ड्राफ़्ट, लिंक और आपके नोट के साथ जवाब, स्प्रेडशीट के रूप में"
+            "value" : "ड्राफ़्ट, लिंक, जवाब और आपके नोट, स्प्रेडशीट के रूप में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir dan drafmu, tautan, serta jawaban dengan catatanmu, sebagai spreadsheet"
+            "value" : "Draf, tautan, jawaban, dan catatanmu, sebagai spreadsheet"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi moduli e bozze, i link e le risposte con le tue note, in fogli di calcolo"
+            "value" : "Bozze, link, risposte e le tue note, in fogli di calcolo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus formulários e rascunhos, os links e as respostas com suas anotações, em planilhas"
+            "value" : "Rascunhos, links, respostas e suas anotações, em planilhas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus formulários e rascunhos, os links e as respostas com as suas notas, em folhas de cálculo"
+            "value" : "Rascunhos, links, respostas e as suas notas, em folhas de cálculo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formlarınız ve taslaklarınız, bağlantılar ve notlarınızla yanıtlar, tablo olarak"
+            "value" : "Taslaklar, bağlantılar, yanıtlar ve notlarınız, tablo olarak"
           }
         }
       }
@@ -134612,7 +134522,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वर्ज़न %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।"
+            "value" : "संस्करण %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।"
           }
         },
         "id" : {
@@ -146186,7 +146096,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonra"
+            "value" : "Sonrası"
           }
         }
       }
@@ -146462,31 +146372,31 @@
       }
     },
     "formRemember.changeAnswer" : {
-      "comment" : "VoiceOver name of the Change action: says what it changes. Holds the visible word",
+      "comment" : "VoiceOver name of the Change action: says it picks another answer, never that it edits what the client wrote. Holds the visible word",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تغيير الإجابة"
+            "value" : "تغيير الإجابة المختارة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Antwort ändern"
+            "value" : "Antwortauswahl ändern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change answer"
+            "value" : "Change to another answer"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change answer"
+            "value" : "Change to another answer"
           }
         },
         "es" : {
@@ -146516,37 +146426,37 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जवाब बदलें"
+            "value" : "चुना हुआ जवाब बदलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ganti jawaban"
+            "value" : "Ganti jawaban yang dipilih"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia risposta"
+            "value" : "Cambia la risposta scelta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trocar resposta"
+            "value" : "Trocar de resposta"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trocar resposta"
+            "value" : "Trocar de resposta"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yanıtı değiştir"
+            "value" : "Seçilen yanıtı değiştir"
           }
         }
       }
@@ -147590,19 +147500,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le nom et les options viennent de la question. Changez ce que vous voulez."
+            "value" : "Le nom et les options viennent de la question. Modifiez ce que vous voulez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नाम और विकल्प सवाल से आए हैं। जो चाहें बदलें।"
+            "value" : "नाम और विकल्प सवाल से आए हैं। जो चाहें, बदलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nama dan opsi berasal dari pertanyaan. Ubah sesukamu."
+            "value" : "Nama dan opsi berasal dari pertanyaan. Ubah jika perlu."
           }
         },
         "it" : {
@@ -147626,7 +147536,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ad ve seçenekler sorudan geldi. İstediğinizi değiştirin."
+            "value" : "Ad ve seçenekler sorudan alındı. İstediğinizi değiştirin."
           }
         }
       }
@@ -150530,7 +150440,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@. Önce: %2$@. Şimdi: %3$@."
+            "value" : "%1$@. Öncesi: %2$@. Şimdi: %3$@."
           }
         }
       }
@@ -150770,7 +150680,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वर्ज़न %1$lld के नए सवालों के साथ आज का कुल %2$lld है।"
+            "value" : "संस्करण %1$lld के नए सवालों के साथ आज का कुल %2$lld है।"
           }
         },
         "id" : {
@@ -153854,7 +153764,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वर्ज़न %lld"
+            "value" : "संस्करण %lld"
           }
         },
         "id" : {
@@ -154934,7 +154844,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म का यह वर्ज़न इस iPhone पर नहीं है। कोई दूसरा फ़ॉर्म चुनें।"
+            "value" : "फ़ॉर्म का यह संस्करण इस iPhone पर नहीं है। कोई दूसरा फ़ॉर्म चुनें।"
           }
         },
         "id" : {
@@ -156374,7 +156284,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हो सकता है यह आर्काइव में हो या इसमें सवाल न हों। कोई दूसरा फ़ॉर्म चुनें।"
+            "value" : "हो सकता है कि यह आर्काइव में हो या इसमें सवाल न हों। कोई दूसरा फ़ॉर्म चुनें।"
           }
         },
         "id" : {
@@ -156476,7 +156386,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ora questo modulo non si può inviare"
+            "value" : "Questo modulo non si può inviare ora"
           }
         },
         "pt-BR" : {
@@ -158186,7 +158096,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मौजूदा वर्ज़न: %lld"
+            "value" : "मौजूदा संस्करण: %lld"
           }
         },
         "id" : {
@@ -158276,7 +158186,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सवाल बदलने पर नया वर्ज़न बनता है; भरे हुए फ़ॉर्म नहीं बदलते।"
+            "value" : "सवाल बदलने पर नया संस्करण बनता है; भरे हुए फ़ॉर्म नहीं बदलते।"
           }
         },
         "id" : {
@@ -162698,7 +162608,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वर्ज़न %lld"
+            "value" : "संस्करण %lld"
           }
         },
         "id" : {
@@ -204188,19 +204098,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hasta que termine la cita, a las %@, el mensaje va sin el enlace para responder tras la visita."
+            "value" : "Hasta que termine la cita (fin: %@), el mensaje va sin el enlace para responder tras la visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hasta que termine la visita, a las %@, el mensaje va sin el enlace del check-in."
+            "value" : "Hasta que termine la visita (fin: %@), el mensaje va sin el enlace del check-in."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hasta que termine la visita, a las %@, el mensaje va sin el enlace del check-in."
+            "value" : "Hasta que termine la visita (fin: %@), el mensaje va sin el enlace del check-in."
           }
         },
         "fr" : {
@@ -274238,19 +274148,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Tu cita de {service} está reservada para el {date} a las {time}.\n\n{address}\n\nSi necesitas hacer algún cambio, cancelar (según nuestra política) o consultar cómo llegar en Google Maps y Apple Maps, solo tienes que acceder a tu enlace exclusivo:\n{link}\n\n¡Te esperamos!\n{business}"
+            "value" : "¡Hola, {name}! Tu cita de {service} está reservada para el {date} ({time}).\n\n{address}\n\nSi necesitas hacer algún cambio, cancelar (según nuestra política) o consultar cómo llegar en Google Maps y Apple Maps, solo tienes que acceder a tu enlace exclusivo:\n{link}\n\n¡Te esperamos!\n{business}"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Tu cita de {service} está agendada para el {date} a las {time}.\n\n{address}\n\nSi necesitas hacer algún cambio, cancelar (conforme a nuestra política) o consultar la ruta en Google Maps y Apple Maps, solo entra a tu enlace exclusivo:\n{link}\n\n¡Te esperamos!\n{business}"
+            "value" : "¡Hola, {name}! Tu cita de {service} está agendada para el {date} ({time}).\n\n{address}\n\nSi necesitas hacer algún cambio, cancelar (conforme a nuestra política) o consultar la ruta en Google Maps y Apple Maps, solo entra a tu enlace exclusivo:\n{link}\n\n¡Te esperamos!\n{business}"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Tu cita de {service} está agendada para el {date} a las {time}.\n\n{address}\n\nSi necesitas hacer algún cambio, cancelar (conforme a nuestra política) o consultar la ruta en Google Maps y Apple Maps, solo entra a tu enlace exclusivo:\n{link}\n\n¡Te esperamos!\n{business}"
+            "value" : "¡Hola, {name}! Tu cita de {service} está agendada para el {date} ({time}).\n\n{address}\n\nSi necesitas hacer algún cambio, cancelar (conforme a nuestra política) o consultar la ruta en Google Maps y Apple Maps, solo entra a tu enlace exclusivo:\n{link}\n\n¡Te esperamos!\n{business}"
           }
         },
         "fr" : {
@@ -278810,7 +278720,7 @@
       }
     },
     "record.editableUntil.today" : {
-      "comment" : "Chip on a visit: she can still change the record until this time today (the 24 hours end today). %@ is a time. Same form as visitForm.saved.editableUntil.",
+      "comment" : "Chip on a visit: she can still change the record until this time today (the 24 hours end today). %@ is a time. Each language puts “today” and the time in its own order; never the words for “to this day” (pt até hoje, es hasta hoy, de bis heute).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -278822,7 +278732,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bearbeitbar bis heute um %@"
+            "value" : "Heute bis %@ bearbeitbar"
           }
         },
         "en" : {
@@ -278840,25 +278750,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta hoy a las %@"
+            "value" : "Editable hoy · límite: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta hoy, %@"
+            "value" : "Editable hoy · límite: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta hoy, %@"
+            "value" : "Editable hoy · límite: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifiable jusqu’à aujourd’hui à %@"
+            "value" : "Modifiable aujourd’hui jusqu’à %@"
           }
         },
         "hi" : {
@@ -278870,25 +278780,25 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bisa diedit sampai hari ini pukul %@"
+            "value" : "Bisa diedit hari ini sampai pukul %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modificabile fino a oggi alle %@"
+            "value" : "Modificabile oggi fino alle %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editável até hoje às %@"
+            "value" : "Editável hoje até as %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editável até hoje, às %@"
+            "value" : "Editável hoje até às %@"
           }
         },
         "tr" : {
@@ -355178,19 +355088,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vinculada a la cita de las %@."
+            "value" : "Vinculada a la cita (%@)."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vinculada a la cita de las %@."
+            "value" : "Vinculada a la cita (%@)."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vinculada a la cita de las %@."
+            "value" : "Vinculada a la cita (%@)."
           }
         },
         "fr" : {
@@ -372722,7 +372632,7 @@
       }
     },
     "visitForm.autosave.byItself" : {
-      "comment" : "Register visit: subtitle under the title before anything is written (10B). Short: one line in the bar.",
+      "comment" : "Register visit: subtitle under the title before anything is written (10B). Short: one line in the bar. Same idea as bookingSetup.footer.autosave.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -372740,31 +372650,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saves by itself"
+            "value" : "Saves automatically"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saves by itself"
+            "value" : "Saves automatically"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo"
+            "value" : "Se guarda automáticamente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo"
+            "value" : "Se guarda automáticamente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo"
+            "value" : "Se guarda automáticamente"
           }
         },
         "fr" : {
@@ -372800,7 +372710,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarda sozinho"
+            "value" : "É guardado automaticamente"
           }
         },
         "tr" : {
@@ -372932,19 +372842,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No guardado"
+            "value" : "No se ha guardado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No guardado"
+            "value" : "No se guardó"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No guardado"
+            "value" : "No se guardó"
           }
         },
         "fr" : {
@@ -373022,19 +372932,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Borrador guardado a las %@"
+            "value" : "Borrador guardado · %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Borrador guardado a las %@"
+            "value" : "Borrador guardado · %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Borrador guardado a las %@"
+            "value" : "Borrador guardado · %@"
           }
         },
         "fr" : {
@@ -373202,19 +373112,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registro guardado a las %@"
+            "value" : "Registro guardado · %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registro guardado a las %@"
+            "value" : "Registro guardado · %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registro guardado a las %@"
+            "value" : "Registro guardado · %@"
           }
         },
         "fr" : {
@@ -375722,19 +375632,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita de las %@"
+            "value" : "Cita: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita de las %@"
+            "value" : "Cita: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita de las %@"
+            "value" : "Cita: %@"
           }
         },
         "fr" : {
@@ -377432,7 +377342,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Editable hasta mañana a las %@"
+            "value" : "Editable hasta mañana, %@"
           }
         },
         "es-419" : {
@@ -378872,19 +378782,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "cita de las %@"
+            "value" : "cita: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "cita de las %@"
+            "value" : "cita: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "cita de las %@"
+            "value" : "cita: %@"
           }
         },
         "fr" : {
@@ -380492,19 +380402,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %1$@! Ha quedado libre una hora de %2$@ el %3$@ a las %4$@. Es tuya si confirmas antes de %5$@:"
+            "value" : "¡Hola, %1$@! Ha quedado libre una hora de %2$@ el %3$@ (%4$@). Es tuya si confirmas antes del %5$@:"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %1$@! Se liberó un horario de %2$@ el %3$@ a las %4$@. Es tuyo si confirmas antes de %5$@:"
+            "value" : "¡Hola, %1$@! Se liberó un horario de %2$@ el %3$@ (%4$@). Es tuyo si confirmas antes del %5$@:"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %1$@! Se liberó un horario de %2$@ el %3$@ a las %4$@. Es tuyo si confirmas antes de %5$@:"
+            "value" : "¡Hola, %1$@! Se liberó un horario de %2$@ el %3$@ (%4$@). Es tuyo si confirmas antes del %5$@:"
           }
         },
         "fr" : {
@@ -380672,19 +380582,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ofrecido hasta las %@"
+            "value" : "Ofrecido · límite: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ofrecido hasta las %@"
+            "value" : "Ofrecido · límite: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ofrecido hasta las %@"
+            "value" : "Ofrecido · límite: %@"
           }
         },
         "fr" : {
@@ -381842,19 +381752,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · hasta las %2$@"
+            "value" : "%1$@ · fin: %2$@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · hasta las %2$@"
+            "value" : "%1$@ · fin: %2$@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · hasta las %2$@"
+            "value" : "%1$@ · fin: %2$@"
           }
         },
         "fr" : {

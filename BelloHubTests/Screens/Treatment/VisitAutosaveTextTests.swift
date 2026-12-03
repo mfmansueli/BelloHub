@@ -20,7 +20,7 @@ struct VisitAutosaveTextTests {
 
     @Test("Before anything is written the form says it saves by itself; a draft opened again says it is saved")
     func idle() {
-        #expect(subtitle(.idle) == "Saves by itself")
+        #expect(subtitle(.idle) == "Saves automatically")
         #expect(subtitle(.idle, hasStoredDraft: true) == "Draft saved")
     }
 

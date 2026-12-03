@@ -297,7 +297,7 @@
    "Version %lld",
    "sürüm %lld",
    "versi %lld",
-   "वर्ज़न %lld",
+   "संस्करण %lld",
    "الإصدار %lld"
   ],
   [
@@ -665,7 +665,7 @@
    "Als Version %lld gespeichert. Frühere Antworten bleiben unverändert.",
    "%lld. sürüm olarak kaydedildi. Önceki yanıtlar değişmez.",
    "Tersimpan sebagai versi %lld. Jawaban sebelumnya tidak berubah.",
-   "वर्ज़न %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।",
+   "संस्करण %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।",
    "تم الحفظ كإصدار %lld، ولا تتغير الإجابات السابقة."
   ],
   [
