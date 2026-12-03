@@ -55,6 +55,9 @@ final class ToastCatalogUITests: XCTestCase {
         let message = app.staticTexts["toast.message.sent"]
         XCTAssertTrue(message.waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["toast.action"].exists)
+        XCTAssertGreaterThan(
+            message.frame.midY, app.windows.firstMatch.frame.midY, "the pill sits near the bottom of the screen"
+        )
 
         message.tap()
         XCTAssertTrue(message.waitToVanish(timeout: 5))

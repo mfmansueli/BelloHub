@@ -258,6 +258,9 @@ When this file disagrees with the prototype or with another document, **this fil
 | D146-10 | **Wording of Account, Profession.** The line said it changes the suggested services; after the setup it does not (services are hers). The words now say what really changes. |
 | D146-11 | **The names of tests.** UI tests seed fixed services (Glow Facial, Deep Cleansing) that no longer come from the catalog, so a change of the catalog never breaks a hundred tests. |
 | D146-12 | **Unknown country.** A draft whose country the catalog does not know reads the closest country by language, then the United States. |
+| D147 | **The app moves and looks as the drawn boards (wave 8, 2026-12-03; the owner saw differences between the app and the prototype and asked for them to go).** Choices agents had made against a drawing give way to it. |
+| D147-1 | Toasts sit near the bottom, centered, as wide as their words, with a plain check for what went well (changes the place and the green disc of D76; the rest of D76 stays). Boards 12E and 14M. |
+| D147-2 | The hero's light moves again, for a minute, each time its screen shows, from where it stopped; its sheen crosses each time Home is chosen. Rows and cards shrink a little while pressed; the record, the forms and the visit rise as they open. |
 
 ## Still open (a human decides; you proceed with the default)
 

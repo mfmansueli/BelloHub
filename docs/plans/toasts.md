@@ -9,7 +9,7 @@ Cue Studio (`DESIGN_PROJECT.md` "Avisos (toasts)", `ToastService`, `ToastView`, 
 with a seal that has no words and is hidden from VoiceOver (`.confirmationSeal`, 4 uses), with full result steps
 (`SuccessSeal` on 11 result screens), with an `InlineCheck` beside a label (2 places), and with label swaps ("Saved", "Copied").
 68 of the inventoried actions finish silently: a sheet closes, a row vanishes, a switch saves with no word. This
-plan adds one small, opaque pill at the top of the screen that answers what she just did, says it to VoiceOver, and
+plan adds one small, opaque pill near the bottom of the screen (D147) that answers what she just did, says it to VoiceOver, and
 can carry one button (Undo, Try again, Open, Settings). It never names a client and never shows anything from a
 record. It is used only where the screen itself does not already show the result.
 
@@ -38,9 +38,9 @@ bars, sheets, the native `ProgressView` for work under way, `.sensoryFeedback` f
 
 ### 1.2 The pill and where it sits
 
-- **Shape:** one capsule-like rounded rectangle (`Radius.toast`, new token, 22 pt), full width minus `Spacing.gutter` on
-  each side, at most 560 pt wide, at least 44 pt high (`Spacing.touchTarget`). Content: the kind's round icon (26 pt,
-  `@ScaledMetric` relative to `.subheadline`), the message (`Typography.subheadlineStrong`, new token if missing, up to
+- **Shape:** one capsule-like rounded rectangle (`Radius.toast`, 24 pt), as wide as its words and at most the screen
+  minus `Spacing.gutter` on each side (560 pt), at least 46 pt high. Content: the kind's icon (a plain 18 pt check or
+  plane for done and sent, a 26 pt disc for waiting and problem, `@ScaledMetric` relative to `.subheadline`), the message (`Typography.subheadlineStrong`, new token if missing, up to
   two lines), and at most one button at the trailing end.
 - **Surface: opaque, not Liquid Glass.** `ToastPalette.fill` is a graphite that stays dark in both appearances (light:
   `#1F1F1F`; dark: `#333333`, one step above `Palette.surface` so it separates from the near-black page), with an
@@ -51,11 +51,10 @@ bars, sheets, the native `ProgressView` for work under way, `.sensoryFeedback` f
   pair per appearance that a test can measure, and it looks the same with Reduce Transparency. A dark pill in light
   mode also reads as "a message from the app", not as one more card on the page. Exact values are set by the
   contrast tests in slice T1 (section 1.14).
-- **Where:** at the top, inside the safe area, 8 pt below it, over the navigation bar (large or inline title). Not at
-  the bottom: the bottom belongs to the system tab bar, the screens' bottom action bars (`motionBar()`) and the
-  keyboard. At the top the pill never needs to move for the keyboard, never covers the primary action, and never
-  covers the tab bar. It only covers the title and the toolbar buttons for a few seconds, so any toast can be swiped
-  up to go (section 1.8).
+- **Where (changed by D147, the approved prototype):** centered near the bottom, 96 pt from the bottom of the screen, so
+  it clears the system tab bar and a screen's one bottom button; 16 pt above the keyboard while it is up
+  (`ToastPlacement`). Over a bar with two buttons it covers the upper one for a few seconds, so any toast can be swiped
+  down to go (section 1.8).
 - **Which screen draws it (hosts):** one `ToastHost` modifier draws the current toast. It is applied (a) once in
   `RootView`, around the stage content and **under** `PrivacyCover` and the Locked screen, so a toast is never shown
   over the privacy cover or carried across a lock; (b) on every sheet root that can raise a toast while it stays open
@@ -75,8 +74,8 @@ the identity (green only means confirmed or success, red only means attention, a
 
 | Kind | Icon (disc and glyph) | Means | Example (English draft) |
 |---|---|---|---|
-| `done` (default) | sage disc, ivory check (`CheckShape`, the seal's own check) | What she did is done, here on her iPhone | "Archived", "Service deleted" |
-| `sent` (Bello Hub) | sage disc, `paperplane.fill` | Done, and it left the iPhone: the booking page or the client was told | "Approved · the client gets an e-mail" |
+| `done` (default) | plain ivory check (`CheckShape`, the seal's own check) | What she did is done, here on her iPhone | "Archived", "Service deleted" |
+| `sent` (Bello Hub) | plain ivory `paperplane.fill` | Done, and it left the iPhone: the booking page or the client was told | "Approved · the client gets an e-mail" |
 | `waiting` (Bello Hub) | amber disc, `clock` | Saved here; it goes to the booking server when she is back online (the outbound queue) | "Saved · it goes out when you're online" |
 | `problem` | coral disc, `exclamationmark` | Nothing happened, or only part, and why | "Couldn't save that change" |
 | `working` | the native `ProgressView`, tinted `ToastPalette.action` | Work under way; its result takes its place in the same pill | "Preparing your export…" |
@@ -156,7 +155,7 @@ No queue (Cue's reasoning holds: a queue makes an Undo undo something older than
   turns deep burnt orange under light Increase Contrast, 2.3:1 on graphite), 32 pt high inside a 44 pt target. One primary per screen still holds: the toast floats above the
   screen and leaves.
 - A tap on the button runs it and dismisses the toast. A tap on the words dismisses a toast without a button; a toast
-  with a button ignores taps on its words (a tap meant for the toolbar beneath never throws an Undo away). A swipe up
+  with a button ignores taps on its words (a tap meant for the button beneath never throws an Undo away). A swipe down
   dismisses any toast.
 - **Undo only where it is true:** the inverse exists in code, the client has not been told, and it runs at once (the
   Undo inventory, section 3). Undo is never offered for something a client was told, a legal deletion, or a merge.
@@ -767,7 +766,7 @@ identifiers). `docs/09-MOTION.md` §8.3 and `docs/08-DESIGN-SYSTEM.md` (custom c
 ## 6. Decisions and open questions
 
 Decided (D76, on the owner's delegation, D66 rule; each is reversible):
-1. **Top, opaque, one at a time.** A graphite pill at the top of the safe area, over the navigation bar, never at the
+1. **Opaque, one at a time (the place was changed by D147: near the bottom, as drawn).** A graphite pill at the top of the safe area, over the navigation bar, never at the
    bottom (tab bar, action bars, keyboard). Opaque because its contrast must be measurable over glass, photos and the
    hero (section 1.2).
 2. **Five kinds:** done, sent, waiting, problem, working; `sent` and `waiting` are Bello Hub's own, because "was the

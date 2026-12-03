@@ -210,7 +210,7 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 
 `Spacing`: `xxs` 2 · `xs` 4 · `sm` 8 · `row` 12 · `md` 16 · `gutter` 20 · `lg` 24 · `section` 30 · `xl` 32 ·
 `touchTarget` 44 · `gloveTarget` 56 (every control of the treatment flow and the camera, used with gloves on). `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
-`input` 14, `toast` 22 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
+`input` 14, `toast` 24 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
 
 ### Toast colors (`ToastPalette`, w5-toast1)
@@ -218,7 +218,7 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 An area namespace like `HeroPalette`, opaque on purpose so one pair per appearance can be measured over glass, photos
 and the hero (`ToastContrastTests`, four appearances): `fill` graphite `#1F1F1F` light / `#333333` dark (one step
 above `surface`), `ink` ivory `#FAFAF9` (12:1 or more), `rim` `#7A7A7A` (`#9E9E9E` dark with Increase Contrast; 3:1
-against the page, a card, a well, the hero graphite and black), discs `doneDisc` `#4CC27A` (done and sent),
+against the page, a card, a well, the hero graphite and black), discs
 `waitingDisc` `#F0B33C`, `problemDisc` `#FF8A7E` with a graphite `glyph` `#141414` (every disc pair 5:1 or more). The
 button is `Palette.action` with `Palette.onAction`.
 
@@ -290,7 +290,7 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
     its slider fade with their button (`ease(0.28)`), the before/after handle settles on an end or the middle.
   - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
-    with a 0.2 s fade, so a new toast taking its place never crosses it. The disc grows from 50 % (`soft` overshoot for
+    with a 0.2 s fade, so a new toast taking its place never crosses it. The mark grows from 50 % (`soft` overshoot for
     done and sent) after 0.05 s; then the check draws (0.3 s from 0.2 s), the plane slides 6 pt in the reading
     direction, the clock's hands turn once, or the "!" shakes pinned at its foot (-12°, 9°, -4°, 0° over 0.4 s); all
     over by 0.65 s. The result's haptic plays as the glyph lands (0.2 s). Reduce Motion: a 0.2 s fade and a still,
@@ -360,7 +360,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
 | `GlowBackdrop` | The page color with an orange glow (`rose`) from the top leading corner (300 pt) and a faint warm one (`HeroPalette.glowSage`) from the top trailing corner (240 pt), peak 16 %. Only `ink`, `ink2` and `coralText` may sit on a glow (`BackdropContrastTests`); `roseText` links live lower, on the plain page color |
 | `DataImage` | Image bytes (a vault photo or a scanned paper) drawn as an image; promoted from the treatment flow by D55 because two features use it |
-| `ToastPill` + `ToastGlyph` (`Components/Toast/`, w5-toast1) | One opaque `ToastPalette.fill` pill, radius 22, 1 pt rim, `e2`, at least 44 pt high, at most 560 pt wide: the kind's 26 pt disc (scaled with .subheadline), the words in `metaStrong` (never cut, they wrap) and at most one button, a 32 pt `action` capsule in a 44 pt target. At accessibility sizes, or when a long button would leave the words under 140 pt (scaled), a toast with a button puts the button under the words, trailing (SNAP-1). The drawn check keeps its direction right to left (`CheckShape`). A toast without a button dismisses on a tap; any toast on a swipe up or the VoiceOver escape. Identifiers `toast.message.<kind>` and `toast.action`. Generic: `ToastHost` (`Screens/Shared/Toast`) reads `ToastService` and draws it |
+| `ToastPill` + `ToastGlyph` (`Components/Toast/`, w5-toast1) | One opaque `ToastPalette.fill` pill, radius 24, 1 pt rim, `e2`, at least 46 pt high, as wide as its words (at most 560 pt): the kind's mark (done and sent: a plain 18 pt check or plane in the words' color; waiting and problem: a 26 pt disc; scaled with .subheadline), the words in `metaStrong` (never cut, they wrap) and at most one button, a 32 pt `action` capsule in a 44 pt target. At accessibility sizes, or when a long button would leave the words under 140 pt (scaled), a toast with a button puts the button under the words, trailing (SNAP-1). The drawn check keeps its direction right to left (`CheckShape`). A toast without a button dismisses on a tap; any toast on a swipe down or the VoiceOver escape. Identifiers `toast.message.<kind>` and `toast.action`. Generic: `ToastHost` (`Screens/Shared/Toast`) reads `ToastService` and draws it |
 | `PDFDocumentView` | A PDF from memory through PDFKit (`UIViewRepresentable`); nothing is written to disk (D55, the consent paper preview) |
 
 Strings with arguments use a semantic key plus a default value, never `Text("key \(arg)")` (which looks up the key
@@ -2357,7 +2357,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   - Sign in at the accessibility sizes shows the mark alone (named "Bello Hub"), not the fixed-size wordmark (F2-04);
     the region menu on About you has no flags (F2-10); the first service's Service and Duration menus are `MenuRow`s
     (F2-09).
-- **Toasts (w5-toast1, D76):** one at a time at the top of the safe area, drawn by the topmost `ToastHost` (the root under
+- **Toasts (w5-toast1, D76):** one at a time near the bottom (96 pt from the bottom of the screen, above the tab bar or the one bottom button, or 16 pt above the keyboard: `ToastPlacement`, D147), drawn by the topmost `ToastHost` (the root under
   the privacy cover, then sheets and covers with `.toastHost(inPresentation: true)`); cleared on background, lock and
   sign-out. Every toast is announced with high priority ("Archived, Undo"); focus is never moved to it. Times
   (`ToastTiming`): 3 s, a problem 4.5 s, with a button 6 s, +1.5 s past 60 characters, with VoiceOver and a button at

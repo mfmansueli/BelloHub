@@ -9,7 +9,7 @@ import SwiftUI
 /// the privacy cover, and on every sheet or cover root that raises a toast while it stays open
 /// (`.toastHost(inPresentation: true)`). Each host registers in `ToastService`'s stack; only the topmost one on screen
 /// draws the pill and plays its haptic, so a toast is never drawn half under a sheet or twice. Only the pill takes
-/// touches; everything around it stays tappable.
+/// touches; everything around it stays tappable. It sits near the bottom, as drawn (`ToastPlacement`).
 struct ToastHost: ViewModifier {
     let inPresentation: Bool
 
@@ -18,6 +18,7 @@ struct ToastHost: ViewModifier {
     @Environment(\.locale) private var locale
     @State private var id = UUID()
     @State private var landedCue: ToastService.HapticCue?
+    @State private var bottomSafeArea: CGFloat = 0
 
     private var isTop: Bool {
         toasts.topHost == id
@@ -29,12 +30,13 @@ struct ToastHost: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .overlay(alignment: .top) {
+            .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomSafeArea = $0 }
+            .overlay(alignment: .bottom) {
                 ZStack {
                     if isTop, let toast = toasts.current {
                         pill(for: toast)
                             .padding(.horizontal, Spacing.gutter)
-                            .padding(.top, Spacing.sm)
+                            .padding(.bottom, ToastPlacement.padding(safeArea: bottomSafeArea))
                             .id(toast.id)
                             .transition(ToastMotion.transition(for: entrance))
                     }
