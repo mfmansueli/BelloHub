@@ -340,6 +340,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
+| `WordFitTitle` | A screen's big title written by her (a form's name): the `title` font while its longest word fits whole on one line, else `subtitle`, else the emphasis font, so a long word is never split at the accessibility sizes (`WordFitLayout` in a `ViewThatFits`). A header for VoiceOver. Used by a form's page and the answer review |
 | `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title and the leading picture moves above it with the icons and the chevron at the end of that top line, so the title keeps the row's whole width (SNAP-1). Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
 | `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. The shared rows are built on it (`MenuRow`, `ChoiceRow`, `LabeledFieldRow`, `LabeledValueRow`, `SectionHeader`, `FieldHeader`, `CardMetaLine`, `LineWithAction`); a screen never uses it directly (`check-ui-patterns.py` rule 10, D139a) |
 | `PriceField` (ONB-1) | The price of a `LabeledFieldRow`: decimal keyboard, the amount or its "Optional" prompt on the trailing edge where the duration menu's value sits, coral while what she typed is not a price. The setup's first service, the custom service sheet, the service editor and the add-on editor use it |
@@ -1048,9 +1049,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   a zero: the count goes and a notice with Try again says so.
 - **A form's page** (5E, 12C): name, "5 questions · adds points · version 2", the primary "Send to a client", then its
   answers (`FormAnswersList`: To see / All, up to three, then "See all"), its links, Test and Edit; the ⋯ menu has
-  Duplicate and Archive (or Restore). Opening a list marks nothing as seen.
+  Duplicate and Archive (or Restore). Opening a list marks nothing as seen. Without Pro, Send is secondary with a lock
+  and opens `FormsProSheet`. The name is a `WordFitTitle`.
 - **Links** (3A to 3I): waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
-  Expired, Turning off, Turned off. Turning a link off asks first, says "Turning off" until the server answers, and
+  Expired, Turning off, Turned off (chips: Answered `confirmed`, Shared `pending`, Created, Copied and Turning off
+  `info`, the ended ones `completed`). Turning a link off asks first, says "Turning off" until the server answers, and
   stays in the list as ended. An answer that came in first is kept and said.
 - **Archive** (11E to 11G): asks, deletes nothing (answers, versions and links stay), leaves the library and the send
   list; Restore brings it back.
@@ -1062,8 +1065,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   native drag; a long press has Move up, Move down, Duplicate and Delete, also as VoiceOver actions), points, Test.
   A form with no question says what is missing with the button to fix it; a used form says what saving makes (the next
   version, with how many answers and open links stay as they are).
-- **Question editor**: question (note field), answer type (`SegmentedChoiceRow`, five types, the menu row when the
-  words do not fit), answers as cards (`FormOptionCard`: text, `FormPointsField`, drag handle, delete 44 pt), Required,
+- **Question editor**: question (note field), answer type (five chips, the same as a
+  record field's type), answers as cards (`FormOptionCard`: text, `FormPointsField`, drag handle, delete 44 pt), Required,
   Delete (`removalDialog`).
 - **Indicator editor**: name, ranges as cards ("4 to 7 points" header, - and + to move the start, name and a private
   note); a range nobody can reach says so on its own card, with the highest start that works.
@@ -1650,7 +1653,8 @@ From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title 
 - **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
   ink2. "Remember always" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
   does not take the answer is grey, with the reason), see what it says now and what it will say, confirm. No field
-  yet: "Create field" right there. The field and its trail are written together or not at all; a field changed
+  yet: "Create field" right there. Words she keeps grow with the text, and a failed save scrolls to its notice.
+  The field and its trail are written together or not at all; a field changed
   meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About".
 - **Your note:** `BelloNoteField` (sensitive), sealed with the answer.
 - **States:** skeletons while loading; `ErrorNotice` with Try again when the answer or its version cannot be read; a
