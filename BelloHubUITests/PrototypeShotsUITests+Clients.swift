@@ -13,6 +13,8 @@ extension PrototypeShotsUITests {
             screen.shot("CL-01", prefix: "clients.row.")
             screen.tap("clients.filter.dueToReturn")
             screen.shot("CL-25", "clients.filter.dueToReturn")
+            // The chips go past the screen's edge: the row is dragged until this one shows.
+            screen.app.element("clients.filter.dueToReturn").swipeLeft(velocity: .slow)
             screen.tap("clients.filter.cancelsOften")
             screen.shot("CL-26", "clients.filter.cancelsOften")
             screen.tap("clients.filter.all")

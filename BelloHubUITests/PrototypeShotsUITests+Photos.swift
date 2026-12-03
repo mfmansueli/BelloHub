@@ -115,6 +115,7 @@ extension PrototypeShotsUITests {
     func walkPostSaving() {
         walk(post(photos: 2, faces: "found")) { screen in
             guard screen.waits("photoPost.shareButton", timeout: 30) else { return }
+            screen.app.scrollAboveBottomBar(screen.app.buttons["photoPost.handle.addButton"])
             screen.tap("photoPost.handle.addButton")
             screen.shot("FT-29", "photoPost.handle.saveButton")
             screen.type("studio marina", "photoPost.handle.field")
