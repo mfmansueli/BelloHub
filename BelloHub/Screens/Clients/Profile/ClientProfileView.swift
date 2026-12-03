@@ -166,7 +166,11 @@ struct ClientProfileView: View {
                         ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
                     }
                     nextStep(snapshot)
-                    ClientRecordSectionPicker(selection: $viewModel.section).id(Self.sectionsID)
+                    // Parked a little below the bar, clear of the soft edge; the padding is taken back outside the target.
+                    ClientRecordSectionPicker(selection: $viewModel.section)
+                        .padding(.top, Spacing.sm)
+                        .id(Self.sectionsID)
+                        .padding(.top, -Spacing.sm)
                     section(snapshot, now: now)
                         .motionSwap(viewModel.section)
                         .frame(minHeight: viewModel.section == .history ? nil : sectionHeight, alignment: .top)
@@ -180,7 +184,7 @@ struct ClientProfileView: View {
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
             } action: { _, height in
-                sectionHeight = max(0, height - Spacing.touchTarget - Spacing.md)
+                sectionHeight = max(0, height - Spacing.touchTarget - Spacing.md - Spacing.sm)
             }
             .onChange(of: viewModel.newFirstRequests) { showSections(proxy) }
             // A section she picks takes the screen: its switcher goes to the top (14B, 14C, 2B).

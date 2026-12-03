@@ -197,6 +197,8 @@ struct ClientsView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        // The chips start right under the title; the list's own margin left a gap where the search field was.
+        .contentMargins(.top, Spacing.xs, for: .scrollContent)
         // A client who is added or deleted slides in or out (the list's own row animation, under our curve); search,
         // a filter, a load or an import change the list as a whole and never animate. At most a few rows at once, so
         // the 2,000-client list stays at full speed (docs/09-MOTION.md section 3.10).
