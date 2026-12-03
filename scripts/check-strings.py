@@ -80,6 +80,12 @@ PT_FEMININE_CLIENT = (
     r"|\bclientes? (não )?(encontrad|excluíd|eliminad|apagad|removid|cadastrad|registad|registrad|arquivad|importad|"
     r"selecionad|vinculad|associad|atendid|unid|nov|antig|primeir|últim)as?\b"
 )
+# LANG-36: a Spanish article right before a time. An old default is kept letter for letter, because a reply nobody
+# edited is recognized by it (QuickReplyUpgrade), so the rule skips it.
+ES_HOUR = r"(?i)\blas? (%(\d+\$)?@|\{(time|end)\})"
+OLD_DEFAULT = re.compile(r"^quickReplies\.default\.\w+\.text\.v\d$")
+BEFORE_AFTER_KEYS = (r"^(beforeAfter\.(before|after|spoken|title)|formRemember\.after|formReview\.compare\.spoken"
+                     r"|treatmentFlow\.photos\.(before|after|title))$")
 STYLE_RULES = [
     ("pt-PT", "all", r"\b(você|vocês|celular|agendamentos?|tela|usuári[oa]s?|contatos?|equipe|aplicativo|câmera|"
                      r"registros?|salvar|salvo|excluir|excluíd[oa]s?|Oi)\b", "pt-BR word in pt-PT (glossary)"),
@@ -259,6 +265,11 @@ STYLE_RULES = [
     ("hi", "all", r"सेटिंग्", "LANG-31 hi: settings are सेटिंग (iOS), never सेटिंग्स or सेटिंग्ज़"),
     ("fr", "all", r"Ouvrir les Réglages", "LANG-31 fr: Ouvrir Réglages, as iOS writes it"),
     ("pt-PT", "all", r"(?i)\bcarateres\b", "LANG-31 pt-PT: caracteres"),
+    # LANG-36 (docs/07 §4.13): one o'clock is "la 1:00", so in Spanish no article stands before a time.
+    ("es", "all", ES_HOUR, "LANG-36 es: no article before a time (la 1:00, las 2:00): (%@), límite: %@, fin: %@"),
+    ("es-MX", "all", ES_HOUR, "LANG-36 es-MX: no article before a time (la 1:00, las 2:00): (%@), límite: %@, fin: %@"),
+    # LANG-37 (docs/07 §4.13, glossary "version"): iOS's word.
+    ("hi", "all", r"वर्ज़?न|वर्शन", "LANG-37 hi: version is संस्करण (glossary)"),
 ]
 
 
@@ -344,6 +355,9 @@ KEY_RULES = [
     # LANG-34: in tr bağlantı is the link on these screens, so the connection is internet.
     (r"^form(Link|Send)\.", ("tr",), r"(?i)bağlantı (yok|bekleniyor)", False,
      "LANG-34 tr: the connection is internet where bağlantı is the link"),
+    # LANG-29 (docs/07 §4.9, glossary "before and after"): the pair of words, photos and changed values alike.
+    (BEFORE_AFTER_KEYS, ("tr",), r"\b(Önce|Sonra)\b", False, "LANG-29 tr: Öncesi / Sonrası, never Önce / Sonra"),
+    (BEFORE_AFTER_KEYS, ("hi",), r"बाद में", False, "LANG-29 hi: After is बाद; बाद में is Later"),
 ]
 
 
@@ -565,6 +579,8 @@ def check_style(catalog, errors):
                 continue
             if (key in LANG_PENDING or key in LANG_EXAMPLES) and why.startswith("LANG-"):
                 continue
+            if pattern == ES_HOUR and OLD_DEFAULT.match(key):
+                continue
             languages = lib.LOCALIZATIONS if language == "*" else [language]
             for code in languages:
                 for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
@@ -726,6 +742,8 @@ def check_docs_strings(errors):
                 errors.append(f"message-templates: {language} has no '{kind}'")
             elif sorted(set(re.findall(r"\{\w+\}", messages[kind]))) != sorted(set(re.findall(r"\{\w+\}", text))):
                 errors.append(f"message-templates: {language} '{kind}' placeholders differ from English")
+            elif language.startswith("es") and re.search(ES_HOUR, messages[kind]):
+                errors.append(f"message-templates: {language} '{kind}' has an article before a time (LANG-36)")
 
 
 def check_navigation_titles(errors):

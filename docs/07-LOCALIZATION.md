@@ -840,7 +840,7 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 `scripts/check-professions.sh` checks the country words, *detox*, the gendered names, *diagnostic*, and the tr, id and ar words.
 No native person has reviewed the names; every file stays `needs_review`.
 
-### 4.13 Forms and Records, wave 8 (LANG-33 to LANG-35, translator, decided 2026-12-03)
+### 4.13 Forms and Records, wave 8 (LANG-33 to LANG-37, translator, decided 2026-12-03)
 
 **LANG-33: the health form has one word per language, in the app and on the web.** *Ficha*, *scheda* and *fiche* are the
 client's record or the visit's record, so a form never uses them:
@@ -880,8 +880,30 @@ client's record or the visit's record, so a form never uses them:
 - A state line after the lapse says what renewing gives, not what is forbidden (*Renouvelez pour envoyer à nouveau*).
 - it *Scadenza: %@* instead of *fino al %@*: *al* changes before 8 and 11. The "since" lines keep *Dal %@*, the app's older form.
 
+**LANG-36: in Spanish no article stands before a time (es, es-MX, es-419).** One o'clock is *la 1:00* and every other hour is
+*las*, and a placeholder cannot choose. Mexico and Latin America use the 12-hour clock, so lunch time showed it every day.
+
+- A limit is *límite: %@*, an end is *fin: %@*, a moment stands after a comma, a colon or a middle dot or in parentheses:
+  *Apartado (límite: 1:00 p.m.)*, *Cita: 1:00 p.m.*, *Editable hasta mañana, 1:00 p.m.*, *el {date} ({time})*. Never *a la(s)*.
+- A time never stands right before a full stop: *1:00 p.m.* would show two (*p.m..*). Parentheses solve it.
+- A day with its weekday keeps its article: *antes del %@*, *hasta el {deadline}*.
+- A fixed time in a text keeps its article (*a las 9:00*). The old defaults `quickReplies.default.*.text.v1` and `.v2` stay
+  letter for letter: they recognize a reply nobody edited.
+- pt and it keep *às / das* and *alle / delle*: their markets use the 24-hour clock, where one in the afternoon is 13:00.
+
+**LANG-37: hi version is *संस्करण*, never *वर्ज़न*.** It is iOS's word (611 uses against 28 of the loanword in the iOS 27
+simulator runtime). Eight older keys changed: `export.csv.version`, `formBuilder.saved.version`, `formReview.compare.wholeTotal`,
+`formSend.choice.version`, `formSend.error.formUnavailable`, `formTemplates.version`, `formTemplates.versionNote`,
+`forms.health.version`.
+
+**LANG-29, a changed value (decided 2026-12-03).** The boxes of a change use the photos' pair. hi After is *बाद*: *बाद में* is
+Later. tr *Öncesi / Sonrası* also in `formRemember.after` and `formReview.compare.spoken`.
+
+**Earlier (the History heading).** tr *Daha önce*: *Önceki* alone is an adjective without its noun. fr *Précédemment*: *Avant* is the
+Before photo. pt stays *Antes*.
+
 `scripts/check-strings.py` checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
-form screens and *internet* in tr. No native person has reviewed these texts; every one stays `needs_review`.
+form screens, *internet* in tr, the Spanish article (app, web and message templates), hi *संस्करण*, and Before and After in tr and hi. No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
 

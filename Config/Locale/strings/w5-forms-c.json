@@ -267,7 +267,7 @@
    "Mit den neuen Fragen aus Version %1$lld liegt die Summe heute bei %2$lld.",
    "Sürüm %1$lld ile gelen yeni sorularla bugünkü toplam %2$lld.",
    "Dengan pertanyaan baru di versi %1$lld, total hari ini %2$lld.",
-   "वर्ज़न %1$lld के नए सवालों के साथ आज का कुल %2$lld है।",
+   "संस्करण %1$lld के नए सवालों के साथ आज का कुल %2$lld है।",
    "مع الأسئلة الجديدة في الإصدار %1$lld، مجموع اليوم %2$lld."
   ],
   [
@@ -313,7 +313,7 @@
    "%1$@. Prima: %2$@. Ora: %3$@.",
    "%1$@. Avant : %2$@. Maintenant : %3$@.",
    "%1$@. Vorher: %2$@. Jetzt: %3$@.",
-   "%1$@. Önce: %2$@. Şimdi: %3$@.",
+   "%1$@. Öncesi: %2$@. Şimdi: %3$@.",
    "%1$@. Sebelumnya: %2$@. Sekarang: %3$@.",
    "%1$@। पहले: %2$@। अब: %3$@।",
    "%1$@. سابقًا: %2$@. الآن: %3$@."
