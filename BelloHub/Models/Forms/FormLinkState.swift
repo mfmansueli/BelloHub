@@ -10,9 +10,15 @@ import Foundation
 /// has no state.
 enum FormLinkState: String, CaseIterable, Identifiable, Sendable {
     case created
+    /// Only copied: Bello Hub does not know whether she pasted it anywhere.
+    case copied
     case shared
     case answered
     case expired
+    /// She turned it off and the server has not confirmed yet: it may still open.
+    case ending
+    /// Turned off, confirmed by the server.
+    case ended
 
     var id: String { rawValue }
 
@@ -21,15 +27,24 @@ enum FormLinkState: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .created:
             String(interface: LocalizedStringResource("formLink.state.created", defaultValue: "Link created"))
+        case .copied:
+            String(interface: LocalizedStringResource("formLink.state.copied", defaultValue: "Link copied"))
         case .shared:
             String(interface: LocalizedStringResource("formLink.state.shared", defaultValue: "Link shared"))
         case .answered:
             String(interface: LocalizedStringResource("formLink.state.answered", defaultValue: "Answered"))
         case .expired:
             String(interface: LocalizedStringResource("formLink.state.expired", defaultValue: "Link expired"))
+        case .ending:
+            String(interface: LocalizedStringResource("formLink.state.ending", defaultValue: "Turning the link off"))
+        case .ended:
+            String(interface: LocalizedStringResource("formLink.state.ended", defaultValue: "Link turned off"))
         }
     }
 
     /// Still waiting for the client: the link works and nothing came back yet.
-    var isOpen: Bool { self == .created || self == .shared }
+    var isOpen: Bool { self == .created || self == .copied || self == .shared }
+
+    /// Nothing more happens to it: answered, expired or turned off.
+    var isClosed: Bool { self == .answered || self == .expired || self == .ended }
 }

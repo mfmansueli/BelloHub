@@ -36,7 +36,7 @@ struct ClientFilterChips: View {
         case .all: Text("clients.filter.all")
         case .toReview:
             let count = reviewCount
-            Text(LocalizedStringResource("clients.filter.toReview", defaultValue: "To review \(count)")
+            Text(LocalizedStringResource("clients.filter.toReview", defaultValue: "To see \(count)")
                 .localized(in: locale))
         case .dueToReturn: Text("clients.filter.dueToReturn")
         case .cancelsOften: Text("clients.filter.cancelsOften")

@@ -22,14 +22,50 @@ struct FormsSnapshotTests {
     @Test("The library and template rows fit in every language, theme, text size and width")
     func rows() async {
         await ComponentSnapshot("FormRows")
-            .state("her form, responses") { _ in
-                FormLibraryRow(form: Self.longForm(), responses: 12)
+            .state("her form, answers to see") { _ in
+                FormLibraryRow(form: Self.longForm(), responses: 12, toSee: 3)
+            }
+            .state("answers not counted") { _ in
+                FormLibraryRow(form: Self.longForm(), responses: nil)
+            }
+            .state("a draft") { _ in
+                FormDraftRow(draft: CustomFormDraft(
+                    form: Self.longForm(), baseVersion: nil, openQuestion: nil, openIndicator: nil,
+                    updatedAt: formsNow
+                ))
+            }
+            .state("a draft with no title") { _ in
+                FormDraftRow(draft: CustomFormDraft(
+                    form: CustomForm(title: "", createdAt: formsNow), baseVersion: nil, openQuestion: nil,
+                    openIndicator: nil, updatedAt: formsNow
+                ))
             }
             .state("template, needs Pro") { _ in
                 FormTemplateRow(
                     template: FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm()), needsPro: true
                 )
             }
+            .sweep()
+    }
+
+    @Test("What happened and its one way out fit in every language, theme, text size and width")
+    func notices() async {
+        await ComponentSnapshot("FormNotices")
+            .state("plan ended") { _ in
+                FormNotice(
+                    style: .info, title: "forms.ended.title", message: "forms.ended.message",
+                    actionTitle: "formsPro.seePlans", actionIdentifier: "forms.ended.seePlans", action: {}
+                )
+            }
+            .state("answers not counted") { _ in
+                FormNotice(
+                    style: .warning, title: "forms.counts.failed.title", message: "forms.counts.failed.message",
+                    actionTitle: "formSend.tryAgain", actionIdentifier: "forms.counts.retry", action: {}
+                )
+            }
+            .state("no connection") { _ in FormSendProblemNotice(problem: .offline, onFix: { _ in }) }
+            .state("page not online") { _ in FormSendProblemNotice(problem: .pageNotOnline, onFix: { _ in }) }
+            .state("no health form") { _ in FormSendProblemNotice(problem: .noHealthForm, onFix: { _ in }) }
             .sweep()
     }
 
@@ -50,6 +86,13 @@ struct FormsSnapshotTests {
                 FormRangeCard(
                     range: .constant(FormRange(start: 4, name: "Needs hydration", note: "Start with a facial.")),
                     index: 1, ranges: makeRanges([0, 4, 8]), onMove: { _ in }, onDelete: {}
+                )
+            }
+            .state("range nobody reaches") { _ in
+                FormRangeCard(
+                    range: .constant(FormRange(start: 9, name: "Very dry", note: "")),
+                    index: 2, ranges: makeRanges([0, 4, 9]),
+                    warning: FormsWording.issue(.unreachableRange, maxPoints: 8), onMove: { _ in }, onDelete: {}
                 )
             }
             .sweep()

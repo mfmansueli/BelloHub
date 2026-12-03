@@ -12,9 +12,10 @@ form (always free). Change it only together.
 - The app makes the `linkId` (UUID v4, lowercase) and keeps, in its vault, which client and which form version it is for.
   **The server never knows the client**: a link doc holds her uid, the token hash, the published questions (or "health"),
   dates. Nothing about the client, ever.
-- States (the app's): created (made, not shared) → shared (she shared it: WhatsApp, share sheet or copy) → answered (the
-  sealed answer arrived and opened). Cancelled: she cancelled it (the server deletes the doc; the page then says the link
-  no longer works). Expired: 30 days after it was made (D132; the mailbox TTL), the page says so; the server purges the
+- States (the app's): created (made, not shared) → copied, or shared (WhatsApp, share sheet) → answered (the sealed
+  answer arrived and opened). Wave 8: ending (she turned it off and the server has not confirmed) → ended (the server
+  deleted the doc; the page then says the link no longer works; the app keeps it in the list). An answer that arrived
+  before the link ended is filed and shown. Expired: 30 days after it was made (D132; the mailbox TTL), the page says so; the server purges the
   doc 7 days after expiry.
 - One answer per link: the first sealed answer sets `answeredAt`; a later different envelope is refused
   (`ALREADY_ANSWERED`); a retry of the same envelope (same item id and ciphertext hash) is a success.
@@ -86,6 +87,9 @@ AAD and suite as docs/06 section 3 (`bellohub/v1|<kind>|<itemId>|<keyId>`). Padd
 
 - `MailboxKind.form`; `MailboxItem.formLinkId`. An item is filed through the link the app made (linkId → client and form
   version); an answer to a link it does not know, or to a version it does not have, waits as unmatched.
+- Wave 8: the app keeps the link (`pendingSince`) before it calls `createFormLink`, and tries the same `linkId` again after
+  a timeout, a failure or a relaunch, for 24 hours; after that the attempt is cancelled on the server. The server needs
+  no change: it was already idempotent per `linkId`.
 - `FormResponse` (Models/Forms): client, formID, version, answers (sealed), link id, item id, submittedAt, receivedAt,
   `reviewedAt?` (FORMS-C). `FormLink` (Models/Forms): id, client, form reference (custom formID+version | health), title,
   createdAt, sharedAt, sharedVia, answeredAt, expiresAt. Both in the vault.

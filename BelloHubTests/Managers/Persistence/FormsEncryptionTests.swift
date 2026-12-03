@@ -89,6 +89,33 @@ struct FormsEncryptionTests {
         #expect(files.contains { $0.range(of: Data("questionKeys".utf8)) != nil })
     }
 
+    @Test("What a client answered, her note and what she kept from it are not readable on disk")
+    func formAnswersAreNotOnDisk() async throws {
+        let scratch = try Scratch()
+        defer { scratch.remove() }
+        let container = try VaultContainerFactory.make(storage: .file(scratch.store), cloudKitContainerID: nil)
+        let codec = VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256)))
+        let now = clock.now
+        let repository = SwiftDataClientRecordRepository(modelContainer: container, codec: codec, clock: { now })
+
+        let client = Client(name: "Ana Costa", phoneE164: "+5511987654321", createdAt: now)
+        try await repository.save(client)
+        var response = makeAnswer(makeAnswers([(40, .text("SENTINEL-FORMANSWER"))]), clientID: client.id)
+        response.note = "SENTINEL-FORMNOTE"
+        response.fieldUpdates = [FormFieldUpdate(
+            before: makeFieldEntry(value: "SENTINEL-BEFORE"), after: makeFieldEntry(value: "SENTINEL-AFTER"), at: now
+        )]
+        _ = try await repository.importFormResponse(response)
+        #expect(try await repository.formResponses(for: client.id).first == response, "it reads back whole")
+
+        let files = try scratch.allBytes()
+        for sentinel in ["SENTINEL-FORMANSWER", "SENTINEL-FORMNOTE", "SENTINEL-BEFORE", "SENTINEL-AFTER"] {
+            let needle = Data(sentinel.utf8)
+            #expect(!files.contains { $0.range(of: needle) != nil }, "\(sentinel) is readable on disk")
+        }
+        #expect(files.contains { $0.range(of: Data("Ana Costa".utf8)) != nil }, "the scan is blind")
+    }
+
     @Test("The sensitive keys are exactly the ones docs/05-DATA-MODEL.md lists, plus the patch test's")
     func sensitiveKeys() {
         #expect(PatchTest.sensitiveKeys == ["product", "area", "result", "notes"])

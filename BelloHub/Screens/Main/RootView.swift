@@ -123,7 +123,7 @@ struct RootView: View {
         .environment(push)
         .environment(clientDeletion)
         .environment(dependencies.inbox.clientLinks)
-        .environment(dependencies.inbox.formLinks)
+        .environment(dependencies.inbox.formLinks).environment(dependencies.inbox.formResponses)
         .treatmentTools(dependencies.treatmentTools)
         .environment(\.photoPostTools, .make(defaults: dependencies.defaults))
         .environment(publishing)
@@ -203,7 +203,7 @@ struct RootView: View {
                 dependencies.notificationSettings.sendToServer()
                 followUpQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
-                Task { await options.reload(); await dependencies.inbox.formLinks.load() }
+                Task { await options.reload(); await dependencies.inbox.loadForms() }
             } else if stage != .app {
                 followUpQueue.stop()
                 timeZoneNotice.stop()
@@ -220,6 +220,7 @@ struct RootView: View {
             }
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {
+                dependencies.forms.clear()
                 navigation.reset()
                 NotificationTapService.shared.clear()
                 Task { await notifications.removeAll() }

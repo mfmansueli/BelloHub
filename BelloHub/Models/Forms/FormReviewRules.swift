@@ -59,13 +59,53 @@ enum FormReviewRules {
 
     /// A field update, or nil when the new value says the same as the old one (nothing would change).
     static func update(
-        before: RecordFieldEntry?, after: RecordFieldEntry, now: Date
+        before: RecordFieldEntry?, after: RecordFieldEntry, now: Date, operationID: UUID? = nil
     ) -> FormFieldUpdate? {
         let new = after.value.trimmingCharacters(in: .whitespacesAndNewlines)
         let old = before?.value.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard !new.isEmpty, new != old else { return nil }
         var kept = after
         kept.value = new
-        return FormFieldUpdate(before: old.isEmpty ? nil : before, after: kept, at: now)
+        return FormFieldUpdate(before: old.isEmpty ? nil : before, after: kept, at: now, operationID: operationID)
+    }
+
+    /// Whether the record still says what she saw before confirming the update (spaces around it aside).
+    static func isCurrent(_ update: FormFieldUpdate, stored: RecordFieldEntry?) -> Bool {
+        trimmed(stored?.value) == trimmed(update.before?.value)
+    }
+
+    /// What is stored when `edited` (read as `base`) is written over `stored`, so an answer loaded earlier never
+    /// overwrites a newer review: a review once finished stays finished, updates of the record join the trail, and a
+    /// note or decision changes only when she changed it here. Two different notes written in two places are both kept.
+    /// The answers are always the stored ones.
+    static func merged(_ edited: FormResponse, basedOn base: FormResponse, over stored: FormResponse) -> FormResponse {
+        var merged = stored
+        merged.reviewedAt = [stored.reviewedAt, edited.reviewedAt].compactMap(\.self).min()
+        merged.note = mergedNote(edited: edited.note, base: base.note, stored: stored.note)
+        merged.decision = edited.decision == base.decision ? stored.decision : edited.decision
+        let added = (edited.fieldUpdates ?? []).filter { !hasApplied($0, on: stored) }
+        if !added.isEmpty { merged.fieldUpdates = (stored.fieldUpdates ?? []) + added }
+        return merged
+    }
+
+    static func isSame(_ first: FormFieldUpdate, _ second: FormFieldUpdate) -> Bool {
+        if let id = first.operationID, let other = second.operationID { return id == other }
+        return first == second
+    }
+
+    /// Whether this very update is already in the answer's trail.
+    static func hasApplied(_ update: FormFieldUpdate, on response: FormResponse) -> Bool {
+        (response.fieldUpdates ?? []).contains { isSame($0, update) }
+    }
+
+    private static func mergedNote(edited: String?, base: String?, stored: String?) -> String? {
+        if edited == base || edited == stored { return stored }
+        if stored == base { return edited }
+        guard let edited, let stored else { return stored ?? edited }
+        return "\(stored)\n\n\(edited)"
+    }
+
+    private static func trimmed(_ value: String?) -> String {
+        value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     }
 }

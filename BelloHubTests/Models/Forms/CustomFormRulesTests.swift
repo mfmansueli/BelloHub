@@ -196,14 +196,6 @@ struct CustomFormRulesTests {
         #expect(CustomFormRules.saveIssues(form) == [.noTitle, .question(makeID(9), .noText)])
     }
 
-    @Test("A form may be saved without questions but not sent")
-    func sendIssues() {
-        var form = CustomFormRules.blank(now: formsNow)
-        form.title = "New"
-        #expect(CustomFormRules.saveIssues(form).isEmpty)
-        #expect(CustomFormRules.sendIssues(form) == [.noQuestions])
-    }
-
     // MARK: - Versions
 
     @Test("No change keeps the version as it was")

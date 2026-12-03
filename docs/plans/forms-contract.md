@@ -56,6 +56,9 @@ only together.
   library order), `versions(of:)`, `version(_:of:)`, `load()`, `save(_ draft:) async throws -> CustomForm` (applies
   `edited`), `markUsed(formID:version:) async throws -> CustomForm`, `templates` (`FormTemplateLibrary` for her
   professions and language), `copy(templateKey:)`.
+- Wave 8: `setArchived` (`archivedAt` on the current version), `duplicateDraft` (new form, new ids, kept as a draft at
+  once), and drafts (`drafts`, `keep`, `forgetDraft`; vault kind `customFormDraft`). Saving a form removes its draft
+  right after the form is stored.
 - Pro: `FormsAccess` (pure, from `SubscriptionState`): `canCreate`, `canEdit`, `canSend` need an active plan; reading,
   exporting, previewing and links already sent are never locked; the health form is always free (D121).
 
@@ -70,6 +73,8 @@ only together.
    `FormResponse` in `Models/Forms/`; answers in `sensitiveKeys`), and refuses answers to a version it does not have.
 4. Send sheet "Create a new form": present the builder (`FormBuilderView`, FORMS-A) with an `onSaved: (CustomForm) -> Void`
    callback; the sheet comes back with that form chosen.
+5. Wave 8: the form can also come first (`FormSendSheet(clientID: nil, formID:)` asks who it is for); archived forms and
+   drafts are never offered.
 
 ## 4. What FORMS-C does with it
 
@@ -80,7 +85,7 @@ only together.
 
 ## 5. Ids and words
 
-- Accessibility identifiers: `forms.*` (library), `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formPreview.*`,
-  `formsPro.*`.
+- Accessibility identifiers: `forms.*` (library), `formPage.*`, `formAnswers.*`, `formLinks.*`, `formBuilder.*`,
+  `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*`, `formsPro.*`.
 - Words follow the prototype's table "As mesmas palavras": Formulários, Criar formulário, Modelos da sua profissão,
   Usar, Em branco, Resultado por pontos, Indicador, Faixa, Necessária, Ver como o cliente vê.

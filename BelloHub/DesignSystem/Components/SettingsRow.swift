@@ -16,6 +16,8 @@ struct SettingsRow: View {
     var tint = IconTile.Tint.rose
     let title: Text
     var subtitle: Text?
+    /// A short status under the subtitle ("2 to see"), in the chip that asks for attention.
+    var badge: Text?
     var showsChevron = false
 
     /// The shared row (ROW-1). The title and the subtitle grow to every line they need: a long subtitle (the form key)
@@ -25,6 +27,8 @@ struct SettingsRow: View {
             IconTile(icon: icon, tint: tint)
         } details: {
             if let subtitle { subtitle }
+        } badges: {
+            if let badge { StatusChip(text: badge, style: StatusPalette.pending) }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)

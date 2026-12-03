@@ -1,0 +1,32 @@
+//
+//  Formatters+RecentMoment.swift
+//  BelloHub
+//
+
+import Foundation
+
+extension Formatters {
+    /// "Today, 09:12", "Yesterday, 18:40" or "Dec 1, 09:12": when something arrived. In the business time zone, like
+    /// every other date, so one answer never shows two times. `midSentence` writes "today" small.
+    func recentMoment(_ date: Date, now: Date, midSentence: Bool = false) -> String {
+        "\(relativeDay(date, now: now, midSentence: midSentence) ?? recentDate(date, now: now)), \(time(date))"
+    }
+
+    /// iOS's own words for today and yesterday, in every language; nil for any other day.
+    private func relativeDay(_ date: Date, now: Date, midSentence: Bool) -> String? {
+        let days = calendar.dateComponents(
+            [.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: date)
+        ).day
+        guard let days, days == 0 || days == -1,
+              let sameDay = calendar.date(byAdding: .day, value: days, to: Date()) else { return nil }
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.calendar = calendar
+        formatter.timeZone = timeZone
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        formatter.doesRelativeDateFormatting = true
+        formatter.formattingContext = midSentence ? .middleOfSentence : .beginningOfSentence
+        return formatter.string(from: sameDay)
+    }
+}

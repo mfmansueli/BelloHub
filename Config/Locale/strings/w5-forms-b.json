@@ -31,22 +31,6 @@
    "إرسال نموذج"
   ],
   [
-   "formSend.intro",
-   "Send form sheet: the one-line intro under the title (ScreenIntro, COPY-1). MUST fit one line (about 335 pt, footnote) in every language. 'This client' is the person whose record she opened.",
-   "Choose the form. The link is just for this client.",
-   "Escolha o formulário. O link é só deste cliente.",
-   "Escolha o formulário. O link é só deste cliente.",
-   "Elige el formulario. Enlace solo para este cliente.",
-   "Elige el formulario. Enlace solo para este cliente.",
-   "Scegli il modulo. Link solo per questo cliente.",
-   "Choisissez le formulaire. Lien réservé à ce client.",
-   "Wähle das Formular. Link nur für diese Person.",
-   "Formu seçin. Bağlantı yalnızca bu müşteri için.",
-   "Pilih formulir. Tautannya khusus untuk klien ini.",
-   "फ़ॉर्म चुनें। लिंक सिर्फ़ इस क्लाइंट के लिए है।",
-   "يُرجى اختيار النموذج. الرابط خاص بهذا العميل."
-  ],
-  [
    "formSend.to",
    "Send form sheet: section header above the client the link is for (like the To field of Mail).",
    "To",
@@ -454,54 +438,6 @@
    "انتهت صلاحية الرابط"
   ],
   [
-   "formLink.chip.waiting",
-   "Status chip under the link's title: created or shared, no answer yet. Short.",
-   "No answer yet",
-   "Ainda sem resposta",
-   "Ainda sem resposta",
-   "Aún sin respuesta",
-   "Aún sin respuesta",
-   "Ancora nessuna risposta",
-   "Pas encore de réponse",
-   "Noch keine Antwort",
-   "Henüz yanıt yok",
-   "Belum dijawab",
-   "अभी जवाब नहीं",
-   "لا إجابة بعد"
-  ],
-  [
-   "formLink.chip.answered",
-   "Status chip: the form was answered. Short.",
-   "Answered",
-   "Respondido",
-   "Respondido",
-   "Respondido",
-   "Respondido",
-   "Risposta ricevuta",
-   "Réponse reçue",
-   "Beantwortet",
-   "Yanıtlandı",
-   "Dijawab",
-   "जवाब मिला",
-   "تمت الإجابة"
-  ],
-  [
-   "formLink.chip.expired",
-   "Status chip: the link expired (30 days). Short.",
-   "Expired",
-   "Expirado",
-   "Expirado",
-   "Vencido",
-   "Caducado",
-   "Scaduto",
-   "Expiré",
-   "Abgelaufen",
-   "Süresi doldu",
-   "Kedaluwarsa",
-   "समाप्त",
-   "منتهي الصلاحية"
-  ],
-  [
    "formLink.summary",
    "Link status sheet, line under the title. %1$@ = form name (her title, or formSend.choice.health), %2$@ = formSend.choice.version ('version 3'), %3$@ = the client's full name. Keep the middle dots.",
    "%1$@ · %2$@ · for %3$@",
@@ -678,22 +614,6 @@
    "بانتظار الإجابة"
   ],
   [
-   "formLink.step.waiting.detail",
-   "Detail under 'Waiting for an answer': when the answer arrives it is filed in the client's record (true whether or not her notifications are on).",
-   "When it arrives, it goes to the client's record",
-   "Quando chegar, vai para a ficha do cliente",
-   "Quando chegar, vai para a ficha do cliente",
-   "Cuando llegue, se guarda en la ficha del cliente",
-   "Cuando llegue, se guarda en la ficha del cliente",
-   "Quando arriva, va nella scheda cliente",
-   "À son arrivée, elle va dans le dossier du client",
-   "Kommt sie an, landet sie in der Akte",
-   "Gelince müşteri dosyasına eklenir",
-   "Saat masuk, tersimpan di berkas klien",
-   "आने पर यह क्लाइंट के रिकॉर्ड में चला जाएगा",
-   "عند وصولها تُحفظ في سجل العميل"
-  ],
-  [
    "formLink.step.answered",
    "Link history line: the client's answer arrived.",
    "Answer received",
@@ -710,22 +630,6 @@
    "وصلت الإجابة"
   ],
   [
-   "formLink.step.answered.detail",
-   "Detail under 'Answer received': where she reads it.",
-   "Open it in the client's record",
-   "Abra na ficha do cliente",
-   "Abra-a na ficha do cliente",
-   "Ábrela en la ficha del cliente",
-   "Ábrela en la ficha del cliente",
-   "Aprila nella scheda cliente",
-   "Ouvrez-la dans le dossier du client",
-   "Öffne sie in der Akte",
-   "Müşteri dosyasından açın",
-   "Buka di berkas klien",
-   "इसे क्लाइंट के रिकॉर्ड में खोलें",
-   "يمكن فتحها من سجل العميल"
-  ],
-  [
    "formLink.step.expired",
    "Link history line: the link expired after 30 days.",
    "Link expired",
@@ -740,38 +644,6 @@
    "Tautan kedaluwarsa",
    "लिंक समाप्त हो गया",
    "انتهت صلاحية الرابط"
-  ],
-  [
-   "formLink.today",
-   "First word of a link history date line: 'Today · 14:30' (the date line starts with it, so it is capitalized as clientProfile.today).",
-   "Today",
-   "Hoje",
-   "Hoje",
-   "Hoy",
-   "Hoy",
-   "Oggi",
-   "Aujourd’hui",
-   "Heute",
-   "Bugün",
-   "Hari ini",
-   "आज",
-   "اليوم"
-  ],
-  [
-   "formLink.tomorrow",
-   "First word of a link history date line: 'Tomorrow · 09:30' (capitalized as clientProfile.tomorrow).",
-   "Tomorrow",
-   "Amanhã",
-   "Amanhã",
-   "Mañana",
-   "Mañana",
-   "Domani",
-   "Demain",
-   "Morgen",
-   "Yarın",
-   "Besok",
-   "कल",
-   "غدًا"
   ],
   [
    "formLink.share",
@@ -808,7 +680,7 @@
   [
    "formLink.cancel",
    "Link status: destructive button. Stops the link so it can no longer be answered (not an appointment cancellation).",
-   "Cancel link",
+   "Turn off link",
    "Desativar link",
    "Desativar link",
    "Desactivar enlace",
@@ -816,10 +688,10 @@
    "Disattiva link",
    "Désactiver le lien",
    "Link deaktivieren",
-   "Bağlantıyı iptal et",
+   "Bağlantıyı kapat",
    "Nonaktifkan tautan",
-   "लिंक रद्द करें",
-   "إلغاء الرابط"
+   "लिंक बंद करें",
+   "إيقاف الرابط"
   ],
   [
    "formLink.cancel.confirmTitle",
@@ -948,22 +820,6 @@
    "Tautan disalin",
    "लिंक कॉपी हो गया",
    "تم نسخ الرابط"
-  ],
-  [
-   "formLink.toast.cancelled",
-   "Toast: the link was cancelled. en American 'canceled' (LANG-05); en-GB derives 'cancelled'.",
-   "Link canceled",
-   "Link desativado",
-   "Link desativado",
-   "Enlace desactivado",
-   "Enlace desactivado",
-   "Link disattivato",
-   "Lien désactivé",
-   "Link deaktiviert",
-   "Bağlantı iptal edildi",
-   "Tautan dinonaktifkan",
-   "लिंक रद्द हो गया",
-   "تم إلغاء الرابط"
   ],
   [
    "push.mailbox.formAnswer.title",

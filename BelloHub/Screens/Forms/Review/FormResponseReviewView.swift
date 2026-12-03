@@ -5,24 +5,31 @@
 
 import SwiftUI
 
-/// The review of one answer to one of her forms (FORMS-C, D133), pushed as `RecordRoute.formResponse` from the
-/// record's "Para ver", a History or Documents line and the link's status. It reads the Services from the environment
-/// and hands them to `FormResponseReviewContentView`, which owns the ViewModel.
+/// The review's entry: an answer of one client, opened from the record, the Clients list, the form's page or a link.
 struct FormResponseReviewView: View {
     let clientID: UUID
     let responseID: UUID
+    /// "See in About", which takes her to the client's record. Off inside a sheet, which would stay in front of it.
+    var offersAbout = true
     @Environment(VaultService.self) private var vault
     @Environment(FormsService.self) private var forms
     @Environment(ProfileService.self) private var profile
-    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
 
     var body: some View {
         FormResponseReviewContentView(
             viewModel: FormResponseReviewViewModel(
                 clientID: clientID, responseID: responseID, vault: vault, forms: forms, profile: profile,
-                formLinks: formLinks, toasts: toasts
-            )
+                responses: responses, toasts: toasts
+            ),
+            onSeeAbout: seeAbout
         )
+    }
+
+    private var seeAbout: (() -> Void)? {
+        guard offersAbout, let navigation else { return nil }
+        return { navigation.openClientAbout(clientID) }
     }
 }

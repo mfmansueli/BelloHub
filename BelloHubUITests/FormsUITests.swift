@@ -5,49 +5,68 @@
 
 import XCTest
 
-/// Her own forms (FORMS-A, D121): with a plan she builds a form from Blank with one question and finds it in the
-/// library, and a template opens the builder with "View as client"; without a plan Create and Use open the Pro sheet,
-/// which "Not now" closes.
+/// Her own forms (FORMS-A, D121): with a plan she builds a form from Blank with one question, saves it and finds it in
+/// the library; leaving in the middle keeps a draft; a form is tested as the client answers it; without a plan Create
+/// opens the Pro sheet, which "Not now" closes.
 @MainActor
 final class FormsUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
     }
 
-    func testABlankFormWithOneQuestionIsSavedToTheLibrary() {
+    func testABlankFormWithOneQuestionIsSavedAndOpensItsPage() {
         let app = launchedOnForms(plan: "active")
-        app.tapButton("forms.createButton")
-        app.tapButton("formsNew.blank")
-        XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
+        startBlank(app)
         app.type("UI Aftercare check", intoField: "formBuilder.titleField")
-        app.tapButton("formBuilder.addQuestion")
-        XCTAssertTrue(app.element("formQuestion.textField").waitToExist(timeout: 5), "no question editor")
-        app.type("How does your skin feel today?", intoField: "formQuestion.textField")
-        app.type("Calm", intoField: "formQuestion.answer.1")
-        app.type("Tight", intoField: "formQuestion.answer.2")
-        app.tapButton("formQuestion.save")
-        XCTAssertTrue(app.buttons["formBuilder.question.1"].waitToExist(timeout: 5), "the question is not listed")
+        app.addFormQuestion()
         app.tapButton("formBuilder.save")
-        XCTAssertTrue(app.buttons["forms.createButton"].waitToExist(timeout: 10), "the builder did not close")
-        XCTAssertTrue(app.button(withPrefix: "forms.form.").waitToExist(timeout: 5), "the form is not in the library")
+        XCTAssertTrue(app.element("formSaved.scroll").waitToExist(timeout: 10), "no saved page")
+        app.tapButton("formSaved.later")
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "the form's page did not open")
+        XCTAssertTrue(app.buttons["formPage.send"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.button(withPrefix: "forms.form.").waitToExist(timeout: 10), "not in the library")
     }
 
-    func testATemplateOpensTheBuilderAndThePreview() {
+    func testClosingInTheMiddleKeepsADraftAndDiscardingItAsks() {
         let app = launchedOnForms(plan: "active")
-        let template = app.button(withPrefix: "forms.template.")
-        XCTAssertTrue(template.waitToExist(timeout: 10), "no template for her profession")
-        template.tap()
-        XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
-        app.tapButton("formBuilder.preview")
-        XCTAssertTrue(app.buttons["formPreview.close"].waitToExist(timeout: 5), "no preview")
-        XCTAssertTrue(app.element("formPreview.question.1").waitToExist(timeout: 5), "the preview shows no question")
-        app.tapButton("formPreview.close")
-        XCTAssertTrue(app.buttons["formPreview.close"].waitToVanish(timeout: 5), "the preview stayed")
+        startBlank(app)
+        app.type("UI half done", intoField: "formBuilder.titleField")
+        app.tapButton("formBuilder.close")
+        let draft = app.button(withPrefix: "forms.draft.")
+        XCTAssertTrue(draft.waitToExist(timeout: 10), "closing did not keep a draft")
+        draft.tap()
+        let title = app.element("formBuilder.titleField")
+        XCTAssertTrue(title.waitToExist(timeout: 10), "the draft did not open")
+        XCTAssertEqual(title.value as? String, "UI half done")
+        app.tapButton("formBuilder.close")
+        XCTAssertTrue(draft.waitToExist(timeout: 10))
+        draft.press(forDuration: 1)
+        app.tapButton("forms.draft.discard")
+        app.tapButton("forms.draft.discard.confirm")
+        XCTAssertTrue(draft.waitToVanish(timeout: 10), "the draft stayed")
     }
 
-    func testWithoutAPlanCreateAndUseOpenTheProSheet() {
+    func testAFormIsTestedAsTheClientAnswersIt() {
+        let app = launchedOnForms(plan: "active", arguments: ["-uiFormBoards"])
+        app.openBoardForm()
+        app.tapButton("formPage.test")
+        XCTAssertTrue(app.element("formTest.question").waitToExist(timeout: 10), "the test did not open")
+        app.tapButton("formTest.continue")
+        XCTAssertTrue(app.element("formTest.problem").waitToExist(timeout: 5), "a required question let go on")
+        for option in [2, 1, 2, 3] {
+            app.tapButton("formTest.option.\(option)")
+            app.tapButton("formTest.continue")
+        }
+        app.tapButton("formTest.continue")
+        XCTAssertTrue(app.element("formTest.result").waitToExist(timeout: 10), "no result at the end")
+        app.tapButton("formTest.close")
+        XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10), "closing did not go back to the page")
+    }
+
+    func testWithoutAPlanCreateOpensTheProSheet() {
         let app = launchedOnForms(plan: nil)
-        app.tapButton("forms.createButton")
+        app.tapButton("forms.empty.create")
         XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToExist(timeout: 5), "no Pro sheet")
         app.tapButton("formsPro.notNow")
         XCTAssertTrue(app.buttons["formsPro.seePlans"].waitToVanish(timeout: 5), "the Pro sheet stayed")
@@ -60,12 +79,18 @@ final class FormsUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func launchedOnForms(plan: String?) -> XCUIApplication {
-        var arguments = ["-uiSeed", "onboarded", "-uiHome"]
-        if let plan { arguments += ["-uiPlan", plan] }
-        let app = XCUIApplication.launchedForUITests(arguments: arguments)
+    private func launchedOnForms(plan: String?, arguments: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome"] + (plan.map { ["-uiPlan", $0] } ?? []) + arguments
+        )
         app.openSettingsRow("more.formsRow")
-        XCTAssertTrue(app.buttons["forms.createButton"].waitToExist(timeout: 10), "Forms did not open")
+        XCTAssertTrue(app.element("forms.scroll").waitToExist(timeout: 10), "Forms did not open")
         return app
+    }
+
+    private func startBlank(_ app: XCUIApplication) {
+        app.tapButton("forms.createButton")
+        app.tapButton("formsNew.blank")
+        XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
     }
 }

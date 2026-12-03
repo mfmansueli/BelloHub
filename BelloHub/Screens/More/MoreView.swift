@@ -18,6 +18,7 @@ struct MoreView: View {
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(PublishingService.self) private var publishing
     @Environment(MainNavigation.self) private var navigation
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     @Environment(\.locale) private var locale
 
     /// The import sheet of 4.6, from the "Import contacts" row of the clients section (SET-25).
@@ -163,7 +164,10 @@ struct MoreView: View {
             sectionHeader(Text("more.section.messages"))
             ListCard(dividerInset: 72) {
                 link(.quickReplies, identifier: "more.quickRepliesRow") {
-                    SettingsRow(icon: .chat, tint: .sage, title: Text("more.row.quickReplies"), showsChevron: true)
+                    SettingsRow(
+                        icon: .chat, tint: .sage, title: Text("more.row.quickReplies"),
+                        subtitle: Text("more.row.quickReplies.subtitle"), showsChevron: true
+                    )
                 }
             }
         }
@@ -180,13 +184,13 @@ struct MoreView: View {
                 link(.formTemplates, identifier: "more.formsRow") {
                     SettingsRow(
                         icon: .document, tint: .peach, title: Text("more.row.forms"),
-                        subtitle: Text("forms.moreRow.subtitle"), showsChevron: true
+                        subtitle: Text("forms.moreRow.subtitle"), badge: formsToSee, showsChevron: true
                     )
                 }
                 link(.recordTemplate, identifier: "more.recordFieldsRow") {
                     SettingsRow(
                         icon: .sliders, tint: .sage, title: Text("more.row.recordFields"),
-                        subtitle: recordFieldsSubtitle, showsChevron: true
+                        subtitle: Text("more.row.recordFields.subtitle"), showsChevron: true
                     )
                 }
                 link(.personalization, identifier: "more.personalizationRow") {
@@ -197,8 +201,8 @@ struct MoreView: View {
                 }
                 link(.tags, identifier: "more.tagsRow") {
                     SettingsRow(
-                        icon: .tag, tint: .rose, title: Text("more.row.tags"), subtitle: tagsSubtitle,
-                        showsChevron: true
+                        icon: .tag, tint: .rose, title: Text("more.row.tags"),
+                        subtitle: Text("more.row.tags.subtitle"), showsChevron: true
                     )
                 }
                 Button { showsImport = true } label: {
@@ -257,22 +261,10 @@ struct MoreView: View {
 
     private var planSubtitle: Text? { subtitles.plan }
 
-    private var summary: MoreSummary {
-        MoreSummary(tags: profile.tags, template: profile.template, professions: profile.profile?.professions ?? [])
-    }
-
-    private var tagsSubtitle: Text {
-        Text(spoken: LocalizedStringResource(
-            "more.row.tags.count", defaultValue: "\(summary.tagCount) tags"
-        ), locale: locale)
-    }
-
-    /// "2 campos da ficha · 7 do atendimento" (D130): her client fields and the visit fields in use.
-    private var recordFieldsSubtitle: Text? {
-        guard let on = summary.fieldsOn else { return nil }
-        return Text(spoken: LocalizedStringResource(
-            "more.row.recordFields.split", defaultValue: "\(summary.clientFields) on the record · \(on) at visits"
-        ), locale: locale)
+    /// "2 to see": answers to her forms she has not seen yet, on any form.
+    private var formsToSee: Text? {
+        guard let count = formResponses?.newResponses.count, count > 0 else { return nil }
+        return Text(FormsWording.toSee(count))
     }
 
     private var bookingPageSubtitle: Text? { subtitles.bookingPage() }

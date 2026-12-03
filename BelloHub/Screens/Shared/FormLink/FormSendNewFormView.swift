@@ -9,6 +9,8 @@ import SwiftUI
 /// professions), then its builder. Saving calls `onSaved`, and the send sheet comes back with that form chosen.
 /// The same screens as Mais › Forms, so a form made here is the same as one made there.
 struct FormSendNewFormView: View {
+    /// Who the send is for, so the builder says where she comes back to.
+    var clientName: String?
     let onSaved: (CustomForm) -> Void
 
     @State private var draft: CustomForm?
@@ -22,13 +24,14 @@ struct FormSendNewFormView: View {
     }
 
     var body: some View {
-        NavigationStack {
+        // The builder takes the chooser's place, so its X closes back to the send.
+        if let draft {
+            NavigationStack {
+                FormBuilderView(draft: draft, returnsTo: clientName, onSaved: onSaved)
+            }
+        } else {
             NewFormSheet(templates: templates) { template in
                 draft = template.map(forms.draft(from:)) ?? forms.blankDraft()
-            }
-            .toolbarVisibility(.hidden, for: .navigationBar)
-            .navigationDestination(item: $draft) { draft in
-                FormBuilderView(draft: draft, onSaved: onSaved)
             }
         }
     }
@@ -37,7 +40,7 @@ struct FormSendNewFormView: View {
 #if DEBUG
 #Preview {
     let vault = VaultService(repository: InMemoryClientRecordRepository())
-    return FormSendNewFormView { _ in }
+    return FormSendNewFormView(clientName: "Marina Costa") { _ in }
         .environment(vault)
         .environment(ProfileService(vault: vault))
         .environment(FormsService(repository: InMemoryClientRecordRepository()))

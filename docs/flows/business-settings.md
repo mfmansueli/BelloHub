@@ -34,7 +34,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
-| Forms (166) | 6.14 Forms library (her forms, templates, health form; FORMS-A) | yes | ✅ | Create / Use / Edit open the Pro sheet without a plan (D121) |
+| Forms (166) | 6.14 Forms library: her forms and drafts first, + menu (Blank, template), a form's own page (Send, answers, links, Test, Edit, Duplicate, Archive), archived list; wave 8 | yes | 🔧 wave 8 | Create / Use / Edit / Send open the Pro sheet without a plan and come back to the same place (D121) |
 | Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |

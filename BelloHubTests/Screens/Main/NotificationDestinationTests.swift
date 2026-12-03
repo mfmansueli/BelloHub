@@ -51,6 +51,22 @@ struct NotificationDestinationTests {
         #expect(resolve(.appointment(id: visit)) == .init(tab: .calendar, screen: .agenda(.appointment(id: visit))))
     }
 
+    @Test("An answer already filed opens its client's record; one still in the mailbox opens Alerts")
+    func filedItems() {
+        let client = UUID()
+        let lookup = NotificationDestination.Lookup(
+            pendingRequestIDs: [], rescheduleRequestIDs: [:], appointmentIDs: [:], filedItems: ["item-1": client]
+        )
+        #expect(
+            NotificationDestination.resolve(.mailboxItem(id: "item-1"), lookup: lookup)
+                == .init(tab: .clients, screen: .client(client))
+        )
+        #expect(
+            NotificationDestination.resolve(.mailboxItem(id: "item-2"), lookup: lookup)
+                == .init(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: "item-2")))
+        )
+    }
+
     @Test("Opening selects the tab and puts the one screen on its stack; a tap is handed out once")
     func navigationOpens() {
         let navigation = MainNavigation()

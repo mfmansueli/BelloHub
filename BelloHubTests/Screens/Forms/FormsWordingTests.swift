@@ -18,22 +18,22 @@ struct FormsWordingTests {
         ])
     }
 
-    @Test("A form's summary counts its questions and says whether it adds up points")
+    @Test("A form's summary counts its questions and says when it adds up points")
     func formSummary() {
         #expect(FormsWording.formSummary(makeSkinForm(), locale: english) == "5 questions · with points")
         var plain = makeSkinForm()
         plain.scoresPoints = false
         plain.questions = Array(plain.questions.prefix(1))
-        #expect(FormsWording.formSummary(plain, locale: english) == "1 question · no points")
+        #expect(FormsWording.formSummary(plain, locale: english) == "1 question")
     }
 
-    @Test("A question's line names its type, whether it is required and what it adds to")
+    @Test("A question's line names its type, that it is required and what it adds to")
     func questionSummary() throws {
         let form = makeSkinForm()
         let first = try #require(form.questions.first)
         #expect(FormsWording.questionSummary(first, in: form, locale: english) == "One choice · Required · adds points")
         let text = try #require(form.question(makeID(40)))
-        #expect(FormsWording.questionSummary(text, in: form, locale: english) == "Free text · Optional")
+        #expect(FormsWording.questionSummary(text, in: form, locale: english) == "Free text")
         let both = twoIndicators()
         #expect(
             FormsWording.questionSummary(first, in: both, locale: english)
@@ -52,11 +52,11 @@ struct FormsWordingTests {
         #expect(FormsWording.rangeBounds(at: 3, in: ranges) == nil)
     }
 
-    @Test("An indicator's line lists its ranges and the most the answers can reach")
+    @Test("An indicator's line says what the answers can reach and how many ranges it has")
     func indicatorSummary() throws {
         let form = makeSkinForm()
         let total = try #require(form.indicators.first)
-        #expect(FormsWording.indicatorSummary(total, in: form, locale: english) == "R1 · R2 · R3 · up to 8 pts")
+        #expect(FormsWording.indicatorSummary(total, in: form, locale: english) == "From 0 to 8 · 3 ranges")
         #expect(FormsWording.rangeName(FormRange(start: 4), at: 1, locale: english) == "Range 2")
     }
 

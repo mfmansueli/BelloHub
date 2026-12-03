@@ -35,15 +35,14 @@ final class FormsService {
     private(set) var versions: [CustomForm] = []
     /// The current version of each form, in the order the forms were first made (the library's order).
     private(set) var forms: [CustomForm] = []
-    /// Answers received per form (`FormResponseCounting`, FORMS-B). Missing means none.
-    private(set) var responseCounts: [UUID: Int] = [:]
+    /// What she is building and has not saved (`CustomFormDraft`), one per form.
+    private(set) var drafts: [CustomFormDraft] = []
     /// Whether `load` has read the vault at least once, so a screen can tell "not read yet" from "no forms".
     private(set) var hasLoaded = false
     private(set) var isLoading = false
 
     /// Looked up on each use, because the vault may be unavailable (nil) when the store could not be opened.
     private let source: @MainActor () -> (any CustomFormRepository)?
-    private let responses: (any FormResponseCounting)?
     private let templateProvider: any FormTemplateLibraryProviding
     private let access: @MainActor () -> FormsAccess
     private let now: @Sendable () -> Date
@@ -53,27 +52,25 @@ final class FormsService {
         vault: VaultService,
         subscription: SubscriptionService,
         templates: any FormTemplateLibraryProviding = BundleFormTemplateLibraryProvider(),
-        responses: (any FormResponseCounting)? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         source = { vault.repository }
-        access = { [weak subscription] in FormsAccess(hasPro: subscription?.hasActivePlan ?? false) }
+        access = { [weak subscription] in
+            FormsAccess(hasPro: subscription?.hasActivePlan ?? false, isKnown: subscription?.knowsPlan ?? false)
+        }
         templateProvider = templates
-        self.responses = responses
         self.now = now
     }
 
     init(
         repository: any CustomFormRepository,
         templates: any FormTemplateLibraryProviding = BundleFormTemplateLibraryProvider(),
-        responses: (any FormResponseCounting)? = nil,
         access: @escaping @MainActor () -> FormsAccess = { FormsAccess(hasPro: true) },
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         source = { repository }
         self.access = access
         templateProvider = templates
-        self.responses = responses
         self.now = now
     }
 
@@ -82,21 +79,34 @@ final class FormsService {
 
     // MARK: - Reading
 
-    /// Reads every version and the answer counts. A failure throws and keeps what was shown: a locked vault must not
-    /// blank a library that is already on screen. A count that cannot be read shows none rather than failing.
+    /// Reads every version. A failure throws and keeps what was shown: a locked vault must not blank a library that is
+    /// already on screen. How many answers each form received is `FormResponseService`'s.
     func load() async throws {
         guard !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
         let repository = try requireRepository()
         apply(try await repository.customForms())
-        responseCounts = (try? await responses?.responseCounts()) ?? responseCounts
+        // The forms show even when the drafts cannot be read.
+        drafts = (try? await repository.customFormDrafts()) ?? drafts
         hasLoaded = true
     }
 
     /// The current version of a form.
     func form(_ formID: UUID) -> CustomForm? {
         forms.first { $0.formID == formID }
+    }
+
+    /// Her forms in the list: those she has not archived.
+    var active: [CustomForm] { forms.filter { !$0.isArchived } }
+    /// The forms she archived.
+    var archived: [CustomForm] { forms.filter(\.isArchived) }
+    /// The drafts of forms never saved, the latest first.
+    var newFormDrafts: [CustomFormDraft] { CustomFormDraftRules.newForms(drafts, saved: forms) }
+
+    /// What she left half-done on a form, or on one never saved.
+    func draft(for formID: UUID) -> CustomFormDraft? {
+        drafts.first { $0.id == formID }
     }
 
     /// Every stored version of a form, oldest first.
@@ -107,10 +117,6 @@ final class FormsService {
     /// The version an answer was given on, to read and score it against its own questions.
     func version(_ version: Int, of formID: UUID) -> CustomForm? {
         CustomFormRules.version(version, of: formID, in: versions)
-    }
-
-    func responseCount(for formID: UUID) -> Int {
-        responseCounts[formID] ?? 0
     }
 
     // MARK: - Templates
@@ -171,6 +177,45 @@ final class FormsService {
         apply(try await repository.customForms())
         return edited.version == current.version ? .updated(edited) : .newVersion(edited)
     }
+
+    /// Her own copy of one of her forms, for the builder (not stored until she saves it).
+    func duplicateDraft(of form: CustomForm) -> CustomForm {
+        CustomFormRules.duplicate(of: form, existingTitles: forms.map(\.title) + drafts.map(\.form.title), now: now())
+    }
+
+    /// Archives a form, or brings it back: it leaves the list and the send sheet, and nothing of it is deleted.
+    func setArchived(_ isArchived: Bool, formID: UUID) async throws {
+        let repository = try requireRepository()
+        guard let current = form(formID) else { throw FormsServiceError.unavailable }
+        guard current.isArchived != isArchived else { return }
+        try await repository.save(CustomFormRules.archived(current, at: isArchived ? now() : nil))
+        apply(try await repository.customForms())
+    }
+
+    // MARK: - Drafts
+
+    /// Keeps what she wrote so far. Not a Pro check: what she already wrote is hers.
+    func keep(_ draft: CustomFormDraft) async throws {
+        try await requireRepository().save(draft)
+        drafts.removeAll { $0.id == draft.id }
+        drafts.append(draft)
+    }
+
+    /// She saved the form, discarded the draft, or left it as it was.
+    func forgetDraft(of formID: UUID) async throws {
+        try await requireRepository().deleteCustomFormDraft(formID: formID)
+        drafts.removeAll { $0.id == formID }
+    }
+
+    /// Sign-out: nothing she wrote stays in memory for the next account.
+    func clear() {
+        versions = []
+        forms = []
+        drafts = []
+        hasLoaded = false
+    }
+
+    // MARK: - Versions
 
     /// Marks a version as sent, before its first link is made (FORMS-B): from then on it is locked and a change saves
     /// the next version. Not a Pro check: the send itself is gated by `FormsAccess.canSend`.

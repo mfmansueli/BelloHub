@@ -5,14 +5,13 @@
 
 import SwiftUI
 
-/// One question of her form (FORMS-A), in the kit's sheet (D126): ✕ and "Question 2" at the top, the question, the
-/// answer type, Required, the answers (with a value per indicator when the form adds up points), Delete, and one
-/// "Save question" at the bottom. Changing the type keeps what still fits (CustomFormRules.withKind). Nothing reaches
-/// the form until she saves the question, and the form is stored only when she saves the form.
+/// One question: what it asks, the answer type, the answers with the points each adds, and whether it must be
+/// answered. What she writes is kept with the form's draft as she goes.
 struct FormQuestionEditorSheet: View {
     let number: Int?
     let scoresPoints: Bool
     let indicators: [FormIndicator]
+    let onChange: (CustomFormQuestion) -> Void
     let onSave: (CustomFormQuestion) -> Void
     /// Nil for a new question.
     let onDelete: (() -> Void)?
@@ -20,22 +19,25 @@ struct FormQuestionEditorSheet: View {
     @State private var question: CustomFormQuestion
     @State private var showsIssue = false
     @State private var asksDiscard = false
+    @State private var showsOrder = false
     @State private var removal: RemovalRequest<CustomFormQuestion>?
     private let original: CustomFormQuestion
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
-        question: CustomFormQuestion, number: Int?, scoresPoints: Bool, indicators: [FormIndicator],
-        onSave: @escaping (CustomFormQuestion) -> Void, onDelete: (() -> Void)?
+        edit: FormBuilderViewModel.QuestionEdit, scoresPoints: Bool, indicators: [FormIndicator],
+        onChange: @escaping (CustomFormQuestion) -> Void, onSave: @escaping (CustomFormQuestion) -> Void,
+        onDelete: (() -> Void)?
     ) {
-        self.number = number
+        number = edit.number
         self.scoresPoints = scoresPoints
         self.indicators = indicators
+        self.onChange = onChange
         self.onSave = onSave
         self.onDelete = onDelete
-        _question = State(initialValue: question)
-        original = question
+        _question = State(initialValue: edit.question)
+        original = edit.original
     }
 
     private var hasChanges: Bool { CustomFormRules.cleaned(question) != CustomFormRules.cleaned(original) }
@@ -46,56 +48,87 @@ struct FormQuestionEditorSheet: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    BelloNoteField(
-                        title: Text("formQuestion.field.text"), text: $question.text,
-                        prompt: "formQuestion.field.text.prompt", identifier: "formQuestion.textField"
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) {
+                    text
+                    kindChoice
+                    answers
+                    ToggleRow(
+                        title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
+                        subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
+                        isOn: $question.isRequired, identifier: "formQuestion.required"
                     )
-                    if problem == .noText { issueLine(.noText) }
+                    .belloCard()
+                    if onDelete != nil { deleteButton }
                 }
-                SegmentedChoiceRow(
-                    title: LocalizedStringResource("formQuestion.field.kind"),
-                    selection: Binding(
-                        get: { question.kind }, set: { question = CustomFormRules.withKind($0, question) }
-                    ),
-                    options: FormsWording.kinds, label: { FormsWording.kind($0).resolved(in: locale) },
-                    identifier: "formQuestion.kind"
-                )
-                ToggleRow(
-                    title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
-                    subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
-                    isOn: $question.isRequired, identifier: "formQuestion.required"
-                )
-                .belloCard()
-                answers
-                if onDelete != nil { deleteButton }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.md)
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
+            .scrollDismissesKeyboard(.interactively)
+            .background(Palette.bg)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
         }
-        .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .top, spacing: 0) { header }
-        .sheetPrimaryAction(Text("formQuestion.save"), identifier: "formQuestion.save", action: save)
-        .background(Palette.bg)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(hasChanges)
+        .onChange(of: question) { _, changed in onChange(changed) }
+        .belloSheet(isPresented: $showsOrder) {
+            FormOrderSheet(title: "formOrder.answers", rows: orderRows) { offsets, destination in
+                question.options = question.options.movingElements(at: offsets, to: destination)
+            }
+        }
     }
 
     // MARK: - Parts
 
-    private var header: some View {
-        SheetHeader(
-            titleText: title, closeLabel: "common.close", closeIdentifier: "formQuestion.close",
-            closeQuestion: DiscardChangesDialog(
-                isPresented: $asksDiscard, identifier: "formQuestion.discard", onDiscard: { dismiss() }
-            ),
-            onClose: { if hasChanges { asksDiscard = true } else { dismiss() } }
-        )
-        .padding(.bottom, Spacing.sm)
-        .background(Palette.bg)
+    /// The same chips as a record field's type (`FieldEditorSheet`), so the two editors read alike.
+    private var kindChoice: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("formQuestion.field.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout {
+                ForEach(FormsWording.kinds) { kind in
+                    Button { question = CustomFormRules.withKind(kind, question) } label: {
+                        Text(spoken: FormsWording.kind(kind), locale: locale)
+                    }
+                    .buttonStyle(.belloChip(selected: question.kind == kind))
+                    .accessibilityAddTraits(question.kind == kind ? .isSelected : [])
+                    .accessibilityIdentifier("formQuestion.kind.\(kind.rawValue)")
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("formQuestion.kind")
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(role: .close) { if hasChanges { asksDiscard = true } else { dismiss() } }
+                .accessibilityIdentifier("formQuestion.close")
+                .keyboardShortcut(.cancelAction)
+                .discardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "formQuestion.discard", onDiscard: { dismiss() }
+                )
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button(role: .confirm, action: save) { Text("formBuilder.save") }
+                .accessibilityIdentifier("formQuestion.save")
+                .keyboardShortcut(.defaultAction)
+        }
+    }
+
+    private var text: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            BelloNoteField(
+                title: Text("formQuestion.field.text"), text: $question.text,
+                prompt: "formQuestion.field.text.prompt", identifier: "formQuestion.textField"
+            )
+            if problem == .noText { issueLine(.noText) }
+        }
     }
 
     @ViewBuilder
@@ -103,18 +136,11 @@ struct FormQuestionEditorSheet: View {
         let counts = scoresPoints && question.kind.canScore
         if question.kind.hasOptions {
             VStack(alignment: .leading, spacing: Spacing.row) {
-                Text(counts ? answersValuesTitle : answersTitle)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityAddTraits(.isHeader)
-                ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
-                    FormOptionCard(
-                        option: binding(for: option.id), number: index + 1, isYesNo: question.kind == .yesNo,
-                        indicators: counts ? indicators : [],
-                        canDelete: question.kind.hasOwnOptions && question.options.count > 2,
-                        onDelete: { question.options.removeAll { $0.id == option.id } }
-                    )
-                }
+                SectionHeader(
+                    title: counts ? Text("formQuestion.section.answersValues") : Text("formQuestion.section.answers"),
+                    trailing: reorder, placement: .inline
+                )
+                options(counts: counts)
                 if let problem, problem != .noText { issueLine(problem) }
                 if question.kind.hasOwnOptions, question.options.count < CustomFormRules.maxOptions {
                     Button { question.options.append(FormOption(text: "")) } label: {
@@ -134,9 +160,31 @@ struct FormQuestionEditorSheet: View {
         }
     }
 
-    /// Keys, not Strings: a ternary of literals would be a String and show the key itself.
-    private var answersTitle: LocalizedStringKey { "formQuestion.section.answers" }
-    private var answersValuesTitle: LocalizedStringKey { "formQuestion.section.answersValues" }
+    private func options(counts: Bool) -> some View {
+        ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
+            FormOptionCard(
+                option: binding(for: option.id), number: index + 1, isYesNo: question.kind == .yesNo,
+                indicators: counts ? indicators : [],
+                canDelete: question.kind.hasOwnOptions && question.options.count > 2,
+                onDelete: { question.options.removeAll { $0.id == option.id } }
+            )
+        }
+    }
+
+    /// The fixed Yes and No keep their order.
+    private var reorder: SectionHeader.Trailing {
+        guard question.kind.hasOwnOptions, question.options.count > 1 else { return .none }
+        return .action(Text("formOrder.action"), identifier: "formQuestion.reorder") { showsOrder = true }
+    }
+
+    private var orderRows: [FormOrderSheet.Row] {
+        question.options.enumerated().map { index, option in
+            let number = index + 1
+            let fallback = LocalizedStringResource("formQuestion.answer.prompt", defaultValue: "Answer \(number)")
+            let words = option.text.trimmingCharacters(in: .whitespacesAndNewlines)
+            return FormOrderSheet.Row(id: option.id, title: words.isEmpty ? fallback.resolved(in: locale) : words)
+        }
+    }
 
     private var deleteButton: some View {
         Button { removal = .delete(original) } label: { Text("formQuestion.delete") }
