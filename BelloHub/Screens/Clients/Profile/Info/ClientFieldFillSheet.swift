@@ -51,7 +51,6 @@ struct ClientFieldFillSheet: View {
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
-            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("clientRecord.fillField.title"))
             .navigationBarTitleDisplayMode(.inline)
