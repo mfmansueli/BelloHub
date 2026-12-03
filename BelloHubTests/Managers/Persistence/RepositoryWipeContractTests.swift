@@ -41,6 +41,19 @@ struct RepositoryWipeContractTests {
         #expect(try await repository.registrationLedger().isEmpty)
     }
 
+    @Test("Deleting the account takes her fields, what she remembers, her forms, drafts, links and answers (M2)",
+          arguments: RepositoryFlavor.allCases)
+    func wipesWhatWave8Keeps(flavor: RepositoryFlavor) async throws {
+        let repository = try flavor.make(clock: fixture.clock)
+        let vault = FilledVault(at: fixture.clock.now)
+        try await vault.save(in: repository)
+        try await vault.expectWhole(in: repository)
+
+        try await repository.wipeEverything(.accountDeleted)
+
+        try await vault.expectGone(in: repository)
+    }
+
     @Test("After a wipe a new client registers as the first one again", arguments: RepositoryFlavor.allCases)
     func freshStart(flavor: RepositoryFlavor) async throws {
         let (repository, client) = try fixture.seeded(flavor)
