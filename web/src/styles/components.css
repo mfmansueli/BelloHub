@@ -128,6 +128,9 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .bm-front { fill: var(--action); }
 .bm-relief { fill: var(--sage); }
 
+/* License texts of other people (/legal/licenses): their own line breaks, and a long address may break anywhere. */
+.license-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+
 /* Form fields */
 .field { display: block; }
 .field > label, .field > .label, .legend { display: block; margin-block-end: 6px; padding-inline: 4px; font-weight: 600; font-size: var(--fs-callout); }

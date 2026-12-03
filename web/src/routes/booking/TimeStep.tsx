@@ -21,6 +21,7 @@ import { SlotChoices } from '../../components/SlotChoices';
 import { ErrorNotice, Notice } from '../../components/Feedback';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { WaitlistSheet } from './WaitlistSheet';
+import { preloadPhones } from '../../lib/phone/phones';
 import { useI18n } from '../../i18n';
 import {
   addDays,
@@ -51,6 +52,9 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug, 'service'), true);
   }, [redirect, profile.slug]);
+
+  // The next step has the phone field: its engine is here before she is.
+  useEffect(() => preloadPhones(draft.phoneCountry), [draft.phoneCountry]);
 
   const today = useMemo(() => zonedDateKey(Date.now(), zone), [zone]);
   const horizonEnd = useMemo(() => addDays(today, profile.booking.maxDaysAhead), [today, profile.booking.maxDaysAhead]);

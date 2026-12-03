@@ -30,6 +30,7 @@ import { YouStep } from '../routes/booking/YouStep';
 import { HelpPage } from '../routes/info/HelpPage';
 import { InfoLinks } from '../routes/info/InfoLinks';
 import { LegalPage } from '../routes/info/LegalPage';
+import { LicensesPage } from '../routes/info/LicensesPage';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { navigate, offerKeyOf, slugRoute, useRoute, type Route, type SlugStep } from './router';
@@ -128,6 +129,8 @@ function RouteView({ route }: { route: Route }): JSX.Element {
       return <LegalPage page={route.kind} />;
     case 'help':
       return <HelpPage />;
+    case 'licenses':
+      return <LicensesPage />;
     case 'notFound':
       return <NotFound />;
     case 'slug':

@@ -194,7 +194,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
     let file = join(distDirectory, requested);
     const isAsset = /\.[a-z0-9]+$/i.test(requested);
     if (!file.startsWith(distDirectory) || !existsSync(file) || statSync(file).isDirectory()) {
-      if (isAsset) {
+      // Hosting answers index.html with 200 for any missing file. The tests want a plain 404 for the build's own files,
+      // but the telephone data must survive what Hosting really does.
+      if (isAsset && !requested.startsWith('/phone/')) {
         response.writeHead(404, { 'Content-Type': 'text/plain' });
         response.end('not found');
         return;

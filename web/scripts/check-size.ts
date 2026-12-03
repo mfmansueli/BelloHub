@@ -3,6 +3,8 @@
 //   CSS                  <= 15 KB gzip
 //   the sealing chunk    <= 60 KB gzip   (hpke-js, loaded only when a sealed form is submitted)
 //   each language file   <= 15 KB gzip   (loaded on demand)
+//   the telephone engine <= 25 KB gzip   (loaded when a phone field is near)
+//   a phone screen       <= 30 KB gzip   (the engine and the biggest data file: what a phone field adds to a visit)
 // Exits 1 when any is over. Run after `vite build` (npm run build does).
 
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -46,7 +48,19 @@ const check = (label: string, bytes: number, budget: number): void => {
 
 check('initial JavaScript', initialJs, 80);
 check('CSS', css, 15);
+
+// The telephone engine is one lazy chunk, and the page that has no phone field never loads it.
+const engine = lazy.filter((chunk) => /^assets\/engine-/.test(chunk.name));
+const data = walk(join(dist, 'phone')).filter((file) => file.endsWith('.json'));
+const biggest = Math.max(0, ...data.map(gz));
+const engineBytes = engine.reduce((sum, chunk) => sum + chunk.bytes, 0);
+if (engine.length !== 1) problems.push(`telephone engine: ${engine.length} chunks, expected one`);
+if (data.length === 0) problems.push('telephone data: no file in dist/phone');
+check('telephone engine', engineBytes, 25);
+check('phone screen (engine and data)', engineBytes + biggest, 30);
+
 for (const chunk of lazy.sort((a, b) => b.bytes - a.bytes)) {
+  if (engine.includes(chunk)) continue;
   if (chunk.text.includes('bellohub/inbox/v1')) check(`sealing chunk (${chunk.name})`, chunk.bytes, 60);
   else if (/hpke|HKDF/i.test(chunk.text) && chunk.text.length > 20_000) check(`crypto library (${chunk.name})`, chunk.bytes, 60);
   else if (/^assets\/(pt-BR|pt-PT|es-MX|es-419|es|en|en-GB|it|fr|de|tr|id|hi|ar)-/.test(chunk.name)) check(`language or legal text (${chunk.name})`, chunk.bytes, 15);
