@@ -61,7 +61,7 @@ struct ClientEditBookingSection: View {
         guard let inbox else { return nil }
         let saved = viewModel.original.map { inbox.onlineBookingState(phone: $0.phoneE164) }
         return OnlineBookingSendState.shownOnEdit(
-            draftStopped: viewModel.draft.onlineBookingStopped, draftPhone: viewModel.draft.phone, saved: saved
+            draftStopped: viewModel.draft.onlineBookingStopped, draftPhone: viewModel.draft.phone.text, saved: saved
         )
     }
 

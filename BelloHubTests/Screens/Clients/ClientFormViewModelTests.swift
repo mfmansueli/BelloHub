@@ -24,8 +24,9 @@ struct ClientFormViewModelTests {
     private func fillValidContact(
         _ model: ClientFormViewModel, phone: String = "11 98123-4410", email: String = "ana@example.com"
     ) {
-        model.draft.phone = phone
-        model.draft.confirmPhone = phone
+        let country = model.rules.suggestedCountry
+        model.setPhone(.typed(phone, in: country))
+        model.draft.confirmPhone = .typed(phone, in: country)
         model.draft.email = email
         model.draft.confirmEmail = email
     }
@@ -73,8 +74,8 @@ struct ClientFormViewModelTests {
         await model.saveAsync()
         #expect(model.phoneFailure == .incomplete && registrar.registered.isEmpty)
 
-        model.draft.phone = "(11) 98123-4410"
-        model.draft.confirmPhone = "(11) 98123-4410"
+        model.draft.phone = .typed("(11) 98123-4410")
+        model.draft.confirmPhone = .typed("(11) 98123-4410")
         #expect(model.phoneFailure == nil)
         await model.saveAsync()
         #expect(registrar.registered.first?.phoneE164 == "+5511981234410")
@@ -147,12 +148,12 @@ struct ClientFormViewModelTests {
         await model.saveAsync()
         #expect(model.duplicateNotice == existing && model.finish == nil)
 
-        model.draft.phone = "+5511981234411"
-        model.draft.confirmPhone = "+5511981234411"
+        model.draft.phone = .typed("+5511981234411")
+        model.draft.confirmPhone = .typed("+5511981234411")
         #expect(model.duplicateNotice == nil)
 
-        model.draft.phone = "+5511981234410"
-        model.draft.confirmPhone = "+5511981234410"
+        model.draft.phone = .typed("+5511981234410")
+        model.draft.confirmPhone = .typed("+5511981234410")
         #expect(model.duplicateNotice == existing, "the same number brings the notice back")
     }
 

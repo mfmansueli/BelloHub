@@ -139,7 +139,9 @@ struct SignInView: View {
                     .fieldBorder(focused: focus == .phone, error: phoneHasError, in: fieldShape)
                     .accessibilityIdentifier("signIn.phoneField")
             }
-            if let problem = PhoneFailureText.key(viewModel.phoneProblem) {
+            if let problem = PhoneFailureText.resource(
+                viewModel.phoneProblem, country: viewModel.region.code, locale: locale
+            ) {
                 Text(problem).font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("signIn.phoneError")
             } else if let error = viewModel.authError {

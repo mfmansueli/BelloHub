@@ -36,6 +36,7 @@ struct HelpView: View {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     questions
                     contact
+                    licenses
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.top, Spacing.md)
@@ -119,6 +120,18 @@ struct HelpView: View {
                 AccessibilityFeedbackRow { subject, body in mail(subject: subject, body: body) }
                 problemReports
             }
+        }
+    }
+
+    private var licenses: some View {
+        ListCard(dividerInset: 72) {
+            NavigationLink { SoftwareLicensesView() } label: {
+                SettingsRow(
+                    icon: .document, tint: .neutral, title: Text("help.licenses.title"), showsChevron: true
+                )
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityIdentifier("help.licensesButton")
         }
     }
 

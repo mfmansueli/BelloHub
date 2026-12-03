@@ -91,11 +91,11 @@
       return { goo: 54 * (1 - span(p, 0.7, 0.97)), done: span(p, 0.84, 1), white, drops };
     }
   };
-  function soften(v, M, r, tmp) {
+  function soften(v, W, H, r, tmp) {
     const n = 2 * r + 1;
     for (let k = 0; k < 2; k++) {
-      for (let y = 0; y < M; y++) { let s = 0, o = y * M; for (let x = -r; x < M; x++) { if (x + r < M) s += v[o + x + r]; if (x - r - 1 >= 0) s -= v[o + x - r - 1]; if (x >= 0) tmp[o + x] = s / n; } }
-      for (let x = 0; x < M; x++) { let s = 0; for (let y = -r; y < M; y++) { if (y + r < M) s += tmp[(y + r) * M + x]; if (y - r - 1 >= 0) s -= tmp[(y - r - 1) * M + x]; if (y >= 0) v[y * M + x] = s / n; } }
+      for (let y = 0; y < H; y++) { let s = 0, o = y * W; for (let x = -r; x < W; x++) { if (x + r < W) s += v[o + x + r]; if (x - r - 1 >= 0) s -= v[o + x - r - 1]; if (x >= 0) tmp[o + x] = s / n; } }
+      for (let x = 0; x < W; x++) { let s = 0; for (let y = -r; y < H; y++) { if (y + r < H) s += tmp[(y + r) * W + x]; if (y - r - 1 >= 0) s -= tmp[(y - r - 1) * W + x]; if (y >= 0) v[y * W + x] = s / n; } }
     }
   }
   function sheet(M) { const c = document.createElement('canvas'); c.width = c.height = M; const g = c.getContext('2d', { willReadFrequently: true }); return { M, c, g, v: new Float32Array(M * M), tmp: new Float32Array(M * M), out: g.createImageData(M, M) }; }
@@ -106,7 +106,7 @@
     let d = g.getImageData(0, 0, M, M).data; for (let i = 0; i < v.length; i++) v[i] = d[i * 4 + 3] / 255;
     if (o.done > 0) { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, M, M); g.setTransform(s, 0, 0, s, -LO * s, -LO * s); g.drawImage(art.front, 0, 0); d = g.getImageData(0, 0, M, M).data; for (let i = 0; i < v.length; i++) v[i] += (d[i * 4 + 3] / 255 - v[i]) * o.done; }
     const r = Math.round(Math.max(o.goo, o.done > 0 ? 22 * Math.sin(Math.PI * Math.min(0.5 + o.done / 2, 1)) : 0) * s * 0.7);
-    if (r > 0) soften(v, M, r, S.tmp);
+    if (r > 0) soften(v, M, M, r, S.tmp);
     const gain = 1 + r * 1.5;
     for (let j = 0, i = 0; j < M; j++) for (let n = 0; n < M; n++, i++) {
       const al = clamp(0.5 + (v[i] - 0.5) * gain), q = i * 4; data[q + 3] = al * 255; if (al <= 0) continue;
@@ -118,22 +118,27 @@
   }
 
   // The name, in the app's own letter. Each letter comes out from under the icon as a fat round drop and slims down.
-  const FONT = 'd09GMgABAAAAAAXIAA8AAAAAC0QAAAVtAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4E6HCoGYD9TVEFUgRQAbBEICoh0h0wBNgIkAyQLFAAEIAWFKAcgDAcbhAkgHoexY/qByLVSB4da8p//Nu3c92aQCVGnalDTqBKoGJY4BNuWKtTVFsiK/an+NTxf3d6/nZsTP9KEI8giyDSkJt7+BwiHvbSmtsCqL1wpsmBkbZ37XgFJIQ9JzVZOOAZFIMkIYGHIbXJCThk3nSqmKGel0lFisJej36TdEARAQmcaLCevRIeIZqPbhggIAPBy6NRkddqgAK4EBLCQqDCUgDeoXj0ZRLiURpaBwIgMrCFK8jkEUEgOokcfJi5etqvutKTedrjAv6Z/iIAYJ5wDsCWcCbsFzciCSxNuQc2hA+5BzbMOfWSAsjMzAiAA4I/EmQDUOAgEBUQAcQQAIzF7q2sWAfhjzhciBppRV+8mAjOUlxUTB/9dzg0pEQIUSNNfDgYAFIN1AJoB6zYlTLFwQ3IaOEAJZQB8gLkoKRHA/N4AIjNwWSEOkvdbxgNiROFgUMtSwMSqmZ2nhfRP8L7XNx2wzw7bbIzgL4pA7e1FAiAoAQAxgHCA/ABjAABAAAAAAAMHA4HAwLokCd27p2T06h4V1anjbF9AilixhfyJhqNHabZ/S1f9FvJvDQtfGQzCFwhIQ+KjbRKFrWxrI38oJEle3/GwxHubohF1+g53qdkM3yZJ1Yl+RL66IOJ0hw7BC43OvnSbYPhEcrRSiADeRPNWED5zkxPa2sKU1awI6budD048IxmY7dskRVD4SjT9AfjW7QZ/rQOBmmCI/D1qZ3t9m+NzN+tBJIT8ATgNs/l6lVu9bc7Qhxi6AKMmOKWdSCybDFn7CWwYgyAuMWZE/NDmb6d4QNWW/27+6hOymWyfXqWNjIHIVT9X6VX7RZ4ltN34aF54zj29btvD8Sty1nym924d9927mO8MnxSPWG12Tzp9YHpjHcTe8RdSDk9bUpm/ftr6M6dR+SRFJzn1ql4xetU+GdOKv4taBnbHVFU8QpXWYYnJNSwN50T3Vmlzh63kXx0x/02ItqtVHZwC1wkQjbJceYGg5TxLLS90TOdibsRvO4onLMurbjxcP+X+4vX1bddneC0LK7vnyH+uy8vPdRiy7uxYOeyyeXyWxj4S2i0pjkuNUXujYk5ZjhWNnVjZ/4D3zen3q2rXuCSToCGmFWVTzZv211hnXm6yPl60qi50e6avZe+08UcR/96EuER158KxCi1nWmEuy2ZcN33rgzNhEHuJOy0yvrn+p27nm2VLPC9fORf5nzhbXy5ZmjrlS09Ytj9bnNDS8Xnkusj1Jbcd4/NleeN89vTnEWsiV5fdcUzE+Yz5ok1WI8/vimn6ywhCVhyqOvNAQJEU/u3ArzuhVMQUxT0VG6fpDQV9Jnf9KWN5X8vEPQV5Fv9sAMCYGwSAgCW/ZC2fFjnyXwWXvwOAL29dHAUA3w/ZUg7e/sv0iU8AyMAAAAS8LK3iSwADSW1A8D9CyX+AJbmA8Dvy5ksU11fgXI+uaUOfCqJX/U+NACihwwEAhHFUlCfgIEEJYA/wCIQoe4AhAmeAY7BbIKCzv0CEJgkCGTqmQIiApDQCQUULgCEqa4BDoj3EGOoxYiz1AiQgKrcgESp6dbkkSPQZstm18nJqUKeem5pG/8unpksSrXvlcTLysDGzcg1iBceukRWV7WocD7d6dk5Iurs6Dba7h0lfZnYt+rUhWr6zk5mRi5WbVyurfkTj97BkFas6262ZkdMAffW/rXyEGtl0Rhwd+ximlVtWWXuzJhBVPVoNC+hZv8r0Dexs1GTlk5gMMThY3/6MBhpgCrWhPIU1MCebqVU/1s9iZWDd/o7V7Gq52doEXAwSOjbxGmCggSdWrT7t1KoM0AsWKORuj2gMVVv+ZUY2HACAjwEaXnqN2hdPWA0AAA==', NAME = 'Bello Hub', SIZE_PT = 218;
+  const FONT = 'd09GMgABAAAAAAXYAA8AAAAACxwAAAV/AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG4E6HCoGYD9TVEFUfgBsEQgKiHSHTAE2AiQDJAsUAAQgBYUSByAMBxtYCSCuBuzGMSNBeAgXfdXevrUqGbZfHXFMW5UI4Pvz/TkXQSEzecuKu/YDxJHe97PBkZXAvBwEdaA+i0b++f2954tJa7txRrPzA1WHloTSlMqeHkNigUZcKwraWjt9nx/kcKCfDvSnZ1EgkATclraKkkTDiBI/+PsfIBz2/xxLvUw7zP+OTuDs9Mwq/jvKxIja2vZmE+ugCm/Q1ulsExwID5ims2Qe3uLP4LCUwvbYLQWU0oQmbMgwBw9or1mYkQRtCTwc2lYvTUuCKkBSIgqJORxD3qHTsMpSrtZBJhJEjTAS1IOyWCKEs0J7/ckRD6/ZjDxtoN9OT+Ivw78SaZXkBpwJFxLdo1M0iKsHf+rUwR4AD0AysxP/ReSbRAuBAPEjqQs0gAuCnBRV4OgDW78hPQ8Bk8dTHggTti+PyUBINH28kz3CxSu3hCYgYYSMWlRhgihUBoCaQCQmVAMABSKJKNQAFLD/fyJCPAAGExJm3LQSHrhIA5Z24CgihVU2HP4J/v8D/99t6JoSBe4PgsAHKY8gDyoBZQlFogiQAIjEIkEQiZrWSFq0qFWvdYsKFRo32l14YmsfOIOK1a8vn0f54hnZqzOoeJa97MFXnyF95am+GJ8ts6HSB19/zWWvvdTrOwuz7MBZ8bx45hYmZS5PQ+EUWxklxTTaXZzSZVdElYtLJmAnNbZ7p0cHTbt1+UQX27QDh0+YOEvS7myA0OuvNyaruXnNS+7GV3fs5pX8ksJ4uVD2oOmAwBOkefSudQp814RecplGdZBb0im4eXoefRPC9gg9Mb9fX7nVW4y/K9/vxZMzLp/jCkJpmUqpGZCRn+WqJA4mwyXNoGoP8Uva72PX/7u/K4MhMcuNUzm0KlT6rfXPpPjeV3PxkMz7Oz/ZSmZITO+xd31k8xuvvG7rj6/3Z2TZGR9anO6/MBYcFw2lBtVfqXM8ZJUL1RzUsjgPk8+J9OpuHcOp3GhKmf1scUrma+YiYX5wCodmnbJSZet0SrFzBWbMsgjJNmU7n1aiWyzpCOt/ReWld0C68iZ3t3YyWZqBdEbWK0cpDomJwQMR42QJkV1e8Yev0X6N9p7xU7FBB9Kxb5bkRVa5KQ7v9Q+3Tdukellu99QbPCz1sdTe0I/WQ+Xqz5QTKl9YqXPV4ikHc39XjQt3XM9r5KYU9pAqnaN4SErOXdI+5hmVtxYfdcIV87K1LGk0xGcaqnW9Q7q37PJDPWRN4EMyhYl1jE/dWH2wi9J6013W4OSSsvPM9FuLzKtrVJWdpaVeaUJPfWz29KI16btW4okKXv7Y2K00L5qkMr7rRZ4of1/+0PjtNB94beqnsVnvHCPVVhXQJa3WGV9X2fsnqJuSkuUr9XinHiuYp9LGIow+UfpcV6Sx87x8aJW5zf+amH70nGFbRmR5EQD6FwQEcqNv/xrMbfxrNc6+AHj7njUB4PPuuQJK/7/0Nn0MyIhA4LH4GekbSuqkBwX+S+TjL5DBESS/203fOIw/KcWLDYUPTcUfGU8yGkLIm6IAAj+rvLvEQpLHOf5CUMEQRMq5DmLdbEGiiV+Q6hSqyTMahRFKgRphFQRlQglEKoQjECsVzhErU6+AanjCTVAdR3jIVoN28+esU6g8Og6DZUI0qZ/84jxAInUURYexyAgU40V0ESt4lKHsMAsWE0uhU1LyonF2uAU3IZxCMilDJL+zjoAxUEweFWWy0fTDdpMzFIZFhNFNU6X+s3EjntZdWH23jjOQwrRWNjdBIFHRZPQJXqEuZX6OQoaalfrDLdINtlddqDkaAlvjMSTkEBeJEHccH+UadftbzyloJlkmaLgeoVTgOcdedkB1BPcnhbtMFMXx7EZ/GUZWAP57xQwvviP87yMOAwA=', NAME = 'Bello Hub', SIZE_PT = 264;
   const NAMED = { full: { from: 2.62, length: 4.8 }, short: { from: 0.86, length: 2.4 } };
-  let nameSheet = null;
   function placeName(g) { g.font = '500 ' + SIZE_PT + 'px BelloName'; const tr = -0.015 * SIZE_PT; const xs = []; let w = 0; for (let i = 0; i < NAME.length; i++) { xs.push(g.measureText(NAME.slice(0, i)).width + tr * i); w = g.measureText(NAME.slice(0, i + 1)).width + tr * i; } return { xs, w }; }
-  function drawName(g, t, from, ink, ground) {
-    const SW = 1400, SH = 620, M = 0.7; nameSheet = nameSheet || (() => { const c = document.createElement('canvas'); c.width = SW * M; c.height = SH * M; return { c, g: c.getContext('2d', { willReadFrequently: true }) }; })();
-    const a = nameSheet.g; a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, SW * M, SH * M); a.scale(M, M); a.lineJoin = a.lineCap = 'round'; a.fillStyle = a.strokeStyle = ink;
-    const { xs, w } = placeName(a), x0 = (SW - w) / 2, base = 420; a.textBaseline = 'alphabetic';
-    for (let i = 0; i < NAME.length; i++) {
-      if (NAME[i] === ' ') continue; const p = span(t, from + 0.045 * i, from + 0.045 * i + 0.8); if (p <= 0) continue;
-      const k = spring(p), fat = 1 - inOut(span(p, 0.05, 0.62)), cw = a.measureText(NAME[i]).width, cx = x0 + xs[i] + cw / 2, mid = base - SIZE_PT * 0.3, sc = 0.18 + 0.82 * k;
-      a.save(); a.translate(cx, mid - 235 * (1 - out(span(p, 0, 0.7)))); a.scale(sc, sc); a.translate(-cw / 2, SIZE_PT * 0.3);
-      if (fat > 0.01) { a.lineWidth = 74 * fat; a.strokeText(NAME[i], 0, 0); } a.fillText(NAME[i], 0, 0); a.restore();
-    }
-    g.drawImage(nameSheet.c, N / 2 - SW / 2, 0, SW, SH);
-    return base;
+  // One round drop comes out from under the icon, stretches and slims down into the name.
+  const NW = 1500, NH = 560, LM = 0.7; let nameSheet = null;
+  function nameShape(pill, fat, r, ink) {
+    const W = Math.round(NW * LM), H = Math.round(NH * LM);
+    const S = nameSheet = nameSheet || (() => { const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true }); return { c, g, v: new Float32Array(W * H), tmp: new Float32Array(W * H), out: g.createImageData(W, H) }; })();
+    const g = S.g; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(LM, 0, 0, LM, W / 2, H / 2 + SIZE_PT * 0.3 * LM); g.fillStyle = g.strokeStyle = '#fff'; g.lineJoin = g.lineCap = 'round'; const { w } = placeName(g); if (pill > 1) { g.lineWidth = pill; g.beginPath(); const e = Math.max(0, w / 2 + 34 - pill / 2); g.moveTo(-e, -SIZE_PT * 0.36); g.lineTo(e, -SIZE_PT * 0.36); g.stroke(); } if (fat < 900) writeName(g, fat);
+    const d = g.getImageData(0, 0, W, H).data; for (let i = 0; i < S.v.length; i++) S.v[i] = d[i * 4 + 3] / 255;
+    if (r > 0) soften(S.v, W, H, r, S.tmp);
+    const gain = 1 + r * 1.4, [c0, c1, c2] = rgb(ink), o = S.out.data; for (let i = 0; i < S.v.length; i++) { const k = i * 4; o[k] = c0; o[k + 1] = c1; o[k + 2] = c2; o[k + 3] = clamp(0.5 + (S.v[i] - 0.5) * gain) * 255; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(S.out, 0, 0); return S.c;
+  }
+  function writeName(g, fat) { const { xs, w } = placeName(g); g.textBaseline = 'alphabetic'; for (let i = 0; i < NAME.length; i++) { if (fat > 0.5) { g.lineWidth = fat; g.strokeText(NAME[i], xs[i] - w / 2, 0); } g.fillText(NAME[i], xs[i] - w / 2, 0); } }
+  function drawName(g, t, from, ink) {
+    const p = span(t, from, from + 1.15); if (p <= 0) return;
+    const q = soft(span(p, 0.14, 0.78)), grow = spring(span(p, 0, 0.8)), sx = 0.14 + 0.86 * grow, sy = 0.42 + 0.58 * soft(span(p, 0.04, 0.6));
+    g.save(); g.translate(0, -230 * (1 - spring(span(p, 0, 0.7)))); g.scale(sx, sy);
+    if (q >= 1) { g.fillStyle = ink; writeName(g, 0); } else g.drawImage(nameShape(250 * (1 - inOut(span(q, 0, 0.62))), 64 * (1 - q), Math.round(34 * LM * (1 - q)), ink), -NW / 2, -NH / 2 - SIZE_PT * 0.3, NW, NH);
+    g.restore();
   }
 
   function draw(g, W, H, t, art, opt) {
@@ -147,8 +152,8 @@
     const breathe = 1 + 0.035 * Math.sin(Math.PI * settle) * (1 - settle * 0.3);
     const nameInk = opt.nameColor || (ground === 'light' ? '#1A1A1A' : IVORY);
     // The icon goes up and the name is born under it: the two together stay centred.
-    const cy = H / 2 - 150 * s * lift;
-    if (named && t > named.from) { g.save(); g.translate(W / 2, cy); g.scale(s, s); g.translate(-N / 2, 512 + 64 - 236 + 0); drawName(g, t, named.from, nameInk); g.restore(); }
+    const cy = H / 2 - 178 * s * lift;
+    if (named && t > named.from) { g.save(); g.translate(W / 2, cy); g.scale(s, s); g.translate(0, 512 + 300); drawName(g, t, named.from, nameInk); g.restore(); }
     g.translate(W / 2, cy); g.scale(s * breathe, s * breathe); g.translate(-N / 2, -N / 2);
     const orange = inOut(span(t, T.orange[0], T.orange[1])), grow = inOut(span(t, T.grow[0], T.grow[1])), relief = back(span(t, T.relief[0], T.relief[1]));
     const line = opt.lineColor || (ground === 'light' ? '#E84A10' : IVORY);

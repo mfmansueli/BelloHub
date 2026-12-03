@@ -26,7 +26,12 @@ final class OnboardingViewModel {
     private(set) var errorMessage: String?
     private(set) var result: OnboardingResult?
     /// Why the "WhatsApp for clients" number cannot be right; set when she tries to continue, cleared as she types.
-    private(set) var clientWhatsAppFailure: PhoneFailureReason?
+    /// Set only by +WhatsApp, like the two after it.
+    var clientWhatsAppFailure: PhoneFailureReason?
+    /// Counts the times she tried to continue with it, so the field takes the focus.
+    var clientWhatsAppFocusRequest = 0
+    /// The field's value for the draft it was made from: each redraw would ask the phone engine again.
+    @ObservationIgnored var shownClientWhatsApp: PhoneFieldValue?
     /// ENTRY-05: the server already knows this account (a reinstall or a new iPhone): About you says welcome back.
     /// Set only by `checkAccountAsync()` (+Returning), which needs it settable outside this file.
     var returningAccount: AccountInfo?
@@ -46,7 +51,8 @@ final class OnboardingViewModel {
     /// How she signed in: Back on About you asks "Use another Apple ID?" or "Use another phone number?".
     let signInMethod: SignInMethod?
     let regions: RegionCatalog
-    private let phones: any PhoneParsing
+    /// The rules of the WhatsApp field (+WhatsApp).
+    let phoneEditor: PhoneFieldEditor
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
     let now: @Sendable () -> Date
@@ -95,7 +101,7 @@ final class OnboardingViewModel {
         self.catalog = catalog
         self.profile = profile
         self.regions = regions
-        self.phones = phones
+        self.phoneEditor = PhoneFieldEditor(phones: phones, purpose: .business)
         self.progress = progress
         self.bookingSetup = bookingSetup
         self.signInPhone = signInPhone
@@ -109,6 +115,7 @@ final class OnboardingViewModel {
         self.accountCheck = accountCheck
         self.slugCheck = slugCheck
         self.iCloudSync = iCloudSync
+        keepCountryOfOldWhatsApp()
     }
 
     // MARK: - Navigation
@@ -156,71 +163,6 @@ final class OnboardingViewModel {
         )
         if let location = changed.location, location.countryCode != preset.code { changed.location = nil }
         draft = changed
-    }
-
-    // MARK: - WhatsApp for clients
-
-    /// What the field shows: what she typed, else her sign-in phone written the national way (its country is in the
-    /// code menu beside it), else nothing.
-    var clientWhatsAppText: String {
-        if let typed = draft.clientWhatsApp { return typed }
-        guard let signInPhone else { return "" }
-        let formatter = PhoneFormatter(phones: phones)
-        // With no such country in the code menu the national form would be read in another country.
-        return signInPhoneRegion == nil ? formatter.international(signInPhone) : formatter.national(signInPhone)
-    }
-
-    /// The country of the number (the code menu): hers when she chose one, else her sign-in phone's, else her business
-    /// region's.
-    var whatsAppRegion: RegionPreset? {
-        if let chosen = regions.preset(for: draft.clientWhatsAppRegionCode) { return chosen }
-        if draft.clientWhatsApp == nil, let signInPhoneRegion { return signInPhoneRegion }
-        return region
-    }
-
-    private var signInPhoneRegion: RegionPreset? {
-        signInPhone.flatMap { regions.preset(matchingInternationalDigits: String($0.dropFirst())) }
-    }
-
-    func setClientWhatsApp(_ text: String) {
-        // Typing over her sign-in phone keeps its country in the code menu.
-        if draft.clientWhatsApp == nil, draft.clientWhatsAppRegionCode == nil, signInPhone != nil {
-            draft.clientWhatsAppRegionCode = whatsAppRegion?.code
-        }
-        draft.clientWhatsApp = text
-        clientWhatsAppFailure = nil
-    }
-
-    func setWhatsAppRegion(_ preset: RegionPreset) {
-        if draft.clientWhatsApp == nil, signInPhone != nil { draft.clientWhatsApp = clientWhatsAppText }
-        draft.clientWhatsAppRegionCode = preset.code
-        clientWhatsAppFailure = nil
-    }
-
-    /// The number in E.164 in her business region, or why it cannot be right. Empty is fine: the field is optional.
-    private var normalizedClientWhatsApp: Result<String, PhoneFailureReason>? {
-        guard let typed = draft.clientWhatsApp, !typed.trimmingCharacters(in: .whitespaces).isEmpty,
-              let whatsAppRegion else { return nil }
-        return PhoneNormalizer(phones: phones).normalize(typed, country: whatsAppRegion.code, purpose: .business)
-    }
-
-    /// False (with the reason on the field) when she typed a number that cannot be right.
-    private func checkClientWhatsApp() -> Bool {
-        if case .failure(let reason) = normalizedClientWhatsApp {
-            clientWhatsAppFailure = reason
-            return false
-        }
-        clientWhatsAppFailure = nil
-        return true
-    }
-
-    /// What goes into her booking setup (`ClientWhatsApp.setupChoice`); nil stores nothing.
-    var clientWhatsAppChoice: String? {
-        var normalized: String?
-        if case .success(let e164) = normalizedClientWhatsApp { normalized = e164 }
-        return ClientWhatsApp.setupChoice(
-            typed: draft.clientWhatsApp, normalized: normalized, signInPhone: signInPhone
-        )
     }
 
     // MARK: - Profession
@@ -280,6 +222,8 @@ final class OnboardingViewModel {
     /// Saves everything the setup collected. After a failure she stays on the screen and can try again.
     func finishAsync() async {
         guard !isSaving else { return }
+        // A number kept from an older setup may not pass any more: she sees why instead of losing it in silence.
+        guard checkClientWhatsApp() else { return goBack(to: .about) }
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }

@@ -35,7 +35,7 @@ struct ClientWhatsAppViewModelToastTests {
     func announces() async throws {
         let rig = try await make()
         let (model, probe, _) = (rig.model, rig.probe, rig.service)
-        model.number = "(11) 97777-1234"
+        model.edit(.typed("(11) 97777-1234"))
         await model.saveAsync()
         #expect(model.didSave && probe.spoken == [BookingSettingsToast.whatsAppSaved.message])
         await model.hideAsync()
@@ -46,7 +46,7 @@ struct ClientWhatsAppViewModelToastTests {
     func noPhoneRules() async throws {
         let rig = try await make(phones: FakePhoneParsing())
         let (model, probe, service) = (rig.model, rig.probe, rig.service)
-        model.number = "(11) 97777-1234"
+        model.edit(.typed("(11) 97777-1234"))
         await model.saveAsync()
         #expect(!model.didSave && service.setup.clientWhatsAppE164 == nil)
         #expect(probe.kind == .problem && probe.message == BookingSettingsToast.whatsAppNotSaved.message)
@@ -56,7 +56,7 @@ struct ClientWhatsAppViewModelToastTests {
     func wrongNumber() async throws {
         let rig = try await make()
         let (model, probe, _) = (rig.model, rig.probe, rig.service)
-        model.number = "123"
+        model.edit(.typed("123"))
         await model.saveAsync()
         #expect(model.failure == .incomplete && probe.spoken.isEmpty)
     }
