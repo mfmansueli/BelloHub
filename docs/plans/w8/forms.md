@@ -99,3 +99,114 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 | 13L | Árabe: página do formulário: O voltar fica à direita. O texto do formulário é o que você escreveu. | new | | | to do |
 | 13M | Árabe: a resposta: A barra enche da direita para a esquerda. Texto de exemplo, a tradução decide. | refined | | | to do |
 | 12F | Pagar na App Store: A mesma tela da App Store (SY-15). Depois de assinar, você volta para o envio. | kept | | | to do |
+
+## Requirements
+
+| Code | What it asks | Kind | Where | Proof | Status |
+|---|---|---|---|---|---|
+| F4.1 | More says what each row is for | refined | MoreView.swift |  | to do |
+| F4.4 | One answer opens; several open the filtered history; one review state | refined | ClientNewsLine.swift, FormResponseService.swift | FormResponseServiceTests, ClientNewsTests, FormAnswerReviewUITests | to do |
+| F5a.4 | Library: her forms first, + with templates, health form apart | refined | FormsLibraryList.swift | FormsLibraryViewModelTests, FormsUITests | to do |
+| F5a.5 | A saved form has its own page | new | FormPageContentView.swift | FormPageViewModelTests, FormPageUITests | to do |
+| F5a.6 | Builder: one Save, nested editors that keep what she typed | refined | FormBuilderViewModel+Draft.swift | FormBuilderDraftTests | to do |
+| F5a.7 | Send: who, which form, create or reuse, one share action | refined | FormSendContentView.swift | FormSendViewModelTests, FormSendUITests | to do |
+| F5a.8 | Answer: person, form, date, state, result, answers, comparison, note | refined | FormResponseReviewContentView.swift | FormReviewContentTests, FormAnswerReviewUITests | to do |
+| F6.1 | Edit, test, send and answers are separate and clear | new | FormPageContentView.swift, FormActionItems.swift | FormPageUITests | to do |
+| F6.2 | A failed count is never zero | new | FormResponseService.swift | FormResponseServiceTests | to do |
+| F6.3 | Duplicate and archive or restore, no answers copied or deleted | new | CustomFormRules.swift, FormsService.swift | CustomFormCopiesTests, FormsServiceTests, FormPageUITests | to do |
+| F6.4 | Start from Blank or one template of her profession | refined | FormTemplateMenuItems.swift | FormsLibraryViewModelTests, FormsUITests | to do |
+| F6.5 | Loading, empty, archived and read-only states | refined | FormsLibraryContentView.swift, ArchivedFormsContentView.swift | FormsLibraryViewModelTests, FormsSnapshotTests | to do |
+| F7.1 | Reorder questions and answers, ids kept, accessible | new | FormOrderSheet.swift, FormBuilderRules.swift | FormBuilderRulesTests | to do |
+| F7.2 | Question save and form save are understandable | refined | FormBuilderViewModel.swift | FormBuilderDraftTests | to do |
+| F7.3 | Saving and sending have different readiness | refined | CustomFormRules.swift | CustomFormSaveRulesTests | to do |
+| F7.4 | First save can go on to Send; saving alone sends nothing | new | FormSavedView.swift, FormsHost.swift | FormsHostTests, FormsUITests | to do |
+| F7.5 | Optional points appear step by step | refined | FormBuilderPointsSection.swift | FormBuilderRulesTests | to do |
+| F7.6 | Neutral ranges; a range nobody reaches is said before sending | new | FormRangeCard.swift, CustomFormRules.swift | CustomFormSaveRulesTests | to do |
+| F7.7 | A used version stays; the consequence is shown before saving | refined | FormBuilderNotices.swift | FormBuilderViewModelTests, CustomFormRulesTests | to do |
+| F7.8 | Her own words are not translated by the app language | kept | CustomForm.swift | FormsEncryptionTests | to do |
+| F8.1 | Interactive test from PublicForm with the client checks | new | FormTestRun.swift | FormTestRunTests, PublicFormTests, FormsUITests | to do |
+| F8.2 | Test result with the real scoring and where points came from | new | FormTestResultView.swift | FormTestRunTests | to do |
+| F9.1 | From the form: choose who, same send flow | new | FormSendClientStep.swift | FormSendViewModelTests, FormSendUITests | to do |
+| F9.2 | What is missing has its button; form and client stay | refined | FormSendProblemNotice.swift | FormSendViewModelTests | to do |
+| F9.3 | Busy at the tap; a timeout reconciles with the same id | refined | FormLinkService.swift | FormLinkServiceTests | to do |
+| F9.4 | Created, copied, shared, waiting, answered, expired, ending, ended are distinct | refined | FormLinkStep.swift | FormLinkStepTests, FormSendUITests | to do |
+| F9.5 | Turning off is pending until the server confirms | new | FormLinkService.swift, FormLinkRules.swift | FormLinkServiceTests | to do |
+| F9.6 | When Pro ends, links and answers stay; renewing brings create, edit, send back | refined | FormsAccess.swift, FormsHost.swift | FormsAccessTests, FormsHostTests, FormPageUITests | to do |
+| F9.7 | An ended link offers the next link, not a fabricated answer | refined | FormLinkStatusView.swift | FormSendViewModelTests | to do |
+| F10.1 | The page says who sent it, the form title, the progress, what is required and how to fix an error | kept | CustomFormPage.tsx | form-link.spec.ts; pictures board-4A to board-4D | to do |
+| F10.2 | Keyboard, number typing in each language, screen reader focus | kept | CustomFormPage.tsx | form-link.spec.ts (keyboard, Arabic digits) | to do |
+| F10.3 | Answers stay in memory only | kept | CustomFormPage.tsx | form-link.spec.ts | to do |
+| F10.4 | Expired, cancelled, answered and no connection each say what to do | refined | CustomFormPage.tsx, useBringIntoView.ts | form-link.spec.ts, form-boards.spec.ts; MailboxFormLinkTests | to do |
+| F10.5 | Sealed before it leaves; only the public form is published | kept | PublicForm.swift | FormsEncryptionTests, MailboxFormLinkTests | to do |
+| F11.1 | Summary, then answers and the optional sum | refined | FormReviewResults.swift | FormReviewContentTests | to do |
+| F11.2 | No, partial or missing-version comparison is explained | new | FormComparisonGap.swift, FormCompareSheet.swift | FormReviewContentTests | to do |
+| F11.3 | Opening a list marks nothing; notes survive a failed save | refined | FormResponseReviewViewModel.swift | FormResponseReviewViewModelTests, FormAnswerReviewUITests | to do |
+| F11.4 | Update a field: pick, before and after, create if none | refined | FormRememberSheet.swift | FormResponseReviewViewModelTests, FormFieldFitTests | to do |
+| F11.5 | Field and trail in one atomic write | new | FormFieldUpdate.swift | FormFieldUpdateAtomicityTests | to do |
+| F11.6 | Dates, earlier values, original answers and version stay | kept | FormResponse.swift | FormResponseRulesTests, FormsUpgradeTests | to do |
+| F13.2 | Safe saves, paired write, honest cancel, unknown counts, stable retries | new | FormLinkService.swift, FormResponseService.swift | FormFieldUpdateAtomicityTests, FormLinkServiceTests, FormResponseServiceTests | to do |
+| F13.4 | Library life cycle and from saved to sent | new | FormPageView.swift, FormSendSheet.swift | FormPageViewModelTests, FormSendViewModelTests | to do |
+| F13.5 | Reorder, draft recovery, test mode | new | FormBuilderView.swift, FormTestRun.swift | FormBuilderDraftTests, FormTestRunTests | to do |
+| F13.6 | Answer to field, where a value came from, honest comparison | new | FormResponseReviewViewModel.swift, FormRememberedSource.swift | FormResponseReviewViewModelTests, FormFieldFitTests | to do |
+| F13.7 | Browser link, no connection, Pro changes | refined | useBringIntoView.ts, FormsHost.swift | form-link.spec.ts; FormsHostTests, FormsAccessTests | to do |
+| JA-D | Build from a template, leave and resume, test scoring | new | FormBuilderView.swift, FormTestRun.swift | FormsUITests, FormBuilderDraftTests | to do |
+| JA-E | From a client, create a form, come back with both chosen | new | FormSendSheet.swift | FormSendUITests, FormSendViewModelTests | to do |
+| JA-F | An answer reviewed from two ways keeps one status | new | FormResponseService.swift | FormAnswerReviewUITests, FormResponseServiceTests | to do |
+| JA-G | Create a field from the review, confirm, recover from a failed save | new | FormNewFieldSheet.swift, FormResponseReviewViewModel.swift | FormAnswerReviewUITests, FormFieldUpdateAtomicityTests | to do |
+| JA-H | Newer version: compare only what fits | new | FormReviewRules.swift | FormReviewContentTests, FormReviewRulesTests | to do |
+| JA-I | Every end of a link is said truly | new | FormLinkRules.swift | FormLinkRulesTests, FormLinkServiceTests | to do |
+| JA-J | Lose the connection, retry, no duplicate | new | FormLinkService.swift | FormLinkServiceTests, RepositoryFormLinksContractTests | to do |
+| JA-K | Pro states gate the right actions; saved data stays readable | refined | FormsAccess.swift | FormsAccessTests, FormsUITests, FormPageUITests | to do |
+| JA-L | Browser client answers every kind, edits and sends | kept | CustomFormPage.tsx | form-link.spec.ts | to do |
+| JA-M | Test mode makes nothing real | new | FormTestRun.swift | FormTestRunTests | to do |
+| JA-N | Duplicate, archive, restore without copying answers | new | CustomFormRules+Copies.swift, FormPageViewModel.swift | CustomFormCopiesTests, FormPageViewModelTests | to do |
+| JA-O | Sign out, lock, background, quit keep the right state | new | FormBuilderViewModel+Draft.swift | FormBuilderDraftTests, RepositoryFormDraftsContractTests | to do |
+| JA-P | Pictures in English and pt-BR plus German and Arabic | new | BoardsFormsUITests.swift, FormsSnapshotTests.swift | BoardsFormsUITests, FormsSnapshotTests | to do |
+| R02 | Field update and its trail cannot differ | new | SwiftDataClientRecordRepository+FormLinks.swift | FormFieldUpdateAtomicityTests | to do |
+| R03 | Cancelling offline never claims the link is off | new | FormLinkService.swift | FormLinkServiceTests | to do |
+| R04 | Unknown counts never look like zero | new | FormResponseService.swift | FormResponseServiceTests | to do |
+| R05 | Retry after an unclear result uses the same link | new | FormLinkService.swift | FormLinkServiceTests | to do |
+| R06 | Reorder questions without dragging | new | FormOrderSheet.swift | FormBuilderDraftTests | to do |
+| R07 | A draft survives leaving | new | FormBuilderViewModel+Draft.swift | FormBuilderDraftTests, FormsUITests | to do |
+| R08 | She can test the form like a client | new | FormTestRun.swift | FormTestRunTests, FormsUITests | to do |
+| R09 | Duplicate, archive, restore | new | FormPageViewModel.swift | FormPageUITests, CustomFormCopiesTests | to do |
+| R10 | New, saved and sendable are separate states | new | FormIssue.swift | CustomFormSaveRulesTests, FormBuilderDraftTests | to do |
+| R13 | Points show where they came from | new | FormReviewContent.swift | FormReviewContentTests | to do |
+| R15 | Web page forgets answers and goes nowhere else | kept | CustomFormPage.tsx | form-link.spec.ts | to do |
+| R16 | The words match the published version | refined | FormLinkService.swift | FormLinkServiceTests | to do |
+| R17 | Pro may change during a flow | refined | FormsHost.swift | FormsHostTests, FormSendViewModelTests | to do |
+| R18 | Every picture looked at beside its board | new | BoardsFormsUITests.swift | BoardsFormsUITests | to do |
+| M1 | Old data opens whole | new | FormsWrittenByVersion1.swift | FormsUpgradeTests | to do |
+| M2 | Drafts, links, trail and field updates leave or stay with the data | kept | SwiftDataClientRecordRepository+Merge.swift | RepositoryFormDraftsContractTests, RepositoryFormLinksContractTests | to do |
+| M3 | No new data leaves the iPhone | kept | FormResponseService.swift | FormsEncryptionTests | to do |
+| F3.1 | The seven things keep their own meaning and place (forms part) | refined | FormsWording.swift, FormRememberSheet.swift | FormsWordingTests | to do |
+| F3.2 | Making a form fills nothing; an answer changes a record only after review and confirmation | kept | FormResponseReviewViewModel.swift | FormResponseReviewViewModelTests, FormFieldUpdateAtomicityTests | to do |
+| F3.3 | Copywriter and translator in fourteen localizations | text | w8-forms.json |  | to do |
+| F7.9 | Drafts apart from sendable forms; title fixes need no version | new | CustomFormDraft.swift, CustomFormDraftRules.swift | CustomFormDraftRulesTests, CustomFormRulesTests | to do |
+| F8.3 | Sample answers stay in memory only | new | FormTestRun.swift, FormsHost.swift | FormTestRunTests, FormsHostTests | to do |
+| F8.4 | The DEBUG Pro tools stay and never ship | kept | ProTestingUITests.swift | ProTestingUITests | to do |
+| F12.1 | One clear main action, native sheets, stable return | refined | FormPageView.swift, FormBuilderView.swift | FormPageUITests, FormSendUITests | to do |
+| F12.2 | Sizes, dark, large text, long names | refined | FormsSnapshotTests.swift | FormsSnapshotTests, FormReviewSnapshotTests | to do |
+| F12.3 | VoiceOver words, no drag-only action, no green or red score | refined | FormOrderSheet.swift, FormAnswerRow.swift | FormBuilderDraftTests, FormsSnapshotTests | to do |
+
+## Decisions (drafts, the coordinator numbers them)
+
+1. Updating a client's field from an answer saves the field and its history together, or saves nothing. If the field changed meanwhile, she is told and nothing is overwritten.
+2. If the same answer was reviewed on two iPhones, both notes are kept. A review is never undone by an older copy.
+3. One part of the app (FormResponseService) owns "new" and "reviewed", so every screen shows the same thing.
+4. A count that could not be read shows as unknown, never as zero.
+5. A link is kept on the iPhone before it is made on the server, with a fixed id. Trying again within 24 hours uses that same link. After that, the old try is cancelled.
+6. A link keeps the title and description it was published with.
+7. Turning a link off with no connection says "turning off" until the server confirms. If the client answers first, the answer is kept and shown. "Copied" and "shared" are different states.
+8. Archiving hides a form and deletes nothing. A copy gets new ids, the title gets "2", and it starts as a draft.
+9. A form being built is saved by itself on the iPhone (after 0.8 seconds, when the app leaves the screen and on close). It is never sent and never listed as a form. It leaves memory on sign-out.
+10. A range that no answer can reach is an error. A form with no question stays a draft. Test mode lives in memory only.
+11. "See answer" and the screens that fix a problem open inside the send sheet, so she does not lose her place. Tapping a Pro form opens the Pro sheet.
+12. Questions are reordered in a "Reorder" sheet: drag, or use the menu and the VoiceOver actions.
+13. The description field stays, although the boards leave it out. A notice replaces the version block.
+14. When an answer is added to a free-text field, the old text is kept. A multiple-choice field is never greyed out.
+15. A form's page shows up to 3 answers, then "See all".
+16. Her choice about an answer is saved by itself. After Finish she stays on the answer.
+17. Tapping a notification for an answer already filed opens the client's record.
+18. Without Pro she can still read the links row and the archived page, and Test stays open.
+19. On the web page, a failed send scrolls into view on both form pages. This needs a web deploy later.
