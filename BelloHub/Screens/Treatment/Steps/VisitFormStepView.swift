@@ -22,7 +22,7 @@ struct VisitFormStepView: View {
     @State private var changesService = false
     @State private var changesPlan = false
     @State private var reuses = false
-    @State private var showsRecord = false
+    @State private var showsAbout = false
 
     var body: some View {
         content
@@ -78,25 +78,20 @@ struct VisitFormStepView: View {
         .safeAreaInset(edge: .bottom) { bottomBar }
     }
 
-    /// Who the visit is for, with what is important to know (allergies, sensitivities), so it is never missed while
-    /// she writes (KIT-1's shared header). Tapping it opens her record over the flow; the draft stays where it is.
+    /// Who the visit is for, with what to be careful about and to remember, so it is never missed while she writes
+    /// (10B). Tapping it opens everything about the client over the form, to read; the draft stays where it is.
+    @ViewBuilder
     private var clientHeader: some View {
-        ClientSummaryHeader(
-            name: viewModel.client?.name ?? "", clientID: viewModel.clientID,
-            important: viewModel.client.map { ImportantToKnow($0) }
-                ?? ImportantToKnow(allergies: [], sensitivities: [], note: nil),
-            style: .card, onOpen: viewModel.client == nil ? nil : { showsRecord = true },
-            identifier: "visitForm.client", showsImportantCard: true
-        )
-        .belloSheet(isPresented: $showsRecord) {
-            NavigationStack {
-                ClientRecordScreen(clientID: viewModel.clientID)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(role: .close) { showsRecord = false }
-                                .accessibilityIdentifier("visitForm.client.close")
-                        }
-                    }
+        if let client = viewModel.client, let summary = viewModel.summary {
+            AboutClientStrip(
+                name: client.name, firstName: client.firstName, clientID: client.id, summary: summary,
+                onOpen: { showsAbout = true }
+            )
+            .belloSheet(isPresented: $showsAbout, onDismiss: viewModel.refreshClient) {
+                AboutClientSheet(
+                    client: client, summary: summary, fields: viewModel.answeredClientFields,
+                    formatters: viewModel.formatters, now: viewModel.now()
+                )
             }
         }
     }

@@ -38,16 +38,6 @@ enum ClientFieldRows {
         return rows
     }
 
-    /// "Importante saber": her marked fields that have an answer, as label and answer, in her order.
-    static func important(client: Client, template: RecordTemplate?, professions: [ProfessionID])
-        -> [(label: String, entry: RecordFieldEntry)] {
-        let entries = client.fieldEntries ?? []
-        return (template?.importantClientFields(for: professions) ?? []).compactMap { setting in
-            guard let entry = entries.first(where: { $0.key == setting.key && !isBlank($0.value) }) else { return nil }
-            return (name(of: setting), entry)
-        }
-    }
-
     /// The client's entries with `entry` written for its field (an empty answer removes it).
     static func updating(_ entries: [RecordFieldEntry]?, with entry: RecordFieldEntry) -> [RecordFieldEntry] {
         var result = (entries ?? []).filter { $0.key != entry.key }

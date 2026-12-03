@@ -86,9 +86,16 @@ final class AppointmentViewModel {
         return data
     }
 
-    /// "Remember today": the note she left for this visit on the client's last one.
-    var rememberToday: String? {
-        AppointmentRecords(record: record, previousVisit: previousVisit).rememberToday
+    /// The visits before this one, for what to read before it (`BeforeVisitSummary`).
+    var visitsBefore: BeforeVisitSummary.Visits {
+        BeforeVisitSummary.Visits(previousVisit: previousVisit, lastBooking: checklist?.lastVisit)
+    }
+
+    /// The visit form for an earlier visit with nothing written.
+    func recordRequest(for appointment: Appointment) -> TreatmentFlowRequest {
+        TreatmentFlowRequest(
+            clientID: appointment.clientID, appointmentID: appointment.id, serviceID: appointment.serviceID
+        )
     }
 
     var reminder: AppointmentReminder {

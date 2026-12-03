@@ -31,14 +31,14 @@ final class AppointmentUITests: XCTestCase {
     }
 
     /// D127: what Before you start showed sits on the appointment: Important to know as its own card under the client
-    /// header (RECORD-3, `ImportantNoteCard`), then the "Before you start" part with the checks, which ends in the way
+    /// header (`BeforeVisitCard`), then the "Before you start" part with the checks, which ends in the way
     /// into Health and consents.
     func testBeforeYouStartIsPartOfTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         let header = app.buttons["appointment.clientRecordLink"]
         XCTAssertTrue(header.waitToExist(timeout: 20))
-        let important = app.element("appointment.clientRecordLink.important")
+        let important = app.element("appointment.beforeVisit.important")
         XCTAssertTrue(important.waitToExist(timeout: 5), "no Important to know card under the header")
         XCTAssertTrue(important.label.contains("Fragrance"), "the card leaves out the allergy: \(important.label)")
         XCTAssertFalse(app.element("appointment.allergyNotice").exists, "the allergy shows twice")

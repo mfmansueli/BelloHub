@@ -15,6 +15,8 @@ struct HomeNextVisitCard: View {
     let onRunningLate: () -> Void
     /// The visit is today (`AgendaDigest.nextIsToday`): being late for a visit days away is not news yet.
     var showsRunningLate = true
+    /// What to read before it (`BeforeVisitSummary`); nil until read, and then the card shows no line.
+    var summary: BeforeVisitSummary?
     @Environment(\.locale) private var locale
 
     private var appointment: Appointment { visit.appointment }
@@ -30,6 +32,7 @@ struct HomeNextVisitCard: View {
                     AppointmentStatusChip(status: appointment.status)
                     if appointment.isHomeVisit { HomeVisitChip() }
                 }
+                if !summaryLines.isEmpty { beforeVisit }
                 actions
                 if showsRunningLate, visit.client != nil {
                     Button(action: onRunningLate) {
@@ -106,6 +109,44 @@ struct HomeNextVisitCard: View {
         }
         .accessibilityElement(children: .combine)
         .rotorStop(HomeRotorEntries.stopID(appointment.id))
+    }
+
+    /// Two lines of what is important or to remember (allergies always whole), then one about the last time (9A).
+    private var summaryLines: [String] {
+        guard let summary else { return [] }
+        let words = summary.lastWords(in: locale, list: formatters.list).map {
+            LocalizedStringResource("beforeVisit.lastTime.words", defaultValue: "Last time: \($0)").resolved(in: locale)
+        }
+        return summary.brief(limit: 2, in: locale) + [words].compactMap { $0 }
+    }
+
+    /// Opens the visit, where the summary is whole.
+    private var beforeVisit: some View {
+        let lines = summaryLines
+        return NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                Image(icon: summary?.startsWithAlert == true ? .alert : .user)
+                    .iconFont(15, weight: .semibold)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                        Text(spoken: line, locale: locale)
+                            .font(Typography.meta)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .foregroundStyle(HeroPalette.ink)
+            .padding(Spacing.row)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .background(HeroPalette.raised, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("home.next.summary")
     }
 
     /// A full-width button (D123); the one way into the visit since D127.

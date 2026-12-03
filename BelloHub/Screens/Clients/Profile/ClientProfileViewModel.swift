@@ -153,10 +153,11 @@ final class ClientProfileViewModel {
         return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
     }
 
-    /// Her marked client fields with an answer, for "Importante saber".
-    var importantFields: [(label: String, entry: RecordFieldEntry)] {
-        guard let client = snapshot?.client else { return [] }
-        return ClientFieldRows.important(client: client, template: profile.template, professions: professions)
+    /// Her visits so far, for the summary on top (`BeforeVisitSummary`).
+    var visitsSoFar: BeforeVisitSummary.Visits {
+        BeforeVisitSummary.Visits(
+            previousVisit: timeline.visits.first { !$0.record.isDraft }, lastBooking: timeline.pendingRecords.first
+        )
     }
 
     /// "Para ver" with several things: History, every line, the new ones first.

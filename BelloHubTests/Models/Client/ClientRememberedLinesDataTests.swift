@@ -24,7 +24,8 @@ struct ClientRememberedLinesDataTests {
     func sealedRoundTrip() throws {
         let client = makeClient("Ana", lines: [makeLine("SENTINEL-LINE")])
         let split = try VaultCoding.split(client)
-        #expect(!String(decoding: split.plain, as: UTF8.self).contains("SENTINEL-LINE"))
+        let plain = try #require(String(data: split.plain, encoding: .utf8))
+        #expect(!plain.contains("SENTINEL-LINE"))
         #expect(try VaultCoding.merge(Client.self, plain: split.plain, sensitive: split.sensitive) == client)
     }
 

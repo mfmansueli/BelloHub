@@ -17,12 +17,12 @@ struct AppointmentRecords: Equatable, Sendable {
     static let empty = AppointmentRecords(record: nil, previousVisit: nil)
 
     static func make(
-        appointmentID: UUID, startsAt: Date, records: [TreatmentRecord], corrections: [RecordCorrection] = [],
+        appointmentID: UUID?, startsAt: Date, records: [TreatmentRecord], corrections: [RecordCorrection] = [],
         appointments: [Appointment] = [], photos: [Photo] = [], now: Date, list: ([String]) -> String
     ) -> AppointmentRecords {
         let record = RecordForAppointment.existing(in: records, appointmentID: appointmentID)
         // Drafts are unfinished; the previous visit is the last one she closed.
-        let earlier = records.filter { !$0.isDraft && $0.appointmentID != appointmentID }
+        let earlier = records.filter { !$0.isDraft && (appointmentID == nil || $0.appointmentID != appointmentID) }
         guard !earlier.isEmpty else { return AppointmentRecords(record: record, previousVisit: nil) }
         let timeline = ClientTimelineBuilder.make(
             .init(records: earlier, corrections: corrections, appointments: appointments, photos: photos),
@@ -35,7 +35,6 @@ struct AppointmentRecords: Equatable, Sendable {
 
     /// "Remember today": the note she left for this visit on the previous one, exactly as written.
     var rememberToday: String? {
-        previousVisit?.record.nextVisitReminder.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
-            .flatMap { $0.isEmpty ? nil : $0 }
+        previousVisit?.rememberNextTime
     }
 }

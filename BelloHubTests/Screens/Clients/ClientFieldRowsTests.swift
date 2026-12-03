@@ -55,7 +55,7 @@ struct ClientFieldRowsTests {
         #expect(rows.map(\.name) == ["Skin type"])
         #expect(rows.first?.entry?.value == "Mixed")
         #expect(rows.first?.setting == nil && rows.first?.switchedOff?.key == "skin")
-        #expect(ClientFieldRows.important(client: client, template: template, professions: [profession]).isEmpty)
+        #expect(ImportantClientFields.entries(client: client, template: template, professions: [profession]).isEmpty)
     }
 
     @Test("Importante saber has only her marked fields with an answer")
@@ -66,7 +66,7 @@ struct ClientFieldRowsTests {
         ])
         let client = Client(name: "Ana", createdAt: TestClock.now,
                             fieldEntries: [makeEntry("a", "Yes"), makeEntry("b", " "), makeEntry("c", "x")])
-        let important = ClientFieldRows.important(client: client, template: template, professions: [profession])
+        let important = ImportantClientFields.entries(client: client, template: template, professions: [profession])
         #expect(important.map(\.label) == ["Marked"])
     }
 

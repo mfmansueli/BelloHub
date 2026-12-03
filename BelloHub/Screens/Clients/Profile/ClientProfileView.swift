@@ -27,7 +27,7 @@ struct ClientProfileView: View {
     @State var postRequest: PhotoPostRequest?
     @State private var fillingField: ClientFieldRows.Row?
     private let vault: VaultService
-    @Environment(ProfileService.self) private var profile
+    @Environment(ProfileService.self) var profile
     /// Check-ins and health forms that arrived and she has not looked at ("Para ver"); nil in previews.
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
@@ -43,13 +43,16 @@ struct ClientProfileView: View {
     @Environment(\.dismiss) private var dismiss
 
     init(
-        clientID: UUID, vault: VaultService, profile: ProfileService, onOpen: @escaping (ClientsRoute) -> Void,
+        clientID: UUID, section: ClientRecordSection = .history, vault: VaultService, profile: ProfileService,
+        onOpen: @escaping (ClientsRoute) -> Void,
         onRecord: @escaping (RecordRoute) -> Void = { _ in },
         onRecordSheet: @escaping (RecordSheet) -> Void = { _ in },
         onVisitFlow: @escaping (TreatmentFlowRequest) -> Void = { _ in },
         onAgendaSheet: @escaping (AgendaSheet) -> Void = { _ in }
     ) {
-        _viewModel = State(initialValue: ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile))
+        let viewModel = ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile)
+        viewModel.section = section
+        _viewModel = State(initialValue: viewModel)
         self.vault = vault
         self.onOpen = onOpen
         self.onRecord = onRecord
@@ -141,10 +144,7 @@ struct ClientProfileView: View {
                     visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
                     onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
                 )
-                let important = ImportantToKnow(client, fields: importantFields)
-                if !important.isEmpty {
-                    ImportantNoteCard(important: important)
-                }
+                beforeVisit(client, now: now)
                 if let line = ClientNews.line(news) {
                     ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
                 }
@@ -215,7 +215,7 @@ struct ClientProfileView: View {
         Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
     }
 
-    private var formatters: Formatters {
+    var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
     }
@@ -224,15 +224,6 @@ struct ClientProfileView: View {
 // MARK: - News and History (D128)
 
 extension ClientProfileView {
-    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
-    var importantFields: [ImportantToKnow.FieldEntry] {
-        viewModel.importantFields.map { field in
-            ImportantToKnow.FieldEntry(
-                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
-            )
-        }
-    }
-
     var news: [ClientNewsItem] {
         viewModel.news(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
     }

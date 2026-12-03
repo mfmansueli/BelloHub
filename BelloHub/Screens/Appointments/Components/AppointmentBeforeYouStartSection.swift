@@ -12,7 +12,6 @@ import SwiftUI
 struct AppointmentBeforeYouStartSection: View {
     let checklist: PreVisitChecklist
     let serviceName: String
-    let rememberToday: String?
     let showsPhotoReminder: Bool
     let formatters: Formatters
     let now: Date
@@ -25,7 +24,6 @@ struct AppointmentBeforeYouStartSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader("appointment.beforeYouStart", placement: .inline)
-            if let rememberToday { remember(rememberToday) }
             if showsPhotoReminder {
                 StatusLine(text: Text(spoken: LocalizedStringResource(
                     "appointment.photoReminder",
@@ -40,23 +38,5 @@ struct AppointmentBeforeYouStartSection: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("appointment.beforeYouStart")
-    }
-
-    /// Her own words for this visit, as written: content, not a notice.
-    private func remember(_ text: String) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Label { Text("appointment.rememberToday") } icon: { Image(icon: .history) }
-                .font(Typography.metaStrong)
-                .foregroundStyle(Palette.roseText)
-            Text(verbatim: text)
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("appointment.rememberToday")
     }
 }

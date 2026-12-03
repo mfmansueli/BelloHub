@@ -33,7 +33,7 @@ extension ClientFlowsTourUITests {
     func walkRecordCards() {
         let app = launchProfile()
         app.showRecordSection(2)
-        if tap(app, "clientProfile.important", timeout: 3) {
+        if tap(app, "clientProfile.summary.important", timeout: 3) {
             shot(app, "important-note")
             close(app, ["clientKnowledge.cancelButton"])
         }

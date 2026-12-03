@@ -17,7 +17,7 @@ struct AppointmentContentView: View {
     @State private var recordRoute: RecordRoute?
     @State private var healthStart: ClientHealthStart?
     @State private var opensHealth = false
-    @State private var opensClientRecord = false
+    @State private var opensClientRecord: ClientRecordSection?
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
@@ -51,8 +51,10 @@ struct AppointmentContentView: View {
             .navigationDestination(isPresented: $opensHealth) {
                 if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID) }
             }
-            .navigationDestination(isPresented: $opensClientRecord) {
-                if let clientID = viewModel.visit?.client.id { ClientRecordScreen(clientID: clientID) }
+            .navigationDestination(item: $opensClientRecord) { section in
+                if let clientID = viewModel.visit?.client.id {
+                    ClientRecordScreen(clientID: clientID, section: section)
+                }
             }
             .alert(Text("appointment.error.actionTitle"), isPresented: actionFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
@@ -96,15 +98,15 @@ struct AppointmentContentView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 ClientSummaryHeader(
-                    name: visit.client.name, clientID: visit.client.id, important: ImportantToKnow(visit.client),
-                    onOpen: { opensClientRecord = true }, identifier: "appointment.clientRecordLink",
-                    showsImportantCard: true
+                    name: visit.client.name, clientID: visit.client.id, important: .nothing,
+                    onOpen: { opensClientRecord = .history }, identifier: "appointment.clientRecordLink"
                 )
                 AppointmentTitleBlock(
                     appointment: visit.appointment, clientID: visit.client.id, plan: viewModel.checklist?.plan,
                     formatters: formatters, now: now
                 )
                 notices(visit, formatters: formatters)
+                beforeVisit(visit, formatters: formatters, now: now)
                 AppointmentReminderRow(
                     reminder: viewModel.reminder, formatters: formatters, onConfirmed: viewModel.markClientConfirmed,
                     onMarkSent: viewModel.markReminderSent,
@@ -113,11 +115,6 @@ struct AppointmentContentView: View {
                 if let checklist = viewModel.checklist, AppointmentDetailRules.showsBeforeYouStart(visit.appointment) {
                     beforeYouStart(checklist, visit: visit, formatters: formatters, now: now)
                 }
-                AppointmentLastVisitSection(
-                    visit: viewModel.previousVisit, lastBooking: viewModel.checklist?.lastVisit,
-                    formatters: formatters, now: now, loadThumbnail: viewModel.thumbnail(for:),
-                    onOpen: { recordRoute = .visit(recordID: $0.id) }
-                )
                 AppointmentExtrasCard(appointment: visit.appointment, formatters: formatters)
                 if viewModel.showsNoShowHistory { noShowHistoryRow(visit) }
                 if let layout = viewModel.layout {
@@ -180,24 +177,55 @@ struct AppointmentContentView: View {
         }
     }
 
+    /// What to read before it, right under the visit itself (9C). A closed visit keeps it, without the note she left
+    /// for that day.
+    @ViewBuilder
+    private func beforeVisit(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
+        let isAhead = AppointmentDetailRules.showsBeforeYouStart(visit.appointment)
+        let summary = BeforeVisitSummary(
+            client: visit.client,
+            important: ImportantToKnow(
+                visit.client, template: profile.template, professions: profile.profile?.professions ?? [],
+                formatters: formatters, locale: locale
+            ),
+            visits: viewModel.visitsBefore, remembersToday: isAhead
+        )
+        if isAhead || !summary.isEmpty {
+            AppointmentBeforeVisitSection(
+                summary: summary, firstName: visit.client.firstName, formatters: formatters, now: now,
+                onOpenAbout: { opensClientRecord = .info }, onOpenVisit: { recordRoute = .visit(recordID: $0.id) },
+                onNoteVisit: { visitFlow = viewModel.recordRequest(for: $0) },
+                onSendHealthForm: offersHealthForm(visit, now: now) ? { sendHealthForm(visit) } : nil
+            )
+        }
+    }
+
+    private func offersHealthForm(_ visit: VisitContext, now: Date) -> Bool {
+        viewModel.checklist.map {
+            HealthFormRequestRule.offers(checklist: $0, appointment: visit.appointment, now: now)
+        } ?? false
+    }
+
+    /// D62-6: the client's own link on the health form, from the message sheet (which says so when no link can be
+    /// made).
+    private func sendHealthForm(_ visit: VisitContext) {
+        sheet = .clientMessage(ClientMessageRequest(
+            clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
+        ))
+    }
+
     private func beforeYouStart(
         _ checklist: PreVisitChecklist, visit: VisitContext, formatters: Formatters, now: Date
     ) -> some View {
-        let offersForm = HealthFormRequestRule.offers(checklist: checklist, appointment: visit.appointment, now: now)
+        // On a first visit the summary above already offers it, once (9E).
+        let offersForm = offersHealthForm(visit, now: now) && !viewModel.visitsBefore.isEmpty
         return AppointmentBeforeYouStartSection(
             checklist: checklist, serviceName: visit.appointment.serviceName,
-            rememberToday: viewModel.rememberToday,
             showsPhotoReminder: AppointmentDetailRules.showsPhotoReminder(
                 checklist: checklist, appointment: visit.appointment, record: viewModel.record
             ),
             formatters: formatters, now: now, onRecord: { healthStart = $0 },
-            // D62-6: the client's own link on the health form, from the message sheet (which says so when no link can
-            // be made).
-            onSendHealthForm: offersForm ? {
-                sheet = .clientMessage(ClientMessageRequest(
-                    clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
-                ))
-            } : nil,
+            onSendHealthForm: offersForm ? { sendHealthForm(visit) } : nil,
             onOpenHealth: { opensHealth = true }
         )
     }

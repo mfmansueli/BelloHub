@@ -53,7 +53,8 @@ struct RememberedLinesTests {
         #expect(corrected.rememberedLines?.first?.text == "Stings a little")
         #expect(corrected.rememberedLines?.first?.since == day)
         #expect(corrected.rememberedLines?.first?.recordID == line.recordID)
-        #expect(RememberedLines.setting(.note("Warm water"), to: "Cold water", in: client).importantNote == "Cold water")
+        let rewritten = RememberedLines.setting(.note("Warm water"), to: "Cold water", in: client)
+        #expect(rewritten.importantNote == "Cold water")
         #expect(RememberedLines.setting(.line(line), to: " ", in: client).rememberedLines == nil)
     }
 

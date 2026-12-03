@@ -13,6 +13,7 @@ struct HomeView: View {
     @Environment(AgendaDigestService.self) private var digest
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(ProfileService.self) private var profile
+    @Environment(VaultService.self) private var vault: VaultService?
     @Environment(FollowUpQueueService.self) private var queue
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(PermissionService.self) private var permissions: PermissionService?
@@ -32,7 +33,8 @@ struct HomeView: View {
                 settings: settings, digest: digest, bookingSetup: bookingSetup, queue: queue, inbox: inbox,
                 permissions: permissions, notifications: notifications, publishing: publishing,
                 mailbox: mailbox, registration: registration, subscription: subscription,
-                prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(), toasts: toasts
+                prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(),
+                toasts: toasts, vault: vault
             ),
             settings: settings
         )

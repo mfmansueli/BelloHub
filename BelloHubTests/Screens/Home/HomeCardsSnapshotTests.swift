@@ -104,13 +104,23 @@ struct HomeCardsSnapshotTests {
             .state("another day") { context in
                 Self.nextVisitCard(daysFromNow: 3, context)
             }
+            .state("with what to read before it") { context in
+                Self.nextVisitCard(daysFromNow: 0, context, summary: BeforeVisitSummary(
+                    important: ImportantToKnow(
+                        allergies: ["Fragrance", "Latex"], sensitivities: ["Acids over 20%"], note: nil
+                    ),
+                    last: [.written(Self.lastVisit)]
+                ))
+            }
             .sweep()
     }
 
     // MARK: - Helpers
 
     /// A booked visit of Ana Costa, today at a later hour or `daysFromNow` days ahead (no Running late then).
-    static func nextVisitCard(daysFromNow: Int, _ context: SnapshotContext) -> some View {
+    static func nextVisitCard(
+        daysFromNow: Int, _ context: SnapshotContext, summary: BeforeVisitSummary? = nil
+    ) -> some View {
         let client = makeClient(name: "Ana Costa")
         let start = TestClock.now.addingTimeInterval(TimeInterval(daysFromNow * 86_400 + 2 * 3_600))
         let visit = Appointment(
@@ -127,7 +137,17 @@ struct HomeCardsSnapshotTests {
         return HomeNextVisitCard(
             digest: digest, visit: AgendaDigest.Visit(appointment: visit, client: client),
             formatters: context.formatters, onRunningLate: {},
-            showsRunningLate: daysFromNow == 0
+            showsRunningLate: daysFromNow == 0, summary: summary
+        )
+    }
+
+    /// A finished visit with one line about how the client felt.
+    static var lastVisit: VisitSummary {
+        var record = makeRecord(clientID: UUID(), createdAt: TestClock.days(-20))
+        record.reaction = "Mild stinging on the cheeks"
+        return VisitSummary(
+            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [], state: .finalized,
+            summary: nil
         )
     }
 

@@ -60,7 +60,7 @@ struct WelcomeSampleCard: View {
         }
     }
 
-    /// What she wrote down to remember, as the record's "Important to know" card shows it (`ImportantNoteCard`):
+    /// What she wrote down to remember, as the record's "Important to know" card shows it (`BeforeVisitCard`):
     /// `roseDeepText` on the rose wash, the pair measured for it.
     private var note: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {

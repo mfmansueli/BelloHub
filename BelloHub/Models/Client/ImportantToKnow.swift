@@ -61,6 +61,9 @@ struct ImportantToKnow: Hashable, Sendable {
         )
     }
 
+    /// A header that says only the name.
+    static let nothing = ImportantToKnow(allergies: [], sensitivities: [], note: nil)
+
     /// Nothing to know: the header shows the client without the line, and the record shows no card.
     var isEmpty: Bool { parts.isEmpty }
 

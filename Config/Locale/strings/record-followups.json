@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "appointment.rememberToday",
-   "Before you start: the note left on the previous visit for this one",
-   "Remember today",
-   "Lembrar para hoje",
-   "Lembrar hoje",
-   "Recordar hoy",
-   "Recordar hoy",
-   "Da ricordare oggi",
-   "À retenir aujourd'hui",
-   "Heute dran denken",
-   "Bugün hatırlayın",
-   "Ingat hari ini",
-   "आज याद रखें",
-   "تذكير لليوم"
-  ],
-  [
    "appointment.lastVisit.result",
    "Before you start: label of the result of the last visit",
    "Result",
