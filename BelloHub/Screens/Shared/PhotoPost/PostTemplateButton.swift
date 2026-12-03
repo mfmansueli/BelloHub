@@ -18,10 +18,10 @@ struct PostTemplateButton: View {
     @Environment(\.locale) private var locale
 
     /// The arrangement, not the shape she chose: 4:5 keeps the drawings narrow, so a pair's five templates fit the
-    /// iPhone's width.
+    /// iPhone's width. Story is drawn tall, the only shape its photos are stacked in.
     private var layout: PostLayout {
         PostLayout.make(
-            template, format: .feed, photoCount: max(template.minimumPhotos, min(photoCount, 4)),
+            template, format: template == .story ? .story : .feed, photoCount: max(template.minimumPhotos, min(photoCount, 4)),
             isRightToLeft: layoutDirection == .rightToLeft
         )
     }
