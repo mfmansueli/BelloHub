@@ -1731,7 +1731,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Visit form** (VISIT-1, the approved prototype `clientes-2026-11`, D129): one screen, any order. From the top:
   the client (`AboutClientStrip`: a person, "About <name>", the allergy in red, sensitivities in ink, what to remember
   quieter; it opens everything to read); one card with the
-  service row ("Today · booked for 16:00", with its own time only when it differs, or "choose the appointment") and the plan row ("Session 3 of 6"), each with
+  service row ("Today · booked for 16:00", with its own time only when it differs; with no booking and
+  no service it asks "Which service was it?" with "Choose", and saving without one stays allowed; or "choose the appointment") and the plan row ("Session 3 of 6"), each with
   "Change" (`VisitChangeRow`) opening `VisitServiceSheet` (service, booking link, day) or `VisitPlanSheet`; the
   saved state is the subtitle under the title (W8, `VisitAutosaveText`: "Saves automatically", "Saving…", "Draft saved at
   HH:MM" on the iPhone's clock, "Draft saved" for a draft opened again, "Not saved"), and only a save that failed takes

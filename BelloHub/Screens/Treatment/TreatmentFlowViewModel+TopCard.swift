@@ -9,11 +9,24 @@ import Foundation
 /// booking, the plan row, "Use as base" from the client's last visit, and the names of what is still missing to
 /// finalize.
 extension TreatmentFlowViewModel {
-    /// The service can be picked: a visit with no booking, on a record still open.
-    var canPickService: Bool { appointment == nil && !services.isEmpty && !isLocked }
+    /// The service can be picked, or made when she has none yet: a visit with no booking, on a record still open.
+    var canPickService: Bool { appointment == nil && !isLocked }
 
     /// The service row opens its sheet when anything in it can change: the service, the booking or the day.
     var canChangeServiceRow: Bool { !isLocked }
+
+    /// Nothing says which service this was: the row asks, and "Choose" opens the same sheet.
+    var asksService: Bool {
+        VisitServiceLine.asksService(
+            hasBooking: appointment != nil, chosen: service?.name, saved: savedRecord?.serviceName,
+            fallback: names.serviceFallback, isLocked: isLocked
+        )
+    }
+
+    /// The row's title: the service, or the question.
+    var serviceRowTitle: String {
+        asksService ? LocalizedStringResource("visitForm.service.ask").resolved(in: locale) : serviceName
+    }
 
     /// "Today · booked for 16:00".
     var serviceSubtitle: String {

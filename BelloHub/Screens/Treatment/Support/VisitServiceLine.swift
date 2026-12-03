@@ -17,6 +17,15 @@ enum VisitServiceLine {
         let chooseBooking: String
     }
 
+    /// Whether the row asks which service it was: no booking says it, none was chosen, and a visit saved without one
+    /// keeps only the fallback word. It asks; saving without an answer stays allowed.
+    static func asksService(
+        hasBooking: Bool, chosen: String?, saved: String?, fallback: String, isLocked: Bool
+    ) -> Bool {
+        guard !isLocked, !hasBooking, chosen == nil else { return false }
+        return [nil, "", fallback].contains(saved)
+    }
+
     /// `time` is the visit's own, written unless the booking already says it.
     static func make(day: String, time: String, bookingTime: String?, asksBooking: Bool, words: Words) -> String {
         var parts = bookingTime == time ? [day] : ["\(day) · \(time)"]

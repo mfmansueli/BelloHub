@@ -124,8 +124,9 @@ struct VisitFormStepView: View {
     private var topCard: some View {
         ListCard(dividerInset: Spacing.md) {
             VisitChangeRow(
-                icon: .scissors, title: viewModel.serviceName, subtitle: viewModel.serviceSubtitle,
-                canChange: viewModel.canChangeServiceRow, identifier: "visitForm.servicePicker"
+                icon: .scissors, title: viewModel.serviceRowTitle, subtitle: viewModel.serviceSubtitle,
+                canChange: viewModel.canChangeServiceRow, isUnset: viewModel.asksService,
+                identifier: "visitForm.servicePicker"
             ) { changesService = true }
             if !viewModel.planChoices.isEmpty {
                 VisitChangeRow(

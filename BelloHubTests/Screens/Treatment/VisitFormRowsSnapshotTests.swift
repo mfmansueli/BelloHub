@@ -28,6 +28,11 @@ struct VisitFormRowsSnapshotTests {
                                    identifier: "snapshot.plan") {}
                 }
             }
+            .state("asks which service") { context in
+                VisitChangeRow(icon: .scissors, title: context.string("visitForm.service.ask"),
+                               subtitle: "\(context.string("calendar.today")) · 16:00", isUnset: true,
+                               identifier: "snapshot.ask") {}
+            }
             .state("locked") { _ in
                 VisitChangeRow(icon: .scissors, title: "Glow facial", subtitle: nil, canChange: false,
                                identifier: "snapshot.locked") {}
