@@ -43826,7 +43826,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo %@! Zur gewünschten Zeit kann ich leider nicht, aber ich habe eine andere. Ansehen und buchen geht hier:"
+            "value" : "Hallo %@! Zur gewünschten Zeit kann ich leider nicht, aber ich habe einen anderen Vorschlag. Hier können Sie ihn ansehen und buchen:"
           }
         },
         "en" : {
@@ -43862,7 +43862,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour %@ ! Je ne suis pas disponible à l’horaire demandé, mais j’en ai un autre à vous proposer. Vous pouvez le voir et le réserver ici :"
+            "value" : "Bonjour %@ ! Je ne suis pas disponible à l’horaire demandé, mais j’en ai un autre à vous proposer. Vous pouvez le voir et le réserver ici :"
           }
         },
         "hi" : {
@@ -43880,7 +43880,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao %@! All'orario che hai chiesto non posso, ma ne ho un altro. Puoi vederlo e prenotarlo qui:"
+            "value" : "Ciao %@! All’orario che hai chiesto non posso, ma ne ho un altro. Puoi vederlo e prenotarlo qui:"
           }
         },
         "pt-BR" : {
@@ -43892,7 +43892,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, %@! Não consigo na hora que pediu, mas tenho outra. Pode vê-la e marcar aqui:"
+            "value" : "Olá, %@! Não consigo à hora que pediu, mas tenho outra. Pode vê-la e marcar aqui:"
           }
         },
         "tr" : {
@@ -136226,7 +136226,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre texte :"
+            "value" : "Votre texte :"
           }
         },
         "hi" : {
@@ -138824,7 +138824,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo %1$@! Hier ist %2$@ mit einem Formular zum Ausfüllen: „%3$@“. Es öffnet sich im Browser, ganz ohne Installation, und nur ich kann die Antworten lesen:"
+            "value" : "Hallo %1$@! Hier ist %2$@ mit einem Formular zum Ausfüllen: „%3$@“. Es öffnet sich im Browser, ganz ohne Installation, und nur ich kann Ihre Antworten lesen:"
           }
         },
         "en" : {
@@ -138860,7 +138860,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour %1$@ ! C’est %2$@, avec un formulaire à remplir : « %3$@ ». Il s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne peut lire vos réponses :"
+            "value" : "Bonjour %1$@ ! C’est %2$@, avec un formulaire à remplir : « %3$@ ». Il s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne peut lire vos réponses :"
           }
         },
         "hi" : {
@@ -138872,7 +138872,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo %1$@! Saya %2$@ dan ini formulir untuk diisi: “%3$@”. Formulirnya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa membaca jawabannya:"
+            "value" : "Halo %1$@! Saya %2$@ dan ini formulir untuk diisi: “%3$@”. Formulirnya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa membaca jawaban Anda:"
           }
         },
         "it" : {
@@ -138914,7 +138914,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo %1$@! Hier ist %2$@ mit dem Anamnesebogen zum Ausfüllen. Er öffnet sich im Browser, ganz ohne Installation, und nur ich kann die Antworten lesen:"
+            "value" : "Hallo %1$@! Hier ist %2$@ mit dem Anamnesebogen zum Ausfüllen. Er öffnet sich im Browser, ganz ohne Installation, und nur ich kann Ihre Antworten lesen:"
           }
         },
         "en" : {
@@ -138950,7 +138950,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour %1$@ ! C’est %2$@, avec le questionnaire santé à remplir. Il s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne peut lire vos réponses :"
+            "value" : "Bonjour %1$@ ! C’est %2$@, avec le questionnaire santé à remplir. Il s’ouvre dans le navigateur, sans rien installer, et personne d’autre que moi ne peut lire vos réponses :"
           }
         },
         "hi" : {
@@ -138962,7 +138962,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo %1$@! Saya %2$@ dan ini formulir kesehatan untuk diisi. Formulirnya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa membaca jawabannya:"
+            "value" : "Halo %1$@! Saya %2$@ dan ini formulir kesehatan untuk diisi. Formulirnya terbuka di browser, tanpa memasang apa pun, dan hanya saya yang bisa membaca jawaban Anda:"
           }
         },
         "it" : {
@@ -140534,7 +140534,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link nicht mehr aktiv"
+            "value" : "Link nicht mehr gültig"
           }
         },
         "en" : {
@@ -140570,7 +140570,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lien inactif"
+            "value" : "Lien fermé"
           }
         },
         "hi" : {
@@ -140588,7 +140588,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link non più attivo"
+            "value" : "Link chiuso"
           }
         },
         "pt-BR" : {
@@ -148274,7 +148274,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Herkunft"
+            "value" : "Quelle"
           }
         },
         "en" : {
@@ -148322,7 +148322,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Asalnya"
+            "value" : "Sumber"
           }
         },
         "it" : {
@@ -161528,7 +161528,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह कभी भेजा नहीं गया। इसे वापस नहीं किया जा सकता।"
+            "value" : "यह कभी भेजा नहीं गया। इसे पहले जैसा नहीं किया जा सकता।"
           }
         },
         "id" : {
@@ -161612,7 +161612,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer ce formulaire ?"
+            "value" : "Supprimer ce formulaire ?"
           }
         },
         "hi" : {
@@ -326558,13 +326558,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Réservez en ligne avec %@. Choisissez la prestation et l’horaire dans le navigateur, sans rien installer :"
+            "value" : "Réservez en ligne avec %@. Choisissez la prestation et l’horaire dans le navigateur, sans rien installer :"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के साथ ऑनलाइन बुक करें। ब्राउज़र में सेवा और समय चुनें, कुछ इंस्टॉल नहीं करना पड़ता:"
+            "value" : "%@ के साथ ऑनलाइन अपॉइंटमेंट बुक करें। ब्राउज़र में सेवा और समय चुनें, कुछ इंस्टॉल नहीं करना पड़ता:"
           }
         },
         "id" : {
@@ -326576,7 +326576,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prenota online con %@. Scegli il servizio e l'orario nel browser, senza installare nulla:"
+            "value" : "Prenota online con %@. Scegli il servizio e l’orario nel browser, senza installare nulla:"
           }
         },
         "pt-BR" : {
@@ -378620,7 +378620,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quelle prestation ?"
+            "value" : "Quelle prestation ?"
           }
         },
         "hi" : {

@@ -358,6 +358,13 @@ KEY_RULES = [
     # LANG-29 (docs/07 §4.9, glossary "before and after"): the pair of words, photos and changed values alike.
     (BEFORE_AFTER_KEYS, ("tr",), r"\b(Önce|Sonra)\b", False, "LANG-29 tr: Öncesi / Sonrası, never Önce / Sonra"),
     (BEFORE_AFTER_KEYS, ("hi",), r"बाद में", False, "LANG-29 hi: After is बाद; बाद में is Later"),
+    # LANG-38 (docs/07 §4.13): the sentence that goes with a link never starts a line with a mark; a closed link and the
+    # source of an answer have their own words.
+    (r"^(formLink\.message\.|shareLink\.message$|bookingRequest\.suggest\.shareMessage$)", ("fr",), r" [:?!;»]|« ", False,
+     "LANG-38 fr: a no-break space (U+00A0) before : ? ! ; » and after «"),
+    (r"^formLink\.step\.closed$", ("de", "fr", "it"), r"(?i)aktiv|acti[fv]|attiv", False,
+     "LANG-38: a closed link is not the word of a link she turned off"),
+    (r"^formRemember\.source$", ("de", "id"), r"Herkunft|Asal", False, "LANG-38: Quelle / Sumber, not the client's origin"),
 ]
 
 

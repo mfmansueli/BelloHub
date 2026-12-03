@@ -902,7 +902,22 @@ Later. tr *Öncesi / Sonrası* also in `formRemember.after` and `formReview.comp
 **Earlier (the History heading).** tr *Daha önce*: *Önceki* alone is an adjective without its noun. fr *Précédemment*: *Avant* is the
 Before photo. pt stays *Antes*.
 
-`scripts/check-strings.py` checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
+**LANG-38: the sentence that goes with a link, and the words of a closed link (D148, decided 2026-12-03).** The sentences are
+`formLink.message.*`, `shareLink.message` and `bookingRequest.suggest.shareMessage`. A client reads them, so they take the
+client address of §1 (de *Sie / Ihre*, id *Anda*, tr *siz*).
+
+- fr: a no-break space (U+00A0) stands before *: ? ! ; »* and after *«*, so no line of the chat starts with the mark. It is the
+  character the app already used where it had one. Older French strings still have a plain space; fix each one when it is next
+  changed.
+- An answer that came first closes the link (`formLink.step.closed`). That is another verb than *turned off*, with another stem:
+  de *nicht mehr gültig* (not *aktiv*, beside *Deaktiviert*), fr *fermé* (not *inactif*, beside *Désactivé*), it *chiuso* (not *non
+  più attivo*, beside *Disattivato*).
+- The source of a kept answer is de *Quelle*, id *Sumber*. *Herkunft* and *Asal* beside a client's name can read as the client's
+  origin.
+- pt-PT says *à hora*; *na hora* is pt-BR. hi *अपॉइंटमेंट बुक करें* when the sentence goes to a client who may not know the link. hi
+  "cannot be undone" follows Undo (LANG-08): *पहले जैसा नहीं किया जा सकता*.
+
+`scripts/check-strings.py` checks the French spaces, the closed link and the source (LANG-38). It also checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
 form screens, *internet* in tr, the Spanish article (app, web and message templates), hi *संस्करण*, and Before and After in tr and hi. No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
