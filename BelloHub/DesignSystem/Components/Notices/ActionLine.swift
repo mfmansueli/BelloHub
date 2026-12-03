@@ -16,13 +16,15 @@ struct ActionLine: View {
     var tone = NoticeTone.accent
     /// The action's word; nil says "View".
     var actionTitle: Text?
+    /// Something new of a client, in the tone of what waits for her (5B, 5D).
+    var isFilled = false
     let identifier: String
     var hint: Text?
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            ActionLineLabel(text: text, tone: tone, actionTitle: actionTitle)
+            ActionLineLabel(text: text, tone: tone, actionTitle: actionTitle, isFilled: isFilled)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)

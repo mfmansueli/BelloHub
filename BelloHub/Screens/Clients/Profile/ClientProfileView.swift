@@ -43,7 +43,13 @@ struct ClientProfileView: View {
     @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The bar takes the client's name once the hero that shows it has left the screen (14B, 14C).
+    @State private var isHeroVisible = true
+    /// The height a section needs so its switcher can reach the top of the screen, also with little in it (14N).
+    @State private var sectionHeight: CGFloat = 0
     private static let sectionsID = "clientProfile.sections"
+    /// How much of the hero still on screen counts as showing the name.
+    private static let heroShare = 0.35
 
     init(
         clientID: UUID, section: ClientRecordSection = .history, vault: VaultService, profile: ProfileService,
@@ -67,6 +73,7 @@ struct ClientProfileView: View {
     var body: some View {
         content
             .background(Palette.bg)
+            .navigationTitle(Text(verbatim: isHeroVisible ? "" : viewModel.snapshot?.client.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.snapshot != nil {
@@ -144,7 +151,7 @@ struct ClientProfileView: View {
         let client = snapshot.client
         return ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     ClientProfileHero(
                         client: client, chips: viewModel.chips, canCall: viewModel.canCall,
                         canMessage: viewModel.canMessage, onCall: viewModel.call,
@@ -153,15 +160,15 @@ struct ClientProfileView: View {
                         visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
                         onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
                     )
+                    .onScrollVisibilityChange(threshold: Self.heroShare) { isHeroVisible = $0 }
                     beforeVisit(client, now: now)
                     if let line = ClientNews.line(news) {
                         ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
                     }
                     nextStep(snapshot)
-                    ClientRecordSectionPicker(selection: $viewModel.section)
-                        .padding(.top, Spacing.sm)
-                        .id(Self.sectionsID)
+                    ClientRecordSectionPicker(selection: $viewModel.section).id(Self.sectionsID)
                     section(snapshot, now: now)
+                        .frame(minHeight: viewModel.section == .history ? nil : sectionHeight, alignment: .top)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.top, Spacing.sm)
@@ -169,11 +176,20 @@ struct ClientProfileView: View {
             }
             .refreshable { await viewModel.refreshAsync() }
             .accessibilityIdentifier("clientProfile.overview")
-            .onChange(of: viewModel.newFirstRequests) { _, _ in
-                withAnimation(reduceMotion ? nil : Motion.ease(Motion.Duration.fade)) {
-                    proxy.scrollTo(Self.sectionsID, anchor: .top)
-                }
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
+            } action: { _, height in
+                sectionHeight = max(0, height - Spacing.touchTarget - Spacing.md)
             }
+            .onChange(of: viewModel.newFirstRequests) { showSections(proxy) }
+            // A section she picks takes the screen: its switcher goes to the top (14B, 14C, 2B).
+            .onChange(of: viewModel.section) { showSections(proxy) }
+        }
+    }
+
+    private func showSections(_ proxy: ScrollViewProxy) {
+        withAnimation(reduceMotion ? nil : Motion.ease(Motion.Duration.fade)) {
+            proxy.scrollTo(Self.sectionsID, anchor: .top)
         }
     }
 

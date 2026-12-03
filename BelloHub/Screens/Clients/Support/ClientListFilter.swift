@@ -40,7 +40,7 @@ enum ClientListFilter: Hashable, Sendable {
     /// `archived` only while someone is archived (it is a way back, not a daily tool).
     /// "To review" leads while anyone has something new, and is gone when nothing is (D128).
     static func chips(tags: [Tag], hasArchived: Bool, hasNews: Bool = false) -> [ClientListFilter] {
-        (hasNews ? [.toReview] : []) + [.all, .dueToReturn, .cancelsOften, .new]
+        (hasNews ? [.toReview] : []) + [.all, .new, .dueToReturn, .cancelsOften]
             + tags.sorted { ($0.position, $0.name) < ($1.position, $1.name) }.map { .tag($0.id) }
             + (hasArchived ? [.archived] : [])
     }

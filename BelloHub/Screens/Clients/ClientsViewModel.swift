@@ -94,8 +94,8 @@ final class ClientsViewModel {
 
     var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// The "haven't been back" strip, only while the plain list shows (a search or a chip is a narrower question).
-    var winBackCount: Int { filter == .all && !isSearching ? list.winBack.count : 0 }
+    /// The "haven't been back" strip, only on the chip of those due to return: the plain list is the clients (5J).
+    var winBackCount: Int { filter == .dueToReturn && !isSearching ? list.winBack.count : 0 }
 
     // MARK: - Query
 

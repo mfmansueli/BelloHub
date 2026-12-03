@@ -16,15 +16,14 @@ final class ImportClientsUITests: XCTestCase {
     }
 
     /// Account, setup and the Ready screen, then the import sheet. Ready no longer offers Import (ONB-1): she reaches
-    /// it from the Clients tab, in the body while the list is empty and in the bar once it has clients.
+    /// it from the Clients tab: the empty list offers it, and Add client once there are clients.
     private func openImport(_ app: XCUIApplication) {
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.continueButton")
         app.openClientsTab()
-        let empty = app.buttons["clients.empty.importButton"]
-        app.tapButton(empty.waitToExist(timeout: 3) ? "clients.empty.importButton" : "clients.importButton")
+        app.openImportFromClients(emptyTimeout: 3)
         XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
@@ -111,6 +110,6 @@ final class ImportClientsUITests: XCTestCase {
 
         app.tapButton("importClients.result.viewClientsButton")
         XCTAssertTrue(title.waitToVanish(timeout: 5), "the sheet closed")
-        XCTAssertTrue(app.buttons["clients.importButton"].waitToExist(timeout: 5), "the list has the clients in")
+        XCTAssertTrue(app.element("clients.list").waitToExist(timeout: 5), "the list has the clients in")
     }
 }

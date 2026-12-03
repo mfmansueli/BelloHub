@@ -126,7 +126,7 @@ struct ClientsViewModelTests {
         defer { model.stopListening() }
         #expect(await loaded(model))
 
-        let fixed: [ClientListFilter] = [.all, .dueToReturn, .cancelsOften, .new]
+        let fixed: [ClientListFilter] = [.all, .new, .dueToReturn, .cancelsOften]
         #expect(model.chips == fixed + world.tags.map { ClientListFilter.tag($0.id) })
 
         try await world.repository.save(makeListedClient(name: "Old", isArchived: true))
@@ -178,7 +178,7 @@ struct ClientsViewModelTests {
         #expect(model.hasNoMatches && model.archivedMatchCount == 0)
     }
 
-    @Test("The haven't-been-back strip shows on the plain list only")
+    @Test("The haven't-been-back strip shows on the chip of those due to return only")
     func winBackStrip() async throws {
         let world = try await ClientsWorld.make()
         let away = makeListedClient(name: "Away")
@@ -188,13 +188,12 @@ struct ClientsViewModelTests {
         model.startListening()
         defer { model.stopListening() }
         #expect(await loaded(model))
+        #expect(model.winBackCount == 0)
+
+        model.select(.dueToReturn)
         #expect(model.winBackCount == 1)
 
         model.setSearchText("away")
-        #expect(model.winBackCount == 0)
-
-        model.setSearchText("")
-        model.select(.new)
         #expect(model.winBackCount == 0)
     }
 

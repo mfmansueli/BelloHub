@@ -171,7 +171,7 @@ struct ClientListFilterTests {
 
         #expect(
             ClientListFilter.chips(tags: [second, first], hasArchived: false)
-                == [.all, .dueToReturn, .cancelsOften, .new, .tag(first.id), .tag(second.id)]
+                == [.all, .new, .dueToReturn, .cancelsOften, .tag(first.id), .tag(second.id)]
         )
         #expect(ClientListFilter.chips(tags: [], hasArchived: true).last == .archived)
     }

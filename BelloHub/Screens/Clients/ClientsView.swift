@@ -44,7 +44,7 @@ struct ClientsView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
-            .toolbarTitleDisplayMode(.inlineLarge)
+            .toolbarTitleDisplayMode(.inline)
             .toolbar { if showsToolbar { toolbar } }
             .task { viewModel.startListening() }
             .task {
@@ -174,18 +174,21 @@ struct ClientsView: View {
                 }
             }
             Section {
-                if viewModel.filter == .toReview {
-                    FooterNote(text: "clients.toReview.footnote", icon: .bell)
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
-                }
                 if viewModel.hasNoMatches {
                     noMatches
                 } else {
                     ForEach(viewModel.visible) { entry in row(for: entry) }
                 }
             } header: {
-                countHeader
+                // "To see" already carries its number in the chip (5C).
+                if viewModel.filter != .toReview { countHeader }
+            } footer: {
+                if viewModel.filter == .toReview {
+                    Text("clients.toReview.footnote")
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("clients.toReview.footnote")
+                }
             }
         }
         .listStyle(.insetGrouped)
@@ -210,6 +213,7 @@ struct ClientsView: View {
             )
         }
         .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets(top: Spacing.sm, leading: Spacing.md, bottom: Spacing.sm, trailing: Spacing.md))
         // The jobs she opens a record for most, one swipe or a long press away (CLI-24). Archived clients keep only
         // the row: they are out of the daily lists on purpose.
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
@@ -324,17 +328,10 @@ private extension ClientsView {
         )
     }
 
-    /// Import moves into the body while the list is empty, so the bar does not repeat it; the + stays everywhere.
+    /// The + alone, as the approved prototype draws it (5C, 5J): Import is the first row of "Add client", a row of
+    /// More, and the empty list's second button.
     @ToolbarContentBuilder
     var toolbar: some ToolbarContent {
-        if !viewModel.isEmpty {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: onImport) {
-                    Label { importClientsTitle } icon: { Image(icon: .download) }
-                }
-                .accessibilityIdentifier("clients.importButton")
-            }
-        }
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: onAdd) {
                 Label { addClientTitle } icon: { Image(icon: .plus) }

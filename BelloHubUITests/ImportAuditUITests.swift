@@ -64,8 +64,8 @@ final class ImportAuditUITests: XCTestCase {
         try audit(app, "\(tag) result with plan offer")
 
         app.tapButton("importClients.result.viewClientsButton")
-        XCTAssertTrue(app.buttons["clients.importButton"].waitToExist(timeout: 5), "\(tag) back to the clients")
-        openImportFromClients(app)
+        XCTAssertTrue(app.element("clients.list").waitToExist(timeout: 5), "\(tag) back to the clients")
+        app.openImportFromClients()
         XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
@@ -81,15 +81,6 @@ final class ImportAuditUITests: XCTestCase {
         app.tapButton("importClients.importButton")
         XCTAssertTrue(app.staticTexts["importClients.result.title"].waitToExist(timeout: 5), "\(tag) result 2")
         try audit(app, "\(tag) result of the spreadsheet")
-    }
-
-    /// Ready no longer offers Import (ONB-1): the Clients tab does, in the body while the list is empty and in the
-    /// bar once it has clients (as `ImportClientsUITests` opens it).
-    private func openImportFromClients(_ app: XCUIApplication) {
-        let empty = app.buttons["clients.empty.importButton"]
-        let identifier = empty.waitToExist(timeout: 5) ? "clients.empty.importButton" : "clients.importButton"
-        app.bringIntoView(app.buttons[identifier])
-        app.tapButton(identifier)
     }
 
     /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false

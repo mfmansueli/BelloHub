@@ -62,10 +62,7 @@ final class ContactsImportUITests: XCTestCase {
         #else
         let app = try launchSignedIn()
         app.openClientsTab()
-        let importButton = ["clients.importButton", "clients.empty.importButton"]
-            .map { app.buttons[$0] }.first { $0.waitToExist(timeout: 5) }
-        guard let importButton else { return XCTFail("no Import on Clients") }
-        importButton.tap()
+        app.openImportFromClients()
         XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 10))
         keep(app, "01 Import sources")
 
