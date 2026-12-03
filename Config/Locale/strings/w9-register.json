@@ -44,7 +44,7 @@
    "damla",
    "tetes",
    "बूँद",
-   "قطرات"
+   "قطرة"
   ],
   [
    "productUnit.grams",
@@ -65,7 +65,7 @@
   [
    "productUnit.milliliters",
    "Unit of a product's amount, after the number.",
-   "mL",
+   "ml",
    "ml",
    "ml",
    "ml",
@@ -92,23 +92,23 @@
    "adet",
    "unit",
    "यूनिट",
-   "وحدات"
+   "وحدة"
   ],
   [
    "toast.visitForm.reactionFailed",
    "Toast after a visit was saved and the note about its reaction could not be. The visit itself is saved.",
-   "Visit saved. The reaction was not: report it from the visit.",
-   "Atendimento salvo. A reação não foi: registre pela visita.",
-   "Atendimento guardado. A reação não: registe-a na visita.",
-   "Cita guardada. La reacción no: regístrala desde la cita.",
-   "Visita guardada. La reacción no: regístrala desde la visita.",
-   "Visita salvata. La reazione no: segnalala dalla visita.",
-   "Visite enregistrée. Pas la réaction : notez-la depuis la visite.",
-   "Besuch gespeichert. Die Reaktion nicht: Trag sie beim Besuch ein.",
-   "Ziyaret kaydedildi. Reaksiyon kaydedilmedi: ziyaretten ekleyin.",
-   "Kunjungan tersimpan. Reaksinya belum: catat dari kunjungan.",
-   "विज़िट सहेजी गई। प्रतिक्रिया नहीं: उसे विज़िट से दर्ज करें।",
-   "تم حفظ الزيارة. لم يُحفظ رد الفعل: يمكن تسجيله من الزيارة."
+   "Visit saved, but not the reaction. Log it from the visit.",
+   "Atendimento salvo, mas a reação não. Anote pelo atendimento.",
+   "Atendimento guardado, mas a reação não. Registe-a no atendimento.",
+   "Visita guardada, pero la reacción no. Anótala desde la visita.",
+   "Visita guardada, pero la reacción no. Anótala desde la visita.",
+   "Visita salvata, ma la reazione no. Annotala dalla visita.",
+   "Visite enregistrée, mais pas la réaction. Notez-la depuis la visite.",
+   "Besuch gespeichert, die Reaktion nicht. Halte sie beim Besuch fest.",
+   "Ziyaret kaydedildi, reaksiyon kaydedilmedi. Ziyaretten kaydedin.",
+   "Kunjungan tersimpan, tapi reaksinya belum. Catat dari kunjungan.",
+   "विज़िट सहेजी गई, पर प्रतिक्रिया नहीं। उसे विज़िट से दर्ज करें।",
+   "تم حفظ الزيارة دون التفاعل. يمكن تسجيله من الزيارة."
   ],
   [
    "toast.visitForm.repeated",
@@ -170,15 +170,15 @@
    "All filled",
    "Tudo preenchido",
    "Tudo preenchido",
-   "Todo listo",
-   "Todo relleno",
+   "Todo completo",
+   "Todo completo",
    "Tutto compilato",
    "Tout rempli",
    "Alles ausgefüllt",
    "Hepsi dolu",
    "Semua terisi",
-   "सब भर गया",
-   "اكتمل كل شيء"
+   "सब भरा है",
+   "اكتملت كل الحقول"
   ],
   [
    "visitForm.bar.count",
@@ -186,8 +186,8 @@
    "%lld of %lld filled",
    "%lld de %lld preenchidos",
    "%lld de %lld preenchidos",
-   "%lld de %lld llenos",
-   "%lld de %lld rellenos",
+   "%lld de %lld completos",
+   "%lld de %lld completos",
    "%lld di %lld compilati",
    "%lld sur %lld remplis",
    "%lld von %lld ausgefüllt",
@@ -228,13 +228,14 @@
     "other": "%lld manquants"
    },
    {
-    "*": "%lld fehlen"
+    "one": "%lld fehlt",
+    "other": "%lld fehlen"
    },
    {
     "*": "%lld eksik"
    },
    {
-    "*": "Kurang %lld"
+    "*": "%lld belum diisi"
    },
    {
     "*": "%lld बाकी"
@@ -251,10 +252,10 @@
    "Seguinte",
    "Siguiente",
    "Siguiente",
-   "Avanti",
+   "Successivo",
    "Suivant",
-   "Weiter",
-   "Sıradaki",
+   "Nächstes",
+   "Sonraki",
    "Berikutnya",
    "अगला",
    "التالي"
@@ -268,10 +269,10 @@
    "La última vez: %@",
    "La última vez: %@",
    "L’ultima volta: %@",
-   "La dernière fois : %@",
+   "La dernière fois : %@",
    "Letztes Mal: %@",
    "Geçen sefer: %@",
-   "Terakhir: %@",
+   "Terakhir kali: %@",
    "पिछली बार: %@",
    "المرة الماضية: %@"
   ],
@@ -285,7 +286,7 @@
    "Usar",
    "Usa",
    "Utiliser",
-   "Nehmen",
+   "Übernehmen",
    "Kullan",
    "Pakai",
    "इस्तेमाल करें",
@@ -325,19 +326,19 @@
   ],
   [
    "visitForm.next.day",
-   "Option of Come back in: pick a day in the calendar.",
-   "A day",
-   "Um dia",
-   "Um dia",
-   "Un día",
-   "Un día",
-   "Un giorno",
-   "Un jour",
-   "Ein Tag",
-   "Bir gün",
-   "Tanggal tertentu",
-   "कोई दिन",
-   "يوم محدد"
+   "Option of Come back in, and the name of its calendar: pick a day.",
+   "Pick a day",
+   "Escolher um dia",
+   "Escolher um dia",
+   "Elegir un día",
+   "Elegir un día",
+   "Scegli un giorno",
+   "Choisir un jour",
+   "Tag auswählen",
+   "Gün seç",
+   "Pilih tanggal",
+   "दिन चुनें",
+   "اختيار يوم"
   ],
   [
    "visitForm.next.serviceDefault",
@@ -348,7 +349,7 @@
    "Este servicio: %@",
    "Este servicio: %@",
    "Questo servizio: %@",
-   "Cette prestation : %@",
+   "Cette prestation : %@",
    "Diese Leistung: %@",
    "Bu hizmet: %@",
    "Layanan ini: %@",
@@ -459,17 +460,17 @@
   [
    "visitForm.repeat.title",
    "Card at the top of the visit form: offers to copy the last visit.",
-   "Repeat the last one?",
+   "Repeat the last visit?",
    "Repetir o último?",
    "Repetir o último?",
-   "¿Repetir la última?",
-   "¿Repetir la última?",
-   "Ripetere l’ultima?",
-   "Reprendre la dernière ?",
+   "¿Repetir la última visita?",
+   "¿Repetir la última visita?",
+   "Ripetere l’ultima visita?",
+   "Reprendre la dernière visite ?",
    "Vom letzten Mal übernehmen?",
-   "Sonuncusu tekrarlansın mı?",
-   "Ulangi yang terakhir?",
-   "पिछला दोहराएँ?",
+   "Son ziyaret tekrarlansın mı?",
+   "Ulangi kunjungan terakhir?",
+   "पिछली विज़िट दोहराएँ?",
    "تكرار آخر زيارة؟"
   ],
   [
@@ -507,7 +508,7 @@
   [
    "visitForm.row.needed",
    "Under an empty field her template needs, after she tried to finalize.",
-   "Needed to finish",
+   "Needed to finalize",
    "Necessário para finalizar",
    "Necessário para finalizar",
    "Necesario para finalizar",
@@ -560,13 +561,13 @@
    "Repetido de %@",
    "Repetido del %@",
    "Repetido del %@",
-   "Ripetuto dal %@",
+   "Ripetuto dalla visita: %@",
    "Repris du %@",
    "Vom %@ übernommen",
    "%@ ziyaretinden",
    "Diulang dari %@",
-   "%@ से दोहराया",
-   "مكرر من %@"
+   "%@ की विज़िट से",
+   "مكرر من زيارة %@"
   ],
   [
    "visitForm.row.write",
@@ -587,7 +588,7 @@
   [
    "visitForm.service.askDetail",
    "Under Which service was it? on the visit form.",
-   "The fields follow the service.",
+   "The fields change with the service.",
    "Os campos mudam conforme o serviço.",
    "Os campos mudam conforme o serviço.",
    "Los campos cambian según el servicio.",
@@ -614,7 +615,7 @@
    "Hizmet seçmeden devam et",
    "Lanjut tanpa layanan",
    "बिना सेवा के जारी रखें",
-   "المتابعة بدون خدمة"
+   "المتابعة دون خدمة"
   ],
   [
    "visitForm.write.more",
@@ -628,7 +629,7 @@
    "Écrire plus",
    "Mehr schreiben",
    "Daha fazla yaz",
-   "Tulis lagi",
+   "Tulis tambahan",
    "और लिखें",
    "كتابة المزيد"
   ],
@@ -642,7 +643,7 @@
    "Anterior",
    "Precedente",
    "Précédent",
-   "Zurück",
+   "Vorheriges",
    "Önceki",
    "Sebelumnya",
    "पिछला",
@@ -653,7 +654,7 @@
    "Under her own notes, and the gray line of the empty notes field.",
    "Only you see this",
    "Só você vê",
-   "Só a sua conta vê",
+   "Só visível para si",
    "Solo tú lo ves",
    "Solo tú lo ves",
    "Lo vedi solo tu",
@@ -683,34 +684,34 @@
   [
    "visitForm.saved.now",
    "Title over the steps she may do after a visit is saved, such as booking the return.",
-   "What now",
+   "What’s next",
    "E agora",
    "E agora",
    "Y ahora",
    "Y ahora",
-   "E adesso",
+   "E ora",
    "Et maintenant",
-   "Wie geht es weiter",
-   "Sırada ne var",
+   "Wie es weitergeht",
+   "Sıradaki adımlar",
    "Selanjutnya",
    "अब आगे",
-   "ماذا بعد"
+   "الخطوات التالية"
   ],
   [
    "visitForm.saved.returnBooked",
    "Step after a visit, done: the client has a next appointment. The day and time are under it.",
    "Return booked",
    "Retorno agendado",
-   "Retorno marcado",
-   "Próxima cita agendada",
-   "Próxima cita reservada",
+   "Regresso marcado",
+   "Regreso agendado",
+   "Vuelta reservada",
    "Ritorno prenotato",
    "Retour réservé",
    "Folgetermin gebucht",
-   "Sonraki randevu alındı",
-   "Kunjungan berikutnya dipesan",
-   "अगली विज़िट बुक है",
-   "تم حجز الزيارة القادمة"
+   "Dönüş randevusu verildi",
+   "Janji berikutnya dibuat",
+   "वापसी की विज़िट बुक है",
+   "تم حجز زيارة العودة"
   ],
   [
    "visitForm.next.aftercare.opened",
@@ -730,18 +731,18 @@
   ],
   [
    "visitForm.next.createPost.saved",
-   "Chip of the \"Create post\" step once the post was put in Photos.",
+   "Chip of the \"Create post\" step once the post was put in Photos. Agrees with post.",
    "Saved",
    "Salvo",
-   "Guardado",
-   "Guardado",
-   "Guardado",
+   "Guardada",
+   "Guardada",
+   "Guardada",
    "Salvato",
-   "Enregistré",
-   "Gesichert",
+   "Enregistrée",
+   "Gespeichert",
    "Kaydedildi",
-   "Disimpan",
-   "सहेजा गया",
+   "Tersimpan",
+   "सहेजी गई",
    "تم الحفظ"
   ],
   [
@@ -755,7 +756,7 @@
    "Fatto",
    "Fait",
    "Erledigt",
-   "Tamam",
+   "Yapıldı",
    "Selesai",
    "हो गया",
    "تم"
@@ -790,23 +791,23 @@
    "Hatırla",
    "Ingat",
    "याद रखें",
-   "تذكّر"
+   "التذكّر"
   ],
   [
    "rememberAlways.all",
-   "Link under the one answer offered to remember; opens every other answer and her own words.",
-   "Other answers",
-   "Outras respostas",
-   "Outras respostas",
-   "Otras respuestas",
-   "Otras respuestas",
-   "Altre risposte",
-   "Autres réponses",
-   "Weitere Antworten",
-   "Diğer yanıtlar",
-   "Jawaban lain",
-   "अन्य उत्तर",
-   "إجابات أخرى"
+   "Link under the one thing offered to remember; opens everything else from the visit and her own words. Never \"answers\": an answer is only what a client sends (LANG-08).",
+   "Remember something else",
+   "Lembrar outra coisa",
+   "Lembrar outra coisa",
+   "Recordar otra cosa",
+   "Recordar otra cosa",
+   "Ricorda altro",
+   "Retenir autre chose",
+   "Etwas anderes merken",
+   "Başka bir şey hatırla",
+   "Ingat hal lain",
+   "कुछ और याद रखें",
+   "تذكّر شيء آخر"
   ],
   [
    "visitDetail.correct",
@@ -835,10 +836,10 @@
    "Corretto %@",
    "Corrigé %@",
    "Korrigiert %@",
-   "Düzeltildi: %@",
+   "%@ düzeltildi",
    "Dikoreksi %@",
    "%@ सुधारा गया",
-   "صُحح %@"
+   "صُحِّح %@"
   ],
   [
    "visitDetail.action.compare",
@@ -850,9 +851,9 @@
    "Comparar",
    "Confronta",
    "Comparer",
-   "Vergleich",
-   "Kıyasla",
-   "Banding",
+   "Vergleichen",
+   "Karşılaştır",
+   "Bandingkan",
    "तुलना",
    "مقارنة"
   ],
@@ -862,27 +863,27 @@
    "Post",
    "Post",
    "Publicação",
+   "Publicación",
+   "Publicación",
    "Post",
-   "Post",
-   "Post",
-   "Post",
-   "Post",
+   "Publication",
+   "Beitrag",
    "Gönderi",
-   "Post",
+   "Postingan",
    "पोस्ट",
    "منشور"
   ],
   [
    "visitDetail.action.care",
    "Word under a round button: opens the aftercare message. One short noun.",
-   "Care",
+   "Aftercare",
    "Cuidados",
    "Cuidados",
    "Cuidados",
    "Cuidados",
-   "Cure",
-   "Soins",
-   "Pflege",
+   "Indicazioni",
+   "Conseils",
+   "Nachsorge",
    "Bakım",
    "Perawatan",
    "देखभाल",
@@ -890,19 +891,19 @@
   ],
   [
    "visitDetail.action.return",
-   "Word under a round button: books the next appointment. One short noun.",
-   "Return",
+   "Word under a round button: books the next appointment. One short word, never one that reads as Back.",
+   "Rebook",
    "Retorno",
-   "Retorno",
-   "Próxima",
-   "Próxima",
+   "Regresso",
+   "Regreso",
+   "Reservar",
    "Ritorno",
-   "Retour",
+   "Réserver",
    "Folgetermin",
-   "Tekrar",
-   "Kunjungan",
-   "वापसी",
-   "عودة"
+   "Randevu",
+   "Booking",
+   "बुक करें",
+   "حجز"
   ]
  ]
 }

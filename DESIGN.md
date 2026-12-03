@@ -1881,7 +1881,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   reaction check for the incident's visit service.
 - **Saved step** (D163, S1; before it: VISIT-1, W8): the seal, the title, service and client, "Editable until 16:00
   tomorrow" (`SavedHeader`); the two photos (`SavedPhotos`); a booking still open as a card with "Mark as completed" and
-  its failure with Try again (`SavedBookingCard`); one line to remember (`RememberAlwaysCard`); "What now" as a line of
+  its failure with Try again (`SavedBookingCard`); one line to remember (`RememberAlwaysCard`); "What's next" as a line of
   steps (`SavedStepsLine`, `SavedStepRow`; order and current step from `SavedNextSteps`, done from `SavedProgress`): Book
   return, Send aftercare, Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
   check and what the app knows ("Booked", "Chat opened", "Saved"); a step that does not apply is not shown. The recap is

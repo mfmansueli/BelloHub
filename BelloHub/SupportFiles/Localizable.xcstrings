@@ -272270,7 +272270,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قطرات"
+            "value" : "قطرة"
           }
         },
         "de" : {
@@ -272462,13 +272462,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "mL"
+            "value" : "ml"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "mL"
+            "value" : "ml"
           }
         },
         "es" : {
@@ -272540,7 +272540,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وحدات"
+            "value" : "وحدة"
           }
         },
         "de" : {
@@ -303812,91 +303812,91 @@
       }
     },
     "rememberAlways.all" : {
-      "comment" : "Link under the one answer offered to remember; opens every other answer and her own words.",
+      "comment" : "Link under the one thing offered to remember; opens everything else from the visit and her own words. Never \"answers\": an answer is only what a client sends (LANG-08).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إجابات أخرى"
+            "value" : "تذكّر شيء آخر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Weitere Antworten"
+            "value" : "Etwas anderes merken"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Other answers"
+            "value" : "Remember something else"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Other answers"
+            "value" : "Remember something else"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otras respuestas"
+            "value" : "Recordar otra cosa"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otras respuestas"
+            "value" : "Recordar otra cosa"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Otras respuestas"
+            "value" : "Recordar otra cosa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Autres réponses"
+            "value" : "Retenir autre chose"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अन्य उत्तर"
+            "value" : "कुछ और याद रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jawaban lain"
+            "value" : "Ingat hal lain"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Altre risposte"
+            "value" : "Ricorda altro"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Outras respostas"
+            "value" : "Lembrar outra coisa"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Outras respostas"
+            "value" : "Lembrar outra coisa"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diğer yanıtlar"
+            "value" : "Başka bir şey hatırla"
           }
         }
       }
@@ -304358,7 +304358,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تذكّر"
+            "value" : "التذكّر"
           }
         },
         "de" : {
@@ -360758,85 +360758,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حفظ الزيارة. لم يُحفظ رد الفعل: يمكن تسجيله من الزيارة."
+            "value" : "تم حفظ الزيارة دون التفاعل. يمكن تسجيله من الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Besuch gespeichert. Die Reaktion nicht: Trag sie beim Besuch ein."
+            "value" : "Besuch gespeichert, die Reaktion nicht. Halte sie beim Besuch fest."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visit saved. The reaction was not: report it from the visit."
+            "value" : "Visit saved, but not the reaction. Log it from the visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visit saved. The reaction was not: report it from the visit."
+            "value" : "Visit saved, but not the reaction. Log it from the visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita guardada. La reacción no: regístrala desde la visita."
+            "value" : "Visita guardada, pero la reacción no. Anótala desde la visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita guardada. La reacción no: regístrala desde la cita."
+            "value" : "Visita guardada, pero la reacción no. Anótala desde la visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cita guardada. La reacción no: regístrala desde la cita."
+            "value" : "Visita guardada, pero la reacción no. Anótala desde la visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visite enregistrée. Pas la réaction : notez-la depuis la visite."
+            "value" : "Visite enregistrée, mais pas la réaction. Notez-la depuis la visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "विज़िट सहेजी गई। प्रतिक्रिया नहीं: उसे विज़िट से दर्ज करें।"
+            "value" : "विज़िट सहेजी गई, पर प्रतिक्रिया नहीं। उसे विज़िट से दर्ज करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunjungan tersimpan. Reaksinya belum: catat dari kunjungan."
+            "value" : "Kunjungan tersimpan, tapi reaksinya belum. Catat dari kunjungan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita salvata. La reazione no: segnalala dalla visita."
+            "value" : "Visita salvata, ma la reazione no. Annotala dalla visita."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimento salvo. A reação não foi: registre pela visita."
+            "value" : "Atendimento salvo, mas a reação não. Anote pelo atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimento guardado. A reação não: registe-a na visita."
+            "value" : "Atendimento guardado, mas a reação não. Registe-a no atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaret kaydedildi. Reaksiyon kaydedilmedi: ziyaretten ekleyin."
+            "value" : "Ziyaret kaydedildi, reaksiyon kaydedilmedi. Ziyaretten kaydedin."
           }
         }
       }
@@ -376988,19 +376988,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pflege"
+            "value" : "Nachsorge"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Care"
+            "value" : "Aftercare"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Care"
+            "value" : "Aftercare"
           }
         },
         "es" : {
@@ -377024,7 +377024,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soins"
+            "value" : "Conseils"
           }
         },
         "hi" : {
@@ -377042,7 +377042,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cure"
+            "value" : "Indicazioni"
           }
         },
         "pt-BR" : {
@@ -377078,7 +377078,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vergleich"
+            "value" : "Vergleichen"
           }
         },
         "en" : {
@@ -377126,7 +377126,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Banding"
+            "value" : "Bandingkan"
           }
         },
         "it" : {
@@ -377150,7 +377150,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kıyasla"
+            "value" : "Karşılaştır"
           }
         }
       }
@@ -377168,7 +377168,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post"
+            "value" : "Beitrag"
           }
         },
         "en" : {
@@ -377186,25 +377186,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post"
+            "value" : "Publicación"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post"
+            "value" : "Publicación"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post"
+            "value" : "Publicación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post"
+            "value" : "Publication"
           }
         },
         "hi" : {
@@ -377216,7 +377216,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Post"
+            "value" : "Postingan"
           }
         },
         "it" : {
@@ -377246,13 +377246,13 @@
       }
     },
     "visitDetail.action.return" : {
-      "comment" : "Word under a round button: books the next appointment. One short noun.",
+      "comment" : "Word under a round button: books the next appointment. One short word, never one that reads as Back.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عودة"
+            "value" : "حجز"
           }
         },
         "de" : {
@@ -377264,49 +377264,49 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Return"
+            "value" : "Rebook"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Return"
+            "value" : "Rebook"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próxima"
+            "value" : "Reservar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próxima"
+            "value" : "Regreso"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próxima"
+            "value" : "Regreso"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retour"
+            "value" : "Réserver"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वापसी"
+            "value" : "बुक करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunjungan"
+            "value" : "Booking"
           }
         },
         "it" : {
@@ -377324,13 +377324,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retorno"
+            "value" : "Regresso"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tekrar"
+            "value" : "Randevu"
           }
         }
       }
@@ -377432,7 +377432,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صُحح %@"
+            "value" : "صُحِّح %@"
           }
         },
         "de" : {
@@ -377510,7 +377510,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Düzeltildi: %@"
+            "value" : "%@ düzeltildi"
           }
         }
       }
@@ -380582,7 +380582,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتمل كل شيء"
+            "value" : "اكتملت كل الحقول"
           }
         },
         "de" : {
@@ -380606,19 +380606,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todo relleno"
+            "value" : "Todo completo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todo listo"
+            "value" : "Todo completo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todo listo"
+            "value" : "Todo completo"
           }
         },
         "fr" : {
@@ -380630,7 +380630,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सब भर गया"
+            "value" : "सब भरा है"
           }
         },
         "id" : {
@@ -380696,19 +380696,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld de %lld rellenos"
+            "value" : "%lld de %lld completos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld de %lld llenos"
+            "value" : "%lld de %lld completos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld de %lld llenos"
+            "value" : "%lld de %lld completos"
           }
         },
         "fr" : {
@@ -380807,7 +380807,7 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld fehlen"
+                  "value" : "%lld fehlt"
                 }
               },
               "other" : {
@@ -380951,7 +380951,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Kurang %lld"
+                  "value" : "%lld belum diisi"
                 }
               }
             }
@@ -381050,7 +381050,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Weiter"
+            "value" : "Nächstes"
           }
         },
         "en" : {
@@ -381104,7 +381104,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avanti"
+            "value" : "Successivo"
           }
         },
         "pt-BR" : {
@@ -381122,7 +381122,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sıradaki"
+            "value" : "Sonraki"
           }
         }
       }
@@ -381806,7 +381806,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La dernière fois : %@"
+            "value" : "La dernière fois : %@"
           }
         },
         "hi" : {
@@ -381818,7 +381818,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terakhir: %@"
+            "value" : "Terakhir kali: %@"
           }
         },
         "it" : {
@@ -381860,7 +381860,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nehmen"
+            "value" : "Übernehmen"
           }
         },
         "en" : {
@@ -383918,7 +383918,7 @@
       }
     },
     "visitForm.next.createPost.saved" : {
-      "comment" : "Chip of the \"Create post\" step once the post was put in Photos.",
+      "comment" : "Chip of the \"Create post\" step once the post was put in Photos. Agrees with post.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -383930,7 +383930,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesichert"
+            "value" : "Gespeichert"
           }
         },
         "en" : {
@@ -383948,37 +383948,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado"
+            "value" : "Guardada"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado"
+            "value" : "Guardada"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado"
+            "value" : "Guardada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enregistré"
+            "value" : "Enregistrée"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहेजा गया"
+            "value" : "सहेजी गई"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Disimpan"
+            "value" : "Tersimpan"
           }
         },
         "it" : {
@@ -383996,7 +383996,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardado"
+            "value" : "Guardada"
           }
         },
         "tr" : {
@@ -384008,91 +384008,91 @@
       }
     },
     "visitForm.next.day" : {
-      "comment" : "Option of Come back in: pick a day in the calendar.",
+      "comment" : "Option of Come back in, and the name of its calendar: pick a day.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يوم محدد"
+            "value" : "اختيار يوم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Tag"
+            "value" : "Tag auswählen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A day"
+            "value" : "Pick a day"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A day"
+            "value" : "Pick a day"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un día"
+            "value" : "Elegir un día"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un día"
+            "value" : "Elegir un día"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un día"
+            "value" : "Elegir un día"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un jour"
+            "value" : "Choisir un jour"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई दिन"
+            "value" : "दिन चुनें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanggal tertentu"
+            "value" : "Pilih tanggal"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un giorno"
+            "value" : "Scegli un giorno"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um dia"
+            "value" : "Escolher um dia"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um dia"
+            "value" : "Escolher um dia"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir gün"
+            "value" : "Gün seç"
           }
         }
       }
@@ -384182,7 +384182,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tamam"
+            "value" : "Yapıldı"
           }
         }
       }
@@ -384596,7 +384596,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette prestation : %@"
+            "value" : "Cette prestation : %@"
           }
         },
         "hi" : {
@@ -385838,55 +385838,55 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Repeat the last one?"
+            "value" : "Repeat the last visit?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Repeat the last one?"
+            "value" : "Repeat the last visit?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Repetir la última?"
+            "value" : "¿Repetir la última visita?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Repetir la última?"
+            "value" : "¿Repetir la última visita?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Repetir la última?"
+            "value" : "¿Repetir la última visita?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reprendre la dernière ?"
+            "value" : "Reprendre la dernière visite ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पिछला दोहराएँ?"
+            "value" : "पिछली विज़िट दोहराएँ?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ulangi yang terakhir?"
+            "value" : "Ulangi kunjungan terakhir?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ripetere l’ultima?"
+            "value" : "Ripetere l’ultima visita?"
           }
         },
         "pt-BR" : {
@@ -385904,7 +385904,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonuncusu tekrarlansın mı?"
+            "value" : "Son ziyaret tekrarlansın mı?"
           }
         }
       }
@@ -386378,13 +386378,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Needed to finish"
+            "value" : "Needed to finalize"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Needed to finish"
+            "value" : "Needed to finalise"
           }
         },
         "es" : {
@@ -386636,7 +386636,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مكرر من %@"
+            "value" : "مكرر من زيارة %@"
           }
         },
         "de" : {
@@ -386684,7 +386684,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ से दोहराया"
+            "value" : "%@ की विज़िट से"
           }
         },
         "id" : {
@@ -386696,7 +386696,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ripetuto dal %@"
+            "value" : "Ripetuto dalla visita: %@"
           }
         },
         "pt-BR" : {
@@ -387356,25 +387356,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ماذا بعد"
+            "value" : "الخطوات التالية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wie geht es weiter"
+            "value" : "Wie es weitergeht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What now"
+            "value" : "What’s next"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What now"
+            "value" : "What’s next"
           }
         },
         "es" : {
@@ -387416,7 +387416,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "E adesso"
+            "value" : "E ora"
           }
         },
         "pt-BR" : {
@@ -387434,7 +387434,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sırada ne var"
+            "value" : "Sıradaki adımlar"
           }
         }
       }
@@ -387716,7 +387716,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حجز الزيارة القادمة"
+            "value" : "تم حجز زيارة العودة"
           }
         },
         "de" : {
@@ -387740,19 +387740,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próxima cita reservada"
+            "value" : "Vuelta reservada"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próxima cita agendada"
+            "value" : "Regreso agendado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Próxima cita agendada"
+            "value" : "Regreso agendado"
           }
         },
         "fr" : {
@@ -387764,13 +387764,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगली विज़िट बुक है"
+            "value" : "वापसी की विज़िट बुक है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunjungan berikutnya dipesan"
+            "value" : "Janji berikutnya dibuat"
           }
         },
         "it" : {
@@ -387788,13 +387788,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retorno marcado"
+            "value" : "Regresso marcado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonraki randevu alındı"
+            "value" : "Dönüş randevusu verildi"
           }
         }
       }
@@ -388358,13 +388358,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The fields follow the service."
+            "value" : "The fields change with the service."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The fields follow the service."
+            "value" : "The fields change with the service."
           }
         },
         "es" : {
@@ -388436,7 +388436,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المتابعة بدون خدمة"
+            "value" : "المتابعة دون خدمة"
           }
         },
         "de" : {
@@ -389120,7 +389120,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tulis lagi"
+            "value" : "Tulis tambahan"
           }
         },
         "it" : {
@@ -389162,7 +389162,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zurück"
+            "value" : "Vorheriges"
           }
         },
         "en" : {
@@ -389318,7 +389318,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só a sua conta vê"
+            "value" : "Só visível para si"
           }
         },
         "tr" : {
