@@ -8,8 +8,12 @@ import Foundation
 /// The words of a change in the History (board 7G): "About Marina changed", then the field, what it said at first and
 /// what it says now, in her own words and quoted, and the day. Her records side by side, never a verdict. Pure.
 enum RecordChangeWording {
-    static func title(firstName: String, locale: Locale) -> String {
-        LocalizedStringResource(
+    /// "About Marina changed", or "Changed between visits" for a field she fills in at each visit, not kept in About.
+    static func title(_ change: RecordChange, firstName: String, locale: Locale) -> String {
+        guard change.visitID == nil else {
+            return LocalizedStringResource("clientRecord.timeline.change.visitsTitle").resolved(in: locale)
+        }
+        return LocalizedStringResource(
             "clientRecord.timeline.change.title", defaultValue: "About \(BidiIsolate.wrap(firstName)) changed"
         ).resolved(in: locale)
     }
@@ -49,7 +53,7 @@ enum RecordChangeWording {
         }
         return SpokenLabel.join(
             [
-                title(firstName: firstName, locale: locale), words.resolved(in: locale),
+                title(change, firstName: firstName, locale: locale), words.resolved(in: locale),
                 origin(change, formatters: formatters, now: now)
             ],
             locale: locale

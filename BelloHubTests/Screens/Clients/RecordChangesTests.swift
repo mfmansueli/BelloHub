@@ -21,6 +21,7 @@ struct RecordChangesTests {
         #expect(changes.first?.from.entry.value == "Oily")
         #expect(changes.first?.to.entry.value == "Dry")
         #expect(changes.first?.isFromAnswer == false, "a visit's change has no answer behind it")
+        #expect(changes.first?.visitID == visits[2].id, "the line opens the latest visit")
     }
 
     @Test("Drafts and a field answered once are left out")

@@ -112,15 +112,19 @@ struct RecordTimelineLine: View {
         )
     }
 
-    /// The sentence is the row's, not a day and a kind (board 7G): the day closes it.
+    /// The sentence is the row's, not a day and a kind (board 7G): the day closes it. Opens what changed: About, or the
+    /// later visit.
     private func changeRow(_ change: RecordChange, firstName: String) -> some View {
         RecordTimelineRow(
-            icon: tile.icon, tint: tile.tint, heading: RecordChangeWording.title(firstName: firstName, locale: locale),
+            icon: tile.icon, tint: tile.tint,
+            heading: RecordChangeWording.title(change, firstName: firstName, locale: locale),
             identifier: "clientRecord.timeline.change.\(change.key)",
             label: Text(verbatim: RecordChangeWording.spoken(
                 change, firstName: firstName, formatters: formatters, now: now
             )),
-            onOpen: { actions.openAbout(change.key) }, details: {
+            onOpen: {
+                if let visitID = change.visitID { actions.openRecord(visitID) } else { actions.openAbout(change.key) }
+            }, details: {
                 Text(verbatim: RecordChangeWording.detail(change, formatters: formatters, now: now))
             }, badges: {}
         )

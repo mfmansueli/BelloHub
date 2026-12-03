@@ -26,10 +26,18 @@ struct RecordChangeWordingTests {
             to: "Sabonete suave; protetor solar quase nunca", at: now, isFromAnswer: true
         )
         let locale = Locale(identifier: "pt-BR")
-        #expect(BidiIsolate.strip(RecordChangeWording.title(firstName: "Marina", locale: locale))
+        #expect(BidiIsolate.strip(RecordChangeWording.title(change, firstName: "Marina", locale: locale))
             == "Sobre Marina mudou")
         #expect(detail(change, "pt-BR") == "Rotina em casa, de “Sabonete suave e protetor solar todo dia” para "
             + "“Sabonete suave; protetor solar quase nunca” · resposta de hoje")
+    }
+
+    @Test("A field of the visits is not About: the title says so")
+    func betweenVisits() {
+        var change = makeChange(at: now)
+        change.visitID = UUID()
+        let title = RecordChangeWording.title(change, firstName: "Marina", locale: Locale(identifier: "en"))
+        #expect(title == "Changed between visits")
     }
 
     @Test("A change that came from no answer ends with its day; another day is a short date, never yesterday")

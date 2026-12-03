@@ -1683,7 +1683,7 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   answer" under it. Then Details, Next booking, Treatment plans, Habits.
 - **History lines** read "day · word" ("Nov 12 · Visit") for every kind, with the kind's icon (W8). Opened from the
   "several to see" line, History has two headings: "To see", then "Before". A field that reads differently now is a line too (board 7G,
-  `RecordChangeWording`), at the day it changed and under All only: "About Marina changed", then "Home routine, from “…”
+  `RecordChangeWording`), at the day it changed and under All only: "About Marina changed" (or "Changed between visits" for a field of the visits, which opens the latest one), then "Home routine, from “…”
   to “…” · from an answer, today" (her own words, never a verdict; from no answer, the day alone). It opens About with
   the field marked.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To see, "+ Send form",

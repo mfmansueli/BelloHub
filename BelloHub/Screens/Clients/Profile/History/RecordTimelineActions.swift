@@ -9,7 +9,7 @@ import Foundation
 /// `openAnswer` (nil: the line is read-only until they land).
 struct RecordTimelineActions {
     var openVisit: (VisitSummary) -> Void = { _ in }
-    /// A visit by its record id (a kept check-in about a visit).
+    /// A visit by its record id (a kept check-in about a visit, a field that changed between visits).
     var openRecord: (UUID) -> Void = { _ in }
     var fillPending: (Appointment) -> Void = { _ in }
     var openIncident: (Incident) -> Void = { _ in }

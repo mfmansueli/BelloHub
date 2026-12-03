@@ -22,6 +22,8 @@ struct RecordChange: Identifiable, Hashable, Sendable {
     let to: Moment
     /// She kept it from a client's answer, on the later day.
     var isFromAnswer = false
+    /// The later of the two visits, for a field she fills in at each one: the line opens it. Nil for a field of About.
+    var visitID: UUID?
 
     /// A field moved from the visits to About keeps its key, so the two changes never share an id.
     var id: String { isFromAnswer ? "answer.\(key)" : key }
