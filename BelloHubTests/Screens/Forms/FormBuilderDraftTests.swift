@@ -217,6 +217,44 @@ struct FormBuilderDraftTests {
         #expect(await repository.customFormDrafts() == kept)
     }
 
+    @Test("A draft begun before her other iPhone saved a version becomes the next one, and the builder says so")
+    func draftBehind() async throws {
+        let forms = makeService()
+        try await forms.save(makeSkinForm())
+        var kept = makeSkinForm()
+        kept.title = "Written here"
+        await repository.save(CustomFormDraft(
+            form: kept, baseVersion: 1, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+        ))
+        let theirs = makeSkinForm(version: 2)
+        try await repository.save(theirs)
+        try await forms.load()
+        let builder = makeBuilder(makeSkinForm(), forms: forms)
+        #expect(builder.createsVersion && builder.nextVersion == 3)
+        builder.draft.details = "More"
+        await builder.keepNow()
+        #expect(await repository.customFormDrafts().map(\.baseVersion) == [1], "keeping the draft does not hide it")
+        await builder.saveNow()
+        #expect(builder.didSave)
+        let stored = await repository.customForms()
+        #expect(stored.map(\.version) == [1, 2, 3] && stored[1] == theirs && stored[2].title == "Written here")
+    }
+
+    @Test("A draft left behind by a save that could not remove it makes no version")
+    func draftLeftBehind() async throws {
+        let forms = makeService()
+        try await forms.save(makeSkinForm())
+        await repository.save(CustomFormDraft(
+            form: makeSkinForm(), baseVersion: nil, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+        ))
+        try await forms.load()
+        let builder = makeBuilder(makeSkinForm(), forms: forms)
+        builder.draft.title = "Skin check"
+        #expect(!builder.createsVersion)
+        await builder.saveNow()
+        #expect(await repository.customForms().map(\.version) == [1])
+    }
+
     @Test("A form with no question cannot be saved or tested, and a template fills it without losing her title")
     func readiness() throws {
         let forms = makeService()

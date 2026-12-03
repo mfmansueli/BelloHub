@@ -121,7 +121,7 @@ extension FormBuilderViewModel {
 
     private func write() async -> Bool {
         let kept = CustomFormDraft(
-            form: draft, baseVersion: stored?.version, openQuestion: openQuestion, openIndicator: openIndicator,
+            form: draft, baseVersion: baseVersion, openQuestion: openQuestion, openIndicator: openIndicator,
             updatedAt: now()
         )
         do {

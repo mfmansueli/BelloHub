@@ -40,6 +40,9 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
     /// When she archived the form (kept on its current version). An archived form is not offered for sending and
     /// leaves the list; nothing of it is deleted, and Restore brings it back.
     var archivedAt: Date?
+    /// When she last archived it or brought it back, so a copy that does not know (another iPhone's, or one read
+    /// before) never undoes it (`CustomFormRules.takingArchive`).
+    var archiveChangedAt: Date?
 
     /// Derived from the form and the version, so two phones that both save version 3 write the same record.
     var id: UUID { Self.id(formID: formID, version: version) }
@@ -51,7 +54,7 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
         formID: UUID = UUID(), version: Int = 1, title: String, details: String = "",
         questions: [CustomFormQuestion] = [], scoresPoints: Bool = false, indicators: [FormIndicator] = [],
         templateKey: String? = nil, firstCreatedAt: Date? = nil, createdAt: Date, updatedAt: Date? = nil,
-        usedAt: Date? = nil, archivedAt: Date? = nil
+        usedAt: Date? = nil, archivedAt: Date? = nil, archiveChangedAt: Date? = nil
     ) {
         self.formID = formID
         self.version = version
@@ -66,6 +69,7 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
         self.updatedAt = updatedAt ?? createdAt
         self.usedAt = usedAt
         self.archivedAt = archivedAt
+        self.archiveChangedAt = archiveChangedAt
     }
 
     /// The form's id with the version folded into its last four bytes: stable, and distinct per version.

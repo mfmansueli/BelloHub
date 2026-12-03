@@ -78,7 +78,8 @@ struct CustomFormCopiesTests {
         let form = makeSkinForm(usedAt: formsNow)
         let archived = CustomFormRules.archived(form, at: later)
         #expect(archived.isArchived && archived.content == form.content && archived.isUsed)
-        #expect(CustomFormRules.archived(archived, at: nil) == form)
+        let restored = CustomFormRules.restored(archived, at: later)
+        #expect(!restored.isArchived && restored.content == form.content && restored.usedAt == form.usedAt)
     }
 
     @Test("An edit of an archived form that saves a new version keeps it archived")
@@ -88,5 +89,30 @@ struct CustomFormCopiesTests {
         draft.questions.removeLast()
         let next = CustomFormRules.edited(archived, to: draft, now: later)
         #expect(next.version == 2 && next.isArchived)
+        #expect(CustomFormRules.currentVersions(of: [archived, next]).map(\.isArchived) == [true])
+        let restored = CustomFormRules.restored(next, at: later.addingTimeInterval(1))
+        #expect(CustomFormRules.currentVersions(of: [archived, restored]).map(\.isArchived) == [false])
+    }
+
+    @Test("A copy that does not know the form was archived never brings it back, nor archives it again")
+    func staleCopy() {
+        let before = makeSkinForm(usedAt: formsNow)
+        let archived = CustomFormRules.archived(before, at: later)
+        var renamed = before
+        renamed.title = "Renamed on the other iPhone"
+        let merged = CustomFormRules.merged(renamed, over: archived)
+        #expect(merged?.isArchived == true && merged?.title == "Renamed on the other iPhone")
+        // A whole version made there does not bring it back either.
+        let next = CustomForm(
+            formID: before.formID, version: 2, title: "Next", questions: [makeQuestion(10)], createdAt: later
+        )
+        #expect(CustomFormRules.currentVersions(of: [archived, next]).map(\.isArchived) == [true])
+
+        let restored = CustomFormRules.restored(archived, at: later.addingTimeInterval(60))
+        #expect(CustomFormRules.merged(archived, over: restored)?.isArchived == false)
+        #expect(CustomFormRules.merged(restored, over: archived)?.isArchived == false)
+        // A clock behind the one that archived it: bringing back still counts.
+        let early = CustomFormRules.restored(archived, at: formsNow)
+        #expect(CustomFormRules.merged(early, over: archived)?.isArchived == false)
     }
 }
