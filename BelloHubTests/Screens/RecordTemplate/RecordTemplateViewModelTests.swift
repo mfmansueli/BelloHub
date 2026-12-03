@@ -297,6 +297,23 @@ struct RecordTemplateViewModelTests {
         #expect(await storedKeys(rig) == ["est.skin", "est.technique"])
     }
 
+    @Test("A field added from a door keeps what another iPhone changed since the app read her fields")
+    func doorKeepsOtherChanges() async throws {
+        let rig = await makeRig()
+        #expect(await rig.model.addField(draft("Mood")))
+        var elsewhere = try #require(await rig.repository.storedRecordTemplate())
+        let index = try #require(elsewhere.fields.firstIndex { $0.customName == "Mood" })
+        elsewhere.fields[index].customName = "Mood today"
+        await rig.repository.seedTemplate(elsewhere)
+        let door = RecordTemplateViewModel.door(profile: rig.profile, services: nil, toasts: nil)
+
+        await door.loadAsync()
+        #expect(await door.createField(draft("Curl"), place: .client) != nil)
+
+        let stored = try #require(await rig.repository.storedRecordTemplate())
+        #expect(stored.fields.compactMap(\.customName) == ["Mood today", "Curl"])
+    }
+
     @Test("Once the vault says yes again the next change goes through and clears the error")
     func recovery() async {
         let rig = await makeRig()

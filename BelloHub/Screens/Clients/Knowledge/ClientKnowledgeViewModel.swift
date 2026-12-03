@@ -149,12 +149,16 @@ final class ClientKnowledgeViewModel {
     }
 
     func doneAsync() async {
-        guard !isSaving, let original else { return }
+        guard !isSaving, original != nil else { return }
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
-        // Read again first: only the lists are this screen's, the note and her fields may have changed meanwhile.
-        var client = (try? await vault.repository?.client(id: clientID)) ?? original
+        // Read again first: only the lists are this screen's, the note and her fields may have changed meanwhile. A
+        // failed read never saves the older copy over them.
+        guard var client = try? await vault.repository?.client(id: clientID) else {
+            errorMessage = String(interface: LocalizedStringResource("clientKnowledge.error.save"))
+            return
+        }
         for section in KnowledgeSection.allCases where !(pending[section] ?? "").isEmpty { add(to: section) }
         for section in KnowledgeSection.allCases {
             lists[section] = KnowledgeListRules.normalized(entries(in: section))

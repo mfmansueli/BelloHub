@@ -73,9 +73,4 @@ extension RecordTemplateViewModel {
     func catalogTags(of field: RecordFieldSetting) -> [String] {
         catalog.entry(for: field.profession)?.fields.first { $0.key == field.key }?.tags ?? []
     }
-
-    /// Every field switched on for the selected profession, hers and the catalog's, in the form's order.
-    func enabledFields(for profession: ProfessionID) -> [RecordFieldSetting] {
-        template.fields(for: profession).filter(\.isOn)
-    }
 }

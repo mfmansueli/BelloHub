@@ -6,8 +6,8 @@
 import Foundation
 
 extension RecordTemplateViewModel {
-    /// Her fields as they are now, for a door outside What to record (the record, the visit form). Made fresh each
-    /// time it opens, so it never writes back an older copy.
+    /// A model for a door outside What to record (the record, the visit form). It starts from what the app read last;
+    /// the door calls `loadAsync()` as it opens, so it never writes back an older copy.
     static func door(
         profile: ProfileService, services: (any AgendaRepository)?, toasts: ToastService?,
         profession: ProfessionID? = nil

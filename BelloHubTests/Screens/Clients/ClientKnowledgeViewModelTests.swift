@@ -195,6 +195,21 @@ struct ClientKnowledgeViewModelTests {
         #expect(stored.preferences == ["Fragrance-free", "Quiet room"])
     }
 
+    @Test("When the client cannot be read again, Done saves nothing instead of an older copy, and says so")
+    func neverSavesAnOlderCopy() async throws {
+        let world = try await ClientsWorld.make()
+        let registrar = FakeClientRegistrar()
+        let (model, client) = try await loadedModel(world, registrar: registrar)
+        model.pending[.preferences] = "Quiet room"
+        try await world.repository.deleteClient(id: client.id)
+
+        await model.doneAsync()
+
+        #expect(registrar.registered.isEmpty)
+        #expect(!model.isFinished && model.errorMessage != nil)
+        #expect(model.pending[.preferences] == "Quiet room", "what she typed is still there")
+    }
+
     @Test("A gate that refuses is an error and the screen stays open")
     func refused() async throws {
         let world = try await ClientsWorld.make()
