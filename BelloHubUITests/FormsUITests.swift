@@ -73,7 +73,9 @@ final class FormsUITests: XCTestCase {
         let second = app.element("formQuestion.answer.2")
         XCTAssertTrue(second.waitToExist(timeout: 10), "no list of answers")
         let words = [first.value as? String, second.value as? String]
-        handle(of: first).press(forDuration: 0.8, thenDragTo: handle(of: second, down: 20))
+        handle(of: first).press(
+            forDuration: 1, thenDragTo: handle(of: second, down: 24), withVelocity: .slow, thenHoldForDuration: 0.5
+        )
         let moved = XCTNSPredicateExpectation(
             predicate: NSPredicate(format: "value == %@", words[1] ?? ""), object: first
         )

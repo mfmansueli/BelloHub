@@ -73,11 +73,14 @@ extension BoardsFormsUITests {
         let app = launch()
         openAnswer(app)
         openRemember(app)
+        chooseBoardAnswer(app)
         app.tapButton("formRemember.field.custom-routine")
         shot(app, "7A", "formRemember.before")
         shot(app, "7D", "formRemember.field.custom-skin")
         app.tapButton("formRemember.newField")
         shot(app, "7C", "fieldEditor.kindPicker", or: "fieldEditor.saveButton")
+        app.swipeUp(velocity: .slow)
+        shot(app, "7C2", "fieldEditor.note")
         app.tapButton("fieldEditor.cancelButton")
         if app.buttons["fieldEditor.discardButton"].waitToExist(timeout: 2) {
             app.tapButton("fieldEditor.discardButton")
@@ -86,6 +89,8 @@ extension BoardsFormsUITests {
         app.tapButton("formRemember.confirm")
         XCTAssertTrue(app.buttons["formReview.seeAbout"].waitToExist(timeout: 10), "not kept")
         app.scrollUntilHittable(app.buttons["formReview.remember"].firstMatch)
+        // The pinned Finish button floats over the last row.
+        app.swipeUp(velocity: .slow)
         shot(app, "7E", "formReview.seeAbout")
         app.scrollUntilHittable(app.buttons["formReview.seeAbout"])
         app.tapButton("formReview.seeAbout")
@@ -96,6 +101,15 @@ extension BoardsFormsUITests {
         app.showRecordSection(0)
         app.scrollUntilHittable(app.element("clientRecord.changes"))
         shot(app, "7G", "clientRecord.changes")
+    }
+
+    /// The answer of the boards: how often she used sunscreen.
+    private func chooseBoardAnswer(_ app: XCUIApplication) {
+        app.tapButton("formRemember.changeAnswer")
+        let question = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Com que frequência'")).firstMatch
+        XCTAssertTrue(question.waitToExist(timeout: 5), "no such answer")
+        question.tap()
+        _ = question.waitToVanish(timeout: 5)
     }
 
     /// Brings the record's section picker to the top, with what the section shows under it.
@@ -117,6 +131,7 @@ extension BoardsFormsUITests {
         let app = launch(["-uiFormFailure", "update"])
         openAnswer(app)
         openRemember(app)
+        chooseBoardAnswer(app)
         app.tapButton("formRemember.field.custom-routine")
         app.tapButton("formRemember.confirm")
         shot(app, "7H", "formRemember.error")

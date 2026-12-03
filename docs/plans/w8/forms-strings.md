@@ -2,27 +2,23 @@
 
 Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locales.py). The table shows the English master and pt-BR; the other languages are in Config/Locale/strings/w8-forms.json and the batches of the changed texts.
 
-## Words settled by the copywriter (2026-12-03)
+## To decide (words)
 
-- pt-BR "Formulário de saúde" everywhere in the app and on the web, as the boards say ("ficha" is only the client
-  record). The published legal texts and docs/store keep "ficha de saúde" until their next version. The other languages were
-  settled by the translator (docs/07 §4.13, LANG-33): pt-PT questionário de saúde, es cuestionario de salud, it
-  questionario salute, fr questionnaire santé, de Anamnesebogen.
-- More and the screen it opens share one name: "What to record" / "O que anotar" (more.row.recordFields =
-  recordField.screen.title), "Saved options" / "Opções salvas".
-- Keeping something about a client is "Always remember" / "Lembrar sempre" in both streams; the place is "About <name>"
-  in the words of clientRecord.about.title.
-- What a client sends is an answer (was "response" in forms.row.responses). What a record field offers is an option,
-  never an answer (recordTemplate.answers.*).
-- A link is turned off in every language (en, tr, hi and ar still said cancel), on the client's page too.
-- The German form test says "du" (the professional tries it in the app); the client's page says "Sie".
+- "Ficha de saúde" is the app word today; the boards say "Formulário de saúde". The forms screens keep the app word. Pick one for the whole app.
+- More: the boards rename two rows to "O que anotar" and "Opções salvas". The rows changed (more.row.recordFields, more.row.personalization); the titles of the screens they open (recordTemplate.title, savedAnswers.title) belong to the Records stream and must change with them.
+- formLink.cancel and its confirmation now say "Turn off link" / "Desativar link": a link is turned off, not cancelled.
+- The German lines of the form test use "du", the same address the client sees on the web page.
+- clients.filter.toReview now says "To see N" / "Para ver N", the same word as the rest of the app.
 
-## New keys (193)
+## New keys (198)
 
 | Key | Where | English | pt-BR |
 |---|---|---|---|
+| `beforeAfter.after` | Title of the box with the new value of a change | After | Depois |
+| `beforeAfter.before` | Title of the box with the old value of a change | Before | Antes |
 | `clientPicker.all` | Section with every client | Everyone | Todos |
 | `clientPicker.recent` | Section of the clients seen last | Recent | Recentes |
+| `clientRecord.timeline.before` | Heading in a client's History, under "To see": what she had already seen | Before | Antes |
 | `formAnswers.all` | Choice: every answer | All | Todas |
 | `formAnswers.all.count` | Choice: every answer. %lld is how many | All (%lld) | Todas (%lld) |
 | `formAnswers.empty.all` | No answers to this form | No answers yet. They show here when a client answers. | Nenhuma resposta ainda. Elas aparecem aqui quando um cliente responder. |
@@ -58,6 +54,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formBuilder.useTemplate` | Builder of a form with no question: menu of templates | Use a template | Usar um modelo |
 | `formIndicator.issue.invalidRanges` | A range must start after the one before | Check where each range starts. | Confira onde cada faixa começa. |
 | `formIndicator.issue.unreachable` | A range starts above the most the answers add up to. Both numbers are that most | The answers add up to %1$lld at most. Start this range at %2$lld or less. | As respostas somam no máximo %1$lld. Comece esta faixa em %2$lld ou menos. |
+| `formIndicator.range.note.label` | Label before her own text for a range of points | Your text | Seu texto |
 | `formLink.ending.message` | Notice: the request to turn the link off is on its way to the server | The link still opens until this is confirmed. | O link ainda abre até isso ser confirmado. |
 | `formLink.ending.offline` | Notice: the link still opens until the iPhone connects | The link still opens. It stops as soon as your iPhone connects. | O link ainda abre. Ele para assim que o iPhone se conectar. |
 | `formLink.ending.title` | Notice: turning a link off waits for the connection | No internet right now | Sem internet agora |
@@ -87,7 +84,6 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formLinks.until` | Row of an open link. %@ is a short date | Works until %@ | Vale até %@ |
 | `formLinks.waiting` | Section. %lld is how many links wait | Waiting for an answer (%lld) | Esperando resposta (%lld) |
 | `formOrder.action` | Small action at the end of a section title: opens the list to drag | Reorder | Ordenar |
-| `formOrder.answers` | Title of the sheet that reorders the answers of a question | Reorder answers | Ordenar respostas |
 | `formOrder.questions` | Title of the sheet that reorders the questions | Reorder questions | Ordenar perguntas |
 | `formQuestion.duplicate` | Menu of a question in the builder: makes a copy of the question | Duplicate | Duplicar |
 | `formRemember.about` | Where the answer is kept. %@ is the client's first name | About %@ | Sobre %@ |
@@ -105,6 +101,8 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formRemember.kept.see` | Button: opens the client's record. %@ is the first name | See in About %@ | Ver em Sobre %@ |
 | `formRemember.kept.title` | After keeping an answer. %@ is the client's first name | It's now in About %@ | Agora está em Sobre %@ |
 | `formRemember.newField` | Row: make a field here | New field | Novo campo |
+| `formRemember.newField.comesBack` | In the new-field sheet opened from a client's answer. %@ is the client's first name | After you add it, you go back to %@'s answer. | Depois de adicionar, você volta para a resposta de %@. |
+| `formRemember.newField.fromQuestion` | Under the options of a new field made from a client's answer | The name and options came from the question. Change what you like. | O nome e as opções vieram da pergunta. Mude o que quiser. |
 | `formRemember.noFields.message` | What to do | Make one now. You come back to this answer. | Crie um agora. Você volta para esta resposta. |
 | `formRemember.noFields.title` | She has no client field | You don't have a field for this yet | Você ainda não tem um campo para isto |
 | `formRemember.now` | Over what the field says today | Now | Agora |
@@ -215,28 +213,50 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `more.row.recordFields.subtitle` | More row: what the record and visit fields are for | About the client and at each visit | Sobre o cliente e em cada atendimento |
 | `more.row.tags.subtitle` | More row: what tags are for | To find clients in the list | Para achar clientes na lista |
 
-## Changed texts (17)
+## Changed texts (39)
 
 | Key | English before | English now | pt-BR before | pt-BR now |
 |---|---|---|---|---|
+| `alerts.mailbox.imported.title` | Health forms received | Health forms received | Fichas de saúde recebidas | Formulários de saúde recebidos |
+| `alerts.mailbox.unmatched.title` | A health form is waiting | A health form is waiting | Uma ficha de saúde está aguardando | Um formulário de saúde está aguardando |
 | `alerts.mailbox.unopened.message` | Ask the client to send it again from the booking link. | Ask the client to answer again. You can create another link. | Peça ao cliente que envie de novo pelo link de agendamento. | Peça ao cliente para responder de novo. Você pode criar outro link. |
 | `alerts.mailbox.unopened.title` | A form could not be opened | Couldn't open an answer | Não foi possível abrir uma ficha de saúde | Não foi possível abrir uma resposta |
+| `clientRecord.news.kind.healthForm` | health form | health form | ficha de saúde | formulário de saúde |
+| `clientRecord.news.one.healthForm` | Health form received | Health form received | Ficha de saúde recebida | Formulário de saúde recebido |
+| `clientRecord.timeline.healthForm.title` | Health form | Health form | Ficha de saúde | Formulário de saúde |
+| `clientRecord.timeline.kind.healthForm` | Health form | Health form | Ficha de saúde | Formulário de saúde |
 | `clientRecord.timeline.toReview` | To review | To see | Para revisar | Para ver |
+| `clientRecord.timeline.toSee` | To see | To see | Para ver | Para ver |
+| `clients.badge.newHealthForm` | New health form | New health form | Nova ficha de saúde | Novo formulário de saúde |
 | `clients.filter.toReview` | To review %lld | To see %lld | Para revisar %lld | Para ver %lld |
+| `clients.toReview.footnote` | Answers, health forms and check-ins you haven't opened yet. | Answers, health forms and check-ins you haven't opened yet. | Respostas, fichas de saúde e check-ins que você ainda não abriu. | Respostas, formulários de saúde e check-ins que você ainda não abriu. |
+| `formBuilder.readOnly.note` | Answers and results stay open. Links already sent work until they expire. | Answers and results stay open. Links already sent work until they expire. | Respostas e resultados continuam disponíveis. Links já enviados funcionam até expirar. | Respostas e resultados continuam disponíveis. Links já enviados funcionam até expirar. |
+| `formBuilder.saved.version` | Saved as version %lld. Earlier answers stay as they are. | Saved as version %lld. Earlier answers stay as they are. | Salvo como versão %lld. As respostas anteriores não mudam. | Salvo como versão %lld. As respostas anteriores não mudam. |
 | `formBuilder.title` | Form | Build form | Formulário | Montar |
 | `formIndicator.ranges.hint` | The answers add up to %lld points at most. | The answers add up to %lld points at most. You name each range. Only you see them. | As respostas somam no máximo %lld pontos. | As respostas somam no máximo %lld pontos. Você dá o nome de cada faixa. Só você vê. |
 | `formLink.cancel` | Cancel link | Turn off link | Desativar link | Desativar link |
+| `formLink.cancel.confirm` | Cancel link | Turn off link | Desativar link | Desativar link |
+| `formLink.cancel.confirmTitle` | Cancel this link? | Turn off this link? | Desativar este link? | Desativar este link? |
+| `formLink.gone.message` | It was canceled on another device, or the client's data was deleted. | It was turned off on another device, or the client's data was deleted. | Ele foi desativado em outro aparelho ou os dados do cliente foram excluídos. | Ele foi desativado em outro aparelho ou os dados do cliente foram excluídos. |
 | `formQuestion.section.answersValues` | Answers and values | Answers and points | Respostas e valores | Respostas e pontos |
 | `formQuestion.values.hint` | You set each value, from 0. Clients see only the answers. | Clients see only the answers, never the points. | Você define cada valor, a partir de 0. O cliente vê só as respostas. | O cliente vê só as respostas, nunca os pontos. |
 | `formReview.compare.partial` | Counting only the %1$lld of %2$lld questions in both versions. | Only %1$lld of %2$lld questions | Só nas %1$lld de %2$lld perguntas que as duas versões têm. | Só %1$lld de %2$lld perguntas |
 | `formReview.result.yourText` | Your text for this range | Your text: %@ | Seu texto para esta faixa | Seu texto: %@ |
 | `formReview.toast.reviewed` | Review saved | Review finished | Revisão salva | Revisão concluída |
+| `formSend.choice.health` | Health form | Health form | Ficha de saúde | Formulário de saúde |
+| `formSend.empty.message` | Set up your health form in More, Forms. | Set up your health form in More, Forms. | Configure sua ficha de saúde em Mais, Formulários. | Configure seu formulário de saúde em Mais, Formulários. |
+| `formSend.error.noHealthForm` | Set up your health form in More, Forms first. | Set up your health form in More, Forms first. | Configure primeiro sua ficha de saúde em Mais, Formulários. | Configure primeiro seu formulário de saúde em Mais, Formulários. |
+| `formSend.error.offline` | No connection. Try again once you're connected. | No connection. Try again once you're connected. | Sem conexão. Tente de novo quando a conexão voltar. | Sem conexão. Tente de novo quando a conexão voltar. |
+| `forms.health.title` | Health form | Health form | Ficha de saúde | Formulário de saúde |
 | `forms.intro` | Create once, send to any client. | Build it once. Clients answer with a link. | Crie uma vez e envie para qualquer cliente. | Você monta uma vez. O cliente responde pelo link. |
 | `forms.moreRow.subtitle` | Your forms and the health form | Clients answer with a link | Formulários e ficha de saúde | O cliente responde por um link |
-| `more.row.personalization` | Respostas salvas | Saved options | Respostas guardadas | Opções salvas |
-| `more.row.personalization.subtitle` | Opções que você reaproveita nos atendimentos | Fill in with one tap | Opções que reutiliza nos atendimentos | Para anotar com um toque |
-| `more.row.recordFields` | Ficha e atendimento | What to record | Ficha e atendimento | O que anotar |
+| `forms.row.responses` | %lld responses | %lld answers | %lld respostas | %lld respostas |
+| `formsPro.body` | What you already have stays open. The health form is free. | What you already have stays open. The health form is free. | O que você já tem continua disponível. A ficha de saúde é grátis. | O que você já tem continua disponível. O formulário de saúde é grátis. |
+| `more.row.personalization` | Respostas salvas | Opções salvas | Respostas guardadas | Opções guardadas |
+| `more.row.personalization.subtitle` | Opções que você reaproveita nos atendimentos | Para anotar com um toque | Opções que reutiliza nos atendimentos | Para anotar com um toque |
+| `more.row.recordFields` | Ficha e atendimento | O que anotar | Ficha e atendimento | O que anotar |
+| `recordTemplate.answers.restore` | Voltar às respostas da profissão | Voltar às opções da profissão | Repor as respostas da profissão | Repor as opções da profissão |
 
-## Keys no longer used, removed from the batches (49)
+## Keys no longer used, removed from the batches (79)
 
-`formBuilder.indicator.upTo`, `formBuilder.preview`, `formBuilder.question.optional`, `formBuilder.responses.where`, `formBuilder.section.responses`, `formBuilder.section.version`, `formBuilder.version.current`, `formBuilder.version.next`, `formBuilder.version.note`, `formIndicator.range.start`, `formLink.chip.answered`, `formLink.chip.expired`, `formLink.chip.waiting`, `formLink.step.answered.detail`, `formLink.step.waiting.detail`, `formLink.toast.cancelled`, `formLink.today`, `formLink.tomorrow`, `formPreview.empty`, `formPreview.footer`, `formPreview.note`, `formPreview.title`, `formReview.compare.points`, `formReview.compare.ranges`, `formReview.decision.choose`, `formReview.decision.history`, `formReview.decision.history.detail`, `formReview.decision.title`, `formReview.decision.update`, `formReview.decision.update.detail`, `formReview.keptAs`, `formReview.result.headline`, `formReview.results.title`, `formReview.update.confirm`, `formReview.update.field`, `formReview.update.noFields`, `formReview.update.noFieldsHint`, `formReview.update.source`, `formReview.update.title`, `formReview.update.value`, `formReview.updated.message`, `formReview.updated.title`, `formSend.intro`, `forms.create.hint`, `forms.empty.body`, `forms.empty.title`, `forms.row.noResponses`, `forms.row.withoutPoints`, `formsPro.title`
+`clientRecord.fillField.failedMessage`, `clientRecord.fillField.failedTitle`, `clientRecord.remember.field.editHint`, `clientRecord.remember.title`, `fieldEditor.answers`, `fieldEditor.answers.add`, `fieldEditor.answers.delete`, `fieldEditor.answers.hint`, `fieldEditor.answers.prompt`, `fieldEditor.important.hint`, `fieldEditor.title.client`, `fieldEditor.title.newClient`, `fieldEditor.title.newVisit`, `fieldEditor.title.visit`, `formBuilder.indicator.upTo`, `formBuilder.preview`, `formBuilder.question.number`, `formBuilder.question.optional`, `formBuilder.responses.where`, `formBuilder.section.responses`, `formBuilder.section.version`, `formBuilder.version.current`, `formBuilder.version.next`, `formBuilder.version.note`, `formIndicator.range.earlier`, `formIndicator.range.later`, `formIndicator.range.start`, `formLink.chip.answered`, `formLink.chip.expired`, `formLink.chip.waiting`, `formLink.footnote`, `formLink.step.answered.detail`, `formLink.step.waiting.detail`, `formLink.toast.cancelled`, `formLink.today`, `formLink.tomorrow`, `formPreview.empty`, `formPreview.footer`, `formPreview.note`, `formPreview.title`, `formReview.compare.points`, `formReview.compare.ranges`, `formReview.decision.choose`, `formReview.decision.history`, `formReview.decision.history.detail`, `formReview.decision.title`, `formReview.decision.update`, `formReview.decision.update.detail`, `formReview.keptAs`, `formReview.result.headline`, `formReview.results.title`, `formReview.update.confirm`, `formReview.update.field`, `formReview.update.noFields`, `formReview.update.noFieldsHint`, `formReview.update.source`, `formReview.update.title`, `formReview.update.value`, `formReview.updated.message`, `formReview.updated.title`, `formSend.intro`, `forms.create.hint`, `forms.empty.body`, `forms.empty.title`, `forms.row.noResponses`, `forms.row.withoutPoints`, `formsPro.title`, `recordTemplate.addField`, `recordTemplate.detail.answers`, `recordTemplate.intro.client`, `recordTemplate.intro.visit`, `recordTemplate.section.clientFields`, `recordTemplate.tab.client`, `recordTemplate.tab.visit`, `recordTemplate.title`, `savedAnswers.intro`, `savedAnswers.section.client`, `savedAnswers.section.visit`, `savedAnswers.title`

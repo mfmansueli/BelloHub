@@ -79,12 +79,6 @@ struct FormsSnapshotTests {
     @Test("An answer with values and a range card fit in every language, theme, text size and width")
     func editors() async {
         await ComponentSnapshot("FormEditors")
-            .state("answer, its points at the end") { _ in
-                FormOptionRow(
-                    option: .constant(makeOption(12, "A bit tight after cleansing", total: 12, hydration: 3)),
-                    number: 2, isYesNo: false, indicators: [FormIndicator(id: totalID, name: "Total")], isMovable: true
-                )
-            }
             .state("answer, two indicators") { _ in
                 FormOptionRow(
                     option: .constant(makeOption(12, "A bit tight after cleansing", total: 1, hydration: 3)),

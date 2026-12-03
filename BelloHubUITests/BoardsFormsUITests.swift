@@ -157,7 +157,7 @@ final class BoardsFormsUITests: XCTestCase {
         app.addFormQuestion()
         // A long swipe at the top would close the sheet, so it stops as soon as the notice shows.
         let notice = app.element("formBuilder.newVersion")
-        for _ in 0..<5 where !(notice.exists && notice.isHittable) { app.swipeDown(velocity: .slow) }
+        for _ in 0..<6 where !(notice.exists && notice.frame.minY > 110) { app.swipeDown(velocity: .slow) }
         shot(app, "11C", "formBuilder.newVersion")
         app.tapButton("formBuilder.save")
         shot(app, "11D", "formPage.header")

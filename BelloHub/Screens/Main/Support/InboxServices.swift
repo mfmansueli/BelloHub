@@ -95,8 +95,10 @@ struct InboxServices {
         formResponses.clear()
     }
 
-    /// The app opened unlocked, or came back: her form links and the answers waiting for her.
+    /// The app opened unlocked, or came back: her forms (a client's History names the form of each answer), her form
+    /// links and the answers waiting for her.
     func loadForms() async {
+        try? await mailbox.forms?.load()
         await formLinks.load()
         await formResponses.load()
     }
