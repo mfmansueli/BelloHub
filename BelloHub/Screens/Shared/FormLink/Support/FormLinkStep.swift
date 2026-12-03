@@ -30,6 +30,7 @@ struct FormLinkStep: Identifiable, Hashable, Sendable {
     var id: String {
         switch kind {
         case .created: "created"
+        case .shared(.copy): "copied"
         case .shared: "shared"
         case .notSent: "notSent"
         case .waiting: "waiting"

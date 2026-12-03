@@ -84,6 +84,9 @@ final class FormResponseService {
 
     /// Finishes (or later edits) the review of an answer she opened as `base`, and returns it as stored now.
     func review(_ base: FormResponse, note: String, decision: FormReviewDecision) async throws -> FormResponse {
+        #if DEBUG
+        try FormUITestFailure.review.throwIfAsked()
+        #endif
         let edited = FormReviewRules.reviewed(base, note: note, decision: decision, now: now())
         let stored = try await repository().update(edited, basedOn: base)
         noteStored(stored)
@@ -92,6 +95,9 @@ final class FormResponseService {
 
     /// Writes one of the client's fields and its trail on the answer, both or neither.
     func apply(_ update: FormFieldUpdate, to response: FormResponse) async throws -> FormFieldUpdateOutcome {
+        #if DEBUG
+        try FormUITestFailure.update.throwIfAsked()
+        #endif
         let outcome = try await repository().apply(update, clientID: response.clientID, responseID: response.id)
         noteStored(outcome.response)
         return outcome
@@ -118,7 +124,7 @@ final class FormResponseService {
     private func read() async {
         guard !Task.isCancelled else { return }
         let fresh = try? await repository().newFormResponses()
-        let counted = try? await repository().formResponseCounts()
+        let counted = try? await readCounts()
         // Cleared meanwhile (locked or signed out): nothing comes back into memory.
         guard !Task.isCancelled else { return }
         if let fresh {
@@ -128,6 +134,13 @@ final class FormResponseService {
         if let counted { counts = counted }
         countsFailed = counted == nil
         revision += 1
+    }
+
+    private func readCounts() async throws -> [UUID: Int] {
+        #if DEBUG
+        try FormUITestFailure.counts.throwIfAsked()
+        #endif
+        return try await repository().formResponseCounts()
     }
 
     private func noteStored(_ response: FormResponse) {

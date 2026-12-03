@@ -5,55 +5,57 @@
 
 import XCTest
 
-/// D132: "Send form" from the client's record. The health form is free; creating its link shows the address, Copy
-/// counts as sharing, and Cancel link asks first, then goes back to the list. Without her booking page on the server
-/// the link is not made and the sheet says why. With a plan, "Create new form" opens FORMS-A's builder and the saved
-/// form comes back chosen.
+/// D132: sending a form, from the client's record or from the form's page. Copying is not sharing; turning the link
+/// off asks, and stays on the ended link. A link already open for that client is shown instead of a second one.
+/// Without a connection the sheet says so and makes no second link. "New form" opens the builder and the form comes
+/// back chosen.
 @MainActor
 final class FormSendUITests: XCTestCase {
     override func setUp() async throws {
         continueAfterFailure = false
     }
 
-    func testCreateCopyAndCancelHealthFormLink() {
-        let app = XCUIApplication.launchedOnSeededProfile(arguments: ["-uiInbox", "fixtures"])
-
-        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
-        XCTAssertTrue(app.buttons["formSend.choice.health"].waitToExist(timeout: 10), "the health form is offered")
+    func testCreateCopyAndTurnOffHealthFormLink() {
+        let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures"])
         XCTAssertTrue(app.element("formSend.notice").exists)
         app.tapButton("formSend.createLinkButton")
-
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
         let url = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '/f/'")).firstMatch
         XCTAssertTrue(url.waitToExist(timeout: 10), "the link's address shows in full")
         XCTAssertTrue(app.element("formLink.step.created").exists)
-        XCTAssertTrue(app.element("formLink.step.waiting").exists)
 
         app.tapButton("formLink.copyButton")
-        XCTAssertTrue(app.element("formLink.step.shared").waitToExist(timeout: 10), "copying it counts as sharing")
+        XCTAssertTrue(app.element("formLink.step.copied").waitToExist(timeout: 10), "copying is its own step")
+        XCTAssertFalse(app.element("formLink.step.shared").exists, "copying is not sharing")
 
         app.tapButton("formLink.cancelButton")
         app.tapButton("formLink.cancelConfirmButton")
+        XCTAssertTrue(app.buttons["formLink.sendAnotherButton"].waitToExist(timeout: 10), "the ended link stays shown")
+        app.tapButton("formLink.sendAnotherButton")
         XCTAssertTrue(app.element("formSend.choose").waitToExist(timeout: 10))
+    }
+
+    func testALinkAlreadyOpenIsShownInsteadOfASecondOne() {
+        let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures"])
+        app.tapButton("formSend.createLinkButton")
+        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+        let address = app.element("formLink.address").label
+        app.tapButton("formSend.closeButton")
         XCTAssertTrue(app.element("formLink.status").waitToVanish(timeout: 5))
+        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
+        app.tapButton("formSend.createLinkButton")
+        XCTAssertTrue(app.element("formLink.reusedNotice").waitToExist(timeout: 10), "not said to be the same link")
+        XCTAssertEqual(app.element("formLink.address").label, address)
     }
 
     func testANewFormMadeFromTheSheetComesBackChosen() {
-        let app = XCUIApplication.launchedOnSeededProfile(arguments: ["-uiPlan", "active"])
-
-        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
+        let app = launchedOnChoice(arguments: ["-uiPlan", "active"])
         app.tapButton("formSend.createForm")
         app.tapButton("formsNew.blank")
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Aftercare check", intoField: "formBuilder.titleField")
-        app.tapButton("formBuilder.addQuestion")
-        XCTAssertTrue(app.element("formQuestion.textField").waitToExist(timeout: 5), "no question editor")
-        app.type("How does your skin feel today?", intoField: "formQuestion.textField")
-        app.type("Calm", intoField: "formQuestion.answer.1")
-        app.type("Tight", intoField: "formQuestion.answer.2")
-        app.tapButton("formQuestion.save")
+        app.addFormQuestion()
         app.tapButton("formBuilder.save")
-
         let made = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'formSend.choice.' AND identifier != 'formSend.choice.health'"
         )).firstMatch
@@ -62,16 +64,36 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(app.element("formBuilder.titleField").waitToVanish(timeout: 5), "the builder stayed")
     }
 
-    func testWithoutTheServerTheLinkIsNotMade() {
-        let app = XCUIApplication.launchedOnSeededProfile()
-
-        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
-        XCTAssertTrue(app.buttons["formSend.choice.health"].waitToExist(timeout: 10))
+    func testFromTheFormSheChoosesTheClient() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "onboarded", "-uiHome", "-uiFormBoards", "-uiPlan", "active", "-uiInbox", "fixtures"
+        ])
+        app.openSettingsRow("more.formsRow")
+        app.openBoardForm()
+        app.tapButton("formPage.send")
+        XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "the client is not asked")
+        app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000006")
+        XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the form is not the one chosen")
         app.tapButton("formSend.createLinkButton")
+        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+    }
 
+    func testWithoutAConnectionNoLinkIsMadeAndTryingAgainIsOffered() {
+        let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures", "-uiFormFailure", "offline"])
+        app.tapButton("formSend.createLinkButton")
         XCTAssertTrue(app.element("formSend.error").waitToExist(timeout: 10), "the sheet says why")
         XCTAssertFalse(app.element("formLink.status").exists)
+        XCTAssertTrue(app.buttons["formSend.createLinkButton"].isEnabled, "she can try again")
         app.tapButton("formSend.closeButton")
         XCTAssertTrue(app.element("formSend.choose").waitToVanish(timeout: 5))
+    }
+
+    // MARK: - Helpers
+
+    private func launchedOnChoice(arguments: [String]) -> XCUIApplication {
+        let app = XCUIApplication.launchedOnSeededProfile(arguments: arguments)
+        app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")
+        XCTAssertTrue(app.buttons["formSend.choice.health"].waitToExist(timeout: 10), "the health form is offered")
+        return app
     }
 }

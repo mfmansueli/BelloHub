@@ -25,6 +25,7 @@ enum FormReviewUITestSeeding {
     static func seedIfRequested(
         _ dependencies: AppDependencies, arguments: [String] = ProcessInfo.processInfo.arguments
     ) async {
+        await FormBoardsUITestSeeding.seedIfRequested(dependencies, arguments: arguments)
         guard arguments.contains(argument), let repository = dependencies.vault.repository else { return }
         let now = Date()
         let monthAgo = now.addingTimeInterval(-30 * 86_400)

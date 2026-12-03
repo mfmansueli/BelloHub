@@ -50,8 +50,8 @@ extension PrototypeShotsUITests {
             } else {
                 screen.miss("FO-08 and FO-09: the template has no points")
             }
-            screen.tap("formBuilder.preview")
-            screen.shot("FO-10", "formPreview.close")
+            screen.tap("formBuilder.test")
+            screen.shot("FO-10", "formTest.close")
         }
     }
 
@@ -62,12 +62,12 @@ extension PrototypeShotsUITests {
             screen.tap("formSend.createLinkButton")
             screen.shot("FO-13", "formLink.status", timeout: 15)
             screen.tap("formLink.copyButton")
-            screen.shot("FO-14", "formLink.step.shared")
+            screen.shot("FO-14", "formLink.step.copied")
             screen.tap("formLink.cancelButton")
             screen.shot("FO-15", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
             _ = screen.app.buttons["formLink.cancelConfirmButton"].waitToVanish(timeout: 6)
-            screen.shot("FO-29", "formSend.createLinkButton")
+            screen.shot("FO-29", "formLink.sendAnotherButton")
         }
         walkProfile { screen in
             openSend(screen)
@@ -81,14 +81,11 @@ extension PrototypeShotsUITests {
             screen.shot("FO-17", "clientRecord.news")
             screen.tap("clientRecord.news")
             screen.shot("FO-18", "formReview.header")
-            screen.tap("formReview.decision.updateField")
-            screen.shot("FO-21", "formReview.decision.updateField")
-            screen.strayed()
-            let choose = screen.app.buttons["formReview.chooseField"].firstMatch
-            screen.app.bringIntoView(choose, clearOf: screen.app.buttons["formReview.finish"])
-            screen.shot("FO-31", choose, named: "formReview.chooseField")
-            screen.tap(choose, named: "formReview.chooseField")
-            screen.shot("FO-22", "changeConfirm.close")
+            let remember = screen.app.buttons["formReview.remember"].firstMatch
+            screen.app.bringIntoView(remember, clearOf: screen.app.buttons["formReview.finish"])
+            screen.shot("FO-21", remember, named: "formReview.remember")
+            screen.tap(remember, named: "formReview.remember")
+            screen.shot("FO-22", "formRemember.confirm")
         }
         walkProfile(["-uiFormAnswers"]) { screen in
             screen.tap("clientRecord.news")
