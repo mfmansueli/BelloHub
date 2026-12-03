@@ -109,14 +109,15 @@ struct FormsUpgradeTests {
             form: form, baseVersion: 2, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
         ))
         let open = try #require(try await repository.formLinks().first { $0.id == makeID(31) })
-        try await repository.save(FormLinkRules.cancelRequested(open, now: formsNow))
+        let asked = open.createdAt.addingTimeInterval(60)
+        try await repository.save(FormLinkRules.cancelRequested(open, now: asked))
 
         let reopened = SwiftDataClientRecordRepository(modelContainer: try makeContainer(), codec: codec)
         let kept = try #require(try await reopened.customForms().first)
         #expect(kept.isArchived && kept.content == form.content && kept.usedAt == form.usedAt)
         #expect(try await reopened.customFormDrafts().map(\.baseVersion) == [2])
         let links = try await reopened.formLinks()
-        #expect(links.count == 2 && links.contains { $0.id == makeID(31) && $0.cancelRequestedAt == formsNow })
+        #expect(links.count == 2 && links.contains { $0.id == makeID(31) && $0.cancelRequestedAt == asked })
         #expect(try await reopened.formResponses(for: clientID).first?.note == "Asked about sun")
     }
 

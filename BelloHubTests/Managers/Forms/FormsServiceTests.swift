@@ -46,7 +46,7 @@ struct FormsServiceTests {
     @Test("A form with issues is refused before the vault")
     func invalid() async throws {
         let service = makeService()
-        await #expect(throws: FormsServiceError.invalid([.noTitle])) {
+        await #expect(throws: FormsServiceError.invalid([.noTitle, .noQuestions])) {
             try await service.save(CustomForm(title: " ", createdAt: formsNow))
         }
     }

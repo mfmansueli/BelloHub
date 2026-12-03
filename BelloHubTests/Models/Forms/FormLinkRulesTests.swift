@@ -62,7 +62,8 @@ struct FormLinkRulesTests {
         let later = formsNow.addingTimeInterval(31 * day)
         #expect(FormLinkRules.state(of: ending, now: later) == .expired)
         #expect(!FormLinkRules.awaitsCancellation(ending, now: later))
-        #expect(FormLinkRules.cancelled(makeFormLink(), at: formsNow) == makeFormLink(), "never asked, never ended")
+        let link = makeFormLink()
+        #expect(FormLinkRules.cancelled(link, at: formsNow) == link, "never asked, never ended")
     }
 
     @Test("A creation never confirmed is retried with the same link for a day, for the same client and version only")
