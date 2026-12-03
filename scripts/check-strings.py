@@ -394,6 +394,16 @@ KEY_RULES = [
      "LANG-42 pt: registrar / registar a visit; preencher is for a field, anotar for a note"),
     (r"^clientRecord\.visit\.writtenThatDay$", ("pt-BR", "pt-PT"), r"(?i)anot", False,
      "LANG-42 pt: registrado / registado, never anotado, for a visit"),
+    # LANG-44: a visit with no day of its own was registered, not written, in every language.
+    (r"^clientRecord\.visit\.written(On|ThatDay)$", tuple(lib.LOCALIZATIONS),
+     r"(?i)\bwritten|\bescrit|\bscritt|\bécrit|\bgeschrieben|yazıldı|\bditulis|लिखा गया|كُتب", False,
+     "LANG-44: a visit is registered (LANG-42), not written"),
+    # LANG-44 id: "Pesan" is the word of Message beside it.
+    (r"^(clientRecord|followUpQueue)\.action\.book$", ("id",), r"^Pesan$", False,
+     "LANG-44 id: Booking or Buat janji (Pesan is Message)"),
+    # LANG-44 hi: देय is an amount to pay.
+    (r"^(health\.review\.wasDueOn|clientRecord\.documents\.reviewDue)$", ("hi",), r"देय", False,
+     "LANG-44 hi: a review होनी थी; देय is an amount to pay"),
 ]
 
 

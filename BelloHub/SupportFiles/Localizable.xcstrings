@@ -86324,7 +86324,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vale a pena lembrar"
+            "value" : "Para lembrar"
           }
         },
         "tr" : {
@@ -87242,13 +87242,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "النماذج والموافقات والاختبارات تبقى هنا."
+            "value" : "النماذج والموافقات واختبارات الحساسية تبقى هنا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulare, Einwilligungen und Tests bleiben hier."
+            "value" : "Formulare, Einwilligungen und Allergietests bleiben hier."
           }
         },
         "en" : {
@@ -87266,43 +87266,43 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aquí quedan los formularios, consentimientos y pruebas."
+            "value" : "Aquí quedan los formularios, consentimientos y pruebas de alergia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aquí quedan los formularios, consentimientos y pruebas."
+            "value" : "Aquí quedan los formularios, consentimientos y pruebas de alergia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aquí quedan los formularios, consentimientos y pruebas."
+            "value" : "Aquí quedan los formularios, consentimientos y pruebas de alergia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulaires, consentements et tests restent ici."
+            "value" : "Formulaires, consentements et tests cutanés restent ici."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म, सहमति और टेस्ट यहाँ रहते हैं।"
+            "value" : "फ़ॉर्म, सहमति और एलर्जी टेस्ट यहाँ रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir, persetujuan, dan tes ada di sini."
+            "value" : "Formulir, persetujuan, dan uji alergi ada di sini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Moduli, consensi e test restano qui."
+            "value" : "Moduli, consensi e patch test restano qui."
           }
         },
         "pt-BR" : {
@@ -87314,13 +87314,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulários, consentimentos e testes ficam aqui."
+            "value" : "Formulários, consentimentos e testes de alergia ficam aqui."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formlar, onamlar ve testler burada durur."
+            "value" : "Formlar, onamlar ve alerji testleri burada durur."
           }
         }
       }
@@ -88778,7 +88778,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fragebogen: Überprüfung fällig seit %@"
+            "value" : "Anamnesebogen: Überprüfung fällig seit %@"
           }
         },
         "en" : {
@@ -88814,19 +88814,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questionnaire santé : révision échue le %@"
+            "value" : "Questionnaire santé : à revoir depuis le %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म: समीक्षा %@ को देय थी"
+            "value" : "स्वास्थ्य फ़ॉर्म: समीक्षा %@ को होनी थी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir kesehatan: tinjauan jatuh tempo pada %@"
+            "value" : "Formulir kesehatan: perlu ditinjau sejak %@"
           }
         },
         "it" : {
@@ -93326,7 +93326,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persetujuan foto ditandatangani."
+            "value" : "Persetujuan foto sudah ditandatangani."
           }
         },
         "it" : {
@@ -93362,13 +93362,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تُفتح"
+            "value" : "تعذّر الفتح"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht lesbar"
+            "value" : "Ladefehler"
           }
         },
         "en" : {
@@ -99152,73 +99152,73 @@
       }
     },
     "clientRecord.visit.writtenOn" : {
-      "comment" : "Visit card date of an old record that has no visit day; %@ is the day it was written",
+      "comment" : "Visit card date of an old record that has no visit day; %@ is the day it was registered. Agrees with the word for visit (LANG-42)",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كُتب في %@ · يوم الزيارة غير مذكور"
+            "value" : "سُجّلت في %@ · يوم الزيارة غير مذكور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geschrieben am %@ · Besuchstag nicht notiert"
+            "value" : "Erfasst am %@ · Besuchstag nicht notiert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Written %@ · visit day not noted"
+            "value" : "Registered %@ · visit day not noted"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Written %@ · visit day not noted"
+            "value" : "Registered %@ · visit day not noted"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escrito el %@ · día de la visita sin indicar"
+            "value" : "Registrada el %@ · día de la visita sin indicar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escrito el %@ · día de la visita sin indicar"
+            "value" : "Registrada el %@ · día de la visita sin indicar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escrito el %@ · día de la visita sin indicar"
+            "value" : "Registrada el %@ · día de la visita sin indicar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Écrit le %@ · jour de la visite non indiqué"
+            "value" : "Enregistrée le %@ · jour de la visite non indiqué"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ को लिखा गया · विज़िट का दिन दर्ज नहीं"
+            "value" : "%@ को दर्ज · विज़िट का दिन नहीं लिखा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ditulis %@ · hari kunjungan tidak dicatat"
+            "value" : "Dicatat %@ · hari kunjungan tidak diisi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scritto il %@ · giorno della visita non indicato"
+            "value" : "Registrata in data %@ · giorno della visita non indicato"
           }
         },
         "pt-BR" : {
@@ -99230,13 +99230,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escrito a %@ · dia do atendimento não indicado"
+            "value" : "Registado a %@ · dia do atendimento não indicado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tarihinde yazıldı · ziyaret günü belirtilmedi"
+            "value" : "%@ tarihinde kaydedildi · ziyaret günü belirtilmedi"
           }
         }
       }
@@ -99296,7 +99296,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उस दिन दर्ज की गई, विज़िट की तारीख़ नहीं"
+            "value" : "इस दिन दर्ज, विज़िट की तारीख़ नहीं"
           }
         },
         "id" : {
@@ -127022,7 +127022,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pesan"
+            "value" : "Buat janji"
           }
         },
         "it" : {
@@ -176390,19 +176390,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Échue le %@"
+            "value" : "Depuis le %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ को देय थी"
+            "value" : "%@ को होनी थी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jatuh tempo pada %@"
+            "value" : "Sejak %@"
           }
         },
         "it" : {

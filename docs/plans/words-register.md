@@ -104,6 +104,7 @@ Same change, one language only:
 
 - `beforeVisit.noteThatDay` had a pencil in `AppointmentBeforeVisitSection`. It starts a record, so it is `Icon.register` now (D167).
 - The Swift `defaultValue` of `notification.recordsToWrite.title` and `notification.closeDay.body`, and `DESIGN.md`.
+- `clientRecord.visit.writtenOn` follows the verb too (LANG-44): en *Registered %@ · visit day not noted*; pt-BR already did.
 - The same verb in the listed sentences: en *register* (was *record*) in four of them, fr *enregistrer* in
   `notification.closeDay.body`, it and de *registrata / erfasst* in `visitDay.intro`.
 - The verbs are chosen above (LANG-42). fr *Enregistrer* (11 letters) replaces *Noter* under a 54 pt circle: run the `RoundActionRow` snapshots.

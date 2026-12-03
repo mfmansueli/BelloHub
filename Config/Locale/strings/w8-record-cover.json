@@ -99,7 +99,7 @@
    "Client record, About: title over what she has noted about this client.",
    "Good to remember",
    "Bom lembrar",
-   "Vale a pena lembrar",
+   "Para lembrar",
    "Para recordar",
    "Para recordar",
    "Da ricordare",
@@ -227,16 +227,16 @@
    "Client record, Documents: what goes here.",
    "Forms, consents and patch tests stay here.",
    "Formulários, consentimentos e testes ficam aqui.",
-   "Formulários, consentimentos e testes ficam aqui.",
-   "Aquí quedan los formularios, consentimientos y pruebas.",
-   "Aquí quedan los formularios, consentimientos y pruebas.",
-   "Moduli, consensi e test restano qui.",
-   "Formulaires, consentements et tests restent ici.",
-   "Formulare, Einwilligungen und Tests bleiben hier.",
-   "Formlar, onamlar ve testler burada durur.",
-   "Formulir, persetujuan, dan tes ada di sini.",
-   "फ़ॉर्म, सहमति और टेस्ट यहाँ रहते हैं।",
-   "النماذج والموافقات والاختبارات تبقى هنا."
+   "Formulários, consentimentos e testes de alergia ficam aqui.",
+   "Aquí quedan los formularios, consentimientos y pruebas de alergia.",
+   "Aquí quedan los formularios, consentimientos y pruebas de alergia.",
+   "Moduli, consensi e patch test restano qui.",
+   "Formulaires, consentements et tests cutanés restent ici.",
+   "Formulare, Einwilligungen und Allergietests bleiben hier.",
+   "Formlar, onamlar ve alerji testleri burada durur.",
+   "Formulir, persetujuan, dan uji alergi ada di sini.",
+   "फ़ॉर्म, सहमति और एलर्जी टेस्ट यहाँ रहते हैं।",
+   "النماذج والموافقات واختبارات الحساسية تبقى هنا."
   ],
   [
    "clientRecord.documents.empty.title",
@@ -279,11 +279,11 @@
    "Cuestionario de salud: la revisión venció el %@",
    "Cuestionario de salud: la revisión venció el %@",
    "Questionario salute: revisione scaduta (%@)",
-   "Questionnaire santé : révision échue le %@",
-   "Fragebogen: Überprüfung fällig seit %@",
+   "Questionnaire santé : à revoir depuis le %@",
+   "Anamnesebogen: Überprüfung fällig seit %@",
    "Sağlık formu: gözden geçirme tarihi geçti (%@)",
-   "Formulir kesehatan: tinjauan jatuh tempo pada %@",
-   "स्वास्थ्य फ़ॉर्म: समीक्षा %@ को देय थी",
+   "Formulir kesehatan: perlu ditinjau sejak %@",
+   "स्वास्थ्य फ़ॉर्म: समीक्षा %@ को होनी थी",
    "الاستمارة الصحية: كان موعد مراجعتها %@"
   ],
   [
@@ -314,7 +314,7 @@
    "Consentement photos signé.",
    "Fotoeinwilligung unterschrieben.",
    "Fotoğraf onamı imzalandı.",
-   "Persetujuan foto ditandatangani.",
+   "Persetujuan foto sudah ditandatangani.",
    "फ़ोटो सहमति पर हस्ताक्षर हो चुके हैं।",
    "موافقة الصور موقَّعة."
   ],
@@ -328,11 +328,11 @@
    "No se abrió",
    "Non si è aperta",
    "Ne s’ouvre pas",
-   "Nicht lesbar",
+   "Ladefehler",
    "Açılmadı",
    "Gagal dibuka",
    "नहीं खुली",
-   "لم تُفتح"
+   "تعذّر الفتح"
   ],
   [
    "clientRecord.timeline.checkin.title",
@@ -379,7 +379,7 @@
    "An diesem Tag erfasst, ohne Besuchsdatum",
    "O gün kaydedildi, ziyaret tarihi yok",
    "Dicatat hari itu, tanpa tanggal kunjungan",
-   "उस दिन दर्ज की गई, विज़िट की तारीख़ नहीं",
+   "इस दिन दर्ज, विज़िट की तारीख़ नहीं",
    "سُجّلت في ذلك اليوم، دون تاريخ زيارة"
   ],
   [
