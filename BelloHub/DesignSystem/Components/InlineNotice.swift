@@ -53,25 +53,28 @@ struct InlineNotice: View {
     let style: Style
     let title: Text
     var message: Text?
+    /// What the notice is about (a lock, no internet); nil draws the style's own.
+    var icon: Icon?
     var action: Action?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(style: Style, title: LocalizedStringKey, message: LocalizedStringKey? = nil) {
-        self.init(style: style, title: Text(title), message: message.map { Text($0) })
+    init(style: Style, title: LocalizedStringKey, message: LocalizedStringKey? = nil, icon: Icon? = nil) {
+        self.init(style: style, title: Text(title), message: message.map { Text($0) }, icon: icon)
     }
 
     /// For a title or a message with an argument (`Text(LocalizedStringResource(...))`), which a key cannot carry.
-    init(style: Style, title: Text, message: Text? = nil, action: Action? = nil) {
+    init(style: Style, title: Text, message: Text? = nil, icon: Icon? = nil, action: Action? = nil) {
         self.style = style
         self.title = title
         self.message = message
+        self.icon = icon
         self.action = action
     }
 
     var body: some View {
         layout {
-            Image(icon: style.icon)
+            Image(icon: icon ?? style.icon)
                 .iconFont(15, weight: .semibold)
                 .foregroundStyle(style.foreground)
                 .accessibilityHidden(true)

@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// Move up, Move down and Move to top as menu buttons, for a row's context menu (`ReorderActions` puts them there,
-/// under the row's own actions). A step that does nothing at this row is shown disabled.
+/// over the row's own actions). A step that does nothing at this row is shown disabled.
 struct ReorderMenuItems: View {
     let index: Int
     let count: Int

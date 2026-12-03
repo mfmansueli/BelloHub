@@ -57,6 +57,8 @@ enum Icon: String, CaseIterable {
     case gear = "gearshape"
     case image = "photo"
     case document = "doc.text"
+    /// Something to know before she goes on (a new version, another form's result).
+    case note = "note.text"
     case download = "arrow.down.to.line"
     case share = "square.and.arrow.up"
     case qr = "qrcode"
@@ -67,6 +69,8 @@ enum Icon: String, CaseIterable {
     case info = "info.circle"
     case sparkle = "sparkles"
     case repeatArrows = "arrow.triangle.2.circlepath"
+    /// Once more from the start (Try again, Test again).
+    case refresh = "arrow.clockwise"
     case mail = "envelope"
     case globe = "globe"
     /// Where she works and the map links.
