@@ -78,14 +78,6 @@ actor FakeInboxRepository: InboxRepository {
         readFailure = error
     }
 
-    func holdBookingsRead(at gate: Gate?) {
-        bookingsGate = gate
-    }
-
-    func holdFormLinks(at gate: Gate?) {
-        formLinkGate = gate
-    }
-
     /// The server changed a booking by itself (the client acted on her manage page): replaces it, or adds it.
     func replace(_ booking: IncomingBooking) {
         if let index = bookings.firstIndex(where: { $0.id == booking.id }) {
@@ -385,5 +377,17 @@ extension FakeInboxRepository {
 
     func cancelFormLink(linkId: String) async throws {
         try write("cancelFormLink:\(linkId)")
+    }
+}
+
+// MARK: - Holding an answer
+
+extension FakeInboxRepository {
+    func holdBookingsRead(at gate: Gate?) {
+        bookingsGate = gate
+    }
+
+    func holdFormLinks(at gate: Gate?) {
+        formLinkGate = gate
     }
 }
