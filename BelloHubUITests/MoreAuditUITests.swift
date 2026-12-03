@@ -109,7 +109,8 @@ final class MoreAuditUITests: XCTestCase {
         let choice = app.buttons["fieldEditor.kind.choice"]
         if !choice.isHittable { _ = scrollTo(choice, in: app) }
         choice.tap()
-        XCTAssertTrue(app.element("fieldEditor.answers.addButton").waitToExist(timeout: 5), "\(tag) options")
+        // The options are rows of the list: at AX5 they start below the screen, where the list has not built them yet.
+        XCTAssertTrue(scrollTo(app.element("fieldEditor.answers.addButton"), in: app), "\(tag) options")
         try audit(app, "\(tag) field sheet, options")
         app.tapButton("fieldEditor.cancelButton")
     }

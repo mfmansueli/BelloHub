@@ -106,9 +106,9 @@ struct ClientNoteSheet: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(Text(spoken: LocalizedStringResource(
+            .accessibilityLabel(Text(verbatim: SpokenLabel.clean(LocalizedStringResource(
                 "clientNote.remove", defaultValue: "Remove: \(item.text)"
-            ), locale: locale))
+            ).resolved(in: locale))))
             .accessibilityIdentifier("clientNote.remove.\(item.id)")
         }
         .padding(.leading, Spacing.md)

@@ -188,9 +188,9 @@ struct ShareLinkView: View {
                     .scaledToFit()
                     .frame(maxWidth: 260)
                     .accessibilityElement()
-                    .accessibilityLabel(Text(spoken: LocalizedStringResource(
+                    .accessibilityLabel(Text(verbatim: SpokenLabel.clean(LocalizedStringResource(
                         "shareLink.qr.label", defaultValue: "QR code for \(link.display)"
-                    ), locale: locale))
+                    ).resolved(in: locale))))
                     .accessibilityIdentifier("shareLink.qr")
             }
             Text(verbatim: link.display).font(Typography.bodyStrong).foregroundStyle(Palette.ink)

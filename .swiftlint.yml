@@ -33,6 +33,14 @@ custom_rules:
     regex: "\\.system\\(size:|Font\\.system\\(size:|UIFont\\.systemFont\\(ofSize:"
     message: "Use a Typography token for text or .iconFont(_:weight:) for a symbol, so it follows Dynamic Type."
     severity: warning
+  # A Text used as a label is read by its visible words: the spoken form of `Text(spoken:)` is lost and the isolate
+  # marks reach VoiceOver and braille (wave 8 audit, "Important to know").
+  nested_spoken_label:
+    name: "Nested spoken label"
+    included: ".*/BelloHub/.*\\.swift"
+    regex: "\\.accessibility(Label|Value|Hint)\\(\\s*Text\\(spoken:"
+    message: "Use Text(verbatim: SpokenLabel.clean(...)) or SpokenLabel.join: a label ignores its Text's own label."
+    severity: warning
   loose_custom_font:
     name: "Loose custom font"
     included: ".*/BelloHub/Screens/.*\\.swift"

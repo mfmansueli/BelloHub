@@ -55,7 +55,9 @@ struct BeforeVisitCard: View {
         ) {
             ForEach(shown.important, id: \.self) { part in
                 Text(ImportantToKnow.attributed(of: part, in: locale))
-                    .accessibilityLabel(Text(spoken: ImportantToKnow.text(of: part, in: locale), locale: locale))
+                    .accessibilityLabel(Text(verbatim: SpokenLabel.join(
+                        [ImportantToKnow.text(of: part, in: locale)], locale: locale
+                    )))
             }
             if shown.remember.isEmpty { more(shown.hidden) }
         }
