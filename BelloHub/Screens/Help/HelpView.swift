@@ -127,7 +127,7 @@ struct HelpView: View {
         ListCard(dividerInset: 72) {
             NavigationLink { SoftwareLicensesView() } label: {
                 SettingsRow(
-                    icon: .document, tint: .neutral, title: Text("help.licenses.title"), showsChevron: true
+                    icon: .document, area: .rest, title: Text("help.licenses.title"), showsChevron: true
                 )
             }
             .buttonStyle(.belloRow)

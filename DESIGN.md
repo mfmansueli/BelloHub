@@ -1012,7 +1012,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
   never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
   UI tests seed a report with `-uiDiagnostics`.
-- **7.10 Help, Software licenses**: the last card has one row (`help.licensesButton`, `.document`, neutral) that pushes
+- **7.10 Help, Software licenses**: the last card has one row (`help.licensesButton`, `.document`) that pushes
   `SoftwareLicensesView`: the license texts of the phone rules, in English, left to right, paragraph by paragraph.
 - **7.10 Help, Report an accessibility problem** (wave 5 AX-S, D95; words by the copywriter, w5-copy3): between Send
   feedback and Send problem reports, a `SettingsRow` (`.accessibility`, "Report an accessibility problem",
