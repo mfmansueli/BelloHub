@@ -12,12 +12,11 @@ struct RememberAlwaysChips: View {
     /// Opens About; nil where it cannot.
     var onSee: (() -> Void)?
     @State private var writes = false
-    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            if viewModel.loadFailed { unreadable } else { chips }
-            status
+            if !viewModel.loadFailed { chips }
+            RememberAlwaysStatus(viewModel: viewModel, firstName: firstName, onSee: onSee, hidesFailure: writes)
         }
         .task { await viewModel.load() }
         .belloSheet(isPresented: $writes, onDismiss: viewModel.dismissFailure) {
@@ -42,55 +41,5 @@ struct RememberAlwaysChips: View {
             .accessibilityIdentifier("rememberAlways.write")
         }
         .controlSize(.small)
-    }
-
-    private var unreadable: some View {
-        line {
-            StatusLine(text: Text("rememberAlways.unreadable"), icon: .alert, tone: .attention)
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityIdentifier("rememberAlways.unreadable")
-            Button { viewModel.reload() } label: { Text("clientProfile.error.retry") }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("rememberAlways.reload")
-        }
-    }
-
-    @ViewBuilder
-    private var status: some View {
-        if viewModel.failed != nil, !writes {
-            line {
-                StatusLine(text: Text("rememberAlways.failed"), icon: .alert, tone: .attention)
-                    .frame(minHeight: Spacing.touchTarget)
-                    .accessibilityIdentifier("rememberAlways.failed")
-                Button { viewModel.retry() } label: { Text("clientProfile.error.retry") }
-                    .buttonStyle(.belloLink)
-                    .buttonLoading(viewModel.isWorking)
-                    .accessibilityIdentifier("rememberAlways.retry")
-            }
-        } else if viewModel.lastLine != nil {
-            line {
-                StatusLine(
-                    text: Text(spoken: LocalizedStringResource(
-                        "rememberAlways.done", defaultValue: "It's now in About \(firstName)."
-                    ), locale: locale),
-                    icon: .check, tone: .info
-                )
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityIdentifier("rememberAlways.done")
-                Button { viewModel.undo() } label: { Text("toast.action.undo") }
-                    .buttonStyle(.belloLink)
-                    .accessibilityIdentifier("rememberAlways.undo")
-                if let onSee {
-                    Button(action: onSee) { Text("rememberAlways.see") }
-                        .buttonStyle(.belloLink)
-                        .accessibilityIdentifier("rememberAlways.see")
-                }
-            }
-        }
-    }
-
-    /// What happened and what she can do about it, on one line while they fit (10R, 10U).
-    private func line(@ViewBuilder _ content: () -> some View) -> some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: 0, wrapsLongChildren: true) { content() }
     }
 }

@@ -12,13 +12,15 @@ struct PhotoPostContentView: View {
     /// True while her finger draws, so the page does not scroll under it.
     @State private var isDrawing = false
     @State private var addsHandle = false
+    private let onSaved: () -> Void
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
         request: PhotoPostRequest, vault: VaultService, profile: ProfileService, tools: PhotoPostTools,
-        toasts: ToastService
+        toasts: ToastService, onSaved: @escaping () -> Void = {}
     ) {
+        self.onSaved = onSaved
         _viewModel = State(initialValue: PhotoPostViewModel(
             request: request, vault: vault, profile: profile, tools: tools, toasts: toasts
         ))
@@ -60,6 +62,7 @@ struct PhotoPostContentView: View {
         .accessibilityIdentifier("photoPost")
         .belloSheet(isPresented: $addsHandle) { PhotoPostHandleSheet(viewModel: viewModel) }
         .task { await viewModel.loadAsync() }
+        .onChange(of: viewModel.didSave) { _, saved in if saved { onSaved() } }
     }
 
     // MARK: - Sections

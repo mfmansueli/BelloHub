@@ -28,6 +28,8 @@ final class PhotoPostViewModel {
     var showsHandle = true
     /// Written by `save` only (`PhotoPostViewModel+Saving`).
     var isSaving = false
+    /// The post is in Photos, so whoever opened the editor can say it is done.
+    var didSave = false
     /// Written by `saveHandle` only (`PhotoPostViewModel+Signature`).
     var isSavingHandle = false
     /// Her @ could not be stored; what she typed is still in the sheet.

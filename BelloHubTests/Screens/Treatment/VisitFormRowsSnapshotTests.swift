@@ -59,15 +59,22 @@ struct VisitFormRowsSnapshotTests {
     func savedRows() async {
         await ComponentSnapshot("SavedStepRow")
             .state("next steps") { context in
-                ListCard(dividerInset: Spacing.md) {
+                VStack(alignment: .leading, spacing: 0) {
                     SavedStepRow(
-                        icon: .chat, area: .messages,
-                        title: Text(verbatim: context.string("visitForm.next.aftercare")),
-                        subtitle: Text(verbatim: context.string("visitForm.next.aftercare.detail")),
+                        title: context.string("visitForm.saved.book"), subtitle: "4 · 31",
+                        state: .current(action: context.string("followUpQueue.action.book")),
+                        identifier: "snapshot.book"
+                    ) {}
+                    SavedStepRow(
+                        title: context.string("visitForm.next.aftercare"),
+                        subtitle: context.string("visitForm.next.aftercare.detail"), state: .waiting,
                         identifier: "snapshot.aftercare"
                     ) {}
-                    SavedStepRow(icon: .bell, area: .messages, title: Text(verbatim: "Maria Aparecida"),
-                                 identifier: "snapshot.remind", isDone: true) {}
+                    SavedStepRow(
+                        title: context.string("visitForm.saved.returnBooked"),
+                        state: .done(context.string("visitForm.next.aftercare.opened")), isLast: true,
+                        identifier: "snapshot.done"
+                    ) {}
                 }
             }
             .sweep()

@@ -59,6 +59,7 @@ extension PrototypeShotsUITests {
             screen.shot("RA-32", "rememberAlways.undo")
             screen.tap("rememberAlways.undo")
             screen.shot("RA-33", "toast.message.done")
+            screen.tap("rememberAlways.all")
             screen.tap("rememberAlways.write")
             screen.type("Ácido mandélico arde um pouco. Avisar antes.", "rememberWrite.field")
             screen.shot("RA-34", "rememberWrite.save")

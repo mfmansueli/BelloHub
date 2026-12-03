@@ -14,10 +14,15 @@ struct EditableUntilChip: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        StatusChip(text: Text(spoken: words, locale: locale), style: StatusPalette.editable)
+        StatusChip(
+            text: Text(
+                spoken: Self.words(lockedAt: lockedAt, now: now, phoneClock: phoneClock), locale: locale
+            ),
+            style: StatusPalette.editable
+        )
     }
 
-    private var words: LocalizedStringResource {
+    static func words(lockedAt: Date, now: Date, phoneClock: Formatters) -> LocalizedStringResource {
         let until = BidiIsolate.wrapLeftToRight(phoneClock.time(lockedAt))
         return phoneClock.calendar.isDate(lockedAt, inSameDayAs: now)
             ? LocalizedStringResource("record.editableUntil.today", defaultValue: "Editable until \(until) today")

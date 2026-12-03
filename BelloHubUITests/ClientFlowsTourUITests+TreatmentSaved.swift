@@ -43,7 +43,7 @@ extension ClientFlowsTourUITests {
         app.openVisitRow("result")
         if tap(app, "treatmentFlow.form.result.reaction") { shot(app, "form-result-reaction") }
         tap(app, "treatmentFlow.form.saveButton", scroll: false)
-        if wait(app, "treatmentFlow.saved.reactionNotice", timeout: 15) {
+        if wait(app, "treatmentFlow.saved.logReaction", timeout: 15) {
             shot(app, "saved-reaction")
             app.swipeUp()
             shot(app, "saved-reaction-lower")

@@ -70,6 +70,7 @@ struct PhotoPostSavingTests {
         #expect(setup.library.saved.map(\.count) == [1])
         #expect(setup.toasts.current?.kind == .done)
         #expect(!setup.model.isSaving)
+        #expect(setup.model.didSave, "whoever opened the editor can say it is done")
 
         setup.model.choose(PostTemplate.carousel)
         await setup.model.saveAsync(in: locale)

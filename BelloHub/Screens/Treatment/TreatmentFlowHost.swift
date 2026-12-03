@@ -42,6 +42,9 @@ struct TreatmentFlowHost: View {
         .belloFullScreenCover(item: $viewModel.cameraKind) { kind in CameraStepView(viewModel: viewModel, kind: kind) }
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
+        // A booking, a message or a reaction written from the Saved step checks its step when she comes back.
+        .onChange(of: agendaSheet) { _, sheet in if sheet == nil { refreshSaved() } }
+        .onChange(of: recordSheet) { _, sheet in if sheet == nil { refreshSaved() } }
     }
 
     // MARK: - Destinations
@@ -119,6 +122,10 @@ struct TreatmentFlowHost: View {
             viewModel.toasts.showOnReturn(TreatmentToast.draftDeleted)
             close()
         }
+    }
+
+    private func refreshSaved() {
+        Task { await viewModel.refreshSaved() }
     }
 
     private func close() {

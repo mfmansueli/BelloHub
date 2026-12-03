@@ -48,6 +48,7 @@ final class TreatmentFlowUITests: XCTestCase {
         // Visit registered: until when it can be edited, the next steps, the summary with Open, and Done.
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         XCTAssertTrue(app.element("treatmentFlow.saved.lock").exists)
+        app.openSavedSummary()
         let summaryNotes = app.element("treatmentFlow.saved.summary.notes")
         app.scrollAboveBottomBar(summaryNotes)
         XCTAssertTrue(summaryNotes.label.contains("sensitive"))
@@ -138,6 +139,7 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
+        app.openSavedSummary()
         let summaryPhotos = app.element("treatmentFlow.saved.summary.photos")
         app.scrollAboveBottomBar(summaryPhotos)
         XCTAssertTrue(summaryPhotos.label.contains("1"), "the summary does not count the photo: \(summaryPhotos.label)")

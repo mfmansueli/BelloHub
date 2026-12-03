@@ -187,6 +187,7 @@ final class RecordPhotosUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         let create = app.buttons["treatmentFlow.saved.createPost"]
         XCTAssertTrue(create.waitToExist(timeout: 10), "a visit with a before and an after offers no post")
+        app.scrollAboveBottomBar(create)
         shot("6-saved")
         create.tap()
         assertPostOpened(app, over: create)

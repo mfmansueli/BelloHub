@@ -120,6 +120,8 @@ final class TreatmentFlowViewModel {
     /// The app's toasts: what the form does that its screen does not show (docs/plans/toasts.md rows W41 to W49).
     let toasts: ToastService
     var bookingCompletion = BookingCompletion.idle
+    /// What was done since the visit was saved (`TreatmentFlowViewModel+Saved`).
+    var savedProgress = SavedProgress()
     /// The booking this visit was linked to by itself, or the ones she is asked to choose from
     /// (`TreatmentFlowViewModel+BookingLink`).
     var bookingAutoLinked = false

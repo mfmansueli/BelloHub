@@ -62,6 +62,7 @@ extension BoardsRecordsUITests {
             board("10R", screen, "rememberAlways.undo")
             screen.tap("rememberAlways.undo")
             board("10T", screen, "toast.message.done")
+            screen.tap("rememberAlways.all")
             screen.tap("rememberAlways.write")
             screen.type("Ácido mandélico arde um pouco. Avisar antes.", "rememberWrite.field")
             board("10S", screen, "rememberWrite.save")

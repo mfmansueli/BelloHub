@@ -138,20 +138,10 @@ struct RecordPhotosSnapshotTests {
             .sweep()
     }
 
-    @Test("The Saved step's post row keeps its words whole over the two photos")
-    func savedRow() async {
-        await ComponentSnapshot("SavedStepRow post")
-            .state("post") { context in
-                ListCard(dividerInset: Spacing.md) {
-                    SavedStepRow(
-                        icon: .photoStack, area: .clients,
-                        title: Text(verbatim: context.string("visitForm.next.createPost")),
-                        subtitle: Text(verbatim: context.string("visitForm.next.createPost.detail")),
-                        identifier: "snapshot.post", action: {},
-                        pictures: { SavedPairThumbnails(before: Data(), after: Data()) }
-                    )
-                }
-            }
+    @Test("The Saved step's photos keep their words on them")
+    func savedPhotos() async {
+        await ComponentSnapshot("SavedPhotos")
+            .state("pair") { _ in SavedPhotos(before: Data(), after: Data()) }
             .sweep()
     }
 }

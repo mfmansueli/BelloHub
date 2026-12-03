@@ -38,6 +38,15 @@ extension XCUIApplication {
         )).firstMatch
     }
 
+    /// Opens what she wrote, folded under the steps of the saved page.
+    @MainActor
+    func openSavedSummary(file: StaticString = #filePath, line: UInt = #line) {
+        let toggle = element("treatmentFlow.saved.summaryToggle")
+        XCTAssertTrue(scrollUntilExists(toggle), "no summary", file: file, line: line)
+        bringIntoView(toggle)
+        toggle.tap()
+    }
+
     /// Writes the notes on the writing page and comes back to the line.
     @MainActor
     func typeNotes(_ text: String, file: StaticString = #filePath, line: UInt = #line) {
