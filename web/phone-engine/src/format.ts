@@ -5,10 +5,16 @@ import type { FormatResult } from './types';
 
 const inThrees = (digits: string): string => digits.replace(/(\d{3})(?=\d)/g, '$1 ');
 
-export function showNumber(numbering: Numbering, code: string, nationalNumber: string, country: string | null): { national: string; international: string } {
+export function showNumber(
+  numbering: Numbering,
+  code: string,
+  nationalNumber: string,
+  country: string | null,
+): { national: string; international: string } {
   return {
     national: numbering.grouped(code, nationalNumber, country, 'NATIONAL') ?? inThrees(nationalNumber),
-    international: numbering.grouped(code, nationalNumber, country, 'INTERNATIONAL') ?? `+${code} ${inThrees(nationalNumber)}`,
+    international:
+      numbering.grouped(code, nationalNumber, country, 'INTERNATIONAL') ?? `+${code} ${inThrees(nationalNumber)}`,
   };
 }
 
@@ -20,5 +26,10 @@ export function format(numbering: Numbering, e164: string): FormatResult | null 
   const nationalNumber = digits.slice(code.length);
   const list = numbering.countriesOf(code);
   const country = list.length === 1 ? (list[0] ?? null) : surelyCountry({ fits: numbering.fits(code, nationalNumber) });
-  return { country, callingCode: code, ...showNumber(numbering, code, nationalNumber, country), needsData: numbering.dataOf(code) === undefined ? code : null };
+  return {
+    country,
+    callingCode: code,
+    ...showNumber(numbering, code, nationalNumber, country),
+    needsData: numbering.dataOf(code) === undefined ? code : null,
+  };
 }

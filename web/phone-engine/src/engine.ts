@@ -4,17 +4,42 @@ import { edit } from './edit';
 import { format, showNumber } from './format';
 import { Numbering } from './numbering';
 import { parse } from './parse';
-import type { CodeData, CountryCode, EditInput, EditResult, FormatResult, ParseResult, PhoneIndex, Purpose, SameResult, Versions } from './types';
+import type {
+  CodeData,
+  CountryCode,
+  EditInput,
+  EditResult,
+  FormatResult,
+  ParseResult,
+  PhoneIndex,
+  Purpose,
+  SameResult,
+  Versions,
+} from './types';
 import { ENGINE, METADATA, RULES } from './versions';
 
-export type { CodeData, CountryCode, EditAction, EditInput, EditResult, FormatResult, NumberKind, ParseResult, PhoneData, PhoneIndex, Purpose, Reason, SameResult, Versions } from './types';
+export type {
+  CodeData,
+  CountryCode,
+  EditAction,
+  EditInput,
+  EditResult,
+  FormatResult,
+  NumberKind,
+  ParseResult,
+  PhoneData,
+  PhoneIndex,
+  Purpose,
+  Reason,
+  SameResult,
+  Versions,
+} from './types';
 
 export interface PhoneEngine {
   /** Makes one calling code readable. The iPhone adds all of them once, the web one when it is needed. */
   addData(callingCode: string, data: CodeData): void;
   hasData(callingCode: string): boolean;
   parse(text: string, country: string | null, purpose: Purpose): ParseResult;
-  /** On the web, call `parse` on both first until neither answers `needsData`. */
   same(aText: string, aCountry: string | null, bText: string, bCountry: string | null, purpose: Purpose): SameResult;
   format(e164: string): FormatResult | null;
   edit(input: EditInput): EditResult;
@@ -37,7 +62,9 @@ const asText = (value: unknown): string => (typeof value === 'string' ? value : 
 
 export function createEngine(index: PhoneIndex): PhoneEngine {
   const numbering = new Numbering(index);
-  const countries = [...numbering.countryCodes].map(([country, callingCode]) => ({ country, callingCode })).sort((a, b) => (a.country < b.country ? -1 : 1));
+  const countries = [...numbering.countryCodes]
+    .map(([country, callingCode]) => ({ country, callingCode }))
+    .sort((a, b) => (a.country < b.country ? -1 : 1));
 
   const parseSafely = (text: string, country: string | null, purpose: Purpose): ParseResult =>
     safely<ParseResult>(
@@ -51,8 +78,9 @@ export function createEngine(index: PhoneIndex): PhoneEngine {
     parse: parseSafely,
     same(aText, aCountry, bText, bCountry, purpose) {
       const a = parseSafely(aText, aCountry, purpose);
-      if (!a.ok) return 'unreadableFirst';
+      if (!a.ok) return a.reason === 'needsData' ? 'needsData' : 'unreadableFirst';
       const b = parseSafely(bText, bCountry, purpose);
+      if (!b.ok && b.reason === 'needsData') return 'needsData';
       if (!b.ok) return 'unreadableSecond';
       return a.e164 === b.e164 ? 'same' : 'different';
     },
@@ -66,7 +94,16 @@ export function createEngine(index: PhoneIndex): PhoneEngine {
       const replacement = asText(input.replacement);
       return safely(
         () => edit(numbering, { ...input, text, replacement }),
-        () => ({ text: text.slice(0, input.start) + replacement + text.slice(input.end), start: input.start + replacement.length, end: input.start + replacement.length, country: input.country, chosen: input.chosen, isInternational: false, callingCode: null, needsData: null }),
+        () => ({
+          text: text.slice(0, input.start) + replacement + text.slice(input.end),
+          start: input.start + replacement.length,
+          end: input.start + replacement.length,
+          country: input.country,
+          chosen: input.chosen,
+          isInternational: false,
+          callingCode: null,
+          needsData: null,
+        }),
       );
     },
     countries: () => countries,
@@ -74,8 +111,11 @@ export function createEngine(index: PhoneIndex): PhoneEngine {
       safely(
         () => {
           const code = numbering.codeOfCountry(country);
-          const digits = code === null ? undefined : numbering.dataOf(code)?.examples[country]?.[line === 'mobile' ? 0 : 1];
-          return code === null || digits === undefined || digits === '' ? null : showNumber(numbering, code, digits, country).national;
+          const digits =
+            code === null ? undefined : numbering.dataOf(code)?.examples[country]?.[line === 'mobile' ? 0 : 1];
+          return code === null || digits === undefined || digits === ''
+            ? null
+            : showNumber(numbering, code, digits, country).national;
         },
         () => null,
       ),

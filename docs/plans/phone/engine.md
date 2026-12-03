@@ -156,7 +156,7 @@ These are valid in the metadata but too short for us:
 ### Other results
 
 - Emergency and short codes (112, 190, 911, 000, 999, 1414, 1800, 131444, +49112, +55190, +1911, 116123): all refused.
-- Colombia: 8-digit fixed exists in the metadata only as 46xxxxxx. 1 234 5678 is refused. Regulator: not checked.
+- Colombia: 8-digit fixed exists in the metadata only as 46xxxxxx. We refuse it too: see section 12.
 - Mexico: old 1, 044 and 01 prefixes are refused; 10 digits accepted.
 - Brazil: a mobile without the ninth digit is refused. No digit is added.
 - Italy: 02 kept; a missing zero is refused.
@@ -414,4 +414,68 @@ web/phone-engine/fixtures/phone-fixtures.json, copied to the Swift and server te
 3. **Metadata ages.** A new number range is refused until we update. App users get it only with an app update, while web and server change at deploy. So the server must accept a structurally valid number that an older or newer client accepted, or the versions must be released together. Decide this in the plan.
 4. **52 KB on the phone screen.** Split by calling code if it feels slow.
 5. **Extension word list is short** (ramal, ext, x, poste, int, dw, anexo...). It only chooses the error text: any letter is refused anyway.
-6. Not checked: caret and selection behavior, VoiceOver, browser speed, real dialing, the Colombian regulator, App Review.
+6. Not checked: VoiceOver, browser speed, real dialing, App Review.
+
+## 12. Built (slice E1, 3 December 2026)
+
+Code: web/phone-engine/. How to call it: engine-api.md. Rebuild: scripts/sync-phone-engine.sh. All numbers below were measured on this Mac.
+
+### Sizes in bytes
+
+| File | raw | gzip |
+|---|---|---|
+| iPhone engine (phone-engine.js.txt) | 88,039 | 21,473 |
+| iPhone data, all 245 countries and all number types (phone-data.json) | 182,663 | 43,664 |
+| License text (phone-licenses.txt) | 12,731 | 4,470 |
+| Web engine | 86,650 | 20,909 |
+| Web engine with the country index | 89,212 | 22,170 |
+| Web stored-number check with the code list (no engine) | 1,584 | 746 |
+| Shared fixtures (tests only, 1,210 cases) | 211,919 | 16,862 |
+| Saved Google XML (build only) | 971,040 | 138,793 |
+
+Web data is split: 215 files, one per calling code.
+
+| Data file | raw | gzip |
+|---|---|---|
+| Smallest (500) | 186 | 142 |
+| Median (961) | 528 | 295 |
+| Brazil (55) | 958 | 431 |
+| Biggest (1, United States and 24 more) | 16,137 | 3,245 |
+
+- First phone screen on the web, Brazil: 22,170 + 431 = 22,601 bytes gzip. The limit we proposed was 25 KB.
+- First load of the web page: nothing more, as long as W1 loads the engine lazily. Today no page imports it.
+- Splitting keeps the same answers. Every fixture runs twice (all data, and one code at a time), and a test compares a sample of texts in all 245 countries.
+- The data files are plain JSON, not JavaScript chunks. A chunk map for 215 files would add 2,521 bytes gzip.
+
+### Times
+
+| | Node 26 | jsc without JIT (as iPhone apps run) | JavaScriptCore in a Swift program |
+|---|---|---|---|
+| Load engine | 2.5 to 2.9 ms | 2.6 to 11.7 ms | in the total below |
+| Load data | 1.8 to 2.4 ms | 1.9 to 4.1 ms | in the total below |
+| First answer | 2.7 to 3.1 ms | 1.9 to 4.0 ms | total from zero: 8.0 to 11.2 ms |
+| One key (edit + parse), Brazil: median, p95, max | 0.06, 0.2, 2.8 ms | 0.23, 0.26, 2.9 ms | 0.24, 0.29, 1.5 ms |
+| One key, Germany: median, p95 | 0.15, 0.43 ms | 0.50, 0.92 ms | not measured |
+| Format 1,000 Brazilian numbers | 4.7 ms | 16.7 ms | 17 to 19 ms |
+| Format 1,000 numbers of +1 | not measured | 96 ms | not measured |
+| Refuse a paste of 100,000 characters | 0.07 ms | 0.13 ms | not measured |
+
+Memory of the Swift program: 1.6 MB at start, 9.1 MB after the first answer, 19.6 MB after 1,000 formats. The Mac ran other builds at the same time, so loads vary. **A real iPhone and a real browser are not measured.**
+
+### Checks
+
+- 1,210 fixtures: all pass in Node, with all data and one code at a time. The same file ran in jsc with no failure; that run compares fewer fields than the Node tests.
+- Property tests pass: no digit lost (482 examples typed digit by digit, 60,000 random edits, every country change), no number read as another, split data gives the same answers, huge pastes are fast, nothing throws. A normal run takes 12 to 30 s with a sample of selected countries. PHONE_ENGINE_FULL=1 takes all 245 (36 s).
+- All 482 Google examples are read correctly in their own country, as plain digits and in national format.
+- 118,090 texts of the form 00 + foreign number, in every country: 92,498 read as that number, 25,592 refused as ambiguousPrefix, 0 read as another number.
+
+### Choices made while building
+
+1. **Colombia: 8-digit fixed lines are refused.** Resolution CRC 5826 of 2019 made every fixed number 10 digits. The notice sent to the ITU (31 October 2019) shows the old area digit 4 becoming 604. The regulator says the change is in force since 1 September 2021 for dialing. So 46xxxxxx is the old way to write 604 6xxxxxx. New input gets invalidForCountry. A stored old number keeps its link. The current text of Resolution 5050 could not be read (its site failed).
+   Sources: https://www.itu.int/dms_pub/itu-t/oth/02/02/T020200002C0002PDFE.pdf and https://www.crcom.gov.co/es/noticias/comunicado-prensa/desde-1-septiembre-cambia-forma-hacer-llamadas-en-colombia
+2. **South Africa: a mobile has 9 digits.** The metadata also allows 5 to 8. We do not.
+3. **00 is always a possible meaning, in every country.** Only the country's own prefix is accepted as a plus. Guyana dials 001: 0012015550123 there could be +1 201... or +20..., so it is refused.
+4. **Brazil, 0055 + area + number.** In 29 of the 67 area codes, some numbers also fit "carrier 55" and are refused as ambiguousPrefix (46 of 268 tried). The plus form always works.
+5. **All number types are in the data** (decision F needs company lines). The data grew from 35,138 to 43,664 bytes gzip on the iPhone.
+6. **The iPhone file ends in .txt.** Xcode can treat a .js file in a synchronized folder as source to compile. Text files are already copied in this project.
+7. `edit` has two more fields than the plan: `callingCode` (what the control shows) and `needsData` (web only). `format` has `needsData` too, and `same` can answer `needsData` on the web.

@@ -1,5 +1,5 @@
-// The only file that calls libphonenumber-js to read a number. It always gets the data of one calling code, so an answer
-// is the same whether the world is loaded (iPhone) or one code at a time (web).
+// The only file that calls libphonenumber-js to read a number. It always gets the data of one calling code, so an
+// answer is the same whether the world is loaded (iPhone) or one code at a time (web).
 import { parsePhoneNumberFromString, PhoneNumber, type MetadataJson } from 'libphonenumber-js/core';
 
 import { callingCodeOf, MAX_DIGITS, MIN_DIGITS } from './canonical';
@@ -12,10 +12,18 @@ export interface Fit {
 
 /** Digits read as one number: which countries of the code it fits, or why it is none. */
 export type Reading =
-  | { readonly ok: true; readonly code: string; readonly nationalNumber: string; readonly e164: string; readonly fits: readonly Fit[] }
+  | {
+      readonly ok: true;
+      readonly code: string;
+      readonly nationalNumber: string;
+      readonly e164: string;
+      readonly fits: readonly Fit[];
+    }
   | { readonly ok: false; readonly code: string | null; readonly reason: Reason };
 
-type CodeSplit = { readonly state: 'code'; readonly code: string; readonly rest: string } | { readonly state: 'unfinished' | 'unknown' };
+type CodeSplit =
+  | { readonly state: 'code'; readonly code: string; readonly rest: string }
+  | { readonly state: 'unfinished' | 'unknown' };
 
 const CLIENT_KINDS: Readonly<Record<string, NumberKind>> = {
   FIXED_LINE: 'fixed',
@@ -25,7 +33,12 @@ const CLIENT_KINDS: Readonly<Record<string, NumberKind>> = {
   PERSONAL_NUMBER: 'personal',
 };
 /** Decision F: her own "WhatsApp for clients" can also be a company line. */
-const BUSINESS_KINDS: Readonly<Record<string, NumberKind>> = { ...CLIENT_KINDS, UAN: 'business', SHARED_COST: 'business', TOLL_FREE: 'business' };
+const BUSINESS_KINDS: Readonly<Record<string, NumberKind>> = {
+  ...CLIENT_KINDS,
+  UAN: 'business',
+  SHARED_COST: 'business',
+  TOLL_FREE: 'business',
+};
 
 export function kindOf(type: string, purpose: Purpose): NumberKind | null {
   return (purpose === 'business' ? BUSINESS_KINDS : CLIENT_KINDS)[type] ?? null;
@@ -36,13 +49,21 @@ export function kindOf(type: string, purpose: Purpose): NumberKind | null {
  * Colombian line has 10 since CRC 5826 of 2019 (the metadata keeps the old 8-digit form of 604 6xxxxxx).
  */
 function breaksHandRule(country: string, type: string, length: number): boolean {
-  return (country === 'ZA' && type === 'MOBILE' && length !== 9) || (country === 'CO' && type === 'FIXED_LINE' && length !== 10);
+  return (
+    (country === 'ZA' && type === 'MOBILE' && length !== 9) ||
+    (country === 'CO' && type === 'FIXED_LINE' && length !== 10)
+  );
 }
 
 // The published types only know the form (E.164, metadata), which would read the number again; this one takes it as is.
-const LibraryNumber = PhoneNumber as unknown as new (countryOrCode: string, nationalNumber: string, metadata: MetadataJson) => PhoneNumber;
+const LibraryNumber = PhoneNumber as unknown as new (
+  countryOrCode: string,
+  nationalNumber: string,
+  metadata: MetadataJson,
+) => PhoneNumber;
 
-const library = (data: Pick<CodeData, 'version' | 'country_calling_codes' | 'countries'>): MetadataJson => data as unknown as MetadataJson;
+const library = (data: Pick<CodeData, 'version' | 'country_calling_codes' | 'countries'>): MetadataJson =>
+  data as unknown as MetadataJson;
 
 function field(metadata: CountryMetadata, position: number): string {
   const value = metadata[position];
@@ -56,7 +77,8 @@ export class Numbering {
 
   constructor(readonly index: PhoneIndex) {
     this.nonGeographic = new Set(index.nonGeographic);
-    for (const [code, countries] of Object.entries(index.codes)) for (const country of countries) this.codeByCountry.set(country, code);
+    for (const [code, countries] of Object.entries(index.codes))
+      for (const country of countries) this.codeByCountry.set(country, code);
   }
 
   addData(code: string, data: CodeData): void {
@@ -80,7 +102,8 @@ export class Numbering {
     return this.codeByCountry.entries();
   }
 
-  isAssigned = (code: string): boolean => Object.prototype.hasOwnProperty.call(this.index.codes, code) || this.nonGeographic.has(code);
+  isAssigned = (code: string): boolean =>
+    Object.prototype.hasOwnProperty.call(this.index.codes, code) || this.nonGeographic.has(code);
 
   isNonGeographic(code: string): boolean {
     return this.nonGeographic.has(code);
@@ -89,7 +112,9 @@ export class Numbering {
   split(digits: string): CodeSplit {
     const code = callingCodeOf(digits, this.isAssigned);
     if (code !== null) return { state: 'code', code, rest: digits.slice(code.length) };
-    const couldGrow = digits.length < 3 && [...Object.keys(this.index.codes), ...this.nonGeographic].some((assigned) => assigned.startsWith(digits));
+    const couldGrow =
+      digits.length < 3 &&
+      [...Object.keys(this.index.codes), ...this.nonGeographic].some((assigned) => assigned.startsWith(digits));
     return { state: couldGrow ? 'unfinished' : 'unknown' };
   }
 
@@ -100,7 +125,9 @@ export class Numbering {
 
   idd(country: string): { readonly pattern: string; readonly preferred: string } {
     const metadata = this.metadataOf(country);
-    return metadata === null ? { pattern: '', preferred: '' } : { pattern: field(metadata, 1), preferred: field(metadata, 12) };
+    return metadata === null
+      ? { pattern: '', preferred: '' }
+      : { pattern: field(metadata, 1), preferred: field(metadata, 12) };
   }
 
   possibleLengths(country: string): readonly number[] {
@@ -124,8 +151,14 @@ export class Numbering {
     const metadata = data?.countries[country];
     if (data === undefined || metadata === undefined) return digits;
     // Given "+code" and one country only, the library has nothing to decide but that country's national prefix.
-    const alone = { version: data.version, country_calling_codes: { [code]: [country] }, countries: { [country]: metadata } };
-    return parsePhoneNumberFromString(`+${code}${digits}`, { extract: false }, library(alone))?.nationalNumber ?? digits;
+    const alone = {
+      version: data.version,
+      country_calling_codes: { [code]: [country] },
+      countries: { [country]: metadata },
+    };
+    return (
+      parsePhoneNumberFromString(`+${code}${digits}`, { extract: false }, library(alone))?.nationalNumber ?? digits
+    );
   }
 
   /** Reads the digits after a calling code whose data is loaded. `country` is the one whose prefixes apply. */
@@ -163,10 +196,12 @@ export class Numbering {
     return this.possibleLengths(country)
       .filter((length) => length > nationalNumber.length)
       .some((length) =>
-        Array.from({ length: 10 }, (_, digit) => String(digit).repeat(length - nationalNumber.length)).some((filling) => {
-          const type = new LibraryNumber(country, nationalNumber + filling, library(data)).getType();
-          return type !== undefined && kindOf(type, 'client') !== null && !breaksHandRule(country, type, length);
-        }),
+        Array.from({ length: 10 }, (_, digit) => String(digit).repeat(length - nationalNumber.length)).some(
+          (filling) => {
+            const type = new LibraryNumber(country, nationalNumber + filling, library(data)).getType();
+            return type !== undefined && kindOf(type, 'client') !== null && !breaksHandRule(country, type, length);
+          },
+        ),
       );
   }
 
@@ -181,7 +216,12 @@ export class Numbering {
   }
 
   /** The library's own grouping, or plain digits when the data is missing or would show other digits. */
-  grouped(code: string, nationalNumber: string, country: string | null, style: 'NATIONAL' | 'INTERNATIONAL'): string | null {
+  grouped(
+    code: string,
+    nationalNumber: string,
+    country: string | null,
+    style: 'NATIONAL' | 'INTERNATIONAL',
+  ): string | null {
     const data = this.data.get(code);
     if (data === undefined) return null;
     const number = new LibraryNumber(country ?? code, nationalNumber, library(data));
@@ -191,7 +231,11 @@ export class Numbering {
 }
 
 /** The country a reading belongs to: the chosen one when it shares the code, else the only one it fits. */
-export function countryOf(reading: { readonly code: string; readonly fits: readonly Fit[] }, chosen: string | null, numbering: Numbering): string | null {
+export function countryOf(
+  reading: { readonly code: string; readonly fits: readonly Fit[] },
+  chosen: string | null,
+  numbering: Numbering,
+): string | null {
   const list = numbering.countriesOf(reading.code);
   if (chosen !== null && list.includes(chosen)) return chosen;
   return surelyCountry(reading);

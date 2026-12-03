@@ -15,7 +15,8 @@ const SAMPLE = new Set(
     'GY MN KE CV WS KP HK KR BO IL CN CU PW TH NG TW UY SG AC'
   ).split(' '),
 );
-const selectedCountries = process.env['PHONE_ENGINE_FULL'] === '1' ? countries : countries.filter(({ country }) => SAMPLE.has(country));
+const selectedCountries =
+  process.env['PHONE_ENGINE_FULL'] === '1' ? countries : countries.filter(({ country }) => SAMPLE.has(country));
 
 /** Every digit of a text, in any of the scripts the engine reads, as ASCII. */
 function digitsOf(text: string): string {
@@ -48,7 +49,10 @@ function expectedDigits(input: EditInput): string {
   // With no selection, the key takes the nearest character that is not a separator: usually a digit.
   const separators = /^[ ()./\-\u{2066}]*$/u;
   if (action === 'backspace' && separators.test(removed)) {
-    const last = Array.from(text.slice(0, end)).filter((character) => !separators.test(character)).pop() ?? '';
+    const last =
+      Array.from(text.slice(0, end))
+        .filter((character) => !separators.test(character))
+        .pop() ?? '';
     return (digitsOf(last) === '' ? head : head.slice(0, -1)) + tail;
   }
   if (action === 'deleteForward' && separators.test(removed)) {
@@ -68,7 +72,8 @@ function checkDigits(input: EditInput, answer: EditResult): void {
   expect(answer.country).not.toBeNull();
   const read = engine.parse(answer.text, answer.country, 'business');
   expect(read.ok, JSON.stringify({ input, answer, wanted })).toBe(true);
-  if (read.ok) expect(wanted.endsWith(read.e164.slice(1 + read.callingCode.length)), JSON.stringify({ input, answer })).toBe(true);
+  if (read.ok)
+    expect(wanted.endsWith(read.e164.slice(1 + read.callingCode.length)), JSON.stringify({ input, answer })).toBe(true);
 }
 
 describe('no digit is lost', () => {
@@ -78,13 +83,29 @@ describe('no digit is lost', () => {
       for (const typed of new Set([digits, digitsOf(national), e164, e164.slice(1), `00${e164.slice(1)}`])) {
         let text = '';
         for (const [position, character] of Array.from(typed).entries()) {
-          text = engine.edit({ text, start: text.length, end: text.length, replacement: character, action: 'insert', country, chosen: true }).text;
+          text = engine.edit({
+            text,
+            start: text.length,
+            end: text.length,
+            replacement: character,
+            action: 'insert',
+            country,
+            chosen: true,
+          }).text;
           const plus = typed.startsWith('+') ? '+' : '';
           expect(text.replace(/[^0-9+]/g, '')).toBe(plus + digitsOf(typed.slice(0, position + 1)));
         }
         // And back again, one key at a time, from the end: no backspace is ever stuck.
         for (let left = digitsOf(typed).length; left > 0; left -= 1) {
-          const answer = engine.edit({ text, start: text.length, end: text.length, replacement: '', action: 'backspace', country, chosen: true });
+          const answer = engine.edit({
+            text,
+            start: text.length,
+            end: text.length,
+            replacement: '',
+            action: 'backspace',
+            country,
+            chosen: true,
+          });
           expect(digitsOf(answer.text).length).toBe(left - 1);
           text = answer.text;
         }
@@ -95,7 +116,31 @@ describe('no digit is lost', () => {
   it('in 60,000 random edits at random places', () => {
     const next = random(20_261_203);
     const actions = ['insert', 'backspace', 'deleteForward', 'paste', 'autofill', 'cut', 'replaceAll'] as const;
-    const pieces = ['1', '9', '0', '+', '٣', '५', '-', ' ', '(', ')', '/', '.', 'a', ',', '55', '11 9', '+33612345678', '(11) 91234-5678', '00', 'tel:+33612345678', '😀', '⁦', ''];
+    const pieces = [
+      '1',
+      '9',
+      '0',
+      '+',
+      '٣',
+      '५',
+      '-',
+      ' ',
+      '(',
+      ')',
+      '/',
+      '.',
+      'a',
+      ',',
+      '55',
+      '11 9',
+      '+33612345678',
+      '(11) 91234-5678',
+      '00',
+      'tel:+33612345678',
+      '😀',
+      '⁦',
+      '',
+    ];
     for (let run = 0; run < 300; run += 1) {
       let state = { text: '', country: countries[next(countries.length)]?.country ?? null, chosen: next(2) === 1 };
       for (let step = 0; step < 200; step += 1) {
@@ -111,7 +156,9 @@ describe('no digit is lost', () => {
         expect(answer.start).toBeGreaterThanOrEqual(0);
         expect(answer.start).toBeLessThanOrEqual(answer.text.length);
         // Never inside a pair of units.
-        expect(/^[�-�]/.test(answer.text.slice(answer.start)) && /[�-�]$/.test(answer.text.slice(0, answer.start))).toBe(false);
+        expect(
+          /^[�-�]/.test(answer.text.slice(answer.start)) && /[�-�]$/.test(answer.text.slice(0, answer.start)),
+        ).toBe(false);
         state = { text: answer.text.length > 80 ? '' : answer.text, country: answer.country, chosen: answer.chosen };
       }
     }
@@ -121,7 +168,15 @@ describe('no digit is lost', () => {
     for (const { digits } of examples.slice(0, 120)) {
       let text = digits;
       for (const { country } of countries) {
-        text = engine.edit({ text, start: 0, end: 0, replacement: text, action: 'replaceAll', country, chosen: true }).text;
+        text = engine.edit({
+          text,
+          start: 0,
+          end: 0,
+          replacement: text,
+          action: 'replaceAll',
+          country,
+          chosen: true,
+        }).text;
         expect(digitsOf(text)).toBe(digits);
       }
     }
@@ -160,10 +215,16 @@ describe('a number is never read as another number', () => {
           const foreign = answer.callingCode !== selected.callingCode;
           const own = (data.codes[selected.callingCode]?.countries[selected.country] ?? [])[1];
           // 00, and the country's own prefix, mean plus: the number they were written for, or a refusal.
-          if (prefix === '00' && (foreign || !e164.startsWith(`+${answer.callingCode}`))) expect(answer.e164, where).toBe(e164);
+          if (prefix === '00' && (foreign || !e164.startsWith(`+${answer.callingCode}`)))
+            expect(answer.e164, where).toBe(e164);
           if (foreign && prefix === own) expect(answer.e164, where).toBe(e164);
-          // Any other text may be a longer number after 00 (+94 0 71... loses its trunk zero), but never with new digits.
-          if (foreign) expect(typed.includes(answer.callingCode) && typed.endsWith(answer.e164.slice(1 + answer.callingCode.length)), where).toBe(true);
+          // Any other text may be a longer number after 00 (+94 0 71... loses its trunk zero), but never with new
+          // digits.
+          if (foreign)
+            expect(
+              typed.includes(answer.callingCode) && typed.endsWith(answer.e164.slice(1 + answer.callingCode.length)),
+              where,
+            ).toBe(true);
         }
       }
     }
@@ -185,7 +246,10 @@ describe('a number is never read as another number', () => {
     const next = random(55);
     for (let area = 11; area < 100; area += 1) {
       for (let run = 0; run < 40; run += 1) {
-        const subscriber = run % 2 === 0 ? `9${String(next(100_000_000)).padStart(8, '0')}` : `${2 + next(4)}${String(next(10_000_000)).padStart(7, '0')}`;
+        const subscriber =
+          run % 2 === 0
+            ? `9${String(next(100_000_000)).padStart(8, '0')}`
+            : `${2 + next(4)}${String(next(10_000_000)).padStart(7, '0')}`;
         const answer = engine.parse(`00${area}${subscriber}`, 'BR', 'client');
         if (answer.ok) expect(answer.callingCode).toBe('55');
       }
@@ -201,13 +265,33 @@ describe('one calling code at a time gives the same answers as all data (decisio
       for (let run = 0; run < 12; run += 1) {
         const example = examples[next(examples.length)];
         if (example === undefined) continue;
-        const texts = [example.e164, `00${example.e164.slice(1)}`, `011${example.e164.slice(1)}`, example.digits, example.digits.slice(0, -2), example.e164.slice(1)];
+        const texts = [
+          example.e164,
+          `00${example.e164.slice(1)}`,
+          `011${example.e164.slice(1)}`,
+          example.digits,
+          example.digits.slice(0, -2),
+          example.e164.slice(1),
+        ];
         for (const text of texts) {
-          const answer = lazily(web, () => web.parse(text, country, 'client'), (value) => (!value.ok && value.reason === 'needsData' ? value.callingCode : null));
+          const answer = lazily(
+            web,
+            () => web.parse(text, country, 'client'),
+            (value) => (!value.ok && value.reason === 'needsData' ? value.callingCode : null),
+          );
           expect(answer).toEqual(engine.parse(text, country, 'client'));
         }
       }
     }
+  });
+});
+
+describe('a missing calling code', () => {
+  it('is asked for, never answered as a wrong number', () => {
+    const empty = createEngine(data.index);
+    expect(empty.parse('11961234567', 'BR', 'client')).toEqual({ ok: false, reason: 'needsData', callingCode: '55' });
+    expect(empty.same('+5511961234567', null, '11961234567', 'BR', 'client')).toBe('needsData');
+    expect(empty.same('letters', 'BR', '11961234567', 'BR', 'client')).toBe('unreadableFirst');
   });
 });
 
@@ -217,7 +301,10 @@ describe('speed and size', () => {
     const started = performance.now();
     for (let run = 0; run < 100; run += 1) {
       expect(engine.parse(paste, 'BR', 'client')).toEqual({ ok: false, reason: 'inputTooLong' });
-      expect(engine.edit({ text: '', start: 0, end: 0, replacement: paste, action: 'paste', country: 'BR', chosen: false }).text).toBe(paste);
+      expect(
+        engine.edit({ text: '', start: 0, end: 0, replacement: paste, action: 'paste', country: 'BR', chosen: false })
+          .text,
+      ).toBe(paste);
     }
     expect(performance.now() - started).toBeLessThan(500);
   });
@@ -225,8 +312,28 @@ describe('speed and size', () => {
   it('answers one key at once in a field full of separators', () => {
     const text = '-'.repeat(100_000);
     const started = performance.now();
-    expect(engine.edit({ text, start: 100_000, end: 100_000, replacement: '', action: 'backspace', country: 'BR', chosen: false }).text).toBe('');
-    expect(engine.edit({ text: `1${text}`, start: 100_001, end: 100_001, replacement: '', action: 'backspace', country: 'BR', chosen: false }).text).toBe(text);
+    expect(
+      engine.edit({
+        text,
+        start: 100_000,
+        end: 100_000,
+        replacement: '',
+        action: 'backspace',
+        country: 'BR',
+        chosen: false,
+      }).text,
+    ).toBe('');
+    expect(
+      engine.edit({
+        text: `1${text}`,
+        start: 100_001,
+        end: 100_001,
+        replacement: '',
+        action: 'backspace',
+        country: 'BR',
+        chosen: false,
+      }).text,
+    ).toBe(text);
     expect(performance.now() - started).toBeLessThan(500);
   });
 
@@ -239,7 +346,17 @@ describe('speed and size', () => {
         expect(() => engine.isCanonical(value)).not.toThrow();
         expect(() => engine.example(country, 'mobile')).not.toThrow();
         expect(() => engine.same(value, country, value, country, 'client')).not.toThrow();
-        expect(() => engine.edit({ text: value, start: value as unknown as number, end: -4, replacement: value, action: 'paste', country, chosen: false })).not.toThrow();
+        expect(() =>
+          engine.edit({
+            text: value,
+            start: value as unknown as number,
+            end: -4,
+            replacement: value,
+            action: 'paste',
+            country,
+            chosen: false,
+          }),
+        ).not.toThrow();
       }
     }
   });

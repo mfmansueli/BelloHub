@@ -9,7 +9,9 @@ import type { CodeData, PhoneData, PhoneIndex } from '../src/types';
 
 const ROOT = resolve(fileURLToPath(import.meta.url), '../../../..');
 
-export const data = JSON.parse(readFileSync(resolve(ROOT, 'BelloHub/Resources/Phone/phone-data.json'), 'utf8')) as PhoneData;
+export const data = JSON.parse(
+  readFileSync(resolve(ROOT, 'BelloHub/Resources/Phone/phone-data.json'), 'utf8'),
+) as PhoneData;
 export const index: PhoneIndex = data.index;
 
 export function codeData(code: string): CodeData {
@@ -42,7 +44,9 @@ interface FixtureFile {
   readonly cases: readonly (FixtureCase & { readonly metadata: string; readonly purpose: 'client' | 'business' })[];
 }
 
-export const fixtures = JSON.parse(readFileSync(resolve(ROOT, 'web/phone-engine/fixtures/phone-fixtures.json'), 'utf8')) as FixtureFile;
+export const fixtures = JSON.parse(
+  readFileSync(resolve(ROOT, 'web/phone-engine/fixtures/phone-fixtures.json'), 'utf8'),
+) as FixtureFile;
 
 /** Every country's own example numbers: the national digits Google's metadata gives, mobile then fixed. */
 export interface Example {
@@ -53,7 +57,11 @@ export interface Example {
 }
 
 export const examples: readonly Example[] = Object.entries(data.codes).flatMap(([code, entry]) =>
-  Object.entries(entry.examples).flatMap(([country, pair]) => [...new Set(pair)].filter((digits) => digits !== '').map((digits) => ({ country, code, digits, e164: `+${code}${digits}` }))),
+  Object.entries(entry.examples).flatMap(([country, pair]) =>
+    [...new Set(pair)]
+      .filter((digits) => digits !== '')
+      .map((digits) => ({ country, code, digits, e164: `+${code}${digits}` })),
+  ),
 );
 
 /** '12|34' as the text and its selection. */

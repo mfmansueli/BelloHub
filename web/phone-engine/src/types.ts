@@ -43,7 +43,8 @@ export interface ParseFailure {
 
 export type ParseResult = ParseSuccess | ParseFailure;
 
-export type SameResult = 'same' | 'different' | 'unreadableFirst' | 'unreadableSecond';
+/** `needsData` is web only: load the codes (`parse` names them) and ask again. */
+export type SameResult = 'same' | 'different' | 'unreadableFirst' | 'unreadableSecond' | 'needsData';
 
 export interface FormatResult {
   readonly country: string | null;

@@ -1,5 +1,5 @@
-// One edit of the field: the text, the caret and the country after it. The caret is counted in digits, so separators come
-// and go without moving it, and no digit is ever dropped.
+// One edit of the field: the text, the caret and the country after it. The caret is counted in digits, so separators
+// come and go without moving it, and no digit is ever dropped.
 import { AsYouType, type CountryCode as LibraryCountry, type MetadataJson } from 'libphonenumber-js/core';
 
 import { clean, MAX_INPUT, plainCharacter } from './clean';
@@ -29,7 +29,10 @@ const within = (value: unknown, length: number): number => {
 
 // MARK: The raw text after the key
 
-function previousCharacter(text: string, position: number): { readonly character: string; readonly start: number } | null {
+function previousCharacter(
+  text: string,
+  position: number,
+): { readonly character: string; readonly start: number } | null {
   if (position <= 0) return null;
   // Two units for an emoji, one for the rest, and never a walk over the whole text: a paste can be very long.
   const pair = position > 1 && (text.codePointAt(position - 2) ?? 0) > 0xffff;
@@ -43,17 +46,20 @@ function removeBefore(text: string, caret: number): Draft {
   for (;;) {
     const found = previousCharacter(text, position);
     if (found === null) break;
-    if (!separator(found.character)) return { text: text.slice(0, found.start) + text.slice(position), caret: found.start };
+    if (!separator(found.character))
+      return { text: text.slice(0, found.start) + text.slice(position), caret: found.start };
     position = found.start;
   }
-  // Only separators before the caret. When nothing else is in the field, the key clears them; else it has nothing to do.
+  // Only separators before the caret. When nothing else is in the field, the key clears them; else it has nothing to
+  // do.
   return Array.from(text).every(separator) ? { text: text.slice(caret), caret: 0 } : { text, caret };
 }
 
 function removeAfter(text: string, caret: number): Draft {
   let position = caret;
   for (const character of text.slice(caret)) {
-    if (!separator(character)) return { text: text.slice(0, position) + text.slice(position + character.length), caret: position };
+    if (!separator(character))
+      return { text: text.slice(0, position) + text.slice(position + character.length), caret: position };
     position += character.length;
   }
   return Array.from(text).every(separator) ? { text: text.slice(0, caret), caret } : { text, caret };
@@ -71,7 +77,8 @@ function applyKey(input: EditInput): Draft {
   const nothingSelected = removed === '' || Array.from(removed).every(separator);
   if (input.action === 'backspace' && nothingSelected) return removeBefore(text, end);
   if (input.action === 'deleteForward' && nothingSelected) return removeAfter(text, start);
-  const inserted = input.action === 'insert' || input.action === 'paste' || input.action === 'autofill' ? replacement : '';
+  const inserted =
+    input.action === 'insert' || input.action === 'paste' || input.action === 'autofill' ? replacement : '';
   return { text: text.slice(0, start) + inserted + text.slice(end), caret: start + inserted.length };
 }
 
@@ -79,7 +86,10 @@ function applyKey(input: EditInput): Draft {
 
 /** The library's mask, only when it shows exactly the digits it was given. */
 function mask(data: CodeData, country: string | null, typed: string): string {
-  const shown = new AsYouType((country ?? undefined) as LibraryCountry | undefined, data as unknown as MetadataJson).input(typed);
+  const shown = new AsYouType(
+    (country ?? undefined) as LibraryCountry | undefined,
+    data as unknown as MetadataJson,
+  ).input(typed);
   return shown.replace(/[^0-9+]/g, '') === typed ? shown : typed;
 }
 
@@ -109,12 +119,16 @@ function caretAfter(text: string, count: number): number {
 const COMPLETES: ReadonlySet<EditAction> = new Set(['paste', 'autofill', 'replaceAll']);
 
 export function edit(numbering: Numbering, input: EditInput): EditResult {
-  const control: Control = numbering.codeOfCountry(input.country) === null ? { country: null, chosen: false } : { country: input.country, chosen: input.chosen };
+  const control: Control =
+    numbering.codeOfCountry(input.country) === null
+      ? { country: null, chosen: false }
+      : { country: input.country, chosen: input.chosen };
   const draft = applyKey(input);
   const cleaned = clean(draft.text);
   if (!cleaned.ok) {
     if (cleaned.reason === 'empty') return result(numbering, control, { text: '', caret: 0 }, null);
-    if (cleaned.reason === 'incomplete' && countSignificant(draft.text) === 1) return result(numbering, control, { text: '+', caret: draft.caret > 0 ? 1 : 0 }, '');
+    if (cleaned.reason === 'incomplete' && countSignificant(draft.text) === 1)
+      return result(numbering, control, { text: '+', caret: draft.caret > 0 ? 1 : 0 }, '');
     // A text the engine does not read stays as it is: dropping a part would make another number.
     return result(numbering, control, draft, internationalDigits(draft.text));
   }
@@ -129,7 +143,13 @@ function internationalDigits(text: string): string | null {
   return /^\(*\+/.test(plain) ? (/[0-9]+/.exec(plain)?.[0] ?? '') : null;
 }
 
-function editNational(numbering: Numbering, action: EditAction, control: Control, draft: Draft, digits: string): EditResult {
+function editNational(
+  numbering: Numbering,
+  action: EditAction,
+  control: Control,
+  draft: Draft,
+  digits: string,
+): EditResult {
   const { country } = control;
   const code = numbering.codeOfCountry(country);
   // No country, no mask: the text stays as typed.
@@ -139,12 +159,19 @@ function editNational(numbering: Numbering, action: EditAction, control: Control
   if ((action === 'paste' || action === 'autofill') && digits.startsWith(code)) {
     // "5511..." from a paste or autofill: the code is already in the control, so it is not shown twice.
     const read = parse(numbering, digits, country, 'business');
-    if (read.ok && read.e164 === `+${digits}` && roundTrips(numbering, read.national, country, read.e164)) return collapsed(numbering, draft, read.national, country);
+    if (read.ok && read.e164 === `+${digits}` && roundTrips(numbering, read.national, country, read.e164))
+      return collapsed(numbering, draft, read.national, country);
   }
   return masked(numbering, control, draft, maskNational(data, code, country, digits), null);
 }
 
-function editInternational(numbering: Numbering, action: EditAction, control: Control, draft: Draft, digits: string): EditResult {
+function editInternational(
+  numbering: Numbering,
+  action: EditAction,
+  control: Control,
+  draft: Draft,
+  digits: string,
+): EditResult {
   const split = numbering.split(digits);
   // An unfinished or unknown code changes nothing in the control: no flicker.
   if (split.state !== 'code') return masked(numbering, control, draft, `+${digits}`, digits);
@@ -155,7 +182,8 @@ function editInternational(numbering: Numbering, action: EditAction, control: Co
   if (COMPLETES.has(action) && reading.ok && next.country !== null) {
     // A complete number: its code moves to the control, if the national text means the same number there.
     const { national } = showNumber(numbering, reading.code, reading.nationalNumber, next.country);
-    if (roundTrips(numbering, national, next.country, reading.e164)) return collapsed(numbering, draft, national, next.country);
+    if (roundTrips(numbering, national, next.country, reading.e164))
+      return collapsed(numbering, draft, national, next.country);
   }
   return masked(numbering, next, draft, mask(data, null, `+${digits}`), digits);
 }
@@ -184,17 +212,40 @@ function collapsed(numbering: Numbering, draft: Draft, national: string, country
   return result(numbering, { country, chosen: true }, { text: national, caret }, null);
 }
 
-function masked(numbering: Numbering, control: Control, draft: Draft, text: string, international: string | null, needsData: string | null = null): EditResult {
+function masked(
+  numbering: Numbering,
+  control: Control,
+  draft: Draft,
+  text: string,
+  international: string | null,
+  needsData: string | null = null,
+): EditResult {
   const after = countSignificant(draft.text.slice(draft.caret));
   const caret = after === 0 ? text.length : caretAfter(text, countSignificant(draft.text.slice(0, draft.caret)));
   return result(numbering, control, { text, caret }, international, needsData);
 }
 
-function result(numbering: Numbering, control: Control, draft: Draft, international: string | null, needsData: string | null = null): EditResult {
+function result(
+  numbering: Numbering,
+  control: Control,
+  draft: Draft,
+  international: string | null,
+  needsData: string | null = null,
+): EditResult {
   const split = international === null ? null : numbering.split(international);
-  const callingCode = split === null ? numbering.codeOfCountry(control.country) : split.state === 'code' ? split.code : null;
+  const callingCode =
+    split === null ? numbering.codeOfCountry(control.country) : split.state === 'code' ? split.code : null;
   const low = draft.text.charCodeAt(draft.caret);
   // Never inside a pair of units.
   const caret = low >= 0xdc00 && low <= 0xdfff && draft.caret > 0 ? draft.caret - 1 : draft.caret;
-  return { text: draft.text, start: caret, end: caret, country: control.country, chosen: control.chosen, isInternational: international !== null, callingCode, needsData };
+  return {
+    text: draft.text,
+    start: caret,
+    end: caret,
+    country: control.country,
+    chosen: control.chosen,
+    isInternational: international !== null,
+    callingCode,
+    needsData,
+  };
 }

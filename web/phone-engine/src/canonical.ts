@@ -1,5 +1,5 @@
-// The shape of a stored number (decision B): plus, an assigned code, 7 to 15 ASCII digits. No metadata is needed, so links and
-// lists can use it before any data is here.
+// The shape of a stored number (decision B): plus, an assigned code, 7 to 15 ASCII digits. No metadata is needed, so
+// links and lists can use it before any data is here.
 
 export const MIN_DIGITS = 7;
 export const MAX_DIGITS = 15;
