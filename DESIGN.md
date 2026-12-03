@@ -181,7 +181,7 @@ weight, the label in the secondary ink) decided the row pair: the record's Detai
 | Card meta (when, what kind, beside a chip) | `footnoteStrong` | `ink2` | `CardMetaLine` |
 | Footnote, a header's note | `footnote` | `ink2` | `FooterNote`, `SectionHeader` `.note` |
 
-A phone number is always `PhoneFormatter.shown` (grouped as people write it, left to right; rule 14 fails a stored number on screen).
+A phone number (not one being typed) is always `PhoneFormatter.shown` (grouped as people write it, left to right; rule 14 fails a stored number on screen).
 `check-ui-patterns.py` rule 10 fails a `LabelValueLayout` under `Screens/` outside the shared components (a pair
 is `LabeledValueRow`, a title with its end `SectionHeader` / `FieldHeader`, a card's first line `CardMetaLine`), and
 rule 11 a `Typography.section` there (a section title is `SectionHeader`).
@@ -366,6 +366,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
 | `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it (the picker's label hidden, read by VoiceOver once) when not; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
 | `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
+| `EditedTextInput` | One-line UIKit text input whose every change goes through the value's own rules, with caret, undo and composition kept (the gaps of SwiftUI's `TextField` are in the file). Only inside a field's box (`PhoneTextBox`) |
 | `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4); `lines` sets how tall it opens and how far it grows |
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
@@ -477,12 +478,35 @@ Screens:
   (`HomeCountRow`): Today pushes the full list (`HomePendingListView`), the rest of today opens the day in Calendar;
   records (3) and reach-out (2) were already capped. The counts live in `HomeBlockIDs`.
 
+### Phone field
+
+One field for every phone she types: `PhoneNumberField` (setup, WhatsApp for clients, new and edit client) and, for the
+number typed again, `PhoneConfirmationField`. Rules: `PhoneFieldEditor` over the engine (D154, D155). Words of every
+problem: `PhoneFailureText`, one owner; the number is never quoted.
+
+- **Look:** label, then the country control and the number, both 52 pt, `sunken`, `fieldBorder`. The control shows the flag
+  and the code ("🇧🇷 +55"), the code alone when several countries share it and none is sure, and "Country" with none. At
+  the accessibility text sizes the control goes above the number, and a long number gets smaller before it is cut.
+- **Typing:** the number groups itself in the country beside it; the caret stays with its digit. Nothing is ever dropped.
+  A whole pasted "+33 …" moves its code to the control; an unfinished "+" stays in the field. No problem shows per key.
+- **Empty:** the prompt is an example number of the country, never put in as data.
+- **Country list:** a sheet (a written exception to D108, so the form stays in place): `ChoiceListView` with flag, name and
+  code, the business country first, `belloSearch` by name or code. Another country keeps every digit.
+- **Confirmation:** no control of its own. It is read in the first field's country unless its text has its own code.
+- **Stored number:** shown and never read again until she touches it.
+- **On Save:** one phone problem at a time (a bad number, then a confirmation that is another number). The first field
+  with a problem comes on screen with its keyboard (`revealsFirstIssue`, `fieldFocusRequest`).
+- **WhatsApp for clients:** a kept number her page cannot show stays in the field with the reason; it is never removed by
+  itself.
+- **Right to left:** the form mirrors; the number and the code stay left to right, at the leading edge.
+- **Identifiers:** `<id>`, `<id>.countryMenu`, `<id>.countryList.list`, `<id>.countryList.<country code>`, `<id>.error`.
+
 ### Setup and where she sees clients (ONB-1, D115, 2026-11-28)
 
 - **`IconTile`** (DesignSystem): the one icon tile of rows and cards: 44 pt (`compactSide` 28 pt in tile cards, beside the 28 pt check), `Radius.control` scaled, tints `rose` / `sage` / `peach` / `neutral`; SF Symbols through `Icon`, outline. `SettingsRow`, Quick access, Services, Team, Products, quick replies and the Home cards use it.
 - **`ChoiceCard`** gained a leading icon tile (rose while chosen, neutral otherwise), a short trailing detail ("75 min", at the row's end; the check takes a place only while chosen), a `.checklist` layout (an empty ring that fills with the check, the words, and room for a control at the end; at accessibility sizes the words go under the ring; a word wider than the card steps its text size down, `DynamicTypeSize.stepsDown`, and never splits), and a `.tile` layout for grids (compact tile and check on top, the title in `metaStrong` wrapping between whole words, `WordFitLayout`). Selection: `surface` + `selectionInk` outline + `action` check (scales in with movement, fades otherwise), `Motion.ease(fade)`, `.sensoryFeedback(.selection)`; press shrink from `ChoicePressStyle`.
 - **`ChecklistRow`** + **`ReadinessChecklist`**: the readiness list of Ready and of Booking page (link, where you see clients, services, hours, WhatsApp on Ready). Built on `ListRowContent`: tile (rose when missing), title, value, note; under the words a `StatusChip` says how much the row matters until it is done (owner, 2026-11-28): "Required" (`StatusPalette.attention`, coral) only on what keeps the page offline (the link, a service), "Optional" (`completed`, grey) on the place and WhatsApp while not set, "Check" (`pending`, amber) on the suggested starter hours; the sage check and no chip when done; chevron when the row opens something. On Booking page the section is titled "Before going online", and its notice says "Add the required items to go online" until the link and a service are there, then "Ready to go online" (the hours may still say Check: they never block).
-- **`PhoneNumberField`** (country code menu `CallingCodeMenu` + number, 52 pt, `sunken`), **`RegionChoiceRow`** (the region row of Language and region), **`WorkplaceModeCards`**, **`WorkplaceAddressRow`** (a field-like search button, then the picked address with Change), **`ServiceAreaField`** (80 characters, the travel-time line), **`AddressSearchSheet`** (system `searchable` list, Cancel, empty and offline states), **`ProfessionChoiceGrid`**, **`LinkAddressField`** (Share your link and Ready's Change sheet).
+- **`PhoneNumberField`** (`Screens/Shared/Fields/Phone/`; its own section, "Phone field"), **`RegionChoiceRow`** (the region row of Language and region), **`WorkplaceModeCards`**, **`WorkplaceAddressRow`** (a field-like search button, then the picked address with Change), **`ServiceAreaField`** (80 characters, the travel-time line), **`AddressSearchSheet`** (system `searchable` list, Cancel, empty and offline states), **`ProfessionChoiceGrid`**, **`LinkAddressField`** (Share your link and Ready's Change sheet).
 - Setup header: the system glass back button (`.glass`, circle, 44 pt) beside the progress over the four counted steps (About, Where, Profession, Services); Ready has a `SuccessSeal` above its title and no progress.
 - Screens: 1.3a "Where do you see clients?" (new), Ready rewritten (checklist, no import, no tiles), 6.7b "Where you see clients" (cards on top; address, who sees it and the preview only for her place; the area only for home visits), 7.1b Account › Profession (cards, Save in the toolbar), Home first-day card (Put my page online in one tap with a saved link; otherwise "Choose your link…" and Open Booking page).
 - Screenshots: `OnboardingReviewUITests` (dark; `TEST_RUNNER_SCREENSHOT_LOCALES`, `TEST_RUNNER_SCREENSHOT_DIR`).
@@ -967,6 +991,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
   never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
   UI tests seed a report with `-uiDiagnostics`.
+- **7.10 Help, Software licenses**: the last card has one row (`help.licensesButton`, `.document`, neutral) that pushes
+  `SoftwareLicensesView`: the license texts of the phone rules, in English, left to right, paragraph by paragraph.
 - **7.10 Help, Report an accessibility problem** (wave 5 AX-S, D95; words by the copywriter, w5-copy3): between Send
   feedback and Send problem reports, a `SettingsRow` (`.accessibility`, peach tint, "Report an accessibility problem",
   subtitle "Tell us what got in your way. We reply within 5 business days.", the accessibility statement's promise)

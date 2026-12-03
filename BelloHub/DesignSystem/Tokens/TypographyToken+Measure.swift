@@ -12,11 +12,12 @@ extension TypographyToken {
     func widestWord(
         of words: [String], at dynamicTypeSize: DynamicTypeSize, legibilityWeight: LegibilityWeight? = nil
     ) -> CGFloat {
-        let font = measuredFont(at: dynamicTypeSize, legibilityWeight: legibilityWeight)
+        let font = uiFont(at: dynamicTypeSize, legibilityWeight: legibilityWeight)
         return words.map { ($0 as NSString).size(withAttributes: [.font: font]).width }.max()?.rounded(.up) ?? 0
     }
 
-    private func measuredFont(at dynamicTypeSize: DynamicTypeSize, legibilityWeight: LegibilityWeight?) -> UIFont {
+    /// The style as a UIKit font, for measuring and for a UIKit text view (`EditedTextInput`).
+    func uiFont(at dynamicTypeSize: DynamicTypeSize, legibilityWeight: LegibilityWeight?) -> UIFont {
         let resolved = legibilityWeight == .bold ? Self.boldTextWeight(for: weight) : weight
         let descriptor = UIFontDescriptor(fontAttributes: [
             .family: family == .serif ? FontRegistry.serifFamily : FontRegistry.sansFamily,
