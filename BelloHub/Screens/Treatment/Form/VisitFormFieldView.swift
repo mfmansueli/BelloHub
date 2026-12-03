@@ -28,6 +28,15 @@ struct VisitFormFieldView: View {
             )
         }
         .disabled(viewModel.isLocked)
+        .background {
+            if viewModel.newFieldKey == field.key {
+                RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
+                    .fill(Palette.peachWash)
+                    .padding(-Spacing.sm)
+                    .accessibilityHidden(true)
+            }
+        }
+        .id(field.key)
     }
 
     /// "Concentration (%)" for a number with its unit.

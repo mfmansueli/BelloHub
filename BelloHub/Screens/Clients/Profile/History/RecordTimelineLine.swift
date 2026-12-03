@@ -89,11 +89,11 @@ struct RecordTimelineLine: View {
 
     // MARK: - Words
 
-    /// "Check-in · yesterday": the kind, then the day in the record's short form.
+    /// "Dec 2 · Check-in": the day in the record's short form, then the word for what the line is (14B).
     private func kindAndDay(_ kind: LocalizedStringResource, _ date: Date?) -> String {
         let name = kind.resolved(in: locale)
         guard let date else { return name }
-        return "\(name) · \(formatters.recentDate(date, now: now))"
+        return "\(formatters.recentDate(date, now: now)) · \(name)"
     }
 
     private func quoted(_ note: String?) -> String? {

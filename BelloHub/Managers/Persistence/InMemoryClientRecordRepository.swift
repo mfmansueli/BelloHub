@@ -47,6 +47,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     let changes = VaultChangeBroadcaster()
     /// A test of the error paths: every photo write throws (`InMemoryClientRecordRepository+Photos`).
     var failsPhotoWrites = false
+    /// The same for a client's writes.
+    var failsClientWrites = false
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
         self.clock = clock
@@ -58,6 +60,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.stream { [self] in await allClients() }
     }
 
+    func setFailsClientWrites(_ fails: Bool) {
+        failsClientWrites = fails
+    }
+
     func allClients() -> [Client] {
         clientsByID.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
@@ -67,7 +73,11 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     @discardableResult
-    func save(_ client: Client) -> Bool {
+    func save(_ client: Client) throws -> Bool {
+        if failsClientWrites { throw VaultRepositoryError.unavailable }
+        #if DEBUG
+        try VaultWriteTestHook.beforeSavingClient()
+        #endif
         var stored = client
         stored.updatedAt = clock()
         clientsByID[client.id] = stored
@@ -208,6 +218,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func save(_ record: TreatmentRecord) throws {
+        #if DEBUG
+        try VaultWriteTestHook.beforeSavingRecord()
+        #endif
         recordsByID[record.id] = try TreatmentRecordSaveRule.stored(record, existing: recordsByID[record.id],
                                                                     now: clock())
         changes.notify()

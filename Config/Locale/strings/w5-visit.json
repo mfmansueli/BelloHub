@@ -127,22 +127,6 @@
    "استخدام"
   ],
   [
-   "reuseVisit.intro.emptyOnly",
-   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: the last visit's date, always a calendar day and month like \"Nov 2\", never \"yesterday\") One line under the \"Use as base\" sheet title: the copy only fills fields that are still empty, nothing she wrote is replaced. ONE line on iPhone SE if possible (about 42 Latin characters with the date). Keep %@.",
-   "Fills only what's empty, from %@.",
-   "Só os campos vazios recebem os dados de %@.",
-   "Só os campos vazios recebem os dados de %@.",
-   "Solo se llenan los campos vacíos, con la visita del %@.",
-   "Solo se rellenan los campos vacíos, con la visita del %@.",
-   "Si compilano solo i campi vuoti, dalla visita del %@.",
-   "Ne remplit que les champs vides, avec la visite du %@.",
-   "Füllt nur leere Felder aus dem Besuch vom %@.",
-   "Yalnızca boş alanları %@ ziyaretinden doldurur.",
-   "Hanya mengisi yang kosong, dari kunjungan %@.",
-   "%@ की विज़िट से सिर्फ़ ख़ाली फ़ील्ड भरे जाते हैं।",
-   "تُملأ الحقول الفارغة فقط من زيارة يوم %@."
-  ],
-  [
    "visitForm.section.howItWent",
    "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Section header on the visit form: result and reaction fields. The chips inside keep their own label treatmentFlow.result.title (\"How did it go?\"), so the header is a short noun phrase, not the question. About 16 Latin characters.",
    "How it went",
@@ -317,22 +301,6 @@
    "Masukkan ke catatan",
    "रिकॉर्ड में डालें",
    "نقل إلى السجل"
-  ],
-  [
-   "visitForm.saved.registered",
-   "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Large title of the screen shown after Finalize (Fraunces 28, may wrap to 2 lines). Same verb as visitForm.navTitle. Agrees with the visit, never with the client.",
-   "Visit logged",
-   "Atendimento registrado",
-   "Atendimento registado",
-   "Visita registrada",
-   "Visita registrada",
-   "Visita registrata",
-   "Visite enregistrée",
-   "Besuch eingetragen",
-   "Ziyaret kaydedildi",
-   "Kunjungan dicatat",
-   "विज़िट दर्ज हो गई",
-   "تم تسجيل الزيارة"
   ],
   [
    "visitForm.saved.editableUntil %@",

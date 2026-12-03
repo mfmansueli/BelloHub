@@ -21,8 +21,11 @@ final class ClientKitUITests: XCTestCase {
         XCTAssertTrue(header.waitToExist(timeout: 10), "no client header")
         header.tap()
 
+        XCTAssertTrue(app.element("aboutClient.sheet").waitToExist(timeout: 10), "About did not open")
+        app.tapButton("aboutClient.openRecord")
         XCTAssertTrue(app.element("clientProfile.overview").waitToExist(timeout: 10), "the record did not open")
-        app.tapButton("visitForm.client.close")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapButton("aboutClient.close")
         XCTAssertTrue(header.waitToExist(timeout: 5), "the flow is not back")
         XCTAssertTrue(app.element("treatmentFlow.form").exists, "the draft left")
     }

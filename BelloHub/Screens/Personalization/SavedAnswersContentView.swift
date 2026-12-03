@@ -21,19 +21,20 @@ struct SavedAnswersContentView: View {
             Section {
                 EmptyView()
             } footer: {
-                ScreenIntro("savedAnswers.intro").accessibilityIdentifier("savedAnswers.intro")
+                ScreenIntro("savedOptions.intro").accessibilityIdentifier("savedAnswers.intro")
             }
             ForEach(SavedAnswerList.Group.allCases, id: \.self) { group in
+                let place = group.place
                 Section {
                     ForEach(viewModel.lists(in: group)) { list in
                         NavigationLink(value: MoreRoute.savedAnswerList(list)) {
-                            row(list)
+                            row(list, place: place)
                         }
                         .listRowBackground(Palette.surface)
                         .accessibilityIdentifier("savedAnswers.list.\(list.id)")
                     }
                 } header: {
-                    sectionTitle(group == .visit ? "savedAnswers.section.visit" : "savedAnswers.section.client")
+                    SectionHeader(title: Text(place.title.localized(in: locale)), placement: .inline)
                 }
             }
             Section {
@@ -50,13 +51,13 @@ struct SavedAnswersContentView: View {
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
-        .navigationTitle(Text("savedAnswers.title"))
+        .navigationTitle(Text("savedOptions.title"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
         .accessibilityIdentifier("personalization.list")
     }
 
-    private func row(_ list: SavedAnswerList) -> some View {
+    private func row(_ list: SavedAnswerList, place: RecordFieldPlace) -> some View {
         let active = viewModel.active(in: list).count
         let archived = viewModel.archived(in: list).count
         var parts = [
@@ -69,7 +70,7 @@ struct SavedAnswersContentView: View {
         }
         if let profession = viewModel.professionName(of: list) { parts.append(profession) }
         return ListRowContent(title: Text(verbatim: viewModel.name(of: list))) {
-            IconTile(icon: .list, tint: .sage)
+            IconTile(icon: place.icon, tint: place.tint)
         } details: {
             Text(verbatim: parts.joined(separator: " · "))
         }

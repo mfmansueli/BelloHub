@@ -44,4 +44,26 @@ struct LastVisitDetailsTests {
         #expect(rows(makeRecord(result: .notRecorded)).isEmpty)
         #expect(rows(makeRecord(result: .neutral, detail: "Calm")).map(\.value) == ["Calm"])
     }
+
+    @Test("The card shows three lines at most, and never the service again")
+    func cardLines() {
+        let record = makeRecord(
+            technique: "Glow", products: ["Serum", "Mask"], result: .good, reaction: "Mild redness"
+        )
+        let found = lines(record)
+        #expect(found.count == 3)
+        #expect(found.first == "Serum, Mask")
+        #expect(found.last?.contains(RecordCorrectableField.reaction.title.resolved(in: locale)) == true)
+        #expect(lines(makeRecord(technique: "Light pressure")) == ["Light pressure"])
+        #expect(lines(makeRecord()).isEmpty)
+        #expect(lines(makeRecord(), summary: "Calm skin") == ["Calm skin"])
+    }
+
+    private func lines(_ record: TreatmentRecord, summary: String? = nil) -> [String] {
+        let visit = VisitSummary(
+            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [],
+            state: .locked, summary: summary
+        )
+        return LastVisitDetails.lines(for: visit, locale: locale, list: { $0.joined(separator: ", ") })
+    }
 }

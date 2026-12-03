@@ -11,8 +11,11 @@ import Foundation
 enum RecordTemplateToast: CaseIterable {
     case answersSaved
     case answersRestored
+    case fieldAdded
     case fieldSaved
     case fieldDeleted
+    case fieldOff
+    case fieldOn
 
     var message: String {
         String(interface: resource)
@@ -24,6 +27,9 @@ enum RecordTemplateToast: CaseIterable {
             LocalizedStringResource("toast.recordTemplate.answersSaved", defaultValue: "Answers saved")
         case .answersRestored:
             LocalizedStringResource("toast.recordTemplate.answersRestored", defaultValue: "Suggested answers are back")
+        case .fieldAdded: LocalizedStringResource("toast.recordField.added", defaultValue: "Field added")
+        case .fieldOff: LocalizedStringResource("toast.recordField.off", defaultValue: "Field turned off")
+        case .fieldOn: LocalizedStringResource("toast.recordField.on", defaultValue: "Field turned on")
         case .fieldSaved: LocalizedStringResource("toast.recordTemplate.fieldSaved", defaultValue: "Field saved")
         case .fieldDeleted: LocalizedStringResource("toast.recordTemplate.fieldDeleted", defaultValue: "Field deleted")
         }

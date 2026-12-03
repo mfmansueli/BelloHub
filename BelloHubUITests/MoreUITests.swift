@@ -127,9 +127,7 @@ final class MoreUITests: XCTestCase {
         field.tap()
         XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToExist(timeout: 5))
         XCTAssertNotEqual(app.textFields["fieldEditor.answer.0"].value as? String, removed)
-        XCTAssertTrue(app.element("fieldEditor.moreButton").waitToExist(timeout: 5), "More options")
-        app.element("fieldEditor.moreButton").tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "under More options")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "in the same sheet")
         // Restoring saves at once and closes the editor.
         app.tapButton("recordTemplate.answers.restore")
         XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToVanish(timeout: 5))

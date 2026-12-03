@@ -53,6 +53,7 @@ enum ClientMerger {
         result.preferences = union(kept.preferences, other.preferences)
         result.recurringRequests = union(kept.recurringRequests, other.recurringRequests)
         result.fieldEntries = fieldEntries(kept.fieldEntries, other.fieldEntries)
+        result.rememberedLines = RememberedLines.merged(kept.rememberedLines, other.rememberedLines)
         return result
     }
 

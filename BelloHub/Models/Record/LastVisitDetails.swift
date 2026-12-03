@@ -34,4 +34,22 @@ enum LastVisitDetails {
         add(.reaction, record.reaction)
         return rows
     }
+
+    /// The three lines of the summary card: products as they are, the rest with its label, so the service and the date
+    /// above them are enough to read it. What is left out is one tap away, in the visit's details.
+    static func lines(for visit: VisitSummary, locale: Locale, list: ([String]) -> String) -> [String] {
+        let record = visit.record
+        let technique = RecordCorrectableField.technique.title.resolved(in: locale)
+        let products = RecordCorrectableField.productsUsed.title.resolved(in: locale)
+        let all = rows(for: record, locale: locale, list: list)
+        let isFull = all.count > maxLines
+        let kept = all.filter { $0.label != technique || !($0.value == record.serviceName || isFull) }
+        let lines = kept.prefix(maxLines).map { row in
+            if row.label == technique || row.label == products { return row.value }
+            return ImportantToKnow.text(of: .field(.init(label: row.label, value: row.value)), in: locale)
+        }
+        return lines.isEmpty ? [visit.summary].compactMap { $0 } : lines
+    }
+
+    static let maxLines = 3
 }

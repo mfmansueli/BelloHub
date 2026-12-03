@@ -26,6 +26,7 @@
         "AppointmentAuditUITests",
         "BoardsFormsUITests",
         "BoardsOnboardingUITests",
+        "BoardsRecordsUITests",
         "BookingSetupAuditUITests",
         "CalendarAuditUITests",
         "ClientFlowsTourUITests",

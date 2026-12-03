@@ -12,6 +12,7 @@ private struct FieldDeletionDialog: ViewModifier {
     @Binding var field: RecordFieldSetting?
     let anchor: ConfirmationAnchor
     let name: (RecordFieldSetting) -> String
+    let onSwitchOff: (RecordFieldSetting) -> Void
     let onConfirm: (RecordFieldSetting) -> Void
 
     @Environment(\.locale) private var locale
@@ -26,21 +27,29 @@ private struct FieldDeletionDialog: ViewModifier {
         ) { field in
             Button(role: .destructive) { onConfirm(field) } label: { Text("fieldEditor.delete.confirm") }
                 .accessibilityIdentifier("recordTemplate.deleteConfirmButton")
+            if field.isOn {
+                Button { onSwitchOff(field) } label: { Text("recordTemplate.switchOff") }
+                    .accessibilityIdentifier("recordTemplate.deleteSwitchOffButton")
+            }
             Button(role: .cancel) {} label: { Text("common.cancel") }
                 .accessibilityIdentifier("deletionDialog.cancelButton")
-        } message: { _ in
-            Text("fieldEditor.delete.message")
+        } message: { field in
+            Text(field.place == .client ? "recordField.delete.client.message" : "fieldEditor.delete.message")
         }
     }
 }
 
 extension View {
-    /// Asks before deleting `field` (set it to a field to present the dialog); calls `onConfirm` when she agrees.
+    /// Asks before deleting `field` (set it to a field to present the dialog); calls `onConfirm` when she agrees and
+    /// `onSwitchOff` when she takes the lighter way, which keeps the field and what was written (board 8O).
     /// `anchor`: as `deletionDialog`'s.
     func fieldDeletionDialog(
         _ field: Binding<RecordFieldSetting?>, anchor: ConfirmationAnchor = .control,
-        name: @escaping (RecordFieldSetting) -> String, onConfirm: @escaping (RecordFieldSetting) -> Void
+        name: @escaping (RecordFieldSetting) -> String, onSwitchOff: @escaping (RecordFieldSetting) -> Void,
+        onConfirm: @escaping (RecordFieldSetting) -> Void
     ) -> some View {
-        modifier(FieldDeletionDialog(field: field, anchor: anchor, name: name, onConfirm: onConfirm))
+        modifier(FieldDeletionDialog(
+            field: field, anchor: anchor, name: name, onSwitchOff: onSwitchOff, onConfirm: onConfirm
+        ))
     }
 }

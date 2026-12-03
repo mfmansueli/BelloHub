@@ -98,7 +98,7 @@ struct OptionAddSheet: View {
     private var keep: some View {
         ToggleRow(
             title: LocalizedStringResource("optionAdd.keep").resolved(in: locale),
-            subtitle: LocalizedStringResource("optionAdd.keep.detail").resolved(in: locale),
+            subtitle: LocalizedStringResource("recordField.options.hint").resolved(in: locale),
             isOn: $saveForReuse, identifier: "optionAdd.keepSwitch"
         )
         .belloCard()

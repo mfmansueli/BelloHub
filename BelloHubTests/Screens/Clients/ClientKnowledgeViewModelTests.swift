@@ -28,12 +28,11 @@ struct ClientKnowledgeViewModelTests {
         return (model, client)
     }
 
-    @Test("The screen starts from what she wrote: the note and the three lists")
+    @Test("The screen starts from the lists she wrote")
     func loads() async throws {
         let world = try await ClientsWorld.make()
         let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
 
-        #expect(model.note == "Sensitive skin")
         #expect(model.entries(in: .sensitivities) == ["Cheeks", "Eyes"])
         #expect(model.entries(in: .preferences) == ["Fragrance-free"])
         #expect(model.entries(in: .recurringRequests) == ["Gentle pressure"])
@@ -130,12 +129,11 @@ struct ClientKnowledgeViewModelTests {
         #expect(stored.sensitivities == ["Cheeks and chin"])
     }
 
-    @Test("Done saves the note and the lists through the registration gate, as an update")
+    @Test("Done saves the lists through the registration gate, as an update, and leaves the note alone")
     func doneSaves() async throws {
         let world = try await ClientsWorld.make()
         let gate = ClientRegistrationService(vault: world.vault)
         let (model, client) = try await loadedModel(world, registrar: gate)
-        model.note = "  Allergic to fragrance "
         model.remove(at: IndexSet(integer: 1), from: .sensitivities)
         model.pending[.preferences] = "Quiet room"
 
@@ -143,7 +141,7 @@ struct ClientKnowledgeViewModelTests {
 
         #expect(model.isFinished && model.errorMessage == nil)
         let stored = try #require(try await world.repository.client(id: client.id))
-        #expect(stored.importantNote == "Allergic to fragrance")
+        #expect(stored.importantNote == "Sensitive skin")
         #expect(stored.sensitivities == ["Cheeks"])
         #expect(stored.preferences == ["Fragrance-free", "Quiet room"], "a half-typed entry is added by Done, not lost")
         #expect(stored.name == "Ana Costa" && stored.id == client.id)
@@ -181,16 +179,20 @@ struct ClientKnowledgeViewModelTests {
         #expect(try await world.repository.registrationLedger().count == before)
     }
 
-    @Test("An emptied note is saved as no note")
-    func emptyNote() async throws {
+    @Test("A line kept elsewhere while the screen was open is still there after Done")
+    func keepsWhatChangedMeanwhile() async throws {
         let world = try await ClientsWorld.make()
         let gate = ClientRegistrationService(vault: world.vault)
         let (model, client) = try await loadedModel(world, registrar: gate)
-        model.note = "   "
+        let noted = RememberedLines.adding("Loves mint", since: Date(timeIntervalSince1970: 1), id: UUID(), to: client)
+        try await world.repository.save(noted)
+        model.pending[.preferences] = "Quiet room"
 
         await model.doneAsync()
 
-        #expect(try await world.repository.client(id: client.id)?.importantNote == nil)
+        let stored = try #require(try await world.repository.client(id: client.id))
+        #expect(stored.rememberedLines == noted.rememberedLines)
+        #expect(stored.preferences == ["Fragrance-free", "Quiet room"])
     }
 
     @Test("A gate that refuses is an error and the screen stays open")
@@ -205,18 +207,6 @@ struct ClientKnowledgeViewModelTests {
         #expect(!model.isFinished && model.errorMessage != nil)
         model.dismissError()
         #expect(model.errorMessage == nil)
-    }
-
-    @Test("Changing the note counts as unsaved, and going back to the same text does not")
-    func dirtyNote() async throws {
-        let world = try await ClientsWorld.make()
-        let (model, _) = try await loadedModel(world, registrar: FakeClientRegistrar())
-
-        model.note = "Something else"
-        #expect(model.isDirty)
-
-        model.note = "Sensitive skin"
-        #expect(!model.isDirty)
     }
 
     @Test("A client who is gone is said to be gone")

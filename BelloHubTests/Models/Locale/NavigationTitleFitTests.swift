@@ -39,10 +39,9 @@ struct NavigationTitleFitTests {
         "bookingRequest.title", "bookingSettings.pauseSheet.title", "bookingSettings.title",
         "cancelAppointment.title", "cancelPolicy.title", "workplace.title", "workplace.where.title",
         "workplace.address.searchTitle", "account.field.profession", "clientWhatsApp.title",
-        "clientRecord.remember.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
+        "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
-        "fieldEditor.title.newVisit", "fieldEditor.title.visit", "fieldEditor.title.newClient",
-        "fieldEditor.title.client", "savedAnswers.title", "savedAnswers.edit.title", "formSend.title",
+        "savedOptions.title", "savedAnswers.edit.title", "formSend.title",
         "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
         "newAppointment.title", "noShowHistory.title", "noShowMark.title", "noShowPolicy.title", "onb.service.title",
         "onb.terminology.addTitle", "privacy.title", "products.editor.addTitle", "products.editor.editTitle",
@@ -57,8 +56,9 @@ struct NavigationTitleFitTests {
         "optionAdd.chip", "waitlist.chooseTime.title", "weekGlance.title", "products.title", "waitlist.title",
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
-        "languageRegion.title", "services.title", "addOns.title", "recordTemplate.title", "home.today.title",
-        "serviceCategories.title", "clientRecord.fillField.title"
+        "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.today.title",
+        "serviceCategories.title", "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)

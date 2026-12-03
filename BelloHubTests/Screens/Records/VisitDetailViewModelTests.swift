@@ -17,7 +17,9 @@ struct VisitDetailViewModelTests {
         let clock: MutableClock
     }
 
-    private func makeWorld(_ record: (UUID) -> TreatmentRecord) async throws -> World {
+    private func makeWorld(
+        toasts: SettingsToastProbe? = nil, _ record: (UUID) -> TreatmentRecord
+    ) async throws -> World {
         let clock = MutableClock()
         let repository: any ClientRecordRepository = InMemoryClientRecordRepository(clock: { clock.now })
         let vault = VaultService(repository: repository)
@@ -26,7 +28,10 @@ struct VisitDetailViewModelTests {
         try await repository.save(client)
         let stored = record(client.id)
         try await repository.save(stored)
-        let model = VisitDetailViewModel(recordID: stored.id, vault: vault, profile: profile, now: { clock.now })
+        let model = VisitDetailViewModel(
+            recordID: stored.id, vault: vault, profile: profile, toasts: toasts?.service ?? ToastService(),
+            now: { clock.now }
+        )
         await model.loadAsync()
         return World(repository: repository, model: model, client: client, clock: clock)
     }
@@ -58,6 +63,29 @@ struct VisitDetailViewModelTests {
         #expect(world.model.values?.value(.aftercare) == "New")
         #expect(world.model.record?.aftercare == "Old")
         #expect(world.model.trail.contains { if case .correction = $0.kind { true } else { false } })
+    }
+
+    @Test("A line kept from the details is said once, without a name, and Undo takes it out of About only")
+    func rememberedLater() async throws {
+        let probe = SettingsToastProbe()
+        let world = try await makeWorld(toasts: probe) {
+            TreatmentRecord(clientID: $0, serviceName: "Glow", createdAt: TestClock.days(-40), reaction: "Stinging")
+        }
+        let record = try #require(world.model.record)
+        let noted = RememberedLines.adding(
+            "Stinging", since: record.createdAt, recordID: record.id, id: UUID(), to: world.client
+        )
+        _ = try await world.repository.save(noted)
+        world.model.remembered(nil)
+        #expect(probe.current == nil)
+
+        world.model.remembered(noted.rememberedLines?.first)
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.remembered.message })
+        #expect(probe.actionTitle == .undo)
+        probe.tapAction()
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.forgotten.message })
+        #expect(try await world.repository.client(id: world.client.id)?.rememberedLines == nil)
+        #expect(try await world.repository.record(id: record.id) == record)
     }
 
     @Test("An old record gets a visit day by a logged correction, never by guessing")

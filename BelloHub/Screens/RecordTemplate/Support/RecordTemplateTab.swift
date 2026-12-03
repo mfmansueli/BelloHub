@@ -3,7 +3,7 @@
 //  BelloHub
 //
 
-import Foundation
+import SwiftUI
 
 /// The two halves of "Ficha e atendimento" (D130): what she keeps about the person, and what each visit asks.
 enum RecordTemplateTab: String, CaseIterable, Identifiable, Sendable {
@@ -12,10 +12,13 @@ enum RecordTemplateTab: String, CaseIterable, Identifiable, Sendable {
 
     var id: String { rawValue }
 
-    var title: LocalizedStringResource {
+    var title: LocalizedStringResource { place.title }
+
+    /// The line under the tabs: when the open half is filled in and where it shows (boards 8B, 8C).
+    var line: LocalizedStringKey {
         switch self {
-        case .client: "recordTemplate.tab.client"
-        case .visit: "recordTemplate.tab.visit"
+        case .client: "recordField.tab.client.line"
+        case .visit: "recordField.tab.visit.line"
         }
     }
 

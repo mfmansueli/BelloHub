@@ -19,7 +19,7 @@ enum ClientRecordSection: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .history: "clientRecord.section.history"
         case .photos: "clientRecord.section.photos"
-        case .info: "clientRecord.section.info"
+        case .info: "clientRecord.section.about"
         case .documents: "clientRecord.section.documents"
         }
     }

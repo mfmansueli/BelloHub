@@ -22,6 +22,8 @@ final class ClientProfileViewModel {
     private(set) var suggestedReturn: Date?
     /// The part of the record on screen; History opens first.
     var section: ClientRecordSection = .history
+    /// The field of About she just made or filled in, marked while the record is open.
+    var highlightedField: String?
     /// The History chip she chose (D128).
     var timelineFilter: RecordTimelineFilter = .all
     /// She came from "Para ver" with several new things: History shows them first until she picks a chip.
@@ -32,8 +34,6 @@ final class ClientProfileViewModel {
     private(set) var errorMessage: String?
     /// The phone could not place the call (an iPhone without a SIM, the simulator): the screen says so.
     private(set) var callFailed = false
-    /// Her answer to a client field could not be kept: the screen says so.
-    private(set) var fieldSaveFailed = false
     /// The answers this client sent to her own forms, newest first (FORMS-C).
     private(set) var formResponses: [FormResponse] = []
 
@@ -149,16 +149,19 @@ final class ClientProfileViewModel {
             formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
             answers: answers, newAnswerIDs: newAnswerIDs, links: links
         ))
-    }    /// Her client fields on this record ("O que lembrar"), with this client's answers.
+    }
+
+    /// Her client fields on this record ("O que lembrar"), with this client's answers.
     var fieldRows: [ClientFieldRows.Row] {
         guard let client = snapshot?.client else { return [] }
         return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
     }
 
-    /// Her marked client fields with an answer, for "Importante saber".
-    var importantFields: [(label: String, entry: RecordFieldEntry)] {
-        guard let client = snapshot?.client else { return [] }
-        return ClientFieldRows.important(client: client, template: profile.template, professions: professions)
+    /// Her visits so far, for the summary on top (`BeforeVisitSummary`).
+    var visitsSoFar: BeforeVisitSummary.Visits {
+        BeforeVisitSummary.Visits(
+            previousVisit: timeline.visits.first { !$0.record.isDraft }, lastBooking: timeline.pendingRecords.first
+        )
     }
 
     /// "Para ver" with several things: History, every line, the new ones first.
@@ -172,27 +175,6 @@ final class ClientProfileViewModel {
     func chooseFilter(_ filter: RecordTimelineFilter) {
         timelineFilter = filter
         showsNewFirst = false
-    }
-
-    /// Keeps her answer to one of her client fields on the client, in the vault (an empty answer removes it).
-    func saveField(_ entry: RecordFieldEntry) {
-        Task { await saveFieldAsync(entry) }
-    }
-
-    func saveFieldAsync(_ entry: RecordFieldEntry) async {
-        guard let repository = vault.repository, var client = snapshot?.client else { return }
-        client.fieldEntries = ClientFieldRows.updating(client.fieldEntries, with: entry)
-        do {
-            _ = try await repository.save(client)
-            fieldSaveFailed = false
-        } catch {
-            fieldSaveFailed = true
-        }
-        await reload()
-    }
-
-    func dismissFieldSaveFailure() {
-        fieldSaveFailed = false
     }
 
     private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
@@ -264,7 +246,7 @@ final class ClientProfileViewModel {
 
     /// One reload at a time; a change that arrives while one runs asks for exactly one more, so the screen always ends
     /// on the latest state without queueing a reload per emission.
-    private func reload() async {
+    func reload() async {
         if isReloading {
             needsReload = true
             return

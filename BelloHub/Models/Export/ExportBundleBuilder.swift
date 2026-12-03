@@ -30,7 +30,7 @@ struct ExportBundleBuilder: Sendable {
                 client.tagIDs.compactMap { tagNames[$0] }.joined(separator: "; "),
                 formatters.number(visitsByClient[client.id]?.count ?? 0),
                 lastVisit.map(formatters.shortDate) ?? "",
-                client.importantNote ?? "",
+                remembered(of: client),
                 client.allergies.joined(separator: "; "),
                 client.sensitivities.joined(separator: "; "),
                 client.preferences.joined(separator: "; "),
@@ -165,6 +165,15 @@ struct ExportBundleBuilder: Sendable {
 
     private func clientNames(_ snapshot: ExportSnapshot) -> [UUID: String] {
         Dictionary(uniqueKeysWithValues: snapshot.clients.map { ($0.id, $0.name) })
+    }
+
+    /// Her note as she wrote it, then each line she remembers always with the day it has been true since.
+    private func remembered(of client: Client) -> String {
+        let note = client.importantNote.map { [$0] } ?? []
+        let lines = (client.rememberedLines ?? []).map {
+            "\($0.text) · \($0.sinceText(formatters: formatters, locale: locale))"
+        }
+        return (note + lines).joined(separator: "\n")
     }
 
     private func text(_ key: String.LocalizationValue) -> String {

@@ -21,10 +21,18 @@ enum SavedAnswerList: Hashable, Identifiable, Sendable {
 
     /// Which group of "Respostas salvas" it sits in.
     enum Group: String, CaseIterable, Sendable {
-        /// "Do atendimento": what a visit offers.
-        case visit
-        /// "Da ficha": what the client's record offers.
+        /// "Sobre o cliente": what the client's record offers.
         case client
+        /// "Em cada atendimento": what a visit offers.
+        case visit
+
+        /// The same two groups as "O que anotar" (board 8K).
+        var place: RecordFieldPlace {
+            switch self {
+            case .client: .client
+            case .visit: .visit
+            }
+        }
     }
 
     /// The saved-word lists of each group, in the order the screen lists them after the fields.

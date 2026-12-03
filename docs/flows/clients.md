@@ -55,7 +55,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | History and photos without a visit | refined | History: one timeline (`RecordTimelineSection`), unlinked photos card on top |
 | Photos by kind and compare | kept | Photos: chips, Compare, plus "First and last photo" and the one-photo notice |
 | Details, next booking, habits | kept | Information |
-| What you know / "From your list" | refined, joined | Information › What to remember (rows with Add; the editor keeps the saved-options picker) |
+| What you know / "From your list" | refined, joined | About › About <client> (rows with Add; a row opens what it shows: the lists editor, the note line by line, or the field) |
 | Documents; Health and consents; health form up to date or to review | refined, joined | Documents: Forms and answers (with the review line), Consents, Patch tests, Photos and export |
 | Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
 | Pending from the agenda: Fill in | kept | History line "Record pending" › Fill in |
@@ -68,7 +68,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
 | New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). Finishing stays on the answer |
 | New: What changed in your records | new | `RecordChangesCard` (`RecordChanges`) |
-| New: client fields (MORE-1, D130) | new | Information › What to remember, `ClientFieldFillSheet`; marked ones feed Important to know |
+| New: client fields (MORE-1, D130) | new | About, `ClientFieldFillSheet`; marked ones feed Important to know |
 | Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |
 | Not done: Suggested return by (legend 2) | open | needs a FollowUpPlanner date for a return not yet due |
 | Not done: list Forms button, "Send form" in the list's + menu, link status sheet | open | FORMS-A / FORMS-B own them; the record's hooks are in place |
@@ -82,7 +82,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Hero Call (`:71-74`) | `PhoneLauncher`; failure alert (`ClientProfileView.swift:56-60`) | yes | ✅ | |
 | Hero Edit (`:75-76`) | 4.3 push | yes | ✅ | Same as menu "Edit details" and Info "Edit": three doors, three labels |
 | Hero chips: tags, Cancels often, N no-shows, Online booking stopped, Archived (`ClientProfileHero.swift:66-82`) | N no-shows → No-show history (`AgendaRoute.noShowHistory`); Online booking stopped / Archived → 4.3 Edit | yes | 🔧 f3ac4c15 | The chips that lead somewhere are buttons; tags and Cancels often stay labels (CLI-07) |
-| Important to know card (`Shared/Client/ImportantNoteCard.swift`, level-3 attention tone, D142a; also on the visit form and appointment, D142b; shown when note, allergies or sensitivities, `ClientProfileView.swift:109-112`) | nothing | partly | 🟡 | Allergies now writable (🔧 a1f7c48, CH-01) but the card is not tappable: editing them is Info tab → Client knowledge "Edit" (3 taps from the record). Tapping the card should open 4.4 |
+| Summary at the top (`Shared/Client/BeforeVisit/BeforeVisitCard.swift`, one rule `BeforeVisitSummary`; the same on Home, the appointment and, in a sheet, the visit form) | the About tab | yes | 🔧 W8 | Allergies whole, what to remember, last time; nothing while locked |
 | Register visit (`:113-117`) | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
 | Session plan cards (`Clients/Profile/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
@@ -133,8 +133,8 @@ States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 | Phone / e-mail rows (`:44-49`) | selectable text only | partly | 🟡 | Not tappable to call, message or mail; the hero has Message and Call |
 | Next "Book" (`:25-26`) | 3.1 sheet with the client | yes | ✅ | |
 | Next tile (`ClientInfoSection.swift:58-69`, `VisitTile.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
-| Client knowledge "Edit" (`:28-29`) | 4.4 | yes | ✅ | The only door to allergies editing |
-| Knowledge summary (`KnowledgeSummaryCard.swift`) | nothing | - | 🟡 | Tapping it should open 4.4 too |
+| About rows (allergies, sensitivities, preferences, requests) | 4.4, open on the lists | yes | 🔧 W8 | The note has its own sheet |
+| About <client> (`Info/AboutClientCard.swift`) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted | yes | 🔧 W8 | |
 | Habits (`HabitsCard.swift`) | "No-shows" row → No-show history (4.11) | yes | 🔧 f3ac4c15 | The no-shows row opens their history when there is one (CLI-07) |
 States: no next booking - "Nothing booked" next to Book ✅.
 
@@ -199,7 +199,7 @@ Copy issues: "Export data" (here) vs "Export record" (record menu) for the same 
 States: loading ✅ · empty "No other profiles" ✅ · error Try again ✅ · merge error alert ✅.
 
 ### 4.4 Client knowledge  (`Clients/Knowledge/ClientKnowledgeView.swift`, `ClientKnowledgeViewModel.swift`)
-Reached from: Info section "Edit" next to Client knowledge (only).
+Reached from: the rows of the About tab. The note is not here any more (`ClientNoteSheet`); the client is read again before saving, so a line kept meanwhile stays.
 Purpose: write what she must remember: the important note, allergies, sensitivities, preferences, recurring requests.
 Next step shown: Done (`:45-49`) - ✅; typed but not added text is added on Done (`ClientKnowledgeViewModel.swift:doneAsync`) ✅.
 Taps from Home / appointment / client: 4 / 3 / 2 (Info, Edit)
@@ -259,6 +259,7 @@ Next step shown: a draft shows "Continue record" (primary, `:130-139`) ✅; a fi
 Taps from Home / appointment / client: 3 / 2 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
+| Menu "Always remember" (`visitDetail.menu.remember`) | `RememberAlwaysSheet`: chips from this visit or her own words; a dated line in About, toast with Undo | yes | 🔧 W8 | Also the optional card of the Saved step |
 | Header "Set visit day" (`VisitDetailHeader.swift`, menu `:189-191`) | Visit day sheet | yes | ✅ | |
 | Add photo (`VisitPhotosCard.swift:35-39`) | the whole visit form (`openFlow`) | yes | 🟡 | Opens the full form for one photo |
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |

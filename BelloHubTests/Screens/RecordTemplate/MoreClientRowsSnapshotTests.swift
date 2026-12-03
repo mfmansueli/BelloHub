@@ -20,7 +20,7 @@ struct MoreClientRowsSnapshotTests {
                 TemplateFieldRow(
                     name: "Products and actives used during the session",
                     details: [.kind(.multiChoice), .answers(12), .required, .mine, .onlyFor("Peel, Lash lift")],
-                    isMine: true
+                    isMovable: true
                 )
             }
             .state("catalog, client record") { _ in
@@ -28,6 +28,14 @@ struct MoreClientRowsSnapshotTests {
             }
             .knownIssue("من إضافتك” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .knownIssue("«مهم معرفته»” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
+            .sweep()
+    }
+
+    @Test("What a field's place means fits in every language, theme, text size and width (8E, 8F)")
+    func fieldPlace() async {
+        await ComponentSnapshot("FieldPlaceNotice")
+            .state("about the client") { _ in FieldPlaceNotice(place: .client) }
+            .state("each visit") { _ in FieldPlaceNotice(place: .visit) }
             .sweep()
     }
 

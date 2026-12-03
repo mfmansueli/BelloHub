@@ -17,6 +17,8 @@ enum ClientFieldRows {
         /// The field as her template defines it now; nil for an answer whose field is gone.
         let setting: RecordFieldSetting?
         let entry: RecordFieldEntry?
+        /// The field when she switched it off: the old answer still reads, and is no longer asked (board 8P).
+        var switchedOff: RecordFieldSetting?
 
         var id: String { key }
     }
@@ -29,19 +31,11 @@ enum ClientFieldRows {
                 entry: entries.first { $0.key == setting.key && !isBlank($0.value) })
         }
         for entry in entries where !isBlank(entry.value) && !rows.contains(where: { $0.key == entry.key }) {
-            rows.append(Row(key: entry.key, name: entry.name, setting: nil, entry: entry))
+            let off = template?.fields.first { $0.key == entry.key && $0.place == .client && !$0.isOn }
+            rows.append(Row(key: entry.key, name: off.map(name(of:)) ?? entry.name, setting: nil, entry: entry,
+                            switchedOff: off))
         }
         return rows
-    }
-
-    /// "Importante saber": her marked fields that have an answer, as label and answer, in her order.
-    static func important(client: Client, template: RecordTemplate?, professions: [ProfessionID])
-        -> [(label: String, entry: RecordFieldEntry)] {
-        let entries = client.fieldEntries ?? []
-        return (template?.importantClientFields(for: professions) ?? []).compactMap { setting in
-            guard let entry = entries.first(where: { $0.key == setting.key && !isBlank($0.value) }) else { return nil }
-            return (name(of: setting), entry)
-        }
     }
 
     /// The client's entries with `entry` written for its field (an empty answer removes it).

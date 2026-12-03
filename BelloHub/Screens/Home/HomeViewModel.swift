@@ -32,6 +32,12 @@ final class HomeViewModel {
     /// The app's toast (TS-04); nil in tests that do not read it.
     private let toasts: ToastService?
     private let settingsOpener: any SettingsOpening
+    /// Where the next visit's summary is read; nil in tests of the agenda part.
+    let vault: VaultService?
+
+    /// The visits behind the next visit's summary, and the appointment they were read for. Read when that visit is on
+    /// screen and never kept for another one.
+    private var beforeVisit: (appointmentID: UUID, visits: BeforeVisitSummary.Visits)?
 
     /// I40: her hours could not be read, so the week's free time may be missing; Home says so, with Try again.
     private(set) var hoursFailed = false
@@ -43,8 +49,10 @@ final class HomeViewModel {
         mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
         subscription: (any SubscriptionStatusProviding)? = nil,
         prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
-        toasts: ToastService? = nil, settingsOpener: any SettingsOpening = SystemSettingsOpener()
+        toasts: ToastService? = nil, settingsOpener: any SettingsOpening = SystemSettingsOpener(),
+        vault: VaultService? = nil
     ) {
+        self.vault = vault
         self.toasts = toasts
         self.settingsOpener = settingsOpener
         self.registration = registration
@@ -132,6 +140,8 @@ final class HomeViewModel {
 
     var clientNames: [UUID: String] { source.clientNames }
 
+    var recordMarks: [RecordMark] { source.service.recordMarks }
+
     func reachOut(now: Date) -> HomeReachOut {
         HomeReachOut.make(queue: queueSource.make(now: now))
     }
@@ -140,6 +150,15 @@ final class HomeViewModel {
     /// is a state of the content, because the queue below may still have something to say).
     var phase: ScreenPhase {
         source.phase(isEmpty: false)
+    }
+
+    /// The visits read before that appointment; nil when they were read for another one, or not yet.
+    func visits(for appointmentID: UUID) -> BeforeVisitSummary.Visits? {
+        beforeVisit.flatMap { $0.appointmentID == appointmentID ? $0.visits : nil }
+    }
+
+    func keep(_ visits: BeforeVisitSummary.Visits?, for appointmentID: UUID?) {
+        beforeVisit = appointmentID.flatMap { id in visits.map { (id, $0) } }
     }
 
     // MARK: - Actions

@@ -12,7 +12,7 @@ extension Client: VaultStorable {
     static var kind: VaultKind { .client }
     static var sensitiveKeys: Set<String> {
         ["importantNote", "allergies", "sensitivities", "preferences", "recurringRequests", "stopReason",
-         "fieldEntries"]
+         "fieldEntries", "rememberedLines"]
     }
 
     var index: VaultIndex {

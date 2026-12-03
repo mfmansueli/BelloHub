@@ -23,8 +23,8 @@ extension PrototypeShotsUITests {
         }
         walkVisit { screen in
             screen.tap("visitForm.client")
-            screen.shot("RA-07", "clientProfile.overview")
-            screen.tap("visitForm.client.close")
+            screen.shot("RA-07", "aboutClient.sheet")
+            screen.tap("aboutClient.close")
             screen.tap("visitForm.servicePicker")
             screen.shot("RA-08", prefix: "visitForm.service.")
         }

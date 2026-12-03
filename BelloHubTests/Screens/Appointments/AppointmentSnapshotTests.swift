@@ -72,10 +72,9 @@ struct AppointmentSnapshotTests {
     func beforeYouStart() async {
         let visit = Self.makeVisit()
         await ComponentSnapshot("AppointmentBeforeYouStartSection")
-            .state("note for today, photo reminder, checks with steps") { context in
+            .state("photo reminder, checks with steps") { context in
                 AppointmentBeforeYouStartSection(
                     checklist: Self.makeChecklist(visit), serviceName: visit.serviceName,
-                    rememberToday: "Lighter pressure near the eyes; she prefers lukewarm water.",
                     showsPhotoReminder: true, formatters: context.formatters, now: TestClock.now,
                     onRecord: { _ in }, onSendHealthForm: {}, onOpenHealth: {}
                 )
@@ -83,16 +82,39 @@ struct AppointmentSnapshotTests {
             .sweep()
     }
 
-    @Test("The last visit with what she wrote fits in every language, theme, text size and width")
-    func lastVisit() async {
-        await ComponentSnapshot("AppointmentLastVisitSection")
-            .state("visit with details") { context in
-                AppointmentLastVisitSection(
-                    visit: Self.makeLastVisit(), lastBooking: nil, formatters: context.formatters, now: TestClock.now,
-                    loadThumbnail: { _ in nil }, onOpen: { _ in }
+    @Test("What to read before a visit fits in every language, theme, text size and width")
+    func beforeVisit() async {
+        let visit = Self.makeLastVisit()
+        let full = BeforeVisitSummary(
+            important: ImportantToKnow(
+                allergies: ["Fragrance", "Latex"], sensitivities: ["Acids over 20%"], note: "Start with warm water."
+            ),
+            remember: ["Extraction on the T zone only", "Prefers late afternoon", "Quiet room"],
+            last: visit.map { [.written($0)] } ?? []
+        )
+        let unwritten = BeforeVisitSummary(
+            important: .nothing, last: [.unwritten(Self.makeVisit())] + (visit.map { [.written($0)] } ?? [])
+        )
+        await ComponentSnapshot("BeforeVisitCard")
+            .state("everything, with more in About") { context in Self.beforeVisitSection(full, context) }
+            .state("first time, nothing noted") { context in
+                Self.beforeVisitSection(BeforeVisitSummary(important: .nothing), context)
+            }
+            .state("nothing noted last time") { context in Self.beforeVisitSection(unwritten, context) }
+            .state("top of the visit form") { context in
+                AboutClientStrip(
+                    name: "Marina Costa", firstName: "Marina", clientID: UUID(), summary: full, onOpen: {}
                 )
+                .environment(\.locale, context.locale)
             }
             .sweep()
+    }
+
+    private static func beforeVisitSection(_ summary: BeforeVisitSummary, _ context: SnapshotContext) -> some View {
+        AppointmentBeforeVisitSection(
+            summary: summary, firstName: "Marina", formatters: context.formatters, now: TestClock.now,
+            onOpenAbout: {}, onOpenVisit: { _ in }, onNoteVisit: { _ in }, onSendHealthForm: {}
+        )
     }
 
     @Test("Edit appointment's add-a-guest row and change-time link fit in every language, theme, text size and width")

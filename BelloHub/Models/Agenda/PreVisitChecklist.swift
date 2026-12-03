@@ -82,8 +82,9 @@ struct PreVisitChecklist: Equatable, Sendable {
             plan: plan(
                 for: input.appointment, plans: input.plans, appointments: own, marks: input.marks, calendar: calendar
             ),
-            lastVisit: own.filter { $0.status == .completed && $0.startsAt < input.appointment.startsAt }
-                .max { $0.startsAt < $1.startsAt },
+            lastVisit: BeforeVisitSummary.lastBooking(
+                of: input.client.id, before: input.appointment.startsAt, in: own
+            ),
             remindsPhotos: input.service?.remindBeforeAfterPhotos ?? false
         )
     }

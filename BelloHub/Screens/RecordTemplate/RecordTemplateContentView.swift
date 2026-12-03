@@ -39,7 +39,7 @@ struct RecordTemplateContentView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("recordTemplate.title"))
+            .navigationTitle(Text("recordField.screen.title"))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
             .onChange(of: locale) { _, new in viewModel.useCatalog(Self.catalog(for: AppLocalization(resolving: new))) }
@@ -50,6 +50,7 @@ struct RecordTemplateContentView: View {
             }
             .fieldDeletionDialog(
                 $pendingDeletion, anchor: .row, name: viewModel.name(of:),
+                onSwitchOff: { field in viewModel.setField(field.key, on: false) },
                 onConfirm: { field in Task { await viewModel.deleteField(field.key) } }
             )
     }
@@ -81,10 +82,11 @@ struct RecordTemplateContentView: View {
             switch tab {
             case .client:
                 clientFieldsSection(for: profession)
+                switchedOffSection(viewModel.switchedOffClientFields(for: profession), note: "recordField.off.client")
                 intakeSection(for: profession)
             case .visit:
                 inUseSection(for: profession)
-                switchedOffSection(for: profession)
+                switchedOffSection(viewModel.switchedOffFields(for: profession), note: "recordTemplate.offNote")
             }
         }
         .listStyle(.insetGrouped)
@@ -103,14 +105,14 @@ struct RecordTemplateContentView: View {
     private var switcherSection: some View {
         Section {
             SegmentedChoiceRow(
-                title: "recordTemplate.title", selection: $tab, options: RecordTemplateTab.allCases,
+                title: "recordField.screen.title", selection: $tab, options: RecordTemplateTab.allCases,
                 label: { $0.title.resolved(in: locale) }, identifier: "recordTemplate.tabs", titleStyle: .menuOnly
             )
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
             .listRowSeparator(.hidden)
         } footer: {
-            ScreenIntro(tab == .client ? "recordTemplate.intro.client" : "recordTemplate.intro.visit")
+            ScreenIntro(tab.line)
                 .accessibilityIdentifier("recordTemplate.intro")
         }
     }
@@ -181,7 +183,7 @@ struct RecordTemplateContentView: View {
     /// The rows Edit can reorder in the open half.
     private func movableCount(for profession: ProfessionID) -> Int {
         switch tab {
-        case .client: viewModel.clientFields(for: profession).count
+        case .client: viewModel.clientFieldsInUse(for: profession).count
         case .visit: viewModel.fieldsInUse(for: profession).count
         }
     }
@@ -189,11 +191,10 @@ struct RecordTemplateContentView: View {
     // MARK: - Shared parts
 
     /// A field's row: opens the editor; its swipes and long-press menu are the caller's.
-    func fieldRow(_ field: RecordFieldSetting) -> some View {
+    func fieldRow(_ field: RecordFieldSetting, isMovable: Bool = false) -> some View {
         Button { open(field) } label: {
             TemplateFieldRow(
-                name: viewModel.name(of: field), details: viewModel.details(of: field),
-                isMine: field.place == .visit && field.isCustom
+                name: viewModel.name(of: field), details: viewModel.details(of: field), isMovable: isMovable
             )
         }
         .buttonStyle(.plain)
@@ -204,12 +205,12 @@ struct RecordTemplateContentView: View {
         .accessibilityIdentifier("recordTemplate.field.\(field.key)")
     }
 
-    /// "+ Adicionar campo", the last row of a list of fields.
+    /// "+ Novo campo", the last row of a list of fields.
     func addFieldRow(place: RecordFieldPlace) -> some View {
         Button {
             editor = .add
         } label: {
-            AddRowLabel(title: "recordTemplate.addField")
+            AddRowLabel(title: "fieldEditor.addTitle")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

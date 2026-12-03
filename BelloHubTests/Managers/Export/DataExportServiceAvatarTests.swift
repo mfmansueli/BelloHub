@@ -16,7 +16,7 @@ struct DataExportServiceAvatarTests {
     func snapshot() async throws {
         let repository = InMemoryClientRecordRepository()
         let ana = Client(name: "Ana Costa", createdAt: TestClock.now)
-        await repository.save(ana)
+        try await repository.save(ana)
         let bytes = PhotoData(image: Data([1, 2]), thumbnail: Data([3]))
         await repository.saveAvatarPhoto(
             ownerID: ana.id, data: bytes, original: .replace(AvatarPhotoOriginal(image: Data([7]), crop: .zero))

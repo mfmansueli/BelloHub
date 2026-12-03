@@ -750,22 +750,6 @@
    "غدًا"
   ],
   [
-   "clientProfile.knowledge.edit",
-   "Client profile: action of the knowledge section, opens its editor.",
-   "Edit",
-   "Editar",
-   "Editar",
-   "Editar",
-   "Editar",
-   "Modifica",
-   "Modifier",
-   "Bearbeiten",
-   "Düzenle",
-   "Ubah",
-   "संपादित करें",
-   "تعديل"
-  ],
-  [
    "clientProfile.knowledge.empty",
    "Client profile: knowledge section when nothing is written.",
    "Nothing noted yet. Add what you want to remember.",

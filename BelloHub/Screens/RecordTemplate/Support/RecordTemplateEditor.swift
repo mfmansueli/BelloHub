@@ -204,7 +204,7 @@ enum RecordTemplateEditor {
             profession: scope.profession,
             key: RecordFieldSetting.customKeyPrefix + makeID().uuidString.lowercased(),
             customName: OnboardingRules.cleaned(draft.name),
-            isOn: isVisit ? draft.isOn : true,
+            isOn: draft.isOn,
             kind: draft.kind,
             options: FieldAnswerRules.hasAnswers(draft.kind) ? draft.options : [],
             unit: draft.kind == .number ? unit(of: draft) : nil,
@@ -248,8 +248,8 @@ enum RecordTemplateEditor {
             field.replacesCatalogAnswers = true
         }
         field.archivedOptions.removeAll { OptionNameRules.match($0, in: effective.options) != nil }
+        field.isOn = draft.isOn
         if current.place == .visit {
-            field.isOn = draft.isOn
             field.isRequired = draft.isRequired
             field.serviceIDs = unique(draft.serviceIDs)
         } else {

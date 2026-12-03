@@ -37,6 +37,28 @@ struct RecordTemplatePlacesTests {
         #expect(!updated.fields(for: .esthetician).contains { $0.key == field.key })
     }
 
+    @Test("A client field can be switched off and on in its editor: it keeps its options and its place (8G, 8I)")
+    func switchesAClientFieldOff() throws {
+        let id = UUID()
+        let template = try RecordTemplateEditor.adding(
+            Fixtures.draft("Skin type", kind: .choice, options: "Dry\nOily"), to: Fixtures.makeTemplate(),
+            scope: clientScope, makeID: { id }, now: Fixtures.later
+        ).get()
+        let field = try #require(template.clientFields(for: .esthetician).first)
+        var draft = RecordFieldDraft(editing: field)
+        draft.isOn = false
+        let off = try RecordTemplateEditor.updating(
+            field.key, with: draft, in: template, scope: clientScope, now: Fixtures.later
+        ).get()
+        let switched = try #require(off.clientFields(for: .esthetician).first)
+        #expect(!switched.isOn && switched.options == field.options && switched.place == .client)
+        draft.isOn = true
+        let on = try RecordTemplateEditor.updating(
+            field.key, with: draft, in: off, scope: clientScope, now: Fixtures.later
+        ).get()
+        #expect(on.clientFields(for: .esthetician) == [field])
+    }
+
     @Test("A visit field saves its answers, Necessário, Em uso and services together")
     func addsVisitFieldWithSwitches() throws {
         var draft = Fixtures.draft("Products", kind: .text, options: "Serum\nMask")

@@ -31,86 +31,6 @@
    "إضافة"
   ],
   [
-   "fieldEditor.answers",
-   "Header above the list of answers a choice field offers, in the field editor.",
-   "Respostas",
-   "Respostas",
-   "Respuestas",
-   "Respuestas",
-   "Answers",
-   "Risposte",
-   "Réponses",
-   "Antworten",
-   "Yanıtlar",
-   "Jawaban",
-   "जवाब",
-   "الإجابات"
-  ],
-  [
-   "fieldEditor.answers.add",
-   "Last row of the answers list in the field editor: adds an empty answer row.",
-   "Adicionar resposta",
-   "Adicionar resposta",
-   "Agregar respuesta",
-   "Añadir respuesta",
-   "Add answer",
-   "Aggiungi risposta",
-   "Ajouter une réponse",
-   "Antwort hinzufügen",
-   "Yanıt ekle",
-   "Tambah jawaban",
-   "जवाब जोड़ें",
-   "إضافة إجابة"
-  ],
-  [
-   "fieldEditor.answers.delete",
-   "VoiceOver label of the trash button on answer row number %lld.",
-   "Excluir resposta %lld",
-   "Eliminar resposta %lld",
-   "Eliminar respuesta %lld",
-   "Eliminar respuesta %lld",
-   "Delete answer %lld",
-   "Elimina risposta %lld",
-   "Supprimer la réponse %lld",
-   "Antwort %lld löschen",
-   "%lld. yanıtı sil",
-   "Hapus jawaban %lld",
-   "जवाब %lld हटाएँ",
-   "حذف الإجابة %lld"
-  ],
-  [
-   "fieldEditor.answers.hint",
-   "Footer of the answers list: they are also listed in Saved answers (same words as savedAnswers.title and optionAdd.keep.detail).",
-   "Ficam em Respostas salvas.",
-   "Ficam em Respostas guardadas.",
-   "Quedan en Respuestas guardadas.",
-   "Quedan en Respuestas guardadas.",
-   "Kept in Saved answers.",
-   "Le trovi in Risposte salvate.",
-   "À retrouver dans Réponses enregistrées.",
-   "Erscheinen unter „Gespeicherte Antworten“.",
-   "Kayıtlı yanıtlar bölümünde saklanır.",
-   "Muncul di Jawaban tersimpan.",
-   "सहेजे गए जवाब में रहते हैं।",
-   "تظهر في الإجابات المحفوظة."
-  ],
-  [
-   "fieldEditor.answers.prompt",
-   "Placeholder of answer row number %lld in the field editor.",
-   "Resposta %lld",
-   "Resposta %lld",
-   "Respuesta %lld",
-   "Respuesta %lld",
-   "Answer %lld",
-   "Risposta %lld",
-   "Réponse %lld",
-   "Antwort %lld",
-   "Yanıt %lld",
-   "Jawaban %lld",
-   "जवाब %lld",
-   "الإجابة %lld"
-  ],
-  [
    "fieldEditor.important",
    "Toggle in the field editor: the field's value also shows in Important to know (same name as clientProfile.important.title).",
    "Mostrar em Importante saber",
@@ -125,22 +45,6 @@
    "Tampilkan di Penting diketahui",
    "ज़रूरी बातें में दिखाएँ",
    "العرض في «مهم معرفته»"
-  ],
-  [
-   "fieldEditor.important.hint",
-   "Line under that toggle: where Important to know shows (the top of the client's record and the visit form).",
-   "No topo da ficha e ao registrar.",
-   "No topo da ficha e ao registar.",
-   "Arriba en la ficha y al registrar la visita.",
-   "Arriba en la ficha y al registrar la visita.",
-   "At the top of the record and on the visit form.",
-   "In cima alla scheda e quando registri la visita.",
-   "En haut du dossier et sur la fiche de soin.",
-   "Oben in der Akte und beim Erfassen des Besuchs.",
-   "Dosyanın en üstünde ve ziyaret kaydederken.",
-   "Di atas berkas dan saat mencatat kunjungan.",
-   "रिकॉर्ड में सबसे ऊपर और विज़िट दर्ज करते समय।",
-   "في أعلى سجل العميل وأثناء تسجيل الزيارة."
   ],
   [
    "fieldEditor.inUse",
@@ -269,70 +173,6 @@
    "Wajib untuk menyelesaikan",
    "पूरा करने के लिए ज़रूरी",
    "مطلوب لإنهاء السجل"
-  ],
-  [
-   "fieldEditor.title.client",
-   "Inline nav title of the sheet that edits a client record field.",
-   "Campo da ficha",
-   "Campo da ficha",
-   "Campo de la ficha",
-   "Campo de la ficha",
-   "Record field",
-   "Campo scheda",
-   "Champ du dossier",
-   "Aktenfeld",
-   "Dosya alanı",
-   "Kolom berkas",
-   "रिकॉर्ड फ़ील्ड",
-   "حقل سجل العميل"
-  ],
-  [
-   "fieldEditor.title.newClient",
-   "Inline nav title of the sheet that adds a client record field.",
-   "Novo campo da ficha",
-   "Novo campo da ficha",
-   "Nuevo campo de la ficha",
-   "Nuevo campo de la ficha",
-   "New record field",
-   "Nuovo campo scheda",
-   "Nouveau champ du dossier",
-   "Neues Aktenfeld",
-   "Yeni dosya alanı",
-   "Kolom berkas baru",
-   "नया रिकॉर्ड फ़ील्ड",
-   "حقل جديد في سجل العميل"
-  ],
-  [
-   "fieldEditor.title.newVisit",
-   "Inline nav title of the sheet that adds a visit field.",
-   "Novo campo do atendimento",
-   "Novo campo do atendimento",
-   "Nuevo campo de la visita",
-   "Nuevo campo de la visita",
-   "New visit field",
-   "Nuovo campo visita",
-   "Nouveau champ de visite",
-   "Neues Besuchsfeld",
-   "Yeni ziyaret alanı",
-   "Kolom kunjungan baru",
-   "नया विज़िट फ़ील्ड",
-   "حقل جديد للزيارة"
-  ],
-  [
-   "fieldEditor.title.visit",
-   "Inline nav title of the sheet that edits a visit field.",
-   "Campo do atendimento",
-   "Campo do atendimento",
-   "Campo de la visita",
-   "Campo de la visita",
-   "Visit field",
-   "Campo visita",
-   "Champ de visite",
-   "Besuchsfeld",
-   "Ziyaret alanı",
-   "Kolom kunjungan",
-   "विज़िट फ़ील्ड",
-   "حقل الزيارة"
   ],
   [
    "import.choose.title",
@@ -566,22 +406,6 @@
    "%lld في سجل العميل · %lld في الزيارة"
   ],
   [
-   "recordTemplate.addField",
-   "Records and visits: last row of a field list, opens the new field sheet.",
-   "Adicionar campo",
-   "Adicionar campo",
-   "Agregar campo",
-   "Añadir campo",
-   "Add field",
-   "Aggiungi campo",
-   "Ajouter un champ",
-   "Feld hinzufügen",
-   "Alan ekle",
-   "Tambah kolom",
-   "फ़ील्ड जोड़ें",
-   "إضافة حقل"
-  ],
-  [
    "recordTemplate.answers.restore",
    "Field editor, under More options: replaces this field's answers with the ones her profession comes with.",
    "Voltar às respostas da profissão",
@@ -596,61 +420,6 @@
    "Kembalikan jawaban profesimu",
    "अपने पेशे के जवाब वापस लाएँ",
    "استعادة إجابات المهنة"
-  ],
-  [
-   "recordTemplate.detail.answers",
-   "Part of the detail line under a field name, joined with \" · \" to the other parts (lower case where the language allows): how many answers the field offers.",
-   {
-    "one": "%lld resposta",
-    "other": "%lld respostas"
-   },
-   {
-    "one": "%lld resposta",
-    "other": "%lld respostas"
-   },
-   {
-    "one": "%lld respuesta",
-    "other": "%lld respuestas"
-   },
-   {
-    "one": "%lld respuesta",
-    "other": "%lld respuestas"
-   },
-   {
-    "one": "%lld answer",
-    "other": "%lld answers"
-   },
-   {
-    "one": "%lld risposta",
-    "other": "%lld risposte"
-   },
-   {
-    "one": "%lld réponse",
-    "other": "%lld réponses"
-   },
-   {
-    "one": "%lld Antwort",
-    "other": "%lld Antworten"
-   },
-   {
-    "one": "%lld yanıt",
-    "other": "%lld yanıt"
-   },
-   {
-    "other": "%lld jawaban"
-   },
-   {
-    "one": "%lld जवाब",
-    "other": "%lld जवाब"
-   },
-   {
-    "few": "%lld إجابات",
-    "many": "%lld إجابة",
-    "one": "إجابة واحدة",
-    "other": "%lld إجابة",
-    "two": "إجابتان",
-    "zero": "لا إجابات"
-   }
   ],
   [
    "recordTemplate.detail.important",
@@ -733,38 +502,6 @@
    "يفتح الحقل لتعديله."
   ],
   [
-   "recordTemplate.intro.client",
-   "One-line intro of the Client record tab: her fields show on every client's record; allergies and preferences already exist and need no field. One line on an iPhone 15 Pro.",
-   "Em toda ficha. Alergias e preferências já vêm prontas.",
-   "Em todas as fichas. Alergias e preferências já incluídas.",
-   "En cada ficha. Alergias y preferencias ya vienen incluidas.",
-   "En cada ficha. Alergias y preferencias ya vienen incluidas.",
-   "On every record. Allergies and preferences are built in.",
-   "In ogni scheda. Allergie e preferenze ci sono già.",
-   "Dans chaque dossier. Allergies et préférences y sont déjà.",
-   "In jeder Akte. Allergien und Vorlieben sind schon dabei.",
-   "Her dosyada. Alerjiler ve tercihler zaten var.",
-   "Di setiap berkas. Alergi dan preferensi sudah tersedia.",
-   "हर रिकॉर्ड में। एलर्जी और पसंद पहले से मौजूद हैं।",
-   "في كل سجل. الحساسية والتفضيلات موجودة مسبقًا."
-  ],
-  [
-   "recordTemplate.intro.visit",
-   "One-line intro of the Visit tab: what she sees when she registers a visit.",
-   "O que aparece ao registrar um atendimento.",
-   "O que aparece ao registar um atendimento.",
-   "Lo que ves al registrar una visita.",
-   "Lo que ves al registrar una visita.",
-   "What you see when you register a visit.",
-   "Ciò che vedi quando registri una visita.",
-   "Ce que vous voyez en enregistrant une visite.",
-   "Das siehst du beim Erfassen eines Besuchs.",
-   "Ziyaret kaydederken gördükleriniz.",
-   "Yang kamu lihat saat mencatat kunjungan.",
-   "विज़िट दर्ज करते समय यही दिखता है।",
-   "ما يظهر عند تسجيل زيارة."
-  ],
-  [
    "recordTemplate.kind.choice",
    "Answer type chip, also the start of a field's detail line: she picks one of the answers.",
    "Uma opção",
@@ -811,22 +548,6 @@
    "Menonaktifkan kolom tidak menghapus yang sudah ditulis.",
    "फ़ील्ड बंद करने पर जो लिखा जा चुका है, वह बना रहता है।",
    "يبقى ما كُتب سابقًا عند إيقاف الحقل."
-  ],
-  [
-   "recordTemplate.section.clientFields",
-   "Section header on the Client record tab: the fields she keeps about each person. pt-PT and es avoid the phrase reserved by the LANG-02 check.",
-   "Campos da ficha",
-   "Campos na ficha",
-   "Campos en la ficha",
-   "Campos en la ficha",
-   "Record fields",
-   "Campi scheda",
-   "Champs du dossier",
-   "Aktenfelder",
-   "Dosya alanları",
-   "Kolom berkas",
-   "रिकॉर्ड फ़ील्ड",
-   "حقول سجل العميل"
   ],
   [
    "recordTemplate.section.inUse",
@@ -907,54 +628,6 @@
    "Aktifkan",
    "चालू करें",
    "تفعيل"
-  ],
-  [
-   "recordTemplate.tab.client",
-   "Records and visits: first segment of the segmented control, the fields kept on every client's record. Keep very short (two segments on an iPhone SE).",
-   "Ficha do cliente",
-   "Ficha do cliente",
-   "Ficha del cliente",
-   "Ficha del cliente",
-   "Client record",
-   "Scheda cliente",
-   "Dossier client",
-   "Akte",
-   "Müşteri dosyası",
-   "Berkas klien",
-   "क्लाइंट का रिकॉर्ड",
-   "سجل العميل"
-  ],
-  [
-   "recordTemplate.tab.visit",
-   "Records and visits: second segment, the fields asked at each visit. Keep very short.",
-   "Atendimento",
-   "Atendimento",
-   "Visita",
-   "Visita",
-   "Visit",
-   "Visita",
-   "Visite",
-   "Besuch",
-   "Ziyaret",
-   "Kunjungan",
-   "विज़िट",
-   "الزيارة"
-  ],
-  [
-   "recordTemplate.title",
-   "Inline nav title of the screen (More › Clients) that sets the fields of every client record and of each visit (D130).",
-   "Ficha e atendimento",
-   "Ficha e atendimento",
-   "Ficha y visita",
-   "Ficha y visita",
-   "Records and visits",
-   "Scheda cliente e visita",
-   "Dossier et visite",
-   "Akte und Besuch",
-   "Müşteri dosyası ve ziyaret",
-   "Berkas klien dan kunjungan",
-   "क्लाइंट रिकॉर्ड और विज़िट",
-   "سجل العميل والزيارة"
   ],
   [
    "savedAnswers.archive.message",
@@ -1321,22 +994,6 @@
    "يمكن السحب للأرشفة أو الحذف. لا يتغيّر ما كُتب سابقًا."
   ],
   [
-   "savedAnswers.intro",
-   "One-line intro of Saved answers: these options are suggested while she fills in records and visits.",
-   "O que aparece como sugestão quando você registra.",
-   "Sugeridas ao preencher fichas e atendimentos.",
-   "Se sugieren al llenar fichas y visitas.",
-   "Se sugieren al rellenar fichas y visitas.",
-   "Suggested as you fill in records and visits.",
-   "Suggerite quando compili schede e visite.",
-   "Proposées quand vous remplissez dossiers et visites.",
-   "Vorschläge beim Ausfüllen von Akten und Besuchen.",
-   "Dosya ve ziyaret doldururken önerilir.",
-   "Disarankan saat kamu mengisi berkas dan kunjungan.",
-   "रिकॉर्ड और विज़िट भरते समय सुझाव में आते हैं।",
-   "تظهر كاقتراحات عند تعبئة السجلات والزيارات."
-  ],
-  [
    "savedAnswers.new",
    "Button and last row that adds an option to a saved answers list. Same words as optionAdd.chip (words table: Nova opção).",
    "Nova opção",
@@ -1369,22 +1026,6 @@
    "الخيارات"
   ],
   [
-   "savedAnswers.section.client",
-   "Saved answers: header of the lists that belong to client record fields.",
-   "Da ficha",
-   "Da ficha",
-   "De la ficha",
-   "De la ficha",
-   "Record fields",
-   "Campi scheda",
-   "Champs du dossier",
-   "Aktenfelder",
-   "Dosya alanları",
-   "Kolom berkas",
-   "रिकॉर्ड फ़ील्ड",
-   "حقول سجل العميل"
-  ],
-  [
    "savedAnswers.section.other",
    "Saved answers: header of the lists not tied to a field (techniques, products, aftercare...).",
    "Outras listas",
@@ -1399,38 +1040,6 @@
    "Daftar lain",
    "दूसरी सूचियाँ",
    "قوائم أخرى"
-  ],
-  [
-   "savedAnswers.section.visit",
-   "Saved answers: header of the lists that belong to visit fields.",
-   "Do atendimento",
-   "Do atendimento",
-   "De la visita",
-   "De la visita",
-   "Visit fields",
-   "Campi visita",
-   "Champs de visite",
-   "Besuchsfelder",
-   "Ziyaret alanları",
-   "Kolom kunjungan",
-   "विज़िट फ़ील्ड",
-   "حقول الزيارة"
-  ],
-  [
-   "savedAnswers.title",
-   "Inline nav title of Saved answers: the options she reuses, one list per field (glossary saved answers; the same words as optionAdd.keep.detail).",
-   "Respostas salvas",
-   "Respostas guardadas",
-   "Respuestas guardadas",
-   "Respuestas guardadas",
-   "Saved answers",
-   "Risposte salvate",
-   "Réponses enregistrées",
-   "Gespeicherte Antworten",
-   "Kayıtlı yanıtlar",
-   "Jawaban tersimpan",
-   "सहेजे गए जवाब",
-   "الإجابات المحفوظة"
   ],
   [
    "savedAnswers.usage.clients",

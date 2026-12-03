@@ -19,13 +19,13 @@ struct FieldAnswersList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("fieldEditor.answers").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+            Text("recordField.options.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
             ForEach(answers.indices, id: \.self) { index in
                 row(index)
             }
             Button(action: add) {
-                Label { Text("fieldEditor.answers.add") } icon: { Image(icon: .plus) }
+                Label { Text("recordField.options.add") } icon: { Image(icon: .plus) }
                     .font(Typography.bodyStrong)
                     .frame(minHeight: Spacing.touchTarget, alignment: .leading)
             }
@@ -35,7 +35,7 @@ struct FieldAnswersList: View {
                 Text(error).font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("fieldEditor.answers.error")
             } else {
-                Text("fieldEditor.answers.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                Text("recordField.options.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
     }
@@ -45,10 +45,10 @@ struct FieldAnswersList: View {
         let number = index + 1
         return HStack(spacing: Spacing.sm) {
             TextField(text: binding(index), prompt: Text(spoken: LocalizedStringResource(
-                "fieldEditor.answers.prompt", defaultValue: "Answer \(number)"
+                "recordField.options.prompt", defaultValue: "Option \(number)"
             ), locale: locale)) {
                 Text(spoken: LocalizedStringResource(
-                    "fieldEditor.answers.prompt", defaultValue: "Answer \(number)"
+                    "recordField.options.prompt", defaultValue: "Option \(number)"
                 ), locale: locale)
             }
             .font(Typography.body)
@@ -70,7 +70,7 @@ struct FieldAnswersList: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text(spoken: LocalizedStringResource(
-                "fieldEditor.answers.delete", defaultValue: "Delete answer \(number)"
+                "recordField.options.delete", defaultValue: "Delete option \(number)"
             ), locale: locale))
             .accessibilityIdentifier("fieldEditor.answer.\(index).delete")
         }

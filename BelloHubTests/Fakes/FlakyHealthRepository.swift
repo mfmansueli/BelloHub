@@ -49,7 +49,7 @@ actor FlakyHealthRepository: HealthRepository {
     }
 
     @discardableResult
-    func save(_ client: Client) async throws -> Bool { await vault.save(client) }
+    func save(_ client: Client) async throws -> Bool { try await vault.save(client) }
 
     func deleteClient(id: UUID) async throws { await vault.deleteClient(id: id) }
 

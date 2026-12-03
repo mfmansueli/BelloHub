@@ -33,11 +33,11 @@ extension ClientFlowsTourUITests {
     func walkRecordCards() {
         let app = launchProfile()
         app.showRecordSection(2)
-        if tap(app, "clientProfile.important", timeout: 3) {
+        if tap(app, "clientProfile.summary.important", timeout: 3) {
             shot(app, "important-note")
             close(app, ["clientKnowledge.cancelButton"])
         }
-        if tap(app, "clientProfile.knowledgeEditButton", timeout: 5) {
+        if tap(app, "clientProfile.knowledge.allergies", timeout: 5) {
             shot(app, "knowledge-editor")
             scrollShots(app, "knowledge-editor", pages: 2)
             if tap(app, prefix: "clientKnowledge.addButton.", timeout: 3) { shot(app, "knowledge-add") }

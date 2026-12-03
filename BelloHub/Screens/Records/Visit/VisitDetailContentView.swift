@@ -21,7 +21,7 @@ struct VisitDetailContentView: View {
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
     @State private var postRequest: PhotoPostRequest?
-    @State private var showsHistory = false
+    @State private var isRemembering = false
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
 
@@ -34,7 +34,7 @@ struct VisitDetailContentView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("visitDetail.title"))
+            .navigationTitle(title)
             .navigationSubtitle(Text(verbatim: viewModel.client?.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -64,8 +64,17 @@ struct VisitDetailContentView: View {
             }
             .belloFullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
             .belloFullScreenCover(item: $postRequest) { PhotoPostView(request: $0) }
+            .belloSheet(isPresented: $isRemembering) { rememberSheet }
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
+    }
+
+    /// "Visit · 2 Dec": which one, when several are open one after the other.
+    private var title: Text {
+        guard let date = viewModel.visitDate?.date else { return Text("visitDetail.title") }
+        let day = formatters.recentDate(date, now: Date())
+        let title = LocalizedStringResource("visitDetail.title.on", defaultValue: "Visit · \(day)")
+        return Text(title.localized(in: locale))
     }
 
     // MARK: - States
@@ -127,7 +136,9 @@ struct VisitDetailContentView: View {
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)
-                changeHistory
+                VisitChangeHistoryCard(
+                    trail: viewModel.trail, formatters: formatters, professionalName: viewModel.professionalName
+                )
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.sm)
@@ -170,33 +181,15 @@ struct VisitDetailContentView: View {
         }
     }
 
-    /// The record's own story (created, finalized, locked, every correction), folded away: it is about the record,
-    /// not about the client.
-    private var changeHistory: some View {
-        DisclosureGroup(isExpanded: $showsHistory) {
-            VStack(alignment: .leading, spacing: 0) {
-                let trail = viewModel.trail
-                ForEach(Array(trail.enumerated()), id: \.element.id) { index, entry in
-                    RecordTrailRow(entry: entry, formatters: formatters, professionalName: viewModel.professionalName,
-                                   isLast: index == trail.count - 1)
-                }
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            Label { Text("visitDetail.history") } icon: { Image(icon: .history) }
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-        }
-        .tint(Palette.ink2)
-        .padding(Spacing.md)
-        .belloCard()
-        // A container, so the identifier names the card and leaves each trail row its own ("recordHistory.trail.…").
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("visitDetail.history")
-    }
-
     private var menu: some View {
         Menu {
+            if viewModel.state != .draft {
+                Button { isRemembering = true } label: {
+                    Label { Text("rememberAlways.sheet.title") } icon: { Image(icon: .user) }
+                }
+                .accessibilityIdentifier("visitDetail.menu.remember")
+                Divider()
+            }
             Button { isSettingDay = true } label: {
                 Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
             }
@@ -230,6 +223,18 @@ struct VisitDetailContentView: View {
             }
             Button(role: .cancel) {} label: { Text("common.cancel") }
         }
+    }
+
+    /// What she keeps here shows before every visit; this visit, locked or not, is never touched.
+    private var rememberSheet: some View {
+        RememberAlwaysSheet(
+            viewModel: RememberAlwaysViewModel(
+                recordID: viewModel.recordID, repository: viewModel.vault.repository, formatters: formatters,
+                locale: locale, toasts: viewModel.toasts
+            ),
+            firstName: viewModel.client?.firstName ?? "", onClose: viewModel.remembered
+        )
+        .toastHost(inPresentation: true)
     }
 
     // MARK: - Actions

@@ -13,8 +13,12 @@ struct RecordExportContent: Equatable, Sendable {
         var sensitivities: [String]
         /// Her own important note about the client: only in a health professional's copy.
         var importantNote: String?
+        /// The dated lines she remembers always, under the same rule as the note.
+        var rememberedLines: [RememberedLine] = []
 
-        var isEmpty: Bool { allergies.isEmpty && sensitivities.isEmpty && importantNote == nil }
+        var isEmpty: Bool {
+            allergies.isEmpty && sensitivities.isEmpty && importantNote == nil && rememberedLines.isEmpty
+        }
     }
 
     /// What she likes and asks for every time (4.4), part of everything about her (D62-3).

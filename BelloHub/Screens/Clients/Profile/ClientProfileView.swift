@@ -25,9 +25,9 @@ struct ClientProfileView: View {
     @State var comparing: ComparedPhotos?
     @State var viewingPhotos: PhotoViewerRequest?
     @State var postRequest: PhotoPostRequest?
-    @State private var fillingField: ClientFieldRows.Row?
+    @State var about = ClientAboutSheets()
     private let vault: VaultService
-    @Environment(ProfileService.self) private var profile
+    @Environment(ProfileService.self) var profile
     /// Check-ins and health forms that arrived and she has not looked at ("Para ver"); nil in previews.
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
@@ -44,13 +44,16 @@ struct ClientProfileView: View {
     @Environment(\.dismiss) private var dismiss
 
     init(
-        clientID: UUID, vault: VaultService, profile: ProfileService, onOpen: @escaping (ClientsRoute) -> Void,
+        clientID: UUID, section: ClientRecordSection = .history, vault: VaultService, profile: ProfileService,
+        onOpen: @escaping (ClientsRoute) -> Void,
         onRecord: @escaping (RecordRoute) -> Void = { _ in },
         onRecordSheet: @escaping (RecordSheet) -> Void = { _ in },
         onVisitFlow: @escaping (TreatmentFlowRequest) -> Void = { _ in },
         onAgendaSheet: @escaping (AgendaSheet) -> Void = { _ in }
     ) {
-        _viewModel = State(initialValue: ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile))
+        let viewModel = ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile)
+        viewModel.section = section
+        _viewModel = State(initialValue: viewModel)
         self.vault = vault
         self.onOpen = onOpen
         self.onRecord = onRecord
@@ -77,16 +80,13 @@ struct ClientProfileView: View {
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
-            .belloSheet(item: $fillingField) { row in ClientFieldFillSheet(row: row, onSave: viewModel.saveField) }
+            .modifier(ClientAboutPresenter(
+                sheets: $about, viewModel: viewModel, vault: vault, toasts: toasts, formatters: formatters
+            ))
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
                 Text("clientProfile.call.failedMessage")
-            }
-            .alert(Text("clientRecord.fillField.failedTitle"), isPresented: fieldSaveFailed) {
-                Button(role: .cancel) {} label: { Text("common.close") }
-            } message: {
-                Text("clientRecord.fillField.failedMessage")
             }
     }
 
@@ -146,10 +146,7 @@ struct ClientProfileView: View {
                     visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
                     onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
                 )
-                let important = ImportantToKnow(client, fields: importantFields)
-                if !important.isEmpty {
-                    ImportantNoteCard(important: important)
-                }
+                beforeVisit(client, now: now)
                 if let line = ClientNews.line(news) {
                     ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
                 }
@@ -189,10 +186,10 @@ struct ClientProfileView: View {
         case .info:
             ClientInfoSection(
                 snapshot: snapshot, formatters: formatters, now: now,
-                onEditKnowledge: { onOpen(.knowledge(clientID: clientID)) },
                 onEditDetails: { onOpen(.edit(clientID: clientID)) },
                 onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
-                fields: viewModel.fieldRows, onFillField: { fillingField = $0 },
+                fields: viewModel.fieldRows, highlightedField: viewModel.highlightedField,
+                aboutActions: aboutActions(clientID: clientID),
                 onOpenPlan: { onOpen(.sessionPlan(clientID: clientID, planID: $0.id)) }
             )
         case .documents:
@@ -216,15 +213,11 @@ struct ClientProfileView: View {
         onRecord(.visit(recordID: visit.id))
     }
 
-    private var fieldSaveFailed: Binding<Bool> {
-        Binding(get: { viewModel.fieldSaveFailed }, set: { if !$0 { viewModel.dismissFieldSaveFailure() } })
-    }
-
     private var callFailed: Binding<Bool> {
         Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
     }
 
-    private var formatters: Formatters {
+    var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
     }
@@ -233,15 +226,6 @@ struct ClientProfileView: View {
 // MARK: - News and History (D128)
 
 extension ClientProfileView {
-    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
-    var importantFields: [ImportantToKnow.FieldEntry] {
-        viewModel.importantFields.map { field in
-            ImportantToKnow.FieldEntry(
-                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
-            )
-        }
-    }
-
     var news: [ClientNewsItem] {
         viewModel.news(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
     }

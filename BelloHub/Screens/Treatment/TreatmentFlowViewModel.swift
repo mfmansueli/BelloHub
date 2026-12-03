@@ -88,6 +88,10 @@ final class TreatmentFlowViewModel {
     var lastVisit: TreatmentRecord?
     /// The client's last finalized visit of any service, for "Use as base" when this service has none.
     var latestVisit: TreatmentRecord?
+    /// The visits before this one, for what to read at the top of the form (`TreatmentFlowViewModel+BeforeVisit`).
+    var visitsBefore = BeforeVisitSummary.Visits()
+    /// The field she just made from the form, marked on screen (`TreatmentFlowViewModel+NewField`).
+    var newFieldKey: String?
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
     /// The client's treatment plans this visit can count for, and the one it does (D62-9,
@@ -243,6 +247,7 @@ final class TreatmentFlowViewModel {
                 applyBase(source, parts: base.parts)
             }
             await loadPlans(records: records)
+            await loadVisitsBefore()
             await refreshVoiceAvailability()
             loadState = .ready
             resumeClosingIfRequested()

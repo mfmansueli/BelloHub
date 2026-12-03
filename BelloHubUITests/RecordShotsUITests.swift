@@ -71,7 +71,7 @@ final class RecordShotsUITests: XCTestCase {
             if index == 1 { shootPhotos(app, prefix) }
         }
         app.showRecordSection(2)
-        let edit = app.buttons["clientProfile.knowledgeEditButton"]
+        let edit = app.buttons["clientProfile.knowledge.allergies"]
         if app.scrollUntilExists(edit) {
             app.bringIntoView(edit)
             edit.tap()

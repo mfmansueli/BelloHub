@@ -21,11 +21,19 @@ struct SavedStepView: View {
     @Environment(PermissionService.self) private var permissions: PermissionService?
     @State private var reminded = false
     @State private var postRequest: PhotoPostRequest?
+    /// "Always remember", for the visit just saved. Optional: it never stands between her and Done.
+    @State private var remember: RememberAlwaysViewModel?
+    @State private var showsAbout = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
+                if let remember, let client = viewModel.client {
+                    RememberAlwaysCard(
+                        viewModel: remember, firstName: client.firstName, onSee: { showsAbout = true }
+                    )
+                }
                 VStack(alignment: .leading, spacing: Spacing.row) {
                     SectionHeader("visitForm.section.next", placement: .inline)
                     ListCard(dividerInset: Spacing.md) {
@@ -51,6 +59,8 @@ struct SavedStepView: View {
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("treatmentFlow.saved")
         .belloFullScreenCover(item: $postRequest) { PhotoPostView(request: $0) }
+        .belloSheet(isPresented: $showsAbout) { ClientRecordSheet(clientID: viewModel.clientID, section: .info) }
+        .onAppear(perform: startRemembering)
         .onAppear { reminded = notifications?.hasCheckInReminder(clientID: viewModel.clientID) ?? false }
         .safeAreaInset(edge: .bottom) {
             FlowBottomBar {
@@ -69,10 +79,10 @@ struct SavedStepView: View {
                 .fixedSize(horizontal: false, vertical: true)
             // The visit is saved: the one confirmation the clinical steps allow (docs/09-MOTION.md section 3.6), said
             // to VoiceOver as the screen opens; it never delays the rows below.
-            Text("visitForm.saved.registered").font(Typography.title).foregroundStyle(Palette.ink)
+            Text("visitForm.saved.savedTitle").font(Typography.title).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
-                .announcesScreen("visitForm.saved.registered")
+                .announcesScreen("visitForm.saved.savedTitle")
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
                 StatusChip(label: "record.status.finalized", style: StatusPalette.completed)
                 if let until = editableUntil {
@@ -86,6 +96,14 @@ struct SavedStepView: View {
                 }
             }
         }
+    }
+
+    private func startRemembering() {
+        guard remember == nil, viewModel.savedRecord?.isDraft == false else { return }
+        remember = RememberAlwaysViewModel(
+            recordID: viewModel.recordID, repository: viewModel.repository, formatters: viewModel.formatters,
+            locale: locale, toasts: viewModel.toasts
+        )
     }
 
     /// "Marina Costa · Today · 16:00".
@@ -213,7 +231,7 @@ struct SavedStepView: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             SectionHeader(
                 "visitForm.saved.summary",
-                trailing: .action(Text("visitForm.saved.open"), identifier: "treatmentFlow.saved.historyButton") {
+                trailing: .action(Text("visitForm.saved.openVisit"), identifier: "treatmentFlow.saved.historyButton") {
                     viewModel.path.append(.record)
                 },
                 placement: .inline
