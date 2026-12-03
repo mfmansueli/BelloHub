@@ -22,10 +22,7 @@ struct ClientCover: View {
     let onEdit: () -> Void
 
     @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
-
-    private static let photoHeight: CGFloat = 300
 
     private var hasPhoto: Bool { photos?.hasPhoto(client.id) == true }
 
@@ -36,68 +33,17 @@ struct ClientCover: View {
     // MARK: - With a photo
 
     private var photoCover: some View {
-        words(onPhoto: true)
-            .padding(.bottom, Spacing.lg)
-            .background(alignment: .bottom) { wordsShade }
-            .frame(maxWidth: .infinity, minHeight: Self.photoHeight, alignment: .bottom)
-            .background {
-                EditablePhoto(
-                    name: client.name, ownerID: client.id, identifier: "clientProfile.photoMenu"
-                ) { isSaving in
-                    ClientCoverPhoto(name: client.name, ownerID: client.id)
-                        .overlay(alignment: .top) { barShade }
-                        .mask { photoEnd }
-                        .overlay { if isSaving { ProgressView() } }
-                        .contentShape(Rectangle())
-                }
-                .padding(.top, -topInset)
+        PhotoCover(topInset: topInset) {
+            EditablePhoto(
+                name: client.name, ownerID: client.id, identifier: "clientProfile.photoMenu"
+            ) { isSaving in
+                ClientCoverPhoto(name: client.name, ownerID: client.id)
+                    .overlay { if isSaving { ProgressView() } }
+                    .contentShape(Rectangle())
             }
-            .mask { coverShape.padding(.top, -topInset) }
-    }
-
-    /// Behind the status bar and the bar's buttons.
-    private var barShade: some View {
-        LinearGradient(
-            colors: [CoverPalette.shade.opacity(CoverPalette.barOpacity), CoverPalette.shade.opacity(0)],
-            startPoint: .top, endPoint: .bottom
-        )
-        .frame(height: CoverPalette.rise)
-    }
-
-    /// As tall as the words plus its rise, whatever the text size, so no word is ever on the bare photo. In dark it
-    /// ends softly under the last word, with the photo.
-    private var wordsShade: some View {
-        let shade = CoverPalette.shade.opacity(CoverPalette.wordsOpacity)
-        let clear = CoverPalette.shade.opacity(0)
-        return VStack(spacing: 0) {
-            LinearGradient(colors: [clear, shade], startPoint: .top, endPoint: .bottom)
-                .frame(height: CoverPalette.rise)
-            shade
-            LinearGradient(
-                colors: [shade, colorScheme == .dark ? clear : shade], startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: Spacing.lg)
+        } words: {
+            words(onPhoto: true)
         }
-        .padding(.top, -CoverPalette.rise)
-        .allowsHitTesting(false)
-    }
-
-    /// In dark the photo melts into the page; in light it stays whole to its rounded corners.
-    private var photoEnd: some View {
-        VStack(spacing: 0) {
-            Rectangle()
-            LinearGradient(
-                colors: [.black, colorScheme == .dark ? .clear : .black], startPoint: .top, endPoint: .bottom
-            )
-            .frame(height: CoverPalette.rise)
-        }
-    }
-
-    private var coverShape: UnevenRoundedRectangle {
-        let corner = colorScheme == .dark ? 0 : Radius.hero
-        return UnevenRoundedRectangle(
-            bottomLeadingRadius: corner, bottomTrailingRadius: corner, style: .continuous
-        )
     }
 
     // MARK: - With no photo

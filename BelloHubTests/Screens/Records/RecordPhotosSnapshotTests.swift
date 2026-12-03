@@ -117,7 +117,7 @@ struct RecordPhotosSnapshotTests {
             .sweep()
     }
 
-    @Test("The visit details' photos card keeps its three actions whole")
+    @Test("The visit details' photos card keeps its words whole")
     func visitDetail() async {
         let record = UUID()
         let photos = [PhotoKind.before, .after].map { makePhoto(clientID: clientID, recordID: record, kind: $0) }
@@ -125,13 +125,13 @@ struct RecordPhotosSnapshotTests {
             .state("pair") { context in
                 VisitPhotosCard(
                     photos: photos, formatters: context.formatters, loadThumbnail: { _ in nil }, onAdd: {},
-                    onCompare: { _, _ in }, onCreatePost: {}, onChangeKind: { _, _ in }, onOpen: { _ in }
+                    onChangeKind: { _, _ in }, onOpen: { _ in }
                 )
             }
             .state("one photo") { context in
                 VisitPhotosCard(
                     photos: [photos[0]], formatters: context.formatters, loadThumbnail: { _ in nil }, onAdd: {},
-                    onCompare: { _, _ in }, onCreatePost: nil, onChangeKind: { _, _ in }, onOpen: { _ in }
+                    onChangeKind: { _, _ in }, onOpen: { _ in }
                 )
             }
             .knownIssue("باختيارك.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)

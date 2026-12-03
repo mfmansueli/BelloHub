@@ -31,7 +31,7 @@ struct VisitCorrectionMarksTests {
             makeCorrection("aftercare", daysBack: 1, reason: "Other field")
         ]
         let mark = VisitCorrectionMarks.mark(fieldKey: "notes", in: corrections, now: now, calendar: calendar)
-        #expect(mark == .init(daysAgo: 2, reason: "Forgot to note it"))
+        #expect(mark == .init(daysAgo: 2, reason: "Forgot to note it", oldValue: "a"))
     }
 
     @Test("A field never corrected, or corrected without a reason, has no line")
@@ -46,5 +46,15 @@ struct VisitCorrectionMarksTests {
         let corrections = [makeCorrection("notes", daysBack: 0.01, reason: "Client remembered later")]
         let mark = VisitCorrectionMarks.mark(fieldKey: "notes", in: corrections, now: now, calendar: calendar)
         #expect(mark?.daysAgo == 0)
+    }
+
+    @Test("The header's chip counts from the latest correction of any field")
+    func latestOfAny() {
+        let corrections = [
+            makeCorrection("notes", daysBack: 5, reason: "Typed it wrong"),
+            makeCorrection("aftercare", daysBack: 1, reason: nil)
+        ]
+        #expect(VisitCorrectionMarks.daysSinceLatest(in: corrections, now: now, calendar: calendar) == 1)
+        #expect(VisitCorrectionMarks.daysSinceLatest(in: [], now: now, calendar: calendar) == nil)
     }
 }

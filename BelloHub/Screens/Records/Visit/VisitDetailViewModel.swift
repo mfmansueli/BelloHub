@@ -90,6 +90,12 @@ final class VisitDetailViewModel: RecordCorrecting {
         values?.entries(templateFields: templateFields) ?? []
     }
 
+    /// Her template's fields a draft still has empty.
+    var emptyFields: [RecordFieldEntry] {
+        let answered = Set(entries.map(\.key))
+        return templateFields.filter { !answered.contains($0.key) }
+    }
+
     // MARK: - Loading
 
     /// Loads now and again after any change to the vault (a photo added in the flow, a correction), so the details

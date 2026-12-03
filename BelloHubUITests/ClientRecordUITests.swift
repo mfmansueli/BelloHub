@@ -82,6 +82,20 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(corrections.firstMatch.waitToExist(timeout: 10))
     }
 
+    /// D163, V1: Care and the return are one touch away; a visit with no booking opens a message.
+    @MainActor
+    func testCareAndReturnOpenFromTheVisit() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        let card = app.element("clientRecord.visit.\(XCUIApplication.lockedRecordID)")
+        XCTAssertTrue(app.scrollUntilExists(card))
+        app.scrollAboveBottomBar(card)
+        card.tap()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
+        XCTAssertTrue(app.buttons["visitDetail.careButton"].exists)
+        app.tapButton("visitDetail.returnButton")
+        XCTAssertTrue(app.buttons["visitDetail.returnButton"].waitToVanish(timeout: 10), "no new appointment")
+    }
+
     @MainActor
     func testReuseOffersOnlyDescriptiveParts() {
         let app = XCUIApplication.launchedOnSeededProfile()

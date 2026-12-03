@@ -5,57 +5,53 @@
 
 import SwiftUI
 
-/// The top of a visit's details (10V, 14O): the day it happened (with a way to set it), the service with the booking's
-/// add-ons, and where the record stands. An old record with no visit day says so instead of showing a guessed one.
+/// The top of a visit's details (D163, V1; 10V, 14O): the service in the serif face with the booking's add-ons, who it
+/// was and when, and where the record stands, over the two photos when there is a before and an after, else on the
+/// mist. An old record with no visit day says so instead of showing a guessed one, and setting it is the next step.
 struct VisitDetailHeader: View {
     let record: TreatmentRecord
+    let clientName: String
     let visitDate: RecordVisitDate
     let state: VisitRecordState
+    /// Days since her last correction; nil when nothing was corrected.
+    let correctedDaysAgo: Int?
     let formatters: Formatters
     let now: Date
-    let onSetDay: () -> Void
+    let onPhoto: Bool
     @Environment(\.locale) private var locale
 
+    private var ink: Color { onPhoto ? HeroPalette.ink : Palette.ink }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: dayText)
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("visitDetail.day")
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(verbatim: record.serviceName)
-                .font(Typography.subtitle)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
+                .font(Typography.title)
                 .accessibilityAddTraits(.isHeader)
+            Text(spoken: dayText, locale: locale)
+                .font(Typography.body)
+                .accessibilityIdentifier("visitDetail.day")
             if let addOns = VisitAddOns.text(record.addOns, formatters: formatters, locale: locale) {
                 Text(verbatim: addOns)
                     .font(Typography.meta)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("visitDetail.addOns")
             }
-            chips
-            if !visitDate.isVisitDay {
-                Button(action: onSetDay) {
-                    Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
-                }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("visitDetail.setDayInline")
-            }
+            chips.padding(.top, Spacing.xs)
         }
-        .padding(Spacing.md)
+        .foregroundStyle(ink)
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.horizontal, Spacing.gutter)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .contain)
+        .accessibilitySortPriority(1)
     }
 
-    /// "Today, 16:00" or "Nov 12, 16:00" for a known visit day; for an old record, when it was written.
+    /// "Marina Costa · Today, 16:00"; for an old record, when it was written.
     private var dayText: String {
-        guard visitDate.isVisitDay else {
-            return VisitDateLabel.text(visitDate, formatters: formatters, now: now, locale: locale)
-        }
-        return formatters.recentMoment(visitDate.date, now: now)
+        let day = visitDate.isVisitDay
+            ? formatters.recentMoment(visitDate.date, now: now)
+            : VisitDateLabel.text(visitDate, formatters: formatters, now: now, locale: locale)
+        return [clientName, day].filter { !$0.isEmpty }.map(BidiIsolate.wrap).joined(separator: " · ")
     }
 
     /// Where the record stands, under the title so the title keeps its line.
@@ -65,14 +61,28 @@ struct VisitDetailHeader: View {
             case .draft:
                 StatusChip(label: "record.status.draft", style: StatusPalette.pending)
             case .open:
-                StatusChip(label: "record.status.finalized", style: StatusPalette.finalized)
+                finalized
                 EditableUntilChip(lockedAt: record.lockedAt, now: now, phoneClock: formatters.onPhoneClock(.current))
             case .locked:
-                StatusChip(label: "record.status.finalized", style: StatusPalette.finalized)
+                finalized
                 StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.locked)
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitDetail.state")
+    }
+
+    @ViewBuilder
+    private var finalized: some View {
+        if let correctedDaysAgo {
+            let when = formatters.daysAgo(correctedDaysAgo, inSentence: true)
+            StatusChip(
+                text: Text(LocalizedStringResource("visitDetail.chip.corrected", defaultValue: "Corrected \(when)")
+                    .localized(in: locale)),
+                style: StatusPalette.finalized
+            )
+        } else {
+            StatusChip(label: "record.status.finalized", style: StatusPalette.finalized)
+        }
     }
 }

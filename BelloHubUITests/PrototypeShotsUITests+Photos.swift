@@ -53,7 +53,7 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             screen.tap("clientRecord.visit.\(XCUIApplication.lockedRecordID)")
             screen.waits("visitDetail.overview")
-            screen.shot("FT-10", bringing: "visitDetail.createPost")
+            screen.shot("FT-10", "visitDetail.createPost")
         }
     }
 
