@@ -89,6 +89,11 @@ struct OnboardingServiceMigrationTests {
         #expect(OnboardingServiceMigration.migrated(draft, step: .services, catalog: catalog) == draft)
     }
 
+    @Test("The unfinished setup, with every service in it, goes when the account is deleted")
+    func deletedWithTheAccount() {
+        #expect(DefaultsKey.prefixesClearedOnAccountDeletion.contains(DefaultsKey.onboardingProgress))
+    }
+
     @Test("A setup of today reads back as it was written")
     func roundTrip() throws {
         var draft = makeDraft(professions: [.esthetician])

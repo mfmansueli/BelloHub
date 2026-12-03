@@ -180,6 +180,32 @@ struct ServiceCatalogTests {
         }
     }
 
+    @Test("Techniques that are not the same service have keys and names of their own, in every language", arguments: [
+        ["lash.classic", "lash.hybrid", "lash.volume", "lash.classicFill", "lash.volumeFill", "lash.removal"],
+        ["lash.lift", "lash.liftTint"],
+        ["hair.rootColor", "hair.fullColor", "hair.fullHighlights"],
+        ["nail.acrylicSet", "nail.fiberSet", "nail.builderOverlay", "nail.softGelExtensions"],
+        ["nail.acrylicSet", "nail.acrylicFill"],
+        ["nail.fiberSet", "nail.fiberFill"],
+        ["tattoo.browTouchup", "tattoo.browColorBoost"],
+        ["massage.deep", "massage.lymph", "massage.muscleRelease", "massage.swedish"],
+        ["makeup.event", "makeup.bridal", "makeup.bridalTrial"]
+    ])
+    func techniquesStayApart(keys: [String]) throws {
+        for localization in AppLocalization.allCases {
+            let catalog = try Self.shipped(localization)
+            let names = keys.compactMap { catalog.names[localization.rawValue]?.names[$0] }
+            #expect(names.count == keys.count && Set(names).count == keys.count, "\(localization.rawValue): \(names)")
+        }
+    }
+
+    @Test("Brows are not a profession, and lash lists offer lash services only")
+    func noBrowProfession() throws {
+        #expect(!ProfessionID.allCases.map(\.rawValue).contains { $0.contains("brow") })
+        let lash = try Self.shipped().markets.concepts.filter { $0.value.profession == .lash }
+        #expect(lash.keys.allSatisfy { $0.hasPrefix("lash.") })
+    }
+
     @Test("A key is a service of today, an alias or retired, never two of them")
     func keysAreNeverUsedAgain() throws {
         let markets = try Self.shipped().markets
