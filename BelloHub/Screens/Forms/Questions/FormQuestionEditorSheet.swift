@@ -56,7 +56,7 @@ struct FormQuestionEditorSheet: View {
                         kindChoice
                     }
                     .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
+                    .listRowInsets(Self.clearInsets)
                 }
                 answers
                 required
@@ -64,12 +64,13 @@ struct FormQuestionEditorSheet: View {
                     Section {
                         deleteButton
                             .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets())
+                            .listRowInsets(Self.clearInsets)
                     }
                 }
             }
             .listStyle(.insetGrouped)
-            .listSectionSpacing(Spacing.md)
+            .listSectionSpacing(Spacing.sm)
+            .contentMargins(.top, 0, for: .scrollContent)
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
@@ -84,6 +85,10 @@ struct FormQuestionEditorSheet: View {
     }
 
     // MARK: - Parts
+
+    /// The list rounds the corners of every section, also with no card behind it: a label at the very edge lost its
+    /// first letter.
+    private static let clearInsets = EdgeInsets(top: Spacing.lg, leading: 0, bottom: Spacing.lg, trailing: 0)
 
     /// The same chips as a record field's type (`FieldEditorSheet`), so the two editors read alike.
     private var kindChoice: some View {
@@ -144,6 +149,7 @@ struct FormQuestionEditorSheet: View {
                     title: counts ? Text("formQuestion.section.answersValues") : Text("formQuestion.section.answers"),
                     placement: .inline
                 )
+                .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
             } footer: {
                 if let problem, problem != .noText {
                     issueLine(problem)

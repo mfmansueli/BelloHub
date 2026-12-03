@@ -40,6 +40,23 @@ final class FormAnswerReviewUITests: XCTestCase {
         XCTAssertTrue(news.waitToVanish(timeout: 10), "the answer left Para ver")
     }
 
+    /// Straight from Clients, with the forms library never opened: History names each answer's form all the same.
+    func testSeveralNewAnswersOpenHistoryWithThemFirst() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "onboarded", "-uiHome", "-uiFormBoards", "-uiFormBoardsState", "several"
+        ])
+        app.openClientsTab()
+        let row = app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", "Marina Costa")).firstMatch
+        XCTAssertTrue(app.scrollUntilExists(row), "no Marina")
+        app.scrollAboveBottomBar(row)
+        row.tap()
+        let news = app.element("clientRecord.news")
+        XCTAssertTrue(news.waitToExist(timeout: 10), "nothing to see")
+        news.tap()
+        XCTAssertTrue(app.scrollUntilExists(app.element("clientRecord.timeline.group.toSee")), "no To see")
+        XCTAssertTrue(app.scrollUntilExists(app.element("clientRecord.timeline.group.before")), "no Before")
+    }
+
     func testRememberAlwaysKeepsAnAnswerInAField() {
         let app = launchedOnBoardAnswer()
         openRemember(app)

@@ -33,7 +33,9 @@ struct FormRememberSheet: View {
                         if let field = selectedField {
                             FormRememberChange(row: field, value: $value, now: nowText(field), source: sourceText)
                         }
-                        if viewModel.fieldFailure != nil { failure.id(Self.failureAnchor) }
+                        if let failure = viewModel.fieldFailure {
+                            FormRememberFailureNotice(failure: failure, firstName: firstName).id(Self.failureAnchor)
+                        }
                     }
                     .padding(.horizontal, Spacing.gutter)
                     .padding(.vertical, Spacing.md)
@@ -163,28 +165,6 @@ struct FormRememberSheet: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(row.key == fieldKey ? .isSelected : [])
-    }
-
-    // MARK: - Failure
-
-    @ViewBuilder
-    private var failure: some View {
-        switch viewModel.fieldFailure {
-        case .notSaved?:
-            InlineNotice(
-                style: .warning, title: Text("formRemember.error.title"),
-                message: Text(LocalizedStringResource(
-                    "formRemember.error.message",
-                    defaultValue: "Nothing changed in About \(firstName). Your choice is still here."
-                ))
-            )
-            .accessibilityIdentifier("formRemember.error")
-        case .changedMeanwhile?:
-            InlineNotice(style: .warning, title: "formRemember.changed.title", message: "formRemember.changed.message")
-                .accessibilityIdentifier("formRemember.changed")
-        case nil:
-            EmptyView()
-        }
     }
 
     // MARK: - Words
