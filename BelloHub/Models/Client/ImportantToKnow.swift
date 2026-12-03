@@ -34,8 +34,12 @@ struct ImportantToKnow: Hashable, Sendable {
     let sensitivities: [String]
     let fields: [FieldEntry]
     let note: String?
+    /// The dated lines she remembers always, after the note, in her order.
+    let lines: [String]
 
-    init(allergies: [String], sensitivities: [String], fields: [FieldEntry] = [], note: String?) {
+    init(
+        allergies: [String], sensitivities: [String], fields: [FieldEntry] = [], note: String?, lines: [String] = []
+    ) {
         self.allergies = Self.cleaned(allergies)
         self.sensitivities = Self.cleaned(sensitivities)
         self.fields = fields.compactMap { entry in
@@ -45,6 +49,7 @@ struct ImportantToKnow: Hashable, Sendable {
         }
         let trimmed = note?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.note = trimmed?.isEmpty == false ? trimmed : nil
+        self.lines = Self.cleaned(lines)
     }
 
     /// What the client's own fields say, plus `fields`: her record fields marked to show here, when the caller has
@@ -52,20 +57,21 @@ struct ImportantToKnow: Hashable, Sendable {
     init(_ client: Client, fields: [FieldEntry] = []) {
         self.init(
             allergies: client.allergies, sensitivities: client.sensitivities, fields: fields,
-            note: client.importantNote
+            note: client.importantNote, lines: (client.rememberedLines ?? []).map(\.text)
         )
     }
 
     /// Nothing to know: the header shows the client without the line, and the record shows no card.
     var isEmpty: Bool { parts.isEmpty }
 
-    /// Everything, for the record's card: allergies, sensitivities, then the note.
+    /// Everything, for the record's card: allergies, sensitivities, her marked fields, the note, then the lines.
     var parts: [Part] {
         var parts: [Part] = []
         if !allergies.isEmpty { parts.append(.allergies(allergies)) }
         if !sensitivities.isEmpty { parts.append(.sensitivities(sensitivities)) }
         parts.append(contentsOf: fields.map(Part.field))
         if let note { parts.append(.note(note)) }
+        parts.append(contentsOf: lines.map(Part.note))
         return parts
     }
 

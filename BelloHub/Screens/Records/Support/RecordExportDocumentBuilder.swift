@@ -58,6 +58,9 @@ struct RecordExportDocumentBuilder {
         if let note = health.importantNote {
             items.append(.line(label: resolve("exportRecord.doc.importantNote"), value: note))
         }
+        for line in health.rememberedLines {
+            items.append(.line(label: resolve(line.since(formatters: formatters)), value: line.text))
+        }
         return Section(heading: resolve("exportRecord.doc.health"), items: items)
     }
 
