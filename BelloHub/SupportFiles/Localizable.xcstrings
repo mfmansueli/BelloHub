@@ -136178,7 +136178,7 @@
       }
     },
     "formIndicator.range.note.label" : {
-      "comment" : "Label before her own text for a range of points",
+      "comment" : "Label on the same line before her own text for a range of points. Ends with a colon",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -140522,7 +140522,7 @@
       }
     },
     "formLink.step.closed" : {
-      "comment" : "A step of a link's history: the link is closed (an answer came before it was turned off)",
+      "comment" : "A step of a link's history: an answer came first and then the server confirmed the link no longer opens. Not the same word as Turned off",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -140534,7 +140534,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link geschlossen"
+            "value" : "Link nicht mehr aktiv"
           }
         },
         "en" : {
@@ -140570,7 +140570,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lien fermé"
+            "value" : "Lien inactif"
           }
         },
         "hi" : {
@@ -140588,7 +140588,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link chiuso"
+            "value" : "Link non più attivo"
           }
         },
         "pt-BR" : {
@@ -140600,7 +140600,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ligação encerrada"
+            "value" : "Link encerrado"
           }
         },
         "tr" : {
@@ -141962,7 +141962,7 @@
       }
     },
     "formLink.summary" : {
-      "comment" : "Link status sheet, line under the title. %1$@ = form name (her title, or formSend.choice.health), %2$@ = formSend.choice.version ('version 3'), %3$@ = the client's full name. Keep the middle dots.",
+      "comment" : "Link status sheet, line under the title. %1$@ = form name (her title, or formSend.choice.health), %2$@ = the client's full name. Keep the middle dot.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -148262,7 +148262,7 @@
       }
     },
     "formRemember.source" : {
-      "comment" : "The answer it came from: the form's title and when",
+      "comment" : "Title of a quiet row that opens the client's answer. The line under it says the form's title and when it was answered",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -153800,7 +153800,7 @@
       }
     },
     "formSend.choice.version" : {
-      "comment" : "A form's version number, after '6 questions · ' in the Send form list and inside formLink.summary. %lld is the version (1, 2, 3...). Lowercase where the language allows: it follows a middle dot.",
+      "comment" : "A form's version number, after '6 questions · ' in the Send form list. %lld is the version (1, 2, 3...). Lowercase where the language allows: it follows a middle dot.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -161384,91 +161384,91 @@
       }
     },
     "forms.delete.failed" : {
-      "comment" : "Shown when a form could not be deleted: the iPhone could not do it, or the form was sent meanwhile (from her other iPhone).",
+      "comment" : "Shown when a form could not be deleted, on its page, in the library or in the archive: the iPhone could not do it, or the form was sent meanwhile (from her other iPhone). In the archive it is already archived, so never 'archive it'.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حذف النموذج. إذا سبق إرساله، يُرجى أرشفته."
+            "value" : "تعذّر حذف النموذج. يُرجى المحاولة مرة أخرى. إذا سبق إرساله، فلا يمكن سوى أرشفته."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Formular konnte nicht gelöscht werden. Wurde es schon gesendet, archiviere es."
+            "value" : "Das Formular konnte nicht gelöscht werden. Versuche es noch einmal. Wurde es schon gesendet, lässt es sich nur archivieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't delete this form. If it was sent, archive it instead."
+            "value" : "Couldn't delete this form. Try again. If it was sent, it can only be archived."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't delete this form. If it was sent, archive it instead."
+            "value" : "Couldn't delete this form. Try again. If it was sent, it can only be archived."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido eliminar. Si ya se ha enviado, archívalo."
+            "value" : "No se ha podido eliminar el formulario. Inténtalo de nuevo. Si ya se ha enviado, solo se puede archivar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo eliminar. Si ya se envió, archívalo."
+            "value" : "No se pudo eliminar el formulario. Inténtalo de nuevo. Si ya se envió, solo se puede archivar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo eliminar. Si ya se envió, archívalo."
+            "value" : "No se pudo eliminar el formulario. Inténtalo de nuevo. Si ya se envió, solo se puede archivar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de supprimer ce formulaire. S’il a été envoyé, archivez-le."
+            "value" : "Impossible de supprimer ce formulaire. Réessayez. S’il a déjà été envoyé, il peut seulement être archivé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म हटाया नहीं जा सका। अगर भेजा जा चुका है, तो आर्काइव करें।"
+            "value" : "फ़ॉर्म हटाया नहीं जा सका। फिर कोशिश करें। अगर भेजा जा चुका है, तो उसे सिर्फ़ आर्काइव किया जा सकता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir tidak bisa dihapus. Jika sudah dikirim, arsipkan saja."
+            "value" : "Formulir tidak bisa dihapus. Coba lagi. Jika sudah dikirim, formulir hanya bisa diarsipkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile eliminare il modulo. Se è già stato inviato, archivialo."
+            "value" : "Impossibile eliminare il modulo. Riprova. Se è già stato inviato, si può solo archiviare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível excluir. Se ele já foi enviado, arquive."
+            "value" : "Não foi possível excluir o formulário. Tente de novo. Se ele já foi enviado, só dá para arquivar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível eliminar. Se já foi enviado, arquive-o."
+            "value" : "Não foi possível eliminar o formulário. Tente novamente. Se já foi enviado, só é possível arquivá-lo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Form silinemedi. Gönderildiyse arşivleyin."
+            "value" : "Form silinemedi. Tekrar deneyin. Gönderildiyse yalnızca arşivlenebilir."
           }
         }
       }
@@ -161480,7 +161480,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُرسَل من قبل. لا يمكن التراجع عن هذا."
+            "value" : "لم يُرسَل من قبل. لا يمكن التراجع عن ذلك."
           }
         },
         "de" : {
@@ -161492,13 +161492,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It was never sent. You can't undo this."
+            "value" : "It was never sent. This cannot be undone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It was never sent. You can't undo this."
+            "value" : "It was never sent. This cannot be undone."
           }
         },
         "es" : {
@@ -161528,7 +161528,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह कभी भेजा नहीं गया। इसे वापस नहीं लाया जा सकता।"
+            "value" : "यह कभी भेजा नहीं गया। इसे वापस नहीं किया जा सकता।"
           }
         },
         "id" : {
@@ -161540,7 +161540,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è mai stato inviato. Non puoi annullare."
+            "value" : "Non è mai stato inviato. Non si può annullare."
           }
         },
         "pt-BR" : {
@@ -161552,7 +161552,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca foi enviado. Não é possível desfazer."
+            "value" : "Nunca foi enviado. Não é possível anular."
           }
         },
         "tr" : {
@@ -378632,13 +378632,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Layanan apa ini?"
+            "value" : "Layanan yang mana?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quale servizio era?"
+            "value" : "Quale servizio hai fatto?"
           }
         },
         "pt-BR" : {

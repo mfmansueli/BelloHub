@@ -135,7 +135,7 @@
   ],
   [
    "formSend.choice.version",
-   "A form's version number, after '6 questions · ' in the Send form list and inside formLink.summary. %lld is the version (1, 2, 3...). Lowercase where the language allows: it follows a middle dot.",
+   "A form's version number, after '6 questions · ' in the Send form list. %lld is the version (1, 2, 3...). Lowercase where the language allows: it follows a middle dot.",
    "version %lld",
    "versão %lld",
    "versão %lld",
@@ -439,7 +439,7 @@
   ],
   [
    "formLink.summary",
-   "Link status sheet, line under the title. %1$@ = form name (her title, or formSend.choice.health), %2$@ = formSend.choice.version ('version 3'), %3$@ = the client's full name. Keep the middle dots.",
+   "Link status sheet, line under the title. %1$@ = form name (her title, or formSend.choice.health), %2$@ = the client's full name. Keep the middle dot.",
    "%1$@ · for %2$@",
    "%1$@ · para %2$@",
    "%1$@ · para %2$@",

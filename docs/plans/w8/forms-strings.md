@@ -30,7 +30,6 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formAnswers.failed.title` | The answers could not be opened | Couldn't open the answers | Não deu para abrir as respostas |
 | `formAnswers.filter` | Name of the choice between answers to see and all | Which answers | Quais respostas |
 | `formAnswers.points` | Row of an answer. Points and the most possible | %1$lld of %2$lld points | %1$lld de %2$lld pontos |
-| `formAnswers.seeAll` | Row at the end of the first answers. %lld is how many | See all %lld | Ver todas as %lld |
 | `formAnswers.title` | Title of the list of answers to a form | Answers | Respostas |
 | `formAnswers.toSee` | Choice: answers she has not seen | To see | Para ver |
 | `formAnswers.toSee.count` | Choice: answers she has not seen. %lld is how many | To see (%lld) | Para ver (%lld) |
@@ -58,7 +57,7 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formBuilder.useTemplate` | Builder of a form with no question: menu of templates | Use a template | Usar um modelo |
 | `formIndicator.issue.invalidRanges` | A range must start after the one before | Check where each range starts. | Confira onde cada faixa começa. |
 | `formIndicator.issue.unreachable` | A range starts above the most the answers add up to. Both numbers are that most | The answers add up to %1$lld at most. Start this range at %2$lld or less. | As respostas somam no máximo %1$lld. Comece esta faixa em %2$lld ou menos. |
-| `formIndicator.range.note.label` | Label before her own text for a range of points | Your text | Seu texto |
+| `formIndicator.range.note.label` | Label before her own text for a range of points | Your text: | Seu texto: |
 | `formLink.ending.message` | Notice: the request to turn the link off is on its way to the server | The link still opens until this is confirmed. | O link ainda abre até isso ser confirmado. |
 | `formLink.ending.offline` | Notice: the link still opens until the iPhone connects | The link still opens. It stops as soon as your iPhone connects. | O link ainda abre. Ele para assim que o iPhone se conectar. |
 | `formLink.ending.title` | Notice: turning a link off waits for the connection | No internet right now | Sem internet agora |
@@ -114,14 +113,13 @@ Drafted in the fourteen localizations (es-419 and en-GB by scripts/derive-locale
 | `formRemember.onlyNumber` | A number field that does not take this answer | It only takes a number. | Só aceita um número. |
 | `formRemember.onlyOptions` | A choice field that does not take this answer. %@ is a list of its options | It only takes %@. | Só aceita %@. |
 | `formRemember.onlyYesNo` | A yes or no field that does not take this answer | It only takes yes or no. | Só aceita sim ou não. |
-| `formRemember.source` | The answer it came from: the form's title and when | Where it came from: %1$@ · %2$@ | De onde veio: %1$@ · %2$@ |
+| `formRemember.source` | Title of the row that opens the answer | Where it came from | De onde veio |
 | `formRemember.title` | Row, sheet and button: keeps an answer in the client's fields | Always remember | Lembrar sempre |
 | `formRemember.where` | Section: which field | Where to keep it | Onde guardar |
 | `formReview.compare.bothVersion` | Top of the comparison. %lld is the version | Both on version %lld | As duas na versão %lld |
 | `formReview.compare.changedCount` | Under Compare on a form with no points. %lld is how many answers changed | %lld answers changed | %lld respostas mudaram |
 | `formReview.compare.changedTitle` | Section. %lld is how many answers changed | What changed (%lld) | O que mudou (%lld) |
 | `formReview.compare.first` | Row Compare on a client's first answer. %@ is the first name | This is %@'s first answer. The next one can be compared. | Esta é a primeira resposta de %@. A próxima já compara. |
-| `formReview.compare.now` | Over today's points in the comparison | This answer | Esta resposta |
 | `formReview.compare.otherQuestions` | Row Compare: the answer before used other questions | The previous answer used other questions, so there's nothing to compare. | A anterior usou outras perguntas, então não dá para comparar. |
 | `formReview.compare.partial.why` | Why only some are compared. %lld is the version of the answer before | The previous answer used version %lld. The rest can't be compared. | A anterior foi na versão %lld. O resto não dá para comparar. |
 | `formReview.compare.pointsOnly` | Points in the comparison | %lld points | %lld pontos |
