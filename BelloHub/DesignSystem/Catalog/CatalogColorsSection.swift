@@ -44,9 +44,9 @@ struct CatalogColorsSection: View {
             HStack(spacing: Spacing.sm) {
                 ForEach(IconTile.Area.allCases, id: \.self) { IconTile(icon: .document, area: $0) }
             }
-            HStack(spacing: Spacing.sm) {
-                ForEach(AvatarPalette.allCases, id: \.self) { pair in
-                    Avatar(name: "\(pair)", id: "\(pair)")
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+                ForEach(0..<AvatarPalette.allCases.count, id: \.self) { index in
+                    Avatar(name: "Ana Costa", id: "\(index)")
                 }
             }
         }

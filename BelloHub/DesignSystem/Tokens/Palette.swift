@@ -78,6 +78,8 @@ enum Palette {
     static let sageFill = Color(light: 0xC9E8D3, dark: 0x1F4A30)
     static let peachFill = Color(light: 0xD3D8E6, dark: 0x2A3045)
     static let roseFill = Color(light: 0xFFC4A8, dark: 0x6A2E14)
+    /// The quiet grey of the `sand` tag's dot.
+    static let sandFill = Color(light: 0xD3D3D0, dark: 0x3A3A3A)
     /// Text on a brand card fill.
     static let onBrandCard = Color(light: 0x141414, dark: 0xF5F5F4, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
 

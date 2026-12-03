@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// A circle with a gradient pair chosen by a stable hash of `id`, the initials in the pair's deep
-/// color and a 1.5 pt inner ring. Shows `photo` instead when there is one. Decorative: the row that
-/// holds it carries the spoken name, so the avatar is hidden from VoiceOver. Smart Invert leaves it alone: a photo of a
-/// face and the brand gradient both look wrong inverted.
+/// A circle with a gradient pair chosen by a stable hash of `id` and the initials in the pair's own color, with a thin
+/// light rim at the top and a soft shade at the bottom (D159). Shows `photo` instead when there is one, with neither.
+/// Decorative: the row that holds it carries the spoken name, so the avatar is hidden from VoiceOver. Smart Invert
+/// leaves it alone: a photo of a face and the gradient both look wrong inverted.
 struct Avatar: View {
     let name: String
     let id: String
@@ -19,9 +19,11 @@ struct Avatar: View {
     var body: some View {
         let pair = AvatarPalette.pair(for: id)
         ZStack {
-            Circle().fill(LinearGradient(
-                colors: [pair.start, pair.end], startPoint: .topLeading, endPoint: .bottomTrailing
-            ))
+            Circle().fill(
+                LinearGradient(colors: [pair.start, pair.end], startPoint: .topLeading, endPoint: .bottomTrailing)
+                    .shadow(.inner(color: AvatarPalette.shade, radius: size * 0.13, y: -size * 0.15))
+                    .shadow(.inner(color: AvatarPalette.rim, radius: 0.5, y: 1))
+            )
             if let photo {
                 photo.resizable().scaledToFill()
             } else {
@@ -35,10 +37,6 @@ struct Avatar: View {
         // Clipped after the frame (owner, 2026-11-28): a photo scaled to fill is larger than the circle, and clipping
         // it before the frame let a tall or wide photo spill past the circle's edge.
         .clipShape(Circle())
-        // The inner ring belongs to the initials' gradient; on a photo it read as a second circle inside the picture.
-        .overlay {
-            if photo == nil { Circle().strokeBorder(Color.white.opacity(0.7), lineWidth: 1.5).padding(1.5) }
-        }
         .accessibilityIgnoresInvertColors()
         .accessibilityHidden(true)
     }

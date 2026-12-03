@@ -56,7 +56,7 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 | `fieldBorder` | `#7A7A77` | `#858582` | Input and secondary-button borders (3:1) |
 | `action` / `onAction` | `#E84A10` / `#141414` | `#FF6B33` / `#141414` | The one primary action (orange, near-black label); check discs, radios, filled progress |
 | `selectionFill` / `selectionInk` | `#FFDCC9` / `#141414` | `#4A2414` / `#F5F5F4` | Selected chip, day, option (always with a `selectionInk` ring or a check); `selectionInk` is the tab bar tint and the app's accent color (`AccentColor`, for what no screen tints: before sign-in, the lock window, alerts, text carets) |
-| `sageFill` / `peachFill` / `roseFill` | `#C9E8D3` / `#D3D8E6` / `#FFC4A8` | `#1F4A30` / `#2A3045` / `#6A2E14` | Solid brand card and illustration fills, green / slate / orange (empty-state shapes, avatar gradient ends) |
+| `sageFill` / `peachFill` / `roseFill` | `#C9E8D3` / `#D3D8E6` / `#FFC4A8` | `#1F4A30` / `#2A3045` / `#6A2E14` | Solid brand card and illustration fills, green / slate / orange (empty-state shapes) |
 | `onBrandCard` | `#141414` | `#F5F5F4` | Text on a brand card fill |
 | `sageText` | `#1D6638` | `#8EDBA6` | Green icon/accent: confirmed, success, info |
 | `peachText` | `#434A5E` | `#B5BCD8` | Slate icon/accent |
@@ -76,8 +76,9 @@ with Increase Contrast; the `action` fill stays put, because a darker orange wou
 
 Area namespaces: `StatusPalette` (`confirmed`, `pending`, `nextUp`, `info`, `completed`, `attention`, and `place` for where a
 visit happens, D116, in the slate `peach` family with the house symbol so it never reads as a status; foreground,
-background and dot), `AvatarPalette` (four gradient pairs chosen by a stable FNV-1a hash of the id; the ends are the
-brand card fills, initials the deep family accent), `HeroPalette` (the hero surface, a neutral graphite `#262626` to
+background and dot), `AvatarPalette` (D159: eight two-color gradient pairs chosen by a stable FNV-1a hash of the id, a thin light rim at the
+top, a soft shade at the bottom, no ring; a photo has neither; initials 6.7:1 or more on both ends, 7.5:1 or more with
+Increase Contrast; values in `docs/plans/area-colors.md`), `HeroPalette` (the hero surface, a neutral graphite `#262626` to
 `#141414` in both appearances with an orange `#FF5A1F` glow at 34 % and a faint warm one, white text, `#D6D6D3`
 secondary, `#3A3A3A` raised), `Elevation.tint` (`#1A1A1A`, a plain neutral shadow).
 
@@ -1070,7 +1071,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   closes the step with "Couldn't use this photo". The one custom screen of the photo flow: the native `PhotosPicker`
   cannot crop.
 - **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
-  there is one, else the gradient initials, same size and ring. People who are not in the vault (a booking request,
+  there is one, else the gradient initials, same size. People who are not in the vault (a booking request,
   the waitlist, an import preview, Welcome's sample record) keep the plain `Avatar`.
 - **Sizes:** lists, agenda, Home rows and pickers keep their 36-52 pt; Home's next-visit card grows from 56 to 72 pt;
   the client record header from 56 to 100 pt. Up to 56 pt the circle uses the shared 160 px thumbnail; larger ones
