@@ -50,6 +50,7 @@ struct ProductDoseRow: View {
     }
 
     private func set(amount: Decimal?, unit: String) {
-        onChange(ProductDose(name: dose.name, amount: amount, unit: amount == nil ? nil : unit))
+        let word = amount.map { ProductUnit.word(unit, beside: $0, locale: locale) }
+        onChange(ProductDose(name: dose.name, amount: amount, unit: word))
     }
 }

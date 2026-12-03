@@ -23,4 +23,27 @@ enum ProductUnit: String, CaseIterable, Identifiable {
         case .units: "productUnit.units"
         }
     }
+
+    /// The word beside 1: "1 drop". A symbol has one form.
+    var one: LocalizedStringResource {
+        switch self {
+        case .milliliters, .grams: title
+        case .drops: "productUnit.drops.one"
+        case .units: "productUnit.units.one"
+        }
+    }
+
+    /// The unit's word beside this amount.
+    func word(beside amount: Decimal, locale: Locale) -> String {
+        (amount == 1 ? one : title).resolved(in: locale)
+    }
+
+    /// The unit's word beside an amount that changed. A word that is none of the units (a record written in another
+    /// language) stays as it is.
+    static func word(_ word: String, beside amount: Decimal, locale: Locale) -> String {
+        let unit = allCases.first {
+            $0.title.resolved(in: locale) == word || $0.one.resolved(in: locale) == word
+        }
+        return unit?.word(beside: amount, locale: locale) ?? word
+    }
 }
