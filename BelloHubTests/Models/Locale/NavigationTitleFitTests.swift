@@ -47,6 +47,7 @@ struct NavigationTitleFitTests {
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
         "savedOptions.title", "savedAnswers.edit.title", "formSend.title",
         "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
+        "help.licenses.title",
         "newAppointment.title", "noShowHistory.title", "noShowMark.title", "noShowPolicy.title", "onb.service.title",
         "onb.terminology.addTitle", "privacy.title", "products.editor.addTitle", "products.editor.editTitle",
         "quickReplies.editor.addTitle", "quickReplies.editor.editTitle", "recordHistory.correction.title",

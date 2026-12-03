@@ -248882,7 +248882,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب الرقم فقط، بلا تحويلة أو نص آخر."
+            "value" : "يُرجى كتابة الرقم فقط، بلا تحويلة أو نص آخر."
           }
         },
         "de" : {
@@ -248960,7 +248960,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca numarayı yaz; dahili numara veya başka metin ekleme."
+            "value" : "Yalnızca numarayı yazın; dahili numara veya başka metin eklemeyin."
           }
         }
       }
@@ -249062,7 +249062,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الرقم غير مكتمل. أضف رمز المنطقة."
+            "value" : "هذا الرقم غير مكتمل. يُرجى إضافة رمز المنطقة (DDD)."
           }
         },
         "de" : {
@@ -249140,7 +249140,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu numara eksik. Alan kodunu (DDD) da yaz."
+            "value" : "Bu numara eksik. Alan kodunu (DDD) da yazın."
           }
         }
       }
@@ -249152,7 +249152,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر بلد هذا الرقم."
+            "value" : "يُرجى اختيار بلد هذا الرقم."
           }
         },
         "de" : {
@@ -249230,7 +249230,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu numaranın ülkesini seç."
+            "value" : "Bu numaranın ülkesini seçin."
           }
         }
       }
@@ -249332,7 +249332,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذر التحقق من الرقم. حاول مرة أخرى."
+            "value" : "تعذر التحقق من الرقم. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -249410,7 +249410,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Numara kontrol edilemedi. Tekrar dene."
+            "value" : "Numara kontrol edilemedi. Tekrar deneyin."
           }
         }
       }
@@ -249422,7 +249422,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقق من هذا الرقم. إنه غير مستخدم."
+            "value" : "هذا الرقم غير مستخدم. يُرجى التحقق منه."
           }
         },
         "de" : {
@@ -249500,7 +249500,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu numarayı kontrol et. Böyle bir numara yok."
+            "value" : "Bu numarayı kontrol edin. Böyle bir numara yok."
           }
         }
       }
@@ -249602,7 +249602,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ بعلامة + ثم رمز البلد."
+            "value" : "يُرجى البدء بعلامة + ثم رمز البلد."
           }
         },
         "de" : {
@@ -249680,7 +249680,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "+ ve ülke koduyla başla."
+            "value" : "+ ve ülke koduyla başlayın."
           }
         }
       }
