@@ -36,6 +36,19 @@ for (const locale of ['en-US', 'ar'] as const) {
     test.skip(({ browserName }) => browserName !== 'chromium', 'axe runs on Chromium');
     test.skip(({ lowEnd }) => lowEnd, 'not a performance test');
 
+    test('the phone field: its errors and the list of countries', async ({ page, slugFor }) => {
+      test.slow();
+      await chooseService(page, slugFor('maria'));
+      await chooseSlot(page);
+      await page.getByTestId('phone').fill('11 9123');
+      await page.getByTestId('send-code').click();
+      await expect(page.getByTestId('phone')).toHaveAttribute('aria-invalid', 'true');
+      await scan(page, 'Bk-5 with a phone error');
+      await page.getByTestId('phone-country').click();
+      await expect(page.getByTestId('phone-countries-list')).toBeVisible();
+      await scan(page, 'the list of countries');
+    });
+
     test('the public pages and their sheets', async ({ page, slugFor }) => {
       test.slow();
       const slug = slugFor('maria');

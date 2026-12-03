@@ -75,8 +75,10 @@ await page.getByTestId('email').fill('helena@example.com');
 if (await page.getByTestId('confirm-email').isVisible()) {
   await page.getByTestId('confirm-email').fill('helena@example.com');
 }
-await page.getByTestId('guest-name-0').fill('Ana');
 await shot('bk5-you');
+await page.getByTestId('phone-country').click();
+await shot('bk5-countries');
+await page.keyboard.press('Escape');
 await page.getByTestId('send-code').click();
 await page.waitForSelector('[data-testid="code"]');
 await page.getByTestId('code').fill('123456');

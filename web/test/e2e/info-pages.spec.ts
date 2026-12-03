@@ -52,6 +52,8 @@ test.describe('the info pages', () => {
   });
 
   test('the license texts are a page of their own, linked from the others, in English and left to right', async ({ page, browserName }) => {
+    // The page fades in: axe would measure the colours halfway.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await open(page, '/help');
     await page.getByTestId('info-link-licenses').click();
     await expect(page).toHaveURL(/\/legal\/licenses$/);

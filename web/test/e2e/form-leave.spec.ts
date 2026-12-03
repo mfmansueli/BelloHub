@@ -401,7 +401,7 @@ test.describe('the link ends while she is writing', () => {
     await page.route('**/api/submitSealed', (route) => route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: { status: 'NOT_FOUND', message: 'TOKEN_EXPIRED', details: { slug } } }) }));
     await page.getByTestId('send-checkin').click();
     await expect(page.getByTestId('form-ended-expired')).toBeVisible();
-    await expect(page.getByTestId('kept-answers')).toContainText('Good');
+    await expect(page.getByTestId('kept-answers')).toContainText('Great');
   });
 
   test('the health form of a visit whose link expired leads to the booking page, and asks before it', async ({ page, mock, slugFor }) => {
