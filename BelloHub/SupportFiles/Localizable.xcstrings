@@ -13436,7 +13436,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registar uma reação"
+            "value" : "Anotar uma reação"
           }
         },
         "tr" : {
@@ -85064,7 +85064,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registar uma reação"
+            "value" : "Anotar uma reação"
           }
         },
         "tr" : {
@@ -98747,13 +98747,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld reação registada"
+                  "value" : "%lld reação anotada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld reações registadas"
+                  "value" : "%lld reações anotadas"
                 }
               }
             }
@@ -126680,7 +126680,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necessário para concluir"
+            "value" : "Necessário para finalizar"
           }
         },
         "tr" : {
@@ -200750,7 +200750,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registado na ficha."
+            "value" : "Anotado na ficha."
           }
         },
         "tr" : {
@@ -201560,7 +201560,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registar uma reação"
+            "value" : "Anotar uma reação"
           }
         },
         "tr" : {
@@ -266582,7 +266582,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia de %@: registou uma reação."
+            "value" : "Teste de alergia de %@: anotou uma reação."
           }
         },
         "tr" : {
@@ -272353,6 +272353,96 @@
         }
       }
     },
+    "productUnit.drops.one" : {
+      "comment" : "Unit of a product's amount after the number 1 (\"1 drop\"), lower case. One word: the amount is read back by its last word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "قطرة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tropfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "drop"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "drop"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "gota"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "gota"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "gota"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "goutte"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बूँद"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "tetes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "goccia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "gota"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "gota"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "damla"
+          }
+        }
+      }
+    },
     "productUnit.grams" : {
       "comment" : "Unit of a product's amount, after the number.",
       "extractionState" : "manual",
@@ -272613,6 +272703,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "unidades"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "adet"
+          }
+        }
+      }
+    },
+    "productUnit.units.one" : {
+      "comment" : "Unit of a product's amount after the number 1 (\"1 unit\"), lower case. One word: the amount is read back by its last word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وحدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Stück"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unidad"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unidad"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unidad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unité"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यूनिट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unit"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unità"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unidade"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "unidade"
           }
         },
         "tr" : {
@@ -297566,7 +297746,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necessários para concluir"
+            "value" : "Necessários para finalizar"
           }
         },
         "tr" : {
@@ -317192,7 +317372,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registou uma reação no último teste de alergia de %@."
+            "value" : "Anotou uma reação no último teste de alergia de %@."
           }
         },
         "tr" : {
@@ -360830,7 +361010,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atendimento guardado, mas a reação não. Registe-a no atendimento."
+            "value" : "Atendimento guardado, mas a reação não. Anote-a no atendimento."
           }
         },
         "tr" : {
@@ -375434,7 +375614,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registou uma reação neste atendimento."
+            "value" : "Anotou uma reação neste atendimento."
           }
         },
         "tr" : {
@@ -378494,7 +378674,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registar uma reação"
+            "value" : "Anotar uma reação"
           }
         },
         "tr" : {
@@ -385988,7 +386168,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necessário para concluir"
+            "value" : "Necessário para finalizar"
           }
         },
         "tr" : {
@@ -386168,7 +386348,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preencha para concluir. O seu rascunho está guardado."
+            "value" : "Preencha para finalizar. O seu rascunho está guardado."
           }
         },
         "tr" : {
@@ -386366,7 +386546,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مطلوب للإنهاء"
+            "value" : "مطلوب لإنهاء السجل"
           }
         },
         "de" : {
@@ -386420,13 +386600,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perlu untuk menyelesaikan"
+            "value" : "Wajib untuk menyelesaikan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serve per finalizzare"
+            "value" : "Necessario per finalizzare"
           }
         },
         "pt-BR" : {
@@ -386690,7 +386870,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diulang dari %@"
+            "value" : "Diulang dari kunjungan %@"
           }
         },
         "it" : {
@@ -389072,7 +389252,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mehr schreiben"
+            "value" : "Ergänzen"
           }
         },
         "en" : {
@@ -389108,7 +389288,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Écrire plus"
+            "value" : "Préciser"
           }
         },
         "hi" : {
@@ -389120,7 +389300,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tulis tambahan"
+            "value" : "Tambah keterangan"
           }
         },
         "it" : {
@@ -389144,7 +389324,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Daha fazla yaz"
+            "value" : "Ayrıntı yaz"
           }
         }
       }

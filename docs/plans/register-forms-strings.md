@@ -13,6 +13,8 @@ copywriter on 2026-12-04. No native person has read them (`needs_review`).
 - **Full is never *relleno* in Spanish** (it is also a filler): *completo*.
 - **it** never has *dal* before a date (*dall'8*): *Ripetuto dalla visita: %@*.
 - **ar** units are in the singular, so one word reads well after any number.
+- **Native pass** (translator, 2026-12-04, LANG-45, docs/07 §4.15): pt-PT *anotar* a reaction; Needed to finalize has one wording; Write more in
+  fr, de, tr and id; a unit after the number 1 has its own key.
 
 ## New or changed keys
 
@@ -20,6 +22,8 @@ copywriter on 2026-12-04. No native person has read them (`needs_review`).
 |---|---|---|---|
 | `options.all` | All options (%lld) | Todas as opções (%lld) | Link under a list of options that shows only the first ones; pushes the whole list. %lld is how many there are. |
 | `productUnit.drops` | drops | gotas | Unit of a product's amount, after the number ("3 drops"), lower case, short. Written into the record. |
+| `productUnit.drops.one` | drop | gota | The same unit after the number 1. |
+| `productUnit.units.one` | unit | unidade | The same unit after the number 1. |
 | `productUnit.grams` | g | g | Unit of a product's amount, after the number. |
 | `productUnit.milliliters` | ml | ml | Unit of a product's amount, after the number. |
 | `productUnit.units` | units | unidades | Unit of a product's amount, after the number ("2 units"), lower case, short. |

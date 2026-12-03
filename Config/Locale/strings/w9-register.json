@@ -47,6 +47,22 @@
    "قطرة"
   ],
   [
+   "productUnit.drops.one",
+   "Unit of a product's amount after the number 1 (\"1 drop\"), lower case. One word: the amount is read back by its last word.",
+   "drop",
+   "gota",
+   "gota",
+   "gota",
+   "gota",
+   "goccia",
+   "goutte",
+   "Tropfen",
+   "damla",
+   "tetes",
+   "बूँद",
+   "قطرة"
+  ],
+  [
    "productUnit.grams",
    "Unit of a product's amount, after the number.",
    "g",
@@ -95,11 +111,27 @@
    "وحدة"
   ],
   [
+   "productUnit.units.one",
+   "Unit of a product's amount after the number 1 (\"1 unit\"), lower case. One word: the amount is read back by its last word.",
+   "unit",
+   "unidade",
+   "unidade",
+   "unidad",
+   "unidad",
+   "unità",
+   "unité",
+   "Stück",
+   "adet",
+   "unit",
+   "यूनिट",
+   "وحدة"
+  ],
+  [
    "toast.visitForm.reactionFailed",
    "Toast after a visit was saved and the note about its reaction could not be. The visit itself is saved.",
    "Visit saved, but not the reaction. Log it from the visit.",
    "Atendimento salvo, mas a reação não. Anote pelo atendimento.",
-   "Atendimento guardado, mas a reação não. Registe-a no atendimento.",
+   "Atendimento guardado, mas a reação não. Anote-a no atendimento.",
    "Visita guardada, pero la reacción no. Anótala desde la visita.",
    "Visita guardada, pero la reacción no. Anótala desde la visita.",
    "Visita salvata, ma la reazione no. Annotala dalla visita.",
@@ -513,13 +545,13 @@
    "Necessário para finalizar",
    "Necesario para finalizar",
    "Necesario para finalizar",
-   "Serve per finalizzare",
+   "Necessario per finalizzare",
    "Nécessaire pour finaliser",
    "Nötig zum Abschließen",
    "Tamamlamak için gerekli",
-   "Perlu untuk menyelesaikan",
+   "Wajib untuk menyelesaikan",
    "पूरा करने के लिए ज़रूरी",
-   "مطلوب للإنهاء"
+   "مطلوب لإنهاء السجل"
   ],
   [
    "visitForm.row.new",
@@ -565,7 +597,7 @@
    "Repris du %@",
    "Vom %@ übernommen",
    "%@ ziyaretinden",
-   "Diulang dari %@",
+   "Diulang dari kunjungan %@",
    "%@ की विज़िट से",
    "مكرر من زيارة %@"
   ],
@@ -626,10 +658,10 @@
    "Escribir más",
    "Escribir más",
    "Scrivi altro",
-   "Écrire plus",
-   "Mehr schreiben",
-   "Daha fazla yaz",
-   "Tulis tambahan",
+   "Préciser",
+   "Ergänzen",
+   "Ayrıntı yaz",
+   "Tambah keterangan",
    "और लिखें",
    "كتابة المزيد"
   ],
