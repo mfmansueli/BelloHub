@@ -105,6 +105,32 @@ struct DataExportServiceTests {
         }
     }
 
+    @Test("Her forms, drafts, links and answers are read from the vault into the archive")
+    func formsAreExported() async throws {
+        let repository: any ClientRecordRepository = InMemoryClientRecordRepository()
+        let ana = makeClient(id: makeID(500), name: "Ana Costa")
+        _ = try await repository.save(ana)
+        _ = try await repository.save(makeSkinForm())
+        try await repository.save(CustomFormDraft(
+            form: CustomForm(formID: makeID(8), title: "Sentinel-DRAFT", createdAt: formsNow), baseVersion: nil,
+            updatedAt: formsNow
+        ))
+        try await repository.save(makeFormLink(clientID: ana.id))
+        var answer = makeAnswer(reviewedAnswers, clientID: ana.id)
+        answer.note = "Sentinel-NOTE"
+        _ = try await repository.importFormResponse(answer)
+        let service = DataExportService(vault: VaultService(repository: repository), now: { formsNow })
+        let file = try #require(await service.prepare(
+            contents: ExportContents(), locale: Locale(identifier: "en"), profile: nil
+        ))
+        defer { service.discard() }
+        let text = String(bytes: try Data(contentsOf: file.url), encoding: .isoLatin1) ?? ""
+        for expected in ["form_questions.csv", "Around the mouth", "Sentinel-DRAFT", "Link created", "Tight and flaky",
+                         "Sentinel-NOTE"] {
+            #expect(text.contains(expected), "\(expected) is exported")
+        }
+    }
+
     @Test("A second prepare replaces the first file, and the vault being unavailable gives a message")
     func replaceAndUnavailable() async throws {
         let repository = try await makeRepository()

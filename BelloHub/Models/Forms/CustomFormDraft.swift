@@ -30,4 +30,25 @@ struct CustomFormDraft: Identifiable, Hashable, Codable, Sendable {
 
     var id: UUID { form.formID }
     var isNewForm: Bool { baseVersion == nil }
+
+    /// The form with the question or the indicator she left half written in its place, so a copy of the draft holds
+    /// everything she wrote.
+    var formAsWritten: CustomForm {
+        var written = form
+        if let open = openQuestion?.question {
+            if let index = written.questions.firstIndex(where: { $0.id == open.id }) {
+                written.questions[index] = open
+            } else {
+                written.questions.append(open)
+            }
+        }
+        if let open = openIndicator?.indicator {
+            if let index = written.indicators.firstIndex(where: { $0.id == open.id }) {
+                written.indicators[index] = open
+            } else {
+                written.indicators.append(open)
+            }
+        }
+        return written
+    }
 }

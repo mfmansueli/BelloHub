@@ -216,4 +216,4 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 23. Dates in the forms screens say "Today", "Yesterday" or the day, then the time. They follow the business time zone.
 24. A title she wrote gets smaller at very large text, so no word is split.
 25. In "Remember always", a field that does not take the answer shows its reason in readable amber text. A failed save scrolls to its notice.
-26. "Download all data" still leaves out the answers to her own forms, as on main. The export of one client includes them. The owner can decide to change this.
+26. "Download all data" holds her forms (every version and the drafts, with options, points and ranges), the links (client, form, state and dates, never the address) and the answers with her result and note, as spreadsheets (`forms.csv`, `form_questions.csv`, `form_ranges.csv`, `form_links.csv`, `form_answers.csv`, `form_results.csv`). The coordinator decided it (M2, 2026-12-03).

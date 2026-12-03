@@ -121,21 +121,7 @@ struct FormReviewContent: Equatable, Sendable {
     /// What the client answered, in words: her answers' own words (Yes/No in the reader's language), a typed number,
     /// the text as written. Nil when there is no answer (or only spaces).
     static func answerText(_ value: FormAnswerValue?, question: CustomFormQuestion, words: Words) -> String? {
-        switch value {
-        case .text(let text):
-            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            return trimmed.isEmpty ? nil : trimmed
-        case .number(let number):
-            return words.number(number)
-        case .choices(let ids):
-            var seen = Set<UUID>()
-            let names = ids.filter { seen.insert($0).inserted }.compactMap { id in
-                question.option(id).map { words.option($0.id, $0.text) }
-            }
-            return names.isEmpty ? nil : names.joined(separator: ", ")
-        case nil:
-            return nil
-        }
+        FormsWording.answer(value, to: question, option: words.option, number: words.number)
     }
 
     // MARK: - Private

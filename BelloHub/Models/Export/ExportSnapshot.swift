@@ -32,4 +32,9 @@ struct ExportSnapshot: Sendable {
     var credentials: [Credential] = []
     /// Which chats she opened with a message ready (kind and date, never the text).
     var messageLogs: [MessageLog] = []
+    /// Every version of her own forms, the drafts she has not saved, the links made and the answers received (M2).
+    var customForms: [CustomForm] = []
+    var formDrafts: [CustomFormDraft] = []
+    var formLinks: [FormLink] = []
+    var formResponses: [FormResponse] = []
 }
