@@ -62,7 +62,8 @@ struct VaultBackupCopyTests {
         let copy = try await backup(of: vault, in: root)
 
         let files = try FileManager.default.contentsOfDirectory(at: copy, includingPropertiesForKeys: nil)
-        let bytes = try files.filter { !$0.hasDirectoryPath }.reduce(into: Data()) { $0.append(try Data(contentsOf: $1)) }
+        let bytes = try files.filter { !$0.hasDirectoryPath }
+            .reduce(into: Data()) { $0.append(try Data(contentsOf: $1)) }
 
         #expect(!bytes.isEmpty)
         for words in ["mild stinging", "Prefers silence", "reacts to heat", "Asked about sun"] {
