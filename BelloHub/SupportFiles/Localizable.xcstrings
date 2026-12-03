@@ -272671,288 +272671,6 @@
         }
       }
     },
-    "recordTemplate.detail.answers" : {
-      "comment" : "Part of the detail line under a field name, joined with \" · \" to the other parts (lower case where the language allows): how many answers the field offers.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "variations" : {
-            "plural" : {
-              "few" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld إجابات"
-                }
-              },
-              "many" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld إجابة"
-                }
-              },
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "إجابة واحدة"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld إجابة"
-                }
-              },
-              "two" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "إجابتان"
-                }
-              },
-              "zero" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "لا إجابات"
-                }
-              }
-            }
-          }
-        },
-        "de" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld Antwort"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld Antworten"
-                }
-              }
-            }
-          }
-        },
-        "en" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld answer"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "translated",
-                  "value" : "%lld answers"
-                }
-              }
-            }
-          }
-        },
-        "en-GB" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld answer"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld answers"
-                }
-              }
-            }
-          }
-        },
-        "es" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respuesta"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respuestas"
-                }
-              }
-            }
-          }
-        },
-        "es-419" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respuesta"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respuestas"
-                }
-              }
-            }
-          }
-        },
-        "es-MX" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respuesta"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respuestas"
-                }
-              }
-            }
-          }
-        },
-        "fr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld réponse"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld réponses"
-                }
-              }
-            }
-          }
-        },
-        "hi" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld जवाब"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld जवाब"
-                }
-              }
-            }
-          }
-        },
-        "id" : {
-          "variations" : {
-            "plural" : {
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld jawaban"
-                }
-              }
-            }
-          }
-        },
-        "it" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld risposta"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld risposte"
-                }
-              }
-            }
-          }
-        },
-        "pt-BR" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld resposta"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respostas"
-                }
-              },
-              "zero" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respostas"
-                }
-              }
-            }
-          }
-        },
-        "pt-PT" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld resposta"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld respostas"
-                }
-              }
-            }
-          }
-        },
-        "tr" : {
-          "variations" : {
-            "plural" : {
-              "one" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld yanıt"
-                }
-              },
-              "other" : {
-                "stringUnit" : {
-                  "state" : "needs_review",
-                  "value" : "%lld yanıt"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "recordTemplate.detail.important" : {
       "comment" : "Part of the detail line under a field name: the field also shows in Important to know (clientProfile.important.title, the strip at the top of the record). Lower case; same name as that title.",
       "extractionState" : "manual",
@@ -284227,56 +283945,56 @@
         }
       }
     },
-    "reuseVisit.intro.emptyOnly" : {
-      "comment" : "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). (arg: the last visit's date, always a calendar day and month like \"Nov 2\", never \"yesterday\") One line under the \"Use as base\" sheet title: the copy only fills fields that are still empty, nothing she wrote is replaced. ONE line on iPhone SE if possible (about 42 Latin characters with the date). Keep %@.",
+    "reuseVisit.intro.fillsEmpty" : {
+      "comment" : "Register visit form. (arg: the last visit's date, a day and month, whose abbreviation may end in a period, so it never ends the sentence.) One line under the \"Use as base\" sheet title: the copy only fills fields that are still empty. Keep %@.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُملأ الحقول الفارغة فقط من زيارة يوم %@."
+            "value" : "من زيارة يوم %@ تُملأ الحقول الفارغة فقط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Füllt nur leere Felder aus dem Besuch vom %@."
+            "value" : "Der Besuch vom %@ füllt nur leere Felder."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fills only what's empty, from %@."
+            "value" : "Only what’s empty is filled, from %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fills only what's empty, from %@."
+            "value" : "Only what’s empty is filled, from %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo se rellenan los campos vacíos, con la visita del %@."
+            "value" : "Con la visita del %@ solo se rellenan los campos vacíos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo se llenan los campos vacíos, con la visita del %@."
+            "value" : "Con la visita del %@ solo se llenan los campos vacíos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo se llenan los campos vacíos, con la visita del %@."
+            "value" : "Con la visita del %@ solo se llenan los campos vacíos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ne remplit que les champs vides, avec la visite du %@."
+            "value" : "La visite du %@ ne remplit que les champs vides."
           }
         },
         "hi" : {
@@ -284288,31 +284006,31 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya mengisi yang kosong, dari kunjungan %@."
+            "value" : "Kunjungan %@ hanya mengisi yang kosong."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si compilano solo i campi vuoti, dalla visita del %@."
+            "value" : "Dalla visita del %@ si compilano solo i campi vuoti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só os campos vazios recebem os dados de %@."
+            "value" : "Os dados de %@ vão só para os campos vazios."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só os campos vazios recebem os dados de %@."
+            "value" : "Os dados de %@ vão só para os campos vazios."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca boş alanları %@ ziyaretinden doldurur."
+            "value" : "%@ ziyaretinden yalnızca boş alanlar doldurulur."
           }
         }
       }

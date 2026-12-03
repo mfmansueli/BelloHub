@@ -110,7 +110,7 @@ struct AboutClientCard: View {
                          action: { actions.open(field) })
             }
         }
-        .background(field.key == highlightedField ? Palette.peachWash : Color.clear)
+        .background { if field.key == highlightedField { Rectangle().fill(Palette.peachWash) } }
         .id(field.key)
     }
 

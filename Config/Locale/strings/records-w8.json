@@ -959,6 +959,22 @@
    "ما يجب تذكّره"
   ],
   [
+   "reuseVisit.intro.fillsEmpty",
+   "Register visit form. (arg: the last visit's date, a day and month, whose abbreviation may end in a period, so it never ends the sentence.) One line under the \"Use as base\" sheet title: the copy only fills fields that are still empty. Keep %@.",
+   "Only what’s empty is filled, from %@.",
+   "Os dados de %@ vão só para os campos vazios.",
+   "Os dados de %@ vão só para os campos vazios.",
+   "Con la visita del %@ solo se llenan los campos vacíos.",
+   "Con la visita del %@ solo se rellenan los campos vacíos.",
+   "Dalla visita del %@ si compilano solo i campi vuoti.",
+   "La visite du %@ ne remplit que les champs vides.",
+   "Der Besuch vom %@ füllt nur leere Felder.",
+   "%@ ziyaretinden yalnızca boş alanlar doldurulur.",
+   "Kunjungan %@ hanya mengisi yang kosong.",
+   "%@ की विज़िट से सिर्फ़ ख़ाली फ़ील्ड भरे जाते हैं।",
+   "من زيارة يوم %@ تُملأ الحقول الفارغة فقط."
+  ],
+  [
    "savedOptions.intro",
    "Under the title \"Saved options\": what they are.",
    "The ready words that show up when you write.",

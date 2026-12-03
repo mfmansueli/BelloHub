@@ -51,11 +51,11 @@ final class BoardsRecordsUITests: XCTestCase {
 
     func walk(
         _ words: String = "plain", locale: String = "pt-BR", textSize: String? = nil, more: [String] = [],
-        _ steps: (PrototypeWalk) -> Void
+        holdsToasts: Bool = true, _ steps: (PrototypeWalk) -> Void
     ) {
         let app = XCUIApplication.launchedForUITests(
             locale: locale, textSize: textSize,
-            arguments: XCUIApplication.boardArguments(words, ["-uiToastHold"] + more)
+            arguments: XCUIApplication.boardArguments(words, (holdsToasts ? ["-uiToastHold"] : []) + more)
         )
         let screen = PrototypeWalk(app: app, folder: URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true))
         steps(screen)
@@ -148,7 +148,18 @@ final class BoardsRecordsUITests: XCTestCase {
         keep(code, screen)
     }
 
-    private func keep(_ code: String, _ screen: PrototypeWalk) {
+    func openOldVisit(_ screen: PrototypeWalk) -> Bool {
+        screen.app.openBoardClient("Marina")
+        let old = visit(XCUIApplication.BoardSeed.oldRecord, screen)
+        guard screen.app.scrollUntilExists(old) else {
+            screen.miss("the old visit")
+            return false
+        }
+        screen.app.bringIntoView(old)
+        return screen.tap(old, named: "old visit")
+    }
+
+    func keep(_ code: String, _ screen: PrototypeWalk) {
         screen.waitForStill()
         keepScreenshot(screen.app, named: "board-\(code)")
     }

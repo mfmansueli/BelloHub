@@ -12,6 +12,7 @@ struct RememberAlwaysSheet: View {
     /// The line the last tap wrote, when it closes; the screen says so with Undo.
     let onClose: (RememberedLine?) -> Void
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     init(viewModel: RememberAlwaysViewModel, firstName: String, onClose: @escaping (RememberedLine?) -> Void) {
         _viewModel = State(initialValue: viewModel)
@@ -38,6 +39,9 @@ struct RememberAlwaysSheet: View {
             .background(Palette.bg)
             .navigationTitle(Text("rememberAlways.sheet.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .navigationSubtitle(Text(LocalizedStringResource(
+                "clientRecord.about.title", defaultValue: "About \(firstName)"
+            ).localized(in: locale)))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(role: .close) { dismiss() }

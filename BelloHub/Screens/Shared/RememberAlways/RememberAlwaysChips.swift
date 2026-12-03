@@ -20,7 +20,7 @@ struct RememberAlwaysChips: View {
                 ForEach(viewModel.candidates) { candidate in
                     let isOn = viewModel.isRemembered(candidate)
                     Button { viewModel.tap(candidate) } label: { Text(verbatim: candidate.value) }
-                        .buttonStyle(.belloChip(selected: isOn))
+                        .buttonStyle(.belloOptionChip(selected: isOn))
                         .accessibilityAddTraits(isOn ? .isSelected : [])
                         .accessibilityIdentifier("rememberAlways.chip.\(candidate.id)")
                 }

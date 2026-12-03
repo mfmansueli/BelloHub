@@ -22,16 +22,17 @@ extension BoardsRecordsUITests {
                 prefix: "recordTemplate.field.", containing: "Durante o atendimento"
             ))
             screen.app.scrollToTop()
-            screen.tap("recordTemplate.editButton")
-            board("8H", screen, "recordTemplate.intro")
-            screen.tap("recordTemplate.editButton")
+            screen.hold(screen.app.element("recordTemplate.field.custom-boards-routine"), named: "a field")
+            keep("8H", screen)
         }
         walk { screen in
             guard screen.settings("more.recordFieldsRow"),
                   screen.tap("recordTemplate.field.custom-boards-skin") else { return }
             board("8G", screen, "fieldEditor.inUseToggle")
             screen.app.flip(screen.app.switches["fieldEditor.inUseToggle"].firstMatch)
-            board("8I", screen, "fieldEditor.saveButton", fromTop: true)
+            screen.tap("fieldEditor.saveButton")
+            board("8I", screen, "toast.message.done")
+            screen.tap("recordTemplate.field.custom-boards-skin")
             screen.tap("fieldEditor.deleteButton")
             board("8O", screen, "recordTemplate.deleteConfirmButton")
         }
@@ -43,6 +44,7 @@ extension BoardsRecordsUITests {
             board("8C", screen, "recordTemplate.intro")
             screen.tap("recordTemplate.addFieldButton")
             screen.type("Tipo de extração", "fieldEditor.nameField")
+            answers(["Manual", "Espátula ultrassônica"], screen)
             board("8F", screen, "fieldEditor.saveButton", fromTop: true)
             screen.tap("fieldEditor.saveButton")
             board("8N", screen, bringing: screen.app.button(
@@ -58,9 +60,10 @@ extension BoardsRecordsUITests {
             board("8K", screen, "savedAnswers.intro")
             screen.tap("savedAnswers.list.saved.technique")
             screen.tap("savedAnswers.empty.addButton")
-            screen.type("Niacinamida", "optionAdd.field")
+            screen.type("Extração", "optionAdd.field")
             screen.tap("optionAdd.confirm")
-            screen.tap("personalization.option.Niacinamida")
+            screen.tap("personalization.option.Extração")
+            screen.type(" manual", "personalization.renameField")
             board("8L", screen, "personalization.renameField")
         }
         walk("fieldOff") { screen in
@@ -74,11 +77,6 @@ extension BoardsRecordsUITests {
     func shootBeforeTheVisit() {
         walk { screen in
             board("9A", screen, "home.next.summary", timeout: 20)
-            screen.tab(2)
-            board("9B", screen, bringing: screen.app.descendants(matching: .any).matching(
-                NSPredicate(format: "label CONTAINS 'Marina Costa'")
-            ).firstMatch)
-            screen.tab(0)
             screen.tap("home.next.open")
             board("9C", screen, "appointment.beforeVisit.important")
             screen.back()
@@ -87,6 +85,12 @@ extension BoardsRecordsUITests {
             screen.back()
             screen.tap("home.visit.\(XCUIApplication.BoardSeed.juliaVisit)")
             board("9F", screen, "appointment.beforeVisit.noteButton")
+        }
+        walk("reminder") { screen in
+            screen.tab(2)
+            board("9B", screen, bringing: screen.app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS 'Marina Costa'")
+            ).firstMatch)
         }
         walk("many") { screen in
             screen.tap("home.next.open", timeout: 20)

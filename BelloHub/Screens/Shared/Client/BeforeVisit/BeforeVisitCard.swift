@@ -59,7 +59,8 @@ struct BeforeVisitCard: View {
             }
             if shown.remember.isEmpty { more(shown.hidden) }
         }
-        .background(tone.background)
+        // A rectangle: a plain color background takes the card's rounded shape, and the part is not the whole card.
+        .background { Rectangle().fill(tone.background) }
     }
 
     private func rememberPart(_ shown: BeforeVisitSummary.Shown) -> some View {

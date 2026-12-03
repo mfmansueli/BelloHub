@@ -208,8 +208,8 @@ struct VisitFormStepView: View {
             ReuseVisitSheet(
                 record: source, startTitle: "reuseVisit.use",
                 intro: Text(spoken: LocalizedStringResource(
-                    "reuseVisit.intro.emptyOnly",
-                    defaultValue: "Fills only what's empty, from \(day)."
+                    "reuseVisit.intro.fillsEmpty",
+                    defaultValue: "Only what’s empty is filled, from \(day)."
                 ), locale: locale)
             ) { parts in
                 viewModel.applyReuse(parts)

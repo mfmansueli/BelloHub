@@ -15,7 +15,7 @@ extension BoardsRecordsUITests {
             board("10H", screen, "aboutClient.sheet")
             screen.tap("aboutClient.close")
             screen.app.typeNotes("Pele mais calma")
-            board("10O", screen, "treatmentFlow.form")
+            board("10O", screen, "visitForm.autosave", fromTop: true)
             board("10C", screen, bringing: screen.app.element("visitForm.section.profession"))
             board("10D", screen, bringing: screen.app.element("visitForm.newField"))
             screen.tap("visitForm.newField")
@@ -44,7 +44,7 @@ extension BoardsRecordsUITests {
         }
         walkForm(more: ["-uiVaultWrites", "failRecord"]) { screen in
             screen.app.typeNotes("Pele mais calma")
-            board("10P", screen, "visitForm.autosave.retry")
+            board("10P", screen, "visitForm.autosave.retry", fromTop: true)
         }
     }
 
@@ -78,25 +78,27 @@ extension BoardsRecordsUITests {
             screen.tapAway(dy: 0.8)
         }
         walk { screen in
-            screen.app.openBoardClient("Marina")
-            let old = visit(XCUIApplication.BoardSeed.oldRecord, screen)
-            guard screen.app.scrollUntilExists(old) else { return screen.miss("the old visit") }
-            screen.tap(old, named: "old visit")
+            guard openOldVisit(screen) else { return }
             board("14O", screen, "visitDetail.overview")
             screen.tap("visitDetail.menu")
             board("14P", screen, "visitDetail.menu.remember")
             screen.tap("visitDetail.menu.remember")
             board("14Q", screen, "rememberAlways.sheet")
+        }
+        // The toast would cover the back button, so it is not held here.
+        walk(holdsToasts: false) { screen in
+            guard openOldVisit(screen) else { return }
+            screen.tap("visitDetail.menu")
+            screen.tap("visitDetail.menu.remember")
             screen.tap(prefix: "rememberAlways.chip.")
             screen.tap("rememberAlways.close")
-            screen.waitForStill()
+            _ = screen.app.element("toast.message.done").waitToVanish(timeout: 12)
             screen.back()
             screen.app.showRecordSection(2)
             board("14D", screen, bringing: screen.app.buttons["clientProfile.knowledge.note"])
         }
         walk { screen in
-            screen.app.openBoardClient("Marina")
-            screen.tap(visit(XCUIApplication.BoardSeed.oldRecord, screen), named: "old visit")
+            guard openOldVisit(screen) else { return }
             screen.tap("visitDetail.completeButton")
             board("14R", screen, "recordHistory.correction.form")
         }

@@ -77,7 +77,7 @@ struct AboutClientSheet: View {
     }
 
     private var fieldList: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
+        ListCard(dividerInset: Spacing.md) {
             ForEach(fields) { row in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: row.name).font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
@@ -88,13 +88,12 @@ struct AboutClientSheet: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
+                .padding(Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("aboutClient.field.\(row.id)")
             }
         }
-        .padding(Spacing.md)
-        .belloCard()
     }
 
     /// Only a written visit has something to read; the notes of another day wait until this one is saved.

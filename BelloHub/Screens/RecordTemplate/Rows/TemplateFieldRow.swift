@@ -18,6 +18,7 @@ struct TemplateFieldRow: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.editMode) private var editMode
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var summary: String {
         details.filter { !$0.isServices }.map { $0.text(in: locale) }.joined(separator: " · ")
@@ -28,7 +29,11 @@ struct TemplateFieldRow: View {
     }
 
     var body: some View {
-        ListRowContent(title: Text(verbatim: name), accessories: [.chevron], leadingIsGlyph: true) {
+        // At the accessibility sizes the chevron would stand alone on a line above the name (13I).
+        ListRowContent(
+            title: Text(verbatim: name), accessories: dynamicTypeSize.isAccessibilitySize ? [] : [.chevron],
+            leadingIsGlyph: true
+        ) {
             if isMovable, editMode?.wrappedValue.isEditing != true {
                 Image(icon: .grip)
                     .font(Typography.body)
@@ -52,7 +57,7 @@ extension FieldDetail {
         switch self {
         case .kind(let kind): kind.title.resolved(in: locale)
         case .answers(let count):
-            LocalizedStringResource("recordTemplate.detail.answers", defaultValue: "\(count) answers")
+            LocalizedStringResource("savedAnswers.count", defaultValue: "\(count) options")
                 .resolved(in: locale)
         case .required: LocalizedStringResource("recordTemplate.detail.required").resolved(in: locale)
         case .mine: LocalizedStringResource("recordTemplate.detail.mine").resolved(in: locale)

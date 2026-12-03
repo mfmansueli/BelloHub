@@ -8,7 +8,8 @@ import Foundation
 import Synchronization
 
 /// `-uiVaultWrites failClient`, `slowClient` or `failRecord`: once the seeds are in, saving a client or a visit fails,
-/// or takes three seconds, so a UI test sees the busy and the "could not save" states.
+/// or takes three seconds, so a UI test sees the busy and the "could not save" states. Only in the in-memory vault the
+/// UI tests run on: the real one has no hook.
 enum VaultWriteTestHook: String {
     case failClient
     case slowClient
@@ -25,7 +26,7 @@ enum VaultWriteTestHook: String {
     static func beforeSavingClient() throws {
         switch armed.withLock({ $0 }) {
         case .failClient: throw VaultRepositoryError.unavailable
-        // Only the vault's own queue waits; the screen keeps going.
+        // Only the vault's actor waits; the screen keeps going.
         case .slowClient: Thread.sleep(forTimeInterval: 3)
         case .failRecord, nil: break
         }

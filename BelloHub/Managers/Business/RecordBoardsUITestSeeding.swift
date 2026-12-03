@@ -40,7 +40,9 @@ enum RecordBoardsUITestSeeding {
         await useAfternoon(repository, now: now)
         await addFields(repository, words: words, now: now)
         let deep = Service(name: serviceName, durationMinutes: 75, followUpWeeks: 4)
-        let glow = Service(name: "Glow Facial", durationMinutes: 60)
+        // The onboarding already made a "Glow Facial": a second one would show twice in "Appears in" (8Q).
+        let existing = (try? await repository.services()) ?? []
+        let glow = existing.first { $0.name == "Glow Facial" } ?? Service(name: "Glow Facial", durationMinutes: 60)
         try? await repository.save(deep)
         try? await repository.save(glow)
         for client in clients(words: words, now: now) { _ = try? await repository.save(client) }
@@ -90,7 +92,8 @@ enum RecordBoardsUITestSeeding {
         var marinaClient = Client(
             id: marina, name: "Marina Costa", phoneE164: "+5511955550001", createdAt: day(-270, now),
             importantNote: "Pele fina nas bochechas", allergies: many ? ["Fragrância", "Látex"] : ["Fragrância"],
-            sensitivities: ["Ácidos acima de 20%"], preferences: ["Prefere fim da tarde", "Água morna na limpeza"],
+            sensitivities: ["Ácidos acima de 20%"], preferences: ["Prefere fim da tarde", "Água morna na limpeza"]
+                + (many ? ["Música baixa", "Sem conversa"] : []),
             recurringRequests: ["Extração só na zona T"]
         )
         marinaClient.fieldEntries = [
@@ -102,7 +105,10 @@ enum RecordBoardsUITestSeeding {
         ]
         if words.contains("line") {
             marinaClient.rememberedLines = [
-                RememberedLine(text: "Sensação relatada: Leve ardência", since: day(-20, now), recordID: oldRecord)
+                RememberedLine(
+                    id: fixed(0x301), text: "Sensação relatada: Leve ardência", since: day(-20, now),
+                    recordID: oldRecord
+                )
             ]
         }
         return [
@@ -134,7 +140,8 @@ enum RecordBoardsUITestSeeding {
             id: oldRecord, clientID: marina, serviceID: service.id, serviceName: service.name,
             createdAt: day(-20, now), performedAt: day(-20, now), result: .good,
             technique: "Limpeza de pele profunda, Extração, LED", productsUsed: ["Ácido mandélico", "Niacinamida"],
-            resultDetail: "Pele mais calma", reaction: "Leve ardência"
+            resultDetail: "Pele mais calma", reaction: "Leve ardência",
+            nextVisitReminder: words.contains("reminder") ? "Testar LED azul" : nil
         )
         var found = [before]
         if words.contains("today") {
@@ -149,7 +156,8 @@ enum RecordBoardsUITestSeeding {
             found.append(TreatmentRecord(
                 id: draftRecord, clientID: marina, serviceID: service.id, serviceName: service.name,
                 createdAt: now.addingTimeInterval(-900), performedAt: now.addingTimeInterval(-900), status: .draft,
-                technique: "Extração", productsUsed: ["Ácido mandélico"]
+                technique: "Limpeza de pele profunda, Extração", productsUsed: ["Ácido mandélico", "Niacinamida"],
+                resultDetail: "Pele mais calma", reaction: "Leve ardência"
             ))
         }
         return found

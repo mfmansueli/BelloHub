@@ -105,7 +105,7 @@ struct AppointmentContentView: View {
                     appointment: visit.appointment, clientID: visit.client.id, plan: viewModel.checklist?.plan,
                     formatters: formatters, now: now
                 )
-                notices(visit, formatters: formatters)
+                if !AppointmentNotice.ordered(for: visit.appointment).isEmpty { notices(visit, formatters: formatters) }
                 beforeVisit(visit, formatters: formatters, now: now)
                 AppointmentReminderRow(
                     reminder: viewModel.reminder, formatters: formatters, onConfirmed: viewModel.markClientConfirmed,

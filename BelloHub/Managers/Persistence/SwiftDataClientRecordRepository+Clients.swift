@@ -21,9 +21,6 @@ extension SwiftDataClientRecordRepository {
 
     @discardableResult
     func save(_ client: Client) throws -> Bool {
-        #if DEBUG
-        try VaultWriteTestHook.beforeSavingClient()
-        #endif
         var stored = client
         stored.updatedAt = clock()
         try upsert(stored)

@@ -23,6 +23,7 @@ final class VisitRememberUITests: XCTestCase {
 
         app.scrollToAndTap("visitForm.newField")
         app.type("Tipo de extração", intoField: "fieldEditor.nameField")
+        app.tapButton("fieldEditor.kind.text")
         app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(app.staticTexts["Tipo de extração"].firstMatch.waitToExist(timeout: 5), "the field is not there")
         let notes = app.descendants(matching: .any).matching(identifier: "treatmentFlow.form.field.notes").firstMatch

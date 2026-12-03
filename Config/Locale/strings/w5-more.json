@@ -422,61 +422,6 @@
    "استعادة إجابات المهنة"
   ],
   [
-   "recordTemplate.detail.answers",
-   "Part of the detail line under a field name, joined with \" · \" to the other parts (lower case where the language allows): how many answers the field offers.",
-   {
-    "one": "%lld resposta",
-    "other": "%lld respostas"
-   },
-   {
-    "one": "%lld resposta",
-    "other": "%lld respostas"
-   },
-   {
-    "one": "%lld respuesta",
-    "other": "%lld respuestas"
-   },
-   {
-    "one": "%lld respuesta",
-    "other": "%lld respuestas"
-   },
-   {
-    "one": "%lld answer",
-    "other": "%lld answers"
-   },
-   {
-    "one": "%lld risposta",
-    "other": "%lld risposte"
-   },
-   {
-    "one": "%lld réponse",
-    "other": "%lld réponses"
-   },
-   {
-    "one": "%lld Antwort",
-    "other": "%lld Antworten"
-   },
-   {
-    "one": "%lld yanıt",
-    "other": "%lld yanıt"
-   },
-   {
-    "other": "%lld jawaban"
-   },
-   {
-    "one": "%lld जवाब",
-    "other": "%lld जवाब"
-   },
-   {
-    "few": "%lld إجابات",
-    "many": "%lld إجابة",
-    "one": "إجابة واحدة",
-    "other": "%lld إجابة",
-    "two": "إجابتان",
-    "zero": "لا إجابات"
-   }
-  ],
-  [
    "recordTemplate.detail.important",
    "Part of the detail line under a field name: the field also shows in Important to know (clientProfile.important.title, the strip at the top of the record). Lower case; same name as that title.",
    "em Importante saber",

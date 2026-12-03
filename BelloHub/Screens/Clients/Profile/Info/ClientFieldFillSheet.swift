@@ -39,11 +39,10 @@ struct ClientFieldFillSheet: View {
                         )
                         .accessibilityIdentifier("clientRecord.fillField.error")
                     }
-                    SectionHeader(title: Text(verbatim: row.name), placement: .inline)
                     TreatmentFieldInput(field: ClientFieldRows.formField(for: row), value: $value,
                                         idPrefix: "clientRecord.fillField")
                         .disabled(isSaving)
-                    FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
+                    FooterNote(text: "clientRecord.about.subtitle", icon: .lock)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
