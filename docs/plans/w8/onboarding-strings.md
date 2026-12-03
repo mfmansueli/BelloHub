@@ -1,7 +1,7 @@
 # Onboarding services: texts to review
 
-The copywriter reviewed every text below: the English and the meaning of each language. The translator's native pass
-comes next. No native person has reviewed them.
+The copywriter agent reviewed every text below: the English and the meaning of each language. The translator agent then
+went through the fourteen languages (LANG-32, docs/07 section 4.12). No native person has reviewed them.
 
 Where they live: `Config/Locale/strings/w8-onboarding.json` (es-419 and en-GB are derived by the script).
 
@@ -40,8 +40,19 @@ The seven `onb.firstService.*` keys, `onb.services.removeHint` and `onb.services
 93 service names in each of 14 files, `BelloHub/Resources/Services/service-names-<localization>.json`.
 
 - Already signed by the copywriter: the English names of the United States boards and the Portuguese names of the Brazil boards.
-- Reviewed by the copywriter for meaning, waiting for the translator (`needs_review`): all other names.
-- Please check first: the `regional` and `sharedNames` lists, because they change by country or by the professions chosen.
+- Reviewed by the copywriter and the translator agents, still `needs_review`: all other names.
+- Check first, if a native person reads them: the list in "Doubtful" below.
+
+## Doubtful
+
+- **India:** the clean-up is the service Indian salons really sell. It is not the express facial, so it needs its own
+  service in India's list. Until then both languages say express facial.
+- **Arabic:** *حلاقة الشعر* for the barber's haircut (only when hair and barber are both chosen). Clear at a barber's, but
+  it can also read as a close shave.
+- **French and German:** *Drainage lymphatique* and *Lymphdrainage* are the words on price lists, and also the names of
+  medical care there.
+- **Mexico:** the nail fill is *Relleno* in the service and *Mantenimiento* in the record's quick answers.
+- **Argentina and Chile:** *Service de pestañas clásicas* and *Mantención de pestañas clásicas*.
 
 ## Points to decide
 

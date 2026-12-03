@@ -72,7 +72,7 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 | OD1 | 1,296 entries | rule | service-markets.json | exactMembership | done |
 | OD2 | Fourteen localizations and 24 markets independent | rule | ServiceCatalog.swift | languageNeverChangesTheMarket, scripts | done |
 | OD3 | Own services, drafts and several professions work | rule | OnboardingServiceMigration.swift | OnboardingServiceMigrationTests, SavedServicesUntouchedTests | done |
-| OD4 | Names through the copy workflow, limits said | rule |  |  | not done: the copywriter's pass is done; the translator still has to review the drafts (onboarding-strings.md); no native person reviewed them |
+| OD4 | Names through the copy workflow, limits said | rule | service-names-en.json, check-professions.py | everyName; scripts/check-professions.sh (LANG-32). Copywriter and translator agents done (onboarding-strings.md). Every file stays needs_review: no native person reviewed the names | done |
 | OD5 | Provenance outside the product | rule | service-markets.json | noSourcesInTheApp; Sources of the catalog, below | done |
 | M1 | Data written by main opens intact | rule | OnboardingServiceMigration.swift | VaultMigrationTests (schema untouched by this stream), writtenBefore, OnboardingServiceMigrationTests | done |
 | M2 | Backup, merge and deletion cover new data | rule | DefaultsKey.swift | deletedWithTheAccount; no new vault data, so backup and merge are unchanged | done |
@@ -114,8 +114,8 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 - Editorial snapshot of 30 November 2026, prepared outside this repository: menus of real providers in 24 countries,
   four or more per profession. It is a shortlist, not a ranking and not sales data. Nothing in the product says otherwise.
 - The English and Brazilian names of the 15US and 15BR boards were signed by the copywriter
-  (design/prototype/app/proposals/onboarding-2026-12/data.json). Every other name is a draft for the language agents
-  (status `needs_review` in each file); no native person reviewed them.
+  (design/prototype/app/proposals/onboarding-2026-12/data.json). The copywriter and translator agents went
+  through every other name (status `needs_review` in each file); no native person reviewed them.
 - Minutes come from the snapshot, per country. They are starting points she edits.
 - Mapping from the snapshot to our keys (only where the plain reading was not enough): Brazil's hair updo row is
   `hair.styling` (the label is any hairstyle), the United States' barber fade row is `barber.skinFade`, Turkey's skin

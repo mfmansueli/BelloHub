@@ -13,7 +13,7 @@
   "esthetician.deep": "Limpieza facial profunda",
   "esthetician.consultation": "Evaluación facial",
   "esthetician.massage": "Masaje facial",
-  "esthetician.detox": "Facial detox",
+  "esthetician.detox": "Facial purificante",
   "hair.cut": "Corte de cabello",
   "hair.cutFinish": "Corte y peinado",
   "hair.washCutStyle": "Lavado, corte y peinado",
@@ -55,7 +55,7 @@
   "makeup.fullGlam": "Maquillaje full glam",
   "makeup.bridal": "Maquillaje de novia",
   "makeup.bridalTrial": "Prueba de maquillaje de novia",
-  "makeup.lesson": "Clase de automaquillaje",
+  "makeup.lesson": "Clase individual de automaquillaje",
   "makeup.event": "Maquillaje social",
   "makeup.photo": "Maquillaje para sesión de fotos",
   "makeup.express": "Maquillaje express",
@@ -67,7 +67,7 @@
   "tattoo.brows": "Microblading de cejas",
   "tattoo.powderBrows": "Micropigmentación de cejas efecto polvo",
   "tattoo.lips": "Micropigmentación de labios",
-  "tattoo.browTouchup": "Retoque inicial de cejas",
+  "tattoo.browTouchup": "Primer retoque de cejas",
   "tattoo.browColorBoost": "Refuerzo anual de color de cejas",
   "tattoo.session120": "Sesión de tatuaje de 2 horas",
   "barber.cut": "Corte de cabello",
@@ -90,7 +90,7 @@
   "massage.aromatherapy": "Masaje con aromaterapia",
   "massage.javanese": "Masaje javanés tradicional",
   "other.initialConsultation": "Evaluación inicial",
-  "other.extendedConsultation": "Evaluación extendida",
+  "other.extendedConsultation": "Evaluación completa",
   "other.session30": "Sesión de 30 minutos",
   "other.session60": "Sesión de 60 minutos",
   "other.session90": "Sesión de 90 minutos",
@@ -108,19 +108,25 @@
    "nail.acrylicFill": "Service de uñas acrílicas",
    "hair.cut": "Corte de pelo",
    "barber.cut": "Corte de pelo",
-   "hair.blowdry": "Brushing"
+   "hair.blowdry": "Brushing",
+   "lash.classicFill": "Service de pestañas clásicas",
+   "nail.acrylicSet": "Uñas esculpidas en acrílico",
+   "nail.extensionRemoval": "Remoción de extensiones de uñas",
+   "barber.fade": "Corte degradé"
   },
   "CO": {
    "nail.gel": "Uñas semipermanentes",
-   "nail.acrylicFill": "Retoque de uñas acrílicas"
+   "nail.acrylicFill": "Retoque de uñas acrílicas",
+   "esthetician.consultation": "Valoración facial",
+   "tattoo.consultation": "Valoración de micropigmentación",
+   "other.initialConsultation": "Valoración inicial",
+   "other.extendedConsultation": "Valoración completa"
   },
   "CL": {
    "nail.gel": "Manicure permanente",
    "makeup.event": "Maquillaje de fiesta",
-   "hair.blowdry": "Brushing"
-  },
-  "PE": {
-   "esthetician.express": "Facial básico"
+   "hair.blowdry": "Brushing",
+   "lash.classicFill": "Mantención de pestañas clásicas"
   }
  },
  "retired": {

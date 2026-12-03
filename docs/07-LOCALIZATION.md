@@ -815,6 +815,31 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 
 `scripts/check-strings.py` checks the username words, the Settings names and *caracteres*.
 
+### 4.12 Names of the suggested services (LANG-32, D-ONB-1, translator, decided 2026-12-03)
+
+- **A country's word is another word for the same service,** never a shorter, simpler or different one. The country
+  chooses the services and the language only names them, so a word that names another service would make the language
+  change the list. Out: AU *Manicure, No Colour*, ZA *Express Manicure*, PE *Facial básico*, hi *फ़ेस क्लीनअप*, tr *Klasik
+  Cilt Bakımı* and *Saç Bakımı*. In: AU and NZ *Regrowth Colour* and *Full-Head Foils*, IN *Global Hair Colour*.
+- **A language that one country speaks has no country words.** Its own names are already that country's.
+- **No name says who the client is** (LANG-01). Barber: it *Taglio capelli* and *Taglio bambini*, fr *Coupe de cheveux*, de
+  *Haarschnitt*. When hair and barber are both chosen, the barber's is ar *حلاقة الشعر* (never *قص شعر رجالي*).
+- **No health claim.** The New Zealand facial is *Purifying Facial* in every language, never *detox*. The key
+  `esthetician.detox` stays, because keys never change.
+- **No diagnosis.** A first talk is fr *Bilan de peau* (never *diagnostic*) and *Consultation* for the rest, es and es-MX
+  *Valoración* (CO too; AR, CL and PE *Evaluación*), pt *Avaliação*, tr *Ön Görüşme*, de *Beratung*.
+- **The trade's word is the one in the profession catalog.** Fill: it *Refill*, tr *Dolgu*, AR *Service*, CL *Mantención*.
+  Removal: tr *Söküm* (*Kalıcı Oje Çıkarma* stays). Gel polish: pt-PT *verniz gel*. Full color: hi *ग्लोबल हेयर कलर*. Fade: ar *فيد*.
+  Beard: id *Jenggot*. Lips: id *Sulam Bibir*. Massage: ar *مساج*, never *تدليك*.
+- **First touch-up** is "the first one", never a copy of *initial*: pt *Primeiro retoque*, es *Primer retoque*, id *Retouch
+  Pertama*, ar *جلسة الرتوش الأولى*.
+- **Powder brows** say permanent makeup where the short name could mean a tint: pt-PT, it and fr.
+- **pt-PT countries in a sentence:** *Espanha, França, Itália* with no article; the others keep theirs.
+- **fr "Create post"** stays *Créer une publication* beside Compare (LANG-29): the two buttons stack when they do not fit.
+
+`scripts/check-professions.sh` checks the country words, *detox*, the gendered names, *diagnostic*, and the tr, id and ar words.
+No native person has reviewed the names; every file stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, the category of its services, suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
@@ -825,7 +850,7 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 - **Language.** `service-names-<localization>.json` holds one name per service (48 characters at most). Two more lists: `regional` (a country that says it another way) and `sharedNames` (the wording used when two of her professions offer the same name, such as a haircut).
 - **Fallbacks, in this order.** A missing word: the country's own language, then English. An unknown country: the one closest to the app's language, then the United States.
 - **Keys.** One key per technique. A key is never used for something else: an old one becomes an alias or is retired.
-- **Check.** `scripts/check-professions.sh` runs on every test run; `--differences` prints what each country offers that others do not. Names other than the 15US and 15BR boards are drafts marked `needs_review`; no native person has reviewed them.
+- **Check.** `scripts/check-professions.sh` runs on every test run; `--differences` prints what each country offers that others do not. The rules for the words are in section 4.12. Every file stays `needs_review`: the copywriter and the translator agents went through the names, and no native person has.
 
 ## 6. Message templates
 
