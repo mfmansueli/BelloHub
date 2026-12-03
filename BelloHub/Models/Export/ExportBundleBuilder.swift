@@ -125,7 +125,7 @@ struct ExportBundleBuilder: Sendable {
             ExportEntry(name: "appointments.csv", data: appointmentsTable(snapshot).data),
             ExportEntry(name: "records.csv", data: recordsTable(snapshot).data),
             ExportEntry(name: "summary.pdf", data: pdf)
-        ] + accountEntries(snapshot)
+        ] + accountEntries(snapshot) + formEntries(snapshot)
         if contents.includesPhotos {
             let names = clientNames(snapshot)
             for (photo, data) in snapshot.photos {

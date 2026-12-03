@@ -232,13 +232,15 @@ final class FormLinkService {
             guard let stored = forms.version(version, of: formID), !stored.questions.isEmpty else {
                 throw .formUnavailable
             }
+            let used: CustomForm
             do {
-                try await forms.markUsed(formID: formID, version: version)
+                // As it was locked: her other iPhone may have corrected it since it was read here.
+                used = try await forms.markUsed(formID: formID, version: version)
             } catch {
                 throw .vaultUnavailable
             }
-            return Draft(target: target, title: stored.title, details: stored.details,
-                         questionCount: stored.questions.count)
+            return Draft(target: target, title: used.title, details: used.details,
+                         questionCount: used.questions.count)
         }
     }
 

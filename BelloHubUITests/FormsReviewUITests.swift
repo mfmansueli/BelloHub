@@ -40,7 +40,7 @@ final class FormsReviewUITests: XCTestCase {
                 save(app, "library-\(mode)-\(locale)")
                 app.tapButton("forms.createButton")
                 _ = app.buttons["formsNew.blank"].waitToExist(timeout: 5)
-                save(app, "new-form-\(mode)-\(locale)")
+                saveOnePage(app, "new-form-\(mode)-\(locale)")
                 app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
                 _ = app.buttons["formsNew.blank"].waitToVanish(timeout: 5)
 
@@ -63,7 +63,7 @@ final class FormsReviewUITests: XCTestCase {
                 save(app, "library-free-\(mode)-\(locale)")
                 app.tapButton("forms.createButton")
                 _ = app.buttons["formsPro.seePlans"].waitToExist(timeout: 5)
-                save(app, "pro-sheet-\(mode)-\(locale)")
+                saveOnePage(app, "pro-sheet-\(mode)-\(locale)")
                 app.terminate()
             }
         }
@@ -100,7 +100,7 @@ final class FormsReviewUITests: XCTestCase {
         if app.scrollUntilExists(app.buttons["formReview.compareRow"]) {
             app.tapButton("formReview.compareRow")
             _ = app.element("formReview.compare").waitToExist(timeout: 5)
-            save(app, "review-compare-\(suffix)")
+            saveOnePage(app, "review-compare-\(suffix)")
             app.tapButton("formReview.compare.close")
         }
         if app.scrollUntilExists(app.element("formReview.answers")) {
@@ -155,7 +155,13 @@ final class FormsReviewUITests: XCTestCase {
     }
 
     private func save(_ app: XCUIApplication, _ name: String) {
-        let file = "\(device)-\(name)\(isAX3 ? "-ax3" : "")"
-        app.savePages(file, in: folder)
+        app.savePages(fileName(name), in: folder)
     }
+
+    /// For a menu or a half-height sheet: the drags that turn the pages would close it.
+    private func saveOnePage(_ app: XCUIApplication, _ name: String) {
+        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(fileName(name)).png"))
+    }
+
+    private func fileName(_ name: String) -> String { "\(device)-\(name)\(isAX3 ? "-ax3" : "")" }
 }

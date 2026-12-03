@@ -92,6 +92,38 @@ struct FormsServiceTests {
         #expect(await repository.customForms().map(\.version) == [1, 2])
     }
 
+    @Test("A version her other iPhone saved meanwhile is never replaced by a draft begun before it")
+    func savedMeanwhile() async throws {
+        let repository = InMemoryClientRecordRepository()
+        let service = makeService(repository: repository)
+        try await service.save(makeSkinForm())
+        var theirs = makeSkinForm(version: 2)
+        theirs.title = "Written on the other iPhone"
+        try await repository.save(theirs)
+        var draft = makeSkinForm()
+        draft.title = "Written here"
+        let outcome = try await service.save(draft, basedOn: 1)
+        #expect(outcome.form.version == 3)
+        let stored = await repository.customForms()
+        #expect(stored.map(\.version) == [1, 2, 3] && stored[1] == theirs)
+    }
+
+    @Test("Sending, archiving or saving starts from what her other iPhone left in the vault")
+    func freshBeforeWriting() async throws {
+        let repository = InMemoryClientRecordRepository()
+        let service = makeService(repository: repository)
+        try await service.save(makeSkinForm())
+        var corrected = makeSkinForm()
+        corrected.title = "Corrected there"
+        try await repository.save(corrected)
+        #expect(try await service.markUsed(formID: makeID(1), version: 1).title == "Corrected there")
+        try await repository.save(CustomFormRules.archived(makeSkinForm(usedAt: formsNow), at: formsNow))
+        var draft = makeSkinForm()
+        draft.questions.removeLast()
+        #expect(try await service.save(draft, basedOn: 1).form.isArchived)
+        #expect(service.active.isEmpty)
+    }
+
     @Test("Marking a version used keeps its first date")
     func markUsed() async throws {
         let service = makeService()

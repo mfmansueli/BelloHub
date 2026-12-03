@@ -31,12 +31,19 @@ final class ClientMergeViewModel {
     private let vault: VaultService
     private let profile: ProfileService
     private let toasts: ToastService?
+    private let formLinks: FormLinkService?
+    private let formResponses: FormResponseService?
 
-    init(keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil) {
+    init(
+        keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil,
+        formLinks: FormLinkService? = nil, formResponses: FormResponseService? = nil
+    ) {
         self.keptID = keptID
         self.vault = vault
         self.profile = profile
         self.toasts = toasts
+        self.formLinks = formLinks
+        self.formResponses = formResponses
     }
 
     // MARK: - Derived
@@ -99,6 +106,9 @@ final class ClientMergeViewModel {
             try await repository.mergeClient(
                 keeping: keptID, merging: other.id, takingFromMerged: takingFromMerged
             )
+            // The other profile's links and answers are this client's now.
+            formLinks?.reload()
+            formResponses?.reload()
             toasts?.showOnReturn(Self.text(merged: true))
             didMerge = true
         } catch {

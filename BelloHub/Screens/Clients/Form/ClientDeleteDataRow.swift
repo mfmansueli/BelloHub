@@ -42,6 +42,8 @@ struct ClientDeleteDataRow: View {
             Text(dialogMessage)
         }
         .alert(Text("clientEdit.deleteData.error"), isPresented: $failed) {
+            Button(action: delete) { Text("clientProfile.error.retry") }
+                .accessibilityIdentifier("clientEdit.deleteDataRetryButton")
             Button(role: .cancel) {} label: { Text("common.close") }
         } message: {
             Text("clientEdit.deleteData.errorMessage")

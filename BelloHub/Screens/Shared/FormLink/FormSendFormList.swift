@@ -19,7 +19,7 @@ struct FormSendFormList: View {
 
     @ViewBuilder
     private var list: some View {
-        if viewModel.choices.isEmpty {
+        if viewModel.choices.isEmpty, !viewModel.formsFailed {
             InlineNotice(style: .info, title: "formSend.empty.title", message: "formSend.empty.message")
                 .accessibilityIdentifier("formSend.empty")
         }

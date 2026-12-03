@@ -94,10 +94,33 @@ extension CustomFormRules {
 
     // MARK: - Archive
 
-    /// Archived or brought back. Content, versions, answers and links stay as they are.
-    static func archived(_ form: CustomForm, at date: Date?) -> CustomForm {
+    /// Archived. Content, versions, answers and links stay as they are.
+    static func archived(_ form: CustomForm, at date: Date) -> CustomForm {
         var updated = form
         updated.archivedAt = date
+        updated.archiveChangedAt = date
         return updated
+    }
+
+    /// Brought back. Never dated before the archiving it undoes, even when another iPhone's clock is ahead.
+    static func restored(_ form: CustomForm, at date: Date) -> CustomForm {
+        var updated = form
+        updated.archivedAt = nil
+        updated.archiveChangedAt = max(date, archiveDate(of: form))
+        return updated
+    }
+
+    /// `form` with the archive state that changed last, its own or `other`'s: a copy made before she archived the form
+    /// never brings it back, and one made before she brought it back never archives it again.
+    static func takingArchive(of other: CustomForm, into form: CustomForm) -> CustomForm {
+        guard archiveDate(of: other) > archiveDate(of: form) else { return form }
+        var updated = form
+        updated.archivedAt = other.archivedAt
+        updated.archiveChangedAt = other.archiveChangedAt
+        return updated
+    }
+
+    private static func archiveDate(of form: CustomForm) -> Date {
+        form.archiveChangedAt ?? form.archivedAt ?? .distantPast
     }
 }

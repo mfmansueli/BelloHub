@@ -78,6 +78,31 @@ struct ClientMergeViewModelTests {
         #expect(stored.email == "ana@other.com", "a value only one profile has is kept without asking")
     }
 
+    @Test("After a merge the other profile's links and answers are read again as this client's")
+    func formsFollowTheMerge() async throws {
+        let kept = makeListedClient(name: "Ana Costa")
+        let other = makeListedClient(name: "Ana C.")
+        let world = try await makeWorld(with: [kept, other])
+        try await world.repository.save(makeFormLink(clientID: other.id))
+        _ = try await world.repository.importFormResponse(makeFormResponse(clientID: other.id))
+        let links = FormLinkService(
+            vault: world.vault, inbox: FakeInboxRepository(), queue: nil, now: { formsNow }
+        )
+        let responses = FormResponseService(vault: world.vault, now: { formsNow })
+        await links.load()
+        await responses.load()
+        #expect(links.links.map(\.clientID) == [other.id] && responses.newResponses.map(\.clientID) == [other.id])
+        let model = ClientMergeViewModel(
+            keptID: kept.id, vault: world.vault, profile: world.profile, formLinks: links, formResponses: responses
+        )
+        await model.load()
+
+        await model.mergeAsync(other)
+
+        #expect(await Wait.untilMain { links.links.map(\.clientID) == [kept.id] })
+        #expect(await Wait.untilMain { responses.newResponses.map(\.clientID) == [kept.id] })
+    }
+
     @Test("Choosing another profile forgets the answers given for the first one")
     func answersFollowTheChosenProfile() async throws {
         let kept = makeListedClient(name: "Ana Costa", phone: "+5511981234410")

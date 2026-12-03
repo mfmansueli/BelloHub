@@ -50,6 +50,7 @@ struct ExportAllContentView: View {
                 staticRow("export.include.appointments", "export.include.appointments.subtitle")
                 staticRow("export.include.records", "export.include.records.subtitle")
                 staticRow("export.include.health", "export.include.health.subtitle")
+                staticRow("more.row.forms", "export.include.forms.subtitle")
                 staticRow("export.include.business", "export.include.business.subtitle")
                 ToggleRow(
                     title: String(interface: LocalizedStringResource("export.include.photos")),
