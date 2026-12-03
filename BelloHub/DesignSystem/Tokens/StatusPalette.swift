@@ -7,8 +7,8 @@ import SwiftUI
 
 /// Area-specific colors for appointment and client status, kept out of `Palette` so the core
 /// tokens stay small. One tone table for every status of the app (D140b, DESIGN.md "Status tones"): finished is
-/// `completed` (neutral), a finalized record is `finalized` (green, with its check) and a closed one `locked`, a
-/// window still open ("Editable until") is `info`, what waits for her is `pending` (warning), what went wrong or was
+/// `completed` (neutral), a finalized record is `finalized` (green, with its check) and a closed one `locked`, one
+/// she can still change ("Editable until") `editable` (neutral), another window still open `info`, what waits for her is `pending` (warning), what went wrong or was
 /// lost is `attention` (critical), and a good outcome is `confirmed`.
 enum StatusPalette {
     static let confirmed = StatusStyle(
@@ -20,10 +20,14 @@ enum StatusPalette {
     static let nextUp = StatusStyle(
         foreground: Palette.roseDeepText, background: Palette.roseWash, dot: Palette.rose, symbol: .nextUp
     )
-    /// Something still open for a while, with nothing to do about it yet: "Editable until tomorrow, 16:42" (D140b).
-    /// The slate `peach` family, as the approved prototype draws it.
+    /// Something still open for a while, with nothing to do about it yet: a form link sent. The slate `peach` family.
     static let info = StatusStyle(
         foreground: Palette.peachText, background: Palette.peachWash, dot: Palette.peach, symbol: .info
+    )
+    /// A record she can still change for some hours ("Editable until 17:20 tomorrow"): a quiet gray fact beside the
+    /// green "Finalized" (10Q, 10V, 13E). The grays are `completed`'s; only the symbol differs.
+    static let editable = StatusStyle(
+        foreground: Palette.neutralText, background: Palette.neutralWash, dot: Palette.ink3, symbol: .info
     )
     static let completed = StatusStyle(
         foreground: Palette.neutralText, background: Palette.neutralWash, dot: Palette.ink3, symbol: .check

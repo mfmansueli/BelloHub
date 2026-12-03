@@ -6,13 +6,21 @@
 import SwiftUI
 
 /// What a change does, shown before she confirms it (D126): the old value in a gray box, an arrow, and the new value in
-/// an outlined one. One component for every change that rewrites something she already has (a field updated from a
+/// a green one. One component for every change that rewrites something she already has (a field updated from a
 /// client's answer, a correction after 24 h, a saved answer renamed while in use) and for two moments of one thing (the
-/// points of two answers).
+/// points of two answers, `look: .outlined`, since neither is better than the other).
 ///
 /// The titles say which is which, so the arrow is decorative. An empty value, old or new, says "Empty" rather than
 /// nothing. Every text wraps between whole words: the boxes go one above the other when a word would not fit.
 struct BeforeAfterView: View {
+    /// How the second box draws.
+    enum AfterLook: Sendable {
+        /// The new value, read: on green (8L).
+        case change
+        /// A field she can type in, or two moments of one thing side by side: gray in an outline (12H, 6D).
+        case outlined
+    }
+
     /// The field's name ("Products and actives"); nil when the sheet already names it.
     var label: String?
     let before: String?
@@ -20,6 +28,7 @@ struct BeforeAfterView: View {
     /// What the boxes are called; nil says "Before" and "After".
     var beforeTitle: String?
     var afterTitle: String?
+    var look = AfterLook.change
 
     @Environment(\.locale) private var locale
 
@@ -44,11 +53,12 @@ struct BeforeAfterView: View {
                 beforeTitle: beforeTitle ?? LocalizedStringResource("beforeAfter.before").resolved(in: locale),
                 before: beforeText,
                 afterTitle: afterTitle ?? LocalizedStringResource("beforeAfter.after").resolved(in: locale),
-                afterText: afterText
+                afterText: afterText,
+                look: look
             ) {
                 Text(verbatim: afterText)
                     .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink)
+                    .foregroundStyle(look == .change ? Palette.sageText : Palette.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }

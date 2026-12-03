@@ -58,6 +58,7 @@ struct OptionChipsPicker: View {
     var showsTitle = true
 
     @State private var isAdding = false
+    @Environment(\.controlSize) private var controlSize
 
     /// What a long press on a chip offers (D137). The screen says which options are hers to manage and runs the kit's
     /// rename (before → after when the option is in use) and removal flows; Mais › Respostas salvas stays the place
@@ -77,11 +78,11 @@ struct OptionChipsPicker: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
             }
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+            FlowLayout(spacing: Spacing.sm, lineSpacing: lineSpacing, wrapsLongChildren: true) {
                 ForEach(options, id: \.self) { option in
                     managed(
                         Button { onTap(option) } label: { Text(verbatim: label(option)) }
-                            .buttonStyle(.belloOptionChip(selected: isSelected(option)))
+                            .buttonStyle(.belloChip(selected: isSelected(option)))
                             .accessibilityAddTraits(isSelected(option) ? .isSelected : [])
                             .accessibilityIdentifier(identifier(option)),
                         option: option
@@ -101,6 +102,9 @@ struct OptionChipsPicker: View {
             }
         }
     }
+
+    /// At the glove size the chips' own targets already keep the rows apart.
+    private var lineSpacing: CGFloat { controlSize >= .large ? 0 : Spacing.sm }
 
     /// The chip with Rename and Delete from the list on a long press and as VoiceOver actions, when she may manage it.
     @ViewBuilder

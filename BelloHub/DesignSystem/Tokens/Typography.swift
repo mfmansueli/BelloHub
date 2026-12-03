@@ -28,7 +28,7 @@ enum Typography {
     // MARK: DM Sans (interface)
 
     /// A section's title: only `SectionHeader` uses it (D139a; `check-ui-patterns.py` rule 11).
-    static let section = sans(20, relativeTo: .title3, weight: .semibold)
+    static let section = sans(18, relativeTo: .title3, weight: .semibold)
     /// The one line of a card or a sheet that stands out at the section's size without being a header: a price in a
     /// plan tile, the highlighted visit's service, a read-only name at the top of a sheet (D139a).
     static let emphasis = sans(20, relativeTo: .title3, weight: .semibold)

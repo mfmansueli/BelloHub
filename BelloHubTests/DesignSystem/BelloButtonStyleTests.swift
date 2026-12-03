@@ -14,8 +14,8 @@ import Testing
 @Suite("BelloButtonStyle")
 struct BelloButtonStyleTests {
     private static let levels: [BelloButtonStyle] = [
-        .belloPrimary, .belloSecondary, .belloTertiary, .belloLink, .belloOnHero, .belloDestructive,
-        .belloDestructiveConfirm
+        .belloPrimary, .belloSecondary, .belloTertiary, .belloLink, .belloOnHero, .belloOnHeroPrimary,
+        .belloDestructive, .belloDestructiveConfirm
     ]
 
     private func makeButton(

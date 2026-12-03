@@ -68,7 +68,7 @@ struct ToggleRow: View {
     private var words: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             titleText
-                .font(isOn ? Typography.bodyStrong : Typography.body)
+                .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
