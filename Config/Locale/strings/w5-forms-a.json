@@ -17,18 +17,18 @@
   [
    "forms.intro",
    "Mais › Forms: the one line under the title (the title can't say that a form is made once and reused)",
-   "Create once, send to any client.",
-   "Crie uma vez e envie para qualquer cliente.",
-   "Crie uma vez e envie a qualquer cliente.",
-   "Créalo una vez y envíalo a cualquier cliente.",
-   "Créalo una vez y envíalo a cualquier cliente.",
-   "Crealo una volta e invialo a qualsiasi cliente.",
-   "Créez-le une fois, envoyez-le à n’importe quel client.",
-   "Einmal erstellen, beliebig oft senden.",
-   "Bir kez oluşturun, her müşteriye gönderin.",
-   "Buat sekali, kirim ke klien mana pun.",
-   "एक बार बनाएँ, किसी भी क्लाइंट को भेजें।",
-   "يُنشأ مرة واحدة ويُرسل إلى أي عميل."
+   "You build it once. Clients answer by the link.",
+   "Você monta uma vez. O cliente responde pelo link.",
+   "Cria uma vez. O cliente responde pelo link.",
+   "Lo armas una vez. El cliente responde por el enlace.",
+   "Lo creas una vez. El cliente responde por el enlace.",
+   "Lo crei una volta. Il cliente risponde dal link.",
+   "Vous le créez une fois. Le client répond par le lien.",
+   "Einmal erstellen. Geantwortet wird über den Link.",
+   "Bir kez hazırlarsınız. Müşteri bağlantıdan yanıtlar.",
+   "Buat sekali. Klien menjawab lewat tautan.",
+   "एक बार बनाएँ। क्लाइंट लिंक से जवाब देते हैं।",
+   "يُنشأ مرة واحدة، ويجيب العميل عبر الرابط."
   ],
   [
    "forms.section.yours",
@@ -479,18 +479,18 @@
   [
    "formBuilder.title",
    "Navigation title of the form builder; keep it one word",
-   "Form",
-   "Formulário",
-   "Formulário",
-   "Formulario",
-   "Formulario",
-   "Modulo",
-   "Formulaire",
-   "Formular",
-   "Form",
-   "Formulir",
-   "फ़ॉर्म",
-   "النموذج"
+   "Build form",
+   "Montar",
+   "Montar",
+   "Armar formulario",
+   "Crear formulario",
+   "Crea modulo",
+   "Créer le formulaire",
+   "Formular bauen",
+   "Form hazırla",
+   "Susun formulir",
+   "फ़ॉर्म बनाएँ",
+   "إعداد النموذج"
   ],
   [
    "formBuilder.field.title",
@@ -1183,18 +1183,18 @@
   [
    "formQuestion.section.answersValues",
    "Label above the answers when the form adds up points",
-   "Answers and values",
-   "Respostas e valores",
-   "Respostas e valores",
-   "Respuestas y valores",
-   "Respuestas y valores",
-   "Risposte e valori",
-   "Réponses et valeurs",
-   "Antworten und Werte",
-   "Yanıtlar ve değerler",
-   "Jawaban dan nilai",
+   "Answers and points",
+   "Respostas e pontos",
+   "Respostas e pontos",
+   "Respuestas y puntos",
+   "Respuestas y puntos",
+   "Risposte e punti",
+   "Réponses et points",
+   "Antworten und Punkte",
+   "Yanıtlar ve puanlar",
+   "Jawaban dan poin",
    "जवाब और अंक",
-   "الإجابات والقيم"
+   "الإجابات والنقاط"
   ],
   [
    "formQuestion.answer.prompt",
@@ -1295,18 +1295,18 @@
   [
    "formQuestion.values.hint",
    "Footer when values are shown (privacy: the client never sees values)",
-   "You set each value, from 0. Clients see only the answers.",
-   "Você define cada valor, a partir de 0. O cliente vê só as respostas.",
-   "Cada valor é definido por si, a partir de 0. O cliente só vê as respostas.",
-   "Tú defines cada valor, desde 0. El cliente solo ve las respuestas.",
-   "Tú defines cada valor, desde 0. El cliente solo ve las respuestas.",
-   "Ogni valore lo decidi tu, da 0. Il cliente vede solo le risposte.",
-   "Vous fixez chaque valeur, à partir de 0. Le client ne voit que les réponses.",
-   "Du legst jeden Wert fest, ab 0. Die Kundschaft sieht nur die Antworten.",
-   "Her değeri 0’dan başlayarak siz belirlersiniz. Müşteri yalnızca yanıtları görür.",
-   "Kamu yang menentukan tiap nilai, mulai dari 0. Klien hanya melihat jawabannya.",
-   "हर अंक आप तय करते हैं, 0 से शुरू। क्लाइंट सिर्फ़ जवाब देखते हैं।",
-   "تُحدَّد كل قيمة بدءًا من 0، ولا يرى العميل سوى الإجابات."
+   "Clients see only the answers, never the points.",
+   "O cliente vê só as respostas, nunca os pontos.",
+   "O cliente só vê as respostas, nunca os pontos.",
+   "El cliente solo ve las respuestas, nunca los puntos.",
+   "El cliente solo ve las respuestas, nunca los puntos.",
+   "Il cliente vede solo le risposte, mai i punti.",
+   "Le client ne voit que les réponses, jamais les points.",
+   "Die Kundschaft sieht nur die Antworten, nie die Punkte.",
+   "Müşteri yalnızca yanıtları görür, puanları asla.",
+   "Klien hanya melihat jawaban, bukan poinnya.",
+   "क्लाइंट सिर्फ़ जवाब देखते हैं, अंक कभी नहीं।",
+   "لا يرى العميل سوى الإجابات، ولا يرى النقاط أبدًا."
   ],
   [
    "formQuestion.values.noPoints",
@@ -1552,55 +1552,55 @@
    "formIndicator.ranges.hint",
    "Help under Ranges; the number is the most the answers can add up to with today's values (the range headers already show where each starts and that the last is \"or more\")",
    {
-    "one": "The answers add up to %lld point at most.",
-    "other": "The answers add up to %lld points at most."
+    "one": "The answers add up to %lld point at most. You name each range. Only you see them.",
+    "other": "The answers add up to %lld points at most. You name each range. Only you see them."
    },
    {
-    "one": "As respostas somam no máximo %lld ponto.",
-    "other": "As respostas somam no máximo %lld pontos."
+    "one": "As respostas somam no máximo %lld ponto. Você dá o nome de cada faixa. Só você vê.",
+    "other": "As respostas somam no máximo %lld pontos. Você dá o nome de cada faixa. Só você vê."
    },
    {
-    "one": "As respostas somam, no máximo, %lld ponto.",
-    "other": "As respostas somam, no máximo, %lld pontos."
+    "one": "As respostas somam, no máximo, %lld ponto. Cada intervalo tem o nome que lhe der. Só visível para si.",
+    "other": "As respostas somam, no máximo, %lld pontos. Cada intervalo tem o nome que lhe der. Só visível para si."
    },
    {
-    "one": "Las respuestas suman como máximo %lld punto.",
-    "other": "Las respuestas suman como máximo %lld puntos."
+    "one": "Las respuestas suman como máximo %lld punto. Tú le pones nombre a cada rango. Solo tú los ves.",
+    "other": "Las respuestas suman como máximo %lld puntos. Tú le pones nombre a cada rango. Solo tú los ves."
    },
    {
-    "one": "Las respuestas suman como máximo %lld punto.",
-    "other": "Las respuestas suman como máximo %lld puntos."
+    "one": "Las respuestas suman como máximo %lld punto. Tú pones nombre a cada tramo. Solo los ves tú.",
+    "other": "Las respuestas suman como máximo %lld puntos. Tú pones nombre a cada tramo. Solo los ves tú."
    },
    {
-    "one": "Le risposte arrivano al massimo a %lld punto.",
-    "other": "Le risposte arrivano al massimo a %lld punti."
+    "one": "Le risposte arrivano al massimo a %lld punto. Il nome di ogni fascia lo scegli tu. Le vedi solo tu.",
+    "other": "Le risposte arrivano al massimo a %lld punti. Il nome di ogni fascia lo scegli tu. Le vedi solo tu."
    },
    {
-    "one": "Les réponses totalisent %lld point au maximum.",
-    "other": "Les réponses totalisent %lld points au maximum."
+    "one": "Les réponses totalisent %lld point au maximum. Vous nommez chaque tranche. Visible par vous uniquement.",
+    "other": "Les réponses totalisent %lld points au maximum. Vous nommez chaque tranche. Visible par vous uniquement."
    },
    {
-    "one": "Die Antworten ergeben höchstens %lld Punkt.",
-    "other": "Die Antworten ergeben höchstens %lld Punkte."
+    "one": "Die Antworten ergeben höchstens %lld Punkt. Du benennst jeden Bereich. Nur du siehst sie.",
+    "other": "Die Antworten ergeben höchstens %lld Punkte. Du benennst jeden Bereich. Nur du siehst sie."
    },
    {
-    "one": "Yanıtlar en fazla %lld puan eder.",
-    "other": "Yanıtlar en fazla %lld puan eder."
+    "one": "Yanıtlar en fazla %lld puan eder. Her aralığa siz ad verirsiniz. Yalnızca siz görürsünüz.",
+    "other": "Yanıtlar en fazla %lld puan eder. Her aralığa siz ad verirsiniz. Yalnızca siz görürsünüz."
    },
    {
-    "other": "Total jawaban maksimal %lld poin."
+    "other": "Total jawaban maksimal %lld poin. Kamu yang memberi nama tiap rentang. Hanya kamu yang melihatnya."
    },
    {
-    "one": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं।",
-    "other": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं।"
+    "one": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं। हर रेंज का नाम आप रखते हैं। सिर्फ़ आप देखते हैं।",
+    "other": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं। हर रेंज का नाम आप रखते हैं। सिर्फ़ आप देखते हैं।"
    },
    {
-    "zero": "لا تضيف الإجابات أي نقاط بعد.",
-    "one": "مجموع الإجابات نقطة واحدة كحد أقصى.",
-    "two": "مجموع الإجابات نقطتان كحد أقصى.",
-    "few": "مجموع الإجابات %lld نقاط كحد أقصى.",
-    "many": "مجموع الإجابات %lld نقطة كحد أقصى.",
-    "other": "مجموع الإجابات %lld نقطة كحد أقصى."
+    "zero": "لا تضيف الإجابات أي نقاط بعد. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "one": "مجموع الإجابات نقطة واحدة كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "two": "مجموع الإجابات نقطتان كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "few": "مجموع الإجابات %lld نقاط كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "many": "مجموع الإجابات %lld نقطة كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "other": "مجموع الإجابات %lld نقطة كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك."
    }
   ],
   [
@@ -2136,18 +2136,18 @@
   [
    "forms.moreRow.subtitle",
    "Subtitle under the More row Forms (replaces more.row.forms.subtitle): her own forms and the health form; one line on an iPhone SE, so <= 32 characters; glossary: form, health form",
-   "Your forms and the health form",
-   "Formulários e ficha de saúde",
-   "Formulários e ficha de saúde",
-   "Formularios y ficha de salud",
-   "Formularios y ficha de salud",
-   "Moduli e scheda sanitaria",
-   "Formulaires et fiche santé",
-   "Formulare, Gesundheitsfragebogen",
-   "Formlarınız ve sağlık formu",
-   "Formulirmu & formulir kesehatan",
-   "आपके फ़ॉर्म और स्वास्थ्य फ़ॉर्म",
-   "نماذجك والاستمارة الصحية"
+   "Clients answer by a link",
+   "O cliente responde por um link",
+   "O cliente responde por um link",
+   "El cliente responde por un enlace",
+   "El cliente responde por un enlace",
+   "Il cliente risponde da un link",
+   "Le client répond par un lien",
+   "Antworten kommen über einen Link",
+   "Müşteri bağlantıdan yanıtlar",
+   "Klien menjawab lewat tautan",
+   "क्लाइंट लिंक से जवाब देते हैं",
+   "يجيب العميل عبر رابط"
   ]
  ]
 }

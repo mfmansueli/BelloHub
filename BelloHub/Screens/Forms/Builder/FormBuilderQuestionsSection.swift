@@ -50,7 +50,7 @@ struct FormBuilderQuestionsSection: View {
             if viewModel.canAddQuestion, !viewModel.isReadOnly { addRow }
         }
         .removalDialog(
-            $removal, anchor: .removalRow { (question: CustomFormQuestion) in question.id },
+            $removal, anchor: .row { (request: RemovalRequest<CustomFormQuestion>) in request.item.id },
             title: { _, _ in Text("formQuestion.delete.confirm") },
             identifier: "formBuilder.deleteConfirm", onConfirm: { question, _ in viewModel.deleteQuestion(question.id) }
         )

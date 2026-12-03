@@ -64,7 +64,10 @@ struct FormIndicatorEditorSheet: View {
                         StatusLine(
                             text: Text(LocalizedStringResource(
                                 "formIndicator.ranges.hint",
-                                defaultValue: "The answers add up to \(maxPoints) points at most."
+                                defaultValue: """
+                                The answers add up to \(maxPoints) points at most. You name each range. \
+                                Only you see them.
+                                """
                             )),
                             icon: .lock
                         )

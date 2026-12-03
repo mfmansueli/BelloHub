@@ -47,7 +47,7 @@ struct FormsLibraryList: View {
                 $viewModel.archiving, anchor: .row, openLinks: viewModel.openLinks, onConfirm: viewModel.archive
             )
             .removalDialog(
-                $viewModel.discarding, anchor: .removalRow { (draft: CustomFormDraft) in draft.id },
+                $viewModel.discarding, anchor: .row { (request: RemovalRequest<CustomFormDraft>) in request.item.id },
                 title: { _, _ in Text("forms.draft.discardTitle") },
                 message: { _, _ in Text("forms.draft.discardMessage") },
                 identifier: "forms.draft.discard.confirm",

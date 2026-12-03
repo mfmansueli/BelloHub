@@ -808,7 +808,7 @@
   [
    "formLink.cancel",
    "Link status: destructive button. Stops the link so it can no longer be answered (not an appointment cancellation).",
-   "Cancel link",
+   "Turn off link",
    "Desativar link",
    "Desativar link",
    "Desactivar enlace",
@@ -816,10 +816,10 @@
    "Disattiva link",
    "Désactiver le lien",
    "Link deaktivieren",
-   "Bağlantıyı iptal et",
+   "Bağlantıyı kapat",
    "Nonaktifkan tautan",
-   "लिंक रद्द करें",
-   "إلغاء الرابط"
+   "लिंक बंद करें",
+   "إيقاف الرابط"
   ],
   [
    "formLink.cancel.confirmTitle",
