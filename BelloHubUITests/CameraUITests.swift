@@ -5,7 +5,7 @@
 
 import XCTest
 
-/// The camera of "Log visit" (D143) with the scripted camera (`-uiCamera scripted`, its measures from
+/// The camera of "Register visit" (D143) with the scripted camera (`-uiCamera scripted`, its measures from
 /// `-uiCameraState`): the kind chosen for her, the After matched to its Before, the earlier photo over the picture,
 /// the review, and the states the iPhone measures. Simulators have no camera, so a real one is checked on an iPhone
 /// by hand.

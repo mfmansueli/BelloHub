@@ -38,7 +38,7 @@ struct FormLinkStepsList: View {
             return words("formLink.step.notSent.detail")
         case .waiting:
             return String(localized: LocalizedStringResource(
-                "formLink.step.waiting.where", defaultValue: "It shows here and in \(firstName)'s record"
+                "formLink.step.waiting.where", defaultValue: "The answer shows here and in \(firstName)'s record"
             ).localized(in: locale))
         case .waitingToEnd:
             return String(localized: LocalizedStringResource(

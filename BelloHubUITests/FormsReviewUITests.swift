@@ -11,7 +11,7 @@ import XCTest
 /// plan skips it: TEST_RUNNER_SCREENSHOT_DIR=<folder> TEST_RUNNER_SCREENSHOT_LOCALES=pt-BR,en,de,ar
 /// scripts/test.sh only BelloHubUITests/FormsReviewUITests. TEST_RUNNER_SCREENSHOT_AX3=1 shoots at AX3 (named -ax3);
 /// TEST_RUNNER_SCREENSHOT_DEVICE prefixes the names. FORMS-C adds the answer review (top, result, comparison, answers
-/// and the Remember always sheet) on the seeded client's new answer (`-uiFormAnswers`).
+/// and the Always remember sheet) on the seeded client's new answer (`-uiFormAnswers`).
 @MainActor
 final class FormsReviewUITests: XCTestCase {
     private var folder = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)

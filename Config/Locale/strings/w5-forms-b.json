@@ -66,7 +66,7 @@
    "formSend.choice.health",
    "The health form's name in the Send form list, in the link's summary and on the link (glossary 'health form'; same words as health.consent.healthForm).",
    "Health form",
-   "Ficha de saúde",
+   "Formulário de saúde",
    "Ficha de saúde",
    "Ficha de salud",
    "Ficha de salud",
@@ -233,7 +233,7 @@
    "formSend.empty.message",
    "Send form empty notice: where to set up the health form. 'More, Forms' are the More tab and its Forms row (more.row.forms): keep those names exactly as the app shows them.",
    "Set up your health form in More, Forms.",
-   "Configure sua ficha de saúde em Mais, Formulários.",
+   "Configure seu formulário de saúde em Mais, Formulários.",
    "Configure a sua ficha de saúde em Mais, Formulários.",
    "Configura tu ficha de salud en Más, Formularios.",
    "Configura tu ficha de salud en Más, Formularios.",
@@ -313,7 +313,7 @@
    "formSend.error.noHealthForm",
    "Send form sheet error line: she chose the health form but has not set it up. 'More, Forms' = the More tab and its Forms row, as the app names them.",
    "Set up your health form in More, Forms first.",
-   "Configure primeiro sua ficha de saúde em Mais, Formulários.",
+   "Configure primeiro seu formulário de saúde em Mais, Formulários.",
    "Configure primeiro a sua ficha de saúde em Mais, Formulários.",
    "Primero configura tu ficha de salud en Más, Formularios.",
    "Primero configura tu ficha de salud en Más, Formularios.",
@@ -518,22 +518,6 @@
    "خاص بـ %@ فقط: إجابة واحدة تُحفظ في سجل العميل."
   ],
   [
-   "formLink.footnote",
-   "Link status footnote (honesty): creating the link sends nothing; the client gets it only when she shares it, and Bello Hub cannot know whether her message was delivered or read. %1$@ = the client's first name.",
-   "Creating the link sends nothing: %1$@ gets it only when you share it. Bello Hub doesn't know if the message was delivered or read.",
-   "Criar o link não envia nada: ele só chega a %1$@ quando você compartilhar. O Bello Hub não sabe se a mensagem foi entregue ou lida.",
-   "Criar o link não envia nada: só chega a %1$@ quando o partilhar. O Bello Hub não sabe se a mensagem foi entregue ou lida.",
-   "Crear el enlace no envía nada: le llega a %1$@ solo cuando lo compartes. Bello Hub no sabe si el mensaje se entregó o se leyó.",
-   "Crear el enlace no envía nada: a %1$@ solo le llega cuando lo compartes. Bello Hub no sabe si el mensaje se ha entregado o leído.",
-   "Creare il link non invia nulla: arriva a %1$@ solo quando lo condividi. Bello Hub non sa se il messaggio è stato consegnato o letto.",
-   "Créer le lien n’envoie rien : %1$@ le reçoit seulement quand vous le partagez. Bello Hub ne sait pas si le message a été remis ou lu.",
-   "Beim Erstellen wird nichts gesendet: %1$@ bekommt den Link erst, wenn du ihn teilst. Bello Hub weiß nicht, ob die Nachricht zugestellt oder gelesen wurde.",
-   "Bağlantıyı oluşturmak hiçbir şey göndermez; %1$@ bağlantıyı ancak siz paylaşınca alır. Bello Hub mesajın iletilip iletilmediğini ya da okunup okunmadığını bilemez.",
-   "Membuat tautan tidak mengirim apa pun: %1$@ baru menerimanya saat kamu membagikannya. Bello Hub tidak tahu apakah pesan sudah terkirim atau dibaca.",
-   "लिंक बनाने से कुछ नहीं भेजा जाता: %1$@ को यह तभी मिलता है जब आप इसे शेयर करते हैं। Bello Hub को पता नहीं चलता कि मैसेज पहुँचा या पढ़ा गया।",
-   "إنشاء الرابط لا يرسل شيئًا: لا يصل إلى %1$@ إلا عند مشاركته. لا يعرف Bello Hub إن كانت الرسالة قد وصلت أو قُرئت."
-  ],
-  [
    "formLink.step.created",
    "Link history line: the link was made. A date line follows ('Today · 14:30').",
    "Link created",
@@ -696,7 +680,7 @@
   [
    "formLink.cancel.confirmTitle",
    "Confirmation dialog title before cancelling the link.",
-   "Cancel this link?",
+   "Turn off this link?",
    "Desativar este link?",
    "Desativar este link?",
    "¿Desactivar este enlace?",
@@ -704,10 +688,10 @@
    "Disattivare questo link?",
    "Désactiver ce lien ?",
    "Diesen Link deaktivieren?",
-   "Bu bağlantı iptal edilsin mi?",
+   "Bu bağlantı kapatılsın mı?",
    "Nonaktifkan tautan ini?",
-   "यह लिंक रद्द करें?",
-   "إلغاء هذا الرابط؟"
+   "यह लिंक बंद करें?",
+   "إيقاف هذا الرابط؟"
   ],
   [
    "formLink.cancel.confirmMessage",
@@ -728,7 +712,7 @@
   [
    "formLink.cancel.confirm",
    "Confirmation dialog: destructive action (same words as formLink.cancel).",
-   "Cancel link",
+   "Turn off link",
    "Desativar link",
    "Desativar link",
    "Desactivar enlace",
@@ -736,10 +720,10 @@
    "Disattiva link",
    "Désactiver le lien",
    "Link deaktivieren",
-   "Bağlantıyı iptal et",
+   "Bağlantıyı kapat",
    "Nonaktifkan tautan",
-   "लिंक रद्द करें",
-   "إلغاء الرابط"
+   "लिंक बंद करें",
+   "إيقاف الرابط"
   ],
   [
    "formLink.cancel.keep",
@@ -792,7 +776,7 @@
   [
    "formLink.gone.message",
    "Empty state line: why the link is gone (cancelled on another device, or the client's data deleted).",
-   "It was canceled on another device, or the client's data was deleted.",
+   "It was turned off on another device, or the client's data was deleted.",
    "Ele foi desativado em outro aparelho ou os dados do cliente foram excluídos.",
    "Foi desativado noutro dispositivo ou os dados do cliente foram eliminados.",
    "Se desactivó en otro dispositivo o se eliminaron los datos del cliente.",
@@ -800,10 +784,10 @@
    "È stato disattivato su un altro dispositivo, oppure i dati del cliente sono stati eliminati.",
    "Il a été désactivé sur un autre appareil, ou les données du client ont été supprimées.",
    "Der Link wurde auf einem anderen Gerät deaktiviert, oder die Daten der Person wurden gelöscht.",
-   "Başka bir cihazda iptal edildi ya da müşterinin verileri silindi.",
+   "Başka bir cihazda kapatıldı ya da müşterinin verileri silindi.",
    "Tautan dinonaktifkan di perangkat lain, atau data klien sudah dihapus.",
-   "इसे किसी दूसरे डिवाइस पर रद्द किया गया, या क्लाइंट का डेटा हटा दिया गया।",
-   "أُلغي من جهاز آخر، أو حُذفت بيانات العميل."
+   "इसे किसी दूसरे डिवाइस पर बंद किया गया, या क्लाइंट का डेटा हटा दिया गया।",
+   "أُوقف من جهاز آخر، أو حُذفت بيانات العميل."
   ],
   [
    "formLink.toast.copied",

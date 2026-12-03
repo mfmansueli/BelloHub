@@ -114,7 +114,7 @@ struct FormResponseReviewContentView: View {
         }
     }
 
-    /// "Remember always": one answer kept in the client's fields, optional, one at a time.
+    /// "Always remember": one answer kept in the client's fields, optional, one at a time.
     private var remember: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             if let kept = viewModel.remembered { rememberedNotice(kept) }
@@ -155,7 +155,7 @@ struct FormResponseReviewContentView: View {
             InlineNotice(
                 style: .info,
                 title: Text(LocalizedStringResource(
-                    "formRemember.kept.title", defaultValue: "It's in About \(firstName) now"
+                    "formRemember.kept.title", defaultValue: "It's now in About \(firstName)"
                 )),
                 message: Text(LocalizedStringResource(
                     "formRemember.kept.message",

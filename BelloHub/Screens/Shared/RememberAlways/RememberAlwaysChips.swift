@@ -53,7 +53,7 @@ struct RememberAlwaysChips: View {
             VStack(alignment: .leading, spacing: 0) {
                 StatusLine(
                     text: Text(spoken: LocalizedStringResource(
-                        "rememberAlways.done", defaultValue: "It is now in About \(firstName)."
+                        "rememberAlways.done", defaultValue: "It's now in About \(firstName)."
                     ), locale: locale),
                     icon: .check
                 )

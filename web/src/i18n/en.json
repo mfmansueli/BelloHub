@@ -253,7 +253,7 @@
   "cl10.err.number": "Enter a number, like {example}.",
   "cl10.err.required": "Answer this question to continue.",
   "cl10.expired.text": "Form links work for 30 days. Ask the person who sent it for a new one.",
-  "cl10.gone.text": "It may have been canceled. Ask the person who sent it for a new link.",
+  "cl10.gone.text": "It may have been turned off. Ask the person who sent it for a new link.",
   "cl10.gone.title": "This link no longer works.",
   "cl10.justYou": "This link was made just for you.",
   "cl10.minutes": {

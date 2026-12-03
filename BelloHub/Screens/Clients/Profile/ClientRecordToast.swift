@@ -26,7 +26,7 @@ enum ClientRecordToast: CaseIterable {
         case .remembered: LocalizedStringResource("toast.clientRecord.remembered", defaultValue: "Remembered")
         case .forgotten: LocalizedStringResource("toast.clientRecord.forgotten", defaultValue: "No longer remembered")
         case .notForgotten: LocalizedStringResource(
-            "toast.clientRecord.notForgotten", defaultValue: "Couldn’t undo. The line is still there."
+            "toast.clientRecord.notForgotten", defaultValue: "Couldn't undo. The line is still there."
         )
         }
     }

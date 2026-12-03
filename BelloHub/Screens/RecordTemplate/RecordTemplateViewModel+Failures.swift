@@ -18,7 +18,7 @@ extension RecordTemplateViewModel {
         String(interface: LocalizedStringResource(
             "recordField.error.save",
             defaultValue: """
-                Couldn’t save this field. Everything you typed is still here. Check your iPhone’s storage and try again.
+                Couldn't save the field. What you typed is still here. Check your iPhone's storage and try again.
                 """
         ))
     }

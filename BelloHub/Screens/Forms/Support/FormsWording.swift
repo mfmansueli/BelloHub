@@ -55,9 +55,9 @@ enum FormsWording {
         LocalizedStringResource("forms.row.toSee", defaultValue: "\(count) to see")
     }
 
-    /// "1 response".
+    /// "1 answer".
     static func responses(_ count: Int) -> LocalizedStringResource {
-        LocalizedStringResource("forms.row.responses", defaultValue: "\(count) responses")
+        LocalizedStringResource("forms.row.responses", defaultValue: "\(count) answers")
     }
 
     /// "One choice · Required · adds to Hydration": the type, whether it must be answered and, on a points form,
@@ -166,7 +166,7 @@ enum FormsWording {
             let before = indicator.previousPoints
             let now = indicator.points
             let points = LocalizedStringResource(
-                "formReview.compare.summary", defaultValue: "\(before) to \(now) points"
+                "formReview.compare.summary", defaultValue: "From \(before) to \(now) points"
             ).resolved(in: locale)
             return comparison.indicators.count > 1 ? "\(indicator.name): \(points)" : points
         }

@@ -76,7 +76,7 @@ struct FormCompareSheet: View {
             )),
             message: Text(LocalizedStringResource(
                 "formReview.compare.partial.why",
-                defaultValue: "The answer before was on version \(previous). The rest can't be compared."
+                defaultValue: "The previous answer used version \(previous). The rest can't be compared."
             ))
         )
         .accessibilityIdentifier("formReview.compare.partial")

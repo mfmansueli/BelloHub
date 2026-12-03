@@ -104,10 +104,12 @@ cliente" for everything they keep about a client; *prontuário* is the clinical 
   In the plural it is everything she keeps about her clients: "Suas fichas continuam seladas neste iPhone".
 - **registro** = what she writes about one visit (the treatment record, its fields, drafts, lock and history:
   "Campos do registro", "Este registro está bloqueado"), and a log entry ("registro de consentimento").
-- **ficha de saúde** stays the health form (glossary); a form on the web is *formulário*.
+- **formulário de saúde** is the health form (the approved wave 8 boards, 2026-12-03; it was *ficha de saúde*): a form
+  is *formulário* in the app and on the web, and *ficha* is only the client record. pt-PT, es, it and fr keep their own
+  word. The published legal texts keep *ficha de saúde* until their next version.
 - Never *prontuário*; sealed is *selado*, never *lacrado*.
 
-`check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente" and "ficha do atendimento"
+`check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente", "ficha do atendimento" and *ficha de saúde*
 (`COPY-02` rules). Keys still waiting for this pass are listed in `COPY_PENDING` in scripts/check-strings.py and in
 docs/agent-notes/flow-copy2.md; that set only shrinks.
 
@@ -148,7 +150,7 @@ writes about one visit (glossary "treatment record"); the two never swap, and ne
 | Language | Client's whole record | One visit's record | A form (booking form, its key, templates) |
 |---|---|---|---|
 | en | record ("the client's record") | record / treatment record | form |
-| pt-BR | ficha (§4.2) | registro | formulário (*ficha de saúde* = health form) |
+| pt-BR | ficha (§4.2) | registro | formulário (*formulário de saúde* = health form) |
 | pt-PT | ficha | registo | formulário |
 | es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*ficha de salud* = health form) |
 | it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*scheda sanitaria* = health form) |
@@ -242,15 +244,13 @@ Apple Maps is another word and is not matched.
 
 **LANG-08 (decided 2026-11-26): one name for the quick replies, and only they carry it.** The ready-made messages are
 called what WhatsApp Business calls them: tr *Hızlı yanıtlar* (not *Hazır yanıtlar*), hi *त्वरित जवाब* (*जवाब* as in
-WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The answer chips of a record field (glossary "suggested answers",
-recordTemplate.answers.*) must not read as the same feature, so every localization calls them *suggested answers*
-(*Suggested answers, Respostas sugeridas, Respuestas sugeridas, Risposte suggerite, Réponses suggérées,
-Antwortvorschläge, Önerilen yanıtlar, Jawaban yang disarankan, सुझाए गए जवाब, الإجابات المقترحة*), the words the Restore
-button already used. Help's subtitle (help.subtitle) says *answers to common questions, or write to us* (*Respostas às
+WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The chips of a record field (glossary "field options",
+recordTemplate.answers.*) must not read as the same feature. Since wave 8 (2026-12-03) they are *options* in every
+localization (*Options, Opções, Opciones, Opzioni, Optionen, Seçenekler, Opsi, विकल्प, الخيارات*; they were
+*suggested answers*): an answer is only what a client sends. Help's subtitle (help.subtitle) says *answers to common questions, or write to us* (*Respostas às
 dúvidas mais comuns*, *Sık sorulan soruların yanıtları*, *आम सवालों के जवाब* ...): support is an inbox (D79), so
 "write", not "talk". **The English master follows (copywriter, 2026-11-26):** en had "Quick answers" for both the chips
-and Help, one word from "Quick replies"; it now says *Suggested answers* and *Answers to common questions*, and id and ar
-align (they had *Jawaban cepat* / *إجابات سريعة* in both places). `LANG-08` rules fail on tr *Hazır yanıt* and
+and Help, one word from "Quick replies"; Help now says *Answers to common questions*, and id and ar align (they had *Jawaban cepat* / *إجابات سريعة* in both places). `LANG-08` rules fail on tr *Hazır yanıt* and
 hi *त्वरित उत्तर* / *झटपट जवाब*.
 
 **LANG-09 (decided 2026-11-26): hi save is *सहेजें*** (*सहेजा गया, सहेज लिया गया, अपने आप सहेज लिए जाते हैं*), the
@@ -291,8 +291,8 @@ screen said "approvals" for consents. Now *Sağlık ve onamlar, Onamlar, Uygulam
 Onam ekle, onam vermek*. A `CONTEXT_RULES` rule fails on *onay* where the English says consent(s).
 
 **LANG-02, health form (decided 2026-11-26):** a text about a form is never written with the client record's bare
-word: pt-BR, pt-PT *ficha de saúde*, es, es-MX *ficha de salud*, it *scheda sanitaria* ("Esta ficha de saúde não tem
-data", "Ficha de salud rellenada para un menor", "No se ha podido abrir una ficha de salud"); the form templates are
+word: pt-BR *formulário de saúde* (since 2026-12-03, §4.2), pt-PT *ficha de saúde*, es, es-MX *ficha de salud*, it
+*scheda sanitaria* ("Este formulário de saúde não tem data", "Ficha de salud rellenada para un menor", "No se ha podido abrir una ficha de salud"); the form templates are
 *formulários*. A `CONTEXT_RULES` rule fails on bare *ficha* / *scheda* where the English says form and not record.
 it *schede* alone is the client records, so the visit records are *schede trattamento* in lists too.
 
@@ -742,7 +742,8 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 ### 4.8 Form links (FORMS-B, D132, decided 2026-11-30)
 
 - **Stopping a link:** pt *desativar*, es *desactivar*, it *disattivare*, fr *désactiver*, de *deaktivieren*, id
-  *nonaktifkan*, tr *iptal et*, hi *रद्द करें*, ar *إلغاء*. English keeps *cancel* (en-GB *cancelled* by derivation).
+  *nonaktifkan*, en *turn off*, tr *kapat*, hi *बंद करें*, ar *إيقاف* (wave 8, 2026-12-03: en, tr, hi and ar said
+  *cancel*; the button, its question and the client's page now use one verb).
   The appointment *cancel* row of the glossary does not apply to a link (in pt-PT *Cancelar* is also the button that
   closes a dialog).
 - **Arabic, attached preposition before a placeholder:** written with the tatweel and a space (*بـ %@*, *لـ %@*), so a

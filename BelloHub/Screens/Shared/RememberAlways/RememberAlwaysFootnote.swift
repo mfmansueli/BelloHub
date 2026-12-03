@@ -13,7 +13,7 @@ struct RememberAlwaysFootnote: View {
     var body: some View {
         Label {
             Text(spoken: LocalizedStringResource(
-                "rememberAlways.footnote", defaultValue: "Shows before every visit of \(firstName). Only you see it."
+                "rememberAlways.footnote", defaultValue: "Shows before every visit with \(firstName). Only you see it."
             ), locale: locale)
             .fixedSize(horizontal: false, vertical: true)
         } icon: {

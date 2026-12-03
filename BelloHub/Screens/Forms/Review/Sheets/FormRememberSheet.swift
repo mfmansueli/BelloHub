@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "Remember always": which answer, which of her fields, and what the field will say. A field whose type does not take
+/// "Always remember": which answer, which of her fields, and what the field will say. A field whose type does not take
 /// the answer is dimmed with the reason; with no field yet she makes one here and comes back. Nothing changes before
 /// the button, and the field and its trail are written together or not at all.
 struct FormRememberSheet: View {

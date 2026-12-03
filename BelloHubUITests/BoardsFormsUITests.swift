@@ -272,7 +272,7 @@ final class BoardsFormsUITests: XCTestCase {
         app.swipeUp(velocity: .slow)
         app.scrollUntilHittable(remember)
         remember.tap()
-        XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "no Remember always")
+        XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "no Always remember")
     }
 
     func openClient(_ app: XCUIApplication, _ name: String) {

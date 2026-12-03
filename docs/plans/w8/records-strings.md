@@ -13,7 +13,7 @@ language, waiting for review.
 | About | `clientRecord.section.about`, `clientRecord.about.*`, `clientRecord.line.since*`, `clientNote.*` |
 | Filling a field | `clientRecord.fillField.error.*`, `clientRecord.fillField.saving` |
 | Visit form and saved | `visitForm.newField*`, `visitForm.saved.savedTitle`, `visitForm.saved.openVisit` |
-| Remember always | `rememberAlways.*` |
+| Always remember | `rememberAlways.*` |
 | Visit details and History | `visitDetail.title.on`, `clientRecord.history.visitLine` |
 | Toasts (never a name) | `toast.clientRecord.*`, `toast.recordField.*` |
 
@@ -23,8 +23,10 @@ language, waiting for review.
 - **Saved options / Opções salvas** for her own ready words, never "answers": an answer is what a client sends.
 - **Visit / Atendimento** in "Visit · Dec 2" and in History.
 - `importantToKnow.field` ("label: value") is used for a remembered line: check that it reads well in every language.
-- **Send health form** on a first visit keeps today's word (board: "Enviar formulário de saúde").
-- pt-PT "Só quem atende vê" for "Only you see it": check the address form.
+- **Send health form**: settled, pt-BR says "Enviar formulário de saúde", as the board.
+- pt-PT "Only you see it": settled, "Só é visível para si", the app's form.
+- **Options**: settled, a record field offers options (recordTemplate.answers.* changed too).
+- **Register visit**: settled, one verb in English (visitForm.navTitle said "Log visit").
 
 ## Removed
 

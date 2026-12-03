@@ -1086,18 +1086,18 @@
   [
    "toast.visitForm.optionKeepsTwo",
    "Toast on the visit form when she tries to delete a choice of her own field that has only two left: a field with choices keeps at least two.",
-   "A field with choices needs at least two",
-   "Um campo de escolhas precisa de pelo menos duas",
-   "Um campo de escolhas precisa de pelo menos duas",
+   "A field with options needs at least two",
+   "Um campo com opções precisa de pelo menos duas",
+   "Um campo com opções precisa de pelo menos duas",
    "Un campo con opciones necesita al menos dos",
    "Un campo con opciones necesita al menos dos",
-   "Un campo a scelta ne richiede almeno due",
-   "Un champ à choix en demande au moins deux",
-   "Ein Auswahlfeld braucht mindestens zwei",
-   "Seçenekli bir alan en az iki seçenek gerektirir",
-   "Kolom pilihan perlu setidaknya dua",
-   "विकल्पों वाले फ़ील्ड में कम से कम दो चाहिए",
-   "يحتاج الحقل ذو الخيارات إلى خيارين على الأقل"
+   "Un campo con opzioni ne richiede almeno due",
+   "Un champ à options en demande au moins deux",
+   "Ein Feld mit Optionen braucht mindestens zwei",
+   "Seçenekli bir alanda en az iki seçenek olmalı",
+   "Kolom dengan opsi perlu minimal dua opsi",
+   "विकल्पों वाले फ़ील्ड में कम से कम दो विकल्प चाहिए",
+   "يلزم خياران على الأقل في الحقل ذي الخيارات"
   ],
   [
    "recordTemplate.option.delete.title",

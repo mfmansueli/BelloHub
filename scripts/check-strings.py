@@ -139,6 +139,7 @@ STYLE_RULES = [
     ("es-MX", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es-MX: ficha (client) / registro (visit), never expediente"),
     ("pt-PT", "all", r"\b[Cc]ampos da ficha\b|\bficha de marcação\b", "LANG-02 pt-PT: ficha (client) / registo (visit)"),
     ("pt-BR", "all", r"\bficha de agendamento\b", "LANG-02 pt-BR: a form is formulário"),
+    ("pt-BR", "all", r"(?i)\bfichas? de saúde\b", "LANG-02 pt-BR: the health form is formulário de saúde (glossary)"),
     ("it", "all", r"\bscheda del trattamento\b|\b[Cc]ampi della scheda\b(?! trattamento)|\bscheda di prenotazione\b",
      "LANG-02 it: scheda cliente (client) / scheda trattamento (visit)"),
     ("fr", "all", r"(?i)\bfiches? (gratuites?|clients?)\b|\b(nouvelle|modifier la|archiver la|restaurer la) fiche\b(?! santé| de soin)|\bclé de (la )?fiche\b",
@@ -257,8 +258,10 @@ STYLE_RULES = [
 # not match or None, the localization must not match, why). Same exemptions as STYLE_RULES.
 CONTEXT_RULES = [
     # LANG-02 (§4.4): a text about a form, and not about a record, never calls it by the client record's word.
-    (("pt-BR", "pt-PT"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de saúde)",
-     "LANG-02 pt: the health form is ficha de saúde; bare ficha is the client record"),
+    (("pt-BR",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 pt-BR: a form is formulário, the health form formulário de saúde; ficha is the client record"),
+    (("pt-PT",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de saúde)",
+     "LANG-02 pt-PT: the health form is ficha de saúde; bare ficha is the client record"),
     (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de salud)",
      "LANG-02 es: the health form is ficha de salud; bare ficha is the client record"),
     (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! sanitari[ae]| client[ei]| trattamento)",

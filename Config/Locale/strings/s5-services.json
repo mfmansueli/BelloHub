@@ -1849,7 +1849,7 @@
    "services.contra.hint",
    "Explains what the contraindications do: they warn, never block (D16).",
    "You see a warning when a client's health form matches. It never stops a booking.",
-   "Você vê um aviso quando a ficha de saúde bate. Isso nunca impede um agendamento.",
+   "Você vê um aviso quando o formulário de saúde bate. Isso nunca impede um agendamento.",
    "Vê um aviso quando a ficha de saúde coincide. Nunca impede uma marcação.",
    "Ves un aviso cuando la ficha de salud coincide. Nunca impide una cita.",
    "Ves un aviso cuando la ficha de salud coincide. Nunca impide una cita.",

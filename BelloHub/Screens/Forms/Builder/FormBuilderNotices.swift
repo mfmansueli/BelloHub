@@ -29,7 +29,7 @@ struct FormBuilderNotices: View {
                 InlineNotice(
                     style: .info, title: Text("formBuilder.returns.title"),
                     message: Text(LocalizedStringResource(
-                        "formBuilder.returns.message", defaultValue: "The send to \(name) stays open."
+                        "formBuilder.returns.message", defaultValue: "Sending to \(name) is still open."
                     ))
                 )
                 .accessibilityIdentifier("formBuilder.returns")

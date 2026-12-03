@@ -17,7 +17,7 @@
   [
    "forms.intro",
    "Mais › Forms: the one line under the title (the title can't say that a form is made once and reused)",
-   "You build it once. Clients answer by the link.",
+   "Build it once. Clients answer with a link.",
    "Você monta uma vez. O cliente responde pelo link.",
    "Cria uma vez. O cliente responde pelo link.",
    "Lo armas una vez. El cliente responde por el enlace.",
@@ -121,8 +121,8 @@
    "forms.row.responses",
    "Row subtitle part: filled-in forms received from clients for this form",
    {
-    "one": "%lld response",
-    "other": "%lld responses"
+    "one": "%lld answer",
+    "other": "%lld answers"
    },
    {
     "one": "%lld resposta",
@@ -272,7 +272,7 @@
    "forms.health.title",
    "Row: the health form (free); glossary term \"health form\", same as clientRecord.documents.healthForm",
    "Health form",
-   "Ficha de saúde",
+   "Formulário de saúde",
    "Ficha de saúde",
    "Ficha de salud",
    "Ficha de salud",
@@ -1753,7 +1753,7 @@
    "formsPro.body",
    "Pro sheet body: nothing she has gets locked (D121); the health form stays free",
    "What you already have stays open. The health form is free.",
-   "O que você já tem continua disponível. A ficha de saúde é grátis.",
+   "O que você já tem continua disponível. O formulário de saúde é grátis.",
    "O que já tem continua disponível. A ficha de saúde é gratuita.",
    "Lo que ya tienes sigue disponible. La ficha de salud es gratis.",
    "Lo que ya tienes sigue disponible. La ficha de salud es gratuita.",
@@ -1816,7 +1816,7 @@
   [
    "forms.moreRow.subtitle",
    "Subtitle under the More row Forms (replaces more.row.forms.subtitle): her own forms and the health form; one line on an iPhone SE, so <= 32 characters; glossary: form, health form",
-   "Clients answer by a link",
+   "Clients answer with a link",
    "O cliente responde por um link",
    "O cliente responde por um link",
    "El cliente responde por un enlace",

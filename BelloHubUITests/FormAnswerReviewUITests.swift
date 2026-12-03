@@ -7,7 +7,7 @@ import XCTest
 
 /// FORMS-C (D133): a new answer to one of her forms shows as the record's one "Para ver" line and opens its review
 /// directly: her result, where the points come from, the comparison, every answer and her note. Finishing takes it out
-/// of "Para ver" and she stays on the answer. "Remember always" keeps an answer in a client field, with what it says
+/// of "Para ver" and she stays on the answer. "Always remember" keeps an answer in a client field, with what it says
 /// now and what it will say; when the vault refuses, nothing changes and her choice stays.
 @MainActor
 final class FormAnswerReviewUITests: XCTestCase {
@@ -87,6 +87,6 @@ final class FormAnswerReviewUITests: XCTestCase {
     private func openRemember(_ app: XCUIApplication) {
         app.scrollUntilHittable(app.buttons["formReview.remember"].firstMatch)
         app.buttons["formReview.remember"].firstMatch.tap()
-        XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "Remember always did not open")
+        XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "Always remember did not open")
     }
 }

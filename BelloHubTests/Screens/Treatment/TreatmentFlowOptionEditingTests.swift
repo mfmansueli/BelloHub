@@ -84,7 +84,7 @@ struct TreatmentFlowOptionEditingTests {
 
     // MARK: - Her template
 
-    @Test("A quick answer deleted from the list leaves her template, as Suggested answers does, and this visit")
+    @Test("A quick answer deleted from the list leaves her template, as the Options sheet does, and this visit")
     func answerDeleted() async throws {
         let probe = ToastProbe()
         let world = try await TreatmentFlowWorld.make(toasts: probe)

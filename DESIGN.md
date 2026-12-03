@@ -233,7 +233,7 @@ deep fill per job instead of a text token (the light brand orange left white at 
 A Delete that asks first is `SwipeDeleteButton` on every list (swipe and its long-press twin): on the swipe it has no
 destructive role, because with the role the system list drops the row before her answer and a Cancel left the list
 without a row the data still had (the next update stopped the app; `DeleteSwipeCancelUITests`). A delete that removes
-at once (a client's preferences, suggested answers) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
+at once (a client's preferences, a field's options) keeps the role. `check-ui-patterns.py` rule 7 fails the role on a
 swipe that asks. The question it raises opens from the row (`anchor: .row` and `confirmationRow`, rule 8).
 
 ### Icons (`Icon`)
@@ -721,7 +721,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Rows/VisitChangeRow`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitFormFieldView`, `Form/VisitFieldLabel`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Rows/SavedStepRow`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
-| 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133, wave 8) + Where the points come from, Compare and Remember always sheets | `Screens/Forms/Review/` (`FormReviewHeader`, `FormReviewResults`, `Cards/`, `Sheets/FormRememberSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
+| 4.11 Answer review (pushed, `RecordRoute.formResponse`, FORMS-C, D133, wave 8) + Where the points come from, Compare and Always remember sheets | `Screens/Forms/Review/` (`FormReviewHeader`, `FormReviewResults`, `Cards/`, `Sheets/FormRememberSheet`) | `FormResponseReviewViewModel`, `FormReviewContent` (pure), `FormReviewRules` (Models) | `formReview.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (no More row in v1, D83; DEBUG `-uiRoute aiSettings`) |
 | 7.1 Account (+ Delete account sheet) | `Screens/Account/` | `AccountViewModel` (the sheet runs on it; `AccountDeletionFlow`, `AccountRules` pure) | `account.*` (`account.signOutButton`, `account.languageRegionRow`, `account.nameField`, `account.socialHandleField`) |
 | 7.2 LanguageRegion | `Screens/LanguageRegion/` (`RegionSection`, `BusinessLanguageSection`, `PageLanguagesSection`, `CurrencySection`, `TimeZoneSection`, `WeekClockCard`; choice rows push lists, D108) | `LanguageRegionViewModel` (`LanguageRegionRules`, `LanguageRegionDraft`) | `languageRegion.*` |
@@ -983,14 +983,14 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - Feature-local components (not Design System): `RegionSection` (a choice row that pushes the searchable list of region presets, D108; was `RegionPresetRow`), `WeekClockCard`, the 12-word grid, the preview
   bubbles. No new tokens, colors or fonts.
 
-### Visit form: specialized by niche, with suggested answers
+### Visit form: specialized by niche, with its own options
 
-- Each profession's fields come with its own suggested answers (the profession catalog's `tags`; never called quick
+- Each profession's fields come with its own options (the profession catalog's `tags`; never called quick
   replies, which are the ready-made messages, LANG-08): chips under a note field,
   one tap writes the answer on its own line, a second tap takes it out, and she can still type anything. "+ Add" sits
   at the end of the chips; "Save to reuse" keeps her answer for next time. Reaction and aftercare show her professions'
   answers ("Watery eyes" for lashes, "Razor bumps" for barbers). Products and actives offer her product list and then
-  the profession's names. Fields with suggested answers never fold under "More fields". A field she made with no answers
+  the profession's names. Fields with options never fold under "More fields". A field she made with no answers
   stays one line. Research and sources: `docs/agent-notes/record-fields-by-niche.md`.
 
 ### Quick access (Home avatar)
@@ -1367,8 +1367,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
   field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
   `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
-  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Suggested answers
-  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
+  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Options
+  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Restore your profession's options"); the empty state has Try
   again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
   Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, More's plan
   row reads "x of 10 free registrations used" from the first registration ("No plan yet" while none is used) and the
@@ -1667,7 +1667,7 @@ From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title 
 - **Compare with the previous answer**: a row that opens a sheet, the changes first; partial says how many questions
   both versions share and why the rest does not compare; with nothing to compare the row says the reason instead.
 - **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
-  ink2. "Remember always" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
+  ink2. "Always remember" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
   does not take the answer is grey, with the reason), see what it says now and what it will say, confirm. No field
   yet: "Create field" right there. Words she keeps grow with the text, and a failed save scrolls to its notice.
   The field and its trail are written together or not at all; a field changed
@@ -2016,7 +2016,7 @@ of a list she may have scrolled away from. Previews and tests without a toast se
   zone" with Try again. **Notifications**: the autosave pattern. **Personalization**: Archive gives "Archived" with
   **Undo**. **Plan**: "Plan active", "Purchases restored" announced; Manage that cannot open is a problem toast.
 - **Quick replies (6.9)**: Save and Reset announced; "Quick reply deleted" after the sheet. **Record fields (6.13)**:
-  the autosave pattern (Try again keeps the profession it was made for); "Answers saved", "Suggested answers are back",
+  the autosave pattern (Try again keeps the profession it was made for); "Options saved", "Options are back",
   "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Backup key (7.9)**: "Couldn't
   prepare the file" (the words are never in a toast). **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
   dropping typed changes. **Locked**: "Couldn't open a mail app". **Other workspace**: "Erased · you're starting fresh"
@@ -2161,7 +2161,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   selectable) with Copy (`belloLink`); "Individual: just for <first name>'s answer."; the history (created, shared by
   channel, waiting / answered / expired, each an `IconTile` row combined for VoiceOver); the footnote that creating the
   link sends nothing and Bello Hub cannot know if it was delivered or read. Bottom: "Share link" / "Share again"
-  (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Cancel link" (`belloDestructive`, anchored
+  (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Turn off link" (`belloDestructive`, anchored
   confirmation); after an answer or expiry, "Send another form" (`belloSecondary`).
 - **States:** loading (`ListLoadingView`), client gone (`EmptyState`), no form to send (info notice), server error in
   place (`StatusLine` attention tone, never a client's name), link gone on another iPhone (`EmptyState`). Toasts: "Link copied",
@@ -2309,7 +2309,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   §4.4, SEC-32); Speak Screen still reads them.
 - **Motor and voice (w5-axm, accessibility-excellence.md section 2.1):**
   - **Reorder without dragging** (WCAG 2.5.7): every reorderable list (Services, Add-ons, Tags, Record fields,
-    Suggested answers, Personalization, Client knowledge) gives each row `.reorderActions(index:count:move:)`
+    a field's Options, Personalization, Client knowledge) gives each row `.reorderActions(index:count:move:)`
     (`DesignSystem/Accessibility/ReorderActions`, pure `ReorderStep`): Move up, Move down and, from three rows, Move to
     top in the row's long-press menu under the row's own actions (disabled where they do nothing; identifiers
     `reorder.moveUp`, `.moveDown`, `.moveToTop`), and the same steps as named accessibility actions (VoiceOver

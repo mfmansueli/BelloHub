@@ -151,7 +151,7 @@ final class RecordTemplateViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "recordTemplate.error.load",
-                defaultValue: "Couldn't open your record fields. Unlock your iPhone and try again."
+                defaultValue: "Couldn't open your fields. Unlock your iPhone and try again."
             ))
         }
     }

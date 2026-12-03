@@ -82,7 +82,7 @@ struct FormReviewResults: View {
         case .firstAnswer:
             LocalizedStringResource(
                 "formReview.compare.first",
-                defaultValue: "This is \(firstName)'s first answer. The next one is compared."
+                defaultValue: "This is \(firstName)'s first answer. The next one can be compared."
             ).resolved(in: locale)
         case .otherQuestions:
             LocalizedStringResource("formReview.compare.otherQuestions").resolved(in: locale)
