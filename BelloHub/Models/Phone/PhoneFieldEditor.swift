@@ -48,8 +48,7 @@ struct PhoneFieldEditor: Sendable {
     /// untouched.
     func edited(_ value: PhoneFieldValue, by change: PhoneFieldChange) -> PhoneFieldEdit {
         let edit = answer(request(value, change, country: value.country, chosen: value.isCountryChosen))
-        let isSame = edit.value.text == value.text && edit.value.country == value.country
-        return isSame ? PhoneFieldEdit(value: value, caret: edit.caret) : edit
+        return edit.value.country == value.country ? untouched(value, by: change, else: edit) : edit
     }
 
     /// The same in the confirmation of `phone`, which has no country control of its own: a number of another country
@@ -69,10 +68,8 @@ struct PhoneFieldEditor: Sendable {
             request.action = .insert
             edit = answer(request)
         }
-        guard edit.value.text != confirmation.text else {
-            return PhoneFieldEdit(value: confirmation, caret: edit.caret)
-        }
-        return PhoneFieldEdit(value: controlled(edit.value, by: phone), caret: edit.caret)
+        let kept = PhoneFieldEdit(value: controlled(edit.value, by: phone), caret: edit.caret)
+        return untouched(confirmation, by: change, else: kept)
     }
 
     /// The text while a keyboard composes it: kept as it is, so what she sees is what is checked.
@@ -98,6 +95,20 @@ struct PhoneFieldEditor: Sendable {
     func following(_ phone: PhoneFieldValue, in confirmation: PhoneFieldValue) -> PhoneFieldValue {
         guard confirmation.country != phone.country else { return confirmation }
         return controlled(typed(confirmation.text, country: phone.country, isCountryChosen: true), by: phone)
+    }
+
+    /// An old number the rules refuse now is not written as the engine groups it, so a key that does nothing would
+    /// only move its spaces. That is not a touch.
+    private func untouched(
+        _ value: PhoneFieldValue, by change: PhoneFieldChange, else edit: PhoneFieldEdit
+    ) -> PhoneFieldEdit {
+        if edit.value.text == value.text { return PhoneFieldEdit(value: value, caret: edit.caret) }
+        guard value.stored != nil, Self.ungrouped(edit.value.text) == Self.ungrouped(value.text) else { return edit }
+        return PhoneFieldEdit(value: value, caret: change.end)
+    }
+
+    private static func ungrouped(_ text: String) -> String {
+        text.filter { !$0.isWhitespace && !"()-./".contains($0) }
     }
 
     private func controlled(_ value: PhoneFieldValue, by phone: PhoneFieldValue) -> PhoneFieldValue {
