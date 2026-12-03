@@ -120,12 +120,10 @@ struct FormBuilderQuestionsSection: View {
     }
 
     private func row(_ question: CustomFormQuestion, number: Int) -> some View {
-        let text = question.text
-        return ListRowContent(
-            title: Text(LocalizedStringResource("formBuilder.question.number", defaultValue: "\(number). \(text)")),
-            titleFont: Typography.body, accessories: viewModel.isReadOnly ? [] : [.chevron]
+        ListRowContent(
+            title: Text(verbatim: question.text), accessories: viewModel.isReadOnly ? [] : [.chevron]
         ) {
-            EmptyView()
+            NumberBadge(number: number)
         } details: {
             Text(verbatim: FormsWording.questionSummary(question, in: viewModel.draft, locale: locale))
             if viewModel.hasIssue(question: question.id), let problem = CustomFormRules.issue(of: question) {

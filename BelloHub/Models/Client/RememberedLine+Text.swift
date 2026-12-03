@@ -12,10 +12,15 @@ extension RememberedLine {
         return if recordID != nil {
             LocalizedStringResource("clientRecord.line.since.visit", defaultValue: "Since \(day), from the visit")
         } else if responseID != nil {
-            LocalizedStringResource("clientRecord.line.since.response", defaultValue: "Since \(day), from an answer")
+            Self.sinceAnswer(day)
         } else {
             LocalizedStringResource("clientRecord.line.since", defaultValue: "Since \(day)")
         }
+    }
+
+    /// "Since 2 Dec, from an answer", also for a field she keeps from an answer.
+    static func sinceAnswer(_ day: String) -> LocalizedStringResource {
+        LocalizedStringResource("clientRecord.line.since.response", defaultValue: "Since \(day), from an answer")
     }
 
     func sinceText(formatters: Formatters, locale: Locale) -> String {

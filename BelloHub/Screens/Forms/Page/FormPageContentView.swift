@@ -98,33 +98,39 @@ struct FormPageContentView: View {
     // MARK: - Rows
 
     private func rows(_ form: CustomForm) -> some View {
-        ListCard {
-            row(icon: .link, title: "forms.page.links", detail: Text(verbatim: linksText), id: "formPage.links") {
-                viewModel.host.route = .links(formID: form.formID)
+        VStack(spacing: Spacing.md) {
+            ListCard {
+                Button { viewModel.host.route = .links(formID: form.formID) } label: {
+                    row(.clock, tint: .peach, title: "forms.page.links", detail: Text(verbatim: linksText))
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("formPage.links")
             }
-            row(
-                icon: .play, title: "forms.action.test",
-                detail: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint"),
-                id: "formPage.test"
-            ) { viewModel.host.test(form) }
-            if !viewModel.isLocked, !form.isArchived {
-                row(
-                    icon: .pencil, title: "forms.action.edit",
-                    detail: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint"),
-                    id: "formPage.edit"
-                ) { viewModel.host.edit(form) }
+            ListCard {
+                Button { viewModel.host.test(form) } label: {
+                    row(
+                        .play, tint: .sage, title: "forms.action.test",
+                        detail: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("formPage.test")
+                if !viewModel.isLocked, !form.isArchived {
+                    Button { viewModel.host.edit(form) } label: {
+                        row(
+                            .pencil, tint: .peach, title: "forms.action.edit",
+                            detail: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint")
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("formPage.edit")
+                }
             }
         }
     }
 
-    private func row(
-        icon: Icon, title: LocalizedStringKey, detail: Text, id: String, action: @escaping () -> Void
-    ) -> some View {
-        Button(action: action) {
-            SettingsRow(icon: icon, tint: .neutral, title: Text(title), subtitle: detail, showsChevron: true)
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier(id)
+    private func row(_ icon: Icon, tint: IconTile.Tint, title: LocalizedStringKey, detail: Text) -> some View {
+        SettingsRow(icon: icon, tint: tint, title: Text(title), subtitle: detail, showsChevron: true)
     }
 
     private var linksText: String {

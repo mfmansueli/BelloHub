@@ -12,20 +12,21 @@ struct FormRememberChange: View {
     let now: String
     let source: String
 
+    @State private var isFocused = false
     @Environment(\.locale) private var locale
+
+    private var field: TreatmentFormField { ClientFieldRows.formField(for: row) }
+
+    private var isText: Bool { field.input == .text }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text("formRemember.now").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Text(verbatim: now).font(Typography.body).foregroundStyle(Palette.ink)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("formRemember.before")
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("formRemember.after").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                    .accessibilityAddTraits(.isHeader)
+            BeforeAfterBoxes(
+                beforeTitle: LocalizedStringResource("formRemember.now").resolved(in: locale), before: now,
+                afterTitle: LocalizedStringResource("formRemember.after").resolved(in: locale),
+                afterText: isText ? value : "", stacks: !isText, isFocused: isFocused,
+                beforeIdentifier: "formRemember.before"
+            ) {
                 input.id(row.key)
             }
             StatusLine(text: Text(spoken: source, locale: locale), icon: .history)
@@ -33,13 +34,14 @@ struct FormRememberChange: View {
         }
     }
 
-    /// Words grow with the text, so she reads all of it before saving; every other type keeps its own control.
+    /// Words grow with the text, so she reads all of it before saving; every other type keeps its own control, which
+    /// needs the whole width.
     @ViewBuilder
     private var input: some View {
-        let field = ClientFieldRows.formField(for: row)
-        if field.input == .text {
+        if isText {
             InlineTextField(
-                text: $value, label: Text(verbatim: row.name), axis: .vertical, identifier: "formRemember.value"
+                text: $value, label: Text(verbatim: row.name), axis: .vertical, style: .plain,
+                font: Typography.metaStrong, identifier: "formRemember.value", onFocus: { isFocused = $0 }
             )
         } else {
             TreatmentFieldInput(

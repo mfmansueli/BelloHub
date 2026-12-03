@@ -20,6 +20,8 @@ struct RecordChange: Identifiable, Hashable, Sendable {
     let name: String
     let from: Moment
     let to: Moment
+    /// She kept it from a client's answer, on the later day.
+    var isFromAnswer = false
 
     var id: String { key }
 }

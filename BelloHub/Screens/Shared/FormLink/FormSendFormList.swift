@@ -29,8 +29,9 @@ struct FormSendFormList: View {
             VStack(spacing: Spacing.sm) {
                 ForEach(viewModel.visibleChoices) { choice in
                     ChoiceCard(
-                        title: title(of: choice), subtitle: Text(details(of: choice)), detail: mark(of: choice),
-                        isSelected: viewModel.selectedID == choice.id,
+                        title: title(of: choice), subtitle: Text(details(of: choice)),
+                        detail: choice.isNew && !choice.needsPro ? Text("formSend.new") : nil,
+                        badge: choice.needsPro ? proBadge : nil, isSelected: viewModel.selectedID == choice.id,
                         identifier: "formSend.choice.\(choice.target.isHealth ? "health" : choice.id)"
                     ) { viewModel.select(choice) }
                 }
@@ -48,7 +49,7 @@ struct FormSendFormList: View {
                 } details: {
                     Text(details(of: choice))
                 } badges: {
-                    if choice.needsPro { StatusChip(label: "formSend.pro", style: StatusPalette.pending) }
+                    if choice.needsPro { proBadge }
                 }
                 .padding(Spacing.md)
                 .contentShape(Rectangle())
@@ -73,7 +74,7 @@ struct FormSendFormList: View {
             } details: {
                 Text("formSend.create.detail")
             } badges: {
-                if !viewModel.canCreateForms { StatusChip(label: "formSend.pro", style: StatusPalette.pending) }
+                if !viewModel.canCreateForms { proBadge }
             }
             .padding(Spacing.md)
             .contentShape(Rectangle())
@@ -98,10 +99,8 @@ struct FormSendFormList: View {
         return first + " · " + FormLinkWords.version(choice.target.version, locale: locale)
     }
 
-    private func mark(of choice: FormSendChoice) -> Text? {
-        if choice.needsPro { return Text("formSend.pro") }
-        return choice.isNew ? Text("formSend.new") : nil
-    }
+    /// "Pro" with its lock: the tap asks for Pro.
+    private var proBadge: LabelBadge { LabelBadge(text: Text("formSend.pro"), icon: .lock) }
 
     private func words(_ resource: LocalizedStringResource) -> String {
         String(localized: resource.localized(in: locale))
