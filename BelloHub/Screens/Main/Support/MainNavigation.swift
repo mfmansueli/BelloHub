@@ -32,6 +32,8 @@ final class MainNavigation {
     /// A record sheet for the Clients tab to present over the client it pushed (a reaction note, JOURNEY-14); the tab
     /// clears it once it is shown.
     var clientsRecordSheet: RecordSheet?
+    /// The part of a client's record to show first (`openClientAbout`); the record takes it.
+    private var clientsSection: ClientRecordSection?
 
     init(selection: MainTab = .home) {
         self.selection = selection
@@ -89,6 +91,22 @@ final class MainNavigation {
         selection = .clients
     }
 
+    /// The client's record on the Clients tab, on About ("See in About", from an answer). The record takes it when it
+    /// shows.
+    func openClientAbout(_ clientID: UUID) {
+        clientsSection = .info
+        var path = NavigationPath()
+        path.append(ClientsRoute.profile(clientID: clientID))
+        clientsPath = path
+        selection = .clients
+    }
+
+    /// The part of the record asked for, once.
+    func takeClientsSection() -> ClientRecordSection? {
+        defer { clientsSection = nil }
+        return clientsSection
+    }
+
     func reset() {
         selection = .home
         homePath = NavigationPath()
@@ -99,5 +117,6 @@ final class MainNavigation {
         alertsFocus = nil
         calendarDay = nil
         clientsRecordSheet = nil
+        clientsSection = nil
     }
 }

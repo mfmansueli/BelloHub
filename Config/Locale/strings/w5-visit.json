@@ -17,7 +17,7 @@
   [
    "visitForm.navTitle",
    "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Inline navigation bar title of the visit form she fills during or right after a visit. Short: about 22 Latin characters. Same verb as visitForm.saved.registered.",
-   "Log visit",
+   "Register visit",
    "Registrar atendimento",
    "Registar atendimento",
    "Registrar visita",
@@ -417,7 +417,7 @@
   [
    "visitService.footnote",
    "Register visit form (VISIT-1), addressed to the professional (pt-BR você, pt-PT without você, es/es-MX tú, it tu, fr vous, de du, tr siz, id kamu, hi आप, ar neutral §4.1; nothing agrees in gender with her or the client). Footnote under the list of her services in the \"change service\" sheet (a visit with no appointment). Long-press a service to edit or delete it; visits already logged keep the name they had. At most 2 lines on iPhone 15 Pro (about 110 Latin characters).",
-   "Touch and hold a service to edit or delete it. Logged visits keep their name.",
+   "Touch and hold a service to edit or delete it. Registered visits keep their name.",
    "Toque e segure um serviço para editar ou excluir. Os atendimentos já registrados mantêm o nome.",
    "Mantenha premido um serviço para o editar ou apagar. Os atendimentos já registados mantêm o nome.",
    "Mantén presionado un servicio para editarlo o eliminarlo. Las visitas registradas conservan su nombre.",

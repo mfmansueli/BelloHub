@@ -47,6 +47,10 @@ struct ImageIOPhotoProcessing: PhotoProcessing {
         }.value
     }
 
+    func takenDate(of source: Data) -> Date? {
+        PhotoTakenDate.read(from: source, timeZone: .current)
+    }
+
     // MARK: - Private
 
     private static let qualities: [Double] = [0.85, 0.75, 0.65, 0.55, 0.45, 0.35]

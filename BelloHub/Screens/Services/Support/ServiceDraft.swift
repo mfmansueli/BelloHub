@@ -37,7 +37,7 @@ struct ServiceDraft: Equatable, Sendable {
     init(_ service: Service, locale: Locale) {
         name = service.name
         category = service.category
-        priceText = service.priceAmount.map { $0.formatted(.number.locale(locale).grouping(.never)) } ?? ""
+        priceText = PriceInput.text(for: service.priceAmount, locale: locale)
         minutes = service.durationMinutes
         priceDisplay = service.priceDisplay
         followUpWeeks = service.followUpWeeks

@@ -60,7 +60,7 @@ enum TreatmentToast {
     /// Owner 2026-11-28: a choice of her own field cannot go, because a choice field keeps at least two options.
     static var optionKeepsTwo: String {
         String(interface: LocalizedStringResource(
-            "toast.visitForm.optionKeepsTwo", defaultValue: "A field with choices needs at least two"
+            "toast.visitForm.optionKeepsTwo", defaultValue: "A field with options needs at least two"
         ))
     }
 

@@ -21,6 +21,7 @@ struct MainView: View {
     @Environment(AgendaDigestService.self) private var digest
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(MailboxService.self) private var mailbox: MailboxService?
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     @Environment(AppLockService.self) private var lock
     @Environment(AvatarPhotoService.self) private var avatarPhotos: AvatarPhotoService?
     @State private var taps = NotificationTapService.shared
@@ -152,8 +153,15 @@ extension MainView {
             rescheduleRequestIDs: Dictionary(
                 snapshot.pendingReschedules.map { ($0.bookingId, $0.id) }, uniquingKeysWith: { first, _ in first }
             ),
-            appointmentIDs: appointments
+            appointmentIDs: appointments, filedItems: filedItems
         )
+    }
+
+    /// What arrived and was filed by itself, not seen yet: the answers to her forms and the health forms.
+    private var filedItems: [String: UUID] {
+        let answers = (formResponses?.newResponses ?? []).map { ($0.sourceItemID, $0.clientID) }
+        let healthForms = (mailbox?.imports ?? []).map { ($0.id, $0.clientID) }
+        return Dictionary(answers + healthForms) { first, _ in first }
     }
 }
 

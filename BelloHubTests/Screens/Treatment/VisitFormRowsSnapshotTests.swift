@@ -7,9 +7,9 @@
 import SwiftUI
 import Testing
 
-/// The rows VISIT-1 added to "Log visit" in every snapshot cell (`ComponentSnapshot`): the top card's service and plan
-/// rows with "Change", a field's label with "Needed", a dictation review card and the Saved step's next-step rows, with
-/// the longest words each language gives them.
+/// The rows VISIT-1 added to "Register visit" in every snapshot cell (`ComponentSnapshot`): the top card's service and
+/// plan rows with "Change", a field's label with "Needed", a dictation review card and the Saved step's next-step rows,
+/// with the longest words each language gives them.
 @MainActor
 @Suite("Visit form rows snapshots")
 struct VisitFormRowsSnapshotTests {

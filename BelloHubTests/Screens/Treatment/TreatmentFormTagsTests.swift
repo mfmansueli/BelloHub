@@ -15,14 +15,14 @@ struct TreatmentFormTagsTests {
     private func catalog() throws -> ProfessionCatalog {
         let json = """
         {"localization": "en", "professions": [
-          {"id": "esthetician", "name": "Esthetician", "plural": "estheticians", "services": [], "tags": [],
+          {"id": "esthetician", "name": "Esthetician", "plural": "estheticians", "tags": [],
            "fields": [
              {"key": "esthetician.healthCheck", "name": "Health check today", "on": true,
               "tags": ["No changes", "Isotretinoin"]},
              {"key": "esthetician.skinCondition", "name": "Skin condition", "on": true, "tags": ["Oily", "Dry"]},
              {"key": "esthetician.products", "name": "Products and actives", "on": true, "tags": ["Retinol"]}],
            "intake": [], "reactionTags": ["None", "Mild redness"], "aftercareTags": ["SPF 50 daily"]},
-          {"id": "lash", "name": "Lash artist", "plural": "lash artists", "services": [], "tags": [],
+          {"id": "lash", "name": "Lash artist", "plural": "lash artists", "tags": [],
            "fields": [{"key": "lash.curl", "name": "Curl", "on": true, "tags": ["C", "D"]}],
            "intake": [], "reactionTags": ["None", "Watery eyes"], "aftercareTags": ["Keep dry 24 h"]}]}
         """

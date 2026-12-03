@@ -47,6 +47,37 @@ struct ClientDataDeletionServiceTests {
         #expect(await Wait.untilMain { rig.queue.pending.isEmpty })
     }
 
+    @Test("Her form answers and links leave the vault and the memory, and the server ends her links")
+    func formsGoToo() async throws {
+        let rig = InboxRig(repository: FakeInboxRepository())
+        defer { rig.cleanUp() }
+        await rig.start()
+        let repository = try #require(rig.vault.repository)
+        let clientID = try await seed(rig, bookingIDs: [])
+        let link = makeFormLink(clientID: clientID, createdAt: TestClock.now)
+        try await repository.save(link)
+        _ = try await repository.importFormResponse(makeFormResponse(clientID: clientID))
+        let responses = FormResponseService(vault: rig.vault, now: { TestClock.now })
+        let links = FormLinkService(vault: rig.vault, inbox: rig.repository, queue: rig.queue, now: { TestClock.now })
+        await responses.load()
+        await links.load()
+        #expect(responses.newResponses.count == 1 && links.links.count == 1)
+        let service = ClientDataDeletionService(vault: rig.vault, queue: rig.queue)
+        service.clientDeleted = {
+            responses.reload()
+            links.reload()
+        }
+
+        try await service.deleteClientData(clientID: clientID)
+
+        #expect(try await repository.formResponses(for: clientID).isEmpty)
+        #expect(try await repository.formLinks().isEmpty)
+        #expect(await Wait.untilMain { responses.newResponses.isEmpty && links.links.isEmpty })
+        #expect(responses.counts == [:])
+        let server = rig.repository
+        #expect(await Wait.until { await server.writes.contains("cancelFormLink:\(link.wireID)") })
+    }
+
     @Test("Offline, the server deletion waits in the queue, survives a relaunch and is sent when the server answers")
     func offlineReplay() async throws {
         let rig = InboxRig(repository: FakeInboxRepository())

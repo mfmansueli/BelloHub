@@ -253,7 +253,7 @@
   "cl10.err.number": "Bir sayı yazın, örneğin {example}.",
   "cl10.err.required": "Devam etmek için bu soruyu yanıtlayın.",
   "cl10.expired.text": "Form bağlantıları 30 gün geçerlidir. Bağlantıyı gönderen kişiden yenisini isteyin.",
-  "cl10.gone.text": "İptal edilmiş olabilir. Bağlantıyı gönderen kişiden yenisini isteyin.",
+  "cl10.gone.text": "Kapatılmış olabilir. Bağlantıyı gönderen kişiden yenisini isteyin.",
   "cl10.gone.title": "Bu bağlantı artık çalışmıyor.",
   "cl10.justYou": "Bu bağlantı yalnızca sizin için oluşturuldu.",
   "cl10.minutes": {

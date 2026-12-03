@@ -3861,6 +3861,22 @@
    "كل رسالة تُراجَع قبل إرسالها."
   ],
   [
+   "quickReplies.word.link",
+   "Quick replies: the word in braces for the link a message carries. The link differs (booking, changing a visit, check-in), so never \"your link\". One short word, no braces, unlike the other words.",
+   "Link",
+   "Link",
+   "Link",
+   "Enlace",
+   "Enlace",
+   "Link",
+   "Lien",
+   "Link",
+   "Bağlantı",
+   "Tautan",
+   "लिंक",
+   "الرابط"
+  ],
+  [
    "quickReplies.note",
    "Footnote about the words in curly braces. Keep {name} exactly as written.",
    "Words like {name} are filled in for each client.",

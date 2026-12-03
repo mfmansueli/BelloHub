@@ -119,7 +119,7 @@ struct RecordTemplateViewModelToastTests {
 
     // MARK: - Sheets that close (S52-S54)
 
-    @Test("Saving the answers says Answers saved; restoring says Suggested answers are back")
+    @Test("Saving the options says Options saved; restoring says Options are back")
     func answersToasts() async {
         let rig = await makeRig()
 

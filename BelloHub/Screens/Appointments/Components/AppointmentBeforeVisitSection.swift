@@ -49,7 +49,7 @@ struct AppointmentBeforeVisitSection: View {
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("appointment.sendHealthFormButton")
                 Text(spoken: LocalizedStringResource(
-                    "beforeVisit.answersAppear", defaultValue: "\(firstName)’s answers appear here."
+                    "beforeVisit.answersAppear", defaultValue: "\(firstName)'s answers show here."
                 ), locale: locale)
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)

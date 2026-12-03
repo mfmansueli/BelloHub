@@ -87,7 +87,9 @@ struct PostLayout: Equatable {
         case .sideBySide, .dark:
             return grid(area, rows: [2]).prefix(photoCount).enumerated().map { Slot(photo: $0, frame: $1, clip: $1) }
         case .story:
-            return grid(area, rows: [1, 1]).enumerated().map { Slot(photo: $0, frame: $1, clip: $1) }
+            // Stacked only where the picture is tall: in Square and Feed two wide strips cut most of each photo.
+            return grid(area, rows: format == .story ? [1, 1] : [2])
+                .enumerated().map { Slot(photo: $0, frame: $1, clip: $1) }
         case .carousel:
             return [Slot(photo: page, frame: area, clip: area)]
         case .split:

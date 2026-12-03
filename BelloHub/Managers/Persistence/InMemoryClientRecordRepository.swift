@@ -39,6 +39,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var healthFormTemplatesByVersion: [Int: HealthFormTemplate] = [:]
     var patchTestsByID: [UUID: PatchTest] = [:]
     var customFormsByID: [UUID: CustomForm] = [:]
+    var customFormDraftsByID: [UUID: CustomFormDraft] = [:]
     let clock: @Sendable () -> Date
     var bookingSetupMemory = BookingSetupMemory()
     var timeBlocksByID: [UUID: TimeBlock] = [:]

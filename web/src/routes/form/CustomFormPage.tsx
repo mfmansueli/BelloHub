@@ -21,6 +21,7 @@ import { Icon } from '../../components/Icon';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { MessagePro } from '../../components/MessagePro';
 import { useI18n, type Translate } from '../../i18n';
+import { useBringIntoView } from '../../lib/useBringIntoView';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import {
   INTRO,
@@ -88,6 +89,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
+  const problemRef = useBringIntoView(sealFailed || failure);
   const [done, setDone] = useState(false);
   const [answered, setAnswered] = useState(false);
   const envelope = useRef<SealedEnvelope | null>(null);
@@ -233,13 +235,17 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         </ul>
         {sealedNote}
         {sealFailed ? (
-          <div class="stack-sm">
+          <div class="stack-sm" ref={problemRef}>
             <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
             <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
           </div>
         ) : null}
-        <ErrorNotice error={failure} />
-        {failure === null ? null : <p class="meta" data-testid="retry-hint">{t('cl4.err.send')}</p>}
+        {failure === null ? null : (
+          <div class="stack-sm" ref={problemRef}>
+            <ErrorNotice error={failure} />
+            <p class="meta" data-testid="retry-hint">{t('cl4.err.send')}</p>
+          </div>
+        )}
       </Screen>
     );
   }

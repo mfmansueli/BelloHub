@@ -35,6 +35,7 @@ struct PaletteContrastTests {
         text("roseText on roseWash", Palette.roseText, on: Palette.roseWash),
         text("roseText on bg", Palette.roseText, on: Palette.bg),
         text("roseText on surface", Palette.roseText, on: Palette.surface),
+        text("roseText on sunken (an unchosen card that is hers)", Palette.roseText, on: Palette.sunken),
         text("accent on bg", Palette.accent, on: Palette.bg),
         text("accent on surface", Palette.accent, on: Palette.surface),
         text("roseDeepText on roseWash", Palette.roseDeepText, on: Palette.roseWash),
@@ -50,6 +51,7 @@ struct PaletteContrastTests {
         // A field she just made, still to fill in (`AboutClientCard`).
         text("roseText on peachWash", Palette.roseText, on: Palette.peachWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
+        text("amberText on surface", Palette.amberText, on: Palette.surface),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),
         text("coralText on coralBg", Palette.coralText, on: Palette.coralBg),

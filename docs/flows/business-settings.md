@@ -34,7 +34,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
-| Forms (166) | 6.14 Forms library (her forms, templates, health form; FORMS-A) | yes | ✅ | Create / Use / Edit open the Pro sheet without a plan (D121) |
+| Forms (166) | 6.14 Forms library: her forms and drafts first, + menu (Blank, template), a form's own page (Send, answers, links, Test, Edit, Duplicate, Archive), archived list; wave 8 | yes | 🔧 wave 8 | Create / Use / Edit / Send open the Pro sheet without a plan and come back to the same place (D121) |
 | Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
@@ -60,7 +60,7 @@ Taps from Home / appointment / client: 2.
 | Social media @ (optional, `SocialHandleField`) | saved with Save; shows on posts | yes | 🔧 D143o | vault only, not on the booking page |
 | Photo (avatar) | none | no | 💡 | "Your initials stand in for a photo for now." Honest; no photo on the page either |
 | Phone, labelled "WhatsApp number" (105-186) | read-only fact | no | 🔧 1a7e010, 6d35eef | Labelled "Sign-in phone" now; the number clients reach is "WhatsApp for clients" in Booking page (D62-1). Hidden for an Apple account with no phone (6d35eef) |
-| Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
+| Profession (`account.professionRow`) | `ProfessionEditView`, saved with Save | yes | 🔧 w8 | Changes the record suggestions; her services stay as they are, and the line on the screen says so |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
 | Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`). 🔧 w5-busy: Welcome at once; the push unregister and the provider's sign-out finish after (it used to wait seconds with nothing moving) |

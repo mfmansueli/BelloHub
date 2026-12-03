@@ -1,0 +1,78 @@
+//
+//  FormsHostTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+@MainActor
+@Suite("FormsHost")
+struct FormsHostTests {
+    private func makeHost(hasPro: Bool = true) -> FormsHost {
+        FormsHost(forms: FormsService(
+            repository: InMemoryClientRecordRepository(), access: { FormsAccess(hasPro: hasPro) }, now: { formsNow }
+        ))
+    }
+
+    @Test("With Pro, a blank form and her own copy of a template open the builder")
+    func create() throws {
+        let host = makeHost()
+        host.create()
+        #expect(host.builder?.draft.questions.isEmpty == true && host.proReason == nil)
+        let template = FormTemplate(key: "skinFollowUp", professions: [], form: makeSkinForm())
+        host.create(template)
+        let draft = try #require(host.builder?.draft)
+        #expect(draft.templateKey == "skinFollowUp" && draft.formID != makeID(1))
+    }
+
+    @Test("Without Pro every action that needs it opens the plan, with its own reason; none is dead")
+    func withoutPro() {
+        let host = makeHost(hasPro: false)
+        host.create()
+        #expect(host.proReason == .create && host.builder == nil)
+        host.edit(makeSkinForm())
+        #expect(host.proReason == .edit)
+        host.duplicate(makeSkinForm())
+        #expect(host.proReason == .create)
+        host.send(makeSkinForm())
+        #expect(host.proReason == .send && host.sending == nil && host.builder == nil)
+    }
+
+    @Test("Without Pro she still tests her forms, opens her links and goes on with a draft")
+    func stillOpen() {
+        let host = makeHost(hasPro: false)
+        host.test(makeSkinForm())
+        #expect(host.tested?.formID == makeID(1))
+        let link = makeFormLink()
+        host.open(link, formID: makeID(1))
+        #expect(host.sending?.linkID == link.id && host.sending?.clientID == link.clientID)
+        host.resume(CustomFormDraft(
+            form: makeSkinForm(), baseVersion: nil, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+        ))
+        #expect(host.builder?.draft.formID == makeID(1) && host.proReason == nil)
+    }
+
+    @Test("A duplicate opens as a copy")
+    func duplicate() {
+        let host = makeHost()
+        host.duplicate(makeSkinForm())
+        #expect(host.builder?.isCopy == true && host.builder?.draft.formID != makeID(1))
+    }
+
+    @Test("What she chose after saving opens once the builder has gone, once")
+    func afterSaving() {
+        let host = makeHost()
+        host.choose(.send(formID: makeID(1)))
+        #expect(host.sending == nil)
+        host.builderDismissed()
+        #expect(host.sending?.formID == makeID(1))
+        host.sending = nil
+        host.builderDismissed()
+        #expect(host.sending == nil)
+        host.choose(.page(formID: makeID(1)))
+        host.builderDismissed()
+        #expect(host.route == .page(formID: makeID(1)))
+    }
+}

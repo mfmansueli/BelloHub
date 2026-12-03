@@ -14,3 +14,11 @@ extension CustomForm: VaultStorable {
         VaultIndex(ownerID: formID, dateA: createdAt, textKey: "v\(version)")
     }
 }
+
+extension CustomFormDraft: VaultStorable {
+    static var kind: VaultKind { .customFormDraft }
+
+    var index: VaultIndex {
+        VaultIndex(ownerID: form.formID, dateA: updatedAt)
+    }
+}

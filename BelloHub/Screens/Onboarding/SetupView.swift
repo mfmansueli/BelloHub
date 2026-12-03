@@ -36,7 +36,7 @@ struct SetupView: View {
         )
         // Apple gives the name once, on the first sign-in; she can edit it on the About-you step.
         if let suggestedName { draft.displayName = suggestedName }
-        let catalog = try? ProfessionCatalog.loadBundled(localization: interface)
+        let catalog = Self.catalog(in: interface)
         _viewModel = State(initialValue: catalog.map {
             OnboardingViewModel(
                 draft: draft, catalog: $0, profile: profile, regions: regions, progress: progress,
@@ -46,6 +46,14 @@ struct SetupView: View {
                 onFinished: onFinished
             )
         })
+    }
+
+    /// The professions and the suggested services, with the words of the language she reads the app in. Which services
+    /// are suggested follows her business country.
+    private static func catalog(in localization: AppLocalization) -> SetupCatalog? {
+        guard let professions = try? ProfessionCatalog.loadBundled(localization: localization),
+              let services = try? ServiceCatalog.loadBundled(localization: localization) else { return nil }
+        return SetupCatalog(professions: professions, services: services)
     }
 
     var body: some View {

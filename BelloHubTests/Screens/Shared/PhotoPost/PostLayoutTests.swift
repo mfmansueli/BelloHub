@@ -69,6 +69,15 @@ struct PostLayoutTests {
         #expect(bare.title == .zero && bare.slots[0].clip.height > second.slots[0].clip.height)
     }
 
+    @Test("The Story template stacks its photos only where the picture is tall, so none becomes a wide strip",
+          arguments: PostFormat.allCases)
+    func storyTemplate(format: PostFormat) {
+        let slots = PostLayout.make(.story, format: format, photoCount: 2).slots
+        #expect((slots[0].clip.minY < slots[1].clip.minY) == (format == .story))
+        #expect((slots[0].clip.minX < slots[1].clip.minX) == (format != .story))
+        for slot in slots { #expect(slot.clip.width < slot.clip.height * 1.6) }
+    }
+
     @Test("A story keeps its first 250 px free, with a name and without one", arguments: PostTemplate.allCases)
     func storyTop(template: PostTemplate) {
         for hasTitle in [true, false] {

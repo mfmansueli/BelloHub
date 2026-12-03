@@ -30,9 +30,9 @@ enum RecordTemplateToast: CaseIterable {
     private var resource: LocalizedStringResource {
         switch self {
         case .answersSaved:
-            LocalizedStringResource("toast.recordTemplate.answersSaved", defaultValue: "Answers saved")
+            LocalizedStringResource("toast.recordTemplate.answersSaved", defaultValue: "Options saved")
         case .answersRestored:
-            LocalizedStringResource("toast.recordTemplate.answersRestored", defaultValue: "Suggested answers are back")
+            LocalizedStringResource("toast.recordTemplate.answersRestored", defaultValue: "Options are back")
         case .fieldAdded: LocalizedStringResource("toast.recordField.added", defaultValue: "Field added")
         case .fieldOff: LocalizedStringResource("toast.recordField.off", defaultValue: "Field turned off")
         case .fieldOn: LocalizedStringResource("toast.recordField.on", defaultValue: "Field turned on")

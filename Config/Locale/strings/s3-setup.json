@@ -191,38 +191,6 @@
    "خدمتك"
   ],
   [
-   "onb.services.addCustom",
-   "Opens the custom service sheet.",
-   "+ Add custom service",
-   "+ Adicionar serviço próprio",
-   "+ Adicionar serviço próprio",
-   "+ Añadir servicio propio",
-   "+ Añadir servicio propio",
-   "+ Aggiungi servizio personalizzato",
-   "+ Ajouter une prestation",
-   "+ Eigene Leistung hinzufügen",
-   "+ Özel hizmet ekle",
-   "+ Tambah layanan sendiri",
-   "+ अपनी सेवा जोड़ें",
-   "+ إضافة خدمة خاصة"
-  ],
-  [
-   "onb.services.removeHint",
-   "Accessibility hint on a service she created: tapping removes it.",
-   "Tap to remove this service.",
-   "Toque para remover este serviço.",
-   "Toque para remover este serviço.",
-   "Toca para quitar este servicio.",
-   "Toca para quitar este servicio.",
-   "Tocca per rimuovere questo servizio.",
-   "Touchez pour retirer cette prestation.",
-   "Tippen, um diese Leistung zu entfernen.",
-   "Bu hizmeti kaldırmak için dokunun.",
-   "Ketuk untuk menghapus layanan ini.",
-   "इस सेवा को हटाने के लिए टैप करें।",
-   "يزيل هذه الخدمة."
-  ],
-  [
    "onb.service.title",
    "Custom service sheet title.",
    "New service",

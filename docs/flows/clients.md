@@ -66,7 +66,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Health form answers (minor, who answered) | kept | Health screen, opened from a form row or line |
 | New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
 | New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
-| New: answer review (Para ver, History, Documents, the link chip) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, comparison, note, Keep in history / Update a field (D133) |
+| New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). Finishing stays on the answer |
 | New: What changed in your records | new | `RecordChangesCard` (`RecordChanges`) |
 | New: client fields (MORE-1, D130) | new | About, `ClientFieldFillSheet`; marked ones feed Important to know |
 | Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |
@@ -88,7 +88,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
 | Menu "Edit details" (`:169-172`) | 4.3 | yes | ✅ | |
 | Menu "New appointment" (`ClientProfileView.swift:240-243`) | 3.1 sheet with the client | yes | 🔧 f3ac4c15 | On a day with no visit "Book next visit" is now the record's primary action, so booking no longer hides in the ⋯ menu (CLI-20) |
-| Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: health form or her own form → Create link → status (Copy, Share, Cancel link) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Entry for RECORD-1 (Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` → `ClientFormsStatus` |
+| Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: who → health form or her own form → Create link → status (Copy, Share, Turn off link; wave 8: an open link is shown again, an ended one stays listed, a failed one is tried again with the same id) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Entry for RECORD-1 (Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` → `ClientFormsStatus` |
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
 | (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |

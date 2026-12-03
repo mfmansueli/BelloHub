@@ -61,4 +61,6 @@ enum VaultKind: String, CaseIterable, Sendable {
     case formLink
     /// A client's answers to one version of one of her forms (D132), opened from the sealed mailbox. Answers sealed.
     case formResponse
+    /// A form she is still building and has not saved, one per form: kept on its own so it can never be sent.
+    case customFormDraft
 }

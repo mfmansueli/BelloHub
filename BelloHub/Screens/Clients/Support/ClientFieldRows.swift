@@ -40,12 +40,7 @@ enum ClientFieldRows {
 
     /// The client's entries with `entry` written for its field (an empty answer removes it).
     static func updating(_ entries: [RecordFieldEntry]?, with entry: RecordFieldEntry) -> [RecordFieldEntry] {
-        var result = (entries ?? []).filter { $0.key != entry.key }
-        if !isBlank(entry.value) {
-            let index = (entries ?? []).firstIndex { $0.key == entry.key } ?? result.count
-            result.insert(entry, at: min(index, result.count))
-        }
-        return result
+        (entries ?? []).writing(entry)
     }
 
     /// The visit form's question for a client field, so a client answer is filled in with the same controls.

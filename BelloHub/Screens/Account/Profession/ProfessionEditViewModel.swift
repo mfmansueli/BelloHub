@@ -7,7 +7,7 @@ import Foundation
 import Observation
 
 /// Account, Profession (D115): the professions she chose in the setup, changed with the same cards. The choice shapes
-/// the suggestions from now on (services, tags, record fields offered later); nothing she already has changes.
+/// the record fields and quick answers suggested from now on; her services, tags and records never change.
 @MainActor
 @Observable
 final class ProfessionEditViewModel {

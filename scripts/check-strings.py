@@ -139,6 +139,15 @@ STYLE_RULES = [
     ("es-MX", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es-MX: ficha (client) / registro (visit), never expediente"),
     ("pt-PT", "all", r"\b[Cc]ampos da ficha\b|\bficha de marcação\b", "LANG-02 pt-PT: ficha (client) / registo (visit)"),
     ("pt-BR", "all", r"\bficha de agendamento\b", "LANG-02 pt-BR: a form is formulário"),
+    ("pt-BR", "all", r"(?i)\bfichas? de saúde\b", "LANG-02 pt-BR: the health form is formulário de saúde (glossary)"),
+    # LANG-33 (docs/07 §4.13, glossary "health form"): one word in the app and on the client's page.
+    ("pt-PT", "all", r"(?i)\bfichas? de saúde\b", "LANG-33 pt-PT: the health form is questionário de saúde"),
+    ("es", "all", r"(?i)\bfichas? de salud\b", "LANG-33 es: the health form is cuestionario de salud"),
+    ("es-MX", "all", r"(?i)\bfichas? de salud\b", "LANG-33 es-MX: the health form is cuestionario de salud"),
+    ("it", "all", r"(?i)\bsched[ae] sanitari[ae]\b", "LANG-33 it: the health form is questionario salute"),
+    ("fr", "all", r"(?i)\bfiches? (de )?santé\b|\bquestionnaires? de santé\b", "LANG-33 fr: the health form is questionnaire santé"),
+    ("de", "all", r"(?i)\bgesundheits(frage)?b[oö]gen", "LANG-33 de: the health form is Anamnesebogen"),
+    ("ar", "all", r"النموذج الصحي|نموذجك الصحي|النماذج الصحية", "LANG-33 ar: the health form is الاستمارة الصحية"),
     ("it", "all", r"\bscheda del trattamento\b|\b[Cc]ampi della scheda\b(?! trattamento)|\bscheda di prenotazione\b",
      "LANG-02 it: scheda cliente (client) / scheda trattamento (visit)"),
     ("fr", "all", r"(?i)\bfiches? (gratuites?|clients?)\b|\b(nouvelle|modifier la|archiver la|restaurer la) fiche\b(?! santé| de soin)|\bclé de (la )?fiche\b",
@@ -257,12 +266,14 @@ STYLE_RULES = [
 # not match or None, the localization must not match, why). Same exemptions as STYLE_RULES.
 CONTEXT_RULES = [
     # LANG-02 (§4.4): a text about a form, and not about a record, never calls it by the client record's word.
-    (("pt-BR", "pt-PT"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de saúde)",
-     "LANG-02 pt: the health form is ficha de saúde; bare ficha is the client record"),
-    (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de salud)",
-     "LANG-02 es: the health form is ficha de salud; bare ficha is the client record"),
-    (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! sanitari[ae]| client[ei]| trattamento)",
-     "LANG-02 it: the health form is scheda sanitaria; bare scheda is the client record"),
+    (("pt-BR",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 pt-BR: a form is formulário, the health form formulário de saúde; ficha is the client record"),
+    (("pt-PT",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 pt-PT: a form is formulário, the health form questionário de saúde; ficha is the client record"),
+    (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 es: a form is formulario, the health form cuestionario de salud; ficha is the client record"),
+    (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! client[ei]| trattamento)",
+     "LANG-02 it: a form is modulo, the health form questionario salute; bare scheda is the client record"),
     # LANG-11: a check-in is not a follow-up.
     (("es", "es-MX"), r"(?i)\bcheck-?ins?\b", r"(?i)follow-?ups?|returns? due", r"(?i)\bseguimientos?\b",
      "LANG-11 es: a check-in is not a seguimiento (the follow-up, glossary)"),
@@ -321,6 +332,18 @@ KEY_RULES = [
     # LANG-31 (docs/07 §4.11): these languages do not use the bare @ as a noun; they say username.
     (r"^(photoPost\.handle\.add|socialHandle\.title)$", ("tr", "id", "hi", "ar"), r"@", False,
      "LANG-31: tr, id, hi and ar say username (kullanıcı adı, nama pengguna, यूज़रनेम, اسم المستخدم)"),
+    # LANG-34 (docs/07 §4.13): "To see" never uses the word of the New-client filter beside it.
+    (r"^(formAnswers\.toSee(\.count)?|clients\.filter\.toReview|clientRecord\.timeline\.(toSee|toReview)|forms\.row\.toSee)$",
+     ("de", "tr", "ar"), r"(?i)\bneu|\byeni|جديد", False, "LANG-34: To see is Ungelesen / Okunmamış / للاطلاع, not new"),
+    # LANG-34: the About place of a client is Infos in fr (À propos reads as "about this app").
+    (r"^(clientRecord\.(section\.about|about\.title)|formRemember\.about|toast\.clientRecord\.savedInAbout)$", ("fr",),
+     r"À propos", False, "LANG-34 fr: the About place is Infos / Infos sur %@"),
+    # LANG-34: in ar everything a client sends through a form is إجابة; رد is the check-in or her own reply.
+    (r"^forms?(Answers|Builder|Indicator|Links?|Question|Remember|Review|Send|Test)?\.", ("ar",),
+     r"(?<![ء-ي])(ال|لل)?(رد|ردّ|ردود|ردّان|ردًّا)(?![ء-ي])", False, "LANG-34 ar: a client's answer is إجابة"),
+    # LANG-34: in tr bağlantı is the link on these screens, so the connection is internet.
+    (r"^form(Link|Send)\.", ("tr",), r"(?i)bağlantı (yok|bekleniyor)", False,
+     "LANG-34 tr: the connection is internet where bağlantı is the link"),
 ]
 
 

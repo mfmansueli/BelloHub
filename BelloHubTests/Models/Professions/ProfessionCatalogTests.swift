@@ -14,18 +14,16 @@ struct ProfessionCatalogTests {
         let catalog = makeCatalog()
         #expect(catalog.localization == "en")
         #expect(catalog.professions == [.esthetician, .hair, .other])
-        #expect(catalog.entry(for: .esthetician)?.services.map(\.key) == ["est.glow", "est.peel", "shared.consult"])
+        #expect(catalog.entry(for: .esthetician)?.serviceCategory == "Facial")
         #expect(catalog.entry(for: .esthetician)?.intake == [.healthHistory, .consentForm])
-        #expect(catalog.entry(for: .esthetician)?.services.first?.followUpWeeks == 4)
-        #expect(catalog.entry(for: .esthetician)?.services[1].followUpWeeks == nil)
     }
 
     @Test("A profession this version does not know is dropped, not turned into Other")
     func unknownProfession() throws {
         let json = """
         {"localization": "en", "professions": [
-          {"id": "astronaut", "name": "A", "plural": "a", "services": [], "tags": [], "fields": [], "intake": []},
-          {"id": "other", "name": "Other", "plural": "professionals", "services": [], "tags": [], "fields": [],
+          {"id": "astronaut", "name": "A", "plural": "a", "tags": [], "fields": [], "intake": []},
+          {"id": "other", "name": "Other", "plural": "professionals", "tags": [], "fields": [],
            "intake": ["healthHistory", "teleport"]}]}
         """
         let catalog = try ProfessionCatalog.decode(Data(json.utf8))
@@ -52,23 +50,18 @@ struct ProfessionCatalogTests {
         #expect(catalog.professions.count == ProfessionID.allCases.count)
         for entry in catalog.entries {
             #expect(!entry.name.isEmpty && !entry.plural.isEmpty)
-            #expect(entry.services.contains { $0.selected }, "\(entry.id) needs a preselected service")
+            #expect(!entry.serviceCategory.isEmpty, "\(entry.id) needs a category for its services")
             #expect(entry.fields.contains { $0.on }, "\(entry.id) needs a record field that starts on")
-            #expect(entry.services.allSatisfy { $0.minutes > 0 && !$0.name.isEmpty })
         }
     }
 
-    @Test("A translation never changes behavior: keys, minutes and defaults match English",
+    @Test("A translation never changes behavior: keys and defaults match English",
           arguments: AppLocalization.allCases)
     func sameStructureAsEnglish(localization: AppLocalization) throws {
         let english = try ProfessionCatalog.loadBundled(localization: .en)
         let other = try ProfessionCatalog.loadBundled(localization: localization)
         for (left, right) in zip(english.entries, other.entries) {
             #expect(left.id == right.id)
-            #expect(left.services.map(\.key) == right.services.map(\.key))
-            #expect(left.services.map(\.minutes) == right.services.map(\.minutes))
-            #expect(left.services.map(\.followUpWeeks) == right.services.map(\.followUpWeeks))
-            #expect(left.services.map(\.selected) == right.services.map(\.selected))
             #expect(left.tags.map(\.key) == right.tags.map(\.key))
             #expect(left.fields.map(\.on) == right.fields.map(\.on))
             #expect(left.fields.map(\.tags.count) == right.fields.map(\.tags.count), "\(left.id) quick answers")

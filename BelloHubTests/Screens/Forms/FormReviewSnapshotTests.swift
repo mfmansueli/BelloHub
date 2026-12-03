@@ -35,6 +35,12 @@ struct FormReviewSnapshotTests {
         )
     }
 
+    private static var alone: FormReviewContent {
+        FormReviewContent.make(
+            response: makeAnswer(reviewedAnswers), form: longForm(version: 1), previous: nil, words: reviewWords
+        )
+    }
+
     @Test("The result, the comparison and the answers fit in every language, theme, text size and width")
     func cards() async {
         let content = Self.content
@@ -42,13 +48,14 @@ struct FormReviewSnapshotTests {
             .state("result with her text") { _ in
                 FormResultCard(result: content.results[0], showsName: false)
             }
-            .state("comparison, part of the form") { _ in
-                if let comparison = content.comparison {
-                    FormComparisonCard(
-                        comparison: comparison, showsIndicatorNames: false,
-                        formatters: Formatters(locale: Locale(identifier: "en"), timeZone: .gmt, currencyCode: "USD")
-                    )
-                }
+            .state("result, points and what changed") { _ in
+                FormReviewResults(content: content, gap: nil, firstName: "Ana", open: { _ in })
+            }
+            .state("first answer, nothing to compare") { _ in
+                FormReviewResults(content: Self.alone, gap: .firstAnswer, firstName: "Ana", open: { _ in })
+            }
+            .state("other questions, nothing to compare") { _ in
+                FormReviewResults(content: Self.alone, gap: .otherQuestions, firstName: "Ana", open: { _ in })
             }
             .state("questions and answers") { _ in
                 FormAnswersCard(rows: Array(content.answers.prefix(4)))

@@ -9,9 +9,9 @@ import SwiftUI
 /// last "or more", each with a name and a text only she sees. The help line says the most the answers can add up to
 /// today. Ranges never leave a gap or overlap (CustomFormRules ranges): she moves a start one point at a time.
 struct FormIndicatorEditorSheet: View {
-    let isNew: Bool
     let maxPoints: Int
     let canDelete: Bool
+    let onChange: (FormIndicator) -> Void
     let onSave: (FormIndicator) -> Void
     let onDelete: () -> Void
 
@@ -21,82 +21,103 @@ struct FormIndicatorEditorSheet: View {
     @State private var removal: RemovalRequest<FormIndicator>?
     private let original: FormIndicator
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     init(
-        indicator: FormIndicator, isNew: Bool, maxPoints: Int, canDelete: Bool,
-        onSave: @escaping (FormIndicator) -> Void, onDelete: @escaping () -> Void
+        edit: FormBuilderViewModel.IndicatorEdit, maxPoints: Int, canDelete: Bool,
+        onChange: @escaping (FormIndicator) -> Void, onSave: @escaping (FormIndicator) -> Void,
+        onDelete: @escaping () -> Void
     ) {
-        self.isNew = isNew
         self.maxPoints = maxPoints
         self.canDelete = canDelete
+        self.onChange = onChange
         self.onSave = onSave
         self.onDelete = onDelete
-        let sorted = FormIndicator(
-            id: indicator.id, name: indicator.name, ranges: FormScoring.sortedRanges(indicator.ranges)
-        )
-        _indicator = State(initialValue: sorted)
-        original = sorted
+        _indicator = State(initialValue: Self.sorted(edit.indicator))
+        original = Self.sorted(edit.original)
     }
 
     private var hasChanges: Bool { indicator != original }
+    private var problem: FormIssue.IndicatorProblem? { CustomFormRules.issue(of: indicator, maxPoints: maxPoints) }
+    private var unreachable: Set<UUID> {
+        CustomFormRules.unreachableRangeIDs(indicator.ranges, maxPoints: maxPoints)
+    }
+    /// A range nobody reaches is said at once and stops the save; a missing name only after she tried.
+    private var canSave: Bool { problem == nil || problem == .noName }
     private var title: Text {
         let name = original.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return isNew || name.isEmpty ? Text("formIndicator.title.new") : Text(verbatim: name)
+        return name.isEmpty ? Text("formIndicator.title.new") : Text(verbatim: name)
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                BelloTextField(
-                    title: "formIndicator.field.name", text: $indicator.name, prompt: "formIndicator.field.name.prompt",
-                    errorMessage: showsIssue && CustomFormRules.issue(of: indicator) == .noName
-                        ? "formIndicator.issue.noName" : nil,
-                    identifier: "formIndicator.nameField"
-                )
-                ranges
-                if canDelete { deleteButton }
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) {
+                    BelloTextField(
+                        title: "formIndicator.field.name", text: $indicator.name,
+                        prompt: "formIndicator.field.name.prompt",
+                        errorMessage: showsIssue && problem == .noName ? "formIndicator.issue.noName" : nil,
+                        identifier: "formIndicator.nameField"
+                    )
+                    ranges
+                    if unreachable.isEmpty {
+                        StatusLine(
+                            text: Text(LocalizedStringResource(
+                                "formIndicator.ranges.hint",
+                                defaultValue: """
+                                The answers add up to \(maxPoints) points at most. You name each range. \
+                                Only you see them.
+                                """
+                            )),
+                            icon: .lock
+                        )
+                        .accessibilityIdentifier("formIndicator.hint")
+                    }
+                    if canDelete { deleteButton }
+                }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.vertical, Spacing.md)
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-        }
-        .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            SheetHeader(
-                titleText: title, closeLabel: "common.close", closeIdentifier: "formIndicator.close",
-                closeQuestion: DiscardChangesDialog(
-                    isPresented: $asksDiscard, identifier: "formIndicator.discard", onDiscard: { dismiss() }
-                ),
-                onClose: { if hasChanges { asksDiscard = true } else { dismiss() } }
-            )
-            .padding(.bottom, Spacing.sm)
+            .scrollDismissesKeyboard(.interactively)
             .background(Palette.bg)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
         }
-        .sheetPrimaryAction(Text("formIndicator.save"), identifier: "formIndicator.save", action: save)
-        .background(Palette.bg)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(hasChanges)
+        .onChange(of: indicator) { _, changed in onChange(changed) }
     }
 
     // MARK: - Parts
 
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button(role: .close) { if hasChanges { asksDiscard = true } else { dismiss() } }
+                .accessibilityIdentifier("formIndicator.close")
+                .keyboardShortcut(.cancelAction)
+                .discardChangesDialog(
+                    isPresented: $asksDiscard, identifier: "formIndicator.discard", onDiscard: { dismiss() }
+                )
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button(role: .confirm, action: save) { Text("formBuilder.save") }
+                .disabled(!canSave)
+                .accessibilityIdentifier("formIndicator.save")
+                .keyboardShortcut(.defaultAction)
+        }
+    }
+
     private var ranges: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("formIndicator.section.ranges")
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityAddTraits(.isHeader)
-                Text(LocalizedStringResource(
-                    "formIndicator.ranges.hint", defaultValue: "The answers add up to \(maxPoints) points at most."
-                ))
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-            }
+            SectionHeader(title: Text("formIndicator.section.ranges"), placement: .inline)
             ForEach(Array(indicator.ranges.enumerated()), id: \.element.id) { index, range in
                 FormRangeCard(
                     range: binding(for: range.id), index: index, ranges: indicator.ranges,
+                    warning: unreachable.contains(range.id)
+                        ? FormsWording.issue(.unreachableRange, maxPoints: maxPoints) : nil,
                     onMove: { delta in
                         indicator.ranges = CustomFormRules.movingStart(
                             ofRangeAt: index, by: delta, in: indicator.ranges
@@ -140,10 +161,16 @@ struct FormIndicatorEditorSheet: View {
         }
     }
 
+    private static func sorted(_ indicator: FormIndicator) -> FormIndicator {
+        FormIndicator(
+            id: indicator.id, name: indicator.name, ranges: FormScoring.sortedRanges(indicator.ranges)
+        )
+    }
+
     // MARK: - Actions
 
     private func save() {
-        guard CustomFormRules.issue(of: indicator) == nil else {
+        guard problem == nil else {
             showsIssue = true
             return
         }

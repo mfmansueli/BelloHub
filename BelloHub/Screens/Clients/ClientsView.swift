@@ -22,7 +22,7 @@ struct ClientsView: View {
     /// Check-ins and health forms not looked at yet, for "To review" and the rows' badges; nil in previews.
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     /// The answers to her forms she has not reviewed (FORMS-C); nil in previews.
-    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
@@ -320,7 +320,7 @@ private extension ClientsView {
     var clientNews: [UUID: Set<ClientNewsItem.Kind>] {
         ClientNews.clientsWithNews(
             messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [],
-            answers: [.formAnswer: Set((formLinks?.newResponses ?? []).map(\.clientID))]
+            answers: [.formAnswer: Set((formResponses?.newResponses ?? []).map(\.clientID))]
         )
     }
 

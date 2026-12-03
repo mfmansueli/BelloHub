@@ -6,62 +6,7 @@
    "id": "esthetician",
    "name": "Esthétique",
    "plural": "esthétique",
-   "services": [
-    {
-     "key": "esthetician.glow",
-     "name": "Soin éclat",
-     "category": "Soins du visage",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.deep",
-     "name": "Nettoyage de peau profond",
-     "category": "Soins du visage",
-     "minutes": 75,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.hydra",
-     "name": "Soin hydratant",
-     "category": "Soins du visage",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.acne",
-     "name": "Soin anti-acné",
-     "category": "Soins du visage",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.peel",
-     "name": "Peeling chimique",
-     "category": "Soins du visage",
-     "minutes": 45,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.needle",
-     "name": "Microneedling",
-     "category": "Soins du visage",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "Soins du visage",
    "tags": [
     {
      "key": "esthetician.vip",
@@ -265,62 +210,7 @@
    "id": "hair",
    "name": "Coiffure",
    "plural": "coiffure",
-   "services": [
-    {
-     "key": "hair.cut",
-     "name": "Coupe",
-     "category": "Coiffure",
-     "minutes": 45,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "hair.color",
-     "name": "Coloration",
-     "category": "Coiffure",
-     "minutes": 120,
-     "followUpWeeks": 8,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "hair.highlights",
-     "name": "Mèches",
-     "category": "Coiffure",
-     "minutes": 180,
-     "followUpWeeks": 10,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "hair.treatment",
-     "name": "Soin capillaire",
-     "category": "Coiffure",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.blowdry",
-     "name": "Brushing",
-     "category": "Coiffure",
-     "minutes": 40,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.styling",
-     "name": "Coiffage",
-     "category": "Coiffure",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Coiffure",
    "tags": [
     {
      "key": "hair.vip",
@@ -542,62 +432,7 @@
    "id": "lash",
    "name": "Lash artist",
    "plural": "lash artists",
-   "services": [
-    {
-     "key": "lash.classic",
-     "name": "Pose classique",
-     "category": "Cils",
-     "minutes": 120,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.hybrid",
-     "name": "Pose hybride",
-     "category": "Cils",
-     "minutes": 135,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.volume",
-     "name": "Pose volume",
-     "category": "Cils",
-     "minutes": 150,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.lift",
-     "name": "Rehaussement de cils",
-     "category": "Cils",
-     "minutes": 60,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.refill",
-     "name": "Remplissage",
-     "category": "Cils",
-     "minutes": 75,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.removal",
-     "name": "Dépose",
-     "category": "Cils",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Cils",
    "tags": [
     {
      "key": "lash.vip",
@@ -809,62 +644,7 @@
    "id": "nail",
    "name": "Prothésiste ongulaire",
    "plural": "prothésistes ongulaires",
-   "services": [
-    {
-     "key": "nail.manicure",
-     "name": "Manucure",
-     "category": "Ongles",
-     "minutes": 45,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.pedicure",
-     "name": "Pédicure",
-     "category": "Ongles",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.gel",
-     "name": "Vernis semi-permanent",
-     "category": "Ongles",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "nail.extension",
-     "name": "Pose d'ongles",
-     "category": "Ongles",
-     "minutes": 90,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.art",
-     "name": "Nail art",
-     "category": "Ongles",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.removal",
-     "name": "Dépose",
-     "category": "Ongles",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Ongles",
    "tags": [
     {
      "key": "nail.vip",
@@ -1051,62 +831,7 @@
    "id": "makeup",
    "name": "Maquillage",
    "plural": "maquillage",
-   "services": [
-    {
-     "key": "makeup.social",
-     "name": "Maquillage de jour",
-     "category": "Maquillage",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.bridal",
-     "name": "Maquillage de mariée",
-     "category": "Maquillage",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.event",
-     "name": "Maquillage d'événement",
-     "category": "Maquillage",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.editorial",
-     "name": "Maquillage éditorial",
-     "category": "Maquillage",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.trial",
-     "name": "Essai maquillage",
-     "category": "Maquillage",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.lesson",
-     "name": "Cours de maquillage",
-     "category": "Maquillage",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Maquillage",
    "tags": [
     {
      "key": "makeup.vip",
@@ -1290,62 +1015,7 @@
    "id": "tattoo",
    "name": "Tatouage / Maquillage permanent",
    "plural": "tatouage et maquillage permanent",
-   "services": [
-    {
-     "key": "tattoo.brows",
-     "name": "Microblading",
-     "category": "Tatouage et maquillage permanent",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.ombre",
-     "name": "Sourcils ombrés",
-     "category": "Tatouage et maquillage permanent",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.lips",
-     "name": "Lip blush",
-     "category": "Tatouage et maquillage permanent",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.eyeliner",
-     "name": "Eyeliner",
-     "category": "Tatouage et maquillage permanent",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.touchup",
-     "name": "Retouche",
-     "category": "Tatouage et maquillage permanent",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.small",
-     "name": "Petit tatouage",
-     "category": "Tatouage et maquillage permanent",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "Tatouage et maquillage permanent",
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1554,62 +1224,7 @@
    "id": "barber",
    "name": "Barbier",
    "plural": "barbiers",
-   "services": [
-    {
-     "key": "barber.cut",
-     "name": "Coupe",
-     "category": "Barbier",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.beard",
-     "name": "Taille de barbe",
-     "category": "Barbier",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.combo",
-     "name": "Coupe et barbe",
-     "category": "Barbier",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.fade",
-     "name": "Dégradé",
-     "category": "Barbier",
-     "minutes": 40,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.shave",
-     "name": "Rasage serviette chaude",
-     "category": "Barbier",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.kids",
-     "name": "Coupe enfant",
-     "category": "Barbier",
-     "minutes": 25,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Barbier",
    "tags": [
     {
      "key": "barber.vip",
@@ -1796,62 +1411,7 @@
    "id": "massage",
    "name": "Massage / Bien-être",
    "plural": "massage et bien-être",
-   "services": [
-    {
-     "key": "massage.relax",
-     "name": "Massage relaxant",
-     "category": "Massage",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.deep",
-     "name": "Massage en profondeur",
-     "category": "Massage",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.lymph",
-     "name": "Drainage lymphatique",
-     "category": "Massage",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.hotstone",
-     "name": "Massage aux pierres chaudes",
-     "category": "Massage",
-     "minutes": 75,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.reflex",
-     "name": "Réflexologie plantaire",
-     "category": "Massage",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.sports",
-     "name": "Massage sportif",
-     "category": "Massage",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Massage",
    "tags": [
     {
      "key": "massage.vip",
@@ -2058,35 +1618,7 @@
    "id": "other",
    "name": "Autre",
    "plural": "professionnels",
-   "services": [
-    {
-     "key": "other.consult",
-     "name": "Consultation",
-     "category": "Prestations",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.session",
-     "name": "Séance",
-     "category": "Prestations",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.followup",
-     "name": "Suivi",
-     "category": "Prestations",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Prestations",
    "tags": [
     {
      "key": "other.vip",

@@ -29,7 +29,8 @@ struct FormReviewContent: Equatable, Sendable {
     }
 
     struct CountedRow: Identifiable, Equatable, Sendable {
-        let id: String
+        /// The question's.
+        let id: UUID
         let question: String
         let answer: String
         let points: Int
@@ -72,8 +73,9 @@ struct FormReviewContent: Equatable, Sendable {
         let question: String
         let before: String?
         let after: String?
-
-        var isSame: Bool { before == after }
+        /// The same answer, even when she corrected its words between the two versions or it was picked in another
+        /// order (`FormScoring.compare`).
+        let isSame: Bool
     }
 
     struct Comparison: Equatable, Sendable {
@@ -87,6 +89,9 @@ struct FormReviewContent: Equatable, Sendable {
         let coversWholeForm: Bool
         let indicators: [ComparedIndicator]
         let rows: [ComparedRow]
+
+        var changedRows: [ComparedRow] { rows.filter { !$0.isSame } }
+        var sameRows: [ComparedRow] { rows.filter(\.isSame) }
     }
 
     let answers: [AnswerRow]
@@ -108,7 +113,7 @@ struct FormReviewContent: Equatable, Sendable {
             )
         }
         return FormReviewContent(
-            answers: answers, results: results(response: response, form: form, words: words),
+            answers: answers, results: results(answers: response.answers, form: form, words: words),
             comparison: previous.flatMap { comparison(response: response, form: form, previous: $0, words: words) }
         )
     }
@@ -139,8 +144,9 @@ struct FormReviewContent: Equatable, Sendable {
         Dictionary(answers.map { ($0.questionID, $0.value) }) { first, _ in first }
     }
 
-    private static func results(response: FormResponse, form: CustomForm, words: Words) -> [Result] {
-        let score = FormScoring.score(form, answers: response.answers)
+    /// Each indicator's result for these answers, with the range and the answers that added points. Also the test's.
+    static func results(answers: [FormAnswer], form: CustomForm, words: Words) -> [Result] {
+        let score = FormScoring.score(form, answers: answers)
         return score.indicators.compactMap { scored in
             guard let indicator = form.indicator(scored.indicatorID) else { return nil }
             let sorted = FormScoring.sortedRanges(indicator.ranges)
@@ -155,14 +161,22 @@ struct FormReviewContent: Equatable, Sendable {
                 id: indicator.id, name: indicator.name, points: scored.points, maxPoints: scored.maxPoints,
                 rangeName: scored.range.flatMap { range in scored.rangeIndex.map { words.rangeName(range, $0) } },
                 rangeNote: note.isEmpty ? nil : note, ranges: ranges,
-                counted: scored.counted.compactMap { counted in
-                    guard let question = form.question(counted.questionID),
-                          let option = question.option(counted.optionID) else { return nil }
-                    return CountedRow(
-                        id: "\(counted.questionID.uuidString).\(counted.optionID.uuidString)",
-                        question: question.text, answer: words.option(option.id, option.text), points: counted.points
-                    )
-                }
+                counted: countedRows(scored.counted, form: form, words: words)
+            )
+        }
+    }
+
+    /// One row per question that added points: its answers together, with what they add up to.
+    private static func countedRows(_ counted: [FormScore.Counted], form: CustomForm, words: Words) -> [CountedRow] {
+        let byQuestion = Dictionary(grouping: counted, by: \.questionID)
+        return form.questions.compactMap { question in
+            guard let picked = byQuestion[question.id] else { return nil }
+            let names = picked.compactMap { item in
+                question.option(item.optionID).map { words.option($0.id, $0.text) }
+            }
+            return CountedRow(
+                id: question.id, question: question.text, answer: names.joined(separator: ", "),
+                points: picked.reduce(0) { $0 + $1.points }
             )
         }
     }
@@ -185,6 +199,7 @@ struct FormReviewContent: Equatable, Sendable {
                 wholeTotal: total == item.points ? nil : total
             )
         }
+        let changed = Set(compared.changedQuestionIDs)
         let now = values(response.answers)
         let before = values(previous.response.answers)
         let rows = compared.sharedQuestionIDs.compactMap { id -> ComparedRow? in
@@ -193,7 +208,7 @@ struct FormReviewContent: Equatable, Sendable {
             return ComparedRow(
                 id: id, question: question.text,
                 before: answerText(before[id], question: oldQuestion, words: words),
-                after: answerText(now[id], question: question, words: words)
+                after: answerText(now[id], question: question, words: words), isSame: !changed.contains(id)
             )
         }
         return Comparison(

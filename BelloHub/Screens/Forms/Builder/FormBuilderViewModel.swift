@@ -7,15 +7,18 @@ import Foundation
 import Observation
 
 /// The builder of one of her forms (FORMS-A): title, description, questions, the optional result by points
-/// (indicators and their ranges) and saving. Saving goes through FormsService, which needs Pro and keeps versions: a
-/// change to the questions of a form already sent saves the next version (D131), and the builder says so before.
-/// Without Pro a saved form opens read-only, and Edit opens the Pro sheet (D121).
+/// (indicators and their ranges) and saving. Everything she writes is kept as a draft a moment later, apart from her
+/// forms, so closing never asks and nothing is lost when the app closes; saving makes it a form. Saving goes through
+/// FormsService, which needs Pro and keeps versions: a change to the questions of a form already sent saves the next
+/// version (D131), and the builder says so first. Without Pro a saved form opens read-only (D121).
 @MainActor
 @Observable
 final class FormBuilderViewModel {
     /// A question open in its editor. Number is nil for a new one.
     struct QuestionEdit: Identifiable {
         let question: CustomFormQuestion
+        /// The question as it is in the form, to tell what she changed; a blank one for a new question.
+        let original: CustomFormQuestion
         let number: Int?
         var id: UUID { question.id }
     }
@@ -23,6 +26,7 @@ final class FormBuilderViewModel {
     /// An indicator open in its editor.
     struct IndicatorEdit: Identifiable {
         let indicator: FormIndicator
+        let original: FormIndicator
         let isNew: Bool
         var id: UUID { indicator.id }
     }
@@ -36,27 +40,65 @@ final class FormBuilderViewModel {
     private(set) var showsIssues = false
     /// Set by a save, so the screen closes.
     private(set) var didSave = false
-    var editedQuestion: QuestionEdit?
-    var editedIndicator: IndicatorEdit?
-    var showsPreview = false
+    /// The new form just saved, when the builder offers to send it next.
+    private(set) var savedForm: CustomForm?
+    /// Whether what she wrote is kept, as the line under the title says.
+    var autosave = AutosaveState.idle
+    /// The draft she is in comes from another form ("Duplicate"): the builder says it is a copy.
+    let isCopy: Bool
+    /// The client whose send waits for this form.
+    let returnsTo: String?
+    var editedQuestion: QuestionEdit? { didSet { openEditorChanged() } }
+    var editedIndicator: IndicatorEdit? { didSet { openEditorChanged() } }
+    var showsOrder = false
+    var showsTest = false
     var showsPro = false
 
-    private let initial: CustomForm
-    private let forms: FormsService
-    private let toasts: ToastService?
+    /// What is open in an editor right now, so a relaunch opens it again as she left it.
+    @ObservationIgnored var openQuestion: CustomFormDraft.OpenQuestion?
+    @ObservationIgnored var openIndicator: CustomFormDraft.OpenIndicator?
+    @ObservationIgnored var resumed: CustomFormDraft?
+    @ObservationIgnored var autosaveTask: Task<Void, Never>?
+    @ObservationIgnored var runningKeep: Task<Bool, Never>?
+    @ObservationIgnored var didClose = false
+    private let offersSend: Bool
+    let initial: CustomForm
+    let forms: FormsService
+    private let responses: FormResponseService?
+    private let links: FormLinkService?
+    let toasts: ToastService?
+    let autosaveDelay: Duration
+    let now: @Sendable () -> Date
     private let onSaved: ((CustomForm) -> Void)?
 
     init(
-        draft: CustomForm, forms: FormsService, toasts: ToastService? = nil,
+        draft: CustomForm, isCopy: Bool = false, returnsTo: String? = nil, offersSend: Bool = false,
+        forms: FormsService,
+        responses: FormResponseService? = nil, links: FormLinkService? = nil, toasts: ToastService? = nil,
+        autosaveDelay: Duration = .milliseconds(800), now: @escaping @Sendable () -> Date = { Date() },
         onSaved: ((CustomForm) -> Void)? = nil
     ) {
         let stored = forms.form(draft.formID)
-        self.draft = stored ?? draft
+        let kept = forms.draft(for: draft.formID)
+        let base = stored ?? draft
         self.stored = stored
-        initial = stored ?? draft
+        // What she had not saved wins over the saved form: it is where she stopped.
+        self.draft = kept?.form ?? base
+        // A draft already kept is compared with an empty form, so it stays kept even when she changes nothing now.
+        let untouched = CustomForm(formID: base.formID, title: "", createdAt: base.createdAt)
+        initial = stored ?? (kept == nil && !isCopy ? base : untouched)
+        resumed = kept
+        self.isCopy = isCopy
+        self.returnsTo = returnsTo
+        self.offersSend = offersSend
         self.forms = forms
+        self.responses = responses
+        self.links = links
         self.toasts = toasts
+        self.autosaveDelay = autosaveDelay
+        self.now = now
         self.onSaved = onSaved
+        if let kept { autosave = .saved(kept.updatedAt) }
     }
 
     // MARK: - State
@@ -64,17 +106,36 @@ final class FormBuilderViewModel {
     var isNew: Bool { stored == nil }
     /// A saved form without Pro: everything shows, nothing changes.
     var isReadOnly: Bool { !isNew && !forms.currentAccess.canEdit }
-    var hasChanges: Bool { FormBuilderRules.differs(draft, from: stored ?? initial) }
+    var hasChanges: Bool { CustomFormRules.differs(draft, from: initial) }
     var createsVersion: Bool { stored.map { CustomFormRules.editCreatesVersion($0, to: draft) } ?? false }
+    /// A saved form already sent: the note on top says what saving does to what is out there.
+    var isUsed: Bool { stored?.isUsed ?? false }
     var nextVersion: Int { (stored?.version ?? 0) + 1 }
-    var responseCount: Int { forms.responseCount(for: draft.formID) }
+    /// Nil when the answers could not be counted.
+    var responseCount: Int? { responses?.count(for: draft.formID) }
+    /// Links still open on the version she is editing.
+    var openLinkCount: Int {
+        guard let links else { return 0 }
+        return links.links(ofForm: draft.formID).count { links.state(of: $0).isOpen }
+    }
     var canAddQuestion: Bool { draft.questions.count < CustomFormRules.maxQuestions }
     var canAddIndicator: Bool { draft.indicators.count < CustomFormRules.maxIndicators }
     var canRemoveIndicator: Bool { CustomFormRules.canRemoveIndicator(from: draft) }
-    var publicForm: PublicForm { PublicForm(CustomFormRules.cleaned(draft)) }
+    var canReorder: Bool { draft.questions.count > 1 && !isReadOnly }
+    /// The form as a client would get it, for Test.
+    var testedForm: CustomForm { CustomFormRules.cleaned(draft) }
+    /// A form with no question is not ready: the builder says what is missing and offers it.
+    var needsFirstQuestion: Bool { draft.questions.isEmpty && !isReadOnly }
+    var canTest: Bool { !draft.questions.isEmpty }
+    var canSave: Bool { !draft.questions.isEmpty }
 
+    /// The unreachable ranges always show (they come from points she changes elsewhere); the rest only after Save.
     var issues: [FormIssue] {
-        showsIssues ? CustomFormRules.saveIssues(CustomFormRules.cleaned(draft)) : []
+        let all = CustomFormRules.saveIssues(CustomFormRules.cleaned(draft))
+        guard !showsIssues else { return all }
+        return all.filter { issue in
+            if case .indicator(_, .unreachableRange) = issue { true } else { false }
+        }
     }
 
     var hasTitleIssue: Bool { issues.contains(.noTitle) }
@@ -85,68 +146,17 @@ final class FormBuilderViewModel {
         }
     }
 
-    func hasIssue(indicator id: UUID) -> Bool {
-        issues.contains { issue in
-            if case .indicator(let indicatorID, _) = issue { indicatorID == id } else { false }
-        }
+    func problem(ofIndicator id: UUID) -> FormIssue.IndicatorProblem? {
+        for case .indicator(let indicatorID, let problem) in issues where indicatorID == id { return problem }
+        return nil
     }
 
     func maxPoints(for indicator: FormIndicator) -> Int {
         FormScoring.maxPoints(for: indicator.id, in: draft.questions)
     }
 
-    // MARK: - Questions
-
-    func addQuestion() {
-        guard canAddQuestion, !isReadOnly else { return }
-        let blank = CustomFormRules.withKind(.singleChoice, CustomFormQuestion(text: "", kind: .text))
-        editedQuestion = QuestionEdit(question: blank, number: nil)
-    }
-
-    func edit(_ question: CustomFormQuestion) {
-        guard let index = draft.questions.firstIndex(where: { $0.id == question.id }) else { return }
-        editedQuestion = QuestionEdit(question: question, number: index + 1)
-    }
-
-    func save(_ question: CustomFormQuestion) {
-        if let index = draft.questions.firstIndex(where: { $0.id == question.id }) {
-            draft.questions[index] = question
-        } else if canAddQuestion {
-            draft.questions.append(question)
-        }
-    }
-
-    func deleteQuestion(_ id: UUID) {
-        draft.questions.removeAll { $0.id == id }
-        toasts?.show(String(interface: LocalizedStringResource("formQuestion.deleted")))
-    }
-
-    // MARK: - Points
-
-    func setScoresPoints(_ isOn: Bool) {
-        let name = String(interface: LocalizedStringResource("formIndicator.defaultName"))
-        draft = isOn
-            ? CustomFormRules.enablingPoints(draft, firstIndicatorName: name)
-            : CustomFormRules.disablingPoints(draft)
-    }
-
-    func addIndicator() {
-        guard canAddIndicator else { return }
-        editedIndicator = IndicatorEdit(indicator: FormIndicator(name: ""), isNew: true)
-    }
-
-    func edit(_ indicator: FormIndicator) {
-        editedIndicator = IndicatorEdit(indicator: indicator, isNew: false)
-    }
-
-    func save(_ indicator: FormIndicator) {
-        draft = CustomFormRules.replacingIndicator(indicator, in: draft)
-    }
-
-    func deleteIndicator(_ id: UUID) {
-        draft = CustomFormRules.removingIndicator(id, from: draft)
-        toasts?.show(String(interface: LocalizedStringResource("formIndicator.deleted")))
-    }
+    /// Nothing more to keep: it is a form now.
+    var isFinished: Bool { didSave || savedForm != nil }
 
     // MARK: - Saving
 
@@ -168,13 +178,19 @@ final class FormBuilderViewModel {
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
+        autosaveTask?.cancel()
+        _ = await runningKeep?.value
         do {
             let outcome = try await forms.save(draft)
             draft = outcome.form
             stored = outcome.form
-            toasts?.show(FormBuilderRules.savedMessage(outcome))
+            if case .created = outcome, offersSend { savedForm = outcome.form } else { didSave = true }
+            autosave = .idle
+            // The form is saved: its draft must not come back. One that could not be removed equals the form, and the
+            // next time the builder opens it is dropped.
+            try? await forms.forgetDraft(of: outcome.form.formID)
+            announce(outcome)
             onSaved?(outcome.form)
-            didSave = true
         } catch FormsServiceError.needsPro {
             showsPro = true
         } catch FormsServiceError.invalid {
@@ -182,5 +198,13 @@ final class FormBuilderViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("formBuilder.error.save"))
         }
+    }
+
+    // MARK: - Private
+
+    /// A new form says so in the saved sheet or in the send she goes back to; an edit says it with a toast.
+    private func announce(_ outcome: FormsService.SaveOutcome) {
+        if case .created = outcome, offersSend || returnsTo != nil { return }
+        toasts?.showOnReturn(FormBuilderRules.savedMessage(outcome))
     }
 }

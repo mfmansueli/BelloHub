@@ -6,62 +6,7 @@
    "id": "esthetician",
    "name": "Estetisyen",
    "plural": "estetisyenler",
-   "services": [
-    {
-     "key": "esthetician.glow",
-     "name": "Glow Cilt Bakımı",
-     "category": "Cilt Bakımı",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.deep",
-     "name": "Derin Temizlik",
-     "category": "Cilt Bakımı",
-     "minutes": 75,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.hydra",
-     "name": "Nemlendirici Bakım",
-     "category": "Cilt Bakımı",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.acne",
-     "name": "Akne Tedavisi",
-     "category": "Cilt Bakımı",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.peel",
-     "name": "Kimyasal Peeling",
-     "category": "Cilt Bakımı",
-     "minutes": 45,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.needle",
-     "name": "Mikroiğneleme",
-     "category": "Cilt Bakımı",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "Cilt Bakımı",
    "tags": [
     {
      "key": "esthetician.vip",
@@ -265,62 +210,7 @@
    "id": "hair",
    "name": "Kuaför",
    "plural": "kuaförler",
-   "services": [
-    {
-     "key": "hair.cut",
-     "name": "Saç Kesimi",
-     "category": "Saç",
-     "minutes": 45,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "hair.color",
-     "name": "Boya",
-     "category": "Saç",
-     "minutes": 120,
-     "followUpWeeks": 8,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "hair.highlights",
-     "name": "Röfle",
-     "category": "Saç",
-     "minutes": 180,
-     "followUpWeeks": 10,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "hair.treatment",
-     "name": "Saç Bakımı",
-     "category": "Saç",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.blowdry",
-     "name": "Fön",
-     "category": "Saç",
-     "minutes": 40,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.styling",
-     "name": "Saç Şekillendirme",
-     "category": "Saç",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Saç",
    "tags": [
     {
      "key": "hair.vip",
@@ -542,62 +432,7 @@
    "id": "lash",
    "name": "Kirpik uzmanı",
    "plural": "kirpik uzmanları",
-   "services": [
-    {
-     "key": "lash.classic",
-     "name": "Klasik Kirpik",
-     "category": "Kirpik",
-     "minutes": 120,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.hybrid",
-     "name": "Hibrit Kirpik",
-     "category": "Kirpik",
-     "minutes": 135,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.volume",
-     "name": "Volume Kirpik",
-     "category": "Kirpik",
-     "minutes": 150,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.lift",
-     "name": "Kirpik Lifting",
-     "category": "Kirpik",
-     "minutes": 60,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.refill",
-     "name": "Dolgu",
-     "category": "Kirpik",
-     "minutes": 75,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.removal",
-     "name": "Kirpik Çıkarma",
-     "category": "Kirpik",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Kirpik",
    "tags": [
     {
      "key": "lash.vip",
@@ -809,62 +644,7 @@
    "id": "nail",
    "name": "Tırnak uzmanı",
    "plural": "tırnak uzmanları",
-   "services": [
-    {
-     "key": "nail.manicure",
-     "name": "Manikür",
-     "category": "Tırnak",
-     "minutes": 45,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.pedicure",
-     "name": "Pedikür",
-     "category": "Tırnak",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.gel",
-     "name": "Kalıcı Oje",
-     "category": "Tırnak",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "nail.extension",
-     "name": "Protez Tırnak",
-     "category": "Tırnak",
-     "minutes": 90,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.art",
-     "name": "Nail Art",
-     "category": "Tırnak",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.removal",
-     "name": "Çıkarma",
-     "category": "Tırnak",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Tırnak",
    "tags": [
     {
      "key": "nail.vip",
@@ -1051,62 +831,7 @@
    "id": "makeup",
    "name": "Makyöz",
    "plural": "makyözler",
-   "services": [
-    {
-     "key": "makeup.social",
-     "name": "Günlük Makyaj",
-     "category": "Makyaj",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.bridal",
-     "name": "Gelin Makyajı",
-     "category": "Makyaj",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.event",
-     "name": "Davet Makyajı",
-     "category": "Makyaj",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.editorial",
-     "name": "Editoryal Makyaj",
-     "category": "Makyaj",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.trial",
-     "name": "Deneme Makyajı",
-     "category": "Makyaj",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.lesson",
-     "name": "Makyaj Dersi",
-     "category": "Makyaj",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Makyaj",
    "tags": [
     {
      "key": "makeup.vip",
@@ -1290,62 +1015,7 @@
    "id": "tattoo",
    "name": "Dövme / Kalıcı Makyaj",
    "plural": "dövme sanatçıları ve kalıcı makyaj uzmanları",
-   "services": [
-    {
-     "key": "tattoo.brows",
-     "name": "Microblading",
-     "category": "Dövme ve Kalıcı Makyaj",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.ombre",
-     "name": "Ombre Kaş",
-     "category": "Dövme ve Kalıcı Makyaj",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.lips",
-     "name": "Dudak Renklendirme",
-     "category": "Dövme ve Kalıcı Makyaj",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.eyeliner",
-     "name": "Eyeliner",
-     "category": "Dövme ve Kalıcı Makyaj",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.touchup",
-     "name": "Rötuş",
-     "category": "Dövme ve Kalıcı Makyaj",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.small",
-     "name": "Küçük Dövme",
-     "category": "Dövme ve Kalıcı Makyaj",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "Dövme ve Kalıcı Makyaj",
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1554,62 +1224,7 @@
    "id": "barber",
    "name": "Berber",
    "plural": "berberler",
-   "services": [
-    {
-     "key": "barber.cut",
-     "name": "Saç Kesimi",
-     "category": "Berber",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.beard",
-     "name": "Sakal Düzeltme",
-     "category": "Berber",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.combo",
-     "name": "Saç ve Sakal",
-     "category": "Berber",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.fade",
-     "name": "Fade",
-     "category": "Berber",
-     "minutes": 40,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.shave",
-     "name": "Sıcak Havlu ile Tıraş",
-     "category": "Berber",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.kids",
-     "name": "Çocuk Tıraşı",
-     "category": "Berber",
-     "minutes": 25,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Berber",
    "tags": [
     {
      "key": "barber.vip",
@@ -1796,62 +1411,7 @@
    "id": "massage",
    "name": "Masaj / Sağlıklı Yaşam",
    "plural": "masaj ve sağlıklı yaşam terapistleri",
-   "services": [
-    {
-     "key": "massage.relax",
-     "name": "Rahatlatıcı Masaj",
-     "category": "Masaj",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.deep",
-     "name": "Derin Doku Masajı",
-     "category": "Masaj",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.lymph",
-     "name": "Lenf Drenajı",
-     "category": "Masaj",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.hotstone",
-     "name": "Sıcak Taş Masajı",
-     "category": "Masaj",
-     "minutes": 75,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.reflex",
-     "name": "Ayak Refleksolojisi",
-     "category": "Masaj",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.sports",
-     "name": "Spor Masajı",
-     "category": "Masaj",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Masaj",
    "tags": [
     {
      "key": "massage.vip",
@@ -2058,35 +1618,7 @@
    "id": "other",
    "name": "Diğer",
    "plural": "uzmanlar",
-   "services": [
-    {
-     "key": "other.consult",
-     "name": "Danışma",
-     "category": "Hizmetler",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.session",
-     "name": "Seans",
-     "category": "Hizmetler",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.followup",
-     "name": "Kontrol",
-     "category": "Hizmetler",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "Hizmetler",
    "tags": [
     {
      "key": "other.vip",

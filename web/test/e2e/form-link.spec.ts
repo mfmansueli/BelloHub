@@ -247,7 +247,7 @@ test.describe('her own form through a form link (Cl-10)', () => {
     });
     await answerEverything(page);
     await page.getByTestId('cl10-send').click();
-    await expect(page.getByTestId('retry-hint')).toBeVisible();
+    await expect(page.getByTestId('retry-hint')).toBeInViewport();
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page.getByTestId('cl10-review-answer-4')).toHaveText(SECRET);
     await page.getByTestId('cl10-send').click();

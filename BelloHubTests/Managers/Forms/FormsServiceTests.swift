@@ -10,33 +10,22 @@ import Testing
 @MainActor
 @Suite("FormsService")
 struct FormsServiceTests {
-    private struct Counts: FormResponseCounting {
-        let counts: [UUID: Int]
-        func responseCounts() async throws -> [UUID: Int] { counts }
-    }
-
     private func makeService(
         repository: InMemoryClientRecordRepository = InMemoryClientRecordRepository(),
-        hasPro: Bool = true, counts: [UUID: Int] = [:]
+        hasPro: Bool = true
     ) -> FormsService {
-        FormsService(
-            repository: repository, responses: Counts(counts: counts), access: { FormsAccess(hasPro: hasPro) },
-            now: { formsNow }
-        )
+        FormsService(repository: repository, access: { FormsAccess(hasPro: hasPro) }, now: { formsNow })
     }
 
-    @Test("A new form is saved as version 1 and listed with its answer count")
+    @Test("A new form is saved as version 1 and listed")
     func create() async throws {
-        let service = makeService(counts: [makeID(1): 3])
+        let service = makeService()
         try await service.load()
         #expect(service.hasLoaded)
         #expect(service.forms.isEmpty)
         let outcome = try await service.save(makeSkinForm())
         #expect(outcome == .created(makeSkinForm()))
         #expect(service.forms.map(\.formID) == [makeID(1)])
-        try await service.load()
-        #expect(service.responseCount(for: makeID(1)) == 3)
-        #expect(service.responseCount(for: makeID(2)) == 0)
     }
 
     @Test("Saving needs Pro; reading does not")
@@ -57,7 +46,7 @@ struct FormsServiceTests {
     @Test("A form with issues is refused before the vault")
     func invalid() async throws {
         let service = makeService()
-        await #expect(throws: FormsServiceError.invalid([.noTitle])) {
+        await #expect(throws: FormsServiceError.invalid([.noTitle, .noQuestions])) {
             try await service.save(CustomForm(title: " ", createdAt: formsNow))
         }
     }
@@ -130,5 +119,45 @@ struct FormsServiceTests {
         let draft = service.draft(from: first)
         #expect(draft.templateKey == first.key)
         #expect(draft.formID != first.form.formID)
+    }
+
+    @Test("Archiving leaves the list and the send sheet's forms, keeps the version, and bringing back undoes it")
+    func archive() async throws {
+        let service = makeService()
+        try await service.save(makeSkinForm())
+        try await service.setArchived(true, formID: makeID(1))
+        #expect(service.active.isEmpty && service.archived.map(\.formID) == [makeID(1)])
+        #expect(service.form(makeID(1))?.version == 1)
+        try await service.setArchived(false, formID: makeID(1))
+        #expect(service.active.count == 1 && service.archived.isEmpty)
+    }
+
+    @Test("Two callers share one reading; a sign-out during it brings nothing back for the next account")
+    func sharedReading() async throws {
+        let repository = InMemoryClientRecordRepository()
+        try await repository.save(makeSkinForm())
+        let service = makeService(repository: repository)
+        let first = Task.immediate { try await service.load() }
+        try await service.load()
+        #expect(service.hasLoaded && service.forms.count == 1, "the second caller has the forms too")
+        try await first.value
+
+        let leaving = Task.immediate { try await service.load() }
+        service.clear()
+        try await leaving.value
+        #expect(service.forms.isEmpty && !service.hasLoaded)
+    }
+
+    @Test("A duplicate takes the next free name among her forms and drafts")
+    func duplicate() async throws {
+        let service = makeService()
+        try await service.save(makeSkinForm())
+        let first = service.duplicateDraft(of: makeSkinForm())
+        #expect(first.title == "Skin follow-up 2")
+        try await service.keep(CustomFormDraft(
+            form: first, baseVersion: nil, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+        ))
+        #expect(service.duplicateDraft(of: makeSkinForm()).title == "Skin follow-up 3")
+        #expect(service.forms.count == 1, "a draft is not a form")
     }
 }

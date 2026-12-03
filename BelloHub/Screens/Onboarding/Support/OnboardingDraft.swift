@@ -19,13 +19,22 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// In the order she chose them; the first one names the workspace.
     var professions: [ProfessionID] = []
     var selectedServiceKeys: Set<String> = []
-    /// The service she starts with (a suggestion's key, always selected); nil only when her professions suggest none.
+    /// The service a setup started before the list of services began with; it is still saved first. Never set any more.
     var firstServiceKey: String?
-    /// Durations she set for suggested services, by key (the catalog's duration otherwise).
+    /// Durations and prices of a setup started before the list, by key; read once (`OnboardingServiceMigration`).
     var serviceMinutes: [String: Int] = [:]
-    /// Prices she typed for suggested services, by key (none otherwise: prices are optional).
     var servicePrices: [String: Decimal] = [:]
+    /// The services she created, newest first.
     var customServices: [DraftService] = []
+    /// What she changed in suggested services, by key. Nil only in progress saved before the list of services. This and
+    /// the two fields after it are optional, so that progress still reads.
+    var serviceEdits: [String: SuggestionEdit]?
+    /// Her own services she switched off without removing them.
+    var switchedOffOwnServices: Set<UUID>?
+    /// The country of the list she last saw, so the Services step says when it changed.
+    var servicesRegionCode: String?
+    /// The picks her new country does not suggest; nil when there is none.
+    var droppedPicks: [DroppedPick]?
     var clientTerm: ClientTerm = .client
     var vocabulary: [VocabularyTerm] = []
     var selectedTagKeys: Set<String> = []
@@ -57,6 +66,7 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
         self.currencyCode = preset.defaultCurrency
         self.localization = localization
         self.bookingLocaleIDs = preset.localizations
+        self.serviceEdits = [:]
     }
 
     /// Moves the business to another region: its currency, its time zone (the phone's when the region uses it) and the

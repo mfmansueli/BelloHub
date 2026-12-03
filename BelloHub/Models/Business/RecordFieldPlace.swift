@@ -30,11 +30,11 @@ enum RecordFieldPlace: String, PersistedEnum, Identifiable {
     var meaning: LocalizedStringResource {
         switch self {
         case .client: LocalizedStringResource(
-            "recordField.place.client.line", defaultValue: "Always true. Shows in About, on each client record."
+            "recordField.place.client.line", defaultValue: "Always true. Shows in About, on each client's record."
         )
         case .visit: LocalizedStringResource(
             "recordField.place.visit.line",
-            defaultValue: "You fill it in each time. Shows when you log a visit and in History."
+            defaultValue: "You fill it in each time. Shows when you register a visit and in History."
         )
         }
     }

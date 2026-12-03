@@ -20,13 +20,13 @@ enum PhotoPostRequestRules {
     }
 
     /// Her latest result (D143q), for "Create post" beside Compare: the newest "after" of the client, with the newest
-    /// "before" taken no later than it, from any visit or from none. Nil without such a pair. The dates do decide here,
-    /// unlike in one visit's pair: across visits nothing else says that the two go together, and a "before" taken later
-    /// belongs to a result she does not have yet.
+    /// "before" that goes with it, from any visit or from none. Nil without such a pair. In one visit the kind she
+    /// chose decides, as in that visit's own pair. Across visits only the dates can say that the two go together, and
+    /// a "before" taken later belongs to a result she does not have yet.
     static func latest(in timeline: ClientTimeline) -> PhotoPostRequest? {
         let newestFirst = PhotoComparisonRules.timeline(timeline.photos)
         guard let after = newestFirst.first(where: { $0.kind == .after }),
-              let before = newestFirst.first(where: { $0.kind == .before && $0.takenAt <= after.takenAt })
+              let before = newestFirst.first(where: { $0.kind == .before && goes(with: after, $0) })
         else { return nil }
         let pair = BeforeAfterPair(before: before, after: after)
         return request(for: pair, procedure: sharedService(of: pair, in: timeline.visits))
@@ -40,6 +40,10 @@ enum PhotoPostRequestRules {
     }
 
     // MARK: - Private
+
+    private static func goes(with after: Photo, _ before: Photo) -> Bool {
+        before.takenAt <= after.takenAt || (before.recordID != nil && before.recordID == after.recordID)
+    }
 
     /// The service both photos show. Empty when their visits are of different services or a photo has no visit: a post
     /// must not say that one service made what two did.

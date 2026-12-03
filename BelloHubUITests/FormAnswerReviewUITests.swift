@@ -6,9 +6,9 @@
 import XCTest
 
 /// FORMS-C (D133): a new answer to one of her forms shows as the record's one "Para ver" line and opens its review
-/// directly: her result (her range and text, the answers that counted), the comparison with the previous answer on the
-/// questions both versions share, every question with its answer, her note and the decision. Finishing takes it out
-/// of "Para ver" and History says Reviewed. "Update a record field" opens the before → after sheet.
+/// directly: her result, where the points come from, the comparison, every answer and her note. Finishing takes it out
+/// of "Para ver" and she stays on the answer. "Always remember" keeps an answer in a client field, with what it says
+/// now and what it will say; when the vault refuses, nothing changes and her choice stays.
 @MainActor
 final class FormAnswerReviewUITests: XCTestCase {
     override func setUp() async throws {
@@ -17,38 +17,76 @@ final class FormAnswerReviewUITests: XCTestCase {
 
     func testANewAnswerOpensItsReviewAndFinishingTakesItOutOfParaVer() {
         let app = XCUIApplication.launchedOnSeededProfile(arguments: ["-uiFormAnswers"])
-
         let news = app.element("clientRecord.news")
         XCTAssertTrue(news.waitToExist(timeout: 10), "the new answer shows under Para ver")
         news.tap()
-
         XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10), "one new answer opens its review")
-        XCTAssertTrue(app.element("formReview.compare").waitToExist(timeout: 5), "compared with the previous answer")
-        XCTAssertTrue(app.element("formReview.compare.partial").exists, "it says it covers part of the form")
         let result = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'formReview.result.'")).firstMatch
         XCTAssertTrue(result.exists, "her result shows")
 
+        app.tapButton("formReview.pointsRow")
+        XCTAssertTrue(app.element("formReview.points").waitToExist(timeout: 5), "no sum of points")
+        app.tapButton("formReview.points.close")
+        app.tapButton("formReview.compareRow")
+        XCTAssertTrue(app.element("formReview.compare").waitToExist(timeout: 5), "no comparison")
+        app.tapButton("formReview.compare.close")
+
         app.typeIntoNote("Dryness went up on the cheeks.", identifier: "formReview.note")
         app.tapButton("formReview.finish")
-
+        XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10), "she stays on the answer")
+        app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "back on the record")
         XCTAssertTrue(news.waitToVanish(timeout: 10), "the answer left Para ver")
     }
 
-    func testUpdatingAFieldShowsTheBeforeAndAfterSheet() {
-        let app = XCUIApplication.launchedOnSeededProfile(arguments: ["-uiFormAnswers"])
+    func testRememberAlwaysKeepsAnAnswerInAField() {
+        let app = launchedOnBoardAnswer()
+        openRemember(app)
+        app.tapButton("formRemember.field.custom-routine")
+        XCTAssertTrue(app.element("formRemember.before").waitToExist(timeout: 5), "it does not say what is there now")
+        app.tapButton("formRemember.confirm")
+        XCTAssertTrue(app.element("formReview.remembered.custom-routine").waitToExist(timeout: 10), "not kept")
+        XCTAssertTrue(app.buttons["formReview.seeAbout"].exists)
+    }
 
-        let news = app.element("clientRecord.news")
-        XCTAssertTrue(news.waitToExist(timeout: 10))
-        news.tap()
-        XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10))
+    func testAFailedRememberChangesNothingAndKeepsTheChoice() {
+        let app = launchedOnBoardAnswer(arguments: ["-uiFormFailure", "update"])
+        openRemember(app)
+        app.tapButton("formRemember.field.custom-routine")
+        app.tapButton("formRemember.confirm")
+        XCTAssertTrue(app.element("formRemember.error").waitToExist(timeout: 10), "the failure is not said")
+        XCTAssertTrue(app.buttons["formRemember.field.custom-routine"].isSelected, "the choice was lost")
+        app.tapButton("formRemember.close")
+        XCTAssertFalse(app.element("formReview.remembered.custom-routine").exists)
+    }
 
-        app.tapButton("formReview.decision.updateField")
-        app.tapButton("formReview.chooseField")
-        XCTAssertTrue(app.element("changeConfirm.close").waitToExist(timeout: 10), "the field sheet opens")
-        app.tapButton("changeConfirm.close")
-        XCTAssertTrue(app.element("changeConfirm.close").waitToVanish(timeout: 5))
-        XCTAssertTrue(app.element("formReview.header").exists, "closing it keeps the review")
+    func testAFailedReviewKeepsHerNote() {
+        let app = launchedOnBoardAnswer(arguments: ["-uiFormFailure", "review"])
+        app.typeIntoNote("Ask about sun", identifier: "formReview.note")
+        app.tapButton("formReview.finish")
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitToExist(timeout: 10), "the failure is not said")
+        alert.buttons.firstMatch.tap()
+        app.scrollUntilHittable(app.element("formReview.note"))
+        XCTAssertEqual(app.element("formReview.note").value as? String, "Ask about sun")
+    }
+
+    // MARK: - Helpers
+
+    private func launchedOnBoardAnswer(arguments: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"] + arguments
+        )
+        app.openSettingsRow("more.formsRow")
+        app.openBoardForm()
+        app.openBoardAnswer()
+        return app
+    }
+
+    private func openRemember(_ app: XCUIApplication) {
+        app.scrollUntilHittable(app.buttons["formReview.remember"].firstMatch)
+        app.buttons["formReview.remember"].firstMatch.tap()
+        XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "Always remember did not open")
     }
 }

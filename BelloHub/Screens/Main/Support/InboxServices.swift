@@ -27,6 +27,8 @@ struct InboxServices {
     let clientLinks: ClientLinkService
     /// D132: her individual form links and the answers they brought.
     let formLinks: FormLinkService
+    /// D133: which of those answers wait for her, in one place.
+    let formResponses: FormResponseService
     private let manualBookings: ManualBookingDependencies
 
     /// Wires the Services over one inbox server. The defaults are the live ones; UI tests pass short retry delays, no
@@ -68,21 +70,35 @@ struct InboxServices {
             delivered: deliveredAlerts, defaults: defaults
         )
         let formLinks = FormLinkService(vault: vault, inbox: repository, queue: queue)
-        mailbox.formLinkAnswered = { [weak formLinks] in formLinks?.reload() }
+        let formResponses = FormResponseService(vault: vault)
+        let reloadForms: @MainActor () -> Void = { [weak formLinks, weak formResponses] in
+            formLinks?.reload()
+            formResponses?.reload()
+        }
+        mailbox.formLinkAnswered = reloadForms
+        let clientDeletion = ClientDataDeletionService(vault: vault, queue: queue)
+        clientDeletion.clientDeleted = reloadForms
         let push = PushService(
             provider: pushProvider, queue: queue, bookings: bookings, mailbox: mailbox, defaults: defaults
         )
         return InboxServices(
             queue: queue, bookings: bookings, mailbox: mailbox, push: push,
-            clientDeletion: ClientDataDeletionService(vault: vault, queue: queue),
-            clientLinks: clientLinks, formLinks: formLinks, manualBookings: manualBooking
+            clientDeletion: clientDeletion,
+            clientLinks: clientLinks, formLinks: formLinks, formResponses: formResponses, manualBookings: manualBooking
         )
     }
 
-    /// Sign-out: the client links and the form links the session kept in memory go.
+    /// Lock or sign-out: the client links, the form links and the answers the session kept in memory go.
     func clearLinks() {
         clientLinks.clear()
         formLinks.clear()
+        formResponses.clear()
+    }
+
+    /// The app opened unlocked, or came back: her form links and the answers waiting for her.
+    func loadForms() async {
+        await formLinks.load()
+        await formResponses.load()
     }
 
     /// Clears the booking-site warning from manual visits that no longer go to the booking site (D-E: her page is not

@@ -5,109 +5,115 @@
 
 import SwiftUI
 
-/// The library of Mais › Forms, as in the prototype: "Create form" (Pro), her forms, the templates of her professions
-/// with "Use", the health form (free), and where sending happens. Without Pro, Create and Use carry the Pro badge and
-/// open the Pro sheet; her forms still open, read-only (D121).
+/// Mais › Formulários: her forms first (with what waits for her and what she left half-done), the health form, and
+/// what she archived. New ones start from the + (blank or a template); with none yet the templates are in sight.
 struct FormsLibraryContentView: View {
     @State private var viewModel: FormsLibraryViewModel
     @Environment(\.locale) private var locale
 
-    init(viewModel: FormsLibraryViewModel) {
-        _viewModel = State(initialValue: viewModel)
+    init(viewModel: @autoclosure () -> FormsLibraryViewModel) {
+        _viewModel = State(initialValue: viewModel())
     }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                header
-                if let message = viewModel.errorMessage {
-                    ErrorNotice(message: message, actionTitle: "health.retry", action: viewModel.reload)
+                ScreenIntro("forms.intro")
+                notices
+                if viewModel.isLoading {
+                    Skeleton(height: 160, cornerRadius: Radius.card)
+                } else if viewModel.isEmpty {
+                    emptyState
+                } else if viewModel.hasLoaded {
+                    FormsLibraryList(viewModel: viewModel)
                 }
-                yourForms
-                templates
                 healthForm
-                StatusLine(text: Text("forms.footer.send"), icon: .info)
+                if viewModel.archivedCount > 0 { archived }
+                if viewModel.isEmpty, !viewModel.isLoading {
+                    StatusLine(text: Text("forms.footer.send"), icon: .info)
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
+        .accessibilityIdentifier("forms.scroll")
         .background(Palette.bg)
         .navigationTitle(Text("more.row.forms"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { toolbar }
         .task { await viewModel.load() }
         .refreshable { await viewModel.load() }
-        .navigationDestination(item: $viewModel.builder) { route in
-            FormBuilderView(draft: route.draft)
+        .formsHost(viewModel.host)
+    }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            if viewModel.access.canCreate {
+                Menu {
+                    Button { viewModel.host.create() } label: {
+                        Label { Text("formsNew.blank") } icon: { Image(icon: .plus) }
+                    }
+                    .accessibilityIdentifier("formsNew.blank")
+                    if !viewModel.templates.isEmpty {
+                        FormTemplateMenuItems(templates: viewModel.templates) { viewModel.host.create($0) }
+                    }
+                } label: {
+                    Image(icon: .plus)
+                }
+                .accessibilityLabel(Text("forms.create"))
+                .accessibilityIdentifier("forms.createButton")
+            } else {
+                Button { viewModel.host.create() } label: { Image(icon: .plus) }
+                    .accessibilityLabel(Text("forms.create"))
+                    .accessibilityHint(Text("forms.pro.badge"))
+                    .accessibilityIdentifier("forms.createButton")
+            }
         }
-        .navigationDestination(isPresented: $viewModel.showsHealth) { FormTemplatesView() }
-        .belloSheet(isPresented: $viewModel.showsNewForm, onDismiss: viewModel.newFormSheetDismissed) {
-            NewFormSheet(templates: viewModel.templates, onPick: viewModel.pick)
+    }
+
+    // MARK: - Notices
+
+    @ViewBuilder
+    private var notices: some View {
+        if let message = viewModel.errorMessage {
+            ErrorNotice(message: message, actionTitle: "health.retry", action: viewModel.reload)
         }
-        .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
+        if viewModel.planEnded {
+            FormNotice(
+                style: .info, title: "forms.ended.title", message: "forms.ended.message",
+                actionTitle: "formsPro.seePlans", actionIdentifier: "forms.ended.seePlans"
+            ) { viewModel.host.proReason = .create }
+            .accessibilityIdentifier("forms.ended")
+        }
+        if viewModel.countsFailed {
+            FormNotice(
+                style: .warning, title: "forms.counts.failed.title", message: "forms.counts.failed.message",
+                actionTitle: "formSend.tryAgain", actionIdentifier: "forms.counts.retry", action: viewModel.recount
+            )
+            .accessibilityIdentifier("forms.counts.failed")
+        }
     }
 
     // MARK: - Sections
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            ScreenIntro("forms.intro")
-            Button(action: viewModel.create) {
-                HStack(spacing: Spacing.sm) {
-                    Image(icon: .plus).accessibilityHidden(true)
-                    Text("forms.create")
-                    if !viewModel.access.canCreate {
-                        LabelBadge(text: Text("forms.pro.badge"), tint: .neutral)
-                    }
-                }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("forms.createButton")
-            Text("forms.create.hint")
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-        }
-    }
-
     @ViewBuilder
-    private var yourForms: some View {
-        SettingsSection(title: "forms.section.yours") {
-            if viewModel.isLoading {
-                ProgressView().frame(maxWidth: .infinity, minHeight: Spacing.gloveTarget)
-            } else if viewModel.yours.isEmpty {
-                VStack(spacing: Spacing.xs) {
-                    Text("forms.empty.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text("forms.empty.body").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                .multilineTextAlignment(.center)
-                .frame(maxWidth: .infinity)
-                .padding(Spacing.lg)
-                .belloCard()
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("forms.empty")
-            } else {
-                ListCard {
-                    ForEach(viewModel.yours) { form in
-                        Button { viewModel.open(form) } label: {
-                            FormLibraryRow(form: form, responses: viewModel.responses(for: form))
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("forms.form.\(form.formID.uuidString)")
-                    }
-                }
+    private var emptyState: some View {
+        Button { viewModel.host.create() } label: {
+            HStack(spacing: Spacing.sm) {
+                Image(icon: .plus).accessibilityHidden(true)
+                Text("forms.create")
+                if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), tint: .neutral) }
             }
         }
-    }
-
-    @ViewBuilder
-    private var templates: some View {
+        .buttonStyle(.belloPrimary)
+        .accessibilityIdentifier("forms.empty.create")
         let templates = viewModel.templates
         if !templates.isEmpty {
             SettingsSection(title: "forms.section.templates") {
                 ListCard {
                     ForEach(templates) { template in
-                        Button { viewModel.use(template) } label: {
+                        Button { viewModel.host.create(template) } label: {
                             FormTemplateRow(template: template, needsPro: !viewModel.access.canCreate)
                         }
                         .buttonStyle(.plain)
@@ -126,10 +132,10 @@ struct FormsLibraryContentView: View {
     private var healthForm: some View {
         SettingsSection(title: "forms.section.health") {
             ListCard {
-                Button { viewModel.showsHealth = true } label: {
+                Button { viewModel.host.route = .health } label: {
                     SettingsRow(
                         icon: .shield, tint: .sage, title: Text("forms.health.title"),
-                        subtitle: healthSubtitle, showsChevron: true
+                        subtitle: Text(verbatim: healthSubtitle), showsChevron: true
                     )
                 }
                 .buttonStyle(.plain)
@@ -138,8 +144,23 @@ struct FormsLibraryContentView: View {
         }
     }
 
-    private var healthSubtitle: Text? {
-        guard let version = viewModel.healthVersion else { return nil }
-        return Text(LocalizedStringResource("forms.health.version", defaultValue: "version \(version)"))
+    private var archived: some View {
+        let count = viewModel.archivedCount
+        return Button { viewModel.host.route = .archived } label: {
+            Text(LocalizedStringResource("forms.archived.see", defaultValue: "See archived (\(count))"))
+                .frame(minHeight: Spacing.touchTarget)
+        }
+        .buttonStyle(.belloLink)
+        .frame(maxWidth: .infinity)
+        .accessibilityIdentifier("forms.archivedLink")
+    }
+
+    private var healthSubtitle: String {
+        let free = LocalizedStringResource("formSend.choice.free").resolved(in: locale)
+        guard let version = viewModel.healthVersion else { return free }
+        return [
+            free,
+            LocalizedStringResource("forms.health.version", defaultValue: "version \(version)").resolved(in: locale)
+        ].joined(separator: " · ")
     }
 }

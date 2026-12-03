@@ -51,8 +51,9 @@ struct FormBuilderPointsSection: View {
             IconTile(icon: .sliders, tint: .neutral)
         } details: {
             Text(verbatim: FormsWording.indicatorSummary(indicator, in: viewModel.draft, locale: locale))
-            if viewModel.hasIssue(indicator: indicator.id) {
-                Text("formIndicator.issue.noName").foregroundStyle(Palette.coralText)
+            if let problem = viewModel.problem(ofIndicator: indicator.id) {
+                Text(FormsWording.issue(problem, maxPoints: viewModel.maxPoints(for: indicator)))
+                    .foregroundStyle(Palette.coralText)
             }
         }
         .padding(.horizontal, Spacing.md)

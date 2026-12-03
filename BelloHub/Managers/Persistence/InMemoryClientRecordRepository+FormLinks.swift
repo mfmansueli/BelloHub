@@ -30,7 +30,9 @@ extension InMemoryClientRecordRepository {
     }
 
     func save(_ link: FormLink) {
-        formLinkMemory.linksByID[link.id] = link
+        formLinkMemory.linksByID[link.id] = formLinkMemory.linksByID[link.id].map {
+            FormLinkRules.merged(link, over: $0)
+        } ?? link
         changes.notify()
     }
 
@@ -47,6 +49,10 @@ extension InMemoryClientRecordRepository {
         Self.newestFirst(formLinkMemory.responsesByID.values.filter(\.isNew))
     }
 
+    func formResponses(toForm formID: UUID) -> [FormResponse] {
+        Self.newestFirst(formLinkMemory.responsesByID.values.filter { $0.formID == formID })
+    }
+
     @discardableResult
     func importFormResponse(_ response: FormResponse) -> Bool {
         guard !formLinkMemory.responsesByID.values.contains(where: { $0.sourceItemID == response.sourceItemID })
@@ -56,12 +62,33 @@ extension InMemoryClientRecordRepository {
         return true
     }
 
-    func update(_ response: FormResponse) throws {
+    @discardableResult
+    func update(_ response: FormResponse, basedOn base: FormResponse) throws -> FormResponse {
         guard let kept = formLinkMemory.responsesByID[response.id] else { throw VaultRepositoryError.notFound }
-        var updated = response
-        updated.answers = kept.answers
+        let updated = FormReviewRules.merged(response, basedOn: base, over: kept)
         formLinkMemory.responsesByID[response.id] = updated
         changes.notify()
+        return updated
+    }
+
+    func apply(_ update: FormFieldUpdate, clientID: UUID, responseID: UUID) throws -> FormFieldUpdateOutcome {
+        guard let client = clientsByID[clientID], let response = formLinkMemory.responsesByID[responseID],
+              response.clientID == clientID else { throw VaultRepositoryError.notFound }
+        if FormReviewRules.hasApplied(update, on: response) {
+            return FormFieldUpdateOutcome(client: client, response: response)
+        }
+        let entries = client.fieldEntries ?? []
+        guard FormReviewRules.isCurrent(update, stored: entries.first { $0.key == update.key }) else {
+            throw FormFieldUpdateError.changedMeanwhile
+        }
+        var updated = client
+        updated.fieldEntries = entries.writing(update.after)
+        updated.updatedAt = clock()
+        let recorded = FormReviewRules.recording(update, on: response)
+        clientsByID[clientID] = updated
+        formLinkMemory.responsesByID[responseID] = recorded
+        changes.notify()
+        return FormFieldUpdateOutcome(client: updated, response: recorded)
     }
 
     func formResponseCounts() -> [UUID: Int] {

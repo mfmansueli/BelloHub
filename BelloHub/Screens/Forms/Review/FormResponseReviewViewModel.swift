@@ -13,6 +13,14 @@ import Observation
 @MainActor
 @Observable
 final class FormResponseReviewViewModel {
+    /// A field update that wrote nothing.
+    enum FieldFailure: Equatable {
+        /// The vault refused: neither the field nor the answer changed.
+        case notSaved
+        /// The field says something else now: the sheet shows the new value to check again.
+        case changedMeanwhile
+    }
+
     let clientID: UUID
     let responseID: UUID
 
@@ -25,22 +33,29 @@ final class FormResponseReviewViewModel {
     private(set) var errorMessage: String?
     /// The last save did not reach the vault: the screen says so and keeps what she wrote.
     private(set) var saveFailed = false
-    /// The review was finished: the screen goes back to the record.
-    private(set) var didFinish = false
-    var note = ""
-    var decision: FormReviewDecision = .historyOnly
+    /// Why the last field update wrote nothing; the update sheet says it and keeps what she chose.
+    private(set) var fieldFailure: FieldFailure?
+    /// The note was just saved on an answer already reviewed: the screen says so until she writes again.
+    private(set) var noteSaved = false
+    /// The last field she kept from this answer: the screen says where it is now.
+    private(set) var remembered: RecordFieldEntry?
+    var note = "" { didSet { if note != oldValue { noteSaved = false } } }
 
     private var previous: (response: FormResponse, form: CustomForm)?
+    /// An earlier answer to the same form exists, even when nothing in it can be compared.
+    private var hasEarlier = false
     private let vault: VaultService
     private let forms: FormsService
     private let profile: ProfileService
-    private let formLinks: FormLinkService?
+    private let responses: FormResponseService
+    /// The update she confirmed and that has not been written yet: trying again is the same operation.
+    private var pendingUpdate: FormFieldUpdate?
     private let toasts: ToastService?
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, responseID: UUID, vault: VaultService, forms: FormsService, profile: ProfileService,
-        formLinks: FormLinkService? = nil, toasts: ToastService? = nil,
+        responses: FormResponseService? = nil, toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.clientID = clientID
@@ -48,7 +63,7 @@ final class FormResponseReviewViewModel {
         self.vault = vault
         self.forms = forms
         self.profile = profile
-        self.formLinks = formLinks
+        self.responses = responses ?? FormResponseService(vault: vault, now: now)
         self.toasts = toasts
         self.now = now
     }
@@ -57,18 +72,43 @@ final class FormResponseReviewViewModel {
 
     var isNew: Bool { response?.isNew ?? true }
 
+    /// Why there is no comparison; nil when there is one.
+    var comparisonGap: FormComparisonGap? {
+        if previous != nil { return nil }
+        return hasEarlier ? .otherQuestions : .firstAnswer
+    }
+
+    /// A note she wrote and has not saved.
+    var hasUnsavedNote: Bool {
+        let written = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        return response != nil && written != (response?.note ?? "")
+    }
+
+    /// The questions she may keep an answer of, in the form's order.
+    var answeredQuestions: [CustomFormQuestion] {
+        guard let form, let response else { return [] }
+        let answered = Set(response.answers.map(\.questionID))
+        return form.questions.filter { answered.contains($0.id) }
+    }
+
+    func answer(to questionID: UUID) -> FormAnswerValue? {
+        response?.answers.first { $0.questionID == questionID }?.value
+    }
+
     /// What the screen shows, in the reader's words.
     func content(words: FormReviewContent.Words) -> FormReviewContent? {
         guard let response, let form else { return nil }
         return FormReviewContent.make(response: response, form: form, previous: previous, words: words)
     }
 
-    /// The fields she can update from this answer: her client fields (MORE-1, D130) with what this client has now.
+    /// The fields she can update from this answer: her client fields (MORE-1, D130) with what this client has now. A
+    /// field switched off or deleted keeps what it says and is not offered: it is no longer asked.
     var fieldRows: [ClientFieldRows.Row] {
         guard let client else { return [] }
         return ClientFieldRows.rows(
             client: client, template: profile.template, professions: profile.profile?.professions ?? []
         )
+        .filter { $0.setting != nil }
     }
 
     /// The fields updated from this answer, oldest first.
@@ -86,18 +126,22 @@ final class FormResponseReviewViewModel {
         defer { isLoading = false }
         do {
             if !forms.hasLoaded { try? await forms.load() }
-            let answers = try await repository.formResponses(for: clientID)
+            let answers = try await responses.responses(of: clientID)
             guard let found = answers.first(where: { $0.id == responseID }),
                   let version = forms.version(found.version, of: found.formID),
                   let owner = try await repository.client(id: clientID) else { return fail() }
+            let hadUnsavedNote = hasUnsavedNote
             response = found
             form = version
             client = owner
             previous = FormReviewRules.previousCompatible(of: found, form: version, among: answers) { [forms] in
                 forms.version($1, of: $0)
             }
-            note = found.note ?? ""
-            decision = found.decision ?? .historyOnly
+            hasEarlier = answers.contains {
+                $0.id != found.id && $0.formID == found.formID && $0.submittedAt < found.submittedAt
+            }
+            // What she is writing stays when the answer is read again.
+            if !hadUnsavedNote { note = found.note ?? "" }
             errorMessage = nil
         } catch {
             fail()
@@ -106,57 +150,74 @@ final class FormResponseReviewViewModel {
 
     // MARK: - Actions
 
-    /// "Finish review" (new) or "Save note" (reviewed): keeps the note and decision; the first time it takes the
-    /// answer out of "Para ver".
+    /// "Finish review" (new) or "Save note" (reviewed): keeps the note; the first time it takes the answer out of
+    /// "Para ver" everywhere. She stays on the answer.
     func finish() {
         Task { await finishAsync() }
     }
 
     func finishAsync() async {
-        guard let response, let repository = vault.repository, !isSaving else { return }
+        guard let response, !isSaving else { return }
         let wasNew = response.isNew
-        let reviewed = FormReviewRules.reviewed(response, note: note, decision: decision, now: now())
+        let written = note
         isSaving = true
         defer { isSaving = false }
         do {
-            try await repository.update(reviewed)
+            let stored = try await responses.review(
+                response, note: written, decision: response.decision ?? .historyOnly
+            )
+            self.response = stored
+            // What she went on writing during the save stays, as a note not saved yet.
+            if note == written { note = stored.note ?? "" }
         } catch {
             saveFailed = true
             return
         }
-        self.response = reviewed
         saveFailed = false
-        formLinks?.reload()
-        let toast: LocalizedStringResource = wasNew ? "formReview.toast.reviewed" : "formReview.toast.noteSaved"
-        toasts?.show(String(interface: toast))
-        didFinish = true
+        if wasNew {
+            toasts?.show(String(interface: LocalizedStringResource("formReview.toast.reviewed")))
+        } else {
+            noteSaved = !hasUnsavedNote
+        }
     }
 
-    /// Writes `value` into one of her client fields and records the change on the answer, with what it said before.
-    /// The client is saved first: the trail only says what the record really says. False when nothing was saved.
+    /// Writes `value` into one of her client fields and records the change on the answer, with what it said before:
+    /// one write, both or neither. False when nothing was written (`fieldFailure` says why).
     @discardableResult
     func updateField(_ row: ClientFieldRows.Row, value: String) async -> Bool {
-        guard let response, var updatedClient = client, let repository = vault.repository, !isSaving else {
-            return false
-        }
+        guard let response, !isSaving else { return false }
         let entry = ClientFieldRows.entry(for: row, value: value)
-        guard let update = FormReviewRules.update(before: row.entry, after: entry, now: now()) else { return false }
+        guard let made = FormReviewRules.update(
+            before: row.entry, after: entry, now: now(), operationID: UUID()
+        ) else { return false }
+        // The same change tried again is the same operation, so it can never be written twice.
+        let retried = pendingUpdate.flatMap { $0.before == made.before && $0.after == made.after ? $0 : nil }
+        let update = retried ?? made
+        pendingUpdate = update
         isSaving = true
         defer { isSaving = false }
-        updatedClient.fieldEntries = ClientFieldRows.updating(updatedClient.fieldEntries, with: update.after)
-        let recorded = FormReviewRules.recording(update, on: response)
         do {
-            _ = try await repository.save(updatedClient)
-            client = updatedClient
-            try await repository.update(recorded)
+            let outcome = try await responses.apply(update, to: response)
+            client = outcome.client
+            self.response = outcome.response
+        } catch FormFieldUpdateError.changedMeanwhile {
+            pendingUpdate = nil
+            await reloadClient()
+            fieldFailure = .changedMeanwhile
+            return false
         } catch {
-            saveFailed = true
+            fieldFailure = .notSaved
             return false
         }
-        self.response = recorded
-        decision = .updateField
-        saveFailed = false
+        pendingUpdate = nil
+        remembered = update.after
+        fieldFailure = nil
         return true
+    }
+
+    /// She changed something in the update sheet, or closed it: the failure no longer describes what she sees.
+    func dismissFieldFailure() {
+        fieldFailure = nil
     }
 
     func dismissSaveFailure() {
@@ -164,6 +225,11 @@ final class FormResponseReviewViewModel {
     }
 
     // MARK: - Private
+
+    private func reloadClient() async {
+        guard let stored = try? await vault.repository?.client(id: clientID) else { return }
+        client = stored
+    }
 
     private func fail() {
         isLoading = false

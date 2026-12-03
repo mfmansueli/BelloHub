@@ -12,6 +12,8 @@ Language and formatting rules live in `07-LOCALIZATION.md`. Legal texts live in 
 
 `BelloHub/Resources/Regions/regions.json` is the single table; a `RegionPreset` model in `Models/` reads it and a `RegionCatalog` (pure) answers questions. The professional's **business region** (chosen in onboarding from the device region, changeable in `LanguageRegion` 7.2) selects the preset. A preset gives defaults; she can override currency, week start and clock.
 
+The business region also chooses the services the setup suggests (`07-LOCALIZATION.md` section 5.1). A new region needs its list in `Resources/Services/service-markets.json`; `scripts/check-professions.sh` fails until it has one. Changing the region later never changes a saved service.
+
 Fields: `code` (ISO 3166-1 alpha-2), `defaultCurrency`, `callingCode`, `phoneGroups` (display pattern), `defaultLocalization`, `localizations` (those offered for the booking page, first is default), `messagingChannel` (`whatsapp` | `messages`), `privacyFrameworkId`, `healthDataResidency` (`none` | `review` | `blocking-until-reviewed`), `wave` (1–4), `timeZones` (IANA ids offered first).
 
 | Region | Currency | Calling | App / page languages | Messaging | Privacy framework (confirm with a lawyer, H11) | Residency | Wave (D65) |

@@ -21,7 +21,7 @@ final class OnboardingViewModel {
     private(set) var draft: OnboardingDraft {
         didSet { saveProgress() }
     }
-    private(set) var catalog: ProfessionCatalog
+    let catalog: SetupCatalog
     private(set) var isSaving = false
     private(set) var errorMessage: String?
     private(set) var result: OnboardingResult?
@@ -54,8 +54,8 @@ final class OnboardingViewModel {
     /// Called before `onFinished` when the workspace saved but its booking-page part did not (E11): `RootView` says
     /// so on Home, since the setup's own screen is gone by then.
     private let onBookingSetupNotSaved: @MainActor () -> Void
-    /// The setup's toasts (toasts.md E07 to E11); nil in tests and previews that do not need them.
-    private let toasts: ToastService?
+    /// The setup's toasts (toasts.md E07 to E11); nil in tests and previews that do not need them. Read by +Services.
+    let toasts: ToastService?
     /// The server account (`PublishingService.setupAccount`); nil in tests and previews that do not need it.
     let accountCheck: SetupAccountCheck?
     /// Asks the server whether a link address is free (Ready's suggestion and its Change sheet); nil in tests and
@@ -69,7 +69,7 @@ final class OnboardingViewModel {
 
     init(
         draft: OnboardingDraft,
-        catalog: ProfessionCatalog,
+        catalog: SetupCatalog,
         profile: ProfileService,
         regions: RegionCatalog = RegionCatalog(presets: []),
         progress: OnboardingProgressStore? = nil,
@@ -87,7 +87,8 @@ final class OnboardingViewModel {
         onFinished: @escaping @MainActor () -> Void
     ) {
         let saved = progress?.load()
-        self.draft = saved?.draft ?? draft
+        self.draft = saved.map { OnboardingServiceMigration.migrated($0.draft, step: $0.step, catalog: catalog) }
+            ?? draft
         self.step = saved?.step ?? .about
         self.catalog = catalog
         self.profile = profile
@@ -109,7 +110,9 @@ final class OnboardingViewModel {
 
     // MARK: - Navigation
 
-    var canContinue: Bool { OnboardingRules.canContinue(from: step, draft: draft) }
+    var canContinue: Bool {
+        OnboardingRules.canContinue(from: step, draft: draft, chosenServices: serviceList.chosen.count)
+    }
 
     func goNext() {
         guard canContinue, let next = step.next else { return }
@@ -139,11 +142,15 @@ final class OnboardingViewModel {
     /// The region she works in, as a preset (nil only if the table has no such code).
     var region: RegionPreset? { regions.preset(for: draft.regionCode) }
 
-    /// Her business region (the Where step's Country row): currency, time zone and page languages follow, and an
-    /// address picked in another country goes (the search looks in her country).
+    /// Her business region (the Where step's Country row): currency, time zone, page languages and the suggested
+    /// services follow, and an address picked in another country goes (the search looks in her country).
     func setRegion(_ preset: RegionPreset) {
-        var changed = draft
-        changed.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
+        // A country without a preset borrows another's but keeps its own currency (the Netherlands: the United Kingdom
+        // with euros), so choosing that one for real still changes something.
+        guard preset.code != draft.regionCode || preset.defaultCurrency != draft.currencyCode else { return }
+        var changed = OnboardingServiceChanges.changingRegion(
+            in: draft, to: preset, deviceTimeZoneID: deviceTimeZoneID, catalog: catalog
+        )
         if let location = changed.location, location.countryCode != preset.code { changed.location = nil }
         draft = changed
     }
@@ -212,86 +219,48 @@ final class OnboardingViewModel {
 
     // MARK: - Profession
 
-    var availableProfessions: [ProfessionEntry] { catalog.entries }
+    var availableProfessions: [ProfessionEntry] { catalog.professions.entries }
 
     func isSelected(_ profession: ProfessionID) -> Bool { draft.professions.contains(profession) }
 
-    /// Switches a profession on or off. Her service and tag picks follow: a profession she drops takes its picks with
-    /// it; the first service follows her first profession unless she chose one that is still offered; tags take the
-    /// catalog's preselection of a profession she adds (she edits them later in More, Tags).
+    /// Switches a profession on or off. Her services follow (`OnboardingServiceChanges`); tags take the catalog's
+    /// preselection of a profession she adds (she edits them later in More, Tags).
     func toggle(_ profession: ProfessionID) {
         let before = draft
-        let previous = draft.professions
-        var updated = previous
-        if let index = updated.firstIndex(of: profession) {
-            updated.remove(at: index)
-        } else {
-            updated.append(profession)
-        }
-        let services = OnboardingSuggestions.reconciledServices(
-            selected: draft.selectedServiceKeys, firstKey: draft.firstServiceKey, current: updated, in: catalog
-        )
-        var changed = draft
-        changed.selectedServiceKeys = services.selected
-        changed.firstServiceKey = services.firstKey
+        var changed = OnboardingServiceChanges.toggling(profession, in: draft, catalog: catalog)
         changed.selectedTagKeys = OnboardingSuggestions.reconciledTagKeys(
-            selected: draft.selectedTagKeys, previous: previous, current: updated, in: catalog
+            selected: draft.selectedTagKeys, previous: before.professions, current: changed.professions,
+            in: catalog.professions
         )
-        changed.professions = updated
-        if let current = changed.recordProfession, !updated.contains(current) { changed.recordProfession = nil }
+        if let current = changed.recordProfession, !changed.professions.contains(current) {
+            changed.recordProfession = nil
+        }
         draft = changed
-        // E07: turning a profession off used to drop its service picks in silence.
-        guard updated.count < previous.count,
-              !OnboardingFeedback.droppedServiceKeys(before: before, after: changed).isEmpty else { return }
+        // E07: turning a profession off used to drop its service picks (and an edit she had switched off) in silence.
+        guard changed.professions.count < before.professions.count,
+              !OnboardingFeedback.droppedServiceKeys(before: before, after: changed).isEmpty
+                || changed.edits.count < before.edits.count else { return }
         toasts?.show(.servicesTakenOff, action: ToastAction(.undo) { [weak self] in
             self?.undoProfessionOff(profession, before: before, after: changed)
         })
     }
 
-    /// Puts the profession and its picks back. With nothing changed since, the draft as it was; otherwise the
-    /// profession again and the dropped picks still offered, so a later change is never undone with it.
+    /// Puts the profession, its picks and its edits back. With nothing changed since, the draft as it was; otherwise
+    /// the profession again with what it had, so a later change is never undone with it.
     private func undoProfessionOff(_ profession: ProfessionID, before: OnboardingDraft, after: OnboardingDraft) {
         if draft == after {
             draft = before
         } else {
-            if !draft.professions.contains(profession) { toggle(profession) }
-            let offered = Set(suggestedServices.map(\.key))
-            let dropped = OnboardingFeedback.droppedServiceKeys(before: before, after: after)
-            draft.selectedServiceKeys.formUnion(dropped.intersection(offered))
+            let isOff = !draft.professions.contains(profession)
+            if isOff { toggle(profession) }
+            let offered = catalog.menu(for: draft).keys(of: profession)
+            updateDraft {
+                // The profession came back with what starts chosen; she had chosen hers.
+                if isOff { $0.selectedServiceKeys.subtract(offered) }
+                $0.selectedServiceKeys.formUnion(before.selectedServiceKeys.intersection(offered))
+                $0.edits.merge(before.edits.filter { offered.contains($0.key) }) { now, _ in now }
+            }
         }
-        toasts?.announce(OnboardingFeedback.putBack.text)
-    }
-
-    // MARK: - First service
-
-    var suggestedServices: [SuggestedService] {
-        OnboardingSuggestions.services(for: draft.professions, in: catalog)
-    }
-
-    /// Adds a service she typed. Returns false (and adds nothing) when the sheet's values are not valid.
-    /// The sheet stays open on false, with a problem toast over it (E09: a refused service used to vanish).
-    @discardableResult
-    func addCustomService(_ service: DraftService) -> Bool {
-        guard OnboardingRules.issues(in: service).isEmpty else {
-            toasts?.show(.serviceNotAdded)
-            return false
-        }
-        draft.customServices.append(service)
-        return true
-    }
-
-    /// One tap removes it (E10), so the toast offers Undo: it goes back where it was.
-    func removeCustomService(id: UUID) {
-        guard let index = draft.customServices.firstIndex(where: { $0.id == id }) else { return }
-        let removed = draft.customServices.remove(at: index)
-        toasts?.show(.serviceRemoved, action: ToastAction(.undo) { [weak self] in
-            self?.restoreCustomService(removed, at: index)
-        })
-    }
-
-    private func restoreCustomService(_ service: DraftService, at index: Int) {
-        guard !draft.customServices.contains(where: { $0.id == service.id }) else { return }
-        draft.customServices.insert(service, at: min(index, draft.customServices.count))
         toasts?.announce(OnboardingFeedback.putBack.text)
     }
 

@@ -16,6 +16,9 @@ enum Icon: String, CaseIterable {
     case bell = "bell"
     case plus = "plus"
     case minus = "minus"
+    case play = "play"
+    case archive = "archivebox"
+    case restore = "arrow.uturn.backward"
     /// An empty round choice (one answer of several), as a client sees it.
     case radio = "circle"
     /// An empty square choice (any answers of several), as a client sees it.

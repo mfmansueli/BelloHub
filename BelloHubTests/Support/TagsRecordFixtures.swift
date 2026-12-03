@@ -18,7 +18,7 @@ enum TagsRecordFixtures {
         var draft = makeDraft(professions: professions)
         draft.selectedTagKeys = tagKeys
         draft.clientTerm = term
-        return OnboardingBuilder.build(draft: draft, catalog: makeCatalog(), now: TestClock.now)
+        return OnboardingBuilder.build(draft: draft, catalog: makeSetupCatalog(), now: TestClock.now)
     }
 
     /// A tag at the end of the list.

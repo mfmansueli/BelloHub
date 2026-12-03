@@ -12,122 +12,26 @@ import SwiftUI
 /// leaving the flow, and saving her picks her.
 struct ClientPickerSheet: View {
     let onPick: (Client) -> Void
-    @Environment(AgendaDigestService.self) private var digest
-    @Environment(ProfileService.self) private var profile
-    @Environment(VaultService.self) private var vault
-    @Environment(ClientRegistrationService.self) private var registration
-    @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(\.dismiss) private var dismiss
-    @State private var query = ""
-    @State private var addsClient = false
-    /// The client just added, picked once the new-client sheet is gone.
-    @State private var added: UUID?
-    @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
-
-    private var clients: [Client] {
-        ClientSearch.filter(
-            digest.clients.filter { !$0.isArchived }, query: query, tags: profile.tags, client: { $0 }
-        )
-    }
 
     var body: some View {
         NavigationStack {
-            content
-                .background(Palette.bg)
-                .navigationTitle(Text("clientPicker.title"))
-                .navigationBarTitleDisplayMode(.inline)
-                .searchable(text: $query, prompt: Text("clientPicker.search"))
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(role: .cancel) { dismiss() }
-                            .accessibilityIdentifier("clientPicker.cancelButton")
-                            .keyboardShortcut(.cancelAction)
-                    }
+            ClientPickerList { client in
+                dismiss()
+                onPick(client)
+            }
+            .navigationTitle(Text("clientPicker.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(role: .cancel) { dismiss() }
+                        .accessibilityIdentifier("clientPicker.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
+            }
         }
         // "Added · pick from the list" shows here, over the list she picks from (C23).
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
-        .belloSheet(isPresented: $addsClient, onDismiss: pickAdded) { newClient }
-    }
-
-    @ViewBuilder
-    private var content: some View {
-        if clients.isEmpty {
-            EmptyState(
-                icon: .user,
-                title: query.isEmpty ? "clientPicker.empty.title" : "clientPicker.noMatch.title",
-                message: query.isEmpty ? "clientPicker.empty.message" : "clientPicker.noMatch.message",
-                actions: [
-                    .primary(Text("newAppointment.client.new"), icon: .plus, id: "clientPicker.newClientButton") {
-                        addsClient = true
-                    }
-                ]
-            )
-            .accessibilityIdentifier("clientPicker.empty")
-            .centeredOnScreen()
-        } else {
-            List {
-                Button { addsClient = true } label: { AddRowLabel(title: "newAppointment.client.new") }
-                    .listRowBackground(Palette.surface)
-                    .accessibilityIdentifier("clientPicker.newClientButton")
-                ForEach(clients) { client in
-                    Button { pick(client) } label: { row(client) }
-                        .listRowBackground(Palette.surface)
-                        .accessibilityIdentifier("clientPicker.client.\(client.id.uuidString)")
-                }
-            }
-            .scrollContentBackground(.hidden)
-            .accessibilityIdentifier("clientPicker.list")
-        }
-    }
-
-    private var newClient: some View {
-        NewClientView(
-            vault: vault, profile: profile, registrar: registration, regions: regions, toasts: toasts,
-            onFinish: { finish in
-                if case .registered(let id) = finish { added = id }
-                addsClient = false
-            },
-            onOpenExisting: { id in
-                added = id
-                addsClient = false
-            },
-            onViewClients: { addsClient = false }
-        )
-    }
-
-    private func row(_ client: Client) -> some View {
-        HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: client.name, ownerID: client.id, size: 36)
-            Text(verbatim: client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
-        }
-        .frame(minHeight: Spacing.touchTarget)
-        .contentShape(Rectangle())
-    }
-
-    private func pick(_ client: Client) {
-        dismiss()
-        onPick(client)
-    }
-
-    /// The new client is not in the digest yet when the sheet closes, so she is read from the vault. A read that
-    /// fails leaves her saved but not picked: the toast says so, and she is in the list (C23).
-    private func pickAdded() {
-        guard let id = added else { return }
-        added = nil
-        Task {
-            guard let client = try? await vault.repository?.client(id: id) else {
-                toasts?.show(
-                    String(interface: LocalizedStringResource(
-                        "toast.clients.pickFromList", defaultValue: "Added · pick from the list"
-                    )),
-                    kind: .problem, feedback: .needsAttention
-                )
-                return
-            }
-            pick(client)
-        }
     }
 }

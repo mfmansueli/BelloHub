@@ -29,11 +29,11 @@ extension TreatmentFlowViewModel {
     }
 
     /// Prepares and saves one photo. Returns whether it worked; on failure `failure` is `.photo` (or `.save` when the
-    /// draft could not be stored) and no photo was saved.
+    /// draft could not be stored) and no photo was saved. An imported one keeps the day it was taken (D143r).
     @discardableResult
     func addPhoto(
         _ source: Data, kind: PhotoKind, visibility: PhotoVisibility = .professionalOnly,
-        captureSettings: CaptureSettings? = nil
+        captureSettings: CaptureSettings? = nil, isImported: Bool = false
     ) async -> Bool {
         guard let repository else { return false }
         isProcessingPhoto = true
@@ -42,8 +42,14 @@ extension TreatmentFlowViewModel {
         do {
             let data = try await photoProcessing.process(source)
             guard await ensureStored() else { return false }
+            let takenAt = isImported
+                ? ImportedPhotoDateRules.takenAt(
+                    written: photoProcessing.takenDate(of: source), visit: performedAt, earlier: photos.count,
+                    now: now(), calendar: .current
+                )
+                : now()
             let photo = Photo(
-                id: makeID(), clientID: clientID, recordID: recordID, takenAt: now(), kind: kind,
+                id: makeID(), clientID: clientID, recordID: recordID, takenAt: takenAt, kind: kind,
                 visibility: visibility, captureSettings: captureSettings
             )
             try await repository.save(photo, data: data)
