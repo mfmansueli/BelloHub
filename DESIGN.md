@@ -2231,7 +2231,10 @@ One screen, native skeleton, the brand on top. From top to bottom:
   copied",
   "Link cancelled".
 - **Client page** (`web/src/routes/form/`, Cl-10 in `docs/flows/client-web.md`): intro, one question per step,
-  review with Change, Send with the shared busy `Button`, done page; never a result.
+  review with Change, Send with the shared busy `Button`, done page; never a result. The browser's Back goes to the
+  step before. Leaving with answers written opens a sheet ("Keep answering" primary, "Leave" neutral with the coral
+  label). A link that ends meanwhile shows the words of its end, the answers in the review's list with "Copy answers",
+  and the way to the professional. Her words sit in `<bdi dir="auto">`.
 
 ### Post editor (POST-1, D143j-l, 2026-12-02, `design/prototype/camera-2026-12`)
 

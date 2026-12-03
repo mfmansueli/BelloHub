@@ -114,7 +114,11 @@ export function useFormHistory<S>({ first, same, hasAnswers, onLeave }: Options<
     if (trail.go === null) return;
     trail.go = null;
     setAsking(false);
-    if (trail.place === 0) window.history.forward();
+    if (trail.place > 0) return;
+    // A new entry, not `forward()`: that one lands later, and a quick second Back would pass it and lose the answers.
+    trail.place = 1;
+    trail.steps = [first, trail.shown];
+    window.history.pushState({ [PLACE]: 1 }, '');
   };
 
   const finish = (): void => {
@@ -152,6 +156,8 @@ export function useFormHistory<S>({ first, same, hasAnswers, onLeave }: Options<
           window.history.back();
         };
         if (live.current.hasAnswers) {
+          // A jump over several steps also ends at the first one.
+          show(trail.steps[1] ?? first);
           ask(back);
         } else {
           disarm();

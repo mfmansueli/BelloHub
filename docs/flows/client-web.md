@@ -269,7 +269,7 @@ Next step shown: "Submit to {name}" (`:146`) - ✅
 | Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
-States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
+States: sealing ✅ · send failed - "Your answers are still here: try again" as the title of the one error card (D125) ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving with answers written asks first (the browser's Back, a link of the page; a refresh or a closed tab shows the browser's warning), nothing is stored (`app/formHistory.ts`) ✅ · the link expired or the visit was cancelled meanwhile: the words of the end, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅.
 
 ### Cl-5 Check-in after the visit  (`routes/checkin/CheckInPage.tsx`, `/m/{token}/checkin`)
 Reached from: Bk-9 "How did it go?" while the token lives (visit end + 7 days), and the check-in or aftercare reply she sends from the app up to six days after the visit, which opens `/m/{token}/checkin` (WEB-03, 🔧 6a000bc) ✅.
@@ -292,7 +292,8 @@ Next step shown: intro → one question per step ("Necessário" marks the requir
 | Start | first question | yes | 🔧 FORMS-B | Shows how many questions and about how long |
 | Each answer type (text, one, several, number, yes/no) | next step | yes | 🔧 FORMS-B | Yes/no in the reader's language; numbers checked in place |
 | Send | sealed `form` envelope (or `intake` with `linkId` for the health form) → done page | yes | 🔧 FORMS-B | Points, indicators and results never reach the page |
-States: expired, cancelled (gone), already answered, seal / key failure, offline ✅.
+| Browser Back | the step before, answers kept; under the first step it asks before leaving (`LeaveSheet.tsx`) | yes | ✅ | At once without answers; one Back leaves after sending |
+States: expired, cancelled (gone), already answered, seal / key failure, offline ✅ · expired or cancelled while she writes: the same words, her answers kept to copy, the way to the professional (`LinkEnded.tsx`) ✅ · answers the server always refuses: says so, no "try again" ✅.
 
 ### Cl-7 Your information  (`routes/data/MyDataPage.tsx`, `/m/{token}/data`)
 Reached from: Bk-9 "Your information".

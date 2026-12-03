@@ -59,7 +59,7 @@ async function answerHealth(page: Page): Promise<void> {
 /** Nothing typed or chosen is in the address, the history entry or any storage. */
 async function expectNothingKept(page: Page): Promise<void> {
   const kept = await page.evaluate(() =>
-    JSON.stringify({ url: window.location.href, state: window.history.state as unknown, local: { ...localStorage }, session: { ...sessionStorage } }),
+    JSON.stringify({ url: window.location.href, state: window.history.state as unknown, local: Object.fromEntries(Object.entries(localStorage)), session: Object.fromEntries(Object.entries(sessionStorage)) }),
   );
   expect(kept).not.toContain(SECRET);
   expect(kept).not.toContain(optionId(0, 1));
@@ -242,6 +242,7 @@ test.describe('leaving a form', () => {
     await page.goBack();
     await expect(page.getByTestId('form-leave')).toBeVisible();
     await page.getByTestId('form-leave-stay').click();
+    await expect(page.getByTestId('form-leave')).toBeHidden();
     await expect(page.getByTestId('answer-anythingElse')).toHaveValue(SECRET);
     await page.goBack();
     await page.getByTestId('form-leave-go').click();

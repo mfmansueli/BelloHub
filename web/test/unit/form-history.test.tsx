@@ -19,13 +19,13 @@ function Probe({ answers }: { answers: boolean }): null {
 }
 
 const show = (answers: boolean): void => {
-  act(() => {
+  void act(() => {
     render(<Probe answers={answers} />, host);
   });
 };
 
 const run = (change: () => void): void => {
-  act(change);
+  void act(change);
 };
 
 /** The browser's own Back or Forward: jsdom tells the page in a later task, as a browser does. */
@@ -50,7 +50,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  act(() => {
+  void act(() => {
     render(null, host);
   });
   host.remove();
@@ -95,10 +95,22 @@ describe('useFormHistory', () => {
     await back();
     expect(form.asking).toBe(true);
     expect(form.step).toBe('intro');
-    await travel(() => { form.stay(); form.stay(); });
+    run(() => { form.stay(); form.stay(); });
     expect(form.asking).toBe(false);
     expect(placeOf(window.history.state)).toBe(1);
     expect(onLeave).not.toHaveBeenCalled();
+  });
+
+  it('a jump over the steps lands on the first one, and a quick second Back still asks', async () => {
+    show(true);
+    run(() => { form.move('q1'); });
+    run(() => { form.move('q2'); });
+    await travel(() => { window.history.go(-3); });
+    expect(form.asking).toBe(true);
+    expect(form.step).toBe('intro');
+    run(() => { form.stay(); });
+    await back();
+    expect(form.asking).toBe(true);
   });
 
   it('leaving forgets the answers and goes to the page before', async () => {
@@ -177,7 +189,7 @@ describe('useFormHistory', () => {
   it('a page that comes back on a later step, with its answers gone, returns to the first entry', async () => {
     show(true);
     run(() => { form.move('q1'); });
-    act(() => {
+    void act(() => {
       render(null, host);
     });
     const arrived = new Promise((resolve) => {
