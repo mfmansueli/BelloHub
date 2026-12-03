@@ -40,7 +40,7 @@ struct AvailabilityViewModelTests {
         let agenda = InMemoryClientRecordRepository()
         let vault = VaultService(repository: agenda)
         let client = makeClient(name: "Ana Souza")
-        _ = await agenda.save(client)
+        try await agenda.save(client)
         let start = TestClock.date("2026-10-06 11:00")
         let tuesday = Appointment(
             clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3600),

@@ -10,6 +10,8 @@ import SwiftUI
 /// Credentials, Record fields, Quick replies, Availability, the calendar), so they look and grow alike.
 struct AddRowLabel: View {
     let title: LocalizedStringKey
+    /// One line under the title, when the title alone does not say why.
+    var detail: LocalizedStringKey?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -49,8 +51,11 @@ struct AddRowLabel: View {
 
     /// Wraps between words instead of truncating (ROW-1).
     private var words: some View {
-        Text(title).font(Typography.bodyStrong)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(title).font(Typography.bodyStrong)
+            if let detail { Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2) }
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

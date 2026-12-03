@@ -9,6 +9,9 @@ import Foundation
 enum ClientRecordToast: CaseIterable {
     case saved
     case removed
+    case remembered
+    case forgotten
+    case notForgotten
 
     var message: String {
         String(interface: resource)
@@ -19,6 +22,11 @@ enum ClientRecordToast: CaseIterable {
         case .saved: LocalizedStringResource("toast.clientRecord.savedInAbout", defaultValue: "Saved in About")
         case .removed: LocalizedStringResource(
             "toast.clientRecord.removedFromAbout", defaultValue: "Removed from About"
+        )
+        case .remembered: LocalizedStringResource("toast.clientRecord.remembered", defaultValue: "Remembered")
+        case .forgotten: LocalizedStringResource("toast.clientRecord.forgotten", defaultValue: "No longer remembered")
+        case .notForgotten: LocalizedStringResource(
+            "toast.clientRecord.notForgotten", defaultValue: "Couldn’t undo. The line is still there."
         )
         }
     }

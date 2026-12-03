@@ -55,7 +55,7 @@ final class ClientRecordUITests: XCTestCase {
 
         app.showRecordSection(2)
         XCTAssertTrue(app.element("clientProfile.knowledge").waitToExist(timeout: 10))
-        XCTAssertTrue(app.buttons["clientProfile.knowledgeEditButton"].exists)
+        XCTAssertTrue(app.buttons["clientProfile.knowledge.note"].exists)
     }
 
     @MainActor

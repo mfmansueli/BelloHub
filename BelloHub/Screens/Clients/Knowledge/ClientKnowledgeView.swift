@@ -5,12 +5,12 @@
 
 import SwiftUI
 
-/// 4.4 ClientKnowledge, "What to remember" (the approved prototype's editor, owner 2026-11-30, IMG_7885). The private
-/// "Important to know" note on top, then each list (allergies, sensitivities, preferences, recurring requests) as one
-/// row of chips: her saved answers, the ones on this client chosen with a check, and the dashed "+ New option" chip at
-/// the end, which asks for a word and keeps it in her Saved answers (the kit's `OptionChipsPicker`, D126). One way
-/// to add: no separate text field or pushed list. A word on this client that is not among her saved answers still
-/// shows, chosen, so tapping it removes it. Nothing is saved until Done.
+/// 4.4 ClientKnowledge, the lists of About (the approved prototype's editor, owner 2026-11-30, IMG_7885): allergies,
+/// sensitivities, preferences and recurring requests, each one row of chips: her saved answers, the ones on this client
+/// chosen with a check, and the dashed "+ New option" chip at the end, which asks for a word and keeps it in her Saved
+/// answers (the kit's `OptionChipsPicker`, D126). One way to add: no separate text field or pushed list. A word on this
+/// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until Done.
+/// The note has its own sheet, line by line (`ClientNoteSheet`).
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
 struct ClientKnowledgeView: View {
@@ -40,7 +40,7 @@ struct ClientKnowledgeView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("clientRecord.remember.title"))
+            .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
@@ -122,13 +122,8 @@ struct ClientKnowledgeView: View {
     // MARK: - Lists
 
     private var lists: some View {
-        @Bindable var model = viewModel
-        return ScrollView {
+        ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                BelloNoteField(
-                    title: Text("clientForm.note"), text: $model.note, prompt: "clientForm.note.prompt",
-                    isSensitive: true, identifier: "clientKnowledge.noteField"
-                )
                 ForEach(KnowledgeSection.allCases) { section in
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         savedChips(for: section)
@@ -189,6 +184,12 @@ struct ClientKnowledgeView: View {
             get: { viewModel.errorMessage != nil && viewModel.original != nil },
             set: { if !$0 { viewModel.dismissError() } }
         )
+    }
+
+    private var title: LocalizedStringResource {
+        let firstName = viewModel.firstName
+        return LocalizedStringResource("clientRecord.about.title", defaultValue: "About \(firstName)")
+            .localized(in: locale)
     }
 
     private var footer: LocalizedStringResource {

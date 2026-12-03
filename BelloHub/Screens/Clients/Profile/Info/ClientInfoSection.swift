@@ -11,23 +11,21 @@ struct ClientInfoSection: View {
     let snapshot: ClientProfileSnapshot
     let formatters: Formatters
     let now: Date
-    let onEditKnowledge: () -> Void
     let onEditDetails: () -> Void
     let onBook: () -> Void
     var fields: [ClientFieldRows.Row] = []
-    var onFillField: (ClientFieldRows.Row) -> Void = { _ in }
-    /// MORE-1's field editor ("New field"); nil hides the link until it lands.
-    var onNewField: (() -> Void)?
+    var highlightedField: String?
+    let aboutActions: AboutClientActions
     var onOpenPlan: (SessionPlan) -> Void = { _ in }
     @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "clientRecord.remember.title", actionTitle: "clientProfile.knowledge.edit",
-                          action: onEditKnowledge, actionIdentifier: "clientProfile.knowledgeEditButton")
-            KnowledgeSummaryCard(client: snapshot.client, fields: fields, formatters: formatters,
-                                 onEdit: onEditKnowledge, onFill: onFillField)
-            rememberFooter
+            AboutClientCard(
+                client: snapshot.client, fields: fields, formatters: formatters, highlightedField: highlightedField,
+                actions: aboutActions
+            )
+            .padding(.top, Spacing.sm)
             SectionHeader(title: "clientRecord.info.details", actionTitle: "clientProfile.edit",
                           action: onEditDetails, actionIdentifier: "clientRecord.info.editDetails")
             details
@@ -48,22 +46,6 @@ struct ClientInfoSection: View {
     }
 
     // MARK: - Sections
-
-    /// "Only you see this" and, once MORE-1's editor is in, "New field".
-    private var rememberFooter: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            FooterNote(text: "clientRecord.remember.footnote", icon: .lock)
-            if let onNewField {
-                Button(action: onNewField) { Label { Text("clientRecord.remember.newField") } icon: {
-                    Image(icon: .plus)
-                } }
-                .buttonStyle(.belloLink)
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityIdentifier("clientRecord.remember.newField")
-            }
-        }
-        .padding(.top, Spacing.sm)
-    }
 
     private var details: some View {
         let client = snapshot.client

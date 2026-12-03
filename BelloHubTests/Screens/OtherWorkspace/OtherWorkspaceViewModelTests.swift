@@ -28,7 +28,7 @@ struct OtherWorkspaceViewModelTests {
         let suite = "test.otherWorkspace.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let repository = InMemoryClientRecordRepository()
-        _ = await repository.save(makeClient(name: "Ana Costa"))
+        _ = try? await repository.save(makeClient(name: "Ana Costa"))
         defaults.set("pro-a", forKey: DefaultsKey.setupCompletedUserID)
         defaults.set("pro-a", forKey: DefaultsKey.workspaceOwnerUserID)
         let keyStore = InMemoryKeyStore(seed: Data(repeating: 3, count: 16))

@@ -18,11 +18,13 @@ struct VisitFormStepView: View {
     let closeQuestions: TreatmentFlowHost.CloseQuestions
 
     @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showsMore = false
     @State private var changesService = false
     @State private var changesPlan = false
     @State private var reuses = false
     @State private var showsAbout = false
+    @State private var newField: NewRecordFieldRequest?
 
     var body: some View {
         content
@@ -54,6 +56,13 @@ struct VisitFormStepView: View {
     // MARK: - Form
 
     private var form: some View {
+        ScrollViewReader { scroll in
+            fields.onChange(of: viewModel.newFieldKey) { _, key in reveal(key, in: scroll) }
+        }
+        .newRecordField($newField) { field in viewModel.fieldCreated(field) }
+    }
+
+    private var fields: some View {
         let sections = viewModel.sections
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -65,6 +74,7 @@ struct VisitFormStepView: View {
                 doneSection(sections)
                 howItWentSection(sections.result)
                 nextSection(sections.guidance)
+                if !viewModel.isLocked { newFieldRow }
                 if viewModel.showsValidation, viewModel.issues.contains(.nothingToSave) {
                     Text("treatmentFlow.form.error.empty").font(Typography.meta).foregroundStyle(Palette.coralText)
                         .accessibilityIdentifier("treatmentFlow.form.emptyError")
@@ -275,6 +285,31 @@ extension VisitFormStepView {
             content()
         }
         .padding(.top, Spacing.sm)
+    }
+
+    /// A field she misses, made without leaving the form (10D). It is of each visit, and what she wrote stays.
+    private var newFieldRow: some View {
+        Button {
+            newField = NewRecordFieldRequest(place: .visit, profession: viewModel.profile.profile?.professions.first)
+        } label: {
+            AddRowLabel(title: "visitForm.newField", detail: "visitForm.newField.detail")
+                .padding(.horizontal, Spacing.md)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .belloCard()
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("visitForm.newField")
+    }
+
+    /// The field just made comes on screen, even from the folded part, marked until she leaves the form.
+    private func reveal(_ key: String?, in scroll: ScrollViewProxy) {
+        guard let key else { return }
+        if viewModel.sections.moreProfession.contains(where: { $0.key == key }) { showsMore = true }
+        // After the sheet is gone and the fold is open, so the field has its place.
+        Task {
+            withAnimation(reduceMotion ? nil : .default) { scroll.scrollTo(key, anchor: .center) }
+        }
     }
 
     /// The rest of her template, folded: few questions at once, all of them reachable.

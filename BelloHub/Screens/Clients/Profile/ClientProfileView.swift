@@ -25,7 +25,7 @@ struct ClientProfileView: View {
     @State var comparing: ComparedPhotos?
     @State var viewingPhotos: PhotoViewerRequest?
     @State var postRequest: PhotoPostRequest?
-    @State private var fillingField: ClientFieldRows.Row?
+    @State var about = ClientAboutSheets()
     private let vault: VaultService
     @Environment(ProfileService.self) var profile
     /// Check-ins and health forms that arrived and she has not looked at ("Para ver"); nil in previews.
@@ -78,9 +78,9 @@ struct ClientProfileView: View {
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
-            .belloSheet(item: $fillingField) { row in
-                ClientFieldFillSheet(row: row) { await viewModel.saveField($0, toasts: toasts) }
-            }
+            .modifier(ClientAboutPresenter(
+                sheets: $about, viewModel: viewModel, vault: vault, toasts: toasts, formatters: formatters
+            ))
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
@@ -184,10 +184,10 @@ struct ClientProfileView: View {
         case .info:
             ClientInfoSection(
                 snapshot: snapshot, formatters: formatters, now: now,
-                onEditKnowledge: { onOpen(.knowledge(clientID: clientID)) },
                 onEditDetails: { onOpen(.edit(clientID: clientID)) },
                 onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
-                fields: viewModel.fieldRows, onFillField: { fillingField = $0 },
+                fields: viewModel.fieldRows, highlightedField: viewModel.highlightedField,
+                aboutActions: aboutActions(clientID: clientID),
                 onOpenPlan: { onOpen(.sessionPlan(clientID: clientID, planID: $0.id)) }
             )
         case .documents:

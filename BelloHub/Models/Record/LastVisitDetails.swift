@@ -41,9 +41,10 @@ enum LastVisitDetails {
         let record = visit.record
         let technique = RecordCorrectableField.technique.title.resolved(in: locale)
         let products = RecordCorrectableField.productsUsed.title.resolved(in: locale)
-        var rows = rows(for: record, locale: locale, list: list)
-        rows.removeAll { $0.label == technique && ($0.value == record.serviceName || rows.count > maxLines) }
-        let lines = rows.prefix(maxLines).map { row in
+        let all = rows(for: record, locale: locale, list: list)
+        let isFull = all.count > maxLines
+        let kept = all.filter { $0.label != technique || !($0.value == record.serviceName || isFull) }
+        let lines = kept.prefix(maxLines).map { row in
             if row.label == technique || row.label == products { return row.value }
             return ImportantToKnow.text(of: .field(.init(label: row.label, value: row.value)), in: locale)
         }

@@ -24,9 +24,7 @@ struct VisitTimelineCard: View {
     var body: some View {
         Button(action: onOpen) {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                CardMetaLine(text: Text(verbatim: VisitDateLabel.text(
-                    visit.visitDate, formatters: formatters, now: now, locale: locale
-                ))) {
+                CardMetaLine(text: Text(verbatim: dayAndKind)) {
                     VisitStateChip(state: visit.state)
                 }
                 Text(verbatim: visit.record.serviceName)
@@ -71,10 +69,16 @@ struct VisitTimelineCard: View {
         .accessibilityIdentifier("clientRecord.visit.\(visit.id.uuidString)")
     }
 
+    /// "Nov 12 · Visit": when, and the word for what the line is (14B).
+    private var dayAndKind: String {
+        let day = VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale)
+        return LocalizedStringResource("clientRecord.history.visitLine", defaultValue: "\(day) · Visit")
+            .resolved(in: locale)
+    }
+
     /// One sentence for VoiceOver: day, service, state, summary and how many photos.
     private var accessibilityText: Text {
-        var parts = [VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
-                     visit.record.serviceName]
+        var parts = [dayAndKind, visit.record.serviceName]
         if visit.state == .draft { parts.append(RecordStatus.draft.title.resolved(in: locale)) }
         if showsSummary, let summary = visit.summary { parts.append(summary) }
         if !visit.photos.isEmpty {

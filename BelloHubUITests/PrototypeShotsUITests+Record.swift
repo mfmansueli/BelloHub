@@ -22,7 +22,7 @@ extension PrototypeShotsUITests {
             screen.tap("clientRecord.timeline.filter.all")
             showSection(screen, 2)
             screen.shot("FC-03", "clientRecord.info")
-            screen.tap("clientProfile.knowledgeEditButton")
+            screen.tap("clientProfile.knowledge.allergies")
             screen.shot("FC-05", "clientKnowledge.lists")
             screen.tap("clientKnowledge.newOption.allergies")
             screen.shot("FC-07", "optionAdd.field")

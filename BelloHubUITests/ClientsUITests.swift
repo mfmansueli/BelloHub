@@ -46,7 +46,7 @@ final class ClientsUITests: XCTestCase {
         app.clientRows.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
-        app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
+        app.tapRow("clientProfile.knowledge.allergies", expecting: "clientKnowledge.lists")
         // One way to add (the prototype's editor): the dashed "+ New option" chip asks for the word.
         app.tapButton("clientKnowledge.newOption.allergies")
         app.type("Latex", intoField: "optionAdd.field")

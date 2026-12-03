@@ -20,12 +20,9 @@ struct NewRecordFieldSheet: View {
     ) {
         self.request = request
         self.onCreated = onCreated
-        let localization = InterfaceLocale.localization
-        let catalog = (try? ProfessionCatalog.loadBundled(localization: localization))
-            ?? ProfessionCatalog(localization: localization.rawValue, status: "needs_review", entries: [])
-        let model = RecordTemplateViewModel(profile: profile, catalog: catalog, services: services, toasts: toasts)
-        if let profession = request.profession { model.select(profession) }
-        _viewModel = State(initialValue: model)
+        _viewModel = State(initialValue: .door(
+            profile: profile, services: services, toasts: toasts, profession: request.profession
+        ))
     }
 
     var body: some View {

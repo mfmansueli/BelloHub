@@ -106,7 +106,7 @@ final class ClientsAuditUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
-        app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
+        app.tapRow("clientProfile.knowledge.allergies", expecting: "clientKnowledge.lists")
         try audit(app, "\(tag) knowledge")
     }
 

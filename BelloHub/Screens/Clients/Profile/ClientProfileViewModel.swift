@@ -22,6 +22,8 @@ final class ClientProfileViewModel {
     private(set) var suggestedReturn: Date?
     /// The part of the record on screen; History opens first.
     var section: ClientRecordSection = .history
+    /// The field of About she just made or filled in, marked while the record is open.
+    var highlightedField: String?
     /// The History chip she chose (D128).
     var timelineFilter: RecordTimelineFilter = .all
     /// She came from "Para ver" with several new things: History shows them first until she picks a chip.
@@ -147,7 +149,9 @@ final class ClientProfileViewModel {
             formArrivals: Dictionary(own.map { ($0.formID, $0.at) }, uniquingKeysWith: { first, _ in first }),
             answers: answers, newAnswerIDs: newAnswerIDs, links: links
         ))
-    }    /// Her client fields on this record ("O que lembrar"), with this client's answers.
+    }
+
+    /// Her client fields on this record ("O que lembrar"), with this client's answers.
     var fieldRows: [ClientFieldRows.Row] {
         guard let client = snapshot?.client else { return [] }
         return ClientFieldRows.rows(client: client, template: profile.template, professions: professions)
