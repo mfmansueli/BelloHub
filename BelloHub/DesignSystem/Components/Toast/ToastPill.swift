@@ -46,8 +46,6 @@ struct ToastPill: View {
 
     static let maxWidth: CGFloat = 560
     static let minHeight: CGFloat = 46
-    /// The button's capsule; its touch target is still `Spacing.touchTarget`.
-    static let actionHeight: CGFloat = 32
     /// How far down she drags before letting go dismisses it.
     static let dismissDistance: CGFloat = 24
 
@@ -90,6 +88,7 @@ struct ToastPill: View {
             stacked
         } else {
             ViewThatFits(in: .horizontal) {
+                oneLine
                 beside
                 stacked
             }
@@ -106,11 +105,26 @@ struct ToastPill: View {
         }
     }
 
-    /// The words are as wide as they are long; `ViewThatFits` measures this row with them at the narrowest column.
+    /// Words and button on one line, each at its own width, as drawn (14D, 14F).
+    private var oneLine: some View {
+        HStack(spacing: Spacing.sm) {
+            ToastGlyph(glyph: glyph).id(glyph)
+            words.fixedSize(horizontal: true, vertical: false)
+            actionButton
+        }
+    }
+
+    /// The words wrap beside the button, at least as wide as the narrowest column. Both limits are the same: with only
+    /// an ideal width, short words made the row narrower than its ideal, so it fit while measured and not while placed,
+    /// and the pill, as tall as one line, cut the words of the two-line layout.
     private var beside: some View {
         HStack(spacing: Spacing.sm) {
             ToastGlyph(glyph: glyph).id(glyph)
-            words.frame(idealWidth: minimumWordsWidth)
+            if actionTitle == nil {
+                words
+            } else {
+                words.frame(minWidth: minimumWordsWidth, idealWidth: minimumWordsWidth, alignment: .leading)
+            }
             actionButton
         }
     }
@@ -127,18 +141,16 @@ struct ToastPill: View {
             .accessibilityAction(.escape, onDismiss)
     }
 
-    /// A plain button with its own capsule: the 32 pt capsule inside a 44 pt target is the toast's alone, so it is
-    /// not a `BelloButtonStyle` variant. The app's primary color, so it reads as the action.
+    /// An underlined word in the words' own color, as drawn (14D, 14F), in a 44 pt target: the toast's alone, so it is
+    /// not a `BelloButtonStyle` variant.
     @ViewBuilder
     private var actionButton: some View {
         if let actionTitle {
             Button(action: onAction) {
                 Text(verbatim: actionTitle)
-                    .font(Typography.footnoteStrong)
-                    .foregroundStyle(ToastPalette.onAction)
-                    .padding(.horizontal, Spacing.row)
-                    .frame(minHeight: Self.actionHeight)
-                    .background(ToastPalette.action, in: Capsule())
+                    .font(Typography.metaStrong)
+                    .underline()
+                    .foregroundStyle(ToastPalette.ink)
                     .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                     .contentShape(Rectangle())
             }

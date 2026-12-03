@@ -42,6 +42,7 @@ final class FormSendUITests: XCTestCase {
         let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures"])
         app.tapButton("formSend.createLinkButton")
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+        XCTAssertTrue(app.element("formLink.address").waitToExist(timeout: 10), "the address is not on screen")
         let address = app.element("formLink.address").label
         app.tapButton("formSend.closeButton")
         XCTAssertTrue(app.element("formLink.status").waitToVanish(timeout: 5))

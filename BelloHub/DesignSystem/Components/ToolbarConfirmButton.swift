@@ -21,6 +21,9 @@ struct ToolbarConfirmButton: View {
         Button(role: .confirm, action: action) {
             label.foregroundStyle(isEnabled ? Palette.onAction : Palette.ink3)
         }
+        // Said here, not left to the role: the role's own prominent glass took the app's graphite tint and drew the
+        // dark label on black (seen in the boards' pictures, 2026-12-03).
+        .buttonStyle(.glassProminent)
         .tint(Palette.action)
         .keyboardShortcut(.defaultAction)
     }

@@ -22,12 +22,10 @@ enum ToastPalette {
     /// The 1 pt edge, which carries the 3:1 boundary where the fill alone would not (the dark page, the hero).
     static let rim = Color(light: 0x7A7A7A, dark: 0x7A7A7A, lightIncreased: 0x7A7A7A, darkIncreased: 0x9E9E9E)
 
-    /// The button capsule and the spinner. The pill is graphite in every appearance, so they take the dark
+    /// The spinner. The pill is graphite in every appearance, so they take the dark
     /// appearance's bright orange always: `Palette.action` turns deep burnt orange under light Increase Contrast
     /// (for the ivory page), which on graphite would drop to 2.3:1.
     static let action = Color(hex: 0xFF6B33)
-    /// The button label on `action`: graphite, pure black with Increase Contrast.
-    static let onAction = Color(light: 0x141414, dark: 0x141414, lightIncreased: 0x000000, darkIncreased: 0x000000)
 
     // MARK: Discs (the kinds that are not a plain "done")
 

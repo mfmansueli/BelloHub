@@ -96,26 +96,22 @@ struct FormLinkStatusView: View {
     /// What she sends: the sentence that tells the client what it is, the address in full, and Copy for both.
     private var addressCard: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                if let message = viewModel.message {
-                    Text(verbatim: message.sentence)
-                        .font(Typography.callout)
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .textSelection(.enabled)
-                        .accessibilityIdentifier("formLink.message")
-                }
-                addressRow
+            if let message = viewModel.message {
+                Text(verbatim: message.sentence)
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .textSelection(.enabled)
+                    .accessibilityIdentifier("formLink.message")
             }
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
-            // .contain keeps Copy its own identifier: on a plain container the card's id would replace it.
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("formLink.address")
-            Text(individualNote)
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+            addressRow
         }
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
+        // .contain keeps Copy its own identifier: on a plain container the card's id would replace it.
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("formLink.addressCard")
     }
 
     /// The address, or a quiet placeholder while the server answers.
@@ -123,12 +119,13 @@ struct FormLinkStatusView: View {
         HStack(spacing: Spacing.row) {
             Group {
                 if let address = viewModel.address {
-                    Text(verbatim: address.url.absoluteString)
+                    // As she would read it aloud, with no "https://" (1T); Copy takes the whole address.
+                    Text(verbatim: Self.shown(address.url))
                         .font(Typography.callout)
-                        .monospaced()
                         .foregroundStyle(Palette.ink2)
                         .textSelection(.enabled)
                         .environment(\.layoutDirection, .leftToRight)
+                        .accessibilityIdentifier("formLink.address")
                 } else if viewModel.isLoadingAddress {
                     ProgressView().accessibilityLabel(Text("formLink.address.loading"))
                 } else {
@@ -216,10 +213,8 @@ struct FormLinkStatusView: View {
         ).localized(in: locale))
     }
 
-    private var individualNote: String {
-        String(localized: LocalizedStringResource(
-            "formLink.individual", defaultValue: "Just for \(firstName): one answer, saved to their record."
-        ).localized(in: locale))
+    private static func shown(_ url: URL) -> String {
+        (url.host() ?? "") + url.path()
     }
 
     /// Before she sends it: how long it lasts. After: what Bello Hub does not know. Closed: nothing to add.

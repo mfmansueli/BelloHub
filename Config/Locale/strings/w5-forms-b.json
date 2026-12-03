@@ -502,22 +502,6 @@
    "نسخ"
   ],
   [
-   "formLink.individual",
-   "Note under the link's address. %@ = the client's first name. The link takes one answer, which is filed in that client's record.",
-   "Just for %@: one answer, saved to their record.",
-   "Só para %@: uma resposta, salva na ficha.",
-   "Só para %@: uma resposta, guardada na ficha.",
-   "Solo para %@: una respuesta, guardada en su ficha.",
-   "Solo para %@: una respuesta, guardada en su ficha.",
-   "Solo per %@: una risposta, salvata nella scheda cliente.",
-   "Uniquement pour %@ : une réponse, enregistrée dans son dossier.",
-   "Nur für %@: eine Antwort, gespeichert in der Akte.",
-   "Yalnızca %@ için: tek yanıt, müşteri dosyasına kaydedilir.",
-   "Khusus untuk %@: satu jawaban, tersimpan di berkas klien.",
-   "सिर्फ़ %@ के लिए: एक जवाब, जो क्लाइंट के रिकॉर्ड में सहेजा जाता है।",
-   "خاص بـ %@ فقط: إجابة واحدة تُحفظ في سجل العميل."
-  ],
-  [
    "formLink.step.created",
    "Link history line: the link was made. A date line follows ('Today · 14:30').",
    "Link created",

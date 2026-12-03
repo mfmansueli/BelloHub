@@ -12,12 +12,8 @@ import Testing
 @Suite("Toast contrast")
 struct ToastContrastTests {
     static let pairs: [ContrastPair] = [
-        ContrastPair(name: "message on the pill", foreground: ToastPalette.ink, background: ToastPalette.fill,
-                     minimum: 4.5),
-        ContrastPair(name: "button label on its capsule", foreground: ToastPalette.onAction,
-                     background: ToastPalette.action, minimum: 4.5),
-        ContrastPair(name: "button capsule on the pill", foreground: ToastPalette.action, background: ToastPalette.fill,
-                     minimum: 3),
+        ContrastPair(name: "message and button on the pill", foreground: ToastPalette.ink,
+                     background: ToastPalette.fill, minimum: 4.5),
         ContrastPair(name: "spinner on the pill", foreground: ToastPalette.action, background: ToastPalette.fill,
                      minimum: 3),
         ContrastPair(name: "waiting disc on the pill", foreground: ToastPalette.waitingDisc,

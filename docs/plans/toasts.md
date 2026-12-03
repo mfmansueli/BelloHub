@@ -150,10 +150,8 @@ No queue (Cue's reasoning holds: a queue makes an Undo undo something older than
 - At most one button, from a closed list (`ToastAction.Title`, an option enum with localized labels): **Undo**,
   **Try again**, **Open** (go to the thing just made, for example the moved visit), **Settings** (a system
   permission). No second button: Bello Hub has no case for one (Cue's "Change" belongs to its editor).
-- Style: a small capsule in `ToastPalette.action` with the `ToastPalette.onAction` label (the app's primary orange as
-  the dark appearance draws it, in every appearance, because the pill is always graphite; w5-axd: `Palette.action`
-  turns deep burnt orange under light Increase Contrast, 2.3:1 on graphite), 32 pt high inside a 44 pt target. One primary per screen still holds: the toast floats above the
-  screen and leaves.
+- Style: an underlined word in `ToastPalette.ink`, the words' own color, inside a 44 pt target, on the words' line while
+  both fit (D147-8, as drawn in 14D and 14F; it was an orange capsule).
 - A tap on the button runs it and dismisses the toast. A tap on the words dismisses a toast without a button; a toast
   with a button ignores taps on its words (a tap meant for the button beneath never throws an Undo away). A swipe down
   dismisses any toast.
@@ -228,9 +226,7 @@ Decided (D76):
 
 | Pair | Minimum |
 |---|---|
-| `ToastPalette.ink` (message) on `ToastPalette.fill` | 4.5:1 |
-| `Palette.onAction` (button label) on `Palette.action` | 4.5:1 (already in `PaletteContrastTests`; repeated here for the toast's size) |
-| `Palette.action` (button capsule) on `ToastPalette.fill` | 3:1 |
+| `ToastPalette.ink` (message and button) on `ToastPalette.fill` | 4.5:1 |
 | each disc (`done`, `sent`, `waiting`, `problem`) on `ToastPalette.fill` | 3:1 |
 | each glyph on its disc | 3:1 |
 | spinner tint (`Palette.action`) on `ToastPalette.fill` | 3:1 |
