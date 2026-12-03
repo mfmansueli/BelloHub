@@ -4,13 +4,16 @@
 //
 //   npx tsx scripts/check-privacy.ts
 //
+// The telephone engine (phone-engine/src) is part of the page, so the same rules run on it.
+//
 // Rules:
 //   1. The sealed-form routes (form, checkin, data) and the crypto folder never touch browser storage or cookies.
 //   2. Nothing in src writes markup from a string (innerHTML, dangerouslySetInnerHTML, document.write, eval,
 //      new Function) and nothing calls console.* (a logged answer would be a leak).
 //   3. The only absolute URLs in the source are the two links the page opens on the client's request.
 //   4. index.html loads nothing from another origin and has no inline script.
-//   5. D46: no Firebase SDK in the browser (no import, no dependency) and the CSP names no other origin.
+//   5. The telephone engine touches no network, page or storage.
+//   6. D46: no Firebase SDK in the browser (no import, no dependency) and the CSP names no other origin.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +22,7 @@ import ts from 'typescript';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 const src = join(root, 'src');
+const phoneEngine = join(root, 'phone-engine/src');
 const problems: string[] = [];
 
 function walk(dir: string): string[] {
@@ -31,6 +35,8 @@ function walk(dir: string): string[] {
 
 const FIREBASE = /^(@firebase\/|firebase(\/|$))/;
 const STORAGE = new Set(['localStorage', 'sessionStorage', 'indexedDB', 'cookie', 'caches', 'openDatabase']);
+// The engine is pure: the page's wrapper loads its data (docs/plans/phone/engine-api.md).
+const NETWORK = new Set(['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'sendBeacon', 'importScripts', 'navigator', 'window', 'document']);
 const MARKUP = new Set(['innerHTML', 'outerHTML', 'insertAdjacentHTML', 'dangerouslySetInnerHTML', 'eval']);
 // The two links the page opens because the client tapped something: WhatsApp and the calendar.
 const ALLOWED_URL = /^https:\/\/(wa\.me\/|calendar\.google\.com\/calendar\/render)/;
@@ -46,12 +52,14 @@ function report(file: string, node: ts.Node, message: string): void {
   problems.push(`${relative(root, file)}:${line + 1}: ${message}`);
 }
 
-for (const file of walk(src)) {
+for (const file of [...walk(src), ...walk(phoneEngine)]) {
   const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.ES2022, true, file.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const sealed = isSealed(file);
+  const pure = file.startsWith(phoneEngine);
   const visit = (node: ts.Node): void => {
     if (ts.isIdentifier(node)) {
       if (sealed && STORAGE.has(node.text)) report(file, node, `sealed code touches ${node.text}`);
+      if (pure && (NETWORK.has(node.text) || STORAGE.has(node.text))) report(file, node, `the telephone engine touches ${node.text}`);
       if (MARKUP.has(node.text)) report(file, node, `${node.text} writes markup from a string`);
       if (node.text === 'console') report(file, node, 'console is never used: a logged value can be a leak');
     }
