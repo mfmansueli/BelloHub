@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "Records to complete" in Alerts: every record still owed (`RecordPending`), one card each, with its action. A
+/// "Records to finish" in Alerts: every record still owed (`RecordPending`), one card each, with its action. A
 /// completed booking with nothing written says "Register"; a draft says "Continue". Both open the visit form at once.
 /// The same visit is never listed twice, here or between Home and Alerts.
 struct RecordPendingAlertCards: View {

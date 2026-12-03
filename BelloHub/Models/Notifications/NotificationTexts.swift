@@ -24,7 +24,7 @@ struct NotificationTexts: Sendable {
     let recordsToWriteBody: @Sendable (Int) -> String
     /// JOURNEY-04: the evening nudge when the day still has visits to close.
     let closeDayTitle: String
-    /// "3 visits to close or record": visits still open and records owed, one count.
+    /// "3 visits to close or register": visits still open and records owed, one count.
     let closeDayBody: @Sendable (Int) -> String
     let checkInTitle: String
     let checkInBody: String
@@ -63,7 +63,7 @@ struct NotificationTexts: Sendable {
                 ).resolved(in: locale)
             },
             recordsToWriteTitle: LocalizedStringResource(
-                "notification.recordsToWrite.title", defaultValue: "Records to complete"
+                "notification.recordsToWrite.title", defaultValue: "Records to finish"
             ).resolved(in: locale),
             recordsToWriteBody: { count in
                 LocalizedStringResource(
@@ -98,7 +98,7 @@ struct NotificationTexts: Sendable {
 
     private static func closeDayBody(_ count: Int, in locale: Locale) -> String {
         LocalizedStringResource(
-            "notification.closeDay.body", defaultValue: "\(count) visits to close or record."
+            "notification.closeDay.body", defaultValue: "\(count) visits to close or register."
         ).resolved(in: locale)
     }
 

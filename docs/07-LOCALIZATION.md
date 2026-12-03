@@ -955,20 +955,21 @@ form screens, *internet* in tr, the Spanish article (app, web and message templa
 - **The title** in ar is *مهام للإنجاز*, the words of a to-do list.
 
 **LANG-42: one verb for registering a visit** (glossary "register (a visit)"; the words of every key are in
-`docs/plans/words-register.md`, not applied yet).
+`docs/plans/words-register.md`; applied 2026-12-04).
 
 - **fr *Enregistrer*.** *Noter* alone, beside a client's name, reads as rating the client. *Noter* stays for a reaction or a note.
 - **de *Erfassen*.** *Eintragen* stays for a value in a field and for a booking made by hand; *festhalten* for a reaction.
 - The verb is also Save in fr and tr, to record a sound in it, to note in id and to sign up in ar. So the form's title keeps the noun
   there (*Enregistrer la visite, Ziyareti kaydet, Registra visita, Catat kunjungan, تسجيل الزيارة*), and in de and hi. A round button
   or a chip has the verb alone, with the full name for VoiceOver.
+- A visit with no day of its own is *registered that day*, and the word agrees with the visit (es *Registrada*, fr *Enregistrée*).
 - A thing not finished has one adjective: de *unfertig*, hi *अधूरा*, ar *غير مكتمل*, for a record and for a draft.
 
 **LANG-43: small rules.** hi *अपॉइंटमेंट* is feminine (glossary): *नई अपॉइंटमेंट*. de writes a capital after a colon before a whole sentence.
 de *verlassen* needs its object (*Seite verlassen*). es "as you write them" is *tal como las escribes* (*como las escribas* means any way).
 
-`scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later and es *cita* in Visit to close. No native person
-has reviewed these texts; every one stays `needs_review`.
+`scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later, es *cita* in Visit to close and
+the verb of LANG-42 (pt, fr, de). No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog
 

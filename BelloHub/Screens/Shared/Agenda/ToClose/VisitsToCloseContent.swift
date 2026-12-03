@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The cards of "Visits to close" (`VisitsToCloseSection`). Closing a visit is what lets its follow-ups, its plan
-/// progress and "Records to complete" move, so each card offers the three ways a past visit ends.
+/// progress and "Records to finish" move, so each card offers the three ways a past visit ends.
 struct VisitsToCloseContent: View {
     @State private var viewModel: VisitsToCloseViewModel
     private let visits: [Appointment]

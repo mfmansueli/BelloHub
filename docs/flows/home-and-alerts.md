@@ -69,7 +69,7 @@ Next step shown: per card (Review, Open, Log a reaction, Export their data...) -
 | Requests: waitlist card | 2.9 | yes | ✅ | |
 | Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
 | From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D99 (per-market deadlines, w5-lg1), D74 (Tell after a confirmed deletion) |
-| Visits to close / Records to complete | sheets / visit form | yes | ✅ | Scroll target of "Records to complete" taps |
+| Visits to close / Records to finish | sheets / visit form | yes | ✅ | Scroll target of "Records to finish" taps |
 | Coming up: Open | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
 | To reach out: open | 2.7 | yes | ✅ | |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
@@ -126,7 +126,7 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | Your next visit is about to start | local, planned | before each visit | the Appointment | ✅ | |
 | Your day | local, daily summary switch | once a day | Calendar today | ✅ | |
 | Reminders ready | local | the day before, her hour | 2.7 Reminders | ✅ | She sends them herself (D57) |
-| Records to complete | local | records owed | Alerts, scrolled to "Records to complete" | ✅ | |
+| Records to finish | local | records owed | Alerts, scrolled to "Records to finish" | ✅ | |
 | Birthdays tomorrow | local | the day before | 2.7 Birthdays | ✅ | |
 | Follow-ups due | local, switch | returns due | 2.7 Returns | ✅ | |
 | Time to check in | local, "Remind me tomorrow" on the Saved step | the next day 10:00 | the client's record | ✅ | No switch: she asked for it |

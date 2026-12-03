@@ -59,7 +59,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | What you know / "From your list" | refined, joined | About › About <client> (only filled rows; one Add lists the rest; a row opens what it shows: the lists editor, the note line by line, or the field) |
 | Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161) |
 | Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
-| Pending from the agenda: Fill in | kept | History line "Record pending" › Fill in |
+| Pending from the agenda: Register | kept | History line "Visit with no record" › Register |
 | Appointment open / register | kept | History lines and Next step |
 | Loading, error, record removed | kept | `ClientProfileView` states |
 | Client photo and Edit client | kept | cover photo menu, ⋯ Edit |
@@ -105,7 +105,7 @@ Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "N
 |---|---|---|---|---|
 | Last visit row (`Profile/History/VisitTimelineRow.swift`; D161: rows of a timeline) | Visit details (`RecordRoute.visit`) | yes | ✅ | |
 | Earlier visit cards (`:66-68`) | Visit details | yes | ✅ | A draft card opens the details, not the form: continuing a draft is one more tap (Visit details → Complete); `ClientProfileViewModel.continueRequest` (`:87-90`) has no caller |
-| Record pending row + "Fill in" (`TimelineBookingRow.swift`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
+| Visit with no record row + "Register" (`TimelineBookingRow.swift`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
 | Cancelled / No-show row (`:72-73`) | nothing | partly | 🟡 | No way to the appointment (rebook, message about the no-show) |
 | Incident row (`ClientHistorySection.swift:79-81`, `Records/Components/IncidentRow.swift`) | Incident detail sheet (`RecordSheet.incidentDetail`) | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
 | Photos without a visit card → Organize photos (`UnlinkedPhotosCard.swift:27-31`) | Organize sheet | yes | ✅ | |

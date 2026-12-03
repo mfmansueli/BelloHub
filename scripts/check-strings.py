@@ -84,6 +84,8 @@ PT_FEMININE_CLIENT = (
 # edited is recognized by it (QuickReplyUpgrade), so the rule skips it.
 ES_HOUR = r"(?i)\blas? (%(\d+\$)?@|\{(time|end)\})"
 OLD_DEFAULT = re.compile(r"^quickReplies\.default\.\w+\.text\.v\d$")
+VISIT_VERB_KEYS = (r"^(clientRecord\.(register|action\.register|pending\.fill)|home\.(quick\.registerVisit|records\.register)"
+                   r"|visitForm\.navTitle|beforeVisit\.noteThatDay|appointment\.register\.now)$")
 BEFORE_AFTER_KEYS = (r"^(beforeAfter\.(before|after|spoken|title)|formRemember\.after|formReview\.compare\.spoken"
                      r"|treatmentFlow\.photos\.(before|after|title))$")
 STYLE_RULES = [
@@ -383,6 +385,15 @@ KEY_RULES = [
     # LANG-41 es: "cerrar una cita" is to arrange one.
     (r"^(toClose\.title|home\.toSort\.visitToClose)$", ("es", "es-MX"), r"(?i)\bcitas?\b", False,
      "LANG-41 es: Visita por cerrar (cerrar una cita means to arrange it)"),
+    # LANG-42 (docs/07 §4.14, glossary "register (a visit)"): one verb for registering a visit.
+    (VISIT_VERB_KEYS, ("fr",), r"(?i)\b(not(er|ez|ée?)|remplir|complét)", False,
+     "LANG-42 fr: a visit is enregistrée; noter beside a client reads as rating"),
+    (VISIT_VERB_KEYS, ("de",), r"(?i)ein(zu|ge)?trag(en|t)|ausfüll|notier", False,
+     "LANG-42 de: a visit is erfasst; eintragen is for a value or a booking made by hand"),
+    (VISIT_VERB_KEYS, ("pt-BR", "pt-PT"), r"(?i)anot|preench|complet", False,
+     "LANG-42 pt: registrar / registar a visit; preencher is for a field, anotar for a note"),
+    (r"^clientRecord\.visit\.writtenThatDay$", ("pt-BR", "pt-PT"), r"(?i)anot", False,
+     "LANG-42 pt: registrado / registado, never anotado, for a visit"),
 ]
 
 
