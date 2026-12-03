@@ -66,7 +66,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Health form answers (minor, who answered) | kept | Health screen, opened from a form row or line |
 | New: "Para ver" | new | `ClientNewsLine` (`ClientNews`) |
 | New: check-ins, answers, links in History | new | `RecordTimelineBuilder`; answers, waiting links and new answers from `ClientFormAnswers` (FORMS-C, D133) |
-| New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). Finishing stays on the answer |
+| New: answer review (Para ver, History, Documents, the link chip, the form's page) | new | `FormResponseReviewView` (`RecordRoute.formResponse`): result by her rules, where the points come from, comparison, note, Remember always (D133, wave 8). "New field" opens the one new-field sheet and comes back with it chosen; after keeping one, the notice links to About and "Remember another" keeps the next. Finishing stays on the answer |
 | New: What changed in your records | new | `RecordChangesCard` (`RecordChanges`) |
 | New: client fields (MORE-1, D130) | new | About, `ClientFieldFillSheet`; marked ones feed Important to know |
 | Clients: To review N, row words for what arrived | new | `ClientListFilter.toReview`, `ClientRow` |
@@ -134,7 +134,7 @@ States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 | Next "Book" (`:25-26`) | 3.1 sheet with the client | yes | ✅ | |
 | Next tile (`ClientInfoSection.swift:58-69`, `VisitTile.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
 | About rows (allergies, sensitivities, preferences, requests) | 4.4, open on the lists | yes | 🔧 W8 | The note has its own sheet |
-| About <client> (`Info/AboutClientCard.swift`) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted | yes | 🔧 W8 | |
+| About <client> (`Info/AboutClientCard.swift`) | a list row → 4.4; the note → `ClientNoteSheet` (dated lines corrected or taken out with Undo); a field → its fill sheet; a switched-off field → its editor; "New field" → the one new-field sheet, then the new row is highlighted; a value kept from an answer says since when | yes | 🔧 W8 | |
 | Habits (`HabitsCard.swift`) | "No-shows" row → No-show history (4.11) | yes | 🔧 f3ac4c15 | The no-shows row opens their history when there is one (CLI-07) |
 States: no next booking - "Nothing booked" next to Book ✅.
 

@@ -1057,7 +1057,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   form of her own the templates show in full, with one primary "Create form". A count that could not be read is never
   a zero: the count goes and a notice with Try again says so.
 - **A form's page** (5E, 12C): name, "5 questions · adds points · version 2", the primary "Send to a client", then its
-  answers (`FormAnswersList`: To see / All, up to three, then "See all"), its links, Test and Edit; the ⋯ menu has
+  answers (`FormAnswersList`: To see / All, up to three, then "See all"), its links in a card of their own (peach
+  clock), then Test (sage) and Edit (peach); the ⋯ menu has
   Duplicate and Archive (or Restore). Opening a list marks nothing as seen. Without Pro, Send is secondary with a lock
   and opens `FormsProSheet`. The name is a `WordFitTitle`.
 - **Links** (3A to 3I): links that could not be read are an `ErrorNotice` with Try again (`formLinks.error`), never "no
@@ -1652,8 +1653,11 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
 - **About** (W8, `AboutClientCard`): "About <client>" with "What is always true. Only you see it.": her lists, the note
   as dated lines ("Since Mar 12, from the visit"), her client fields (Fill in, or the value), "New field". A field she
   switched off keeps its old value, quieter, with "Field turned off". A row opens what it shows. The note's sheet
-  corrects a line or takes it out at once, with Undo. Then Details, Next booking, Treatment plans, Habits.
-- **History lines** read "day · word" ("Nov 12 · Visit") for every kind, with the kind's icon (W8).
+  corrects a line or takes it out at once, with Undo. A value kept from an answer says "Since Dec 3, 2026, from an
+  answer" under it. Then Details, Next booking, Treatment plans, Habits.
+- **History lines** read "day · word" ("Nov 12 · Visit") for every kind, with the kind's icon (W8). Opened from the
+  "several to see" line, History has two headings: "To see", then "Before". A change in "What changed in your records"
+  that came from an answer says so, with its day.
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To see, "+ Send form",
   the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
   only she sees each photo until she shares it; a signed photo consent is mentioned as information only, D143m).
@@ -1674,7 +1678,9 @@ From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title 
 - **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
   ink2. "Always remember" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
   does not take the answer is grey, with the reason), see what it says now and what it will say, confirm. No field
-  yet: "Create field" right there. Words she keeps grow with the text, and a failed save scrolls to its notice.
+  yet: "New field" opens the one new-field sheet (`.newRecordField`) with the question's name, type and answers
+  (`FormFieldDraft`), and comes back with the new field chosen. What it says and will say are `BeforeAfterBoxes`; the
+  second one is edited in place. Words she keeps grow with the text, and a failed save scrolls to its notice.
   The field and its trail are written together or not at all; a field changed
   meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About".
 - **Your note:** `BelloNoteField` (sensitive), sealed with the answer.
@@ -2157,7 +2163,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   forms. RECORD-1 opens the same `FormSendSheet(clientID:linkID:)` from Information/Documents and, with `linkID`, from
   the record's "Link shared · no answer yet" line (`FormLinkService.status(for:)` → `ClientFormsStatus`).
 - **Choosing** (prototype `sendLink`, `sendFree`): `ScreenIntro`; "To" (the client, fixed); "Form": one `ChoiceCard` per
-  form ("N questions · version V"; "Pro" detail when her plan cannot send it), then the "Create new form" row (plus
+  form ("N questions · version V"; a "Pro" pill with a lock, `LabelBadge(icon:)`, when her plan cannot send it), then the "Create new form" row (plus
   tile, `roseText` title, "Pro" chip without Pro; it opens the FORMS-A builder and comes back with the form chosen);
   the level-1 `StatusLine` (lock) "The client answers in the browser…" (D125: it only informs); one primary "Create link" in the bottom inset, busy while the server
   answers. A form she cannot send opens the Pro sheet (`PaywallSheet`), never a dead button.
