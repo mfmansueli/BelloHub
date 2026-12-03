@@ -298,15 +298,15 @@ Copy issues: none found.
 
 ## Clients and messages setup
 
-### 6.13 Ficha e atendimento  (RecordTemplate/, D130)
+### 6.13 What to record / O que anotar  (RecordTemplate/, D130, W8)
 Reached from: More, Ficha e atendimento (second in the clients section); Respostas salvas has no link to it any more; AI settings "Record fields".
 Purpose: what the client record holds about the person (client fields, before the first visit) and what a visit record asks, per profession.
 Next step shown: "+ Adicionar campo" ends each list; changes save at once - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Tabs Ficha do cliente / Atendimento (`recordTemplate.tabs`) | the half shown | yes | 🔧 MORE-1 | SegmentedChoiceRow (FIX-1 makes it wrap) |
+| Tabs About the client / Each visit (`recordTemplate.tabs`) | the half shown, with one line of what it means | yes | 🔧 W8 | SegmentedChoiceRow (FIX-1 makes it wrap) |
 | Profession chips | switches template | yes | ✅ | only with two or more professions |
-| Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | field editor (client) | yes | 🔧 MORE-1 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
+| Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | the one new-field sheet, place fixed; a field opens its editor (client), where it can be switched off | yes | 🔧 W8 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
 | Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
 | Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |
 | Field editor: name (catalog name read-only), type chips locked after creation, Respostas list, Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |

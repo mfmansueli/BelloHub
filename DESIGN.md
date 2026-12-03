@@ -373,7 +373,10 @@ version of them.
 
 | Piece | Where it lives | Use |
 |---|---|---|
-| `ClientSummaryHeader` | `Screens/Shared/Client` | The compact top of a flow about one client: avatar, name, one "Important to know" line in `coralText` with the alert mark, chevron to her record. `style: .card` alone, `.embedded` as the first row of the flow's card; without `onOpen` a plain row. The line comes from `ImportantToKnow` (`Models/Client`), the one owner of "Important to know", which the record's `ImportantNoteCard` reads too: allergies, sensitivities, her record fields marked "show in Important to know" (`FieldEntry`, fed by RECORD-1), then the note; about two lines (90 characters), lists cut between words, then "and N more" counting what is left out; VoiceOver reads all of it. No line when there is nothing to know. Used in Record a visit (opens the record in a sheet over the flow, so the draft stays) `showsImportantCard` (visit form, appointment) puts the record's `ImportantNoteCard` under it instead of the line (D142b). |
+| `ClientSummaryHeader` | `Screens/Shared/Client` | The compact top of a flow about one client: avatar, name, one "Important to know" line in `coralText` with the alert mark, chevron to her record. `style: .card` alone, `.embedded` as the first row of the flow's card; without `onOpen` a plain row. The line comes from `ImportantToKnow` (`Models/Client`), the one owner of "Important to know", which `BeforeVisitSummary` reads too: allergies, sensitivities, her record fields marked "show in Important to know" (`FieldEntry`, fed by RECORD-1), then the note; about two lines (90 characters), lists cut between words, then "and N more" counting what is left out; VoiceOver reads all of it. No line when there is nothing to know. Used in Record a visit (opens the record in a sheet over the flow, so the draft stays) |
+| `BeforeVisitCard`, `BeforeVisitPart` | `Screens/Shared/Client/BeforeVisit` | What to read before a visit (W8), from one rule (`Models/Record/BeforeVisitSummary`): Important (allergies and sensitivities, always whole, attention tone), Remember (two lines, the newest dated first, then "See N more in About"), Last time (three lines at most). Home's next visit, the appointment and the record's top draw it; nothing shows while the app is locked. `AboutClientStrip` is its one-line door in the visit form: it opens `AboutClientSheet`, read only, over the form, so the draft stays |
+| `NewRecordFieldSheet` (`.newRecordField`) | `Screens/Shared/RecordFields` | The one new-field sheet. The door (More, the record, the visit form, a form question) fixes the place, about the client or each visit, which `FieldPlaceNotice` says before anything is typed; it stays open, with what she typed, until the save is confirmed (busy, error, ask before leaving), then hands the field back |
+| `RememberAlwaysCard`, `RememberAlwaysSheet` | `Screens/Shared/RememberAlways` | "Always remember about <client>?", optional, after a visit: chips from what that visit says (`RememberCandidates`; nothing chosen, never what About already says), or her own words. One tap keeps a line dated on the visit day, with Undo. A failed save says that the visit is saved and the line is not. Same content in the visit details' menu, in a sheet |
 | `BeforeAfterView` | `DesignSystem/Components` | A field's name, the old value struck through in `ink2` with a reading-direction arrow, the new value under it in `bodyStrong` `ink`, on `sunken`. "Empty" for an empty old value. VoiceOver: "Before: … After: …" (it does not read the strike) |
 | `ChangeConfirmSheet` | `Screens/Shared/Change` | The scaffold that confirms a change to something she has: `SheetHeader` (✕ and the title), one intro line (`ScreenIntro`), the flow's content, "Before and after" + `BeforeAfterView` + "Nothing changes until you confirm." (shown only once something changes), the Reason field when the change needs one (a correction of a locked record, where it is required: the prompt says "Why it changed", never "optional"), one bottom primary (`sheetPrimaryAction`), with what is missing under it while it is off (`note`: a correction says "The text is the same as now" or "Write the reason" before any tap, FC-24); `fitsContent` sizes a short one (Rename) to its content. For updating a field from an answer, corrections after 24 h and renaming a saved answer in use; Respostas salvas' Rename uses it today |
 | `SheetPrimaryBar` / `.sheetPrimaryAction(...)` | `DesignSystem/Components` | The foot of a sheet: its one primary button, full width at the bottom. While the button is off because something is missing, `note` says what in one footnote line under it (as the incident form does). With `SheetHeader` it is the head and foot every client-flow sheet shares |
@@ -687,7 +690,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
 | 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filter.<chip>`, `clients.addButton`, `clients.importButton` (only with clients), `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
-| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `ImportantNoteCard`, `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordEventCard`, `RecordChangesCard`), `Photos/`, `Info/` (`KnowledgeSummaryCard` as "What to remember", `ClientFieldFillSheet`, plans), `Documents/` (forms and answers, consents, patch tests with the Health sheets, photos and export)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.changes[.<key>]`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .firstLast[.compare], .needTwo, .photo.<id>, .visit.<id>, .openVisit.<id>, .createPost.<id>, .sessions.<id>, .session.<id>, .createPost.sessions.<id>, .createLatestPost]`, `clientRecord.info`, `clientProfile.knowledge[.<list>, .field.<key>]`, `clientRecord.fillField.<save, cancel>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .sendForm, .addConsent, .recordPatchTest, .sharingCard, .export]` |
+| 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`ClientProfileHero`, `BeforeVisitCard`, `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordEventCard`, `RecordChangesCard`), `Photos/`, `Info/` (the About tab: `AboutClientCard`, `ClientNoteSheet`, `ClientFieldFillSheet`, plans), `Documents/` (forms and answers, consents, patch tests with the Health sheets, photos and export)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.changes[.<key>]`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filter.<id>, .compare, .firstLast[.compare], .needTwo, .photo.<id>, .visit.<id>, .openVisit.<id>, .createPost.<id>, .sessions.<id>, .session.<id>, .createPost.sessions.<id>, .createLatestPost]`, `clientRecord.info`, `clientProfile.knowledge[.header, .<list>, .note, .field.<key>]`, `clientRecord.remember.newField`, `clientNote.<sheet, line.<id>, since.<id>, remove.<id>, writeAnother, newLine, save, cancel, discard, error>`, `clientRecord.fillField.<save, cancel, discard, error>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .sendForm, .addConsent, .recordPatchTest, .sharingCard, .export]` |
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitDetailHeader`, `VisitPhotosCard`, `VisitFieldsCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
 | Compare photos (sheet) | `Screens/Records/Components/PhotoCompareSheet` | none | `photoCompare.*` |
@@ -819,13 +822,15 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   peach) and the usage line (D130); a column-mapping screen led by the file, a "can't be imported" list, a partial-import notice and an "n more need a
   plan" card (D42); contacts come from the system picker (no permission flow); CSV only (the row says so; Excel and
   Numbers export CSV); no booking-link invitation in the result yet.
-- **Ficha e atendimento (6.13, D130)** save as she goes (no "Save changes" bar). Tabs "Ficha do cliente" (her client
-  fields, "Antes do primeiro atendimento") and "Atendimento" ("Em uso", "Desligados"). Rows: icon tile (pencil/peach
+- **O que anotar (6.13, D130, W8)** save as she goes (no "Save changes" bar). Tabs "Sobre o cliente" (her client
+  fields) and "Em cada atendimento" ("Em uso", "Desligados"), each with one line that says when she fills it in and
+  where it shows. A client field switches off too: the app stops asking and old values stay on the record. Deleting
+  asks, and offers switching off. Rows: icon tile (pencil/peach
   for hers, list/sage for the profession's), name, one detail line "type · N respostas · necessário · criado por
   você" (or "em Importante saber"), and "só <services>" on a line of its own (her service names are often in another
   script than the app's, and a mixed line that wraps breaks badly at AX sizes); tap opens the one field editor (`FieldEditorSheet`: name, type
   chips locked after creation, answers list, Necessário, "Mais opções"); swipe Desligar/Ligar and Delete; Edit
-  reorders; "+ Adicionar campo" ends each list. Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
+  reorders; "+ Adicionar campo" ends each list (`NewRecordFieldSheet`, its place fixed by the tab). Ids `recordTemplate.tabs`, `recordTemplate.field.<key>`,
   `recordTemplate.switchAction.<key>`, `recordTemplate.addFieldButton`, `recordTemplate.addClientFieldButton`,
   `fieldEditor.kind.<raw>`, `fieldEditor.answer.<n>`.
 - **Respostas salvas (D130)**: index by "Do atendimento", "Da ficha", "Outras listas"; one list per field with the
@@ -1591,8 +1596,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 
 Built from the approved clients prototype (`design/prototype/clientes-2026-11`, legend 1 refined, 2 extended, 3 new).
 
-- **Order:** hero, Important to know (only when there is something), the "Para ver" line (only when something new Important to know is the level-3 attention card with the alert mark, labels strong and her words regular (D142a); the hero has no phone line (D138); the next step is the main button as words alone, "+ Register visit", then "Suggested return by <date>" when nothing is booked; "Send your booking link" is in the ⋯ menu (D142c).
-  arrived), the next step, the section switcher (History · Photos · Information · Documents), the section.
+- **Order:** hero, the summary before a visit (W8, `BeforeVisitCard`: what is important and the last time), the "Para ver" line (only when something new Important to know is the level-3 attention card with the alert mark, labels strong and her words regular (D142a); the hero has no phone line (D138); the next step is the main button as words alone, "+ Register visit", then "Suggested return by <date>" when nothing is booked; "Send your booking link" is in the ⋯ menu (D142c).
+  arrived), the next step, the section switcher (History · Photos · About · Documents), the section.
 - **Hero:** `HeroCard(isAnimated: true)`, the mist of Home (stops after `Motion.ambientLimit`; static with Reduce
   Motion or Low Power Mode). Avatar, name, contact, "Client since Mar 2025 · Visits: 12", chips (tags with a dot,
   Cancels often, no-shows, the form link status chip with a chevron), then Message · Call · Edit.
@@ -1621,8 +1626,11 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
   "Create post" opens `PhotoPostView` (`belloFullScreenCover`) with the request `PhotoPostRequestRules` makes; nothing
   here asks about the image permission (D143l). Lock footnote: "Only you see each photo until
   you choose to share it. It isn't saved to the camera roll."
-- **Information:** "What to remember" as one list card (each row its value or Add / Fill in), the lock footnote, then
-  Details, Next booking, Treatment plans, Habits.
+- **About** (W8, `AboutClientCard`): "About <client>" with "What is always true. Only you see it.": her lists, the note
+  as dated lines ("Since Mar 12, from the visit"), her client fields (Fill in, or the value), "New field". A field she
+  switched off keeps its old value, quieter, with "Field turned off". A row opens what it shows. The note's sheet
+  corrects a line or takes it out at once, with Undo. Then Details, Next booking, Treatment plans, Habits.
+- **History lines** read "day · word" ("Nov 12 · Visit") for every kind, with the kind's icon (W8).
 - **Documents:** Forms and answers (links, health forms with To see / Signed, answers with To review, "+ Send form",
   the review line), Consents (+ Add consent), Patch tests (+ Record patch test), Photos and export (the photos line says
   only she sees each photo until she shares it; a signed photo consent is mentioned as information only, D143m).
@@ -1730,7 +1738,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.
-- **Saved step ("Visit logged", VISIT-1)**: meta "Name · Today, 16:00", the title, chips "Finalized" (neutral) and
+- **Saved step ("Visit saved", VISIT-1; W8 adds `RememberAlwaysCard` and "Open visit")**: meta "Name · Today, 16:00", the title, chips "Finalized" (neutral) and
   "Editable until 16:00 tomorrow" (info, D140b; the iPhone's clock); "Next steps" as the rows of one list card
   (`SavedStepRow`, order from `SavedNextSteps`): with a before and an after first "Create a before and after post" /
   "Ready for Instagram and WhatsApp" with its two photos (44 x 56) under the words (D143j; after a reaction it comes
@@ -1745,14 +1753,14 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   text (`{aftercare}`) and the check-in link. Ids `treatmentFlow.saved.sendAftercare|logReaction|bookCheck|
   remindTomorrow|reminded`. An
   optional evening notification says only a count.
-- **Client knowledge (4.4), "What to remember"** (the prototype's editor, owner 2026-11-30, IMG_7885): "Important to
-  know" as a multi-line `BelloNoteField` on top, then each list (allergies first: rose chips on the profile; they feed
+- **Client knowledge (4.4), "About <client>"** (the prototype's editor, owner 2026-11-30, IMG_7885; the note left it
+  for its own sheet in W8): each list (allergies first: rose chips on the profile; they feed
   the allergy notices on the profile, the appointment, Before you start and the export; sensitivities, preferences,
   recurring requests) as one row of chips (`OptionChipsPicker`): her saved answers, the ones on this client chosen
   with a check (`.belloOptionChip`), a word on this client that is not saved still shown chosen, and the dashed
   "+ New option" chip (`.belloAddChip`: dashed `fieldBorder`, `roseText`, no fill, one line at every size) that asks
   for a word and keeps it in her Saved answers. One way to add; no typed rows, no pushed list. Same title as the
-  record's card, "What to remember".
+  record's card.
 - **Options**: "+ Add" chips on techniques, products, her fields' choices and the client's allergies, preferences,
   sensitivities and recurring requests open `OptionAddSheet` (suggestions while typing, create and select, "Only this time" or "Save
   to reuse"). More → Personalization renames, reorders, archives and restores; written records keep their words.
