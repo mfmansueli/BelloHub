@@ -2,4 +2,4 @@
 
 export const ENGINE = 'libphonenumber-js 1.13.17';
 export const METADATA = '9.0.44';
-export const RULES = 1;
+export const RULES = 2;

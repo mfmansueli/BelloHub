@@ -66,6 +66,8 @@ export interface EditInput {
   readonly action: EditAction;
   readonly country: string | null;
   readonly chosen: boolean;
+  /** The country the field starts in: what the control goes back to when a text without its plus names none. */
+  readonly suggested?: string | null;
 }
 
 export interface EditResult {

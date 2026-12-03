@@ -2,7 +2,7 @@
 import type { PhoneIndex } from '../src/types';
 
 /** Where the data files are served, one JSON per calling code. The path has the versions: a file never changes. */
-export const PHONE_DATA_PATH = '/phone/9.0.44-1/';
+export const PHONE_DATA_PATH = '/phone/9.0.44-2/';
 
 export const PHONE_INDEX: PhoneIndex = {
   codes: {

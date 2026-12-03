@@ -11,6 +11,7 @@ interface EditExtras {
   readonly replacement?: string;
   readonly country?: string | null;
   readonly chosen?: boolean;
+  readonly suggested?: string;
   readonly countryAfter?: string | null;
   readonly chosenAfter?: boolean;
   readonly isInternational?: boolean;
@@ -28,6 +29,7 @@ export function edits(id: string, action: EditingCase['action'], before: string,
     replacement: extras.replacement ?? '',
     country,
     chosen,
+    ...(extras.suggested === undefined ? {} : { suggested: extras.suggested }),
     after,
     countryAfter: extras.countryAfter === undefined ? country : extras.countryAfter,
     chosenAfter: extras.chosenAfter ?? chosen,

@@ -8,6 +8,15 @@ interface Candidate {
   readonly reading: Reading;
   /** A reading that is not accepted on its own still counts as a second meaning. */
   readonly accepted: boolean;
+  /** The digits after the international prefix it starts with; null for a number of the chosen country. */
+  readonly international: string | null;
+}
+
+/** What a text with no plus means in the chosen country. */
+interface NationalReading {
+  readonly reading: Reading;
+  /** The digits a plus would stand before; null when the text is a national number, or none. */
+  readonly international: string | null;
 }
 
 const failure = (reason: Reason, callingCode: string | null = null): ParseResult =>
@@ -20,7 +29,7 @@ export function parse(numbering: Numbering, text: string, country: string | null
     return finish(numbering, readInternational(numbering, cleaned.digits, country), country, purpose);
   const code = numbering.codeOfCountry(country);
   if (code === null || country === null) return failure('noCountry');
-  return finish(numbering, readNational(numbering, cleaned.digits, country, code), country, purpose);
+  return finish(numbering, readNational(numbering, cleaned.digits, country, code).reading, country, purpose);
 }
 
 /** Digits after a plus. */
@@ -33,17 +42,27 @@ export function readInternational(numbering: Numbering, digits: string, country:
   return numbering.read(split.code, split.rest, country);
 }
 
-function readNational(numbering: Numbering, digits: string, country: string, code: string): Reading {
-  if (numbering.dataOf(code) === undefined) return { ok: false, code, reason: 'needsData' };
-  const national: Candidate = { reading: numbering.read(code, digits, country), accepted: true };
+/** Digits with no plus. The data of `code`, the country's own, may be missing. */
+export function readNational(numbering: Numbering, digits: string, country: string, code: string): NationalReading {
+  const none = (reason: Reason): NationalReading => ({ reading: { ok: false, code, reason }, international: null });
+  if (numbering.dataOf(code) === undefined) return none('needsData');
+  const national: Candidate = {
+    reading: numbering.read(code, digits, country),
+    accepted: true,
+    international: null,
+  };
   const international = internationalPrefixes(numbering, digits, country);
   const candidates: Candidate[] = [national, ...international];
   // The country's own code typed with no plus (55 11 ...). It only wins when the national reading is not a number.
   if (digits.startsWith(code) && digits.length > code.length)
-    candidates.push({ reading: numbering.read(code, digits.slice(code.length), country), accepted: true });
+    candidates.push({
+      reading: numbering.read(code, digits.slice(code.length), country),
+      accepted: true,
+      international: null,
+    });
 
   const waiting = candidates.find(({ reading }) => !reading.ok && reading.reason === 'needsData');
-  if (waiting !== undefined) return waiting.reading;
+  if (waiting !== undefined) return waiting;
   const numbers = new Map<string, Candidate>();
   for (const candidate of candidates) {
     if (!candidate.reading.ok) continue;
@@ -51,14 +70,12 @@ function readNational(numbering: Numbering, digits: string, country: string, cod
     if (before === undefined || !before.accepted) numbers.set(candidate.reading.e164, candidate);
   }
   const [only, second] = [...numbers.values()];
-  if (only !== undefined)
-    return second === undefined && only.accepted ? only.reading : { ok: false, code, reason: 'ambiguousPrefix' };
+  if (only !== undefined) return second === undefined && only.accepted ? only : none('ambiguousPrefix');
   // Nothing fits. A text that begins like an international call asks for the plus, unless its code already says more.
   if (digits.length > 4 && (digits.startsWith('00') || international.length > 0)) {
-    const accepted = international.find((candidate) => candidate.accepted)?.reading;
-    return accepted !== undefined ? accepted : { ok: false, code, reason: 'ambiguousPrefix' };
+    return international.find((candidate) => candidate.accepted) ?? none('ambiguousPrefix');
   }
-  return national.reading;
+  return national;
 }
 
 /** Every way the text can begin with the chosen country's own international prefix. */
@@ -71,7 +88,8 @@ function internationalPrefixes(numbering: Numbering, digits: string, country: st
   const candidates: Candidate[] = [];
   const add = (prefix: string, accepted: boolean): void => {
     const rest = digits.slice(prefix.length);
-    if (!rest.startsWith('0')) candidates.push({ reading: readInternational(numbering, rest, country), accepted });
+    if (!rest.startsWith('0'))
+      candidates.push({ reading: readInternational(numbering, rest, country), accepted, international: rest });
   };
   for (const literal of literals) if (digits.startsWith(literal)) add(literal, true);
   // People write 00 everywhere, so it is always a possible meaning: Guyana's own prefix is 001, and 0012015550123 could

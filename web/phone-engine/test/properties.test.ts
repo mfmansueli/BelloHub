@@ -67,8 +67,13 @@ function checkDigits(input: EditInput, answer: EditResult): void {
   const wanted = expectedDigits(input);
   const got = digitsOf(answer.text);
   if (got === wanted) return;
+  if (answer.isInternational) {
+    // An international prefix became the plus it stands for: the same digits after it.
+    expect(answer.text.startsWith('+')).toBe(true);
+    expect(/^(00|011|010|0011|009|001|119|8~?10)/.test(wanted) && wanted.endsWith(got), JSON.stringify({ input, answer, wanted })).toBe(true);
+    return;
+  }
   // The only other way out: the calling code moved to the control and the same number stays in the field.
-  expect(answer.isInternational).toBe(false);
   expect(answer.country).not.toBeNull();
   const read = engine.parse(answer.text, answer.country, 'business');
   expect(read.ok, JSON.stringify({ input, answer, wanted })).toBe(true);
@@ -92,11 +97,14 @@ describe('no digit is lost', () => {
             country,
             chosen: true,
           }).text;
-          const plus = typed.startsWith('+') ? '+' : '';
-          expect(text.replace(/[^0-9+]/g, '')).toBe(plus + digitsOf(typed.slice(0, position + 1)));
+          const soFar = digitsOf(typed.slice(0, position + 1));
+          const shown = text.replace(/[^0-9+]/g, '');
+          // 00 and a number of another country: the prefix became the plus it stands for.
+          if (typed.startsWith('00') && shown.startsWith('+')) expect(`00${shown.slice(1)}`).toBe(soFar);
+          else expect(shown).toBe((typed.startsWith('+') ? '+' : '') + soFar);
         }
         // And back again, one key at a time, from the end: no backspace is ever stuck.
-        for (let left = digitsOf(typed).length; left > 0; left -= 1) {
+        for (let left = digitsOf(text).length; left > 0; left -= 1) {
           const answer = engine.edit({
             text,
             start: text.length,
@@ -181,6 +189,55 @@ describe('no digit is lost', () => {
       }
     }
   }, 120_000);
+});
+
+describe('the control shows the country of the number that will be saved', () => {
+  it('for every example after every international prefix, typed, pasted or filled, in every selected country', () => {
+    let moved = 0;
+    for (const { e164 } of examples) {
+      for (const selected of selectedCountries) {
+        for (const prefix of ['00', '011', '010', '0011', '+', '']) {
+          const typed = prefix + e164.slice(1);
+          for (const action of ['insert', 'paste', 'replaceAll'] as const) {
+            const answer = engine.edit({
+              text: '',
+              start: typed.length,
+              end: typed.length,
+              replacement: typed,
+              action,
+              country: selected.country,
+              chosen: false,
+              suggested: selected.country,
+            });
+            const read = engine.parse(answer.text, answer.country, 'business');
+            if (!read.ok) continue;
+            const where = `${action} ${typed} in ${selected.country}: ${JSON.stringify(answer)} saves ${read.e164}`;
+            expect(answer.callingCode, where).toBe(read.callingCode);
+            if (answer.country !== null) expect(index.codes[read.callingCode], where).toContain(answer.country);
+            if (read.callingCode !== selected.callingCode) moved += 1;
+          }
+        }
+      }
+    }
+    expect(moved).toBeGreaterThan(10_000);
+  }, 300_000);
+});
+
+describe('an empty field has a country', () => {
+  it('after any text is deleted, for every calling code typed with its plus', () => {
+    for (const [code] of Object.entries(index.codes)) {
+      let state = { text: '', country: 'BR' as string | null, chosen: false };
+      for (const replacement of `+${code}`) {
+        const end = state.text.length;
+        state = engine.edit({ ...state, start: end, end, replacement, action: 'insert', suggested: 'BR' });
+      }
+      while (state.text !== '') {
+        const end = state.text.length;
+        state = engine.edit({ ...state, start: end, end, replacement: '', action: 'backspace', suggested: 'BR' });
+      }
+      expect(state.country, `+${code}`).not.toBeNull();
+    }
+  });
 });
 
 describe('a number is never read as another number', () => {

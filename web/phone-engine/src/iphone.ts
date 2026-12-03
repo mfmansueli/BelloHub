@@ -43,7 +43,8 @@ export const edit = (
   action: EditInput['action'],
   country: string | null,
   chosen: boolean,
-): string | null => ready((made) => made.edit({ text, start, end, replacement, action, country, chosen }));
+  suggested: string | null,
+): string | null => ready((made) => made.edit({ text, start, end, replacement, action, country, chosen, suggested }));
 
 export const countries = (): string | null => ready((made) => made.countries());
 
