@@ -74,6 +74,10 @@ struct ClientProfileView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: isHeroVisible ? "" : viewModel.snapshot?.client.name ?? ""))
+            // Choosing a section parks the page's orange button under the bar: the bar's glass would glow with it
+            // behind the name, so it takes the page's own ground once the hero left.
+            .toolbarBackground(Palette.bg, for: .navigationBar)
+            .toolbarBackgroundVisibility(isHeroVisible ? .automatic : .visible, for: .navigationBar)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.snapshot != nil {
@@ -151,7 +155,7 @@ struct ClientProfileView: View {
         let client = snapshot.client
         return ScrollViewReader { proxy in
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.md) {
+                StaggeredStack(spacing: Spacing.md) {
                     ClientProfileHero(
                         client: client, chips: viewModel.chips, canCall: viewModel.canCall,
                         canMessage: viewModel.canMessage, onCall: viewModel.call,
@@ -168,6 +172,7 @@ struct ClientProfileView: View {
                     nextStep(snapshot)
                     ClientRecordSectionPicker(selection: $viewModel.section).id(Self.sectionsID)
                     section(snapshot, now: now)
+                        .motionSwap(viewModel.section)
                         .frame(minHeight: viewModel.section == .history ? nil : sectionHeight, alignment: .top)
                 }
                 .padding(.horizontal, Spacing.gutter)

@@ -17,7 +17,7 @@ struct FormCompareSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                StaggeredStack(spacing: Spacing.lg) {
                     if comparison.coversWholeForm { sameVersionLine } else { partialNotice }
                     ForEach(comparison.indicators) { indicatorCards($0) }
                     if comparison.coversWholeForm {
@@ -76,7 +76,8 @@ struct FormCompareSheet: View {
             message: Text(LocalizedStringResource(
                 "formReview.compare.partial.why",
                 defaultValue: "The previous answer used version \(previous). The rest can't be compared."
-            ))
+            )),
+            icon: .document
         )
         .accessibilityIdentifier("formReview.compare.partial")
     }

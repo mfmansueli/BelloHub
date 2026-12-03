@@ -99,7 +99,7 @@ struct BlockTimeDoneView: View {
             .padding(Spacing.md)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("blockTime.done.messageButton.\(index)")
     }
 }

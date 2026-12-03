@@ -50,7 +50,7 @@ struct BookingConfirmationView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) { bottomBar }
+        .safeAreaInset(edge: .bottom) { bottomBar.motionBar() }
     }
 
     // MARK: - Summary

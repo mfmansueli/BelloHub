@@ -70,7 +70,7 @@ struct TagEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .onSubmit { if canSave { save() } }
             .onAppear { isFocused = mode.tag == nil }
             .onDisappear { viewModel.dismissSaveError() }

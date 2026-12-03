@@ -94,7 +94,7 @@ struct DayAgendaList: View {
             FreeTimeBlock(window: window, isWholeDay: false, formatters: formatters)
                 .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .rotorStop(CalendarRotorEntries.freeID(index))
         .accessibilityIdentifier("calendar.free.\(index)")
     }
@@ -120,7 +120,7 @@ struct DayAgendaList: View {
                 row(Text(spoken: reason.map { "\(base) · \($0)" } ?? base, locale: formatters.locale),
                     fill: Palette.neutralWash, foreground: Palette.neutralText)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("calendar.block.\(id.uuidString)")
         }
     }

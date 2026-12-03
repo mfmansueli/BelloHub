@@ -32,7 +32,7 @@ struct CalendarMonthButton: View {
                 .frame(minHeight: Spacing.touchTarget)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityHint(Text("calendar.month.hint"))
         .accessibilityAction(named: Text(mode == .day ? "calendar.nav.previousDay" : "calendar.nav.previousWeek")) {
             onStep(-1)

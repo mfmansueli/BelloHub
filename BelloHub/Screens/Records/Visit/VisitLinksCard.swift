@@ -25,7 +25,7 @@ struct VisitLinksCard: View {
                     IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
                 }
                 Button(action: onReportIncident) { AddRowLabel(title: "visitDetail.incidents.add") }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .padding(.horizontal, Spacing.md)
                     .accessibilityIdentifier("visitDetail.reportIncident")
             }

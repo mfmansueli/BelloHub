@@ -113,11 +113,11 @@ struct FollowUpsContentView: View {
             ListCard(dividerInset: 72) {
                 if let route {
                     NavigationLink(value: route) { requestsRow(count) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("followUps.requests")
                 } else {
                     Button { navigation?.selection = .alerts } label: { requestsRow(count) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("followUps.requests")
                 }
             }

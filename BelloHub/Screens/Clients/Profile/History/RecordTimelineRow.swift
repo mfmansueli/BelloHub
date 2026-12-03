@@ -25,7 +25,7 @@ struct RecordTimelineRow<Details: View, Badges: View>: View {
     var body: some View {
         if let onOpen {
             Button(action: onOpen) { content }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityElement(children: .combine)
                 .modifier(SpokenRow(label: label))
                 .accessibilityHint(hint.map { Text($0) } ?? Text(verbatim: ""))

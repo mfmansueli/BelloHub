@@ -60,7 +60,7 @@ struct ClientPhotoVisitCard: View {
             .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("clientRecord.visit.openHint"))
         .accessibilityIdentifier("clientRecord.photos.openVisit.\(visit.id.uuidString)")

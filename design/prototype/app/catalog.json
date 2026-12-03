@@ -115,7 +115,6 @@
     "followUps.menu.*": "IN-16",
     "followUps.filter.birthdays": "IN-15",
     "followUps.filter.reminders": "IN-14",
-    "clients.importButton": "CL-18",
     "clients.empty.importButton": "CL-18",
     "clients.empty.addButton": "CL-07",
     "clients.registrationLine.plansButton": "MA-57",

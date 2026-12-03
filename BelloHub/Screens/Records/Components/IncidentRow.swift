@@ -27,7 +27,7 @@ struct IncidentRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityHint(Text("incident.row.openHint"))
             .accessibilityIdentifier("recordHistory.incident.\(incident.id.uuidString)")

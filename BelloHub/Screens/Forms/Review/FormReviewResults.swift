@@ -66,7 +66,7 @@ struct FormReviewResults: View {
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier(identifier)
     }
 

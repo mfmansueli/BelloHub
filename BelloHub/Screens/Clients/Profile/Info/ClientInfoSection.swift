@@ -70,7 +70,7 @@ struct ClientInfoSection: View {
     private var nextBooking: some View {
         if let next = snapshot.nextAppointment {
             NavigationLink(value: AgendaRoute.appointment(id: next.id)) { nextTile }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityHint(Text("clientRecord.info.next.openHint"))
                 .accessibilityIdentifier("clientProfile.next")
         } else {

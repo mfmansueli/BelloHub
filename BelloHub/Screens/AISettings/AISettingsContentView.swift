@@ -134,7 +134,7 @@ struct AISettingsContentView: View {
                 } label: {
                     linkLabel(title: "recordField.screen.title", detail: "aiSettings.fields.detail")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("aiSettings.fieldsRow")
             }
         }

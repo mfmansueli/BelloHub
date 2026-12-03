@@ -29,14 +29,12 @@ enum ToastPalette {
     /// The button label on `action`: graphite, pure black with Increase Contrast.
     static let onAction = Color(light: 0x141414, dark: 0x141414, lightIncreased: 0x000000, darkIncreased: 0x000000)
 
-    // MARK: Discs (the kind's round icon)
+    // MARK: Discs (the kinds that are not a plain "done")
 
-    /// `done` and `sent`: the confirmed green.
-    static let doneDisc = Color(hex: 0x4CC27A)
     /// `waiting`: amber, saved here and waiting for the network.
     static let waitingDisc = Color(hex: 0xF0B33C)
     /// `problem`: red, never the brand orange.
     static let problemDisc = Color(hex: 0xFF8A7E)
-    /// The check, plane, clock and "!" on a disc.
+    /// The clock and "!" on a disc.
     static let glyph = Color(hex: 0x141414)
 }

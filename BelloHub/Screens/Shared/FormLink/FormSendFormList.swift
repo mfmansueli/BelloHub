@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The form to send: the one she came with as a single row, or the list (the one she just made first) with "Create new
-/// form" last.
+/// The form to send: the one she came with as a single row, or one card with a row and its circle for each form (the
+/// one she just made first) and "Create new form" last.
 struct FormSendFormList: View {
     @Bindable var viewModel: FormSendViewModel
     let offersNewForm: Bool
@@ -20,24 +20,38 @@ struct FormSendFormList: View {
     @ViewBuilder
     private var list: some View {
         if viewModel.choices.isEmpty, !viewModel.formsFailed {
-            InlineNotice(style: .info, title: "formSend.empty.title", message: "formSend.empty.message")
+            InlineNotice(
+                style: .info, title: "formSend.empty.title", message: "formSend.empty.message", icon: .document
+            )
                 .accessibilityIdentifier("formSend.empty")
         }
         if viewModel.showsOnlySelected, let choice = viewModel.selected {
             chosenForm(choice)
         } else {
-            VStack(spacing: Spacing.sm) {
-                ForEach(viewModel.visibleChoices) { choice in
-                    ChoiceCard(
-                        title: title(of: choice), subtitle: Text(details(of: choice)),
-                        detail: choice.isNew && !choice.needsPro ? Text("formSend.new") : nil,
-                        badge: choice.needsPro ? proBadge : nil, isSelected: viewModel.selectedID == choice.id,
-                        identifier: "formSend.choice.\(choice.target.isHealth ? "health" : choice.id)"
-                    ) { viewModel.select(choice) }
-                }
+            ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
+                ForEach(viewModel.visibleChoices) { choiceRow($0) }
                 if offersNewForm { createRow }
             }
         }
+    }
+
+    private func choiceRow(_ choice: FormSendChoice) -> some View {
+        let isOn = viewModel.selectedID == choice.id
+        return Button { viewModel.select(choice) } label: {
+            FormSendRow(title: title(of: choice), details: Text(details(of: choice))) {
+                ChoiceMark(kind: .one, isOn: isOn, size: FormSendRowMetrics.mark)
+            } word: {
+                if choice.needsPro {
+                    proBadge
+                } else if choice.isNew {
+                    Text("formSend.new").font(Typography.meta).foregroundStyle(Palette.ink2).fixedSize()
+                }
+            }
+        }
+        .buttonStyle(.belloRow)
+        .sensoryFeedback(.selection, trigger: isOn)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityIdentifier("formSend.choice.\(choice.target.isHealth ? "health" : choice.id)")
     }
 
     /// The form she came with, one row that opens the others.
@@ -54,7 +68,7 @@ struct FormSendFormList: View {
                 .padding(Spacing.md)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityHint(Text("formSend.form.change"))
             .accessibilityIdentifier("formSend.chosenForm")
@@ -66,21 +80,20 @@ struct FormSendFormList: View {
         Button {
             if viewModel.canCreateForms { viewModel.showsCreate = true } else { viewModel.showsPro = true }
         } label: {
-            ListRowContent(
+            FormSendRow(
                 title: Text("formSend.create.title"), titleColor: Palette.roseText,
-                accessories: [.chevron]
+                details: Text("formSend.create.detail")
             ) {
-                IconTile(icon: .plus, tint: .neutral)
-            } details: {
-                Text("formSend.create.detail")
-            } badges: {
+                Image(icon: .plus)
+                    .iconFont(17, weight: .semibold)
+                    .foregroundStyle(Palette.roseText)
+                    .frame(width: FormSendRowMetrics.mark)
+                    .accessibilityHidden(true)
+            } word: {
                 if !viewModel.canCreateForms { proBadge }
             }
-            .padding(Spacing.md)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(ChoicePressStyle())
-        .belloCard()
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("formSend.createForm")
     }
 

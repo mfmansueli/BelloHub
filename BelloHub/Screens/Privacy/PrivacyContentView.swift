@@ -162,12 +162,12 @@ struct PrivacyContentView: View {
                         SettingsRow(icon: .download, tint: .sage, title: Text("privacy.exportAll"),
                                 subtitle: Text("privacy.exportAll.subtitle"), showsChevron: true)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("privacy.exportAllRow")
                     Button { picksClient = true } label: {
                         SettingsRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"), showsChevron: true)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .disabled(navigation == nil)
                     .accessibilityIdentifier("privacy.perClientRow")
                     SettingsRow(icon: .clock, tint: .neutral, title: Text("privacy.retention"),

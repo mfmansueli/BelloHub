@@ -53,7 +53,7 @@ struct PatchTestSheet: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) { saveBar }
+        .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
         .background(Palette.bg)
         .toastHost(inPresentation: true)
         .presentationDetents([.large])

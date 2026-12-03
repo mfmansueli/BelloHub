@@ -24,9 +24,8 @@ struct OrganizePhotosContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(role: .confirm) { dismiss() }
+                        ToolbarConfirmButton { dismiss() }
                             .accessibilityIdentifier("organizePhotos.done")
-                            .keyboardShortcut(.defaultAction)
                     }
                 }
                 .task { await viewModel.loadAsync() }

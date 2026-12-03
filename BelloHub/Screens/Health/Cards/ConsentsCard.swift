@@ -100,7 +100,7 @@ struct ConsentsCard: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier(folder.addIdentifier)
     }
 }

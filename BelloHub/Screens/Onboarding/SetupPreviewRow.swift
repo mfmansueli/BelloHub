@@ -20,7 +20,7 @@ struct SetupPreviewRow: View {
                     showsChevron: true
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("account.previewSetupButton")
         }
         .belloFullScreenCover(isPresented: $isPresented) {

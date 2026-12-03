@@ -114,7 +114,7 @@ struct ClientProfileHero: View {
             .heroRaised(cornerRadius: Radius.tile)
             .contentShape(RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .disabled(onOpenLink == nil)
         .accessibilityHint(Text("clientRecord.link.openHint"))
         .accessibilityIdentifier("clientProfile.chip.link")
@@ -126,11 +126,11 @@ struct ClientProfileHero: View {
         switch chip {
         case .noShows:
             NavigationLink(value: AgendaRoute.noShowHistory(clientID: client.id)) { tappable(chip) }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("clientProfile.chip.noShows")
         case .onlineBookingStopped, .archived:
             Button(action: onEdit) { tappable(chip) }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityHint(Text("clientProfile.chip.editHint"))
                 .accessibilityIdentifier("clientProfile.chip.\(chip == .archived ? "archived" : "bookingStopped")")
         case .tag, .cancelsOften:
@@ -185,7 +185,7 @@ struct ClientProfileHero: View {
             }
             .frame(minWidth: 64, minHeight: Spacing.touchTarget)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityHint(hint.map { Text(verbatim: $0) } ?? Text(verbatim: ""))
         .accessibilityIdentifier(identifier)
     }

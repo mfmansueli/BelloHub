@@ -27,7 +27,7 @@ struct SavedStepView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
+            StaggeredStack(spacing: Spacing.lg) {
                 header
                 if let remember, let client = viewModel.client {
                     RememberAlwaysCard(

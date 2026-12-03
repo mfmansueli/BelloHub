@@ -27,7 +27,7 @@ struct HomeReachOutCard: View {
                         count: formatters.number(reachOut.count)
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("home.reachOut.open")
             }
         }
@@ -39,7 +39,7 @@ struct HomeReachOutCard: View {
     private func preview(_ row: FollowUpQueue.Row) -> some View {
         if let action = FollowUpAction.primary(for: row.primary) {
             Button { onAction(action) } label: { previewContent(row) }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityHint(Text(FollowUpAction.title(for: row.primary.kind).localized(in: locale)))
                 .accessibilityIdentifier("home.reachOut.row.\(row.client.id.uuidString)")
         } else {

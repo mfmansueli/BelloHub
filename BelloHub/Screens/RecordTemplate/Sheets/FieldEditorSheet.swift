@@ -224,7 +224,7 @@ struct FieldEditorSheet: View {
             .padding(.vertical, Spacing.sm)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("fieldEditor.servicesRow")
     }
 

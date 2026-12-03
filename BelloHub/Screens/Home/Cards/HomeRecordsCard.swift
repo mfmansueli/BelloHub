@@ -24,7 +24,7 @@ struct HomeRecordsCard: View {
             ListCard(dividerInset: 72) {
                 ForEach(pending.items.prefix(HomeBlockIDs.recordsShown)) { item in
                     Button { onOpen(item) } label: { row(item) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityHint(
                             Text(item.kind == .draft ? "home.records.continue.hint" : "home.records.register.hint")
                         )
@@ -36,7 +36,7 @@ struct HomeRecordsCard: View {
                         HomeCountRow(icon: .bell, tone: .sage, title: Text("home.records.seeAll"),
                                      count: formatters.number(pending.items.count))
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("home.records.seeAll")
                 }
             }

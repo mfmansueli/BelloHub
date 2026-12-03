@@ -18,7 +18,7 @@ struct ShareFallbackCard: View {
                 text: Text("appointment.share.title"), tone: .attention, actionTitle: Text("appointment.share.button")
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("appointment.share.message"))
         .accessibilityIdentifier("\(identifier).shareButton")

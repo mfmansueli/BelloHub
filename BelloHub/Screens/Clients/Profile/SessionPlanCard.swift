@@ -39,7 +39,7 @@ struct SessionPlanCard: View {
             .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("clientProfile.plan.openHint"))
         .accessibilityIdentifier("clientProfile.plan.\(entry.plan.id.uuidString)")

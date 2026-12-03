@@ -53,10 +53,9 @@ struct IncidentDetailContentView: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         if viewModel.isEditing {
-                            Button(role: .confirm) { viewModel.saveEdit() }
+                            ToolbarConfirmButton { viewModel.saveEdit() }
                                 .disabled(!viewModel.canSaveEdit)
                                 .accessibilityIdentifier("incidentDetail.edit.saveButton")
-                                .keyboardShortcut(.defaultAction)
                         } else if viewModel.canEdit {
                             Button { viewModel.startEditing() } label: { Text("clientProfile.edit") }
                                 .accessibilityIdentifier("incidentDetail.editButton")

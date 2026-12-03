@@ -197,7 +197,7 @@ struct RecordTemplateContentView: View {
                 name: viewModel.name(of: field), details: viewModel.details(of: field), isMovable: isMovable
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .confirmationRow(field.id)
@@ -212,7 +212,7 @@ struct RecordTemplateContentView: View {
         } label: {
             AddRowLabel(title: "fieldEditor.addTitle")
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .accessibilityIdentifier(

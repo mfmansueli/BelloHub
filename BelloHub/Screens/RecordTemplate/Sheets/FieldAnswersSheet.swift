@@ -106,13 +106,12 @@ struct FieldAnswersSheet: View {
                         )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) {
+                    ToolbarConfirmButton {
                         onSave(answers)
                         dismiss()
                     }
                         .disabled(!hasChanges)
                         .accessibilityIdentifier("recordTemplate.answers.save")
-                        .keyboardShortcut(.defaultAction)
                 }
                 if answers.count > 1 {
                     ToolbarItem(placement: .bottomBar) {

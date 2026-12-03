@@ -268,7 +268,9 @@ final class FormSendViewModel {
         let previous = selectedID
         await reloadChoices(preferredID: wantedID ?? previous)
         if selected?.needsPro == true, wantedID != nil { await reloadChoices(preferredID: previous) }
-        if selectedID == wantedID { wantedID = nil }
+        guard let wantedID, selectedID == wantedID else { return }
+        self.wantedID = nil
+        showsOnlySelected = true
     }
 
     /// Back from fixing what was missing (her booking page, the health form): she can try again.

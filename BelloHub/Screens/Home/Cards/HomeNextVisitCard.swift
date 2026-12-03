@@ -144,7 +144,7 @@ struct HomeNextVisitCard: View {
             .background(HeroPalette.raised, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.next.summary")
     }

@@ -5,14 +5,17 @@
 
 import SwiftUI
 
-/// The toast's round icon and its one gesture on arrival (docs/plans/toasts.md section 1.4): the disc grows with the
-/// seal's one overshoot, then the check draws, the plane flies in the reading direction, the clock's hands turn or
-/// the "!" shakes pinned at its foot. With Reduce Motion it arrives still and finished; `working` is the system
-/// spinner. Decorative: the words beside it say what happened.
+/// The toast's icon and its one gesture on arrival (docs/plans/toasts.md section 1.4). What went well is a plain mark
+/// in the words' color, as drawn; what waits or went wrong keeps its colored disc, so it is told apart at a glance. It
+/// grows with the seal's one overshoot, then the check draws, the plane flies in the reading direction, the clock's
+/// hands turn or the "!" shakes pinned at its foot. With Reduce Motion it arrives still and finished; `working`
+/// is the system spinner. Decorative: the words beside it say what happened.
 struct ToastGlyph: View {
     let glyph: ToastPill.Glyph
 
     @ScaledMetric(relativeTo: .subheadline) private var size: CGFloat = 26
+    /// A mark with no disc around it.
+    @ScaledMetric(relativeTo: .subheadline) private var markSize: CGFloat = 18
     @Environment(\.motionPolicy) private var policy
     @State private var discShown = false
     @State private var checkDrawn: CGFloat = 0
@@ -27,30 +30,30 @@ struct ToastGlyph: View {
                     .tint(ToastPalette.action)
             } else {
                 ZStack {
-                    Circle().fill(disc)
+                    if let disc { Circle().fill(disc) }
                     symbol
                 }
                 .scaleEffect(discShown ? 1 : ToastMotion.discStartScale)
             }
         }
-        .frame(width: size, height: size)
+        .frame(width: disc == nil ? markSize : size, height: disc == nil ? markSize : size)
         .accessibilityHidden(true)
         .onAppear(perform: arrive)
     }
 
     private var checkStroke: StrokeStyle {
-        StrokeStyle(lineWidth: size * 0.1, lineCap: .round, lineJoin: .round)
+        StrokeStyle(lineWidth: markSize * 0.12, lineCap: .round, lineJoin: .round)
     }
 
     private var shakeStep: Double {
         ToastMotion.shakeDuration / Double(ToastMotion.shakeAngles.count)
     }
 
-    private var disc: Color {
+    private var disc: Color? {
         switch glyph {
-        case .done, .sent: ToastPalette.doneDisc
+        case .done, .sent, .working: nil
         case .waiting: ToastPalette.waitingDisc
-        case .problem, .working: ToastPalette.problemDisc
+        case .problem: ToastPalette.problemDisc
         }
     }
 
@@ -60,13 +63,13 @@ struct ToastGlyph: View {
         case .done:
             CheckShape()
                 .trim(from: 0, to: checkDrawn)
-                .stroke(ToastPalette.glyph, style: checkStroke)
-                .frame(width: size * 0.7, height: size * 0.7)
+                .stroke(ToastPalette.ink, style: checkStroke)
+                .frame(width: markSize, height: markSize)
                 .environment(\.layoutDirection, .leftToRight)
         case .sent:
             Image(icon: .send)
-                .scaledIconFont(size * 0.46, weight: .semibold)
-                .foregroundStyle(ToastPalette.glyph)
+                .scaledIconFont(markSize * 0.83, weight: .semibold)
+                .foregroundStyle(ToastPalette.ink)
                 .opacity(planeArrived ? 1 : 0)
                 .directionalOffset(x: planeArrived ? 0 : -ToastMotion.planeTravel)
         case .waiting:

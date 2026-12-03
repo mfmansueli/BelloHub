@@ -258,6 +258,17 @@ When this file disagrees with the prototype or with another document, **this fil
 | D146-10 | **Wording of Account, Profession.** The line said it changes the suggested services; after the setup it does not (services are hers). The words now say what really changes. |
 | D146-11 | **The names of tests.** UI tests seed fixed services (Glow Facial, Deep Cleansing) that no longer come from the catalog, so a change of the catalog never breaks a hundred tests. |
 | D146-12 | **Unknown country.** A draft whose country the catalog does not know reads the closest country by language, then the United States. |
+| D147 | **The app moves and looks as the drawn boards (wave 8, 2026-12-03; the owner saw differences between the app and the prototype and asked for them to go).** Choices agents had made against a drawing give way to it. |
+| D147-1 | Toasts sit near the bottom, centered, as wide as their words, with a plain check for what went well (changes the place and the green disc of D76; the rest of D76 stays). Boards 12E and 14M. |
+| D147-2 | The hero's light moves again, for a minute, each time its screen shows, from where it stopped; its sheen crosses each time Home is chosen. Rows and cards shrink a little while pressed; the record, the forms and the visit rise as they open. |
+| D147-3 | A notice that only informs is slate with an icon for what it is about, not green (2D, 2F, 3I, 6D, 7B, 11B, 11C, 12B). Green stays for what she has just kept (7E). |
+| D147-4 | The form to send is one card with a row and a circle for each form; the answers of a test are the client page's own boxes, with a circle or a square (1N, 1O, 2C, 12D). Back from Pro, only the form she wanted shows (12E). Choice cards stay where no board draws another thing. |
+| D147-5 | A link's screen starts with its title and one line at the leading edge, with no icon (1T, 3B to 3E). |
+| D147-6 | Save and Add in a toolbar are orange with a dark label, like the primary button (1H, 11B, 14I). D107 stays: the system's own confirm button. |
+| D147-7 | "Editable until" is neutral with no dot (10Q, 10V, 13E; changes D140b for this chip). |
+| D148 | **No link reaches a client alone (owner, 2026-12-03: "any link sent to a client must bring a sentence of context").** Completes D132. The booking link, a form link and a suggested time are shared, and a form link is also copied, with a sentence saying who it is from and what it is, as one text with the address on its own line (`ClientLinkMessage`), in the language of her messages. The form's screen shows the sentence before she sends. "Copy link" of the booking page stays the bare address: it goes into a bio. |
+| D149 | **The labels and the form link on the client's card stay inside it, each with an edge (owner, 2026-12-03).** The form link is a row as wide as the card's content (title over state); a label longer than its line wraps. `FlowLayout` wraps a long child by default. |
+| D150 | **A form never sent can be deleted; one that was sent is only archived (owner, 2026-12-03).** Completes D121 and D132: no answer, link or published version is ever removed by tidying the library. |
 
 ## Still open (a human decides; you proceed with the default)
 

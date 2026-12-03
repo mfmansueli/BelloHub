@@ -96,7 +96,7 @@ struct IntegrationsContentView: View {
                         subtitle: Text("integrations.instagram.subtitle"), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("integrations.instagramRow")
             }
         }

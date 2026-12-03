@@ -62,7 +62,7 @@ struct FormResponseReviewContentView: View {
         if let content = viewModel.content(words: words), let response = viewModel.response,
            let form = viewModel.form {
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
+                StaggeredStack(spacing: 0) {
                     FormReviewHeader(
                         clientName: viewModel.client?.name ?? "", response: response, form: form, formatters: formatters
                     )
@@ -123,7 +123,7 @@ struct FormResponseReviewContentView: View {
             if let kept = viewModel.remembered {
                 rememberedNotice(kept)
                 Button { sheet = .remember } label: { AddRowLabel(title: "formRemember.another") }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("formReview.remember")
             } else {
                 rememberCard
@@ -145,7 +145,7 @@ struct FormResponseReviewContentView: View {
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .disabled(viewModel.answeredQuestions.isEmpty)
             .accessibilityIdentifier("formReview.remember")
         }
@@ -165,7 +165,7 @@ struct FormResponseReviewContentView: View {
         let value = RecordEntryText.text(entry, formatters: formatters, locale: locale)
         let field = entry.name
         return InlineNotice(
-            style: .info,
+            style: .done,
             title: Text(LocalizedStringResource(
                 "formRemember.kept.title", defaultValue: "It's now in About \(firstName)"
             )),

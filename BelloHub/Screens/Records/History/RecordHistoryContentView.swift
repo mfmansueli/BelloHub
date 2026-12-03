@@ -71,7 +71,7 @@ struct RecordHistoryContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let name = viewModel.professionalName
         return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
+            StaggeredStack(spacing: Spacing.lg) {
                 if viewModel.items.contains(where: \.isLocked) {
                     // Level 1 (D125): an explanation; the lock on each row already says which ones.
                     StatusLine(text: Text("recordHistory.locked.message"), icon: .lock)

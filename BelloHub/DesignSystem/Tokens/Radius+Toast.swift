@@ -6,6 +6,6 @@
 import CoreGraphics
 
 extension Radius {
-    /// The toast pill: capsule-like at its one-line height of 44 pt, a rounded rectangle when the words wrap.
-    static let toast: CGFloat = 22
+    /// The toast pill: capsule-like at its one-line height of 46 pt, a rounded rectangle when the words wrap.
+    static let toast: CGFloat = 24
 }

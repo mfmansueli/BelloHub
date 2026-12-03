@@ -30,7 +30,7 @@ struct HabitsCard: View {
                     }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("clientProfile.habits.noShowsLink")
             } else {
                 row("clientProfile.habits.noShows", value: count(habits.noShows))

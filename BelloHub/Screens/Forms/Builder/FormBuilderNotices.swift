@@ -30,13 +30,16 @@ struct FormBuilderNotices: View {
                     style: .info, title: Text("formBuilder.returns.title"),
                     message: Text(LocalizedStringResource(
                         "formBuilder.returns.message", defaultValue: "Sending to \(name) is still open."
-                    ))
+                    )),
+                    icon: .user
                 )
                 .accessibilityIdentifier("formBuilder.returns")
             }
             if viewModel.isCopy {
-                InlineNotice(style: .info, title: "formBuilder.copy.title", message: "formBuilder.copy.message")
-                    .accessibilityIdentifier("formBuilder.copy")
+                InlineNotice(
+                    style: .info, title: "formBuilder.copy.title", message: "formBuilder.copy.message", icon: .copy
+                )
+                .accessibilityIdentifier("formBuilder.copy")
             }
             if viewModel.createsVersion { nextVersion }
         }
@@ -49,7 +52,8 @@ struct FormBuilderNotices: View {
             title: Text(LocalizedStringResource(
                 "formBuilder.newVersion.title", defaultValue: "Saving makes version \(next)"
             )),
-            message: Text(verbatim: nextVersionDetail)
+            message: Text(verbatim: nextVersionDetail),
+            icon: .document
         )
         .accessibilityIdentifier("formBuilder.newVersion")
     }

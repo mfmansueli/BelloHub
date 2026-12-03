@@ -120,7 +120,7 @@ struct WeekGlanceContent: View {
                         InsightTile(icon: .clock, value: formatters.number(summary.leftToday),
                                     label: "weekGlance.tile.leftToday", tone: .sage)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("weekGlance.tile.leftToday")
                 }
                 Button {
@@ -129,7 +129,7 @@ struct WeekGlanceContent: View {
                     InsightTile(icon: .calendar, value: formatters.number(summary.openSlotCount),
                                 label: "weekGlance.tile.openSlots", tone: .peach)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("weekGlance.tile.openSlots")
             }
             if waitingCount > 0 {
@@ -137,14 +137,14 @@ struct WeekGlanceContent: View {
                     InsightTile(icon: .bell, value: formatters.number(waitingCount),
                                 label: "weekGlance.tile.waitlist", tone: .peach)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("weekGlance.tile.waitlist")
             }
             NavigationLink(value: AgendaRoute.winBack) {
                 InsightTile(icon: .clients, value: formatters.number(viewModel.notReturnedCount),
                             label: "weekGlance.tile.notReturned", tone: .rose)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("weekGlance.tile.notReturned")
         }
         .padding(.top, Spacing.md)
@@ -182,7 +182,7 @@ struct WeekGlanceContent: View {
             .padding(Spacing.md)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("weekGlance.day.hint"))
         .accessibilityIdentifier("weekGlance.day.\(Int(row.day.timeIntervalSince1970))")
@@ -211,7 +211,7 @@ struct WeekGlanceContent: View {
                             .frame(minHeight: 56)
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("weekGlance.slot.\(index)")
                     }
                 }

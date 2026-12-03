@@ -103,10 +103,9 @@ struct FormIndicatorEditorSheet: View {
                 )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(role: .confirm, action: save) { Text("formBuilder.save") }
+            ToolbarConfirmButton(title: Text("formBuilder.save"), action: save)
                 .disabled(!canSave)
                 .accessibilityIdentifier("formIndicator.save")
-                .keyboardShortcut(.defaultAction)
         }
     }
 
@@ -132,7 +131,7 @@ struct FormIndicatorEditorSheet: View {
                 } label: {
                     AddRowLabel(title: "formIndicator.addRange")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("formIndicator.addRange")
             }
         }

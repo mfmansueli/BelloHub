@@ -31,7 +31,7 @@ struct StatusChip: View {
                     .font(Typography.caption)
                     .foregroundStyle(style.foreground)
                     .accessibilityHidden(true)
-            } else {
+            } else if style.hasDot {
                 Circle().fill(style.dot).frame(width: 6, height: 6).accessibilityHidden(true)
             }
             label

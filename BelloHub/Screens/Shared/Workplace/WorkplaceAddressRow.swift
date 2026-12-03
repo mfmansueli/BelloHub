@@ -49,7 +49,7 @@ struct WorkplaceAddressRow: View {
             .fieldBorder(focused: false, in: fieldShape)
             .contentShape(fieldShape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("\(identifierPrefix).addressSearchButton")
     }
 

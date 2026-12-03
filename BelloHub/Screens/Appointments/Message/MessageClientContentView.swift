@@ -90,7 +90,7 @@ struct MessageClientContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("messageClient.form")
-        .safeAreaInset(edge: .bottom) { openButton }
+        .safeAreaInset(edge: .bottom) { openButton.motionBar() }
     }
 
     /// Her replies grow, so one row that pushes their list (D108); the text, filled in, stays on the sheet below.

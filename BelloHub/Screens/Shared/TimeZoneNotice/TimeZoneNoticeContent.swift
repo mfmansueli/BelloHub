@@ -76,7 +76,7 @@ struct TimeZoneNoticeContent: View {
         } label: {
             TimeZoneNoticeRow(text: text, isSaving: viewModel.isSaving)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .disabled(viewModel.isSaving)
         .accessibilityHint(Text("timeZoneNotice.row.hint"))
         .accessibilityIdentifier(id(nil))

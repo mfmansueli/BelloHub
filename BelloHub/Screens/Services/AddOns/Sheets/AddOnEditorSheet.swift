@@ -60,7 +60,7 @@ struct AddOnEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .onSubmit { if canSave { save() } }
             .onAppear { isFocused = mode.addOn == nil }
             .onDisappear { viewModel.dismissSaveError() }

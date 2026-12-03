@@ -26,7 +26,7 @@ struct PatchTestRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("health.patch.openHint"))
         .accessibilityIdentifier(identifier)

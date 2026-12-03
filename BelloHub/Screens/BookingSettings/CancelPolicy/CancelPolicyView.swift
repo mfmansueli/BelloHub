@@ -217,11 +217,11 @@ struct CancelPolicyView: View {
                             openedFrom: .cancellation, toasts: toasts
                         )
                     } label: { noShowLabel }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("cancelPolicy.noShowRow")
                 case .back:
                     Button { dismiss() } label: { noShowLabel }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("cancelPolicy.noShowRow")
                 }
             }

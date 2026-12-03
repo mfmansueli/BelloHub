@@ -26,7 +26,7 @@ struct ClientWhatsAppSection: View {
                         showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("bookingSettings.whatsAppRow")
             }
         }

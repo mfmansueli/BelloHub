@@ -37,7 +37,7 @@ struct VisitServiceSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { dismiss() }
+                    ToolbarConfirmButton { dismiss() }
                         .accessibilityIdentifier("visitService.doneButton")
                 }
             }

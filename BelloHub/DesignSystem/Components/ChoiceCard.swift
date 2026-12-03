@@ -31,8 +31,6 @@ struct ChoiceCard: View {
     var icon: Icon?
     /// Something short at the card's end, in every language (a duration in digits).
     var detail: Text?
-    /// One very short word in a capsule at the card's end ("Pro" with its lock), in place of the detail.
-    var badge: LabelBadge?
     var layout = Layout.row
     /// Keeps the place of a control drawn over the card's end (`.checklist` only).
     var reservesTrailing = false
@@ -59,7 +57,7 @@ struct ChoiceCard: View {
     /// For a title whose spoken form differs from what it shows (a screen's `Text(spoken:locale:)`: a name read
     /// without its bidi isolates), or a localized key.
     init(
-        title: Text, subtitle: Text? = nil, icon: Icon? = nil, detail: Text? = nil, badge: LabelBadge? = nil,
+        title: Text, subtitle: Text? = nil, icon: Icon? = nil, detail: Text? = nil,
         layout: Layout = .row, reservesTrailing: Bool = false, words: [String] = [], isSelected: Bool,
         identifier: String? = nil, action: @escaping () -> Void
     ) {
@@ -67,7 +65,6 @@ struct ChoiceCard: View {
         self.subtitle = subtitle
         self.icon = icon
         self.detail = detail
-        self.badge = badge
         self.layout = layout
         self.reservesTrailing = reservesTrailing
         self.words = words
@@ -111,10 +108,9 @@ struct ChoiceCard: View {
             if let detail {
                 detail.font(Typography.meta).foregroundStyle(Palette.ink2).fixedSize()
             }
-            if let badge { badge }
             // A detail ("75 min") sits at the row's end, so the check only takes a place while chosen; without one
             // its place is kept, so a subtitle never rewraps under her finger.
-            if (detail == nil && badge == nil) || isSelected { check }
+            if detail == nil || isSelected { check }
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)

@@ -92,7 +92,7 @@ struct ClientDocumentsSection: View {
                 ForEach(snapshot.forms) { form in formRow(form) }
                 ForEach(answers) { answer in answerRow(answer) }
                 Button(action: onSendForm) { AddRowLabel(title: "clientRecord.documents.sendForm") }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .padding(.horizontal, Spacing.md)
                     .accessibilityIdentifier("clientRecord.documents.sendForm")
             }
@@ -111,7 +111,7 @@ struct ClientDocumentsSection: View {
                                  action: { health.open(consent) })
             }
             Button { health.startConsent() } label: { AddRowLabel(title: "health.consent.add") }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .padding(.horizontal, Spacing.md)
                 .accessibilityIdentifier("clientRecord.documents.addConsent")
         }
@@ -125,7 +125,7 @@ struct ClientDocumentsSection: View {
                              action: { health.open(test) })
             }
             Button { health.startPatchTest() } label: { AddRowLabel(title: "health.patch.record") }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .padding(.horizontal, Spacing.md)
                 .accessibilityIdentifier("clientRecord.documents.recordPatchTest")
         }
@@ -157,7 +157,7 @@ struct ClientDocumentsSection: View {
                 .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("clientRecord.documents.export")
         }
@@ -184,7 +184,7 @@ struct ClientDocumentsSection: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("clientRecord.documents.healthForm.openHint"))
         .accessibilityIdentifier("clientRecord.documents.form.\(form.id.uuidString)")
@@ -203,7 +203,7 @@ struct ClientDocumentsSection: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .disabled(onOpenLink == nil)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("clientRecord.documents.link.\(link.id)")
@@ -225,7 +225,7 @@ struct ClientDocumentsSection: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .disabled(onOpenAnswer == nil)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("clientRecord.documents.answer.\(answer.id.uuidString)")

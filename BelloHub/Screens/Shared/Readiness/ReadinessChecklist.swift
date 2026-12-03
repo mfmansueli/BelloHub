@@ -52,9 +52,9 @@ struct ReadinessChecklist: View {
         let identifier = "\(identifierPrefix).\(item.rawValue)Row"
         switch opens(item) {
         case .action(let action):
-            Button(action: action, label: label).buttonStyle(.plain).accessibilityIdentifier(identifier)
+            Button(action: action, label: label).buttonStyle(.belloRow).accessibilityIdentifier(identifier)
         case .route(let route):
-            NavigationLink(value: route, label: label).buttonStyle(.plain).accessibilityIdentifier(identifier)
+            NavigationLink(value: route, label: label).buttonStyle(.belloRow).accessibilityIdentifier(identifier)
         case nil:
             label().accessibilityIdentifier(identifier)
         }

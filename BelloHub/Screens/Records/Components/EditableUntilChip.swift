@@ -14,7 +14,7 @@ struct EditableUntilChip: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        StatusChip(text: Text(spoken: words, locale: locale), style: StatusPalette.info)
+        StatusChip(text: Text(spoken: words, locale: locale), style: StatusPalette.fact)
     }
 
     private var words: LocalizedStringResource {

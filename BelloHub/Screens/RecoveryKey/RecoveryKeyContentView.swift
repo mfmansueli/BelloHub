@@ -114,7 +114,7 @@ struct RecoveryKeyContentView: View {
                 SettingsRow(icon: .download, tint: .sage, title: Text("recoveryKey.saveToFiles"),
                         subtitle: Text("recoveryKey.saveToFiles.subtitle"))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .disabled(fileURL == nil)
             .accessibilityIdentifier("recoveryKey.saveToFilesButton")
             Button { viewModel.printKey(locale: locale) } label: {

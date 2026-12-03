@@ -46,7 +46,7 @@ struct ServiceContraindicationsSection: View {
                 .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("serviceEditor.contraindicationsButton")
         }
     }

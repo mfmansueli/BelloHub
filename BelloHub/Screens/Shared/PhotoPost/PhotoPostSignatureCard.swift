@@ -31,7 +31,7 @@ struct PhotoPostSignatureCard: View {
                 Button(action: addHandle) {
                     AddRowLabel(title: "photoPost.handle.add").padding(.horizontal, Spacing.md)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("photoPost.handle.addButton")
             }
         }

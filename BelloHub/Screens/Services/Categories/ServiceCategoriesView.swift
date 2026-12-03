@@ -95,7 +95,7 @@ struct ServiceCategoriesView: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .confirmationRow(category)
         .listRowBackground(Palette.surface)
         // Rename and Delete by swipe, and the same two in the long-press menu: no swipe needed (AX-M).

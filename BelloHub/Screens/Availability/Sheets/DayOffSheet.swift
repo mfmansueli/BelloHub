@@ -68,7 +68,7 @@ struct DayOffSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .onChange(of: firstDay) { _, new in if lastDay < new { lastDay = new } }
             .onDisappear { viewModel.dismissSaveError() }
         }

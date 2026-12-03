@@ -87,8 +87,8 @@ answer, booking request, document), so the same kind of state always has the sam
 
 | Tone | `StatusPalette` | Means | Examples |
 |---|---|---|---|
-| Neutral | `completed`, `locked` (a lock in place of the dot) | Finished or locked: nothing to do, nothing wrong | Locked, Completed, Reviewed, Answered |
-| Info | `info` (slate) | Still open for a while; nothing to do yet | Editable until 16:42 tomorrow (`EditableUntilChip`) |
+| Neutral | `completed`, `locked` (a lock in place of the dot), `fact` (no dot: a fact, not a status) | Finished or locked: nothing to do, nothing wrong | Locked, Completed, Reviewed, Answered; Editable until 16:42 tomorrow (`EditableUntilChip`, D147) |
+| Info | `info` (slate) | Still open for a while; nothing to do yet | A link created or copied |
 | Warning | `pending` (amber) | Waits for her | Draft, Booked (to confirm), To review, To see, Not signed, Running late, Link waiting |
 | Critical | `attention` (coral) | Went wrong or was lost | Cancelled, No-show, Link expired, Reaction, Counts (no-show) |
 | Positive | `confirmed` (sage), `finalized` (a check in place of the dot) | A good outcome she can rely on | Confirmed, Signed, Forgiven, Finalized (W8: the visit is safe, as on the boards) |
@@ -210,7 +210,7 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 
 `Spacing`: `xxs` 2 · `xs` 4 · `sm` 8 · `row` 12 · `md` 16 · `gutter` 20 · `lg` 24 · `section` 30 · `xl` 32 ·
 `touchTarget` 44 · `gloveTarget` 56 (every control of the treatment flow and the camera, used with gloves on). `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
-`input` 14, `toast` 22 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
+`input` 14, `toast` 24 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
 
 ### Toast colors (`ToastPalette`, w5-toast1)
@@ -218,7 +218,7 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 An area namespace like `HeroPalette`, opaque on purpose so one pair per appearance can be measured over glass, photos
 and the hero (`ToastContrastTests`, four appearances): `fill` graphite `#1F1F1F` light / `#333333` dark (one step
 above `surface`), `ink` ivory `#FAFAF9` (12:1 or more), `rim` `#7A7A7A` (`#9E9E9E` dark with Increase Contrast; 3:1
-against the page, a card, a well, the hero graphite and black), discs `doneDisc` `#4CC27A` (done and sent),
+against the page, a card, a well, the hero graphite and black), discs
 `waitingDisc` `#F0B33C`, `problemDisc` `#FF8A7E` with a graphite `glyph` `#141414` (every disc pair 5:1 or more). The
 button is `Palette.action` with `Palette.onAction`.
 
@@ -265,10 +265,10 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
 
 - `Motion.ease` (ease-out quint) for nearly everything, `Motion.soft` (one overshoot) only for the success circle.
 - **Arrival:** `StaggeredStack` assigns `motionArrival(index:)` to its children: opacity and 14 pt rise, 0.04 s apart for
-  the first nine, 0.36 s for the rest, once per screen presentation. **Bottom bar:** `motionBar()`, last, after 0.18 s.
-- **Press:** the glass button levels use the system's own interactive glass response (and respect Reduce Motion by themselves) with a light haptic on the tap; chips scale to 0.97 with the `.selection` haptic; the text levels dim.
+  the first nine, 0.36 s for the rest, once per screen presentation; a block that shows up later is simply there. **Bottom bar:** `motionBar()`, last, after 0.18 s.
+- **Press:** the glass button levels use the system's own interactive glass response (and respect Reduce Motion by themselves) with a light haptic on the tap; chips scale to 0.97 with the `.selection` haptic; rows and cards to 0.985 (`.belloRow`); the text levels dim. **Segments:** the thumb slides (`ease(0.3)`), and the content it swaps crossfades (`.motionSwap`).
 - **`SuccessSeal`:** circle pop with one overshoot, check drawn, one ring, success haptic.
-- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). Runs only while on screen and active, stops after 60 s where it is, and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`). `HeroCard(showsSheen: false)` keeps the drift and the mist without the sheen where another element is the screen's one shining element (Plan, 2026-11-29); `padding:` takes a tighter inset on a page that must fit (Plan on a small iPhone).
+- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). The sheen (`HeroSheen`) keeps its strength from edge to edge and crosses again each time Home is chosen. The drift runs only while on screen and active, stops after 60 s where it is, goes on from there for another 60 s each time the screen shows (`AmbientClock`), and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`). `HeroCard(showsSheen: false)` keeps the drift and the mist without the sheen where another element is the screen's one shining element (Plan, 2026-11-29); `padding:` takes a tighter inset on a page that must fit (Plan on a small iPhone).
 - **`CountRing`** (Plan's hero, 2026-11-29): a count out of a total as a 76 pt ring (scales with Dynamic Type, stroke 7, round caps) on the hero: an orange arc (`HeroPalette.ringStart` #FF8A5C to `ringEnd` #FFB48A, 3:1 or more over the glow and the mist at their peaks) on a faint track (`ringTrack`), the count in the middle (`numeral`, hero ink; dimmed to ink2 at 0) and a small word under it (`caption`, ink2). On appear the arc draws in from empty while the number counts up to its value (`Motion.Duration.gauge` 0.9 s, ease-out, from `Motion.gaugeDelay` 0.2 s); a later change moves the same way. Reduce Motion and UI tests: the value at once. Fills in the reading direction (counter-clockwise in Arabic). Hidden from VoiceOver: the caption beside it says the same in words.
 - **`.shineSweep(isActive:)`** (`ShineSweep`, `ShineBand`; ported from Cue Studio at the owner's request, 2026-11-29): a band of light 70 pt wide, tilted 15°, peak 35 % white, crosses a primary button in 0.8 s every 3.6 s, the first 1.2 s after it appears (`Motion.shineInterval`, `shineFirstDelay`, `shinePeakOpacity`, `Duration.shineSweep`), and stops after `Motion.ambientLimit` (60 s, like the hero's drift). Composited with the overlay blend, so it lights the orange and leaves the dark label dark (a plain white band greyed the label to 2.9:1); `ShineContrastTests` measures the label at the band's brightest point in the four appearances. One `Canvas`, clipped to the capsule, never hit-testable, hidden from VoiceOver. Not drawn with Reduce Motion, Prefer Cross-Fade Transitions, Low Power Mode, in UI tests, while the scene is inactive, or while the button is busy or disabled. At most one shining element per screen: today only Plan's purchase button.
 - **`MotionPolicy`** (pure, tested): Reduce Motion removes movement, loops, overshoot, sheen and ring and keeps a
@@ -290,7 +290,7 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
     its slider fade with their button (`ease(0.28)`), the before/after handle settles on an end or the middle.
   - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
-    with a 0.2 s fade, so a new toast taking its place never crosses it. The disc grows from 50 % (`soft` overshoot for
+    with a 0.2 s fade, so a new toast taking its place never crosses it. The mark grows from 50 % (`soft` overshoot for
     done and sent) after 0.05 s; then the check draws (0.3 s from 0.2 s), the plane slides 6 pt in the reading
     direction, the clock's hands turn once, or the "!" shakes pinned at its foot (-12°, 9°, -4°, 0° over 0.4 s); all
     over by 0.65 s. The result's haptic plays as the glyph lands (0.2 s). Reduce Motion: a 0.2 s fade and a still,
@@ -327,7 +327,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
 | `fitsSheetToContent()` (`SheetContentFit`, D140e) | On a small sheet's scroll view (`ScrollView` or `List`): the sheet opens at its content's height (header, bars and insets included) and can be pulled to `.large`; past the screen it is `.large` and scrolls. No sheet keeps a fixed `.medium` detent (it cut "New option" at AX3); only the system share sheet does |
 | `BelloTextField` | 52 pt, radius 14, `sunken`, `.fieldBorder(focused:error:)` (the field's own border: 1.5 pt `fieldBorder`, 2 pt `roseText` while focused, coral on error; no second ring), error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
-| `InlineNotice` | Level 3 only (D125): `.safety` (coral) and `.warning` (amber); `.info` (sage) remains only in the client areas their packages rebuild. One size, the small one (title `metaStrong`, message `meta`, `Spacing.row` padding, 15 pt icon; `isCompact` is gone). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1). It can hold one short underlined link under the words (`Action`: "See in About Marina"), in its own color, 44 pt tall, read as its own element |
+| `InlineNotice` | Level 3 only (D125): `.safety` (coral) and `.warning` (amber); `.info` (slate, with an icon for what it is about: the client, a document, a copy, the clock; D147) is for the client areas and the forms, `.done` (sage, a check) for what she has just kept and stays on screen (7E). One size, the small one (title `metaStrong`, message `meta`, `Spacing.row` padding, 15 pt icon; `isCompact` is gone). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1). It can hold one short underlined link under the words (`Action`: "See in About Marina"), in its own color, 44 pt tall, read as its own element |
 | Notice levels (D125) | Every notice has a level: 1, a status line with no box (icon + `ink2`, the icon carries the tone); 2, an action line (dot, words, the action word, the whole row a button; several fold into "N notices"); 3, a card (`InlineNotice`/`ErrorNotice`, smaller, coral only for safety) for what blocks or is risky. One notice per place, the most serious first; gone when resolved. Each notice's level: `docs/plans/notice-levels.md`. The booking site uses the same levels (`StatusLine`, `Notice`, `pickNotice`) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's booking page, free registrations and new clients waiting cards (SNAP-1) |
 | `WarningBadge` (`.warningBadge(_:isShown:diameter:)`) | A 22 pt amber disc with an icon on a round picture's outer edge at its bottom corner (like an iOS badge), ringed in `bg`; only the ring overlaps the circle, so it never covers initials or a face (HOME-3, `WarningBadgeTests`); grows with the text up to xxxLarge. Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
@@ -340,6 +340,9 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
+| `ChoiceMark` + `AnswerOption` | The circle (one of several, a thick `selectionInk` ring once chosen) or square (any of several, filled with its check) before a choice; `AnswerOption` is one answer of a question as the client's page shows it: a white box with a `fieldBorder`, radius 16, that takes `selectionFill` and a 1.8 pt `selectionInk` ring. Used by the form's test and the form to send (D147) |
+| `ToolbarConfirmButton` | Save, Add or the closing check of a toolbar: `role: .confirm` in `Palette.action` with an `onAction` label (D107, D147) |
+| `RowPressStyle` (`.belloRow`) | Every row or card that opens something: 0.985 and a 3 % dim while pressed; with Reduce Motion a stronger dim only |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
 | `WordFitTitle` | A screen's big title written by her (a form's name): the `title` font while its longest word fits whole on one line, else `subtitle`, else the emphasis font, else that font at a smaller text size, so a long word is never split at the accessibility sizes (`WordFitLayout` in a `ViewThatFits`). A header for VoiceOver. Used by a form's page and the answer review |
 | `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title and the leading picture moves above it with the icons and the chevron at the end of that top line, so the title keeps the row's whole width (SNAP-1). Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
@@ -349,7 +352,10 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `SegmentFitLayout` (SEG-1, D113) | Holds a segmented control and a hidden copy of each segment's word in `Typography.systemSegmentLabel` (the system control's own 13 pt San Francisco, medium, which does not follow Dynamic Type), and reports as its ideal width the segment count times the widest word plus 6 pt on each side (iOS cuts a word within about 3.7 pt of its segment's edge; its own fitted width keeps 9 pt): `ViewThatFits` keeps the segments only within it. `requiredWidth` and `fits` are pure and tested |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so they match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
-| `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
+| `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing A child longer than the row wraps inside it (`wrapsLongChildren`, on unless a host turns it off). |
+| `ChipRow` | Filter chips on one line that scrolls sideways edge to edge: the Clients list and History of the record (5D, 14B). |
+| `.heroRaised(cornerRadius:)` | A quiet chip or row on a hero: the lighter graphite with a 1 pt edge (`HeroPalette.raisedEdge`, 3:1 on every point of the hero). The client card's labels and its form-link row use it. |
+| `ClientLinkMessage` + `ClientLinkShareButton` (`Models/Messages`, `Screens/Shared/ClientMessage`) | A link to a client never goes alone: its sentence and the link are shared or copied as one text (booking link, form link, suggested time). "Copy link" of the booking page stays the bare address, because it goes into a bio. |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
 | `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it (the picker's label hidden, read by VoiceOver once) when not; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
@@ -360,7 +366,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
 | `GlowBackdrop` | The page color with an orange glow (`rose`) from the top leading corner (300 pt) and a faint warm one (`HeroPalette.glowSage`) from the top trailing corner (240 pt), peak 16 %. Only `ink`, `ink2` and `coralText` may sit on a glow (`BackdropContrastTests`); `roseText` links live lower, on the plain page color |
 | `DataImage` | Image bytes (a vault photo or a scanned paper) drawn as an image; promoted from the treatment flow by D55 because two features use it |
-| `ToastPill` + `ToastGlyph` (`Components/Toast/`, w5-toast1) | One opaque `ToastPalette.fill` pill, radius 22, 1 pt rim, `e2`, at least 44 pt high, at most 560 pt wide: the kind's 26 pt disc (scaled with .subheadline), the words in `metaStrong` (never cut, they wrap) and at most one button, a 32 pt `action` capsule in a 44 pt target. At accessibility sizes, or when a long button would leave the words under 140 pt (scaled), a toast with a button puts the button under the words, trailing (SNAP-1). The drawn check keeps its direction right to left (`CheckShape`). A toast without a button dismisses on a tap; any toast on a swipe up or the VoiceOver escape. Identifiers `toast.message.<kind>` and `toast.action`. Generic: `ToastHost` (`Screens/Shared/Toast`) reads `ToastService` and draws it |
+| `ToastPill` + `ToastGlyph` (`Components/Toast/`, w5-toast1) | One opaque `ToastPalette.fill` pill, radius 24, 1 pt rim, `e2`, at least 46 pt high, as wide as its words (at most 560 pt): the kind's mark (done and sent: a plain 18 pt check or plane in the words' color; waiting and problem: a 26 pt disc; scaled with .subheadline), the words in `metaStrong` (never cut, they wrap) and at most one button, a 32 pt `action` capsule in a 44 pt target. At accessibility sizes, or when a long button would leave the words under 140 pt (scaled), a toast with a button puts the button under the words, trailing (SNAP-1). The drawn check keeps its direction right to left (`CheckShape`). A toast without a button dismisses on a tap; any toast on a swipe down or the VoiceOver escape. Identifiers `toast.message.<kind>` and `toast.action`. Generic: `ToastHost` (`Screens/Shared/Toast`) reads `ToastService` and draws it |
 | `PDFDocumentView` | A PDF from memory through PDFKit (`UIViewRepresentable`); nothing is written to disk (D55, the consent paper preview) |
 
 Strings with arguments use a semantic key plus a default value, never `Text("key \(arg)")` (which looks up the key
@@ -703,7 +709,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 ClientHealth "Health and consents", a folder (+ patch test and record sheets; the record sheet keeps health forms and consents) | `Screens/Health/ClientHealthView`, `Health/Sheets/` | `ClientHealthViewModel`, `PatchTestViewModel`, `ConsentRecordViewModel` | `health.*`, `patch.*`, `consent.*` (D55, D60) |
-| 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`, `clients.importButton`) |
+| 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*` (opened from Clients: `clients.empty.importButton`; from New client: `newClient.importRow`) |
 | 6.1 Services (+ 6.2 ServiceEdit sheet, 6.3 AddOns pushed, Categories pushed) | `Screens/Services/ServicesView` -> `ServicesContentView`, `AddOns/`, `Categories/ServiceCategoriesView` | `ServicesViewModel`, `AddOnsViewModel` | `services.*`, `serviceEditor.*`, `addOns.*`, `serviceCategories.*` |
 | 6.4 Products | `Screens/Products/ProductsView` | `ProductsViewModel` | `products.*` |
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
@@ -1445,8 +1451,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 ### Navigation titles and long text (S11, localization)
 
 - **Large titles only where they fit in all fourteen localizations** on the smallest supported iPhone (34 pt bold within
-  343 pt). Calendar keeps its large title; Clients, Alerts and More
-  have the **inline** title the approved prototype draws (1B, 5C, 5G, 2026-12), as do settings-like pushed screens (Booking page, Cancellations and changes, No-show
+  343 pt). Calendar keeps its large title; Clients, Alerts and More have the **inline** title the approved prototype draws
+  (1B, 5C, 5G, 2026-12), as do settings-like pushed screens (Booking page, Cancellations and changes, No-show
   protection, Credentials, Privacy and security, Recovery key, Export all, Help), the request screens (2.10, 2.11) and
   long sheet titles use **inline** titles, as iOS Settings does. The prototype shows large titles; the German, French,
   Italian and Portuguese titles of these screens did not fit ("Pedido de agendamen…"). `NavigationTitleFitTests`
@@ -1629,7 +1635,7 @@ Built from the approved clients prototype (`design/prototype/clientes-2026-11`, 
 - **"Para ver":** a level-2 action line (D125): rose dot, the words in `ink` bodyStrong, "View" in `roseText`, the
   whole row the button. One item says what and when; several say "3 new · check-in and health form".
 - **History:** the changes card ("What changed in your records": field name, then "date: old → date: new", her own
-  records only), photos without a visit, the four chips wrapping (`FlowLayout`), then one line per event: an
+  records only), photos without a visit, the four chips on one sideways line (`ChipRow`), then one line per event: an
   `IconTile` column (visit sage calendar, pending peach compose, not held neutral, reaction rose, check-in peach
   chat, health form sage shield, answer rose document, link neutral link; the column goes at accessibility sizes)
   and its words. W8: every kind is the same row of one list card (`RecordTimelineRow`: the icon, "day · kind" in bold,
@@ -1774,7 +1780,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.
 - **Saved step ("Visit saved", VISIT-1; W8 adds `RememberAlwaysCard` and "Open visit")**: meta "Name · Today, 16:00", the title, chips "Finalized" (positive, with the check) and
-  "Editable until 16:00 tomorrow" (info; the iPhone's clock); "Next steps" as the rows of one list card
+  "Editable until 16:00 tomorrow" (neutral, no dot; the iPhone's clock); "Next steps" as the rows of one list card
   (`SavedStepRow`, order from `SavedNextSteps`): with a before and an after first "Create a before and after post" /
   "Ready for Instagram and WhatsApp" with its two photos (44 x 56) under the words (D143j; after a reaction it comes
   last, id `treatmentFlow.saved.createPost`), Send aftercare and check-in (a visit with a booking), Book return visit
@@ -2172,14 +2178,14 @@ One screen, native skeleton, the brand on top. From top to bottom:
 - **Entry:** the record's ⋯ menu "Send form" (`RecordSheet.sendForm`), one sheet for the health form and her own
   forms. RECORD-1 opens the same `FormSendSheet(clientID:linkID:)` from Information/Documents and, with `linkID`, from
   the record's "Link shared · no answer yet" line (`FormLinkService.status(for:)` → `ClientFormsStatus`).
-- **Choosing** (prototype `sendLink`, `sendFree`): `ScreenIntro`; "To" (the client, fixed); "Form": one `ChoiceCard` per
-  form ("N questions · version V"; a "Pro" pill with a lock, `LabelBadge(icon:)`, when her plan cannot send it), then the "Create new form" row (plus
-  tile, `roseText` title, "Pro" chip without Pro; it opens the FORMS-A builder and comes back with the form chosen);
+- **Choosing** (prototype `sendLink`, `sendFree`): `ScreenIntro`; "To" (the client, fixed); "Form": one card with a row
+  per form (`FormSendRow`: its circle, `ChoiceMark`, then the name over "N questions · version V"; a "Pro" pill with a lock at the end, `LabelBadge(icon:)`, when her plan cannot send it), then the "Create new form" row (a plain
+  plus, `roseText` title, "Pro" pill without Pro; it opens the FORMS-A builder and comes back with the form chosen);
   the level-1 `StatusLine` (lock) "The client answers in the browser…" (D125: it only informs); one primary "Create link" in the bottom inset, busy while the server
   answers. A form she cannot send opens the Pro sheet (`PaywallSheet`), never a dead button.
-- **Link status** (`linkCreated`, `linkShared`): sage link `IconTile`, the state as title, "form · version · for
-  client", a `StatusChip` (No answer yet / Answered / Expired); the address card (monospaced, left-to-right in RTL,
-  selectable) with Copy (`belloLink`); "Individual: just for <first name>'s answer."; the history (created, shared by
+- **Link status** (`linkCreated`, `linkShared`): the state as title, "form · version · for
+  client" under it, both at the leading edge with no icon (D147), a `StatusChip` (No answer yet / Answered / Expired); the message card (the sentence the client reads, then the
+  address, monospaced, left-to-right in RTL, selectable) with Copy (`belloLink`) for both (`FormLinkMessage`); "Individual: just for <first name>'s answer."; the history (created, shared by
   channel, waiting / answered / expired, each an `IconTile` row combined for VoiceOver); the footnote that creating the
   link sends nothing and Bello Hub cannot know if it was delivered or read. Bottom: "Share link" / "Share again"
   (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Turn off link" (`belloDestructive`, anchored
@@ -2358,7 +2364,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   - Sign in at the accessibility sizes shows the mark alone (named "Bello Hub"), not the fixed-size wordmark (F2-04);
     the region menu on About you has no flags (F2-10); the first service's Service and Duration menus are `MenuRow`s
     (F2-09).
-- **Toasts (w5-toast1, D76):** one at a time at the top of the safe area, drawn by the topmost `ToastHost` (the root under
+- **Toasts (w5-toast1, D76):** one at a time near the bottom (96 pt from the bottom of the screen, above the tab bar; 118 pt in a sheet, above its one button; 16 pt above the keyboard: `ToastPlacement`, D147), drawn by the topmost `ToastHost` (the root under
   the privacy cover, then sheets and covers with `.toastHost(inPresentation: true)`); cleared on background, lock and
   sign-out. Every toast is announced with high priority ("Archived, Undo"); focus is never moved to it. Times
   (`ToastTiming`): 3 s, a problem 4.5 s, with a button 6 s, +1.5 s past 60 characters, with VoiceOver and a button at

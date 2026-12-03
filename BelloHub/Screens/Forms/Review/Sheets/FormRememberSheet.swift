@@ -119,7 +119,8 @@ struct FormRememberSheet: View {
             SectionHeader(title: "formRemember.where", placement: .inline)
             if viewModel.fieldRows.isEmpty {
                 InlineNotice(
-                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message"
+                    style: .info, title: "formRemember.noFields.title", message: "formRemember.noFields.message",
+                    icon: .document
                 )
                 .accessibilityIdentifier("formRemember.noFields")
                 Button(action: addField) { Text("formRemember.createField") }
@@ -131,7 +132,7 @@ struct FormRememberSheet: View {
                     Button(action: addField) {
                         AddRowLabel(title: "formRemember.newField").padding(.horizontal, Spacing.md)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("formRemember.newField")
                 }
             }
@@ -142,7 +143,7 @@ struct FormRememberSheet: View {
     private func fieldRow(_ row: ClientFieldRows.Row) -> some View {
         if fit(row)?.value != nil {
             Button { choose(row.key) } label: { fieldLabel(row, color: Palette.ink) }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("formRemember.field.\(row.key)")
         } else {
             // Text, not a disabled button: a disabled button fades the reason, which she needs to read.

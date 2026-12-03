@@ -133,7 +133,7 @@ struct HomeContentView: View {
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Circle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityLabel(Text("quickAccess.title"))
         .accessibilityValue(iCloudIsFull ? Text("syncNotice.iCloudFull") : Text(verbatim: ""))
         .accessibilityHint(Text("quickAccess.hint"))
@@ -272,7 +272,7 @@ struct HomeContentView: View {
                             count: formatters.number(digest.restOfToday.count)
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("home.rest.seeAll")
                 }
             }
@@ -294,7 +294,7 @@ struct HomeContentView: View {
                     subtitle: Text("weekGlance.tile.openSlots"), count: formatters.number(digest.week.openSlotCount)
                 )
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quick.weekGlance")
         }
     }

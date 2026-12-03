@@ -50,7 +50,7 @@ struct RecordTimelineSection: View {
     // MARK: - Sections
 
     private var chips: some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
+        ChipRow {
             ForEach(RecordTimelineFilter.allCases) { option in
                 Button { filter = option } label: { Text(option.title) }
                     .buttonStyle(.belloChip(selected: filter == option))
@@ -58,6 +58,7 @@ struct RecordTimelineSection: View {
                     .accessibilityIdentifier("clientRecord.timeline.filter.\(option.rawValue)")
             }
         }
+        .padding(.horizontal, -Spacing.gutter)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.timeline.filters")
     }

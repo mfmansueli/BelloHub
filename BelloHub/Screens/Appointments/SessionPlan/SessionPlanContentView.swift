@@ -94,7 +94,7 @@ struct SessionPlanContentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("sessionPlan.form")
-        .safeAreaInset(edge: .bottom) { bottomBar }
+        .safeAreaInset(edge: .bottom) { bottomBar.motionBar() }
     }
 
     /// Why a stored plan has nothing to book: it ended (with Resume), or every session is done (with Mark as finished).

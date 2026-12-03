@@ -56,10 +56,9 @@ struct ClientKnowledgeView: View {
                         )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { viewModel.done() }
+                    ToolbarConfirmButton { viewModel.done() }
                         .disabled(viewModel.original == nil || viewModel.isSaving)
                         .accessibilityIdentifier("clientKnowledge.doneButton")
-                        .keyboardShortcut(.defaultAction)
                 }
             }
             .task { await viewModel.load() }

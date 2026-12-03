@@ -61,10 +61,9 @@ struct FieldServicesSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { save() }
+                    ToolbarConfirmButton { save() }
                         .disabled(!choice.isValid)
                         .accessibilityIdentifier("recordTemplate.services.save")
-                        .keyboardShortcut(.defaultAction)
                 }
             }
         }

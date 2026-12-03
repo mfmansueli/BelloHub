@@ -30,7 +30,7 @@ struct HomeVisitRow: View {
             .frame(minHeight: 72)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.visit.\(appointment.id.uuidString)")
         .rotorStop(HomeRotorEntries.stopID(appointment.id))

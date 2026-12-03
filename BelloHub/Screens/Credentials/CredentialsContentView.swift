@@ -154,7 +154,7 @@ struct CredentialsContentView: View {
                 Button { editor = .edit(credential) } label: {
                     CredentialRow(credential: credential, details: viewModel.details(of: credential))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(credential) }
@@ -181,7 +181,7 @@ struct CredentialsContentView: View {
         Button { editor = .add } label: {
             AddRowLabel(title: "credentials.add")
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .accessibilityIdentifier("credentials.addButton")

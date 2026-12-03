@@ -75,7 +75,7 @@ struct HelpView: View {
                             .frame(minHeight: Spacing.touchTarget)
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityAddTraits(isOpen ? [.isSelected] : [])
                         .accessibilityIdentifier("help.topic.\(topic.id)")
                         if isOpen {
@@ -134,7 +134,7 @@ struct HelpView: View {
                 SettingsRow(icon: .share, tint: .neutral, title: Text("help.diagnostics"),
                         subtitle: Text("help.diagnostics.subtitle"), showsChevron: true)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("help.diagnosticsButton")
         }
     }

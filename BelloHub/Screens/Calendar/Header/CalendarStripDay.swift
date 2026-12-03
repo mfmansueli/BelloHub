@@ -68,7 +68,7 @@ struct CalendarStripDay: View {
             .contentShape(Rectangle())
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityShowsLargeContentViewer {
             Text(verbatim: "\(weekdayShort) \(number)")
         }

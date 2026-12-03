@@ -55,7 +55,7 @@ struct ContraindicationPickerView: View {
             .frame(minHeight: 52)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .accessibilityLabel(Text(verbatim: SpokenLabel.join([option.summary], locale: locale)))

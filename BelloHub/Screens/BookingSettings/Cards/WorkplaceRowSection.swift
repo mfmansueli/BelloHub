@@ -25,7 +25,7 @@ struct WorkplaceRowSection: View {
                         subtitle: subtitle, showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("bookingSettings.workplaceRow")
             }
         }

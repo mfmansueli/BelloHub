@@ -17,7 +17,7 @@ struct FormLinkStatusView: View {
     var body: some View {
         if let link = viewModel.link {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                StaggeredStack(spacing: Spacing.lg) {
                     header(link)
                     notice(link)
                     if viewModel.linkState?.isOpen == true { addressCard }
@@ -36,7 +36,7 @@ struct FormLinkStatusView: View {
                 .padding(.vertical, Spacing.md)
             }
             .accessibilityIdentifier("formLink.status")
-            .safeAreaInset(edge: .bottom) { actions }
+            .safeAreaInset(edge: .bottom) { actions.motionBar() }
         } else {
             // The link was cancelled on another iPhone, or the client's data deleted.
             EmptyState(icon: .link, title: "formLink.gone.title", message: "formLink.gone.message")
@@ -48,19 +48,17 @@ struct FormLinkStatusView: View {
     // MARK: - Sections
 
     private func header(_ link: FormLink) -> some View {
-        VStack(spacing: Spacing.sm) {
-            IconTile(icon: headerIcon, tint: .sage)
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(headerTitle(link))
                 .font(Typography.title).foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("formLink.title")
             Text(summary(link))
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .multilineTextAlignment(.center)
                 .accessibilityIdentifier("formLink.summary")
         }
-        .frame(maxWidth: .infinity)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// What she could not guess from the steps: an open link used again, one that still opens, an answer that won.
@@ -70,10 +68,14 @@ struct FormLinkStatusView: View {
             endingNotice
                 .accessibilityIdentifier("formLink.endingNotice")
         } else if viewModel.linkState == .answered, link.cancelRequestedAt != nil {
-            InlineNotice(style: .info, title: "formLink.raced.title", message: "formLink.raced.message")
+            InlineNotice(
+                style: .info, title: "formLink.raced.title", message: "formLink.raced.message", icon: .chat
+            )
                 .accessibilityIdentifier("formLink.racedNotice")
         } else if viewModel.reusedOpenLink, viewModel.linkState?.isOpen == true {
-            InlineNotice(style: .info, title: "formLink.reused.title", message: "formLink.reused.message")
+            InlineNotice(
+                style: .info, title: "formLink.reused.title", message: "formLink.reused.message", icon: .clock
+            )
                 .accessibilityIdentifier("formLink.reusedNotice")
         }
     }
@@ -83,7 +85,8 @@ struct FormLinkStatusView: View {
     private var endingNotice: some View {
         if viewModel.isOffline {
             InlineNotice(
-                style: .warning, title: Text("formLink.ending.title"), message: Text("formLink.ending.offline")
+                style: .warning, title: Text("formLink.ending.title"), message: Text("formLink.ending.offline"),
+                icon: .wifiSlash
             )
         } else {
             InlineNotice(style: .warning, title: Text("formLink.ending.message"))
@@ -221,14 +224,6 @@ struct FormLinkStatusView: View {
             String(localized: LocalizedStringResource("formLink.footnote.delivery").localized(in: locale))
         default:
             nil
-        }
-    }
-
-    private var headerIcon: Icon {
-        switch viewModel.linkState {
-        case .answered?: .checkCircle
-        case .ending?: .clock
-        default: .link
         }
     }
 

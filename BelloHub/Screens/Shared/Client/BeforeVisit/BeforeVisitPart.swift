@@ -24,7 +24,7 @@ struct BeforeVisitPart<Lines: View>: View {
     var body: some View {
         Group {
             if let action {
-                Button(action: action) { content }.buttonStyle(.plain)
+                Button(action: action) { content }.buttonStyle(.belloRow)
             } else {
                 content
             }

@@ -73,7 +73,7 @@ struct BookingRulesSection: View {
                 subtitle: Text(spoken: availabilitySummary, locale: locale), showsChevron: true
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("bookingSettings.availabilityRow")
     }
 
@@ -147,7 +147,7 @@ struct BookingRulesSection: View {
                 showsChevron: true
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("bookingSettings.cancelRow")
     }
 
@@ -164,7 +164,7 @@ struct BookingRulesSection: View {
                 showsChevron: true
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("bookingSettings.noShowRow")
     }
 

@@ -74,7 +74,7 @@ struct AppointmentTitleBlock: View {
             .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("appointment.sessionPlanRow")
     }
 

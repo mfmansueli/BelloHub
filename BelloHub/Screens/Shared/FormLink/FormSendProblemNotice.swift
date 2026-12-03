@@ -14,7 +14,10 @@ struct FormSendProblemNotice: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             switch problem {
             case .offline:
-                InlineNotice(style: .warning, title: "formSend.offline.title", message: "formSend.offline.message")
+                InlineNotice(
+                    style: .warning, title: "formSend.offline.title", message: "formSend.offline.message",
+                    icon: .wifiSlash
+                )
             case .pageNotOnline:
                 InlineNotice(style: .warning, title: "formSend.noPage.title", message: "formSend.noPage.message")
                 fixButton("formSend.noPage.open", .bookingPage)

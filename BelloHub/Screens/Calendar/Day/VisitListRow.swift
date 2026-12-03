@@ -32,7 +32,7 @@ struct VisitListRow: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .background(style.background, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityLabel(Text(verbatim: text.accessibilityLabel(
             withAttentionFor: appointment, clientName: clientName, reminder: reminder
         )))

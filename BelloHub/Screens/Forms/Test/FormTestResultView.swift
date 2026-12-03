@@ -16,7 +16,7 @@ struct FormTestResultView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
+            StaggeredStack(spacing: Spacing.lg) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("formTest.end.title")
                         .font(Typography.title)
@@ -55,6 +55,7 @@ struct FormTestResultView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
             .background(Palette.bg)
+            .motionBar()
         }
     }
 

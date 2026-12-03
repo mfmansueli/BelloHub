@@ -20,7 +20,7 @@ struct FormLinksContentView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
+            StaggeredStack(spacing: 0) {
                 if viewModel.hasLoaded {
                     if viewModel.waiting.isEmpty, viewModel.ended.isEmpty { empty }
                     section(waitingTitle, links: viewModel.waiting)
@@ -65,7 +65,7 @@ struct FormLinksContentView: View {
             ListCard {
                 ForEach(links) { link in
                     Button { host.open(link, formID: viewModel.formID) } label: { row(link) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("formLinks.row.\(link.id.uuidString)")
                 }
             }

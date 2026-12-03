@@ -101,7 +101,7 @@ struct ServicesContentView: View {
             }
             ForEach(Array(viewModel.services.enumerated()), id: \.element.id) { index, service in
                 Button { editor = .edit(service) } label: { ServiceRow(service: service, formatters: formatters) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .listRowBackground(Palette.surface)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) { swipeActions(for: service) }
@@ -142,7 +142,7 @@ struct ServicesContentView: View {
         Button { editor = .add } label: {
             AddRowLabel(title: "services.add")
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .accessibilityIdentifier("services.addRow")

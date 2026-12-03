@@ -53,10 +53,9 @@ struct AccountContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save)
+                ToolbarConfirmButton(action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
         .belloSheet(isPresented: deletionSheetBinding) {
@@ -134,7 +133,7 @@ struct AccountContentView: View {
                         subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("account.languageRegionRow")
             }
         }
@@ -190,7 +189,7 @@ struct AccountContentView: View {
             .padding(.vertical, Spacing.sm)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("account.professionRow")
     }

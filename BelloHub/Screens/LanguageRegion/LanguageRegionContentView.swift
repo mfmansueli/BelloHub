@@ -64,10 +64,9 @@ struct LanguageRegionContentView: View {
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save)
+                ToolbarConfirmButton(action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("languageRegion.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
         .task { await viewModel.loadPolicies() }

@@ -39,7 +39,7 @@ struct ImportSourceRow: View {
 
     var body: some View {
         Button(action: action) { content }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier(identifier)
     }
 

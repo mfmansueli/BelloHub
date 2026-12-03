@@ -5,8 +5,7 @@
 
 import SwiftUI
 
-/// The chips above the client list: everyone, the three questions she asks most, and one chip per tag. A horizontal
-/// scroll, so a long tag list or the largest text size never clips a chip.
+/// The chips above the client list: everyone, the three questions she asks most, and one chip per tag (`ChipRow`).
 struct ClientFilterChips: View {
     let chips: [ClientListFilter]
     let selected: ClientListFilter
@@ -17,16 +16,13 @@ struct ClientFilterChips: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Spacing.sm) {
-                ForEach(chips, id: \.self) { chip in
-                    Button { onSelect(chip) } label: { label(for: chip) }
-                        .buttonStyle(.belloChip(selected: chip == selected))
-                        .accessibilityAddTraits(chip == selected ? .isSelected : [])
-                        .accessibilityIdentifier("clients.filter.\(chip.identifier)")
-                }
+        ChipRow {
+            ForEach(chips, id: \.self) { chip in
+                Button { onSelect(chip) } label: { label(for: chip) }
+                    .buttonStyle(.belloChip(selected: chip == selected))
+                    .accessibilityAddTraits(chip == selected ? .isSelected : [])
+                    .accessibilityIdentifier("clients.filter.\(chip.identifier)")
             }
-            .padding(.horizontal, Spacing.gutter)
         }
     }
 

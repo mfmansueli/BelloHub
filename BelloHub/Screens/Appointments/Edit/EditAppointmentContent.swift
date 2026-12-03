@@ -75,10 +75,9 @@ struct EditAppointmentContent: View {
         }
         if viewModel.phase == .editing {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm) { viewModel.save() }
+                ToolbarConfirmButton { viewModel.save() }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("appointmentEdit.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
     }
@@ -202,7 +201,7 @@ struct EditAppointmentContent: View {
                 }
                 if viewModel.canAddGuest {
                     Button { viewModel.addGuest() } label: { AddRowLabel(title: "newAppointment.guests.add") }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("appointmentEdit.addGuestButton")
                 }
             } header: {

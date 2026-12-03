@@ -67,7 +67,7 @@ struct RecordHistoryCard: View {
             StatusChip(label: "recordHistory.lock.locked", style: StatusPalette.completed)
                 .accessibilityIdentifier("recordHistory.lock.\(item.id.uuidString)")
         } else {
-            StatusChip(label: "recordHistory.lock.open", style: StatusPalette.info)
+            StatusChip(label: "recordHistory.lock.open", style: StatusPalette.fact)
                 .accessibilityIdentifier("recordHistory.lock.\(item.id.uuidString)")
         }
     }

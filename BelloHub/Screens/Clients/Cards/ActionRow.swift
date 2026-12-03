@@ -83,7 +83,7 @@ struct ActionRow: View {
             .frame(minHeight: 64)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .belloCard(cornerRadius: Radius.tileSmall)
         .accessibilityIdentifier(identifier)
     }

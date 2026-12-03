@@ -48,7 +48,7 @@ struct FormBuilderContentView: View {
 
     private var editor: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.section) {
+            StaggeredStack(spacing: Spacing.section) {
                 FormBuilderNotices(viewModel: viewModel)
                 details
                 FormBuilderQuestionsSection(viewModel: viewModel)
@@ -66,7 +66,7 @@ struct FormBuilderContentView: View {
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("formBuilder.form")
         .safeAreaInset(edge: .bottom) {
-            if viewModel.canTest { testButton }
+            if viewModel.canTest { testButton.motionBar() }
         }
         .navigationTitle(Text("formBuilder.title"))
         .navigationSubtitle(Text(subtitle))
@@ -115,10 +115,9 @@ struct FormBuilderContentView: View {
         }
         if viewModel.savedForm == nil {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save) { Text(primaryTitle) }
+                ToolbarConfirmButton(title: Text(primaryTitle), action: viewModel.save)
                     .disabled(!viewModel.canSave || viewModel.isSaving)
                     .accessibilityIdentifier("formBuilder.save")
-                    .keyboardShortcut(.defaultAction)
             }
         }
     }

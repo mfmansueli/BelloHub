@@ -121,9 +121,8 @@ struct FormQuestionEditorSheet: View {
                 )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(role: .confirm, action: save) { Text("formBuilder.save") }
+            ToolbarConfirmButton(title: Text("formBuilder.save"), action: save)
                 .accessibilityIdentifier("formQuestion.save")
-                .keyboardShortcut(.defaultAction)
         }
     }
 
@@ -207,7 +206,7 @@ struct FormQuestionEditorSheet: View {
             Button { question.options.append(FormOption(text: "")) } label: {
                 AddRowLabel(title: "formQuestion.addAnswer")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .listRowBackground(Color.clear)
             .listRowInsets(EdgeInsets())
             .accessibilityIdentifier("formQuestion.addAnswer")

@@ -32,6 +32,12 @@ struct MotionTests {
         }
     }
 
+    @Test("The arrival is over when its last block is in place, before the hero's drift limit")
+    func arrivalWindow() {
+        #expect(Motion.arrivalWindow >= Motion.arrivalDelay(index: 40) + Motion.Duration.rise)
+        #expect(Motion.arrivalWindow < Motion.ambientLimit)
+    }
+
     // MARK: - Policy matrix (Reduce Motion, Low Power Mode, UI testing)
 
     @Test("Normal conditions allow everything")

@@ -25,7 +25,7 @@ struct ArchivedFormsContentView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.section) {
+            StaggeredStack(spacing: Spacing.section) {
                 ScreenIntro("forms.archived.intro")
                 if failed {
                     ErrorNotice(message: LocalizedStringResource("forms.error.save").resolved(in: locale))
@@ -63,7 +63,7 @@ struct ArchivedFormsContentView: View {
                 .contentShape(Rectangle())
                 .accessibilityElement(children: .combine)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("forms.archived.\(form.formID.uuidString)")
             Button { Task { await restoreNow(form) } } label: {
                 Text("forms.action.restore").frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
