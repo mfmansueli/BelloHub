@@ -24,10 +24,14 @@ language, waiting for review.
 - **Visit / Atendimento** in "Visit · Dec 2" and in History.
 - `importantToKnow.field` ("label: value") is used for a remembered line: check that it reads well in every language.
 - **Send health form** on a first visit keeps today's word (board: "Enviar formulário de saúde").
+- `reuseVisit.intro.fillsEmpty` is new. It replaces `reuseVisit.intro.emptyOnly`, which ended in a date and showed two periods
+  in Portuguese ("13 de nov..").
+- pt-BR "Agendar retorno" and "Agendar um retorno" (10Q): after a reaction both rows show, and they mean different things
+  (the normal return, and a check visit). Older texts: please make them less alike.
 - pt-PT "Só quem atende vê" for "Only you see it": check the address form.
 
 ## Removed
 
 `clientRecord.remember.title`, `clientRecord.section.info`, `clientRecord.remember.field.editHint`,
 `clientProfile.knowledge.edit`, `visitForm.saved.registered`, `appointment.rememberToday`,
-`clientRecord.history.last` and the old record-field texts replaced by `recordField.*`.
+`clientRecord.history.last`, `recordTemplate.detail.answers`, `reuseVisit.intro.emptyOnly` and the old record-field texts replaced by `recordField.*`.
