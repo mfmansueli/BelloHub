@@ -72,7 +72,7 @@ final class FormSendUITests: XCTestCase {
         app.openBoardForm()
         app.tapButton("formPage.send")
         XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "the client is not asked")
-        app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000006")
+        app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
         XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the form is not the one chosen")
         app.tapButton("formSend.createLinkButton")
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))

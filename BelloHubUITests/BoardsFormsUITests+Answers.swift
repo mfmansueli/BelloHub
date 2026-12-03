@@ -64,7 +64,8 @@ extension BoardsFormsUITests {
         openAnswer(app)
         app.typeIntoNote("Pele mais sensível. Reforçar o protetor.", identifier: "formReview.note")
         app.tapButton("formReview.finish")
-        shot(app, "6H", "formReview.error")
+        XCTAssertTrue(app.alerts.firstMatch.waitToExist(timeout: 10), "the failure is not said")
+        keepScreenshot(app, named: "board-6H")
     }
 
     func testRemember() {

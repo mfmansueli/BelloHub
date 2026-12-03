@@ -65,7 +65,9 @@ final class FormAnswerReviewUITests: XCTestCase {
         let app = launchedOnBoardAnswer(arguments: ["-uiFormFailure", "review"])
         app.typeIntoNote("Ask about sun", identifier: "formReview.note")
         app.tapButton("formReview.finish")
-        XCTAssertTrue(app.element("formReview.error").waitToExist(timeout: 10), "the failure is not said")
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitToExist(timeout: 10), "the failure is not said")
+        alert.buttons.firstMatch.tap()
         app.scrollUntilHittable(app.element("formReview.note"))
         XCTAssertEqual(app.element("formReview.note").value as? String, "Ask about sun")
     }

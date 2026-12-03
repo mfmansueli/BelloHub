@@ -117,7 +117,10 @@ final class BoardsFormsUITests: XCTestCase {
         let app = launch()
         openForms(app)
         app.tapButton("forms.createButton")
-        app.button(withPrefix: "formsNew.template.").tap()
+        XCTAssertTrue(app.buttons["formsNew.blank"].waitToExist(timeout: 5), "no menu")
+        // The form of the same name is in the list, under the menu.
+        let named = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele'"))
+        named.allElementsBoundByIndex.last(where: \.isHittable)?.tap()
         shot(app, "1H", "formBuilder.titleField")
         app.buttons["formBuilder.question.1"].press(forDuration: 1)
         shot(app, "1J", "formBuilder.deleteQuestion")
@@ -141,9 +144,9 @@ final class BoardsFormsUITests: XCTestCase {
         app.scrollAboveBottomBar(points)
         points.tap()
         shot(app, "1K", "formIndicator.nameField")
-        let third = app.steppers.element(boundBy: 2)
-        app.scrollUntilHittable(third)
-        for _ in 0..<4 { third.buttons.element(boundBy: 1).tap() }
+        let later = app.buttons["formIndicator.range.3.later"]
+        app.scrollUntilHittable(later)
+        for _ in 0..<3 { later.tap() }
         shot(app, "1L", "formIndicator.range.3.warning")
         app.tapButton("formIndicator.close")
         if app.buttons["formIndicator.discard"].waitToExist(timeout: 2) { app.tapButton("formIndicator.discard") }
@@ -227,10 +230,13 @@ final class BoardsFormsUITests: XCTestCase {
 
     func shot(_ app: XCUIApplication, _ code: String, _ identifier: String, or other: String? = nil) {
         let ready = app.element(identifier)
-        if !ready.waitToExist(timeout: 8), !(other.map { app.element($0).waitToExist(timeout: 2) } ?? false) {
+        if ready.waitToExist(timeout: 8) {
+            waitUntilStill(ready)
+        } else if let other, app.element(other).waitToExist(timeout: 2) {
+            waitUntilStill(app.element(other))
+        } else {
             XCTFail("board \(code): \(identifier) is not on screen")
         }
-        waitUntilStill(ready)
         keepScreenshot(app, named: "board-\(code)")
     }
 
@@ -254,6 +260,9 @@ final class BoardsFormsUITests: XCTestCase {
     func openRemember(_ app: XCUIApplication) {
         let remember = app.buttons["formReview.remember"].firstMatch
         app.scrollUntilHittable(remember)
+        // The pinned Finish button floats over the last rows: a tap there finished the review.
+        app.swipeUp(velocity: .slow)
+        app.scrollUntilHittable(remember)
         remember.tap()
         XCTAssertTrue(app.element("formRemember.scroll").waitToExist(timeout: 10), "no Remember always")
     }
@@ -265,24 +274,9 @@ final class BoardsFormsUITests: XCTestCase {
 
     func openRow(_ app: XCUIApplication, _ name: String) {
         let row = app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 15), "no \(name)")
+        XCTAssertTrue(app.scrollUntilExists(row), "no \(name)")
+        app.scrollAboveBottomBar(row)
         row.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "no record")
-    }
-
-    func openLink(_ app: XCUIApplication, of name: String) {
-        let row = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH 'formLinks.row.' AND label CONTAINS %@", name
-        )).firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 10), "no link of \(name)")
-        row.tap()
-    }
-
-    func pick(_ app: XCUIApplication, _ name: String) {
-        let row = app.buttons.matching(NSPredicate(
-            format: "identifier BEGINSWITH 'clientPicker.client.' AND label CONTAINS %@", name
-        )).firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 10), "no \(name) to choose")
-        row.tap()
     }
 }

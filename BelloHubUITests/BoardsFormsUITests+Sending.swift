@@ -21,7 +21,6 @@ extension BoardsFormsUITests {
         _ = app.element("formLink.status").waitToVanish(timeout: 5)
         app.tapButton("formPage.send")
         pick(app, "Carla Souza")
-        app.tapButton("formSend.createLinkButton")
         shot(app, "2F", "formLink.reusedNotice")
     }
 
@@ -84,5 +83,23 @@ extension BoardsFormsUITests {
         record.tapButton("plan.buyButton")
         _ = record.buttons["plan.buyButton"].waitToVanish(timeout: 10)
         shot(record, "12E", "formSend.createLinkButton")
+    }
+
+    // MARK: - Helpers
+
+    func openLink(_ app: XCUIApplication, of name: String) {
+        let row = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'formLinks.row.' AND label CONTAINS %@", name
+        )).firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "no link of \(name)")
+        row.tap()
+    }
+
+    func pick(_ app: XCUIApplication, _ name: String) {
+        let row = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'clientPicker.client.' AND label CONTAINS %@", name
+        )).firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 10), "no \(name) to choose")
+        row.tap()
     }
 }

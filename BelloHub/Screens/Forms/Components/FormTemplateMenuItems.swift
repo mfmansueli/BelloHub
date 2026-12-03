@@ -15,12 +15,10 @@ struct FormTemplateMenuItems: View {
         Section {
             ForEach(templates) { template in
                 Button { onPick(template) } label: {
-                    Label {
-                        Text(verbatim: template.form.title)
-                        Text(verbatim: FormsWording.formSummary(template.form, locale: locale))
-                    } icon: {
-                        Image(icon: .document)
-                    }
+                    // Loose, not in a Label: a menu shows the second text of a Label's title nowhere.
+                    Text(verbatim: template.form.title)
+                    Text(verbatim: FormsWording.formSummary(template.form, locale: locale))
+                    Image(icon: .document)
                 }
                 .accessibilityIdentifier("formsNew.template.\(template.key)")
             }
