@@ -40,7 +40,7 @@ struct ListeningStepView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .background(Palette.bg)
+        .onClientMist(viewModel.clientID)
         .navigationBarBackButtonHidden()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -52,7 +52,7 @@ struct ListeningStepView: View {
         }
         .accessibilityIdentifier("treatmentFlow.listening")
         .safeAreaInset(edge: .bottom) {
-            FlowBottomBar {
+            FloatingDock {
                 Button { viewModel.finishListeningTapped() } label: { Text("treatmentFlow.listening.finish") }
                     .buttonStyle(.belloPrimary)
                     .accessibilityIdentifier("treatmentFlow.listening.finishButton")
@@ -89,6 +89,7 @@ struct ListeningStepView: View {
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .belloCard()
+        .environment(\.isOnMist, false)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)
         .accessibilityIdentifier("treatmentFlow.listening.transcript")

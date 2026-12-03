@@ -8,7 +8,7 @@ import SwiftUI
 import Testing
 
 /// The rows VISIT-1 added to "Register visit" in every snapshot cell (`ComponentSnapshot`): the service and plan pills,
-/// a field's label with "Needed", a dictation review card and the Saved step's next-step rows,
+/// a field's label with "Needed", a dictation review row and the Saved step's next-step rows,
 /// with the longest words each language gives them.
 @MainActor
 @Suite("Visit form rows snapshots")
@@ -40,16 +40,16 @@ struct VisitFormRowsSnapshotTests {
             .sweep()
     }
 
-    @Test("A review card shows Use and Don't use whole")
-    func reviewCard() async {
+    @Test("A review row shows Use and Don't use whole")
+    func reviewRow() async {
         let field = TreatmentFormField(key: "notes", name: "Observações", input: .text, role: .notes)
-        await ComponentSnapshot("ReviewCard")
+        await ComponentSnapshot("ReviewRow")
             .state("used") { _ in
-                ReviewCard(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
+                ReviewRow(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
                                                     decision: .accepted)) { _ in }
             }
             .state("not used") { _ in
-                ReviewCard(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
+                ReviewRow(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
                                                     decision: .dropped)) { _ in }
             }
             .sweep()

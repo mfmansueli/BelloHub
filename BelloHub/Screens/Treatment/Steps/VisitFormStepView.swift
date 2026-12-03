@@ -35,8 +35,7 @@ struct VisitFormStepView: View {
 
     var body: some View {
         content
-            .background { MistBackdrop(pair: .pair(for: viewModel.clientID.uuidString)) }
-            .environment(\.isOnMist, true)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text("visitForm.navTitle"))
             .navigationSubtitle(Text(verbatim: subtitle))
             .navigationBarTitleDisplayMode(.inline)
@@ -162,12 +161,11 @@ struct VisitFormStepView: View {
     @ViewBuilder
     private func bottomBar(_ line: VisitLine) -> some View {
         if viewModel.isLocked {
-            Button(action: onCancel) { Text("treatmentFlow.saved.done") }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("treatmentFlow.form.doneButton")
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.vertical, Spacing.sm)
-                .motionBar()
+            FloatingDock {
+                Button(action: onCancel) { Text("treatmentFlow.saved.done") }
+                    .buttonStyle(.belloPrimary)
+                    .accessibilityIdentifier("treatmentFlow.form.doneButton")
+            }
         } else {
             VisitBottomBar(
                 line: line, nextName: line.next(after: lastID).map(name), missingName: line.missing.first.map(name),

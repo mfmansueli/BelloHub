@@ -28,7 +28,7 @@ struct VisitBottomBar: View {
     private var leads: Bool { nextName != nil && missingCount == 0 && !isFinalized }
 
     var body: some View {
-        Group {
+        FloatingDock {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(spacing: Spacing.sm) { parts }
             } else {
@@ -38,17 +38,7 @@ struct VisitBottomBar: View {
                 }
             }
         }
-        .padding(Spacing.sm)
-        .background(Palette.surface, in: shape)
-        .overlay { shape.strokeBorder(Palette.roundEdge, lineWidth: 1) }
-        .environment(\.isOnMist, false)
-        .padding(.horizontal, Spacing.row)
-        .padding(.vertical, Spacing.sm)
-        .fixedSize(horizontal: false, vertical: true)
-        .motionBar()
     }
-
-    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: Radius.dock, style: .continuous) }
 
     @ViewBuilder
     private var parts: some View {

@@ -24,7 +24,7 @@ has its own map.
 | Photos: take, library, menu of each (kind, who sees it, delete with Undo), processing, third photo, progress | `treatmentFlow.photos`, `.takeButton`, `.libraryButton`, `.row.<id>`, `.deleteButton` | Two tiles, Before and After; others in the same grid; the library beside; same menu |
 | Signed consent line | `treatmentFlow.photos.consent` | Same, under the tiles |
 | No camera | camera notice | Same notice, in the camera |
-| Section titles | `visitForm.section.profession/.result/.guidance` | The titles leave (R1); the identifier moves to the first field of the group |
+| Section titles | `visitForm.section.profession/.result/.guidance` | The titles leave (R1), and their identifiers with them; the whole line is `visitForm.line` |
 | A field and its label, required mark | `treatmentFlow.form.field.<key>` | One row of the line; the row that opens it is `visitForm.row.<key>` (new) |
 | Text field | `treatmentFlow.form.field.<key>` | In the open row, with keyboard Previous and Next |
 | Number with unit, stepper, number error | `treatmentFlow.form.error.number` | In the open row |
