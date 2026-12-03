@@ -22,8 +22,11 @@ struct ClientRecordSnapshotTests {
             record: record, visitDate: day, photos: [], incidents: [], state: .locked,
             summary: "Extraction, LED · Mandelic acid, Niacinamide · Calmer skin · Mild stinging"
         )
+        let unfinished = TreatmentRecord(
+            clientID: UUID(), serviceName: "Deep cleansing facial", createdAt: TestClock.days(-20), status: .draft
+        )
         let draft = VisitSummary(
-            record: record, visitDate: day, photos: [], incidents: [], state: .draft, summary: nil
+            record: unfinished, visitDate: day, photos: [], incidents: [], state: .draft, summary: nil
         )
         let booking = Appointment(
             id: UUID(), clientID: UUID(), serviceID: UUID(), serviceName: "Glow Facial",
