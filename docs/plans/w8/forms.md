@@ -161,7 +161,7 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 | JA-M | Test mode makes nothing real | new | FormTestRun.swift | FormTestRunTests | done |
 | JA-N | Duplicate, archive, restore without copying answers | new | CustomFormRules+Copies.swift, FormPageViewModel.swift | CustomFormCopiesTests, FormPageViewModelTests | done |
 | JA-O | Sign out, lock, background, quit keep the right state | new | FormBuilderViewModel+Draft.swift | FormBuilderDraftTests, RepositoryFormDraftsContractTests | done |
-| JA-P | Pictures in English and pt-BR plus German and Arabic | new | BoardsFormsUITests.swift, FormsSnapshotTests.swift | BoardsFormsUITests, FormsSnapshotTests | not done: PENDING |
+| JA-P | Pictures in English and pt-BR plus German and Arabic | new | BoardsFormsUITests.swift, FormsSnapshotTests.swift | BoardsFormsUITests, FormsSnapshotTests, FormsReviewUITests | not done: waiting for the English, German and Arabic pictures |
 | R02 | Field update and its trail cannot differ | new | SwiftDataClientRecordRepository+FormLinks.swift | FormFieldUpdateAtomicityTests | done |
 | R03 | Cancelling offline never claims the link is off | new | FormLinkService.swift | FormLinkServiceTests | done |
 | R04 | Unknown counts never look like zero | new | FormResponseService.swift | FormResponseServiceTests | done |
@@ -181,7 +181,7 @@ Plan: docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/propo
 | M3 | No new data leaves the iPhone | kept | VaultStorable+FormLinks.swift | FormsEncryptionTests (formAnswersAreNotOnDisk), PublicFormTests | done |
 | F3.1 | The seven things keep their own meaning and place (forms part) | refined | FormsWording.swift, FormRememberSheet.swift | FormsWordingTests | done |
 | F3.2 | Making a form fills nothing; an answer changes a record only after review and confirmation | kept | FormResponseReviewViewModel.swift | FormResponseReviewViewModelTests, FormFieldUpdateAtomicityTests | done |
-| F3.3 | Copywriter and translator in fourteen localizations | text | w8-forms.json |  | not done: the texts are drafted in the fourteen localizations (forms-strings.md); the copywriter and the translator still have to review them |
+| F3.3 | Copywriter and translator in fourteen localizations | text | w8-forms.json |  | not done: the copy pass (8fdea810) and the language pass (fcfe4847) covered the earlier texts; the texts added after them still need review: formRemember.newField.fromQuestion, formRemember.newField.comesBack, clientRecord.timeline.before, formIndicator.range.note.label, beforeAfter.before, beforeAfter.after, and the export texts in w8-forms-export.json |
 | F7.9 | Drafts apart from sendable forms; title fixes need no version | new | CustomFormDraft.swift, CustomFormDraftRules.swift | CustomFormDraftRulesTests, CustomFormRulesTests | done |
 | F8.3 | Sample answers stay in memory only | new | FormTestRun.swift, FormsHost.swift | FormTestRunTests, FormsHostTests | done |
 | F8.4 | The DEBUG Pro tools stay and never ship | kept | ProTestingUITests.swift | ProTestingUITests | done |
