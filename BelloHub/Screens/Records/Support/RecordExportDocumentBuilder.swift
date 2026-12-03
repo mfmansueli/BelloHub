@@ -61,6 +61,7 @@ struct RecordExportDocumentBuilder {
         for line in health.rememberedLines {
             items.append(.line(label: resolve(line.since(formatters: formatters)), value: line.text))
         }
+        items += health.fields.map(entryItem)
         return Section(heading: resolve("exportRecord.doc.health"), items: items)
     }
 
@@ -178,14 +179,17 @@ struct RecordExportDocumentBuilder {
                 items.append(.line(label: resolve(field.title), value: value))
             }
         }
-        for entry in current.entries() {
-            items.append(.line(label: entry.name, value: entry.value.replacingOccurrences(of: "\n", with: ", ")))
-        }
+        items += current.entries().map(entryItem)
         items += treatment.corrections.map { correctionItem($0, record: record) }
         return Section(
             heading: resolve(LocalizedStringResource("exportRecord.doc.visit", defaultValue: "\(service) · \(date)")),
             items: items
         )
+    }
+
+    /// One of her own fields, as the app reads it: yes and no in words, a number with its unit.
+    private func entryItem(_ entry: RecordFieldEntry) -> RecordExportDocument.Item {
+        .line(label: entry.name, value: RecordEntryText.text(entry, formatters: formatters, locale: formatters.locale))
     }
 
     /// The name of the field a correction changed: a field of its own, one of her template's (by its name on the

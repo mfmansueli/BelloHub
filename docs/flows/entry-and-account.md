@@ -193,7 +193,7 @@ Purpose: everything in her account in one file, made on the iPhone.
 Next step shown: Prepare my export → Save or share - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Clients / Appointments / Treatment records (fixed) | clients.csv, appointments.csv, records.csv, summary.pdf, plus health_forms, consents, patch_tests, reactions, services, products, credentials, messages | yes | 🔧 e5f0d567 | PRIV-04 |
+| Clients / Appointments / Treatment records (fixed) | clients.csv, appointments.csv, records.csv, summary.pdf, plus record_fields, remembered, client_fields, client_field_changes, health_forms, consents, patch_tests, reactions, services, products, credentials, messages | yes | 🔧 e5f0d567 | PRIV-04 |
 | Photos switch | photos in folders per client | yes | ✅ | |
 | Prepare my export | ZIP in a protected temp file | yes | ✅ | |
 | Save or share / Start over | share sheet / discard | yes | ✅ | Deleted when the screen leaves |

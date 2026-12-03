@@ -105,6 +105,34 @@ struct DataExportServiceTests {
         }
     }
 
+    @Test("What she remembers about a client, and her own fields, are read from the vault into the archive")
+    func aboutClientsIsExported() async throws {
+        let repository: any ClientRecordRepository = InMemoryClientRecordRepository()
+        var ana = makeClient(id: makeID(500), name: "Ana Costa")
+        ana.rememberedLines = [RememberedLine(text: "Sentinel-LINE", since: formsNow)]
+        ana.fieldEntries = [makeFieldEntry(value: "Sentinel-FIELD")]
+        _ = try await repository.save(ana)
+        var record = makeRecord(clientID: ana.id)
+        record.fieldEntries = [makeFieldEntry(name: "Skin today", value: "Sentinel-VISIT")]
+        try await repository.save(record)
+        _ = try await repository.save(makeSkinForm())
+        var answer = makeAnswer(reviewedAnswers, clientID: ana.id)
+        answer.fieldUpdates = [FormFieldUpdate(
+            before: makeFieldEntry(value: "Sentinel-BEFORE"), after: makeFieldEntry(value: "Sentinel-AFTER"),
+            at: formsNow
+        )]
+        _ = try await repository.importFormResponse(answer)
+        let service = DataExportService(vault: VaultService(repository: repository), now: { formsNow })
+        let file = try #require(await service.prepare(
+            contents: ExportContents(), locale: Locale(identifier: "en"), profile: nil
+        ))
+        defer { service.discard() }
+        let text = String(bytes: try Data(contentsOf: file.url), encoding: .isoLatin1) ?? ""
+        for sentinel in ["Sentinel-LINE", "Sentinel-FIELD", "Sentinel-VISIT", "Sentinel-BEFORE", "Sentinel-AFTER"] {
+            #expect(text.contains(sentinel), "\(sentinel) is exported")
+        }
+    }
+
     @Test("Her forms, drafts, links and answers are read from the vault into the archive")
     func formsAreExported() async throws {
         let repository: any ClientRecordRepository = InMemoryClientRecordRepository()

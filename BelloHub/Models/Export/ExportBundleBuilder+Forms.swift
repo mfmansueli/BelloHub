@@ -165,12 +165,17 @@ extension ExportBundleBuilder {
     }
 
     private func head(_ response: FormResponse, names: [UUID: String], in snapshot: ExportSnapshot) -> [String] {
-        let form = CustomFormRules.version(response.version, of: response.formID, in: snapshot.customForms)
-            ?? CustomFormRules.currentVersions(of: snapshot.customForms).first { $0.formID == response.formID }
-        return [
-            names[response.clientID] ?? "", form?.title ?? "",
+        [
+            names[response.clientID] ?? "", formTitle(of: response, in: snapshot),
             formatters.number(response.version), formatters.shortDate(response.submittedAt)
         ]
+    }
+
+    /// The title of the version the client answered, or of the form as it is now when that version is not here.
+    func formTitle(of response: FormResponse, in snapshot: ExportSnapshot) -> String {
+        let form = CustomFormRules.version(response.version, of: response.formID, in: snapshot.customForms)
+            ?? CustomFormRules.currentVersions(of: snapshot.customForms).first { $0.formID == response.formID }
+        return form?.title ?? ""
     }
 
     private func sortedResponses(_ snapshot: ExportSnapshot) -> [FormResponse] {

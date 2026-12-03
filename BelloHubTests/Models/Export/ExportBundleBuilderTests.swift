@@ -55,7 +55,7 @@ struct ExportBundleBuilderTests {
         #expect(ana[4] == "VIP")
         #expect(ana[5] == "1", "only the completed visit counts")
         #expect(ana[8] == "fragrance; latex")
-        #expect(ana[11] == "No")
+        #expect(ana[12] == "No")
         let text = table.text
         #expect(text.contains("\"Ana, Costa\""))
         #expect(text.contains("\"Says \"\"hi\"\"\""))
@@ -88,10 +88,11 @@ struct ExportBundleBuilderTests {
 
         // PRIV-04: the account's tables follow the summary, each with its header even when empty.
         #expect(entries.map(\.name) == [
-            "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "health_forms.csv", "consents.csv",
-            "patch_tests.csv", "reactions.csv", "treatment_plans.csv", "services.csv", "products.csv",
-            "credentials.csv", "messages.csv", "forms.csv", "form_questions.csv", "form_ranges.csv", "form_links.csv",
-            "form_answers.csv", "form_results.csv"
+            "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "record_fields.csv", "remembered.csv",
+            "client_fields.csv", "client_field_changes.csv", "health_forms.csv", "consents.csv", "patch_tests.csv",
+            "reactions.csv", "treatment_plans.csv", "services.csv", "products.csv", "credentials.csv", "messages.csv",
+            "forms.csv", "form_questions.csv", "form_ranges.csv", "form_links.csv", "form_answers.csv",
+            "form_results.csv"
         ])
         #expect(entries[3].data == pdf)
         #expect(builder.archiveName().hasPrefix("bellohub-export-20"))
