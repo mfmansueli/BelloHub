@@ -52,17 +52,18 @@ struct BeforeVisitPart<Lines: View>: View {
             }
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                title.font(Typography.bodyStrong)
+                title.font(Typography.calloutStrong)
                 lines
             }
-            .font(Typography.body)
+            .font(Typography.meta)
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
             if !stacks { chevron }
         }
         .foregroundStyle(ink)
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.row)
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
         .contentShape(Rectangle())
     }

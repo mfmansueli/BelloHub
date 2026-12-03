@@ -131,7 +131,7 @@ final class HomeUITests: XCTestCase {
         // Camila's visit starts in half an hour: the appointment's pinned button already opens her record (D127).
         app.tapButton("home.next.open")
         XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "no appointment")
-        XCTAssertTrue(app.element("appointment.beforeYouStart").waitToExist(timeout: 10), "no Before you start part")
+        XCTAssertTrue(app.element("appointment.beforeVisit").waitToExist(timeout: 10), "no summary before the visit")
         XCTAssertTrue(app.buttons["appointment.registerVisitButton"].waitToExist(timeout: 10), "no Register visit")
         app.tapButton("appointment.registerVisitButton")
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")

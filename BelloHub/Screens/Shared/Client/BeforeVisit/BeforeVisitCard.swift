@@ -96,7 +96,7 @@ struct BeforeVisitCard: View {
         return BeforeVisitPart(
             icon: .calendar, title: Text(spoken: title, locale: locale),
             identifier: isLatest ? "\(identifier).last" : "\(identifier).lastRecord",
-            action: onOpenLast.map { open in { open(last) } }, showsChevron: true
+            action: onOpenLast.map { open in { open(last) } }, showsChevron: last.isWritten
         ) {
             Text(verbatim: last.serviceName)
             ForEach(lines(of: last), id: \.self) { line in
@@ -119,7 +119,7 @@ struct BeforeVisitCard: View {
             Text(spoken: LocalizedStringResource(
                 "beforeVisit.more", defaultValue: "See \(hidden) more in About \(firstName)"
             ), locale: locale)
-            .font(Typography.bodyStrong)
+            .font(Typography.metaStrong)
             .foregroundStyle(summary.remember.isEmpty || !showsRemember ? Palette.coralText : Palette.roseText)
             .accessibilityIdentifier("\(identifier).more")
         }

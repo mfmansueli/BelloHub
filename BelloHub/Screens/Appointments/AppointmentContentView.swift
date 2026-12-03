@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// The body of 3.2 Appointment, the one screen about a booking (D127): the client header with Important to know (a tap
-/// opens her record), the visit (day, service, chips, plan), the booking's notices one at a time (D125), the reminder,
-/// "Before you start" while the visit holds its time, her last visit, the visit's extras and the actions, the main one
-/// pinned to the bottom (`AppointmentActionRules`). The other screens of the flow open as sheets or pushes through
-/// `AgendaSheet` and `AgendaRoute`.
+/// The body of 3.2 Appointment, the one screen about a booking (D127): one card with the client, when, what and how it
+/// stands (9C; a tap opens the client's record), the booking's notices one at a time (D125), what to read before it,
+/// the reminder, "Before you start" while the visit holds its time, the visit's extras, Health and consents and the
+/// actions, the main one pinned to the bottom (`AppointmentActionRules`). The other screens of the flow open as sheets
+/// or pushes through `AgendaSheet` and `AgendaRoute`.
 struct AppointmentContentView: View {
     @State private var viewModel: AppointmentViewModel
     @State private var sheet: AgendaSheet?
@@ -96,17 +96,18 @@ struct AppointmentContentView: View {
         let now = viewModel.now()
         let formatters = viewModel.business.formatters(displayLocale: locale)
         return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                ClientSummaryHeader(
-                    name: visit.client.name, clientID: visit.client.id, important: .nothing,
-                    onOpen: { opensClientRecord = .history }, identifier: "appointment.clientRecordLink"
-                )
-                AppointmentTitleBlock(
-                    appointment: visit.appointment, clientID: visit.client.id, plan: viewModel.checklist?.plan,
-                    formatters: formatters, now: now
+            VStack(alignment: .leading, spacing: Spacing.row) {
+                AppointmentTopCard(
+                    client: visit.client, appointment: visit.appointment, isFirstVisit: viewModel.visitsBefore.isEmpty,
+                    plan: viewModel.checklist?.plan, formatters: formatters, now: now,
+                    onOpenClient: { opensClientRecord = .history }
                 )
                 if !AppointmentNotice.ordered(for: visit.appointment).isEmpty { notices(visit, formatters: formatters) }
                 beforeVisit(visit, formatters: formatters, now: now)
+                AppointmentTopDetails(
+                    client: visit.client, appointment: visit.appointment, isFirstVisit: viewModel.visitsBefore.isEmpty,
+                    plan: viewModel.checklist?.plan, formatters: formatters, now: now
+                )
                 AppointmentReminderRow(
                     reminder: viewModel.reminder, formatters: formatters, onConfirmed: viewModel.markClientConfirmed,
                     onMarkSent: viewModel.markReminderSent,
@@ -114,9 +115,13 @@ struct AppointmentContentView: View {
                 )
                 if let checklist = viewModel.checklist, AppointmentDetailRules.showsBeforeYouStart(visit.appointment) {
                     beforeYouStart(checklist, visit: visit, formatters: formatters, now: now)
+                        .padding(.top, Spacing.sm)
                 }
                 AppointmentExtrasCard(appointment: visit.appointment, formatters: formatters)
                 if viewModel.showsNoShowHistory { noShowHistoryRow(visit) }
+                if let checklist = viewModel.checklist {
+                    AppointmentHealthRow(isConsentMissing: checklist.consentSignedAt == nil) { opensHealth = true }
+                }
                 if let layout = viewModel.layout {
                     AppointmentActionsSection(
                         layout: layout, isWorking: viewModel.isWorking, onAction: { perform($0, visit: visit) }

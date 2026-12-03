@@ -30,10 +30,9 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitToExist(timeout: 8))
     }
 
-    /// D127: what Before you start showed sits on the appointment: Important to know as its own card under the client
-    /// header (`BeforeVisitCard`), then the "Before you start" part with the checks, which ends in the way
-    /// into Health and consents.
-    func testBeforeYouStartIsPartOfTheAppointment() {
+    /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the visit's one card
+    /// (`BeforeVisitCard`), and the row into Health and consents, which says a consent is missing.
+    func testWhatMattersBeforeTheVisitIsOnTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         let header = app.buttons["appointment.clientRecordLink"]
@@ -42,21 +41,27 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(important.waitToExist(timeout: 5), "no Important to know card under the header")
         XCTAssertTrue(important.label.contains("Fragrance"), "the card leaves out the allergy: \(important.label)")
         XCTAssertFalse(app.element("appointment.allergyNotice").exists, "the allergy shows twice")
-        let section = app.element("appointment.beforeYouStart")
-        for _ in 0 ..< 4 where !section.exists { app.swipeUp() }
-        XCTAssertTrue(section.waitToExist(timeout: 8), "no Before you start part")
+        XCTAssertTrue(header.label.contains("Ana Costa"), "the visit's card leaves out the client: \(header.label)")
+        let chip = app.staticTexts["appointment.statusChip"]
+        XCTAssertTrue(chip.waitToExist(timeout: 5), "the visit's card has no status")
+        XCTAssertLessThan(chip.frame.maxY, important.frame.minY, "the status is not in the card above the summary")
+        let health = app.buttons["appointment.healthLink"]
+        for _ in 0 ..< 4 where !health.exists { app.swipeUp() }
+        XCTAssertTrue(health.waitToExist(timeout: 8), "no way into Health and consents")
+        XCTAssertTrue(health.label.contains("consent on record"), "a missing consent is not said: \(health.label)")
         XCTAssertFalse(app.element("preVisit.line.patchTest").exists, "a patch-test line with nothing to do")
         app.scrollToAndTap("appointment.healthLink")
         XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "Health and consents did not open")
     }
 
-    /// WORK-15: "No consent on record yet" leads straight to the consent form of Health and consents.
-    func testNoConsentLineOpensTheConsentForm() {
+    /// WORK-15: a missing consent is added from the visit's Health and consents row.
+    func testAMissingConsentIsAddedFromTheVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
-        app.scrollToAndTap("preVisit.action.consent")
+        app.scrollToAndTap("appointment.healthLink")
+        app.scrollToAndTap("health.addConsentButton")
         XCTAssertTrue(app.buttons["consent.closeButton"].waitToExist(timeout: 10), "the consent form did not open")
     }
 

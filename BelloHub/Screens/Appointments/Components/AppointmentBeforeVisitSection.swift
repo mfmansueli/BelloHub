@@ -26,14 +26,14 @@ struct AppointmentBeforeVisitSection: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
+        VStack(alignment: .leading, spacing: Spacing.row) {
             BeforeVisitCard(
                 summary: summary, firstName: firstName, formatters: formatters, now: now,
                 identifier: "appointment.beforeVisit", onOpenAbout: onOpenAbout, onOpenLast: open
             )
             if let unwritten {
                 Button { onNoteVisit(unwritten) } label: {
-                    Label { Text("beforeVisit.noteThatDay") } icon: { Image(icon: .compose) }
+                    Label { Text("beforeVisit.noteThatDay") } icon: { Image(icon: .pencil) }
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("appointment.beforeVisit.noteButton")
@@ -51,7 +51,7 @@ struct AppointmentBeforeVisitSection: View {
                 Text(spoken: LocalizedStringResource(
                     "beforeVisit.answersAppear", defaultValue: "\(firstName)'s answers show here."
                 ), locale: locale)
-                .font(Typography.meta)
+                .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)

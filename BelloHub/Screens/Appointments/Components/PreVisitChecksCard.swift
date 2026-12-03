@@ -5,12 +5,12 @@
 
 import SwiftUI
 
-/// The checks before a visit as lines with an icon: the service against the health form, the health form, the consent
-/// and the patch test. Every line says its meaning in words; the icon and color only repeat it. It informs and never
-/// blocks (D16), and it shows no answer of the health form, only whether a warning applies. With `onRecord`, a missing
-/// consent or patch test offers the step that records it (WORK-15); with `onSendHealthForm` the health-form line offers
-/// to send the form (D62-6, on the line it answers since D127); with `onOpenHealth` the card ends with the way into
-/// Health and consents. A patch-test line that only says the service asks for none is not shown (D127).
+/// What is worth knowing before a visit, in one card (9C): the consent already signed as a row that opens Health and
+/// consents, and above it a line for each thing that asks for her attention (a warning she flagged, the health form,
+/// the patch test) with its step. Every line says its meaning in words; the icon and color only repeat it. It informs
+/// and never blocks (D16), and it shows no answer of the health form, only whether a warning applies. A missing
+/// consent is not a line: the Health and consents row under it says so. A patch-test line that only says the service
+/// asks for none is not shown (D127).
 struct PreVisitChecksCard: View {
     let checklist: PreVisitChecklist
     let serviceName: String
@@ -22,18 +22,19 @@ struct PreVisitChecksCard: View {
     var onSendHealthForm: (() -> Void)?
     /// False while the summary above already offers to send the form (9E): one action, once.
     var showsHealthForm = true
-    /// Opens Health and consents; nil ends the card at its last line.
-    var onOpenHealth: (() -> Void)?
+    /// Opens Health and consents, from the signed consent.
+    var onOpenHealth: () -> Void = {}
     @Environment(\.locale) private var locale
 
+    /// Nothing to show: the part has no card.
+    var isEmpty: Bool { lines.isEmpty && checklist.consentSignedAt == nil }
+
     private enum Tone {
-        case good
         case warning
         case neutral
 
         var foreground: Color {
             switch self {
-            case .good: Palette.sageText
             case .warning: Palette.amberText
             case .neutral: Palette.ink2
             }
@@ -41,7 +42,6 @@ struct PreVisitChecksCard: View {
 
         var icon: Icon {
             switch self {
-            case .good: .check
             case .warning: .alert
             case .neutral: .info
             }
@@ -83,11 +83,10 @@ struct PreVisitChecksCard: View {
                 .accessibilityIdentifier("preVisit.line.\(line.id)")
                 if let action = line.action { actionButton(action) }
             }
-            if let onOpenHealth { openHealthLink(onOpenHealth) }
+            if let signed = checklist.consentSignedAt { consentRow(signed) }
         }
         .padding(.horizontal, Spacing.md)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-        .overlay { RoundedRectangle(cornerRadius: Radius.tile, style: .continuous).strokeBorder(Palette.hairline) }
+        .belloCard()
         // A container: without it the card's identifier replaces each line's and each button's own (WORK-15's
         // "Add consent" answered as preVisit.checks).
         .accessibilityElement(children: .contain)
@@ -99,9 +98,7 @@ struct PreVisitChecksCard: View {
         switch action {
         case .record(let start):
             if let onRecord {
-                Button { onRecord(start) } label: {
-                    Text(start == .consent ? "health.consent.add" : "health.patch.record")
-                }
+                Button { onRecord(start) } label: { Text("health.patch.record") }
                 .buttonStyle(.belloLink)
                 .padding(.leading, 20 + Spacing.row)
                 .accessibilityIdentifier("preVisit.action.\(start.rawValue)")
@@ -116,19 +113,29 @@ struct PreVisitChecksCard: View {
         }
     }
 
-    private func openHealthLink(_ open: @escaping () -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
-            Button(action: open) { Text("appointment.openHealth") }
-                .buttonStyle(.belloLink)
-                .accessibilityIdentifier("appointment.healthLink")
+    @ViewBuilder
+    private func consentRow(_ signed: Date) -> some View {
+        if !lines.isEmpty { Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true) }
+        Button(action: onOpenHealth) {
+            ListRowContent(title: Text("consent.title.edit"), accessories: [.chevron]) {
+                IconTile(icon: .shield, tint: .sage)
+            } details: {
+                Text(spoken: LocalizedStringResource(
+                    "health.consent.signedOn", defaultValue: "Signed · \(formatters.recentDate(signed, now: now))"
+                ), locale: locale)
+            }
+            .padding(.vertical, Spacing.row)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("preVisit.line.consent")
     }
 
     // MARK: - Lines
 
     private var lines: [Line] {
-        [contraindicationLine, showsHealthForm ? healthFormLine : nil, consentLine, patchTestLine].compactMap { $0 }
+        [contraindicationLine, showsHealthForm ? healthFormLine : nil, patchTestLine].compactMap(\.self)
     }
 
     private var contraindicationLine: Line? {
@@ -155,26 +162,18 @@ struct PreVisitChecksCard: View {
         }
     }
 
-    private var healthFormLine: Line {
+    /// Only when there is something to do about it: a form signed, or missing with nothing to send yet, is on Health
+    /// and consents.
+    private var healthFormLine: Line? {
         let send: LineAction? = onSendHealthForm == nil ? nil : .sendHealthForm
         guard let signed = checklist.healthFormSignedAt else {
-            return Line(id: "healthForm", tone: .neutral, text: Text("preVisit.form.none"), action: send)
+            return send.map { Line(id: "healthForm", tone: .neutral, text: Text("preVisit.form.none"), action: $0) }
         }
+        guard checklist.healthFormReviewDue else { return nil }
         let date = formatters.recentDate(signed, now: now)
-        if checklist.healthFormReviewDue {
-            return Line(id: "healthForm", tone: .warning, text: text(
-                "preVisit.form.due", "Health form filled in \(date). It is time to ask for a review."
-            ), action: send)
-        }
-        return Line(id: "healthForm", tone: .good, text: text("preVisit.form.signed", "Health form filled in \(date)."))
-    }
-
-    private var consentLine: Line {
-        guard let signed = checklist.consentSignedAt else {
-            return Line(id: "consent", tone: .neutral, text: Text("preVisit.consent.none"), action: .record(.consent))
-        }
-        let date = formatters.recentDate(signed, now: now)
-        return Line(id: "consent", tone: .good, text: text("preVisit.consent.signed", "Consent signed \(date)."))
+        return Line(id: "healthForm", tone: .warning, text: text(
+            "preVisit.form.due", "Health form filled in \(date). It is time to ask for a review."
+        ), action: send)
     }
 
     private var patchTestLine: Line? {

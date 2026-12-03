@@ -14,6 +14,11 @@ struct BeforeVisitSummary: Equatable, Sendable {
         /// The last visit has nothing written.
         case unwritten(Appointment)
 
+        /// There is something to read that day.
+        var isWritten: Bool {
+            if case .written = self { true } else { false }
+        }
+
         var date: Date {
             switch self {
             case .written(let visit): visit.visitDate.date

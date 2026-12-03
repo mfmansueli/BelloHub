@@ -106,7 +106,7 @@ extension PrototypeShotsUITests {
         }
         walk(Self.home) { screen in
             screen.tap("home.next.open")
-            screen.shot("AD-13", bringing: "appointment.beforeYouStart")
+            screen.shot("AD-13", bringing: "appointment.healthLink")
         }
         walk(Self.appointments) { screen in
             screen.tap("debugAppointments.upcoming")

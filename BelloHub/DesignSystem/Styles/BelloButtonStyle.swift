@@ -14,7 +14,8 @@ import SwiftUI
 /// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
 ///    border. The hero's one main button (`.belloOnHeroPrimary`, Home's Open) is the primary level in white (9A).
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
-///    text only in `roseText`, for light actions (See all, Skip, Not now, links).
+///    text only in `roseText`, for light actions (See all, Skip, Not now, links); red with `role: .destructive`, where
+///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.
 /// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
 ///    opens the confirmation); `.belloDestructiveConfirm` is the prominent red glass of the final confirmation only.
 ///
@@ -213,7 +214,7 @@ extension BelloButtonStyle {
             switch variant {
             case .primary: Palette.onAction
             case .secondary, .chip: Palette.ink
-            case .tertiary, .link: Palette.roseText
+            case .tertiary, .link: configuration.role == .destructive ? Palette.coralText : Palette.roseText
             case .onHero: HeroPalette.ink
             case .onHeroPrimary: HeroPalette.onAction
             case .destructive: Palette.coralText
