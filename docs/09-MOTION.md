@@ -9,7 +9,7 @@ You cannot play the prototype outside the design tool, so this file is the full 
 1. **One easing for nearly everything:** ease-out quint, `cubic-bezier(0.22, 1, 0.36, 1)`. Fast start, long soft landing.
 2. **One soft overshoot** `cubic-bezier(0.30, 1.25, 0.50, 1)` only for the success circle (and the switch knob, which is the system's own).
 3. **Durations 180–560 ms.** Longer only for ambient loops.
-4. Motion answers an **action** (press, open, confirm) or the **arrival** of a screen. Ambient motion is limited to the Home "next up" hero glow and the unread dot.
+4. Motion answers an **action** (press, open, confirm) or the **arrival** of a screen. Ambient motion is limited to the mist behind Home and the client's record (D164), the Home "next up" hero glow and the unread dot.
 5. **Reduce Motion** removes movement, loops and overshoot (§6). Reduce Transparency removes blur.
 6. Never animate layout-heavy lists (use opacity/offset/scale on fixed-size views). 60 fps on an iPhone 12-class device is the bar.
 
@@ -59,6 +59,7 @@ The graphite hero card carries two slow-moving glows and one sheen.
 - Mist (added 2026-10-11 at the owner's request): on the Home "next up" card a third, fainter orange radial cloud (16 % peak) wanders on its own path (19 s across, 13 s up and down, 9 s breathing, ±28 % and ±22 % of the card). Same limits as the drift; it freezes in place when the 60 s end. The text on the card is measured where the mist and the orange glow overlap.
 - Sheen: a 34 %-wide diagonal highlight (−18° skew, white at 11 % opacity in the middle) that crosses the card **once**, 1.5 s, delay 0.55 s, with the same strength from edge to edge, when the screen first appears and each time Home is chosen again in the tab bar (`HeroSheen`, `tabVisits`; not when coming back from a screen of the same tab).
 - Limits (deliberate refinements for battery and calm): run the glow only while the card is on screen and the scene is active; stop the drift, where it is, after 60 s on screen (each time the screen shows again it moves for another 60 s, from where it stopped: `AmbientClock`); at most one hero animates at a time; no glow with Low Power Mode or Reduce Motion (static gradient instead).
+- On Home the hero stands on the mist of the whole screen (`MistBackdrop`, D162). The mist stands still with Reduce Motion, in Low Power Mode, in pictures and while the app is not active.
 
 ### 3.8 Unread dot (`m-dot`)
 A 8 pt rose dot with an expanding ring (box-shadow 0 → 8 pt, opacity 0.6 → 0) every 2.5 s. Used on `Home` ("Next up" label), `Onb-1-Welcome` and the Alerts tab indicator (the system tab badge is static; the in-screen dot pulses). **Pulse budget (decided 2026-11-26, WCAG 2.2.2):** the dot carries information, so it pulses at most twice (5 s) after it appears, then rests; never with Reduce Motion, Low Power Mode or in UI tests (`UnreadPulse`, `UnreadDot`, `AccessibilityMotionTests`). The hero glow is a decorative background, not information, and keeps its 60 s limit.
@@ -121,9 +122,9 @@ still used only by the success circle.
 `.motionNumber(value, countsDown:)`: `.contentTransition(.numericText(countsDown:))` plus `.animation(ease(0.3), value:)`.
 It animates only when the value changes: the first text a view shows is never animated from zero (the arrival handles
 that) and an unchanged value stays still. Reduce Motion: `.contentTransition(.opacity)` with `easeOut(0.2)`. Used on the
-Home counters (`HomeCountRow`), the "in 1 h 20 min" countdown (counts down) and the time of the next-visit card, "x left"
+counts of Home's "To sort out" (`HomeCountRow`), the "in 1 h 20 min" countdown (counts down) and the time of the next-visit card, "x left"
 of the rest of today, the week-glance tiles (`InsightTile`) and day counts (the bar glides with `motionSettle`), the Clients
-count and the "not back" strip, the follow-up filter counts and "set aside" count, the registration counter, the import
+count and the "not back" strip, the follow-up "set aside" count, the registration counter, the import
 plan figures, the session-plan steppers, the duration of New appointment and the Continue button of the Plan screen
 (monthly to yearly). Not in the treatment flow's steps.
 
@@ -134,10 +135,12 @@ and leaves with a fade and a slide (`.opacity` combined with `.move(edge: .top)`
 never for the first list a view sees, never when the `context` changes (another day, another filter: it is another
 list), never when more than 12 identities change at once (a sync or an import), and a reorder alone only in a list of at
 most 60. Reduce Motion: a 0.2 s crossfade; UI tests: instant. VoiceOver: when rows left, a `LayoutChanged` notification
-is posted so the focus never stays on a row that is gone. Where: Home (hero, Today, rest of today, reach-out), Alerts and
+is posted so the focus never stays on a row that is gone. Where: Home (hero, the line of today, To sort out, the offer), Alerts and
 inbox cards, the follow-up queue (snooze, dismiss, mark as sent, restore), the waitlist, the calendar day (timeline and
 agenda list), the week (grid and list), and the Clients `List` (add and delete, with the list's own row animation under
 the same curve; search, filters and loads are other contexts).
+
+A line that opens in place (Home's visit to close, the notices behind "+2") grows with `motionSettle` and its new part fades in.
 
 ### 8.3 Confirmations you can feel
 `SuccessSeal` (unchanged: pop 0.62 s with the soft overshoot after 0.1 s, check drawn in 0.5 s after 0.38 s, one ring,

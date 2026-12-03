@@ -7,7 +7,8 @@ import SwiftUI
 
 /// The one hero card of Home (D162): the visit that is happening or comes next. When, the time, who and what, chips
 /// only when there is something to say, and what to read before it. A tap opens the visit; what she does next is in
-/// the round actions under it (`HomeActionRow`).
+/// the round actions under it (`HomeActionRow`). At the accessibility sizes there is no card: the words stand on the mist,
+/// without the face, because the card's insets take the width a long word needs.
 struct HomeNextVisitCard: View {
     let moment: HomeMoment
     let visit: AgendaDigest.Visit
@@ -16,34 +17,51 @@ struct HomeNextVisitCard: View {
     /// What to read before it (`BeforeVisitSummary`); nil until read, and then the card shows no line.
     var summary: BeforeVisitSummary?
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var isOnHero: Bool { !dynamicTypeSize.isAccessibilitySize }
+    private var ink: Color { isOnHero ? HeroPalette.ink : Palette.ink }
+    private var ink2: Color { isOnHero ? HeroPalette.ink2 : Palette.ink2 }
 
     private var appointment: Appointment { visit.appointment }
 
     var body: some View {
-        HeroCard(isAnimated: true, padding: Spacing.gutter) {
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
-                    VStack(alignment: .leading, spacing: Spacing.row) {
-                        when
-                        who
-                        chips
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.belloRow)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("home.next.client")
-                .rotorStop(HomeRotorEntries.stopID(appointment.id))
-                if let summary {
-                    HomeNextVisitSummary(
-                        appointmentID: appointment.id, summary: summary, showsLastTime: moment.showsLastTime,
-                        formatters: formatters
-                    )
+        Group {
+            if isOnHero {
+                HeroCard(isAnimated: true, padding: Spacing.gutter) { content }
+            } else {
+                VStack(spacing: Spacing.row) {
+                    content
+                    Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
                 }
             }
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("home.next")
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
+                VStack(alignment: .leading, spacing: Spacing.row) {
+                    when
+                    who
+                    chips
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("home.next.client")
+            .rotorStop(HomeRotorEntries.stopID(appointment.id))
+            if let summary {
+                HomeNextVisitSummary(
+                    appointmentID: appointment.id, summary: summary, showsLastTime: moment.showsLastTime,
+                    isOnHero: isOnHero, formatters: formatters
+                )
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Parts
@@ -52,12 +70,12 @@ struct HomeNextVisitCard: View {
         VStack(alignment: .leading, spacing: 0) {
             label
                 .font(Typography.metaStrong)
-                .foregroundStyle(HeroPalette.ink2)
+                .foregroundStyle(ink2)
                 .fixedSize(horizontal: false, vertical: true)
                 .motionNumber(moment.minutesUntil, countsDown: true)
             Text(verbatim: formatters.time(appointment.startsAt))
-                .font(Typography.title)
-                .foregroundStyle(HeroPalette.ink)
+                .font(isOnHero ? Typography.moment : Typography.title)
+                .foregroundStyle(ink)
                 .motionNumber(appointment.startsAt)
         }
         .multilineTextAlignment(.leading)
@@ -91,24 +109,24 @@ struct HomeNextVisitCard: View {
 
     private var who: some View {
         HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: visit.clientName, ownerID: appointment.clientID, size: 60)
+            if isOnHero { PhotoAvatar(name: visit.clientName, ownerID: appointment.clientID, size: 60) }
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: visit.clientName)
                     .font(Typography.emphasis)
-                    .foregroundStyle(HeroPalette.ink)
+                    .foregroundStyle(ink)
                 Text(
                     verbatim: "\(appointment.serviceName) · \(formatters.minutes(appointment.totalMinutes))",
                     spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
                     locale: locale
                 )
                     .font(Typography.meta)
-                    .foregroundStyle(HeroPalette.ink2)
+                    .foregroundStyle(ink2)
             }
             .multilineTextAlignment(.leading)
             .frame(maxWidth: .infinity, alignment: .leading)
             Image(icon: .forward)
                 .iconFont(14, weight: .semibold)
-                .foregroundStyle(HeroPalette.ink2)
+                .foregroundStyle(ink2)
                 .accessibilityHidden(true)
         }
     }
@@ -132,10 +150,10 @@ struct HomeNextVisitCard: View {
             spoken: LocalizedStringResource("home.next.until", defaultValue: "until \(end)"), locale: locale
         )
             .font(Typography.caption)
-            .foregroundStyle(HeroPalette.ink)
+            .foregroundStyle(ink)
             .padding(.horizontal, Spacing.row)
             .frame(minHeight: 26)
-            .background(HeroPalette.raised, in: Capsule())
-            .overlay { Capsule().strokeBorder(HeroPalette.raisedEdge, lineWidth: 1) }
+            .background(isOnHero ? HeroPalette.raised : Palette.neutralWash, in: Capsule())
+            .overlay { if isOnHero { Capsule().strokeBorder(HeroPalette.raisedEdge, lineWidth: 1) } }
     }
 }

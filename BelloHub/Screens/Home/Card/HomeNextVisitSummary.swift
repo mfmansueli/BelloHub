@@ -12,6 +12,8 @@ struct HomeNextVisitSummary: View {
     let appointmentID: UUID
     let summary: BeforeVisitSummary
     let showsLastTime: Bool
+    /// False at the accessibility sizes, where there is no card.
+    let isOnHero: Bool
     let formatters: Formatters
 
     @Environment(\.locale) private var locale
@@ -42,7 +44,7 @@ struct HomeNextVisitSummary: View {
         layout {
             Image(icon: summary.startsWithAlert ? .alert : .user)
                 .iconFont(15, weight: .semibold)
-                .foregroundStyle(ink)
+                .foregroundStyle(iconInk)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
@@ -59,24 +61,24 @@ struct HomeNextVisitSummary: View {
 
     /// With a bar in the clients' color (D158) at its start.
     private func lastTime(_ words: String) -> some View {
-        Text(spoken: words, locale: locale)
-            .font(Typography.meta)
-            .foregroundStyle(HeroPalette.ink2)
-            .multilineTextAlignment(.leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.leading, Spacing.row)
-            .overlay(alignment: .leading) {
-                Capsule().fill(IconTile.Area.clients.icon).frame(width: Self.barWidth)
-                    // The hero is dark in both appearances.
-                    .environment(\.colorScheme, .dark)
-            }
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text("home.next.lastTime")
+                .font(Typography.metaStrong)
+                .foregroundStyle(isOnHero ? HeroPalette.clients : Palette.ink2)
+            Text(spoken: words, locale: locale)
+                .font(Typography.meta)
+                .foregroundStyle(ink)
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.leading, Spacing.row)
+        .overlay(alignment: .leading) {
+            Capsule().fill(isOnHero ? HeroPalette.clients : IconTile.Area.clients.icon).frame(width: Self.barWidth)
+        }
     }
 
     private var lastLine: String? {
-        guard showsLastTime else { return nil }
-        return summary.lastWords(in: locale, list: formatters.list).map {
-            LocalizedStringResource("beforeVisit.lastTime.words", defaultValue: "Last time: \($0)").resolved(in: locale)
-        }
+        showsLastTime ? summary.lastWords(in: locale, list: formatters.list) : nil
     }
 
     /// At the accessibility sizes the icon goes over the words, as in `InlineNotice`: beside them it takes the width a
@@ -87,5 +89,10 @@ struct HomeNextVisitSummary: View {
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
     }
 
-    private var ink: Color { summary.startsWithAlert ? HeroPalette.alert : HeroPalette.ink }
+    private var ink: Color { isOnHero ? HeroPalette.ink : Palette.ink }
+
+    private var iconInk: Color {
+        guard summary.startsWithAlert else { return ink }
+        return isOnHero ? HeroPalette.alert : Palette.coralText
+    }
 }

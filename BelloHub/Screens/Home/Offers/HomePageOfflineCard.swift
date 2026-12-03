@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The first-day card of Home (HOME-01, D115): her booking page is not online yet. With her link saved, one tap puts it
 /// online here; without one, the card says the link is missing and opens Booking page; after a failed publish it opens
-/// Booking page, which says why. Secondary: "New appointment" above it is Home's one primary action (BTN-1).
+/// Booking page, which says why.
 struct HomePageOfflineCard: View {
     let step: HomePageOffer.Step
     let onGoOnline: () -> Void
@@ -16,8 +16,7 @@ struct HomePageOfflineCard: View {
     var body: some View {
         HomeOfferCard(
             icon: step == .failed ? .alert : .globe, area: .agenda, title: Text("home.pageOffline.title"),
-            message: Text(message), messageColor: step == .failed ? Palette.coralText : Palette.ink2,
-            identifier: "home.pageOffline"
+            message: Text(message), isAlert: step == .failed, identifier: "home.pageOffline"
         ) {
             button.buttonStyle(.belloLink)
         }

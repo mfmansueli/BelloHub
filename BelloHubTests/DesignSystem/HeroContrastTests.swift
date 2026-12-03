@@ -80,6 +80,14 @@ struct HeroContrastTests {
         }
     }
 
+    @Test("\"Last time\" reads in the clients' color at every point of the surface (Home's card, D162)")
+    func heroClientsOnTheSurface() {
+        for point in Self.worstPoints {
+            let ratio = ContrastRatio.between(UIColor(HeroPalette.clients), point.color)
+            #expect(ratio >= 4.5, "hero clients on \(point.name) is \(ratio):1")
+        }
+    }
+
     @Test("Secondary hero text reaches 4.5:1 at every point of the surface")
     func heroInk2MeetsAA() {
         for point in Self.worstPoints {

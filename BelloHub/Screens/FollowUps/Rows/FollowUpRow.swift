@@ -1,14 +1,14 @@
 //
-//  FollowUpRowCard.swift
+//  FollowUpRow.swift
 //  BelloHub
 //
 
 import SwiftUI
 
 /// One client in the follow-up queue (routine-a items 5, 6 and 12): her name, then every reason she is here, each with
-/// why (in plain words), where its message stands and its actions. Several reasons of one client share the card, so
-/// nothing is lost by grouping; the first is the most urgent.
-struct FollowUpRowCard: View {
+/// why (in plain words), where its message stands once she opened it, and its actions. On the page, with no card.
+/// Several reasons of one client share the row, so nothing is lost by grouping; the first is the most urgent.
+struct FollowUpRow: View {
     let row: FollowUpQueue.Row
     let formatters: Formatters
     /// True in the "Set aside" section: each reason offers "Bring back" instead of its actions.
@@ -21,50 +21,58 @@ struct FollowUpRowCard: View {
     let onRestore: (FollowUpItem) -> Void
     let onFinishClosing: (FollowUpItem) -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     private var text: FollowUpReasonText { FollowUpReasonText(formatters: formatters) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             PersonRow(name: row.client.name, person: .client(row.client.id), titleIsHeader: true) {
-                EmptyView()
+                words(row.primary)
             }
             VStack(alignment: .leading, spacing: Spacing.md) {
-                ForEach(Array(row.items.enumerated()), id: \.element.id) { index, item in
-                    if index > 0 { Divider().overlay(Palette.hairline) }
-                    itemView(item)
+                controls(row.primary)
+                ForEach(row.items.dropFirst()) { item in
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
+                        words(item)
+                        controls(item)
+                    }
                 }
             }
+            // Under the words, as the name is; at the accessibility sizes the picture is over them.
+            .padding(.leading, dynamicTypeSize.isAccessibilitySize ? 0 : PersonRowMetrics.picture + PersonRowMetrics.gap)
+            .padding(.bottom, Spacing.md)
         }
-        .padding(.horizontal, Spacing.md)
-        .padding(.bottom, Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("followUps.row.\(row.client.id.uuidString)")
     }
 
     // MARK: - One reason
 
-    private func itemView(_ item: FollowUpItem) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(spoken: text.why(item.reason), locale: formatters.locale)
-                .font(Typography.meta).foregroundStyle(Palette.ink)
+    @ViewBuilder
+    private func words(_ item: FollowUpItem) -> some View {
+        Text(spoken: text.why(item.reason), locale: formatters.locale)
+            .font(Typography.meta).foregroundStyle(Palette.ink2)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("followUps.reason.\(item.occurrence)")
+        // Ready to send is the normal state, and its button says it. A reason that opens no chat has no message.
+        if !item.kind.messageTemplates.isEmpty, item.delivery != .readyToSend {
+            Label { Text(verbatim: text.delivery(item.delivery)) } icon: { Image(icon: deliveryIcon(item)) }
+                .font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("followUps.reason.\(item.occurrence)")
-            // A reason that opens no chat has no message to report.
-            if !item.kind.messageTemplates.isEmpty {
-                Label { Text(verbatim: text.delivery(item.delivery)) } icon: { Image(icon: deliveryIcon(item)) }
-                    .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("followUps.delivery.\(item.occurrence)")
-            }
-            if isSetAside {
-                Button { onRestore(item) } label: { Text("followUpQueue.action.restore") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("followUps.restore.\(item.occurrence)")
-            } else {
-                actions(item)
-            }
+                .accessibilityIdentifier("followUps.delivery.\(item.occurrence)")
+        }
+    }
+
+    @ViewBuilder
+    private func controls(_ item: FollowUpItem) -> some View {
+        if isSetAside {
+            Button { onRestore(item) } label: { Text("followUpQueue.action.restore") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("followUps.restore.\(item.occurrence)")
+        } else {
+            actions(item)
         }
     }
 
@@ -108,6 +116,7 @@ struct FollowUpRowCard: View {
                     .iconFont(20, weight: .regular)
                     .foregroundStyle(Palette.ink2)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+                    .background(Palette.neutralWash, in: Circle())
             }
             .accessibilityLabel(Text("followUpQueue.action.more"))
             // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).

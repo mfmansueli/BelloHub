@@ -9,13 +9,20 @@ import SwiftUI
 struct HomeLoadingView<Actions: View>: View {
     @ViewBuilder let actions: Actions
 
-    private static var cardHeight: CGFloat { 190 }
-    private static var lineHeight: CGFloat { 64 }
+    /// When, the time and who: the card's three parts.
+    private static var whenSize: CGSize { CGSize(width: 164, height: 26) }
+    private static var timeSize: CGSize { CGSize(width: 136, height: 58) }
+    private static var whoHeight: CGFloat { 70 }
+    private static var lineHeight: CGFloat { 56 }
 
     var body: some View {
         VStack(spacing: Spacing.lg) {
             // One element, so VoiceOver does not walk empty rectangles.
-            Skeleton(height: Self.cardHeight, cornerRadius: Radius.hero)
+            VStack(alignment: .leading, spacing: Spacing.row) {
+                Skeleton(height: Self.whenSize.height).frame(width: Self.whenSize.width)
+                Skeleton(height: Self.timeSize.height).frame(width: Self.timeSize.width)
+                Skeleton(height: Self.whoHeight, cornerRadius: Radius.card)
+            }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(Text("scheduling.loading"))
                 .accessibilityIdentifier("home.loading")

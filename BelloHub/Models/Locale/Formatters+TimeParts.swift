@@ -11,7 +11,7 @@ extension Formatters {
         let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: timeZone).hour().minute()
         var clock = ""
         var period = ""
-        let formatted = date.formatted(style.attributed)
+        let formatted = date.formatted(style.attributedStyle)
         for run in formatted.runs {
             let text = String(formatted.characters[run.range])
             if run.dateField == .amPM { period += text } else { clock += text }

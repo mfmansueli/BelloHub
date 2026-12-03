@@ -190,6 +190,22 @@
    {
     "*": "الأوقات المتاحة: %lld"
    }
+  ],
+  [
+   "home.next.lastTime",
+   "Home card, ten minutes before a visit: title over what was written on the client's last visit.",
+   "Last time",
+   "Última vez",
+   "Última vez",
+   "Última vez",
+   "Última vez",
+   "Ultima volta",
+   "Dernière fois",
+   "Letztes Mal",
+   "Son sefer",
+   "Terakhir kali",
+   "पिछली बार",
+   "آخر مرة"
   ]
  ]
 }

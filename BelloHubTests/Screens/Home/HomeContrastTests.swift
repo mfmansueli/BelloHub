@@ -35,13 +35,19 @@ struct HomeContrastTests {
         // Words on the mist are `MistContrastTests`'; these are what sits on a surface of its own there.
         ContrastPair(name: "offer links: roseDeepText on the surface", foreground: Palette.roseDeepText,
                      background: Palette.surface, minimum: 4.5),
-        ContrastPair(name: "failed page offer: coralText on the surface", foreground: Palette.coralText,
+        ContrastPair(name: "counts and the until chip: ink on neutralWash", foreground: Palette.ink,
+                     background: Palette.neutralWash, minimum: 4.5),
+        ContrastPair(name: "second link of an offer: ink on the surface", foreground: Palette.ink,
                      background: Palette.surface, minimum: 4.5),
         ContrastPair(name: "more notices: ink on roundFill", foreground: Palette.ink,
                      background: Palette.roundFill, minimum: 4.5)
     ]
 
     private static let parts: [ContrastPair] = [
+        ContrastPair(name: "more of a follow-up: ink2 on neutralWash", foreground: Palette.ink2,
+                     background: Palette.neutralWash, minimum: 3),
+        ContrastPair(name: "failed page offer's mark: coralText on coralBg", foreground: Palette.coralText,
+                     background: Palette.coralBg, minimum: 3),
         ContrastPair(name: "chevrons: ink3 on the surface", foreground: Palette.ink3,
                      background: Palette.surface, minimum: 3)
     ]

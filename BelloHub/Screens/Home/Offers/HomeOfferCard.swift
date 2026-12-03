@@ -11,14 +11,15 @@ struct HomeOfferCard<Links: View>: View {
     let area: IconTile.Area
     let title: Text
     let message: Text
-    var messageColor = Palette.ink2
+    /// Something failed: the tile says so in coral.
+    var isAlert = false
     /// On the whole card; the title and the message take `.title` and `.message`.
     let identifier: String
     @ViewBuilder let links: Links
 
     var body: some View {
         IconBesideText {
-            IconTile(icon: icon, area: area)
+            IconTile(icon: icon, area: area, isDestructive: isAlert)
         } words: {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 title
@@ -29,7 +30,7 @@ struct HomeOfferCard<Links: View>: View {
                     .accessibilityIdentifier("\(identifier).title")
                 message
                     .font(Typography.meta)
-                    .foregroundStyle(messageColor)
+                    .foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("\(identifier).message")
                 FlowLayout(spacing: Spacing.lg, lineSpacing: 0, wrapsLongChildren: true) { links }

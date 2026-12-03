@@ -22,9 +22,7 @@ struct HomeTodayTimeline: View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(
                 "home.rest.title",
-                trailing: .action(Text(LocalizedStringResource(
-                    "home.rest.left", defaultValue: "\(left) left"
-                ).localized(in: locale)), identifier: "home.rest.left", perform: onOpenDay),
+                trailing: .control(AnyView(count)),
                 placement: .inline
             )
             // The count rolls to its new value; the title never changes, so only the count moves.
@@ -39,5 +37,21 @@ struct HomeTodayTimeline: View {
                     .accessibilityIdentifier("home.rest.seeAll")
             }
         }
+    }
+
+    private var count: some View {
+        Button(action: onOpenDay) {
+            HStack(spacing: Spacing.sm) {
+                Text(LocalizedStringResource("home.rest.left", defaultValue: "\(left) left").localized(in: locale))
+                    .font(Typography.meta)
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(icon: .forward).iconFont(14, weight: .semibold).accessibilityHidden(true)
+            }
+            .foregroundStyle(Palette.ink2)
+            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget, alignment: .trailing)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityIdentifier("home.rest.left")
     }
 }

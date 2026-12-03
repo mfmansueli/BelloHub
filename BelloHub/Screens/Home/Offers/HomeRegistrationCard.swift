@@ -23,6 +23,7 @@ struct HomeRegistrationCard: View {
             Button(action: onSeePlans) { Text("registration.nudge.seePlans") }
                 .accessibilityIdentifier("home.registrationCard.plansButton")
             Button(action: onDismiss) { Text("registration.nudge.notNow") }
+                .buttonStyle(.belloQuietLink)
                 .accessibilityIdentifier("home.registrationCard.dismissButton")
         }
         .buttonStyle(.belloLink)

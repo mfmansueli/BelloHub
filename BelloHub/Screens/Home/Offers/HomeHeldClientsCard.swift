@@ -26,8 +26,10 @@ struct HomeHeldClientsCard: View {
             Button(action: onSeePlans) { Text("registration.nudge.seePlans") }
                 .accessibilityIdentifier("home.heldClientsCard.plansButton")
             Button(action: onSeeRequests) { Text(seeRequests) }
+                .buttonStyle(.belloQuietLink)
                 .accessibilityIdentifier("home.heldClientsCard.requestsButton")
             Button(action: onDismiss) { Text("registration.nudge.notNow") }
+                .buttonStyle(.belloQuietLink)
                 .accessibilityIdentifier("home.heldClientsCard.dismissButton")
         }
         .buttonStyle(.belloLink)

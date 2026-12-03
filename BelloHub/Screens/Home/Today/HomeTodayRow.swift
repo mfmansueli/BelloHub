@@ -13,6 +13,7 @@ struct HomeTodayRow: View {
     let formatters: Formatters
     let isLast: Bool
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var appointment: Appointment { visit.appointment }
 
@@ -24,7 +25,12 @@ struct HomeTodayRow: View {
                 day: parts.clock, month: parts.period, date: time,
                 dot: appointment.status.holdsTime ? .area(.agenda) : .quiet, isLast: isLast, isTime: true
             ) {
-                words
+                words.overlay(alignment: .bottom) {
+                    // One column at the accessibility sizes: `TimelineRow` draws its own.
+                    if !isLast, !dynamicTypeSize.isAccessibilitySize {
+                        Rectangle().fill(Palette.hairline).frame(height: 1).offset(y: Spacing.md)
+                    }
+                }
             }
             .contentShape(Rectangle())
         }
@@ -65,5 +71,6 @@ struct HomeTodayRow: View {
         }
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
