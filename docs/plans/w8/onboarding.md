@@ -24,7 +24,7 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 | 15BR1 | Suggestions of esthetician in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR1, ServiceCatalogTests (the board list, word for word) | done |
 | 15BR2 | Suggestions of hair in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR2, ServiceCatalogTests (the board list, word for word) | done |
 | 15BR3 | Suggestions of lash in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR3, ServiceCatalogTests (the board list, word for word) | done |
-| 15BR4 | Suggestions of nail in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR4, ServiceCatalogTests (the board list, word for word) | done |
+| 15BR4 | Suggestions of nail in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR4, ServiceCatalogTests (the board list, word for word). Stays different: a long name takes two lines, because the row keeps room for the pencil | done |
 | 15BR5 | Suggestions of makeup in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR5, ServiceCatalogTests (the board list, word for word) | done |
 | 15BR6 | Suggestions of tattoo in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR6, ServiceCatalogTests (the board list, word for word) | done |
 | 15BR7 | Suggestions of barber in BR (pt-BR) | new | service-markets.json, ServicesStepView.swift | board-15BR7, ServiceCatalogTests (the board list, word for word) | done |
@@ -131,3 +131,5 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 - **15G:** the phone number is the test account's.
 - **15L:** the toast names no country, and service names follow the app's language.
 - **15N:** icons stop growing at the AX3 text size, as everywhere in the app.
+- **15BR4:** a long name takes two lines, because the row keeps room for the pencil.
+- **Very large text:** a long German title can be smaller than the line under it, so that its words stay whole.
