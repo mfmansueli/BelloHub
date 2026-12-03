@@ -840,7 +840,7 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 `scripts/check-professions.sh` checks the country words, *detox*, the gendered names, *diagnostic*, and the tr, id and ar words.
 No native person has reviewed the names; every file stays `needs_review`.
 
-### 4.13 Forms and Records, wave 8 (LANG-33 to LANG-37, translator, decided 2026-12-03)
+### 4.13 Forms and Records, wave 8 (LANG-33 to LANG-39, translator, decided 2026-12-03)
 
 **LANG-33: the health form has one word per language, in the app and on the web.** *Ficha*, *scheda* and *fiche* are the
 client's record or the visit's record, so a form never uses them:
@@ -917,7 +917,16 @@ client address of §1 (de *Sie / Ihre*, id *Anda*, tr *siz*).
 - pt-PT says *à hora*; *na hora* is pt-BR. hi *अपॉइंटमेंट बुक करें* when the sentence goes to a client who may not know the link. hi
   "cannot be undone" follows Undo (LANG-08): *पहले जैसा नहीं किया जा सकता*.
 
-`scripts/check-strings.py` checks the French spaces, the closed link and the source (LANG-38). It also checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
+**LANG-39: a change in the History (board 7G, decided 2026-12-03).** The keys are `clientRecord.timeline.change.*`.
+
+- The title is a sentence. Where the About label cannot be its subject, the sentence says information: pt-PT *A informação sobre %@
+  mudou*, es *Cambió la información sobre %@*, id *Info tentang %@ berubah*. pt-BR *Sobre %@ mudou* is the owner's drawing.
+- Empty agrees with nothing: hi *पहले खाली, फिर*, ar *من حقل فارغ إلى* (the adjective has its own noun), fr *d’abord vide, puis*.
+- The day of an answer is "today" or a short date, so it stands after a comma, with no preposition or article (pt-BR and pt-PT
+  *resposta de %@* takes both). hi drops the article: *जवाब से*, never *एक जवाब से*.
+- fr has a no-break space inside « » here too (LANG-38).
+
+`scripts/check-strings.py` checks the hi and ar words and the fr spaces of LANG-39, the French spaces, the closed link and the source (LANG-38). It also checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
 form screens, *internet* in tr, the Spanish article (app, web and message templates), hi *संस्करण*, and Before and After in tr and hi. No native person has reviewed these texts; every one stays `needs_review`.
 
 ## 5. Profession catalog

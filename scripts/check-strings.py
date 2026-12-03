@@ -365,6 +365,11 @@ KEY_RULES = [
     (r"^formLink\.step\.closed$", ("de", "fr", "it"), r"(?i)aktiv|acti[fv]|attiv", False,
      "LANG-38: a closed link is not the word of a link she turned off"),
     (r"^formRemember\.source$", ("de", "id"), r"Herkunft|Asal", False, "LANG-38: Quelle / Sumber, not the client's origin"),
+    # LANG-39 (docs/07 §4.13): a change in the History.
+    (r"^clientRecord\.timeline\.change\.", ("fr",), r" [:?!;»]|« ", False,
+     "LANG-39 fr: a no-break space (U+00A0) before : ? ! ; » and after «"),
+    (r"^clientRecord\.timeline\.change\.", ("hi",), r"खाली से|एक जवाब", False, "LANG-39 hi: पहले खाली, फिर and जवाब से"),
+    (r"^clientRecord\.timeline\.change\.", ("ar",), r"من فارغ", False, "LANG-39 ar: من حقل فارغ إلى"),
 ]
 
 

@@ -95162,7 +95162,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@، من فارغ إلى «%2$@»"
+            "value" : "%1$@، من حقل فارغ إلى «%2$@»"
           }
         },
         "de" : {
@@ -95210,7 +95210,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, खाली से बदलकर “%2$@”"
+            "value" : "%1$@, पहले खाली, फिर “%2$@”"
           }
         },
         "id" : {
@@ -95300,7 +95300,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक जवाब से, %@"
+            "value" : "जवाब से, %@"
           }
         },
         "id" : {
@@ -95432,7 +95432,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@، من فارغ إلى %2$@"
+            "value" : "%1$@، من حقل فارغ إلى %2$@"
           }
         },
         "de" : {
@@ -95480,7 +95480,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, खाली से बदलकर %2$@"
+            "value" : "%1$@, पहले खाली, फिर %2$@"
           }
         },
         "id" : {
@@ -95516,7 +95516,7 @@
       }
     },
     "clientRecord.timeline.change.title" : {
-      "comment" : "To the professional, in a client's History. Title of the line that says a field of About the client changed. %@ is the first name. Same words for About as clientRecord.about.title, except es and id, where that label cannot be the subject of a sentence",
+      "comment" : "To the professional, in a client's History. Title of the line that says a field of About the client changed. %@ is the first name. Same words for About as clientRecord.about.title, except pt-PT, es and id, where that label cannot be the subject of a sentence",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -95594,7 +95594,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sobre %@ mudou"
+            "value" : "A informação sobre %@ mudou"
           }
         },
         "tr" : {
@@ -95660,7 +95660,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अलग-अलग विज़िट में बदला"
+            "value" : "एक विज़िट से दूसरी में बदला"
           }
         },
         "id" : {
