@@ -16,7 +16,7 @@ struct QuickReplyWordsTests {
     func portugueseWords() {
         let stored = "Oi, {name}! Seu {service} é em {date}, às {time}. {link}"
         let shown = QuickReplyWords.shown(stored, in: portuguese)
-        #expect(shown == "Oi, {Nome}! Seu {Serviço} é em {Data}, às {Hora}. {Seu link}")
+        #expect(shown == "Oi, {Nome}! Seu {Serviço} é em {Data}, às {Hora}. {Link}")
         #expect(QuickReplyWords.stored(shown, in: portuguese) == stored)
     }
 
@@ -49,7 +49,7 @@ struct QuickReplyWordsTests {
     }
 
     @Test("What she types by hand is recognized: capitals, accents, spaces and the English token", arguments: [
-        ("{nome}", "{name}"), ("{SERVICO}", "{service}"), ("{ Seu link }", "{link}"), ("{name}", "{name}"),
+        ("{nome}", "{name}"), ("{SERVICO}", "{service}"), ("{ Link }", "{link}"), ("{name}", "{name}"),
         ("{Name}", "{name}"), ("{apelido}", "{apelido}"), ("{1} {} {", "{1} {} {")
     ])
     func typed(typed: String, stored: String) {

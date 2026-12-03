@@ -1,6 +1,7 @@
 # Onboarding services: texts to review
 
-Every text below is a draft in the fourteen localizations. No native person has reviewed them.
+The copywriter reviewed every text below: the English and the meaning of each language. The translator's native pass
+comes next. No native person has reviewed them.
 
 Where they live: `Config/Locale/strings/w8-onboarding.json` (es-419 and en-GB are derived by the script).
 
@@ -13,7 +14,7 @@ Where they live: `Config/Locale/strings/w8-onboarding.json` (es-419 and en-GB ar
 | `onb.services.chosen %lld` | {"one":"%lld chosen","other":"%lld chosen"} | {"one":"%lld escolhido","other":"%lld escolhidos"} |
 | `onb.services.needOne` | Choose at least one service. | Escolha pelo menos um serviço. |
 | `onb.services.editLabel %@` | Edit %@ | Editar %@ |
-| `onb.services.updatedDropped %1$@ %2$@` | Suggestions updated for %1$@. Not suggested there: %2$@. | Sugestões atualizadas para %1$@. Lá não são sugeridos: %2$@. |
+| `onb.services.updatedDropped %1$@ %2$@` | Suggestions updated for %1$@. No longer in the list: %2$@. | Sugestões atualizadas para %1$@. Agora fora da lista: %2$@. |
 | `onb.service.save` | Save | Salvar |
 | `onb.service.restore` | Restore suggestion | Voltar à sugestão |
 | `onb.service.remove` | Remove service | Remover serviço |
@@ -27,7 +28,8 @@ Where they live: `Config/Locale/strings/w8-onboarding.json` (es-419 and en-GB ar
 
 | Key | Where | English now |
 |---|---|---|
-| `profession.subtitle` | Account, Profession | Changes record suggestions. Your services stay as they are. |
+| `profession.subtitle` | Account, Profession | Changes what the record suggests, not your services. |
+| `quickReplies.word.link` (new) | Quick replies, the word in braces | Link (was "Your link") |
 
 ## Removed texts
 
@@ -38,7 +40,7 @@ The seven `onb.firstService.*` keys, `onb.services.removeHint` and `onb.services
 93 service names in each of 14 files, `BelloHub/Resources/Services/service-names-<localization>.json`.
 
 - Already signed by the copywriter: the English names of the United States boards and the Portuguese names of the Brazil boards.
-- Drafts (`needs_review`): all other names.
+- Reviewed by the copywriter for meaning, waiting for the translator (`needs_review`): all other names.
 - Please check first: the `regional` and `sharedNames` lists, because they change by country or by the professions chosen.
 
 ## Points to decide

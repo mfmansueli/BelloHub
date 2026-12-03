@@ -217790,85 +217790,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تحديث الاقتراحات لتناسب %1$@. خدمات غير مقترحة هناك: %2$@."
+            "value" : "تم تحديث الاقتراحات لتناسب %1$@. لم تعد في القائمة: %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorschläge für %1$@ aktualisiert. Dort nicht vorgeschlagen: %2$@."
+            "value" : "Vorschläge für %1$@ aktualisiert. Nicht mehr in der Liste: %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggestions updated for %1$@. Not suggested there: %2$@."
+            "value" : "Suggestions updated for %1$@. No longer in the list: %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggestions updated for %1$@. Not suggested there: %2$@."
+            "value" : "Suggestions updated for %1$@. No longer in the list: %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas para %1$@. Allí no se sugieren: %2$@."
+            "value" : "Sugerencias actualizadas para %1$@. Ahora fuera de la lista: %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas para %1$@. Allá no se sugieren: %2$@."
+            "value" : "Sugerencias actualizadas para %1$@. Ahora fuera de la lista: %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugerencias actualizadas para %1$@. Allá no se sugieren: %2$@."
+            "value" : "Sugerencias actualizadas para %1$@. Ahora fuera de la lista: %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggestions mises à jour pour %1$@. Non proposées là-bas : %2$@."
+            "value" : "Suggestions mises à jour pour %1$@. À présent hors de la liste : %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ के लिए सुझाव बदल गए। वहाँ इनका सुझाव नहीं है: %2$@।"
+            "value" : "%1$@ के लिए सुझाव बदल गए। अब सूची में नहीं: %2$@।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saran diperbarui untuk %1$@. Tidak disarankan di sana: %2$@."
+            "value" : "Saran diperbarui untuk %1$@. Tidak lagi di daftar: %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggerimenti aggiornati per %1$@. Lì non sono suggeriti: %2$@."
+            "value" : "Suggerimenti aggiornati per %1$@. Ora fuori dall’elenco: %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugestões atualizadas para %1$@. Lá não são sugeridos: %2$@."
+            "value" : "Sugestões atualizadas para %1$@. Agora fora da lista: %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sugestões atualizadas para %1$@. Lá não são sugeridos: %2$@."
+            "value" : "Sugestões atualizadas para %1$@. Agora fora da lista: %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öneriler %1$@ için güncellendi. Orada önerilmeyenler: %2$@."
+            "value" : "Öneriler %1$@ için güncellendi. Artık listede yok: %2$@."
           }
         }
       }
@@ -229664,7 +229664,7 @@
       }
     },
     "photoPost.dates" : {
-      "comment" : "Post editor (D143q), addressed to the professional. Switch in the card under the post: the day each photo was taken, under its word on the post (Before, After, Session 3). One short noun. Draft, for the copywriter.",
+      "comment" : "Post editor (D143q), addressed to the professional. Switch in the card under the post: the day each photo was taken, under its word on the post (Before, After, Session 3). One short noun.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -229718,7 +229718,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "तारीखें"
+            "value" : "तारीख़ें"
           }
         },
         "id" : {
@@ -252770,91 +252770,91 @@
       }
     },
     "profession.subtitle" : {
-      "comment" : "Account, Profession (D115): line above the profession cards. What the choice changes: the fields and quick answers suggested in the visit record; her services are never changed. One line.",
+      "comment" : "Account, Profession (D115): line above the profession cards. What the choice changes: the fields and suggested answers in the visit record; her services are never changed. One line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يغيّر اقتراحات السجل. تبقى خدماتك كما هي."
+            "value" : "يغيّر اقتراحات سجل الجلسة، ولا يغيّر خدماتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ändert die Vorschläge im Eintrag. Deine Leistungen bleiben."
+            "value" : "Ändert die Vorschläge im Eintrag, nicht deine Leistungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changes record suggestions. Your services stay as they are."
+            "value" : "Changes what the record suggests, not your services."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changes record suggestions. Your services stay as they are."
+            "value" : "Changes what the record suggests, not your services."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia las sugerencias del registro. Tus servicios no cambian."
+            "value" : "Cambia lo que el registro sugiere, no tus servicios."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia las sugerencias del registro. Tus servicios no cambian."
+            "value" : "Cambia lo que el registro sugiere, no tus servicios."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia las sugerencias del registro. Tus servicios no cambian."
+            "value" : "Cambia lo que el registro sugiere, no tus servicios."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adapte les suggestions de la fiche. Vos prestations restent."
+            "value" : "Change les suggestions de la fiche de soin, pas vos prestations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड के सुझाव बदलते हैं। आपकी सेवाएँ वैसी ही रहेंगी।"
+            "value" : "ट्रीटमेंट रिकॉर्ड के सुझाव बदलते हैं, आपकी सेवाएँ नहीं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengubah saran catatan. Layanan kamu tetap."
+            "value" : "Mengubah saran catatan, bukan layanan kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia i suggerimenti del trattamento. I tuoi servizi restano."
+            "value" : "Cambia i suggerimenti della scheda trattamento, non i servizi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda as sugestões do registro. Seus serviços não mudam."
+            "value" : "Muda o que o registro sugere, não os seus serviços."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Muda as sugestões do registo. Os seus serviços não mudam."
+            "value" : "Muda o que o registo sugere, não os seus serviços."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıt önerilerini değiştirir. Hizmetleriniz aynı kalır."
+            "value" : "Kayıt önerilerini değiştirir, hizmetlerinizi değil."
           }
         }
       }
@@ -261139,6 +261139,96 @@
         }
       }
     },
+    "quickReplies.word.link" : {
+      "comment" : "Quick replies: the word in braces for the link a message carries. The link differs (booking, changing a visit, check-in), so never \"your link\". One short word, no braces, unlike the other words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الرابط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enlace"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enlace"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enlace"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lien"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लिंक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tautan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bağlantı"
+          }
+        }
+      }
+    },
     "readiness.hours" : {
       "comment" : "Readiness checklist (D115): row title.",
       "extractionState" : "manual",
@@ -269252,7 +269342,7 @@
       }
     },
     "recordPhotos.createPost" : {
-      "comment" : "Client record Photos and visit details: button under a visit's before and after photos. Opens the post editor, which makes a picture for social networks. Verb first, one line, about 22 characters.",
+      "comment" : "Client record Photos and visit details: button for a visit's before and after photos; in the client record it sits right beside Compare. Opens the post editor, which makes a picture for social networks. Verb first, one line, about 22 characters.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {

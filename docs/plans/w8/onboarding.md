@@ -72,7 +72,7 @@ Stream of docs/plans/prototype-to-app-2026-12.md. Boards: design/prototype/app/p
 | OD1 | 1,296 entries | rule | service-markets.json | exactMembership | done |
 | OD2 | Fourteen localizations and 24 markets independent | rule | ServiceCatalog.swift | languageNeverChangesTheMarket, scripts | done |
 | OD3 | Own services, drafts and several professions work | rule | OnboardingServiceMigration.swift | OnboardingServiceMigrationTests, SavedServicesUntouchedTests | done |
-| OD4 | Names through the copy workflow, limits said | rule |  |  | not done: the copywriter and the translator still have to review the drafts (onboarding-strings.md); no native person reviewed them |
+| OD4 | Names through the copy workflow, limits said | rule |  |  | not done: the copywriter's pass is done; the translator still has to review the drafts (onboarding-strings.md); no native person reviewed them |
 | OD5 | Provenance outside the product | rule | service-markets.json | noSourcesInTheApp; Sources of the catalog, below | done |
 | M1 | Data written by main opens intact | rule | OnboardingServiceMigration.swift | VaultMigrationTests (schema untouched by this stream), writtenBefore, OnboardingServiceMigrationTests | done |
 | M2 | Backup, merge and deletion cover new data | rule | DefaultsKey.swift | deletedWithTheAccount; no new vault data, so backup and merge are unchanged | done |
