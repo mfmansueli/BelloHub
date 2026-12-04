@@ -6,9 +6,9 @@
 import Foundation
 
 /// How much cheaper the yearly plan is than twelve monthly payments, from the **prices StoreKit returns**, so the
-/// amount is right in every storefront and never typed in code. It is an amount ("Save €29.89"), never "free" or "2 months
-/// free": she pays for the year, the EU lists calling a paid thing free as unfair in every case (UCPD Annex I, 20),
-/// and Apple keeps "free" for trials (D178).
+/// amount is right in every storefront and never typed in code. It is an amount ("Save €29.89"), never "free" or
+/// "2 months free": she pays for the year, the EU lists calling a paid thing free as unfair in every case (UCPD
+/// Annex I, 20), and Apple keeps "free" for trials (D178).
 enum PlanSavings {
     /// 12 x monthly - yearly, or nil when the yearly plan is not cheaper by at least one percent (a saving of a few
     /// cents is not worth a pill). 12 x 14.99 - 149.99 = 29.89.
