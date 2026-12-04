@@ -37,6 +37,24 @@ struct SnapshotLayoutCheckTests {
         #expect(SnapshotLayoutCheck.defects(texts: texts, contentSize: box.size, width: 335).isEmpty)
     }
 
+    @Test("The hidden words that measure a label are no overlap; another text over the label still is")
+    func measuredWords() {
+        let label = SnapshotText(
+            index: 0, string: "Maximiliane Schwarz",
+            lines: [CGRect(x: 0, y: 0, width: 90, height: 20), CGRect(x: 0, y: 20, width: 60, height: 20)],
+            isTruncated: false, brokenWords: []
+        )
+        let texts = [
+            label, makeText(1, "Maximiliane", CGRect(x: 0, y: 0, width: 90, height: 20)),
+            makeText(2, "Schwarz", CGRect(x: 0, y: 0, width: 60, height: 20))
+        ]
+        let size = CGSize(width: 100, height: 40)
+        #expect(SnapshotLayoutCheck.defects(texts: texts, contentSize: size, width: 335).isEmpty)
+        let badge = makeText(3, "New", CGRect(x: 0, y: 25, width: 40, height: 16))
+        let defects = SnapshotLayoutCheck.defects(texts: texts + [badge], contentSize: size, width: 335)
+        #expect(defects.map(\.kind) == [.overlap("“New”")])
+    }
+
     @Test("Cut texts, split words and texts past an edge are each a defect")
     func perText() {
         let broken = [

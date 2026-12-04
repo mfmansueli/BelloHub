@@ -16,7 +16,6 @@ struct WordFitTitleSnapshotTests {
         await ComponentSnapshot("WordFitTitle")
             .state("two lines") { _ in WordFitTitle(text: "Acompanhamento da pele") }
             .state("a long word") { _ in WordFitTitle(text: "Nachbehandlungsfragebogen") }
-            .knownIssue("overlaps", because: SnapshotKnownCause.hiddenMeasure)
             .sweep()
     }
 }
