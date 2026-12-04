@@ -44,6 +44,12 @@ struct BelloButtonStyleTests {
         }
     }
 
+    @Test("A short link in a section's header is at least 44 pt wide (D-01)", arguments: ["Ver", "2"])
+    func shortLinkIsWideEnough(title: String) {
+        let width = size(of: makeButton(.belloLink, title: title)).width
+        #expect(width >= Spacing.touchTarget, "\(title) is \(width) pt wide")
+    }
+
     @Test("Every level is at least 56 pt high at the glove size", arguments: [false, true])
     func gloveTarget(reduceTransparency: Bool) {
         for style in Self.levels {
