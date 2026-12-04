@@ -41,6 +41,8 @@ enum MoreRoute: Hashable, Sendable {
     case profession
     /// 7.3 Plan.
     case plan
+    /// Appearance (D174): the mist or the plain page, light or dark.
+    case appearance
     /// 7.4 NotificationSettings.
     case notifications
     /// 7.5 AISettings.
@@ -69,7 +71,8 @@ enum MoreRoute: Hashable, Sendable {
         case .services, .products, .bookingPage, .shareLink, .availability, .credentials, .team: .business
         case .tags, .recordTemplate, .formTemplates, .personalization, .savedAnswerList: .clients
         case .quickReplies: .messages
-        case .plan, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help: .preferences
+        case .plan, .appearance, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help:
+            .preferences
         case .account, .languageRegion, .profession: .account
         }
     }

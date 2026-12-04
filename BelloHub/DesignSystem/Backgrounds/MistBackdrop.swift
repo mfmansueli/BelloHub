@@ -11,24 +11,50 @@ import SwiftUI
 /// in Low Power Mode, while the app is not active and in pictures (`AmbientTimeline`).
 ///
 /// It goes behind a whole screen: `.background { MistBackdrop() }`, with `.environment(\.isOnMist, true)` on what sits
-/// on it.
+/// on it. When she chose the plain page in Appearance (`allowsMist` false, D174) it draws only `Palette.bg`: one switch
+/// for the whole app, no screen changes.
 struct MistBackdrop: View {
     var pair: AvatarPalette?
+    @Environment(\.allowsMist) private var allowsMist
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.colorSchemeContrast) private var contrast
     @Environment(\.layoutDirection) private var layoutDirection
 
     var body: some View {
-        AmbientTimeline { elapsed in
-            Canvas { context, size in
-                draw(in: context, size: size, elapsed: elapsed)
-            }
-        }
-        .background(Palette.bg)
-        .ignoresSafeArea()
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
+        page
+            .background(Palette.bg)
+            .ignoresSafeArea()
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+            #if DEBUG
+            .background { if allowsMist, LaunchOptions.current.appearance.marksMist { cloudsMarker } }
+            #endif
     }
+
+    @ViewBuilder
+    private var page: some View {
+        if allowsMist {
+            AmbientTimeline { elapsed in
+                Canvas { context, size in
+                    draw(in: context, size: size, elapsed: elapsed)
+                }
+            }
+        } else {
+            Palette.bg
+        }
+    }
+
+    #if DEBUG
+    /// `-uiMarkMist`: an element a UI test can find while the clouds are drawn (`AppearanceUITests`). Only with the
+    /// launch argument, so the accessibility audits never meet it.
+    private var cloudsMarker: some View {
+        Color.clear
+            .frame(width: 1, height: 1)
+            .accessibilityElement()
+            .accessibilityLabel(Text(verbatim: "mist"))
+            .accessibilityIdentifier("mistBackdrop.clouds")
+    }
+    #endif
 
     private func draw(in context: GraphicsContext, size: CGSize, elapsed: TimeInterval) {
         let radius = MistDrift.diameter(in: size) / 2 * MistPalette.reach

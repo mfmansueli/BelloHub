@@ -21,6 +21,10 @@ struct MoreView: View {
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     @Environment(\.locale) private var locale
 
+    /// Her Appearance choices (D174), for the line under its row.
+    @AppStorage(DefaultsKey.appearanceBackground) private var background = BackgroundChoice.standard
+    @AppStorage(DefaultsKey.appearanceLightDark) private var lightDark = LightDarkChoice.standard
+
     /// The import sheet of 4.6, from the "Import contacts" row of the clients section (SET-25).
     @State private var showsImport = false
 
@@ -68,9 +72,9 @@ struct MoreView: View {
         }
     }
 
-    /// Her plan, notifications, integrations, privacy and help (S10). The AI settings row (7.5) is hidden until the
-    /// assistant ships in wave 6 (D69, D83): it only said "Not available yet". `MoreRoute.aiSettings` and
-    /// `AISettingsView` stay for then, as the Team row's do.
+    /// Her plan, the look of the app (D174), notifications, integrations, privacy and help (S10). The AI settings row
+    /// (7.5) is hidden until the assistant ships in wave 6 (D69, D83): it only said "Not available yet".
+    /// `MoreRoute.aiSettings` and `AISettingsView` stay for then, as the Team row's do.
     private var preferencesSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text("more.section.preferences"))
@@ -79,6 +83,12 @@ struct MoreView: View {
                     SettingsRow(
                         icon: .star, area: .rest, title: Text("more.row.plan"), subtitle: planSubtitle,
                         showsChevron: true
+                    )
+                }
+                link(.appearance, identifier: "more.appearanceRow") {
+                    SettingsRow(
+                        icon: .appearance, area: .rest, title: Text("more.row.appearance"),
+                        subtitle: appearanceSubtitle, showsChevron: true
                     )
                 }
                 link(.notifications, identifier: "more.notificationsRow") {
@@ -238,6 +248,11 @@ struct MoreView: View {
     }
 
     private var bookingPageSubtitle: Text? { subtitles.bookingPage() }
+
+    /// "Mist · Same as iPhone".
+    private var appearanceSubtitle: Text {
+        Text(AppearanceRule.summary(background: background, lightDark: lightDark, locale: locale))
+    }
 
     private var availabilitySubtitle: Text? { subtitles.availability }
 }

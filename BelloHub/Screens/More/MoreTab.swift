@@ -66,6 +66,7 @@ struct MoreTab: View {
     private func preferencesDestination(for route: MoreRoute) -> some View {
         switch route {
         case .plan: PlanView(mode: .plan)
+        case .appearance: AppearanceView()
         case .notifications: NotificationSettingsView()
         case .aiSettings: AISettingsView()
         case .integrations: IntegrationsView()

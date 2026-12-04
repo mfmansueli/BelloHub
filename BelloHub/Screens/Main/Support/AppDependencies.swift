@@ -214,8 +214,7 @@ struct AppDependencies {
     }
 
     private static func makeForUITests(options: LaunchOptions) -> AppDependencies {
-        let defaults = UserDefaults(suiteName: uiTestSuite) ?? .standard
-        if !options.keepsState { defaults.removePersistentDomain(forName: uiTestSuite) }
+        let defaults = uiTestDefaults(options: options)
         let keyStore = InMemoryKeyStore(seed: uiTestSeed)
         let keyManager = KeyManager(store: keyStore)
         let vault = uiTestVault(options: options)

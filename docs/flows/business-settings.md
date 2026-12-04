@@ -39,6 +39,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
+| Appearance | Appearance (D174): Mist or Plain, Same as iPhone / Light / Dark | yes | new | After Plan; its line says what is chosen; applies at once, everywhere |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
 | AI assistant (84) | 7.5 | n/a | 🔧 69271df9 | Row hidden before App Review (LP-03, D83): it only said "Not available yet"; the screen stays for wave 6 (D69). Earlier: the switches nothing read are hidden (SET-09, D62-11) |
 | Integrations (92) | 7.6 | yes | ✅ | Also the only path to Import contacts from More |
