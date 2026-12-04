@@ -2023,7 +2023,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   When she tries to finalize with required fields empty, the left side turns amber (`.belloAttention`) with the ring,
   "2 missing" and the field's name, and Finalize stays gray until they are filled (board 16). Side by side the colored
   one is the wider; the field's name may take more lines, and the two stack before a word would break. An option's check
-  (`OptionCheckRow`) goes under its words when their longest one would break beside it. A save that worked shows "Draft
+  (`OptionCheckRow`) goes under its words when their longest one would break beside it (one layout,
+  `OptionCheckRowLayout`, so the words stay the same view and grow in place). A save that worked shows "Draft
   saved at 11:04" for two seconds in a pill under the bar (`ToastPill`, `VisitSavedPill`; Reduce Motion: a fade only);
   a draft that was not saved shows a toast pill with Try again just above the bar (`VisitNotSavedLine` on
   `ToastPill`, board 19), so it stays in view while she scrolls. Closing with a draft asks Keep draft / Delete draft /
@@ -2626,8 +2627,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   the week says each stop's day). Alerts: **Waiting for you** (refused moves, overlaps, booking and reschedule
   requests, "Is this {client}?", booking activity, tried to book, mailbox copy, deletion and unmatched items, visits to close,
   records to finish). Clients: **Allergies** and **Cancels
-  often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
-  so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
+  often**; a client's record: **History** (the last visit, then every line newest first; lazy once it has more than 40
+  lines, `RecordTimelineGroup.isLong`, built at once below that); these two are lazy lists, so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
   not offered.
 - **Calendar reading order (§3 item 2)**: the day timeline reads hour rows, breaks and blocks, and visits in time order
   (`CalendarReadingOrder`, `accessibilitySortPriority` inside a `.contain` container; at the same minute the visit,
