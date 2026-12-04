@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Her name with her face, on top of More and of Quick access, with no card around it (D166: one clear thing on top).
+/// Her name with her face: on the dark card of More (the approved one, D158) and, with no card, on top of Quick access.
 /// The circle is her photo and opens its menu; the rest (`door`) opens her account, and VoiceOver hears so. While
 /// iCloud is full, the line under her name opens Privacy and security (HOME-2).
 struct ProfileHeader<Door: View>: View {
@@ -13,6 +13,8 @@ struct ProfileHeader<Door: View>: View {
     /// Of the photo (`.photo`) and of the iCloud line (`.iCloudFull`).
     let identifierPrefix: String
     let doorIdentifier: String
+    /// Stands on the dark card, as on More.
+    var isOnHero = false
     let onOpenPrivacy: () -> Void
     /// The link or the button that opens her account, around the words it is given.
     @ViewBuilder let door: (ProfileHeaderLabel) -> Door
@@ -24,10 +26,11 @@ struct ProfileHeader<Door: View>: View {
                     name: subtitles.name, ownerID: subtitles.profile.profile?.id, size: 64,
                     identifier: "\(identifierPrefix).photo", prefersFrontCamera: true
                 )
-                door(ProfileHeaderLabel(name: subtitles.name, headline: subtitles.headline))
+                door(ProfileHeaderLabel(name: subtitles.name, headline: subtitles.headline, isOnHero: isOnHero))
                     .buttonStyle(.belloRow)
                     .accessibilityElement(children: .combine)
-                    .accessibilityHint(Text("more.profileCard.open"))
+                    // On the card the words are written, and read with the rest.
+                    .accessibilityHint(isOnHero ? Text(verbatim: "") : Text("more.profileCard.open"))
                     .accessibilityIdentifier(doorIdentifier)
             }
             ICloudFullLine(identifier: "\(identifierPrefix).iCloudFull", onOpen: onOpenPrivacy)
@@ -50,7 +53,7 @@ struct ProfileHeader<Door: View>: View {
             door: { label in Button {} label: { label } }
         )
         .padding()
-        .background { MistBackdrop() }
+        .background(Palette.bg)
     }
     .environment(profile)
 }

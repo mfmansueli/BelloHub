@@ -90,6 +90,7 @@ struct FormsSnapshotTests {
             .state("a link that expired") { context in
                 Self.row(.link(FormLinkEntry(link: makeFormLink(), state: .expired, clientName: nil)), context)
             }
+            .knownIssue("overlaps", because: SnapshotKnownCause.hiddenMeasure)
             .sweep()
     }
 

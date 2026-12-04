@@ -26,7 +26,7 @@ Next step shown: none by design (a settings index). Booking page row shows the p
 Taps from Home / appointment / client: 1 (tab).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Her name with her face (`ProfileHeader`, D166: no card, "Open account" is spoken) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
+| Profile card (`ProfileHeader` on the dark card, "Open account" written) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
 | Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | |
 | Products (117) | 6.4 Products | yes | ✅ | Also reachable from Services and Personalization |
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
@@ -151,7 +151,7 @@ Copy issues: `products.editor.shareHint` "Shows in their journey after a visit" 
 ### 6.7 Booking settings  (BookingSettings/)
 Reached from: More, Booking page; Integrations "Instagram bio link" (Integrations/IntegrationsContentView.swift:99).
 Purpose: put her page online, keep it right, and set how clients book.
-Next step shown: "Go online" under the link while not live (Shared/BookingLink/BookingLinkHeader.swift, the one orange button); when live the line says "Online. Clients can book you with this link." - ✅
+Next step shown: "Go online" on the link card while not live (Shared/BookingLink/BookingLinkCard.swift, the one orange button); when live the line says "Online. Clients can book you with this link." - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -159,7 +159,7 @@ Taps from Home / appointment / client: 2.
 | Save error + Dismiss (83) | dismiss | yes | ✅ | |
 | PublishFailureNotice + Try again (87; Cards/PublishFailureNotice.swift:18-22) | retry publish | yes | ✅ | Says whether the page already online keeps working |
 | PublishBlockedNotice (91; Cards/PublishBlockedNotice.swift:18-23) + Services button | 6.1 | yes | 🔧 308dfd9 | |
-| Link: Copy (BookingLinkHeader.swift, D166: no card) | clipboard | yes | ✅ | |
+| Link card: Copy (BookingLinkCard.swift) | clipboard | yes | ✅ | |
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
 | Link card: Go online (87) | publish | yes | 🔧 1a7e010 | While no service is active, "Add a service" (to Services) takes its place (SET-16) |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |
@@ -312,8 +312,21 @@ Next step shown: Add in each list's header (D167); changes save at once - ✅
 | Field editor: name (catalog name read-only), type as a list with a check, locked after creation (D167), the options as list rows written in place (W8, swipe deletes), Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
 States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
 Friction: none known.
-### 6.14 Client forms  (Health/FormTemplates/)
-Reached from: More, Forms; Record fields "Edit forms".
+### 6.14 Forms library and a form's page  (Forms/, D163)
+Reached from: More, Forms.
+Purpose: her forms in one place; make one, send one, see who answered.
+Next step shown: the faces of who answered, under "To see" - ✅
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| To see: faces (`Components/FormsToSeeSection.swift`) | that answer's review | yes | 🔧 D163 | |
+| Your forms: health form first, hers, drafts (`FormsLibraryList.swift`) | the health form below, or the form's page | yes | 🔧 D163 | |
+| Templates of her profession (`FormTemplateStrip.swift`) and + | the builder, full screen | yes | 🔧 D163 | Pro (D121) |
+| Archived row | the archive; Archive is done at once, with Undo | yes | 🔧 D163 | |
+| A form's page: Send, Test, Edit, one line of answers and links with Filter (`Page/FormPageLine.swift`) | send sheet, test, builder, answer, link status | yes | 🔧 D163 | D144-15 changed |
+States: loading, error, empty ✅ (`FormsLibraryContentView.swift`, `FormPageContentView.swift`).
+
+### 6.14a The health form's questions  (Health/FormTemplates/)
+Reached from: More, Forms, Health form; Record fields "Edit forms".
 Purpose: the health form questions asked before a first visit and how often to ask again.
 Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swift:152) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |

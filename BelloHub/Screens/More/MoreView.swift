@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// 2.5 More, on the mist: her name with her face (which opens her account), then her business (services, products,
-/// booking page, availability, credentials, team), the tags, record fields and forms of her clients, her messages, her
-/// preferences (plan, notifications, integrations, privacy, help) and the lock. Sign out and delete account live in
-/// Account (7.1). Rows that open a screen are `NavigationLink`s on the typed `MoreRoute`; the stack and its
-/// destinations belong to `MoreTab`.
+/// 2.5 More, on the mist: the dark card with her name and face (which opens her account), then her business (services,
+/// products, booking page, availability, credentials, team), the tags, record fields and forms of her clients, her
+/// messages, her preferences (plan, notifications, integrations, privacy, help) and the lock. Sign out and delete
+/// account live in Account (7.1). Rows that open a screen are `NavigationLink`s on the typed `MoreRoute`; the stack and
+/// its destinations belong to `MoreTab`.
 struct MoreView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(AppLockService.self) private var lock
@@ -27,7 +27,7 @@ struct MoreView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
-                profileHeader
+                profileCard
                 businessSection
                 clientsSection
                 messagesSection
@@ -57,13 +57,15 @@ struct MoreView: View {
 
     // MARK: - Sections
 
-    /// Her name with her face (`ProfileHeader`); it opens her account (7.1).
-    private var profileHeader: some View {
-        ProfileHeader(
-            subtitles: subtitles, identifierPrefix: "more.profileCard", doorIdentifier: "more.profileCard",
-            onOpenPrivacy: { navigation.openMore([.privacy]) },
-            door: { label in NavigationLink(value: MoreRoute.account) { label } }
-        )
+    /// Her name with her face on the dark card (`ProfileHeader`); it opens her account (7.1).
+    private var profileCard: some View {
+        HeroCard {
+            ProfileHeader(
+                subtitles: subtitles, identifierPrefix: "more.profileCard", doorIdentifier: "more.profileCard",
+                isOnHero: true, onOpenPrivacy: { navigation.openMore([.privacy]) },
+                door: { label in NavigationLink(value: MoreRoute.account) { label } }
+            )
+        }
     }
 
     /// Her plan, notifications, integrations, privacy and help (S10). The AI settings row (7.5) is hidden until the

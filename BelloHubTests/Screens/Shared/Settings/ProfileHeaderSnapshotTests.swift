@@ -17,6 +17,13 @@ struct ProfileHeaderSnapshotTests {
             .state("name and headline") { _ in
                 ProfileHeaderLabel(name: "Maria Fernanda Silva", headline: "Esthetician · Brazil")
             }
+            .state("on the dark card of More") { _ in
+                HeroCard {
+                    ProfileHeaderLabel(
+                        name: "Maria Fernanda Silva", headline: "Esthetician · Brazil", isOnHero: true
+                    )
+                }
+            }
             .state("only a name") { _ in ProfileHeaderLabel(name: "Ana", headline: "") }
             .sweep()
     }

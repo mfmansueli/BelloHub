@@ -7,8 +7,7 @@
 import SwiftUI
 import Testing
 
-/// A service's row in every snapshot cell (`ComponentSnapshot`): its settings as words in the quiet line, and chips
-/// only for what warns (D166).
+/// A service's row in every snapshot cell (`ComponentSnapshot`): its settings and its warnings as chips.
 @MainActor
 @Suite("ServiceRow snapshots")
 struct ServiceRowSnapshotTests {

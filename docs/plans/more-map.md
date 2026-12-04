@@ -1,6 +1,7 @@
 # More, Plan, onboarding and empty states: where everything goes (D166)
 
-Part 3, second half, of `new-look-everywhere.md`. There is no canvas for these screens. The rule is to stay close to
+Part 3, second half, of `new-look-everywhere.md`. There is no new canvas for these screens: where an approved
+picture exists, it is the base (Plan, More, booking link, the chips). The rule is to stay close to
 today, take out noise, and use the pieces the app already has. "Same" means the same words, rule, identifier and
 destination. No word changes. VoiceOver order, rotors, large text, right to left, Reduce Motion and Increase Contrast
 come with the shared pieces, and stay as they are.
@@ -9,7 +10,7 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Dark card: photo, name, profession and country, "Open account", arrow | `more.profileCard` | Same parts with no card, on the mist (`ProfileHeader`). "Open account" is what VoiceOver says the row does | One clear thing on top: a name with a face. The dark card belongs to the next visit on Home |
+| Dark card: photo, name, profession and country, "Open account", arrow | `more.profileCard` | Same card, on the mist of the page, "Open account" written | The approved picture (cores-2026-12, mais1-depois) is the base |
 | Photo, its menu | `more.profileCard.photo` and its items | Same | |
 | iCloud is full | `more.profileCard.iCloudFull` | Same line, under the name | |
 | Five lists (Business, Clients, Messages, Preferences, Account) and every row | `more.<row>Row`, `more.lockNowButton` | Same lists, on the mist | A settings list stays a native list; icons already have their area color |
@@ -18,7 +19,7 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Profile card | `home.quickAccess.profile`, `.photo`, `.iCloudFull` | The same `ProfileHeader` as More, on the plain sheet | Never two ways to draw her profile |
+| Profile card | `home.quickAccess.profile`, `.photo`, `.iCloudFull` | The parts of More's card (`ProfileHeader`) with no card; "Open account" is what VoiceOver says the row does | One set of parts draws her profile |
 | Link card | `bookingSettings.*` | See Booking page | |
 | The rest | | Same | |
 
@@ -26,10 +27,10 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Dark card: link, line, status | `bookingSettings.linkText`, `.onlineStatus`, `.notOnline` | Same words on the page, no card | Three buttons in a dark box looked the same; nothing said what came next |
-| Choose your link, Go online, Add a service | `.chooseAddressButton`, `.goOnlineButton`, `.addServiceButton` | Same, as the one orange button | One clear next step |
-| View my page (once online) | `.viewPageButton` | Same, gray | |
-| Copy, Share | `.copyButton`, `.shareButton` | Same, gray, side by side | |
+| Dark card: link, line, status | `bookingSettings.linkText`, `.onlineStatus`, `.notOnline` | Same card | The approved board (V2-App-Pagina, 2026-11-28) and picture (MA-04) have the dark card |
+| Choose your link, Go online, Add a service | `.chooseAddressButton`, `.goOnlineButton`, `.addServiceButton` | Same, as the one orange button of the card, as the board draws Go online | One clear next step |
+| View my page (once online) | `.viewPageButton` | Same, glass | |
+| Copy, Share | `.copyButton`, `.shareButton` | Same, glass, side by side | |
 | QR row, Take offline, lists, switches, notices | | Same | Already a list |
 
 ## What the page needs (`ChecklistRow`: Booking page and the last step of the setup)
@@ -37,14 +38,14 @@ come with the shared pieces, and stay as they are.
 | Today | New place | Why |
 |---|---|---|
 | "Required" (red) and "Check" (amber) chips, the check | Same | They ask for something |
-| "Optional" gray chip | The same word as plain gray text | A chip must not say the normal |
+| "Optional" gray chip | Same | The approved picture (EN-14) has the chip |
 
 ## Services
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
 | Name, price, category and time | `services.row.<id>` | Same | |
-| Gray chips: follow-up, photos, aftercare, patch test | inside the row | Same words in the gray second line, with dots between | The same chips repeated in almost every row (D160) |
+| Gray chips: follow-up, photos, aftercare, patch test | inside the row | Same chips | The approved picture (MA-22) has them; D160 is about lists of people |
 | Amber chip "off", red chip with contraindications | inside the row | Same chips | They warn |
 | Add, Edit, swipes, long press, the three links | `services.*` | Same | |
 | Empty list | `services.empty` | Same, on the mist | Empty states |
@@ -66,11 +67,9 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Dark card: plan, status, line, ring | `plan.status` | Same words and ring with no card, on the mist of the page | `new-look-everywhere.md` asks for it |
+| Dark card: plan, status, line, ring | `plan.status` | Same card and ring, on the mist of the page | The approved picture (MA-57, board P2-A) is the base |
 | Paywall: title, message, "nothing is lost" | `paywall.title`, `.message`, `.reassurance` | Same, on the mist | |
 | What is included, two periods, buy, not now, billing text, Restore, Terms, Privacy, notices | `plan.*` | Same. Links take the darker orange that reads on the mist | Approved page |
-
-It still fits one page: the card's inner space is gone, so the page is shorter.
 
 ## Welcome and sign-in
 
