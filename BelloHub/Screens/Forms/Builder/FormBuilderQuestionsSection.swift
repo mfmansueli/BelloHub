@@ -23,7 +23,7 @@ struct FormBuilderQuestionsSection: View {
                 list
                 if viewModel.canAddQuestion, !viewModel.isReadOnly {
                     AddLinkButton(
-                        title: "formBuilder.addQuestion", identifier: "formBuilder.addQuestion",
+                        title: "formBuilder.addQuestion", identifier: "formBuilder.addQuestion", isDashed: true,
                         action: viewModel.addQuestion
                     )
                 }
@@ -45,15 +45,20 @@ struct FormBuilderQuestionsSection: View {
     }
 
     private var list: some View {
-        ListCard(dividerInset: Spacing.md) {
+        VStack(spacing: Spacing.row) {
             ForEach(Array(viewModel.draft.questions.enumerated()), id: \.element.id) { index, question in
-                if viewModel.isReadOnly {
-                    row(question, number: index + 1)
-                } else {
-                    editableRow(question, index: index)
+                ListCard {
+                    if viewModel.isReadOnly {
+                        row(question, number: index + 1)
+                    } else {
+                        editableRow(question, index: index)
+                    }
                 }
+                .environment(\.isOnMist, false)
+                .motionRow()
             }
         }
+        .motionRows(ids: viewModel.draft.questions.map(\.id))
         .removalDialog(
             $removal, anchor: .row { (request: RemovalRequest<CustomFormQuestion>) in request.item.id },
             title: { _, _ in Text("formQuestion.delete.confirm") },
@@ -117,20 +122,9 @@ struct FormBuilderQuestionsSection: View {
     }
 
     private func row(_ question: CustomFormQuestion, number: Int) -> some View {
-        ListRowContent(
-            title: Text(verbatim: question.text), accessories: viewModel.isReadOnly ? [] : [.chevron]
-        ) {
-            NumberBadge(number: number)
-        } details: {
-            Text(verbatim: FormsWording.questionSummary(question, in: viewModel.draft, locale: locale))
-            if viewModel.hasIssue(question: question.id), let problem = CustomFormRules.issue(of: question) {
-                Text(FormsWording.issue(problem)).foregroundStyle(Palette.coralText)
-            }
-        }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.row)
-        .frame(minHeight: Spacing.gloveTarget)
-        .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
+        FormQuestionCard(
+            question: question, form: viewModel.draft, number: number,
+            showsIssue: viewModel.hasIssue(question: question.id), isReadOnly: viewModel.isReadOnly
+        )
     }
 }

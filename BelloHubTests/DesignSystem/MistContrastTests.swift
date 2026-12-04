@@ -97,7 +97,8 @@ struct MistContrastTests {
     @Test("Every dot of a line reads on its worst frame", arguments: Appearance.all)
     func dots(appearance: Appearance) {
         let dots: [TimelineDot] = [
-            .alert, .quiet, .hollow, .open, .needed, .repeated, .changed, .add, .area(.clients), .area(.agenda)
+            .alert, .quiet, .hollow, .open, .needed, .repeated, .changed, .add, .area(.clients), .area(.agenda),
+            .area(.forms)
         ]
         let meetings = meetings()
         for pair in Self.pairs {
@@ -108,6 +109,22 @@ struct MistContrastTests {
                 )
                 #expect(ratio >= 3, "\(dot) on \(pair.map { "\($0)" } ?? "brand"): \(ratio)")
             }
+        }
+    }
+
+    @Test("The words of a message read on its bubble, and the ranges on their band", arguments: Appearance.all)
+    func bubbles(appearance: Appearance) {
+        let bubble = IconTile.Area.messages.wash
+        var pairs = [
+            ContrastPair(name: "ink on the bubble", foreground: Palette.ink, background: bubble, minimum: 4.5),
+            ContrastPair(name: "link on the bubble", foreground: Palette.roseDeepText, background: bubble,
+                         minimum: 4.5)
+        ]
+        pairs += [IconTile.Area.clients, .forms].map {
+            ContrastPair(name: "ink on \($0.rawValue)", foreground: Palette.ink, background: $0.wash, minimum: 4.5)
+        }
+        for pair in pairs {
+            #expect(pair.ratio(in: appearance) >= pair.minimum, "\(pair.name) in \(appearance.testDescription)")
         }
     }
 

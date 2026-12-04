@@ -16,13 +16,15 @@ struct FormTestQuestionView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                StepProgressBar(current: run.index + 1, total: run.page.questions.count)
+                SegmentedProgress(
+                    done: run.index, current: run.index + 1, total: run.page.questions.count, area: .forms
+                )
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text(verbatim: position)
                         .font(Typography.footnote)
                         .foregroundStyle(Palette.ink2)
                     Text(verbatim: question.text)
-                        .font(Typography.subtitle)
+                        .font(Typography.title)
                         .foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("formTest.question")
@@ -60,15 +62,23 @@ struct FormTestQuestionView: View {
             )
             .keyboardType(.numbersAndPunctuation)
         case .singleChoice, .multipleChoice, .yesNo:
-            VStack(spacing: Spacing.sm) {
-                ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
-                    AnswerOption(
-                        title: FormsWording.optionText(id: option.id, text: option.text, locale: locale),
-                        kind: question.kind == .multipleChoice ? .any : .one,
-                        isOn: run.isPicked(option.id, in: question),
-                        identifier: "formTest.option.\(index + 1)"
-                    ) { run.pick(option.id, in: question) }
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                // A list with a check looks the same for one answer and for several: the words say which.
+                if question.kind == .multipleChoice {
+                    Text(FormsWording.kind(question.kind)).font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
+                ListCard(dividerInset: Spacing.md) {
+                    ForEach(Array(question.options.enumerated()), id: \.element.id) { index, option in
+                        OptionCheckRow(
+                            title: FormsWording.optionText(id: option.id, text: option.text, locale: locale),
+                            isOn: run.isPicked(option.id, in: question)
+                        ) { run.pick(option.id, in: question) }
+                            .padding(.horizontal, Spacing.md)
+                            .accessibilityIdentifier("formTest.option.\(index + 1)")
+                    }
+                }
+                .environment(\.isOnMist, false)
+                .controlSize(.large)
             }
         }
     }

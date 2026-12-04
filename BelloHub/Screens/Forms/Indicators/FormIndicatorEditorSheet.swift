@@ -95,7 +95,7 @@ struct FormIndicatorEditorSheet: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.interactively)
-            .background(Palette.bg)
+            .onClientMist(nil)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }

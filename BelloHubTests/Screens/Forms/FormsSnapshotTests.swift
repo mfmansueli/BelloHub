@@ -47,11 +47,19 @@ struct FormsSnapshotTests {
                     LabelBadge(text: Text(verbatim: context.string("formSend.pro")), icon: .lock)
                 }
             }
-            .state("answer of one, chosen") { _ in
-                AnswerOption(title: Self.longForm().title, kind: .one, isOn: true) {}
+            .state("a question with answers and points") { _ in
+                FormQuestionCard(
+                    question: Self.longForm().questions[0], form: Self.longForm(), number: 12, showsIssue: false
+                )
             }
-            .state("answer of several, not chosen") { _ in
-                AnswerOption(title: Self.longForm().title, kind: .any, isOn: false) {}
+            .state("ranges on a band") { _ in
+                RangeBand(segments: [
+                    .init(name: "Comfortable", span: "0–3"), .init(name: "Needs hydration", span: "4–7"),
+                    .init(name: "Very dry", span: "8–10")
+                ])
+            }
+            .state("a dashed add") { _ in
+                AddLinkButton(title: "formBuilder.addQuestion", identifier: "snapshot.add", isDashed: true) {}
             }
             .state("her form, read only") { _ in
                 FormLibraryRow(form: Self.longForm(), responses: 12, toSee: 3, isReadOnly: true)

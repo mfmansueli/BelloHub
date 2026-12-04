@@ -57,11 +57,8 @@ struct FormRememberSheet: View {
                     }
                 }
             }
-            .sheetPrimaryAction(
-                confirmTitle, identifier: "formRemember.confirm", isLoading: viewModel.isSaving,
-                isEnabled: canConfirm, note: note, action: confirm
-            )
-            .background(Palette.bg)
+            .safeAreaInset(edge: .bottom) { bar }
+            .onClientMist(viewModel.client?.id)
             .navigationTitle(Text("formRemember.title"))
             .navigationSubtitle(Text(LocalizedStringResource("formRemember.about", defaultValue: "About \(firstName)")))
             .navigationBarTitleDisplayMode(.inline)
@@ -131,6 +128,7 @@ struct FormRememberSheet: View {
                     .modifier(discard(.newField))
                     .accessibilityIdentifier("formRemember.newField")
                 }
+                .environment(\.isOnMist, false)
             }
         }
     }
@@ -191,10 +189,25 @@ struct FormRememberSheet: View {
         viewModel.fieldFailure == .notSaved ? Text("formSend.tryAgain") : Text("formRemember.title")
     }
 
-    /// Why the button is off: the field says it already.
-    private var note: SheetPrimaryBar.Note? {
-        guard !canConfirm, selectedField?.entry != nil, !hasTyped else { return nil }
-        return SheetPrimaryBar.Note(text: Text("formRemember.unchanged"), identifier: "formRemember.unchanged")
+    /// The one action, in the bar of every step of the path; why it is off is said over it.
+    private var bar: some View {
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if !canConfirm, selectedField?.entry != nil, !hasTyped {
+                    Text("formRemember.unchanged")
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("formRemember.unchanged")
+                }
+                Button(action: confirm) { confirmTitle }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSaving)
+                    .disabled(!canConfirm && !viewModel.isSaving)
+                    .accessibilityIdentifier("formRemember.confirm")
+            }
+        }
     }
 
     // MARK: - Choosing

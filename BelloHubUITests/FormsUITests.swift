@@ -94,7 +94,7 @@ final class FormsUITests: XCTestCase {
 
         let count = answerCount(app)
         let row = handle(of: first)
-        row.withOffset(CGVector(dx: 180, dy: 0)).press(forDuration: 0.05, thenDragTo: row)
+        row.withOffset(CGVector(dx: 100, dy: 0)).press(forDuration: 0.05, thenDragTo: row)
         app.tapButton("formQuestion.answer.delete")
         XCTAssertTrue(app.element("formQuestion.answer.\(count)").waitToVanish(timeout: 5), "the answer stayed")
         XCTAssertEqual(first.value as? String, words[0])

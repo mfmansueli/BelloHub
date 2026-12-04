@@ -16,7 +16,8 @@ struct MessageBubble<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Spacing.md)
             .background(AreaPalette.messagesWash, in: shape)
-            .environment(\.isOnMist, false)
+            // Its links take the deeper accent, as on a mist: the plain one only just reaches 4.5:1 on the light teal.
+            .environment(\.isOnMist, true)
     }
 
     /// The small corner points to who sends it, as chat bubbles do.

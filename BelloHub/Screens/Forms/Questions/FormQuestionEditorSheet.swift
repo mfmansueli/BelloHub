@@ -51,15 +51,15 @@ struct FormQuestionEditorSheet: View {
         NavigationStack {
             List {
                 Section {
-                    VStack(alignment: .leading, spacing: Spacing.lg) {
-                        text
-                        kindChoice
-                    }
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(Self.clearInsets)
+                    text
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(Self.clearInsets)
+                }
+                Section {
+                    kindChoice
+                    required
                 }
                 answers
-                required
                 if onDelete != nil {
                     Section {
                         deleteButton
@@ -73,7 +73,7 @@ struct FormQuestionEditorSheet: View {
             .contentMargins(.top, 0, for: .scrollContent)
             .scrollContentBackground(.hidden)
             .scrollDismissesKeyboard(.interactively)
-            .background(Palette.bg)
+            .onClientMist(nil)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -90,24 +90,24 @@ struct FormQuestionEditorSheet: View {
     /// first letter.
     private static let clearInsets = EdgeInsets(top: Spacing.lg, leading: 0, bottom: Spacing.lg, trailing: 0)
 
-    /// The same chips as a record field's type (`FieldEditorSheet`), so the two editors read alike.
+    /// How it is answered: one row with the answer it has, and the system's list with a check.
     private var kindChoice: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("formQuestion.field.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                .accessibilityAddTraits(.isHeader)
-            FlowLayout {
-                ForEach(FormsWording.kinds) { kind in
-                    Button { question = CustomFormRules.withKind(kind, question) } label: {
-                        Text(spoken: FormsWording.kind(kind), locale: locale)
-                    }
-                    .buttonStyle(.belloChip(selected: question.kind == kind))
-                    .accessibilityAddTraits(question.kind == kind ? .isSelected : [])
+        MenuRow(
+            title: "formQuestion.field.kind",
+            selection: Binding(
+                get: { question.kind }, set: { question = CustomFormRules.withKind($0, question) }
+            ),
+            value: FormsWording.kind(question.kind).resolved(in: locale)
+        ) {
+            ForEach(FormsWording.kinds) { kind in
+                Text(FormsWording.kind(kind))
+                    .tag(kind)
                     .accessibilityIdentifier("formQuestion.kind.\(kind.rawValue)")
-                }
             }
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("formQuestion.kind")
         }
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
+        .accessibilityIdentifier("formQuestion.kind")
     }
 
     @ToolbarContentBuilder
@@ -150,7 +150,9 @@ struct FormQuestionEditorSheet: View {
             } footer: {
                 if let problem, problem != .noText {
                     issueLine(problem)
-                } else if question.kind == .yesNo, !counts {
+                } else if counts {
+                    hint("formQuestion.values.hint")
+                } else if question.kind == .yesNo {
                     hint("formQuestion.yesNo.hint")
                 }
             }
@@ -210,17 +212,13 @@ struct FormQuestionEditorSheet: View {
     }
 
     private var required: some View {
-        Section {
-            ToggleRow(
-                title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
-                subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
-                isOn: $question.isRequired, identifier: "formQuestion.required"
-            )
-            .listRowBackground(Palette.surface)
-            .listRowInsets(EdgeInsets())
-        } footer: {
-            if counts { hint("formQuestion.values.hint") }
-        }
+        ToggleRow(
+            title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
+            subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
+            isOn: $question.isRequired, identifier: "formQuestion.required"
+        )
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets())
     }
 
     private var deleteButton: some View {

@@ -36,7 +36,10 @@ extension PrototypeShotsUITests {
             screen.shot("FO-06", "formBuilder.titleField")
             screen.tap("formBuilder.question.1")
             screen.shot("FO-07", "formQuestion.textField")
+            screen.tap("formQuestion.kind")
             screen.shot("FO-24", "formQuestion.kind.text")
+            // The kind it already has: the menu closes and nothing changes.
+            screen.tap("formQuestion.kind.single")
             screen.strayed()
             screen.tap("formQuestion.close")
             _ = screen.app.buttons["formQuestion.close"].waitToVanish(timeout: 5)

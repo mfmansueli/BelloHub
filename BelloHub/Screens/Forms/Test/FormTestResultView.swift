@@ -12,12 +12,16 @@ struct FormTestResultView: View {
     let again: () -> Void
     /// "Go back and save"; nil shows only "Test again".
     let back: (() -> Void)?
+    /// Back to the builder, for a range no answer reaches; nil where there is no builder behind.
+    var fixPoints: (() -> Void)?
     @Environment(\.locale) private var locale
 
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
-                VStack(alignment: .leading, spacing: Spacing.sm) {
+                VStack(spacing: Spacing.sm) {
+                    SuccessSeal()
+                        .padding(.bottom, Spacing.sm)
                     Text("formTest.end.title")
                         .font(Typography.title)
                         .foregroundStyle(Palette.ink)
@@ -25,7 +29,11 @@ struct FormTestResultView: View {
                         .accessibilityIdentifier("formTest.end")
                     Text("formTest.end.message").font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Spacing.lg)
+                ForEach(unreached, id: \.self) { unreachedNotice($0) }
                 if results.isEmpty {
                     StatusLine(text: Text("formTest.end.noPoints"), icon: .info)
                         .accessibilityIdentifier("formTest.noPoints")
@@ -42,24 +50,41 @@ struct FormTestResultView: View {
         }
         .accessibilityIdentifier("formTest.result")
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Spacing.sm) {
-                Button(action: again) {
-                    Label { Text("formTest.again") } icon: { Image(icon: .refresh) }
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("formTest.again")
-                if let back {
-                    Button(action: back) { Text("formTest.backAndSave") }
-                        .buttonStyle(.belloPrimary)
-                        .accessibilityIdentifier("formTest.backAndSave")
+            FloatingDock {
+                VStack(spacing: Spacing.sm) {
+                    Button(action: again) {
+                        Label { Text("formTest.again") } icon: { Image(icon: .refresh) }
+                    }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("formTest.again")
+                    if let back {
+                        Button(action: back) { Text("formTest.backAndSave") }
+                            .buttonStyle(.belloPrimary)
+                            .accessibilityIdentifier("formTest.backAndSave")
+                    }
                 }
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
-            .motionBar()
         }
     }
+
+    private func unreachedNotice(_ name: String) -> some View {
+        let range = BidiIsolate.wrap(name)
+        return InlineNotice(
+            style: .warning,
+            title: Text(LocalizedStringResource(
+                "formTest.end.unreached", defaultValue: "No answer reaches “\(range)”."
+            ).localized(in: locale)),
+            message: Text("formTest.end.unreached.message"), icon: .alert,
+            action: fixPoints.map {
+                InlineNotice.Action(
+                    title: Text("formTest.end.checkPoints"), identifier: "formTest.checkPoints", perform: $0
+                )
+            }
+        )
+        .accessibilityIdentifier("formTest.unreached")
+    }
+
+    private var unreached: [String] { FormTestRun.unreachedRanges(of: form, locale: locale) }
 
     private var results: [FormReviewContent.Result] {
         FormReviewContent.results(answers: answers, form: form, words: FormsWording.reviewWords(locale: locale))
