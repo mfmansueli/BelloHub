@@ -138,7 +138,7 @@ Removed (no screen uses them): `formAnswers.all.count`, `formAnswers.empty.all`,
 
 ## The new look everywhere, parts 1 and 2 (D167, 2026-12-03)
 
-New (drafts; the copywriter and the translator review them):
+New (reviewed by the copywriter and the translator in every localization, 2026-12-04):
 
 | Key | English | pt-BR | Where |
 |---|---|---|---|
