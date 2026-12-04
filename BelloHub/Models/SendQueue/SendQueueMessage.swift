@@ -36,7 +36,9 @@ enum SendQueueMessage {
             startsAt: item.visitStart, link: context.link,
             address: BusinessLocationFormat.messageBlock(context.location), business: context.business,
             aftercare: AppointmentMessageComposer.aftercare(service: context.aftercare),
-            dateText: item.visitStart.flatMap { dateText(of: $0, context: context) }
+            // The visit's full date, as in every other message: "today" or "tomorrow" cannot follow the
+            // template's own words in every language ("pour le aujourd'hui"), and she may have written her own text.
+            dateText: nil
         )
         return QuickReplyRenderer.render(
             context.link == nil ? QuickReplyRenderer.withoutLink(wording) : wording, values: values,
@@ -61,7 +63,7 @@ enum SendQueueMessage {
                 """).resolved(in: locale)
         case .cancelled:
             return LocalizedStringResource("sendQueue.message.cancelled", defaultValue: """
-                Hi {name}! Your {service} was canceled. Would you like to book another time? {link}
+                Hi {name}! Your {service} was canceled, no problem. Would you like to book another time? {link}
                 """).resolved(in: locale)
         case .birthday:
             guard item.isBelated(now: context.now, calendar: context.formatters.calendar) else {
@@ -70,24 +72,6 @@ enum SendQueueMessage {
             return LocalizedStringResource("sendQueue.message.birthdayBelated", defaultValue: """
                 Happy belated birthday, {name}! I hope your day was lovely. Whenever you want a little care, I’m here.
                 """).resolved(in: locale)
-        }
-    }
-
-    /// "today" or "tomorrow, Friday" for a visit on one of those days; nil keeps the visit's full date.
-    static func dateText(of visitStart: Date, context: Context) -> String? {
-        let calendar = context.formatters.calendar
-        let locale = context.localization.locale
-        let days = calendar.dateComponents(
-            [.day], from: calendar.startOfDay(for: context.now), to: calendar.startOfDay(for: visitStart)
-        ).day
-        switch days {
-        case 0: return LocalizedStringResource("sendQueue.message.today", defaultValue: "today").resolved(in: locale)
-        case 1:
-            let style = Date.FormatStyle(locale: locale, calendar: calendar, timeZone: context.formatters.timeZone)
-            let weekday = visitStart.formatted(style.weekday(.wide))
-            return LocalizedStringResource("sendQueue.message.tomorrow", defaultValue: "tomorrow, \(weekday)")
-                .resolved(in: locale)
-        default: return nil
         }
     }
 

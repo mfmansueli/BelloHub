@@ -40,7 +40,7 @@ struct SendQueueSettingsContentView: View {
                 }
                 Text(LocalizedStringResource(
                     "sendQueue.settings.footer",
-                    defaultValue: "No message comes up between 9 pm and 8 am, on your days off or while you’re away."
+                    defaultValue: "Messages never come up between 9 PM and 8 AM or on days you don’t work."
                 ))
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
