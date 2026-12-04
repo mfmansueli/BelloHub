@@ -188,7 +188,12 @@ extension BelloButtonStyle {
             guard isGlassLevel, !reduceTransparency else { return 0 }
             if dynamicTypeSize.isAccessibilitySize { return -Spacing.md }
             // Small: half of the capsule's side inset goes back to the words, so three short ones share a row.
-            return isCompact ? -Spacing.sm : 0
+            return isSmall ? -Spacing.sm : 0
+        }
+
+        /// Small only at the regular size: at the glove size (the treatment flow) every glass keeps its 56 pt words.
+        private var isSmall: Bool {
+            isCompact && controlSize < .large
         }
 
         private var isGloveGlass: Bool {
@@ -216,7 +221,7 @@ extension BelloButtonStyle {
         }
 
         private var font: TypographyToken {
-            if isCompact { return Typography.metaStrong }
+            if isSmall { return Typography.metaStrong }
             switch variant {
             case .tertiary: return Typography.calloutStrong
             case .link: return Typography.metaStrong
