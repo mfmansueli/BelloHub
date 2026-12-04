@@ -15,8 +15,9 @@ final class VisitRememberUITests: XCTestCase {
     func testReadingAboutAndMakingAFieldKeepWhatSheWrote() {
         let app = launchedOnForm()
         app.typeNotes("Pele calma")
-        let about = app.element("visitForm.client")
-        XCTAssertTrue(app.scrollUpUntilVisible(about))
+        // The client stays in the bar (D172), so nothing scrolls to reach her.
+        let about = app.buttons["visitForm.navClient"]
+        XCTAssertTrue(about.waitToExist(timeout: 5))
         about.tap()
         XCTAssertTrue(app.element("aboutClient.sheet").waitToExist(timeout: 5))
         app.tapButton("aboutClient.close")

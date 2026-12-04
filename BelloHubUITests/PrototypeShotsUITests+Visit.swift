@@ -22,7 +22,7 @@ extension PrototypeShotsUITests {
             screen.shot("RA-06", "removalDialog.delete")
         }
         walkVisit { screen in
-            screen.tap("visitForm.client")
+            screen.tap("visitForm.navClient")
             screen.shot("RA-07", "aboutClient.sheet")
             screen.tap("aboutClient.close")
             screen.tap("visitForm.servicePicker")

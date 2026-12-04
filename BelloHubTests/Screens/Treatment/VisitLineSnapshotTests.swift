@@ -44,6 +44,23 @@ struct VisitLineSnapshotTests {
                     identifier: "snapshot.locked", onTap: {}, panel: { EmptyView() }
                 )
             }
+            .state("service and plan first (D172)") { context in
+                VStack(spacing: 0) {
+                    VisitLineRow(
+                        name: context.string("visitForm.service"), value: "Limpeza de pele profunda com extração",
+                        note: "Hoje, 10:04 · agendado para 10:00", identifier: "snapshot.service", onTap: {},
+                        panel: { EmptyView() }
+                    )
+                    VisitLineRow(
+                        name: context.string("visitForm.plan.title"), value: "Limpeza mensal · 3 / 6",
+                        identifier: "snapshot.plan", onTap: {}, panel: { EmptyView() }
+                    )
+                    VisitLineRow(
+                        name: context.string("visitForm.service"), hint: context.string("visitForm.service.ask"),
+                        isLast: true, identifier: "snapshot.ask", onTap: {}, panel: { EmptyView() }
+                    )
+                }
+            }
             .sweep()
     }
 
@@ -65,6 +82,7 @@ struct VisitLineSnapshotTests {
         )
     }
 
+    /// A record already finalized has only Save changes, full width (D172).
     @Test("The bar shows the next field, what is missing and Finalize whole")
     func bar() async {
         await ComponentSnapshot("VisitBottomBar")

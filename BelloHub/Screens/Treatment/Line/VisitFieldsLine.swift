@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The visit's fields as one line (D163, R1): her fields, the notes, how it went, what comes next, and at the end "New
-/// field" and the fields folded for this service. One is open at a time; the screen holds which.
+/// The visit's fields as one line (D163, R1): the service and the plan first (D172), then her fields, the notes, how it
+/// went, what comes next, and at the end "New field" and the fields folded for this service. One is open at a time;
+/// the screen holds which. The service and the plan open their sheets and are not counted in the bar.
 struct VisitFieldsLine: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     let line: VisitLine
@@ -16,6 +17,8 @@ struct VisitFieldsLine: View {
     let onWrite: (String) -> Void
     let onNewField: () -> Void
     let onEditField: (TreatmentFormField) -> Void
+    /// The service's or the plan's sheet.
+    let onOpenSheet: (VisitFormSheet) -> Void
 
     @Environment(\.calendar) private var calendar
     @Environment(\.locale) private var locale
@@ -25,6 +28,8 @@ struct VisitFieldsLine: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
+            serviceRow
+            if !viewModel.planChoices.isEmpty { planRow }
             ForEach(Array(line.entries.enumerated()), id: \.element.id) { index, entry in
                 // Her own fields end here: one she misses, and the ones folded for this service.
                 if entry.id == VisitLine.resultID {
@@ -36,6 +41,35 @@ struct VisitFieldsLine: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitForm.line")
+    }
+
+    // MARK: - Service and plan
+
+    /// The service, drawn like a filled field, with when and which booking under it; the question while none is known.
+    private var serviceRow: some View {
+        let subtitle = viewModel.serviceSubtitle
+        return VisitLineRow(
+            name: LocalizedStringResource("visitForm.service").resolved(in: locale),
+            value: viewModel.asksService ? nil : viewModel.serviceRowTitle,
+            hint: viewModel.asksService ? viewModel.serviceRowTitle : nil,
+            note: subtitle.isEmpty ? nil : subtitle,
+            isReadOnly: !viewModel.canChangeServiceRow,
+            identifier: "visitForm.servicePicker",
+            onTap: { onOpenSheet(.service) },
+            panel: { EmptyView() }
+        )
+    }
+
+    /// The plan and the session, or "No plan".
+    private var planRow: some View {
+        VisitLineRow(
+            name: LocalizedStringResource("visitForm.plan.title").resolved(in: locale),
+            value: [viewModel.planRowTitle, viewModel.planRowSubtitle].compactMap { $0 }.joined(separator: " · "),
+            isReadOnly: viewModel.isLocked,
+            identifier: "visitForm.planPicker",
+            onTap: { onOpenSheet(.plan) },
+            panel: { EmptyView() }
+        )
     }
 
     // MARK: - Rows

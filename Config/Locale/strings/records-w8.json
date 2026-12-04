@@ -1167,38 +1167,6 @@
    "زيارة · %@"
   ],
   [
-   "visitForm.autosave.byItself",
-   "Register visit: subtitle under the title before anything is written (10B). Short: one line in the bar. Same idea as bookingSetup.footer.autosave.",
-   "Saves automatically",
-   "Salva sozinho",
-   "É guardado automaticamente",
-   "Se guarda automáticamente",
-   "Se guarda automáticamente",
-   "Salvataggio automatico",
-   "Enregistrement automatique",
-   "Speichert automatisch",
-   "Otomatik kaydedilir",
-   "Tersimpan otomatis",
-   "अपने आप सहेजा जाता है",
-   "يُحفظ تلقائيًا"
-  ],
-  [
-   "visitForm.autosave.notSaved",
-   "Register visit: subtitle under the title when the last save did not work (10P). Short: one line in the bar.",
-   "Not saved",
-   "Não salvo",
-   "Não guardado",
-   "No se guardó",
-   "No se ha guardado",
-   "Non salvato",
-   "Non enregistré",
-   "Nicht gespeichert",
-   "Kaydedilmedi",
-   "Belum tersimpan",
-   "सहेजा नहीं गया",
-   "لم يُحفظ"
-  ],
-  [
    "visitForm.newField",
    "Last row of the visit form: creates a field.",
    "New field",

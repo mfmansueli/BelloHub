@@ -41,10 +41,10 @@ final class ClientKitReviewUITests: XCTestCase {
                     "-uiCamera", "scripted"
                 ])
                 _ = app.element("treatmentFlow.form").waitToExist(timeout: 30)
-                _ = app.buttons["visitForm.client"].waitToExist(timeout: 10)
+                _ = app.buttons["visitForm.navClient"].waitToExist(timeout: 10)
                 save(app, "visit-header-\(mode)-\(locale)")
 
-                app.buttons["visitForm.client"].tap()
+                app.buttons["visitForm.navClient"].tap()
                 _ = app.element("aboutClient.sheet").waitToExist(timeout: 10)
                 save(app, "visit-record-\(mode)-\(locale)")
                 if app.buttons["aboutClient.close"].waitToExist(timeout: 3) {

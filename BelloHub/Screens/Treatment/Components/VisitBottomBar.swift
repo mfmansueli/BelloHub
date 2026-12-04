@@ -5,12 +5,13 @@
 
 import SwiftUI
 
-/// The floating bar of the visit form (D163, R5): how much is filled with the next empty field, and Finalize. The
+/// The floating bar of the visit form (D163, R5; D172): how much is filled with the next empty field, and Finalize. The
 /// orange is on Next until everything is filled, then on Finalize. Finalize always works: what her template still
 /// needs turns the left side amber, with the ring and how many are missing, and takes her there; Finalize stays quiet
-/// until that is filled (board 16, "Faltam campos"). Side by side the colored one is the wider; the name of the next
-/// field may take more lines, its arrow gives way to the words, and the two stack before any word would break. At the
-/// accessibility sizes they always stack.
+/// until that is filled (board 16, "Faltam campos"). The two share one row: the colored one is the wider, the name of
+/// the next field may take more lines, the arrow (or "All filled") gives way to the words, and the two stack only
+/// before a word would break, and always at the accessibility sizes. A record already finalized has only "Save
+/// changes", full width (canvas registrar-compacto-2026-12).
 struct VisitBottomBar: View {
     let line: VisitLine
     /// The name of the entry Next opens; nil when nothing else is empty.
@@ -36,19 +37,22 @@ struct VisitBottomBar: View {
 
     var body: some View {
         FloatingDock {
-            if dynamicTypeSize.isAccessibilitySize {
+            if isFinalized {
+                finalize
+            } else if dynamicTypeSize.isAccessibilitySize {
                 stacked
             } else {
                 ViewThatFits(in: .horizontal) {
                     sideBySide(showsArrow: true)
-                    if leftLeads { sideBySide(showsArrow: false) }
+                    sideBySide(showsArrow: false)
                     stacked
                 }
             }
         }
     }
 
-    /// The quiet one keeps the width of its words and the orange one takes the rest.
+    /// The quiet one keeps the width of its words and the orange one takes the rest. Without the arrow, the count
+    /// alone stands for "All filled" when the words do not fit beside Finalize.
     private func sideBySide(showsArrow: Bool) -> some View {
         HStack(spacing: Spacing.sm) {
             left(showsArrow: showsArrow).fixedSize(horizontal: !leftLeads, vertical: false)
@@ -92,7 +96,7 @@ struct VisitBottomBar: View {
         } else {
             HStack(spacing: Spacing.sm) {
                 FillRing(filled: line.filled, total: line.total)
-                if line.isAllFilled { Text("visitForm.bar.allFilled").font(Typography.metaStrong) }
+                if line.isAllFilled, showsArrow { Text("visitForm.bar.allFilled").font(Typography.metaStrong) }
             }
             .foregroundStyle(Palette.ink2)
             .padding(.horizontal, Spacing.row)
@@ -153,7 +157,7 @@ struct VisitBottomBar: View {
         // The spinner is for her own finalize; a tap while a draft or a photo still saves waits for that save.
         .buttonLoading(isFinalizing)
         .accessibilityIdentifier("treatmentFlow.form.saveButton")
-        if leftLeads {
+        if leftLeads, !isFinalized {
             button.buttonStyle(.belloSecondary)
         } else {
             button.buttonStyle(.belloPrimary)

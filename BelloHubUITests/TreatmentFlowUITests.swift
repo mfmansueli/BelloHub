@@ -31,9 +31,8 @@ final class TreatmentFlowUITests: XCTestCase {
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
-        XCTAssertGreaterThanOrEqual(
-            app.navigationBars.staticTexts.count, 2, "no line under the title says where the draft stands"
-        )
+        // D172: the bar says who it is for; a save that worked leaves no fixed line and no Try again.
+        XCTAssertTrue(app.buttons["visitForm.navClient"].exists, "the client is not in the bar")
         XCTAssertFalse(app.element("visitForm.autosave").exists, "a save that worked says nothing in the form")
 
         // Then the note, the next visit, and Finalize.
@@ -280,6 +279,37 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
+    }
+
+    /// D172: editing a record already finalized has only Save changes in the bar, and the bar at the top says who it
+    /// is for with her allergy (the boards' Marina, allergic to fragrance, with a visit finalized ten minutes ago).
+    func testAFinalizedRecordHasOnlySaveChangesAndTheAllergyInTheBar() {
+        let app = XCUIApplication.launchedOnBoardClient("Marina", words: "today")
+        let visit = app.element("clientRecord.visit.\(XCUIApplication.BoardSeed.todayRecord)")
+        XCTAssertTrue(app.scrollUntilExists(visit), "no visit of today on the record")
+        app.bringIntoView(visit)
+        visit.tap()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10), "the visit did not open")
+        app.scrollToAndTap("visitDetail.completeButton")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 20), "the form did not open")
+
+        XCTAssertTrue(app.buttons["treatmentFlow.form.saveButton"].waitToExist(timeout: 10), "no Save changes")
+        XCTAssertFalse(app.buttons["visitForm.nextField"].exists, "a finalized record still has Next")
+        XCTAssertFalse(app.element("visitForm.filledCount").exists, "a finalized record still has the count")
+        let client = app.buttons["visitForm.navClient"]
+        XCTAssertTrue(client.waitToExist(timeout: 5), "the client is not in the bar")
+        XCTAssertTrue(client.label.contains("Marina"), "the bar does not name her: \(client.label)")
+        XCTAssertTrue(client.label.contains("Fragrância"), "the bar does not say her allergy: \(client.label)")
+    }
+
+    /// D172: a save that worked shows "Draft saved at …" for a moment under the bar (held here by -uiToastHold).
+    func testASaveShowsThePillUnderTheBar() {
+        let app = XCUIApplication.launchedOnTreatmentFlow(toastHold: true)
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.typeNotes("Calm skin.")
+        let pill = app.staticTexts["visitForm.savedPill.message.done"]
+        XCTAssertTrue(pill.waitToExist(timeout: 10), "no saved pill")
+        XCTAssertTrue(pill.label.contains("Draft saved"), "the pill says: \(pill.label)")
     }
 
     // MARK: - Helpers
