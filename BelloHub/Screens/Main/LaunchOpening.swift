@@ -13,6 +13,8 @@ struct LaunchOpening: ViewModifier {
     let isReady: Bool
 
     @State private var model = LaunchOpeningModel(plays: LaunchOpeningRule.plays)
+    /// The fade ended: nothing of it stays over the app.
+    @State private var isGone = !LaunchOpeningRule.plays
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.motionPolicy) private var policy
 
@@ -20,7 +22,13 @@ struct LaunchOpening: ViewModifier {
         content
             .environment(\.isLaunchOpening, model.isShowing)
             .overlay {
-                if model.isShowing { opening.transition(.opacity) }
+                // A removed view still takes touches while it fades: the first touch on the app was lost. So it fades
+                // first, letting touches through, and goes afterwards.
+                if !isGone {
+                    opening
+                        .opacity(model.isShowing ? 1 : 0)
+                        .allowsHitTesting(model.isShowing)
+                }
             }
             .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: model.isShowing)
             .onChange(of: isReady, initial: true) { _, ready in model.setReady(ready) }
@@ -28,6 +36,11 @@ struct LaunchOpening: ViewModifier {
                 if phase == .active { model.begin(now: .now) }
             }
             .task(id: model.phase) {
+                if !model.isShowing {
+                    try? await Task.sleep(for: .seconds(policy.allowsFade ? Motion.Duration.fade : 0))
+                    isGone = true
+                    return
+                }
                 guard case .playing = model.phase else { return }
                 let length = policy.allowsMovement
                     ? BrandOpeningTimeline.duration : BrandOpeningTimeline.stillDuration
@@ -51,7 +64,7 @@ struct LaunchOpening: ViewModifier {
         .onTapGesture { model.end() }
         .accessibilityElement(children: .ignore)
         .accessibilityIdentifier("launch.opening")
-        .accessibilityHidden(!LaunchOpeningRule.isSeenByTests)
+        .accessibilityHidden(!LaunchOpeningRule.isSeenByTests || !model.isShowing)
     }
 }
 

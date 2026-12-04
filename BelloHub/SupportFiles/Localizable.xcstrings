@@ -86366,19 +86366,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "fr" : {
@@ -86390,7 +86390,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "केवल पढ़ने के लिए"
+            "value" : "सिर्फ़ पढ़ने के लिए"
           }
         },
         "id" : {
@@ -86420,7 +86420,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca okuma"
+            "value" : "Salt okunur"
           }
         }
       }
@@ -130838,13 +130838,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسل الرابط إلى عميل."
+            "value" : "يمكن إرسال الرابط إلى عميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schicke den Link an jemanden."
+            "value" : "Sende den Link an jemanden."
           }
         },
         "en" : {
@@ -130910,7 +130910,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envie a ligação a um cliente."
+            "value" : "Envie o link a um cliente."
           }
         },
         "tr" : {
@@ -130928,7 +130928,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا إجابات بعد"
+            "value" : "لا توجد إجابات بعد"
           }
         },
         "de" : {
@@ -131006,7 +131006,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz cevap yok"
+            "value" : "Henüz yanıt yok"
           }
         }
       }
@@ -140330,7 +140330,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Criar outra ligação"
+            "value" : "Criar outro link"
           }
         },
         "tr" : {
@@ -140354,19 +140354,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ hat bis %2$@ nicht geantwortet."
+            "value" : "%1$@ hat bis zum %2$@ nicht geantwortet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ did not answer by %2$@."
+            "value" : "%1$@ didn't answer by %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ did not answer by %2$@."
+            "value" : "%1$@ didn't answer by %2$@."
           }
         },
         "es" : {
@@ -140390,7 +140390,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ n'a pas répondu avant le %2$@."
+            "value" : "%1$@ n’a pas répondu avant le %2$@"
           }
         },
         "hi" : {
@@ -140402,19 +140402,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ tidak menjawab sampai %2$@."
+            "value" : "%1$@ tidak menjawab hingga %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ non ha risposto entro il %2$@."
+            "value" : "%1$@ non ha risposto. Scadenza: %2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ não respondeu até %2$@."
+            "value" : "%1$@ não respondeu até %2$@"
           }
         },
         "pt-PT" : {
@@ -140426,7 +140426,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ şu güne kadar yanıtlamadı: %2$@."
+            "value" : "%1$@ yanıt vermedi. Son gün: %2$@"
           }
         }
       }
@@ -140486,13 +140486,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस लिंक का समय खत्म हो गया"
+            "value" : "यह लिंक समाप्त हो गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan ini kedaluwarsa"
+            "value" : "Tautan ini sudah kedaluwarsa"
           }
         },
         "it" : {
@@ -140510,7 +140510,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ligação expirou"
+            "value" : "Este link expirou"
           }
         },
         "tr" : {
@@ -140894,7 +140894,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link-Optionen"
+            "value" : "Linkoptionen"
           }
         },
         "en" : {
@@ -140960,7 +140960,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opções da ligação"
+            "value" : "Opções do link"
           }
         },
         "tr" : {
@@ -150740,7 +150740,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ (facultatif)"
+            "value" : "%@ (facultative)"
           }
         },
         "hi" : {
@@ -150956,7 +150956,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cevaplar"
+            "value" : "Yanıtlar"
           }
         }
       }
@@ -151010,7 +151010,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avant : %@"
+            "value" : "Avant : %@"
           }
         },
         "hi" : {
@@ -151046,7 +151046,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce: %@"
+            "value" : "Öncesi: %@"
           }
         }
       }
@@ -151061,37 +151061,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               }
             }
@@ -151229,13 +151229,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ से %1$lld अंक कम"
+                  "value" : "%2$@ के मुकाबले %1$lld अंक कम"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ से %1$lld अंक कम"
+                  "value" : "%2$@ के मुकाबले %1$lld अंक कम"
                 }
               }
             }
@@ -151247,7 +151247,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld poin lebih sedikit daripada %2$@"
+                  "value" : "%1$lld poin lebih sedikit dibanding tanggal %2$@"
                 }
               }
             }
@@ -151259,13 +151259,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punto in meno rispetto a %2$@"
+                  "value" : "%1$lld punto in meno rispetto al giorno %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punti in meno rispetto a %2$@"
+                  "value" : "%1$lld punti in meno rispetto al giorno %2$@"
                 }
               }
             }
@@ -151319,13 +151319,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ tarihinden %1$lld puan az"
+                  "value" : "%2$@ tarihine göre %1$lld puan az"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ tarihinden %1$lld puan az"
+                  "value" : "%2$@ tarihine göre %1$lld puan az"
                 }
               }
             }
@@ -151343,37 +151343,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               }
             }
@@ -151511,13 +151511,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ से %1$lld अंक ज़्यादा"
+                  "value" : "%2$@ के मुकाबले %1$lld अंक ज़्यादा"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ से %1$lld अंक ज़्यादा"
+                  "value" : "%2$@ के मुकाबले %1$lld अंक ज़्यादा"
                 }
               }
             }
@@ -151529,7 +151529,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld poin lebih banyak daripada %2$@"
+                  "value" : "%1$lld poin lebih banyak dibanding tanggal %2$@"
                 }
               }
             }
@@ -151541,13 +151541,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punto in più rispetto a %2$@"
+                  "value" : "%1$lld punto in più rispetto al giorno %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punti in più rispetto a %2$@"
+                  "value" : "%1$lld punti in più rispetto al giorno %2$@"
                 }
               }
             }
@@ -151601,13 +151601,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ tarihinden %1$lld puan fazla"
+                  "value" : "%2$@ tarihine göre %1$lld puan fazla"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%2$@ tarihinden %1$lld puan fazla"
+                  "value" : "%2$@ tarihine göre %1$lld puan fazla"
                 }
               }
             }
@@ -151622,7 +151622,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نفس نقاط %@"
+            "value" : "النقاط نفسها كما في يوم %@"
           }
         },
         "de" : {
@@ -151676,13 +151676,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poin sama seperti %@"
+            "value" : "Poin sama dengan tanggal %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gli stessi punti di %@"
+            "value" : "Gli stessi punti del giorno %@"
           }
         },
         "pt-BR" : {
@@ -151700,7 +151700,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ile aynı puan"
+            "value" : "%@ tarihindekiyle aynı puan"
           }
         }
       }
@@ -155258,7 +155258,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تغيّر فقط"
+            "value" : "التغييرات فقط"
           }
         },
         "de" : {
@@ -155306,7 +155306,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ जो बदला"
+            "value" : "सिर्फ़ बदले हुए जवाब"
           }
         },
         "id" : {
@@ -155318,7 +155318,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo cosa è cambiato"
+            "value" : "Solo ciò che è cambiato"
           }
         },
         "pt-BR" : {
@@ -155348,7 +155348,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تغيّر"
+            "value" : "التغييرات"
           }
         },
         "de" : {
@@ -155372,31 +155372,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambió"
+            "value" : "Cambios"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambió"
+            "value" : "Cambios"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambió"
+            "value" : "Cambios"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changé"
+            "value" : "Changements"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदला"
+            "value" : "बदले हुए"
           }
         },
         "id" : {
@@ -155408,7 +155408,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiato"
+            "value" : "Cambiamenti"
           }
         },
         "pt-BR" : {
@@ -155426,7 +155426,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Değişen"
+            "value" : "Değişenler"
           }
         }
       }
@@ -155438,7 +155438,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مقارنة بـ"
+            "value" : "المقارنة مع"
           }
         },
         "de" : {
@@ -155516,7 +155516,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Karşılaştır"
+            "value" : "Karşılaştırılacak yanıt"
           }
         }
       }
@@ -155708,13 +155708,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · تمت المراجعة %2$@"
+            "value" : "%1$@ · تمت المراجعة: %2$@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · gesehen %2$@"
+            "value" : "%1$@ · geprüft: %2$@"
           }
         },
         "en" : {
@@ -155732,31 +155732,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · revisada %2$@"
+            "value" : "%1$@ · revisada: %2$@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · revisada %2$@"
+            "value" : "%1$@ · revisada: %2$@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · revisada %2$@"
+            "value" : "%1$@ · revisada: %2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · vue %2$@"
+            "value" : "%1$@ · relue : %2$@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · देख लिया: %2$@"
+            "value" : "%1$@ · जाँच हो गई: %2$@"
           }
         },
         "id" : {
@@ -155768,7 +155768,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · rivista %2$@"
+            "value" : "%1$@ · controllata: %2$@"
           }
         },
         "pt-BR" : {
@@ -155780,7 +155780,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ · revista %2$@"
+            "value" : "%1$@ · revista: %2$@"
           }
         },
         "tr" : {
@@ -155804,7 +155804,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In der Kartei"
+            "value" : "In der Akte"
           }
         },
         "en" : {
@@ -155840,7 +155840,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans la fiche"
+            "value" : "Dans le dossier"
           }
         },
         "hi" : {
@@ -155852,7 +155852,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di catatan"
+            "value" : "Di berkas"
           }
         },
         "it" : {
@@ -155876,7 +155876,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtta"
+            "value" : "Dosyada"
           }
         }
       }
@@ -155966,7 +155966,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sıradaki cevap"
+            "value" : "Sıradaki yanıt"
           }
         }
       }
@@ -157517,13 +157517,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld respuesta sigue igual."
+                  "value" : "%lld respuesta no ha cambiado."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld respuestas siguen igual."
+                  "value" : "%lld respuestas no han cambiado."
                 }
               }
             }
@@ -157535,13 +157535,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld respuesta quedó igual."
+                  "value" : "%lld respuesta no cambió."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld respuestas quedaron iguales."
+                  "value" : "%lld respuestas no cambiaron."
                 }
               }
             }
@@ -157553,13 +157553,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld respuesta quedó igual."
+                  "value" : "%lld respuesta no cambió."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld respuestas quedaron iguales."
+                  "value" : "%lld respuestas no cambiaron."
                 }
               }
             }
@@ -157571,13 +157571,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld réponse n'a pas changé."
+                  "value" : "%lld réponse n’a pas changé."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld réponses n'ont pas changé."
+                  "value" : "%lld réponses n’ont pas changé."
                 }
               }
             }
@@ -157679,13 +157679,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cevap aynı kaldı."
+                  "value" : "%lld yanıt aynı kaldı."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cevap aynı kaldı."
+                  "value" : "%lld yanıt aynı kaldı."
                 }
               }
             }
@@ -159404,7 +159404,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A criar a ligação"
+            "value" : "A criar o link"
           }
         },
         "tr" : {
@@ -163532,7 +163532,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पॉइंट जाँचें"
+            "value" : "अंक जाँचें"
           }
         },
         "id" : {
@@ -163934,85 +163934,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تصل أي إجابة إلى “%@”."
+            "value" : "لا تصل أي إجابة إلى نطاق «%@»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Antwort erreicht „%@“."
+            "value" : "Keine Antwort erreicht den Bereich „%@“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No answer reaches “%@”."
+            "value" : "No answers reach the “%@” range"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No answer reaches “%@”."
+            "value" : "No answers reach the “%@” range"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ninguna respuesta llega a “%@”."
+            "value" : "Ninguna respuesta llega al tramo “%@”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ninguna respuesta llega a “%@”."
+            "value" : "Ninguna respuesta llega al rango “%@”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ninguna respuesta llega a “%@”."
+            "value" : "Ninguna respuesta llega al rango “%@”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune réponse n'atteint « %@ »."
+            "value" : "Aucune réponse n’atteint la tranche « %@ »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई जवाब “%@” तक नहीं पहुँचता।"
+            "value" : "कोई जवाब “%@” रेंज तक नहीं पहुँचता"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada jawaban yang mencapai “%@”."
+            "value" : "Tidak ada jawaban yang mencapai rentang “%@”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna risposta raggiunge “%@”."
+            "value" : "Nessuna risposta raggiunge la fascia “%@”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma resposta alcança “%@”."
+            "value" : "Nenhuma resposta alcança a faixa “%@”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma resposta alcança “%@”."
+            "value" : "Nenhuma resposta chega ao intervalo “%@”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hiçbir cevap “%@” aralığına ulaşmıyor."
+            "value" : "Hiçbir yanıt “%@” aralığına ulaşmıyor"
           }
         }
       }
@@ -164072,7 +164072,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पॉइंट और रेंज जाँचें।"
+            "value" : "अंक और रेंज जाँचें।"
           }
         },
         "id" : {
@@ -165659,37 +165659,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+                  "value" : "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+                  "value" : "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+                  "value" : "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+                  "value" : "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+                  "value" : "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+                  "value" : "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
                 }
               }
             }
@@ -165701,13 +165701,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formular archiviert. %lld offener Link gilt weiter."
+                  "value" : "Formular archiviert. %lld Link funktioniert weiter."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formular archiviert. %lld offene Links gelten weiter."
+                  "value" : "Formular archiviert. %lld Links funktionieren weiter."
                 }
               }
             }
@@ -165719,13 +165719,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Form archived. %lld open link keeps working."
+                  "value" : "Form archived. %lld link still works."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Form archived. %lld open links keep working."
+                  "value" : "Form archived. %lld links still work."
                 }
               }
             }
@@ -165737,13 +165737,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Form archived. %lld open link keeps working."
+                  "value" : "Form archived. %lld link still works."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Form archived. %lld open links keep working."
+                  "value" : "Form archived. %lld links still work."
                 }
               }
             }
@@ -165755,13 +165755,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulario archivado. %lld enlace abierto sigue funcionando."
+                  "value" : "Formulario archivado. %lld enlace sigue funcionando."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+                  "value" : "Formulario archivado. %lld enlaces siguen funcionando."
                 }
               }
             }
@@ -165773,13 +165773,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulario archivado. %lld enlace abierto sigue funcionando."
+                  "value" : "Formulario archivado. %lld enlace sigue funcionando."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+                  "value" : "Formulario archivado. %lld enlaces siguen funcionando."
                 }
               }
             }
@@ -165791,13 +165791,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulario archivado. %lld enlace abierto sigue funcionando."
+                  "value" : "Formulario archivado. %lld enlace sigue funcionando."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+                  "value" : "Formulario archivado. %lld enlaces siguen funcionando."
                 }
               }
             }
@@ -165809,13 +165809,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulaire archivé. %lld lien ouvert fonctionne toujours."
+                  "value" : "Formulaire archivé. %lld lien fonctionne encore."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulaire archivé. %lld liens ouverts fonctionnent toujours."
+                  "value" : "Formulaire archivé. %lld liens fonctionnent encore."
                 }
               }
             }
@@ -165827,13 +165827,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "फ़ॉर्म आर्काइव हुआ। %lld खुला लिंक काम करता रहेगा।"
+                  "value" : "फ़ॉर्म आर्काइव किया गया। %lld लिंक अब भी काम करता है।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "फ़ॉर्म आर्काइव हुआ। %lld खुले लिंक काम करते रहेंगे।"
+                  "value" : "फ़ॉर्म आर्काइव किया गया। %lld लिंक अब भी काम करते हैं।"
                 }
               }
             }
@@ -165845,7 +165845,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulir diarsipkan. %lld tautan terbuka tetap berfungsi."
+                  "value" : "Formulir diarsipkan. %lld tautan masih bisa dibuka."
                 }
               }
             }
@@ -165857,13 +165857,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Modulo archiviato. %lld link aperto resta attivo."
+                  "value" : "Modulo archiviato. %lld link funziona ancora."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Modulo archiviato. %lld link aperti restano attivi."
+                  "value" : "Modulo archiviato. %lld link funzionano ancora."
                 }
               }
             }
@@ -165875,19 +165875,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulário arquivado. %lld link aberto continua funcionando."
+                  "value" : "Formulário arquivado. %lld link continua funcionando."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulário arquivado. %lld links abertos continuam funcionando."
+                  "value" : "Formulário arquivado. %lld links continuam funcionando."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulário arquivado. %lld links abertos continuam funcionando."
+                  "value" : "Formulário arquivado. %lld links continuam funcionando."
                 }
               }
             }
@@ -165899,13 +165899,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulário arquivado. %lld ligação aberta continua a funcionar."
+                  "value" : "Formulário arquivado. %lld link continua a funcionar."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Formulário arquivado. %lld ligações abertas continuam a funcionar."
+                  "value" : "Formulário arquivado. %lld links continuam a funcionar."
                 }
               }
             }
@@ -165917,13 +165917,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Form arşivlendi. %lld açık bağlantı çalışmaya devam ediyor."
+                  "value" : "Form arşivlendi. %lld bağlantı çalışmaya devam ediyor."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Form arşivlendi. %lld açık bağlantı çalışmaya devam ediyor."
+                  "value" : "Form arşivlendi. %lld bağlantı çalışmaya devam ediyor."
                 }
               }
             }
@@ -168098,85 +168098,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنشئ نموذجًا وأرسل رابطه. تصل الإجابات إلى هنا."
+            "value" : "يُنشأ النموذج مرة واحدة، وتتم الإجابة عبر الرابط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erstelle ein Formular und schicke den Link. Die Antworten kommen hier an."
+            "value" : "Du erstellst es einmal. Die Antworten kommen über den Link."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Build a form and send its link. The answers come back here."
+            "value" : "Build it once. Clients answer from the link."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Build a form and send its link. The answers come back here."
+            "value" : "Build it once. Clients answer from the link."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea un formulario y envía el enlace. Las respuestas llegan aquí."
+            "value" : "Lo creas una vez. El cliente responde desde el enlace."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea un formulario y envía el enlace. Las respuestas llegan aquí."
+            "value" : "Lo creas una vez. El cliente responde desde el enlace."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea un formulario y envía el enlace. Las respuestas llegan aquí."
+            "value" : "Lo creas una vez. El cliente responde desde el enlace."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créez un formulaire et envoyez le lien. Les réponses arrivent ici."
+            "value" : "Vous le créez une fois. Le client répond via le lien."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक फ़ॉर्म बनाएँ और लिंक भेजें। जवाब यहीं आते हैं।"
+            "value" : "एक बार बनाएँ। क्लाइंट लिंक से जवाब देते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buat formulir dan kirim tautannya. Jawabannya masuk ke sini."
+            "value" : "Buat sekali. Klien menjawab lewat tautan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crea un modulo e invia il link. Le risposte arrivano qui."
+            "value" : "Lo crei una volta. Il cliente risponde dal link."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Monte um formulário e envie o link. As respostas voltam aqui."
+            "value" : "Você monta uma vez. O cliente responde pelo link."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Crie um formulário e envie a ligação. As respostas chegam aqui."
+            "value" : "Crie uma vez. O cliente responde pelo link."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir form hazırlayın ve bağlantısını gönderin. Cevaplar buraya gelir."
+            "value" : "Bir kez hazırlarsınız. Müşteri bağlantıdan yanıtlar."
           }
         }
       }
@@ -168200,13 +168200,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No form yet"
+            "value" : "No forms yet"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No form yet"
+            "value" : "No forms yet"
           }
         },
         "es" : {
@@ -170546,7 +170546,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur lesen"
+            "value" : "Nur zum Lesen"
           }
         },
         "en" : {
@@ -170594,7 +170594,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya baca"
+            "value" : "Hanya untuk dibaca"
           }
         },
         "it" : {
@@ -170606,13 +170606,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só leitura"
+            "value" : "Só para ler"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só leitura"
+            "value" : "Só para ler"
           }
         },
         "tr" : {
@@ -171686,7 +171686,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ou partez d'un modèle"
+            "value" : "Ou partez d’un modèle"
           }
         },
         "hi" : {
@@ -171710,7 +171710,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ou comece por um modelo"
+            "value" : "Ou comece de um modelo"
           }
         },
         "pt-PT" : {

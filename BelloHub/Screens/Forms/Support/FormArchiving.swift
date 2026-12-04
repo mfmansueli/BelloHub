@@ -22,7 +22,7 @@ struct FormArchiving {
         try await forms.setArchived(true, formID: formID)
         let done: LocalizedStringResource = openLinks > 0
             ? LocalizedStringResource(
-                "forms.archive.doneLinks", defaultValue: "Form archived. \(openLinks) open links keep working."
+                "forms.archive.doneLinks", defaultValue: "Form archived. \(openLinks) links still work."
             )
             : "forms.archive.done"
         toasts?.show(String(interface: done), action: ToastAction(.undo) { [self] in
