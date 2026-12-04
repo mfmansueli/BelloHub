@@ -280,13 +280,13 @@ of text inside one accessibility element (the plus of `AddRowLabel`, the icon of
 takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
 narrower than its icon, so nothing outgrows it).
 
-### Scroll edge (D152)
+### Scroll edge (D152, D171)
 
-Nothing at the top while a page is at its top. Once content goes under the navigation bar it blurs away in the
-system's soft edge (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`) and the
-bar gets its veil (`BarVeil`, installed once): the page's own ground at 92 %, fading out under the title. No box and no
-line (the hard edge of D139d had both), and the title stays readable over the dark hero cards
-(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
+Nothing at the top while a page is at its top. Once content goes under the navigation bar the system's hard edge hides
+it whole (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`; D171: the soft
+edge let faint copies of the record's buttons show through the thin bar) and the bar gets its veil (`BarVeil`,
+installed once): the page's own ground at 92 %, fading out under the title. The title stays readable over the dark
+hero cards (`BarVeilContrastTests`). The edge also covers a `safeAreaBar` under the bar (the record's pinned tabs). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
 screen sets a scroll edge or a bar background by hand.
 
 ## Motion
@@ -341,7 +341,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules; under `.controlSize(.large)`, which the treatment flow sets, the target around the capsule is 56 pt (`gloveTarget`); a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
 | `StatusChip` | 26 pt capsule and a word, as drawn (no dot); with Differentiate Without Color the status' symbol leads the word, and a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) always shows its symbol. Its tone follows the one table below ("Status tones", D140b) |
-| `SectionHeader` (D139a) | The one section title: `section` 18/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt without making the header taller, its identifier, optionally disabled), `.add` (the plus and "Add", D161), `.control` (a Filter menu) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1). `placement` `.page` (24 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). With `opening` the title itself is a button with a chevron (a visit over its photos). Every section title of every screen is this view (rule 11) |
+| `SectionHeader` (D139a) | The one section title: `section` 18/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt without making the header taller, its identifier, optionally disabled), `.add` (the plus and "Add", D161), `.control` (a Filter menu) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1); a `.control` stays on the title's first line and the title wraps beside it, except at the accessibility sizes (D171). `placement` `.page` (24 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). With `opening` the title itself is a button with a chevron (a visit over its photos). Every section title of every screen is this view (rule 11) |
 | `PhotoKindBadge` (D143) | What a photo shows (Before, After, Progress) over its top leading corner: `caption` white on the photo scrim (`FramingPalette`), a capsule, sentence case. 4.5:1 on a white photo, 7:1 with Increase Contrast (`PhotoKindBadgeTests`); the word is never cut: tiles are at least `minimumTileSide` (104 pt) wide, growing with the text. Screens use it through `RecordPhotoTile` |
 | `PhotoAddTile` (D139e) | The dashed tile that adds a photo (Take photo, Library), a photo tile's size at the default text size (104 x 84, radius `tile`); its width grows with the text so a word never splits, and at the accessibility sizes it is a full-width row (icon + words) stacked under the photos. Every photo-adding place uses it (today the visit form). |
 | `LabeledValueRow` (D139a) | One fact of a card: label `body` `ink2` and value `body` `ink` (the prototype's `.kv`), at least 44 pt, 16 pt in from the card's edges (`.cardRow`) or none (`.inset`), 8 pt above and below; side by side only while both fit whole, otherwise the value under the label (`LabelValueLayout`). One element for VoiceOver. Details, Habits, health answers, import figures, Language and Region and every other label · value pair (rule 10). `.setting` (read-only among setting rows): title `bodyStrong` `ink`, value `body` `ink` (D139f). |
@@ -1791,12 +1791,14 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **Actions** (`RoundActionRow`): Book, Register, Message, Call. Orange is the next step. With a visit booked, Message is
   about it. No phone: only the first two, and Message is in the ⋯ menu (D167).
 - **Notices:** allergies and sensitivities in one coral line that opens About, and one amber "to see" line (D125).
-- **Scrolled:** the system bar gets her small photo, her name and Register.
+- **Scrolled:** the system bar gets her small photo, her name and Register; once the tabs reach the bar they stay in it,
+  under her name (`safeAreaBar`, `RecordSectionsPin`, D171). Picking a tab there starts that part under the bar.
 - **History:** `TimelineRow`s under month titles, the next booking first, one Filter menu, the photos with no visit card.
   "To see" and "Before" when opened from the news line. A line with no date goes under "No date".
 - **Photos:** the latest before and after with their kind and day under them, Compare (neutral; opens with the first and
-  the last, "Choose other photos" inside) and Create post (orange); then each visit as a title that opens it and the
-  grid of all its photos. A treatment in sessions (`PhotoSessionRules`) is a title with its count, four photos and
+  the last, "Choose other photos" inside) and Create post (orange); then each visit as a short title that opens it
+  ("Dec 3 · Lash lifting", `PhotoVisitTitle`; with no visit day noted, "Registered that day, no visit date" on a quiet
+  line under it), Filter on the first title's line, and the grid of all its photos. A treatment in sessions (`PhotoSessionRules`) is a title with its count, four photos and
   "Create progress post". A single photo stands tall, named under it. A photo that did not open says so. A long press is
   "Type" (D143d). "Create post" opens `PhotoPostView`. The privacy note and the counts end the part.
 - **About:** "Good to remember" with only what is filled in: allergies in coral, lists as chips, the note's dated lines,

@@ -6,7 +6,7 @@
 import SwiftUI
 
 extension View {
-    /// A sheet's own header (`SheetHeader`) that stays while its content scrolls: the system's soft edge under it, as
+    /// A sheet's own header (`SheetHeader`) that stays while its content scrolls: the system's top edge under it, as
     /// under a navigation bar, plus the same veil (`BarVeil`), so a line scrolling beneath never mixes with the title.
     func pinnedHeader(@ViewBuilder _ header: () -> some View) -> some View {
         let pinned = header()

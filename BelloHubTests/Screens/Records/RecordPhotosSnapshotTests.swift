@@ -25,12 +25,21 @@ struct RecordPhotosSnapshotTests {
         )
     }
 
-    private func visitCard(_ kinds: [PhotoKind], context: SnapshotContext, comparing: Bool = false) -> some View {
+    private func visitCard(
+        _ kinds: [PhotoKind], context: SnapshotContext, comparing: Bool = false,
+        source: RecordVisitDate.Source = .recorded, filtered: Bool = false
+    ) -> some View {
         let record = UUID()
         let photos = kinds.map { makePhoto(clientID: clientID, recordID: record, kind: $0) }
         let visit = makeVisitSummary(performedAt: TestClock.days(-1), photos: photos)
+        let heading = PhotoVisitTitle.make(
+            visitDate: RecordVisitDate(date: TestClock.days(-1), source: source),
+            service: "Limpeza de pele profunda", formatters: context.formatters, now: TestClock.now,
+            locale: context.locale
+        )
         return ClientPhotoVisitGroup(
-            visit: visit, photos: photos, day: context.formatters.shortDate(TestClock.days(-1)), onOpenVisit: {},
+            visit: visit, photos: photos, heading: heading, filter: filtered ? AnyView(filterMenu) : nil,
+            onOpenVisit: {},
             onCreatePost: comparing ? nil : {},
             isSingle: kinds.count == 1 && !comparing, caption: { $0.kind.title.resolved(in: context.locale) },
             tile: { photo, aspect, showsKind in
@@ -39,6 +48,15 @@ struct RecordPhotosSnapshotTests {
                     label: Text(photo.kind.title), identifier: "tile", load: { _ in nil }, onTap: {}
                 )
             }
+        )
+    }
+
+    /// The Photos filter as the section draws it at the end of the first title.
+    private var filterMenu: some View {
+        FilterMenu(
+            selection: .constant(PhotoKind?.none), all: nil, options: PhotoKind.allCases.map { $0 },
+            label: { kind in kind.map { Text($0.title) } ?? Text("clientRecord.photos.filter.all") },
+            identifier: "filter", optionIdentifier: { _ in "option" }
         )
     }
 
@@ -78,6 +96,12 @@ struct RecordPhotosSnapshotTests {
             }
             .state("no pair") { context in visitCard([.before], context: context) }
             .state("comparing") { context in visitCard([.before, .after], context: context, comparing: true) }
+            .state("filter on the title's line") { context in
+                visitCard([.before, .after], context: context, filtered: true)
+            }
+            .state("visit day not noted") { context in
+                visitCard([.before, .after], context: context, source: .writtenOnly, filtered: true)
+            }
             .sweep()
     }
 

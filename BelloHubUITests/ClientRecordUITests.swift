@@ -123,6 +123,23 @@ final class ClientRecordUITests: XCTestCase {
         app.tapButton("reuseVisit.cancel")
     }
 
+    /// D171, canvas FC-08: once the record scrolls, the four tabs stay in the thin bar, under her name.
+    @MainActor
+    func testTheTabsStayInTheThinBarWhenTheRecordScrolls() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
+        let overview = app.element("clientProfile.overview")
+        overview.swipeUp()
+        overview.swipeUp()
+        let name = app.element("clientRecord.bar.name")
+        XCTAssertTrue(name.waitToExist(timeout: 5), "the thin bar has no name")
+        let sections = app.descendants(matching: .any).matching(identifier: "clientRecord.sections").firstMatch
+        XCTAssertTrue(sections.waitToExist(timeout: 5), "the tabs are gone")
+        XCTAssertGreaterThanOrEqual(sections.frame.minY, name.frame.minY, "the tabs went under the bar")
+        XCTAssertLessThan(sections.frame.minY, name.frame.maxY + 60, "the tabs did not stay under her name")
+        XCTAssertTrue(sections.isHittable, "the tabs in the bar cannot be touched")
+    }
+
     @MainActor
     func testLockedVisitIsCorrectedNotEdited() {
         let app = XCUIApplication.launchedOnSeededProfile()

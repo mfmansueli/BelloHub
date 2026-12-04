@@ -69,11 +69,15 @@ struct EmptyState: View {
                     .font(Typography.section)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
+                // Every line it needs: on the record's Documents a host that offered less height cut the second line
+                // with "…" (FC-14).
                 message
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             // The words keep a wider margin than the buttons: a centered line reads better short, and the buttons
             // take the full content width the host gives the state.
@@ -101,6 +105,7 @@ struct EmptyState: View {
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
                     .padding(.top, Spacing.xs)
             }

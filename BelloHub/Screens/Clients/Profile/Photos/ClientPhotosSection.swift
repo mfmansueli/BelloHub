@@ -142,7 +142,10 @@ struct ClientPhotosSection: View {
         if let visit = group.visit {
             ClientPhotoVisitGroup(
                 visit: visit, photos: group.displayed,
-                day: VisitDateLabel.text(visit.visitDate, formatters: formatters, now: now, locale: locale),
+                heading: PhotoVisitTitle.make(
+                    visitDate: visit.visitDate, service: visit.record.serviceName, formatters: formatters, now: now,
+                    locale: locale
+                ),
                 filter: filter, onOpenVisit: { actions.openVisit(visit) }, onCreatePost: createPost(visit, group),
                 isSingle: timeline.photos.count == 1, caption: caption,
                 tile: { photo, aspect, showsKind in tile(photo, aspect: aspect, showsKind: showsKind) }
