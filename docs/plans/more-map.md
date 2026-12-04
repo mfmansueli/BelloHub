@@ -38,14 +38,14 @@ come with the shared pieces, and stay as they are.
 | Today | New place | Why |
 |---|---|---|
 | "Required" (red) and "Check" (amber) chips, the check | Same | They ask for something |
-| "Optional" gray chip | The same word as plain gray text | A chip must not say the normal |
+| "Optional" gray chip | Same | The approved picture (EN-14) has the chip |
 
 ## Services
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
 | Name, price, category and time | `services.row.<id>` | Same | |
-| Gray chips: follow-up, photos, aftercare, patch test | inside the row | Same words in the gray second line, with dots between | The same chips repeated in almost every row (D160) |
+| Gray chips: follow-up, photos, aftercare, patch test | inside the row | Same chips | The approved picture (MA-22) has them; D160 is about lists of people |
 | Amber chip "off", red chip with contraindications | inside the row | Same chips | They warn |
 | Add, Edit, swipes, long press, the three links | `services.*` | Same | |
 | Empty list | `services.empty` | Same, on the mist | Empty states |

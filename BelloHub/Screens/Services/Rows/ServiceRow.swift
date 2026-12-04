@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// One service in the list: its name and price, then one quiet line with its category, its length and each setting that
-/// is on (follow-up, photos, aftercare, patch test). Only what warns is a chip: a service that is switched off, and
-/// contraindications (D160: a chip never says the normal). One element for VoiceOver, in the order a person scans it.
+/// One service in the list: its name and price, its category and length, and a badge for each setting that is on
+/// (follow-up, photos, aftercare, patch test, contraindications) and for a service that is switched off. One element
+/// for VoiceOver, read in the order a person scans it.
 struct ServiceRow: View {
     let service: Service
     let formatters: Formatters
@@ -18,11 +18,8 @@ struct ServiceRow: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             titleLine
             Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-            if warns {
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                    badges
-                }
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                badges
             }
         }
         .padding(.vertical, Spacing.row)
@@ -57,13 +54,19 @@ struct ServiceRow: View {
         }
     }
 
-    private var warns: Bool { !service.isActive || !service.contraindications.isEmpty }
-
     @ViewBuilder
     private var badges: some View {
         if !service.isActive {
             ServiceBadge(text: Text("services.badge.inactive"), style: .inactive)
         }
+        if let weeks = service.followUpWeeks {
+            ServiceBadge(text: Text(spoken: LocalizedStringResource(
+                "services.badge.followUp", defaultValue: "Follow-up \(formatters.weeks(weeks))"
+            ), locale: locale))
+        }
+        if service.remindBeforeAfterPhotos { ServiceBadge(text: Text("services.badge.photos")) }
+        if service.aftercareTemplate != nil { ServiceBadge(text: Text("services.badge.aftercare")) }
+        if service.requiresPatchTest { ServiceBadge(text: Text("services.badge.patchTest")) }
         if !service.contraindications.isEmpty {
             ServiceBadge(
                 text: Text(spoken: LocalizedStringResource(
@@ -77,23 +80,9 @@ struct ServiceRow: View {
 
     // MARK: - Text
 
-    /// "Facial · 60 min · Follow-up 4 weeks · Photos"; without a category it starts with the length.
+    /// "Facial · 60 min", or just the length when the service has no category.
     private var details: String {
-        ([service.category, formatters.minutes(service.durationMinutes)] + settings)
-            .filter { !$0.isEmpty }.joined(separator: " · ")
-    }
-
-    private var settings: [String] {
-        var words: [LocalizedStringResource] = []
-        if let weeks = service.followUpWeeks {
-            words.append(LocalizedStringResource(
-                "services.badge.followUp", defaultValue: "Follow-up \(formatters.weeks(weeks))"
-            ))
-        }
-        if service.remindBeforeAfterPhotos { words.append("services.badge.photos") }
-        if service.aftercareTemplate != nil { words.append("services.badge.aftercare") }
-        if service.requiresPatchTest { words.append("services.badge.patchTest") }
-        return words.map { $0.resolved(in: locale) }
+        [service.category, formatters.minutes(service.durationMinutes)].filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     private var priceText: Text? {
