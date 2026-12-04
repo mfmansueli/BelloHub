@@ -78,7 +78,7 @@ struct PrivacyAdvancedSection: View {
         if let message = model.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("privacy.replaceInboxKeyError")
         } else if let keyID = model.replacedKeyID {
-            Text(replacedLine(keyID))
+            Text(spoken: replacedLine(keyID), locale: locale)
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("privacy.replaceInboxKeyDone")

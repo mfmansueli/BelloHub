@@ -56,12 +56,12 @@ struct PlanHero: View {
             Text(title).font(PlanLayout.titleFont(density, accessibilitySize: isLarge)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
-                Text(allowance.captionText(locale: locale, term: term).localized(in: locale))
+                Text(spoken: allowance.captionText(locale: locale, term: term), locale: locale)
                     .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("plan.registrations")
             } else {
-                Text(subtitle).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                Text(spoken: subtitle, locale: locale).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

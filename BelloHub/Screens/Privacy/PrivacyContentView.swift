@@ -93,7 +93,7 @@ struct PrivacyContentView: View {
                     subtitle: Text("privacy.where.analytics.subtitle"))
             if let inboxKeyID {
                 SettingsRow(icon: .lock, area: .rest, title: Text("privacy.inboxKey.title"),
-                        subtitle: Text(inboxKeyLine(inboxKeyID)))
+                        subtitle: Text(spoken: inboxKeyLine(inboxKeyID), locale: locale))
                     .accessibilityIdentifier("privacy.inboxKeyRow")
             }
         }
