@@ -66,11 +66,9 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Dark card: plan, status, line, ring | `plan.status` | Same words and ring with no card, on the mist of the page | `new-look-everywhere.md` asks for it |
+| Dark card: plan, status, line, ring | `plan.status` | Same card and ring, on the mist of the page | The approved picture (MA-57, board P2-A) is the base |
 | Paywall: title, message, "nothing is lost" | `paywall.title`, `.message`, `.reassurance` | Same, on the mist | |
 | What is included, two periods, buy, not now, billing text, Restore, Terms, Privacy, notices | `plan.*` | Same. Links take the darker orange that reads on the mist | Approved page |
-
-It still fits one page: the card's inner space is gone, so the page is shorter.
 
 ## Welcome and sign-in
 

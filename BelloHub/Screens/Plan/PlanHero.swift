@@ -6,13 +6,13 @@
 import SwiftUI
 
 /// Plan's hero (7.3): "Bello Hub Pro", her status, one line under it and, without a plan, the ring of free
-/// registrations left (`PlanAllowance`, `CountRing`). It stands on the page's mist with no card around it (D166), and
-/// the ring draws in when the screen appears; it does not shine, since the purchase button is the screen's one shining
-/// element. Read as one element, identified `plan.status`.
+/// registrations left (`PlanAllowance`, `CountRing`). The card's living surface (the wandering orange mist) is its
+/// effect, and the ring draws in when the screen appears; it does not shine, since the purchase button is the screen's
+/// one shining element. Read as one element, identified `plan.status`.
 struct PlanHero: View {
     let state: SubscriptionState
     let allowance: PlanAllowance?
-    /// A small iPhone: no "Bello Hub Pro" line, a smaller title (`PlanLayout`).
+    /// A small iPhone: no "Bello Hub Pro" line, a smaller title and a tighter inset (`PlanLayout`).
     let density: PlanLayout.Density
     /// What she calls the people she serves, for the held caption (`HeldClientsTexts`).
     var term = ClientTerm.client
@@ -21,10 +21,13 @@ struct PlanHero: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        layout {
-            texts.frame(maxWidth: .infinity, alignment: .leading)
-            if let allowance {
-                CountRing(count: allowance.remaining, total: allowance.limit, caption: Text("plan.ring.free"))
+        let padding = PlanLayout.heroPadding(density, accessibilitySize: isLarge)
+        HeroCard(isAnimated: true, showsSheen: false, padding: padding) {
+            layout {
+                texts.frame(maxWidth: .infinity, alignment: .leading)
+                if let allowance {
+                    CountRing(count: allowance.remaining, total: allowance.limit, caption: Text("plan.ring.free"))
+                }
             }
         }
         .accessibilityElement(children: .combine)
@@ -48,17 +51,17 @@ struct PlanHero: View {
                     Image(icon: .star).accessibilityHidden(true)
                     Text(verbatim: PlanProducts.groupName).font(Typography.metaStrong)
                 }
-                .foregroundStyle(Palette.ink2)
+                .foregroundStyle(HeroPalette.ink2)
             }
-            Text(title).font(PlanLayout.titleFont(density, accessibilitySize: isLarge)).foregroundStyle(Palette.ink)
+            Text(title).font(PlanLayout.titleFont(density, accessibilitySize: isLarge)).foregroundStyle(HeroPalette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let allowance {
                 Text(allowance.captionText(locale: locale, term: term).localized(in: locale))
-                    .font(Typography.metaStrong).foregroundStyle(Palette.ink)
+                    .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("plan.registrations")
             } else {
-                Text(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(subtitle).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -114,6 +117,6 @@ struct PlanHero: View {
         PlanHero(state: .active(period: .yearly, expiresAt: nil, willRenew: true), allowance: nil, density: .regular)
     }
     .padding()
-    .background { MistBackdrop() }
+    .background(Palette.bg)
 }
 #endif

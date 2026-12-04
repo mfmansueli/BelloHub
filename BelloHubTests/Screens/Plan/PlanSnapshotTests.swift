@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// Plan's hero (`PlanHero`, with the `CountRing`) and its period tiles (`PlanPeriodChoice`,
+/// Plan's hero (`PlanHero` on `HeroCard`, with the `CountRing`) and its period tiles (`PlanPeriodChoice`,
 /// `PlanPeriodTile`) in every snapshot cell (`ComponentSnapshot`), at the page's regular and tight densities, with
 /// each market's storefront price as the App Store writes it (rupiah, lira and rupees are the longest).
 @MainActor

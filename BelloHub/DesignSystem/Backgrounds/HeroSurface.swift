@@ -12,8 +12,11 @@ import SwiftUI
 /// screen shows again it moves for another 60 s, from where it stopped (`AmbientTimeline`). The animated
 /// card also carries a "mist": a second, fainter orange cloud on its own slow path, so the glow seems to breathe and
 /// roam instead of only sliding. It uses the same limits, and it freezes where it is when the 60 s end.
+/// `showsSheen: false` keeps the drift and the mist without the sheen, on a screen whose one shining element is
+/// something else (Plan's purchase button, `ShineSweep`).
 struct HeroSurface: View {
     var isAnimated = false
+    var showsSheen = true
     @Environment(\.motionPolicy) private var policy
     @Environment(\.tabVisits) private var tabVisits
 
@@ -31,7 +34,7 @@ struct HeroSurface: View {
             }
         }
         .overlay {
-            if isAnimated, policy.allowsTravel { HeroSheen(visit: tabVisits) }
+            if isAnimated, showsSheen, policy.allowsTravel { HeroSheen(visit: tabVisits) }
         }
         .accessibilityHidden(true)
     }

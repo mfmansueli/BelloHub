@@ -32,11 +32,12 @@ struct PlanLayoutTests {
         #expect(PlanLayout.density(visibleHeight: 0, mode: .paywall) == .regular)
     }
 
-    @Test("Each step sits closer, with smaller titles, included lines and prices")
+    @Test("Each step sits closer, with smaller titles, included lines, prices and hero inset")
     func metricsShrinkStepByStep() {
         let steps: [Density] = [.regular, .compact, .tight]
         for (larger, smaller) in zip(steps, steps.dropFirst()) {
             #expect(PlanLayout.sectionSpacing(smaller) < PlanLayout.sectionSpacing(larger))
+            #expect(PlanLayout.heroPadding(smaller) < PlanLayout.heroPadding(larger))
             #expect(PlanLayout.actionSpacing(smaller) < PlanLayout.actionSpacing(larger))
             #expect(PlanLayout.featureFont(smaller).size < PlanLayout.featureFont(larger).size)
             #expect(PlanLayout.featureSpacing(smaller) <= PlanLayout.featureSpacing(larger))
