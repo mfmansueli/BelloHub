@@ -219,9 +219,8 @@ final class TreatmentFlowUITests: XCTestCase {
         let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
         XCTAssertTrue(logReaction.waitToExist(timeout: 15))
         XCTAssertTrue(app.buttons["treatmentFlow.next.bookButton"].exists, "booking is offered, once")
-        app.bringIntoView(logReaction)
-        logReaction.tap()
-        XCTAssertTrue(app.element("incident.form").waitToExist(timeout: 10), "the reaction note did not open")
+        // Choosing how strong it was already logged the reaction, so its step shows as done and is not offered again.
+        XCTAssertFalse(logReaction.isEnabled, "the reaction chosen in the form was not logged")
     }
 
     /// D163, R1, R2 and R5: one field is open at a time, its answer shows on the line, and the count moves.

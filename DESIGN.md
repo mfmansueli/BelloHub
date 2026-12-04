@@ -287,7 +287,7 @@ system's soft edge (`belloScrollEdge()`, set once in `RootView` and in `belloShe
 bar gets its veil (`BarVeil`, installed once): the page's own ground at 92 %, fading out under the title. No box and no
 line (the hard edge of D139d had both), and the title stays readable over the dark hero cards
 (`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
-screen sets a scroll edge or a bar background by hand. On the client record the four tabs move into the bar once they scroll under it (a `safeAreaBar`, `RecordSectionsPin`, D171).
+screen sets a scroll edge or a bar background by hand.
 
 ## Motion
 
@@ -1803,8 +1803,7 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **Actions** (`RoundActionRow`): Book, Register, Message, Call. Orange is the next step. With a visit booked, Message is
   about it. No phone: only the first two, and Message is in the ⋯ menu (D167).
 - **Notices:** allergies and sensitivities in one coral line that opens About, and one amber "to see" line (D125).
-- **Scrolled:** the system bar gets her small photo, her name and Register; once the tabs reach the bar they stay in it,
-  under her name (`safeAreaBar`, `RecordSectionsPin`, D171). Picking a tab there starts that part under the bar.
+- **Scrolled:** the system bar gets her small photo, her name and Register.
 - **History:** `TimelineRow`s under month titles, the next booking first, one Filter menu, the photos with no visit card.
   "To see" and "Before" when opened from the news line. A line with no date goes under "No date".
 - **Photos:** the latest before and after with their kind and day under them, Compare (neutral; opens with the first and

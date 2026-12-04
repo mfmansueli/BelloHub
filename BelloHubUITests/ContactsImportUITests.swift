@@ -22,7 +22,9 @@ final class ContactsImportUITests: XCTestCase {
         #if !targetEnvironment(simulator)
         throw XCTSkip("Simulator only: it creates a new account. On a real iPhone the device test below runs instead.")
         #else
-        let app = XCUIApplication.launchedForUITests()
+        // The simulator's sample contacts have US numbers ("888-555-5512"): in a US workspace both are valid. In the
+        // Mac's own region one of them was skipped as not valid there, which is right for her, not for this test.
+        let app = XCUIApplication.launchedForUITests(locale: "en")
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))

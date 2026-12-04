@@ -43,7 +43,7 @@ struct ClientProfileView: View {
     @Environment(FormsService.self) var formsService: FormsService?
     @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) var reduceMotion
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Who has a photo, for the cover; nil in previews.
     @Environment(AvatarPhotoService.self) var photos: AvatarPhotoService?
     /// The bar takes her small photo, her name and Register once the cover has left the screen (C8).
@@ -53,16 +53,8 @@ struct ClientProfileView: View {
     /// The bar's height plus how far she pulls the page down: the cover's photo reaches the top edge behind both.
     @State var coverReach: CGFloat = 0
     /// The height a section needs so its switcher can reach the top of the screen, also with little in it (14N).
-    @State var sectionHeight: CGFloat = 0
-    /// The tabs went under the bar, so a copy stays in the thin bar (`RecordSectionsPin`).
-    @State var areSectionsPinned = false
-    /// The top of the tabs in the page, in the scroll view's space.
-    @State var sectionsTop = CGFloat.infinity
-    /// The page's top inset while the tabs are in the page: the line where they pin.
-    @State var barBottom: CGFloat = 0
-    static let sectionsID = "clientProfile.sections"
-    /// Where the chosen section starts, under the pinned tabs.
-    static let sectionStartID = "clientProfile.sectionStart"
+    @State private var sectionHeight: CGFloat = 0
+    private static let sectionsID = "clientProfile.sections"
     /// How much of the cover still on screen counts as showing the name.
     private static let coverShare = 0.35
 
@@ -187,19 +179,19 @@ struct ClientProfileView: View {
                 StaggeredStack(spacing: Spacing.md) {
                     coverActions(snapshot)
                     coverNotices(snapshot, now: now)
-                    pageSections
+                    // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
+                    ClientRecordSectionPicker(selection: $viewModel.section)
+                        .padding(.top, Spacing.sm)
+                        .id(Self.sectionsID)
+                        .padding(.top, -Spacing.sm)
                     section(snapshot, now: now)
                         .motionSwap(viewModel.section)
                         .frame(minHeight: viewModel.section == .history ? nil : sectionHeight, alignment: .top)
-                        .id(Self.sectionStartID)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.top, Spacing.sm)
                 .padding(.bottom, Spacing.xl)
             }
-            // The thin bar keeps the tabs once they scroll under it (D161, FC-08): a bar of the scroll view, so the
-            // system's top edge covers it and the navigation bar as one.
-            .safeAreaBar(edge: .top, spacing: 0) { barSections }
             .refreshable { await viewModel.refreshAsync() }
             .accessibilityIdentifier("clientProfile.overview")
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
@@ -207,17 +199,20 @@ struct ClientProfileView: View {
             } action: { _, reach in
                 coverReach = reach
             }
-            .onScrollGeometryChange(for: PageFrame.self) { geometry in
-                PageFrame(
-                    height: geometry.containerSize.height, top: geometry.contentInsets.top,
-                    bottom: geometry.contentInsets.bottom
-                )
-            } action: { _, frame in
-                measure(frame)
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
+            } action: { _, height in
+                sectionHeight = max(0, height - Spacing.touchTarget - Spacing.md - Spacing.sm)
             }
             .onChange(of: viewModel.newFirstRequests) { showSections(proxy) }
             // A section she picks takes the screen: its switcher goes to the top (14B, 14C, 2B).
             .onChange(of: viewModel.section) { showSections(proxy) }
+        }
+    }
+
+    private func showSections(_ proxy: ScrollViewProxy) {
+        withAnimation(reduceMotion ? nil : Motion.ease(Motion.Duration.fade)) {
+            proxy.scrollTo(Self.sectionsID, anchor: .top)
         }
     }
 
