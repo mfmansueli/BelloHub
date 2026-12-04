@@ -77,8 +77,8 @@ struct FormSendViewModelTests {
         await viewModel.createLinkAsync()
         #expect(viewModel.linkState == .created && viewModel.address != nil && !viewModel.reusedOpenLink)
         #expect(viewModel.steps.map(\.kind) == [.created, .notSent, .waiting])
-        #expect(viewModel.sharing != nil, "the share sheet opens in the same touch")
-        viewModel.didShare(via: nil)
+        #expect(viewModel.sender.shareText != nil, "no number: the share sheet opens in the same touch")
+        viewModel.sender.shareFinished(nil)
         #expect(viewModel.linkState == .created, "closing the share sheet sends nothing")
         viewModel.copy()
         let address = try #require(viewModel.address?.url.absoluteString)
@@ -100,7 +100,7 @@ struct FormSendViewModelTests {
         #expect(viewModel.link?.id == made.id && viewModel.reusedOpenLink)
         viewModel.chooseAnother()
         await viewModel.createLinkAsync()
-        #expect(viewModel.reusedOpenLink && viewModel.sharing == nil, "never the same message twice by itself")
+        #expect(viewModel.reusedOpenLink && viewModel.sender.shareText == nil, "never the same message twice by itself")
         // Its address is asked for again (the same id), so the writes are counted by what they ask for.
         #expect(Set(await rig.inbox.writes.filter { $0.hasPrefix("createFormLink") }).count == 1)
     }

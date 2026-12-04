@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The link on the status: its address, sharing, turning it off and the answer it brought.
+/// The link on the status: its address, sending it, turning it off and the answer it brought.
 extension FormSendViewModel {
     func loadAddress() {
         Task { await loadAddressAsync() }
@@ -30,7 +30,15 @@ extension FormSendViewModel {
         }
     }
 
-    /// The address with the sentence that tells the client what it is; what Share and Copy send.
+    /// The kind the message log keeps for a form link's chat (`MessageLog.template`).
+    static var messageTemplate: String { "formLink" }
+
+    /// Whom the link goes to: her chat opens on her number.
+    var recipient: ClientSendRecipient? {
+        client.map(ClientSendRecipient.init(client:))
+    }
+
+    /// The address with the sentence that tells the client what it is; what the send button and Copy send.
     var message: ClientLinkMessage? {
         guard let link, let address, let client else { return nil }
         return FormLinkMessage.message(
@@ -57,16 +65,11 @@ extension FormSendViewModel {
         Task { await recordShare(of: link, via: .copy) }
     }
 
-    func share() {
-        guard let message else { return }
-        sharing = FormLinkShareRequest(message: message)
-    }
-
-    /// The share sheet closed: recorded only when she really shared (`channel` non-nil).
-    func didShare(via channel: FormLinkChannel?) {
-        sharing = nil
-        guard let channel, let link else { return }
-        Task { await recordShare(of: link, via: channel) }
+    /// Her chat opened with the link, or she shared or copied it from the share sheet: kept on the link, so its status
+    /// says "Shared on WhatsApp", "Shared by SMS", shared or copied (D132). Closing the share sheet records nothing.
+    func didSend(_ sent: ClientSendChannel) {
+        guard let link else { return }
+        Task { await recordShare(of: link, via: FormLinkChannel(sent)) }
     }
 
     /// Kept, or said: the steps under it would go on saying it was not sent.

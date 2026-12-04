@@ -1,27 +1,30 @@
 //
-//  SuggestionShareButton.swift
+//  SuggestionSendButton.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// The system share sheet with the link of a suggested time and a short note in her words (WhatsApp is one tap
-/// there). Used right after the server held the time (`SuggestTimeSheet`) and later on 2.10 while the hold lasts
-/// (HOME-05).
-struct SuggestionShareButton: View {
+/// Sends the link of a suggested time, with a short note in her words, straight to the person who asked (D179): her
+/// WhatsApp chat (or Messages) opens on the number she typed on the booking page, with the text ready; the share sheet
+/// is "Another way". Used right after the server held the time (`SuggestTimeSheet`) and later on 2.10 while the hold
+/// lasts (HOME-05).
+struct SuggestionSendButton: View {
     let url: URL
     let clientName: String
+    let recipient: ClientSendRecipient?
     let title: LocalizedStringKey
+    /// Prefixes the ids of "Another way" (`ClientSendControls`).
+    let screen: String
     let identifier: String
 
     @Environment(ProfileService.self) private var profile: ProfileService?
 
     var body: some View {
-        ClientLinkShareButton(message: ClientLinkMessage(sentence: sentence, url: url)) {
-            Label { Text(title) } icon: { Image(icon: .share) }
-        }
-        .buttonStyle(.belloPrimary)
-        .accessibilityIdentifier(identifier)
+        ClientSendButton(
+            text: ClientLinkMessage(sentence: sentence, url: url).text, recipient: recipient,
+            template: "suggestTime", shareTitle: title, screen: screen, identifier: identifier
+        )
     }
 
     /// Who it is for and what the link opens, in the language of her messages.

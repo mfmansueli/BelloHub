@@ -19,6 +19,8 @@ struct FormSendSheet<NewForm: View>: View {
     @Environment(FormLinkService.self) private var links
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile: ProfileService?
+    @Environment(MessageService.self) private var messages: MessageService?
+    @Environment(SendQueueService.self) private var memory: SendQueueService?
     @Environment(\.locale) private var locale
 
     /// `clientID` nil asks who it is for first; `formID` opens with that form chosen; `linkID` opens on that link.
@@ -36,9 +38,20 @@ struct FormSendSheet<NewForm: View>: View {
         FormSendContentView(
             viewModel: FormSendViewModel(
                 clientID: clientID, linkID: linkID, formID: formID, links: links, vault: vault, forms: links.forms,
-                profile: profile?.profile, locale: locale
+                profile: profile?.profile, locale: locale, sender: sender
             ),
             offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
+        )
+    }
+}
+
+extension FormSendSheet {
+    /// Her chat with the link (D179), in the app she used with this client last, else her region's.
+    private var sender: ClientSendViewModel {
+        ClientSendViewModel(
+            messages: messages, memory: memory,
+            region: AgendaBusinessContext(profile: profile?.profile).preferredChannel,
+            template: FormSendViewModel.messageTemplate
         )
     }
 }

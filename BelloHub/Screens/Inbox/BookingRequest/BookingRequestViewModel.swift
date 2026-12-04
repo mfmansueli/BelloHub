@@ -109,6 +109,12 @@ final class BookingRequestViewModel {
         )
     }
 
+    /// The person who asked, for the suggested time's link (D179): her chat opens on the number she typed. Her record
+    /// when she is already a client, so the chat is logged and the app used is remembered.
+    var requester: ClientSendRecipient? {
+        booking.map { ClientSendRecipient(clientID: historyClientID, phoneE164: $0.client.phone) }
+    }
+
     /// "Ana", for "Message Ana".
     var clientFirstName: String {
         let name = booking?.client.name.trimmingCharacters(in: .whitespaces) ?? ""

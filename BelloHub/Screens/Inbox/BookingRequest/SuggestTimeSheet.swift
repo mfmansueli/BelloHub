@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// "Suggest another time" (2.10): she picks a day and time; the server declines the request and holds that time for
-/// the client; then she sends the link with the system share sheet (WhatsApp is one tap there). Before the server
-/// answered nothing changed; offline it says so.
+/// the client; then she sends the link straight to the client's chat (D179). Before the server answered nothing
+/// changed; offline it says so.
 struct SuggestTimeSheet: View {
     @Bindable var viewModel: BookingRequestViewModel
     let clientName: String
@@ -54,8 +54,9 @@ struct SuggestTimeSheet: View {
             }
         } else if let url = viewModel.suggestionURL {
             FloatingDock {
-                SuggestionShareButton(
-                    url: url, clientName: clientName, title: "bookingRequest.suggest.share",
+                SuggestionSendButton(
+                    url: url, clientName: clientName, recipient: viewModel.requester,
+                    title: "bookingRequest.suggest.share", screen: "bookingRequest.suggest",
                     identifier: "bookingRequest.suggest.shareButton"
                 )
             }

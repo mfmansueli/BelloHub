@@ -7,7 +7,8 @@ import Foundation
 import Observation
 
 /// The send queue's own state for the signed-in user (D176): what she did with each message (later, don't send, opened,
-/// I didn't send it, send anyway), the channel she used last with each client, and the kinds she never sends a client.
+/// I didn't send it, send anyway), the channel she used last with each client (from the queue and from every
+/// one-client send, D179), and the kinds she never sends a client.
 /// Kept on this iPhone only (`UserDefaults`, per user: ids, dates and a channel; no name, no text), so nothing about
 /// her clients leaves the iPhone. Created once in `RootView`; `start(userID:)` when the app is unlocked, `stop()`
 /// when it locks or she signs out.
@@ -74,6 +75,12 @@ final class SendQueueService {
             $0.openedAt = moment
             $0.snoozedUntil = nil
         }
+        remember(channel, for: clientID)
+    }
+
+    /// The chat app she just used with this client, from the queue or from any one-client send (D179), so the next
+    /// message to her opens the same app first. A share says nothing about her habit and is not kept.
+    func remember(_ channel: MessageChannel, for clientID: UUID) {
         if channel != .share { stored.channels[clientID.uuidString] = channel }
         persist()
     }

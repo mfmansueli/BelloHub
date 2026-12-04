@@ -87,7 +87,7 @@ final class AlertsViewModel {
 
     /// The app a message to this client opens first: the one she used with her last time, else her region's.
     func channel(for item: SendQueueItem) -> MessagingChannel {
-        SendQueueChannel.preferred(
+        ClientSendPlan.channel(
             remembered: sendQueueSource?.queue.channel(for: item.client.id), region: regionChannel
         )
     }

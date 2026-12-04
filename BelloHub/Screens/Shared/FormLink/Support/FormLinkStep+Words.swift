@@ -53,6 +53,7 @@ extension FormLinkStep {
     private static func title(of channel: FormLinkChannel) -> LocalizedStringResource {
         switch channel {
         case .whatsApp: "formLink.step.shared.whatsApp"
+        case .sms: "formLink.step.shared.sms"
         case .copy: "formLink.step.shared.copy"
         case .shareSheet: "formLink.step.shared"
         }
