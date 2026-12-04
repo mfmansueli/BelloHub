@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// The body of the New appointment sheet, short and fixed (D108): the Client row (recent clients above it until one
-/// is chosen), the plan when she has one, the card of Service, Add-ons, Visit type and Duration, guests, when. Each
-/// choice among many pushes its own list on this sheet's stack. Warnings appear under the time; an occupied time asks
-/// her to choose another.
+/// The body of the New appointment sheet, short and fixed (D108), on the client's mist (D170): the Client row (recent
+/// clients above it until one is chosen), one card of what is booked (the plan when she has one, Service, Add-ons,
+/// Visit type, Duration, guests), then when. Each choice among many pushes its own list on this sheet's stack. Warnings
+/// appear under the time; an occupied time asks her to choose another.
 struct NewAppointmentContent: View {
     @State private var viewModel: NewAppointmentViewModel
     private let settings: CalendarSettings
@@ -73,7 +73,7 @@ struct NewAppointmentContent: View {
                     formContent
                 }
             }
-            .background(Palette.bg)
+            .onClientMist(viewModel.clientID)
             .navigationTitle(Text("newAppointment.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -121,9 +121,7 @@ struct NewAppointmentContent: View {
                     NewAppointmentClientSection(
                         viewModel: viewModel, tags: profile.tags, onNewClient: { showsNewClient = true }
                     )
-                    if !viewModel.planChoices.isEmpty { NewAppointmentPlanSection(viewModel: viewModel) }
                     serviceSection
-                    guestsSection
                     timeSection.id(Self.timeSectionID)
                     warningsSection
                 }
@@ -165,16 +163,6 @@ extension NewAppointmentContent {
         .padding(.top, Spacing.md)
     }
 
-    private var guestsSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "newAppointment.section.guests")
-            NewAppointmentGuestsSection(
-                names: viewModel.guestNames, canAdd: viewModel.canAddGuest, onAdd: viewModel.addGuest,
-                onRename: viewModel.setGuestName, onRemove: viewModel.removeGuest
-            )
-        }
-    }
-
     private var timeSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "newAppointment.section.time")
@@ -201,38 +189,37 @@ extension NewAppointmentContent {
     // MARK: - Actions
 
     private func actionBar(scrollTo: @escaping () -> Void) -> some View {
-        VStack(spacing: Spacing.sm) {
-            if let message = viewModel.saveErrorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("newAppointment.saveError")
-            }
-            Button(action: viewModel.hasOccupiedTime ? scrollTo : book) {
-                if viewModel.hasOccupiedTime {
-                    Text("newAppointment.chooseAnother")
-                } else {
-                    Text(viewModel.hasScheduleConflict ? "newAppointment.bookAnyway" : "newAppointment.confirm")
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if let message = viewModel.saveErrorMessage {
+                    ErrorNotice(message: message).accessibilityIdentifier("newAppointment.saveError")
                 }
-            }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // canBook is false while saving; the loading button already ignores taps, so it is not greyed out too.
-            .disabled(!viewModel.isSaving && !viewModel.canBook && !viewModel.hasOccupiedTime)
-            .accessibilityIdentifier("newAppointment.confirmButton")
-            if viewModel.hasScheduleConflict && !viewModel.hasOccupiedTime {
-                FittingRow {
-                    Button(action: scrollTo) { Text("newAppointment.chooseAnother") }
-                        .buttonStyle(.belloTertiary)
-                        .accessibilityIdentifier("newAppointment.chooseAnotherButton")
-                    Button { agendaSheet = .blockTime(day: viewModel.day) } label: {
-                        Text("newAppointment.blockInstead")
+                Button(action: viewModel.hasOccupiedTime ? scrollTo : book) {
+                    if viewModel.hasOccupiedTime {
+                        Text("newAppointment.chooseAnother")
+                    } else {
+                        Text(viewModel.hasScheduleConflict ? "newAppointment.bookAnyway" : "newAppointment.confirm")
                     }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("newAppointment.blockInsteadButton")
                 }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isSaving)
+                // canBook is false while saving; the loading button already ignores taps, so it is not greyed out too.
+                .disabled(!viewModel.isSaving && !viewModel.canBook && !viewModel.hasOccupiedTime)
+                .accessibilityIdentifier("newAppointment.confirmButton")
+                if viewModel.hasScheduleConflict && !viewModel.hasOccupiedTime { conflictChoices(scrollTo: scrollTo) }
             }
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
+    }
+
+    private func conflictChoices(scrollTo: @escaping () -> Void) -> some View {
+        FittingRow {
+            Button(action: scrollTo) { Text("newAppointment.chooseAnother") }
+                .buttonStyle(.belloTertiary)
+                .accessibilityIdentifier("newAppointment.chooseAnotherButton")
+            Button { agendaSheet = .blockTime(day: viewModel.day) } label: { Text("newAppointment.blockInstead") }
+                .buttonStyle(.belloTertiary)
+                .accessibilityIdentifier("newAppointment.blockInsteadButton")
+        }
     }
 
     private func book() {

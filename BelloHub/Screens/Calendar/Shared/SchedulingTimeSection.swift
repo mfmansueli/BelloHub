@@ -75,9 +75,8 @@ struct SchedulingTimeSection: View {
     private var nextDayButton: some View {
         Button { onSelectDay(formatters.calendar.date(byAdding: .day, value: 1, to: day) ?? day) } label: {
             Text("scheduling.time.nextDay")
-                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
         }
+        .buttonStyle(.belloLink)
         .accessibilityIdentifier("\(idPrefix).nextDayButton")
     }
 

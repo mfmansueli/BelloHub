@@ -1,14 +1,14 @@
 //
-//  HealthHistoryCard.swift
+//  HealthAnswersLine.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// The answers of the latest health form answered in the app before D60, or sent from the booking page, and who gave
-/// them and when. Read-only: new health forms are her own papers, kept in the folder above. For a form filled in for
-/// someone under 18 it says so, with the young person's name (D17).
-struct HealthHistoryCard: View {
+/// The line (D163) of the answers of the latest health form answered in the app before D60, or sent from the booking
+/// page, and who gave them and when. Read-only: new health forms are her own papers, kept in the folder above. For a
+/// form filled in for someone under 18 it says so, with the young person's name (D17).
+struct HealthAnswersLine: View {
     let viewModel: ClientHealthViewModel
     let form: HealthForm
     @Environment(\.locale) private var locale
@@ -19,16 +19,19 @@ struct HealthHistoryCard: View {
                 InlineNotice(style: .info, title: "health.minor.title", message: "health.minor.message")
                     .accessibilityIdentifier("health.minorNotice")
             }
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(viewModel.answerRows) { row in
+            VStack(alignment: .leading, spacing: 0) {
+                let rows = viewModel.answerRows
+                ForEach(rows) { row in
                     HealthAnswerRow(
                         name: row.name, value: row.value, isAnswered: row.isAnswered,
-                        identifier: "health.answer.\(row.key)"
+                        isLast: !form.isForMinor && row.id == rows.last?.id, identifier: "health.answer.\(row.key)"
                     )
                 }
                 if form.isForMinor {
+                    let name = form.minorName ?? ""
                     HealthAnswerRow(
-                        name: text("health.minor.name"), value: form.minorName ?? "", identifier: "health.minorName"
+                        name: text("health.minor.name"), value: name, isAnswered: !name.isEmpty, isLast: true,
+                        identifier: "health.minorName"
                     )
                 }
                 footer
@@ -42,7 +45,7 @@ struct HealthHistoryCard: View {
         Text(verbatim: reportedByLine)
             .font(Typography.footnote)
             .foregroundStyle(Palette.ink2)
-            .padding(Spacing.md)
+            .padding(.top, Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("health.reportedBy")
     }

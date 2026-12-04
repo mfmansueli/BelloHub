@@ -34,7 +34,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "push-health", kind: .push, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
-            ready: "health.recordPatchTestButton"
+            reachesEdges: true, ready: "health.recordPatchTestButton"
         ) { _ in },
         SheetSurfaceVisit(
             name: "push-record-history", kind: .push,

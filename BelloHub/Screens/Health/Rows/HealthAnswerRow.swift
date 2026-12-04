@@ -5,28 +5,43 @@
 
 import SwiftUI
 
-/// One answer of the health form on the shared label · value row (`LabeledValueRow`, D139a): the question and the
-/// answer side by side only while both fit whole, so a long answer never squeezes the question. One element for
-/// VoiceOver ("Allergies, Fragrance").
+/// One answer of the health form on its line, as the answers of her own forms (D163, `FormAnswerLineRow`): the question
+/// and, under it, the answer; a hollow dot and the quieter ink where there is none. One element for VoiceOver
+/// ("Allergies, Fragrance").
 struct HealthAnswerRow: View {
     let name: String
     let value: String
     var isAnswered = true
+    var isLast = false
     let identifier: String
+
     var body: some View {
-        LabeledValueRow(label: Text(verbatim: name)) {
-            // An unanswered question says so in the quieter ink.
-            Text(verbatim: value).foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
+        TimelineRow(dot: isAnswered ? .area(.clients) : .hollow, isLast: isLast) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: name).font(Typography.meta).foregroundStyle(Palette.ink2)
+                if !value.isEmpty {
+                    Text(verbatim: value)
+                        .font(Typography.bodyStrong)
+                        .foregroundStyle(isAnswered ? Palette.ink : Palette.ink2)
+                }
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(identifier)
         }
-        .accessibilityIdentifier(identifier)
     }
 }
 
+#if DEBUG
 #Preview {
-    ListCard(dividerInset: Spacing.md) {
+    VStack(spacing: 0) {
         HealthAnswerRow(name: "Allergies", value: "Fragrance", identifier: "preview.row1")
-        HealthAnswerRow(name: "Medication", value: "Not answered", isAnswered: false, identifier: "preview.row2")
+        HealthAnswerRow(
+            name: "Medication", value: "Not answered", isAnswered: false, isLast: true, identifier: "preview.row2"
+        )
     }
     .padding()
-    .background(Palette.bg)
+    .background(MistBackdrop())
 }
+#endif

@@ -19,10 +19,10 @@ struct ClientDocumentRow: View {
         case .healthForm(let form): formRow(form)
         case .answer(let answer): answerRow(answer)
         case .consent(let consent):
-            ConsentRecordRow(record: consent, formatters: formatters, showsTile: true, identifier: identifier,
+            ConsentRecordRow(record: consent, formatters: formatters, identifier: identifier,
                              action: onOpen)
         case .patchTest(let test):
-            PatchTestRow(patchTest: test, formatters: formatters, showsTile: true, identifier: identifier,
+            PatchTestRow(patchTest: test, formatters: formatters, identifier: identifier,
                          action: onOpen)
         }
     }

@@ -26,7 +26,6 @@ struct WaitlistOfferTimeSheet: View {
                 }
                 .padding(Spacing.gutter)
             }
-            .background(Palette.bg)
             .navigationTitle(Text("waitlist.chooseTime.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -36,15 +35,15 @@ struct WaitlistOfferTimeSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) {
-                Button(action: viewModel.offerChosenTime) { Text("waitlist.offer") }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.offering.contains(entry.id))
-                    .accessibilityIdentifier("waitlist.chooseTime.offerButton")
-                    .padding(.horizontal, Spacing.gutter)
-                    .padding(.vertical, Spacing.md)
-                    .background(Palette.bg)
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                FloatingDock {
+                    Button(action: viewModel.offerChosenTime) { Text("waitlist.offer") }
+                        .buttonStyle(.belloPrimary)
+                        .buttonLoading(viewModel.offering.contains(entry.id))
+                        .accessibilityIdentifier("waitlist.chooseTime.offerButton")
+                }
             }
+            .onClientMist(nil)
         }
         // The offer's toast waits for this sheet to close (showOnReturn), so it lands on 2.9.
         .toastHost(inPresentation: true)
@@ -74,6 +73,7 @@ struct WaitlistOfferTimeSheet: View {
         .environment(\.calendar, businessCalendar)
         .padding(Spacing.md)
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
         .accessibilityIdentifier("waitlist.chooseTime.picker")
     }
 

@@ -28,7 +28,7 @@ final class ConsentRecordViewModel: Identifiable {
     /// The client's visits, newest first, offered as the visit this document belongs to. Linking is optional: a
     /// document can stand on its own, and a visit's record never depends on a document.
     let visits: [TreatmentRecord]
-    private let clientID: UUID
+    let clientID: UUID
     private let repository: any HealthRepository
     private let photos: any PhotoProcessing
     private let files: any ConsentDocumentReading

@@ -89,7 +89,7 @@ Next step shown: Approve (primary), Decline (secondary) - ✅
 | Reason notice (no-show limit / plan needed / held for plan / new client) + See history | NoShowHistory | yes | 🔧 42b0ed0 | D61 |
 | Not verified badge, release time | information | yes | ✅ | |
 | Reset no-show count switch | sent with the approval | yes | ✅ | |
-| Suggest another time | SuggestTimeSheet: server holds the time, Share link | yes | 🔧 0fbadc6d | The held time stays in the inbox snapshot until it expires: "Send the link again" on the request, a card on Alerts (HOME-05) |
+| Suggest another time | SuggestTimeSheet: server holds the time, then Share takes the place of the button that kept it (D170) | yes | 🔧 0fbadc6d | The held time stays in the inbox snapshot until it expires: "Send the link again" on the request, a card on Alerts (HOME-05) |
 | Approve | queued → server → client e-mail; paywall for a new client past the free ten | yes | ✅ | After an answer, Open visit and Message <name> (HOME-04, 🔧 4d594f43) |
 | Decline | confirmation (Decline / "Suggest another time instead" / Cancel) → queued → client e-mail | yes | 🔧 4d594f43 | Asks first, since it e-mails the client (HOME-04) |
 States: loading; missing ("answered elsewhere"); sending (offline says so); accepted / declined / withdrawn notices;

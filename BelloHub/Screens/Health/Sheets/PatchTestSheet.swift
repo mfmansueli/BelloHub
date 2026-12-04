@@ -53,8 +53,8 @@ struct PatchTestSheet: View {
             )
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
-        .background(Palette.bg)
+        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
+        .onClientMist(viewModel.clientID)
         .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
@@ -114,22 +114,21 @@ struct PatchTestSheet: View {
     }
 
     private var saveBar: some View {
-        VStack(spacing: Spacing.sm) {
-            // Level 3 (D125): a save that failed sits on a card next to the button that failed.
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("patch.error")
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                // Level 3 (D125): a save that failed sits on a card next to the button that failed.
+                if let message = viewModel.errorMessage {
+                    ErrorNotice(message: message)
+                        .accessibilityAddTraits(.updatesFrequently)
+                        .accessibilityIdentifier("patch.error")
+                }
+                Button { viewModel.save() } label: { Text("health.save") }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSaving)
+                    // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
+                    .disabled(!viewModel.canSave && !viewModel.isSaving)
+                    .accessibilityIdentifier("patch.saveButton")
             }
-            Button { viewModel.save() } label: { Text("health.save") }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
-            .disabled(!viewModel.canSave && !viewModel.isSaving)
-            .accessibilityIdentifier("patch.saveButton")
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
     }
 }

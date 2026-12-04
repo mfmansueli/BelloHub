@@ -28,7 +28,6 @@ struct SuggestTimeSheet: View {
                 }
                 .padding(Spacing.gutter)
             }
-            .background(Palette.bg)
             .navigationTitle(Text("bookingRequest.suggest.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -38,16 +37,27 @@ struct SuggestTimeSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) {
-                if !viewModel.isSuggested {
-                    Button(action: viewModel.suggest) { Text("bookingRequest.suggest.send") }
-                        .buttonStyle(.belloPrimary)
-                        .buttonLoading(viewModel.isSuggesting)
-                        .accessibilityIdentifier("bookingRequest.suggest.sendButton")
-                        .padding(.horizontal, Spacing.gutter)
-                        .padding(.vertical, Spacing.md)
-                        .background(Palette.bg)
-                }
+            .safeAreaInset(edge: .bottom, spacing: 0) { bar }
+            .onClientMist(nil)
+        }
+    }
+
+    /// The next step stays in its place: the button that keeps the time, then the one that sends its link.
+    @ViewBuilder
+    private var bar: some View {
+        if !viewModel.isSuggested {
+            FloatingDock {
+                Button(action: viewModel.suggest) { Text("bookingRequest.suggest.send") }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSuggesting)
+                    .accessibilityIdentifier("bookingRequest.suggest.sendButton")
+            }
+        } else if let url = viewModel.suggestionURL {
+            FloatingDock {
+                SuggestionShareButton(
+                    url: url, clientName: clientName, title: "bookingRequest.suggest.share",
+                    identifier: "bookingRequest.suggest.shareButton"
+                )
             }
         }
     }
@@ -65,6 +75,7 @@ struct SuggestTimeSheet: View {
         .environment(\.calendar, businessCalendar)
         .padding(Spacing.md)
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
         .accessibilityIdentifier("bookingRequest.suggest.picker")
     }
 
@@ -75,19 +86,12 @@ struct SuggestTimeSheet: View {
         return calendar
     }
 
-    @ViewBuilder
+    /// D125: a confirmation whose next step is the bar's button, so a status line, not a card.
     private var sent: some View {
-        // D125: a confirmation with the share button under it, so a status line, not a card.
         StatusLine(
             title: Text("bookingRequest.suggest.held.title"), text: Text("bookingRequest.suggest.held.message"),
             icon: .check
         )
         .accessibilityIdentifier("bookingRequest.suggest.held")
-        if let url = viewModel.suggestionURL {
-            SuggestionShareButton(
-                url: url, clientName: clientName, title: "bookingRequest.suggest.share",
-                identifier: "bookingRequest.suggest.shareButton"
-            )
-        }
     }
 }

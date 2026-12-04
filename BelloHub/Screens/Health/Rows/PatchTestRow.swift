@@ -11,8 +11,6 @@ import SwiftUI
 struct PatchTestRow: View {
     let patchTest: PatchTest
     let formatters: Formatters
-    /// Beside rows that lead with a picture (the record's Documents).
-    var showsTile = false
     let identifier: String
     let action: () -> Void
     @Environment(\.locale) private var locale
@@ -20,7 +18,7 @@ struct PatchTestRow: View {
     var body: some View {
         Button(action: action) {
             ListRowContent(title: Text(verbatim: patchTest.product), accessories: [.chevron]) {
-                if showsTile { IconTile(icon: .drop, area: .forms) }
+                IconTile(icon: .drop, area: .forms)
             } details: {
                 Text(spoken: detail, locale: locale)
             } badges: {

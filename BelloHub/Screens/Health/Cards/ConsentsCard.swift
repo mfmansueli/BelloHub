@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// One folder of papers signed in person: her health forms (D60) or her consents (D55), the most recent first, and
-/// the action that adds one. The header shows how many there are. Each row opens the record for editing.
+/// One folder of papers signed in person: her health forms (D60) or her consents (D55), the most recent first. Add is
+/// in the header, as in every list (D167); an empty folder is only its words (D170). Each row opens the record for
+/// editing.
 struct ConsentsCard: View {
     /// Which folder: the words and identifiers differ, the rows and the sheet are the same.
     enum Folder {
@@ -44,30 +45,21 @@ struct ConsentsCard: View {
     let formatters: Formatters
     let onOpen: (ConsentRecord) -> Void
     let onAdd: () -> Void
-    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            header
-            ListCard(dividerInset: Spacing.md) {
-                if consents.isEmpty {
-                    Text(folder.empty)
-                        .font(Typography.meta)
-                        .foregroundStyle(Palette.ink2)
-                        .padding(Spacing.md)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .accessibilityIdentifier("\(folder.prefix).empty")
-                } else {
-                    ForEach(consents) { consent in
-                        ConsentRecordRow(
-                            record: consent, formatters: formatters,
-                            identifier: "\(folder.prefix).\(consent.id.uuidString)"
-                        ) {
-                            onOpen(consent)
-                        }
-                    }
-                }
-                addButton
+            SectionHeader(
+                title: Text(folder.title),
+                trailing: .add(identifier: folder.addIdentifier, hint: Text(folder.add), perform: onAdd)
+            )
+            if consents.isEmpty {
+                Text(folder.empty)
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("\(folder.prefix).empty")
+            } else {
+                list
             }
             Text(folder.footnote)
                 .font(Typography.footnote)
@@ -77,30 +69,16 @@ struct ConsentsCard: View {
         }
     }
 
-    // MARK: - Parts
-
-    private var header: some View {
-        SectionHeader(
-            title: Text(folder.title),
-            trailing: consents.isEmpty ? .none : .note(Text(spoken: LocalizedStringResource(
-                "health.consent.count", defaultValue: "\(consents.count) records"
-            ), locale: locale))
-        )
-    }
-
-    private var addButton: some View {
-        Button(action: onAdd) {
-            HStack(spacing: Spacing.sm) {
-                Image(icon: .plus).iconFont(15, weight: .semibold).accessibilityHidden(true)
-                Text(folder.add).font(Typography.bodyStrong)
-                Spacer(minLength: 0)
+    private var list: some View {
+        ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+            ForEach(consents) { consent in
+                ConsentRecordRow(
+                    record: consent, formatters: formatters, identifier: "\(folder.prefix).\(consent.id.uuidString)"
+                ) {
+                    onOpen(consent)
+                }
             }
-            .foregroundStyle(Palette.roseText)
-            .padding(.horizontal, Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .contentShape(Rectangle())
         }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier(folder.addIdentifier)
+        .environment(\.isOnMist, false)
     }
 }

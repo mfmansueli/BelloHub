@@ -10,7 +10,7 @@ extension SheetSurfaceAuditUITests {
     static let nestedSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(
             name: "reschedule", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
-            ready: "reschedule.visit"
+            reachesEdges: true, ready: "reschedule.visit"
         ) { app in
             app.tapButton("debugAppointments.upcoming")
             app.tapButton("appointment.runningLateButton")

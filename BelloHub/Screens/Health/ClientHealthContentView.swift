@@ -36,7 +36,7 @@ struct ClientHealthContentView: View {
             .padding(.top, Spacing.sm)
             .padding(.bottom, Spacing.xl)
         }
-        .background(Palette.bg)
+        .onClientMist(viewModel.clientID)
         .navigationTitle(Text("health.title"))
         .navigationBarTitleDisplayMode(.inline)
         .task {
@@ -133,7 +133,7 @@ struct ClientHealthContentView: View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "health.section.answers")
             if viewModel.answeredForms.count > 1 { formPicker(form) }
-            HealthHistoryCard(viewModel: viewModel, form: form)
+            HealthAnswersLine(viewModel: viewModel, form: form)
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("health.answers")
@@ -152,7 +152,8 @@ struct ClientHealthContentView: View {
         .accessibilityIdentifier("health.answers.picker")
         .padding(.horizontal, Spacing.md)
         .belloCard(cornerRadius: Radius.tile)
-        .padding(.bottom, Spacing.sm)
+        .environment(\.isOnMist, false)
+        .padding(.bottom, Spacing.md)
     }
 
     private func formTitle(_ form: HealthForm) -> String {

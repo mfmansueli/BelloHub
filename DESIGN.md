@@ -511,8 +511,9 @@ Rules every pushed list follows:
 Screens:
 
 - **New appointment** is short and fixed: up to three recent clients as chips with the photo (`RecentClients`: seen
-  last, then added last; only before a client is chosen), the Client row, the plan menu when she has one, one card
-  with Service, Add-ons, Visit type and Duration, guests, date and time.
+  last, then added last; only before a client is chosen), the Client row, one card of what is booked (the plan menu
+  when she has one, Service, Add-ons, Visit type, Duration, guests), date and time. On the client's mist, with the main
+  button in the `FloatingDock` (D170).
 - **Home caps:** the rest of today and "To sort out" show three rows at most (`HomeBlockIDs`, `HomeToSort`), then
   "See all": the rest of today opens the day in Calendar; "To sort out" opens Alerts, or the pushed list
   (`HomeToSortListView`) while it has a line Alerts does not (answers to see).
@@ -1210,7 +1211,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Changes from D60 (health forms are her own papers too)
 
 - **4.5** is a folder. First section "Health forms": the same list card as the consents (label or "Health form",
-  Signed / Not signed chip, date, "Photo kept"), an "Add health form" row, a footnote that the app asks no health
+  Signed / Not signed chip, date, "Photo kept"), Add in its title (D170), a footnote that the app asks no health
   question and nothing leaves the iPhone, and under it "Review every 12 months" with the review chip, counted from the
   last signed health form. The empty folder says to use her own form, sign it with the client and keep a photo or file.
   The in-app questionnaire and its "Fill in the form" button are gone. Answers recorded in the app before D60, or sent
@@ -1221,8 +1222,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Changes from D55 (consents are the professional's own business)
 
 - **4.5**: title "Health and consents". Section "Consents": a list card of records (her label or the kind title; chip
-  Signed / Not signed, sage / amber; "Signed · date" or "Not signed · noted date"; "Photo kept · Note"), an "Add
-  consent" row and a footnote that the paper is signed with her. Sheet "New consent" / "Consent": kind chips
+  Signed / Not signed, sage / amber; "Signed · date" or "Not signed · noted date"; "Photo kept · Note"), Add in its
+  title (D170) and a footnote that the paper is signed with her. Sheet "New consent" / "Consent": kind chips
   (Treatment, Photo, Guardian, Other), optional label, "Signed" switch with a date, note, an optional photo
   (`PhotosPicker`) or file (`fileImporter`) of the signed paper with a preview (photo, PDF through PDFKit, or a file
   icon with name and size), Remove, Delete consent (destructive, confirmed) when editing, Save consent (primary) in a
@@ -1236,6 +1237,17 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - Identifiers: `health.addConsentButton`, `health.consent.<uuid>`, `health.consent.empty`, `health.consent.footnote`,
   `consent.{closeButton,kind.<kind>,labelField,signedToggle,datePicker,noteField,addPhotoButton,addFileButton,
   removeDocumentButton,documentPreview,preparingDocument,deleteButton,deleteConfirmButton,error,saveButton}`.
+
+### New booking and the health pages in the new look (D170)
+
+- **Where:** New appointment, Reschedule, Edit appointment, Block time and its list, Suggest and Offer a time, Health
+  and consents with its sheets, the health form questions. Map: `docs/plans/newvisit-map.md`.
+- **All of them** stand on the mist (the client's colors, the brand's with no client), every box is `belloCard` or
+  `ListCard` off the mist, and the last action is in the `FloatingDock`. The choices stay as D108 drew them: rows that
+  push a list, chips for times and days, segmented for two or three options.
+- **Health and consents:** Add is in the title of each folder (the words of its old row are the VoiceOver hint); an empty
+  folder is only its words, without a card; a row leads with its tile, as in the record's Documents. The answers are a
+  line (`HealthAnswersLine`, `HealthAnswerRow` on `TimelineRow`): a hollow dot where there is no answer.
 
 ### Alerts in the new look (D166)
 
@@ -1309,7 +1321,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   number of a person who is not her client).
 - **2.10 BookingRequest, "Suggest another time"**: a tertiary button under the reason opens `SuggestTimeSheet` (graphical
   date and time picker in the business time zone, primary "Keep this time"); after the server held the time, an info
-  notice and a primary `ShareLink` "Send the link" with a ready message. Identifiers `bookingRequest.suggestButton`,
+  notice and a primary `ShareLink` "Send the link" with a ready message, in the place "Keep this time" had in the
+  `FloatingDock` (D170; Offer a time has the same bar, both on the brand mist). Identifiers `bookingRequest.suggestButton`,
   `bookingRequest.suggest.*`.
 - **"Cancels often" on 2.9 and 2.10** (`CancelsOftenBadge`): the client list's coral dot and words, under the person's
   details on the waitlist and inside the request's summary card.
@@ -1326,7 +1339,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow` under Merge, a destructive
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
   Identifiers `clientEdit.deleteDataRow`, `clientEdit.deleteDataConfirmButton`.
-- **3.2 Appointment, "Edit"** (`EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
+- **3.2 Appointment, "Edit"** (the native form on the client's mist, its titles and notes `ink2`, D170; `EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
   opens a native form sheet: the service (a picker of active services; a visit her booking page holds shows its service
   read-only with a footer: "The client booked this service through your link" for a link visit, "This visit is already
   on your booking page" for one she booked herself), its length, a warning when a longer service runs into another visit
@@ -1528,14 +1541,14 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.
 - **New appointment and Reschedule** (`SchedulingTimeSection`): the chips are the suggested times (her slot interval,
   the extra and processing time of each visit, the compact day); a "Show all times" text button
-  (`<prefix>.showAllTimesButton`, rose text, 44 pt tall, VoiceOver hint) reveals the other free times in place and
+  (`<prefix>.showAllTimesButton`, `.belloLink`, 44 pt tall, VoiceOver hint) reveals the other free times in place and
   closes again on another day. "Another time" (any minute, with warnings) is unchanged. When the day picked with the
   date picker has no free time left ("No free times this day", late in the evening or a full day), a "Next day" text
-  button (`<prefix>.nextDayButton`, same rose text style, 44 pt tall) moves to the next day (w5-qa4).
+  button (`<prefix>.nextDayButton`, same link style, 44 pt tall) moves to the next day (w5-qa4).
 - **New appointment confirmation** (`BookingConfirmationView`): upon saving an appointment booked by the professional,
   the sheet transitions to a confirmation screen showing `SuccessSeal`, full appointment details (client name, service,
   date, start/end time, duration, add-ons, guests, workplace address), a preview of the ready-to-send confirmation
-  message, and quick-action buttons to open the message directly in WhatsApp or Messages (iMessage / SMS), plus a
+  message in a `MessageBubble`, and quick-action buttons to open the message directly in WhatsApp or Messages (iMessage / SMS), plus a
   system share sheet option.
 - **Web, the action bar on the pages with times** (Bk-4, Cl-3, Cl-9): at the end of the page until a time is chosen,
   then stuck to the screen; no row of times is left half under it.
@@ -2030,7 +2043,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Client record**: `ClientPlansSection`, in About (D161): a tappable card per running or all-done plan
   (`clientProfile.plan.<id>`, hint "Opens the plan"), and finished or stopped plans folded in a native
   DisclosureGroup "Past plans (n)" with one row each ("Finished · 4 of 6 done").
-- **New appointment**: a "Treatment plan" section with a native menu picker (`newAppointment.planPicker`, "Not part of
+- **New appointment**: a "Treatment plan" menu row, the first of the card (`newAppointment.planPicker`, "Not part of
   a plan" first, each plan as "Legs · session 3 of 6"), only when the client has a plan running; choosing a plan
   takes its service. Opened from "Book session n" or a plan's queue row it starts on the plan, its service and the
   plan's day (a past day opens today).
@@ -2052,7 +2065,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   **Blocked time**, a live list of the blocks ahead (empty, loading, error).
 - **Block time**: "Keep them" is the first choice and the default; "Several days in a row" sets From and Until (up to
   180 days). When visits were canceled, done lists each client with "Open WhatsApp" (row marked Opened), not one sheet
-  per client.
+  per client. D170: on the brand mist, Save, Remove and the last button of done and removed (`BlockTimeRemovedView`) in
+  the `FloatingDock`; a row of Blocked time leads with the lock on the agenda's tile.
 - **Cancel**: an optional private reason (vault only, shown on the canceled visit), "Reschedule instead" (secondary)
   before confirming, and on done a link offering the freed time to the waitlist.
 - **Calendar at accessibility sizes** (w4-calfix): a visit in the week list (the week at AX sizes) has the same long-press
@@ -2063,7 +2077,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   buttons do not fit one row (English at AX5), Today, previous and next go under the date instead of pushing the
   tab wider than the screen.
 - **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
-  always offers "Message {name}" first, then Done.
+  always offers "Message {name}" first, then Done. D170: `RescheduleVisitHeader` is the face and the name, as at the top
+  of a booking, with "Now" as quiet text; both steps' buttons are in the `FloatingDock`.
 - **This week**: day rows and "Visits left today" open that day in Calendar (tile labels are sentence-case labels of their own, never fragments read with the number), "Open slots" scrolls to the free times, a
   waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
 - **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
