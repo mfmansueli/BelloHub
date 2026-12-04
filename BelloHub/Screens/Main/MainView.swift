@@ -24,6 +24,9 @@ struct MainView: View {
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     @Environment(AppLockService.self) private var lock
     @Environment(AvatarPhotoService.self) private var avatarPhotos: AvatarPhotoService?
+    @Environment(BookingSetupService.self) private var bookingSetup
+    @Environment(FollowUpQueueService.self) private var followUps
+    @Environment(SendQueueService.self) private var sendQueue
     @State private var taps = NotificationTapService.shared
     /// How many times Home was chosen again: its hero's sheen crosses once each time.
     @State private var homeVisits = 0
@@ -87,6 +90,7 @@ struct MainView: View {
                 avatarPhotos?.stopListening()
                 return
             }
+            wireSendQueueNotices()
             notifications.startListening()
             calendar.startListening()
             digest.startListening()
@@ -98,6 +102,10 @@ struct MainView: View {
         .task(id: TapTrigger(route: taps.pending, isLocked: lock.isLocked)) { await openTappedNotification() }
         // Event titles carry names only while the lock screen may show them.
         .onChange(of: notificationSettings.hideNamesOnLockScreen) { Task { await calendar.sync() } }
+        // D176: the "messages to send" notices follow the queue: her decisions, her visits once read, her settings.
+        .onChange(of: sendQueue.stored) { Task { await notifications.reschedule() } }
+        .onChange(of: digest.isLoading) { Task { await notifications.reschedule() } }
+        .onChange(of: notificationSettings.prefs) { Task { await notifications.reschedule() } }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 Task { await notifications.permissionMayHaveChanged() }
@@ -105,6 +113,18 @@ struct MainView: View {
                 Task { await calendar.sync() }
             }
         }
+    }
+
+    /// The notices of the send queue come from the same source as Alerts (D176), read when the plan is rebuilt.
+    private func wireSendQueueNotices() {
+        let source = SendQueueSource(
+            digest: AgendaDigestSource(
+                service: digest, bookingSetup: bookingSetup, settings: CalendarSettings(profile: profile.profile),
+                prefs: notificationSettings.prefsStore
+            ),
+            followUps: followUps, queue: sendQueue
+        )
+        notifications.sendQueueNotices = { now in source.notices(now: now) }
     }
 
     /// What waits in Alerts from the booking site, from her clients' messages and from her own day (visits to close,

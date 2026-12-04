@@ -258,6 +258,7 @@ struct AppointmentContentView: View {
                 actions: AppointmentReadyLine.Actions(
                     onConfirmed: viewModel.markClientConfirmed, onMarkSent: viewModel.markReminderSent,
                     onRemind: { sheet = .message(appointmentID: visit.appointment.id) },
+                    onCall: viewModel.callClient,
                     onRecord: { healthStart = $0 },
                     onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
                     onOpenHealth: { opensClientRecord = .documents }

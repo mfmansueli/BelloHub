@@ -28,6 +28,8 @@ struct AppointmentReadyLine: View {
         var onConfirmed: () -> Void = {}
         var onMarkSent: () -> Void = {}
         var onRemind: () -> Void = {}
+        /// D176: Call, when the reminder was not sent in time.
+        var onCall: () -> Void = {}
         var onRecord: (ClientHealthStart) -> Void = { _ in }
         /// Nil when it is not time to ask for the health form.
         var onSendHealthForm: (() -> Void)?
@@ -88,7 +90,7 @@ struct AppointmentReadyLine: View {
         case .reminder:
             AppointmentReminderRow(
                 reminder: reminder, formatters: formatters, onConfirmed: actions.onConfirmed,
-                onMarkSent: actions.onMarkSent, onRemind: actions.onRemind
+                onMarkSent: actions.onMarkSent, onRemind: actions.onRemind, onCall: actions.onCall
             )
         case .photos:
             words(Text(spoken: LocalizedStringResource(

@@ -35,6 +35,7 @@ struct RootView: View {
     @State private var language: InterfaceLanguageService
     @State private var navigation: MainNavigation
     @State private var followUpQueue: FollowUpQueueService
+    @State private var sendQueue: SendQueueService
     @State private var options: OptionCatalogService
     @State private var timeZoneNotice: TimeZoneNoticeService
     @State private var toasts: ToastService
@@ -80,9 +81,9 @@ struct RootView: View {
         #else
         _navigation = State(initialValue: MainNavigation())
         #endif
-        _followUpQueue = State(initialValue: FollowUpQueueService(
-            defaults: dependencies.defaults, vault: dependencies.vault
-        ))
+        let defaults = dependencies.defaults
+        _followUpQueue = State(initialValue: FollowUpQueueService(defaults: defaults, vault: dependencies.vault))
+        _sendQueue = State(initialValue: SendQueueService(defaults: dependencies.defaults))
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
@@ -136,7 +137,7 @@ struct RootView: View {
         .environment(export)
         .environment(language)
         .environment(navigation)
-        .environment(followUpQueue)
+        .environment(followUpQueue).environment(sendQueue)
         .environment(options).environment(dependencies.avatarPhotos).environment(dependencies.forms)
         .environment(DiagnosticsService.shared)
         .environment(timeZoneNotice)
@@ -203,10 +204,12 @@ struct RootView: View {
                 // Her notification choices, so the server's pushes follow them (SET-02).
                 dependencies.notificationSettings.sendToServer()
                 followUpQueue.start(userID: userID)
+                sendQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
                 Task { await options.reload(); await dependencies.inbox.loadForms() }
             } else if stage != .app {
                 followUpQueue.stop()
+                sendQueue.stop()
                 timeZoneNotice.stop()
                 options.clear()
                 bookingSetup.clear()
@@ -378,10 +381,7 @@ extension RootView {
 
     /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).
     private var deletionDonePresented: Binding<Bool> {
-        Binding(
-            get: { account.completedDeletion != nil },
-            set: { if !$0 { account.acknowledgeDeletion() } }
-        )
+        Binding(get: { account.completedDeletion != nil }, set: { if !$0 { account.acknowledgeDeletion() } })
     }
 
     /// Her setup resumes where she left it after a relaunch (per user, in the app's defaults).
