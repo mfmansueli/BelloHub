@@ -204,7 +204,9 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.element("plan.status").label.contains("Your 10 free registrations are used up"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["plan.choice.monthly"].exists)
-        XCTAssertTrue(app.buttons["plan.choice.yearly"].label.contains("29.89"), "the yearly saving is shown")
+        let yearly = app.buttons["plan.choice.yearly"].label
+        // The saving in money (12 x €14.99 - €149.99), in whichever format the launch locale writes it.
+        XCTAssertTrue(yearly.contains("29.89") || yearly.contains("29,89"), "no yearly saving in: \(yearly)")
         // App Review 3.1.2: restore, the renewal sentence and the two legal texts are on the paywall itself.
         let terms = app.buttons["plan.legal.termsButton"]
         app.bringIntoView(terms)
