@@ -46,7 +46,8 @@ struct ClientsView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
+            // The brand's mist behind every state; before the sheets, which do not sit on it.
+            .onClientMist(nil)
             .navigationTitle(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
             .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar { if showsToolbar { toolbar } }
@@ -70,7 +71,7 @@ struct ClientsView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isLoading {
-            loading
+            ClientListSkeleton()
         } else if viewModel.errorMessage != nil && viewModel.list.entries.isEmpty {
             errorState
         } else if viewModel.isEmpty {
@@ -83,26 +84,6 @@ struct ClientsView: View {
     /// Add is always one tap away once the list has loaded, empty or not; Import too (in the body while it is empty).
     private var showsToolbar: Bool {
         !viewModel.isLoading
-    }
-
-    private var loading: some View {
-        VStack(spacing: Spacing.md) {
-            ForEach(0..<6, id: \.self) { _ in
-                HStack(spacing: Spacing.row) {
-                    Skeleton(height: 48, cornerRadius: 24).frame(width: 48)
-                    VStack(alignment: .leading, spacing: Spacing.sm) {
-                        Skeleton(height: 16).frame(maxWidth: 180)
-                        Skeleton(height: 13).frame(maxWidth: 120)
-                    }
-                    Spacer(minLength: 0)
-                }
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(Spacing.gutter)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("clients.loading"))
-        .accessibilityIdentifier("clients.loading")
     }
 
     /// The empty list is the screen: its block sits in the middle with Add and Import named after her word for them
@@ -250,6 +231,7 @@ struct ClientsView: View {
         }
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget * 2)
         .padding(.vertical, Spacing.sm)
+        .environment(\.isOnMist, false)
         .listRowBackground(Palette.surface)
     }
 

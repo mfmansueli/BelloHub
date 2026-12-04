@@ -112,6 +112,9 @@ struct ClientKitSnapshotTests {
                     text: Text(verbatim: context.string("visitForm.autosave.failed")), icon: .alert, tone: .attention
                 )
             }
+            .state("not back", inset: 0) { context in
+                WinBackStrip(counted: ClientTerm.client.countText(128, in: context.locale)) {}
+            }
             .state("action line") { context in
                 ActionLine(
                     text: Text(verbatim: context.string("syncNotice.iCloudFull")), tone: .attention,

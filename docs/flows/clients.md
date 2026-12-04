@@ -17,7 +17,7 @@ Paths are relative to `BelloHub/Screens/` unless they start with another top fol
 | An appointment | client name | 1 |
 | A tapped "health form received" notification | `NotificationRoute` healthForm → client (7f99c60) | 1 |
 | Alerts, booking request | "No-show history" only (`Inbox/BookingRequest/BookingRequestContentView.swift:141`), not the record | ⛔ for the record |
-| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Cards/MailboxImportedRow.swift`, `MailboxCheckinRow.swift`, `MailboxRequestRow.swift`) | 1 🔧 b509ce8f |
+| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Rows/MailboxImportedRow.swift`, `MailboxCheckinRow.swift`, `MailboxRequestRow.swift`) | 1 🔧 b509ce8f |
 
 ---
 
@@ -32,7 +32,7 @@ Taps from Home / appointment / client: 1 / - / -
 | Toolbar Import (`ClientsView.swift:187-192`) | 4.6 Import sheet (`ClientsTabView.swift:50`) | yes | ✅ | Two text buttons side by side in the toolbar; Import is the rarer one and could live in a menu next to Add |
 | Search (`ClientsView.swift:183`) | `ClientSearch` by name, tag, phone | yes | 🔧 b90544f1 | Archived clients still stay out of "All", but an empty search offers "Look in Archived" when they match, and Clear search (CLI-22) |
 | Filter menu in the list's header (`ClientFilterMenu`, D167): All / To see N / New / Due to return / Cancels often / one per tag / Archived (`ClientListFilter`) | narrow the list | yes | ✅ | Archived only while someone is archived: the way back to a restored client |
-| "Not back in 2+ months: N" strip (`Cards/WinBackStrip.swift`, `ClientsView.swift:154-161`) | Win back (`AgendaRoute.winBack`, `ClientsTabView.swift:41`) | yes | 🔧 f3ac4c15 | The strip is a button to Win back, where each client has a message ready (CLI-07) |
+| "Not back in 2+ months: N" action line (`Cards/WinBackStrip.swift`, flow/areas, D166) | Win back (`AgendaRoute.winBack`, `ClientsTabView.swift:41`) | yes | 🔧 f3ac4c15 | The strip is a button to Win back, where each client has a message ready (CLI-07) |
 | Row (`ClientsView.swift:154-163`) | 4.1 record | yes | ✅ | Row shows last visit or "Booked for …" and one badge |
 | Row swipe / long press (`ClientsView.swift:195-202`, `Rows/ClientRowActions.swift`) | Book, Message, Call | yes | 🔧 17e705ff | Native `swipeActions` and `contextMenu` with Book, Message and Call; archived rows have none (CLI-24) |
 | Pull to refresh (`ClientsView.swift:149`) | `refreshAsync` | yes | ✅ | |
@@ -331,7 +331,7 @@ Result sheet strips (owner, 2026-11-29, SHEET-1): with nothing under the title (
 
 Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker closed the whole import, so nothing was ever imported. 🔧 flow/w5-importfix: the picker is presented from a hidden UIKit host (`Managers/Import/ContactPickerHost.swift`), so its own dismissal closes only the picker; Cancel keeps the import open and the picker opens again. `ContactsImportUITests` drives the real picker (the `-uiContacts` fixture never showed it, which is why no test caught it).
 
-### Hand-off from the client web into the record (Alerts "From your clients", `Alerts/Cards/MailboxAlertsSection.swift`)
+### Hand-off from the client web into the record (Alerts "From your clients", `Alerts/Sections/MailboxAlertsSection.swift`)
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:
 | Item | Lands | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -347,7 +347,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| CLI-01 | Clients | Check-in from the web lands as an Alerts card with only "Handled": no client name, no "Open record", no "Log a reaction" prefilled with her note, and the photo is gone after Handled (`Alerts/Cards/MailboxAlertsSection.swift:43-54,75-87`). What the client sent never reaches the record (CH-04) | P1 | 🟡 the card names the client and offers Log a reaction and Open record (b509ce8f); left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled deletes it and its photo without asking (wave 5 FT-10); 🔧 8d71c4e1 (wave 5 FT-10: Mark as handled asks Keep in the record or Delete; kept, the feeling and note are sealed in the vault (`ClientCheckin`) and the photo is a private photo of the visit, before the server copy goes; Log a reaction starts from the client's words and the time they were sent; History lists kept check-ins) | clients.md |
+| CLI-01 | Clients | Check-in from the web lands as an Alerts card with only "Handled": no client name, no "Open record", no "Log a reaction" prefilled with her note, and the photo is gone after Handled (`Alerts/Sections/MailboxAlertsSection.swift:43-54,75-87`). What the client sent never reaches the record (CH-04) | P1 | 🟡 the card names the client and offers Log a reaction and Open record (b509ce8f); left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled deletes it and its photo without asking (wave 5 FT-10); 🔧 8d71c4e1 (wave 5 FT-10: Mark as handled asks Keep in the record or Delete; kept, the feeling and note are sealed in the vault (`ClientCheckin`) and the photo is a private photo of the visit, before the server copy goes; Log a reaction starts from the client's words and the time they were sent; History lists kept check-ins) | clients.md |
 | CLI-02 | Clients | New client requires phone AND e-mail, while the field says "Optional" and the rule's doc comment says optional (`Clients/Support/ClientFormRules.swift:11-14,56-78`, `clientForm.email.prompt`). The confirm-phone / confirm-e-mail double entry stays on purpose. Decide whether e-mail is required (CH-07) | P1 | 🔧 7228e03 (D62-2: e-mail optional, confirmed when typed) | clients.md |
 | CLI-03 | Clients | Merge drops the merged profile's phone: she ends up with one client and one number fewer (CH-17) | P1 | 🔧 e93ecbd (asks only on a real conflict) | clients.md |
 | CLI-04 | Clients | "Open existing client" from a duplicate warning opened from another tab only pops back, it never opens the other client (`Shared/ClientRecord/ClientRecordScreen.swift:46`, CH-13) | P1 | 🔧 09bbc339 (Open existing client opens her record from any tab) | clients.md |
