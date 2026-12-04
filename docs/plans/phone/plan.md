@@ -165,9 +165,9 @@ Three writers at a time, one worktree each, one xcodebuild on the Mac.
 | P9.6 | Metadata load failure and out-of-order work never send old data nor erase the text | W2, W3 | e2e | done: web e2e "engine fails then retry" and "missing data file" passed (215503) |
 | P9.7 | Non-phone numeric tests still pass; e-mail flow and manual links work with mocks | all | full runs | partly: web and firebase runs passed; no iPhone Full run on flow/next |
 | P9.8 | Runs: fast, Full, web full, firebase demo, snapshots, strings, privacy, contrast, contracts, warnings, audit at the wave end | end | results table | partly: web full 591 passed, firebase 1155 unit and 469 rules/integration passed; fast, Full, strings, contrast, warnings and audit on flow/next not found |
-| P10.1 | DESIGN.md, 04-ARCHITECTURE, 07-LOCALIZATION, 10-WEB-BOOKING, 13-TESTING, 16-MARKETS, API.md, decisions, flow map rows, prototype captures, PROGRESS updated | end | docs, check-prototype-rows.py | partly: DESIGN, 07, 10, 16 and API.md have rows. Missing: 04-ARCHITECTURE, 13-TESTING, PROGRESS, flow map, prototype captures |
-| P10.2 | Final report as before, plus: real reachability and real-device accessibility were not tested (unless they were); no SMS or Meta is needed, and why | end | report | missing: the final owner report is not written yet |
-| P10.3 | Owner test route: +55 mobile, foreign paste, confirm in another format, edit a saved contact, import an extension, web booking by e-mail | end | report | missing: the owner test route is not written yet |
+| P10.1 | DESIGN.md, 04-ARCHITECTURE, 07-LOCALIZATION, 10-WEB-BOOKING, 13-TESTING, 16-MARKETS, API.md, decisions, flow map rows, prototype captures, PROGRESS updated | end | docs, check-prototype-rows.py | partly: DESIGN, 07, 10, 16 and API.md have rows, and PROGRESS names the engine. Missing: 04-ARCHITECTURE, 13-TESTING, flow map, prototype captures |
+| P10.2 | Final report as before, plus: real reachability and real-device accessibility were not tested (unless they were); no SMS or Meta is needed, and why | end | report | missing: the final owner report. It must say: no real reachability and no real-device accessibility was tested; no SMS or Meta is needed; 6-digit Austrian lines are refused (P5.1b) |
+| P10.3 | Owner test route: +55 mobile, foreign paste, confirm in another format, edit a saved contact, import an extension, web booking by e-mail | end | report | partly: the route is written (section 7). Only a person: the owner walks it on the iPhone |
 | P2.4 | Unrelated and uncommitted changes are kept; the maps are checked again at the start of each slice | all | git diff per slice shows only its own files | done: git diff per slice shows its own files; maps not checked again by me |
 | P4.7b | The confirmation has its own country when its text gives one in any supported way: +, fullwidth plus, hidden marks, tel:+, a clear international prefix | I5, W3 | fixtures "equal" in ClientFormRulesTests and booking-machine.test | done: PhoneFieldEditorTests "confirmation has the number country" passed (223623) |
 | P4.9b | Never two phone errors at once: first a bad number, then a mismatch | I5, W2, W3 | form tests and e2e: one visible alert | done: ClientFormPhoneRulesTests "Never two" passed (222426); PhoneFieldUITests passed (223623) |
@@ -221,3 +221,12 @@ No defect of the phone work was found in them. Nothing was run.
 | Number in an imported file | ImportPhoneRules.swift | Not a field | Read by the same rules, with no repair |
 
 Not changed: the country names of a shared code (+61, +44) and the number in the hidden sign-in. They are known and accepted.
+
+## 7. Owner test route (P10.3; not walked yet)
+
+1. New client: type a Brazilian mobile with +55 and save.
+2. New client: paste a foreign number with its code. The country should follow the number.
+3. Type the confirmation of the same number in another format. It should be accepted.
+4. Edit a saved client: change the number, save, open it again.
+5. Import a contact whose number has an extension. The row should stay visible and ask for a look.
+6. On the booking page: book and confirm by e-mail.
