@@ -1,0 +1,95 @@
+//
+//  SendQueueUITests.swift
+//  BelloHubUITests
+//
+
+import XCTest
+
+/// The send queue (D176): Alerts in two parts ("To send" on top, "Updates" below), the calm line, "See all" with Now,
+/// the next days and Done today ("I didn't send it" puts a message back), and the one-by-one sheet (Later and Don't
+/// send move on to the next message). `-uiSendQueue` seeds four messages in Now (three with a phone), a birthday in 3
+/// days and a return opened today.
+@MainActor
+final class SendQueueUITests: XCTestCase {
+    override func setUp() async throws {
+        continueAfterFailure = false
+    }
+
+    func testAlertsShowsToSendOnTopAndUpdatesBelow() throws {
+        let app = launch(["-uiSendQueue", "-uiHome", "-uiVisitToClose"])
+        let header = app.element("alerts.sendQueue")
+        XCTAssertTrue(header.waitToExist(timeout: 10), "To send is not on Alerts")
+        XCTAssertTrue(app.buttons["sendQueue.sendOneByOne"].waitToExist(timeout: 5), "no Send one by one")
+        XCTAssertTrue(app.element("alerts.sendQueue.more").waitToExist(timeout: 5), "no line for the rest")
+        let rows = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'sendQueue.send.' OR identifier BEGINSWITH 'sendQueue.addPhone.'"
+        ))
+        XCTAssertEqual(rows.count, 3, "Alerts shows at most 3 messages")
+        let updates = app.element("alerts.section.notices")
+        app.bringIntoView(updates)
+        XCTAssertTrue(updates.exists, "no Updates header over the other alerts")
+        XCTAssertLessThan(header.frame.minY, updates.frame.minY, "To send is not above Updates")
+        XCTAssertFalse(app.element("alerts.reachOut").exists, "the old To reach out row is still there")
+    }
+
+    func testNothingDueShowsTheCalmLine() throws {
+        let app = launch(["-uiSendQueueCalm"])
+        XCTAssertTrue(app.element("alerts.sendQueue.calm").waitToExist(timeout: 10), "no calm line")
+        XCTAssertFalse(app.buttons["sendQueue.sendOneByOne"].exists, "Send one by one with nothing to send")
+    }
+
+    func testSeeAllListsTheDayAndIDidntSendItPutsItBack() throws {
+        let app = launch(["-uiSendQueue"])
+        app.tapButton("alerts.sendQueue.seeAll")
+        XCTAssertTrue(app.element("sendQueue.screen").waitToExist(timeout: 5), "See all did not open")
+        XCTAssertTrue(app.element("sendQueue.section.now").waitToExist(timeout: 5), "no Now")
+        XCTAssertTrue(app.element(withPrefix: "sendQueue.addPhone.").exists, "the client with no phone has no Add")
+        let nextDays = app.element("sendQueue.section.day")
+        app.bringIntoView(nextDays)
+        XCTAssertTrue(nextDays.exists, "the birthday in 3 days is not under its day")
+
+        let notSent = app.element(withPrefix: "sendQueue.notSent.")
+        app.bringIntoView(notSent)
+        XCTAssertTrue(notSent.exists, "Done today has no I didn't send it")
+        notSent.tap()
+        XCTAssertTrue(app.waitUntilGone(app.element("sendQueue.section.doneToday")), "the message stayed in Done today")
+    }
+
+    func testOneByOneMovesOnWithLaterAndDontSend() throws {
+        let app = launch(["-uiSendQueue"])
+        app.tapButton("sendQueue.sendOneByOne")
+        let message = app.element("sendQueue.oneByOne.message")
+        XCTAssertTrue(message.waitToExist(timeout: 5), "the sheet did not open on a message")
+        XCTAssertTrue(app.buttons["sendQueue.oneByOne.open"].exists, "no Open in WhatsApp")
+        XCTAssertTrue(app.element("sendQueue.oneByOne.otherWay").exists, "no Another way")
+
+        let first = app.element("sendQueue.oneByOne.client").label
+        app.tapButton("sendQueue.later")
+        app.tapButton("sendQueue.later.tomorrow")
+        XCTAssertTrue(waitForClient(in: app, toChangeFrom: first), "Later did not move on to the next message")
+
+        app.tapButton("sendQueue.dontSend")
+        app.tapButton("sendQueue.dontSend")
+        XCTAssertTrue(app.element("sendQueue.oneByOne.done").waitToExist(timeout: 5), "the run did not end")
+        app.tapButton("sendQueue.oneByOne.doneButton")
+
+        // Only the client with no phone is left in Now: nothing to send one by one.
+        let button = app.buttons["sendQueue.sendOneByOne"]
+        XCTAssertTrue(button.waitToExist(timeout: 5), "To send left Alerts")
+        XCTAssertFalse(button.isEnabled, "Send one by one still has messages")
+    }
+
+    // MARK: - Helpers
+
+    private func launch(_ arguments: [String]) -> XCUIApplication {
+        XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiTab", "alerts"] + arguments)
+    }
+
+    private func waitForClient(in app: XCUIApplication, toChangeFrom label: String) -> Bool {
+        let changed = NSPredicate(format: "label != %@", label)
+        let client = app.element("sendQueue.oneByOne.client")
+        return XCTWaiter().wait(
+            for: [XCTNSPredicateExpectation(predicate: changed, object: client)], timeout: 5
+        ) == .completed
+    }
+}

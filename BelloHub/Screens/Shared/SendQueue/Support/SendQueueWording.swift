@@ -33,7 +33,7 @@ struct SendQueueWording {
         let resource: LocalizedStringResource
         switch item.kind {
         case .reminder:
-            let when = item.visitStart.map(shortMoment) ?? ""
+            let when = item.visitStart.map(visitMoment) ?? ""
             resource = LocalizedStringResource("sendQueue.line.reminder", defaultValue: "Reminder · \(when)")
         case .aftercare:
             resource = LocalizedStringResource("sendQueue.line.aftercare", defaultValue: "Aftercare after \(service)")
@@ -49,7 +49,7 @@ struct SendQueueWording {
             )
         case .cancelled:
             resource = LocalizedStringResource(
-                "sendQueue.line.cancelled", defaultValue: "Cancelled · offer another time"
+                "sendQueue.line.cancelled", defaultValue: "Canceled · offer another time"
             )
         case .birthday:
             resource = item.isBelated(now: now, calendar: calendar)
@@ -93,7 +93,7 @@ struct SendQueueWording {
         }
         if let next = queue.next, !parts.isEmpty {
             let time = nextMoment(next.due)
-            parts.append(LocalizedStringResource("sendQueue.summary.next", defaultValue: "next at \(time)")
+            parts.append(LocalizedStringResource("sendQueue.summary.nextAt", defaultValue: "next at \(time)")
                 .resolved(in: locale))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
@@ -123,6 +123,20 @@ struct SendQueueWording {
     /// "17:30" today, "Fri, 10:00" on another day.
     func nextMoment(_ date: Date) -> String {
         calendar.isDate(date, inSameDayAs: now) ? formatters.time(date) : shortMoment(date)
+    }
+
+    /// When the visit is, as she says it: "today, 14:00", "tomorrow, 10:00", else "Fri, 14:00".
+    func visitMoment(_ date: Date) -> String {
+        let time = formatters.time(date)
+        if calendar.isDate(date, inSameDayAs: now) {
+            return LocalizedStringResource("sendQueue.moment.today", defaultValue: "today, \(time)")
+                .resolved(in: locale)
+        }
+        if calendar.isDate(date, inSameDayAs: SendQueuePlanner.day(1, from: now, calendar: calendar)) {
+            return LocalizedStringResource("sendQueue.moment.tomorrow", defaultValue: "tomorrow, \(time)")
+                .resolved(in: locale)
+        }
+        return shortMoment(date)
     }
 
     /// "Fri, 14:00".

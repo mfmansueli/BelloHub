@@ -42,6 +42,18 @@ struct NotificationPlannerSendQueueTests {
         #expect(!planned.contains { $0.kind == .remindersReady }, "the queue's notice replaces Reminders ready")
     }
 
+    @Test("The body says only the count, in every localization", arguments: AppLocalization.allCases)
+    func everyLanguage(localization: AppLocalization) throws {
+        let planned = NotificationPlanner.plan(
+            input([SendQueueNotices.Notice(fireAt: TestClock.date("2026-10-01 18:00"), count: 2)]),
+            texts: NotificationTexts.localized(in: localization.locale)
+        )
+        let notice = try #require(planned.first { $0.kind == .messagesToSend })
+
+        #expect(notice.body.contains("2"))
+        #expect(!notice.body.contains("Lia") && !notice.body.contains("Moura") && !notice.body.contains("Glow"))
+    }
+
     @Test("Without the queue, Reminders ready stays")
     func withoutQueue() {
         let planned = NotificationPlanner.plan(input([], plans: false), texts: texts)

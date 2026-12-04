@@ -40,7 +40,7 @@ struct SendQueueSettingsContentView: View {
                 }
                 Text(LocalizedStringResource(
                     "sendQueue.settings.footer",
-                    defaultValue: "Messages never come up between 9 pm and 8 am, or on your days off and vacation."
+                    defaultValue: "No message comes up between 9 pm and 8 am, on your days off or while you’re away."
                 ))
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
@@ -85,25 +85,27 @@ struct SendQueueSettingsContentView: View {
         .accessibilityIdentifier("sendQueueSettings.time.\(kind.rawValue)")
     }
 
+    /// Hours after the visit, in the shared menu row (ROW-1).
     private func hoursRow(_ kind: SendQueueKind) -> some View {
-        Picker(selection: Binding(get: { viewModel.hours(kind) }, set: { viewModel.setHours(kind, $0) })) {
+        MenuRow(
+            title: "sendQueue.settings.time",
+            selection: Binding(get: { viewModel.hours(kind) }, set: { viewModel.setHours(kind, $0) }),
+            value: hoursText(kind, viewModel.hours(kind)).resolved(in: locale), titleFont: Typography.body,
+            minHeight: Spacing.touchTarget
+        ) {
             ForEach(SendQueueSettingsViewModel.hourChoices, id: \.self) { hours in
-                Text(kind.timing == .afterEnd
-                    ? LocalizedStringResource(
-                        "sendQueue.settings.hoursAfterEnd", defaultValue: "\(hours) hours after it ends"
-                    )
-                    : LocalizedStringResource(
-                        "sendQueue.settings.hoursAfterStart", defaultValue: "\(hours) hours after it starts"
-                    ))
-                .tag(hours)
+                Text(hoursText(kind, hours)).tag(hours)
             }
-        } label: {
-            Text(LocalizedStringResource("sendQueue.settings.time")).font(Typography.body).foregroundStyle(Palette.ink)
         }
-        .pickerStyle(.menu)
-        .tint(Palette.roseText)
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
         .accessibilityIdentifier("sendQueueSettings.hours.\(kind.rawValue)")
+    }
+
+    private func hoursText(_ kind: SendQueueKind, _ hours: Int) -> LocalizedStringResource {
+        kind.timing == .afterEnd
+            ? LocalizedStringResource("sendQueue.settings.hoursAfterEnd", defaultValue: "\(hours) hours after it ends")
+            : LocalizedStringResource(
+                "sendQueue.settings.hoursAfterStart", defaultValue: "\(hours) hours after it starts"
+            )
     }
 }

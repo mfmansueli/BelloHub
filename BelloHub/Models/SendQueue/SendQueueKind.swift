@@ -129,7 +129,7 @@ enum SendQueueKind: String, CaseIterable, Codable, Identifiable, Sendable {
         case .howDidItGo: LocalizedStringResource("sendQueue.kind.howDidItGo", defaultValue: "How did it go?")
         case .reactionFollowUp:
             LocalizedStringResource("sendQueue.kind.reactionFollowUp", defaultValue: "Reaction follow-up")
-        case .cancelled: LocalizedStringResource("sendQueue.kind.cancelled", defaultValue: "Cancelled visit")
+        case .cancelled: LocalizedStringResource("sendQueue.kind.cancelled", defaultValue: "Canceled visit")
         case .birthday: LocalizedStringResource("sendQueue.kind.birthday", defaultValue: "Birthday")
         case .returnDue: LocalizedStringResource("sendQueue.kind.returnDue", defaultValue: "Time to come back")
         case .notBack: LocalizedStringResource("sendQueue.kind.notBack", defaultValue: "Not back in a while")

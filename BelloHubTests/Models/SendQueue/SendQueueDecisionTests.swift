@@ -12,17 +12,19 @@ import Testing
 /// anyway" keeps one that passed its time.
 @Suite("SendQueuePlanner decisions")
 struct SendQueueDecisionTests {
-    private let lia = makeQueueClient()
+    private let lia: Client
+    /// A visit this morning: its aftercare is due at 12:00, so it waits in Now at 13:00.
+    private let aftercareFixture: SendQueueFixture
+    private let aftercareID: String
 
-    private var aftercareFixture: SendQueueFixture {
-        SendQueueFixture(
-            now: TestClock.date("2026-10-01 13:00"),
-            appointments: [makeQueueVisit(lia, at: "2026-10-01 09:00", status: .completed)], clients: [lia]
+    init() {
+        let lia = makeQueueClient()
+        let visit = makeQueueVisit(lia, at: "2026-10-01 09:00", status: .completed)
+        self.lia = lia
+        aftercareFixture = SendQueueFixture(
+            now: TestClock.date("2026-10-01 13:00"), appointments: [visit], clients: [lia]
         )
-    }
-
-    private var aftercareID: String {
-        "aftercare:\(aftercareFixture.appointments[0].id.uuidString)"
+        aftercareID = "aftercare:\(visit.id.uuidString)"
     }
 
     @Test("Two messages for one client on one day are one, with the most urgent kind first")

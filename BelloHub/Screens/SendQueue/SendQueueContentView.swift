@@ -33,7 +33,8 @@ struct SendQueueContentView: View {
                         title: Text(LocalizedStringResource("sendQueue.empty.title", defaultValue: "Nothing to send")),
                         message: Text(LocalizedStringResource(
                             "sendQueue.empty.message",
-                            defaultValue: "Reminders, aftercare and birthday wishes show up here when they are due."
+                            defaultValue:
+                                "Reminders, aftercare and birthday wishes show up here when it’s time to send them."
                         ))
                     )
                 } content: {

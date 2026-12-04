@@ -290,7 +290,9 @@ struct NotificationPlannerTests {
             "Camila", "Rocha", "Julia", "Mendes", "Glow", "Facial", "Deep", "Cleansing", "Lucia", "Prado", "Lactic"
         ]
 
-        #expect(kinds == Set(LocalNotificationKind.allCases))
+        // "Messages to send" replaces "Reminders ready" when the send queue plans it, so it has its own test
+        // (`NotificationPlannerSendQueueTests`).
+        #expect(kinds == Set(LocalNotificationKind.allCases).subtracting([.messagesToSend]))
         for notification in planned {
             #expect(!notification.title.isEmpty && !notification.body.isEmpty)
             for word in forbidden {

@@ -61,14 +61,14 @@ enum SendQueueMessage {
                 """).resolved(in: locale)
         case .cancelled:
             return LocalizedStringResource("sendQueue.message.cancelled", defaultValue: """
-                Hi {name}! Your {service} was cancelled. Would you like to book another time? {link}
+                Hi {name}! Your {service} was canceled. Would you like to book another time? {link}
                 """).resolved(in: locale)
         case .birthday:
             guard item.isBelated(now: context.now, calendar: context.formatters.calendar) else {
                 return ClientMessageComposer.template(for: .birthday, comeBack: nil, localization: context.localization)
             }
             return LocalizedStringResource("sendQueue.message.birthdayBelated", defaultValue: """
-                Happy belated birthday, {name}! I hope your day was lovely. Whenever you want a little care, I am here.
+                Happy belated birthday, {name}! I hope your day was lovely. Whenever you want a little care, I’m here.
                 """).resolved(in: locale)
         }
     }

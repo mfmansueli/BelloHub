@@ -30,6 +30,16 @@ struct SendQueueWordingTests {
         #expect(wording.status(item(.aftercare, due: "2026-10-01 11:00")) == nil)
     }
 
+    @Test("The reminder line says today or tomorrow when it can")
+    func reminderMoment() {
+        var row = item(.reminder, due: "2026-10-01 10:00")
+        row.visitStart = TestClock.date("2026-10-02 14:00")
+
+        #expect(wording.line(row).hasPrefix("Reminder · tomorrow, "))
+        row.visitStart = TestClock.date("2026-10-01 16:00")
+        #expect(wording.line(row).hasPrefix("Reminder · today, "))
+    }
+
     @Test("No phone on file replaces the reason")
     func noPhone() {
         let nina = makeQueueClient(name: "Nina Prado", phone: nil)
