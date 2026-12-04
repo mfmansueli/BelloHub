@@ -21,6 +21,10 @@ final class NotificationSettingsService {
     private let defaults: UserDefaults
     /// SET-02: where the choices the server's pushes follow go (`BookingSyncService`), wired by `AppDependencies`.
     @ObservationIgnored weak var serverPrefs: (any NotificationPrefsSending)?
+    /// Called after a save that changed her reminder time: the booking server sends the client's e-mail reminder at
+    /// that hour, and it learns it with her availability (`PublishingService.inputsDidChange`, wired by
+    /// `AppDependencies`).
+    @ObservationIgnored var reminderTimeDidChange: (@MainActor () -> Void)?
     /// Her iPhone's time zone, read when the choices are sent (quiet hours are her own night).
     @ObservationIgnored var timeZone: @MainActor () -> TimeZone = { .current }
 
@@ -66,8 +70,10 @@ final class NotificationSettingsService {
 
     func save(_ updated: NotificationPrefs) throws {
         try store.save(updated)
+        let reminderMoved = updated.reminderTimeMinutes != prefs.reminderTimeMinutes
         prefs = updated
         sendToServer()
+        if reminderMoved { reminderTimeDidChange?() }
     }
 
     /// Tells the booking server her "New bookings" and "Cancellations" switches and quiet hours (SET-02), so its pushes

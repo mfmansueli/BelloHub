@@ -22,6 +22,9 @@ struct PublishAvailabilityRequest: Encodable, Equatable, Sendable {
     var compactDay: Bool
     var busy: [Busy]
     var noShow: NoShow
+    /// The hour (0...23, her time zone) the server sends the client's e-mail reminder the evening before: her own
+    /// reminder hour (`NotificationPrefs.reminderTimeMinutes`), so the e-mail and the app's "To send" agree (D176).
+    var reminderHourLocal: Int
 
     struct Weekly: Encodable, Equatable, Sendable {
         /// 1 is Sunday, as in the app's calendar.

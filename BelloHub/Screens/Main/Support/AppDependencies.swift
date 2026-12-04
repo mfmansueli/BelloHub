@@ -73,6 +73,8 @@ struct AppDependencies {
         inbox.bookings.clientsDidArrive = { [weak registration] in await registration?.refreshUsage() }
         // SET-02: her New bookings / Cancellations switches and quiet hours reach the server's pushes.
         notificationSettings.serverPrefs = inbox.bookings
+        // D176: the client's e-mail reminder goes at her reminder hour, which travels with her availability.
+        notificationSettings.reminderTimeDidChange = { [weak publishing] in publishing?.inputsDidChange() }
         // D132: a link locks and publishes the version of her form it sends; an answer is filed against that version.
         inbox.formLinks.forms = forms
         inbox.mailbox.forms = forms
@@ -183,8 +185,10 @@ struct AppDependencies {
         repository: any BookingRepository, vault: VaultService, keys: KeyManager, session: SessionService,
         defaults: UserDefaults, tuning: (debounce: Duration, retryDelays: [Duration])? = nil
     ) -> PublishingService {
+        // The same store `NotificationSettingsService` writes, so the reminder hour sent is the one she picked.
         let source = VaultPublishingSource(
-            vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 }
+            vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 },
+            prefs: DefaultsNotificationPrefsStore(defaults: defaults)
         )
         guard let tuning else {
             return PublishingService(repository: repository, source: source, keys: keys, defaults: defaults)

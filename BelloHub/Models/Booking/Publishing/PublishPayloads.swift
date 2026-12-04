@@ -142,8 +142,15 @@ enum PublishPayloads {
                 lateCancelCounts: noShow.lateCancelCounts,
                 countingMonths: NoShowPolicy.countingMonthOptions.contains(noShow.countingMonths)
                     ? noShow.countingMonths : 12
-            )
+            ),
+            reminderHourLocal: reminderHourLocal(minutes: inputs.reminderTimeMinutes)
         )
+    }
+
+    /// Her reminder time as the hour the server takes (0...23). The server only knows whole hours, so 19:30 sends at
+    /// 19:00; the app keeps her minutes for its own "To send" reminder.
+    static func reminderHourLocal(minutes: Int) -> Int {
+        min(max(minutes / 60, 0), 23)
     }
 
     /// Her own agenda minus link bookings: manual visits that still hold a time, and her time blocks, from `now` on.

@@ -75,6 +75,21 @@ struct PublishAvailabilityPayloadTests {
         ])
     }
 
+    @Test("Her reminder time goes as a whole hour, the only unit the server knows", arguments: [
+        (18 * 60, 18), (19 * 60 + 30, 19), (0, 0), (23 * 60 + 59, 23), (-5, 0), (24 * 60, 23)
+    ])
+    func reminderHour(minutes: Int, hour: Int) {
+        #expect(PublishPayloads.reminderHourLocal(minutes: minutes) == hour)
+    }
+
+    @Test("The availability carries her reminder hour, 18 when she never changed it")
+    func reminderHourTravels() {
+        #expect(availability().reminderHourLocal == 18)
+        var inputs = makePublishInputs()
+        inputs.reminderTimeMinutes = 19 * 60 + 30
+        #expect(availability(inputs).reminderHourLocal == 19)
+    }
+
     @Test("A local date uses the business time zone and plain digits")
     func localDates() {
         // 23:30 in São Paulo is already the next day in UTC.
