@@ -230,7 +230,7 @@ struct CancelPolicyView: View {
 
     private var noShowLabel: some View {
         SettingsRow(
-            icon: .shield, area: .agenda, title: Text("bookingSettings.rules.noShow"),
+            icon: .noShow, area: .agenda, title: Text("bookingSettings.rules.noShow"),
             subtitle: Text(noShowSummary), showsChevron: true
         )
     }

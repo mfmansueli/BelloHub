@@ -71,7 +71,7 @@ struct VisitBlock: View {
 
     /// The amber mark of a visit that needs her: the appointment says what and offers the step.
     private var badge: some View {
-        Image(systemName: "exclamationmark.circle.fill")
+        Image(icon: .attention)
             .iconFont(density == .full ? 15 : 10, weight: .semibold)
             .foregroundStyle(Palette.amberText)
             .padding(density == .full ? Spacing.xs : 1)

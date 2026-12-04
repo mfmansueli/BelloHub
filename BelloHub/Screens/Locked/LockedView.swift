@@ -93,12 +93,12 @@ struct LockedView: View {
             .accessibilityHidden(true)
     }
 
-    private var biometrySymbol: String {
+    private var biometryIcon: Icon {
         switch lock.biometryKind {
-        case .faceID: "faceid"
-        case .touchID: "touchid"
-        case .opticID: "opticid"
-        case .passcodeOnly: "lock"
+        case .faceID: .faceID
+        case .touchID: .touchID
+        case .opticID: .opticID
+        case .passcodeOnly: .lock
         }
     }
 
@@ -107,7 +107,7 @@ struct LockedView: View {
             Button { Task { await lock.unlock() } } label: {
                 HStack(spacing: Spacing.sm) {
                     if lock.biometryKind != .passcodeOnly {
-                        Image(systemName: biometrySymbol).accessibilityHidden(true)
+                        Image(icon: biometryIcon).accessibilityHidden(true)
                     }
                     Text(unlockTitle)
                 }

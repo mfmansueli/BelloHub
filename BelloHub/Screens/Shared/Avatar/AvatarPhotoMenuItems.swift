@@ -21,7 +21,7 @@ struct AvatarPhotoMenuItems: View {
     var body: some View {
         if hasPhoto, let onView {
             Button(action: onView) {
-                Label { Text("avatarPhoto.open") } icon: { Image(systemName: "arrow.up.left.and.arrow.down.right") }
+                Label { Text("avatarPhoto.open") } icon: { Image(icon: .expand) }
             }
             .accessibilityIdentifier("\(identifierPrefix).view")
         }

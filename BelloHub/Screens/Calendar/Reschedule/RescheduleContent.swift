@@ -16,6 +16,7 @@ struct RescheduleContent: View {
     @State private var agendaSheet: AgendaSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
 
     init(viewModel: RescheduleViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -200,7 +201,9 @@ struct RescheduleContent: View {
             Button {
                 if viewModel.hasOccupiedTime {
                     // Taken: back to the times, as New appointment does, instead of a button that does nothing.
-                    withAnimation { proxy.scrollTo(Self.timeAnchor, anchor: .top) }
+                    withAnimation(MotionChange.animation(.settle, policy: policy)) {
+                        proxy.scrollTo(Self.timeAnchor, anchor: .top)
+                    }
                 } else {
                     Task { await viewModel.confirmAsync() }
                 }

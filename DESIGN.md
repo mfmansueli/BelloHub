@@ -263,6 +263,11 @@ The prototype's 50 icons mapped to SF Symbols in one enum (`Image(icon:)`). Dire
 (`chevron.forward`, `chevron.backward`) mirror by themselves in right-to-left languages. Decorative icons are
 hidden from VoiceOver; an icon-only button needs an `accessibilityLabel`.
 
+One thing, one icon (D167): registering or continuing a visit is `register` (the clipboard with the pen) and the
+`pencil` only edits (rule 21); a treatment plan is `layers`, the waiting list `clock`, an import `download`, a no-show
+`noShow` (the crossed-out person), and the `shield` is health and privacy only. A screen never names a symbol by its
+text: it goes through `Icon` (rule 22).
+
 Icons grow with the text: `.iconFont(_:weight:)` instead of `.font(.system(size:))`, and `.iconFrame(_:)` for the disc
 or column around one (`IconMetrics`: the text style closest to the icon's size, up to AX3; above AX3 the words keep
 growing and the glyph stops, so it still fits a 44 pt button). The SwiftLint rules `loose_font_size` (Screens,
