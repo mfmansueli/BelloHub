@@ -292100,7 +292100,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kata %lld, tersembunyi"
+            "value" : "Kata ke-%lld, tersembunyi"
           }
         },
         "it" : {

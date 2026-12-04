@@ -3850,7 +3850,7 @@
    "Mot %lld, masqué",
    "Wort %lld, verborgen",
    "%lld. kelime, gizli",
-   "Kata %lld, tersembunyi",
+   "Kata ke-%lld, tersembunyi",
    "शब्द %lld, छिपा हुआ",
    "الكلمة %lld، مخفية"
   ],
