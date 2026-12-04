@@ -46,7 +46,7 @@ struct EditAppointmentContent: View {
                 case .editing: form
                 }
             }
-            .background(Palette.bg)
+            .onClientMist(viewModel.appointment?.clientID)
             .navigationTitle(Text("appointmentEdit.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -94,6 +94,8 @@ struct EditAppointmentContent: View {
             noteSection
         }
         .scrollContentBackground(.hidden)
+        // The rows are a surface of their own; only the titles and the notes between them stand on the mist.
+        .environment(\.isOnMist, false)
         .accessibilityIdentifier("appointmentEdit.form")
     }
 
@@ -131,7 +133,7 @@ struct EditAppointmentContent: View {
         } footer: {
             if viewModel.canChangeService, viewModel.appointment?.bookingID != nil {
                 // WORK-07: the booking page holds this visit; a new service, add-ons or guests reach it.
-                Text("appointmentEdit.service.onPage")
+                Text("appointmentEdit.service.onPage").foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("appointmentEdit.service.onPage")
             }
         }
@@ -165,7 +167,7 @@ struct EditAppointmentContent: View {
                     }
                 }
             } header: {
-                Text("newAppointment.section.addOns")
+                Text("newAppointment.section.addOns").foregroundStyle(Palette.ink2)
             }
             .listRowBackground(Palette.surface)
         }
@@ -205,9 +207,9 @@ struct EditAppointmentContent: View {
                         .accessibilityIdentifier("appointmentEdit.addGuestButton")
                 }
             } header: {
-                Text("newAppointment.section.guests")
+                Text("newAppointment.section.guests").foregroundStyle(Palette.ink2)
             } footer: {
-                Text("newAppointment.guests.note")
+                Text("newAppointment.guests.note").foregroundStyle(Palette.ink2)
             }
             .listRowBackground(Palette.surface)
         }
@@ -243,9 +245,9 @@ struct EditAppointmentContent: View {
             .lineLimit(3 ... 8)
             .accessibilityIdentifier("appointmentEdit.noteField")
         } header: {
-            Label { Text("appointment.note.title") } icon: { Image(icon: .lock) }
+            Label { Text("appointment.note.title") } icon: { Image(icon: .lock) }.foregroundStyle(Palette.ink2)
         } footer: {
-            Text("appointmentEdit.note.footer")
+            Text("appointmentEdit.note.footer").foregroundStyle(Palette.ink2)
         }
         .listRowBackground(Palette.surface)
     }
