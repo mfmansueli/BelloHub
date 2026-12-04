@@ -223,8 +223,8 @@ struct ClientProfileView: View {
 
     private var tabMinHeight: CGFloat {
         RecordTabFold.tabMinHeight(
-            visibleHeight: visibleHeight, gapAbove: Self.pickerGap, pickerHeight: pickerHeight,
-            spacing: Self.sectionSpacing, bottomPadding: Self.pageBottom
+            visibleHeight: visibleHeight, pickerHeight: pickerHeight, spacing: Self.sectionSpacing,
+            bottomPadding: Self.pageBottom
         )
     }
 

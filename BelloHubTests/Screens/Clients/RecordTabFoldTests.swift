@@ -11,15 +11,13 @@ import Testing
 /// the same place.
 @Suite("RecordTabFold")
 struct RecordTabFoldTests {
-    private let gap: CGFloat = 8
     private let picker: CGFloat = 44
     private let spacing: CGFloat = 16
     private let padding: CGFloat = 32
 
     private func minHeight(page: CGFloat, picker: CGFloat? = nil) -> CGFloat {
         RecordTabFold.tabMinHeight(
-            visibleHeight: page, gapAbove: gap, pickerHeight: picker ?? self.picker, spacing: spacing,
-            bottomPadding: padding
+            visibleHeight: page, pickerHeight: picker ?? self.picker, spacing: spacing, bottomPadding: padding
         )
     }
 
@@ -30,25 +28,25 @@ struct RecordTabFoldTests {
         #expect(RecordTabFold.visibleHeight(scrollHeight: 100, topInset: 80, bottomInset: 60) == 0)
     }
 
-    @Test("Under the parked picker, the shortest tab and what surrounds it fill exactly one page")
+    @Test("Under the parked picker, the shortest tab and what surrounds it fill at least one page")
     func fillsOnePage() {
-        for page in [500.0, 658, 932] as [CGFloat] {
+        for page in [500.0, 675, 932] as [CGFloat] {
             let tab = minHeight(page: page)
-            #expect(gap + picker + spacing + tab + padding == page)
+            #expect(picker + spacing + tab + padding == page)
         }
     }
 
     @Test("A taller picker (a long language, the larger text sizes) leaves a shorter tab, never a jump")
     func tallerPicker() {
-        let usual = minHeight(page: 658)
-        let tall = minHeight(page: 658, picker: 88)
+        let usual = minHeight(page: 675)
+        let tall = minHeight(page: 675, picker: 88)
         #expect(usual - tall == 44)
-        #expect(gap + 88 + spacing + tall + padding == 658)
+        #expect(88 + spacing + tall + padding == 675)
     }
 
     @Test("The same page gives every tab the same least height")
     func sameForEveryTab() {
-        let heights = ClientRecordSection.allCases.map { _ in minHeight(page: 658) }
+        let heights = ClientRecordSection.allCases.map { _ in minHeight(page: 675) }
         #expect(Set(heights).count == 1)
     }
 

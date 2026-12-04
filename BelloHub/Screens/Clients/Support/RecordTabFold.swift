@@ -19,12 +19,14 @@ enum RecordTabFold {
         max(0, scrollHeight - topInset - bottomInset)
     }
 
-    /// The least height of a tab's content: the page under the parked picker. That is the page less the gap left
-    /// above the picker, the picker itself, the space between it and the tab, and the padding that ends the page.
-    /// With it, the gap, the picker, the space, the tab and the padding fill exactly one page.
+    /// The least height of a tab's content: the page under the parked picker. That is the page less the picker, the
+    /// space between it and the tab, and the padding that ends the page. The small gap the picker keeps under the bar
+    /// is not taken off: with it taken off, a short tab still stopped the picker that gap short of its place in the UI
+    /// test (RecordTabsUITests). A few points too many only let a short tab scroll a little further; too few make the
+    /// jump this rule is for.
     static func tabMinHeight(
-        visibleHeight: CGFloat, gapAbove: CGFloat, pickerHeight: CGFloat, spacing: CGFloat, bottomPadding: CGFloat
+        visibleHeight: CGFloat, pickerHeight: CGFloat, spacing: CGFloat, bottomPadding: CGFloat
     ) -> CGFloat {
-        max(0, visibleHeight - gapAbove - pickerHeight - spacing - bottomPadding)
+        max(0, visibleHeight - pickerHeight - spacing - bottomPadding)
     }
 }
