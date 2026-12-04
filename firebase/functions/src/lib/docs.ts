@@ -279,6 +279,11 @@ export interface BookingDoc extends TimingFields {
   /** JOURNEY-02: a `cancelledByClient` she recorded in the app for the client (`cancelBookingByOwner` `by: "client"`). */
   recordedByOwner?: boolean;
   intakeSubmittedAt?: Timestamp;
+  /**
+   * D177: how many sealed photos (kind `avatar`) this booking's link has sent. A count and nothing else: the server
+   * cannot see the photo. At most MAX_AVATARS_PER_BOOKING; it does not go down when the app collects them.
+   */
+  avatarItems?: number;
   reminderSentAt?: Timestamp;
   /**
    * When the professional's app last asked for this booking's manage link (`mintManageLink`). The token itself is never
@@ -339,7 +344,8 @@ export interface HoldDoc extends TimingFields {
   suggestedForBookingId?: string;
 }
 
-export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form';
+/** `avatar` (D177): the client's own photo, sent after she booked; only wakes the app (D67). */
+export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar';
 
 export interface InboxItemDoc {
   ownerUid: string;

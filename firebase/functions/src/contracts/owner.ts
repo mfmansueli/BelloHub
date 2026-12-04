@@ -351,7 +351,7 @@ export const getMailboxItem = {
   input: z.strictObject({ itemId: Uuid }),
   output: z.strictObject({
     itemId: Uuid,
-    kind: z.enum(['intake', 'checkin', 'datarequest', 'form']),
+    kind: z.enum(['intake', 'checkin', 'datarequest', 'form', 'avatar']),
     /** Absent for an item that came through a form link (`formLinkId`). */
     bookingId: z.string().optional(),
     formLinkId: Uuid.optional(),

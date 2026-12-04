@@ -84,6 +84,17 @@ describe('pushDelivery (SET-02)', () => {
     expect(pushDelivery(undefined, mailbox, local(10), { mailboxKind: 'checkin' })).toBe('alert');
   });
 
+  it('only wakes the app for a client photo, whatever her choices and the hour (D177)', () => {
+    const mailbox: PushMessage = { kind: 'mailbox', id: 'i1' };
+    const context = { mailboxKind: 'avatar' as const };
+    expect(pushDelivery(undefined, mailbox, local(10), context)).toBe('silent');
+    expect(pushDelivery(prefs(), mailbox, local(10), context)).toBe('silent');
+    expect(pushDelivery(prefs({ quietHours: { fromMinutes: 22 * 60, untilMinutes: 7 * 60 } }), mailbox, local(23), context)).toBe('silent');
+    const aps = buildFcmMessage('token-123', { ...mailbox, silent: true });
+    expect(aps.data).toEqual({ kind: 'mailbox', id: 'i1' });
+    expect(aps.apns?.payload?.aps).toEqual({ contentAvailable: true });
+  });
+
   it('rings a data request even with Client check-ins off, passive only inside quiet hours (D71)', () => {
     const mailbox: PushMessage = { kind: 'mailbox', id: 'i1' };
     expect(pushDelivery(prefs({ clientCheckIns: false }), mailbox, local(10), { mailboxKind: 'datarequest' })).toBe('alert');

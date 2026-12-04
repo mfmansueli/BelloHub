@@ -555,12 +555,12 @@ Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
 ### 5.15 `submitSealed`  (token)  -> Cl-4, Cl-5, Cl-7
 ```ts
 req: { token: Token;
-       envelope: { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; keyId: string; kind: "intake" | "checkin" | "datarequest" | "form";
+       envelope: { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; keyId: string; kind: "intake" | "checkin" | "datarequest" | "form" | "avatar";
                    itemId: Uuid; enc: string /* base64url, 32 bytes */; ct: string /* base64url */ };
        link?: "booking" | "form" }   // FORMS-B: which kind of link `token` is; absent = "booking" (pages before form links)
 res: { ok: true }
 ```
-Caps on the decoded ciphertext: `intake` 256 KB + 1 KB, `checkin` 3 MB + 1 KB, `datarequest` 8 KB + 1 KB, `form` 64 KB + 1 KB. Bodies over 200 KB are stored in Cloud
+Caps on the decoded ciphertext: `intake` 256 KB + 1 KB, `checkin` 3 MB + 1 KB, `datarequest` 8 KB + 1 KB, `form` 64 KB + 1 KB, `avatar` 192 KB + 1 KB. Bodies over 200 KB are stored in Cloud
 Storage. `keyId` must be the professional's current key or one retired less than 24 hours ago and not reported compromised
 (`KEY_MISMATCH` otherwise; refetch `getFormContext`, D51). Re-sending the same `itemId` with
 the same ciphertext is a success (retry); a different ciphertext is `CONFLICT`. The booking must exist and not be
@@ -568,6 +568,12 @@ purged. The server stores ciphertext and metadata (`ownerUid`, `bookingId`, `kin
 **never** looks inside. Limits: 5/hour per booking, 20/hour per IP, and at most **20 items per booking** waiting in the
 mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form` never travels
 through a booking link (`KIND_MISMATCH`).
+
+**The client's photo** (`avatar`, D177): sent from the booking confirmation (Bk-8, or Bk-10 for a request) after she
+booked. Accepted only through a booking link whose booking is `confirmed` or `pendingApproval` (`BOOKING_NOT_ACTIVE`
+otherwise) and at most **2 per booking**, ever: the booking keeps a count (`avatarItems`) that does not drop when the
+app acknowledges them (`RATE_LIMITED` with `details.maxItems: 2`; a retry of the same envelope is not counted again).
+The cap keeps it under 200 KB, so it always stays in Firestore. It only wakes the app (section 7): no alert.
 
 **Through a form link** (`link: "form"`, FORMS-B, D132): `token` is a form link's (5.20, 6.8). The envelope kind must be
 `form` for one of her own forms and `intake` for the health form (`KIND_MISMATCH` otherwise); an expired link is
@@ -1015,7 +1021,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
 | `bookingAttempt` | none | `bookingAttempts` id | `push.booking.attempt` | JOURNEY-07 (SV-03): a client she paused (no-show limit with "Pause online booking", or "Stop online booking") tried to book with a proof; the first try, then at most once per 24 hours per client (`BOOKING_ATTEMPT_PUSH_HOURS`) |
-| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
+| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). A client's photo (`avatar`, D177) is always a plain background wake-up too: no alert, whatever her choices. The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
 that predates it still opens the booking). A booking made, moved or cancelled also wakes the app (JOURNEY-03): it syncs
@@ -1042,7 +1048,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `atClientHome?: true` (D116: a home visit; no client address is ever stored), `createdAt`, `updatedAt`, `purgeAt` |
-| `inbox/{uid}/items/{itemId}` | owner | `kind` (`intake` \| `checkin` \| `datarequest` \| `form`), `bookingId` (absent through a form link), `formLinkId?` (FORMS-B), `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
+| `inbox/{uid}/items/{itemId}` | owner | `kind` (`intake` \| `checkin` \| `datarequest` \| `form` \| `avatar`), `bookingId` (absent through a form link), `formLinkId?` (FORMS-B), `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |
 | `bookingAttempts/{id}` | owner (query `ownerUid == uid`) | JOURNEY-07 (SV-03): a client she paused tried to book. One per client (id = SHA-256 of `attempt:<uid>:<phoneHash>`): `client {name, phone}` (as typed on the page), `cause` (`noShows` \| `stopped`), `serviceName`, `startsAt` (the time wanted), `attempts`, `firstAt`, `lastAt`, `notifiedAt?`, `expiresAt`; also `phoneHash` (server key). Written only for a try with a proof (code, trusted device, personal link), never for "Confirm on WhatsApp" or a page paused for everyone. Removed by `markNoShow` `reset`, `setOnlineBookingStopped` `stopped: false`, `deleteClientServerData`, `deleteAccount` and 30 days after the last try |

@@ -110,7 +110,7 @@ export const EnvelopeSchema = z.strictObject({
   v: z.literal(1),
   suite: z.literal('hpke-x25519-hkdf-sha256-chacha20poly1305'),
   keyId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
-  kind: z.enum(['intake', 'checkin', 'datarequest', 'form']),
+  kind: z.enum(['intake', 'checkin', 'datarequest', 'form', 'avatar']),
   itemId: Uuid,
   enc: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
   ct: z.string().regex(/^[A-Za-z0-9_-]{22,}$/).max(4 * 1024 * 1024 + 4096)

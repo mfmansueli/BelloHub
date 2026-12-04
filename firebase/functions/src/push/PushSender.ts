@@ -25,7 +25,7 @@ export interface PushMessage {
   passive?: true;
   /**
    * Only a wake-up, no alert (`content-available`): a mailbox item of a kind she switched off (her "Client check-ins"
-   * switch). Set by `notifyOwner`, never by a caller.
+   * switch), or a client's photo (`avatar`, D177), which never rings. Set by `notifyOwner`, never by a caller.
    */
   silent?: true;
 }

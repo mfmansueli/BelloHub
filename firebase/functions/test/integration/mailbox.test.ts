@@ -250,6 +250,108 @@ describe('submitSealed', () => {
   });
 });
 
+describe('a client photo (kind avatar, D177)', () => {
+  // A 400 px JPEG of at most 120 KB as base64, padded to 16 KiB blocks: 11 blocks at most.
+  const photo = (overrides: Record<string, unknown> = {}, ctBytes = 11 * 16 * 1024 + 16) => envelope({ kind: 'avatar', ...overrides }, ctBytes);
+
+  it('takes a photo for a confirmed booking and keeps it in Firestore, never in Storage', async () => {
+    const { token, bookingId } = await bookingToken();
+    const sealed = photo();
+
+    expect(await submit(token, sealed)).toEqual({ ok: true });
+
+    const item = (await refs(env.deps.db).inboxItem(pro.uid, sealed.itemId).get()).data() as InboxItemDoc;
+    expect(item).toMatchObject({ bookingId, kind: 'avatar', sizeBytes: 11 * 16 * 1024 + 16 });
+    expect(item.envelope).toMatchObject({ ct: sealed.ct });
+    expect(item.storagePath).toBeUndefined();
+    expect(await envelopeBlobs(env, pro.uid, sealed.itemId)).toHaveLength(0);
+    // The booking learns a count, nothing else; the health form date is not touched.
+    const stored = await bookingDoc(env, bookingId);
+    expect(stored.avatarItems).toBe(1);
+    expect(stored.intakeSubmittedAt).toBeUndefined();
+  });
+
+  it('takes a photo for a request that waits for her answer', async () => {
+    const { token, bookingId } = await bookingToken();
+    await refs(env.deps.db).booking(bookingId).update({ status: 'pendingApproval' });
+
+    expect(await submit(token, photo())).toEqual({ ok: true });
+  });
+
+  it('refuses a photo for a visit that is cancelled, declined, done or missed', async () => {
+    for (const status of ['cancelledByClient', 'cancelledByPro', 'declined', 'completed', 'noShow']) {
+      const { token, bookingId } = await bookingToken();
+      await refs(env.deps.db).booking(bookingId).update({ status });
+
+      await expect(submit(token, photo())).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
+      await refs(env.deps.db).booking(bookingId).delete();
+    }
+  });
+
+  it('takes at most two photos per booking, also after the app collected them', async () => {
+    const { token, bookingId } = await bookingToken();
+    const first = photo();
+    await submit(token, first);
+    await env.call(acknowledgeMailboxItem, { itemId: first.itemId }, owner());
+    await submit(token, photo());
+
+    const error = (await submit(token, photo()).catch((caught: unknown) => caught)) as AppError;
+
+    expect(error.code).toBe('RATE_LIMITED');
+    expect(error.details).toMatchObject({ maxItems: 2 });
+    expect((await bookingDoc(env, bookingId)).avatarItems).toBe(2);
+  });
+
+  it('counts a retry of the same photo once', async () => {
+    const { token, bookingId } = await bookingToken();
+    const sealed = photo();
+
+    expect(await submit(token, sealed)).toEqual({ ok: true });
+    expect(await submit(token, sealed)).toEqual({ ok: true });
+
+    expect((await bookingDoc(env, bookingId)).avatarItems).toBe(1);
+  });
+
+  it('lets only one of two photos sent at the same moment past the last place', async () => {
+    const { token } = await bookingToken();
+    await submit(token, photo());
+
+    const results = await Promise.allSettled([submit(token, photo(), '203.0.113.1'), submit(token, photo(), '203.0.113.2')]);
+
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    const items = await refs(env.deps.db).inboxItems(pro.uid).where('kind', '==', 'avatar').get();
+    expect(items.size).toBe(2);
+  }, 60_000);
+
+  it('refuses a photo bigger than its cap', async () => {
+    const { token } = await bookingToken();
+
+    await expect(submit(token, photo({}, 193 * 1024 + 1))).rejects.toMatchObject({ code: 'PAYLOAD_TOO_LARGE' });
+    expect(await submit(token, photo({}, 193 * 1024))).toEqual({ ok: true });
+  });
+
+  it('only wakes the app: no alert, and nothing but the item id (D67)', async () => {
+    await refs(env.deps.db).devices(pro.uid).doc('phone-1').set({ fcmToken: 'f'.repeat(40), platform: 'ios', lastSeenAt: new Date() });
+    const { token } = await bookingToken();
+    const sealed = photo();
+    await submit(token, sealed);
+
+    await handleInboxItemCreated(env.deps, pro.uid, sealed.itemId, 'avatar');
+
+    expect(env.push.messages()).toEqual([{ kind: 'mailbox', id: sealed.itemId, silent: true }]);
+  });
+
+  it('hands the app the photo item with its kind', async () => {
+    const { token, bookingId } = await bookingToken();
+    const sealed = photo();
+    await submit(token, sealed);
+
+    const item = (await env.call(getMailboxItem, { itemId: sealed.itemId }, owner())) as { kind: string; bookingId: string; envelope: { kind: string } };
+
+    expect(item).toMatchObject({ kind: 'avatar', bookingId, envelope: { kind: 'avatar' } });
+  });
+});
+
 describe('acknowledgeMailboxItem and getMailboxItem', () => {
   it('deletes the item and its Storage object at once, and is safe to repeat', async () => {
     const { token } = await bookingToken();
