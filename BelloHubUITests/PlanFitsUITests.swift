@@ -65,7 +65,7 @@ final class PlanFitsUITests: XCTestCase {
             ])
             app.openAlertsTab()
             XCTAssertTrue(app.element("alerts.request.req-lara").waitToExist(timeout: 10), "the held request")
-            app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-lara")
             app.tapButton("bookingRequest.acceptButton")
             XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "the paywall")
             XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")

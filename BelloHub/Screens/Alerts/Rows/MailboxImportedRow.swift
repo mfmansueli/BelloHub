@@ -1,5 +1,5 @@
 //
-//  MailboxImportedCard.swift
+//  MailboxImportedRow.swift
 //  BelloHub
 //
 
@@ -7,14 +7,14 @@ import SwiftUI
 
 /// One health form the phone added to a client's record: whose it is, and a way straight to her health section.
 /// Opening it (or "Got it") clears this card only.
-struct MailboxImportedCard: View {
+struct MailboxImportedRow: View {
     let form: MailboxAlerts.Imported
     let onAction: (MailboxAlertAction) -> Void
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        AlertCard(
+        AlertRow(
             icon: .document, area: .forms, title: title,
             message: Text("alerts.mailbox.imported.added"),
             identifier: "alerts.mailbox.imported.\(form.id)"

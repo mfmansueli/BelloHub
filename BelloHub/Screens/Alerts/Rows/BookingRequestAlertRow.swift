@@ -1,14 +1,14 @@
 //
-//  BookingRequestAlertCard.swift
+//  BookingRequestAlertRow.swift
 //  BelloHub
 //
 
 import SwiftUI
 
 /// A booking request waiting for her answer on Alerts (2.4): who asks for which time, and what 2.10 would say before
-/// she opens it: a request made without the code ("Not verified") and until when it waits (HOME-09). Review opens
+/// she opens it: a request made without the code ("Not verified") and until when it waits (HOME-09). The row opens
 /// 2.10.
-struct BookingRequestAlertCard: View {
+struct BookingRequestAlertRow: View {
     let booking: IncomingBooking
     let formatters: Formatters
 
@@ -19,16 +19,13 @@ struct BookingRequestAlertCard: View {
         let when = "\(formatters.weekdayDayMonth(booking.startsAt)), \(formatters.time(booking.startsAt))"
         let asks = LocalizedStringResource("alerts.request.message", defaultValue: "\(who) asks for \(when).")
             .resolved(in: locale)
-        AlertCard(
+        AlertRow(
             icon: .calendar, area: .agenda,
             title: Text("alerts.request.title"),
             message: Text(spoken: ([asks] + facts).joined(separator: " "), locale: locale),
-            identifier: "alerts.request.\(booking.id)"
-        ) {
-            NavigationLink(value: AgendaRoute.bookingRequest(id: booking.id)) { Text("alerts.request.action") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.request.\(booking.id).action")
-        }
+            identifier: "alerts.request.\(booking.id)",
+            opening: .route(.bookingRequest(id: booking.id), hint: Text("alerts.request.action"))
+        )
     }
 
     private var facts: [String] {

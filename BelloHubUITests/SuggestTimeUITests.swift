@@ -16,7 +16,7 @@ final class SuggestTimeUITests: XCTestCase {
     func testSuggestingAnotherTimeKeepsItAndClosesTheRequest() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
         app.openAlertsTab()
-        let open = app.buttons["alerts.request.req-ana.action"]
+        let open = app.buttons["alerts.request.req-ana"]
         XCTAssertTrue(open.waitToExist(timeout: 10), "the inbox did not sync")
         open.tap()
 

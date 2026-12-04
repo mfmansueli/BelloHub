@@ -1,5 +1,5 @@
 //
-//  MailboxRequestCard.swift
+//  MailboxRequestRow.swift
 //  BelloHub
 //
 
@@ -16,7 +16,7 @@ import SwiftUI
 /// goes into the answered list on Privacy. Without a client, she chooses her; a client it only looks like (the
 /// booking's phone) she confirms first (D82). A typed number that is neither the client's nor the booking's leaves the
 /// card with no answer at all: only Mark as handled.
-struct MailboxRequestCard: View {
+struct MailboxRequestRow: View {
     let item: MailboxAlerts.Item
     let formatters: Formatters
     let onAction: (MailboxAlertAction) -> Void
@@ -34,7 +34,7 @@ struct MailboxRequestCard: View {
             // The client's own writing of it may have spaces: a chat opens only with the number itself.
             let tellPhone = who?.phoneE164
                 ?? (progress.typedPhoneOnFile == true ? PhoneMatcher.app.canonical(phone) : nil)
-            AlertCard(
+            AlertRow(
                 icon: .shield, area: .clients,
                 title: Text(isDeletion ? "alerts.mailbox.delete.title" : "alerts.mailbox.copy.title"),
                 message: Text(spoken: lines([

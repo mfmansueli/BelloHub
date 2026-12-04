@@ -1,14 +1,14 @@
 //
-//  RecordPendingAlertCards.swift
+//  RecordPendingSection.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// "Records to finish" in Alerts: every record still owed (`RecordPending`), one card each, with its action. A
-/// completed booking with nothing written says "Register"; a draft says "Continue". Both open the visit form at once.
+/// "Records to finish" in Alerts: every record still owed (`RecordPending`), one row each, three before
+/// "See all". A completed booking with nothing written and a draft both open the visit form at once.
 /// The same visit is never listed twice, here or between Home and Alerts.
-struct RecordPendingAlertCards: View {
+struct RecordPendingSection: View {
     let pending: RecordPending
     let clientNames: [UUID: String]
     let formatters: Formatters
@@ -18,15 +18,18 @@ struct RecordPendingAlertCards: View {
 
     var body: some View {
         SectionHeader(title: "alerts.section.records").motionRow()
-        ForEach(pending.items) { item in card(item).motionRow() }
+        AlertListCard(
+            items: pending.items, limit: AlertListLimit.rows,
+            seeAllIdentifier: "alerts.records.seeAll", row: row
+        )
     }
 
-    private func card(_ item: RecordPending.Item) -> some View {
+    private func row(_ item: RecordPending.Item) -> some View {
         let who = BidiIsolate.wrap(clientNames[item.clientID] ?? "")
         let service = BidiIsolate.wrap(item.serviceName)
         let day = formatters.recentDate(item.date, now: now)
         let isDraft = item.kind == .draft
-        return AlertCard(
+        return AlertRow(
             icon: .register, area: .clients,
             title: Text(isDraft ? "alerts.records.draft.title" : "alerts.records.unwritten.title"),
             message: Text(spoken: isDraft
@@ -37,13 +40,8 @@ struct RecordPendingAlertCards: View {
                     "alerts.records.unwritten.message",
                     defaultValue: "\(who) · \(service), \(day). Nothing written yet."
                 ), locale: locale),
-            identifier: "alerts.records.\(item.id)"
-        ) {
-            Button { onOpen(item) } label: {
-                Text(isDraft ? "home.records.continue" : "home.records.register")
-            }
-            .buttonStyle(.belloSecondary)
-            .accessibilityIdentifier("alerts.records.\(item.id).action")
-        }
+            identifier: "alerts.records.\(item.id)",
+            opening: .perform(hint: Text(isDraft ? "home.records.continue" : "home.records.register")) { onOpen(item) }
+        )
     }
 }

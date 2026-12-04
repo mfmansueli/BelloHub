@@ -1,5 +1,5 @@
 //
-//  MailboxUnmatchedCard.swift
+//  MailboxUnmatchedRow.swift
 //  BelloHub
 //
 
@@ -8,7 +8,7 @@ import SwiftUI
 /// A sealed item that opened but matched no client yet. A health form can go into the record of the client she
 /// chooses now, or of the one it looks like once she says so (D82: a typed phone or name is never filed by itself);
 /// dismissing it asks first, because the form is then gone from the server for good.
-struct MailboxUnmatchedCard: View {
+struct MailboxUnmatchedRow: View {
     let item: MailboxAlerts.Item
     let onAction: (MailboxAlertAction) -> Void
 
@@ -17,7 +17,7 @@ struct MailboxUnmatchedCard: View {
 
     var body: some View {
         if case .unmatched(let id, let isForm, let likely) = item {
-            AlertCard(
+            AlertRow(
                 icon: .document, area: isForm ? .forms : .messages, title: Text("alerts.mailbox.unmatched.title"),
                 message: message(isForm: isForm, likely: likely),
                 identifier: "alerts.mailbox.\(id)"

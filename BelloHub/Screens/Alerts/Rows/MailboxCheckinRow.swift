@@ -1,5 +1,5 @@
 //
-//  MailboxCheckinCard.swift
+//  MailboxCheckinRow.swift
 //  BelloHub
 //
 
@@ -10,7 +10,7 @@ import SwiftUI
 /// for a reaction or some irritation, the reaction note in her record and a check visit first; always a message and
 /// her record. Without a client, she chooses her. "Mark as handled" asks first (FT-10): with a client, keep the note
 /// and the photo in the record or delete them; without one, delete them. Nothing a client sent goes without a word.
-struct MailboxCheckinCard: View {
+struct MailboxCheckinRow: View {
     let item: MailboxAlerts.Item
     let formatters: Formatters
     let onAction: (MailboxAlertAction) -> Void
@@ -20,7 +20,7 @@ struct MailboxCheckinCard: View {
 
     var body: some View {
         if case .checkin(let id, let feeling, let note, let photo, let who, let likely) = item {
-            AlertCard(
+            AlertRow(
                 icon: .chat, area: .messages,
                 title: Text("alerts.mailbox.checkin.title"),
                 message: Text(

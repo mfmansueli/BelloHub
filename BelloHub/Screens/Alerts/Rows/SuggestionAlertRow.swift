@@ -1,13 +1,13 @@
 //
-//  SuggestionAlertCard.swift
+//  SuggestionAlertRow.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// HOME-05: a time she suggested instead of a request is still held for the client. Open leads to 2.10, where the
+/// HOME-05: a time she suggested instead of a request is still held for the client. The row opens 2.10, where the
 /// link can be sent again until the hold expires.
-struct SuggestionAlertCard: View {
+struct SuggestionAlertRow: View {
     let suggestion: InboxAlerts.Suggestion
     let formatters: Formatters
 
@@ -17,7 +17,7 @@ struct SuggestionAlertCard: View {
         let who = BidiIsolate.wrap(suggestion.clientName)
         let when = "\(formatters.weekdayDayMonth(suggestion.startsAt)), \(formatters.time(suggestion.startsAt))"
         let until = formatters.time(suggestion.expiresAt)
-        AlertCard(
+        AlertRow(
             icon: .clock, area: .agenda,
             title: Text(spoken: LocalizedStringResource(
                 "alerts.suggestion.title", defaultValue: "Time suggested to \(who)"
@@ -25,11 +25,8 @@ struct SuggestionAlertCard: View {
             message: Text(spoken: LocalizedStringResource(
                 "alerts.suggestion.message", defaultValue: "\(when). Held until \(until)."
             ), locale: locale),
-            identifier: "alerts.suggestion.\(suggestion.id)"
-        ) {
-            NavigationLink(value: AgendaRoute.bookingRequest(id: suggestion.id)) { Text("home.next.open") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.suggestion.\(suggestion.id).action")
-        }
+            identifier: "alerts.suggestion.\(suggestion.id)",
+            opening: .route(.bookingRequest(id: suggestion.id), hint: Text("home.next.open"))
+        )
     }
 }

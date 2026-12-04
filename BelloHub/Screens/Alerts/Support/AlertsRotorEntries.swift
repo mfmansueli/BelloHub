@@ -9,7 +9,7 @@ import Foundation
 /// that wait for her decision, in the order the screen shows them: a move the booking page refused, an online booking
 /// over a visit she added, booking and reschedule requests, "Is this {client}?", and the copy, deletion and unmatched
 /// items from the mailbox. News she only reads (activity, check-ins, records to write) is not in it. Each stop is the
-/// card's own identifier (`AlertCard`), and says what it is and who: "Booking request, Ana Costa". Pure.
+/// row's own identifier (`AlertRow`), and says what it is and who: "Booking request, Ana Costa". Pure.
 enum AlertsRotorEntries {
     struct Input {
         var attention: BookingAttentionAlerts = .empty

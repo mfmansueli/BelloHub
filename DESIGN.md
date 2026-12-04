@@ -814,7 +814,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the round actions (`AppointmentRoundActions`, D166), the summary (`BeforeVisitCard`), "Before you start" as a line of dots only with something to say, one card with the history, Health and consents and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
-| 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard` (its icon above the words at the accessibility sizes, SNAP-1), `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
+| 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Components/VisitFormTop`, `Components/VisitThinHeader`, `Components/VisitBottomBar`, `Components/VisitRepeatCard`, `Line/VisitFieldsLine`, `Line/VisitLineRow`, `Line/VisitFieldEditor`, `Sheets/VisitWritingPage`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitPhotosSection`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Components/SavedStepsLine`) | `TreatmentFlowViewModel` (+ draft, line, photos, options, review, voice, saved; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitLine`, `VisitFieldText`, `SavedNextSteps`, `SavedProgress` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
@@ -966,7 +966,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `InlineNotice` saying which time was refused, why, and where the visit stays; "Choose another time" and "Message the
   client" `.belloSecondary`, "Keep this time" as a rose text button; `appointment.moveRefused`,
   `appointment.moveRefused.{chooseTime,message,keep}`). Alerts opens with a "Needs your attention" section
-  (`BookingAttentionCards`, one `AlertCard` per visit, "Open" pushes the visit; `alerts.moveRefused.<id>`).
+  (`BookingAttentionSection`, one `AlertRow` per visit, which pushes it; `alerts.moveRefused.<id>`).
 - **Online booking per client (CLIENTS-HEALTH-02)**: under "Stop online booking" (ClientEdit) and after "Allow online
   booking again" (NoShowHistory) `OnlineBookingStatusNote` (Screens/Shared/OnlineBooking) says when the change still
   waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
@@ -994,9 +994,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|
   signedOut|error|off` fixes the state in a UI-test launch.
 - **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
-  bookings that overlap a visit she added (`alerts.overlap.<id>`, Open pushes her visit). A "Booking activity" section
-  (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
-  confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
+  bookings that overlap a visit she added (`alerts.overlap.<id>`, the row pushes her visit). A "Booking activity" section
+  (`BookingActivitySection`) lists what clients did through the link in the last week (booked, cancelled, moved,
+  confirmed, running late; up to 8 and "And N more", three before "See all"), opening each (or Got it) marks it seen, "Mark all as seen" clears it
   (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
   reschedule requests, refused moves, overlaps and new activity, and the client messages still to handle (check-ins,
   data requests, items to open or match, HOME-03) (`AlertsBadge`).
@@ -1236,10 +1236,23 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `consent.{closeButton,kind.<kind>,labelField,signedToggle,datePicker,noteField,addPhotoButton,addFileButton,
   removeDocumentButton,documentPreview,preparingDocument,deleteButton,deleteConfirmButton,error,saveButton}`.
 
+### Alerts in the new look (D166)
+
+- **One card of rows per category** (`AlertListCard`, a `ListCard`; a row is `AlertRow` on `ListRowContent` with the
+  `IconTile` of its area) in place of one box per alert, on the brand mist, pale and drifting, in the list and in its
+  empty, loading and error states. The cards and the permission line are off the mist (`isOnMist` false).
+- **An alert with one thing to open** (request, reschedule, suggestion, waitlist, overlap, refused move, coming up,
+  to reach out, record to finish) is itself the button, with a chevron; the word its button had is the VoiceOver hint.
+  **An alert that asks for a decision** keeps its buttons under its words. Booking activity: the row opens the visit,
+  its other step stays a button; Done only where there is no visit to open.
+- **Three rows, then "See all"** (`home.seeAll`, opens in place) for booking activity, tried to book, visits to close
+  and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). What waits for an answer is always whole, so the
+  "Waiting for you" rotor and a tapped notification reach every row (the scroll's anchor is inside the row).
+
 ### Changes from the prototype (S8 inbox: 2.9, 2.10, 2.11)
 
-- **Entry**: the three screens are pushed from cards at the top of Alerts ("Waiting for your answer"): one card per
-  booking request (rose when the no-show limit holds it), one per reschedule request, and one Waitlist card ("A time
+- **Entry**: the three screens are pushed from rows at the top of Alerts ("Waiting for your answer"): one row per
+  booking request, one per reschedule request, and one Waitlist row ("A time
   opened up" when a cancelled time can be offered, with the number of people waiting).
 - **2.10 BookingRequest**: the reason it waits is a notice per `PendingReason` (no-show limit: coral, with "See history"
   when the phone matches one of her clients; free registrations used: amber; new client: sage). "Start the count from
@@ -1269,7 +1282,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Changes from the security review (S8 leftovers)
 
-- **Alerts, "From your clients"** (`MailboxAlertCards`, pure `MailboxAlerts`): after the request cards, one `AlertCard`
+- **Alerts, "From your clients"** (`MailboxAlertsSection`, pure `MailboxAlerts`): after the requests, one `AlertRow`
   per thing her clients sent through their sealed links: a check-in (feeling and her note in quotes; rose for
   irritation or a reaction, sage otherwise), a copy or deletion request (name and phone as the client typed them, and
   what to do), a form that could not be opened (rose, "Ask the client to send it again") or that waits for its client
@@ -2530,7 +2543,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
 - **Booking activity (FT-07, FT-08)**: a client's move reads "{old day, time} → {new}" when the iPhone knew the old
   start; a move then a confirmation reads Confirmed. A booking made at the no-show limit reads "{name} booked online after
   reaching your no-show limit" with Start the count again (No-show history). A new section **Tried to book**
-  (`BookingAttemptCards`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
+  (`BookingAttemptSection`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
   and the tries; Message, Start the count again / Allow online booking again, Done.
 - **Services (FT-09)**: the delete dialog also says how many people on the waitlist asked for the service.
   **Availability**: a new break over a booked visit opens the closing-hours review like a shorter day.
@@ -2545,7 +2558,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   whose typed number is neither the client's nor the booking's reads "This number doesn't match the one on file, so
   nothing can be sent or deleted from here." with Mark as handled only. Tell writes to the number on file.
 - **Is this {client}? (D82, SEC-05)**: a link booking whose phone was not proven and is the number of a client she
-  already had is an agenda card at the top of the booking news (`UnprovenBookingCards`, `alerts.identity.<bookingID>`):
+  already had is an agenda card at the top of the booking news (`UnprovenBookingsCard`, `alerts.identity.<bookingID>`):
   "{typed name} booked {service}, {day, time}, with the phone number of {client} but didn't confirm the number.
   Until you answer, nothing sent through this booking is filed in that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
   **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save

@@ -110,7 +110,7 @@ extension SheetSurfaceAuditUITests {
             ready: "paywall.title"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-lara")
             app.tapButton("bookingRequest.acceptButton")
         },
         SheetSurfaceVisit(
@@ -118,7 +118,7 @@ extension SheetSurfaceAuditUITests {
             isPartial: true, ready: "bookingRequest.suggest.picker"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-ana")
             let suggest = app.buttons["bookingRequest.suggestButton"]
             _ = suggest.waitToExist(timeout: 5)
             app.bringIntoView(suggest)

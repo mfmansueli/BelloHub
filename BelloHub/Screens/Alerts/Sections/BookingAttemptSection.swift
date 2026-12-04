@@ -1,15 +1,15 @@
 //
-//  BookingAttemptCards.swift
+//  BookingAttemptSection.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// "Tried to book" on Alerts (JOURNEY-07): a client she paused tried her page. Each card says who, what and when, and
+/// "Tried to book" on Alerts (JOURNEY-07): a client she paused tried her page. Each row says who, what and when, and
 /// why the page said no; Message opens a text without the booking page (the message sheet knows the pause), and
 /// Start the count again (or Allow online booking again) opens the client's no-show history, where the reset asks
-/// first. Done puts the card away until the client tries again.
-struct BookingAttemptCards: View {
+/// first. Done puts the row away until the client tries again.
+struct BookingAttemptSection: View {
     let alerts: [BookingAttemptAlert]
     let formatters: Formatters
     let onSeen: (String) -> Void
@@ -19,12 +19,14 @@ struct BookingAttemptCards: View {
 
     var body: some View {
         SectionHeader(title: "alerts.section.attempts").motionRow()
-        ForEach(alerts) { alert in card(alert).motionRow() }
+        AlertListCard(
+            items: alerts, limit: AlertListLimit.rows, seeAllIdentifier: "alerts.attempt.seeAll", row: row
+        )
     }
 
-    private func card(_ alert: BookingAttemptAlert) -> some View {
+    private func row(_ alert: BookingAttemptAlert) -> some View {
         let attempt = alert.attempt
-        return AlertCard(
+        return AlertRow(
             icon: .alert, area: .agenda, title: Text(title(attempt).localized(in: locale)),
             message: Text(spoken: details(attempt), locale: locale), identifier: "alerts.attempt.\(attempt.id)"
         ) {

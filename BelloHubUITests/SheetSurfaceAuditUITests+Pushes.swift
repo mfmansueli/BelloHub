@@ -46,7 +46,7 @@ extension SheetSurfaceAuditUITests {
             ready: "bookingRequest.suggestButton"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-ana")
         },
         SheetSurfaceVisit(
             name: "push-follow-ups", kind: .push, arguments: ["-uiSeed", "onboarded", "-uiHome"],

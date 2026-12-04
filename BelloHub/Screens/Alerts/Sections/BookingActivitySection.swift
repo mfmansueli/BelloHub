@@ -1,5 +1,5 @@
 //
-//  BookingActivityCards.swift
+//  BookingActivitySection.swift
 //  BelloHub
 //
 
@@ -9,7 +9,7 @@ import SwiftUI
 /// marks it seen; "Mark all as seen" clears the section (HOME-INBOX-10). "Running late" has Reply, a cancellation
 /// Offer the time (when somebody waits) or Message (HOME-07); a booking at her no-show limit Start the count again
 /// (JOURNEY-07).
-struct BookingActivityCards: View {
+struct BookingActivitySection: View {
     let activity: BookingActivity
     let formatters: Formatters
     /// Somebody is on the waitlist: a canceled time can go to them.
@@ -28,7 +28,9 @@ struct BookingActivityCards: View {
             actionIdentifier: "alerts.activity.allSeen"
         )
         .motionRow()
-        ForEach(activity.items) { item in card(item).motionRow() }
+        AlertListCard(
+            items: activity.items, limit: AlertListLimit.rows, seeAllIdentifier: "alerts.activity.seeAll", row: row
+        )
         if activity.moreCount > 0 {
             Text(LocalizedStringResource(
                 "alerts.activity.more", defaultValue: "And \(activity.moreCount) more in your calendar."
@@ -38,22 +40,23 @@ struct BookingActivityCards: View {
         }
     }
 
-    private func card(_ item: BookingActivity.Item) -> some View {
-        AlertCard(
+    private func row(_ item: BookingActivity.Item) -> some View {
+        AlertRow(
             icon: icon(item.kind),
             area: .agenda,
             title: Text(message(item).localized(in: locale)),
             message: Text(spoken: when(item), locale: locale),
-            identifier: "alerts.activity.\(item.id)"
+            identifier: "alerts.activity.\(item.id)",
+            opening: item.visitID.map { visitID in
+                .route(.appointment(id: visitID), hint: Text("home.next.open")) { onSeen(item.id) }
+            }
         ) {
-            if let followUp = BookingActivity.followUp(for: item, hasWaitlist: hasWaitlist) {
-                MailboxButtonPair {
-                    openOrDone(item)
-                } trailing: {
-                    followUpButton(followUp, item: item)
+            let followUp = BookingActivity.followUp(for: item, hasWaitlist: hasWaitlist)
+            if followUp != nil || item.visitID == nil {
+                FittingRow(fillsWidth: true) {
+                    if item.visitID == nil { doneButton(item) }
+                    if let followUp { followUpButton(followUp, item: item) }
                 }
-            } else {
-                openOrDone(item)
             }
         }
     }
@@ -68,21 +71,14 @@ struct BookingActivityCards: View {
         ).localized(in: locale))
     }
 
-    @ViewBuilder
-    private func openOrDone(_ item: BookingActivity.Item) -> some View {
-        if let visitID = item.visitID {
-            NavigationLink(value: AgendaRoute.appointment(id: visitID)) { Text("home.next.open") }
-                .buttonStyle(.belloSecondary)
-                .simultaneousGesture(TapGesture().onEnded { onSeen(item.id) })
-                .accessibilityIdentifier("alerts.activity.\(item.id).action")
-        } else {
-            Button { onSeen(item.id) } label: { Text("alerts.mailbox.imported.done") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.activity.\(item.id).action")
-        }
+    /// A change with no visit to open has Done instead.
+    private func doneButton(_ item: BookingActivity.Item) -> some View {
+        Button { onSeen(item.id) } label: { Text("alerts.mailbox.imported.done") }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("alerts.activity.\(item.id).action")
     }
 
-    /// Acting on a change is looking at it: the card leaves the section.
+    /// Acting on a change is looking at it: the row leaves the section.
     @ViewBuilder
     private func followUpButton(_ followUp: BookingActivity.FollowUp, item: BookingActivity.Item) -> some View {
         switch followUp {

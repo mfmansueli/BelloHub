@@ -1,5 +1,5 @@
 //
-//  UnprovenBookingCards.swift
+//  UnprovenBookingsCard.swift
 //  BelloHub
 //
 
@@ -9,7 +9,7 @@ import SwiftUI
 /// SMS, no proven link, no known address). The visit is in her calendar on that client; until she answers, nothing
 /// from the booking is filed into the record by itself. Yes keeps it there; "No, somebody else" moves the visit to a
 /// new client made from what was typed on the page.
-struct UnprovenBookingCards: View {
+struct UnprovenBookingsCard: View {
     let questions: [UnprovenBookings.Question]
     let formatters: Formatters
 
@@ -19,15 +19,15 @@ struct UnprovenBookingCards: View {
     @State private var failed = false
 
     var body: some View {
-        ForEach(questions) { card($0).motionRow() }
+        AlertListCard(items: questions, row: row)
             .alert(Text("alerts.identity.error"), isPresented: $failed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             }
     }
 
-    private func card(_ question: UnprovenBookings.Question) -> some View {
+    private func row(_ question: UnprovenBookings.Question) -> some View {
         let client = BidiIsolate.wrap(question.clientName)
-        return AlertCard(
+        return AlertRow(
             icon: .shield, area: .agenda,
             title: Text(spoken: LocalizedStringResource(
                 "alerts.identity.title", defaultValue: "Is this \(client)?"

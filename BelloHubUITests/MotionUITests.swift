@@ -85,7 +85,7 @@ final class MotionUITests: XCTestCase {
         )
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), "the inbox did not sync")
-        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
         XCTAssertTrue(app.element("bookingRequest.client").waitToExist(timeout: 8))
         app.tapButton("bookingRequest.acceptButton")
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
