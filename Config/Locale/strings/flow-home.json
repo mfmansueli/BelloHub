@@ -245,15 +245,15 @@
    "No-show",
    "Faltou",
    "Faltou",
-   "No vino",
-   "No vino",
+   "No asistió",
+   "No asistió",
    "Assente",
    "Absence",
-   "Nicht da",
+   "No-Show",
    "Gelmedi",
-   "Tidak datang",
-   "अनुपस्थित",
-   "غياب"
+   "Tidak hadir",
+   "नहीं आए",
+   "لم يحضر"
   ],
   [
    "followUpQueue.action.openVisit",

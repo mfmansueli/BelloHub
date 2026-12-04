@@ -113,18 +113,18 @@
   [
    "visitForm.saved.bookingOpen",
    "Saved step: one line under '16:00 appointment' saying the booking of this visit is still marked as booked; the small Completed button (toClose.action.complete) sits at the end of the line.",
-   "Still shows as booked",
+   "Still marked as booked",
    "Ainda consta como agendado",
-   "Ainda consta como marcado",
-   "Todavía aparece como agendada",
-   "Todavía aparece como reservada",
+   "Ainda aparece como marcada",
+   "Sigue marcada como agendada",
+   "Sigue marcada como reservada",
    "Risulta ancora prenotato",
    "Toujours indiqué comme réservé",
-   "Noch als gebucht eingetragen",
-   "Hâlâ randevulu görünüyor",
+   "Noch als gebucht markiert",
+   "Hâlâ rezerve görünüyor",
    "Masih tercatat sebagai terjadwal",
-   "अभी भी बुक दिख रही है",
-   "لا يزال يظهر كمحجوز"
+   "अभी भी बुक के रूप में दर्ज है",
+   "لا يزال مسجّلًا كمحجوز"
   ],
   [
    "treatmentFlow.booking.question",

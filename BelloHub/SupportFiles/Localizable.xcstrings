@@ -97502,7 +97502,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só nome e telefone. A ficha cresce a cada visita."
+            "value" : "Só nome e telefone. A ficha cresce a cada atendimento."
           }
         },
         "pt-PT" : {
@@ -193172,7 +193172,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نقرأ فقط جهات الاتصال التي تختارها. لا يُحفظ شيء سوى ما تستورده."
+            "value" : "لا نقرأ إلا جهات الاتصال المختارة. لا يُحفظ شيء سوى ما يتم استيراده."
           }
         },
         "de" : {
@@ -335576,13 +335576,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غياب"
+            "value" : "لم يحضر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht da"
+            "value" : "No-Show"
           }
         },
         "en" : {
@@ -335600,19 +335600,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No vino"
+            "value" : "No asistió"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No vino"
+            "value" : "No asistió"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No vino"
+            "value" : "No asistió"
           }
         },
         "fr" : {
@@ -335624,13 +335624,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अनुपस्थित"
+            "value" : "नहीं आए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak datang"
+            "value" : "Tidak hadir"
           }
         },
         "it" : {
@@ -366908,7 +366908,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não deu para guardar o rascunho"
+            "value" : "Não foi possível salvar o rascunho"
           }
         },
         "pt-PT" : {
@@ -371972,7 +371972,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Takip etme"
+            "value" : "Takip yok"
           }
         }
       }
@@ -372116,7 +372116,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prendre des nouvelles"
+            "value" : "Reprendre contact"
           }
         },
         "hi" : {
@@ -372146,13 +372146,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Acompanhar em"
+            "value" : "Acompanhar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Takip et"
+            "value" : "Takip"
           }
         }
       }
@@ -373796,43 +373796,43 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يزال يظهر كمحجوز"
+            "value" : "لا يزال مسجّلًا كمحجوز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch als gebucht eingetragen"
+            "value" : "Noch als gebucht markiert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Still shows as booked"
+            "value" : "Still marked as booked"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Still shows as booked"
+            "value" : "Still marked as booked"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todavía aparece como reservada"
+            "value" : "Sigue marcada como reservada"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todavía aparece como agendada"
+            "value" : "Sigue marcada como agendada"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todavía aparece como agendada"
+            "value" : "Sigue marcada como agendada"
           }
         },
         "fr" : {
@@ -373844,7 +373844,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी भी बुक दिख रही है"
+            "value" : "अभी भी बुक के रूप में दर्ज है"
           }
         },
         "id" : {
@@ -373868,13 +373868,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda consta como marcado"
+            "value" : "Ainda aparece como marcada"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hâlâ randevulu görünüyor"
+            "value" : "Hâlâ rezerve görünüyor"
           }
         }
       }
