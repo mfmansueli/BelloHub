@@ -173,7 +173,10 @@ enum SnapshotRenderer {
         func texts() -> [SnapshotText] {
             layouts.enumerated().map { index, entry in
                 let lines = entry.layout.map { line in
-                    line.typographicBounds.rect.offsetBy(dx: entry.origin.x, dy: entry.origin.y)
+                    SnapshotText.wordsBox(
+                        line: line.typographicBounds.rect, runs: line.map(\.typographicBounds.rect)
+                    )
+                    .offsetBy(dx: entry.origin.x, dy: entry.origin.y)
                 }
                 let read = SnapshotTextReader.lines(of: entry.layout)
                 return SnapshotText(

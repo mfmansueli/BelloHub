@@ -102,6 +102,32 @@ struct SnapshotHarnessTests {
         #expect(abs(frame.maxX - capture.width) < 2, "\(frame) in \(capture.width)")
     }
 
+    private static let arabicWords = "موعد في الجمعة، 2 أكتوبر. تكون التذكيرات جاهزة من مساء اليوم السابق."
+
+    @Test("Right to left, a text that wraps inside the width is no defect, at every text size")
+    func wrapsRightToLeft() throws {
+        for typeSize in SnapshotSweep.typeSizes {
+            let arabic = SnapshotConfiguration(localization: .ar, theme: .light, typeSize: typeSize, screenWidth: 375)
+            let words = Text(verbatim: Self.arabicWords + " " + Self.arabicWords).font(Typography.body)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            let capture = draw(words, in: arabic)
+            let text = try #require(capture.texts.first)
+            #expect(text.lines.count > 1)
+            #expect(abs(text.frame.maxX - capture.width) < 2, "\(text.frame) in \(capture.width)")
+            #expect(defects(capture).isEmpty)
+        }
+    }
+
+    @Test("Right to left, a wrapped text that really hangs out is found")
+    func hangsOutRightToLeft() throws {
+        let arabic = SnapshotConfiguration(localization: .ar, theme: .light, typeSize: .large, screenWidth: 375)
+        let words = Text(verbatim: Self.arabicWords + " " + Self.arabicWords).font(Typography.body)
+            .frame(width: 375 - 2 * Spacing.gutter + 2 * Spacing.md, alignment: .leading)
+        let capture = draw(words, in: arabic)
+        #expect(try #require(capture.texts.first).lines.count > 1)
+        #expect(defects(capture).contains { $0.kind == .outsideWidth })
+    }
+
     @Test("The text size of the cell reaches the fonts")
     func typeSize() throws {
         let large = SnapshotConfiguration(localization: .en, theme: .light, typeSize: .accessibility3, screenWidth: 375)

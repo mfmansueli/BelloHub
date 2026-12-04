@@ -47,7 +47,6 @@ struct PhotoPostControlsSnapshotTests {
                 )
             }
             .state("save and share") { _ in PhotoPostShareBar(items: [], isSaving: false) {} }
-            .knownIssue("المطلوب إخفاؤه.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 

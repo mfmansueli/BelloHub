@@ -66,11 +66,6 @@ struct PhoneFieldSnapshotTests {
                     identifier: "snapshot.confirm"
                 )
             }
-            .knownIssue("رمز المنطقة (DDD).” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
-            .knownIssue("نص آخر.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
-            .knownIssue("رمز البلد.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
-            .knownIssue("بلد آخر.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
-            .knownIssue("\u{2069}.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 }

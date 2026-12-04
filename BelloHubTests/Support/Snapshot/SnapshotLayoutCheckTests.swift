@@ -55,6 +55,42 @@ struct SnapshotLayoutCheckTests {
         #expect(tags == ["truncated", "brokenWord", "wordTooLong", "outsideWidth"])
     }
 
+    /// The numbers of a drawn Arabic line of 250 pt that wraps after a space of 6 pt.
+    @Test("A wrapped right-to-left line is as wide as its words, without the space at its break")
+    func wrappedRightToLeft() {
+        let line = CGRect(x: 56.7, y: 0, width: 199.4, height: 33)
+        let runs = [CGRect(x: 50.6, y: 0, width: 6.1, height: 33), CGRect(x: 56.7, y: 0, width: 193.3, height: 30)]
+        let box = SnapshotText.wordsBox(line: line, runs: runs)
+        #expect(abs(box.minX - 56.7) < 0.01 && abs(box.maxX - 250) < 0.01)
+        #expect(box.height == 33, "a lower run never makes the line lower")
+        #expect(tags(box, width: 250).isEmpty)
+        #expect(tags(line, width: 250) == ["outsideWidth"], "the box as SwiftUI measures it")
+    }
+
+    @Test("Words that hang out of a right-to-left line are still a defect, on either side")
+    func realOverhang() {
+        let line = CGRect(x: 60, y: 0, width: 206, height: 33)
+        let past = SnapshotText.wordsBox(line: line, runs: [CGRect(x: 54, y: 0, width: 206, height: 33)])
+        #expect(past.maxX == 260)
+        #expect(tags(past, width: 250) == ["outsideWidth"])
+        let before = SnapshotText.wordsBox(
+            line: CGRect(x: -10, y: 0, width: 266, height: 33), runs: [CGRect(x: -16, y: 0, width: 266, height: 33)]
+        )
+        #expect(tags(before, width: 250) == ["outsideWidth"])
+    }
+
+    @Test("A line with no run keeps its own box")
+    func noRuns() {
+        let line = CGRect(x: 0, y: 4, width: 40, height: 20)
+        #expect(SnapshotText.wordsBox(line: line, runs: []) == line)
+    }
+
+    private func tags(_ box: CGRect, width: CGFloat) -> [String] {
+        SnapshotLayoutCheck.defects(
+            texts: [makeText(0, "Text", box)], contentSize: CGSize(width: width, height: 33), width: width
+        ).map(\.kind.tag)
+    }
+
     @Test("A component wider than its width is a defect; an empty text is not checked")
     func component() {
         let empty = SnapshotText(index: 0, string: "", lines: [], isTruncated: false, brokenWords: [])

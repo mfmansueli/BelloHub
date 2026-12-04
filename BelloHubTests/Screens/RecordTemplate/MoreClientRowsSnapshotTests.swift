@@ -26,8 +26,6 @@ struct MoreClientRowsSnapshotTests {
             .state("catalog, client record") { _ in
                 TemplateFieldRow(name: "Skin type", details: [.kind(.choice), .answers(4), .important])
             }
-            .knownIssue("من إضافتك” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
-            .knownIssue("«مهم معرفته»” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 

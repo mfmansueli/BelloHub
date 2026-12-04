@@ -134,7 +134,6 @@ struct RecordPhotosSnapshotTests {
                     onChangeKind: { _, _ in }, onOpen: { _ in }
                 )
             }
-            .knownIssue("باختيارك.” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
             .sweep()
     }
 
