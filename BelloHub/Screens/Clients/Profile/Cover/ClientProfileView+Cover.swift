@@ -55,12 +55,16 @@ extension ClientProfileView {
         }
     }
 
-    /// The bar once the cover has left the screen (C8): her small photo and name, and Register.
+    /// The bar once the cover has left the screen (C8, D175): her small photo, her name and her allergy in coral, as on
+    /// the register screen, and Register. A touch on her name opens About.
     @ToolbarContentBuilder
     func coverBar(_ snapshot: ClientProfileSnapshot) -> some ToolbarContent {
         if !isCoverVisible {
             ToolbarItem(placement: .principal) {
-                ClientBarName(client: snapshot.client, identifier: "clientRecord.bar.name")
+                ClientBarHeader(
+                    client: snapshot.client, alert: careAlert(snapshot), identifier: "clientRecord.navClient",
+                    hint: "clientRecord.navClient.hint"
+                ) { viewModel.section = .info }
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { perform(.register) } label: { Image(icon: .register) }
@@ -68,6 +72,12 @@ extension ClientProfileView {
                     .accessibilityIdentifier("clientRecord.bar.registerButton")
             }
         }
+    }
+
+    private func careAlert(_ snapshot: ClientProfileSnapshot) -> String? {
+        ImportantToKnow(
+            allergies: snapshot.client.allergies, sensitivities: snapshot.client.sensitivities, note: nil
+        ).alert(in: locale)
     }
 
     func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {

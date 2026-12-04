@@ -101,6 +101,18 @@ struct ImportantToKnow: Hashable, Sendable {
         return texts.isEmpty ? nil : texts.joined(separator: Self.separator)
     }
 
+    /// Only the allergies and sensitivities, whole, in one line; nil when there are none. The coral line of a client
+    /// in the bar (`ClientBarHeader`): the register screen and the record say it alike.
+    func alert(in locale: Locale) -> String? {
+        let texts = parts.compactMap { part -> String? in
+            switch part {
+            case .allergies, .sensitivities: Self.text(of: part, in: locale)
+            case .field, .note: nil
+            }
+        }
+        return texts.isEmpty ? nil : texts.joined(separator: Self.separator)
+    }
+
     /// The parts the line shows (a list may be cut to its first words) and how many things it leaves out.
     func summary(in locale: Locale, maxLength: Int = Self.lineLength) -> (parts: [Part], hidden: Int) {
         var shown: [Part] = []

@@ -49,9 +49,9 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 
 | Function (prototype coverage) | Status | Where now |
 |---|---|---|
-| Photo, Message, Call, Edit | moved (D161) | photo on the cover, Message and Call in the round actions, Edit in ⋯ and in About › Details |
+| Photo, Message, Call, Edit | moved (D161, D175) | photo on the cover, Message and Call in the round actions and in ⋯ (D175), Edit in ⋯ and in About › Details |
 | Next step | refined | `ClientRecordNextStep`: the orange one of the round actions (D161) |
-| ⋯ menu | refined | `ClientRecordActionsMenu`: Edit, New appointment, New treatment plan, Send form, then Log a reaction, Export record |
+| ⋯ menu | refined | `ClientRecordActionsMenu`: Edit, New appointment, Message, Call (with a number), New treatment plan, Send form, then Log a reaction, Export record (D175) |
 | Plans | kept, moved | About › Treatment plans, with a progress bar |
 | History and photos without a visit | refined | History: one timeline (`RecordTimelineSection`), unlinked photos card on top |
 | Photos by kind and compare | kept | Photos: Filter menu, latest before and after, one Compare, the one-photo notice (D161) |
@@ -86,7 +86,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Allergy line (`Cover/ClientCoverNotices.swift`) | the About tab | yes | 🔧 D161 | Allergies and sensitivities; the card before a visit stays on Home, the appointment and the visit form |
 | Round Register, and in the bar once scrolled | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
 | Session plan cards (`Clients/Profile/Info/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
-| Section picker History / Photos / About / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
+| Section picker History / Photos / About / Documents (`ClientRecordSectionPicker.swift`) | switches the section, folds the top away and parks the tabs under the bar, the same place for every tab | yes | 🔧 D175 | Menu at accessibility sizes. Every tab is at least one page under the parked tabs (`RecordTabFold`), History too, so nothing jumps; the bar then shows her face, name and allergy (`ClientBarHeader`); UI test `RecordTabsUITests` |
 | Menu "Edit" | 4.3 | yes | ✅ | |
 | Menu "Message" | client message sheet, no phone | yes | 🔧 D167 | Only for a client with no phone (CLI-21) |
 | Menu "New appointment" (`ClientProfileView.swift:240-243`) | 3.1 sheet with the client | yes | 🔧 f3ac4c15 | On a day with no visit "Book next visit" is now the record's primary action, so booking no longer hides in the ⋯ menu (CLI-20) |

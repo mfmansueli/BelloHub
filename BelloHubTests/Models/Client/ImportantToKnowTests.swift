@@ -97,6 +97,16 @@ struct ImportantToKnowTests {
         #expect(plain(important.line(in: english)) == "Skin type: Oily")
     }
 
+    @Test("The bar's alert is only the allergies and sensitivities, whole")
+    func alertLine() {
+        let field = ImportantToKnow.FieldEntry(label: "Skin", value: "Reactive")
+        let important = makeImportant(
+            allergies: ["Fragrance", "Latex"], sensitivities: ["Acids"], fields: [field], note: "Warm water"
+        )
+        #expect(plain(important.alert(in: english)) == "Allergies: Fragrance, Latex · Sensitive: Acids")
+        #expect(makeImportant(fields: [field], note: "Warm water").alert(in: english) == nil)
+    }
+
     @Test("Built from a client, it reads the client's own fields")
     func fromClient() {
         let client = Client(
