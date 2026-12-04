@@ -105,6 +105,9 @@ extension PrototypeShotsUITests {
                 screen.settings("more.bookingPageRow")
                 screen.tap(row)
                 screen.shot(code, ready)
+                guard code == "MA-21" else { return }
+                screen.tap("clientWhatsApp.numberField.countryMenu")
+                screen.shot("MA-135", "clientWhatsApp.numberField.countryList.list")
             }
         }
     }

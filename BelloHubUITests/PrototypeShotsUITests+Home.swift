@@ -59,6 +59,8 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tap("home.today.reminders")
             screen.shot("IN-14", "followUps.screen")
+            screen.peek("IN-34", "followUps.filter")
+            screen.strayed()
             screen.app.chooseFollowUps(.all)
             screen.shot("IN-24", "followUps.screen")
             screen.app.chooseFollowUps(.visits)

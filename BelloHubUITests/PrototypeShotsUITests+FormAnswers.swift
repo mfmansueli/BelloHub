@@ -9,10 +9,13 @@ import XCTest
 extension PrototypeShotsUITests {
     func walkFormNews() {
         walkForms { screen in
+            screen.tap("home.today.seeAll")
+            screen.shot("IN-33", "home.todayList")
+        }
+        walkForms { screen in
             screen.tab(1)
             screen.shot("CL-38", "clients.list")
-            screen.tap("clients.filters")
-            screen.tap(screen.app.menuItem("clients.filter.toReview", labelPrefix: "Para ver"), named: "toReview")
+            screen.filter("clients.filter.toReview", at: 1, in: "clients.filters")
             screen.shot("CL-39", "clients.list")
             let row = screen.app.clientRows.matching(NSPredicate(format: "label CONTAINS 'Marina Costa'")).firstMatch
             guard screen.tap(row, named: "Marina Costa") else { return }
@@ -48,6 +51,19 @@ extension PrototypeShotsUITests {
             screen.waits("formReview.header")
             screen.app.scrollToTop(limit: 3)
             screen.shot("FO-30", "formReview.header")
+        }
+    }
+
+    func walkFormReviewFilter() {
+        walkFormPage { screen in
+            guard openFormAnswer(screen) else { return }
+            let filter = screen.app.buttons["formReview.filter"].firstMatch
+            guard screen.app.scrollUntilExists(filter, limit: 12) else { return screen.miss("FO-91: no filter") }
+            screen.app.bringIntoView(filter, clearOf: screen.app.buttons["formReview.finish"])
+            screen.strayed()
+            screen.peek("FO-91", "formReview.filter")
+            screen.filter("formReview.filter.changed", at: 1, in: "formReview.filter")
+            screen.shot("FO-92", "formReview.filter")
         }
     }
 

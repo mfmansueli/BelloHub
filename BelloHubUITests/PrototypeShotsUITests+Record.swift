@@ -15,14 +15,14 @@ extension PrototypeShotsUITests {
             screen.shot("FC-01", "clientProfile.name")
             screen.peek("FC-40", "clientProfile.photoMenu")
             screen.strayed()
-            for (filter, index, code) in [("visits", 1, "FC-41"), ("answers", 2, "FC-42"), ("checkins", 3, "FC-43")] {
-                screen.tap("clientRecord.timeline.filters")
-                let name = "clientRecord.timeline.filter.\(filter)"
-                screen.tap(screen.app.filterChoice(name, at: index), named: name)
-                screen.shot(code, "clientRecord.timeline.filters")
+            let filters = "clientRecord.timeline.filters"
+            screen.peek("FC-96", filters)
+            screen.strayed()
+            for (option, index, code) in [("visits", 1, "FC-41"), ("answers", 2, "FC-42"), ("checkins", 3, "FC-43")] {
+                screen.filter("clientRecord.timeline.filter.\(option)", at: index, in: filters)
+                screen.shot(code, filters)
             }
-            screen.tap("clientRecord.timeline.filters")
-            screen.tap(screen.app.filterChoice("clientRecord.timeline.filter.all", at: 0), named: "All")
+            screen.filter("clientRecord.timeline.filter.all", at: 0, in: filters)
             showSection(screen, 2)
             screen.shot("FC-03", "clientRecord.info")
             screen.app.openKnowledgeLists()
@@ -33,6 +33,8 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 3)
             screen.shot("FC-14", "clientRecord.documents")
+            screen.tap("clientRecord.documents.add")
+            screen.shot("FC-95", "clientRecord.documents.addConsent")
         }
     }
 
@@ -40,11 +42,11 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 1)
             screen.shot("FC-08", "clientRecord.photos.filters")
-            for (filter, index, code) in [("before", 1, "FC-44"), ("after", 2, "FC-45"), ("progress", 3, "FC-46")] {
-                screen.tap("clientRecord.photos.filters")
-                let name = "clientRecord.photos.filter.\(filter)"
-                screen.tap(screen.app.filterChoice(name, at: index), named: name)
-                screen.shot(code, "clientRecord.photos.filters")
+            let filters = "clientRecord.photos.filters"
+            screen.peek("FC-97", filters)
+            for (option, index, code) in [("before", 1, "FC-44"), ("after", 2, "FC-45"), ("progress", 3, "FC-46")] {
+                screen.filter("clientRecord.photos.filter.\(option)", at: index, in: filters)
+                screen.shot(code, filters)
             }
         }
         walkProfile(["-uiRecordPhotos"]) { screen in
@@ -91,13 +93,13 @@ extension PrototypeShotsUITests {
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.incident")
             screen.shot("FC-26", "incident.form")
-            screen.tap("incident.visitPicker")
-            screen.shot("FC-52", screen.app.navigationBars.element(boundBy: 0), named: "visits")
-            screen.back()
-            screen.waits("incident.form")
-            screen.swipeDown()
             screen.tap("incident.symptom.swelling")
             screen.tap("incident.severity.moderate")
+            screen.strayed()
+            screen.tap("incident.visitPicker")
+            screen.shot("FC-52", "incident.visit.none")
+            screen.back()
+            screen.waits("incident.form")
             screen.tap("incident.saveButton")
             screen.shot("FC-27", "incident.saved")
             screen.tap("incident.doneButton")
@@ -105,7 +107,7 @@ extension PrototypeShotsUITests {
             screen.tap(prefix: "recordHistory.incident.")
             screen.shot("FC-28", "incidentDetail.form")
             screen.tap("incidentDetail.editButton")
-            screen.shot("FC-53", screen.app.navigationBars.firstMatch, named: "the reaction's form")
+            screen.shot("FC-53", "incidentDetail.editForm")
         }
         walkProfile { screen in
             chooseMenu(screen, "clientRecord.menu.export")

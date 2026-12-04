@@ -94,5 +94,10 @@ extension PrototypeShotsUITests {
             screen.tap("help.contactButton")
             screen.shot("MA-76", "help.noMail.copyButton")
         }
+        walk(Self.more) { screen in
+            screen.settings("more.helpRow")
+            screen.tap("help.licensesButton")
+            screen.shot("MA-134", "help.licenses.paragraph.0")
+        }
     }
 }
