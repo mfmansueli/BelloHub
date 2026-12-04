@@ -20474,7 +20474,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند تشغيل تقليل الحركة، يبقى الضباب ثابتًا."
+            "value" : "عند تشغيل «تقليل الحركة»، يبقى الضباب ثابتًا."
           }
         },
         "de" : {
@@ -20516,7 +20516,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avec Réduire les animations activé, la brume reste immobile."
+            "value" : "Quand l’option Réduire les animations est activée, la brume reste immobile."
           }
         },
         "hi" : {
@@ -20552,7 +20552,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hareketi Azalt açıkken sis hareket etmez."
+            "value" : "Hareketi Azalt açıkken sis sabit kalır."
           }
         }
       }
@@ -77492,7 +77492,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Link kommt mit einem Termin auf deiner Buchungsseite: Keiner wurde gefunden, oder du bist offline. Eine Kopie deines eigenen Fragebogens kannst du unter Dokumente aufbewahren."
+            "value" : "Der Link kommt mit einem Termin auf deiner Buchungsseite: Es wurde keiner gefunden oder du bist offline. Eine Kopie deines eigenen Fragebogens kannst du unter Dokumente aufbewahren."
           }
         },
         "en" : {
@@ -77510,25 +77510,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace llega con una cita en tu página de reservas: no se ha encontrado ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
+            "value" : "El enlace llega con una cita en tu página de reservas: no se ha encontrado ninguna o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
+            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
+            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le lien arrive avec un rendez-vous sur votre page de réservation : aucun n’a été trouvé, ou vous êtes hors ligne. Vous pouvez garder une copie de votre propre questionnaire santé dans Documents."
+            "value" : "Le lien arrive avec un rendez-vous sur votre page de réservation : aucun n’a été trouvé ou vous êtes hors ligne. Vous pouvez garder une copie de votre propre questionnaire santé dans Documents."
           }
         },
         "hi" : {
@@ -77552,13 +77552,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link vem com um atendimento da sua página de agendamento: nenhum foi encontrado, ou você está sem conexão. Você pode guardar uma cópia do seu próprio formulário de saúde em Documentos."
+            "value" : "O link vem com um atendimento da sua página de agendamento: não foi encontrado nenhum ou você está sem conexão. Você pode guardar uma cópia do seu próprio formulário de saúde em Documentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link vem com uma marcação na sua página de marcações: não foi encontrada nenhuma, ou está sem ligação. Pode guardar uma cópia do seu próprio questionário de saúde em Documentos."
+            "value" : "O link vem com uma marcação na sua página de marcações: não foi encontrada nenhuma ou está sem ligação. Pode guardar uma cópia do seu próprio questionário de saúde em Documentos."
           }
         },
         "tr" : {
@@ -90338,7 +90338,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नहीं आईं"
+            "value" : "नहीं आए"
           }
         },
         "id" : {
@@ -174302,7 +174302,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभिभावक ने 18 वर्ष से कम उम्र के व्यक्ति के लिए भरा"
+            "value" : "18 वर्ष से कम उम्र के व्यक्ति के लिए अभिभावक द्वारा भरा गया"
           }
         },
         "id" : {
