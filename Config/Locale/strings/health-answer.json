@@ -45,6 +45,38 @@
    "Formulir kesehatan ini sudah tidak ada",
    "यह स्वास्थ्य फ़ॉर्म अब नहीं है",
    "لم تعد هذه الاستمارة الصحية موجودة"
+  ],
+  [
+   "healthAnswer.minor.title",
+   "Health form answer page (D173): the one quiet line with the info icon over the answers when the form was filled in for someone under 18 (D17); the link 'Note the guardian's consent' sits under it. A parent or guardian answers for the young person on the booking page (cl4.minor.text). Never says who the client is or her gender: the client on the record may be the guardian (LANG-01). Replaces health.minor.title on this page.",
+   "Answered by a guardian, for someone under 18",
+   "Respondido por um responsável, para menor de 18 anos",
+   "Respondido por um encarregado, para menor de 18 anos",
+   "Respondido por un tutor, para una persona menor de 18 años",
+   "Respondido por un tutor, para una persona menor de 18 años",
+   "Compilato da un tutore, per una persona minorenne",
+   "Rempli par un tuteur, pour une personne de moins de 18 ans",
+   "Von einer sorgeberechtigten Person für jemanden unter 18 ausgefüllt",
+   "18 yaşından küçük biri için veli tarafından dolduruldu",
+   "Diisi oleh wali untuk orang di bawah 18 tahun",
+   "अभिभावक ने 18 वर्ष से कम उम्र के व्यक्ति के लिए भरा",
+   "ملأها ولي الأمر لشخص دون سن 18"
+  ],
+  [
+   "healthAnswer.missing.message",
+   "Health form answer page (D173): line under 'This health form is gone' (healthAnswer.missing.title). Same idea as visitDetail.missing.message, but it agrees with the word for the health form (glossary 'health form': masculine in pt, es, it, fr, de; feminine in ar), not with 'visit'.",
+   "It may have been deleted with the client's data. Go back to the record.",
+   "Pode ter sido apagado com os dados do cliente. Volte para a ficha.",
+   "Pode ter sido apagado com os dados do cliente. Volte à ficha.",
+   "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha.",
+   "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha.",
+   "Potrebbe essere stato eliminato con i dati del cliente. Torna alla scheda.",
+   "Il a peut-être été supprimé avec les données du client. Revenez au dossier.",
+   "Er wurde möglicherweise mit den Daten dieser Person gelöscht. Geh zurück zur Akte.",
+   "Müşterinin verileriyle birlikte silinmiş olabilir. Dosyaya dönün.",
+   "Mungkin sudah dihapus bersama data klien. Kembali ke berkas.",
+   "शायद इसे क्लाइंट के डेटा के साथ हटा दिया गया है। रिकॉर्ड पर वापस जाएँ।",
+   "ربما حُذفت مع بيانات العميل. يمكن الرجوع إلى السجل."
   ]
  ]
 }

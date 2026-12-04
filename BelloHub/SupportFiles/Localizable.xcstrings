@@ -20252,7 +20252,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "डार्क"
+            "value" : "गहरा"
           }
         },
         "id" : {
@@ -20276,7 +20276,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escuro"
+            "value" : "Tons escuros"
           }
         },
         "tr" : {
@@ -20342,7 +20342,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लाइट"
+            "value" : "हल्का"
           }
         },
         "id" : {
@@ -20366,7 +20366,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Claro"
+            "value" : "Tons claros"
           }
         },
         "tr" : {
@@ -20384,7 +20384,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مثل الـ iPhone"
+            "value" : "مثل iPhone"
           }
         },
         "de" : {
@@ -20480,7 +20480,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit „Bewegung reduzieren“ bleibt der Nebel stehen."
+            "value" : "Ist „Bewegung reduzieren“ an, bleibt der Nebel stehen."
           }
         },
         "en" : {
@@ -20540,7 +20540,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com Reduzir Movimento ligado, a bruma fica parada."
+            "value" : "Com Reduzir Movimento ativado, a bruma fica parada."
           }
         },
         "pt-PT" : {
@@ -20702,7 +20702,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लाइट या डार्क"
+            "value" : "हल्का या गहरा"
           }
         },
         "id" : {
@@ -20726,7 +20726,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Claro ou escuro"
+            "value" : "Tons claros ou escuros"
           }
         },
         "tr" : {
@@ -20750,7 +20750,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Darstellung"
+            "value" : "Erscheinungsbild"
           }
         },
         "en" : {
@@ -20768,19 +20768,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apariencia"
+            "value" : "Aspecto"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apariencia"
+            "value" : "Aspecto"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apariencia"
+            "value" : "Aspecto"
           }
         },
         "fr" : {
@@ -20792,7 +20792,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दिखावट"
+            "value" : "प्रकटन"
           }
         },
         "id" : {
@@ -20816,13 +20816,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparência"
+            "value" : "Apresentação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Görünüm"
+            "value" : "Görünüş"
           }
         }
       }
@@ -174247,6 +174247,186 @@
         }
       }
     },
+    "healthAnswer.minor.title" : {
+      "comment" : "Health form answer page (D173): the one quiet line with the info icon over the answers when the form was filled in for someone under 18 (D17); the link 'Note the guardian's consent' sits under it. A parent or guardian answers for the young person on the booking page (cl4.minor.text). Never says who the client is or her gender: the client on the record may be the guardian (LANG-01). Replaces health.minor.title on this page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ملأها ولي الأمر لشخص دون سن 18"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Von einer sorgeberechtigten Person für jemanden unter 18 ausgefüllt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Answered by a guardian, for someone under 18"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Answered by a guardian, for someone under 18"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respondido por un tutor, para una persona menor de 18 años"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respondido por un tutor, para una persona menor de 18 años"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respondido por un tutor, para una persona menor de 18 años"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rempli par un tuteur, pour une personne de moins de 18 ans"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभिभावक ने 18 वर्ष से कम उम्र के व्यक्ति के लिए भरा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diisi oleh wali untuk orang di bawah 18 tahun"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Compilato da un tutore, per una persona minorenne"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respondido por um responsável, para menor de 18 anos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respondido por um encarregado, para menor de 18 anos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "18 yaşından küçük biri için veli tarafından dolduruldu"
+          }
+        }
+      }
+    },
+    "healthAnswer.missing.message" : {
+      "comment" : "Health form answer page (D173): line under 'This health form is gone' (healthAnswer.missing.title). Same idea as visitDetail.missing.message, but it agrees with the word for the health form (glossary 'health form': masculine in pt, es, it, fr, de; feminine in ar), not with 'visit'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ربما حُذفت مع بيانات العميل. يمكن الرجوع إلى السجل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Er wurde möglicherweise mit den Daten dieser Person gelöscht. Geh zurück zur Akte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It may have been deleted with the client's data. Go back to the record."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It may have been deleted with the client's data. Go back to the record."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il a peut-être été supprimé avec les données du client. Revenez au dossier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "शायद इसे क्लाइंट के डेटा के साथ हटा दिया गया है। रिकॉर्ड पर वापस जाएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mungkin sudah dihapus bersama data klien. Kembali ke berkas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Potrebbe essere stato eliminato con i dati del cliente. Torna alla scheda."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pode ter sido apagado com os dados do cliente. Volte para a ficha."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pode ter sido apagado com os dados do cliente. Volte à ficha."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşterinin verileriyle birlikte silinmiş olabilir. Dosyaya dönün."
+          }
+        }
+      }
+    },
     "healthAnswer.missing.title" : {
       "comment" : "Health form answer page (D173): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
       "extractionState" : "manual",
@@ -208322,7 +208502,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Darstellung"
+            "value" : "Erscheinungsbild"
           }
         },
         "en" : {
@@ -208340,19 +208520,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apariencia"
+            "value" : "Aspecto"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apariencia"
+            "value" : "Aspecto"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apariencia"
+            "value" : "Aspecto"
           }
         },
         "fr" : {
@@ -208364,7 +208544,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दिखावट"
+            "value" : "प्रकटन"
           }
         },
         "id" : {
@@ -208388,13 +208568,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparência"
+            "value" : "Apresentação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Görünüm"
+            "value" : "Görünüş"
           }
         }
       }
@@ -309320,7 +309500,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الملاحظة موجودة في المستندات."
+            "value" : "الملاحظة موجودة في «المستندات»."
           }
         },
         "de" : {
