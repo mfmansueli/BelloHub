@@ -193,7 +193,7 @@ struct AppointmentSnapshotTests {
             .state("top of the visit form") { context in
                 AboutClientHeader(
                     name: "Maria Aparecida dos Santos", firstName: "Maria", summary: full, onOpen: {},
-                    pills: { VisitPill(title: "Glow facial", identifier: "snapshot.service") {} }
+                    pills: { Text(verbatim: "Glow facial").font(Typography.metaStrong) }
                 )
                 .environment(\.locale, context.locale)
             }

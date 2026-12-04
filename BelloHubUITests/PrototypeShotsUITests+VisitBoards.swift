@@ -9,14 +9,15 @@ import XCTest
 /// remember after it.
 extension PrototypeShotsUITests {
     func walkVisitNewField() {
-        walkDayForm { screen in
-            screen.shot("RA-23", "visitForm.client")
+        // The saved pill shows for a moment (D172); held so its picture can be taken.
+        walkDayForm("plain", ["-uiToastHold"]) { screen in
+            screen.shot("RA-23", "visitForm.navClient")
             screen.app.typeNotes("Pele mais calma")
-            let saved = screen.app.navigationBars.staticTexts.matching(
-                NSPredicate(format: "label BEGINSWITH 'Rascunho salvo'")
-            ).firstMatch
+            let saved = screen.app.staticTexts.matching(NSPredicate(
+                format: "identifier == 'visitForm.savedPill.message.done' AND label BEGINSWITH 'Rascunho salvo'"
+            )).firstMatch
             screen.strayed()
-            screen.shot("RA-24", saved, named: "the saved line under the title")
+            screen.shot("RA-24", saved, named: "the saved pill under the bar")
             screen.tap("visitForm.newField")
             fillChoice("Tipo de extração", ["Manual", "Espátula ultrassônica"], screen)
             screen.shot("RA-25", "fieldEditor.saveButton")

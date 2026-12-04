@@ -9,10 +9,12 @@ import SwiftUI
 struct ClientBarName: View {
     let client: Client
     let identifier: String
+    /// Smaller where a second line shares the bar (the visit form's alert).
+    var faceSize: CGFloat = 28
 
     var body: some View {
         HStack(spacing: Spacing.sm) {
-            PhotoAvatar(name: client.name, ownerID: client.id, size: 28)
+            PhotoAvatar(name: client.name, ownerID: client.id, size: faceSize)
                 .fixedAvatarText()
                 .accessibilityHidden(true)
             Text(verbatim: client.name)

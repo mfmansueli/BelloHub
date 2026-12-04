@@ -10,15 +10,16 @@ extension BoardsRecordsUITests {
 
     func shootVisitForm() {
         walkForm { screen in
-            board("10B", screen, "visitForm.client")
-            screen.tap("visitForm.client")
+            board("10B", screen, "visitForm.navClient")
+            screen.tap("visitForm.navClient")
             board("10H", screen, "aboutClient.sheet")
             screen.tap("aboutClient.close")
             screen.app.typeNotes("Pele mais calma")
-            let saved = screen.app.navigationBars.staticTexts.matching(
-                NSPredicate(format: "label BEGINSWITH 'Rascunho salvo'")
-            ).firstMatch
-            if !saved.waitToExist(timeout: 10) { screen.miss("board 10O: no saved line under the title") }
+            // D172: the save shows for a moment as a pill under the bar (held here by -uiToastHold).
+            let saved = screen.app.staticTexts.matching(NSPredicate(
+                format: "identifier == 'visitForm.savedPill.message.done' AND label BEGINSWITH 'Rascunho salvo'"
+            )).firstMatch
+            if !saved.waitToExist(timeout: 10) { screen.miss("board 10O: no saved pill under the bar") }
             board("10O", screen, "treatmentFlow.form", fromTop: true)
             board("10C", screen, bringing: screen.app.element("visitForm.line"))
             board("10D", screen, bringing: screen.app.element("visitForm.newField"))

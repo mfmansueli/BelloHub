@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// "Register visit", the root of the flow (D163): who it is for, with what to be careful about; the service; the
-/// photos; and her fields on one line, one open at a time, with the next empty one always a touch away in the bar.
-/// Every change is saved as a draft a moment later; "Finalize" is her decision and starts the 24-hour lock. Nothing is
-/// required to save a draft.
+/// "Register visit", the root of the flow (D163, D172): who it is for and what to be careful about in the bar; the
+/// photos; and the service and her fields on one line, one open at a time, with the next empty one always a touch
+/// away in the bottom bar. Every change is saved as a draft a moment later, which a pill says for a moment; "Finalize"
+/// is her decision and starts the 24-hour lock. Nothing is required to save a draft.
 struct VisitFormStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     let onCancel: () -> Void
@@ -25,19 +25,20 @@ struct VisitFormStepView: View {
     @State private var writing: VisitWriting?
     @State private var newField: NewRecordFieldRequest?
     @State private var editedField: TreatmentFormField?
-    @State private var isTopVisible = true
+    /// "Draft saved at 11:04", for a moment after a save (`VisitSavedPill`).
+    @State private var savedPill: VisitSavedPill?
     /// She goes on without saying which service it was.
     @State private var skipsService = false
 
     private static let missingAnchor = "visitForm.missing"
-    /// Where the open field stops: under the thin header, with the field before it still in sight.
+    /// Where the open field stops: under the bar, with the field before it still in sight.
     private static let openAnchor = UnitPoint(x: 0.5, y: 0.2)
 
     var body: some View {
         content
             .onClientMist(viewModel.clientID)
+            // The client stands in the bar (`VisitNavClient`); the title stays for VoiceOver and the app switcher.
             .navigationTitle(Text("visitForm.navTitle"))
-            .navigationSubtitle(Text(verbatim: subtitle))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .belloSheet(item: $sheet, onDismiss: viewModel.refreshClient) { sheet in
@@ -54,14 +55,6 @@ struct VisitFormStepView: View {
         }
     }
 
-    private var subtitle: String {
-        guard viewModel.loadState == .ready else { return "" }
-        return VisitAutosaveText.subtitle(
-            viewModel.autosave, isFinalized: viewModel.isFinalized,
-            hasStoredDraft: viewModel.savedRecord?.isDraft == true, phoneClock: viewModel.phoneClock
-        )
-    }
-
     // MARK: - Form
 
     private var form: some View {
@@ -69,7 +62,6 @@ struct VisitFormStepView: View {
         return ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    top
                     if choosesService {
                         VisitServiceChoice(viewModel: viewModel) { skipsService = true }
                     } else {
@@ -82,7 +74,9 @@ struct VisitFormStepView: View {
             .scrollDismissesKeyboard(.interactively)
             .accessibilityIdentifier("treatmentFlow.form")
             .safeAreaInset(edge: .bottom, spacing: 0) { if !choosesService { bottomBar(line) } }
-            .overlay(alignment: .top) { thinHeader }
+            .overlay(alignment: .top) { savedPillView }
+            .onChange(of: viewModel.autosave) { _, state in showSaved(state) }
+            .task(id: savedPill) { await hideSavedPill() }
             .onChange(of: openID) { _, id in reveal(id, in: scroll) }
             .onChange(of: viewModel.newFieldKey) { _, key in openNewField(key) }
             .onChange(of: viewModel.marksMissing) { _, shows in
@@ -102,18 +96,22 @@ struct VisitFormStepView: View {
             && !skipsService
     }
 
-    private var top: some View {
-        VisitFormTop(viewModel: viewModel, hidesPills: choosesService) { sheet = $0 }
-            .onScrollVisibilityChange(threshold: 0.2) { isTopVisible = $0 }
-    }
-
+    /// "Draft saved at 11:04" under the bar for a moment; a failed save says so above the bottom bar instead.
     @ViewBuilder
-    private var thinHeader: some View {
-        if !isTopVisible, let client = viewModel.client {
-            VisitThinHeader(
-                name: client.name, ownerID: client.id, alert: viewModel.summary?.alert(in: locale)
+    private var savedPillView: some View {
+        if let savedPill, viewModel.autosave != .failed {
+            ToastPill(
+                glyph: .done,
+                message: VisitAutosaveText.saved(
+                    at: savedPill.savedAt, isFinalized: viewModel.isFinalized, phoneClock: viewModel.phoneClock
+                ),
+                identifierPrefix: "visitForm.savedPill",
+                onDismiss: { self.savedPill = nil },
+                canSwipeAway: false
             )
-            .transition(.opacity)
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.sm)
+            .transition(MotionChange.rowTransition(policy: policy))
         }
     }
 
@@ -131,7 +129,7 @@ struct VisitFormStepView: View {
         VisitFieldsLine(
             viewModel: viewModel, line: line, openID: openID, showsMore: $showsMore, onTap: { tap($0, in: line) },
             onWrite: { write($0, in: line) }, onNewField: { newField = viewModel.newFieldRequest },
-            onEditField: { editedField = $0 }
+            onEditField: { editedField = $0 }, onOpenSheet: { sheet = $0 }
         )
         if viewModel.showsValidation, viewModel.issues.contains(.nothingToSave) {
             Text("treatmentFlow.form.error.empty").font(Typography.meta).foregroundStyle(Palette.coralText)
@@ -200,6 +198,11 @@ struct VisitFormStepView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
+        if viewModel.loadState == .ready, let client = viewModel.client {
+            ToolbarItem(placement: .principal) {
+                VisitNavClient(client: client, alert: viewModel.summary?.alert(in: locale)) { sheet = .about }
+            }
+        }
         ToolbarItem(placement: .cancellationAction) {
             Button(role: .close, action: onCancel)
                 .accessibilityIdentifier("treatmentFlow.register.cancelButton")
@@ -232,6 +235,32 @@ struct VisitFormStepView: View {
             Label { Text("visitForm.menu") } icon: { Image(icon: .ellipsis) }
         }
         .accessibilityIdentifier("treatmentFlow.register.menu")
+    }
+}
+
+// MARK: - Saved pill
+
+extension VisitFormStepView {
+    /// `-uiToastHold` (DEBUG) keeps the pill as long as a toast, so a UI test can read it.
+    private static var holdsPill: Bool {
+        #if DEBUG
+        LaunchOptions.current.uiToastHold
+        #else
+        false
+        #endif
+    }
+
+    private func showSaved(_ state: AutosaveState) {
+        let next = VisitSavedPill.next(after: state, current: savedPill, now: .now, holds: Self.holdsPill)
+        guard next != savedPill else { return }
+        withAnimation(MotionChange.animation(.fade, policy: policy)) { savedPill = next }
+    }
+
+    private func hideSavedPill() async {
+        guard let pill = savedPill else { return }
+        try? await Task.sleep(for: .seconds(pill.remaining(at: .now)))
+        guard !Task.isCancelled, savedPill == pill else { return }
+        withAnimation(MotionChange.animation(.fade, policy: policy)) { savedPill = nil }
     }
 }
 

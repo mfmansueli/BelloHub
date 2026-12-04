@@ -5,9 +5,9 @@
 
 import XCTest
 
-/// The client kit where it is used today (D126): the compact client header of Record a visit opens the client's record
-/// over the flow and closes back to the draft, and renaming one of her saved answers shows the change before → after
-/// and saves it only on confirm.
+/// The client kit where it is used today (D126): the client in the bar of Record a visit (D172) opens the
+/// client's record over the flow and closes back to the draft, and renaming one of her saved answers shows the
+/// change before → after and saves it only on confirm.
 @MainActor
 final class ClientKitUITests: XCTestCase {
     override func setUp() async throws {
@@ -17,8 +17,8 @@ final class ClientKitUITests: XCTestCase {
     func testTheVisitHeaderOpensTheClientRecordAndComesBack() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
-        let header = app.buttons["visitForm.client"]
-        XCTAssertTrue(header.waitToExist(timeout: 10), "no client header")
+        let header = app.buttons["visitForm.navClient"]
+        XCTAssertTrue(header.waitToExist(timeout: 10), "no client in the bar")
         header.tap()
 
         XCTAssertTrue(app.element("aboutClient.sheet").waitToExist(timeout: 10), "About did not open")
