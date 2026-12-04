@@ -97526,7 +97526,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختيار طريقة البدء."
+            "value" : "يمكن البدء بإحدى الطرق التالية."
           }
         },
         "de" : {
@@ -97580,7 +97580,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pilih dari mana mau mulai."
+            "value" : "Pilih mau mulai dari mana."
           }
         },
         "it" : {
@@ -97748,7 +97748,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plus rapide"
+            "value" : "Le plus rapide"
           }
         },
         "hi" : {
@@ -97796,13 +97796,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "من جهات اتصال الهاتف أو من جدول بيانات"
+            "value" : "من جهات اتصال iPhone أو من جدول بيانات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aus den Kontakten deines Handys oder einer Tabelle"
+            "value" : "Aus deinen iPhone-Kontakten oder einer Tabelle"
           }
         },
         "en" : {
@@ -97820,61 +97820,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De los contactos del móvil o de una hoja de cálculo"
+            "value" : "De los contactos del iPhone o de una hoja de cálculo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De los contactos del celular o de una hoja de cálculo"
+            "value" : "De los contactos del iPhone o de una hoja de cálculo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De los contactos del celular o de una hoja de cálculo"
+            "value" : "De los contactos del iPhone o de una hoja de cálculo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Depuis les contacts du téléphone ou un tableur"
+            "value" : "Depuis les contacts de l’iPhone ou un tableur"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोन के कॉन्टैक्ट या स्प्रेडशीट से"
+            "value" : "iPhone के कॉन्टैक्ट या स्प्रेडशीट से"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dari kontak HP atau spreadsheet"
+            "value" : "Dari kontak iPhone atau spreadsheet"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dai contatti del telefono o da un foglio di calcolo"
+            "value" : "Dai contatti dell’iPhone o da un foglio di calcolo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dos contatos do celular ou de uma planilha"
+            "value" : "Dos contatos do iPhone ou de uma planilha"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dos contactos do telemóvel ou de uma folha de cálculo"
+            "value" : "Dos contactos do iPhone ou de uma folha de cálculo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Telefon rehberinden veya bir tablodan"
+            "value" : "iPhone rehberinden veya bir tablodan"
           }
         }
       }
@@ -97910,19 +97910,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quien reserve con el enlace aparece aquí."
+            "value" : "Quien reserve desde el enlace aparece aquí."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quien reserve con el enlace aparece aquí."
+            "value" : "Quien reserve desde el enlace aparece aquí."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quien reserve con el enlace aparece aquí."
+            "value" : "Quien reserve desde el enlace aparece aquí."
           }
         },
         "fr" : {
@@ -97952,7 +97952,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quem agendar pelo link entra aqui."
+            "value" : "Quem agendar pelo link aparece aqui."
           }
         },
         "pt-PT" : {
@@ -98054,7 +98054,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bağlantınızı paylaşın"
+            "value" : "Bağlantınızı paylaş"
           }
         }
       }
@@ -142202,13 +142202,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como responde"
+            "value" : "Como se responde"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como responde"
+            "value" : "Como se responde"
           }
         },
         "tr" : {
@@ -193214,7 +193214,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seuls les contacts que vous choisissez sont lus. Rien n'est conservé, sauf ce que vous importez."
+            "value" : "Seuls les contacts que vous choisissez sont lus. Rien n’est conservé, sauf ce que vous importez."
           }
         },
         "hi" : {
@@ -366848,7 +366848,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entwurf nicht gespeichert"
+            "value" : "Entwurf konnte nicht gespeichert werden"
           }
         },
         "en" : {
@@ -366884,7 +366884,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'enregistrer le brouillon"
+            "value" : "Impossible d’enregistrer le brouillon"
           }
         },
         "hi" : {
@@ -372140,7 +372140,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Acompanhar em"
+            "value" : "Acompanhar"
           }
         },
         "pt-PT" : {
