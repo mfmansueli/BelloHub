@@ -15,21 +15,22 @@ struct OptionCheckRow: View {
     @Environment(\.controlSize) private var controlSize
     @Environment(\.isOnMist) private var isOnMist
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.legibilityWeight) private var legibilityWeight
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Spacing.row) {
-                Text(verbatim: title)
-                    .font(isOn ? Typography.bodyStrong : Typography.body)
-                    .foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Image(icon: .check)
-                    .iconFont(16, weight: .semibold)
-                    .foregroundStyle(isOnMist ? Palette.roseDeepText : Palette.accent)
-                    .opacity(isOn ? 1 : 0)
-                    .accessibilityHidden(true)
+            // The check is beside the words while their longest word fits whole there, and under them otherwise:
+            // beside it German "Übernehmen" broke at a large text size.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Spacing.row) {
+                    words.frame(idealWidth: widestWord, maxWidth: .infinity, alignment: .leading)
+                    check.opacity(isOn ? 1 : 0)
+                }
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    words.frame(maxWidth: .infinity, alignment: .leading)
+                    if isOn { check.frame(maxWidth: .infinity, alignment: .trailing) }
+                }
             }
             .padding(.vertical, Spacing.sm)
             .frame(maxWidth: .infinity, minHeight: Self.minHeight(controlSize), alignment: .leading)
@@ -39,6 +40,28 @@ struct OptionCheckRow: View {
         .buttonStyle(.belloRow)
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    private var words: some View {
+        Text(verbatim: title)
+            .font(isOn ? Typography.bodyStrong : Typography.body)
+            .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var check: some View {
+        Image(icon: .check)
+            .iconFont(16, weight: .semibold)
+            .foregroundStyle(isOnMist ? Palette.roseDeepText : Palette.accent)
+            .accessibilityHidden(true)
+    }
+
+    /// Always in the chosen weight, the wider one, so choosing an option never moves its check.
+    private var widestWord: CGFloat {
+        Typography.bodyStrong.widestWord(
+            of: WordFitLayout.words(of: title), at: dynamicTypeSize, legibilityWeight: legibilityWeight
+        )
     }
 
     static func minHeight(_ size: ControlSize) -> CGFloat {

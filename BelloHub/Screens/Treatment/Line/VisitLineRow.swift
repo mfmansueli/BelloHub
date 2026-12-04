@@ -32,6 +32,7 @@ struct VisitLineRow<Panel: View>: View {
     @ViewBuilder let panel: Panel
 
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var isFilled: Bool { value?.isEmpty == false }
 
@@ -91,33 +92,62 @@ struct VisitLineRow<Panel: View>: View {
     private var open: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             // The whole line closes it; the button is the part VoiceOver and Switch Control reach.
-            HStack(alignment: .center, spacing: Spacing.sm) {
-                VisitFieldLabel(
-                    name: name, isRequired: isRequired, isMissing: isMissing, identifier: markIdentifier
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if isNew { LabelBadge(text: Text("visitForm.row.new"), isQuiet: true) }
-                Button(action: onTap) {
-                    Image(icon: .chevronDown)
-                        .iconFont(13, weight: .semibold)
-                        .foregroundStyle(Palette.ink2)
-                        .rotationEffect(.degrees(180))
-                        .frame(width: Spacing.touchTarget, height: Spacing.touchTarget, alignment: .trailing)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(verbatim: name))
-                .accessibilityHint(Text("visitForm.row.close"))
-                .accessibilityIdentifier(identifier)
-            }
-            .contentShape(Rectangle())
-            .onTapGesture(perform: onTap)
+            openHeader
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onTap)
             panel
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
         .belloCard()
         .environment(\.isOnMist, false)
+    }
+
+    /// At the accessibility sizes the chip and the arrow stand above the name, which keeps the card's whole width:
+    /// beside them "Condição" broke inside the word (the same rule as `ListRowContent`).
+    @ViewBuilder
+    private var openHeader: some View {
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                HStack(spacing: Spacing.sm) {
+                    newBadge
+                    Spacer(minLength: 0)
+                    closeButton
+                }
+                openLabel
+            }
+        } else {
+            HStack(alignment: .center, spacing: Spacing.sm) {
+                openLabel
+                newBadge
+                closeButton
+            }
+        }
+    }
+
+    private var openLabel: some View {
+        VisitFieldLabel(name: name, isRequired: isRequired, isMissing: isMissing, identifier: markIdentifier)
+            .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var newBadge: some View {
+        if isNew { LabelBadge(text: Text("visitForm.row.new"), isQuiet: true) }
+    }
+
+    private var closeButton: some View {
+        Button(action: onTap) {
+            Image(icon: .chevronDown)
+                .iconFont(13, weight: .semibold)
+                .foregroundStyle(Palette.ink2)
+                .rotationEffect(.degrees(180))
+                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget, alignment: .trailing)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: name))
+        .accessibilityHint(Text("visitForm.row.close"))
+        .accessibilityIdentifier(identifier)
     }
 }
 
