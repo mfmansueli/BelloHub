@@ -20,17 +20,16 @@ struct DateFieldRow<Title: View>: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    /// One name in both arrangements: a `ViewThatFits` of the picker with its name inside and a stack of the two showed
+    /// another copy of the name when the text grew, and the Dynamic Type audit read it as text that does not scale
+    /// (HealthAudit 2026-12-03).
     var body: some View {
-        // Explicit children in order: `ViewThatFits` shows the first that fits and, none fitting, the last.
-        ViewThatFits(in: .horizontal) {
-            picker
-                .frame(minHeight: Spacing.touchTarget)
-                .accessibilityIdentifier(identifier)
-            // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
-            ForEach(dynamicTypeSize.stepsDown, id: \.self) { size in
-                VStack(alignment: .leading, spacing: Spacing.sm) {
-                    // The picker keeps the title as its VoiceOver label, so the visible one is not read twice.
-                    title.accessibilityHidden(true)
+        LabelValueLayout(lineSpacing: Spacing.sm) {
+            title.fixedSize(horizontal: false, vertical: true)
+            // Explicit children in order: `ViewThatFits` shows the first that fits and, none fitting, the last.
+            ViewThatFits(in: .horizontal) {
+                // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
+                ForEach(dynamicTypeSize.stepsDown, id: \.self) { size in
                     picker
                         .labelsHidden()
                         .dynamicTypeSize(...size)
@@ -41,6 +40,7 @@ struct DateFieldRow<Title: View>: View {
         }
     }
 
+    /// The picker keeps the title as its own VoiceOver name, drawn or not.
     @ViewBuilder
     private var picker: some View {
         if let range {
