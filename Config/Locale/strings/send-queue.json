@@ -688,38 +688,6 @@
    "عيد ميلاد سعيد متأخر يا {name}! أتمنى أن يكون يومك جميلًا. أنا هنا متى احتجت إلى عناية."
   ],
   [
-   "sendQueue.message.today",
-   "Fills {date} in the reminder (the Confirm appointment quick reply) when it goes on the visit day. It follows the word the default reply puts before {date} (es 'para el', it 'per il', de 'für den' / 'am', ar 'في'): 'booked for today at 14:00'.",
-   "today",
-   "hoje",
-   "hoje",
-   "día de hoy",
-   "día de hoy",
-   "giorno di oggi",
-   "aujourd’hui",
-   "heutigen Tag",
-   "bugün",
-   "hari ini",
-   "आज",
-   "هذا اليوم"
-  ],
-  [
-   "sendQueue.message.tomorrow",
-   "Fills {date} in the reminder the day before. %@ is the weekday, e.g. 'Friday'. It follows the word the default reply puts before {date} (es 'para el', it 'per il', fr 'pour le', de 'für den' / 'am', ar 'في'): 'booked for tomorrow, Friday at 14:00'.",
-   "tomorrow, %@",
-   "amanhã, %@",
-   "amanhã, %@",
-   "día de mañana, %@",
-   "día de mañana, %@",
-   "giorno di domani, %@",
-   "%@ (demain)",
-   "morgigen %@",
-   "yarın, %@",
-   "besok, %@",
-   "कल, %@",
-   "الغد، %@"
-  ],
-  [
    "sendQueue.oneByOne.call",
    "Send one by one, Another way menu; also the link under 'Reminder not sent': call the client.",
    "Call",

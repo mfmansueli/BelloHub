@@ -27,15 +27,7 @@ struct SendQueueMessageTests {
         return item
     }
 
-    @Test("The visit day reads today or tomorrow with its weekday")
-    func visitDay() {
-        #expect(SendQueueMessage.dateText(of: TestClock.date("2026-10-01 16:00"), context: context()) == "today")
-        #expect(SendQueueMessage.dateText(of: TestClock.date("2026-10-02 14:00"), context: context())
-            == "tomorrow, Friday")
-        #expect(SendQueueMessage.dateText(of: TestClock.date("2026-10-05 14:00"), context: context()) == nil)
-    }
-
-    @Test("A late reminder sent on the visit day says today")
+    @Test("A late reminder sent on the visit day fills every value with the visit's date")
     func lateReminder() {
         let text = SendQueueMessage.text(
             for: visitItem(.reminder, start: "2026-10-02 16:00"),
@@ -44,6 +36,7 @@ struct SendQueueMessageTests {
 
         #expect(text.contains("Lia"))
         #expect(!text.contains("{"), "every value is filled")
+        #expect(!text.contains("today"), "the full date, never a word the template cannot take")
     }
 
     @Test("A missed visit and a cancelled one have their own words, with her name and the service")
