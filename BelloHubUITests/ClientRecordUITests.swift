@@ -104,7 +104,7 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
         XCTAssertTrue(app.buttons["visitDetail.careButton"].exists)
         app.tapButton("visitDetail.returnButton")
-        XCTAssertTrue(app.buttons["visitDetail.returnButton"].waitToVanish(timeout: 10), "no new appointment")
+        XCTAssertTrue(app.element("newAppointment.serviceRow").waitToExist(timeout: 10), "no new appointment")
     }
 
     @MainActor
