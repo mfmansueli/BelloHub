@@ -211466,13 +211466,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رسائل للإرسال"
+            "value" : "رسائل بانتظار الإرسال"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nachrichten zum Senden"
+            "value" : "Zu sendende Nachrichten"
           }
         },
         "en" : {
@@ -211514,13 +211514,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "भेजने के लिए संदेश"
+            "value" : "भेजने वाले संदेश"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pesan untuk dikirim"
+            "value" : "Pesan yang perlu dikirim"
           }
         },
         "it" : {
@@ -211598,7 +211598,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quoi proposer, et quand"
+            "value" : "Que proposer, et quand"
           }
         },
         "hi" : {
@@ -211622,13 +211622,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que sugerir, e quando"
+            "value" : "O que sugerir e quando"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que sugerir, e quando"
+            "value" : "O que sugerir e quando"
           }
         },
         "tr" : {
@@ -225773,37 +225773,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "رسائل للإرسال: %lld"
+                  "value" : "رسائل بانتظار الإرسال: %lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "رسائل للإرسال: %lld"
+                  "value" : "رسائل بانتظار الإرسال: %lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "رسائل للإرسال: %lld"
+                  "value" : "رسائل بانتظار الإرسال: %lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "رسائل للإرسال: %lld"
+                  "value" : "رسائل بانتظار الإرسال: %lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "رسائل للإرسال: %lld"
+                  "value" : "رسائل بانتظار الإرسال: %lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "رسائل للإرسال: %lld"
+                  "value" : "رسائل بانتظار الإرسال: %lld"
                 }
               }
             }
@@ -225815,13 +225815,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Nachricht zum Senden"
+                  "value" : "%lld Nachricht wartet auf Versand"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Nachrichten zum Senden"
+                  "value" : "%lld Nachrichten warten auf Versand"
                 }
               }
             }
@@ -225941,13 +225941,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "भेजने के लिए %lld संदेश"
+                  "value" : "%lld संदेश भेजना है"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "भेजने के लिए %lld संदेश"
+                  "value" : "%lld संदेश भेजने हैं"
                 }
               }
             }
@@ -225959,7 +225959,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld pesan untuk dikirim"
+                  "value" : "%lld pesan perlu dikirim"
                 }
               }
             }
@@ -311048,7 +311048,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gerade nichts zu senden. Die nächste: %@."
+            "value" : "Gerade nichts zu senden. Als Nächstes: %@."
           }
         },
         "en" : {
@@ -311558,13 +311558,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados"
+            "value" : "Cuidados pós-atendimento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados"
+            "value" : "Cuidados pós-tratamento"
           }
         },
         "tr" : {
@@ -311696,7 +311696,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Canceló"
+            "value" : "Ha cancelado"
           }
         },
         "es-419" : {
@@ -311726,7 +311726,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membatalkan"
+            "value" : "Dibatalkan"
           }
         },
         "it" : {
@@ -311942,7 +311942,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يعد منذ مدة"
+            "value" : "لم يحضر منذ مدة"
           }
         },
         "de" : {
@@ -311984,7 +311984,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sans retour récent"
+            "value" : "Sans nouvelles depuis un moment"
           }
         },
         "hi" : {
@@ -311996,7 +311996,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lama belum kembali"
+            "value" : "Sudah lama tidak datang"
           }
         },
         "it" : {
@@ -312020,7 +312020,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uzun süredir gelmedi"
+            "value" : "Uzun süredir gelmiyor"
           }
         }
       }
@@ -312218,7 +312218,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zeit wiederzukommen"
+            "value" : "Zeit für den nächsten Besuch"
           }
         },
         "en" : {
@@ -312290,7 +312290,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dönme zamanı"
+            "value" : "Tekrar gelme zamanı"
           }
         }
       }
@@ -312512,13 +312512,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la noche"
+            "value" : "Hoy en la noche"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la noche"
+            "value" : "Hoy en la noche"
           }
         },
         "fr" : {
@@ -312638,13 +312638,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados · %@"
+            "value" : "Cuidados pós-atendimento · %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados · %@"
+            "value" : "Cuidados pós-tratamento · %@"
           }
         },
         "tr" : {
@@ -312866,7 +312866,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Canceló · ofrecer otra hora"
+            "value" : "Ha cancelado · ofrecer otra hora"
           }
         },
         "es-419" : {
@@ -312896,7 +312896,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membatalkan · tawarkan waktu lain"
+            "value" : "Dibatalkan · tawarkan waktu lain"
           }
         },
         "it" : {
@@ -312956,7 +312956,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preguntar qué tal quedó · %@"
+            "value" : "Preguntar qué tal ha quedado · %@"
           }
         },
         "es-419" : {
@@ -313112,7 +313112,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد رقم هاتف في الملف"
+            "value" : "لا يوجد رقم هاتف في السجل"
           }
         },
         "de" : {
@@ -313154,7 +313154,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun téléphone dans la fiche"
+            "value" : "Aucun téléphone dans le dossier"
           }
         },
         "hi" : {
@@ -313172,7 +313172,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessun telefono in scheda"
+            "value" : "Nessun telefono nella scheda"
           }
         },
         "pt-BR" : {
@@ -313190,7 +313190,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtta telefon yok"
+            "value" : "Dosyada telefon yok"
           }
         }
       }
@@ -313292,7 +313292,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يعد منذ مدة"
+            "value" : "لم يحضر منذ مدة"
           }
         },
         "de" : {
@@ -313334,7 +313334,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sans retour récent"
+            "value" : "Sans nouvelles depuis un moment"
           }
         },
         "hi" : {
@@ -313346,7 +313346,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lama belum kembali"
+            "value" : "Sudah lama tidak datang"
           }
         },
         "it" : {
@@ -313370,7 +313370,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uzun süredir gelmedi"
+            "value" : "Uzun süredir gelmiyor"
           }
         }
       }
@@ -313658,7 +313658,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zeit wiederzukommen · %@"
+            "value" : "Zeit für den nächsten Besuch · %@"
           }
         },
         "en" : {
@@ -313730,7 +313730,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dönme zamanı · %@"
+            "value" : "Tekrar gelme zamanı · %@"
           }
         }
       }
@@ -313742,7 +313742,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عيد ميلاد سعيد متأخر يا {name}! أتمنى أن يكون يومك جميلًا. أنا هنا متى احتجت إلى عناية."
+            "value" : "عيد ميلاد سعيد متأخر يا {name}! أتمنى أن يكون يومك قد مضى جميلًا. أنا هنا متى رغبت في بعض العناية."
           }
         },
         "de" : {
@@ -313766,7 +313766,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Feliz cumpleaños con retraso, {name}! Espero que tu día fuera precioso. Cuando quieras cuidarte, aquí estoy."
+            "value" : "¡Feliz cumpleaños con retraso, {name}! Espero que pasaras un día precioso. Cuando quieras cuidarte, aquí estoy."
           }
         },
         "es-419" : {
@@ -313784,7 +313784,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Joyeux anniversaire avec un peu de retard, {name} ! J’espère que votre journée a été belle. Quand vous voulez prendre soin de vous, je suis là."
+            "value" : "Joyeux anniversaire avec un peu de retard, {name} ! J’espère que votre journée a été belle. Quand vous voudrez prendre soin de vous, je serai là."
           }
         },
         "hi" : {
@@ -313880,13 +313880,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते {name}! आपका {service} का समय रद्द हो गया, कोई बात नहीं। क्या आप कोई और समय बुक करना चाहेंगे? {link}"
+            "value" : "नमस्ते {name}! आपकी {service} की अपॉइंटमेंट रद्द हो गई, कोई बात नहीं। क्या आप कोई और समय बुक करना चाहेंगे? {link}"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo {name}! Jadwal {service} Anda dibatalkan, tidak apa-apa. Mau pesan waktu lain? {link}"
+            "value" : "Halo {name}! Jadwal {service} Anda dibatalkan, tidak apa-apa. Mau atur jadwal lain? {link}"
           }
         },
         "it" : {
@@ -313898,7 +313898,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Seu horário de {service} foi cancelado, sem problema. Quer marcar outro horário? {link}"
+            "value" : "Oi, {name}! Seu horário de {service} foi cancelado, sem problema. Quer marcar outro dia? {link}"
           }
         },
         "pt-PT" : {
@@ -314528,7 +314528,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tudo feito por agora"
+            "value" : "Tudo feito por enquanto"
           }
         },
         "pt-PT" : {
@@ -314810,7 +314810,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonra"
+            "value" : "Daha sonra"
           }
         }
       }
@@ -314888,7 +314888,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não enviar mais isto para este cliente"
+            "value" : "Não enviar mais isso para este cliente"
           }
         },
         "pt-PT" : {
@@ -315098,7 +315098,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anders: SMS, Anruf oder kopieren"
+            "value" : "Anders senden: SMS, Anruf oder Kopieren"
           }
         },
         "en" : {
@@ -315854,7 +315854,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Faits aujourd’hui"
+            "value" : "Traités aujourd’hui"
           }
         },
         "hi" : {
@@ -315902,13 +315902,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لاحقًا اليوم"
+            "value" : "في وقت لاحق اليوم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Später heute"
+            "value" : "Später am Tag"
           }
         },
         "en" : {
@@ -316016,25 +316016,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se quedaron pendientes hoy: %lld"
+            "value" : "Hoy se han quedado sin enviar: %lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se quedaron pendientes hoy: %lld"
+            "value" : "Hoy se quedaron sin enviar: %lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se quedaron pendientes hoy: %lld"
+            "value" : "Hoy se quedaron sin enviar: %lld"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Laissés de côté aujourd’hui : %lld"
+            "value" : "Non envoyés aujourd’hui : %lld"
           }
         },
         "hi" : {
@@ -316052,7 +316052,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rimasti indietro oggi: %lld"
+            "value" : "Non inviati oggi: %lld"
           }
         },
         "pt-BR" : {
@@ -316070,7 +316070,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bugün kalanlar: %lld"
+            "value" : "Bugün zamanı geçenler: %lld"
           }
         }
       }
@@ -316352,7 +316352,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الليلة السابقة، الساعة"
+            "value" : "مساء اليوم السابق، الساعة"
           }
         },
         "de" : {
@@ -317552,7 +317552,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verspätet"
+            "value" : "Überfällig"
           }
         },
         "en" : {
@@ -317624,7 +317624,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gecikti"
+            "value" : "Gecikmiş"
           }
         }
       }
@@ -317636,13 +317636,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فُتحت المحادثة %@"
+            "value" : "فُتحت المحادثة الساعة %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat geöffnet %@"
+            "value" : "Chat um %@ geöffnet"
           }
         },
         "en" : {
@@ -317660,19 +317660,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat abierto %@"
+            "value" : "Chat abierto: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat abierto %@"
+            "value" : "Chat abierto: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat abierto %@"
+            "value" : "Chat abierto: %@"
           }
         },
         "fr" : {
@@ -317684,37 +317684,37 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चैट खोली %@"
+            "value" : "%@ बजे चैट खोली"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat dibuka %@"
+            "value" : "Chat dibuka pukul %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chat aperta %@"
+            "value" : "Chat aperta: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conversa aberta %@"
+            "value" : "Conversa aberta: %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conversa aberta %@"
+            "value" : "Conversa aberta: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sohbet açıldı %@"
+            "value" : "Sohbet açıldı: %@"
           }
         }
       }
@@ -318086,7 +318086,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld tane daha sonra"
+            "value" : "Bugün daha sonra %lld tane"
           }
         }
       }
@@ -318104,7 +318104,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld weitere jetzt"
+            "value" : "Jetzt %lld weitere"
           }
         },
         "en" : {
@@ -318194,7 +318194,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "nächste: %@"
+            "value" : "als Nächstes: %@"
           }
         },
         "en" : {
@@ -318332,7 +318332,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk dikirim"
+            "value" : "Perlu dikirim"
           }
         },
         "it" : {
@@ -318614,13 +318614,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta não vai"
+            "value" : "Esta não vai ser enviada"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta não vai"
+            "value" : "Esta não vai ser enviada"
           }
         },
         "tr" : {
@@ -318662,19 +318662,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se ha pasado a más tarde"
+            "value" : "Aplazado para más tarde"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pasó a más tarde"
+            "value" : "Pospuesto para más tarde"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se pasó a más tarde"
+            "value" : "Pospuesto para más tarde"
           }
         },
         "fr" : {
@@ -318692,13 +318692,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dipindah ke nanti"
+            "value" : "Ditunda"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Spostato a più tardi"
+            "value" : "Rimandato a più tardi"
           }
         },
         "pt-BR" : {
