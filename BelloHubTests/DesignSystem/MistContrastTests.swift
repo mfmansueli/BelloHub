@@ -94,6 +94,15 @@ struct MistContrastTests {
         }
     }
 
+    @Test("The arc of a count ring and the edge of a field stay visible on the worst frame", arguments: Appearance.all)
+    func shapes(appearance: Appearance) {
+        let background = worst(meetings(), pair: nil, in: appearance)
+        for (name, color) in [("count ring", Palette.accent), ("field edge", Palette.fieldBorder)] {
+            let ratio = ContrastRatio.between(UIColor(color).resolvedColor(with: appearance.traits), background)
+            #expect(ratio >= 3, "\(name) in \(appearance.testDescription): \(ratio)")
+        }
+    }
+
     @Test("Every dot of a line reads on its worst frame", arguments: Appearance.all)
     func dots(appearance: Appearance) {
         let dots: [TimelineDot] = [

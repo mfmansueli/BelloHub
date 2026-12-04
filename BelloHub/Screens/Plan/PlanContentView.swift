@@ -83,12 +83,13 @@ struct PlanContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, PlanLayout.topPadding(density))
             .padding(.bottom, Spacing.sm)
+            .environment(\.isOnMist, true)
         }
         // The container is the page between the bars (the insets are already outside it).
         .onScrollGeometryChange(for: CGFloat.self) { geometry in geometry.containerSize.height } action: { _, height in
             visibleHeight = height
         }
-        .background(Palette.bg)
+        .background { MistBackdrop() }
         .navigationTitle(Text("plan.title"))
         // The paywall is a sheet: an inline bar, and the headline that explains the limit sits in the content.
         .navigationBarTitleDisplayMode(.inline)
