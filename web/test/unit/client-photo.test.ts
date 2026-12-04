@@ -9,7 +9,7 @@ import type { InboxKey } from '../../src/api/types';
 import { PAYLOAD_LIMITS, paddingUnit } from '../../src/crypto/envelope';
 import { framePlaintext, sealPayload } from '../../src/crypto/seal';
 import { decodeBase64Url } from '../../src/lib/base64url';
-import { AVATAR_SIDE, MAX_AVATAR_BASE64, MAX_AVATAR_BYTES, centreSquare } from '../../src/lib/image';
+import { AVATAR_SIDE, MAX_AVATAR_BASE64, MAX_AVATAR_BYTES, PhotoError, centreSquare, stripJpegMetadata } from '../../src/lib/image';
 import { firstSegment, linkSaysPhotoKnown, rememberPhotoSent, shouldAskForPhoto, slugKey } from '../../src/lib/photoAsk';
 import { openEnvelope } from '../support/open';
 
@@ -45,7 +45,7 @@ function memoryStorage(): Storage & { entries(): [string, string][] } {
     key: (index: number) => [...items.keys()][index] ?? null,
     getItem: (name: string) => items.get(name) ?? null,
     setItem: (name: string, value: string) => {
-      items.set(name, String(value));
+      items.set(name, value);
     },
     removeItem: (name: string) => {
       items.delete(name);
@@ -125,6 +125,36 @@ describe('the centre square', () => {
   });
 });
 
+describe('no metadata in the JPEG', () => {
+  const segment = (marker: number, body: string): number[] => {
+    const bytes = [...new TextEncoder().encode(body)];
+    return [0xff, marker, (bytes.length + 2) >> 8, (bytes.length + 2) & 0xff, ...bytes];
+  };
+  const SCAN = [0xff, 0xda, 0x00, 0x02, 0x11, 0x22, 0x33, 0xff, 0xd9];
+
+  it('drops EXIF, XMP, colour profiles and comments, and keeps the JFIF header and the picture', () => {
+    const jpeg = Uint8Array.from([
+      0xff, 0xd8,
+      ...segment(0xe0, 'JFIF'),
+      ...segment(0xe1, 'Exif GPS 23.5S 46.6W iPhone'),
+      ...segment(0xe2, 'ICC_PROFILE'),
+      ...segment(0xed, 'Photoshop 3.0'),
+      ...segment(0xfe, 'a comment'),
+      ...segment(0xdb, 'quant'),
+      ...SCAN,
+    ]);
+
+    const stripped = stripJpegMetadata(jpeg);
+
+    expect([...stripped]).toEqual([0xff, 0xd8, ...segment(0xe0, 'JFIF'), ...segment(0xdb, 'quant'), ...SCAN]);
+    expect(new TextDecoder('latin1').decode(stripped)).not.toContain('GPS');
+  });
+
+  it('refuses bytes that are not a JPEG', () => {
+    expect(() => stripJpegMetadata(Uint8Array.from([0x89, 0x50, 0x4e, 0x47]))).toThrow(PhotoError);
+  });
+});
+
 describe('asking only once', () => {
   const hashOf = (slug: string): string => createHash('sha256').update(slug).digest('hex').slice(0, 12);
 
@@ -169,15 +199,14 @@ describe('asking only once', () => {
   });
 
   it('still asks when the browser keeps no storage (in-app browsers, private windows)', async () => {
-    const blocked = {
-      ...memoryStorage(),
-      getItem: () => {
+    const blocked = Object.assign(memoryStorage(), {
+      getItem: (): string | null => {
         throw new Error('blocked');
       },
-      setItem: () => {
+      setItem: (): void => {
         throw new Error('blocked');
       },
-    };
+    });
     useStorage(blocked, blocked);
 
     await rememberPhotoSent('maria');

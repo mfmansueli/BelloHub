@@ -59,8 +59,56 @@ export function centreSquare(width: number, height: number): { x: number; y: num
 }
 
 /**
+ * The JPEG without its application segments (APP1 to APP15: EXIF, XMP, colour profiles, Photoshop data) and comments.
+ * A canvas never copies the camera's metadata, but a browser's own encoder may add some of its own (Safari writes an
+ * EXIF block): the photo of herself goes with none at all. APP0 (the plain JFIF header) and the picture stay.
+ */
+export function stripJpegMetadata(bytes: Uint8Array): Uint8Array {
+  if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new PhotoError('unreadable');
+  const kept: Uint8Array[] = [bytes.subarray(0, 2)];
+  let at = 2;
+  while (at + 1 < bytes.length) {
+    if (bytes[at] !== 0xff) throw new PhotoError('unreadable');
+    const marker = bytes[at + 1] ?? 0;
+    // Fill bytes before a marker.
+    if (marker === 0xff) {
+      at += 1;
+      continue;
+    }
+    // Start of scan: the rest is the picture itself.
+    if (marker === 0xda) {
+      kept.push(bytes.subarray(at));
+      break;
+    }
+    if (at + 3 >= bytes.length) throw new PhotoError('unreadable');
+    const end = at + 2 + (((bytes[at + 2] ?? 0) << 8) | (bytes[at + 3] ?? 0));
+    const metadata = (marker >= 0xe1 && marker <= 0xef) || marker === 0xfe;
+    if (!metadata) kept.push(bytes.subarray(at, end));
+    at = end;
+  }
+  const out = new Uint8Array(kept.reduce((total, part) => total + part.length, 0));
+  let offset = 0;
+  for (const part of kept) {
+    out.set(part, offset);
+    offset += part.length;
+  }
+  return out;
+}
+
+function base64ToBytes(base64: string): Uint8Array {
+  return Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
+}
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = '';
+  for (let at = 0; at < bytes.length; at += 0x8000) binary += String.fromCharCode(...bytes.subarray(at, at + 0x8000));
+  return btoa(binary);
+}
+
+/**
  * D177: her photo of herself, as the professional will see it in a circle: the centre square of the picture, drawn at
- * 400 by 400 px and re-encoded as a JPEG of at most 120 KB (no EXIF, no location). Throws a PhotoError.
+ * 400 by 400 px and re-encoded as a JPEG of at most 120 KB, with no metadata at all (no EXIF, no location). Throws a
+ * PhotoError.
  */
 export async function squarePhoto(file: File): Promise<EncodedPhoto> {
   if (file.size > MAX_AVATAR_SOURCE_BYTES) throw new PhotoError('tooBig');
@@ -82,10 +130,10 @@ export async function squarePhoto(file: File): Promise<EncodedPhoto> {
     context.fillRect(0, 0, AVATAR_SIDE, AVATAR_SIDE);
     context.drawImage(decoded.source, square.x, square.y, square.side, square.side, 0, 0, AVATAR_SIDE, AVATAR_SIDE);
     for (const quality of [0.85, 0.75, 0.65, 0.5, 0.4]) {
-      const dataUrl = canvas.toDataURL('image/jpeg', quality);
-      if (!dataUrl.startsWith('data:image/jpeg;base64,')) throw new PhotoError('unreadable');
-      const base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
-      if (base64.length <= MAX_AVATAR_BASE64) return { dataUrl, base64 };
+      const encoded = canvas.toDataURL('image/jpeg', quality);
+      if (!encoded.startsWith('data:image/jpeg;base64,')) throw new PhotoError('unreadable');
+      const base64 = bytesToBase64(stripJpegMetadata(base64ToBytes(encoded.slice(encoded.indexOf(',') + 1))));
+      if (base64.length <= MAX_AVATAR_BASE64) return { dataUrl: `data:image/jpeg;base64,${base64}`, base64 };
     }
     throw new PhotoError('tooBig');
   } finally {

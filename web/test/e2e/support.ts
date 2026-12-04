@@ -241,8 +241,9 @@ export const test = base.extend<Fixtures & Options>({
       const problems: string[] = [];
       const violations: CspViolation[] = [];
       let quirks = 0;
-      // The language, the booking draft (session) and a trusted-device token per page (API.md 5.8 `device`).
-      const storageAllowed: RegExp[] = [/^bh\.lang$/, /^bh\.draft\./, /^bh\.device\./];
+      // The language, the booking draft (session) and a trusted-device token per page (API.md 5.8 `device`), and per page
+      // "a photo was sent" / "her app has her photo" under a hash of the address (D177, lib/photoAsk.ts).
+      const storageAllowed: RegExp[] = [/^bh\.lang$/, /^bh\.draft\./, /^bh\.device\./, /^bh\.photo(Sent|Known)\.[0-9a-f]{12}$/];
       const origin = new URL(baseURL ?? 'http://127.0.0.1:4010').origin;
 
       // Every violation of every page and navigation reaches the test at once (a page that navigated away keeps nothing).
