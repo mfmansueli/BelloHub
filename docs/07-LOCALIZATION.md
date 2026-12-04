@@ -1013,17 +1013,29 @@ these texts; every one stays `needs_review`.
   the client record of the glossary: fr *dossier*, de *Akte*, tr *dosya*, id *berkas*.
 - **Reviewed** has the verb of its chip and, outside en, pt-BR and id, a colon before the day ("today" or a date, so no preposition
   fits): it *controllata*, fr *relue*, de *geprüft*, hi *जाँच हो गई*.
-- **More or fewer points than on a day.** The day has its preposition in en, pt, es, fr and de, so it is always a date, never
-  "yesterday". it and tr put it after a colon in parentheses (*confronto: %@*, *karşılaştırma: %@*). hi *के मुकाबले*: *से* also means
-  "since". Never better or worse.
-- **Changed**, the short filter, agrees with the answers or is a noun: it *Cambiate*, fr *Changées*, es *Cambios*, tr *Değişenler*. hi is
+- **More or fewer points than on a day.** The day is always a date, never "yesterday" (LANG-47). hi *के मुकाबले*: *से* also
+  means "since". Never better or worse.
+- **Changed**, the short filter, agrees with the answers or is a noun (LANG-47). hi is
   *बदले हुए*: *बदला* alone also means revenge.
 - **A short date can end with a dot** (pt-BR and fr *nov.*), so no full stop follows it. it *Scadenza: %@* as in LANG-35.
-- **Read only** has the words of `clientRecord.about.readOnly`, except pt-BR *Só para ver*, the owner's drawing.
 - The drawing says *a cliente*; LANG-01 keeps *o cliente*.
 
 `scripts/check-strings.py` checks *yanıt*, the client record, the pt-PT link and the tr Before. No native person has reviewed these
 texts; every one stays `needs_review`.
+
+**LANG-47: native pass over LANG-46 (translator, decided 2026-12-04).**
+
+- **A noun stands before the date**, so no preposition changes with the number and the day is not read as a number of points: it
+  *rispetto al giorno %@* (*al* changes before 8 and 11), tr *%@ tarihine göre* (the ending is on *tarih*), id *dibanding tanggal %@*,
+  ar *عن يوم %@*. The same points: it *del giorno*, tr *tarihindekiyle*, id *dengan tanggal*, ar *كما في يوم*.
+- **Reviewed keeps its colon** in pt-PT, es, it, fr, de, tr, hi and ar: the day is "today" or a date, and the line is a label.
+- **Changed** is a noun in es *Cambios*, it *Cambiamenti*, fr *Changements*, ar *التغييرات*. it *Cambiate* is also an order; ar *ما تغيّر* is
+  also "did not change".
+- **Compare with** is a title over answers: tr *Karşılaştırılacak yanıt*.
+- **Read only** has one wording in `forms.row.readOnly` and `clientRecord.about.readOnly`: pt-BR *Só para ler*, because *para ver* is the
+  count of answers to see on the same row; es *Solo lectura*, tr *Salt okunur*, hi *सिर्फ़*, as in every other line.
+
+`scripts/check-strings.py` checks the one wording of Read only and the ar filter.
 
 ## 5. Profession catalog
 
