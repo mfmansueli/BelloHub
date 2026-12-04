@@ -57,7 +57,7 @@ struct FormBuilderContentView: View {
         ScrollView {
             StaggeredStack(spacing: Spacing.section) {
                 FormBuilderNotices(viewModel: viewModel)
-                VStack(alignment: .leading, spacing: Spacing.md) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     details
                     introduction
                 }
@@ -84,11 +84,14 @@ struct FormBuilderContentView: View {
         .navigationBarBackButtonHidden()
     }
 
+    /// The title is the page's big serif heading, edited where it is read, as the canvas draws it (FO-06): no box
+    /// and no label over it. VoiceOver still reads "Title" and the words; a missing title is said under it.
     private var details: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            BelloTextField(
-                title: "formBuilder.field.title", text: $viewModel.draft.title,
-                errorMessage: viewModel.hasTitleIssue ? "formBuilder.issue.noTitle" : nil,
+            InlineTitleField(
+                text: $viewModel.draft.title, label: Text("formBuilder.field.title"),
+                prompt: Text("formBuilder.field.title"), font: Typography.screenTitle, showsRule: false,
+                errorMessage: viewModel.hasTitleIssue ? Text("formBuilder.issue.noTitle") : nil,
                 identifier: "formBuilder.titleField"
             )
             if viewModel.isCopy {
@@ -102,12 +105,14 @@ struct FormBuilderContentView: View {
         .onChange(of: viewModel.draft.title) { viewModel.changed() }
     }
 
-    /// What clients read before the questions, under the title as they read it (D163, F5).
+    /// What clients read before the questions, right under the title as they read it (D163, F5; canvas FO-06): plain
+    /// words edited in place, with the prompt saying what goes there while it is empty.
     private var introduction: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            BelloNoteField(
-                title: Text("formBuilder.field.details"), text: $viewModel.draft.details,
-                prompt: "formBuilder.field.details.prompt", identifier: "formBuilder.detailsField"
+            InlineTextField(
+                text: $viewModel.draft.details, label: Text("formBuilder.field.details"),
+                prompt: Text("formBuilder.field.details.prompt"), axis: .vertical, style: .plain,
+                identifier: "formBuilder.detailsField"
             )
             .disabled(viewModel.isReadOnly)
             .onChange(of: viewModel.draft.details) { viewModel.changed() }

@@ -97429,182 +97429,632 @@
         }
       }
     },
-    "clients.empty.message" : {
-      "comment" : "Clients tab empty state.",
+    "clients.empty.add.subtitle" : {
+      "comment" : "Clients tab, empty list: line under the second choice, Add client",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل من يُضاف أو يحجز عبر الإنترنت سيظهر هنا."
+            "value" : "الاسم والهاتف فقط. يكبر السجل مع كل زيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle, die du hinzufügst oder die online buchen, erscheinen hier."
+            "value" : "Nur Name und Telefon. Die Kartei wächst mit jedem Besuch."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Everyone you add, or who books online, will show up here."
+            "value" : "Just a name and phone. The record grows with each visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Everyone you add, or who books online, will show up here."
+            "value" : "Just a name and phone. The record grows with each visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas las personas que añadas, o que reserven en línea, aparecerán aquí."
+            "value" : "Solo nombre y teléfono. La ficha crece con cada visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas las personas que añadas, o que reserven en línea, aparecerán aquí."
+            "value" : "Solo nombre y teléfono. La ficha crece con cada visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todas las personas que añadas, o que reserven en línea, aparecerán aquí."
+            "value" : "Solo nombre y teléfono. La ficha crece con cada visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toutes les personnes que vous ajoutez, ou qui réservent en ligne, apparaîtront ici."
+            "value" : "Juste un nom et un téléphone. La fiche s'enrichit à chaque visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप जिन्हें जोड़ते हैं या जो ऑनलाइन बुकिंग करते हैं, वे सब यहाँ दिखेंगे।"
+            "value" : "बस नाम और फ़ोन। हर विज़िट के साथ रिकॉर्ड बढ़ता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua orang yang kamu tambahkan, atau yang memesan online, akan muncul di sini."
+            "value" : "Cukup nama dan nomor HP. Catatannya bertambah setiap kunjungan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tutte le persone che aggiungi, o che prenotano online, compariranno qui."
+            "value" : "Solo nome e telefono. La scheda cresce a ogni visita."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quem você cadastrar, ou quem agendar online, vai aparecer aqui."
+            "value" : "Só nome e telefone. A ficha cresce a cada visita."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quem registar, ou quem marcar online, vai aparecer aqui."
+            "value" : "Só nome e telefone. A ficha cresce a cada visita."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eklediğiniz veya çevrimiçi randevu alan herkes burada görünecek."
+            "value" : "Sadece ad ve telefon. Kayıt her ziyaretle büyür."
+          }
+        }
+      }
+    },
+    "clients.empty.choose" : {
+      "comment" : "Clients tab, empty list: line under the title, above the card of three ways to start",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختر من أين تبدأ."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wähle, womit du anfängst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose where to start."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choose where to start."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige por dónde empezar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige por dónde empezar."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige por dónde empezar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez par où commencer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चुनें कि कहाँ से शुरू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih dari mana mau mulai."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli da dove iniziare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha por onde começar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha por onde começar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nereden başlayacağınızı seçin."
+          }
+        }
+      }
+    },
+    "clients.empty.footnote" : {
+      "comment" : "Clients tab, empty list: small line under the card of choices, about importing contacts",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نقرأ فقط جهات الاتصال التي تختارها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wir lesen nur die Kontakte, die du auswählst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We only read the contacts you choose."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "We only read the contacts you choose."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo leemos los contactos que elijas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo leemos los contactos que elijas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo leemos los contactos que elijas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nous lisons uniquement les contacts que vous choisissez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हम सिर्फ़ वही कॉन्टैक्ट पढ़ते हैं जो आप चुनते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kami hanya membaca kontak yang kamu pilih."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leggiamo solo i contatti che scegli."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Só lemos os contatos que você escolher."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Só lemos os contactos que escolher."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yalnızca seçtiğiniz kişileri okuruz."
+          }
+        }
+      }
+    },
+    "clients.empty.import.badge" : {
+      "comment" : "Clients tab, empty list: small badge on the Import clients choice, the quickest way to start",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الأسرع"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Am schnellsten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fastest"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fastest"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más rápido"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más rápido"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más rápido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plus rapide"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सबसे तेज़"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Paling cepat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Più veloce"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mais rápido"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mais rápido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En hızlısı"
+          }
+        }
+      }
+    },
+    "clients.empty.import.subtitle" : {
+      "comment" : "Clients tab, empty list: line under the first choice, Import clients",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من جهات اتصال الهاتف أو من جدول بيانات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aus den Kontakten deines Handys oder einer Tabelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your phone's contacts or a spreadsheet"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "From your phone's contacts or a spreadsheet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De los contactos del móvil o de una hoja de cálculo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De los contactos del celular o de una hoja de cálculo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De los contactos del celular o de una hoja de cálculo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Depuis les contacts du téléphone ou un tableur"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन के कॉन्टैक्ट या स्प्रेडशीट से"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dari kontak HP atau spreadsheet"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dai contatti del telefono o da un foglio di calcolo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dos contatos do celular ou de uma planilha"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dos contactos do telemóvel ou de uma folha de cálculo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Telefon rehberinden veya bir tablodan"
+          }
+        }
+      }
+    },
+    "clients.empty.share.subtitle" : {
+      "comment" : "Clients tab, empty list: line under the third choice, Share your link",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من يحجز عبر الرابط يظهر هنا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wer über den Link bucht, erscheint hier."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whoever books through it shows up here."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Whoever books through it shows up here."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quien reserve con el enlace aparece aquí."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quien reserve con el enlace aparece aquí."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quien reserve con el enlace aparece aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les personnes qui réservent via le lien apparaissent ici."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो लिंक से बुकिंग करेगा, वह यहाँ दिखेगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yang memesan lewat tautan muncul di sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chi prenota dal link compare qui."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quem agendar pelo link entra aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quem marcar pelo link aparece aqui."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bağlantıdan randevu alan herkes burada görünür."
           }
         }
       }
     },
     "clients.empty.shareLink" : {
-      "comment" : "Clients tab, empty list: third button, shares her booking link so clients add themselves",
+      "comment" : "Clients tab, empty list: third choice, shares her booking link so clients add themselves",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشاركة رابط الحجز"
+            "value" : "مشاركة رابطك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buchungslink teilen"
+            "value" : "Deinen Link teilen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Share your booking link"
+            "value" : "Share your link"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Share your booking link"
+            "value" : "Share your link"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartir enlace de reserva"
+            "value" : "Compartir tu enlace"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartir enlace de reserva"
+            "value" : "Compartir tu enlace"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartir enlace de reserva"
+            "value" : "Compartir tu enlace"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partager le lien de réservation"
+            "value" : "Partager votre lien"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग लिंक शेयर करें"
+            "value" : "अपना लिंक शेयर करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bagikan tautan pemesanan"
+            "value" : "Bagikan tautanmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condividi il link di prenotazione"
+            "value" : "Condividi il tuo link"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhar link de agendamento"
+            "value" : "Compartilhar seu link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhar link de marcação"
+            "value" : "Partilhar o seu link"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu bağlantısını paylaş"
+            "value" : "Bağlantınızı paylaşın"
           }
         }
       }
@@ -141589,6 +142039,96 @@
         }
       }
     },
+    "formQuestion.howAnswered" : {
+      "comment" : "Question editor: row title that opens the menu of answer types (one choice, several, number, yes or no, free text); the chosen type shows beside it",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طريقة الإجابة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Antwortart"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How it's answered"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "How it's answered"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo se responde"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo se responde"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo se responde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Type de réponse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जवाब का तरीका"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cara menjawab"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Come si risponde"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como responde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como responde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yanıt türü"
+          }
+        }
+      }
+    },
     "formQuestion.issue.noText" : {
       "comment" : "Inline error",
       "extractionState" : "manual",
@@ -164295,96 +164835,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "sürüm %lld"
-          }
-        }
-      }
-    },
-    "forms.intro" : {
-      "comment" : "Mais › Forms: the one line under the title (the title can't say that a form is made once and reused)",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُنشأ مرة واحدة، ويجيب العميل عبر الرابط."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einmal erstellen. Geantwortet wird über den Link."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Build it once. Clients answer with a link."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Build it once. Clients answer with a link."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo creas una vez. El cliente responde por el enlace."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo armas una vez. El cliente responde por el enlace."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo armas una vez. El cliente responde por el enlace."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vous le créez une fois. Le client répond par le lien."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "एक बार बनाएँ। क्लाइंट लिंक से जवाब देते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Buat sekali. Klien menjawab lewat tautan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lo crei una volta. Il cliente risponde dal link."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Você monta uma vez. O cliente responde pelo link."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cria uma vez. O cliente responde pelo link."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bir kez hazırlarsınız. Müşteri bağlantıdan yanıtlar."
           }
         }
       }

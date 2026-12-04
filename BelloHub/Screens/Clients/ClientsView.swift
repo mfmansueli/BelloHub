@@ -86,16 +86,18 @@ struct ClientsView: View {
         !viewModel.isLoading
     }
 
-    /// The empty list is the screen: its block sits in the middle with Add and Import named after her word for them
-    /// (owner, 2026-11-29), so the toolbar keeps only the + while the body offers Import.
+    /// The empty list is the screen: its block sits in the middle with the ways to start as one card of rows (canvas
+    /// Cv-B "CL-02"): Import first, the quickest, then Add, both named after her word for them (owner, 2026-11-29),
+    /// then her booking link. The toolbar keeps only the +.
     private var emptyState: some View {
         EmptyState(
             icon: .clients,
             title: Text(LocalizedStringResource(
                 "clients.empty.title", defaultValue: "No \(termPlural) yet"
             ).localized(in: locale)),
-            message: Text("clients.empty.message"),
-            actions: emptyActions
+            message: Text("clients.empty.choose"),
+            actions: emptyActions,
+            footnote: Text("clients.empty.footnote")
         )
         .accessibilityIdentifier("clients.empty")
         .centeredOnScreen()
@@ -103,15 +105,23 @@ struct ClientsView: View {
 
     private var emptyActions: [EmptyStateAction] {
         var actions: [EmptyStateAction] = [
-            .primary(addClientTitle, id: "clients.empty.addButton", action: onAdd),
-            .secondary(importClientsTitle, id: "clients.empty.importButton", action: onImport)
+            .choice(
+                importClientsTitle, subtitle: Text("clients.empty.import.subtitle"), icon: .download, area: .clients,
+                badge: Text("clients.empty.import.badge"), id: "clients.empty.importButton", action: onImport
+            ),
+            .choice(
+                addClientTitle, subtitle: Text("clients.empty.add.subtitle"), icon: .userPlus, area: .clients,
+                id: "clients.empty.addButton", action: onAdd
+            )
         ]
-        // New clients also come from the link: sharing it is the other way to fill this list.
+        // New clients also come from the link: sharing it is the other way to fill this list. With no link yet there
+        // is nothing to share, so the row waits for one (as the button did, CLI-18).
         if let link = bookingSetup?.setup.slug.map({ BookingLink(slug: $0) }) {
             let sentence = ShareTexts(profile: profile.profile, link: link).shareMessage
-            actions.append(.share(
-                Text("clients.empty.shareLink"), text: ClientLinkMessage(sentence: sentence, url: link.url).text,
-                id: "clients.empty.shareLinkButton"
+            actions.append(.choice(
+                Text("clients.empty.shareLink"), subtitle: Text("clients.empty.share.subtitle"), icon: .link,
+                area: .agenda, id: "clients.empty.shareLinkButton",
+                share: ClientLinkMessage(sentence: sentence, url: link.url).text
             ))
         }
         return actions
@@ -342,7 +352,7 @@ private extension ClientsView {
     }
 
     /// The + alone, as the approved prototype draws it (5C, 5J): Import is the first row of "Add client", a row of
-    /// More, and the empty list's second button.
+    /// More, and the empty list's first choice.
     @ToolbarContentBuilder
     var toolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarTrailing) {
@@ -357,7 +367,7 @@ private extension ClientsView {
         BidiIsolate.wrap(profile.clientTerm.singularText(in: locale))
     }
 
-    /// "Add client", "Add patient": the + and the empty list's first button say what they add.
+    /// "Add client", "Add patient": the + and the empty list's Add row say what they add.
     var addClientTitle: Text {
         // The term is an argument, isolated by the system; the button's spoken label leaves the marks out.
         Text(spoken: LocalizedStringResource("clients.addClient", defaultValue: "Add \(termSingular)"), locale: locale)

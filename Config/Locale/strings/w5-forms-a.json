@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "forms.intro",
-   "Mais › Forms: the one line under the title (the title can't say that a form is made once and reused)",
-   "Build it once. Clients answer with a link.",
-   "Você monta uma vez. O cliente responde pelo link.",
-   "Cria uma vez. O cliente responde pelo link.",
-   "Lo armas una vez. El cliente responde por el enlace.",
-   "Lo creas una vez. El cliente responde por el enlace.",
-   "Lo crei una volta. Il cliente risponde dal link.",
-   "Vous le créez une fois. Le client répond par le lien.",
-   "Einmal erstellen. Geantwortet wird über den Link.",
-   "Bir kez hazırlarsınız. Müşteri bağlantıdan yanıtlar.",
-   "Buat sekali. Klien menjawab lewat tautan.",
-   "एक बार बनाएँ। क्लाइंट लिंक से जवाब देते हैं।",
-   "يُنشأ مرة واحدة، ويجيب العميل عبر الرابط."
-  ],
-  [
    "forms.section.yours",
    "Section header: the forms she made",
    "Your forms",
