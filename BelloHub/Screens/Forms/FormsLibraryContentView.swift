@@ -23,7 +23,7 @@ struct FormsLibraryContentView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.section) {
-                if !viewModel.planEnded { ScreenIntro("forms.intro") }
+                // No intro line over the list: the empty state says once how forms work, as the canvas has it (FO-02).
                 notices
                 toSee
                 if viewModel.isLoading {

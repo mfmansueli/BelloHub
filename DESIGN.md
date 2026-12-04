@@ -351,7 +351,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InsightTile` | Its area's wash (D158), the area's badge with its icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
 | `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
 | `CountRing` | A count out of a total as a ring on the hero, drawing in on appear (Plan's free registrations left) |
-| `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`): the state lays them out itself, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, which float slowly (`EmptyArtDrift`, 5 to 9 s each way, at most 10 pt, resting as every ambient motion; D161 E1), or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
+| `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`, `.choice`): the state lays them out itself, ways to start that each need a line (`.choice`: icon tile, title, line under it, optional badge, a tap or a share) as one `ListCard` of `SettingsRow`s above the buttons, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, which float slowly (`EmptyArtDrift`, 5 to 9 s each way, at most 10 pt, resting as every ambient motion; D161 E1), or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
 | `CenteredScreen` (`.centeredOnScreen()`) + `OpticalCenterLayout` | A screen that is one block (a full-screen empty, missing or error state): the block sits a touch above the middle between the navigation bar and the tab bar (40 % of the free height above it, 60 % below), measured inside the layout by a `containerRelativeFrame` probe as the scroll view's visible height, which is the space between the bars on a tab, a pushed screen, a sheet and the Calendar's day page (never through a `@State`: a `GeometryReader` or `onScrollGeometryChange` feeding one, on the Calendar's day pages, left its toolbar menu dead about one time in three; the safe-area and content insets name the bars again, so subtracting them put the block 80 pt high); `centers: false` is the same container as a plain top-aligned stack, so a screen whose content switches (the Calendar's day page) keeps one scroll view, a notice or intro before it stays on top, and it is a scroll view, so it scrolls at the largest text sizes and keeps pull to refresh. Every full-screen state uses it; an empty state inside a section of a longer screen (Home's clear day, a profile's history or photos, an import list, a search sheet) stays inline |
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar; at the accessibility sizes the title goes under the close button; its foot is `SheetPrimaryBar` (D126) |
 | `belloSheet`, `belloFullScreenCover` (`BelloSheet.swift`, SHEET-1) | The only way to present a sheet or a cover: the sheet's own background is `Palette.bg`, edge to edge; `systemSheet` / `systemFullScreenCover` for the share sheet, Safari and the scanner |
@@ -399,6 +399,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`; at the accessibility sizes the same words and switch go one under the other. One switch element for VoiceOver, named by the words, at every size. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
 | `EditedTextInput` | One-line UIKit text input whose every change goes through the value's own rules, with caret, undo and composition kept (the gaps of SwiftUI's `TextField` are in the file). Only inside a field's box (`PhoneTextBox`) |
 | `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4); `lines` sets how tall it opens and how far it grows |
+| `InlineTitleField` | A title edited where it is read (canvas FO-06, FO-07): serif words with no box (`title` by default, `screenTitle` for the form builder), an optional dashed line under it (`fieldBorder`, rose while typing, coral with an error), the error line under it. VoiceOver reads its label; the prompt shows while it is empty; Return ends the edit |
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
@@ -1178,16 +1179,19 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   reading, reviewing, notes and testing stay. "Your Pro ended" is one notice with See plans.
 - **Builder** (1H to 1L, 1U to 1W, 11B to 11D): a full-screen cover with close, "Draft saved" and Save at the top. What
   she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
-  closing never asks and loses nothing. On the mist (D163, F5): title, description (with one line: the client reads her
-  words as she writes them, nothing is translated), the questions as cards (`FormQuestionCard`: number, how it is
+  closing never asks and loses nothing. On the mist (D163, F5; canvas FO-06): the title as the big serif heading
+  edited in place (`InlineTitleField`, `screenTitle`, no box), the description right under it as plain words edited in
+  place (`InlineTextField` `.plain`), with one line: the client reads her words as she writes them, nothing is
+  translated; the questions as cards (`FormQuestionCard`: number, how it is
   answered, its answers with the points in pink when there is one score), a dashed "Add question"
   (`AddLinkButton(isDashed:)`), the points card with Edit and the ranges on a band (`RangeBand`; off is a toggle), and
   Test in the floating bar. "Reorder" opens a sheet with native drag; a long press has Move up, Move down, Duplicate and
   Delete, also as VoiceOver actions. Save is orange.
   A form with no question says what is missing with the button to fix it; a used form says what saving makes (the next
   version, with how many answers and open links stay as they are).
-- **Question editor**: a native `List` on the mist: question (note field), the answer type as one row with the system's
-  list (`MenuRow`), Required, the answers in one card (`FormOptionRow`: drag handle, the words edited in place with no
+- **Question editor** (canvas FO-07): a native `List` on the mist: the question as a serif title edited in place with a
+  dashed line under it (`InlineTitleField`), one card with "How it's answered" (`MenuRow`, the system menu of the five
+  types) and Required (its hint is the VoiceOver hint), then the answers on the first screen, in one card (`FormOptionRow`: drag handle, the words edited in place with no
   box, the points with − and + at the end of the row; several indicators and large text put the points under the
   words), "Add answer" (link), Delete (`removalDialog`). Swipe deletes an answer; VoiceOver has Delete, Move up and
   Move down as actions.
@@ -2423,9 +2427,10 @@ list, Reschedule not found, booking and reschedule requests that are gone, the r
 "missing" and error states, the camera unavailable or denied, the storage screen, the photo viewers and the Calendar's day
 off with nothing booked (under the day header; its `EmptyState` uses the neutral artwork, a day off being neither good nor
 bad news, with "Book anyway" secondary and "Change working days" tertiary). Services keeps its
-empty state inline, above the add-ons and products rows, with the mist behind the screen while it is empty. The Clients empty list offers "Add client" (primary), "Import
-clients" (secondary, same width) with her term, then "Share your booking link"; while it is empty the toolbar shows only
-the +.
+empty state inline, above the add-ons and products rows, with the mist behind the screen while it is empty. The Clients empty list (canvas Cv-B "CL-02") offers its ways to
+start as one card of rows (`EmptyStateAction.choice`, drawn as `SettingsRow`s): "Import clients" with the "Fastest"
+badge, "Add client" (both with her term), then "Share your link" when she has a booking link; under the card, "We only
+read the contacts you choose." While it is empty the toolbar shows only the +.
 The treatment flow, record history, incident and export define their own states (failed, missing, empty, saved). The Locked screen has an error state (`InlineNotice`): the face did not match, or this
 phone has no key for her records. A vault that cannot be opened shows `StorageUnavailableView` and never offers to
 erase anything. Each screen that loads data defines all three before it ships: a loading

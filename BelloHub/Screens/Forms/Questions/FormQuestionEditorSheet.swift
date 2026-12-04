@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// One question: what it asks, the answer type, the answers with the points each adds, and whether it must be
-/// answered. What she writes is kept with the form's draft as she goes. A native `List`, for dragging the answers by
-/// their handle and swiping one away; named actions have the same steps without a drag.
+/// One question, as the canvas draws it (FO-07): what it asks as a big serif title edited in place, then one card with
+/// how it is answered (a native menu) and whether it must be answered, then the answers with the points each adds, all
+/// on the first screen. What she writes is kept with the form's draft as she goes. A native `List`, for dragging the
+/// answers by their handle and swiping one away; named actions have the same steps without a drag.
 struct FormQuestionEditorSheet: View {
     let number: Int?
     let scoresPoints: Bool
@@ -57,10 +58,8 @@ struct FormQuestionEditorSheet: View {
                 }
                 Section {
                     kindChoice
-                        .listRowBackground(Color.clear)
-                        .listRowInsets(Self.clearInsets)
+                    required
                 }
-                Section { required }
                 answers
                 if onDelete != nil {
                     Section {
@@ -92,23 +91,31 @@ struct FormQuestionEditorSheet: View {
     /// first letter.
     private static let clearInsets = EdgeInsets(top: Spacing.lg, leading: 0, bottom: Spacing.lg, trailing: 0)
 
-    /// How it is answered, as the list with a check every choice of the records uses (D167).
+    /// How it is answered: one row with the chosen type that opens the system menu of the five (canvas FO-07). The
+    /// whole list of types on the page pushed the answers off the first screen.
     private var kindChoice: some View {
-        OptionCheckList(
-            title: Text("formQuestion.field.kind"), options: FormsWording.kinds.map(\.rawValue),
-            isSelected: { question.kind.rawValue == $0 },
-            label: { raw in FormQuestionKind(rawValue: raw).map { FormsWording.kind($0).resolved(in: locale) } ?? "" },
-            identifier: { "formQuestion.kind.\($0)" },
-            onTap: chooseKind
-        )
-        .accessibilityElement(children: .contain)
+        MenuRow(
+            title: "formQuestion.howAnswered", selection: kind,
+            value: FormsWording.kind(question.kind).resolved(in: locale), minHeight: 52
+        ) {
+            ForEach(FormsWording.kinds, id: \.self) { kind in
+                Text(FormsWording.kind(kind)).tag(kind)
+            }
+        }
+        .padding(.horizontal, Spacing.md)
+        .listRowBackground(Palette.surface)
+        .listRowInsets(EdgeInsets())
         .accessibilityIdentifier("formQuestion.kind")
     }
 
-    /// Always one answer type: tapping the chosen one changes nothing.
-    private func chooseKind(_ raw: String) {
-        guard let kind = FormQuestionKind(rawValue: raw), kind != question.kind else { return }
-        question = CustomFormRules.withKind(kind, question)
+    /// Always one answer type: choosing the one it has changes nothing.
+    private var kind: Binding<FormQuestionKind> {
+        Binding {
+            question.kind
+        } set: { kind in
+            guard kind != question.kind else { return }
+            question = CustomFormRules.withKind(kind, question)
+        }
     }
 
     @ToolbarContentBuilder
@@ -127,14 +134,15 @@ struct FormQuestionEditorSheet: View {
         }
     }
 
+    /// What it asks, as the client will read it: a serif title edited where it stands. VoiceOver reads "Question";
+    /// a missing text is said under it.
     private var text: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            BelloNoteField(
-                title: Text("formQuestion.field.text"), text: $question.text,
-                prompt: "formQuestion.field.text.prompt", lines: 1...8, identifier: "formQuestion.textField"
-            )
-            if problem == .noText { issueLine(.noText) }
-        }
+        InlineTitleField(
+            text: $question.text, label: Text("formQuestion.field.text"),
+            prompt: Text("formQuestion.field.text.prompt"),
+            errorMessage: problem == .noText ? Text(FormsWording.issue(.noText)) : nil,
+            identifier: "formQuestion.textField"
+        )
     }
 
     private var counts: Bool { scoresPoints && question.kind.canScore }
@@ -212,12 +220,13 @@ struct FormQuestionEditorSheet: View {
         }
     }
 
+    /// The canvas shows the switch with its name alone; what it does stays as the VoiceOver hint.
     private var required: some View {
         ToggleRow(
             title: LocalizedStringResource("formQuestion.required").resolved(in: locale),
-            subtitle: LocalizedStringResource("formQuestion.required.hint").resolved(in: locale),
             isOn: $question.isRequired, identifier: "formQuestion.required"
         )
+        .accessibilityHint(Text("formQuestion.required.hint"))
         .listRowBackground(Palette.surface)
         .listRowInsets(EdgeInsets())
     }

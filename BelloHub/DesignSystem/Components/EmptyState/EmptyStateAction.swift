@@ -15,6 +15,9 @@ struct EmptyStateAction: Identifiable {
         case primary
         case secondary
         case tertiary
+        /// A row of the card of ways to start (the empty Clients list, canvas Cv-B "CL-02"): an icon tile, the title,
+        /// a line under it and, for the quickest way, a badge. The card sits above the buttons.
+        case choice
     }
 
     enum Kind {
@@ -29,14 +32,29 @@ struct EmptyStateAction: Identifiable {
     let identifier: String
     var isLoading = false
     let kind: Kind
+    /// A choice row's line under the title, its tile's area and its badge ("Fastest").
+    var subtitle: Text?
+    var area: IconTile.Area = .rest
+    var badge: Text?
 
     var id: String { identifier }
 
-    /// The glass buttons (every primary, then every secondary) and the tertiary ones under them, each level in the
-    /// host's order: a host that lists Import before Add still gets Add on top.
-    static func arranged(_ actions: [EmptyStateAction]) -> (glass: [EmptyStateAction], tertiary: [EmptyStateAction]) {
-        let glass = actions.filter { $0.level == .primary } + actions.filter { $0.level == .secondary }
-        return (glass, actions.filter { $0.level == .tertiary })
+    /// The card of choices (in the host's order: the canvas puts the quickest first), the glass buttons (every
+    /// primary, then every secondary) and the tertiary ones under them, each level in the host's order: a host that
+    /// lists Import before Add still gets Add on top.
+    static func arranged(_ actions: [EmptyStateAction]) -> Arrangement {
+        Arrangement(
+            choices: actions.filter { $0.level == .choice },
+            glass: actions.filter { $0.level == .primary } + actions.filter { $0.level == .secondary },
+            tertiary: actions.filter { $0.level == .tertiary }
+        )
+    }
+
+    /// Where each action goes in the state, top to bottom.
+    struct Arrangement {
+        let choices: [EmptyStateAction]
+        let glass: [EmptyStateAction]
+        let tertiary: [EmptyStateAction]
     }
 
     static func primary(
@@ -57,6 +75,17 @@ struct EmptyStateAction: Identifiable {
         _ title: Text, icon: Icon? = nil, id: String, action: @escaping () -> Void
     ) -> EmptyStateAction {
         EmptyStateAction(level: .tertiary, title: title, icon: icon, identifier: id, kind: .perform(action))
+    }
+
+    /// A row of the card of ways to start; `share` makes it open the system share sheet with that text.
+    static func choice(
+        _ title: Text, subtitle: Text, icon: Icon, area: IconTile.Area, badge: Text? = nil, id: String,
+        share: String? = nil, action: @escaping () -> Void = {}
+    ) -> EmptyStateAction {
+        EmptyStateAction(
+            level: .choice, title: title, icon: icon, identifier: id,
+            kind: share.map { .share($0) } ?? .perform(action), subtitle: subtitle, area: area, badge: badge
+        )
     }
 
     /// A tertiary action that shares `text` through the system sheet.

@@ -36,10 +36,8 @@ extension PrototypeShotsUITests {
             screen.shot("FO-06", "formBuilder.titleField")
             screen.tap("formBuilder.question.1")
             screen.shot("FO-07", "formQuestion.textField")
-            screen.shot("FO-24", bringing: "formQuestion.kind.text")
-            // The kind it already has: nothing changes.
-            screen.tap("formQuestion.kind.single")
-            screen.strayed()
+            // How it is answered is one row that opens the system menu of the five types.
+            screen.peek("FO-24", "formQuestion.kind")
             screen.tap("formQuestion.close")
             _ = screen.app.buttons["formQuestion.close"].waitToVanish(timeout: 5)
             let indicator = screen.app.button(withPrefix: "formBuilder.indicator.")

@@ -10,7 +10,9 @@ import SwiftUI
 ///
 /// The state owns its buttons (`EmptyStateAction`): primary first, then secondary, each at the full content width with
 /// 12 pt between them, and the tertiary text actions under them, so no host stacks its own buttons beside a state and
-/// every empty state in the app lines up the same way. An optional footnote (an address she can copy) closes the block.
+/// every empty state in the app lines up the same way. Ways to start that each need a line of their own (the empty
+/// Clients list) are `.choice` actions: one card of rows above the buttons, as the canvas draws them. An optional
+/// footnote (an address she can copy, what is read from the contacts) closes the block.
 /// When the state is the whole screen, the host puts it in `CenteredScreen` (`.centeredOnScreen()`).
 struct EmptyState: View {
     /// What sits above the title.
@@ -92,6 +94,13 @@ struct EmptyState: View {
     private var actionStack: some View {
         let arranged = EmptyStateAction.arranged(actions)
         return VStack(spacing: 0) {
+            if !arranged.choices.isEmpty {
+                ListCard(dividerInset: Self.choiceDividerInset) {
+                    ForEach(arranged.choices) { choice($0) }
+                }
+                .environment(\.isOnMist, false)
+                .padding(.bottom, arranged.glass.isEmpty ? 0 : Spacing.row)
+            }
             VStack(spacing: Spacing.row) {
                 ForEach(arranged.glass) { button($0) }
             }
@@ -122,6 +131,25 @@ struct EmptyState: View {
         .accessibilityIdentifier(action.identifier)
     }
 
+    /// The line between choices starts under the words, past the tile, as in a settings list.
+    private static let choiceDividerInset = Spacing.md + IconTile.side + Spacing.row
+
+    @ViewBuilder
+    private func choice(_ action: EmptyStateAction) -> some View {
+        let row = SettingsRow(
+            icon: action.icon ?? .forward, area: action.area, title: action.title, subtitle: action.subtitle,
+            badge: action.badge, showsChevron: true
+        )
+        Group {
+            switch action.kind {
+            case .perform(let run): Button(action: run) { row }
+            case .share(let text): ShareLink(item: text) { row }
+            }
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityIdentifier(action.identifier)
+    }
+
     @ViewBuilder
     private func label(_ action: EmptyStateAction) -> some View {
         if let icon = action.icon {
@@ -135,7 +163,7 @@ struct EmptyState: View {
         switch level {
         case .primary: .belloPrimary
         case .secondary: .belloSecondary
-        case .tertiary: .belloTertiary
+        case .tertiary, .choice: .belloTertiary
         }
     }
 }
