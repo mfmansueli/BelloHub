@@ -57,6 +57,7 @@ about 4 h.
 | `testOtherClients` | CL, FC (other clients) | 3, guess |
 | `testSetupServices` | EN (services, the nine lists of two countries) | 14, guess |
 | `testVisitForm` | RA | 24, guess |
+| `servicos-2026-12/` | Services by category, options per area or length, and packages, in the app and on the booking page | https://claude.ai/artifact/CdkmyXcCFXv9Qa9TZZ8fy9 | 2026-12-05 | Waiting for the owner |
 
 A guess is the time before the scrolling, times 2 to 3 (what the four measured ones took).
 
