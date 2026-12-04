@@ -51,7 +51,7 @@ extension XCUIApplication {
     @MainActor
     func showFormLinks(file: StaticString = #filePath, line: UInt = #line) {
         tapButton("formAnswers.filter", file: file, line: line)
-        tapButton("formAnswers.filter.links", file: file, line: line)
+        filterChoice("formAnswers.filter.links", at: 2).tap()
         XCTAssertTrue(
             button(withPrefix: "formLinks.row.").waitToExist(timeout: 10), "no links", file: file, line: line
         )

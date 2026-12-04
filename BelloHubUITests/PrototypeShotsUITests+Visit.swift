@@ -32,8 +32,18 @@ extension PrototypeShotsUITests {
             screen.app.openVisitRow("esthetician.skinCondition")
             let add = screen.app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch
             guard screen.app.scrollUntilExists(add, limit: 8) else { return screen.miss("RA-09: no new option") }
+            screen.strayed()
+            screen.shot("RA-40", add, named: "the open field")
             screen.tap(add, named: "new option")
             screen.shot("RA-09", "optionAdd.field")
+        }
+        walkVisit { screen in
+            screen.app.openVisitRow("notes")
+            screen.strayed()
+            screen.shot("RA-39", "visitWriting.doneButton")
+        }
+        walk(Self.treatmentFlow + ["-uiAskService"]) { screen in
+            screen.shot("RA-42", "visitForm.service.0", timeout: 30)
         }
     }
 
@@ -45,6 +55,9 @@ extension PrototypeShotsUITests {
             screen.strayed()
             screen.tap("treatmentFlow.form.saveButton")
             screen.shot("RA-10", "treatmentFlow.saved", timeout: 15)
+            screen.app.openSavedSummary()
+            screen.strayed()
+            screen.shot("RA-41", "treatmentFlow.saved.summary.notes")
         }
     }
 

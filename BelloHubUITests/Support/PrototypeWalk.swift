@@ -123,7 +123,7 @@ final class PrototypeWalk {
     func tap(_ element: XCUIElement, named name: String) -> Bool {
         guard element.waitToExist(timeout: 2) else { return lose("no \(name) to tap") }
         app.dismissKeyboard()
-        if !element.isHittable { app.scrollAboveBottomBar(element) }
+        if !element.isHittable || isCutBelow(element) { app.scrollAboveBottomBar(element) }
         _ = element.waitToBeEnabled(timeout: 5)
         if element.isHittable {
             touched(element)
@@ -146,8 +146,10 @@ final class PrototypeWalk {
             format: "identifier == %@ AND (elementType == %d OR elementType == %d)", identifier,
             XCUIElement.ElementType.textField.rawValue, XCUIElement.ElementType.textView.rawValue
         )).firstMatch
-        guard field.waitToExist(timeout: 5) || app.scrollUntilExists(field, limit: 6) else {
-            return lose("no field \(identifier)")
+        if !field.waitToExist(timeout: 5) {
+            // A drag that starts on the keyboard moves nothing, and a list builds no row under it.
+            app.dismissKeyboard()
+            guard app.scrollUntilExists(field, limit: 6) else { return lose("no field \(identifier)") }
         }
         if !field.isHittable { app.scrollAboveBottomBar(field) }
         guard field.isHittable else { return lose("field \(identifier) is not on the screen") }
@@ -324,5 +326,15 @@ final class PrototypeWalk {
 
     func tree() -> [PrototypeNode]? {
         try? PrototypeNode.all(in: app.snapshot())
+    }
+}
+
+// MARK: - Helpers
+
+extension PrototypeWalk {
+    /// A row that goes on below the screen says it can be tapped, and the tap lands on the bar that floats there.
+    private func isCutBelow(_ element: XCUIElement) -> Bool {
+        let frame = element.frame, screen = app.windows.firstMatch.frame
+        return frame.maxY > screen.maxY && frame.height < screen.height / 2
     }
 }

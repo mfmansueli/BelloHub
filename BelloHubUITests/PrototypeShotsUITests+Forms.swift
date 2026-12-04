@@ -54,6 +54,7 @@ extension PrototypeShotsUITests {
                 screen.miss("FO-08 and FO-09: the template has no points")
             }
             screen.tap("formBuilder.test")
+            screen.shot("FO-89", "formTest.intro.title")
             screen.tap("formTest.start")
             screen.shot("FO-10", "formTest.question")
         }

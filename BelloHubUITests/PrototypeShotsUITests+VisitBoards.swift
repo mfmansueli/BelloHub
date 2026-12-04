@@ -31,6 +31,7 @@ extension PrototypeShotsUITests {
         }
         walkDayForm { screen in
             screen.tap("treatmentFlow.register.menu")
+            screen.shot("RA-38", "treatmentFlow.form.chooseReuseButton")
             screen.tap("treatmentFlow.form.chooseReuseButton")
             screen.shot("RA-27", prefix: "reuseVisit.part.")
         }
@@ -60,6 +61,7 @@ extension PrototypeShotsUITests {
             screen.tap("rememberAlways.undo")
             screen.shot("RA-33", "toast.message.done")
             screen.tap("rememberAlways.all")
+            screen.shot("RA-37", "rememberAlways.sheet")
             screen.tap("rememberAlways.write")
             screen.type("Ácido mandélico arde um pouco. Avisar antes.", "rememberWrite.field")
             screen.shot("RA-34", "rememberWrite.save")

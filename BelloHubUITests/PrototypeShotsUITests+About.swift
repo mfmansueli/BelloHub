@@ -28,7 +28,7 @@ extension PrototypeShotsUITests {
             guard openPerson("Renata", screen) else { return }
             showSection(screen, 2)
             screen.strayed()
-            screen.shot("FC-80", bringing: "clientProfile.knowledge.header")
+            screen.shot("FC-80", bringing: "clientRecord.about.add")
         }
         walkDay("fieldOff") { screen in
             guard openPerson("Marina", screen) else { return }
@@ -103,6 +103,7 @@ extension PrototypeShotsUITests {
             guard openPerson("Marina", screen) else { return }
             showSection(screen, 2)
             screen.tap("clientRecord.about.add")
+            if shots { screen.shot("FC-94", "clientRecord.remember.newField") }
             guard screen.tap("clientRecord.remember.newField") else { return }
             fillChoice(Self.field, Self.choices, screen)
             if shots {

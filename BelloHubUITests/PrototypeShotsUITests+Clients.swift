@@ -11,11 +11,12 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tab(1)
             screen.shot("CL-01", prefix: "clients.row.")
-            screen.menu("clients.filter.dueToReturn", "Para retorno", from: "clients.filters")
+            screen.peek("CL-40", "clients.filters")
+            screen.filter("clients.filter.dueToReturn", at: 2, in: "clients.filters")
             screen.shot("CL-25", "clients.filters")
-            screen.menu("clients.filter.cancelsOften", "Cancela muito", from: "clients.filters")
+            screen.filter("clients.filter.cancelsOften", at: 3, in: "clients.filters")
             screen.shot("CL-26", "clients.filters")
-            screen.menu("clients.filter.all", "Todos", from: "clients.filters")
+            screen.filter("clients.filter.all", at: 0, in: "clients.filters")
             screen.waits("clients.list")
             screen.strayed()
             let row = screen.app.clientRows.firstMatch

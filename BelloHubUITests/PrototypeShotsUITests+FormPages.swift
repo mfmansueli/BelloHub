@@ -35,6 +35,8 @@ extension PrototypeShotsUITests {
             screen.waits("formBuilder.titleField")
             guard screen.hold(screen.app.buttons["formBuilder.question.1"], named: "question 1") else { return }
             screen.shot("FO-51", "formBuilder.deleteQuestion")
+            // The menu of FO-51 lies over the page's own button.
+            screen.closeMenu()
             screen.tap("formBuilder.reorder")
             screen.shot("FO-52", "formOrder.done")
             screen.tap("formOrder.done")
@@ -50,14 +52,13 @@ extension PrototypeShotsUITests {
             screen.tap("formPage.menu")
             screen.shot("FO-36", "forms.action.archive")
             screen.tap("forms.action.archive")
-            screen.shot("FO-37", "formPage.archived")
-            screen.shot("FO-84", "formPage.restore")
+            screen.shot("FO-37", "formPage.restore")
             screen.back()
             screen.tap("forms.archivedLink")
             let restore = "forms.archived.restore.\(XCUIApplication.boardFormID)"
             screen.shot("FO-38", restore)
             screen.tap(restore)
-            screen.waits("forms.archived.empty")
+            _ = screen.app.element(restore).waitToVanish(timeout: 8)
             screen.back()
             screen.shot("FO-39", "forms.form.\(XCUIApplication.boardFormID)")
         }
@@ -70,9 +71,8 @@ extension PrototypeShotsUITests {
 
     func walkFormAnswersAndLinks() {
         walkFormPage { screen in
-            screen.shot("FO-40", "formPage.line")
-            screen.tap("formAnswers.filter")
-            screen.tap("formAnswers.filter.toSee")
+            screen.peek("FO-88", "formAnswers.filter")
+            screen.filter("formAnswers.filter.toSee", at: 1, in: "formAnswers.filter")
             screen.shot("FO-83", "formPage.line")
         }
         walkFormPage { screen in
@@ -88,6 +88,7 @@ extension PrototypeShotsUITests {
                 _ = screen.app.element("formLink.status").waitToVanish(timeout: 5)
             }
             guard openFormLink(of: "Carla Souza", screen) else { return }
+            screen.peek("FO-93", "formLink.menu")
             screen.app.askToTurnOffFormLink()
             screen.shot("FO-46", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
@@ -161,6 +162,7 @@ extension PrototypeShotsUITests {
                 screen.tap("formTest.continue")
             }
             screen.tap("formTest.continue")
+            screen.shot("FO-90", "formTest.review.title")
             screen.tap("formTest.seeResult")
             screen.shot("FO-59", "formTest.result")
         }

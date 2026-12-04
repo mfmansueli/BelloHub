@@ -12,8 +12,11 @@ extension PrototypeShotsUITests {
             guard signIn(screen) else { return }
             screen.shot("EN-05", "onboarding.about.title")
             screen.tap("onboarding.about.whatsAppField.countryMenu")
-            screen.shot("EN-41", screen.app.collectionViews.firstMatch, named: "countries")
-            screen.closeMenu()
+            screen.shot("EN-41", "onboarding.about.whatsAppField.countryList.list")
+            screen.strayed()
+            screen.tap("onboarding.about.whatsAppField.countryList.closeButton")
+            _ = screen.app.element("onboarding.about.whatsAppField.countryList.list").waitToVanish(timeout: 5)
+            screen.strayed()
             screen.waits("onboarding.backButton")
             screen.tap("onboarding.backButton")
             screen.shot("EN-07", "onboarding.leaveConfirmButton")

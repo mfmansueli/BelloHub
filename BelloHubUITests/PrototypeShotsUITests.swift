@@ -167,6 +167,7 @@ class PrototypeShotsUITests: XCTestCase {
     func testFormAnswers() {
         walkFormNews()
         walkFormReview()
+        walkFormReviewFilter()
         walkFormReviewStates()
         walkFormRemember()
         walkFormRememberStates()
