@@ -64,11 +64,11 @@ struct SendQueueWordingTests {
         queue.laterToday = [item(.reminder, due: "2026-10-01 18:00")]
         let summary = wording.summary(queue, shown: 3) ?? ""
 
-        #expect(summary.hasPrefix("2 more now · 1 later today · next at "))
+        #expect(summary.hasPrefix("2 more now · 1 later today · next: "))
         #expect(wording.summary(SendQueue(now: Array(queue.now.prefix(3))), shown: 3) == nil)
 
         let calm = SendQueue(laterToday: queue.laterToday)
-        #expect(wording.calm(calm).hasPrefix("Nothing to send now. The next one at "))
+        #expect(wording.calm(calm).hasPrefix("Nothing to send now. Next: "))
         #expect(wording.calm(.empty) == "Nothing to send now.")
     }
 }

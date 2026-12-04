@@ -76,7 +76,7 @@ book, visits to close and records - ✅
 | To send (D176): Send one by one | the one-by-one sheet, the messages due now with a phone | yes | 🔧 flow/send-queue | At the top; "To reach out" went |
 | To send: a row's Send / SMS | the one-by-one sheet, starting on that message | yes | 🔧 flow/send-queue | At most 3 rows |
 | To send: a row's Add (no phone) | the client's edit sheet | yes | 🔧 flow/send-queue | Skipped by one by one |
-| To send: See all, the line for the rest, the calm line | See all (2.4a) | yes | 🔧 flow/send-queue | "Nothing to send now. The next one at 17:30." |
+| To send: See all, the line for the rest, the calm line | See all (2.4a) | yes | 🔧 flow/send-queue | "Nothing to send now. Next: 17:30." |
 | Updates header | (header only) | n/a | 🔧 flow/send-queue | Over the alerts as they were, only when To send shows |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
 States: loading skeletons; error with retry; empty "No alerts / Booking requests and reminders will show up here." (no

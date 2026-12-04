@@ -1333,8 +1333,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Alerts in two parts.** On top, "To send" (`SendQueueAlertsSection`): a `SectionHeader` with "See all"
   (`alerts.sendQueue`, `alerts.sendQueue.seeAll`), the screen's one primary button "Send one by one" with the count
   (`sendQueue.sendOneByOne`, `.belloPrimary`), at most 3 rows in a `ListCard`, then one quiet line for the rest
-  ("2 more now · 2 later today · next at 17:30", `alerts.sendQueue.more`). With nothing due now it is one calm line
-  ("Nothing to send now. The next one at 17:30.", `alerts.sendQueue.calm`). Below, an "Updates" header
+  ("2 more now · 2 later today · next: 17:30", `alerts.sendQueue.more`). With nothing due now it is one calm line
+  ("Nothing to send now. Next: 17:30.", `alerts.sendQueue.calm`). Below, an "Updates" header
   (`alerts.section.notices`) over the alert sections as they were. The "To reach out" row is gone.
 - **`SendQueueRow`** (`Screens/Shared/SendQueue/Rows`): a `PersonRow` with the client's picture and name, one line of
   why ("Reminder · tomorrow, 14:00"; "No phone on file"), a small status ("Late" in amber, "Waiting for 5 days",

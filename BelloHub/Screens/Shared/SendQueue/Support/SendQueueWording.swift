@@ -36,20 +36,20 @@ struct SendQueueWording {
             let when = item.visitStart.map(visitMoment) ?? ""
             resource = LocalizedStringResource("sendQueue.line.reminder", defaultValue: "Reminder · \(when)")
         case .aftercare:
-            resource = LocalizedStringResource("sendQueue.line.aftercare", defaultValue: "Aftercare after \(service)")
+            resource = LocalizedStringResource("sendQueue.line.aftercare", defaultValue: "Aftercare · \(service)")
         case .howDidItGo:
-            resource = LocalizedStringResource("sendQueue.line.howDidItGo", defaultValue: "Ask how \(service) went")
+            resource = LocalizedStringResource("sendQueue.line.howDidItGo", defaultValue: "Ask how it went · \(service)")
         case .reactionFollowUp:
             resource = LocalizedStringResource("sendQueue.line.reaction", defaultValue: "Check in after a reaction")
         case .returnDue: resource = returnLine(item, service: service)
         case .notBack: resource = LocalizedStringResource("sendQueue.line.notBack", defaultValue: "Not back in a while")
         case .noShow:
             resource = LocalizedStringResource(
-                "sendQueue.line.noShow", defaultValue: "Missed the visit · offer another day"
+                "sendQueue.line.noShow", defaultValue: "Missed visit · offer another day"
             )
         case .cancelled:
             resource = LocalizedStringResource(
-                "sendQueue.line.cancelled", defaultValue: "Canceled · offer another time"
+                "sendQueue.line.cancelled", defaultValue: "Canceled visit · offer another time"
             )
         case .birthday:
             resource = item.isBelated(now: now, calendar: calendar)
@@ -78,7 +78,7 @@ struct SendQueueWording {
             .resolved(in: locale)
     }
 
-    /// Alerts' line under its rows: "2 more now · 2 later today · next at 17:30"; nil when there is nothing more.
+    /// Alerts' line under its rows: "2 more now · 2 later today · next: 17:30"; nil when there is nothing more.
     func summary(_ queue: SendQueue, shown: Int) -> String? {
         let moreNow = max(0, queue.now.count - shown)
         var parts: [String] = []
@@ -93,13 +93,13 @@ struct SendQueueWording {
         }
         if let next = queue.next, !parts.isEmpty {
             let time = nextMoment(next.due)
-            parts.append(LocalizedStringResource("sendQueue.summary.nextAt", defaultValue: "next at \(time)")
+            parts.append(LocalizedStringResource("sendQueue.summary.nextAt", defaultValue: "next: \(time)")
                 .resolved(in: locale))
         }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    /// The one line when nothing is due now: "Nothing to send now. The next one at 17:30."
+    /// The one line when nothing is due now: "Nothing to send now. Next: 17:30."
     func calm(_ queue: SendQueue) -> String {
         guard let next = queue.next else {
             return LocalizedStringResource("sendQueue.calm.none", defaultValue: "Nothing to send now.")
@@ -107,7 +107,7 @@ struct SendQueueWording {
         }
         let time = nextMoment(next.due)
         return LocalizedStringResource(
-            "sendQueue.calm.next", defaultValue: "Nothing to send now. The next one at \(time)."
+            "sendQueue.calm.next", defaultValue: "Nothing to send now. Next: \(time)."
         ).resolved(in: locale)
     }
 

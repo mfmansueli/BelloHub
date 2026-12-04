@@ -69,7 +69,7 @@ final class SendQueueViewModel {
     func notSent(_ item: SendQueueItem) {
         source.queue.markNotSent(item.occurrences)
         toasts?.show(String(interface: LocalizedStringResource(
-            "sendQueue.toast.backInQueue", defaultValue: "Back in the list to send"
+            "sendQueue.toast.backInQueue", defaultValue: "Back in the list"
         )))
     }
 

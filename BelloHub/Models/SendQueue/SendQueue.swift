@@ -24,7 +24,7 @@ struct SendQueue: Equatable, Sendable {
     /// What "Send one by one" walks: the messages due now that have a number.
     var oneByOne: [SendQueueItem] { now.filter(\.hasPhone) }
 
-    /// The next message that is not due yet, for "The next one at 17:30".
+    /// The next message that is not due yet, for "Next: 17:30".
     var next: SendQueueItem? {
         (laterToday + upcoming).min { $0.due < $1.due }
     }
