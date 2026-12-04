@@ -92,16 +92,16 @@ copywriter on 2026-12-04. No native person has read them (`needs_review`).
 - `visitForm.section.profession`
 - `visitForm.section.result`
 
-# The forms: words to review (D163, delivery 2)
+# The forms: words (D163, delivery 2)
 
-Drafts in `Config/Locale/strings/w9-forms.json`; English is the master. Not reviewed yet.
+Drafts in `Config/Locale/strings/w9-forms.json`; English is the master. Reviewed on 2026-12-04 (LANG-46).
 
 | Key | English | pt-BR | Where |
 |---|---|---|---|
 | `formAnswers.empty.message` | Send the link to a client. | Envie o link para um cliente. | A form's page with no answer and no link: the next step, under the title. |
 | `formAnswers.empty.title` | No answers yet | Nenhuma resposta ainda | A form's page with no answer and no link: title of the empty state. |
 | `formLink.expired.another` | Create another link | Criar outro link | Button on an expired link: choose the form again to make a new link. |
-| `formLink.expired.message` | %1$@ did not answer by %2$@. | %1$@ não respondeu até %2$@. | Under 'This link expired'. %1$@ is the client's first name, %2$@ the day it ran out. |
+| `formLink.expired.message` | %1$@ didn't answer by %2$@. | %1$@ não respondeu até %2$@ | Under 'This link expired'. %1$@ is the client's first name, %2$@ the day it ran out. |
 | `formLink.expired.title` | This link expired | Este link expirou | A form link that ran out with no answer. |
 | `formLink.menu` | Link options | Opções do link | VoiceOver: the … button of a form link that still opens. |
 | `formReview.answers.optional` | %@ (optional) | %@ (opcional) | A question the client could leave empty, on the answer's line. %@ is the question. |
@@ -122,14 +122,14 @@ Drafts in `Config/Locale/strings/w9-forms.json`; English is the master. Not revi
 | `formSend.creating` | Creating the link | Criando o link | VoiceOver: the Share button while the link is being made. |
 | `formSend.message` | Message | Mensagem | Send form: title over the message the client will get. |
 | `formTest.end.checkPoints` | Check the points | Conferir os pontos | Button at the end of a form's test: goes back to the builder to fix the points. |
-| `formTest.end.unreached` | No answer reaches “%@”. | Nenhuma resposta alcança “%@”. | End of a form's test: a result range that no answers can reach. %@ is the range's name. |
+| `formTest.end.unreached` | No answers reach the “%@” range | Nenhuma resposta alcança a faixa “%@” | End of a form's test: a result range that no answers can reach. %@ is the range's name. |
 | `formTest.end.unreached.message` | Check the points and ranges. | Confira os pontos e as faixas. | Under 'No answer reaches …'. |
-| `forms.archive.doneLinks` | {"one": "Form archived. %lld open link keeps working.", "other": "Form archived. %lld open links keep working."} | {"one": "Formulário arquivado. %lld link aberto continua funcionando.", "other": "Formulário arquivado. %lld links abertos continuam funcionando."} | Toast after archiving a form, with Undo, when links to it can still be answered. %lld is how many open links. |
-| `forms.empty.message` | Build a form and send its link. The answers come back here. | Monte um formulário e envie o link. As respostas voltam aqui. | Forms, with none of hers yet: what a form does, under the title. |
-| `forms.empty.title` | No form yet | Nenhum formulário ainda | Forms, with none of hers yet: title of the empty state. |
+| `forms.archive.doneLinks` | {"one": "Form archived. %lld link still works.", "other": "Form archived. %lld links still work."} | {"one": "Formulário arquivado. %lld link continua funcionando.", "other": "Formulário arquivado. %lld links continuam funcionando."} | Toast after archiving a form, with Undo, when links to it can still be answered. %lld is how many open links. |
+| `forms.empty.message` | Build it once. Clients answer from the link. | Você monta uma vez. O cliente responde pelo link. | Forms, with none of hers yet: what a form does, under the title. |
+| `forms.empty.title` | No forms yet | Nenhum formulário ainda | Forms, with none of hers yet: title of the empty state. |
 | `forms.page.sendShort` | Send | Enviar | Round button on a form's page that sends the form to a client. One short word; VoiceOver adds 'Send to a client'. |
-| `forms.row.readOnly` | Read only | Só leitura | Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it. |
-| `forms.section.startTemplates` | Or start from a template | Ou comece por um modelo | Forms, with none of hers yet: title over the template cards. |
+| `forms.row.readOnly` | Read only | Só para ver | Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it. |
+| `forms.section.startTemplates` | Or start from a template | Ou comece de um modelo | Forms, with none of hers yet: title over the template cards. |
 | `forms.toSee.seeAll` | See all | Ver todas | Link beside 'To see' in Forms: opens the Clients list on the clients whose answers wait for her. |
 
 Changed: `formReview.answers.title` is now "Answers".

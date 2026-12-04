@@ -86,7 +86,7 @@ ES_HOUR = r"(?i)\blas? (%(\d+\$)?@|\{(time|end)\})"
 OLD_DEFAULT = re.compile(r"^quickReplies\.default\.\w+\.text\.v\d$")
 VISIT_VERB_KEYS = (r"^(clientRecord\.(register|action\.register|pending\.fill)|home\.(quick\.registerVisit|records\.register)"
                    r"|visitForm\.navTitle|beforeVisit\.noteThatDay|appointment\.register\.now)$")
-BEFORE_AFTER_KEYS = (r"^(beforeAfter\.(before|after|spoken|title)|formRemember\.after|formReview\.compare\.spoken"
+BEFORE_AFTER_KEYS = (r"^(beforeAfter\.(before|after|spoken|title)|formRemember\.after|formReview\.(before|compare\.spoken)"
                      r"|treatmentFlow\.photos\.(before|after|title))$")
 STYLE_RULES = [
     ("pt-PT", "all", r"\b(você|vocês|celular|agendamentos?|tela|usuári[oa]s?|contatos?|equipe|aplicativo|câmera|"
@@ -411,6 +411,13 @@ KEY_RULES = [
      ("pt-PT",), r"(?i)regist", False, "LANG-45 pt-PT: a reaction is anotada; registar is for a visit"),
     # LANG-45: the form reads a product's amount back by its last word, so a unit is one word.
     (r"^productUnit\.", tuple(lib.LOCALIZATIONS), r"\s", False, "LANG-45: a product's unit is one word"),
+    # LANG-46 (docs/07 §4.16): the answer, the client record and the link have one word on the form screens.
+    (r"^forms?(Answers|Builder|Indicator|Links?|Question|Remember|Review|Send|Test)?\.", ("tr",), r"(?i)cevap", False,
+     "LANG-46 tr: a client's answer is yanıt (glossary)"),
+    (r"^formReview\.inRecord$", ("fr", "de", "tr", "id"), r"(?i)fiche|kartei|kayıt|catatan", False,
+     "LANG-46: the client record is dossier / Akte / dosya / berkas (glossary)"),
+    (r"^formLink\.(menu|expired\.)", ("pt-PT",), r"(?i)ligaç", False,
+     "LANG-46 pt-PT: the link is link; ligação is the connection"),
 ]
 
 # LANG-45: keys that say the same thing, so every localization has the same words in both.

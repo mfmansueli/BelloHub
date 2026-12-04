@@ -1005,6 +1005,26 @@ the verb of LANG-42 (pt, fr, de), and of LANG-44 the registered visit, *Pesan* (
 `scripts/check-strings.py` checks the pt-PT verb, the same words of Needed to finalize and the one-word units. No native person has reviewed
 these texts; every one stays `needs_review`.
 
+### 4.16 The forms, second delivery (LANG-46, copywriter, decided 2026-12-04)
+
+**LANG-46: the words of the new form screens (D163).**
+
+- **One word each.** tr *yanıt*, never *cevap*. hi points are *अंक*, never *पॉइंट*. pt-PT *link*; *ligação* is the connection. "In the record" is
+  the client record of the glossary: fr *dossier*, de *Akte*, tr *dosya*, id *berkas*.
+- **Reviewed** has the verb of its chip and, outside en, pt-BR and id, a colon before the day ("today" or a date, so no preposition
+  fits): it *controllata*, fr *relue*, de *geprüft*, hi *जाँच हो गई*.
+- **More or fewer points than on a day.** The day has its preposition in en, pt, es, fr and de, so it is always a date, never
+  "yesterday". it and tr put it after a colon in parentheses (*confronto: %@*, *karşılaştırma: %@*). hi *के मुकाबले*: *से* also means
+  "since". Never better or worse.
+- **Changed**, the short filter, agrees with the answers or is a noun: it *Cambiate*, fr *Changées*, es *Cambios*, tr *Değişenler*. hi is
+  *बदले हुए*: *बदला* alone also means revenge.
+- **A short date can end with a dot** (pt-BR and fr *nov.*), so no full stop follows it. it *Scadenza: %@* as in LANG-35.
+- **Read only** has the words of `clientRecord.about.readOnly`, except pt-BR *Só para ver*, the owner's drawing.
+- The drawing says *a cliente*; LANG-01 keeps *o cliente*.
+
+`scripts/check-strings.py` checks *yanıt*, the client record, the pt-PT link and the tr Before. No native person has reviewed these
+texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, the category of its services, suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

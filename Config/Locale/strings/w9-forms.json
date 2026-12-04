@@ -19,16 +19,16 @@
    "An answer's page, under the client's name, once she has reviewed it. %1$@ is the form's name, %2$@ the day in the middle of a sentence ('today', 'Dec 3').",
    "%1$@ · reviewed %2$@",
    "%1$@ · revisada %2$@",
-   "%1$@ · revista %2$@",
-   "%1$@ · revisada %2$@",
-   "%1$@ · revisada %2$@",
-   "%1$@ · rivista %2$@",
-   "%1$@ · vue %2$@",
-   "%1$@ · gesehen %2$@",
+   "%1$@ · revista: %2$@",
+   "%1$@ · revisada: %2$@",
+   "%1$@ · revisada: %2$@",
+   "%1$@ · controllata: %2$@",
+   "%1$@ · relue : %2$@",
+   "%1$@ · geprüft: %2$@",
    "%1$@ · incelendi: %2$@",
    "%1$@ · ditinjau %2$@",
-   "%1$@ · देख लिया: %2$@",
-   "%1$@ · تمت المراجعة %2$@"
+   "%1$@ · जाँच हो गई: %2$@",
+   "%1$@ · تمت المراجعة: %2$@"
   ],
   [
    "formReview.ring.most",
@@ -70,8 +70,8 @@
     "other": "%1$lld puntos más que el %2$@"
    },
    {
-    "one": "%1$lld punto in più rispetto a %2$@",
-    "other": "%1$lld punti in più rispetto a %2$@"
+    "one": "%1$lld punto in più (confronto: %2$@)",
+    "other": "%1$lld punti in più (confronto: %2$@)"
    },
    {
     "one": "%1$lld point de plus que le %2$@",
@@ -82,15 +82,15 @@
     "other": "%1$lld Punkte mehr als am %2$@"
    },
    {
-    "one": "%2$@ tarihinden %1$lld puan fazla",
-    "other": "%2$@ tarihinden %1$lld puan fazla"
+    "one": "%1$lld puan fazla (karşılaştırma: %2$@)",
+    "other": "%1$lld puan fazla (karşılaştırma: %2$@)"
    },
    {
     "*": "%1$lld poin lebih banyak daripada %2$@"
    },
    {
-    "one": "%2$@ से %1$lld अंक ज़्यादा",
-    "other": "%2$@ से %1$lld अंक ज़्यादा"
+    "one": "%2$@ के मुकाबले %1$lld अंक ज़्यादा",
+    "other": "%2$@ के मुकाबले %1$lld अंक ज़्यादा"
    },
    {
     "*": "زيادة النقاط عن %2$@: %1$lld"
@@ -120,8 +120,8 @@
     "other": "%1$lld puntos menos que el %2$@"
    },
    {
-    "one": "%1$lld punto in meno rispetto a %2$@",
-    "other": "%1$lld punti in meno rispetto a %2$@"
+    "one": "%1$lld punto in meno (confronto: %2$@)",
+    "other": "%1$lld punti in meno (confronto: %2$@)"
    },
    {
     "one": "%1$lld point de moins que le %2$@",
@@ -132,15 +132,15 @@
     "other": "%1$lld Punkte weniger als am %2$@"
    },
    {
-    "one": "%2$@ tarihinden %1$lld puan az",
-    "other": "%2$@ tarihinden %1$lld puan az"
+    "one": "%1$lld puan az (karşılaştırma: %2$@)",
+    "other": "%1$lld puan az (karşılaştırma: %2$@)"
    },
    {
     "*": "%1$lld poin lebih sedikit daripada %2$@"
    },
    {
-    "one": "%2$@ से %1$lld अंक कम",
-    "other": "%2$@ से %1$lld अंक कम"
+    "one": "%2$@ के मुकाबले %1$lld अंक कम",
+    "other": "%2$@ के मुकाबले %1$lld अंक कम"
    },
    {
     "*": "نقص النقاط عن %2$@: %1$lld"
@@ -154,13 +154,13 @@
    "Os mesmos pontos de %@",
    "Los mismos puntos que el %@",
    "Los mismos puntos que el %@",
-   "Gli stessi punti di %@",
+   "Stessi punti (confronto: %@)",
    "Les mêmes points que le %@",
    "Gleiche Punkte wie am %@",
-   "%@ ile aynı puan",
-   "Poin sama seperti %@",
+   "Aynı puan (karşılaştırma: %@)",
+   "Poin sama dengan %@",
    "%@ जितने ही अंक",
-   "نفس نقاط %@"
+   "لا تغيير في النقاط عن %@"
   ],
   [
    "formReview.before",
@@ -171,9 +171,9 @@
    "Antes: %@",
    "Antes: %@",
    "Prima: %@",
-   "Avant : %@",
+   "Avant : %@",
    "Vorher: %@",
-   "Önce: %@",
+   "Öncesi: %@",
    "Sebelumnya: %@",
    "पहले: %@",
    "سابقًا: %@"
@@ -187,7 +187,7 @@
    "%@ (opcional)",
    "%@ (opcional)",
    "%@ (facoltativa)",
-   "%@ (facultatif)",
+   "%@ (facultative)",
    "%@ (optional)",
    "%@ (isteğe bağlı)",
    "%@ (opsional)",
@@ -218,12 +218,12 @@
    "Só o que mudou",
    "Solo lo que cambió",
    "Solo lo que ha cambiado",
-   "Solo cosa è cambiato",
+   "Solo ciò che è cambiato",
    "Ce qui a changé",
    "Nur Änderungen",
    "Yalnızca değişenler",
    "Hanya yang berubah",
-   "सिर्फ़ जो बदला",
+   "सिर्फ़ बदले हुए जवाब",
    "ما تغيّر فقط"
   ],
   [
@@ -232,15 +232,15 @@
    "Changed",
    "Mudou",
    "Mudou",
-   "Cambió",
-   "Cambió",
-   "Cambiato",
-   "Changé",
+   "Cambios",
+   "Cambios",
+   "Cambiate",
+   "Changées",
    "Geändert",
-   "Değişen",
+   "Değişenler",
    "Berubah",
-   "बदला",
-   "تغيّر"
+   "बदले हुए",
+   "ما تغيّر"
   ],
   [
    "formReview.filter.show",
@@ -269,10 +269,10 @@
    "Confronta con",
    "Comparer avec",
    "Vergleichen mit",
-   "Karşılaştır",
+   "Şununla karşılaştır",
    "Bandingkan dengan",
    "इससे तुलना करें",
-   "مقارنة بـ"
+   "المقارنة مع"
   ],
   [
    "formReview.sameCount",
@@ -290,28 +290,28 @@
     "other": "%lld respostas ficaram iguais."
    },
    {
-    "one": "%lld respuesta quedó igual.",
-    "other": "%lld respuestas quedaron iguales."
+    "one": "%lld respuesta no cambió.",
+    "other": "%lld respuestas no cambiaron."
    },
    {
-    "one": "%lld respuesta sigue igual.",
-    "other": "%lld respuestas siguen igual."
+    "one": "%lld respuesta no ha cambiado.",
+    "other": "%lld respuestas no han cambiado."
    },
    {
     "one": "%lld risposta è rimasta uguale.",
     "other": "%lld risposte sono rimaste uguali."
    },
    {
-    "one": "%lld réponse n'a pas changé.",
-    "other": "%lld réponses n'ont pas changé."
+    "one": "%lld réponse n’a pas changé.",
+    "other": "%lld réponses n’ont pas changé."
    },
    {
     "one": "%lld Antwort ist gleich geblieben.",
     "other": "%lld Antworten sind gleich geblieben."
    },
    {
-    "one": "%lld cevap aynı kaldı.",
-    "other": "%lld cevap aynı kaldı."
+    "one": "%lld yanıt aynı kaldı.",
+    "other": "%lld yanıt aynı kaldı."
    },
    {
     "*": "%lld jawaban tetap sama."
@@ -333,10 +333,10 @@
    "En la ficha",
    "En la ficha",
    "Nella scheda",
-   "Dans la fiche",
-   "In der Kartei",
-   "Kayıtta",
-   "Di catatan",
+   "Dans le dossier",
+   "In der Akte",
+   "Dosyada",
+   "Di berkas",
    "रिकॉर्ड में",
    "في السجل"
   ],
@@ -351,7 +351,7 @@
    "Prossima risposta",
    "Réponse suivante",
    "Nächste Antwort",
-   "Sıradaki cevap",
+   "Sıradaki yanıt",
    "Jawaban berikutnya",
    "अगला जवाब",
    "الإجابة التالية"
@@ -375,7 +375,7 @@
   [
    "forms.empty.title",
    "Forms, with none of hers yet: title of the empty state.",
-   "No form yet",
+   "No forms yet",
    "Nenhum formulário ainda",
    "Ainda não há formulários",
    "Aún no hay formularios",
@@ -391,29 +391,29 @@
   [
    "forms.empty.message",
    "Forms, with none of hers yet: what a form does, under the title.",
-   "Build a form and send its link. The answers come back here.",
-   "Monte um formulário e envie o link. As respostas voltam aqui.",
-   "Crie um formulário e envie a ligação. As respostas chegam aqui.",
-   "Crea un formulario y envía el enlace. Las respuestas llegan aquí.",
-   "Crea un formulario y envía el enlace. Las respuestas llegan aquí.",
-   "Crea un modulo e invia il link. Le risposte arrivano qui.",
-   "Créez un formulaire et envoyez le lien. Les réponses arrivent ici.",
-   "Erstelle ein Formular und schicke den Link. Die Antworten kommen hier an.",
-   "Bir form hazırlayın ve bağlantısını gönderin. Cevaplar buraya gelir.",
-   "Buat formulir dan kirim tautannya. Jawabannya masuk ke sini.",
-   "एक फ़ॉर्म बनाएँ और लिंक भेजें। जवाब यहीं आते हैं।",
-   "أنشئ نموذجًا وأرسل رابطه. تصل الإجابات إلى هنا."
+   "Build it once. Clients answer from the link.",
+   "Você monta uma vez. O cliente responde pelo link.",
+   "Crie uma vez. O cliente responde pelo link.",
+   "Lo creas una vez. El cliente responde por el enlace.",
+   "Lo creas una vez. El cliente responde desde el enlace.",
+   "Lo crei una volta. Il cliente risponde dal link.",
+   "Vous le créez une fois. Le client répond via le lien.",
+   "Du erstellst es einmal. Die Antworten kommen über den Link.",
+   "Bir kez hazırlarsınız. Müşteri bağlantıdan yanıtlar.",
+   "Buat sekali. Klien menjawab lewat tautan.",
+   "एक बार बनाएँ। क्लाइंट लिंक से जवाब देते हैं।",
+   "يُنشأ النموذج مرة واحدة، وتتم الإجابة عبر الرابط."
   ],
   [
    "forms.section.startTemplates",
    "Forms, with none of hers yet: title over the template cards.",
    "Or start from a template",
-   "Ou comece por um modelo",
+   "Ou comece de um modelo",
    "Ou comece por um modelo",
    "O empieza con una plantilla",
    "O empieza con una plantilla",
    "Oppure parti da un modello",
-   "Ou partez d'un modèle",
+   "Ou partez d’un modèle",
    "Oder starte mit einer Vorlage",
    "Ya da bir şablonla başlayın",
    "Atau mulai dari templat",
@@ -424,66 +424,66 @@
    "forms.row.readOnly",
    "Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it.",
    "Read only",
-   "Só leitura",
-   "Só leitura",
-   "Solo lectura",
-   "Solo lectura",
+   "Só para ver",
+   "Só para ler",
+   "Solo para leer",
+   "Solo para leer",
    "Sola lettura",
    "Lecture seule",
-   "Nur lesen",
-   "Salt okunur",
-   "Hanya baca",
-   "सिर्फ़ पढ़ने के लिए",
+   "Nur zum Lesen",
+   "Yalnızca okuma",
+   "Hanya untuk dibaca",
+   "केवल पढ़ने के लिए",
    "للقراءة فقط"
   ],
   [
    "forms.archive.doneLinks",
    "Toast after archiving a form, with Undo, when links to it can still be answered. %lld is how many open links.",
    {
-    "one": "Form archived. %lld open link keeps working.",
-    "other": "Form archived. %lld open links keep working."
+    "one": "Form archived. %lld link still works.",
+    "other": "Form archived. %lld links still work."
    },
    {
-    "one": "Formulário arquivado. %lld link aberto continua funcionando.",
-    "other": "Formulário arquivado. %lld links abertos continuam funcionando."
+    "one": "Formulário arquivado. %lld link continua funcionando.",
+    "other": "Formulário arquivado. %lld links continuam funcionando."
    },
    {
-    "one": "Formulário arquivado. %lld ligação aberta continua a funcionar.",
-    "other": "Formulário arquivado. %lld ligações abertas continuam a funcionar."
+    "one": "Formulário arquivado. %lld link continua a funcionar.",
+    "other": "Formulário arquivado. %lld links continuam a funcionar."
    },
    {
-    "one": "Formulario archivado. %lld enlace abierto sigue funcionando.",
-    "other": "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+    "one": "Formulario archivado. %lld enlace sigue funcionando.",
+    "other": "Formulario archivado. %lld enlaces siguen funcionando."
    },
    {
-    "one": "Formulario archivado. %lld enlace abierto sigue funcionando.",
-    "other": "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+    "one": "Formulario archivado. %lld enlace sigue funcionando.",
+    "other": "Formulario archivado. %lld enlaces siguen funcionando."
    },
    {
-    "one": "Modulo archiviato. %lld link aperto resta attivo.",
-    "other": "Modulo archiviato. %lld link aperti restano attivi."
+    "one": "Modulo archiviato. %lld link funziona ancora.",
+    "other": "Modulo archiviato. %lld link funzionano ancora."
    },
    {
-    "one": "Formulaire archivé. %lld lien ouvert fonctionne toujours.",
-    "other": "Formulaire archivé. %lld liens ouverts fonctionnent toujours."
+    "one": "Formulaire archivé. %lld lien fonctionne encore.",
+    "other": "Formulaire archivé. %lld liens fonctionnent encore."
    },
    {
-    "one": "Formular archiviert. %lld offener Link gilt weiter.",
-    "other": "Formular archiviert. %lld offene Links gelten weiter."
+    "one": "Formular archiviert. %lld Link funktioniert weiter.",
+    "other": "Formular archiviert. %lld Links funktionieren weiter."
    },
    {
-    "one": "Form arşivlendi. %lld açık bağlantı çalışmaya devam ediyor.",
-    "other": "Form arşivlendi. %lld açık bağlantı çalışmaya devam ediyor."
+    "one": "Form arşivlendi. %lld bağlantı çalışmaya devam ediyor.",
+    "other": "Form arşivlendi. %lld bağlantı çalışmaya devam ediyor."
    },
    {
-    "*": "Formulir diarsipkan. %lld tautan terbuka tetap berfungsi."
+    "*": "Formulir diarsipkan. %lld tautan masih bisa dibuka."
    },
    {
-    "one": "फ़ॉर्म आर्काइव हुआ। %lld खुला लिंक काम करता रहेगा।",
-    "other": "फ़ॉर्म आर्काइव हुआ। %lld खुले लिंक काम करते रहेंगे।"
+    "one": "फ़ॉर्म आर्काइव किया गया। %lld लिंक अब भी काम करता है।",
+    "other": "फ़ॉर्म आर्काइव किया गया। %lld लिंक अब भी काम करते हैं।"
    },
    {
-    "*": "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+    "*": "تمت أرشفة النموذج. الروابط التي لا تزال تعمل: %lld"
    }
   ],
   [
@@ -513,26 +513,26 @@
    "Ancora nessuna risposta",
    "Pas encore de réponse",
    "Noch keine Antworten",
-   "Henüz cevap yok",
+   "Henüz yanıt yok",
    "Belum ada jawaban",
    "अभी कोई जवाब नहीं",
-   "لا إجابات بعد"
+   "لا توجد إجابات بعد"
   ],
   [
    "formAnswers.empty.message",
    "A form's page with no answer and no link: the next step, under the title.",
    "Send the link to a client.",
    "Envie o link para um cliente.",
-   "Envie a ligação a um cliente.",
+   "Envie o link a um cliente.",
    "Envía el enlace a un cliente.",
    "Envía el enlace a un cliente.",
    "Invia il link a un cliente.",
    "Envoyez le lien à un client.",
-   "Schicke den Link an jemanden.",
+   "Sende den Link an jemanden.",
    "Bağlantıyı bir müşteriye gönderin.",
    "Kirim tautannya ke klien.",
    "किसी क्लाइंट को लिंक भेजें।",
-   "أرسل الرابط إلى عميل."
+   "يمكن إرسال الرابط إلى عميل."
   ],
   [
    "formSend.message",
@@ -555,7 +555,7 @@
    "VoiceOver: the Share button while the link is being made.",
    "Creating the link",
    "Criando o link",
-   "A criar a ligação",
+   "A criar o link",
    "Creando el enlace",
    "Creando el enlace",
    "Creazione del link",
@@ -571,12 +571,12 @@
    "VoiceOver: the … button of a form link that still opens.",
    "Link options",
    "Opções do link",
-   "Opções da ligação",
+   "Opções do link",
    "Opciones del enlace",
    "Opciones del enlace",
    "Opzioni del link",
    "Options du lien",
-   "Link-Optionen",
+   "Linkoptionen",
    "Bağlantı seçenekleri",
    "Opsi tautan",
    "लिंक के विकल्प",
@@ -587,30 +587,30 @@
    "A form link that ran out with no answer.",
    "This link expired",
    "Este link expirou",
-   "Esta ligação expirou",
+   "Este link expirou",
    "Este enlace venció",
    "Este enlace ha caducado",
    "Questo link è scaduto",
    "Ce lien a expiré",
    "Dieser Link ist abgelaufen",
    "Bu bağlantının süresi doldu",
-   "Tautan ini kedaluwarsa",
-   "इस लिंक का समय खत्म हो गया",
+   "Tautan ini sudah kedaluwarsa",
+   "यह लिंक समाप्त हो गया",
    "انتهت صلاحية هذا الرابط"
   ],
   [
    "formLink.expired.message",
    "Under 'This link expired'. %1$@ is the client's first name, %2$@ the day it ran out.",
-   "%1$@ did not answer by %2$@.",
-   "%1$@ não respondeu até %2$@.",
+   "%1$@ didn't answer by %2$@.",
+   "%1$@ não respondeu até %2$@",
    "%1$@ não respondeu até %2$@.",
    "%1$@ no respondió antes del %2$@.",
    "%1$@ no respondió antes del %2$@.",
-   "%1$@ non ha risposto entro il %2$@.",
-   "%1$@ n'a pas répondu avant le %2$@.",
-   "%1$@ hat bis %2$@ nicht geantwortet.",
-   "%1$@ şu güne kadar yanıtlamadı: %2$@.",
-   "%1$@ tidak menjawab sampai %2$@.",
+   "%1$@ non ha risposto. Scadenza: %2$@",
+   "%1$@ n’a pas répondu avant le %2$@",
+   "%1$@ hat bis zum %2$@ nicht geantwortet.",
+   "%1$@ yanıt vermedi. Son gün: %2$@",
+   "%1$@ tidak menjawab hingga %2$@.",
    "%1$@ ने %2$@ तक जवाब नहीं दिया।",
    "لم تصل إجابة من %1$@ حتى %2$@."
   ],
@@ -619,7 +619,7 @@
    "Button on an expired link: choose the form again to make a new link.",
    "Create another link",
    "Criar outro link",
-   "Criar outra ligação",
+   "Criar outro link",
    "Crear otro enlace",
    "Crear otro enlace",
    "Crea un altro link",
@@ -633,18 +633,18 @@
   [
    "formTest.end.unreached",
    "End of a form's test: a result range that no answers can reach. %@ is the range's name.",
-   "No answer reaches “%@”.",
-   "Nenhuma resposta alcança “%@”.",
-   "Nenhuma resposta alcança “%@”.",
-   "Ninguna respuesta llega a “%@”.",
-   "Ninguna respuesta llega a “%@”.",
-   "Nessuna risposta raggiunge “%@”.",
-   "Aucune réponse n'atteint « %@ ».",
-   "Keine Antwort erreicht „%@“.",
-   "Hiçbir cevap “%@” aralığına ulaşmıyor.",
-   "Tidak ada jawaban yang mencapai “%@”.",
-   "कोई जवाब “%@” तक नहीं पहुँचता।",
-   "لا تصل أي إجابة إلى “%@”."
+   "No answers reach the “%@” range",
+   "Nenhuma resposta alcança a faixa “%@”",
+   "Nenhuma resposta chega ao intervalo “%@”",
+   "Ninguna respuesta llega al rango “%@”",
+   "Ninguna respuesta llega al tramo “%@”",
+   "Nessuna risposta raggiunge la fascia “%@”",
+   "Aucune réponse n’atteint la tranche « %@ »",
+   "Keine Antwort erreicht den Bereich „%@“",
+   "Hiçbir yanıt “%@” aralığına ulaşmıyor",
+   "Tidak ada jawaban yang mencapai rentang “%@”",
+   "कोई जवाब “%@” रेंज तक नहीं पहुँचता",
+   "لا تصل أي إجابة إلى نطاق «%@»"
   ],
   [
    "formTest.end.unreached.message",
@@ -659,7 +659,7 @@
    "Prüfe die Punkte und Bereiche.",
    "Puanları ve aralıkları kontrol edin.",
    "Periksa poin dan rentangnya.",
-   "पॉइंट और रेंज जाँचें।",
+   "अंक और रेंज जाँचें।",
    "تُرجى مراجعة النقاط والنطاقات."
   ],
   [
@@ -675,7 +675,7 @@
    "Punkte prüfen",
    "Puanları kontrol et",
    "Periksa poin",
-   "पॉइंट जाँचें",
+   "अंक जाँचें",
    "مراجعة النقاط"
   ]
  ]
