@@ -18,6 +18,7 @@ struct ProContrastTests {
         let green: CGFloat
         let blue: CGFloat
 
+        @MainActor
         init(_ color: Color, in appearance: Appearance) {
             var red: CGFloat = 0
             var green: CGFloat = 0
