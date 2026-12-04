@@ -28,7 +28,8 @@ final class BeforeVisitUITests: XCTestCase {
         app.bringIntoView(first)
         first.tap()
         XCTAssertTrue(app.element("appointment.beforeVisit.firstTime").waitToExist(timeout: 10), "no first-time card")
-        XCTAssertTrue(app.staticTexts["appointment.firstVisitChip"].exists, "the visit's card does not say it")
+        // She has not confirmed yet, so the pill says that; a confirmed first visit says New (AppointmentChips).
+        XCTAssertTrue(app.staticTexts["appointment.statusChip"].exists, "the visit's card does not say how it stands")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["appointment.healthLink"]), "no way into Health and consents")
         XCTAssertFalse(app.element("preVisit.line.healthForm").exists, "the health form is offered twice")
     }

@@ -16,6 +16,8 @@ final class RescheduleRequestViewModel {
     let requestID: String
     /// What her calendar holds at the asked time, once read (HOME-06).
     private(set) var requestedTime: RequestedTimeCheck?
+    /// Whose visit it is, once her calendar is read; nil for a visit that is not there.
+    private(set) var clientID: UUID?
 
     @ObservationIgnored private let sync: BookingSyncService
     @ObservationIgnored private let appointments: AppointmentService?
@@ -65,6 +67,7 @@ final class RescheduleRequestViewModel {
     /// Reads her calendar around the asked time. Without the calendar (a preview, a locked vault) the line stays out.
     func loadAsync() async {
         guard let request, let appointments else { return }
+        if let visitID { clientID = (try? await appointments.appointment(id: visitID))?.clientID }
         let range = DateInterval(
             start: request.requestedStart.addingTimeInterval(-86_400),
             end: max(request.requestedEnd, request.requestedStart).addingTimeInterval(86_400)

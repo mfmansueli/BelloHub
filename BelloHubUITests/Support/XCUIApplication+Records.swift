@@ -96,10 +96,22 @@ extension XCUIApplication {
 
     /// Chooses an option of a filter menu, which sits at the end of a section's title.
     @MainActor
-    func chooseFilter(_ option: String, in menu: String, file: StaticString = #filePath, line: UInt = #line) {
+    func chooseFilter(
+        _ option: String, at index: Int, in menu: String, file: StaticString = #filePath, line: UInt = #line
+    ) {
         scrollUntilHittable(buttons[menu].firstMatch)
         tapButton(menu, file: file, line: line)
-        tapButton(option, file: file, line: line)
+        let choice = filterChoice(option, at: index)
+        XCTAssertTrue(choice.waitToBeHittable(timeout: 5), "no \(option) in the filter", file: file, line: line)
+        choice.tap()
+    }
+
+    /// A choice of an open `FilterMenu`. The system may draw a picker's choices without their identifiers: then by
+    /// place, 0 being "All".
+    @MainActor
+    func filterChoice(_ option: String, at index: Int) -> XCUIElement {
+        let named = buttons[option]
+        return named.waitToExist(timeout: 2) ? named : collectionViews.buttons.element(boundBy: index)
     }
 
     /// The lists of what she remembers (allergies and the rest): from the row on About, or from Add while it is empty.

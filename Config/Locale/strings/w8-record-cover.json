@@ -429,6 +429,54 @@
    "Pilih foto lain",
    "दूसरी फ़ोटो चुनें",
    "اختيار صور أخرى"
+  ],
+  [
+   "products.section.yours",
+   "Products screen (More): section title over her products, beside Add.",
+   "Your products",
+   "Seus produtos",
+   "Os seus produtos",
+   "Tus productos",
+   "Tus productos",
+   "I tuoi prodotti",
+   "Vos produits",
+   "Deine Produkte",
+   "Ürünleriniz",
+   "Produk kamu",
+   "आपके उत्पाद",
+   "منتجاتك"
+  ],
+  [
+   "addOns.section.yours",
+   "Add-ons screen: section title over her add-ons (extras a client ticks when booking), beside Add.",
+   "Your add-ons",
+   "Seus adicionais",
+   "Os seus extras",
+   "Tus adicionales",
+   "Tus complementos",
+   "I tuoi extra",
+   "Vos suppléments",
+   "Deine Zusatzleistungen",
+   "Ek hizmetleriniz",
+   "Tambahan kamu",
+   "आपकी अतिरिक्त सेवाएँ",
+   "إضافاتك"
+  ],
+  [
+   "quickReplies.section.yours",
+   "Quick replies screen: section title over her ready-made messages, beside Add.",
+   "Your replies",
+   "Suas respostas",
+   "As suas respostas",
+   "Tus respuestas",
+   "Tus respuestas",
+   "Le tue risposte",
+   "Vos réponses",
+   "Deine Antworten",
+   "Yanıtlarınız",
+   "Balasan kamu",
+   "आपके जवाब",
+   "ردودك"
   ]
  ]
 }

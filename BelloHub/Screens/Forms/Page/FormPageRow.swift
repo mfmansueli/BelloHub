@@ -41,9 +41,10 @@ struct FormPageRow: View {
         return layout {
             PhotoAvatar(name: name, ownerID: clientID, size: Self.avatarSize)
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(verbatim: name)
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(isOver ? Palette.ink2 : Palette.ink)
+                WordFitTitle(
+                    text: name, fonts: [Typography.bodyStrong], color: isOver ? Palette.ink2 : Palette.ink,
+                    isHeader: false
+                )
                 Text(spoken: details, locale: locale)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)

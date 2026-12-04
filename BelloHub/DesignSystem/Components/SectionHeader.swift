@@ -18,8 +18,9 @@ struct SectionHeader: View {
         case none
         /// A short action in the link style; `identifier` names it for the UI tests and the audits.
         case action(Text, identifier: String?, isDisabled: Bool = false, perform: () -> Void)
-        /// "+ Add": what adds to the section, in the same place in every section (D161).
-        case add(identifier: String, perform: () -> Void)
+        /// "+ Add": what adds to the section, in the same place in every section (D161) and the only one of its list
+        /// (D167). `hint` says what it adds ("New tag") to VoiceOver and Voice Control, where the title leaves a doubt.
+        case add(identifier: String, hint: Text? = nil, perform: () -> Void)
         /// The section's own control, such as its `FilterMenu`.
         case control(AnyView)
         /// A quiet note: a count ("3 records"), who sees it ("Only you"), when ("12 Mar, 10:30").
@@ -110,11 +111,13 @@ struct SectionHeader: View {
                 // The 44 pt target reaches past the line; the header stays one line high, with or without an action. At
                 // the accessibility sizes the words fill the target, and under the title they would touch it.
                 .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
-        case let .add(identifier, perform):
+        case let .add(identifier, hint, perform):
             Button(action: perform) {
                 Label { Text("common.add") } icon: { Image(icon: .plus) }
             }
             .buttonStyle(.belloLink)
+            .accessibilityInputLabels([Text("common.add")] + [hint].compactMap { $0 })
+            .accessibilityHint(hint ?? Text(verbatim: ""))
             .accessibilityIdentifier(identifier)
             .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 0 : -Spacing.sm)
         case let .control(view):

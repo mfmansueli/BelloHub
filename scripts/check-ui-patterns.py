@@ -12,7 +12,8 @@ FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through Sect
 14 a phone number only as people write it (PhoneFormatter.shown), 15 one search (belloSearch, D151), 16 one bar (the
 soft edge and the veil are set once in the design system, D152), 17 a sheet's own header stays (pinnedHeader, D152),
 18 the four large tab titles (inlineLarge, D153), 19 an icon tile names its area, never a color (D158),
-20 a row of a list of people only through PersonRow (D160)."""
+20 a row of a list of people only through PersonRow (D160), 21 registering or continuing a visit is Icon.register,
+never the pencil (D167), 22 a symbol only through Icon (D167)."""
 import pathlib
 import re
 import sys
@@ -62,6 +63,20 @@ PERSON_ROW_ALLOWED = (
     "Screens/Appointments/Components/AppointmentTopCard.swift",
 )
 PERSON_ROW = r"\bListRowContent\((?:[^\n]*\n){1,4}?\s*(?:Photo)?Avatar\("
+# Registering or continuing a visit drawn with the pencil (rule 21): the action's case beside the icon in a table or a
+# switch, or a register text within the same control, before or after its icon.
+REGISTER_TEXT = (r'"(?:clientRecord\.(?:register|action\.register)|visitDetail\.draft\.continue|beforeVisit\.noteThatDay'
+                 r'|appointment\.register\.now|home\.(?:records\.(?:continue|register)|quick\.registerVisit'
+                 r'|toSort\.records?|today\.unfinished)|alerts\.records\.(?:draft|unwritten)\.title)"')
+EDIT_ICON = r"\.(?:pencil|compose)\b"
+REGISTER_PENCIL = (
+    rf"\.(?:registerVisit|continueRecord|register)\s*:\s*{EDIT_ICON}",
+    rf"{REGISTER_TEXT}[^\n]*(?:\n[^\n]*){{0,2}}?{EDIT_ICON}",
+    rf"{EDIT_ICON}[^\n]*(?:\n[^\n]*){{0,2}}?{REGISTER_TEXT}",
+)
+# A symbol named by its text (rule 22); Icon.swift is the one place that may.
+ICON_OWNER = "DesignSystem/Tokens/Icon.swift"
+RAW_SYMBOL = r'(?<!var )\bsystem(?:Name|Image):(?![^\n]*\.symbolName)'
 # What only the design system may set on a bar or a scroll edge (rule 16).
 BAR_SETTING = r"\.(?:scrollEdgeEffectStyle|toolbarBackground|toolbarBackgroundVisibility)\(|\bUINavigationBar(?:Appearance)?\b"
 # The tabs with a large title (rule 18).
@@ -333,6 +348,19 @@ def check(path, text):
             for match in re.finditer(WASH_ICON, code):
                 yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: an icon on a wash drawn by hand; use "
                        "IconTile with its area")
+    # 21. One thing, one icon (D167): the pencil edits, the clipboard with the pen registers. The appointment showed
+    #     the pencil for the same action Home and the record showed with the clipboard.
+    seen = set()
+    for pattern in REGISTER_PENCIL:
+        for match in re.finditer(pattern, code):
+            line = code.count(chr(10), 0, match.start()) + 1
+            if line not in seen:
+                seen.add(line)
+                yield f"{rel}:{line}: registering a visit with the pencil; use Icon.register (the pencil only edits)"
+    # 22. A symbol named by its text is a second icon for the same thing (D167).
+    if ICON_OWNER not in str(rel):
+        for match in re.finditer(RAW_SYMBOL, code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a symbol by its name; add it to Icon"
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

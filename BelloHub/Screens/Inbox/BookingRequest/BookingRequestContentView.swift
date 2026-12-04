@@ -77,7 +77,7 @@ struct BookingRequestContentView: View {
                 ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
-                    clientName: booking.client.name,
+                    clientName: booking.client.name, clientID: viewModel.historyClientID,
                     serviceLine: "\(booking.serviceName) · \(formatters.minutes(booking.totalMinutes))",
                     note: booking.note, identifier: "bookingRequest"
                 ) {

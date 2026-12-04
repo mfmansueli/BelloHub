@@ -15,10 +15,21 @@ extension View {
 
     /// On the form's scroll view: brings the first field with a problem on screen when Save found one.
     func revealsFirstIssue(of viewModel: ClientFormViewModel) -> some View {
+        modifier(ClientFormRevealModifier(viewModel: viewModel))
+    }
+}
+
+private struct ClientFormRevealModifier: ViewModifier {
+    let viewModel: ClientFormViewModel
+    @Environment(\.motionPolicy) private var policy
+
+    func body(content: Content) -> some View {
         ScrollViewReader { proxy in
-            onChange(of: viewModel.reveal?.count) { _, _ in
+            content.onChange(of: viewModel.reveal?.count) { _, _ in
                 guard let field = viewModel.reveal?.field else { return }
-                withAnimation(Motion.ease(Motion.Duration.fade)) { proxy.scrollTo(field, anchor: .center) }
+                withAnimation(MotionChange.animation(.settle, policy: policy)) {
+                    proxy.scrollTo(field, anchor: .center)
+                }
             }
         }
     }

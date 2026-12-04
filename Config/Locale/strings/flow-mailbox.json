@@ -351,22 +351,6 @@
    "مرحبًا {name}! بعد {service}: يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم، ومراسلتي إذا بدا أي شيء غير معتاد."
   ],
   [
-   "treatmentFlow.saved.aftercare.message",
-   "Saved step after a visit: offer to send the service's standard aftercare text (never what the record says about this client) with the check-in link.",
-   "Send this service's aftercare and a check-in link.",
-   "Envie os cuidados pós-atendimento deste serviço e um link de check-in.",
-   "Envie os cuidados pós-tratamento deste serviço e um link para o cliente dar notícias.",
-   "Envía los cuidados posteriores de este servicio y un enlace de check-in.",
-   "Envía los cuidados posteriores de este servicio y un enlace para que te cuente cómo está.",
-   "Invia le indicazioni post-trattamento di questo servizio e un link per il check-in.",
-   "Envoyez les conseils après-soin de cette prestation et un lien pour donner des nouvelles.",
-   "Schick die Nachsorge-Hinweise zu dieser Leistung und einen Link für die Rückmeldung.",
-   "Bu hizmetin uygulama sonrası bakım önerilerini ve bir durum bildirimi bağlantısı gönderin.",
-   "Kirim perawatan lanjutan untuk layanan ini dan tautan untuk memberi kabar.",
-   "इस सेवा के बाद की देखभाल के निर्देश और हालचाल बताने का एक लिंक भेजें।",
-   "إرسال تعليمات العناية اللاحقة لهذه الخدمة ورابط للرد بعد الزيارة."
-  ],
-  [
    "treatmentFlow.saved.aftercare.send",
    "Saved step button: opens the aftercare message (WhatsApp or share) for this visit.",
    "Send aftercare",
@@ -381,38 +365,6 @@
    "Kirim perawatan lanjutan",
    "देखभाल निर्देश भेजें",
    "إرسال تعليمات العناية"
-  ],
-  [
-   "treatmentFlow.saved.reaction.message",
-   "Saved step: the professional noted a reaction in this record; the card offers the next steps. Never a judgement.",
-   "You noted a reaction at this visit.",
-   "Você anotou uma reação neste atendimento.",
-   "Anotou uma reação neste atendimento.",
-   "Anotaste una reacción en esta visita.",
-   "Has anotado una reacción en esta visita.",
-   "Hai annotato una reazione in questa visita.",
-   "Vous avez noté une réaction lors de cette visite.",
-   "Du hast bei diesem Besuch eine Reaktion festgehalten.",
-   "Bu ziyarette bir reaksiyon not ettiniz.",
-   "Kamu mencatat reaksi pada kunjungan ini.",
-   "आपने इस विज़िट में एक प्रतिक्रिया दर्ज की है।",
-   "تم تسجيل تفاعل في هذه الزيارة."
-  ],
-  [
-   "treatmentFlow.saved.reaction.remind",
-   "Saved step button: a reminder tomorrow morning to check in on the client.",
-   "Remind me tomorrow",
-   "Lembrar amanhã",
-   "Lembrar-me amanhã",
-   "Recordarme mañana",
-   "Recordármelo mañana",
-   "Ricordamelo domani",
-   "Me le rappeler demain",
-   "Morgen erinnern",
-   "Yarın hatırlat",
-   "Ingatkan besok",
-   "कल याद दिलाएँ",
-   "التذكير غدًا"
   ],
   [
    "treatmentFlow.saved.reaction.reminded",

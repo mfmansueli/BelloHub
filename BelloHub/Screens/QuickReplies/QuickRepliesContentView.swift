@@ -85,13 +85,8 @@ struct QuickRepliesContentView: View {
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(reply) }
                         .contextMenu { deleteAction(reply, place: .menu) }
                 }
-                if viewModel.hasLoaded && viewModel.errorMessage == nil {
-                    Button { editor = .add } label: { AddRowLabel(title: "quickReplies.new") }
-                        .buttonStyle(.belloRow)
-                        .listRowBackground(Palette.surface)
-                        .listRowInsets(rowInsets)
-                        .accessibilityIdentifier("quickReplies.newButton")
-                }
+            } header: {
+                SectionHeader("quickReplies.section.yours", trailing: addTrailing, placement: .inline)
             }
             Section {
                 // "Words like {name}": the same word she reads in her messages, in her language.
@@ -111,6 +106,11 @@ struct QuickRepliesContentView: View {
             QuickReplyEditorSheet(mode: mode, viewModel: viewModel, locale: locale)
         }
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row) { reply in Task { await viewModel.delete(reply) } }
+    }
+
+    private var addTrailing: SectionHeader.Trailing {
+        guard viewModel.hasLoaded, viewModel.errorMessage == nil else { return .none }
+        return .add(identifier: "quickReplies.newButton", hint: Text("quickReplies.new")) { editor = .add }
     }
 
     @ViewBuilder

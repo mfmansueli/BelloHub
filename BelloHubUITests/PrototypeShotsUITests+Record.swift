@@ -15,13 +15,14 @@ extension PrototypeShotsUITests {
             screen.shot("FC-01", "clientProfile.name")
             screen.peek("FC-40", "clientProfile.photoMenu")
             screen.strayed()
-            for (filter, code) in [("visits", "FC-41"), ("answers", "FC-42"), ("checkins", "FC-43")] {
+            for (filter, index, code) in [("visits", 1, "FC-41"), ("answers", 2, "FC-42"), ("checkins", 3, "FC-43")] {
                 screen.tap("clientRecord.timeline.filters")
-                screen.tap("clientRecord.timeline.filter.\(filter)")
+                let name = "clientRecord.timeline.filter.\(filter)"
+                screen.tap(screen.app.filterChoice(name, at: index), named: name)
                 screen.shot(code, "clientRecord.timeline.filters")
             }
             screen.tap("clientRecord.timeline.filters")
-            screen.tap("clientRecord.timeline.filter.all")
+            screen.tap(screen.app.filterChoice("clientRecord.timeline.filter.all", at: 0), named: "All")
             showSection(screen, 2)
             screen.shot("FC-03", "clientRecord.info")
             screen.app.openKnowledgeLists()
@@ -39,9 +40,10 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiRecordPhotos"]) { screen in
             showSection(screen, 1)
             screen.shot("FC-08", "clientRecord.photos.filters")
-            for (filter, code) in [("before", "FC-44"), ("after", "FC-45"), ("progress", "FC-46")] {
+            for (filter, index, code) in [("before", 1, "FC-44"), ("after", 2, "FC-45"), ("progress", 3, "FC-46")] {
                 screen.tap("clientRecord.photos.filters")
-                screen.tap("clientRecord.photos.filter.\(filter)")
+                let name = "clientRecord.photos.filter.\(filter)"
+                screen.tap(screen.app.filterChoice(name, at: index), named: name)
                 screen.shot(code, "clientRecord.photos.filters")
             }
         }

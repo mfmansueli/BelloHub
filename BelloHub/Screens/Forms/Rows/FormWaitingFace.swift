@@ -25,7 +25,10 @@ struct FormWaitingFace: View {
         layout {
             face
             VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .center, spacing: 0) {
-                Text(verbatim: firstName).font(Typography.metaStrong).foregroundStyle(Palette.ink)
+                WordFitTitle(
+                    text: firstName, fonts: [Typography.metaStrong], isHeader: false,
+                    isCentered: !dynamicTypeSize.isAccessibilitySize
+                )
                 Text(spoken: detail, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .center)

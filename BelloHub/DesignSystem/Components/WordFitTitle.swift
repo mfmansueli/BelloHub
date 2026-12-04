@@ -13,6 +13,7 @@ struct WordFitTitle: View {
     var fonts = [Typography.title, Typography.subtitle, Typography.emphasis]
     var color = Palette.ink
     var isHeader = true
+    var isCentered = false
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -40,9 +41,9 @@ struct WordFitTitle: View {
         WordFitLayout {
             Text(verbatim: text)
                 .font(font)
-                .multilineTextAlignment(.leading)
+                .multilineTextAlignment(isCentered ? .center : .leading)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)
             ForEach(Array(WordFitLayout.words(of: text).enumerated()), id: \.offset) { _, word in
                 Text(verbatim: word).font(font).fixedSize().hidden()
             }

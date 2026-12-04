@@ -40,6 +40,8 @@ enum Icon: String, CaseIterable {
     case lock = "lock"
     case camera = "camera"
     case crop = "crop"
+    /// View a photo full screen.
+    case expand = "arrow.up.left.and.arrow.down.right"
     /// Scanning a paper with the document camera.
     case scan = "doc.viewfinder"
     case mic = "mic"
@@ -77,6 +79,8 @@ enum Icon: String, CaseIterable {
     /// Where she works and the map links.
     case mapPin = "mappin.and.ellipse"
     case faceID = "faceid"
+    case touchID = "touchid"
+    case opticID = "opticid"
     case star = "star"
     case bolt = "bolt"
     /// The camera's flash, on and off.
@@ -99,9 +103,13 @@ enum Icon: String, CaseIterable {
     case wifi = "wifi"
     case wifiSlash = "wifi.slash"
     case alert = "exclamationmark.triangle"
+    /// The corner mark of a visit that needs her, on a block too small for words.
+    case attention = "exclamationmark.circle.fill"
     case logout = "rectangle.portrait.and.arrow.right"
     case gift = "gift"
     case moon = "moon"
+    /// A no-show (D167): the crossed-out person, never the shield, which is privacy and health.
+    case noShow = "person.slash"
     case more = "ellipsis.circle"
     case history = "clock.arrow.circlepath"
     case compose = "square.and.pencil"

@@ -98,10 +98,10 @@ struct ClientsViewModelTests {
         #expect(await Wait.untilMain { model.visible.first?.summary == expected })
     }
 
-    // MARK: - Chips and search
+    // MARK: - Filter and search
 
-    @Test("A chip narrows the list and the count follows; All brings everyone back")
-    func chips() async throws {
+    @Test("A filter narrows the list and the count follows; All brings everyone back")
+    func narrows() async throws {
         let world = try await ClientsWorld.make()
         let sensitive = try #require(world.tags.first)
         try await world.repository.save(makeListedClient(name: "Ana", tagIDs: [sensitive.id]))
@@ -118,8 +118,8 @@ struct ClientsViewModelTests {
         #expect(model.count == 2)
     }
 
-    @Test("The chips are the fixed ones and her tags, with Archived only once someone is archived")
-    func chipList() async throws {
+    @Test("The filters are the fixed ones and her tags, with Archived only once someone is archived")
+    func filterList() async throws {
         let world = try await ClientsWorld.make()
         let model = makeModel(world)
         model.startListening()
@@ -127,10 +127,10 @@ struct ClientsViewModelTests {
         #expect(await loaded(model))
 
         let fixed: [ClientListFilter] = [.all, .new, .dueToReturn, .cancelsOften]
-        #expect(model.chips == fixed + world.tags.map { ClientListFilter.tag($0.id) })
+        #expect(model.filters == fixed + world.tags.map { ClientListFilter.tag($0.id) })
 
         try await world.repository.save(makeListedClient(name: "Old", isArchived: true))
-        #expect(await Wait.untilMain { model.chips.last == .archived })
+        #expect(await Wait.untilMain { model.filters.last == .archived })
     }
 
     @Test("Search narrows by name, and a search with no result says so while the list is not empty")
@@ -168,7 +168,7 @@ struct ClientsViewModelTests {
 
         model.showArchived()
         #expect(model.filter == .archived && model.visible.map(\.client.name) == ["Carla Old"])
-        #expect(model.archivedMatchCount == 0, "the Archived chip itself is not a hint")
+        #expect(model.archivedMatchCount == 0, "the Archived filter itself is not a hint")
 
         model.clearSearch()
         #expect(!model.isSearching && model.count == 1)
@@ -178,7 +178,7 @@ struct ClientsViewModelTests {
         #expect(model.hasNoMatches && model.archivedMatchCount == 0)
     }
 
-    @Test("The haven't-been-back strip shows on the chip of those due to return only")
+    @Test("The haven't-been-back strip shows on the filter of those due to return only")
     func winBackStrip() async throws {
         let world = try await ClientsWorld.make()
         let away = makeListedClient(name: "Away")
@@ -197,8 +197,8 @@ struct ClientsViewModelTests {
         #expect(model.winBackCount == 0)
     }
 
-    @Test("A chip whose tag was deleted falls back to everyone")
-    func deletedTagResetsTheChip() async throws {
+    @Test("A filter whose tag was deleted falls back to everyone")
+    func deletedTagResetsTheFilter() async throws {
         let world = try await ClientsWorld.make()
         let tag = try #require(world.tags.first)
         try await world.repository.save(makeListedClient(name: "Ana", tagIDs: [tag.id]))

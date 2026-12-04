@@ -99,7 +99,7 @@ final class RecordPhotosUITests: XCTestCase {
         app.buttons["photoCompare.done"].tap()
         XCTAssertTrue(app.buttons["photoCompare.done"].waitToVanish(timeout: 10))
 
-        app.chooseFilter("clientRecord.photos.filter.before", in: "clientRecord.photos.filters")
+        app.chooseFilter("clientRecord.photos.filter.before", at: 1, in: "clientRecord.photos.filters")
         XCTAssertTrue(app.scrollUntilExists(before))
         XCTAssertFalse(after.exists, "the Before filter shows an After")
         for _ in 0..<4 where !create.exists { app.swipeDown() }
@@ -141,7 +141,9 @@ final class RecordPhotosUITests: XCTestCase {
         let create = app.buttons["visitDetail.createPost"]
         XCTAssertTrue(app.scrollUntilExists(create), "the visit's pair offers no post")
 
+        // The grid is far down the page, and lazy: its tiles exist once it is near.
         let tile = app.buttons["visitDetail.photo.\(lockedBeforeID)"]
+        XCTAssertTrue(app.scrollUntilExists(tile), "no photo of the visit in its grid")
         app.bringIntoView(tile)
         tile.tap()
         XCTAssertTrue(app.element("photoViewer.pages").waitToExist(timeout: 10), "the viewer did not open")

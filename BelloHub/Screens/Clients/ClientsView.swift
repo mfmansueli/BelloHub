@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// 2.2 Clients. Everyone she serves, with search, filter chips, the "have not been back" strip and a count that uses
-/// the word she chose for them. A native `List`, so it is lazy (2,000 clients stay smooth), refreshes by pulling and
-/// gets swipe, search and Dynamic Type from the system. Loading, empty and error each have their own state.
+/// 2.2 Clients. Everyone she serves, with search, the "have not been back" strip and, over the list, a count in the
+/// word she chose for them beside the one filter. A native `List`, so it is lazy (2,000 clients stay smooth), refreshes
+/// by pulling and gets swipe, search and Dynamic Type from the system. Loading, empty and error have their own states.
 struct ClientsView: View {
     let onAdd: () -> Void
     let onImport: () -> Void
@@ -25,6 +25,9 @@ struct ClientsView: View {
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
+    /// Nil in previews and tests without a registration gate: the counter never shows there.
+    @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
+    @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
 
@@ -150,44 +153,12 @@ struct ClientsView: View {
 
     private var clientList: some View {
         List {
+            if showsTop { top }
             Section {
-                if viewModel.errorMessage != nil || viewModel.detailsFailed {
-                    // Level 1 (D125): stale data is shown, nothing is blocked.
-                    StatusLine(text: Text("clients.error.refresh"), icon: .alert, tone: .attention)
-                        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.gutter, bottom: 0, trailing: Spacing.gutter))
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
-                }
-                // The free-registration counter (FT-12); no row at all while it does not show.
-                RegistrationCounterLine()
-                    .listRowInsets(EdgeInsets())
-                    .listRowBackground(Color.clear)
-                    .listRowSeparator(.hidden)
-                ClientFilterChips(
-                    chips: viewModel.chips, selected: viewModel.filter, tagsByID: viewModel.tagsByID,
-                    onSelect: viewModel.select, reviewCount: viewModel.reviewCount
-                )
-                .listRowInsets(EdgeInsets())
-                .listRowBackground(Color.clear)
-                .listRowSeparator(.hidden)
-                if viewModel.winBackCount > 0 {
-                    WinBackStrip(
-                        counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale), onOpen: onOpenWinBack
-                    )
-                        .listRowInsets(EdgeInsets())
-                        .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
-                }
-            }
-            Section {
-                if viewModel.hasNoMatches {
-                    noMatches
-                } else {
-                    ForEach(viewModel.visible) { entry in row(for: entry) }
-                }
+                if viewModel.hasNoMatches { noMatches }
+                ForEach(viewModel.visible) { entry in row(for: entry) }
             } header: {
-                // "To see" already carries its number in the chip (5C).
-                if viewModel.filter != .toReview { countHeader }
+                countHeader
             } footer: {
                 if viewModel.filter == .toReview {
                     Text("clients.toReview.footnote")
@@ -199,7 +170,7 @@ struct ClientsView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        // The chips start right under the title; the list's own margin left a gap where the search field was.
+        // The list starts right under the title; its own margin left a gap where the search field was.
         .contentMargins(.top, Spacing.xs, for: .scrollContent)
         // A client who is added or deleted slides in or out (the list's own row animation, under our curve); search,
         // a filter, a load or an import change the list as a whole and never animate. At most a few rows at once, so
@@ -240,13 +211,18 @@ struct ClientsView: View {
         )
     }
 
+    /// How many, and the one filter (D167). It stays while nothing matches: the way back to everyone.
     private var countHeader: some View {
-        Text(verbatim: profile.clientTerm.countText(viewModel.count, in: locale))
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            .textCase(nil)
-            .motionNumber(viewModel.count)
-            .accessibilityIdentifier("clients.count")
+        SectionHeader(
+            title: Text(verbatim: profile.clientTerm.countText(viewModel.count, in: locale)),
+            trailing: .control(AnyView(ClientFilterMenu(
+                filters: viewModel.filters,
+                selection: Binding(get: { viewModel.filter }, set: { viewModel.select($0) }),
+                tagsByID: viewModel.tagsByID, reviewCount: viewModel.reviewCount
+            ))),
+            placement: .inline, identifier: "clients.count"
+        )
+        .motionNumber(viewModel.count)
     }
 
     /// An empty result always has a way out: clear the search, back to everyone, or the archived clients it found.
@@ -302,6 +278,45 @@ struct ClientsView: View {
     private var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - Above the list
+
+private extension ClientsView {
+    /// What sits over the list. No section at all while there is nothing: an empty one leaves a gap under the title.
+    var showsTop: Bool { showsRefreshError || freeRegistrations != nil || viewModel.winBackCount > 0 }
+
+    var showsRefreshError: Bool { viewModel.errorMessage != nil || viewModel.detailsFailed }
+
+    /// The free registrations while their counter shows (FT-12): from the first one, never with a plan or before the
+    /// plan is known.
+    var freeRegistrations: RegistrationUsage? {
+        guard let registration, let subscription,
+              RegistrationNudge.showsClientsLine(registration.usage, planKnown: subscription.knowsPlan)
+        else { return nil }
+        return registration.usage
+    }
+
+    var top: some View {
+        Section {
+            Group {
+                if showsRefreshError {
+                    // Level 1 (D125): stale data is shown, nothing is blocked.
+                    StatusLine(text: Text("clients.error.refresh"), icon: .alert, tone: .attention)
+                        .padding(.horizontal, Spacing.gutter)
+                }
+                if let freeRegistrations { RegistrationCounterLine(usage: freeRegistrations) }
+                if viewModel.winBackCount > 0 {
+                    WinBackStrip(
+                        counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale), onOpen: onOpenWinBack
+                    )
+                }
+            }
+            .listRowInsets(EdgeInsets())
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+        }
     }
 }
 

@@ -15,6 +15,7 @@ struct WeekGlanceContent: View {
 
     @State private var agendaSheet: AgendaSheet?
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
 
@@ -124,7 +125,9 @@ struct WeekGlanceContent: View {
                     .accessibilityIdentifier("weekGlance.tile.leftToday")
                 }
                 Button {
-                    withAnimation { proxy.scrollTo(Self.openSlotsAnchor, anchor: .top) }
+                    withAnimation(MotionChange.animation(.settle, policy: policy)) {
+                        proxy.scrollTo(Self.openSlotsAnchor, anchor: .top)
+                    }
                 } label: {
                     InsightTile(icon: .calendar, area: .agenda,
                                 value: formatters.number(summary.openSlotCount), label: "weekGlance.tile.openSlots")
@@ -134,7 +137,7 @@ struct WeekGlanceContent: View {
             }
             if waitingCount > 0 {
                 NavigationLink(value: AgendaRoute.waitlist) {
-                    InsightTile(icon: .bell, area: .agenda,
+                    InsightTile(icon: .clock, area: .agenda,
                                 value: formatters.number(waitingCount), label: "weekGlance.tile.waitlist")
                 }
                 .buttonStyle(.belloRow)

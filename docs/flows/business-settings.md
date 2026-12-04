@@ -76,11 +76,11 @@ Copy issues: none (the "WhatsApp number" label is gone, 🔧 1a7e010).
 ### 6.1 Services  (Services/)
 Reached from: More, Services; PublishBlockedNotice "Services" (BookingSettings/Cards/PublishBlockedNotice.swift:20). Also from New appointment "No active services" (WORK-05, 🔧 dadc9ba, Open Services) and the readiness services row (SET-03, 🔧 1a7e010).
 Purpose: the list of what she sells, with price and duration, on and off.
-Next step shown: + in the toolbar (Services/ServicesContentView.swift:220); empty state CTA (95) - ✅
+Next step shown: Add in the header of the list (D167); empty state CTA (95) - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| + toolbar (220), empty CTA (95), add row (147) | 6.2 editor (add) | yes | ✅ | Three doors to the same sheet |
+| Add in the header of "Your services" (D167), empty CTA | 6.2 editor (add) | yes | ✅ | One door; the toolbar + and the add row are gone, here and in Add-ons and Products |
 | Row (113) | 6.2 editor (edit) | yes | ✅ | Badges for photos, aftercare, patch test (Services/Rows/ServiceRow.swift:72-74) |
 | Swipe: Delete (137) | confirm, delete | yes | 🔧 5a9f92b | The dialog starts with how many upcoming appointments use it and stay booked (SET-14), then how many people on the waitlist asked for it (🔧 f4e29450) |
 | Swipe: Switch off / on (139) | toggles Offer | yes | ✅ | |
@@ -301,15 +301,15 @@ Copy issues: none found.
 ### 6.13 What to record / O que anotar  (RecordTemplate/, D130, W8)
 Reached from: More, Ficha e atendimento (second in the clients section); Respostas salvas has no link to it any more; AI settings "Record fields".
 Purpose: what the client record holds about the person (client fields, before the first visit) and what a visit record asks, per profession.
-Next step shown: "+ Adicionar campo" ends each list; changes save at once - ✅
+Next step shown: Add in each list's header (D167); changes save at once - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Tabs About the client / Each visit (`recordTemplate.tabs`) | the half shown, with one line of what it means | yes | 🔧 W8 | SegmentedChoiceRow (FIX-1 makes it wrap) |
 | Profession chips | switches template | yes | ✅ | only with two or more professions |
-| Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | the one new-field sheet, place fixed; a field opens its editor (client), where it can be switched off | yes | 🔧 W8 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
+| Client tab: Campos da ficha rows, Add in the header (`recordTemplate.addClientFieldButton`, D167) | the one new-field sheet, place fixed; a field opens its editor (client), where it can be switched off | yes | 🔧 W8 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
 | Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
 | Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |
-| Field editor: name (catalog name read-only), type chips locked after creation, the options as list rows written in place (W8, swipe deletes), Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
+| Field editor: name (catalog name read-only), type as a list with a check, locked after creation (D167), the options as list rows written in place (W8, swipe deletes), Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
 States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
 Friction: none known.
 ### 6.14 Client forms  (Health/FormTemplates/)

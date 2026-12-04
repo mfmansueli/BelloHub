@@ -48,6 +48,21 @@ extension XCUIApplication {
         return element.exists && element.isHittable
     }
 
+    /// The one way to add on the screen of a list: Add in its header, or the empty state's button while the list is
+    /// empty ("products" for `products.addButton` and `products.empty.addButton`).
+    @MainActor
+    func addButton(of list: String) -> XCUIElement {
+        buttons.matching(NSPredicate(format: "identifier IN %@", ["\(list).addButton", "\(list).empty.addButton"]))
+            .firstMatch
+    }
+
+    @MainActor
+    func tapAdd(in list: String, file: StaticString = #filePath, line: UInt = #line) {
+        let button = addButton(of: list)
+        XCTAssertTrue(button.waitToBeHittable(timeout: 5), "no Add in \(list)", file: file, line: line)
+        button.tap()
+    }
+
     /// Drags down until the top of the screen is showing again.
     @MainActor
     func scrollToTop(limit: Int = 8) {

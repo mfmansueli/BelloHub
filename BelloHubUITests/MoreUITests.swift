@@ -52,7 +52,7 @@ final class MoreUITests: XCTestCase {
         app.tapButton("tags.newButton")
         app.type("Bridal", intoField: "tagEditor.nameField")
         app.tapButton("tagEditor.saveButton")
-        XCTAssertTrue(tagRow(named: "Bridal", in: app).waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(tagRow(named: "Bridal", in: app)))
 
         tagRow(named: "Bridal", in: app).tap()
         replaceText(in: "tagEditor.nameField", with: "Bride", app: app)
@@ -81,7 +81,8 @@ final class MoreUITests: XCTestCase {
             row.swipeRight()
             app.tapButton("recordTemplate.switchAction.esthetician.\(key)")
         }
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))
+        // Add is in the header of the list, above what was scrolled to.
+        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addFieldButton"]))
         app.tapButton("recordTemplate.addFieldButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.kind.text")
@@ -133,7 +134,7 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.element("fieldEditor.optionsRow").waitToVanish(timeout: 5))
 
         // A new field with a name typed asks before Cancel drops it.
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))
+        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addFieldButton"]))
         app.tapButton("recordTemplate.addFieldButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.cancelButton")

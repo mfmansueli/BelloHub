@@ -178,7 +178,7 @@ struct CalendarContentView: View {
                 }
                 .accessibilityIdentifier("calendar.blockTimeButton")
                 Button { agendaSheet = .blockList } label: {
-                    Label { Text("blockList.title") } icon: { Image(systemName: "list.bullet") }
+                    Label { Text("blockList.title") } icon: { Image(icon: .list) }
                 }
                 .accessibilityIdentifier("calendar.blockListButton")
             } label: {

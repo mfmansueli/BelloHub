@@ -68,7 +68,7 @@ struct MainView: View {
             Tab(value: MainTab.more) {
                 MoreTab(onSignOut: onSignOut)
             } label: {
-                Label("main.tab.more", systemImage: "ellipsis")
+                Label("main.tab.more", systemImage: Icon.ellipsis.symbolName)
             }
             .accessibilityIdentifier("main.tab.more")
         }

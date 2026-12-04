@@ -107,7 +107,7 @@ struct IntegrationsContentView: View {
             ListCard(dividerInset: 72) {
                 Button { viewModel.presentImport(true) } label: {
                     SettingsRow(
-                        icon: .userPlus, area: .clients, title: Text("integrations.import"),
+                        icon: .download, area: .clients, title: Text("integrations.import"),
                         subtitle: Text("integrations.import.subtitle"), showsChevron: true
                     )
                 }

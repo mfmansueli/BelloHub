@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The label of the "+ New …" row that ends a list: a plus, a rose title, a full-height tap area. The caller wraps
-/// it in a `Button` and gives that the identifier. Every list's add row uses it (Services, Add-ons, Products, Tags,
-/// Credentials, Record fields, Quick replies, Availability, the calendar), so they look and grow alike.
+/// The label of the "+ New …" row that ends a list inside a form, a sheet or a day: a plus, a rose title, a full-height
+/// tap area. The caller wraps it in a `Button` and gives that the identifier. A screen that manages a list has Add in
+/// the list's header instead (`SectionHeader`, D167).
 struct AddRowLabel: View {
     let title: LocalizedStringKey
     /// One line under the title, when the title alone does not say why.
