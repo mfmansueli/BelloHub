@@ -65,6 +65,18 @@ struct RescheduleRequestViewModelTests {
         #expect(model.visitID == rig.sync.visitIDs["bk-1"])
     }
 
+    @Test("The request shows the face of the client whose visit it is (D167)")
+    func clientOfTheVisit() async throws {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        #expect(await Wait.untilMain { model.visitID != nil }, "the booking is on her calendar after the sync")
+        await model.loadAsync()
+        let visitID = try #require(model.visitID)
+        let visit = try await rig.appointments.appointment(id: visitID)
+        #expect(model.clientID != nil)
+        #expect(model.clientID == visit?.clientID)
+    }
+
     @Test("Her calendar at the asked time is read: free, or another visit (HOME-06)")
     func calendarLine() async throws {
         let (model, rig) = await makeModel()

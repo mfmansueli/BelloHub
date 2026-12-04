@@ -137,7 +137,7 @@ extension PrototypeShotsUITests {
             screen.settings("more.servicesRow")
             screen.tap("services.addOnsLink")
             screen.shot("MA-28", "addOns.empty")
-            screen.tap("addOns.addButton")
+            screen.tap(screen.app.addButton(of: "addOns"), named: "addOns.addButton")
             screen.shot("MA-29", "addOnEditor.nameField")
             screen.app.dismissKeyboard()
             screen.peek("MA-101", "addOnEditor.minutesMenu")

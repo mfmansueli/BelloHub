@@ -85,8 +85,9 @@ struct TagEditorSheet: View {
 
     // MARK: - Parts
 
-    /// One chip per semantic color, with its dot (D130, as the field editor's chips). A system `ColorPicker` offers any
-    /// color; a tag may only use the four of the palette (stored as tokens, with measured contrast).
+    /// One chip per semantic color, with its dot (D130): short and side by side, the color is the choice. A system
+    /// `ColorPicker` offers any color; a tag may only use the four of the palette (stored as tokens, with measured
+    /// contrast).
     private var colorChoice: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("tags.editor.color").font(Typography.metaStrong).foregroundStyle(Palette.ink2)

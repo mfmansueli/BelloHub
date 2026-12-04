@@ -47,22 +47,6 @@
    "تم إنشاء الرابط"
   ],
   [
-   "clientRecord.link.openHint",
-   "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). VoiceOver hint on the hero's form-link chip: what a tap does. One short sentence, 3rd person, with a period.",
-   "Shows the link's status.",
-   "Mostra o status do link.",
-   "Mostra o estado do link.",
-   "Muestra el estado del enlace.",
-   "Muestra el estado del enlace.",
-   "Mostra lo stato del link.",
-   "Affiche l’état du lien.",
-   "Zeigt den Status des Links.",
-   "Bağlantının durumunu gösterir.",
-   "Menampilkan status tautan.",
-   "लिंक की स्थिति दिखाता है।",
-   "يعرض حالة الرابط."
-  ],
-  [
    "clientRecord.timeline.link.noAnswer",
    "Client record (RECORD-1, D128), to the professional (pt-BR você, pt-PT without você, es/it tu, fr vous, de du, tr siz, id kamu, ar neutral §4.1; nothing agrees in gender with her or the client). Second part of a form-link row in History and Documents, after clientRecord.link.shared/created and \" · \": the client has not answered yet. Lower case (mid-line, except de nouns). Row 335 pt wide on iPhone SE.",
    "no answer yet",

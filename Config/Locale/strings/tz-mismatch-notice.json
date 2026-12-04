@@ -63,22 +63,6 @@
    "جهاز iPhone لديك متأخّر عن نشاطك التجاري بمقدار %@."
   ],
   [
-   "timeZoneNotice.follows",
-   "Time-zone notice: which clock the app and the public booking page use.",
-   "Your calendar and your booking page follow the business time zone.",
-   "Sua agenda e sua página de agendamento seguem o fuso horário do negócio.",
-   "A agenda e a página de marcações seguem o fuso horário do negócio.",
-   "Tu agenda y tu página de reservas siguen la zona horaria del negocio.",
-   "Tu agenda y tu página de reservas siguen la zona horaria del negocio.",
-   "L'agenda e la pagina di prenotazione seguono il fuso orario dell'attività.",
-   "Votre agenda et votre page de réservation suivent le fuseau horaire de l'activité.",
-   "Dein Kalender und deine Buchungsseite richten sich nach der Zeitzone deines Geschäfts.",
-   "Takviminiz ve randevu sayfanız işletmenin saat dilimini kullanır.",
-   "Kalender dan halaman pemesananmu mengikuti zona waktu bisnis.",
-   "आपका कैलेंडर और बुकिंग पेज व्यवसाय के समय क्षेत्र के अनुसार चलते हैं।",
-   "يتبع التقويم وصفحة الحجز المنطقة الزمنية لنشاطك التجاري."
-  ],
-  [
    "timeZoneNotice.regionNote",
    "Time-zone notice, shown when the iPhone is in another country than the business region: changing the time zone does not change the region or currency.",
    "Your region and currency do not change automatically.",

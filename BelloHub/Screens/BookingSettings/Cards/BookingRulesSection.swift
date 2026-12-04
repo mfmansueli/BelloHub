@@ -159,7 +159,7 @@ struct BookingRulesSection: View {
             )
         } label: {
             SettingsRow(
-                icon: .shield, area: .agenda, title: Text("bookingSettings.rules.noShow"),
+                icon: .noShow, area: .agenda, title: Text("bookingSettings.rules.noShow"),
                 subtitle: Text(BookingSetupSummary.noShow(viewModel.setup.noShow).localized(in: locale)),
                 showsChevron: true
             )

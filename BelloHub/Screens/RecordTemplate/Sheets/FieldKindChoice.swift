@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// "Tipo de resposta" in the field editor, as chips: all five stay visible, so she sees the choice at once (a menu hid
-/// them). Once the field exists it only says its kind, with the note why (8G).
+/// "Tipo de resposta" in the field editor, as the list with a check the visit form uses (D167): all five stay visible,
+/// so she sees the choice at once (a menu hid them). Once the field exists it only says its kind, with the note why
+/// (8G).
 struct FieldKindChoice: View {
     @Binding var draft: RecordFieldDraft
     let isNew: Bool
@@ -15,7 +16,7 @@ struct FieldKindChoice: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             if isNew {
-                chips
+                list
             } else {
                 ReadOnlyField(
                     title: "fieldEditor.kind", value: Text(spoken: draft.kind.title, locale: locale),
@@ -26,21 +27,23 @@ struct FieldKindChoice: View {
         }
     }
 
-    @ViewBuilder
-    private var chips: some View {
-        Text("fieldEditor.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            .accessibilityAddTraits(.isHeader)
-        FlowLayout {
-            ForEach(RecordFieldKind.allCases) { kind in
-                Button { draft.choose(kind) } label: { Text(spoken: kind.title, locale: locale) }
-                    .buttonStyle(.belloChip(selected: draft.kind == kind))
-                    .accessibilityAddTraits(draft.kind == kind ? .isSelected : [])
-                    .accessibilityIdentifier("fieldEditor.kind.\(kind.rawValue)")
-            }
-        }
-        // `.contain` keeps each chip's own identifier: on a plain container the id would replace theirs.
+    private var list: some View {
+        OptionCheckList(
+            title: Text("fieldEditor.kind"), options: RecordFieldKind.allCases.map(\.rawValue),
+            isSelected: { draft.kind.rawValue == $0 },
+            label: { RecordFieldKind(rawValue: $0)?.title.resolved(in: locale) ?? "" },
+            identifier: { "fieldEditor.kind.\($0)" },
+            onTap: choose
+        )
+        // `.contain` keeps each option's own identifier: on a plain container the id would replace theirs.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("fieldEditor.kindPicker")
+    }
+
+    /// Always one kind: tapping the chosen one changes nothing.
+    private func choose(_ raw: String) {
+        guard let kind = RecordFieldKind(rawValue: raw), kind != draft.kind else { return }
+        draft.choose(kind)
     }
 }
 

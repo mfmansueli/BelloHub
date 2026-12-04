@@ -23,6 +23,7 @@ struct NewAppointmentContent: View {
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(ClientRegistrationService.self) private var registration
@@ -131,7 +132,11 @@ struct NewAppointmentContent: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .safeAreaInset(edge: .bottom) {
-                actionBar(scrollTo: { withAnimation { proxy.scrollTo(Self.timeSectionID) } })
+                actionBar(scrollTo: {
+                    withAnimation(MotionChange.animation(.settle, policy: policy)) {
+                        proxy.scrollTo(Self.timeSectionID)
+                    }
+                })
             }
         }
     }

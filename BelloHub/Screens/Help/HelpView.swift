@@ -13,6 +13,7 @@ import SwiftUI
 struct HelpView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
     /// Optional so the preview without the shell still builds; the app always provides it (the Clients link).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     /// Her word for clients names the Clients tab; optional for the same reason.
@@ -60,7 +61,7 @@ struct HelpView: View {
                     let isOpen = expanded.contains(topic.id)
                     VStack(alignment: .leading, spacing: 0) {
                         Button {
-                            withAnimation(Motion.ease(Motion.Duration.fade)) {
+                            withAnimation(MotionChange.animation(.fade, policy: policy)) {
                                 if isOpen { expanded.remove(topic.id) } else { expanded.insert(topic.id) }
                             }
                         } label: {

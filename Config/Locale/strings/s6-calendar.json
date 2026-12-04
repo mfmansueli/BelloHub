@@ -1201,22 +1201,6 @@
    "العميل"
   ],
   [
-   "newAppointment.client.search",
-   "New appointment: placeholder of the client search field.",
-   "Search clients",
-   "Buscar clientes",
-   "Procurar clientes",
-   "Buscar clientes",
-   "Buscar clientes",
-   "Cerca clienti",
-   "Rechercher des clients",
-   "Kundschaft suchen",
-   "Müşteri ara",
-   "Cari klien",
-   "क्लाइंट खोजें",
-   "البحث عن العملاء"
-  ],
-  [
    "newAppointment.client.new",
    "New appointment: row that opens the new client sheet.",
    "New client",
@@ -1231,22 +1215,6 @@
    "Klien baru",
    "नया क्लाइंट",
    "عميل جديد"
-  ],
-  [
-   "newAppointment.client.none",
-   "New appointment: shown when no client exists yet.",
-   "No clients yet. Add the first one.",
-   "Ainda não há clientes. Adicione o primeiro.",
-   "Ainda não há clientes. Adicione o primeiro.",
-   "Aún no hay clientes. Agrega el primero.",
-   "Aún no hay clientes. Añade el primero.",
-   "Ancora nessun cliente. Aggiungi il primo.",
-   "Aucun client pour l'instant. Ajoutez le premier.",
-   "Noch keine Kundschaft. Füge die erste Person hinzu.",
-   "Henüz müşteri yok. İlkini ekleyin.",
-   "Belum ada klien. Tambahkan yang pertama.",
-   "अभी कोई क्लाइंट नहीं है। पहला जोड़ें।",
-   "لا يوجد عملاء بعد. يمكن إضافة أول عميل."
   ],
   [
    "newAppointment.section.visitType",

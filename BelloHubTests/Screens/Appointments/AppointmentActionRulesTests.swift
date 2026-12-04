@@ -18,6 +18,13 @@ struct AppointmentActionRulesTests {
         )
     }
 
+    @Test("Registering and continuing a visit have the clipboard, never the pencil; a no-show has its own icon (D167)")
+    func icons() {
+        #expect(AppointmentAction.registerVisit.icon == .register)
+        #expect(AppointmentAction.continueRecord.icon == .register)
+        #expect(AppointmentAction.noShow.icon == .noShow)
+    }
+
     @Test("After a record is finalized, closing the booking is offered only while it is open and has started")
     func offersCompletionAfterRecord() {
         let started = start.addingTimeInterval(10 * 60)

@@ -1,6 +1,4 @@
 {
- "aiSettings.ai.title": "Organise with the assistant",
- "aiSettings.delete.title": "Delete recordings after organising",
  "aiSettings.device.detail": "Your voice and notes are organised here. Nothing goes to a server.",
  "aiSettings.does.1": "Organises what you said into your record fields",
  "alerts.waitlist.action": "Open waiting list",
@@ -26,12 +24,10 @@
  "noShowMark.kind.counts.detail": "Counts towards the limit of your rule.",
  "onb.permissions.microphone.text": "Bello Hub listens only while you record a treatment, then organises what you said. You review everything before it is saved.",
  "organizePhotos.title": "Organise photos",
- "personalization.title": "Personalisation",
  "plan.feature.followUps": "Follow-ups, waiting list and check-ins",
  "push.waitlist.new": "Waiting list update",
  "record.status.finalized": "Finalised",
  "recordHistory.trail.finalized": "Record finalised",
- "recordTemplate.required.title": "Needed to finalise",
  "recoveryKey.error.notRecognized.title": "Not recognised",
  "registration.limit.explainer": "Your first 10 client registrations are free. Deleted clients still count towards this limit.",
  "reuseVisit.intro": "Choose what to copy. You review it all before finalising.",
@@ -56,7 +52,6 @@
  "visitForm.required": "Needed to finalise",
  "visitForm.required.missing": "Fill this in to finalise. Your draft is saved.",
  "visitForm.row.needed": "Needed to finalise",
- "visitForm.saved.title": "Record finalised",
  "waitlist.title": "Waiting list",
  "weekGlance.tile.waitlist": "On the waiting list"
 }

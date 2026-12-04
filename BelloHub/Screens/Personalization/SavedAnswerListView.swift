@@ -7,7 +7,7 @@ import SwiftUI
 
 /// One list of "Respostas salvas" (D130): the answers offered, each with how many records use it, then the archived
 /// ones to restore. Tap an answer to rename it (records keep the old words, said before saving); swipe to archive or
-/// delete (asked first); Edit reorders; "Nova opção" ends the list. Empty, it says how answers get here.
+/// delete (asked first); Edit reorders; Add is in the list's header. Empty, it says how answers get here.
 struct SavedAnswerListView: View {
     let list: SavedAnswerList
     let viewModel: SavedAnswersViewModel
@@ -122,12 +122,14 @@ struct SavedAnswerListView: View {
                 .accessibilityIdentifier("personalization.option.\(answer)")
             }
             .onMove { viewModel.move(in: list, from: $0, to: $1) }
-            Button { isAdding = true } label: { AddRowLabel(title: "savedAnswers.new") }
-                .buttonStyle(.belloRow)
-                .listRowBackground(Palette.surface)
-                .accessibilityIdentifier("personalization.addButton")
         } header: {
-            sectionTitle("savedAnswers.section.active")
+            SectionHeader(
+                "savedAnswers.section.active",
+                trailing: .add(identifier: "personalization.addButton", hint: Text("savedAnswers.new")) {
+                    isAdding = true
+                },
+                placement: .inline
+            )
         }
     }
 

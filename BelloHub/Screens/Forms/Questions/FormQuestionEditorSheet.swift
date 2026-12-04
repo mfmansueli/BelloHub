@@ -57,8 +57,10 @@ struct FormQuestionEditorSheet: View {
                 }
                 Section {
                     kindChoice
-                    required
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(Self.clearInsets)
                 }
+                Section { required }
                 answers
                 if onDelete != nil {
                     Section {
@@ -90,24 +92,23 @@ struct FormQuestionEditorSheet: View {
     /// first letter.
     private static let clearInsets = EdgeInsets(top: Spacing.lg, leading: 0, bottom: Spacing.lg, trailing: 0)
 
-    /// How it is answered: one row with the answer it has, and the system's list with a check.
+    /// How it is answered, as the list with a check every choice of the records uses (D167).
     private var kindChoice: some View {
-        MenuRow(
-            title: "formQuestion.field.kind",
-            selection: Binding(
-                get: { question.kind }, set: { question = CustomFormRules.withKind($0, question) }
-            ),
-            value: FormsWording.kind(question.kind).resolved(in: locale)
-        ) {
-            ForEach(FormsWording.kinds) { kind in
-                Text(FormsWording.kind(kind))
-                    .tag(kind)
-                    .accessibilityIdentifier("formQuestion.kind.\(kind.rawValue)")
-            }
-        }
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
+        OptionCheckList(
+            title: Text("formQuestion.field.kind"), options: FormsWording.kinds.map(\.rawValue),
+            isSelected: { question.kind.rawValue == $0 },
+            label: { raw in FormQuestionKind(rawValue: raw).map { FormsWording.kind($0).resolved(in: locale) } ?? "" },
+            identifier: { "formQuestion.kind.\($0)" },
+            onTap: chooseKind
+        )
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("formQuestion.kind")
+    }
+
+    /// Always one answer type: tapping the chosen one changes nothing.
+    private func chooseKind(_ raw: String) {
+        guard let kind = FormQuestionKind(rawValue: raw), kind != question.kind else { return }
+        question = CustomFormRules.withKind(kind, question)
     }
 
     @ToolbarContentBuilder

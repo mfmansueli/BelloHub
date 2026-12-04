@@ -92,7 +92,7 @@ final class ServicesAuditUITests: XCTestCase {
         XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Eyebrow tint").waitToExist(timeout: 8),
                       "\(tag) add-ons")
         try audit(app, "\(tag) add-ons")
-        app.tapButton("addOns.addButton")
+        app.tapAdd(in: "addOns")
         XCTAssertTrue(app.textFields["addOnEditor.nameField"].waitToExist(timeout: 5), "\(tag) add-on form")
         try audit(app, "\(tag) add-on form")
         app.tapButton("addOnEditor.cancelButton")
@@ -104,7 +104,7 @@ final class ServicesAuditUITests: XCTestCase {
         XCTAssertTrue(app.button(prefix: "products.row.", containing: "Calming serum").waitToExist(timeout: 8),
                       "\(tag) products")
         try audit(app, "\(tag) products")
-        app.tapButton("products.addButton")
+        app.tapAdd(in: "products")
         XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
         app.tapButton("productEditor.cancelButton")

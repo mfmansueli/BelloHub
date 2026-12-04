@@ -197,19 +197,13 @@ struct RecordTemplateContentView: View {
         .accessibilityIdentifier("recordTemplate.field.\(field.key)")
     }
 
-    /// "+ Novo campo", the last row of a list of fields.
-    func addFieldRow(place: RecordFieldPlace) -> some View {
-        Button {
-            editor = .add
-        } label: {
-            AddRowLabel(title: "fieldEditor.addTitle")
-        }
-        .buttonStyle(.belloRow)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier(
-            place == .visit ? "recordTemplate.addFieldButton" : "recordTemplate.addClientFieldButton"
-        )
+    /// Add in a list's header; nothing when the list is full (its note says so).
+    func addField(place: RecordFieldPlace, for profession: ProfessionID) -> SectionHeader.Trailing {
+        guard viewModel.canAddField(for: profession, place: place) else { return .none }
+        return .add(
+            identifier: place == .visit ? "recordTemplate.addFieldButton" : "recordTemplate.addClientFieldButton",
+            hint: Text("fieldEditor.addTitle")
+        ) { editor = .add }
     }
 
     /// Delete, asked first, for a field of hers.
@@ -224,8 +218,8 @@ struct RecordTemplateContentView: View {
     }
 
     /// Flush with the card under it, as every section title of the app.
-    func sectionTitle(_ key: LocalizedStringKey) -> some View {
-        SectionHeader(title: Text(key), placement: .inline)
+    func sectionTitle(_ key: LocalizedStringKey, trailing: SectionHeader.Trailing = .none) -> some View {
+        SectionHeader(key, trailing: trailing, placement: .inline)
             .listRowInsets(EdgeInsets(top: Spacing.sm, leading: 0, bottom: Spacing.sm, trailing: 0))
     }
 

@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// The chips above the client list. Archived clients are only in `archived`: every other chip leaves them out, so
-/// archiving someone really removes her from the lists. Pure: each chip reads facts already on the entry (computed by
+/// The filters of the client list. Archived clients are only in `archived`: every other one leaves them out, so
+/// archiving someone really removes her from the lists. Pure: each reads facts already on the entry (computed by
 /// `HabitsCalculator` and `FollowUpPlanner`), never its own rule.
 enum ClientListFilter: Hashable, Sendable {
     case all
@@ -36,16 +36,16 @@ enum ClientListFilter: Hashable, Sendable {
         self == .all ? entries.filter { !$0.client.isArchived } : entries.filter(matches)
     }
 
-    /// The chips in the order they are shown: the four fixed ones, one per tag in the order she keeps them, and
+    /// The filters in the order they are shown: the four fixed ones, one per tag in the order she keeps them, and
     /// `archived` only while someone is archived (it is a way back, not a daily tool).
     /// "To review" leads while anyone has something new, and is gone when nothing is (D128).
-    static func chips(tags: [Tag], hasArchived: Bool, hasNews: Bool = false) -> [ClientListFilter] {
+    static func filters(tags: [Tag], hasArchived: Bool, hasNews: Bool = false) -> [ClientListFilter] {
         (hasNews ? [.toReview] : []) + [.all, .new, .dueToReturn, .cancelsOften]
             + tags.sorted { ($0.position, $0.name) < ($1.position, $1.name) }.map { .tag($0.id) }
             + (hasArchived ? [.archived] : [])
     }
 
-    /// The suffix of the chip's accessibility identifier: `clients.filter.<identifier>`.
+    /// The suffix of the choice's accessibility identifier: `clients.filter.<identifier>`.
     var identifier: String {
         switch self {
         case .all: "all"

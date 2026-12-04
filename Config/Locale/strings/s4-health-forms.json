@@ -829,22 +829,6 @@
    "ملاحظات"
   ],
   [
-   "patch.save",
-   "Primary button of the patch test sheet",
-   "Save patch test",
-   "Salvar teste de alergia",
-   "Guardar teste de alergia",
-   "Guardar prueba de alergia",
-   "Guardar prueba de alergia",
-   "Salva patch test",
-   "Enregistrer le test cutané",
-   "Allergietest speichern",
-   "Alerji testini kaydet",
-   "Simpan uji alergi",
-   "एलर्जी टेस्ट सहेजें",
-   "حفظ اختبار الحساسية"
-  ],
-  [
    "formTemplates.title",
    "Title of screen 6.14 (More > Forms, the same word as more.row.forms): the forms the professional's clients fill in. No client term in the title (C0-3), so it reads right for patients and students too.",
    "Forms",
@@ -1545,22 +1529,6 @@
    "Berkas ini terlalu besar (maksimal 10 MB). Foto kertasnya sudah cukup.",
    "यह फ़ाइल बहुत बड़ी है (अधिकतम 10 MB)। कागज़ की एक फ़ोटो पर्याप्त है।",
    "هذا الملف كبير جدًا (10 ميغابايت كحد أقصى). تكفي صورة للورقة."
-  ],
-  [
-   "consent.save",
-   "Primary button of the consent sheet.",
-   "Save consent",
-   "Salvar consentimento",
-   "Guardar consentimento",
-   "Guardar consentimiento",
-   "Guardar consentimiento",
-   "Salva consenso",
-   "Enregistrer le consentement",
-   "Einwilligung speichern",
-   "Onamı kaydet",
-   "Simpan persetujuan",
-   "सहमति सहेजें",
-   "حفظ الموافقة"
   ],
   [
    "consent.delete",

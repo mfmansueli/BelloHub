@@ -49,8 +49,8 @@ extension AppointmentAction {
     ]
 
     private static let icons: [AppointmentAction: Icon] = [
-        .complete: .check, .message: .chat, .runningLate: .clock, .reschedule: .calendar, .noShow: .alert,
-        .cancel: .close, .registerVisit: .pencil, .continueRecord: .pencil, .openRecord: .document,
+        .complete: .check, .message: .chat, .runningLate: .clock, .reschedule: .calendar, .noShow: .noShow,
+        .cancel: .close, .registerVisit: .register, .continueRecord: .register, .openRecord: .document,
         .bookAgain: .calendar, .undoComplete: .history, .undoNoShow: .history, .undoCancel: .history
     ]
 }

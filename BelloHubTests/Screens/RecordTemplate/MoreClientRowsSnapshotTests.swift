@@ -37,7 +37,7 @@ struct MoreClientRowsSnapshotTests {
             .sweep()
     }
 
-    @Test("The kind of answer fits, as chips to choose and, once the field exists, as a field that only reads (8G)")
+    @Test("The kind of answer fits, as a list with a check and, once the field exists, as a field that only reads (8G)")
     func fieldKind() async {
         await ComponentSnapshot("FieldKindChoice")
             .state("new field") { _ in

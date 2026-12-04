@@ -173,15 +173,8 @@ struct AvailabilityContentView: View {
                     .padding(.vertical, Spacing.row)
                     .accessibilityIdentifier("availability.breaks.empty")
             }
-            if viewModel.canAddBreak {
-                Button { editor = .addBreak } label: { AddRowLabel(title: "availability.break.add") }
-                    .buttonStyle(.belloRow)
-                    .listRowBackground(Palette.surface)
-                    .listRowInsets(rowInsets)
-                    .accessibilityIdentifier("availability.addBreakButton")
-            }
         } header: {
-            header("availability.section.breaks")
+            header("availability.section.breaks", trailing: addBreak)
         }
     }
 
@@ -231,13 +224,13 @@ struct AvailabilityContentView: View {
                     .padding(.vertical, Spacing.row)
                     .accessibilityIdentifier("availability.daysOff.empty")
             }
-            Button { editor = .addDayOff } label: { AddRowLabel(title: "availability.dayOff.add") }
-                .buttonStyle(.belloRow)
-                .listRowBackground(Palette.surface)
-                .listRowInsets(rowInsets)
-                .accessibilityIdentifier("availability.addDayOffButton")
         } header: {
-            header("availability.section.daysOff")
+            header(
+                "availability.section.daysOff",
+                trailing: .add(identifier: "availability.addDayOffButton", hint: Text("availability.dayOff.add")) {
+                    editor = .addDayOff
+                }
+            )
         }
     }
 
@@ -249,8 +242,15 @@ struct AvailabilityContentView: View {
 // MARK: - Parts
 
 extension AvailabilityContentView {
-    private func header(_ key: LocalizedStringKey) -> some View {
-        SectionHeader(title: Text(key), placement: .inline)
+    private func header(_ key: LocalizedStringKey, trailing: SectionHeader.Trailing = .none) -> some View {
+        SectionHeader(key, trailing: trailing, placement: .inline)
+    }
+
+    private var addBreak: SectionHeader.Trailing {
+        guard viewModel.canAddBreak else { return .none }
+        return .add(identifier: "availability.addBreakButton", hint: Text("availability.break.add")) {
+            editor = .addBreak
+        }
     }
 
     private func detailRow(title: String?, titleResource: LocalizedStringResource? = nil, detail: String) -> some View {

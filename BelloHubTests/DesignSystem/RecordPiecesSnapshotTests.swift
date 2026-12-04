@@ -60,6 +60,13 @@ struct RecordPiecesSnapshotTests {
                     trailing: .add(identifier: "add") {}
                 )
             }
+            .state("a list of More") { context in
+                SectionHeader(
+                    title: Text(verbatim: context.string("credentials.section.yours")),
+                    trailing: .add(identifier: "add", hint: Text(verbatim: context.string("credentials.add"))) {},
+                    placement: .inline
+                )
+            }
             .sweep()
     }
 }

@@ -31,14 +31,14 @@ Taps from Home / appointment / client: 1 / - / -
 | Toolbar Add (`ClientsView.swift:193-198`) | 4.2 NewClient sheet (`ClientsTabView.swift:49`) | yes | ✅ | |
 | Toolbar Import (`ClientsView.swift:187-192`) | 4.6 Import sheet (`ClientsTabView.swift:50`) | yes | ✅ | Two text buttons side by side in the toolbar; Import is the rarer one and could live in a menu next to Add |
 | Search (`ClientsView.swift:183`) | `ClientSearch` by name, tag, phone | yes | 🔧 b90544f1 | Archived clients still stay out of "All", but an empty search offers "Look in Archived" when they match, and Clear search (CLI-22) |
-| Filter chips All / Due to return / Cancels often / New / one per tag / Archived (`ClientListFilter.swift:38-42`) | narrow the list | yes | ✅ | Archived chip only while someone is archived: the way back to a restored client |
+| Filter menu in the list's header (`ClientFilterMenu`, D167): All / To see N / New / Due to return / Cancels often / one per tag / Archived (`ClientListFilter`) | narrow the list | yes | ✅ | Archived only while someone is archived: the way back to a restored client |
 | "Not back in 2+ months: N" strip (`Cards/WinBackStrip.swift`, `ClientsView.swift:154-161`) | Win back (`AgendaRoute.winBack`, `ClientsTabView.swift:41`) | yes | 🔧 f3ac4c15 | The strip is a button to Win back, where each client has a message ready (CLI-07) |
 | Row (`ClientsView.swift:154-163`) | 4.1 record | yes | ✅ | Row shows last visit or "Booked for …" and one badge |
 | Row swipe / long press (`ClientsView.swift:195-202`, `Rows/ClientRowActions.swift`) | Book, Message, Call | yes | 🔧 17e705ff | Native `swipeActions` and `contextMenu` with Book, Message and Call; archived rows have none (CLI-24) |
 | Pull to refresh (`ClientsView.swift:149`) | `refreshAsync` | yes | ✅ | |
 States: loading - six skeleton rows ✅ · empty - "No clients yet" + "Add client" + "Import clients" (her term, same width, the block centered on the screen; the toolbar keeps only the +) + "Share your booking link" when she has a link (`ClientsView.swift` `emptyState`) 🔧 f3ac4c15 (CLI-18), w5-empty (owner Proposal A, 2026-11-29) · error with nothing loaded - "Try again" (`:125-134`) restarts the vault watch 🔧 8087b878 (CLI-16) · error with data - inline warning above the list ✅ · no matches - "Look in Archived", "Clear search" or "Show all" (`:223-248`) 🔧 b90544f1 (CLI-22) · offline - not relevant (vault is local) ✅.
 Friction: none on the main path.
-Copy issues: "Due to return" chip and "Not back in 2+ months" strip name the same idea twice in different words; "No one fits this filter." gives no next step.
+Copy issues: "Due to return" filter and "Not back in 2+ months" strip name the same idea twice in different words; "No one fits this filter." gives no next step.
 
 ### 4.1 Client record  (`Clients/Profile/ClientProfileView.swift`, `Cover/`, `ClientProfileViewModel.swift`; from other tabs `Shared/ClientRecord/ClientRecordScreen.swift`)
 

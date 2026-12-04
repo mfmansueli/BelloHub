@@ -126,7 +126,7 @@ final class PublishUITests: XCTestCase {
         app.openSettingsRow("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.servicesRow"]))
         app.tapButton("bookingSettings.requirements.servicesRow")
-        XCTAssertTrue(app.buttons["services.addButton"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.addButton(of: "services").waitToExist(timeout: 5))
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.hoursRow"]))

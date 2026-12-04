@@ -1026,22 +1026,6 @@
    "لا توجد ساعات عمل بعد"
   ],
   [
-   "availability.hoursSheet.title",
-   "Sheet title: the working hours of one weekday.",
-   "Working hours",
-   "Horário de trabalho",
-   "Horário de trabalho",
-   "Horario de trabajo",
-   "Horario de trabajo",
-   "Orari di lavoro",
-   "Horaires de travail",
-   "Arbeitszeiten",
-   "Çalışma saatleri",
-   "Jam kerja",
-   "काम के घंटे",
-   "ساعات العمل"
-  ],
-  [
    "availability.hoursSheet.save",
    "Button that saves the hours of a weekday.",
    "Save hours",

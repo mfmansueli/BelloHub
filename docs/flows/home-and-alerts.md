@@ -96,7 +96,7 @@ error inline.
 ### 2.11 Reschedule request  (Inbox/RescheduleRequest/)
 Reached from: Alerts card; the "New reschedule request" push.
 Purpose: accept or decline a move the client asked for after her window.
-Next step shown: Accept / Decline - ✅; when the time is taken Choose another time (Reschedule of her visit) with a free/busy line - 🔧 905592a0 HOME-06. A decline is e-mailed (🔧 daa7f55).
+Next step shown: Accept / Decline - ✅; when the time is taken Choose another time (Reschedule of her visit) with a free/busy line - 🔧 905592a0 HOME-06. A decline is e-mailed (🔧 daa7f55). The face and colors are the client's, as everywhere (🔧 D167); 2.10 too when the phone is a client's.
 
 ### 2.9 Waitlist  (Inbox/Waitlist/)
 Reached from: the Alerts waitlist card; the "Waitlist update" push; the Home "To sort out" waitlist row (HOME-08, 🔧 789d675d); Cancel and Block time offer the freed time (WORK-09, 🔧 0002ccc6, c6736a2e).

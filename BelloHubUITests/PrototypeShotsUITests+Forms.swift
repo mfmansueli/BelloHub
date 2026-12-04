@@ -36,9 +36,8 @@ extension PrototypeShotsUITests {
             screen.shot("FO-06", "formBuilder.titleField")
             screen.tap("formBuilder.question.1")
             screen.shot("FO-07", "formQuestion.textField")
-            screen.tap("formQuestion.kind")
-            screen.shot("FO-24", "formQuestion.kind.text")
-            // The kind it already has: the menu closes and nothing changes.
+            screen.shot("FO-24", bringing: "formQuestion.kind.text")
+            // The kind it already has: nothing changes.
             screen.tap("formQuestion.kind.single")
             screen.strayed()
             screen.tap("formQuestion.close")

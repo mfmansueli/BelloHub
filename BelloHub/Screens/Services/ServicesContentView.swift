@@ -119,9 +119,12 @@ struct ServicesContentView: View {
                 // The edit-mode minus lands here; she is asked before anything is deleted.
                 pendingDeletion = offsets.first.map { viewModel.services[$0] }
             }
-            if viewModel.hasLoaded { addRow }
         } header: {
-            SectionHeader("services.section.yours", placement: .inline)
+            SectionHeader(
+                "services.section.yours",
+                trailing: .add(identifier: "services.addButton", hint: Text("services.add")) { editor = .add },
+                placement: .inline
+            )
         }
     }
 
@@ -136,16 +139,6 @@ struct ServicesContentView: View {
         }
         .tint(SwipePalette.positive)
         .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
-    }
-
-    private var addRow: some View {
-        Button { editor = .add } label: {
-            AddRowLabel(title: "services.add")
-        }
-        .buttonStyle(.belloRow)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier("services.addRow")
     }
 
     // MARK: - The other two screens
@@ -207,13 +200,6 @@ struct ServicesContentView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 EditButton().accessibilityIdentifier("services.editButton")
             }
-        }
-        ToolbarItem(placement: .primaryAction) {
-            Button { editor = .add } label: { Image(icon: .plus) }
-                .accessibilityLabel(Text("services.add"))
-                // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
-                .accessibilityInputLabels([Text("services.add"), Text("voiceControl.add")])
-                .accessibilityIdentifier("services.addButton")
         }
     }
 

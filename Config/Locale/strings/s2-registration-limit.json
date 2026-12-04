@@ -47,56 +47,6 @@
    "تم استخدام %1$lld من %2$lld تسجيلات مجانية"
   ],
   [
-   "registration.limit.remaining",
-   "D42: how many free registrations are left",
-   {
-    "one": "%lld free registration left",
-    "other": "%lld free registrations left"
-   },
-   {
-    "one": "Resta %lld cadastro grátis",
-    "other": "Restam %lld cadastros grátis"
-   },
-   {
-    "one": "Resta %lld registo gratuito",
-    "other": "Restam %lld registos gratuitos"
-   },
-   {
-    "one": "Queda %lld registro gratis",
-    "other": "Quedan %lld registros gratis"
-   },
-   {
-    "one": "Queda %lld registro gratuito",
-    "other": "Quedan %lld registros gratuitos"
-   },
-   {
-    "one": "Resta %lld registrazione gratuita",
-    "other": "Restano %lld registrazioni gratuite"
-   },
-   {
-    "one": "Il reste %lld dossier gratuit",
-    "other": "Il reste %lld dossiers gratuits"
-   },
-   {
-    "one": "Noch %lld kostenlose Registrierung",
-    "other": "Noch %lld kostenlose Registrierungen"
-   },
-   {
-    "one": "%lld ücretsiz kayıt kaldı",
-    "other": "%lld ücretsiz kayıt kaldı"
-   },
-   {
-    "other": "Sisa %lld pendaftaran gratis"
-   },
-   {
-    "one": "%lld मुफ़्त रजिस्ट्रेशन बाक़ी",
-    "other": "%lld मुफ़्त रजिस्ट्रेशन बाक़ी"
-   },
-   {
-    "*": "المتبقي من التسجيلات المجانية: %lld"
-   }
-  ],
-  [
    "paywall.title",
    "D42: headline of the paywall, shown when the professional tries to add the 11th client",
    "You've used your 10 free registrations",
@@ -191,22 +141,6 @@
    "Tahunan",
    "वार्षिक",
    "سنوي"
-  ],
-  [
-   "plan.unlimited",
-   "D33/D42: what the paid plan gives",
-   "Unlimited client registrations",
-   "Cadastros de clientes ilimitados",
-   "Registos de clientes ilimitados",
-   "Registros de clientes ilimitados",
-   "Registros de clientes ilimitados",
-   "Registrazione clienti illimitata",
-   "Dossiers clients illimités",
-   "Unbegrenzte Registrierungen",
-   "Sınırsız müşteri kaydı",
-   "Pendaftaran klien tanpa batas",
-   "असीमित क्लाइंट रजिस्ट्रेशन",
-   "تسجيل عدد غير محدود من العملاء"
   ],
   [
    "plan.sameFeatures",

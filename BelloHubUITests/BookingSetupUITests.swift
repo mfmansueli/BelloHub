@@ -31,7 +31,7 @@ final class BookingSetupUITests: XCTestCase {
         app.type("Lunch", intoField: "availability.breakSheet.nameField")
         app.tapButton("availability.breakSheet.saveButton")
         let lunch = app.buttons["availability.break.0"]
-        XCTAssertTrue(lunch.waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(lunch))
         XCTAssertTrue(lunch.label.contains("Lunch") && lunch.label.contains("every day"), lunch.label)
 
         // The row on More follows her change: Monday to Friday plus Saturday is no longer one run of the same hours.
@@ -123,7 +123,8 @@ final class BookingSetupUITests: XCTestCase {
         app.tapButton("availability.addDayOffButton")
         app.tapButton("availability.dayOffSheet.saveButton")
         let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'availability.dayOff.'")).firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(row))
+        app.bringIntoView(row)
 
         row.swipeLeft()
         app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch.tap()

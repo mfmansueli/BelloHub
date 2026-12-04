@@ -64,7 +64,7 @@ extension PrototypeShotsUITests {
         walk(Self.more) { screen in
             screen.settings("more.productsRow")
             screen.shot("MA-51", "products.empty")
-            screen.tap("products.addButton")
+            screen.tap(screen.app.addButton(of: "products"), named: "products.addButton")
             screen.shot("MA-52", "productEditor.nameField")
             screen.app.dismissKeyboard()
             screen.peek("MA-113", "productEditor.categoryMenu")

@@ -178,7 +178,7 @@ final class CreateAndDeleteUITests: XCTestCase {
     func testCancelKeepsAProductAndDeleteRemovesIt() {
         let app = XCUIApplication.launchedOnHome()
         app.openBusinessScreen(row: "more.productsRow")
-        app.tapButton("products.addButton")
+        app.tapAdd(in: "products")
         app.type("Peptide Serum UI", intoField: "productEditor.nameField")
         app.tapButton("productEditor.saveButton")
         let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")

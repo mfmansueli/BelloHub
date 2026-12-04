@@ -138,11 +138,11 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(name: "add-on-editor", kind: .sheet, ready: "addOnEditor.nameField") { app in
             app.openSettingsRow("more.servicesRow")
             app.tapButton("services.addOnsLink")
-            app.tapButton("addOns.addButton")
+            app.tapAdd(in: "addOns")
         },
         SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
             app.openSettingsRow("more.productsRow")
-            app.tapButton("products.addButton")
+            app.tapAdd(in: "products")
         },
         SheetSurfaceVisit(name: "tag-editor", kind: .sheet, ready: "tagEditor.nameField") { app in
             app.openSettingsRow("more.tagsRow")
@@ -170,7 +170,7 @@ extension SheetSurfaceAuditUITests {
             app.openSettingsRow("more.personalizationRow")
             _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
             app.tapButton("savedAnswers.list.saved.technique")
-            // An empty list offers "New option" in its empty state; a list with answers, as its last row.
+            // An empty list offers "New option" in its empty state; a list with answers, "Add" in its header.
             let add = app.buttons.matching(NSPredicate(
                 format: "identifier IN %@", ["personalization.addButton", "savedAnswers.empty.addButton"]
             )).firstMatch
