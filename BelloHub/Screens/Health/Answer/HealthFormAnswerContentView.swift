@@ -59,7 +59,7 @@ struct HealthFormAnswerContentView: View {
     /// The form was deleted with the client's data while she had the record open.
     private var missingState: some View {
         EmptyState(
-            icon: .document, title: Text("healthAnswer.missing.title"), message: Text("visitDetail.missing.message")
+            icon: .document, title: Text("healthAnswer.missing.title"), message: Text("healthAnswer.missing.message")
         )
         .accessibilityIdentifier("healthAnswer.missing")
         .centeredOnScreen()

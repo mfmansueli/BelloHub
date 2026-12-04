@@ -12,7 +12,7 @@ struct HealthMinorLine: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            StatusLine(text: Text("health.minor.title"), icon: .info)
+            StatusLine(text: Text("healthAnswer.minor.title"), icon: .info)
                 .accessibilityIdentifier("healthAnswer.minor")
             Button("healthAnswer.minor.recordConsent", action: onRecordConsent)
                 .buttonStyle(.belloLink)
