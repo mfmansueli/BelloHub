@@ -240,6 +240,22 @@
    "إلغاء"
   ],
   [
+   "toClose.action.noShow",
+   "Short button on a past visit still marked as booked (Home, To sort out, and the Alerts card), between Completed and Cancel: she did not come. Three short buttons share one row on an iPhone SE. VoiceOver reads appointment.action.noShow instead.",
+   "No-show",
+   "Faltou",
+   "Faltou",
+   "No vino",
+   "No vino",
+   "Assente",
+   "Absence",
+   "Nicht da",
+   "Gelmedi",
+   "Tidak datang",
+   "अनुपस्थित",
+   "غياب"
+  ],
+  [
    "followUpQueue.action.openVisit",
    "To reach out list, ⋯ menu of a reminder row: opens the appointment the reminder is about.",
    "Open appointment",

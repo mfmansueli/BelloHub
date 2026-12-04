@@ -24,8 +24,10 @@ struct VisitToCloseButtons: View {
                 .accessibilityLabel(Text("appointment.action.complete"))
                 .accessibilityInputLabels([Text("toClose.action.complete"), Text("appointment.action.complete")])
                 .accessibilityIdentifier("\(identifier).complete")
-            Button(action: onNoShow) { Text("appointment.action.noShow") }
+            Button(action: onNoShow) { Text("toClose.action.noShow") }
                 .buttonStyle(.belloCompactSecondary)
+                .accessibilityLabel(Text("appointment.action.noShow"))
+                .accessibilityInputLabels([Text("toClose.action.noShow"), Text("appointment.action.noShow")])
                 .accessibilityIdentifier("\(identifier).noShow")
             // The first step: the cancel sheet the host opens asks before anything changes.
             Button(role: .destructive, action: onCancel) { Text("toClose.action.cancel") }
