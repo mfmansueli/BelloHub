@@ -5,15 +5,14 @@
 
 import SwiftUI
 
-/// What the visit form has to say above its fields: a draft that did not save, a lock, a failure, a dictation with no
-/// words in it.
+/// What the visit form has to say above its fields: a lock, a failure, a dictation with no words in it. A draft that
+/// did not save is said just above the bottom bar instead (`VisitNotSavedLine`), where it stays in view.
 struct VisitFormNotices: View {
     let viewModel: TreatmentFlowViewModel
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        if viewModel.autosave == .failed { VisitNotSavedLine { viewModel.retryAutosave() } }
         // Level 2 (D125): the lock needs an action, not urgently; the row sends her to the visit's details, where a
         // correction is one tap (WORK-26). What the lock still allows is its VoiceOver hint.
         if viewModel.isLocked {

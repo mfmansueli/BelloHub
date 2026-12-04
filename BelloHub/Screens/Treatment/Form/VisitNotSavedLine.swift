@@ -5,20 +5,25 @@
 
 import SwiftUI
 
-/// The line at the top of "Register visit" when a save did not work (10P): what she wrote is still there, with a retry.
-/// Everything else about saving is the screen's subtitle (`VisitAutosaveText`).
+/// What "Register visit" says when a save did not work (10P; board 19): the toast's pill, kept just above the bottom
+/// bar with Try again, so it stays in view wherever she has scrolled to; at the top of the form it scrolled away with
+/// the fields. It stays until a save works, so it has no swipe to dismiss. Everything else about saving is the screen's
+/// subtitle (`VisitAutosaveText`).
 struct VisitNotSavedLine: View {
     let onRetry: () -> Void
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
-        // Retry beside the line only while both fit whole; under it otherwise (ROW-1).
-        LineWithAction(action: .button(
-            Text("treatmentFlow.retry"), identifier: "visitForm.autosave.retry", perform: onRetry
-        )) {
-            StatusLine(text: Text("visitForm.autosave.failed"), icon: .alert, tone: .attention)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .contain)
+        ToastPill(
+            glyph: .problem,
+            message: LocalizedStringResource("visitForm.autosave.failed").resolved(in: locale),
+            actionTitle: LocalizedStringResource("treatmentFlow.retry").resolved(in: locale),
+            identifierPrefix: "visitForm.autosave",
+            onAction: onRetry,
+            canSwipeAway: false
+        )
+        .padding(.horizontal, Spacing.gutter)
         .accessibilityIdentifier("visitForm.autosave")
     }
 }

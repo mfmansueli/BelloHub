@@ -34,6 +34,8 @@ struct ToastPill: View {
     var identifierPrefix = "toast"
     var onAction: () -> Void = {}
     var onDismiss: () -> Void = {}
+    /// False for a pill that stays until what it says is fixed (a draft that did not save): no swipe moves it.
+    var canSwipeAway = true
     /// VoiceOver focus arrived on the toast (true) or left it (false).
     var onFocusChange: (Bool) -> Void = { _ in }
 
@@ -68,7 +70,7 @@ struct ToastPill: View {
             // Undo away. A swipe down dismisses any toast.
             .onTapGesture { if actionTitle == nil { onDismiss() } }
             .offset(y: dragOffset)
-            .gesture(swipeDown)
+            .gesture(swipeDown, isEnabled: canSwipeAway)
             .accessibilityElement(children: .contain)
             .onChange(of: focus) { _, element in onFocusChange(element != nil) }
     }

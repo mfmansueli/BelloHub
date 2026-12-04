@@ -49,7 +49,7 @@ extension BoardsRecordsUITests {
         }
         walkForm(more: ["-uiVaultWrites", "failRecord"]) { screen in
             screen.app.typeNotes("Pele mais calma")
-            board("10P", screen, "visitForm.autosave.retry", fromTop: true)
+            board("10P", screen, "visitForm.autosave.action", fromTop: true)
         }
     }
 

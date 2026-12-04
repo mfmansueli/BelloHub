@@ -158,8 +158,19 @@ struct VisitFormStepView: View {
         .accessibilityIdentifier("visitForm.missingNotice")
     }
 
-    @ViewBuilder
+    /// A draft that did not save sits right above the bar, so Try again is in view however far she scrolled (board 19).
     private func bottomBar(_ line: VisitLine) -> some View {
+        VStack(spacing: 0) {
+            if viewModel.autosave == .failed {
+                VisitNotSavedLine { viewModel.retryAutosave() }
+                    .transition(.opacity)
+            }
+            dock(line)
+        }
+    }
+
+    @ViewBuilder
+    private func dock(_ line: VisitLine) -> some View {
         if viewModel.isLocked {
             FloatingDock {
                 Button(action: onCancel) { Text("treatmentFlow.saved.done") }

@@ -49,7 +49,7 @@ extension PrototypeShotsUITests {
         walkDayForm("plain", ["-uiVaultWrites", "failRecord"]) { screen in
             screen.app.typeNotes("Pele mais calma")
             screen.strayed()
-            screen.shot("RA-30", "visitForm.autosave.retry")
+            screen.shot("RA-30", "visitForm.autosave.action")
         }
     }
 
