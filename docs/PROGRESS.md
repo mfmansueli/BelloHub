@@ -1,4 +1,5 @@
 <!-- RESUME HERE -->
+- 2026-12-04: Plan Pro canvas v4 APPROVED (one lean shared screen, D178); agent flow/plan-pro starts when a slot frees (prompt: scratchpad pro-agent-prompt.md). Owner: install on all iPhones only after the whole batch (queue + client photo + Pro).
 **RESUME HERE (2026-12-04 14:30).** The owner approved the new look (D158 to D168) and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
 - **Branch to ship: flow/areas (w8-onboarding).** Installed on the three iPhones at 11:12 (before the round below). The ContactsImport test is fixed (flow/contacts-test merged: John Appleseed's numbers are toll-free, so the test now ticks Kate Bell and Daniel Higgins).
