@@ -7,8 +7,9 @@ import SwiftUI
 
 /// The floating bar of the visit form (D163, R5): how much is filled with the next empty field, and Finalize. The
 /// orange is on Next until everything is filled, then on Finalize. Finalize always works: what her template still
-/// needs turns the left side amber with how many are missing, and takes her there. At the large text sizes the two
-/// stack.
+/// needs turns the left side amber with how many are missing, and takes her there. Side by side the orange one is the
+/// wider; the name of the next field may take more lines, its arrow gives way to the words, and the two stack before
+/// any word would break. At the accessibility sizes they always stack.
 struct VisitBottomBar: View {
     let line: VisitLine
     /// The name of the entry Next opens; nil when nothing else is empty.
@@ -21,6 +22,7 @@ struct VisitBottomBar: View {
     let onFinalize: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.legibilityWeight) private var legibilityWeight
     @Environment(\.locale) private var locale
 
     private var missingCount: Int { line.missing.count }
@@ -30,26 +32,36 @@ struct VisitBottomBar: View {
     var body: some View {
         FloatingDock {
             if dynamicTypeSize.isAccessibilitySize {
-                VStack(spacing: Spacing.sm) { parts }
+                stacked
             } else {
                 ViewThatFits(in: .horizontal) {
-                    HStack(spacing: Spacing.sm) { parts }
-                    VStack(spacing: Spacing.sm) { parts }
+                    sideBySide(showsArrow: true)
+                    if leads { sideBySide(showsArrow: false) }
+                    stacked
                 }
             }
         }
     }
 
-    @ViewBuilder
-    private var parts: some View {
-        left
-        finalize
+    /// The quiet one keeps the width of its words and the orange one takes the rest.
+    private func sideBySide(showsArrow: Bool) -> some View {
+        HStack(spacing: Spacing.sm) {
+            left(showsArrow: showsArrow).fixedSize(horizontal: !leads, vertical: false)
+            finalize.fixedSize(horizontal: leads, vertical: false)
+        }
+    }
+
+    private var stacked: some View {
+        VStack(spacing: Spacing.sm) {
+            left(showsArrow: true)
+            finalize
+        }
     }
 
     // MARK: - Left
 
     @ViewBuilder
-    private var left: some View {
+    private func left(showsArrow: Bool) -> some View {
         if missingCount > 0, let missingName {
             Button(action: onMissing) {
                 label(top: missingWords, name: missingName)
@@ -59,12 +71,14 @@ struct VisitBottomBar: View {
             .accessibilityLabel(Text(verbatim: SpokenLabel.join([missingWords, missingName], locale: locale)))
             .accessibilityIdentifier("visitForm.nextField")
         } else if let nextName, leads {
-            Button(action: onNext) { nextLabel(nextName).foregroundStyle(Palette.onAction) }
+            Button(action: onNext) {
+                nextLabel(nextName, showsArrow: showsArrow).foregroundStyle(Palette.onAction)
+            }
                 .buttonStyle(.belloPrimary)
                 .accessibilityLabel(Text(verbatim: spokenNext(nextName)))
                 .accessibilityIdentifier("visitForm.nextField")
         } else if let nextName {
-            Button(action: onNext) { nextLabel(nextName) }
+            Button(action: onNext) { nextLabel(nextName, showsArrow: showsArrow) }
                 .buttonStyle(.belloSecondary)
                 .accessibilityLabel(Text(verbatim: spokenNext(nextName)))
                 .accessibilityIdentifier("visitForm.nextField")
@@ -82,25 +96,37 @@ struct VisitBottomBar: View {
         }
     }
 
-    private func nextLabel(_ name: String) -> some View {
+    private func nextLabel(_ name: String, showsArrow: Bool) -> some View {
         HStack(spacing: Spacing.sm) {
             if dynamicTypeSize.isAccessibilitySize {
                 label(top: "\(line.filled)/\(line.total) · \(nextWord)", name: name)
             } else {
                 FillRing(filled: line.filled, total: line.total)
-                label(top: nextWord, name: name)
-                Image(icon: .moveDown).iconFont(16, weight: .semibold).accessibilityHidden(true)
+                label(top: nextWord, name: name, idealWidth: leads ? widestWord(of: name) : nil)
+                if showsArrow {
+                    Image(icon: .moveDown).iconFont(16, weight: .semibold).accessibilityHidden(true)
+                }
             }
         }
     }
 
-    private func label(top: String, name: String) -> some View {
+    private func label(top: String, name: String, idealWidth: CGFloat? = nil) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(verbatim: top).font(Typography.footnote)
             Text(verbatim: name).font(Typography.metaStrong)
         }
         .multilineTextAlignment(.leading)
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(idealWidth: idealWidth, maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The narrowest the words of Next may be: the longest word of the field's name, or "Next" above it, on one line.
+    private func widestWord(of name: String) -> CGFloat {
+        max(
+            Typography.metaStrong.widestWord(
+                of: WordFitLayout.words(of: name), at: dynamicTypeSize, legibilityWeight: legibilityWeight
+            ),
+            Typography.footnote.widestWord(of: [nextWord], at: dynamicTypeSize, legibilityWeight: legibilityWeight)
+        )
     }
 
     // MARK: - Finalize
