@@ -86366,19 +86366,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "fr" : {
@@ -86390,7 +86390,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "केवल पढ़ने के लिए"
+            "value" : "सिर्फ़ पढ़ने के लिए"
           }
         },
         "id" : {
@@ -86420,7 +86420,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca okuma"
+            "value" : "Salt okunur"
           }
         }
       }
@@ -151061,37 +151061,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "نقص النقاط عن %2$@: %1$lld"
+                  "value" : "نقص النقاط عن يوم %2$@: %1$lld"
                 }
               }
             }
@@ -151247,7 +151247,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld poin lebih sedikit daripada %2$@"
+                  "value" : "%1$lld poin lebih sedikit dibanding tanggal %2$@"
                 }
               }
             }
@@ -151259,13 +151259,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punto in meno (confronto: %2$@)"
+                  "value" : "%1$lld punto in meno rispetto al giorno %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punti in meno (confronto: %2$@)"
+                  "value" : "%1$lld punti in meno rispetto al giorno %2$@"
                 }
               }
             }
@@ -151319,13 +151319,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld puan az (karşılaştırma: %2$@)"
+                  "value" : "%2$@ tarihine göre %1$lld puan az"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld puan az (karşılaştırma: %2$@)"
+                  "value" : "%2$@ tarihine göre %1$lld puan az"
                 }
               }
             }
@@ -151343,37 +151343,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "زيادة النقاط عن %2$@: %1$lld"
+                  "value" : "زيادة النقاط عن يوم %2$@: %1$lld"
                 }
               }
             }
@@ -151529,7 +151529,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld poin lebih banyak daripada %2$@"
+                  "value" : "%1$lld poin lebih banyak dibanding tanggal %2$@"
                 }
               }
             }
@@ -151541,13 +151541,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punto in più (confronto: %2$@)"
+                  "value" : "%1$lld punto in più rispetto al giorno %2$@"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld punti in più (confronto: %2$@)"
+                  "value" : "%1$lld punti in più rispetto al giorno %2$@"
                 }
               }
             }
@@ -151601,13 +151601,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld puan fazla (karşılaştırma: %2$@)"
+                  "value" : "%2$@ tarihine göre %1$lld puan fazla"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld puan fazla (karşılaştırma: %2$@)"
+                  "value" : "%2$@ tarihine göre %1$lld puan fazla"
                 }
               }
             }
@@ -151622,7 +151622,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تغيير في النقاط عن %@"
+            "value" : "النقاط نفسها كما في يوم %@"
           }
         },
         "de" : {
@@ -151676,13 +151676,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Poin sama dengan %@"
+            "value" : "Poin sama dengan tanggal %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stessi punti (confronto: %@)"
+            "value" : "Gli stessi punti del giorno %@"
           }
         },
         "pt-BR" : {
@@ -151700,7 +151700,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aynı puan (karşılaştırma: %@)"
+            "value" : "%@ tarihindekiyle aynı puan"
           }
         }
       }
@@ -155258,7 +155258,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تغيّر فقط"
+            "value" : "التغييرات فقط"
           }
         },
         "de" : {
@@ -155348,7 +155348,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تغيّر"
+            "value" : "التغييرات"
           }
         },
         "de" : {
@@ -155390,7 +155390,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changées"
+            "value" : "Changements"
           }
         },
         "hi" : {
@@ -155408,7 +155408,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiate"
+            "value" : "Cambiamenti"
           }
         },
         "pt-BR" : {
@@ -155516,7 +155516,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şununla karşılaştır"
+            "value" : "Karşılaştırılacak yanıt"
           }
         }
       }
@@ -168128,13 +168128,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo creas una vez. El cliente responde por el enlace."
+            "value" : "Lo creas una vez. El cliente responde desde el enlace."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo creas una vez. El cliente responde por el enlace."
+            "value" : "Lo creas una vez. El cliente responde desde el enlace."
           }
         },
         "fr" : {
@@ -170564,19 +170564,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo para leer"
+            "value" : "Solo lectura"
           }
         },
         "fr" : {
@@ -170588,7 +170588,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "केवल पढ़ने के लिए"
+            "value" : "सिर्फ़ पढ़ने के लिए"
           }
         },
         "id" : {
@@ -170606,7 +170606,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só para ver"
+            "value" : "Só para ler"
           }
         },
         "pt-PT" : {
@@ -170618,7 +170618,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca okuma"
+            "value" : "Salt okunur"
           }
         }
       }

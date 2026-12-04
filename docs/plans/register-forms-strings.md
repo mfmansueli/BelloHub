@@ -128,7 +128,7 @@ Drafts in `Config/Locale/strings/w9-forms.json`; English is the master. Reviewed
 | `forms.empty.message` | Build it once. Clients answer from the link. | Você monta uma vez. O cliente responde pelo link. | Forms, with none of hers yet: what a form does, under the title. |
 | `forms.empty.title` | No forms yet | Nenhum formulário ainda | Forms, with none of hers yet: title of the empty state. |
 | `forms.page.sendShort` | Send | Enviar | Round button on a form's page that sends the form to a client. One short word; VoiceOver adds 'Send to a client'. |
-| `forms.row.readOnly` | Read only | Só para ver | Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it. |
+| `forms.row.readOnly` | Read only | Só para ler | Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it. |
 | `forms.section.startTemplates` | Or start from a template | Ou comece de um modelo | Forms, with none of hers yet: title over the template cards. |
 | `forms.toSee.seeAll` | See all | Ver todas | Link beside 'To see' in Forms: opens the Clients list on the clients whose answers wait for her. |
 

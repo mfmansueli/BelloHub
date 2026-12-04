@@ -418,10 +418,13 @@ KEY_RULES = [
      "LANG-46: the client record is dossier / Akte / dosya / berkas (glossary)"),
     (r"^formLink\.(menu|expired\.)", ("pt-PT",), r"(?i)ligaç", False,
      "LANG-46 pt-PT: the link is link; ligação is the connection"),
+    # LANG-47 (docs/07 §4.16): ما تغيّر alone also says "did not change".
+    (r"^formReview\.filter\.changed", ("ar",), r"(^|\s)ما\s", False, "LANG-47 ar: the filter is التغييرات, never ما تغيّر"),
 ]
 
-# LANG-45: keys that say the same thing, so every localization has the same words in both.
-SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required")]
+# LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
+SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required"),
+              ("clientRecord.about.readOnly", "forms.row.readOnly")]
 
 
 def swift_files(*roots):

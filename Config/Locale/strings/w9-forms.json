@@ -70,8 +70,8 @@
     "other": "%1$lld puntos más que el %2$@"
    },
    {
-    "one": "%1$lld punto in più (confronto: %2$@)",
-    "other": "%1$lld punti in più (confronto: %2$@)"
+    "one": "%1$lld punto in più rispetto al giorno %2$@",
+    "other": "%1$lld punti in più rispetto al giorno %2$@"
    },
    {
     "one": "%1$lld point de plus que le %2$@",
@@ -82,18 +82,18 @@
     "other": "%1$lld Punkte mehr als am %2$@"
    },
    {
-    "one": "%1$lld puan fazla (karşılaştırma: %2$@)",
-    "other": "%1$lld puan fazla (karşılaştırma: %2$@)"
+    "one": "%2$@ tarihine göre %1$lld puan fazla",
+    "other": "%2$@ tarihine göre %1$lld puan fazla"
    },
    {
-    "*": "%1$lld poin lebih banyak daripada %2$@"
+    "*": "%1$lld poin lebih banyak dibanding tanggal %2$@"
    },
    {
     "one": "%2$@ के मुकाबले %1$lld अंक ज़्यादा",
     "other": "%2$@ के मुकाबले %1$lld अंक ज़्यादा"
    },
    {
-    "*": "زيادة النقاط عن %2$@: %1$lld"
+    "*": "زيادة النقاط عن يوم %2$@: %1$lld"
    }
   ],
   [
@@ -120,8 +120,8 @@
     "other": "%1$lld puntos menos que el %2$@"
    },
    {
-    "one": "%1$lld punto in meno (confronto: %2$@)",
-    "other": "%1$lld punti in meno (confronto: %2$@)"
+    "one": "%1$lld punto in meno rispetto al giorno %2$@",
+    "other": "%1$lld punti in meno rispetto al giorno %2$@"
    },
    {
     "one": "%1$lld point de moins que le %2$@",
@@ -132,18 +132,18 @@
     "other": "%1$lld Punkte weniger als am %2$@"
    },
    {
-    "one": "%1$lld puan az (karşılaştırma: %2$@)",
-    "other": "%1$lld puan az (karşılaştırma: %2$@)"
+    "one": "%2$@ tarihine göre %1$lld puan az",
+    "other": "%2$@ tarihine göre %1$lld puan az"
    },
    {
-    "*": "%1$lld poin lebih sedikit daripada %2$@"
+    "*": "%1$lld poin lebih sedikit dibanding tanggal %2$@"
    },
    {
     "one": "%2$@ के मुकाबले %1$lld अंक कम",
     "other": "%2$@ के मुकाबले %1$lld अंक कम"
    },
    {
-    "*": "نقص النقاط عن %2$@: %1$lld"
+    "*": "نقص النقاط عن يوم %2$@: %1$lld"
    }
   ],
   [
@@ -154,13 +154,13 @@
    "Os mesmos pontos de %@",
    "Los mismos puntos que el %@",
    "Los mismos puntos que el %@",
-   "Stessi punti (confronto: %@)",
+   "Gli stessi punti del giorno %@",
    "Les mêmes points que le %@",
    "Gleiche Punkte wie am %@",
-   "Aynı puan (karşılaştırma: %@)",
-   "Poin sama dengan %@",
+   "%@ tarihindekiyle aynı puan",
+   "Poin sama dengan tanggal %@",
    "%@ जितने ही अंक",
-   "لا تغيير في النقاط عن %@"
+   "النقاط نفسها كما في يوم %@"
   ],
   [
    "formReview.before",
@@ -224,7 +224,7 @@
    "Yalnızca değişenler",
    "Hanya yang berubah",
    "सिर्फ़ बदले हुए जवाब",
-   "ما تغيّر فقط"
+   "التغييرات فقط"
   ],
   [
    "formReview.filter.changedShort",
@@ -234,13 +234,13 @@
    "Mudou",
    "Cambios",
    "Cambios",
-   "Cambiate",
-   "Changées",
+   "Cambiamenti",
+   "Changements",
    "Geändert",
    "Değişenler",
    "Berubah",
    "बदले हुए",
-   "ما تغيّر"
+   "التغييرات"
   ],
   [
    "formReview.filter.show",
@@ -269,7 +269,7 @@
    "Confronta con",
    "Comparer avec",
    "Vergleichen mit",
-   "Şununla karşılaştır",
+   "Karşılaştırılacak yanıt",
    "Bandingkan dengan",
    "इससे तुलना करें",
    "المقارنة مع"
@@ -394,7 +394,7 @@
    "Build it once. Clients answer from the link.",
    "Você monta uma vez. O cliente responde pelo link.",
    "Crie uma vez. O cliente responde pelo link.",
-   "Lo creas una vez. El cliente responde por el enlace.",
+   "Lo creas una vez. El cliente responde desde el enlace.",
    "Lo creas una vez. El cliente responde desde el enlace.",
    "Lo crei una volta. Il cliente risponde dal link.",
    "Vous le créez une fois. Le client répond via le lien.",
@@ -424,16 +424,16 @@
    "forms.row.readOnly",
    "Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it.",
    "Read only",
-   "Só para ver",
    "Só para ler",
-   "Solo para leer",
-   "Solo para leer",
+   "Só para ler",
+   "Solo lectura",
+   "Solo lectura",
    "Sola lettura",
    "Lecture seule",
    "Nur zum Lesen",
-   "Yalnızca okuma",
+   "Salt okunur",
    "Hanya untuk dibaca",
-   "केवल पढ़ने के लिए",
+   "सिर्फ़ पढ़ने के लिए",
    "للقراءة فقط"
   ],
   [
