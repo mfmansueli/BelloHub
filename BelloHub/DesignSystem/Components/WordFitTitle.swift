@@ -6,26 +6,29 @@
 import SwiftUI
 
 /// A title she wrote herself ("Acompanhamento da pele"), in the largest size in which its longest word fits the line,
-/// so a large text size never breaks a word in the middle: `title`, `subtitle`, the emphasis font, and then the
-/// emphasis font held at a smaller text size. At the normal text sizes it is the `title` size.
+/// so a large text size never breaks a word in the middle: each of `fonts`, the largest first, and then the last one
+/// held at a smaller text size. At the normal text sizes it is the first.
 struct WordFitTitle: View {
     let text: String
+    var fonts = [Typography.title, Typography.subtitle, Typography.emphasis]
+    var color = Palette.ink
+    var isHeader = true
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            title(Typography.title)
-            title(Typography.subtitle)
-            title(Typography.emphasis)
-            ForEach(Self.smallerSizes(than: typeSize), id: \.self) { size in
-                title(Typography.emphasis).dynamicTypeSize(size)
+            ForEach(Array(fonts.enumerated()), id: \.offset) { _, font in title(font) }
+            if let smallest = fonts.last {
+                ForEach(Self.smallerSizes(than: typeSize), id: \.self) { size in
+                    title(smallest).dynamicTypeSize(size)
+                }
             }
         }
-        .foregroundStyle(Palette.ink)
+        .foregroundStyle(color)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: text))
-        .accessibilityAddTraits(.isHeader)
+        .accessibilityAddTraits(isHeader ? .isHeader : [])
     }
 
     /// Every text size below hers, the largest first.

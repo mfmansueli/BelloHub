@@ -34,7 +34,7 @@ struct ClientDocumentRow: View {
     private func linkRow(_ link: ClientFormLinkStatus) -> some View {
         let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
         let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
-        return row(icon: .send, title: Text(verbatim: link.formTitle)) {
+        return row(icon: .send, title: Text(verbatim: link.formTitle), words: link.formTitle) {
             Text(verbatim: "\(state.resolved(in: locale)) · \(waiting)")
         } badges: {
             EmptyView()
@@ -57,7 +57,7 @@ struct ClientDocumentRow: View {
 
     private func answerRow(_ answer: ClientFormAnswerLine) -> some View {
         let version = FormLinkWords.version(answer.version, locale: locale)
-        return row(icon: .document, title: Text(verbatim: answer.formTitle)) {
+        return row(icon: .document, title: Text(verbatim: answer.formTitle), words: answer.formTitle) {
             Text(verbatim: "\(formatters.shortDate(answer.at)) · \(version)")
         } badges: {
             if answer.isReviewed {
@@ -78,10 +78,11 @@ struct ClientDocumentRow: View {
     // MARK: - Row
 
     private func row(
-        icon: Icon, title: Text, @ViewBuilder details: () -> some View, @ViewBuilder badges: () -> some View
+        icon: Icon, title: Text, words: String? = nil, @ViewBuilder details: () -> some View,
+        @ViewBuilder badges: () -> some View
     ) -> some View {
         Button(action: onOpen) {
-            ListRowContent(title: title, accessories: [.chevron]) {
+            ListRowContent(title: title, titleWords: words, accessories: [.chevron]) {
                 IconTile(icon: icon, area: .forms)
             } details: {
                 details()

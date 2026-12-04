@@ -60,6 +60,9 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
     let title: Text
     var titleFont = Typography.bodyStrong
     var titleColor = Palette.ink
+    /// The title's words when they are hers, as long as she wrote them: at the accessibility text sizes the title gets
+    /// smaller before a word of it breaks.
+    var titleWords: String?
     /// The title is a heading (a card's title): a VoiceOver rotor stop.
     var titleIsHeader = false
     var accessories: [Accessory] = []
@@ -127,12 +130,16 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
 
     private var lines: some View {
         VStack(alignment: .leading, spacing: isPerson ? PersonRowMetrics.lineGap : Spacing.xxs) {
-            title
-                .font(titleFont)
-                .foregroundStyle(titleColor)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(titleIsHeader ? .isHeader : [])
+            if let titleWords, stacksFigures {
+                WordFitTitle(text: titleWords, fonts: [titleFont], color: titleColor, isHeader: titleIsHeader)
+            } else {
+                title
+                    .font(titleFont)
+                    .foregroundStyle(titleColor)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(titleIsHeader ? .isHeader : [])
+            }
             Group { details }
                 .font(Typography.meta)
                 .foregroundStyle(Palette.ink2)

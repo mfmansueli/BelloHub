@@ -41,6 +41,7 @@ struct ClientDocumentsSnapshotTests {
                     }
                 }
             }
+            .knownIssue("overlaps", because: SnapshotKnownCause.hiddenMeasure)
             .sweep()
     }
 
