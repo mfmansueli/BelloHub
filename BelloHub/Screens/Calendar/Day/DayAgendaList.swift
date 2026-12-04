@@ -120,8 +120,8 @@ struct DayAgendaList: View {
                 .accessibilityLabel(Text(verbatim: SpokenLabel.join([label, span], locale: formatters.locale)))
         case .blocked(let id):
             let reason = blocks.first { $0.id == id }?.reason
-            let blocked = String(localized: LocalizedStringResource(
-                "availability.dayOff.kind.blocked", defaultValue: "Blocked", locale: formatters.locale
+            let base = String(localized: LocalizedStringResource(
+                "calendar.band.blocked", defaultValue: "Blocked · \(span)", locale: formatters.locale
             ))
             Button { onEditBlock(id) } label: {
                 quietRow(
@@ -129,7 +129,7 @@ struct DayAgendaList: View {
                 )
             }
             .buttonStyle(.belloRow)
-            .accessibilityLabel(Text(verbatim: SpokenLabel.join([blocked, span, reason], locale: formatters.locale)))
+            .accessibilityLabel(Text(verbatim: SpokenLabel.join([base, reason], locale: formatters.locale)))
             .accessibilityIdentifier("calendar.block.\(id.uuidString)")
         }
     }
