@@ -9,7 +9,8 @@ import SwiftUI
 /// moves under the name when they do not fit side by side, and never covers the price), a quieter line under them, and
 /// on the trailing side the billed price, the biggest price on the screen (Apple's rule), over "a year" or "a month".
 /// The chosen row has a slowly turning gradient border with a soft glow (`rotatingGradientBorder`). At the
-/// accessibility text sizes the price goes under the words. Reads as one button, selected or not.
+/// largest standard text size and above the price goes under the words, so the pill keeps its whole amount
+/// ("Economize R$ 78,90" at xxxLarge on a 375 pt iPhone). Reads as one button, selected or not.
 struct PlanPeriodRow: View {
     let title: String
     let saving: String?
@@ -56,8 +57,11 @@ struct PlanPeriodRow: View {
 
     // MARK: - Parts
 
+    /// The price under the words from the largest standard size up.
+    private var stacksPrice: Bool { dynamicTypeSize >= .xxxLarge }
+
     private var layout: AnyLayout {
-        dynamicTypeSize.isAccessibilitySize
+        stacksPrice
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
             : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
     }
@@ -96,14 +100,14 @@ struct PlanPeriodRow: View {
     }
 
     private var priceBlock: some View {
-        VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: Spacing.xxs) {
+        VStack(alignment: stacksPrice ? .leading : .trailing, spacing: Spacing.xxs) {
             Text(verbatim: price).font(Typography.emphasis).foregroundStyle(Palette.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(PlanLayout.priceMinimumScale)
             Text(verbatim: perPeriod).font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: false)
+        .fixedSize(horizontal: !stacksPrice, vertical: false)
     }
 
     private var shape: RoundedRectangle {

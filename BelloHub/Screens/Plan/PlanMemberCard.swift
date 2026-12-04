@@ -23,18 +23,7 @@ struct PlanMemberCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            HStack(spacing: Spacing.row) {
-                FloatingBrandMark(size: Self.iconSize, floats: false)
-                wordmark.frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: period)
-                    .font(Typography.footnoteStrong)
-                    .foregroundStyle(ProPalette.cardInk)
-                    .lineLimit(1)
-                    .padding(.horizontal, Spacing.sm)
-                    .padding(.vertical, Spacing.xxs)
-                    .background(ProPalette.cardPill, in: Capsule())
-            }
-            .padding(.bottom, Spacing.md)
+            header.padding(.bottom, Spacing.md)
             if let businessName, !businessName.isEmpty {
                 Text(verbatim: businessName)
                     .font(Typography.barName)
@@ -64,6 +53,40 @@ struct PlanMemberCard: View {
         .accessibilityIdentifier("plan.status")
     }
 
+    /// Icon, wordmark and the plan's pill on one line while they fit whole; then the pill under them; at the largest
+    /// sizes the icon on its own line and the wordmark free to wrap (German "Jährlich" at AX3 cut "BELLO HUB" short).
+    private var header: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.row) {
+                FloatingBrandMark(size: Self.iconSize, floats: false)
+                wordmark.fixedSize()
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                periodPill.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                HStack(spacing: Spacing.row) {
+                    FloatingBrandMark(size: Self.iconSize, floats: false)
+                    wordmark.fixedSize()
+                }
+                periodPill.fixedSize()
+            }
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                FloatingBrandMark(size: Self.iconSize, floats: false)
+                wordmark.fixedSize(horizontal: false, vertical: true)
+                periodPill.fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var periodPill: some View {
+        Text(verbatim: period)
+            .font(Typography.footnoteStrong)
+            .foregroundStyle(ProPalette.cardInk)
+            .padding(.horizontal, Spacing.sm)
+            .padding(.vertical, Spacing.xxs)
+            .background(ProPalette.cardPill, in: Capsule())
+    }
+
     /// "BELLO HUB PRO", read "Bello Hub Pro".
     private var wordmark: some View {
         HStack(spacing: Spacing.xs) {
@@ -72,8 +95,6 @@ struct PlanMemberCard: View {
         }
         .font(Typography.footnoteStrong)
         .tracking(Typography.footnoteStrong.size * Self.tracking)
-        .lineLimit(1)
-        .minimumScaleFactor(PlanLayout.badgeMinimumScale)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: PlanProducts.groupName))
     }
