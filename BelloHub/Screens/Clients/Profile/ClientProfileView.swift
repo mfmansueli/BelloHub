@@ -189,8 +189,6 @@ struct ClientProfileView: View {
                     // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pickerHeight = $0 }
-                        // The tab already chosen sends no change; a tap on it folds the top all the same.
-                        .simultaneousGesture(TapGesture().onEnded { showSections(proxy) })
                         .padding(.top, Self.pickerGap)
                         .id(Self.sectionsID)
                         .padding(.top, -Self.pickerGap)
@@ -211,7 +209,7 @@ struct ClientProfileView: View {
             }
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
                 RecordTabFold.visibleHeight(
-                    container: geometry.containerSize.height, topInset: geometry.contentInsets.top,
+                    scrollHeight: geometry.visibleRect.height, topInset: geometry.contentInsets.top,
                     bottomInset: geometry.contentInsets.bottom
                 )
             } action: { _, height in

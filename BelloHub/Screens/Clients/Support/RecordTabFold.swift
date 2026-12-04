@@ -11,9 +11,12 @@ import CoreGraphics
 /// leaves empty space at the bottom. Before, History had no such height and the others a guessed one, so the scroll
 /// view stopped short at a different place for each tab and the picker jumped. Pure.
 enum RecordTabFold {
-    /// The page the scroll view shows between the navigation bar and the tab bar.
-    static func visibleHeight(container: CGFloat, topInset: CGFloat, bottomInset: CGFloat) -> CGFloat {
-        max(0, container - topInset - bottomInset)
+    /// The page the scroll view shows between the navigation bar and the tab bar. The scroll view reaches under both
+    /// bars, so its full height less the bars' insets is the page; that is also how the scroll view decides how far it
+    /// can go. (Its container size is the page already: taking the insets off it again left every tab 199 pt short on
+    /// an iPhone 17, and a short tab stopped the scroll before the tabs reached the bar.)
+    static func visibleHeight(scrollHeight: CGFloat, topInset: CGFloat, bottomInset: CGFloat) -> CGFloat {
+        max(0, scrollHeight - topInset - bottomInset)
     }
 
     /// The least height of a tab's content: the page under the parked picker. That is the page less the gap left

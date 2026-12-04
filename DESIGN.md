@@ -1805,8 +1805,8 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   about it. No phone: only the first two. The ⋯ menu always has Message, and Call when there is a number, after New
   appointment (D175): once a tab folds the top away, the menu is how she reaches them.
 - **Notices:** allergies and sensitivities in one coral line that opens About, and one amber "to see" line (D125).
-- **Tabs (D175, canvas `ficha-abas-2026-12`):** the record opens with the whole top. A tap on any tab, the chosen one
-  too, folds the top away and parks the tabs just under the bar, in the same place for every tab. Every tab is at least
+- **Tabs (D175, canvas `ficha-abas-2026-12`):** the record opens with the whole top. A tap on any other tab (the
+  system control sends nothing for the chosen one) folds the top away and parks the tabs just under the bar, in the same place for every tab. Every tab is at least
   one page tall under the parked tabs (`RecordTabFold`, the tabs' height measured): a short tab leaves empty space at
   the bottom, so nothing jumps. With Reduce Motion the fold is instant. She scrolls back up to see the whole top.
 - **Scrolled or folded:** the system bar gets her small photo, her name and her allergy in coral on one line, cut at the

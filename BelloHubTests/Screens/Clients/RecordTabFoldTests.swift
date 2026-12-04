@@ -23,10 +23,11 @@ struct RecordTabFoldTests {
         )
     }
 
-    @Test("The page is the scroll view less the navigation bar and the tab bar")
+    @Test("The page is the scroll view's full height less the navigation bar and the tab bar")
     func visibleHeight() {
-        #expect(RecordTabFold.visibleHeight(container: 844, topInset: 103, bottomInset: 83) == 658)
-        #expect(RecordTabFold.visibleHeight(container: 100, topInset: 80, bottomInset: 60) == 0)
+        // An iPhone 17 in the simulator: the scroll view is 874 pt under bars of 116 and 83.
+        #expect(RecordTabFold.visibleHeight(scrollHeight: 874, topInset: 116, bottomInset: 83) == 675)
+        #expect(RecordTabFold.visibleHeight(scrollHeight: 100, topInset: 80, bottomInset: 60) == 0)
     }
 
     @Test("Under the parked picker, the shortest tab and what surrounds it fill exactly one page")

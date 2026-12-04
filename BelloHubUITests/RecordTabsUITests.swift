@@ -20,12 +20,12 @@ final class RecordTabsUITests: XCTestCase {
         XCTAssertFalse(navClient.exists, "the bar shows the client while the whole top is on screen")
 
         var places: [CGFloat] = []
-        // History first: the tab already chosen folds the top too. Then each tab, and History again after the others.
-        for index in [0, 1, 2, 3, 0] {
+        // Each other tab, then History, which the record opens on, then Photos again after the longest tab. The system
+        // segmented control sends nothing for the tab already chosen, so History is tapped once another one is.
+        for index in [1, 2, 3, 0, 1] {
             app.showRecordSection(index)
             XCTAssertTrue(navClient.waitToExist(timeout: 5), "tab \(index): the bar does not show the client")
-            places.append(settledTop(of: app.element("clientRecord.sections")))
-        }
+            places.append(settledTop(of: app.element("clientRecord.sections")))        }
         for (step, place) in places.enumerated() {
             XCTAssertEqual(place, places[0], accuracy: 1, "step \(step): the tabs parked at \(place), not \(places[0])")
         }
