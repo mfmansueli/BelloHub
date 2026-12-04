@@ -104,7 +104,12 @@ enum NotificationRoute: Equatable, Sendable {
         if kind == checkInKind || kind == dataRequestKind {
             return id.map { .mailboxItem(id: $0) } ?? .alerts
         }
-        switch LocalNotificationKind(rawValue: kind) {
+        return LocalNotificationKind(rawValue: kind).map { route(of: $0, id: id, noteID: noteID) }
+    }
+
+    /// Where each of the app's own notifications opens.
+    private static func route(of kind: LocalNotificationKind, id: String?, noteID: String?) -> NotificationRoute {
+        switch kind {
         case .nextVisit: return id.flatMap(UUID.init(uuidString:)).map { .appointment(id: $0) } ?? .calendarToday
         case .birthday: return .followUps(.birthdays)
         case .dailySummary: return .calendarToday
@@ -112,7 +117,7 @@ enum NotificationRoute: Equatable, Sendable {
         case .recordsToWrite: return .recordsOwed
         case .checkInReminder: return checkIn(clientID: id, noteID: noteID)
         case .followUpsDue: return .followUps(.returns)
-        case nil: return nil
+        case .messagesToSend: return .alerts
         }
     }
 

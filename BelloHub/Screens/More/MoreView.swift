@@ -149,6 +149,16 @@ struct MoreView: View {
                         subtitle: Text("more.row.quickReplies.subtitle"), showsChevron: true
                     )
                 }
+                link(.sendQueueSettings, identifier: "more.sendQueueRow") {
+                    SettingsRow(
+                        icon: .clock, area: .messages,
+                        title: Text(LocalizedStringResource("more.row.sendQueue", defaultValue: "Messages to send")),
+                        subtitle: Text(LocalizedStringResource(
+                            "more.row.sendQueue.subtitle", defaultValue: "What to suggest, and when"
+                        )),
+                        showsChevron: true
+                    )
+                }
             }
         }
     }

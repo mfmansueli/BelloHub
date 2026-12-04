@@ -14,6 +14,7 @@ struct AlertsContentView: View {
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var recordSheet: RecordSheet?
     @State private var clientChoice: ClientChoice?
+    @State private var oneByOne: SendQueueRun?
     @Environment(ProfileService.self) private var profile
     /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
@@ -49,6 +50,7 @@ struct AlertsContentView: View {
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
         .treatmentFlow(item: $visitFlow)
+        .sendOneByOne(item: $oneByOne)
         .belloSheet(item: $clientChoice) { choice in
             ClientPickerSheet { client in
                 viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
@@ -66,7 +68,7 @@ struct AlertsContentView: View {
 
     private func sections(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> some View {
         let mailbox = viewModel.mailboxAlerts
-        let count = viewModel.reachOutCount(now: now)
+        let queue = viewModel.sendQueue(now: now)
         let records = viewModel.records(now: now)
         let toClose = viewModel.toClose(now: now)
         let attention = viewModel.attentionAlerts
@@ -75,6 +77,8 @@ struct AlertsContentView: View {
         // A request that is answered, a check-in that is handled: the row leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
+            if !queue.isEmpty { sendQueueSection(queue, now: now) }
+            if !queue.isEmpty, hasNotices(list, inbox: inbox, now: now) { noticesHeader }
             if !attention.isEmpty { BookingAttentionSection(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
             bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
@@ -102,13 +106,9 @@ struct AlertsContentView: View {
                 SectionHeader(title: "alerts.section.comingUp").motionRow()
                 AlertListCard(items: [visit], row: upcomingRow)
             }
-            if count > 0 {
-                SectionHeader(title: "alerts.section.reachOut").motionRow()
-                ListCard { reachOutRow(count) }.environment(\.isOnMist, false).motionRow()
-            }
         }
         .motionRows(ids: AlertBlockIDs.make(
-            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose,
+            list: list, inbox: inbox, mailbox: mailbox, records: records, sendQueue: queue, toClose: toClose,
             attention: attention, activity: activity, attempts: attempts,
             identities: viewModel.identityQuestions(now: now).map(\.id)
         ))
@@ -239,17 +239,38 @@ struct AlertsContentView: View {
         )
     }
 
-    /// One row for the whole follow-up queue: reminders, visits to close, check-ins, returns, clients not back and
-    /// birthdays are listed there, once.
-    private func reachOutRow(_ count: Int) -> some View {
-        let counted = BidiIsolate.wrap(profile.clientTerm.countText(count, in: locale))
-        return AlertRow(
-            icon: .repeatArrows, area: .messages, title: Text("home.reachOut.title"),
-            message: Text(spoken: LocalizedStringResource(
-                "alerts.reachOut.message", defaultValue: "Waiting for a message or a decision: \(counted)"
-            ), locale: locale),
-            identifier: "alerts.reachOut",
-            opening: .route(.followUps(.all), hint: Text("home.reachOut.open"))
+    /// D176: what she sends sits on top, what happened sits under "Updates".
+    private var noticesHeader: some View {
+        SectionHeader(
+            title: Text(LocalizedStringResource("alerts.section.notices", defaultValue: "Updates")),
+            identifier: "alerts.section.notices"
+        )
+        .motionRow()
+    }
+
+    /// Something other than the send queue is on the screen.
+    private func hasNotices(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> Bool {
+        !list.isEmpty || !inbox.isEmpty || !viewModel.mailboxAlerts.isEmpty || !viewModel.records(now: now).isEmpty
+            || !viewModel.toClose(now: now).isEmpty || !viewModel.attentionAlerts.isEmpty
+            || !viewModel.activity(now: now).isEmpty || !viewModel.attempts.isEmpty
+            || !viewModel.identityQuestions(now: now).isEmpty
+    }
+
+    /// "To send" (D176): the messages due now, "Send one by one", and the way to the full list. The old "To reach
+    /// out" row went: the queue does its job, with each client's own time.
+    private func sendQueueSection(_ queue: SendQueue, now: Date) -> some View {
+        SendQueueAlertsSection(
+            queue: queue, wording: SendQueueWording(formatters: formatters, now: now),
+            channel: viewModel.channel(for:),
+            onSeeAll: { navigation?.alertsPath.append(AgendaRoute.sendQueue) },
+            onOneByOne: { oneByOne = SendQueueRun(items: queue.oneByOne) },
+            onRow: { item in
+                if item.hasPhone {
+                    oneByOne = SendQueueRun(items: SendQueueRun.starting(with: item, in: queue.oneByOne))
+                } else {
+                    navigation?.openClientEdit(item.client.id)
+                }
+            }
         )
     }
 }

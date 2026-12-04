@@ -73,7 +73,11 @@ book, visits to close and records - ✅
 | From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D99 (per-market deadlines, w5-lg1), D74 (Tell after a confirmed deletion) |
 | Visits to close / Records to finish | sheets / visit form | yes | ✅ | Scroll target of "Records to finish" taps |
 | Coming up: the row | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
-| To reach out: open | 2.7 | yes | ✅ | |
+| To send (D176): Send one by one | the one-by-one sheet, the messages due now with a phone | yes | 🔧 flow/send-queue | At the top; "To reach out" went |
+| To send: a row's Send / SMS | the one-by-one sheet, starting on that message | yes | 🔧 flow/send-queue | At most 3 rows |
+| To send: a row's Add (no phone) | the client's edit sheet | yes | 🔧 flow/send-queue | Skipped by one by one |
+| To send: See all, the line for the rest, the calm line | See all (2.4a) | yes | 🔧 flow/send-queue | "Nothing to send now. The next one at 17:30." |
+| Updates header | (header only) | n/a | 🔧 flow/send-queue | Over the alerts as they were, only when To send shows |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
 States: loading skeletons; error with retry; empty "No alerts / Booking requests and reminders will show up here." (no
 action, fine: nothing waits); offline: cached cards, the sync banner lives on Home and Calendar only.
@@ -107,6 +111,32 @@ Next step shown: Offer / Offer to everyone, then Send (WhatsApp with the hold li
 Friction: none for the offer itself (Send again, Offer again: HOME-05, 🔧 0fbadc6d); every open time, each person's own
 service and "Offer a time" for people no open time fits (HOME-08, 🔧 789d675d).
 
+### 2.4a Send queue: See all  (SendQueue/)
+Reached from: Alerts' "See all", the line for the rest and the calm line.
+Purpose: the whole day of messages, in order. Next step shown: "Send one by one" with its count.
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Send one by one | the one-by-one sheet | yes | 🔧 flow/send-queue | |
+| Now: Send / SMS / Add | the sheet on that message / the client's edit sheet | yes | 🔧 flow/send-queue | Late ones say "Late"; returns say "Waiting for N days" |
+| Later today, the next days | (rows with their time) | n/a | 🔧 flow/send-queue | |
+| Done today: I didn't send it | the message is back in Now (toast) | yes | 🔧 flow/send-queue | |
+| Left behind today: N | opens its rows; Send anyway opens the sheet | yes | 🔧 flow/send-queue | Never on Alerts |
+
+### 2.4b Send one by one (sheet)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Open in WhatsApp / Send by SMS | the chat with the text ready; the next message on return | yes | 🔧 flow/send-queue | The channel she used with that client last; share sheet when neither opens |
+| Edit the text | an editor in place | yes | 🔧 flow/send-queue | Text from her quick replies, written when it opens |
+| Another way: SMS, call or copy | native menu | yes | 🔧 flow/send-queue | |
+| Later: in 1 hour, tonight, tomorrow | the next message (toast with Undo) | yes | 🔧 flow/send-queue | |
+| Don't send / Never send this to this client | the next message (toast with Undo) | yes | 🔧 flow/send-queue | |
+
+### Messages to send (More, Messages)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| Tell me when messages are waiting | switch | yes | 🔧 flow/send-queue | |
+| One switch and one time per kind | switch, time picker or hours menu | yes | 🔧 flow/send-queue | The reminder uses her reminder switch and hour |
+
 ## Notifications and their taps
 
 Lock-screen texts name the event only (no client name, service or time) and the payload carries kind and id only
@@ -127,7 +157,8 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | Data request received | local fallback, after the mailbox opens the item | always (D71), quiet hours hold it | its card on Alerts | 🔧 | HOME-03 0505a6e5, D71 |
 | Your next visit is about to start | local, planned | before each visit | the Appointment | ✅ | |
 | Your day | local, daily summary switch | once a day | Calendar today | ✅ | |
-| Reminders ready | local | the day before, her hour | 2.7 Reminders | ✅ | She sends them herself (D57) |
+| Reminders ready | local | the day before, her hour | 2.7 Reminders | ✅ | She sends them herself (D57). Replaced by "Messages to send" once the send queue plans its notices (D176) |
+| N messages to send | local, "Tell me when messages are waiting" | when messages come due, at most 2 a day, never on a day off, never while she is in the app | Alerts | 🔧 flow/send-queue | No title, no client name (D176) |
 | Records to finish | local | records owed | Alerts, scrolled to "Records to finish" | ✅ | |
 | Birthdays tomorrow | local | the day before | 2.7 Birthdays | ✅ | |
 | Follow-ups due | local, switch | returns due | 2.7 Returns | ✅ | |

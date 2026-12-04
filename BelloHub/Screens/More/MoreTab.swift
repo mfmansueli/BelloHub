@@ -32,7 +32,7 @@ struct MoreTab: View {
         switch route.section {
         case .business: businessDestination(for: route)
         case .clients: clientsDestination(for: route)
-        case .messages: QuickRepliesView()
+        case .messages: messagesDestination(for: route)
         case .preferences: preferencesDestination(for: route)
         case .account: accountDestination(for: route)
         }
@@ -48,6 +48,14 @@ struct MoreTab: View {
         case .credentials: CredentialsView()
         case .team: TeamView()
         default: ServicesView()
+        }
+    }
+
+    @ViewBuilder
+    private func messagesDestination(for route: MoreRoute) -> some View {
+        switch route {
+        case .sendQueueSettings: SendQueueSettingsView()
+        default: QuickRepliesView()
         }
     }
 

@@ -27,6 +27,8 @@ struct NotificationPrefs: Hashable, Codable, Sendable {
     /// An evening nudge when visits are still waiting for their record (completed with nothing written, or drafts).
     /// It only carries a count, like every local notification.
     var recordsToWrite = true
+    /// The send queue's kinds, times and notice (D176).
+    var sendQueue = SendQueuePrefs.standard
 
     static let standard = NotificationPrefs(
         newBookings: true, cancellations: true, clientCheckIns: true, followUpsDue: true, birthdays: true,
@@ -37,7 +39,7 @@ struct NotificationPrefs: Hashable, Codable, Sendable {
 extension NotificationPrefs {
     private enum CodingKeys: String, CodingKey {
         case newBookings, cancellations, clientCheckIns, followUpsDue, birthdays, quietHours, dailySummary
-        case clientRemindersEnabled, reminderTimeMinutes, recordsToWrite
+        case clientRemindersEnabled, reminderTimeMinutes, recordsToWrite, sendQueue
     }
 
     /// Prefs saved before a switch existed read it as its default, so an update never resets her other choices.
@@ -53,5 +55,6 @@ extension NotificationPrefs {
         clientRemindersEnabled = try container.decode(Bool.self, forKey: .clientRemindersEnabled)
         reminderTimeMinutes = try container.decode(Int.self, forKey: .reminderTimeMinutes)
         recordsToWrite = try container.decodeIfPresent(Bool.self, forKey: .recordsToWrite) ?? true
+        sendQueue = try container.decodeIfPresent(SendQueuePrefs.self, forKey: .sendQueue) ?? .standard
     }
 }

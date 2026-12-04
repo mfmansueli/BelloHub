@@ -75,6 +75,12 @@ enum UITestSeeding {
             // The service the held requests ask for, priced, so Home and Plan say what they are worth (D61).
             try? await dependencies.vault.repository?.save([UITestInboxFixtures.heldService])
         }
+        await seedFeatures(dependencies, options: options)
+    }
+
+    /// The seeds of single features, on top of the onboarded workspace.
+    @MainActor
+    private static func seedFeatures(_ dependencies: AppDependencies, options: LaunchOptions) async {
         await TreatmentFlowUITestSeeding.seedIfRequested(dependencies)
         await RecordUITestSeeding.seedIfRequested(dependencies)
         await FormReviewUITestSeeding.seedIfRequested(dependencies)
@@ -82,6 +88,7 @@ enum UITestSeeding {
         await PerformanceUITestSeeding.seedIfRequested(dependencies)
         await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
         await AvatarPhotoUITestSeeding.seedIfRequested(dependencies)
+        await SendQueueUITestSeeding.seedIfRequested(dependencies, options: options)
     }
 }
 #endif

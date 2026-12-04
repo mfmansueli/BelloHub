@@ -36,6 +36,11 @@ enum NotificationPlanner {
         var recordMarks: [RecordMark] = []
         /// Her treatment plans (FT-02): a plan's next session falls due by the plan's own interval, as in Returns.
         var plans: [SessionPlan] = []
+        /// D176: when the send queue has messages due (`SendQueueNotices`), counts only.
+        var sendQueueNotices: [SendQueueNotices.Notice] = []
+        /// The send queue was worked out for this plan: its notice then replaces "Reminders ready", which only
+        /// counted the reminders the queue already holds.
+        var plansSendQueue = false
     }
 
     /// Minutes before a visit that the professional is told.
@@ -57,7 +62,9 @@ enum NotificationPlanner {
         planned += nextVisits(input, texts: texts)
         if input.prefs.birthdays { planned += birthdays(input, texts: texts) }
         if input.prefs.dailySummary { planned += dailySummaries(input, texts: texts) }
-        if input.prefs.clientRemindersEnabled { planned += remindersReady(input, texts: texts) }
+        let sendsQueueNotices = input.plansSendQueue && input.prefs.sendQueue.notifies
+        if input.prefs.clientRemindersEnabled, !sendsQueueNotices { planned += remindersReady(input, texts: texts) }
+        if sendsQueueNotices { planned += messagesToSend(input, texts: texts) }
         if input.prefs.recordsToWrite { planned += recordsToWrite(input, texts: texts) }
         // She asked for each one herself, so no switch turns them off.
         planned += checkIns(input, texts: texts)
@@ -154,6 +161,22 @@ enum NotificationPlanner {
                 id: "\(PlannedNotification.identifierPrefix)remindersReady.\(key(of: day, calendar: input.calendar))",
                 kind: .remindersReady, fireDate: delivery, title: texts.remindersReadyTitle,
                 body: texts.remindersReadyBody(visits.count)
+            )
+        }
+    }
+
+    /// D176: at most 2 a day, on her working days (`SendQueueNotices`); quiet hours hold them like any other.
+    private static func messagesToSend(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
+        input.sendQueueNotices.compactMap { notice -> PlannedNotification? in
+            guard notice.fireAt > input.now, notice.count >= 1,
+                  let delivery = deliveryDate(
+                    kind: LocalNotificationKind.messagesToSend.alertKind, fireAt: notice.fireAt, visitStartsAt: nil,
+                    window: input.prefs.quietHours, calendar: input.calendar
+                  ) else { return nil }
+            let stamp = Int(notice.fireAt.timeIntervalSince1970)
+            return PlannedNotification(
+                id: "\(PlannedNotification.identifierPrefix)messagesToSend.\(stamp)", kind: .messagesToSend,
+                fireDate: delivery, title: "", body: texts.messagesToSendBody(notice.count)
             )
         }
     }

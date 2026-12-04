@@ -18,16 +18,18 @@ extension View {
             case .noShowHistory(let clientID): NoShowHistoryView(clientID: clientID)
             case .bookingRequest(let id): BookingRequestView(bookingID: id)
             case .rescheduleRequest(let id): RescheduleRequestView(requestID: id)
-            case .waitlist: WaitlistView()
-            case .clientRecord, .healthAnswer: clientDestination(route)
+            case .clientRecord, .healthAnswer, .waitlist, .sendQueue: otherDestination(route)
             }
         }
     }
 
-    /// A client's screens opened from an agenda stack (an appointment, Home, an alert).
+    /// A client's screens opened from an agenda stack (an appointment, Home, an alert), and the lists opened from
+    /// Alerts.
     @ViewBuilder
-    private func clientDestination(_ route: AgendaRoute) -> some View {
+    private func otherDestination(_ route: AgendaRoute) -> some View {
         switch route {
+        case .waitlist: WaitlistView()
+        case .sendQueue: SendQueueView()
         case .healthAnswer(let clientID, let formID): HealthFormAnswerView(clientID: clientID, formID: formID)
         case .clientRecord(let clientID): ClientRecordScreen(clientID: clientID)
         default: EmptyView()

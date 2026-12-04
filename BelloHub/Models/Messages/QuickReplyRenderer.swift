@@ -149,6 +149,7 @@ enum QuickReplyRenderer {
         case .service:
             return values.service.map { isolates ? BidiIsolate.wrap($0) : $0 }
         case .date:
+            if let text = values.dateText { return isolates ? BidiIsolate.wrap(text) : text }
             return values.startsAt.map { date in
                 let text = formatters.weekdayDayMonth(date)
                 return isolates ? BidiIsolate.wrap(text) : text

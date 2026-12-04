@@ -24,8 +24,10 @@ final class AlertsViewModel {
 
     let settings: CalendarSettings
     private let source: AgendaDigestSource
-    /// The follow-up queue, summarized in one row; nil in tests that only check the rest.
-    private let queueSource: FollowUpQueueSource?
+    /// The send queue at the top (D176); nil in tests that only check the rest.
+    private let sendQueueSource: SendQueueSource?
+    /// Her region's usual app for messages, for the rows' "Send" or "SMS".
+    private let regionChannel: MessagingChannel
     /// What arrives through her link (S8); nil in tests that only check the local part.
     private let inbox: BookingSyncService?
     /// The sealed mailbox (S8); nil in tests that only check the local part.
@@ -47,6 +49,8 @@ final class AlertsViewModel {
         inbox: BookingSyncService? = nil,
         mailbox: MailboxService? = nil,
         queue: FollowUpQueueService? = nil,
+        sendQueue: SendQueueService? = nil,
+        regionChannel: MessagingChannel = .whatsapp,
         vault: VaultService? = nil,
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
         toasts: ToastService? = nil
@@ -62,7 +66,12 @@ final class AlertsViewModel {
         self.settingsOpener = settingsOpener
         let source = AgendaDigestSource(service: digest, bookingSetup: bookingSetup, settings: settings, prefs: prefs)
         self.source = source
-        queueSource = queue.map { FollowUpQueueSource(digest: source, queue: $0) }
+        self.regionChannel = regionChannel
+        if let queue, let sendQueue {
+            sendQueueSource = SendQueueSource(digest: source, followUps: queue, queue: sendQueue)
+        } else {
+            sendQueueSource = nil
+        }
     }
 
     // MARK: - Reading
@@ -71,11 +80,19 @@ final class AlertsViewModel {
         AlertsList.make(from: source.digest(now: now))
     }
 
-    /// Clients with something in the follow-up queue (reminders, visits to close, check-ins, returns, not back,
-    /// birthdays).
-    func reachOutCount(now: Date) -> Int {
-        queueSource?.make(now: now).count(.all) ?? 0
+    /// The messages to send (D176); empty without the queue.
+    func sendQueue(now: Date) -> SendQueue {
+        sendQueueSource?.make(now: now) ?? .empty
     }
+
+    /// The app a message to this client opens first: the one she used with her last time, else her region's.
+    func channel(for item: SendQueueItem) -> MessagingChannel {
+        SendQueueChannel.preferred(
+            remembered: sendQueueSource?.queue.channel(for: item.client.id), region: regionChannel
+        )
+    }
+
+    var calendar: Calendar { source.days.calendar }
 
     /// Records still owed: completed bookings with nothing written, and drafts. The same list as Home's.
     func records(now: Date) -> RecordPending {
@@ -170,7 +187,7 @@ final class AlertsViewModel {
 
     func phase(now: Date) -> ScreenPhase {
         source.phase(
-            isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
+            isEmpty: list(now: now).isEmpty && sendQueue(now: now).isEmpty && inboxAlerts(now: now).isEmpty
                 && mailboxAlerts.isEmpty && records(now: now).isEmpty && toClose(now: now).isEmpty
                 && attentionAlerts.isEmpty && activity(now: now).isEmpty && attempts.isEmpty
                 && identityQuestions(now: now).isEmpty
@@ -190,6 +207,8 @@ final class AlertsViewModel {
     func start() {
         source.service.startListening()
         Task { await permissions.refresh() }
+        // The chats opened elsewhere and the reaction notes, so the queue knows what already went.
+        if let followUps = sendQueueSource?.followUps { Task { await followUps.refresh() } }
     }
 
     /// Back on the tab (a visit she opened from here may have changed): the attention list is read again.
@@ -203,6 +222,7 @@ final class AlertsViewModel {
 
     func refreshAsync() async {
         await source.service.refresh()
+        await sendQueueSource?.followUps.refresh()
         await inbox?.syncAsync()
         await mailbox?.syncAsync()
         await permissions.refresh()

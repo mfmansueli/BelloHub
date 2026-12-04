@@ -15,6 +15,8 @@ struct AppointmentReminderRow: View {
     let onConfirmed: () -> Void
     let onMarkSent: () -> Void
     let onRemind: () -> Void
+    /// D176: Call, beside "Reminder not sent".
+    var onCall: () -> Void = {}
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -26,6 +28,8 @@ struct AppointmentReminderRow: View {
                 .accessibilityIdentifier("appointment.reminderConfirmed")
         case .waiting(let state):
             waiting(state)
+        case .missed:
+            missed
         }
     }
 
@@ -45,6 +49,16 @@ struct AppointmentReminderRow: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("appointment.reminderWaiting")
+    }
+
+    /// "Reminder not sent" and Call: a quiet line (level 1), the time to send has passed.
+    private var missed: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            words(Text(LocalizedStringResource("appointment.reminder.missed", defaultValue: "Reminder not sent")))
+            link("sendQueue.oneByOne.call", identifier: "appointment.reminderMissedCall", action: onCall)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("appointment.reminderMissed")
     }
 
     private func words(_ text: Text) -> some View {

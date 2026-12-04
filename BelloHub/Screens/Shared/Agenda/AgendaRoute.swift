@@ -30,4 +30,6 @@ enum AgendaRoute: Hashable, Sendable {
     case clientRecord(clientID: UUID)
     /// 4.5 One health form's answers, opened from an alert (a health form she sent, D173).
     case healthAnswer(clientID: UUID, formID: UUID)
+    /// "See all" of the send queue (D176), from Alerts.
+    case sendQueue
 }

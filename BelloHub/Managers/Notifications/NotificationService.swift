@@ -34,6 +34,9 @@ final class NotificationService {
     private let listeners = TaskBag()
     private var isRescheduling = false
     private var needsAnother = false
+    /// D176: when the send queue has messages due, worked out by the screens' own source (`SendQueueSource`), so the
+    /// notices and Alerts never disagree. Nil (not wired, or the visits not read yet) keeps "Reminders ready".
+    @ObservationIgnored var sendQueueNotices: (@MainActor (Date) -> [SendQueueNotices.Notice]?)?
 
     init(
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
@@ -177,14 +180,15 @@ final class NotificationService {
                 ? try await appointments.appointments(in: DateInterval(start: Self.firstDay, end: window.end)) : []
             let services = choices.followUpsDue ? try await repository.services() : []
             let plans = choices.followUpsDue ? try await repository.allSessionPlans() : []
-            let plan = NotificationPlanner.plan(
-                NotificationPlanner.Input(
-                    now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
-                    recordsToWrite: owed, dayVisits: dayVisits, checkIns: checkIns.load(), history: history,
-                    services: services, recordMarks: choices.followUpsDue ? marks : [], plans: plans
-                ),
-                texts: NotificationTexts.localized(in: locale)
+            let queueNotices = sendQueueNotices?(moment)
+            var input = NotificationPlanner.Input(
+                now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
+                recordsToWrite: owed, dayVisits: dayVisits, checkIns: checkIns.load(), history: history,
+                services: services, recordMarks: choices.followUpsDue ? marks : [], plans: plans
             )
+            input.sendQueueNotices = queueNotices ?? []
+            input.plansSendQueue = queueNotices != nil
+            let plan = NotificationPlanner.plan(input, texts: NotificationTexts.localized(in: locale))
             await scheduler.replaceScheduled(with: plan)
             scheduledCount = plan.count
         } catch {
