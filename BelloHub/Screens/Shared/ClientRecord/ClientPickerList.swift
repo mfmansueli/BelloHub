@@ -31,6 +31,8 @@ struct ClientPickerList: View {
         )
     }
 
+    private var hasNobody: Bool { digest.clients.allSatisfy(\.isArchived) }
+
     /// The recent clients while she is not searching; a search is one list.
     private var recent: [Client] {
         guard query.isEmpty else { return [] }
@@ -64,7 +66,8 @@ struct ClientPickerList: View {
                 ]
             )
             .accessibilityIdentifier("clientPicker.empty")
-            .centeredOnScreen()
+            // A search with no match is not an empty screen: the mist would come and go while she types.
+            .centeredOnScreen(showsMist: hasNobody)
         } else {
             List {
                 if recent.isEmpty {
