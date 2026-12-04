@@ -6,10 +6,11 @@
 import SwiftUI
 
 /// The body of 3.2 Appointment, the one screen about a booking (D127, D166), on the client's mist: who, when and what
-/// (a tap opens the client's record), the round actions with the next step in orange (`AppointmentRoundActions`), the
-/// booking's notices one at a time (D125), what to read before it, the line of getting ready while the visit holds its
-/// time, the visit's extras and one card with the rest. Once the top is off the screen, the bar holds the client and
-/// the next step (C8). The other screens of the flow open as sheets or pushes through `AgendaSheet` and `AgendaRoute`.
+/// (a tap opens the client's record), the round actions (`AppointmentRoundActions`), the booking's notices
+/// one at a time (D125), what to read before it, the line of getting ready while the visit holds its time, the visit's
+/// extras and one card with the rest. The main step is pinned at the bottom (D127). Once the top is off the screen, the
+/// bar holds the client (C8). The other screens of the flow open as sheets or pushes through `AgendaSheet` and
+/// `AgendaRoute`.
 struct AppointmentContentView: View {
     @State private var viewModel: AppointmentViewModel
     @State private var sheet: AgendaSheet?
@@ -19,7 +20,6 @@ struct AppointmentContentView: View {
     @State private var opensHealth = false
     @State private var opensClientRecord: ClientRecordSection?
     @State private var isTopVisible = true
-    @State private var areActionsVisible = true
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
@@ -38,6 +38,7 @@ struct AppointmentContentView: View {
 
     var body: some View {
         content
+            .safeAreaInset(edge: .bottom, spacing: 0) { primaryBar }
             .onClientMist(viewModel.visit?.client.id)
             .navigationTitle(Text("appointment.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -82,7 +83,7 @@ struct AppointmentContentView: View {
         }
     }
 
-    /// The client and the next step, once each has left the screen.
+    /// The client, once the top has left the screen.
     @ToolbarContentBuilder
     private var bar: some ToolbarContent {
         if let visit = viewModel.visit, !isTopVisible {
@@ -90,14 +91,15 @@ struct AppointmentContentView: View {
                 ClientBarName(client: visit.client, identifier: "appointment.bar.name")
             }
         }
-        if let visit = viewModel.visit, let main = viewModel.layout?.primary, !areActionsVisible {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button { perform(main, visit: visit) } label: { Image(icon: main.icon) }
-                    .disabled(viewModel.isWorking)
-                    .registerNowQuestion(isPresented: offersToRegister(fromBar: true), onRegisterNow: registerNow)
-                    .accessibilityLabel(Text(main.title))
-                    .accessibilityIdentifier("appointment.bar.actionButton")
-            }
+    }
+
+    @ViewBuilder
+    private var primaryBar: some View {
+        if let visit = viewModel.visit, let main = roundPlaces?.main {
+            AppointmentPrimaryBar(
+                action: main, isWorking: viewModel.isWorking, offersToRegister: $viewModel.offersToRegister,
+                onRegisterNow: registerNow, onAction: { perform($0, visit: visit) }
+            )
         }
     }
 
@@ -162,13 +164,11 @@ struct AppointmentContentView: View {
 
     @ViewBuilder
     private func roundActions(_ visit: VisitContext) -> some View {
-        if let roundPlaces {
+        if let roundPlaces, !roundPlaces.round.isEmpty {
             AppointmentRoundRow(
-                actions: roundPlaces, isWorking: viewModel.isWorking,
-                offersToRegister: offersToRegister(fromBar: false), onRegisterNow: registerNow,
+                actions: roundPlaces.round, isWorking: viewModel.isWorking,
                 onAction: { perform($0, visit: visit) }
             )
-            .onScrollVisibilityChange(threshold: 0.3) { areActionsVisible = $0 }
         }
     }
 
@@ -311,14 +311,6 @@ extension AppointmentContentView {
 
     private func registerNow() {
         visitFlow = viewModel.visitFlowRequest
-    }
-
-    /// The question opens next to what she tapped: the row, or the bar while the row is off the screen.
-    private func offersToRegister(fromBar: Bool) -> Binding<Bool> {
-        Binding(
-            get: { viewModel.offersToRegister && areActionsVisible != fromBar },
-            set: { if !$0 { viewModel.offersToRegister = false } }
-        )
     }
 
     /// W19: the retry used to end in silence; the pill now works, then says what came of it.

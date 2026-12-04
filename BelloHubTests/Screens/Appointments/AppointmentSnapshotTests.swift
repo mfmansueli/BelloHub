@@ -8,9 +8,9 @@ import SwiftUI
 import Testing
 
 /// The appointment screen's parts (D127, D166) in every snapshot cell (`ComponentSnapshot`): the header with its chips
-/// and plan chip, the round actions, the line of getting ready (the reminder, the photo reminder, the checks with their
-/// steps, a signed consent), the last visit with what she wrote, the rows at the end, and the share fallback row, with
-/// long names and words.
+/// and plan chip, the round actions, the pinned step, the line of getting ready (the reminder, the photo reminder, the
+/// checks with their steps, a signed consent), the last visit with what she wrote, the rows at the end, and the share
+/// fallback row, with long names and words.
 @MainActor
 @Suite("Appointment snapshots")
 struct AppointmentSnapshotTests {
@@ -99,6 +99,11 @@ struct AppointmentSnapshotTests {
             .state("during the visit") { context in Self.round(layouts[0], context) }
             .state("after a no-show") { context in Self.round(layouts[1], context) }
             .sweep()
+        await ComponentSnapshot("AppointmentPrimaryBar")
+            .state("register") { context in Self.bar(.registerVisit, context) }
+            .state("mark as completed") { context in Self.bar(.complete, context) }
+            .state("a new time") { context in Self.bar(.bookAgain, context) }
+            .sweep()
         await ComponentSnapshot("AppointmentMoreSection")
             .state("during the visit, history, consent missing") { context in
                 Self.more(layouts[0], showsNoShowHistory: true, context)
@@ -109,8 +114,15 @@ struct AppointmentSnapshotTests {
 
     private static func round(_ layout: AppointmentActionLayout, _ context: SnapshotContext) -> some View {
         AppointmentRoundRow(
-            actions: AppointmentRoundActions(layout), isWorking: false, offersToRegister: .constant(false),
-            onRegisterNow: {}, onAction: { _ in }
+            actions: AppointmentRoundActions(layout).round, isWorking: false, onAction: { _ in }
+        )
+        .environment(\.locale, context.locale)
+    }
+
+    private static func bar(_ action: AppointmentAction, _ context: SnapshotContext) -> some View {
+        AppointmentPrimaryBar(
+            action: action, isWorking: false, offersToRegister: .constant(false), onRegisterNow: {},
+            onAction: { _ in }
         )
         .environment(\.locale, context.locale)
     }

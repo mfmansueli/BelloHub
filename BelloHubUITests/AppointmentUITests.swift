@@ -224,28 +224,48 @@ final class AppointmentUITests: XCTestCase {
         app.scrollToAndTap("appointment.completeButton")
         // "Register now?" shows as a popover on iOS 26 (its Later button is the tap outside).
         XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitToExist(timeout: 8))
-        // Outside the popover and away from the round actions above it.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
+        // Outside the popover and away from the pinned button under it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
 
         app.scrollToAndTap("appointment.undoCompleteButton")
         XCTAssertTrue(app.buttons["appointment.completeButton"].waitToExist(timeout: 8),
                       "Mark completed is not offered again after the undo")
     }
 
-    /// D166: with the top off the screen, the bar holds the client and the next step.
-    func testTheBarHoldsTheClientAndTheNextStepOnceTheTopIsOffScreen() {
+    /// D127, D169: the main step is pinned with its words, and it is nowhere else; with the top off the screen the bar
+    /// holds the client and no second step.
+    func testTheMainStepStaysPinnedAndTheBarHoldsTheClient() {
         let app = XCUIApplication.launchedOnAppointments(largestText: true)
         app.tapButton("debugAppointments.missed")
         XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
         XCTAssertFalse(app.element("appointment.bar.name").exists, "the bar repeats the client")
+        let steps = app.buttons.matching(identifier: "appointment.completeButton")
+        XCTAssertEqual(steps.count, 1, "the main step is not once on the screen")
+        XCTAssertTrue(steps.firstMatch.isHittable, "the main step is not in sight at the top")
+        XCTAssertEqual(steps.firstMatch.label, "Mark as completed")
 
         app.swipeUp()
         app.swipeUp()
 
         XCTAssertTrue(app.element("appointment.bar.name").waitToExist(timeout: 5), "no client in the bar")
-        let next = app.buttons["appointment.bar.actionButton"]
-        for _ in 0 ..< 6 where !next.exists { app.swipeUp() }
-        XCTAssertTrue(next.waitToExist(timeout: 5), "no next step in the bar")
-        XCTAssertEqual(next.label, "Mark as completed")
+        XCTAssertTrue(steps.firstMatch.isHittable, "the main step left the screen")
+        XCTAssertFalse(app.buttons["appointment.bar.actionButton"].exists, "the bar repeats the main step")
+    }
+
+    /// "Register the visit now?" is asked once: Later leaves it closed, with Register visit still pinned.
+    func testRegisterNowIsAskedOnce() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        app.tapButton("appointment.completeButton")
+        let now = app.buttons["appointment.registerNowButton"]
+        XCTAssertTrue(now.waitToExist(timeout: 8), "it does not ask to register")
+        XCTAssertEqual(app.buttons.matching(identifier: "appointment.registerNowButton").count, 1)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+
+        XCTAssertTrue(now.waitToVanish(timeout: 5), "the question stayed")
+        app.swipeUp()
+        XCTAssertFalse(now.waitToExist(timeout: 2), "it asks again")
+        XCTAssertTrue(app.buttons["appointment.registerVisitButton"].isHittable, "Register visit is not pinned")
     }
 }

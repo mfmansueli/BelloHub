@@ -5,10 +5,22 @@
 
 import SwiftUI
 
-/// The words and the icon of each action, one table for the round actions, the bar and the rows under the visit.
+/// The words and the icon of each action, one table for the pinned button, the round actions and the rows under the
+/// visit.
 extension AppointmentAction {
     @MainActor var title: LocalizedStringKey {
+        LocalizedStringKey(fullTitle.key)
+    }
+
+    @MainActor private var fullTitle: LocalizedStringResource {
         Self.titles[self] ?? "appointment.action.message"
+    }
+
+    /// What VoiceOver adds to a round action: the whole title, when the word under the circle is another one.
+    @MainActor
+    func roundHint(in locale: Locale) -> String? {
+        let full = fullTitle.resolved(in: locale)
+        return full == roundTitle.resolved(in: locale) ? nil : full
     }
 
     /// One or two words for under a round action; the whole title where there is no shorter one.
@@ -52,7 +64,7 @@ extension AppointmentAction {
     }
 
     // Tables rather than switches, so adding an action stays one line each (SwiftLint's complexity limit).
-    @MainActor private static let titles: [AppointmentAction: LocalizedStringKey] = [
+    @MainActor private static let titles: [AppointmentAction: LocalizedStringResource] = [
         .complete: "appointment.action.complete", .message: "appointment.action.message",
         .runningLate: "appointment.action.runningLate", .reschedule: "appointment.action.reschedule",
         .noShow: "appointment.action.noShow", .cancel: "appointment.action.cancel",
