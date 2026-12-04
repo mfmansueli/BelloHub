@@ -138,6 +138,12 @@ The owner asked whether 4 more professions could join the onboarding list, built
 
 - **What a profession is in the app (`ProfessionEntry`):** name and plural; ready-made categories; suggested services per country, with options; record fields; tags; health-form items; quick answers for reactions and aftercare. Every entry needs all 14 localizations.
 - **The grid becomes 13 tiles**, with "Other" last.
+- **Every tile names the field of work, in every language.** Today the names are mixed:
+  - English names the person ("Hair stylist", "Makeup artist").
+  - pt-BR names the field where the person's title has a gender ("Cabelo", "Maquiagem", "Barbearia"; not *cabeleireira/cabeleireiro*, by the no-gender rule in docs/07). It keeps the person where the word has no gender ("Esteticista", "Lash designer", "Manicure e pedicure").
+  - Proposal: the field everywhere, English first. en: Skin care, Hair, Lashes, Brows, Nails, Makeup, Tattoo and PMU, Barbering, Massage and wellness, Waxing, Braids and locs, Injectables, Other. pt-BR: Estética, Cabelo, Cílios, Sobrancelhas, Unhas, Maquiagem, Tatuagem e micropigmentação, Barbearia, Massagem e bem-estar, Depilação, Tranças, Harmonização facial, Outra.
+  - The question "What do you do?" reads the same, and booking apps name these fields the same way.
+  - Only `name` changes; `plural` (used in "Suggested for …") stays. The copywriter and the translator decide the final words.
 - **Injectables are regulated** (who may inject changes by country). The app only organizes her own records and never advises, as for every profession ([[positioning-organizer-not-clinical]]).
 - **Alternative to injectables:** podiatry ("Podologia"). It is very common in Brazil, but a regulated medical profession in the US and UK (English first).
 - **Copy.** Every new name goes through `bellohub-copywriter`, then `bellohub-translator` (CLAUDE.md section 5).
