@@ -1,4 +1,5 @@
 <!-- RESUME HERE -->
+- 2026-12-04 18:10: batch merged on flow/areas (send queue D176, client photo D177 app+web+server, Pro D178, reminder hour); fast 5344 passed; installed on 3 iPhones 18:07. Owner: "por hoje é só" — run check-warnings, full, audit, then open the PR to main (owner merges). NOT deployed: web/server since deploy/prod/20261202-233242 hold the photo page AND the phone input + site restyle + forms Back; owner still has to choose A (publish all) or B (photo only).
 - 2026-12-04: Plan Pro canvas v4 APPROVED (one lean shared screen, D178); agent flow/plan-pro starts when a slot frees (prompt: scratchpad pro-agent-prompt.md). Owner: install on all iPhones only after the whole batch (queue + client photo + Pro).
 **RESUME HERE (2026-12-04 14:30).** The owner approved the new look (D158 to D168) and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
