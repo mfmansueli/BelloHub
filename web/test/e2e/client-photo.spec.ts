@@ -80,7 +80,7 @@ test.describe('the photo card on the confirmation', () => {
     const card = page.getByTestId('photo-offer');
     await expect(card).toBeVisible();
     await expect(card).toContainText('Want to send a photo of yourself?');
-    await expect(card).toContainText('Only Maria sees it.');
+    await expect(card).toContainText('Only Maria can see it.');
     // Nothing was sent just by showing the card.
     expect(sealedSends(guard)).toHaveLength(0);
 
@@ -209,6 +209,14 @@ test.describe('the photo card on the confirmation', () => {
   test('has 44 px targets and no accessibility problems, in the question and the preview', async ({ page, slugFor }, testInfo) => {
     await bookEverything(page, slugFor('maria'));
     const scan = async (): Promise<void> => {
+      // Colors are measured on the settled screen: alone on a fast Mac, axe can catch the card while the screen is
+      // still fading in (the button read as #efefee on #f4f4f3). The wait is bounded, so a looping effect cannot hang it.
+      await page.evaluate(() => Promise.race([
+        Promise.all(document.getAnimations()
+          .filter((animation) => animation.playState === 'running' && animation.effect?.getTiming().iterations !== Infinity)
+          .map((animation) => animation.finished.catch(() => undefined))),
+        new Promise((resolve) => { setTimeout(resolve, 3000); }),
+      ]));
       const results = await new AxeBuilder({ page }).include('.photo-offer').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
       expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`)).toEqual([]);
     };
