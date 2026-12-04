@@ -50,7 +50,7 @@ final class ServicesUITests: XCTestCase {
 
         // An add-on, pushed from the services screen.
         app.tapButton("services.addOnsLink")
-        app.tapButton("addOns.addButton")
+        app.tapAdd(in: "addOns")
         app.type("Hand massage", intoField: "addOnEditor.nameField")
         app.tapButton("addOnEditor.saveButton")
         XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Hand massage").waitToExist(timeout: 5))
@@ -58,7 +58,7 @@ final class ServicesUITests: XCTestCase {
 
         // Away and back: both are read again from the vault, with what she chose.
         app.goBack()
-        XCTAssertTrue(app.buttons["services.addButton"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.addButton(of: "services").waitToExist(timeout: 5))
         app.goBack()
         XCTAssertTrue(app.buttons["more.servicesRow"].waitToExist(timeout: 5))
         app.tapButton("more.servicesRow")

@@ -13,9 +13,8 @@ extension RecordTemplateContentView {
         let fields = viewModel.clientFieldsInUse(for: profession)
         return Section {
             movableRows(fields)
-            if viewModel.canAddField(for: profession, place: .client) { addFieldRow(place: .client) }
         } header: {
-            sectionTitle("recordTemplate.section.yours")
+            sectionTitle("recordTemplate.section.yours", trailing: addField(place: .client, for: profession))
         } footer: {
             let isFull = !viewModel.canAddField(for: profession, place: .client)
             sectionNote(isFull ? "recordTemplate.limit" : "recordField.yours.builtIn")
@@ -70,9 +69,8 @@ extension RecordTemplateContentView {
         let fields = viewModel.fieldsInUse(for: profession)
         return Section {
             movableRows(fields)
-            if viewModel.canAddField(for: profession) { addFieldRow(place: .visit) }
         } header: {
-            sectionTitle("recordTemplate.section.inUse")
+            sectionTitle("recordTemplate.section.inUse", trailing: addField(place: .visit, for: profession))
         } footer: {
             if !viewModel.canAddField(for: profession) {
                 sectionNote("recordTemplate.limit")

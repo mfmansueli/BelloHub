@@ -135,3 +135,15 @@ Drafts in `Config/Locale/strings/w9-forms.json`; English is the master. Not revi
 Changed: `formReview.answers.title` is now "Answers".
 
 Removed (no screen uses them): `formAnswers.all.count`, `formAnswers.empty.all`, `formLinks.ended`, `formLinks.waiting`, `formRemember.detail`, `formReview.answers.questionOptional`, `formReview.points.count`, `formSend.createLink`, `forms.archive.message`, `forms.archive.messageLinks`, `forms.archive.title`, `forms.page.links.none`, `forms.page.links.noneWaiting`, `forms.page.links.waiting`
+
+## The new look everywhere, parts 1 and 2 (D167, 2026-12-03)
+
+New (drafts; the copywriter and the translator review them):
+
+| Key | English | pt-BR | Where |
+|---|---|---|---|
+| `addOns.section.yours` | Your add-ons | Seus adicionais | Add-ons: title of the list, beside Add. |
+| `products.section.yours` | Your products | Seus produtos | Products: title of the list, beside Add. |
+| `quickReplies.section.yours` | Your replies | Suas respostas | Quick replies: title of the list, beside Add. |
+
+Same words, new place: `services.add`, `addOns.new`, `products.new`, `tags.new`, `credentials.add`, `quickReplies.new`, `savedAnswers.new`, `availability.break.add`, `availability.dayOff.add` and `fieldEditor.addTitle` are now the VoiceOver hint of the Add in the list's header (and what Voice Control answers to). The button shows "Add".

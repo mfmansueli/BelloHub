@@ -50,8 +50,6 @@ final class MoreAuditUITests: XCTestCase {
         XCTAssertTrue(scrollTo(app.buttons["tags.newButton"], in: app), "\(tag) tags")
         try audit(app, "\(tag) tags")
 
-        // At AX5 in Arabic the last row came to rest under the tab bar, half off the screen, where it has no point to
-        // tap (AUD-1 run 2026-11-27): bring it up into the screen first.
         app.bringIntoView(app.buttons["tags.newButton"])
         app.tapButton("tags.newButton")
         XCTAssertTrue(app.textFields["tagEditor.nameField"].waitToExist(timeout: 5), "\(tag) tag sheet")
@@ -83,7 +81,7 @@ final class MoreAuditUITests: XCTestCase {
         try audit(app, "\(tag) record fields")
         // Any element type: at AX5 the list may expose this row as a cell, not as a button.
         let addField = app.element("recordTemplate.addClientFieldButton")
-        XCTAssertTrue(scrollTo(addField, in: app), "\(tag) add field row")
+        XCTAssertTrue(scrollTo(addField, in: app), "\(tag) add field")
         try audit(app, "\(tag) record fields, scrolled")
         // The audit re-lays the lazy list out at AX5 and the row can leave the tree (S12 Full run): find it again.
         if !addField.waitToExist(timeout: 2) {

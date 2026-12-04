@@ -173,7 +173,7 @@ final class HomeUITests: XCTestCase {
 
         // A row closes the sheet and opens the same screen as in More.
         app.tapButton("home.quickAccess.services")
-        XCTAssertTrue(app.buttons["services.addButton"].waitToExist(timeout: 5), "Services did not open in More")
+        XCTAssertTrue(app.addButton(of: "services").waitToExist(timeout: 5), "Services did not open in More")
         XCTAssertFalse(app.buttons["home.quickAccess.services"].exists, "the sheet stayed open")
     }
 }

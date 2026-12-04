@@ -164,9 +164,8 @@ struct CredentialsContentView: View {
                 .confirmationRow(credential.id)
                 .accessibilityHint(Text("credentials.row.hint"))
             }
-            if viewModel.hasLoaded { addRow }
         } header: {
-            SectionHeader("credentials.section.yours", placement: .inline)
+            SectionHeader("credentials.section.yours", trailing: addTrailing, placement: .inline)
         }
     }
 
@@ -177,14 +176,9 @@ struct CredentialsContentView: View {
         ) { pendingDeletion = credential }
     }
 
-    private var addRow: some View {
-        Button { editor = .add } label: {
-            AddRowLabel(title: "credentials.add")
-        }
-        .buttonStyle(.belloRow)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier("credentials.addButton")
+    private var addTrailing: SectionHeader.Trailing {
+        guard viewModel.hasLoaded else { return .none }
+        return .add(identifier: "credentials.addButton", hint: Text("credentials.add")) { editor = .add }
     }
 
     // MARK: - Registration
