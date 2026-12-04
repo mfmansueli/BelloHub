@@ -564,5 +564,18 @@
   "cl10.ended.manual": "Ihr Browser hat das Kopieren nicht erlaubt. Die Antworten sind markiert: Kopieren Sie sie von Hand.",
   "cl10.err.refused": "Diese Antworten können von dieser Seite aus nicht gesendet werden, sind aber noch da. Schreiben Sie {name}.",
   "cl4.notActive.title": "Dieser Termin ist nicht mehr aktiv.",
-  "cl4.notActive.text": "Der Bogen kann nicht mehr gesendet werden."
+  "cl4.notActive.text": "Der Bogen kann nicht mehr gesendet werden.",
+  "photo.ask.title": "Möchten Sie ein Foto von sich senden?",
+  "photo.ask.text": "So erkennt {name} Sie im Kalender. Nur {name} sieht es.",
+  "photo.ask.choose": "Foto aufnehmen oder auswählen",
+  "photo.ask.later": "Jetzt nicht",
+  "photo.preview.title": "Ihr Foto",
+  "photo.preview.alt": "Ihr Foto, so wie {name} es sieht",
+  "photo.preview.text": "So sieht {name} Sie.",
+  "photo.preview.use": "Dieses Foto verwenden",
+  "photo.preview.other": "Anderes auswählen",
+  "photo.sent.title": "Foto an {name} gesendet",
+  "photo.sent.text": "Es ist versiegelt. Nur {name} kann es öffnen.",
+  "photo.err.unreadable": "Dieses Foto ließ sich nicht verwenden. Versuchen Sie ein anderes.",
+  "photo.err.tooBig": "Dieses Foto ist zu groß. Versuchen Sie ein anderes."
 }

@@ -301,6 +301,9 @@ describe('submitSealed through a form link', () => {
 
     await expect(submit(token, envelope('intake'), 'form')).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
     await expect(submit(token, envelope('checkin'), 'form')).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
+    // D177: a client's photo goes only through her booking's link.
+    await expect(submit(token, envelope('avatar'), 'form')).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
+    await expect(submit(healthToken, envelope('avatar'), 'form')).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
     await expect(submit(healthToken, envelope('form'), 'form')).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
     await expect(submit(booked.manageToken, envelope('form'))).rejects.toMatchObject({ code: 'KIND_MISMATCH' });
     expect((await refs(env.deps.db).inboxItems(pro.uid).get()).size).toBe(0);

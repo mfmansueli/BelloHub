@@ -444,7 +444,7 @@ export interface SealedEnvelope {
   readonly v: 1;
   readonly suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305';
   readonly keyId: string;
-  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form';
+  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar';
   readonly itemId: string;
   readonly enc: string;
   readonly ct: string;

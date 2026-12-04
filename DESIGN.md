@@ -1123,6 +1123,16 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
 - **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
+- **The client's own photo, from the booking page (D177, 2026-12-04, canvas `design/prototype/foto-cliente-2026-12`):**
+  Bk-8 (and Bk-10 for a verified request) shows one optional `card` under the booking, centred: a 64 px `sunken`
+  circle with the person icon, the question (`strong`), one `meta` line, "Take or choose a photo" (secondary, camera
+  icon: the page's primary stays "View appointment") and "Not now" (tertiary). After a pick: "Your photo", the picture
+  in a 160 px circle (3 px `surface` gap, 2 px `rose` ring), "This is how {name} will see you.", "Use this photo"
+  (secondary, busy while sending) and "Choose another" (tertiary). Sent: a row with the photo in a 44 px circle at the
+  start of the line and "Photo sent to {name}" with "It goes sealed. Only {name} can open it." (role status). Errors are
+  a level 3 `Notice` inside the card. Focus moves to the card's heading at each step, and to the screen title after
+  "Not now". The picture fades in only without Reduce Motion. Light and dark from the tokens; in Arabic the row reads
+  right to left. Classes `photo-offer*` in `web/src/styles/components.css`.
 - **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's header, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
 - **Move and scale (PHOTO-2, 2026-11-28, `docs/agent-notes/w5-crop.md`, D112):** every new photo, from the library or the
   camera, and Crop photo on the one she has, opens one full-screen step before anything is saved, as in Contacts:

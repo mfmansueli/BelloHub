@@ -564,5 +564,18 @@
   "cl10.ended.manual": "Tu navegador no ha permitido copiar. Las respuestas están seleccionadas: cópialas a mano.",
   "cl10.err.refused": "No se pueden enviar estas respuestas desde esta página. Siguen aquí. Escribe a {name}.",
   "cl4.notActive.title": "Esta cita ya no está activa.",
-  "cl4.notActive.text": "El cuestionario ya no se puede enviar."
+  "cl4.notActive.text": "El cuestionario ya no se puede enviar.",
+  "photo.ask.title": "¿Quieres enviar una foto tuya?",
+  "photo.ask.text": "Así {name} te reconocerá en su agenda. Solo {name} la ve.",
+  "photo.ask.choose": "Hacer o elegir una foto",
+  "photo.ask.later": "Ahora no",
+  "photo.preview.title": "Tu foto",
+  "photo.preview.alt": "Tu foto, tal como la verá {name}",
+  "photo.preview.text": "Así es como te verá {name}.",
+  "photo.preview.use": "Usar esta foto",
+  "photo.preview.other": "Elegir otra",
+  "photo.sent.title": "Foto enviada a {name}",
+  "photo.sent.text": "Va sellada. Solo {name} puede abrirla.",
+  "photo.err.unreadable": "No hemos podido usar esa foto. Prueba con otra.",
+  "photo.err.tooBig": "Esa foto es demasiado grande. Prueba con otra."
 }

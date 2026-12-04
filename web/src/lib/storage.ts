@@ -3,8 +3,10 @@
 //
 // What may be stored (docs/05-DATA-MODEL.md layer C, docs/06 section 3.5):
 //   localStorage    the chosen page language, and per page a trusted-device token with the address it was issued for
-//                   (lib/trustedDevice.ts; returning clients skip the code, API.md 5.8)
-//   sessionStorage  non-clinical booking fields (service, time, name, phone) so a refresh does not lose them
+//                   (lib/trustedDevice.ts; returning clients skip the code, API.md 5.8), and per page "a photo was
+//                   sent from this device" (lib/photoAsk.ts, D177: "1" under a hash of the page's address, nothing else)
+//   sessionStorage  non-clinical booking fields (service, time, name, phone) so a refresh does not lose them, and per
+//                   page "her app says this client has a photo" (the `f=1` of the link, D177; "1" under the same hash)
 // A health answer, a code, a proof or a manage token is never stored. The routes that handle them import nothing from here.
 // Not storage, but kept by the browser all the same: the history entry of Bk-8 / Bk-10 holds createBooking's answer
 // (with the new booking's personal link) in `history.state` so a reload shows it again (WEB-16, app/booking/recall.ts).
@@ -15,6 +17,9 @@ export const STORAGE_KEYS = {
   language: 'bh.lang',
   bookingDraft: (slug: string): string => `bh.draft.${slug}`,
   trustedDevice: (slug: string): string => `bh.device.${slug}`,
+  /** D177: `slugKey` is the first 12 hex digits of SHA-256 of the page's address (lib/photoAsk.ts). */
+  photoSent: (slugKey: string): string => `bh.photoSent.${slugKey}`,
+  photoKnown: (slugKey: string): string => `bh.photoKnown.${slugKey}`,
 } as const;
 
 function safe<T>(action: () => T, fallback: T): T {

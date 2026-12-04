@@ -564,5 +564,18 @@
   "cl10.ended.manual": "Your browser would not copy them. They are selected: copy them by hand.",
   "cl10.err.refused": "These answers cannot be sent from this page. They are still here. Please message {name}.",
   "cl4.notActive.title": "This appointment is no longer active.",
-  "cl4.notActive.text": "The form can no longer be sent."
+  "cl4.notActive.text": "The form can no longer be sent.",
+  "photo.ask.title": "Want to send a photo of yourself?",
+  "photo.ask.text": "So {name} recognizes you in the calendar. Only {name} sees it.",
+  "photo.ask.choose": "Take or choose a photo",
+  "photo.ask.later": "Not now",
+  "photo.preview.title": "Your photo",
+  "photo.preview.alt": "Your photo, as {name} will see it",
+  "photo.preview.text": "This is how {name} will see you.",
+  "photo.preview.use": "Use this photo",
+  "photo.preview.other": "Choose another",
+  "photo.sent.title": "Photo sent to {name}",
+  "photo.sent.text": "It goes sealed. Only {name} can open it.",
+  "photo.err.unreadable": "We could not use that photo. Try another one.",
+  "photo.err.tooBig": "That photo is too big. Try another one."
 }

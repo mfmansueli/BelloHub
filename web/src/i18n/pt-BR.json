@@ -564,5 +564,18 @@
   "cl10.ended.manual": "Seu navegador não deixou copiar. As respostas estão selecionadas: copie manualmente.",
   "cl10.err.refused": "Não dá para enviar estas respostas por esta página. Elas continuam aqui. Fale com {name}.",
   "cl4.notActive.title": "Este agendamento não está mais ativo.",
-  "cl4.notActive.text": "O formulário não pode mais ser enviado."
+  "cl4.notActive.text": "O formulário não pode mais ser enviado.",
+  "photo.ask.title": "Quer mandar uma foto sua?",
+  "photo.ask.text": "Assim {name} reconhece você na agenda. Só {name} vê a foto.",
+  "photo.ask.choose": "Tirar ou escolher foto",
+  "photo.ask.later": "Agora não",
+  "photo.preview.title": "Sua foto",
+  "photo.preview.alt": "Sua foto, como {name} vai ver",
+  "photo.preview.text": "É assim que {name} vai ver você.",
+  "photo.preview.use": "Usar esta foto",
+  "photo.preview.other": "Escolher outra",
+  "photo.sent.title": "Foto enviada para {name}",
+  "photo.sent.text": "Ela vai selada. Só {name} consegue abrir.",
+  "photo.err.unreadable": "Não conseguimos usar essa foto. Tente outra.",
+  "photo.err.tooBig": "Essa foto é grande demais. Tente outra."
 }

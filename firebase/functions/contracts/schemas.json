@@ -2018,7 +2018,8 @@
             "intake",
             "checkin",
             "datarequest",
-            "form"
+            "form",
+            "avatar"
           ]
         },
         "bookingId": {
@@ -2050,7 +2051,8 @@
                 "intake",
                 "checkin",
                 "datarequest",
-                "form"
+                "form",
+                "avatar"
               ]
             },
             "itemId": {},
@@ -5573,7 +5575,8 @@
                 "intake",
                 "checkin",
                 "datarequest",
-                "form"
+                "form",
+                "avatar"
               ]
             },
             "itemId": {
