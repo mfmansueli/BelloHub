@@ -37,14 +37,10 @@ struct TimelineRow<Content: View>: View {
     @ScaledMetric(relativeTo: .body) private var dotTop: CGFloat = 6
 
     var body: some View {
-        if !hasDates {
-            fieldRow
-        } else if dynamicTypeSize.isAccessibilitySize {
-            oneColumn
-        } else {
-            columns
-        }
+        if hasDates { datedRow } else { fieldRow }
     }
+
+    private var isOneColumn: Bool { dynamicTypeSize.isAccessibilitySize }
 
     private var fieldRow: some View {
         HStack(alignment: .top, spacing: Spacing.row) {
@@ -55,9 +51,37 @@ struct TimelineRow<Content: View>: View {
         }
     }
 
-    private var columns: some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
-            VStack(spacing: 0) {
+    /// One column or three, the words are the same view: swapped for a copy, the Dynamic Type audit read them as text
+    /// that does not scale (F2-01).
+    private var datedRow: some View {
+        datedLayout {
+            // In one column a row with no date starts at its words; beside the line it keeps the date's column.
+            if !isOneColumn || !date.isEmpty { dateMark }
+            if !isOneColumn { TimelineMark(dot: dot, metrics: .dated, isLast: isLast, dotTop: dotTop) }
+            content
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.bottom, isOneColumn ? 0 : Spacing.lg)
+            if isOneColumn, !isLast {
+                Rectangle().fill(Palette.hairline).frame(height: 1).padding(.top, Spacing.row)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, isOneColumn ? Spacing.row : 0)
+    }
+
+    private var datedLayout: AnyLayout {
+        isOneColumn
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.row))
+    }
+
+    /// One element named by the whole date, however it is drawn.
+    private var dateMark: some View {
+        VStack(spacing: 0) {
+            if isOneColumn {
+                Text(verbatim: date).font(Typography.metaStrong).foregroundStyle(dot.color)
+            } else {
                 if let day {
                     Text(verbatim: day).font(isTime ? Typography.bodyStrong : Typography.emphasis)
                         .foregroundStyle(Palette.ink)
@@ -66,36 +90,17 @@ struct TimelineRow<Content: View>: View {
                     Text(verbatim: month).font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }
             }
-            .lineLimit(1)
-            .fixedSize()
-            .frame(minWidth: isTime ? timeWidth : dateWidth)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text(verbatim: date))
-            // A visit of the day says its own time; only a date is read here.
-            .accessibilityHidden(isTime || date.isEmpty)
-            TimelineMark(dot: dot, metrics: .dated, isLast: isLast, dotTop: dotTop)
-            content
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.bottom, Spacing.lg)
         }
+        .lineLimit(isOneColumn ? nil : 1)
+        .fixedSize(horizontal: !isOneColumn, vertical: true)
+        .frame(minWidth: isOneColumn ? nil : columnWidth)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: date))
+        // A visit of the day says its own time; only a date is read here.
+        .accessibilityHidden(isTime || date.isEmpty)
     }
 
-    private var oneColumn: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            if !date.isEmpty {
-                Text(verbatim: date)
-                    .font(Typography.metaStrong)
-                    .foregroundStyle(dot.color)
-            }
-            content
-            if !isLast {
-                Rectangle().fill(Palette.hairline).frame(height: 1).padding(.top, Spacing.row)
-                    .accessibilityHidden(true)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.vertical, Spacing.row)
-    }
+    private var columnWidth: CGFloat { isTime ? timeWidth : dateWidth }
 }
 
 extension TimelineRow {
