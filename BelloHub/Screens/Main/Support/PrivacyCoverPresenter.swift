@@ -37,6 +37,7 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
 
     func updateUIView(_ anchor: WindowAnchor, context: Context) {
         context.coordinator.attach(to: anchor.window?.windowScene)
+        context.coordinator.follow(context.environment.colorScheme)
     }
 
     static func dismantleUIView(_ anchor: WindowAnchor, coordinator: Coordinator) {
@@ -50,6 +51,8 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
         private weak var scene: UIWindowScene?
         private var observers: [NSObjectProtocol] = []
         private let center: NotificationCenter
+        /// The app window's light or dark, which may be her own choice rather than the iPhone's (D172).
+        private var style = UIUserInterfaceStyle.unspecified
 
         /// `center` is the default one in the app; a test passes its own, to move a scene without moving the app.
         init(center: NotificationCenter = .default) {
@@ -64,6 +67,7 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
             cover.windowLevel = PrivacyCoverPresenter.level
             cover.isUserInteractionEnabled = false
             cover.accessibilityElementsHidden = true
+            cover.overrideUserInterfaceStyle = style
             // Before the app was ever in front there is nothing of hers to hide and the opening is about to play.
             let showsBrand = scene.activationState == .foregroundActive || scene.activationState == .background
             cover.rootViewController = UIHostingController(rootView: PrivacyCover(showsBrand: showsBrand))
@@ -75,6 +79,12 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
                 observe(UIScene.didEnterBackgroundNotification, of: scene, hidden: false),
                 observe(UIScene.didActivateNotification, of: scene, hidden: true)
             ]
+        }
+
+        /// The cover takes the light or dark of the app's window, so the app switcher shows the page she chose.
+        func follow(_ scheme: ColorScheme) {
+            style = scheme == .dark ? .dark : .light
+            cover?.overrideUserInterfaceStyle = style
         }
 
         func detach() {

@@ -154,6 +154,29 @@ struct LaunchOptions: Equatable {
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
 
+    /// The Appearance hooks (D172).
+    var appearance = AppearanceHooks()
+
+    struct AppearanceHooks: Equatable {
+        /// `-uiBackground plain` (or `mist`): the page Appearance starts with (`BackgroundChoice`), written to the
+        /// test defaults at launch. Only a value the app knows.
+        var background: String?
+        /// `-uiLightDark dark` (or `light`, `system`): the light or dark Appearance starts with (`LightDarkChoice`).
+        var lightDark: String?
+        /// `-uiMarkMist`: every `MistBackdrop` that draws its clouds adds an element a UI test can find.
+        var marksMist = false
+
+        init() {}
+
+        init(arguments: [String]) {
+            background = LaunchOptions.value(after: "-uiBackground", in: arguments)
+                .flatMap { BackgroundChoice(rawValue: $0)?.rawValue }
+            lightDark = LaunchOptions.value(after: "-uiLightDark", in: arguments)
+                .flatMap { LightDarkChoice(rawValue: $0)?.rawValue }
+            marksMist = arguments.contains("-uiMarkMist")
+        }
+    }
+
     init() {}
 
     init(arguments: [String]) {
@@ -206,6 +229,7 @@ struct LaunchOptions: Equatable {
         uiPhotoLibrary = Self.value(after: "-uiPhotoLibrary", in: arguments)
         measuresPhoneEngine = arguments.contains("-uiPhoneEngineMeasure")
         enablesProTesting = arguments.contains("-devProTesting")
+        appearance = AppearanceHooks(arguments: arguments)
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

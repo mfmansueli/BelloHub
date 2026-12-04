@@ -53,6 +53,12 @@ enum DefaultsKey {
     /// The `AppleLanguages` value the app itself last wrote, so a change made later in iOS Settings is recognized
     /// (`InterfaceLanguage.reconciled`).
     static let interfaceAppleLanguagesWritten = "interface.appleLanguagesWritten"
+    /// The page behind the screens she chose in Appearance (`BackgroundChoice` raw value, D172). A device setting, read
+    /// before the vault opens (welcome, lock), so it stays when the account goes. Absent means the mist.
+    static let appearanceBackground = "appearance.background"
+    /// Light, dark or the iPhone's own setting, as she chose in Appearance (`LightDarkChoice` raw value, D172). A
+    /// device setting, like the background. Absent means the iPhone's.
+    static let appearanceLightDark = "appearance.lightDark"
 
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.

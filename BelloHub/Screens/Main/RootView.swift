@@ -145,7 +145,7 @@ struct RootView: View {
         // full-screen covers inherit it, and a change re-renders what is open without losing its place.
         .environment(\.locale, language.locale)
         .environment(\.layoutDirection, language.layoutDirection)
-        .disablesAnimationsForUITests()
+        .disablesAnimationsForUITests().appAppearance(defaults: dependencies.defaults)
         .task {
             dependencies.sync.startListening() // the iPhone's iCloud account, whoever is signed in (D102)
             #if DEBUG
@@ -341,7 +341,7 @@ extension RootView {
             .belloLocaleTypography()
             .environment(\.locale, language.locale)
             .environment(\.layoutDirection, language.layoutDirection)
-            .disablesAnimationsForUITests()
+            .disablesAnimationsForUITests().appAppearance(defaults: dependencies.defaults)
     }
 
     @ViewBuilder
