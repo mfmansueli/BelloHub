@@ -154,6 +154,7 @@ Next step shown: "View appointment" (`:130`) - ✅
 | "Add to calendar" (`:133`) | CalendarSheet (.ics, Google) | yes | ✅ | |
 | "Complete your health form" (`:140`) | Cl-4 | yes | ✅ | Only here and on Bk-9: no e-mail mentions the form |
 | Personal link + "Copy link" | clipboard, manual fallback | yes | ✅ | |
+| Photo card "Want to send a photo of yourself?" (`PhotoOffer.tsx`, D177) | picker → round preview → "Use this photo" sends it sealed (`avatar`); "Not now" closes it | yes | 🔧 D177 | Optional, after the booking only. Not shown with `f=1` on the app's link or once a photo went from this device (`lib/photoAsk.ts`). Errors: unreadable file, too big, offline (retry sends the same bytes) |
 | "Back to {name}'s page" (`:166`) | Bk-1, draft reset | yes | ✅ | |
 States: subtitle is honest about delivery (WhatsApp automation / "We emailed you the link" / "Save your link below") ✅ · refresh or Back then Forward keeps the result and its link (history.state, WEB-16, 🔧 ede5c96c) ✅.
 
@@ -164,6 +165,7 @@ Next step shown: pending - the request's personal link and "View your request" (
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Pending "Request sent" | "View your request" → Bk-9; Back to her page | yes | 🔧 6d77038 | Shows the request's personal link; `bk10.sentText` says the answer comes by e-mail (WEB-08, daa7f55) |
+| Pending: photo card (`PhotoOffer.tsx`, D177) | as on Bk-8 | yes | 🔧 D177 | A verified request only (not the WhatsApp one): a new client is the one she does not know yet |
 | Paused "Message {name}" | `wa.me` | yes | 🔧 5f9e935 | Bar with her published number, else the calm no-number line |
 | "Why am I seeing this?" (`:63-68`) | inline text | yes | ✅ | |
 | Unverified "Send the message on WhatsApp" + reference, expiry | `wa.me` | yes | 🔧 1a7e0100 | Reached from Bk-6 once her number is published; the calm no-number line if it is gone (5f9e935) |
