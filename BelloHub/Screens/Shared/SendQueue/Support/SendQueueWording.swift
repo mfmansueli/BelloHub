@@ -38,7 +38,9 @@ struct SendQueueWording {
         case .aftercare:
             resource = LocalizedStringResource("sendQueue.line.aftercare", defaultValue: "Aftercare · \(service)")
         case .howDidItGo:
-            resource = LocalizedStringResource("sendQueue.line.howDidItGo", defaultValue: "Ask how it went · \(service)")
+            resource = LocalizedStringResource(
+                "sendQueue.line.howDidItGo", defaultValue: "Ask how it went · \(service)"
+            )
         case .reactionFollowUp:
             resource = LocalizedStringResource("sendQueue.line.reaction", defaultValue: "Check in after a reaction")
         case .returnDue: resource = returnLine(item, service: service)
