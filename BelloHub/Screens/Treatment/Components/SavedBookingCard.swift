@@ -5,8 +5,10 @@
 
 import SwiftUI
 
-/// The visit's booking, still open after the record was saved (D163, S1): marked completed here, with one touch. What
-/// went wrong is said on the card with Try again (D125); once it works the card goes.
+/// The visit's booking, still open after the record was saved (D163, S1; board 24): one line saying which booking and
+/// that it still shows as booked, with a small "Complete" at its end (`RowWithEnd`, the shared row with one short
+/// action, beside the words while they fit whole and under them otherwise). What went wrong is said on the card with
+/// Try again (D125); once it works the card goes.
 struct SavedBookingCard: View {
     let viewModel: TreatmentFlowViewModel
 
@@ -14,8 +16,21 @@ struct SavedBookingCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(spoken: title, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Text("visitForm.saved.bookingOpen").font(Typography.meta).foregroundStyle(Palette.ink2)
+            RowWithEnd(title: title) {
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(spoken: title, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    Text("visitForm.saved.bookingOpen").font(Typography.meta).foregroundStyle(Palette.ink2)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityElement(children: .combine)
+            } end: {
+                Button { viewModel.completeBooking() } label: { Text("visitForm.saved.completeShort") }
+                    .buttonStyle(.belloSecondary)
+                    .buttonLoading(viewModel.bookingCompletion == .working)
+                    // The short word on the button; VoiceOver hears the whole action.
+                    .accessibilityLabel(Text("appointment.action.complete"))
+                    .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
+            }
             if viewModel.bookingCompletion == .failed {
                 ErrorNotice(
                     message: LocalizedStringResource("appointment.error.action").resolved(in: locale),
@@ -23,12 +38,7 @@ struct SavedBookingCard: View {
                 )
                 .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
             }
-            Button { viewModel.completeBooking() } label: { Text("appointment.action.complete") }
-                .buttonStyle(.belloSecondary)
-                .buttonLoading(viewModel.bookingCompletion == .working)
-                .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
         }
-        .fixedSize(horizontal: false, vertical: true)
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
         .belloCard()
