@@ -46,11 +46,11 @@ struct HomeBlockIDsTests {
         ])
     }
 
-    @Test("The offer of her page comes first, and its steps are the same block")
-    func pageOfferLeads() {
+    @Test("The offer of her page is a notice above the day, so it is not one of the day's blocks (IN-10)")
+    func pageOfferIsANotice() {
         for step in [HomePageOffer.Step.goOnline, .working, .failed] {
             let ids = HomeBlockIDs.make(digest: digest([], clients: []), toSort: nothing, offer: .page(step))
-            #expect(ids == ["pageOffline", "empty"])
+            #expect(ids == ["empty"])
         }
     }
 

@@ -15,6 +15,8 @@ struct FollowUpsContentView: View {
     @State private var agendaSheet: AgendaSheet?
     @State private var treatment: TreatmentFlowRequest?
     @State private var recordSheet: RecordSheet?
+    /// The visit a reminder's "Open appointment" pushes.
+    @State private var openedVisit: UUID?
     @Environment(MessageService.self) private var messages
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
@@ -73,6 +75,7 @@ struct FollowUpsContentView: View {
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $treatment)
         .recordSheet(item: $recordSheet)
+        .navigationDestination(item: $openedVisit) { AppointmentView(appointmentID: $0) }
         // The note may have turned its follow-up off: read the queue's notes again.
         .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.chatsChanged() } }
     }
@@ -158,7 +161,8 @@ struct FollowUpsContentView: View {
             onAction: perform, onBook: { agendaSheet = FollowUpBooking.sheet(for: $0) },
             onMarkSent: viewModel.markSent, onSnooze: viewModel.snooze,
             onDismiss: viewModel.dismiss,
-            onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing
+            onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing,
+            onOpenVisit: { openedVisit = $0 }
         )
         .overlay(alignment: .bottom) {
             Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)

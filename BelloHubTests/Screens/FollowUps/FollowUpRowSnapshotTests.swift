@@ -17,6 +17,8 @@ struct FollowUpRowSnapshotTests {
             .state("a reminder") { Self.row([Self.reminder], $0) }
             .state("two reasons") { Self.row([Self.reminder, Self.birthday], $0) }
             .state("set aside") { Self.row([Self.birthday], $0, isSetAside: true) }
+            // One button and the ⋯ menu beside it: Book is in the menu now (IN-14).
+            .state("not back") { Self.row([Self.notBack], $0) }
             .sweep()
     }
 
@@ -32,6 +34,13 @@ struct FollowUpRowSnapshotTests {
         )
         item.appointmentID = UUID()
         return item
+    }
+
+    static var notBack: FollowUpItem {
+        FollowUpItem(
+            kind: .notBack, clientID: client.id, occurrence: "notBack:1", due: TestClock.now,
+            reason: .notBack(daysSinceLastVisit: 90)
+        )
     }
 
     static var birthday: FollowUpItem {

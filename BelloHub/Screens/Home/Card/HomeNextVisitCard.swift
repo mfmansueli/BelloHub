@@ -135,11 +135,12 @@ struct HomeNextVisitCard: View {
 
     @ViewBuilder
     private var chips: some View {
-        if moment.isInProgress || appointment.status != .confirmed || appointment.isHomeVisit {
+        let showsStatus = HomeVisitChips.showsStatus(appointment.status)
+        if moment.isInProgress || showsStatus || appointment.isHomeVisit {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
                 if moment.isInProgress { untilChip }
                 // A confirmed visit is the normal one, so it says nothing.
-                if appointment.status != .confirmed { AppointmentStatusChip(status: appointment.status) }
+                if showsStatus { AppointmentStatusChip(status: appointment.status) }
                 if appointment.isHomeVisit { HomeVisitChip() }
             }
         }

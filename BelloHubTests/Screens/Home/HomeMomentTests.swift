@@ -61,7 +61,7 @@ struct HomeMomentTests {
         #expect(!HomeAction.shown(at: moment).contains(.late))
     }
 
-    @Test("Last time joins the card ten minutes before, and leaves once the visit starts")
+    @Test("Last time is on the card before the visit, hours ahead too, and leaves once the visit starts")
     func lastTime() {
         let ana = makeClient(name: "Ana Costa")
         let visit = makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 13:00"))
@@ -69,9 +69,9 @@ struct HomeMomentTests {
             moment([visit], clients: [ana], now: TestClock.date("2026-10-01 \(time)")).showsLastTime
         }
 
-        #expect(!shows("12:49"))
-        #expect(shows("12:50"))
+        #expect(shows("09:00"))
         #expect(shows("12:59"))
         #expect(!shows("13:00"))
+        #expect(!HomeMoment().showsLastTime, "with no visit there is no card")
     }
 }

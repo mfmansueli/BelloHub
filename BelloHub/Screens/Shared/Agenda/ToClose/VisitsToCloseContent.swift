@@ -62,19 +62,11 @@ struct VisitsToCloseContent: View {
             ), locale: locale),
             identifier: "toClose.visit.\(id)"
         ) {
-            FittingRow(fillsWidth: true) {
-                Button { viewModel.complete(visit.id) } label: { Text("appointment.action.complete") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("toClose.visit.\(id).complete")
-                Button { onNoShow(visit.id) } label: { Text("appointment.action.noShow") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("toClose.visit.\(id).noShow")
-                // The first step: the cancel sheet the host opens asks before anything changes.
-                Button(role: .destructive) { onCancel(visit.id) } label: { Text("appointment.action.cancel") }
-                    .buttonStyle(.belloDestructive)
-                    .accessibilityIdentifier("toClose.visit.\(id).cancel")
-            }
-            .disabled(isClosing)
+            VisitToCloseButtons(
+                identifier: "toClose.visit.\(id)", isClosing: isClosing,
+                onComplete: { viewModel.complete(visit.id) }, onNoShow: { onNoShow(visit.id) },
+                onCancel: { onCancel(visit.id) }
+            )
         }
     }
 }

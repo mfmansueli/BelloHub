@@ -16,6 +16,7 @@ struct HomeTodayRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var appointment: Appointment { visit.appointment }
+    private var showsStatus: Bool { HomeVisitChips.showsStatus(appointment.status) }
 
     var body: some View {
         let time = formatters.time(appointment.startsAt)
@@ -61,9 +62,9 @@ struct HomeTodayRow: View {
             if visit.isFirst {
                 Text("clients.badge.new").font(Typography.meta).foregroundStyle(Palette.ink2)
             }
-            if appointment.status != .confirmed || appointment.isHomeVisit {
+            if showsStatus || appointment.isHomeVisit {
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
-                    if appointment.status != .confirmed { AppointmentStatusChip(status: appointment.status) }
+                    if showsStatus { AppointmentStatusChip(status: appointment.status) }
                     if appointment.isHomeVisit { HomeVisitChip() }
                 }
                 .padding(.top, Spacing.xxs)

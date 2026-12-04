@@ -20,6 +20,8 @@ struct FollowUpRow: View {
     let onDismiss: (FollowUpItem) -> Void
     let onRestore: (FollowUpItem) -> Void
     let onFinishClosing: (FollowUpItem) -> Void
+    /// "Open appointment" in a reminder's menu: the visit it reminds of.
+    var onOpenVisit: (UUID) -> Void = { _ in }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -78,7 +80,9 @@ struct FollowUpRow: View {
         }
     }
 
-    /// Actions are buttons, never chips (D108 rule 7): chips are choices.
+    /// One button and the ⋯ menu beside it, the same in every section (canvas inicio-2026-12, "Para contatar"):
+    /// "I sent it" and "Book" moved into the menu, so a row never stacks two full-width buttons. Actions are buttons,
+    /// never chips (D108 rule 7): chips are choices.
     private func actions(_ item: FollowUpItem) -> some View {
         FittingRow {
             if let action = FollowUpAction.primary(for: item) {
@@ -86,28 +90,30 @@ struct FollowUpRow: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("followUps.action.\(item.occurrence)")
             }
-            if FollowUpAction.offersMarkSent(item) {
-                Button { onMarkSent(item) } label: { Text("followUpQueue.action.sent") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("followUps.sent.\(item.occurrence)")
-            }
-            if FollowUpAction.offersBooking(item) {
-                Button { onBook(item) } label: { Text("followUpQueue.action.book") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("followUps.book.\(item.occurrence)")
-            }
             menu(item)
         }
     }
 
     @ViewBuilder
     private func menu(_ item: FollowUpItem) -> some View {
-        if item.kind.canBeSetAside || item.kind == .unfinishedVisit {
+        if FollowUpAction.hasMenu(item) {
             Menu {
+                if FollowUpAction.offersMarkSent(item) {
+                    Button { onMarkSent(item) } label: { Text("followUpQueue.action.sent") }
+                        .accessibilityIdentifier("followUps.sent.\(item.occurrence)")
+                }
+                if FollowUpAction.offersBooking(item) {
+                    Button { onBook(item) } label: { Text("followUpQueue.action.book") }
+                        .accessibilityIdentifier("followUps.book.\(item.occurrence)")
+                }
+                if let visitID = FollowUpAction.openableVisit(item) {
+                    Button { onOpenVisit(visitID) } label: { Text("followUpQueue.action.openVisit") }
+                        .accessibilityIdentifier("followUps.openVisit.\(item.occurrence)")
+                }
                 if item.kind == .unfinishedVisit {
                     Button { onFinishClosing(item) } label: { Text("followUpQueue.action.finish") }
                         .accessibilityIdentifier("followUps.finish.\(item.occurrence)")
-                } else {
+                } else if item.kind.canBeSetAside {
                     Button { onSnooze(item) } label: { Text("followUpQueue.action.later") }
                         .accessibilityIdentifier("followUps.later.\(item.occurrence)")
                     Button(role: .destructive) { onDismiss(item) } label: { Text("followUpQueue.action.dismiss") }
@@ -117,7 +123,8 @@ struct FollowUpRow: View {
                 Image(icon: .more)
                     .iconFont(20, weight: .regular)
                     .foregroundStyle(Palette.ink2)
-                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)            }
+                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+            }
             .accessibilityLabel(Text("followUpQueue.action.more"))
             // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
             .accessibilityInputLabels([Text("followUpQueue.action.more"), Text("voiceControl.more")])

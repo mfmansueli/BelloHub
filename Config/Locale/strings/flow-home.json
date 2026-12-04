@@ -206,6 +206,54 @@
    "Terakhir kali",
    "पिछली बार",
    "آخر مرة"
+  ],
+  [
+   "toClose.action.complete",
+   "Short button on a past visit still marked as booked (Home, To sort out, and the Alerts card), beside No-show and Cancel: the visit took place. VoiceOver reads appointment.action.complete instead. Keep it as short as the status chip word.",
+   "Completed",
+   "Concluído",
+   "Concluída",
+   "Completada",
+   "Completada",
+   "Completato",
+   "Terminé",
+   "Erledigt",
+   "Tamamlandı",
+   "Selesai",
+   "पूरा हुआ",
+   "مكتمل"
+  ],
+  [
+   "toClose.action.cancel",
+   "Short button on a past visit still marked as booked (Home, To sort out, and the Alerts card), beside Completed and No-show: cancel the visit (a sheet asks first). VoiceOver reads appointment.action.cancel instead.",
+   "Cancel",
+   "Cancelar",
+   "Desmarcar",
+   "Cancelar",
+   "Cancelar",
+   "Annulla",
+   "Annuler",
+   "Absagen",
+   "İptal et",
+   "Batalkan",
+   "रद्द करें",
+   "إلغاء"
+  ],
+  [
+   "followUpQueue.action.openVisit",
+   "To reach out list, ⋯ menu of a reminder row: opens the appointment the reminder is about.",
+   "Open appointment",
+   "Abrir agendamento",
+   "Abrir marcação",
+   "Abrir cita",
+   "Abrir cita",
+   "Apri appuntamento",
+   "Ouvrir le rendez-vous",
+   "Termin öffnen",
+   "Randevuyu aç",
+   "Buka janji temu",
+   "अपॉइंटमेंट खोलें",
+   "فتح الموعد"
   ]
  ]
 }
