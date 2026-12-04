@@ -12,6 +12,7 @@ struct AboutClientRowView: View {
     var isHighlighted = false
     let onOpen: () -> Void
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         Button(action: onOpen) {
@@ -49,7 +50,7 @@ struct AboutClientRowView: View {
         case .step(let words):
             strong(words, color: isHighlighted ? Palette.roseDeepText : Palette.roseText)
         case .alert(let text):
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            alertLayout {
                 Image(icon: .alert)
                     .font(Typography.calloutStrong)
                     .foregroundStyle(Palette.coralText)
@@ -66,6 +67,13 @@ struct AboutClientRowView: View {
                 ForEach(lines) { line in lineView(line) }
             }
         }
+    }
+
+    /// The mark goes above the words at the accessibility sizes, so an allergy keeps the row's whole width.
+    private var alertLayout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: Spacing.sm))
     }
 
     private func strong(_ text: String, color: Color) -> some View {
