@@ -92,16 +92,12 @@ struct TagEditorSheet: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("tags.editor.color").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
-            FlowLayout {
+            ListCard(dividerInset: Spacing.md) {
                 ForEach(TagColor.allCases) { option in
-                    Button { color = option } label: {
-                        HStack(spacing: Spacing.xs) {
-                            TagDot(color: option, size: 12).accessibilityHidden(true)
-                            Text(spoken: option.name, locale: locale)
-                        }
+                    OptionCheckRow(title: option.name.resolved(in: locale), isOn: option == color, dot: option) {
+                        color = option
                     }
-                    .buttonStyle(.belloChip(selected: option == color))
-                    .accessibilityAddTraits(option == color ? .isSelected : [])
+                    .padding(.horizontal, Spacing.md)
                     .accessibilityIdentifier("tagEditor.color.\(option.token)")
                 }
             }

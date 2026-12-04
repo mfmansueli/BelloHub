@@ -305,7 +305,7 @@ Next step shown: Add in each list's header (D167); changes save at once - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Tabs About the client / Each visit (`recordTemplate.tabs`) | the half shown, with one line of what it means | yes | 🔧 W8 | SegmentedChoiceRow (FIX-1 makes it wrap) |
-| Profession chips | switches template | yes | ✅ | only with two or more professions |
+| Profession row (native menu, D166) | switches template | yes | ✅ | only with two or more professions |
 | Client tab: Campos da ficha rows, Add in the header (`recordTemplate.addClientFieldButton`, D167) | the one new-field sheet, place fixed; a field opens its editor (client), where it can be switched off | yes | 🔧 W8 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
 | Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
 | Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |

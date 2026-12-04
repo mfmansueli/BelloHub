@@ -78,7 +78,7 @@ struct RecordTemplateContentView: View {
     private func list(for profession: ProfessionID) -> some View {
         List {
             switcherSection
-            if viewModel.professions.count > 1 { chipsSection }
+            if viewModel.professions.count > 1 { professionSection(profession) }
             noticesSection
             switch tab {
             case .client:
@@ -117,22 +117,23 @@ struct RecordTemplateContentView: View {
         }
     }
 
-    /// One chip per profession she has, as in the setup. Only shown when she has more than one.
-    private var chipsSection: some View {
+    /// Which of her professions the lists below are for: one row with a native menu. Only shown when she has more than
+    /// one.
+    private func professionSection(_ selected: ProfessionID) -> some View {
         Section {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Spacing.sm) {
-                    ForEach(viewModel.professions, id: \.self) { id in
-                        Button { viewModel.select(id) } label: { Text(verbatim: viewModel.professionName(id)) }
-                            .buttonStyle(.belloChip(selected: viewModel.selectedProfession == id))
-                            .accessibilityAddTraits(viewModel.selectedProfession == id ? .isSelected : [])
-                            .accessibilityIdentifier("recordTemplate.profession.\(id.rawValue)")
-                    }
+            MenuRow(
+                title: "account.field.profession",
+                selection: Binding(get: { selected }, set: { viewModel.select($0) }),
+                value: viewModel.professionName(selected)
+            ) {
+                ForEach(viewModel.professions, id: \.self) { id in
+                    Text(verbatim: viewModel.professionName(id)).tag(id)
+                        .accessibilityIdentifier("recordTemplate.profession.\(id.rawValue)")
                 }
             }
-            .listRowBackground(Color.clear)
-            .listRowSeparator(.hidden)
-            .listRowInsets(EdgeInsets())
+            .accessibilityIdentifier("recordTemplate.profession")
+            .listRowBackground(Palette.surface)
+            .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         }
     }
 

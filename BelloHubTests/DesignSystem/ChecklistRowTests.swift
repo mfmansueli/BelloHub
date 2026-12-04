@@ -8,18 +8,17 @@ import SwiftUI
 import Testing
 
 /// The readiness rows say how much each one matters until it is done (owner, 2026-11-28, "Before going online"):
-/// Required only for what keeps the page offline (which items those are is `BookingReadinessTests`), Optional for the
-/// place, Check for the starter hours, nothing once done.
+/// Required only for what keeps the page offline (which items those are is `BookingReadinessTests`), Check for the
+/// starter hours, no chip for the place ("Optional" is a quiet word, D166) and none once done.
 @MainActor
 @Suite("ChecklistRow")
 struct ChecklistRowTests {
-    @Test("Each status shows its chip, and a done row none")
+    @Test("Each status shows its chip, and a done or optional row none")
     func chips() {
         #expect(ChecklistRow.chip(for: .done) == nil)
         #expect(ChecklistRow.chip(for: .missing)?.label == "checklist.required")
         #expect(ChecklistRow.chip(for: .missing)?.style.foreground == StatusPalette.attention.foreground)
-        #expect(ChecklistRow.chip(for: .open)?.label == "checklist.optional")
-        #expect(ChecklistRow.chip(for: .open)?.style.foreground == StatusPalette.completed.foreground)
+        #expect(ChecklistRow.chip(for: .open) == nil)
         #expect(ChecklistRow.chip(for: .attention)?.label == "checklist.check")
         #expect(ChecklistRow.chip(for: .attention)?.style.foreground == StatusPalette.pending.foreground)
     }
@@ -29,7 +28,7 @@ struct ChecklistRowTests {
     func chipWordsHoldOneLine(localization: AppLocalization) {
         // 375 pt less the screen's gutters, the card's padding, the icon tile, its gap and the chevron.
         let room: CGFloat = 375 - 2 * Spacing.gutter - 2 * Spacing.md - IconTile.side - Spacing.row - 24
-        for status in [ChecklistRow.Status.missing, .open, .attention] {
+        for status in [ChecklistRow.Status.missing, .attention] {
             guard let chip = ChecklistRow.chip(for: status) else { continue }
             let view = StatusChip(label: chip.label, style: chip.style)
             let free = size(of: view, width: nil, localization: localization)

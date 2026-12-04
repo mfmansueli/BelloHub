@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// Welcome's buttons, in the floating bar over the content: Sign in with Apple, the main way in that creates or opens
-/// the workspace alike (D44), and the phone number where the build can send a code (`SessionService.supportsPhoneSignIn`).
-/// Its own view so `WelcomeFitTests` measures the same buttons the screen shows.
+/// the workspace alike (D44), and the phone number where the build can send a code
+/// (`SessionService.supportsPhoneSignIn`). Its own view so `WelcomeFitTests` measures the same buttons the screen
+/// shows.
 struct WelcomeActions: View {
     let appleSignIn: AppleSignInViewModel
     let offersPhone: Bool
