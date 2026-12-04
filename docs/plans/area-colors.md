@@ -10,9 +10,9 @@ Approved by the owner on 2026-12-03. Canvas: design/prototype/cores-2026-12/inde
 | messages | #0B5D62 / #D8F0F0 | #86D9D6 / #113C3F | WhatsApp, reminders, check-in, quick replies, message rows |
 | rest | #4A4A48 / #ECECEA | #D0D0CD / #2A2A2A | services, products, credentials, plan, account, preferences, privacy, help |
 
-To do (one change in the whole app and the booking site where it has icon tiles): an `IconTile.Area` in place of the free tint, so a screen says the area and never a color; every call site (about 110) mapped in a table; the round icons of Alerts too; a row that is missing something shows it in its label, not in the icon's color; tests for contrast (with and without Increase Contrast) and for the rule (check-ui-patterns: no raw tint in Screens); DESIGN.md; the pictures of the prototype are taken after it.
+Built (one change in the whole app and the booking site where it has icon tiles): an `IconTile.Area` in place of the free tint, so a screen says the area and never a color; every call site (about 110) mapped in a table; the round icons of Alerts too; a row that is missing something shows it in its label, not in the icon's color; tests for contrast (with and without Increase Contrast) and for the rule (check-ui-patterns: no raw tint in Screens); DESIGN.md; the pictures of the prototype are taken after it.
 Not touched: buttons, status chips, client tags, avatars, notices.
-State: built and merged in flow/phone (cae18fe8); its unit tests passed on 2026-12-03, screen tests running.
+State: built and merged (cae18fe8); its unit tests passed on 2026-12-03. The result of the screen tests of that day is not written here. The booking site has no area colors (the client sees one area only).
 
 ## Initials (D159) and lists of people (D160)
 

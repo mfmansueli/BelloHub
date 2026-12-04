@@ -4,6 +4,8 @@ Rules: `design-language.md`. Starts after D161 to D163 are merged (the shared pi
 
 ## Part 1: one thing, one icon, one owner (small, first)
 
+**Built and merged** (7c7f5ccf): N1 to N8 in 952b54fd, N10 in c424fc2f, N11 in 36d33ce6, N9 in the copy passes (e3b5f25b, 513e658f).
+
 | # | Where | Fix |
 |---|---|---|
 | N1 | AppointmentAction+Display.swift:53 (register, continue), RecordPendingAlertCards.swift:30, AppointmentBeforeVisitSection.swift:36, and every other place that registers a visit | `Icon.register`; the pencil only edits; rule in check-ui-patterns |
@@ -20,6 +22,8 @@ Rules: `design-language.md`. Starts after D161 to D163 are merged (the shared pi
 
 ## Part 2: options as a list, one filter, one Add
 
+**Built and merged** (7c7f5ccf): L1 and L2 in e98bb9d2, L3 in 7afa087a.
+
 | # | Where | Fix |
 |---|---|---|
 | L1 | IncidentContentView.swift:106 and :128, RecordCorrectionSheet.swift:73, ClientKnowledgeView.swift:154, ChangeConfirmSheet.swift:98, FieldKindChoice.swift:33, FormQuestionEditorSheet.swift:98 | List with a check (D163 replaces the five chips of D144-22) |
@@ -31,6 +35,8 @@ Rules: `design-language.md`. Starts after D161 to D163 are merged (the shared pi
 Calendar and booking detail (the visit of D161's shape: cover line, round actions, timeline of the day), Alerts (one list by category), Clients list, More and settings, Plan and paywall (the old hero mist of `PlanHero` becomes `MistBackdrop`), onboarding and sign-in (`GlowBackdrop` goes), empty states (drift, E1).
 
 ## Part 4: booking site
+
+**Built and merged** (6a8563dd): 36d33ce6, 797efc07. Not deployed.
 
 | Rule | On the site |
 |---|---|
@@ -49,4 +55,4 @@ One copywriter pass, then one translator pass, over all the lists together, befo
 
 ## Documents
 
-docs/09-MOTION.md (mist, empty states, launch), docs/flows (clients, home, register, forms), design/prototype/README.md, D-rows replaced by D161 to D163 marked (D145-24, D144-15, D144-22, D128, D123, D145-22).
+docs/09-MOTION.md (mist, empty states, launch), docs/flows (clients, home, register, forms), design/prototype/README.md, D-rows replaced by D161 to D163 marked (D145-24, D144-15, D144-22, D128, D123, D145-22): done in ef59f48b.
