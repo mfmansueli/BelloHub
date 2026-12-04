@@ -13,6 +13,12 @@ struct BookingAttemptAlert: Identifiable, Equatable, Sendable {
 
     var id: String { attempt.id }
 
+    /// "Ana tried to book online". The row's title, and its stop of the rotor.
+    var title: LocalizedStringResource {
+        let who = BidiIsolate.wrap(attempt.client.name)
+        return LocalizedStringResource("alerts.attempt.title", defaultValue: "\(who) tried to book online")
+    }
+
     static func make(_ attempts: [BookingAttempt], clientIDs: [String: UUID]) -> [BookingAttemptAlert] {
         attempts.map { BookingAttemptAlert(attempt: $0, clientID: clientIDs[$0.client.phone]) }
     }

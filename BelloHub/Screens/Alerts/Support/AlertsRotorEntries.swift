@@ -5,17 +5,23 @@
 
 import Foundation
 
-/// The stops of the "Waiting for you" rotor on Alerts (accessibility-excellence.md section 3, item 1): the cards
-/// that wait for her decision, in the order the screen shows them: a move the booking page refused, an online booking
-/// over a visit she added, booking and reschedule requests, "Is this {client}?", and the copy, deletion and unmatched
-/// items from the mailbox. News she only reads (activity, check-ins, records to write) is not in it. Each stop is the
-/// row's own identifier (`AlertRow`), and says what it is and who: "Booking request, Ana Costa". Pure.
+/// The stops of the "Waiting for you" rotor on Alerts (accessibility-excellence.md section 3, item 1), in the order the
+/// screen shows them: a move the booking page refused, an online booking over a visit she added, booking and reschedule
+/// requests, "Is this {client}?", what clients did through the link and who tried to book, the copy, deletion and
+/// unmatched items from the mailbox, the visits to close and the records to write. The four lists that show three rows
+/// before "See all" are whole with VoiceOver on (`AlertListCard`), so every stop has its row. Each stop is the row's
+/// own identifier (`AlertRow`), and says what it is and who: "Booking request, Ana Costa". Pure.
 enum AlertsRotorEntries {
     struct Input {
         var attention: BookingAttentionAlerts = .empty
         var inbox: InboxAlerts = .empty
         var identities: [UnprovenBookings.Question] = []
         var mailbox: MailboxAlerts = .empty
+        var activity: BookingActivity = .empty
+        var attempts: [BookingAttemptAlert] = []
+        var toClose: [Appointment] = []
+        var records: RecordPending = .empty
+        var clientNames: [UUID: String] = [:]
     }
 
     static func needsAnswer(_ input: Input, locale: Locale) -> [RotorEntry] {
@@ -42,8 +48,27 @@ enum AlertsRotorEntries {
                 LocalizedStringResource("alerts.identity.title", defaultValue: "Is this \(client)?"), nil
             )
         }
+        entries += input.activity.items.map { entry("alerts.activity.\($0.id)", $0.title, nil) }
+        entries += input.attempts.map { entry("alerts.attempt.\($0.id)", $0.title, nil) }
         entries += input.mailbox.items.compactMap { mailboxEntry($0, locale: locale) }
+        entries += owed(input, entry: entry)
         return entries
+    }
+
+    /// The visits to close and the records to write.
+    private static func owed(
+        _ input: Input, entry: (String, LocalizedStringResource, String?) -> RotorEntry
+    ) -> [RotorEntry] {
+        input.toClose.map {
+            entry(
+                "toClose.visit.\($0.id.uuidString)", LocalizedStringResource("toClose.title"),
+                input.clientNames[$0.clientID]
+            )
+        } + input.records.items.map {
+            let title: LocalizedStringResource = $0.kind == .draft
+                ? "alerts.records.draft.title" : "alerts.records.unwritten.title"
+            return entry("alerts.records.\($0.id)", title, input.clientNames[$0.clientID])
+        }
     }
 
     private static func mailboxEntry(_ item: MailboxAlerts.Item, locale: Locale) -> RotorEntry? {

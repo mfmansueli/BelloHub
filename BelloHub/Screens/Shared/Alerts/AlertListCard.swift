@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// The alerts of one section as rows of one card (D166). A long list shows its first `limit` rows and "See all", which
-/// opens the rest in place; what waits for her answer has no limit.
+/// opens the rest in place; what waits for her answer has no limit, and with VoiceOver no list has one: the rotor
+/// (`AlertsRotorEntries`) goes from row to row.
 struct AlertListCard<Item: Identifiable, Row: View>: View {
     let items: [Item]
     var limit: Int?
@@ -15,9 +16,10 @@ struct AlertListCard<Item: Identifiable, Row: View>: View {
     @ViewBuilder let row: (Item) -> Row
 
     @State private var showsAll = false
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     private var isCapped: Bool {
-        guard let limit, !showsAll else { return false }
+        guard let limit, !showsAll, !voiceOver else { return false }
         return items.count > limit
     }
 

@@ -44,7 +44,7 @@ struct BookingActivitySection: View {
         AlertRow(
             icon: icon(item.kind),
             area: .agenda,
-            title: Text(message(item).localized(in: locale)),
+            title: Text(item.title.localized(in: locale)),
             message: Text(spoken: when(item), locale: locale),
             identifier: "alerts.activity.\(item.id)",
             opening: item.visitID.map { visitID in
@@ -113,23 +113,6 @@ struct BookingActivitySection: View {
         case .cancelled: .alert
         case .moved: .repeatArrows
         case .late: .clock
-        }
-    }
-
-    private func message(_ item: BookingActivity.Item) -> LocalizedStringResource {
-        let who = BidiIsolate.wrap(item.clientName)
-        switch item.kind {
-        case .booked where item.atNoShowLimit:
-            return LocalizedStringResource(
-                "alerts.activity.bookedAtLimit", defaultValue: "\(who) booked online after reaching your no-show limit"
-            )
-        case .booked: return LocalizedStringResource("alerts.activity.booked", defaultValue: "\(who) booked online")
-        case .cancelled:
-            return LocalizedStringResource("alerts.activity.cancelled", defaultValue: "\(who) canceled")
-        case .moved: return LocalizedStringResource("alerts.activity.moved", defaultValue: "\(who) rescheduled")
-        case .confirmed:
-            return LocalizedStringResource("alerts.activity.confirmed", defaultValue: "\(who) confirmed")
-        case .late: return LocalizedStringResource("alerts.activity.late", defaultValue: "\(who) is running late")
         }
     }
 }

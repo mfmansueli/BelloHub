@@ -27,7 +27,7 @@ struct BookingAttemptSection: View {
     private func row(_ alert: BookingAttemptAlert) -> some View {
         let attempt = alert.attempt
         return AlertRow(
-            icon: .alert, area: .agenda, title: Text(title(attempt).localized(in: locale)),
+            icon: .alert, area: .agenda, title: Text(alert.title.localized(in: locale)),
             message: Text(spoken: details(attempt), locale: locale), identifier: "alerts.attempt.\(attempt.id)"
         ) {
             if let clientID = alert.clientID {
@@ -51,11 +51,6 @@ struct BookingAttemptSection: View {
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("alerts.attempt.\(attempt.id).done")
         }
-    }
-
-    private func title(_ attempt: BookingAttempt) -> LocalizedStringResource {
-        let who = BidiIsolate.wrap(attempt.client.name)
-        return LocalizedStringResource("alerts.attempt.title", defaultValue: "\(who) tried to book online")
     }
 
     /// The service and the time they wanted, then why the page said no, then how many tries.

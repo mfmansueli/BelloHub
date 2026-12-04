@@ -112,19 +112,18 @@ struct AlertsContentView: View {
             attention: attention, activity: activity, attempts: attempts,
             identities: viewModel.identityQuestions(now: now).map(\.id)
         ))
-        .rotors([needsAnswerRotor(attention: attention, inbox: inbox, mailbox: mailbox, now: now)], in: rotorSpace,
-                locale: locale)
+        .rotors([waitingRotor(AlertsRotorEntries.Input(
+            attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox,
+            activity: activity, attempts: attempts, toClose: toClose, records: records,
+            clientNames: viewModel.clientNames
+        ))], in: rotorSpace, locale: locale)
     }
 
     /// "Waiting for you" (`AlertsRotorEntries`): row to row through what waits for her, and what is new.
-    private func needsAnswerRotor(
-        attention: BookingAttentionAlerts, inbox: InboxAlerts, mailbox: MailboxAlerts, now: Date
-    ) -> ScreenRotor {
+    private func waitingRotor(_ input: AlertsRotorEntries.Input) -> ScreenRotor {
         ScreenRotor(
             title: LocalizedStringResource("rotor.needsAnswer", defaultValue: "Waiting for you"),
-            entries: AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(
-                attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox
-            ), locale: locale)
+            entries: AlertsRotorEntries.needsAnswer(input, locale: locale)
         )
     }
 
