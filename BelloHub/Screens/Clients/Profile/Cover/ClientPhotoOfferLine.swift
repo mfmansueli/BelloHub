@@ -7,8 +7,8 @@ import SwiftUI
 import UIKit
 
 /// "Use the new photo?" under a client's cover (D177): she sent a photo from the booking page while her record already
-/// had one. The current photo stays until the professional chooses: Use puts the new one in its place, Not now lets it
-/// go. One quiet line with the new photo small beside it, so she sees what she is choosing; no notice, no badge.
+/// had one. The current photo stays until the professional chooses: Use puts the new one in its place, Keep current
+/// deletes the new one. One quiet line with the new photo small beside it, so she sees what she is choosing; no notice, no badge.
 struct ClientPhotoOfferLine: View {
     let offer: ClientPhotoOffer
     let name: String
