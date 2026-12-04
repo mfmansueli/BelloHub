@@ -422,22 +422,6 @@
    "انتهت صلاحية الرابط"
   ],
   [
-   "formLink.summary",
-   "Link status sheet, line under the title. %1$@ = form name (her title, or formSend.choice.health), %2$@ = the client's full name. Keep the middle dot.",
-   "%1$@ · for %2$@",
-   "%1$@ · para %2$@",
-   "%1$@ · para %2$@",
-   "%1$@ · para %2$@",
-   "%1$@ · para %2$@",
-   "%1$@ · per %2$@",
-   "%1$@ · pour %2$@",
-   "%1$@ · für %2$@",
-   "%1$@ · %2$@ için",
-   "%1$@ · untuk %2$@",
-   "%1$@ · %2$@ के लिए",
-   "%1$@ · إلى %2$@"
-  ],
-  [
    "formLink.address.loading",
    "VoiceOver label of the spinner shown while the link's address loads from the server.",
    "Loading the link",

@@ -31,22 +31,6 @@
    "تعديل اختبار الحساسية"
   ],
   [
-   "patch.saveChanges",
-   "Primary button of the patch test sheet when she opened a saved test: saves her changes.",
-   "Save changes",
-   "Salvar alterações",
-   "Guardar alterações",
-   "Guardar cambios",
-   "Guardar cambios",
-   "Salva modifiche",
-   "Enregistrer les modifications",
-   "Änderungen speichern",
-   "Değişiklikleri kaydet",
-   "Simpan perubahan",
-   "बदलाव सहेजें",
-   "حفظ التغييرات"
-  ],
-  [
    "health.patch.openHint",
    "VoiceOver hint on a saved patch test row: tapping opens it to change it.",
    "Opens this patch test to change it.",
@@ -209,22 +193,6 @@
   [
    "appointment.sendHealthForm",
    "Visit detail: button under the pre-visit checks when there is no health form or it is time to ask again. Opens a message with the client's own link to the form.",
-   "Send health form",
-   "Enviar formulário de saúde",
-   "Enviar questionário de saúde",
-   "Enviar cuestionario de salud",
-   "Enviar cuestionario de salud",
-   "Invia questionario salute",
-   "Envoyer le questionnaire santé",
-   "Anamnesebogen senden",
-   "Sağlık formunu gönder",
-   "Kirim formulir kesehatan",
-   "स्वास्थ्य फ़ॉर्म भेजें",
-   "إرسال الاستمارة الصحية"
-  ],
-  [
-   "clientRecord.menu.sendHealthForm",
-   "Client record actions menu: opens a message with the client's own link to the health form.",
    "Send health form",
    "Enviar formulário de saúde",
    "Enviar questionário de saúde",

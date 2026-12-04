@@ -390,22 +390,6 @@
    "ما يُدوَّن"
   ],
   [
-   "more.row.recordFields.split",
-   "More row subtitle under Records and visits: %1 = how many fields she keeps on every client record, %2 = how many visit fields are in use. Written without a noun after each number so no plural is needed (two numbers in one string).",
-   "%lld na ficha · %lld no atendimento",
-   "%lld na ficha · %lld no atendimento",
-   "%lld en la ficha · %lld en la visita",
-   "%lld en la ficha · %lld en la visita",
-   "%lld on the record · %lld at visits",
-   "%lld nella scheda · %lld nella visita",
-   "%lld dans le dossier · %lld pour la visite",
-   "%lld in der Akte · %lld beim Besuch",
-   "Dosyada %lld · ziyarette %lld",
-   "%lld di berkas · %lld di kunjungan",
-   "रिकॉर्ड में %lld · विज़िट में %lld",
-   "%lld في سجل العميل · %lld في الزيارة"
-  ],
-  [
    "recordTemplate.answers.restore",
    "Field editor, under More options: replaces this field's answers with the ones her profession comes with.",
    "Voltar às opções da profissão",

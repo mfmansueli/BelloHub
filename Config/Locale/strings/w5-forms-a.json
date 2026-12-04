@@ -1149,22 +1149,6 @@
    "تم حذف السؤال"
   ],
   [
-   "formQuestion.save",
-   "Primary button",
-   "Save question",
-   "Salvar pergunta",
-   "Guardar pergunta",
-   "Guardar pregunta",
-   "Guardar pregunta",
-   "Salva domanda",
-   "Enregistrer la question",
-   "Frage speichern",
-   "Soruyu kaydet",
-   "Simpan pertanyaan",
-   "सवाल सहेजें",
-   "حفظ السؤال"
-  ],
-  [
    "formQuestion.issue.noText",
    "Inline error",
    "Write the question.",
@@ -1588,22 +1572,6 @@
    "Indikator dihapus",
    "इंडिकेटर हटाया गया",
    "تم حذف المؤشر"
-  ],
-  [
-   "formIndicator.save",
-   "Primary button",
-   "Save indicator",
-   "Salvar indicador",
-   "Guardar indicador",
-   "Guardar indicador",
-   "Guardar indicador",
-   "Salva indicatore",
-   "Enregistrer l’indicateur",
-   "Kennzahl speichern",
-   "Göstergeyi kaydet",
-   "Simpan indikator",
-   "इंडिकेटर सहेजें",
-   "حفظ المؤشر"
   ],
   [
    "formIndicator.issue.noName",

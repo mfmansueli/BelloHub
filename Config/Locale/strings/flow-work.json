@@ -223,22 +223,6 @@
    "تعديل الموعد"
   ],
   [
-   "appointmentEdit.save",
-   "Edit appointment sheet: the Save button in the toolbar.",
-   "Save",
-   "Salvar",
-   "Guardar",
-   "Guardar",
-   "Guardar",
-   "Salva",
-   "Enregistrer",
-   "Speichern",
-   "Kaydet",
-   "Simpan",
-   "सहेजें",
-   "حفظ"
-  ],
-  [
    "appointmentEdit.service",
    "Edit appointment sheet: label of the service picker.",
    "Service",
