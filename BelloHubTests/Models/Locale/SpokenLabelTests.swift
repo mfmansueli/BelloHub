@@ -78,4 +78,14 @@ struct SpokenLabelTests {
         #expect(formatters.spokenDuration(minutes: 80) == "1 hour, 20 minutes")
         #expect(formatters.spokenDuration(minutes: 45) == "45 minutes")
     }
+
+    @Test("A bar title keeps its argument and has no isolate mark, in every localization", arguments: localizations)
+    func barTitleHasNoMarks(id: String) {
+        let term = BidiIsolate.wrap("Ana")
+        let title = LocalizedStringResource("clientEdit.title", defaultValue: "Edit \(term)")
+            .barTitle(in: Locale(identifier: id))
+
+        #expect(title.contains("Ana"), "\(id): \(title)")
+        #expect(!title.unicodeScalars.contains { (0x2066...0x2069).contains($0.value) }, "\(id): \(title)")
+    }
 }

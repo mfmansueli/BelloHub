@@ -64,7 +64,7 @@ struct ClientEditView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
@@ -177,13 +177,13 @@ struct ClientEditView: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if viewModel.original?.isArchived == true {
                 ActionRow(
-                    icon: .box, area: .clients, title: Text(restoreTitle),
+                    icon: .box, area: .clients, title: Text(spoken: restoreTitle, locale: locale),
                     subtitle: Text("clientEdit.restore.subtitle"), showsChevron: false,
                     identifier: "clientEdit.restoreRow", action: { viewModel.setArchived(false) }
                 )
             } else {
                 ActionRow(
-                    icon: .box, area: .clients, title: Text(archiveRowTitle),
+                    icon: .box, area: .clients, title: Text(spoken: archiveRowTitle, locale: locale),
                     subtitle: Text("clientEdit.archive.subtitle"), showsChevron: false,
                     identifier: "clientEdit.archiveRow", action: { confirmsArchive = true }
                 )
@@ -216,8 +216,8 @@ struct ClientEditView: View {
     }
 
     /// "Edit client", with the word she chose for the people she serves.
-    private var title: LocalizedStringResource {
-        LocalizedStringResource("clientEdit.title", defaultValue: "Edit \(term)").localized(in: locale)
+    private var title: String {
+        LocalizedStringResource("clientEdit.title", defaultValue: "Edit \(term)").barTitle(in: locale)
     }
 
     private var archiveRowTitle: LocalizedStringResource {

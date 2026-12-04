@@ -73,7 +73,7 @@ struct NewClientView: View {
             .scrollDismissesKeyboard(.interactively)
             .revealsFirstIssue(of: viewModel)
             .background(Palette.bg)
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -122,9 +122,9 @@ struct NewClientView: View {
     // MARK: - Parts
 
     /// "Add client", with the word she chose for the people she serves.
-    private var title: LocalizedStringResource {
-        let term = BidiIsolate.wrap(profile.clientTerm.singularText(in: locale))
-        return LocalizedStringResource("clientForm.new.title", defaultValue: "Add \(term)").localized(in: locale)
+    private var title: String {
+        let term = profile.clientTerm.singularText(in: locale)
+        return LocalizedStringResource("clientForm.new.title", defaultValue: "Add \(term)").barTitle(in: locale)
     }
 
     private var errorShown: Binding<Bool> {

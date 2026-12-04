@@ -40,7 +40,7 @@ struct AboutClientSheet: View {
             }
             .background(Palette.bg)
             .accessibilityIdentifier("aboutClient.sheet")
-            .navigationTitle(Text(title.localized(in: locale)))
+            .navigationTitle(Text(verbatim: title.barTitle(in: locale)))
             .navigationSubtitle(Text("clientRecord.about.readOnly"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

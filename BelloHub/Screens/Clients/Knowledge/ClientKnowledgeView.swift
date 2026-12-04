@@ -40,7 +40,7 @@ struct ClientKnowledgeView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
@@ -133,7 +133,7 @@ struct ClientKnowledgeView: View {
                         }
                     }
                 }
-                Text(footer)
+                Text(spoken: footer, locale: locale)
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -185,10 +185,10 @@ struct ClientKnowledgeView: View {
         )
     }
 
-    private var title: LocalizedStringResource {
+    private var title: String {
         let firstName = viewModel.firstName
         return LocalizedStringResource("clientRecord.about.title", defaultValue: "About \(firstName)")
-            .localized(in: locale)
+            .barTitle(in: locale)
     }
 
     private var footer: LocalizedStringResource {

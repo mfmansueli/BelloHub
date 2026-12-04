@@ -96,7 +96,7 @@ struct ClientMergeSheet: View {
                         .confirmationRow(client.id)
                 }
             } header: {
-                Text(intro)
+                Text(spoken: intro, locale: locale)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .textCase(nil)
