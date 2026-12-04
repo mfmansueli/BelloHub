@@ -97,7 +97,7 @@ Next step shown: bottom bar "Confirm appointment" / "Book anyway" / "Choose anot
 Taps from Home / appointment / client: 1 + choices / - / 2 (profile menu > Book)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Client search + six rows | selects the client (`NewAppointmentClientCard.swift:48, 62`) | yes | ✅ | only six clients shown until she types (`NewAppointmentViewModel.swift:103`) |
+| Up to three recent clients, then one Client row that opens the searchable list (`NewAppointmentClientSection.swift`, D108) | selects the client | yes | 🔧 D108 | "New client" is first in the list |
 | New client | 4.2 New client sheet, then selected (`NewAppointmentContent.swift:285-298`) | yes | ✅ | at the 11th client the paywall is inside that sheet (D42) |
 | Visit type chips | New treatment / Touch-up / Check after a reaction (`:133`) | yes | ✅ | |
 | Service chips | selects (`:153`) | yes | ✅ | prefill falls back to the first active service (`NewAppointmentViewModel.swift:194`) |
@@ -112,7 +112,7 @@ Taps from Home / appointment / client: 1 + choices / - / 2 (profile menu > Book)
 | Block time instead | 6.6 Block time on that day (`:266`) | yes | ✅ | |
 | Cancel | asks "Discard your changes?" when she chose something, no swipe-away (`discardChangesDialog`) | yes | 🔧 | TS-02 W10 (w5-ts2) |
 | Confirmation: WhatsApp / iMessage-SMS / Share message / Done | opens the chat with the confirmation, logs it (`BookingConfirmationView.swift:173-241`) | yes | ✅ | Share is not logged as a sent message |
-States: loading - nothing until loaded (no skeleton); error - "We could not read your clients and services..." with Try again (`NewAppointmentContent.swift:89`); empty clients - "No clients yet. Add the first one." plus New client (`NewAppointmentClientCard.swift:25`); no free time - "No free times this day..." / "No free days in the coming weeks." (`SchedulingTimeSection.swift:47, 82`); incomplete health context - info notice (`:232`); save error - inline (`:246`); done - confirmation screen; offline - saved locally, registration queued (`NewAppointmentViewModel.swift:251`).
+States: loading - nothing until loaded (no skeleton); error - "We could not read your clients and services..." with Try again (`NewAppointmentContent.swift:89`); empty clients - "No clients yet. Add the first one." plus New client (`NewAppointmentClientSection.swift`); no free time - "No free times this day..." / "No free days in the coming weeks." (`SchedulingTimeSection.swift:47, 82`); incomplete health context - info notice (`:232`); save error - inline (`:246`); done - confirmation screen; offline - saved locally, registration queued (`NewAppointmentViewModel.swift:251`).
 Friction: no "Repeat" for a series ("every 4 weeks, 6 times"): decided as treatment plans (WORK-18), each session booked from its plan with the day prefilled; "Treatment plan" (menu picker) puts the visit in one of the client's running plans (🔧 15bdb651, see 4.8). No private note field here; the note is added in Edit appointment once the visit is booked (WORK-07, 🔧 8c0b498). Order of sections puts the visit type before the service; for most visits she only needs client, service, time.
 Copy issues: visit type "New treatment" is the default even for a regular client's usual visit; "Check after a reaction" wording to review (organizer tone); `newAppointment.booked.title` default value says "Appointment booked!" while the catalog says "Appointment booked." (`BookingConfirmationView.swift:37`).
 

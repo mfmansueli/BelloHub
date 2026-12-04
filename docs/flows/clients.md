@@ -86,30 +86,30 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Allergy line (`Cover/ClientCoverNotices.swift`) | the About tab | yes | 🔧 D161 | Allergies and sensitivities; the card before a visit stays on Home, the appointment and the visit form |
 | Round Register, and in the bar once scrolled | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
 | Session plan cards (`Clients/Profile/Info/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
-| Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
+| Section picker History / Photos / About / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
 | Menu "Edit" | 4.3 | yes | ✅ | |
 | Menu "Message" | client message sheet, no phone | yes | 🔧 D167 | Only for a client with no phone (CLI-21) |
 | Menu "New appointment" (`ClientProfileView.swift:240-243`) | 3.1 sheet with the client | yes | 🔧 f3ac4c15 | On a day with no visit "Book next visit" is now the record's primary action, so booking no longer hides in the ⋯ menu (CLI-20) |
-| Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: who → health form or her own form → Create link → status (Copy, Share, Turn off link; wave 8: an open link is shown again, an ended one stays listed, a failed one is tried again with the same id) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Entry for RECORD-1 (Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` → `ClientFormsStatus` |
+| Menu "Send form" (`ClientProfileView.swift` actions menu, `RecordSheet.sendForm`) | `Shared/FormLink/FormSendSheet`: who → health form or her own form → Create link → status (Copy, Share, Turn off link; wave 8: an open link is shown again, an ended one stays listed, a failed one is tried again with the same id) | yes | 🔧 FORMS-B (D132) | Replaces "Send health form" (booking-bound, D62-6) in the menu; the appointment keeps its booking health-form link. Also opened from Documents and from the link's line in History (D161; the first plan was Information/Documents, "Link shared · no answer yet" line): `FormSendSheet(clientID:linkID:)`, `FormLinkService.status(for:)` → `ClientFormsStatus` |
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
 | (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |
-| (missing) Session plan, No-show history, Health and consents in the menu | - | - | 💡 | Health folder is only behind Documents → bottom button |
+| (missing) Session plan, No-show history, Health and consents in the menu | - | - | 💡 | Health and consents opens from a health form (Documents, History, the news) and from the appointment; not from the ⋯ menu |
 | Pull to refresh (`:129`) | reload | yes | ✅ | |
 States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ · missing (merged or deleted while open) - "This profile is no longer here / It may have been merged into another profile." with Go back (🔧 cd6e9e02, wave 5 FT-11) 🟡: after a merge the kept profile is not linked (nothing records which profile kept the merged one) · empty sections - each has its own line (below) ✅ · offline - n/a.
-Friction: Allergy editing 3 taps deep; the booking action in a menu; Health folder 2 taps deep (Documents → Manage).
-Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "New appointment" (menu) vs "Book" (Info) for one action; "Report an incident" (menu) vs "Log a reaction" (the sheet title, `incident.title`) vs "Note an incident" (visit details) for one sheet; `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader; "Client knowledge" is an internal name for "What you know about her".
+Friction: Allergy editing 3 taps deep; the booking action in a menu; Health and consents 2 taps deep (Documents, a form).
+Copy issues: two labels for one Edit ("Edit", "Edit details"); "New appointment" (menu) vs the round "Book" for one action; "Report an incident" (menu) vs "Log a reaction" (the sheet title, `incident.title`) vs "Note an incident" (visit details) for one sheet; `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader; "Client knowledge" is an internal name for "What you know about her".
 
 #### 4.1a History section  (`Clients/Profile/History/RecordTimelineSection.swift`, one timeline since D128)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Last visit row (`Profile/History/VisitTimelineRow.swift`; D161: rows of a timeline) | Visit details (`RecordRoute.visit`) | yes | ✅ | |
-| Earlier visit cards (`:66-68`) | Visit details | yes | ✅ | A draft card opens the details, not the form: continuing a draft is one more tap (Visit details → Complete); `ClientProfileViewModel.continueRequest` (`:87-90`) has no caller |
-| Visit with no record row + "Register" (`TimelineBookingRow.swift`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
-| Cancelled / No-show row (`:72-73`) | nothing | partly | 🟡 | No way to the appointment (rebook, message about the no-show) |
-| Incident row (`ClientHistorySection.swift:79-81`, `Records/Components/IncidentRow.swift`) | Incident detail sheet (`RecordSheet.incidentDetail`) | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
+| Earlier visits, drafts too (`VisitTimelineRow.swift`) | Visit details | yes | 🔧 D161 | A draft opens the details; "Continue record" there is one more tap |
+| Visit with no record + "Register" (`TimelineBookingRow.swift`) | visit form for that booking | yes | 🔧 D161 | Only the link is a button; the line itself is not |
+| Cancelled / No-show line (`TimelineBookingRow.swift`) | nothing | partly | 🟡 | No way to the appointment (rebook, message about the no-show) |
+| Reaction line (`History/RecordTimelineLine.swift`) | Incident detail sheet (`RecordSheet.incidentDetail`) | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
 | Photos without a visit card → Organize photos (`UnlinkedPhotosCard.swift:27-31`) | Organize sheet | yes | ✅ | |
-States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit sits right above).
+States: empty - "No visits yet" with no action ✅ (the round Register is above).
 
 #### 4.1b Photos section  (`Clients/Profile/Photos/ClientPhotosSection.swift`)
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -128,11 +128,11 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 | Photo tile (`ClientPhotosSection.swift:130-161`, tap `:170-173`) | photo viewer (`Records/PhotoViewer/`), paging through the photos shown | yes | 🔧 cf18835d | Full screen with swipe and zoom, who can see it, the permission box and Share for any photo (D143m), for photos with or without a visit (CLI-09) |
 States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 
-#### 4.1c Info section  (`Clients/Profile/Info/ClientInfoSection.swift`)
+#### 4.1c About section  (`Clients/Profile/Info/ClientInfoSection.swift`; "Information" before D161)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Details "Edit" (`:22-23`) | 4.3 | yes | ✅ | |
-| Phone / e-mail rows (`:44-49`) | selectable text only | partly | 🟡 | Not tappable to call, message or mail; the hero has Message and Call |
+| Phone / e-mail rows (`:44-49`) | selectable text only | partly | 🟡 | Not tappable to call, message or mail; the round actions have Message and Call |
 | Next "Book" | - | - | 🔧 D161 | Gone: the round Book does it |
 | Next booking, first line of History (`History/NextBookingRow.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
 | About rows (allergies, sensitivities, preferences, requests) | 4.4, open on the lists | yes | 🔧 W8 | The note has its own sheet |
@@ -147,7 +147,7 @@ States: nothing noted - empty state with Add ✅.
 | Add | form, consent or patch test | yes | 🔧 D161 | One Add (`AddChoicesSheet`) |
 | Health form row (`ClientDocumentsSection.swift:121-126`) | 4.5 on that form's answers (`ClientsRoute.health(formID:)`) | yes | 🔧 841d513a | Opens Health and consents on that form; with several, a menu there picks the one to read (CLI-08) |
 | Photo counts | in Photos, under the privacy note | partly | 🟡 | Counts only |
-| "Manage health and consents" (`ClientDocumentsSection.swift:34-39`) | 4.5 push | yes | 🟡 | 🔧 841d513a made the form rows open 4.5 too (CLI-08); left: every door to 4.5 is still inside Documents, none in the record menu (wave 5 AL-02) |
+| Health and consents (4.5) | pushed by a health form's row; consents and patch tests open in their own sheets here | yes | 🟡 | 🔧 D161: the "Manage health and consents" button is gone. Left: no door in the record menu (wave 5 AL-02) |
 | (dead code) `HealthConsentRow`, `ClientHealthSummary`, `ClientProfileSnapshot.health` | removed | - | 🔧 b90544f1, 96722e98 | The unused row, summary and snapshot field are deleted (CLI-23) |
 States: each part has an empty line ✅.
 
@@ -175,7 +175,7 @@ Friction: five text fields before Save on the smallest path (name, phone ×2, e-
 Copy issues: `clientForm.email.prompt` "Optional" on a required field; `clientForm.note.prompt` lists sensitivities and preferences that now have their own lists; `clientForm.error.save` always blames storage space.
 
 ### 4.3 Edit client  (`Clients/Form/ClientEditView.swift`, `ClientEditBookingSection.swift`, `ClientDeleteDataRow.swift`)
-Reached from: hero Edit, menu Edit details, Info Edit.
+Reached from: the record's ⋯ menu Edit; About, details Edit.
 Purpose: correct her details; stop online booking; archive, merge, export or delete her data.
 Next step shown: Save in the navigation bar (`:64-68`) - ✅
 Taps from Home / appointment / client: 3 / 2 / 1
@@ -203,23 +203,20 @@ States: loading ✅ · empty "No other profiles" ✅ · error Try again ✅ · m
 
 ### 4.4 Client knowledge  (`Clients/Knowledge/ClientKnowledgeView.swift`, `ClientKnowledgeViewModel.swift`)
 Reached from: the rows of the About tab. The note is not here any more (`ClientNoteSheet`); the client is read again before saving, so a line kept meanwhile stays.
-Purpose: write what she must remember: the important note, allergies, sensitivities, preferences, recurring requests.
-Next step shown: Done (`:45-49`) - ✅; typed but not added text is added on Done (`ClientKnowledgeViewModel.swift:doneAsync`) ✅.
-Taps from Home / appointment / client: 4 / 3 / 2 (Info, Edit)
+Purpose: keep what she must remember in lists: allergies, sensitivities, preferences, recurring requests.
+Next step shown: Done - ✅; nothing is saved until Done.
+Taps from Home / appointment / client: 4 / 3 / 2 (About, a row)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Important to know note (`:114-127`) | - | yes | ✅ | |
-| Allergies list (first) with saved options and "+ Add" (`:128-141`) | rose chips on the record, appointment notice, Before you start, export | yes | 🔧 a1f7c48 | CH-01 fixed. "Add to allergies" from a web health-form answer is not done (optional) |
+| Allergies (first): a list with a check that ends in "New option" (`OptionCheckList`, D163) | the red line on the record, appointment notice, Before you start, export | yes | 🔧 a1f7c48 | CH-01 fixed. "Add to allergies" from a web health-form answer is not done (optional) |
 | Sensitivities / Preferences / Recurring requests lists | same | yes | ✅ | |
-| Swipe delete / reorder (edit mode always on, `:146`) | - | yes | ✅ | Move up / Move down / Move to top as VoiceOver and Voice Control actions (the rows are text fields, so no long-press menu; w5-axm a2bbc1d4) |
-| Tap an entry to fix a typo | the entry is a text field | yes | 🔧 8529f6f1 | Each entry is edited in place; an emptied entry drops on Done (CLI-17) |
-| Saved option chips / "+ Add" option sheet (`:192-203`, `:53-59`) | `OptionAddSheet` | yes | ✅ | |
+| "New option" at the end of a list; long press on a saved word: rename, delete (D137) | `OptionAddSheet`; her saved answers | yes | 🔧 D163 | Replaces the chips, "+ Add" and the entries as text fields (CLI-17) |
 | Cancel (`:41-44`) | discard dialog | yes | ✅ | |
 States: loading spinner ✅ · error Try again ✅ · missing text ✅ · save error alert ✅.
 Copy issues: title "Client knowledge"; `clientKnowledge.allergies.footer` says "her profile" (gendered address of the client, the slice rule is "no gendered words"); the type's doc comment still says "three lists" (`:8-9`).
 
 ### 4.5 Health and consents  (`Health/ClientHealthView.swift`, `ClientHealthContentView.swift`, `ClientHealthViewModel.swift`)
-Reached from: Documents section → "Manage health and consents", or a consent row there. Nothing else (no menu item, no Important card link, `HealthConsentRow` dead).
+Reached from: a health form in Documents or History, the record's news line, the appointment.
 Purpose: keep her own health form and consent papers (D55, D60), read what the client sent, log patch tests.
 Next step shown: none primary; three "+ Add" rows (health form, consent, patch test) - 🟡 (on a first visit the next step is "photograph the signed form", which is the second button inside a sheet)
 Taps from Home / appointment / client: 5 / 4 / 2 (Documents, Manage)
