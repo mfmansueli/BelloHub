@@ -1056,7 +1056,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
     (`plan.includedButton`, opens `PlanIncludedSheet`).
   - **Fitting:** `PlanLayout.Density` tightens the page from its measured height (compact: Plan under 700 pt, the
     sheet under 760; tight: under 620 / 640): smaller hero and icon, closer sections; the footer always stays above the
-    tab bar (`PlanFitsUITests`). At the accessibility sizes the rows stack.
+    tab bar (`PlanFitsUITests`). From the largest standard text size (xxxLarge) up, a row's price goes under its words,
+    so the saving pill keeps its whole amount; at the largest sizes the member card's header stacks.
   - **Motion:** every effect is a cheap `Canvas` or transform on `AmbientTimeline` (stops after 60 s); Reduce
     Motion, Low Power Mode and UI tests make it all still (confetti and rays are not drawn).
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
