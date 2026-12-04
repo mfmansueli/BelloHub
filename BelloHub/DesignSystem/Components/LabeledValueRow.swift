@@ -59,12 +59,10 @@ struct LabeledValueRow<Value: View>: View {
     /// Side by side while both fit whole (`LabelValueLayout`), except at the accessibility sizes: there every row
     /// stacks, so one card never mixes the two ("Allergies  Add" beside its stacked neighbours in record › Remember at
     /// AX3, owner 2026-11-30, D139l). Deciding by the size, not by each pair, needs no measuring of the card's rows.
-    @ViewBuilder
     private var arranged: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: Spacing.xxs) { styledLabel; styledValue }
-        } else {
-            LabelValueLayout(spacing: Spacing.md) { styledLabel; styledValue }
+        LabelValueLayout(spacing: Spacing.md, alwaysStacks: dynamicTypeSize.isAccessibilitySize) {
+            styledLabel
+            styledValue
         }
     }
 

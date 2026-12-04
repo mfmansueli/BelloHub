@@ -209,7 +209,9 @@ rule 11 a `Typography.section` there (a section title is `SectionHeader`).
 **Fields and questions at the accessibility sizes (D139h–l).** A prompt wraps whole and never repeats the label;
 a one-line field grows to four lines; a question is the system alert; a row's small glyph stays beside its title;
 every label · value row stacks; edit mode hides chevrons; a stepper or switch goes under its
-words and an add row's plus above them (`StepperRow`, `ToggleRow`, `AddRowLabel`, D139m).
+words and an add row's plus above them (`StepperRow`, `ToggleRow`, `AddRowLabel`, D139m). A row that changes its
+arrangement with the text size keeps the same views (`AnyLayout` or a `Layout`), never an `if` with a copy of the words:
+the Dynamic Type audit reads a copy as text that does not scale (`GrowingTextIdentityTests`).
 
 **Value colors in a form (D139f).** A value that opens a picker or a menu is the accent (`roseText`: `MenuRow`,
 `ChoiceRow`); a value that only reads is `ink` (`LabeledValueRow` `.setting`, "Duration  1 h" under the service in New

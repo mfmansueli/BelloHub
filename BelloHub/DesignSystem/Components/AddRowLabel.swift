@@ -24,22 +24,18 @@ struct AddRowLabel: View {
 
     /// At the accessibility sizes the plus sits above the words, which then have the row's whole width: beside it
     /// "Adicionar consentimento" broke inside its last word at AX3 (owner 2026-11-30, D139m).
-    @ViewBuilder
+    /// The same plus and words in both, so the text grows in place (F2-11).
     private var arranged: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                plus
-                words
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, Spacing.xs)
-        } else {
-            HStack(spacing: Spacing.row) {
-                plus
-                words
-                Spacer(minLength: 0)
-            }
+        let isLarge = dynamicTypeSize.isAccessibilitySize
+        let layout = isLarge
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
+            : AnyLayout(HStackLayout(spacing: Spacing.row))
+        return layout {
+            plus
+            words
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, isLarge ? Spacing.xs : 0)
     }
 
     /// The plus takes the title's font, so it grows with the words at every size.
