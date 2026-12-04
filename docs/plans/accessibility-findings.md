@@ -21,6 +21,25 @@ Not listed here, on purpose:
 Sizes: "default" is the default text size, "AX5" the largest accessibility size. Frames are in points on a 402 pt
 wide screen.
 
+## State on 2026-12-04
+
+"Open" means that the entry is still in `AccessibilityFindings.known`; "closed" means that it is not, so a suite fails
+if the problem comes back. Checked by reading the code; **no audit suite has run since the new look (D161 to D167)**.
+The last audit run is docs/agent-notes/audit-rerun-2026-12-01.md (23 of 25 tests passed).
+
+| Findings | State | What to know |
+|---|---|---|
+| F1-02, F1-03, F2-04, F2-05, F2-08, F2-09, F2-10, F2-12 to F2-19 | closed | |
+| F2-01 | open | The timeline was rebuilt (D161); only a run can say if it still happens |
+| F2-02 | open | The knowledge lists were rebuilt (D163); needs a run |
+| F2-03 | open | The line is built with `FittingRow` now; needs a run in Hindi |
+| F2-11 | open | The big Add rows went to the header (D167); needs a run |
+| V-01, V-02 | open | Parts adopted `Text(spoken:locale:)`; needs a run |
+| V-03 | open | `RegionPresetRow` is gone; `RegionSection` replaced it; needs a run |
+| V-04 | open | |
+| D-01 | open | The sample is still in `CatalogComponentsSection.swift` (design catalog only) |
+| AUD-2 rows | closed | Their fixes are in the table below |
+
 ## F1: Home, Calendar, Alerts and the visit screens they open
 
 | Id | Screen | Issue | Size | Where to fix |

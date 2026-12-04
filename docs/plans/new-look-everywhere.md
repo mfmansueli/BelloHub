@@ -4,7 +4,7 @@ Rules: `design-language.md`. Starts after D161 to D163 are merged (the shared pi
 
 ## Part 1: one thing, one icon, one owner (small, first)
 
-**Built and merged** (7c7f5ccf): N1 to N8 in 952b54fd, N10 in c424fc2f, N11 in 36d33ce6, N9 in the copy passes (e3b5f25b, 513e658f).
+**Built and merged** (7c7f5ccf): N1 to N8 in 952b54fd, N10 in c424fc2f, N11 in 36d33ce6, N9 in the copy passes (e3f5b25f, 513e658f).
 
 | # | Where | Fix |
 |---|---|---|
