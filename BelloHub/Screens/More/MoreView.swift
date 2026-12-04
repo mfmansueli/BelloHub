@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// 2.5 More. Her profile card (which opens her account), then her business (services, products, booking page,
-/// availability, credentials, team), the tags, record fields and forms of her clients, her messages, her preferences
-/// (plan, notifications, integrations, privacy, help) and the lock. Sign out and delete account live in Account
-/// (7.1). Rows that open a screen are `NavigationLink`s on the typed `MoreRoute`; the stack and its destinations
-/// belong to `MoreTab`.
+/// 2.5 More, on the mist: her name with her face (which opens her account), then her business (services, products,
+/// booking page, availability, credentials, team), the tags, record fields and forms of her clients, her messages, her
+/// preferences (plan, notifications, integrations, privacy, help) and the lock. Sign out and delete account live in
+/// Account (7.1). Rows that open a screen are `NavigationLink`s on the typed `MoreRoute`; the stack and its
+/// destinations belong to `MoreTab`.
 struct MoreView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(AppLockService.self) private var lock
@@ -27,7 +27,7 @@ struct MoreView: View {
     var body: some View {
         ScrollView {
             StaggeredStack(spacing: Spacing.lg) {
-                profileCard
+                profileHeader
                 businessSection
                 clientsSection
                 messagesSection
@@ -38,7 +38,7 @@ struct MoreView: View {
             .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
-        .background(Palette.bg)
+        .background { MistBackdrop() }
         .navigationTitle(Text("main.tab.more"))
         .toolbarTitleDisplayMode(.inlineLarge)
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
@@ -57,45 +57,13 @@ struct MoreView: View {
 
     // MARK: - Sections
 
-    /// Her photo is the circle itself (`EditablePhotoAvatar`, as in Quick access); the rest of the card opens her
-    /// account (7.1). While iCloud is full, the same line as in Quick access opens Privacy and security (HOME-2).
-    private var profileCard: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                HStack(spacing: Spacing.md) {
-                    EditablePhotoAvatar(
-                        name: name, ownerID: profile.profile?.id, size: 64, identifier: "more.profileCard.photo",
-                        prefersFrontCamera: true
-                    )
-                    profileLink
-                }
-                ICloudFullLine(identifier: "more.profileCard.iCloudFull") { navigation.openMore([.privacy]) }
-            }
-        }
-    }
-
-    private var profileLink: some View {
-        NavigationLink(value: MoreRoute.account) {
-            HStack(spacing: Spacing.md) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
-                    if !subtitle.isEmpty {
-                        Text(spoken: subtitle, locale: locale).font(Typography.meta)
-                            .foregroundStyle(HeroPalette.ink2)
-                    }
-                    Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                }
-                Spacer(minLength: 0)
-                Image(icon: .forward)
-                    .iconFont(14, weight: .semibold)
-                    .foregroundStyle(HeroPalette.ink2)
-                    .accessibilityHidden(true)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("more.profileCard")
+    /// Her name with her face (`ProfileHeader`); it opens her account (7.1).
+    private var profileHeader: some View {
+        ProfileHeader(
+            subtitles: subtitles, identifierPrefix: "more.profileCard", doorIdentifier: "more.profileCard",
+            onOpenPrivacy: { navigation.openMore([.privacy]) },
+            door: { label in NavigationLink(value: MoreRoute.account) { label } }
+        )
     }
 
     /// Her plan, notifications, integrations, privacy and help (S10). The AI settings row (7.5) is hidden until the
@@ -270,10 +238,6 @@ struct MoreView: View {
     private var bookingPageSubtitle: Text? { subtitles.bookingPage() }
 
     private var availabilitySubtitle: Text? { subtitles.availability }
-
-    private var name: String { subtitles.name }
-
-    private var subtitle: String { subtitles.headline }
 }
 
 #if DEBUG

@@ -9,7 +9,7 @@ import SwiftUI
 /// orange" palette it is a neutral graphite with an orange glow in one corner and a faint warm glow in the other. Text
 /// on it is measured at the lightest point of the glow, not the average (CLAUDE.md section 5).
 ///
-/// `glowRose` and `glowSage` keep their names from the earlier palette (the tests and `GlowBackdrop` refer to them);
+/// `glowRose` and `glowSage` keep their names from the earlier palette (the tests refer to them);
 /// they are now the orange glow and the faint warm one.
 enum HeroPalette {
     static let gradientStart = Color(hex: 0x262626)
@@ -39,10 +39,4 @@ enum HeroPalette {
     static let raised = Color(hex: 0x3A3A3A)
     /// The edge of a chip or a row on the hero: 3:1 over the surface and the glow at its peak (`HeroContrastTests`).
     static let raisedEdge = Color(hex: 0xA6A6A3)
-    /// The faint track of a count ring on the hero (`CountRing`). Decorative: the filled arc and the number carry it.
-    static let ringTrack = Color(hex: 0x3A3A3A)
-    /// The filled arc of a count ring, from its start to its end: a lighter orange than the glow, so the arc keeps 3:1
-    /// over the glow and the mist at their peaks (the logo orange there is 2.5:1; `HeroContrastTests`).
-    static let ringStart = Color(hex: 0xFF8A5C)
-    static let ringEnd = Color(hex: 0xFFB48A)
 }

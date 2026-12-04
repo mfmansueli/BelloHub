@@ -113,7 +113,7 @@ struct CameraStepContentView: View {
             message: "treatmentFlow.camera.unavailable.message"
         )
         .accessibilityIdentifier("treatmentFlow.camera.unavailable")
-        .centeredOnScreen()
+        .centeredOnScreen(showsMist: false)
     }
 
     private var denied: some View {
@@ -128,7 +128,7 @@ struct CameraStepContentView: View {
             ]
         )
         .accessibilityIdentifier("treatmentFlow.camera.denied")
-        .centeredOnScreen()
+        .centeredOnScreen(showsMist: false)
     }
 
     /// The visit is saved first: iOS may restart Bello Hub when she changes the camera permission, and the draft is

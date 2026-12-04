@@ -1,16 +1,16 @@
 //
-//  BookingLinkCard.swift
+//  BookingLinkHeader.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// The dark card at the top of the booking page settings: her link, a line saying clients need nothing installed, what
-/// the link does right now (online, or only a preview until she goes online) and Copy and Share. Before she chose an
-/// address it invites her to. While her page cannot go online for lack of a service, the main button opens Services
-/// instead of failing (SET-16); once online, "View my page" opens it as clients see it (SET-04). The card is the
-/// prototype's hero, with the hero palette's text colors, which are measured on its gradient.
-struct BookingLinkCard<Destination: View>: View {
+/// The top of the booking page settings and of Quick access, with no card around it (D166): her link, a line saying
+/// clients need nothing installed, what the link does right now (online, or only a preview until she goes online), the
+/// next step as the one orange button, and Copy and Share. Before she chose an address the next step is to choose it.
+/// While her page cannot go online for lack of a service, it opens Services instead of failing (SET-16); once online,
+/// "View my page" opens it as clients see it (SET-04), in gray: nothing is left to do.
+struct BookingLinkHeader<Destination: View>: View {
     let link: BookingLink?
     let shareMessage: String
     let isCopied: Bool
@@ -31,30 +31,28 @@ struct BookingLinkCard<Destination: View>: View {
     }
 
     var body: some View {
-        HeroCard {
-            VStack(alignment: .leading, spacing: Spacing.row) {
-                Text("bookingSettings.link.title")
-                    .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                if let link {
-                    Text(verbatim: link.display)
-                        .font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
-                        .environment(\.layoutDirection, .leftToRight)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        // A bare address ("bellohub.app/maria-silva") is not a readable label for VoiceOver or
-                        // the accessibility audit; the card's title says what it is.
-                        .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link.display)"))
-                        .accessibilityIdentifier("bookingSettings.linkText")
-                } else {
-                    Text("bookingSettings.link.noAddress")
-                        .font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
-                        .accessibilityIdentifier("bookingSettings.linkText")
-                }
-                Text("bookingSettings.link.subtitle").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
-                Text(PublishStatusText.linkStatus(state).localized(in: locale))
-                    .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                    .accessibilityIdentifier(statusIdentifier)
-                buttons
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            Text("bookingSettings.link.title")
+                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+            if let link {
+                Text(verbatim: link.display)
+                    .font(Typography.subtitle).foregroundStyle(Palette.ink)
+                    .environment(\.layoutDirection, .leftToRight)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    // A bare address ("bellohub.app/maria-silva") is not a readable label for VoiceOver or
+                    // the accessibility audit; the line above says what it is.
+                    .accessibilityLabel(Text(verbatim: "\(linkTitle), \(link.display)"))
+                    .accessibilityIdentifier("bookingSettings.linkText")
+            } else {
+                Text("bookingSettings.link.noAddress")
+                    .font(Typography.subtitle).foregroundStyle(Palette.ink)
+                    .accessibilityIdentifier("bookingSettings.linkText")
             }
+            Text("bookingSettings.link.subtitle").font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(PublishStatusText.linkStatus(state).localized(in: locale))
+                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                .accessibilityIdentifier(statusIdentifier)
+            buttons
         }
     }
 
@@ -72,18 +70,17 @@ struct BookingLinkCard<Destination: View>: View {
                 Button(action: onCopy) {
                     Text(isCopied ? "bookingSettings.link.copied" : "bookingSettings.link.copy")
                 }
-                // The hero is dark in both appearances: a secondary here is the hero's own level (BTN-1).
-                .buttonStyle(.belloOnHero)
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("bookingSettings.copyButton")
                 ClientLinkShareButton(message: ClientLinkMessage(sentence: shareMessage, url: link.url)) {
                     Label { Text("bookingSettings.link.share") } icon: { Image(icon: .share) }
                 }
-                .buttonStyle(.belloOnHero)
+                .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("bookingSettings.shareButton")
             }
         } else {
             chooseAddress()
-                .buttonStyle(.belloOnHero)
+                .buttonStyle(.belloPrimary)
                 .accessibilityIdentifier("bookingSettings.chooseAddressButton")
         }
     }
@@ -100,20 +97,20 @@ struct BookingLinkCard<Destination: View>: View {
         Button { showsPage = true } label: {
             Label { Text("bookingSettings.link.viewPage") } icon: { Image(icon: .globe) }
         }
-        .buttonStyle(.belloOnHero)
+        .buttonStyle(.belloSecondary)
         .accessibilityIdentifier("bookingSettings.viewPageButton")
         .safariCover(isPresented: $showsPage, url: link.url)
     }
 
     private var addServiceButton: some View {
         NavigationLink(value: MoreRoute.services) { Text("bookingSettings.link.addService") }
-            .buttonStyle(.belloOnHero)
+            .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("bookingSettings.addServiceButton")
     }
 
     private var goOnlineButton: some View {
         Button(action: onGoOnline) { Text("publish.action.goOnline") }
-            .buttonStyle(.belloOnHero)
+            .buttonStyle(.belloPrimary)
             .buttonLoading(isPublishing)
             .accessibilityIdentifier("bookingSettings.goOnlineButton")
     }

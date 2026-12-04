@@ -77,6 +77,21 @@ struct ClientKitSnapshotTests {
         ) {}
     }
 
+    @Test("A tag's colors as a list with a check fit in every language, theme, text size and width")
+    func tagColors() async {
+        await ComponentSnapshot("OptionCheckRow")
+            .state("one color chosen") { context in
+                VStack(spacing: 0) {
+                    ForEach(TagColor.allCases) { color in
+                        OptionCheckRow(
+                            title: context.string(color.name), isOn: color == .sage, dot: color
+                        ) {}
+                    }
+                }
+            }
+            .sweep()
+    }
+
     @Test("The option list keeps its words whole in every language, theme, text size and width")
     func optionList() async {
         await ComponentSnapshot("OptionCheckList")

@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The frame every setup step shares: a serif title, one line under it, the step's content and a Continue button that
-/// stays at the bottom while the content scrolls.
+/// The frame every setup step shares: a serif title, one line under it, the step's content and a Continue button in
+/// the floating bar, over the content as it scrolls. The mist behind is `OnboardingView`'s.
 struct OnboardingStepLayout<Content: View>: View {
     let title: Text
     var subtitle: Text?
@@ -44,6 +44,7 @@ struct OnboardingStepLayout<Content: View>: View {
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
+            .environment(\.isOnMist, true)
         }
         // A margin of the visible area, not of the content: the system scrolls a focused field only until its text
         // line clears the Continue bar, which left the lower half of a 52 pt field and its border under the bar.
@@ -51,20 +52,18 @@ struct OnboardingStepLayout<Content: View>: View {
         .safeAreaPadding(.bottom, Spacing.lg)
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            VStack(spacing: Spacing.sm) {
-                if !dynamicTypeSize.isAccessibilitySize { statusLine }
-                Button(action: onContinue) {
-                    Text(continueTitle)
+            FloatingDock {
+                VStack(spacing: Spacing.sm) {
+                    if !dynamicTypeSize.isAccessibilitySize { statusLine }
+                    Button(action: onContinue) {
+                        Text(continueTitle)
+                    }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(isWorking)
+                    .disabled(!canContinue)
+                    .accessibilityIdentifier("onboarding.\(identifier).continueButton")
                 }
-                .buttonStyle(.belloPrimary)
-                .buttonLoading(isWorking)
-                .disabled(!canContinue)
-                .accessibilityIdentifier("onboarding.\(identifier).continueButton")
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
-            .motionBar()
         }
     }
 
@@ -73,7 +72,7 @@ struct OnboardingStepLayout<Content: View>: View {
         if let status {
             status
                 .font(statusNeedsAttention ? Typography.footnote.weight(.semibold) : Typography.footnote)
-                .foregroundStyle(statusNeedsAttention ? Palette.roseText : Palette.ink2)
+                .foregroundStyle(statusNeedsAttention ? Palette.roseDeepText : Palette.ink2)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
                 .contentTransition(.numericText())

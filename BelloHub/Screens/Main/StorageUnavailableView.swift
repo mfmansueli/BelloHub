@@ -25,7 +25,7 @@ struct StorageUnavailableView: View {
             actions: actions, footnote: Text(verbatim: SupportContact.email)
         )
         .accessibilityIdentifier("storage.unavailable")
-        .centeredOnScreen()
+        .centeredOnScreen(showsMist: false)
         .background(Palette.bg)
     }
 

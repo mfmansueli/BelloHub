@@ -10,6 +10,8 @@ import SwiftUI
 struct OptionCheckRow: View {
     let title: String
     let isOn: Bool
+    /// The color of the option (a tag's), before its words.
+    var dot: TagColor?
     let action: () -> Void
 
     @Environment(\.controlSize) private var controlSize
@@ -24,11 +26,15 @@ struct OptionCheckRow: View {
             // beside it German "Übernehmen" broke at a large text size.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Spacing.row) {
+                    mark
                     words.frame(idealWidth: widestWord, maxWidth: .infinity, alignment: .leading)
                     check.opacity(isOn ? 1 : 0)
                 }
                 VStack(alignment: .leading, spacing: Spacing.xs) {
-                    words.frame(maxWidth: .infinity, alignment: .leading)
+                    HStack(spacing: Spacing.row) {
+                        mark
+                        words.frame(maxWidth: .infinity, alignment: .leading)
+                    }
                     if isOn { check.frame(maxWidth: .infinity, alignment: .trailing) }
                 }
             }
@@ -40,6 +46,11 @@ struct OptionCheckRow: View {
         .buttonStyle(.belloRow)
         .sensoryFeedback(.selection, trigger: isOn)
         .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private var mark: some View {
+        if let dot { TagDot(color: dot) }
     }
 
     private var words: some View {
@@ -74,6 +85,7 @@ struct OptionCheckRow: View {
     VStack(spacing: 0) {
         OptionCheckRow(title: "Dry", isOn: true) {}
         OptionCheckRow(title: "Oily", isOn: false) {}
+        OptionCheckRow(title: "Peach", isOn: true, dot: .peach) {}
     }
     .padding()
     .background(Palette.bg)

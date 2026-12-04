@@ -38,8 +38,8 @@ struct QuickAccessSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                profileCard
-                linkCard
+                profileHeader
+                linkHeader
                 section("more.section.business", items: QuickAccessItem.business)
                 section("more.section.preferences", items: QuickAccessItem.preferences)
                 footer
@@ -59,7 +59,7 @@ struct QuickAccessSheet: View {
         .presentationDragIndicator(.visible)
         // A failed publish asks to try again here, over the sheet (TS-04).
         .toastHost(inPresentation: true)
-        // Her link and hours; a failed read says so over the card (I40), not as a card that invites her to choose an
+        // Her link and hours; a failed read says so over the link (I40), not as one that invites her to choose an
         // address she already has.
         .task { await viewModel.loadAsync(bookingSetup, timeZoneID: timeZoneID) }
     }
@@ -68,58 +68,20 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
-    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account. While
-    /// iCloud is full, the line under her name says so and opens Privacy and security (HOME-2).
-    private var profileCard: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            profileRow
-            ICloudFullLine(identifier: "home.quickAccess.iCloudFull") { open([.privacy]) }
-        }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
-    }
-
-    private var profileRow: some View {
-        HStack(spacing: Spacing.md) {
-            avatarMenu
-            Button { open([.account]) } label: {
-                HStack(spacing: Spacing.md) {
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
-                        if !subtitles.headline.isEmpty {
-                            Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
-                                .foregroundStyle(Palette.ink2)
-                        }
-                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    }
-                    Spacer(minLength: 0)
-                    Image(icon: .forward)
-                        .iconFont(14, weight: .semibold)
-                        .foregroundStyle(Palette.ink2)
-                        .accessibilityHidden(true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.belloRow)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("home.quickAccess.profile")
-        }
-    }
-
-    private var avatarMenu: some View {
-        EditablePhotoAvatar(
-            name: subtitles.name, ownerID: profile.profile?.id, size: 64, identifier: "home.quickAccess.photo",
-            prefersFrontCamera: true
+    /// The same header as on More: her photo is the circle itself (owner, 2026-11-28); the rest opens Account.
+    private var profileHeader: some View {
+        ProfileHeader(
+            subtitles: subtitles, identifierPrefix: "home.quickAccess",
+            doorIdentifier: "home.quickAccess.profile", onOpenPrivacy: { open([.privacy]) },
+            door: { label in Button { open([.account]) } label: { label } }
         )
     }
 
-    /// The same card as on the booking page settings: the link, what it does right now, Copy and Share.
+    /// The same block as on the booking page settings: the link, what it does right now, Copy and Share.
     @ViewBuilder
-    private var linkCard: some View {
+    private var linkHeader: some View {
         if viewModel.loadFailed {
-            // D125: a retry that blocks nothing (the card below still shows), so an action line in the failure tone.
+            // D125: a retry that blocks nothing (the link below still shows), so an action line in the failure tone.
             ActionLine(
                 text: Text(spoken: LocalizedStringResource(
                     "quickAccess.loadError", defaultValue: "Your booking page could not be read."
@@ -127,7 +89,7 @@ struct QuickAccessSheet: View {
                 tone: .attention, actionTitle: Text("scheduling.tryAgain"), identifier: "home.quickAccess.loadError"
             ) { viewModel.load(bookingSetup, timeZoneID: timeZoneID) }
         }
-        BookingLinkCard(
+        BookingLinkHeader(
             link: link, shareMessage: shareMessage, isCopied: viewModel.copiedLink, state: publishing.state,
             onCopy: { if let link { viewModel.copy(link, toasts: toasts) } },
             onGoOnline: { viewModel.goOnline(publishing, toasts: toasts) },

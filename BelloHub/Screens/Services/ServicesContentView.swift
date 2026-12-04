@@ -28,7 +28,8 @@ struct ServicesContentView: View {
 
     var body: some View {
         list
-            .background(Palette.bg)
+            // Nothing to list yet: the empty state floats on the mist, as every empty screen.
+            .background { if viewModel.showsEmptyState { MistBackdrop() } else { Palette.bg.ignoresSafeArea() } }
             .navigationTitle(Text("services.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }

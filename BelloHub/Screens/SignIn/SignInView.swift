@@ -51,10 +51,11 @@ struct SignInView: View {
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
+            .environment(\.isOnMist, true)
         }
         .scrollDismissesKeyboard(.interactively)
-        .background { GlowBackdrop() }
-        .safeAreaInset(edge: .bottom) { bottomBar }
+        .background { MistBackdrop() }
+        .safeAreaInset(edge: .bottom) { FloatingDock { bottomBar } }
         .onChange(of: viewModel.step) { _, step in focus = step == .code ? .code : .phone }
     }
 
@@ -239,9 +240,6 @@ struct SignInView: View {
                     .accessibilityIdentifier("signIn.differentNumberButton")
             }
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .motionBar()
     }
 
     private var switchPrompt: some View {
