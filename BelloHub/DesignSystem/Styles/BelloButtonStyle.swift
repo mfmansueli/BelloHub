@@ -18,6 +18,9 @@ import SwiftUI
 ///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.
 /// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
 ///    opens the confirmation); `.belloDestructiveConfirm` is the prominent red glass of the final confirmation only.
+/// 5. **Attention** (`.belloAttention`): prominent amber glass with the amber label, for the one button that takes her
+///    to what still blocks the screen's action (the visit's "2 missing", D163). It stands in for the primary while
+///    that action waits, so a screen never shows both orange and amber.
 ///
 /// Chips (`.belloChip(selected:)`) are choices, not actions, and keep their own look.
 ///
@@ -41,6 +44,8 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
         case destructive
         /// Final confirmation of a destructive action: prominent red glass, white label.
         case destructiveConfirm
+        /// What still blocks the screen's action: prominent amber glass, amber label.
+        case attention
         /// Filter chip. `selected` gives it the selection fill, label and ring; `look` the option picker's check or the
         /// dashed "+ New option" chip.
         case chip(selected: Bool, look: ChipLook = .plain)
@@ -69,6 +74,7 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
+    static var belloAttention: BelloButtonStyle { BelloButtonStyle(variant: .attention) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
     /// Something she keeps with one tap: a chosen one shows a check before its word (10R).
     static func belloOptionChip(selected: Bool) -> BelloButtonStyle {
@@ -185,7 +191,7 @@ extension BelloButtonStyle {
         }
 
         private var isProminent: Bool {
-            variant == .primary || variant == .destructiveConfirm
+            variant == .primary || variant == .destructiveConfirm || variant == .attention
         }
 
         /// The tertiary text button keeps the 56 pt row it always had under a primary; the glass levels get their
@@ -229,12 +235,14 @@ extension BelloButtonStyle {
             case .onHero: HeroPalette.ink
             case .destructive: Palette.coralText
             case .destructiveConfirm: Palette.onDestructive
+            case .attention: Palette.amberText
             }
         }
 
         private var prominentTint: Color {
             switch variant {
             case .destructiveConfirm: Palette.destructiveFill
+            case .attention: Palette.amberBg
             default: Palette.action
             }
         }
@@ -244,6 +252,7 @@ extension BelloButtonStyle {
             switch variant {
             case .primary: Palette.action
             case .destructiveConfirm: Palette.destructiveFill
+            case .attention: Palette.amberBg
             case .onHero: HeroPalette.raised
             default: Palette.surface
             }
