@@ -26,7 +26,6 @@ struct BrandOpeningTimelineTests {
         for time in [BrandOpeningTimeline.duration, 30] {
             let moment = at(time)
             #expect(moment.isLetterWhole && moment.reliefTime == 1 && moment.orange == 1 && moment.lift == 1)
-            #expect(abs(moment.breath - 1) < 0.000_1)
             for index in 0...1 {
                 let word = moment.word(index)
                 #expect(word.progress == 1 && word.letters == 1 && word.scale == 1 && word.height == 1)
@@ -50,7 +49,6 @@ struct BrandOpeningTimelineTests {
             let now = at(Double(step) * frame), next = at(Double(step + 1) * frame)
             #expect(abs(next.run - now.run) < 0.06)
             #expect(abs(next.lift - now.lift) < 0.16)
-            #expect(abs(next.breath - now.breath) < 0.01)
             #expect(abs(next.orange - now.orange) < 0.08)
             #expect(abs(next.word(0).scale - now.word(0).scale) < 0.08)
         }

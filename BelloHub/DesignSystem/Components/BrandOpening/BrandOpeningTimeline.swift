@@ -31,13 +31,8 @@ struct BrandOpeningTimeline: Equatable {
     var reliefTime: CGFloat { span(0.44, 0.78) }
     var relief: CGFloat { Self.back(reliefTime) }
     var orange: CGFloat { Self.inOut(span(0.46, 0.86)) }
-    /// The icon moves up and gets a little smaller to make room for the name.
+    /// The icon moves up to make room for the name; its size never changes.
     var lift: CGFloat { Self.spring(span(0.76, 1.5)) }
-    /// A breath when the orange closes.
-    var breath: CGFloat {
-        let settle = span(0.66, 1)
-        return 1 + 0.035 * sin(.pi * settle) * (1 - settle * 0.3)
-    }
     var isLetterWhole: Bool { start >= 1 }
 
     /// How full the letter is behind the head at a point of the line: it plumps up a little over and comes to rest.

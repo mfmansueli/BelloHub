@@ -16,7 +16,9 @@ struct BrandOpening: View {
     private static let side: CGFloat = 1024
     private static let letterSize: CGFloat = 294
     private static let gapUnderIcon: CGFloat = 96
-    private static let iconShare: CGFloat = 0.56
+    /// The still icon's size, the same from the first frame to the last (owner 2026-12-04: it used to start bigger
+    /// and shrink 24 % as the name came, so the icon seemed to jump).
+    private static let iconShare: CGFloat = 0.4256
 
     var body: some View {
         Canvas { context, size in
@@ -35,14 +37,14 @@ struct BrandOpening: View {
     }
 
     private func draw(_ moment: BrandOpeningTimeline, in context: inout GraphicsContext, size: CGSize) {
-        let scale = min(size.width, size.height) * Self.iconShare * (1 - 0.24 * moment.lift) / Self.side
+        let scale = min(size.width, size.height) * Self.iconShare / Self.side
         // The icon goes up and the name is born under it: the two together stay centred.
         let rise = (Self.nameHeight + Self.gapUnderIcon) / 2 * scale * moment.lift
         context.translateBy(x: size.width / 2, y: size.height / 2 - rise)
         var name = context
         name.scaleBy(x: scale, y: scale)
         drawName(moment, in: &name)
-        context.scaleBy(x: scale * moment.breath, y: scale * moment.breath)
+        context.scaleBy(x: scale, y: scale)
         context.translateBy(x: -Self.side / 2, y: -Self.side / 2)
         drawTile(moment, in: &context)
         drawRelief(moment, in: &context)
