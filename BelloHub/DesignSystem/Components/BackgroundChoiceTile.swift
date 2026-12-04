@@ -76,11 +76,11 @@ struct BackgroundChoiceTile: View {
         .accessibilityIdentifier(identifier)
     }
 
-    /// How the tiles sit together: side by side as in iOS Settings, one over the other at the accessibility text sizes,
-    /// where two side by side would cut words. Give it `.fixedSize(horizontal: false, vertical: true)` so both tiles
+    /// How the tiles sit together: side by side as in iOS Settings, one over the other from the largest standard text
+    /// size, where half a screen cuts long words (German "Dunkelmodus" at xxxLarge, `BackgroundChoiceTileSnapshotTests`). Give it `.fixedSize(horizontal: false, vertical: true)` so both tiles
     /// are as tall as the taller one.
     static func layout(for size: DynamicTypeSize) -> AnyLayout {
-        size.isAccessibilitySize
+        size >= .xxxLarge
             ? AnyLayout(VStackLayout(spacing: Spacing.sm))
             : AnyLayout(HStackLayout(alignment: .top, spacing: Spacing.sm))
     }

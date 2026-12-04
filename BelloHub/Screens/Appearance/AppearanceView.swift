@@ -52,7 +52,7 @@ struct AppearanceView: View {
         }
     }
 
-    /// Side by side, or one over the other at the accessibility text sizes.
+    /// Side by side, or one over the other at the largest text sizes.
     private var tiles: AnyLayout { BackgroundChoiceTile.layout(for: dynamicTypeSize) }
 
     private var lightDarkSection: some View {
