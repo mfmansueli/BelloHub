@@ -1,32 +1,27 @@
 //
-//  NewAppointmentPlanSection.swift
+//  NewAppointmentPlanRow.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// "Part of a plan" on New appointment (D62-9): shown only when the chosen client has a treatment plan running. A
-/// native menu picker with "No plan" first; each plan says which session this visit would be.
-struct NewAppointmentPlanSection: View {
+/// "Part of a plan" on New appointment (D62-9), the first row of the card of what is booked: there only while the
+/// chosen client has a treatment plan running. A native menu picker with "No plan" first; each plan says which session
+/// this visit would be.
+struct NewAppointmentPlanRow: View {
     @Bindable var viewModel: NewAppointmentViewModel
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "newAppointment.section.plan")
-            // The shared menu row (ROW-1): a long plan name wraps instead of being cut.
-            MenuRow(
-                title: "newAppointment.section.plan", selection: selection, value: chosenLabel, showsTitle: false
-            ) {
-                Text("newAppointment.plan.none").tag(UUID?.none)
-                ForEach(viewModel.planChoices) { choice in
-                    Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
-                }
+        // The shared menu row (ROW-1): a long plan name wraps instead of being cut.
+        MenuRow(title: "newAppointment.section.plan", selection: selection, value: chosenLabel) {
+            Text("newAppointment.plan.none").tag(UUID?.none)
+            ForEach(viewModel.planChoices) { choice in
+                Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
             }
-            .padding(.horizontal, Spacing.md)
-            .belloCard(cornerRadius: Radius.tile)
-            .accessibilityIdentifier("newAppointment.planPicker")
         }
+        .padding(.horizontal, Spacing.md)
+        .accessibilityIdentifier("newAppointment.planPicker")
     }
 
     private var selection: Binding<UUID?> {

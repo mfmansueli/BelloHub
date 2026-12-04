@@ -79,7 +79,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "new-appointment", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
-            ready: "newAppointment.cancelButton"
+            reachesEdges: true, ready: "newAppointment.cancelButton"
         ) { app in
             app.tapButton("home.quick.newAppointment")
         },
@@ -116,7 +116,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "suggest-time", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"],
-            isPartial: true, ready: "bookingRequest.suggest.picker"
+            isPartial: true, reachesEdges: true, ready: "bookingRequest.suggest.picker"
         ) { app in
             app.openAlertsTab()
             app.scrollToAndTap(prefix: "alerts.request.req-ana")
@@ -218,13 +218,13 @@ extension SheetSurfaceAuditUITests {
     static let recordSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(
             name: "patch-test", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
-            ready: "patch.saveButton"
+            reachesEdges: true, ready: "patch.saveButton"
         ) { app in
             app.tapButton("health.recordPatchTestButton")
         },
         SheetSurfaceVisit(
             name: "consent", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
-            ready: "consent.saveButton"
+            reachesEdges: true, ready: "consent.saveButton"
         ) { app in
             app.tapButton("health.addConsentButton")
         },
@@ -271,7 +271,7 @@ extension SheetSurfaceAuditUITests {
     static let agendaSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(
             name: "edit-appointment", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
-            ready: "appointmentEdit.form"
+            reachesEdges: true, ready: "appointmentEdit.form"
         ) { app in
             app.tapButton("debugAppointments.upcoming")
             app.tapButton("appointment.editButton")
@@ -299,7 +299,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "block-time", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"],
-            ready: "blockTime.saveButton"
+            reachesEdges: true, ready: "blockTime.saveButton"
         ) { app in
             app.openCalendarTab()
             app.chooseMenuItem(

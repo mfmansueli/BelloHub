@@ -50,7 +50,7 @@ struct BookingConfirmationView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) { bottomBar.motionBar() }
+        .safeAreaInset(edge: .bottom, spacing: 0) { bottomBar }
     }
 
     // MARK: - Summary
@@ -139,10 +139,8 @@ struct BookingConfirmationView: View {
                 .accessibilityIdentifier("newAppointment.booked.location")
             }
         }
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: Radius.card, style: .continuous).strokeBorder(Palette.hairline)
-        }
+        .belloCard()
+        .environment(\.isOnMist, false)
     }
 
     private func detailRow(icon: Icon, text: String) -> some View {
@@ -181,15 +179,12 @@ struct BookingConfirmationView: View {
     private var messageSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SectionHeader(title: "messageClient.preview")
-            Text(verbatim: messageText)
-                .font(Typography.body).foregroundStyle(Palette.ink)
-                .padding(Spacing.md)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: Radius.tile, style: .continuous).strokeBorder(Palette.hairline)
-                }
-                .accessibilityIdentifier("newAppointment.booked.messagePreview")
+            MessageBubble {
+                Text(verbatim: messageText)
+                    .font(Typography.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("newAppointment.booked.messagePreview")
+            }
             VStack(spacing: Spacing.sm) {
                 if canMessage {
                     // Side by side only while both labels fit whole; otherwise one under the other (ROW-1).
@@ -255,13 +250,10 @@ struct BookingConfirmationView: View {
     // MARK: - Bottom bar
 
     private var bottomBar: some View {
-        Button(action: onDone) {
-            Text("common.done")
+        FloatingDock {
+            Button(action: onDone) { Text("common.done") }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("newAppointment.booked.doneButton")
         }
-        .buttonStyle(.belloPrimary)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("newAppointment.booked.doneButton")
     }
 }
