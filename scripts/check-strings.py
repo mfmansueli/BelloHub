@@ -495,7 +495,7 @@ def check_code(catalog, errors):
 
 
 # A catalog key next to its English draft in Swift: LocalizedStringResource("key", defaultValue: "…"), String(localized:
-# "key", defaultValue: "…"), or a helper that takes both positionally (PreVisitChecksCard's text("key", "…")).
+# "key", defaultValue: "…"), or a helper that takes both positionally (PreVisitLines' text("key", "…")).
 DEFAULT_VALUE_PAIR = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"\s*,\s*(defaultValue:\s*)?(?=")')
 CATALOG_PLACEHOLDER = re.compile(r"%%|%(\d+\$)?(?:l{0,2}[dDuUxX]|@|[fFeEgG]|\.\d+f)")
 

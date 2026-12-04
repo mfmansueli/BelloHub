@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Two quiet actions of an alert card side by side, one above the other when they do not fit (large text, long
+/// Two quiet actions of an alert side by side, one above the other when they do not fit (large text, long
 /// words in de or pt-BR).
 struct MailboxButtonPair<Leading: View, Trailing: View>: View {
     @ViewBuilder var leading: Leading

@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// D82: an item that only looks like one of her clients (the booking's phone, or an older form's name: typed on a
-/// page, never proof). The card says so (`line`), and nothing is filed until she says it is that client, or chooses
+/// page, never proof). The row says so (`line`), and nothing is filed until she says it is that client, or chooses
 /// another one.
 struct MailboxLikelyClient: View {
     let itemID: String
@@ -36,7 +36,7 @@ struct MailboxLikelyClient: View {
         }
     }
 
-    /// The card's line: who it looks like, and that she checks first.
+    /// The row's line: who it looks like, and that she checks first.
     static func line(_ likely: MailboxAlerts.Who, locale: Locale) -> String {
         let name = BidiIsolate.wrap(likely.name)
         return LocalizedStringResource(

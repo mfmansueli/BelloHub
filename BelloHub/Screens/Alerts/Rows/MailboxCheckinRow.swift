@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// A check-in a client sent after her visit: who and which visit, how she feels, her note and her photo. Bello Hub
-/// only shows what she wrote and never judges it. When the phone knows whose it is, the card leads to the next step:
+/// only shows what she wrote and never judges it. When the phone knows whose it is, the row leads to the next step:
 /// for a reaction or some irritation, the reaction note in her record and a check visit first; always a message and
 /// her record. Without a client, she chooses her. "Mark as handled" asks first (FT-10): with a client, keep the note
 /// and the photo in the record or delete them; without one, delete them. Nothing a client sent goes without a word.

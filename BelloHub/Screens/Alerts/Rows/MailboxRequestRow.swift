@@ -5,17 +5,17 @@
 
 import SwiftUI
 
-/// A client asked for a copy of her data or for its deletion (D30) through her link. The card says when it came and,
+/// A client asked for a copy of her data or for its deletion (D30) through her link. The row says when it came and,
 /// where a deadline is set, by when to answer (D71, D73, D99: `DataRequestDeadline`, per market; elsewhere
 /// "answer as soon as you can"), and walks the round trip (JOURNEY-01): export her data, for a deletion delete it here
 /// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the client's
 /// number on file, never only the one typed on the page, SEC-04, with the answer ready; after a deletion it uses the
 /// typed number only when it was her number on file, and for a deletion it waits until the
-/// server confirmed it, D74: until then the card says it finishes when she is online, or, if the server refused it for
+/// server confirmed it, D74: until then the row says it finishes when she is online, or, if the server refused it for
 /// good, that the booking server could not delete it, with Try again), then Mark as handled, which
 /// goes into the answered list on Privacy. Without a client, she chooses her; a client it only looks like (the
 /// booking's phone) she confirms first (D82). A typed number that is neither the client's nor the booking's leaves the
-/// card with no answer at all: only Mark as handled.
+/// row with no answer at all: only Mark as handled.
 struct MailboxRequestRow: View {
     let item: MailboxAlerts.Item
     let formatters: Formatters
@@ -63,7 +63,7 @@ struct MailboxRequestRow: View {
 
     // MARK: - Actions
 
-    /// One request as the card reads it.
+    /// One request as the row reads it.
     private struct Request {
         let id: String
         let isDeletion: Bool
@@ -108,7 +108,7 @@ struct MailboxRequestRow: View {
         .buttonStyle(.belloSecondary)
         .accessibilityIdentifier("alerts.mailbox.\(id).export")
         if isDeletion {
-            // The card stays after the deletion: the client is told, then she marks it handled (JOURNEY-01).
+            // The row stays after the deletion: the client is told, then she marks it handled (JOURNEY-01).
             ClientDeleteDataRow(
                 clientID: who.clientID, firstName: who.firstName,
                 identifier: "alerts.mailbox.\(id).deleteData",
@@ -117,7 +117,7 @@ struct MailboxRequestRow: View {
                         itemID: id, serverActions: $0,
                         typedPhoneOnFile: PhoneMatcher.app.isSame(typedPhone, who.phoneE164)
                     )
-                    // I26: the card's lines show it; VoiceOver hears it. Never an Undo: a legal deletion.
+                    // I26: the row's lines show it; VoiceOver hears it. Never an Undo: a legal deletion.
                     toasts?.announce(
                         String(interface: LocalizedStringResource(
                             "toast.alerts.deletedHere", defaultValue: "Deleted from this iPhone"
@@ -183,7 +183,7 @@ struct MailboxRequestRow: View {
         )
     }
 
-    /// D74: the server refused the deletion for good; this sends it again (the same server calls), and the card waits
+    /// D74: the server refused the deletion for good; this sends it again (the same server calls), and the row waits
     /// for the server once more.
     private func retryButton(id: String) -> some View {
         Button { mailbox?.retryDeletion(itemID: id) } label: {

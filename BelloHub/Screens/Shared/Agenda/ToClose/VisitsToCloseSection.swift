@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "Visits to close" in Alerts: past visits still marked as booked (`VisitsToClose`), one card each with
+/// "Visits to close" in Alerts: past visits still marked as booked (`VisitsToClose`), one row each with
 /// Mark completed, No-show and Cancel. It reads `AppointmentService` from the environment and hands it to
 /// `VisitsToCloseContent`, which owns the ViewModel (a View cannot read the environment in its `init`).
 struct VisitsToCloseSection: View {

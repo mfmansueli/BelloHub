@@ -72,7 +72,7 @@ struct AlertsContentView: View {
         let attention = viewModel.attentionAlerts
         let activity = viewModel.activity(now: now)
         let attempts = viewModel.attempts
-        // A request that is answered, a check-in that is handled: the card leaves where she can see it. The first
+        // A request that is answered, a check-in that is handled: the row leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !attention.isEmpty { BookingAttentionSection(alerts: attention, formatters: formatters) }
@@ -116,7 +116,7 @@ struct AlertsContentView: View {
                 locale: locale)
     }
 
-    /// "Waiting for you" (`AlertsRotorEntries`): card to card through what waits for her decision.
+    /// "Waiting for you" (`AlertsRotorEntries`): row to row through what waits for her, and what is new.
     private func needsAnswerRotor(
         attention: BookingAttentionAlerts, inbox: InboxAlerts, mailbox: MailboxAlerts, now: Date
     ) -> ScreenRotor {

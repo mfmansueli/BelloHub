@@ -24,7 +24,7 @@ final class AlertsViewModel {
 
     let settings: CalendarSettings
     private let source: AgendaDigestSource
-    /// The follow-up queue, summarized in one card; nil in tests that only check the rest.
+    /// The follow-up queue, summarized in one row; nil in tests that only check the rest.
     private let queueSource: FollowUpQueueSource?
     /// What arrives through her link (S8); nil in tests that only check the local part.
     private let inbox: BookingSyncService?
@@ -211,7 +211,7 @@ final class AlertsViewModel {
     /// She dealt with a check-in or a request, or gave up on an item that does not open: either way it leaves the
     /// list and is acknowledged on the server, so nothing a client sent stays unanswered there.
     ///
-    /// The card leaves, so a toast says where it went (I19, I23, I28); no Undo, because the server deletes its copy. A
+    /// The row leaves, so a toast says where it went (I19, I23, I28); no Undo, because the server deletes its copy. A
     /// refusal for good brings the item back with the next sync and says so.
     func resolve(_ item: MailboxAlerts.Item) {
         let lines = AlertsToastLine.resolved(item)
@@ -296,7 +296,7 @@ final class AlertsViewModel {
     /// health form goes into that record.
     func choose(clientID: UUID, for itemID: String, isForm: Bool) {
         guard isForm else {
-            // I21: the card redraws with her actions; an item that went meanwhile used to fail with no word.
+            // I21: the row redraws with her actions; an item that went meanwhile used to fail with no word.
             if mailbox?.assign(messageID: itemID, to: clientID) == false {
                 toasts?.show(AlertsToastLine.attachFailed.text, kind: .problem)
             }
@@ -305,7 +305,7 @@ final class AlertsViewModel {
         Task { await attachAsync(itemID: itemID, to: clientID) }
     }
 
-    /// I22: the card leaves into her health forms, so a toast says where it went; a failure keeps its alert.
+    /// I22: the row leaves into her health forms, so a toast says where it went; a failure keeps its alert.
     func attachAsync(itemID: String, to clientID: UUID) async {
         guard let mailbox else { return }
         let attached = await mailbox.attach(itemID: itemID, to: clientID)

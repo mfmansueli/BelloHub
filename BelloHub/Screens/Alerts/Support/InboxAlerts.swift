@@ -23,7 +23,7 @@ struct InboxAlerts: Equatable, Sendable {
     var suggestions: [Suggestion] = []
     /// People still waiting or offered a time.
     let waitingCount: Int
-    /// A cancelled time is free again: the waitlist card says so.
+    /// A cancelled time is free again: the waitlist row says so.
     let hasOpenTime: Bool
     /// People waiting whose days an open time fits and who were not offered yet (Home's "Today" row, HOME-08).
     var canTakeOpenTime = 0

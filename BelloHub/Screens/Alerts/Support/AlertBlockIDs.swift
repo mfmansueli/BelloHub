@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The identities of the cards of Alerts, in order, for `motionRows`: a request she answers or a check-in she handles
+/// The identities of the rows of Alerts, in order, for `motionRows`: a request she answers or a check-in she handles
 /// leaves where she can see it, and a new one enters from above (docs/09-MOTION.md section 3.10). Pure.
 enum AlertBlockIDs {
     static func make(

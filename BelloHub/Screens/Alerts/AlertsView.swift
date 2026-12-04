@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// 2.4 Alerts, the fourth tab's root: booking and reschedule requests and the waitlist from the server (S8), then what
-/// the phone knows by itself: the visit that starts soon and one card for everyone to reach out to (the follow-up
+/// the phone knows by itself: the visit that starts soon and one row for everyone to reach out to (the follow-up
 /// queue, routine-a item 5). It reads the Services from the environment and
 /// hands them to `AlertsContentView`, which owns the ViewModel. The tab's stack adds `.agendaDestinations()`.
 struct AlertsView: View {

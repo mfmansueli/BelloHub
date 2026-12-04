@@ -6,7 +6,7 @@
 import Foundation
 
 /// What the local part of the Alerts tab (2.4) shows from the day's digest: the visit that starts soon. Reminders,
-/// follow-ups, returns, clients not back and birthdays are one summary card that opens the follow-up queue
+/// follow-ups, returns, clients not back and birthdays are one summary row that opens the follow-up queue
 /// (routine-a item 5), so Alerts no longer repeats them. Booking requests, reschedules, the waitlist and the mailbox
 /// come from the server (S8). Pure.
 struct AlertsList: Equatable, Sendable {

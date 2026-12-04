@@ -9,7 +9,7 @@ import Observation
 /// State and actions of "client knowledge" (4.4): the lists she keeps about a client (allergies,
 /// sensitivities, preferences, recurring requests).
 /// Nothing is saved until Done, which goes through the registration gate like every client write (it returns
-/// `updated` and never counts). A half-typed entry is added by Done rather than lost.
+/// `updated` and never counts). An entry handed over and not added yet (`pending`) is added by Done rather than lost.
 @MainActor
 @Observable
 final class ClientKnowledgeViewModel {
@@ -21,7 +21,7 @@ final class ClientKnowledgeViewModel {
     private(set) var errorMessage: String?
     private(set) var isFinished = false
     private(set) var lists: [KnowledgeSection: [String]] = [:]
-    /// What is typed in each "add" field and not added yet.
+    /// What is given for a list and not added yet. The screen has no typed field: its words come from the pushed list.
     var pending: [KnowledgeSection: String] = [:]
     /// The last "add" that was refused because the list already says it, for the screen to point at.
     private(set) var duplicateIn: KnowledgeSection?
@@ -46,7 +46,7 @@ final class ClientKnowledgeViewModel {
         original?.name.split(separator: " ").first.map(String.init) ?? ""
     }
 
-    /// Something changed, including a half-typed entry or a fixed one: the "discard changes?" question.
+    /// Something changed, including an entry not added yet or a fixed one: the "discard changes?" question.
     var isDirty: Bool {
         guard let original else { return false }
         return !pendingEntries.isEmpty
@@ -82,7 +82,7 @@ final class ClientKnowledgeViewModel {
 
     // MARK: - Editing
 
-    /// Adds what is typed in `section`'s field, if it says something new.
+    /// Adds what `pending` holds for `section`, if it says something new.
     func add(to section: KnowledgeSection) {
         switch KnowledgeListRules.adding(pending[section] ?? "", to: entries(in: section)) {
         case .added(let updated):

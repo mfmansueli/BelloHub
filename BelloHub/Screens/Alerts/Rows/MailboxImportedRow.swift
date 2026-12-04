@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// One health form the phone added to a client's record: whose it is, and a way straight to her health section.
-/// Opening it (or "Got it") clears this card only.
+/// Opening it (or "Got it") clears this row only.
 struct MailboxImportedRow: View {
     let form: MailboxAlerts.Imported
     let onAction: (MailboxAlertAction) -> Void
