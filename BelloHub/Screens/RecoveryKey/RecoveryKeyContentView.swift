@@ -15,6 +15,8 @@ struct RecoveryKeyContentView: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
+    /// One dot of a hidden word, growing with the text like the words do.
+    @ScaledMetric(relativeTo: .body) private var dotSide: CGFloat = 5
 
     init(service: RecoveryKeyService, businessName: String, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: RecoveryKeyViewModel(
@@ -93,7 +95,11 @@ struct RecoveryKeyContentView: View {
             ForEach(viewModel.cells) { cell in
                 HStack(spacing: Spacing.sm) {
                     Text(verbatim: "\(cell.position)").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    word(cell).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    if cell.isMasked {
+                        hiddenWord
+                    } else {
+                        Text(verbatim: cell.text).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    }
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, Spacing.row)
@@ -109,11 +115,17 @@ struct RecoveryKeyContentView: View {
         .hiddenWhileCaptured()
     }
 
-    /// The word, or the dots while it is hidden. The system still exposes the dots as their own text inside the cell,
-    /// so they say "Word 1, hidden" like the cell instead of reading out the dots.
-    private func word(_ cell: RecoveryWordsPresentation.Cell) -> Text {
-        let shown = Text(verbatim: cell.text)
-        return cell.isMasked ? shown.accessibilityLabel(Text(verbatim: cell.spokenText(in: locale))) : shown
+    /// The dots of a hidden word, drawn rather than typed. The system still exposes a text inside the cell on its own:
+    /// "••••••" was read as six bullets, and a spoken label on it ("Word 1, hidden") is longer than the dots, so the
+    /// audit took it for clipped text. The cell already says "Word 1, hidden".
+    private var hiddenWord: some View {
+        HStack(spacing: dotSide / 3) {
+            ForEach(0..<RecoveryWordsPresentation.mask.count, id: \.self) { _ in
+                Circle().frame(width: dotSide, height: dotSide)
+            }
+        }
+        .foregroundStyle(Palette.ink)
+        .accessibilityHidden(true)
     }
 
     private var exportRows: some View {
