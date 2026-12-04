@@ -68,8 +68,6 @@ final class FormSendViewModel {
     var showsPro = false
     /// "Create new form" (Pro): the builder, which comes back with the new form chosen.
     var showsCreate = false
-    /// The share sheet with the link.
-    var sharing: FormLinkShareRequest?
     /// The answer she opened from the status.
     var answer: FormLinkAnswer?
     /// "Link copied", for the toast and VoiceOver.
@@ -80,6 +78,8 @@ final class FormSendViewModel {
 
     private let initialLinkID: UUID?
     let links: FormLinkService
+    /// Opens the client's chat with the link, or the share sheet (D179); how it left is kept on the link.
+    let sender: ClientSendViewModel
     private let vault: VaultService
     private let forms: (any FormVersionProviding)?
     let clipboard: any ClipboardWriting
@@ -95,7 +95,7 @@ final class FormSendViewModel {
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, links: FormLinkService, vault: VaultService,
         forms: (any FormVersionProviding)?, profile: ProfessionalProfile? = nil,
         locale: Locale = InterfaceLocale.current, clipboard: any ClipboardWriting = SystemClipboard(),
-        now: @escaping @Sendable () -> Date = { Date() },
+        sender: ClientSendViewModel? = nil, now: @escaping @Sendable () -> Date = { Date() },
         clientReader: @escaping @MainActor (VaultService, UUID) async throws -> Client? = { vault, id in
             guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
             return try await repository.client(id: id)
@@ -115,9 +115,11 @@ final class FormSendViewModel {
         initialLinkID = linkID
         selectedID = formID?.uuidString
         showsOnlySelected = formID != nil
+        // Without the app's services (a preview, a test) the share sheet is the only way.
+        self.sender = sender ?? ClientSendViewModel(messages: nil, memory: nil, template: Self.messageTemplate)
         if let linkID { phase = .link(linkID) }
+        self.sender.onSent = { [weak self] sent in self?.didSend(sent) }
     }
-
     // MARK: - Derived
 
     var selected: FormSendChoice? {
@@ -133,7 +135,6 @@ final class FormSendViewModel {
     var linkState: FormLinkState? {
         link.map(links.state(of:))
     }
-
     var steps: [FormLinkStep] {
         link.map { FormLinkStep.steps(for: $0, now: now()) } ?? []
     }
@@ -281,8 +282,9 @@ final class FormSendViewModel {
         Task { await createLinkAsync() }
     }
 
-    /// Makes the link and opens the share sheet with it, in one touch (D163, F4). A link that was already open is only
-    /// shown: sharing at once could send the client the same message twice.
+    /// Makes the link and opens the client's chat with it, in one touch (D163, F4, D179); the share sheet when she has
+    /// no number. A link that was already open is only shown: sending at once could send the client the same message
+    /// twice.
     func createLinkAsync() async {
         guard !isWorking, let clientID, let choice = selected else { return }
         if choice.needsPro {
@@ -297,7 +299,7 @@ final class FormSendViewModel {
             problem = nil
             show(made, reused: wasOpen)
             await loadAddressAsync()
-            if !wasOpen { share() }
+            if !wasOpen, let message { await sender.sendAsync(message.text, to: recipient) }
         } catch {
             if error == .needsPro { showsPro = true } else { problem = Self.problem(for: error) }
         }

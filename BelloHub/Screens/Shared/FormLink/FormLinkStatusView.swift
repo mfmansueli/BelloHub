@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// A link's status (D132; D163, F4): who and which form, its honest history as a line (made, shared, waiting or
-/// answered), the message with its address, and Share / Share again. Copying and turning it off are also in the menu.
+/// answered), the message with its address, and the send button: the client's chat with the link, "Another way" for
+/// the other chat app or the share sheet (D179). Copying and turning it off are in the menu.
 /// Nothing says delivered or read: Bello Hub cannot know.
 struct FormLinkStatusView: View {
     @Bindable var viewModel: FormSendViewModel
@@ -135,16 +136,12 @@ struct FormLinkStatusView: View {
         FloatingDock {
             VStack(spacing: Spacing.sm) {
                 if viewModel.linkState?.isOpen == true {
-                    Button { viewModel.share() } label: {
-                        Label {
-                            Text(viewModel.linkState == .shared ? "formLink.shareAgain" : "formLink.share")
-                                .fixedSize(horizontal: false, vertical: true)
-                        } icon: { Image(icon: .share) }
-                    }
-                    .buttonStyle(.belloPrimary)
-                    .buttonLoading(viewModel.isWorking)
-                    .disabled(viewModel.message == nil)
-                    .accessibilityIdentifier("formLink.shareButton")
+                    ClientSendControls(
+                        sender: viewModel.sender, recipient: viewModel.recipient,
+                        text: viewModel.isWorking ? nil : viewModel.message?.text,
+                        shareTitle: viewModel.linkState == .shared ? "formLink.shareAgain" : "formLink.share",
+                        screen: "formLink", identifier: "formLink.shareButton"
+                    )
                 } else {
                     if viewModel.link?.answerID != nil {
                         Button { viewModel.openAnswer() } label: { Text("formLink.openAnswer") }

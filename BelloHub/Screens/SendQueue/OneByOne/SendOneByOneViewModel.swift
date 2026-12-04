@@ -66,7 +66,7 @@ final class SendOneByOneViewModel {
 
     /// The app the main button opens: the one she used with this client last, else her region's.
     var channel: MessagingChannel {
-        SendQueueChannel.preferred(
+        ClientSendPlan.channel(
             remembered: current.flatMap { queue.channel(for: $0.client.id) }, region: business.preferredChannel
         )
     }

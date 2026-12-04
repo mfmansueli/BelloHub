@@ -43,7 +43,7 @@ final class SendQueueViewModel {
     }
 
     func channel(for item: SendQueueItem) -> MessagingChannel {
-        SendQueueChannel.preferred(remembered: source.queue.channel(for: item.client.id), region: regionChannel)
+        ClientSendPlan.channel(remembered: source.queue.channel(for: item.client.id), region: regionChannel)
     }
 
     /// The coming days' messages by day, in order.

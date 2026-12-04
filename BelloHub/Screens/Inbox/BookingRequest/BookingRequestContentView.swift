@@ -127,7 +127,8 @@ struct BookingRequestContentView: View {
     // MARK: - Suggested time in flight (HOME-05)
 
     /// The time she suggested is still held: what and until when, and the link to send again. A status line with the
-    /// share button under it: the button is a `ShareLink`, which an `ActionLine` (a plain button) cannot open.
+    /// send button under it: the button opens the client's chat and has "Another way" (D179), which an `ActionLine`
+    /// (one plain button) cannot hold.
     @ViewBuilder
     private func heldSuggestion(clientName: String) -> some View {
         if viewModel.phase == .declined, let held = viewModel.heldSuggestion, let url = viewModel.suggestionURL {
@@ -151,8 +152,9 @@ struct BookingRequestContentView: View {
                 icon: .clock
             )
             .accessibilityIdentifier("bookingRequest.suggest.inFlight")
-            SuggestionShareButton(
-                url: url, clientName: clientName, title: "bookingRequest.suggest.sendAgain",
+            SuggestionSendButton(
+                url: url, clientName: clientName, recipient: viewModel.requester,
+                title: "bookingRequest.suggest.sendAgain", screen: "bookingRequest.held",
                 identifier: "bookingRequest.suggest.sendAgainButton"
             )
         }

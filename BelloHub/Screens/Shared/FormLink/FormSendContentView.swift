@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// The send sheet (D163, F4): who it is for and the form, each with Change (or the list of forms, the new one first),
-/// the message as the client gets it, and Share, which makes the link and opens the share sheet in one touch. What
-/// stops a link is said where she is, with the way out; the client and the form stay chosen.
+/// the message as the client gets it, and the send button, which makes the link and opens the client's chat with it
+/// in one touch (D179; the share sheet when she has no number). What stops a link is said where she is, with the way
+/// out; the client and the form stay chosen.
 struct FormSendContentView<NewForm: View>: View {
     @State private var viewModel: FormSendViewModel
     @State private var fix: FormSendFix?
@@ -61,12 +62,6 @@ struct FormSendContentView<NewForm: View>: View {
                 viewModel.formCreated(saved)
             }
         }
-        .systemSheet(isPresented: sharing) {
-            if let request = viewModel.sharing {
-                FormLinkShareSheet(message: request.message) { channel in viewModel.didShare(via: channel) }
-                    .presentationDetents([.medium, .large])
-            }
-        }
         .onChange(of: viewModel.copiedAt) { _, copied in
             guard copied != nil else { return }
             toasts?.show(words("formLink.toast.copied"))
@@ -94,10 +89,6 @@ struct FormSendContentView<NewForm: View>: View {
         if case .link = viewModel.phase, viewModel.linkState?.isOpen == true {
             ToolbarItem(placement: .primaryAction) { FormLinkMenu(viewModel: viewModel) }
         }
-    }
-
-    private var sharing: Binding<Bool> {
-        Binding(get: { viewModel.sharing != nil }, set: { if !$0 { viewModel.didShare(via: nil) } })
     }
 
     // MARK: - States
@@ -211,7 +202,9 @@ struct FormSendContentView<NewForm: View>: View {
                 if viewModel.problem == .offline {
                     Label { Text("formSend.tryAgain") } icon: { Image(icon: .refresh) }
                 } else {
-                    Label { Text("formLink.share") } icon: { Image(icon: .share) }
+                    ClientSendLabel(
+                        main: viewModel.sender.main(for: viewModel.recipient), shareTitle: "formLink.share"
+                    )
                 }
             }
             .buttonStyle(.belloPrimary)

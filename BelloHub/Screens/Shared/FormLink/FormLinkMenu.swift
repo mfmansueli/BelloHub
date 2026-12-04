@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The menu of a link that still opens (D163, F4): copy it, share it again, or turn it off, which is asked first.
+/// The menu of a link that still opens (D163, F4): copy it, or turn it off, which is asked first. Sending it again is
+/// the status's own button, with "Another way" under it (D179).
 struct FormLinkMenu: View {
     let viewModel: FormSendViewModel
 
@@ -19,13 +20,6 @@ struct FormLinkMenu: View {
             }
             .disabled(viewModel.message == nil)
             .accessibilityIdentifier("formLink.menu.copy")
-            Button(action: viewModel.share) {
-                Label {
-                    Text(viewModel.linkState == .created ? "formLink.share" : "formLink.shareAgain")
-                } icon: { Image(icon: .share) }
-            }
-            .disabled(viewModel.message == nil)
-            .accessibilityIdentifier("formLink.menu.share")
             Divider()
             Button(role: .destructive) { confirmsCancel = true } label: {
                 Label { Text("formLink.cancel") } icon: { Image(icon: .close) }
