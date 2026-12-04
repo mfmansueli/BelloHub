@@ -77,7 +77,7 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .list-row .grow > :first-child { font-weight: 600; }
 .list-row .grow > b, .list-row .grow > .meta, .list-row .grow > .strong { display: block; }
 /* A name in another script keeps its own direction but lines up with the list. */
-.list-row .grow > bdi { text-align: match-parent; }
+.list-row .grow > bdi { inline-size: fit-content; }
 .list-row .sub { display: block; margin-block-start: var(--person-line-gap); color: var(--ink-2); font-size: var(--fs-meta); font-weight: 400; }
 .list-row .end { font-weight: 600; font-size: var(--fs-callout); text-align: end; }
 .row-danger .grow > :first-child { color: var(--coral-text); }
