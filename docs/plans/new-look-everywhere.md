@@ -32,7 +32,7 @@ Rules: `design-language.md`. Starts after D161 to D163 are merged (the shared pi
 
 ## Part 3: area by area
 
-Calendar and booking detail (the visit of D161's shape: cover line, round actions, timeline of the day), Alerts (one list by category), Clients list, More and settings, Plan and paywall (the old hero mist of `PlanHero` becomes `MistBackdrop`), onboarding and sign-in (`GlowBackdrop` goes), empty states (drift, E1).
+Calendar and booking detail (the visit of D161's shape: cover line, round actions, timeline of the day), Alerts (one list by category), Clients list, More and settings, Plan and paywall (the page on `MistBackdrop`; the approved dark card of `PlanHero` stays), onboarding and sign-in (`GlowBackdrop` goes), empty states (drift, E1).
 
 ## Part 4: booking site
 
