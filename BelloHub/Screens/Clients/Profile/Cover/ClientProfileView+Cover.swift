@@ -55,6 +55,31 @@ extension ClientProfileView {
         }
     }
 
+    /// D177: the client sent a photo while she already had one. Quiet, under the notices; it leaves once answered.
+    @ViewBuilder
+    func photoOfferLine(_ snapshot: ClientProfileSnapshot) -> some View {
+        if let mailbox, let offer = mailbox.photoOffer(for: snapshot.client.id) {
+            ClientPhotoOfferLine(
+                offer: offer, name: snapshot.client.name, onUse: { usePhotoOffer(offer.id) },
+                onDismiss: { mailbox.dismissPhotoOffer(id: offer.id) }
+            )
+        }
+    }
+
+    /// The cover changes in place, so VoiceOver hears it, as when she picks a photo herself (`AvatarPhotoPicker`).
+    private func usePhotoOffer(_ id: String) {
+        Task {
+            if let failure = await mailbox?.usePhotoOffer(id: id) {
+                toasts?.show(failure.message, kind: .problem)
+            } else {
+                toasts?.announce(
+                    String(interface: LocalizedStringResource("toast.avatarPhoto.saved", defaultValue: "Photo saved")),
+                    haptic: true
+                )
+            }
+        }
+    }
+
     /// The bar once the cover has left the screen (C8, D175): her small photo, her name and her allergy in coral, as on
     /// the register screen, and Register. A touch on her name opens About.
     @ToolbarContentBuilder

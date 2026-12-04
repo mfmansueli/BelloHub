@@ -20,6 +20,12 @@ enum AppointmentDetailRules {
         checklist.remindsPhotos && showsBeforeYouStart(appointment) && (record?.isDraft ?? true)
     }
 
+    /// D177: "No photo yet · Take photo" while the client has no photo, on a visit that holds its time or took place
+    /// (she is there, or was); never on one cancelled or missed.
+    static func showsPhotoLine(clientHasPhoto: Bool, appointment: Appointment) -> Bool {
+        !clientHasPhoto && (appointment.status.holdsTime || appointment.status == .completed)
+    }
+
     /// "{service} does not ask for a patch test" is a fact of her catalog with nothing to do: no line (D125, D127).
     static func showsPatchTestLine(_ status: PatchTestStatus) -> Bool {
         if case .notRequired = status { return false }

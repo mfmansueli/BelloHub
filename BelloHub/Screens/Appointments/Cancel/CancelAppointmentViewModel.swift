@@ -37,6 +37,8 @@ final class CancelAppointmentViewModel {
     var sendsMessage = true
     /// Her private reason, kept on the visit; never sent.
     var reason = ""
+    /// D177: the client already has a photo, so her link tells the page not to ask for one.
+    private var clientHasPhoto = false
 
     private let appointments: AppointmentService
     private let vault: VaultService
@@ -99,6 +101,7 @@ final class CancelAppointmentViewModel {
                 return
             }
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
+            clientHasPhoto = await vault.repository?.hasAvatarPhoto(ownerID: loaded.client.id) ?? false
             visit = loaded
             errorMessage = nil
             isLoading = false
@@ -163,7 +166,7 @@ final class CancelAppointmentViewModel {
     }
 
     private func messageText(for visit: VisitContext) -> String {
-        let link = setup.messageLink?.messageText
+        let link = ClientPhotoLink.marked(setup.messageLink?.messageText, clientHasPhoto: clientHasPhoto)
         return AppointmentMessageComposer.text(
             for: .cancelled,
             values: AppointmentMessageComposer.values(client: visit.client, appointment: visit.appointment, link: link),

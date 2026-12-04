@@ -186,6 +186,7 @@ struct ClientProfileView: View {
                 StaggeredStack(spacing: Self.sectionSpacing) {
                     coverActions(snapshot)
                     coverNotices(snapshot, now: now)
+                    photoOfferLine(snapshot)
                     // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pickerHeight = $0 }
