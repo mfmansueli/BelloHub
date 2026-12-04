@@ -218,9 +218,9 @@ extension BelloButtonStyle {
         private var font: TypographyToken {
             if isCompact { return Typography.metaStrong }
             switch variant {
-            case .tertiary: Typography.calloutStrong
-            case .link: Typography.metaStrong
-            default: Typography.bodyStrong
+            case .tertiary: return Typography.calloutStrong
+            case .link: return Typography.metaStrong
+            default: return Typography.bodyStrong
             }
         }
 
