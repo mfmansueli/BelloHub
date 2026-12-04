@@ -86,7 +86,7 @@ extension AlertRow where Controls == EmptyView {
             )
             AlertRow(
                 icon: .clock, area: .agenda, title: Text(verbatim: "Beatriz Lima"),
-                message: Text(verbatim: "Glow · today, 10:00. Still marked as booked."), identifier: "preview.close"
+                message: Text(verbatim: "Glow, today, 10:00. Still marked as booked."), identifier: "preview.close"
             ) {
                 Button {} label: { Text(verbatim: "Mark as completed") }.buttonStyle(.belloSecondary)
             }

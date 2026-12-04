@@ -77,7 +77,7 @@ struct AboutClientRowView: View {
     }
 
     private func strong(_ text: String, color: Color) -> some View {
-        Text(verbatim: text)
+        Text(spoken: text, locale: locale)
             .font(Typography.calloutStrong)
             .foregroundStyle(color)
             .fixedSize(horizontal: false, vertical: true)

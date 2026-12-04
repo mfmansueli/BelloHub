@@ -41,6 +41,13 @@ custom_rules:
     regex: "\\.accessibility(Label|Value|Hint)\\(\\s*Text\\(spoken:"
     message: "Use Text(verbatim: SpokenLabel.clean(...)) or SpokenLabel.join: a label ignores its Text's own label."
     severity: warning
+  # A line joined with " · " is read with the dot, and in right-to-left with its isolate marks (V-01 to V-03).
+  dotted_verbatim_text:
+    name: "Dotted verbatim text"
+    included: ".*/BelloHub/Screens/.*\\.swift"
+    regex: "Text\\(verbatim:[^\\n]* · "
+    message: "Use Text(spoken:locale:): it shows the dot and VoiceOver reads a comma."
+    severity: warning
   loose_custom_font:
     name: "Loose custom font"
     included: ".*/BelloHub/Screens/.*\\.swift"

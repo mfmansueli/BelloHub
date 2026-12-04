@@ -19,6 +19,7 @@ struct RecordEventRow: View {
     let identifier: String
     var hint: LocalizedStringKey?
     let onOpen: (() -> Void)?
+    @Environment(\.locale) private var locale
 
     /// New things only, and "Reviewed" for an answer she went through.
     enum Chip {
@@ -47,7 +48,7 @@ struct RecordEventRow: View {
             date: date, dot: .area(area), title: title, formatters: formatters, now: now, isLast: isLast,
             identifier: identifier, hint: hint, onOpen: onOpen,
             details: {
-                if let detail { Text(verbatim: detail) }
+                if let detail { Text(spoken: detail, locale: locale) }
             }, badges: {
                 if let chip { StatusChip(label: chip.label, style: chip.style) }
             }

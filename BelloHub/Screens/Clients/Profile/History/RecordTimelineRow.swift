@@ -25,6 +25,7 @@ struct RecordTimelineRow<Details: View, Badges: View>: View {
     let onOpen: (() -> Void)?
     @ViewBuilder let details: Details
     @ViewBuilder let badges: Badges
+    @Environment(\.locale) private var locale
 
     var body: some View {
         if let onOpen {
@@ -48,7 +49,7 @@ struct RecordTimelineRow<Details: View, Badges: View>: View {
             date: date.map { formatters.recentDate($0, now: now) } ?? "", dot: dot, isLast: isLast
         ) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(verbatim: title)
+                Text(spoken: title, locale: locale)
                     .font(Typography.bodyStrong)
                     .foregroundStyle(titleColor)
                 Group { details }
@@ -79,7 +80,7 @@ struct RecordTimelineRow<Details: View, Badges: View>: View {
         RecordTimelineRow(
             date: .now, dot: .area(.clients), title: "Limpeza de pele profunda", formatters: formatters, now: .now,
             identifier: "preview.visit", onOpen: {},
-            details: { Text(verbatim: "Ácido mandélico, Niacinamida · Leve ardência") }, badges: {}
+            details: { Text(verbatim: "Ácido mandélico, Niacinamida") }, badges: {}
         )
         RecordTimelineRow(
             date: .now, dot: .quiet, title: "Glow Facial", titleColor: Palette.ink2, formatters: formatters, now: .now,

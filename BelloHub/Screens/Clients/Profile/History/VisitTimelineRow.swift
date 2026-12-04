@@ -34,9 +34,9 @@ struct VisitTimelineRow: View {
     @ViewBuilder
     private var details: some View {
         if !visit.visitDate.isVisitDay { Text("clientRecord.visit.writtenThatDay") }
-        if let addOns { Text(verbatim: addOns) }
+        if let addOns { Text(spoken: addOns, locale: locale) }
         if let summary = visit.summary {
-            Text(verbatim: summary)
+            Text(spoken: summary, locale: locale)
         } else if visit.state == .draft {
             Text("clientRecord.visit.draftEmpty")
         }
@@ -46,9 +46,9 @@ struct VisitTimelineRow: View {
         }
         if !visit.incidents.isEmpty {
             Label {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "clientRecord.visit.incidents", defaultValue: "\(visit.incidents.count) reactions logged"
-                ).localized(in: locale))
+                ), locale: locale)
             } icon: {
                 Image(icon: .alert)
             }
@@ -78,6 +78,6 @@ struct VisitTimelineRow: View {
                 "clientRecord.visit.photoCount", defaultValue: "\(visit.photos.count) photos"
             ).resolved(in: locale))
         }
-        return Text(verbatim: parts.joined(separator: ", "))
+        return Text(verbatim: SpokenLabel.join(parts, locale: locale))
     }
 }

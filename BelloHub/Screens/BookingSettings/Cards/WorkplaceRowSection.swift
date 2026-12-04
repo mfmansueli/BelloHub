@@ -38,6 +38,6 @@ struct WorkplaceRowSection: View {
             return Text(verbatim: summary)
         }
         let who = String(localized: location.visibility.title.localized(in: locale))
-        return Text(verbatim: "\(summary) · \(who)")
+        return Text(spoken: "\(summary) · \(who)", locale: locale)
     }
 }

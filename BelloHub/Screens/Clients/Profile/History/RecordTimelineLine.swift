@@ -100,7 +100,7 @@ struct RecordTimelineLine: View {
             onOpen: { actions.openIncident(incident) }, details: {
                 if let symptoms = incident.symptoms { Text(verbatim: symptoms).foregroundStyle(Palette.ink) }
                 let more = [incident.area, incident.actionTaken].compactMap { $0 }
-                if !more.isEmpty { Text(verbatim: more.joined(separator: " · ")) }
+                if !more.isEmpty { Text(spoken: more.joined(separator: " · "), locale: locale) }
             }, badges: {
                 IncidentSeverityChip(severity: incident.severity)
                 if incident.needsFollowUp {
@@ -124,7 +124,7 @@ struct RecordTimelineLine: View {
             onOpen: {
                 if let visitID = change.visitID { actions.openRecord(visitID) } else { actions.openAbout(change.key) }
             }, details: {
-                Text(verbatim: RecordChangeWording.detail(change, formatters: formatters, now: now))
+                Text(spoken: RecordChangeWording.detail(change, formatters: formatters, now: now), locale: locale)
             }, badges: {}
         )
     }

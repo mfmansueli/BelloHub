@@ -76,7 +76,7 @@ struct SavedAnswersContentView: View {
         return ListRowContent(title: Text(verbatim: viewModel.name(of: list))) {
             IconTile(icon: place.icon, area: .clients)
         } details: {
-            Text(verbatim: parts.joined(separator: " · "))
+            Text(spoken: parts.joined(separator: " · "), locale: locale)
         }
         .padding(.vertical, Spacing.xs)
         .accessibilityElement(children: .combine)

@@ -57,7 +57,7 @@ extension PersonRow where Badges == EmptyView {
         }
         .padding(.horizontal, Spacing.md)
         PersonRow(name: "Maria Aparecida dos Santos Oliveira", person: .unknown(id: "maria"), accessories: [.chevron]) {
-            Text(verbatim: "4 Sep · Glow Facial")
+            Text(verbatim: "4 Sep, Glow Facial")
         } badges: {
             StatusChip(label: "clients.badge.newAnswer", style: StatusPalette.pending)
         }

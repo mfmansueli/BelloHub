@@ -35,7 +35,7 @@ struct ClientDocumentRow: View {
         let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
         let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
         return row(icon: .send, title: Text(verbatim: link.formTitle), words: link.formTitle) {
-            Text(verbatim: "\(state.resolved(in: locale)) · \(waiting)")
+            Text(spoken: "\(state.resolved(in: locale)) · \(waiting)", locale: locale)
         } badges: {
             EmptyView()
         }
@@ -58,7 +58,7 @@ struct ClientDocumentRow: View {
     private func answerRow(_ answer: ClientFormAnswerLine) -> some View {
         let version = FormLinkWords.version(answer.version, locale: locale)
         return row(icon: .document, title: Text(verbatim: answer.formTitle), words: answer.formTitle) {
-            Text(verbatim: "\(formatters.shortDate(answer.at)) · \(version)")
+            Text(spoken: "\(formatters.shortDate(answer.at)) · \(version)", locale: locale)
         } badges: {
             if answer.isReviewed {
                 StatusChip(label: "clientRecord.timeline.reviewed", style: StatusPalette.completed)

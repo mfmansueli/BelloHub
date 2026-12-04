@@ -127,7 +127,7 @@ struct ClientDocumentsSection: View {
             defaultValue: "Health form: review was due on \(formatters.shortDate(dueAt))"
         )
         return ActionLine(
-            text: Text(words.localized(in: locale)), isFilled: true, identifier: "clientRecord.documents.review"
+            text: Text(spoken: words, locale: locale), isFilled: true, identifier: "clientRecord.documents.review"
         ) {
             if let newest = forms.max(by: { ($0.signedAt ?? .distantPast) < ($1.signedAt ?? .distantPast) }) {
                 actions.openForm(newest.id)

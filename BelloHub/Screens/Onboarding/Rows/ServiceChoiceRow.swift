@@ -47,10 +47,11 @@ struct ServiceChoiceRow: View {
         var parts: [String] = []
         if let price = row.service.priceAmount { parts.append(formatters.money(price)) }
         parts.append(formatters.minutes(row.service.minutes))
-        let values = Text(verbatim: parts.joined(separator: " · "))
-        guard row.isHers else { return values }
+        guard row.isHers else { return Text(spoken: parts.joined(separator: " · "), locale: locale) }
         let yours = LocalizedStringResource("onb.services.yourService", defaultValue: "Your service")
         let mark = Text(verbatim: yours.resolved(in: locale)).foregroundStyle(Palette.roseText)
+        let values = parts.joined(separator: " · ")
         return Text("\(mark) · \(values)")
+            .accessibilityLabel(Text(verbatim: SpokenLabel.join([yours.resolved(in: locale)] + parts, locale: locale)))
     }
 }
