@@ -61,7 +61,7 @@ struct HomeContentView: View {
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
         .belloSheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
-        .belloSheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
+        .belloSheet(isPresented: $showsPlan) { PaywallSheet(door: .plan) }
         .belloSheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
         }

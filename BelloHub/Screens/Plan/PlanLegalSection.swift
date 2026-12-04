@@ -5,10 +5,11 @@
 
 import SwiftUI
 
-/// The small print at the bottom of Plan and the paywall: one centered paragraph with what App Review 3.1.2 asks next
-/// to an auto-renewing subscription (billed by Apple, renews automatically at the price shown until she cancels, how
-/// and when to cancel), then one row of links: Restore purchases, the Terms of Use and the Privacy Policy (the texts
-/// bundled with the app, in her language; the same pages as on the website). The row stacks when it does not fit.
+/// The foot of Plan under "Start Pro" (D178): one trust line ("Cancel anytime · Billed by Apple"), one row of links
+/// (Restore purchases, the Terms of Use and the Privacy Policy: the texts bundled with the app, in her language; the
+/// same pages as on the website), then, small and last, what App Review 3.1.2 asks next to an auto-renewing
+/// subscription (billed by Apple, renews automatically at the price shown until she cancels, how and when to cancel).
+/// The row stacks when it does not fit.
 struct PlanLegalSection: View {
     let errorMessage: String?
     /// While a purchase or a restore runs, Restore waits.
@@ -20,13 +21,13 @@ struct PlanLegalSection: View {
 
     var body: some View {
         VStack(spacing: Spacing.xs) {
-            Text("plan.legal.billing")
+            Text("plan.trust")
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity)
-                .accessibilityIdentifier("plan.legal.renewal")
+                .accessibilityIdentifier("plan.trust")
             // One row that stacks in place (`FittingRow`): the same links at every size, the dots only side by side.
             FittingRow(spacing: Spacing.xs) {
                 restore
@@ -40,6 +41,14 @@ struct PlanLegalSection: View {
                 ErrorNotice(message: errorMessage)
                     .accessibilityIdentifier("plan.legal.error")
             }
+            Text("plan.legal.billing")
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+                .padding(.top, Spacing.xs)
+                .accessibilityIdentifier("plan.legal.renewal")
         }
         .frame(maxWidth: .infinity)
     }

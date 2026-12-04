@@ -44,9 +44,11 @@ final class UITestSubscriptionProvider: SubscriptionProviding, Sendable {
 
     func offers() async throws -> [PlanOffer] {
         let style = Decimal.FormatStyle.Currency(code: "EUR").locale(locale)
+        let monthly = Decimal(string: "14.99") ?? 0
+        let yearly = Decimal(string: "149.99") ?? 0
         return [
-            PlanOffer(period: .monthly, displayPrice: Decimal(string: "14.99")?.formatted(style) ?? "", price: 14.99),
-            PlanOffer(period: .yearly, displayPrice: Decimal(string: "149.99")?.formatted(style) ?? "", price: 149.99)
+            PlanOffer(period: .monthly, displayPrice: monthly.formatted(style), price: monthly, priceFormat: style),
+            PlanOffer(period: .yearly, displayPrice: yearly.formatted(style), price: yearly, priceFormat: style)
         ]
     }
 
@@ -54,7 +56,7 @@ final class UITestSubscriptionProvider: SubscriptionProviding, Sendable {
         if scenario == .pending { return .pending }
         let bought = StoreEntitlement(
             productID: products.productID(for: period), renewal: .subscribed,
-            expiresAt: Date().addingTimeInterval(365 * 86_400)
+            expiresAt: Date().addingTimeInterval(365 * 86_400), startedAt: Date()
         )
         entitlementsNow.withLock { $0 = [bought] }
         return .purchased
@@ -80,7 +82,8 @@ final class UITestSubscriptionProvider: SubscriptionProviding, Sendable {
             return []
         case .active:
             return [StoreEntitlement(
-                productID: yearly, renewal: .subscribed, expiresAt: now.addingTimeInterval(365 * 86_400)
+                productID: yearly, renewal: .subscribed, expiresAt: now.addingTimeInterval(365 * 86_400),
+                startedAt: now.addingTimeInterval(-30 * 86_400)
             )]
         case .grace:
             return [StoreEntitlement(

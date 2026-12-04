@@ -22,6 +22,9 @@ final class SubscriptionService: SubscriptionStatusProviding {
     /// When a purchase came back `.pending` (Ask to Buy, the bank's check), kept across launches when `defaults` is
     /// given; cleared once a plan is proven.
     private(set) var pendingSince: Date?
+    /// When she first subscribed, as Apple signed it, for "Member since" on her member card; nil without a plan, or
+    /// while only the cached state is known (the snapshot keeps no date).
+    private(set) var memberSince: Date?
 
     #if DEBUG
     /// Development-session access only. Never written to the verified snapshot or sent as an Apple purchase.
@@ -96,16 +99,19 @@ final class SubscriptionService: SubscriptionStatusProviding {
         readGeneration += 1
         let generation = readGeneration
         let next: SubscriptionState
+        var startedAt = memberSince
         do {
             let entitlements = try await provider.entitlements()
             guard generation == readGeneration else { return }
             next = await verifier.verify(entitlements, now: now())
+            startedAt = entitlements.compactMap(\.startedAt).min()
         } catch {
             guard generation == readGeneration else { return }
             next = await verifier.cachedState(now: now()) ?? .none
         }
         guard generation == readGeneration else { return }
         state = next
+        memberSince = next.hasActivePlan ? startedAt : nil
         if next.hasActivePlan { notePending(nil) }
     }
 

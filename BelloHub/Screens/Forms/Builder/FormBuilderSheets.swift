@@ -40,7 +40,7 @@ struct FormBuilderSheets: ViewModifier {
             .belloSheet(isPresented: $viewModel.showsTest) {
                 FormTestView(form: viewModel.testedForm, onBack: viewModel.isReadOnly ? nil : { viewModel.save() })
             }
-            .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet(reason: .edit) }
+            .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
     }
 
     private var points: FormIndicatorEditorSheet.Points {

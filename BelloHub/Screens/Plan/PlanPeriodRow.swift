@@ -1,0 +1,129 @@
+//
+//  PlanPeriodRow.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// One period of the plan as a row (D178): a round mark, the period's name with the saving's pill right after it (it
+/// moves under the name when they do not fit side by side, and never covers the price), a quieter line under them, and
+/// on the trailing side the billed price, the biggest price on the screen (Apple's rule), over "a year" or "a month".
+/// The chosen row has a slowly turning gradient border with a soft glow (`rotatingGradientBorder`). At the
+/// accessibility text sizes the price goes under the words. Reads as one button, selected or not.
+struct PlanPeriodRow: View {
+    let title: String
+    let saving: String?
+    let detail: String?
+    let price: String
+    let perPeriod: String
+    let isSelected: Bool
+    var verticalPadding = Spacing.row
+    let identifier: String
+    let action: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        Button(action: action) {
+            layout {
+                HStack(spacing: Spacing.row) {
+                    ChoiceMark(kind: .one, isOn: isSelected)
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        titleLine
+                        if let detail {
+                            Text(verbatim: detail).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                priceBlock
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, verticalPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Palette.surface, in: shape)
+            .overlay { shape.strokeBorder(Palette.hairline, lineWidth: 1).opacity(isSelected ? 0 : 1) }
+            .rotatingGradientBorder(in: shape, isActive: isSelected)
+            .contentShape(shape)
+        }
+        .buttonStyle(ChoicePressStyle())
+        .sensoryFeedback(.selection, trigger: isSelected)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .accessibilityIdentifier(identifier)
+    }
+
+    // MARK: - Parts
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
+    }
+
+    /// The name, and the saving's pill right after it while both fit on one line; under it otherwise.
+    private var titleLine: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.sm) {
+                name
+                pill
+            }
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                name
+                pill
+            }
+        }
+    }
+
+    private var name: some View {
+        Text(verbatim: title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    @ViewBuilder
+    private var pill: some View {
+        if let saving {
+            Text(verbatim: saving)
+                .font(Typography.caption)
+                .foregroundStyle(Palette.roseDeepText)
+                .lineLimit(1)
+                .minimumScaleFactor(PlanLayout.badgeMinimumScale)
+                .padding(.horizontal, Spacing.sm)
+                .padding(.vertical, Spacing.xxs)
+                .background(Palette.roseWash, in: Capsule())
+        }
+    }
+
+    private var priceBlock: some View {
+        VStack(alignment: dynamicTypeSize.isAccessibilitySize ? .leading : .trailing, spacing: Spacing.xxs) {
+            Text(verbatim: price).font(Typography.emphasis).foregroundStyle(Palette.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(PlanLayout.priceMinimumScale)
+            Text(verbatim: perPeriod).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .fixedSize(horizontal: !dynamicTypeSize.isAccessibilitySize, vertical: false)
+    }
+
+    private var shape: RoundedRectangle {
+        RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
+    }
+}
+
+#if DEBUG
+#Preview {
+    VStack(spacing: Spacing.sm) {
+        PlanPeriodRow(
+            title: "Annual", saving: "Save €29.89", detail: "€12.50 a month", price: "€149.99", perPeriod: "a year",
+            isSelected: true, identifier: "yearly"
+        ) {}
+        PlanPeriodRow(
+            title: "Monthly", saving: nil, detail: "No commitment", price: "€14.99", perPeriod: "a month",
+            isSelected: false, identifier: "monthly"
+        ) {}
+    }
+    .padding()
+    .background(Palette.bg)
+}
+#endif

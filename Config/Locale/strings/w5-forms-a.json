@@ -1654,22 +1654,6 @@
    "إدخال رقم"
   ],
   [
-   "formsPro.body",
-   "Pro sheet body: nothing she has gets locked (D121); the health form stays free",
-   "What you already have stays open. The health form is free.",
-   "O que você já tem continua disponível. O formulário de saúde é grátis.",
-   "O que já tem continua disponível. O questionário de saúde é gratuito.",
-   "Lo que ya tienes sigue disponible. El cuestionario de salud es gratis.",
-   "Lo que ya tienes sigue disponible. El cuestionario de salud es gratuito.",
-   "Ciò che hai già resta disponibile. Il questionario salute è gratuito.",
-   "Ce que vous avez déjà reste accessible. Le questionnaire santé est gratuit.",
-   "Was du schon hast, bleibt verfügbar. Der Anamnesebogen ist kostenlos.",
-   "Mevcut her şey erişilebilir kalır. Sağlık formu ücretsizdir.",
-   "Yang sudah kamu punya tetap bisa dibuka. Formulir kesehatan gratis.",
-   "जो आपके पास है, वह उपलब्ध रहता है। स्वास्थ्य फ़ॉर्म मुफ़्त है।",
-   "يبقى كل ما لديك متاحًا، والاستمارة الصحية مجانية."
-  ],
-  [
    "formsPro.seePlans",
    "Primary button: opens Plan; same words as registration.nudge.seePlans",
    "See plans",
@@ -1684,22 +1668,6 @@
    "Lihat paket",
    "प्लान देखें",
    "عرض الخطط"
-  ],
-  [
-   "formsPro.notNow",
-   "Secondary button; same words as registration.nudge.notNow",
-   "Not now",
-   "Agora não",
-   "Agora não",
-   "Ahora no",
-   "Ahora no",
-   "Non ora",
-   "Pas maintenant",
-   "Jetzt nicht",
-   "Şimdi değil",
-   "Nanti saja",
-   "अभी नहीं",
-   "ليس الآن"
   ],
   [
    "forms.moreRow.subtitle",

@@ -54,7 +54,7 @@ struct FormSendContentView<NewForm: View>: View {
         .task { await viewModel.loadAsync() }
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet(reason: .send) }
+        .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
         .belloSheet(isPresented: $viewModel.showsCreate) {
             newForm(viewModel.client?.name) { saved in
                 viewModel.showsCreate = false

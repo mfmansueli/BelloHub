@@ -23,7 +23,7 @@ struct RegistrationCounterLine: View {
         .padding(.horizontal, Spacing.gutter)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clients.registrationLine")
-        .belloSheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
+        .belloSheet(isPresented: $showsPlan) { PaywallSheet(door: .plan) }
     }
 
     private var counter: some View {

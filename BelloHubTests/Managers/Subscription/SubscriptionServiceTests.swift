@@ -200,4 +200,21 @@ struct SubscriptionServiceTests {
         #expect(try await nothing.restorePurchases() == .nothingToRestore)
         #expect(!nothing.hasActivePlan)
     }
+
+    @Test("Member since is the earliest signed start of the plan, and goes away with the plan")
+    func memberSince() async {
+        let provider = FakeSubscriptionProvider()
+        provider.entitlementsNow = [StoreEntitlement(
+            productID: FakeSubscriptionProvider.products.yearly, renewal: .subscribed, expiresAt: TestClock.days(300),
+            startedAt: TestClock.days(-400)
+        )]
+        let service = makeSubscriptionService(provider: provider)
+
+        await service.refreshState()
+        #expect(service.memberSince == TestClock.days(-400))
+
+        provider.entitlementsNow = []
+        await service.refreshState()
+        #expect(service.memberSince == nil)
+    }
 }

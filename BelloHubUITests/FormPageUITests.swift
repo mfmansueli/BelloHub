@@ -89,9 +89,9 @@ final class FormPageUITests: XCTestCase {
         XCTAssertTrue(app.element("formPage.sendLocked").waitToExist(timeout: 10))
         XCTAssertTrue(app.buttons["formPage.test"].exists, "testing stays open")
         app.tapButton("formPage.send")
-        XCTAssertTrue(app.buttons["formsPro.notNow"].waitToExist(timeout: 5), "sending needs the plan")
-        app.tapButton("formsPro.notNow")
-        XCTAssertTrue(app.buttons["formsPro.notNow"].waitToVanish(timeout: 5), "the Pro sheet stayed")
+        XCTAssertTrue(app.buttons["paywall.closeButton"].waitToExist(timeout: 5), "sending needs the plan")
+        app.tapButton("paywall.closeButton")
+        XCTAssertTrue(app.buttons["paywall.closeButton"].waitToVanish(timeout: 5), "the Pro sheet stayed")
         app.openBoardAnswer()
     }
 

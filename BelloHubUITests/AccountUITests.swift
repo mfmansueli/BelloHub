@@ -199,11 +199,12 @@ final class AccountUITests: XCTestCase {
         app.type("carla@example.com", intoField: "newClient.emailField")
         app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("paywall.reassurance").exists)
+        XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5))
+        // One line under "Bello Hub PRO" says why it opened (D178).
+        XCTAssertTrue(app.element("plan.status").label.contains("Your 10 free registrations are used up"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["plan.choice.monthly"].exists)
-        XCTAssertTrue(app.buttons["plan.choice.yearly"].label.contains("17"), "the yearly saving is shown")
+        XCTAssertTrue(app.buttons["plan.choice.yearly"].label.contains("29.89"), "the yearly saving is shown")
         // App Review 3.1.2: restore, the renewal sentence and the two legal texts are on the paywall itself.
         let terms = app.buttons["plan.legal.termsButton"]
         app.bringIntoView(terms)
@@ -217,7 +218,8 @@ final class AccountUITests: XCTestCase {
         // SET-07: buying here closes the paywall by itself, so the save she was making goes on.
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")
-        XCTAssertTrue(waitUntil(timeout: 10) { !app.staticTexts["paywall.title"].exists }, "the paywall closes")
+        app.tapButton("plan.welcome.continueButton")
+        XCTAssertTrue(waitUntil(timeout: 10) { !app.staticTexts["plan.headline"].exists }, "the paywall closes")
 
         // From More, the Plan screen buys through the test store and the status changes. A fresh launch (no plan, 4
         // free registrations used): after a sheet on the Clients tab the tab bar does not take the next tap reliably.
@@ -240,7 +242,9 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")
-        XCTAssertTrue(app.element("plan.notice").waitToExist(timeout: 5))
+        // The welcome shows once, then her member card.
+        XCTAssertTrue(app.staticTexts["plan.welcome.title"].waitToExist(timeout: 5), "no welcome")
+        app.tapButton("plan.welcome.continueButton")
         XCTAssertTrue(waitUntil { app.element("plan.status").label.contains("Bello Hub Pro") })
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitUntil { planRow.label.contains("Bello Hub Pro") }, planRow.label)

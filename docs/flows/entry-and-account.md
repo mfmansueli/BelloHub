@@ -149,7 +149,7 @@ The paywall as a flow (D42, D61): every way a client is created meets the same g
 | Import (4.6) | the first rows up to 10 are imported; "Import the other N" behind the paywall | yes: a plan closes the paywall and the rest is imported by itself (d939ba0) | ✅ | |
 | Online booking from a new phone | the server holds it "waiting for approval" (flag `holdNewClients`); Approve opens the paywall | yes: approved by itself once a plan is active | 🔧 42b0ed0 | Known limit (D61): bookings before her iPhone synced the 10th are confirmed |
 | Known client (same phone) | never held, never counted | n/a | ✅ | D42 (3) |
-| Plan screen | Continue with <period>, Restore, Manage, legal | yes | ✅ | "x of 10 free registrations used" under No plan yet and on the More row (SET-07, d939ba0) |
+| Plan screen | Start Pro, Restore, Manage, legal; the welcome after a purchase | yes | ✅ 🔧 D178 | Her count as the status line ("9 of 10 free registrations left") and on the More row (SET-07, d939ba0) |
 States: checking / none / active (renews or ends on) / grace ("Payment problem") / payment failed (billing retry: Update payment, no purchase) / refunded (the plans again); pending (Ask to Buy) kept across the screen and a relaunch for a day, and failed notices (🔧 9461b028).
 Refund while the paywall is open, billing retry with and without grace, and Ask to Buy approved and declined are
 traced against Xcode's local store (`StoreKitSubscriptionProviderTests`, QA-01, w5-qa1): the plan state follows the

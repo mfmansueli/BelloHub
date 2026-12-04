@@ -1071,22 +1071,6 @@
    "تعذّر الدفع"
   ],
   [
-   "plan.status.paymentIssue.subtitle",
-   "Plan screen hero, billing retry: the plan is on hold while Apple retries; she fixes it by updating the payment method (not by buying again).",
-   "Your plan is on hold while Apple retries. Update your payment to get it back.",
-   "Seu plano está pausado enquanto a Apple tenta de novo. Atualize o pagamento para voltar a usá-lo.",
-   "O seu plano está suspenso enquanto a Apple tenta de novo. Atualize o pagamento para o recuperar.",
-   "Tu plan está en pausa mientras Apple vuelve a intentar el cobro. Actualiza tu pago para recuperarlo.",
-   "Tu plan está en pausa mientras Apple vuelve a intentar el cobro. Actualiza tu pago para recuperarlo.",
-   "Il tuo piano è sospeso mentre Apple riprova. Aggiorna il pagamento per riaverlo.",
-   "Votre abonnement est suspendu pendant qu’Apple réessaie. Mettez à jour le paiement pour le retrouver.",
-   "Dein Abo ist pausiert, während Apple die Zahlung erneut versucht. Aktualisiere die Zahlung, um es zurückzubekommen.",
-   "Apple yeniden denerken planınız beklemede. Geri almak için ödemenizi güncelleyin.",
-   "Paket kamu ditahan selama Apple mencoba lagi. Perbarui pembayaran untuk mengaktifkannya kembali.",
-   "Apple दोबारा कोशिश कर रहा है, तब तक आपका प्लान रुका हुआ है। इसे वापस पाने के लिए भुगतान अपडेट करें।",
-   "الخطة متوقفة مؤقتًا بينما تعيد Apple المحاولة. يلزم تحديث الدفع لاستعادتها."
-  ],
-  [
    "plan.status.revoked",
    "Plan screen hero title: Apple refunded (revoked) her plan. Not active.",
    "Plan refunded",
@@ -1101,22 +1085,6 @@
    "Paket dikembalikan dananya",
    "प्लान का रिफ़ंड हो गया",
    "تم استرداد قيمة الخطة"
-  ],
-  [
-   "plan.status.revoked.subtitle",
-   "Plan screen hero, refunded: the plan is no longer active; nothing in her records changes; she may subscribe again.",
-   "The plan is no longer active. Your records stay as they are; you can subscribe again below.",
-   "O plano não está mais ativo. Suas fichas continuam como estão, e você pode assinar de novo abaixo.",
-   "O plano já não está ativo. As suas fichas ficam como estão e pode subscrever de novo abaixo.",
-   "El plan ya no está activo. Tus fichas siguen igual y puedes suscribirte de nuevo abajo.",
-   "El plan ya no está activo. Tus fichas siguen igual y puedes suscribirte de nuevo abajo.",
-   "Il piano non è più attivo. Le tue schede restano come sono e puoi abbonarti di nuovo qui sotto.",
-   "L’abonnement n’est plus actif. Vos dossiers restent tels quels et vous pouvez vous réabonner ci-dessous.",
-   "Das Abo ist nicht mehr aktiv. Deine Akten bleiben, wie sie sind, und du kannst unten neu abonnieren.",
-   "Plan artık etkin değil. Müşteri dosyalarınız olduğu gibi kalır; aşağıdan yeniden abone olabilirsiniz.",
-   "Paket tidak aktif lagi. Berkas klienmu tetap seperti semula, dan kamu bisa berlangganan lagi di bawah.",
-   "यह प्लान अब सक्रिय नहीं है। आपके रिकॉर्ड जैसे हैं वैसे रहेंगे, और आप नीचे फिर से सदस्यता ले सकते हैं।",
-   "لم تعد الخطة مفعّلة. تبقى سجلات العملاء كما هي، ويمكن الاشتراك من جديد أدناه."
   ],
   [
    "plan.updatePayment",
