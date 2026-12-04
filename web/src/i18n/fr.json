@@ -576,6 +576,6 @@
   "photo.preview.other": "En choisir une autre",
   "photo.sent.title": "Photo envoyée à {name}",
   "photo.sent.text": "Elle a été scellée sur cet appareil. Elle ne peut être ouverte que par {name}.",
-  "photo.err.unreadable": "Cette photo est inutilisable. Essayez-en une autre.",
+  "photo.err.unreadable": "Impossible d'utiliser cette photo. Essayez-en une autre.",
   "photo.err.tooBig": "Cette photo est trop lourde. Essayez-en une autre."
 }

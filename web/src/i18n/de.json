@@ -573,7 +573,7 @@
   "photo.preview.alt": "Ihr Foto, so wie {name} es sieht",
   "photo.preview.text": "So sieht {name} Sie.",
   "photo.preview.use": "Dieses Foto senden",
-  "photo.preview.other": "Anderes auswählen",
+  "photo.preview.other": "Ein anderes auswählen",
   "photo.sent.title": "Foto an {name} gesendet",
   "photo.sent.text": "Es wurde auf diesem Gerät versiegelt. Nur {name} kann es öffnen.",
   "photo.err.unreadable": "Dieses Foto ließ sich nicht verwenden. Versuchen Sie ein anderes.",

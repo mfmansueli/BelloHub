@@ -89486,7 +89486,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffnet den Tab Infos."
+            "value" : "Öffnet den Tab „Infos“."
           }
         },
         "en" : {
@@ -90830,13 +90830,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إبقاء الحالية"
+            "value" : "الإبقاء على الحالية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aktuelles behalten"
+            "value" : "Altes Foto behalten"
           }
         },
         "en" : {
@@ -90860,13 +90860,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dejar la actual"
+            "value" : "Mantener la actual"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dejar la actual"
+            "value" : "Mantener la actual"
           }
         },
         "fr" : {
@@ -90878,7 +90878,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मौजूदा रखें"
+            "value" : "पुरानी ही रखें"
           }
         },
         "id" : {

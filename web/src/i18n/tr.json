@@ -567,15 +567,15 @@
   "cl4.notActive.text": "Form artık gönderilemez.",
   "photo.ask.title": "Kendi fotoğrafınızı göndermek ister misiniz?",
   "photo.ask.text": "Böylece {name} sizi tanır. Fotoğrafı yalnızca {name} görebilir.",
-  "photo.ask.choose": "Fotoğraf çekin veya seçin",
+  "photo.ask.choose": "Fotoğraf çek veya seç",
   "photo.ask.later": "Şimdi değil",
   "photo.preview.title": "Fotoğrafınız",
   "photo.preview.alt": "Fotoğrafınız, {name} kişisinin göreceği şekilde",
   "photo.preview.text": "{name} sizi böyle görecek.",
   "photo.preview.use": "Bu fotoğrafı gönder",
-  "photo.preview.other": "Başka birini seç",
+  "photo.preview.other": "Başka fotoğraf seç",
   "photo.sent.title": "Fotoğrafınız {name} kişisine gönderildi",
   "photo.sent.text": "Bu cihazda mühürlendi. Yalnızca {name} açabilir.",
-  "photo.err.unreadable": "Bu fotoğraf kullanılamadı. Başka birini deneyin.",
-  "photo.err.tooBig": "Bu fotoğraf çok büyük. Başka birini deneyin."
+  "photo.err.unreadable": "Bu fotoğraf kullanılamadı. Başka bir fotoğraf deneyin.",
+  "photo.err.tooBig": "Bu fotoğraf çok büyük. Başka bir fotoğraf deneyin."
 }
