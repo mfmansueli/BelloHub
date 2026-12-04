@@ -7,12 +7,14 @@
 // never prose; `details` never holds personal data (only `retryAfterSeconds`, `fields`, `action`, `maxBytes`, and the
 // professional's public `slug` on an expired personal link).
 
+import { pageLeave, type PageLeave } from '../lib/pageLeave';
 import { ApiError, codeForServer, codeForStatus } from './errors';
 
 export interface TransportOptions {
   readonly baseUrl: string;
   readonly fetchImpl?: typeof fetch;
   readonly timeoutMs?: number;
+  readonly leave?: PageLeave;
 }
 
 export interface Transport {
@@ -25,6 +27,8 @@ export function createTransport(options: TransportOptions): Transport {
 
   async function call(name: string, data: unknown): Promise<unknown> {
     const fetchImpl = options.fetchImpl ?? fetch;
+    const leaving = (options.leave ?? pageLeave)();
+    if (leaving !== null) await leaving;
     const controller = new AbortController();
     const timer = setTimeout(() => {
       controller.abort();
