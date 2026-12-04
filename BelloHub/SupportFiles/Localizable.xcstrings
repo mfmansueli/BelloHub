@@ -250916,7 +250916,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İstediğiniz kadar kayıt"
+            "value" : "İstediğiniz kadar ekleyin"
           }
         }
       }
@@ -251258,7 +251258,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le tue %lld registrazioni gratuite sono finite"
+            "value" : "Le tue %lld registrazioni gratuite sono esaurite"
           }
         },
         "pt-BR" : {
@@ -252620,7 +252620,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renova a %@"
+            "value" : "Renova-se a %@"
           }
         },
         "tr" : {
@@ -252638,7 +252638,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عضو منذ %@"
+            "value" : "العضوية منذ %@"
           }
         },
         "de" : {
@@ -252896,7 +252896,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Taahhüt yok"
+            "value" : "Taahhütsüz"
           }
         }
       }
@@ -257150,7 +257150,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jederzeit kündbar · Abrechnung über Apple"
+            "value" : "Kündbar zum Laufzeitende · Abrechnung über Apple"
           }
         },
         "en" : {
@@ -257570,7 +257570,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você agora é Pro"
+            "value" : "Agora você é Pro"
           }
         },
         "pt-PT" : {
