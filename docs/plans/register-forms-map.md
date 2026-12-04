@@ -138,8 +138,8 @@ is lost; identifiers stay word for word (new ones are marked *new*); a control t
 | Header, Pro lock, archived with Restore, loading, missing | `formPage.header/.sendLocked/.archived/.restore` | Same |
 | Send, Test, Edit | `formPage.send/.test/.edit` | Round actions |
 | Menu (duplicate, archive, delete, restore) | `formPage.menu`, `forms.action.*` | Same |
-| Answers list with To see / All, See all, retry, empty | `formAnswers.*`, `formResponses.*` | One line by month with answers and links; the filter is the same menu (`formAnswers.filter.*`) with Links; See all keeps the old page for many |
-| Links row, count, waiting | `formPage.links`, `formLinks.*` | In the line; the page of links stays, reached from the filter; a link row opens its page |
+| Answers list with To see / All, See all, retry, empty | `formAnswers.*` | One line by month with answers and links (`formPage.line` *new*); the filter is a menu (`formAnswers.filter.all/.toSee/.links`). `formAnswers.seeAll` and `formResponses.scroll` are gone: the line has them all |
+| Links row, count, waiting | `formLinks.row.<id>`, `.error`, `.empty` | In the line; Links in the filter shows every one. `formPage.links` and `formLinks.scroll` are gone |
 
 ## Send (`Screens/Shared/FormLink/`, F4)
 
@@ -148,7 +148,9 @@ is lost; identifiers stay word for word (new ones are marked *new*); a control t
 | Choosing the client, search, loading, failed, not listed | `formSend.client*` | Same, on the mist |
 | Choosing the form, no forms, not offered, Pro, create form | `formSend.choice.<id>`, `.createForm` | Same, on the mist |
 | Create link, offline, page offline, no health form | `formSend.createLinkButton/.error/.notice` | "Share" creates the link and opens the share sheet in one touch |
-| Copy, Share again, Cancel (question), See answer, Send another | `formLink.*` | Same; Copy and Cancel in the menu of Waiting |
+| Copy, Share again, Cancel (question), See answer, Send another | `formLink.*` | Same; Copy also beside the address; the menu (`formLink.menu`, `.menu.copy`, `.menu.share` *new*) has Copy, Share and `formLink.cancelButton` |
+| The message before the link | none | `formSend.message`, `formSend.lifetime` *new* |
+| Expired | `formLink.status` | Empty state `formLink.expired` *new* with `formLink.sendAnotherButton`; the line stays |
 | Steps: created, copied, shared, answered, expired | `formLink.step.<id>` | Same line |
 | Address loading, retry, raced, reused, ending | `formLink.address*/.racedNotice/.reusedNotice/.endingNotice` | Same |
 
@@ -169,9 +171,32 @@ is lost; identifiers stay word for word (new ones are marked *new*); a control t
 
 | Board | Drawn | Built, and why |
 |---|---|---|
-| q6 | Tab bar under the answer | Hidden, as today |
-| q8 | Offline: "We send it when you are online" | Not built: nothing is sent later, the button says Try again |
-| q8 | A link as a form's draft | A link only exists after Share |
-| q8b | Test options as blocks | A list with a check (owner's answer list rule) |
-| q7 | Archive asks | Archives at once with Undo |
+| q6 answer | Tab bar under the answer | Hidden, as today |
+| q6 answer | A ⋯ button | Not built: it would hold nothing |
+| q6 answer | One "Always remember" under the first answer | Under the first answered question not kept yet; the sheet's Change picks another |
+| q6 answer | "To see" chip in the header | The orange Finish says it |
+| q6 answer | "In the record" stays for good | Only until she leaves the page: the saved data does not change |
+| q6 answer | Points beside every answer | Only with one score: with several it would need a list per answer |
+| q7 Forms | Archive asks | At once with Undo (the plan) |
+| q7 Forms | Templates only when empty | Also under her forms, so the next form is one touch away |
+| q7b form page | No filter | Filter with To see and Links, so nothing of the two old pages is lost |
+| q7b form page | No text under the names | The moment, the version when it changed and the points in words (the ring alone is not read by everyone) |
+| q8 send | Always two rows | From a client's record the forms are a list: she has not chosen one yet |
+| q8 send | "Share" | "Share link", the words the app already had |
+| q8 send | Spinner with "Creating the link" | The app's one busy button (spinner); VoiceOver reads "Creating the link" |
+| q8 send | No line about who reads the answers | Kept under the message |
+| q8 waiting | No message | The message and its address stay under the line, so the address can still be read and copied |
+| q8 waiting | The state only in the line | Also one line under the name |
+| q8 expired | Only the empty state | The line of what happened stays under it |
+| q8 offline | "The link goes when you are online" | Not built: nothing is sent later; the button says Try again (the plan) |
+| q8 page offline | Amber row with a chevron | The app's notice with its button |
+| q8 already open | Not drawn | The link is shown, not shared by itself: the same message would go twice |
+| q8b build | A handle on each question | Not drawn: dragging is in Reorder; the chevron says it opens |
+| q8b build | Title as plain serif text | The title field, with its label and its error |
+| q8b question | Title as serif text | The note field, with its label |
+| q8b test | Options as blocks | A list with a check (the plan) |
+| q8b test | "Nothing is sent" under the title | Over the button: the bar's subtitle cuts it in long languages and large text |
+| q8b test end | Points on one line under the title | The result card under it, with where the points came from |
+| q8b test end | Amber row that opens | A notice with "Check the points"; only from the builder, where she can fix it |
 | none | The form the client fills on the web | No board, so web/ changes nothing |
+| q8b | Remember sheet with a serif title | The system title; the sheet got the mist and the floating bar |

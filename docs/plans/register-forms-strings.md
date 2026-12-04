@@ -76,3 +76,47 @@ the words and the translator reads each language. Not reviewed yet.
 - `visitForm.section.next`
 - `visitForm.section.profession`
 - `visitForm.section.result`
+
+# The forms: words to review (D163, delivery 2)
+
+Drafts in `Config/Locale/strings/w9-forms.json`; English is the master. Not reviewed yet.
+
+| Key | English | pt-BR | Where |
+|---|---|---|---|
+| `formAnswers.empty.message` | Send the link to a client. | Envie o link para um cliente. | A form's page with no answer and no link: the next step, under the title. |
+| `formAnswers.empty.title` | No answers yet | Nenhuma resposta ainda | A form's page with no answer and no link: title of the empty state. |
+| `formLink.expired.another` | Create another link | Criar outro link | Button on an expired link: choose the form again to make a new link. |
+| `formLink.expired.message` | %1$@ did not answer by %2$@. | %1$@ não respondeu até %2$@. | Under 'This link expired'. %1$@ is the client's first name, %2$@ the day it ran out. |
+| `formLink.expired.title` | This link expired | Este link expirou | A form link that ran out with no answer. |
+| `formLink.menu` | Link options | Opções do link | VoiceOver: the … button of a form link that still opens. |
+| `formReview.answers.optional` | %@ (optional) | %@ (opcional) | A question the client could leave empty, on the answer's line. %@ is the question. |
+| `formReview.before` | Before: %@ | Antes: %@ | Under a changed answer on its line: what the client answered the time before. %@ is that answer. |
+| `formReview.change.less` | {"one": "%1$lld point less than on %2$@", "other": "%1$lld points less than on %2$@"} | {"one": "%1$lld ponto a menos que em %2$@", "other": "%1$lld pontos a menos que em %2$@"} | An answer's page, beside the score ring: how many points fewer than the answer compared with. Never says better or worse. %1$lld points, %2$@ the day. |
+| `formReview.change.more` | {"one": "%1$lld point more than on %2$@", "other": "%1$lld points more than on %2$@"} | {"one": "%1$lld ponto a mais que em %2$@", "other": "%1$lld pontos a mais que em %2$@"} | An answer's page, beside the score ring: how many points more than the answer compared with. Never says better or worse. %1$lld points, %2$@ the day ('Oct 15'). |
+| `formReview.change.same` | The same points as on %@ | Os mesmos pontos de %@ | An answer's page, beside the score ring: the same points as the answer compared with. %@ is the day. |
+| `formReview.filter.all` | All | Todas | Filter menu of an answer: every question. Short. |
+| `formReview.filter.changed` | Only what changed | Só o que mudou | Filter menu of an answer, and the title while it is chosen: only the questions whose answer changed. |
+| `formReview.filter.changedShort` | Changed | Mudou | The Filter button of an answer while 'Only what changed' is chosen. One short word. |
+| `formReview.filter.compareWith` | Compare with | Comparar com | Filter menu of an answer: name of the second group, the earlier answer it is compared with ('Oct 15 · 3 points'). |
+| `formReview.filter.show` | Show | Mostrar | Filter menu of an answer: name of the first group, what the line shows. |
+| `formReview.header.reviewed` | %1$@ · reviewed %2$@ | %1$@ · revisada %2$@ | An answer's page, under the client's name, once she has reviewed it. %1$@ is the form's name, %2$@ the day in the middle of a sentence ('today', 'Dec 3'). |
+| `formReview.inRecord` | In the record | Na ficha | Green mark under an answer she kept in the client's record (Always remember). |
+| `formReview.next` | Next answer | Próxima resposta | Bar of a reviewed answer, over the name of the client whose answer waits next. |
+| `formReview.ring.most` | of %lld | de %lld | Inside the score ring of an answer, under the big number: the most the form can add ('6' over 'of 10'). Very short. |
+| `formReview.sameCount` | {"one": "%lld answer stayed the same.", "other": "%lld answers stayed the same."} | {"one": "%lld resposta ficou igual.", "other": "%lld respostas ficaram iguais."} | Under the changed answers while 'Only what changed' is chosen: how many stayed the same. |
+| `formSend.creating` | Creating the link | Criando o link | VoiceOver: the Share button while the link is being made. |
+| `formSend.message` | Message | Mensagem | Send form: title over the message the client will get. |
+| `formTest.end.checkPoints` | Check the points | Conferir os pontos | Button at the end of a form's test: goes back to the builder to fix the points. |
+| `formTest.end.unreached` | No answer reaches “%@”. | Nenhuma resposta alcança “%@”. | End of a form's test: a result range that no answers can reach. %@ is the range's name. |
+| `formTest.end.unreached.message` | Check the points and ranges. | Confira os pontos e as faixas. | Under 'No answer reaches …'. |
+| `forms.archive.doneLinks` | {"one": "Form archived. %lld open link keeps working.", "other": "Form archived. %lld open links keep working."} | {"one": "Formulário arquivado. %lld link aberto continua funcionando.", "other": "Formulário arquivado. %lld links abertos continuam funcionando."} | Toast after archiving a form, with Undo, when links to it can still be answered. %lld is how many open links. |
+| `forms.empty.message` | Build a form and send its link. The answers come back here. | Monte um formulário e envie o link. As respostas voltam aqui. | Forms, with none of hers yet: what a form does, under the title. |
+| `forms.empty.title` | No form yet | Nenhum formulário ainda | Forms, with none of hers yet: title of the empty state. |
+| `forms.page.sendShort` | Send | Enviar | Round button on a form's page that sends the form to a client. One short word; VoiceOver adds 'Send to a client'. |
+| `forms.row.readOnly` | Read only | Só leitura | Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it. |
+| `forms.section.startTemplates` | Or start from a template | Ou comece por um modelo | Forms, with none of hers yet: title over the template cards. |
+| `forms.toSee.seeAll` | See all | Ver todas | Link beside 'To see' in Forms: opens the Clients list on the clients whose answers wait for her. |
+
+Changed: `formReview.answers.title` is now "Answers".
+
+Removed (no screen uses them): `formAnswers.all.count`, `formAnswers.empty.all`, `formLinks.ended`, `formLinks.waiting`, `formRemember.detail`, `formReview.answers.questionOptional`, `formReview.points.count`, `formSend.createLink`, `forms.archive.message`, `forms.archive.messageLinks`, `forms.archive.title`, `forms.page.links.none`, `forms.page.links.noneWaiting`, `forms.page.links.waiting`

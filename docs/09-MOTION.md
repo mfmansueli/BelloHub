@@ -206,3 +206,12 @@ Nothing new in the kit: every change is a `MotionChange` read through `MotionPol
 | Previous and Next on the writing page | `.motionSwap` | At once |
 | The floating bar (`FloatingDock`) | `.motionBar()` | It is simply there |
 | The mist of the form, dictation, saved, visit and reaction | `MistBackdrop`, the limits of 3.7 | Stands still |
+
+## Added 2026-12-04 (D163, delivery 2): the forms
+
+| Where | Motion | Reduce Motion |
+|---|---|---|
+| A question is added, moved or deleted in the builder | `.motionRows`, `.motionRow()` | Fades |
+| A check in the test, the score ring | `.fade`, `.number` | At once |
+| The seal at the end of the test | `SuccessSeal`, as on Saved | Stands still |
+| The floating bars and the mist of every forms page | `.motionBar()`, the limits of 3.7 | Stand still |
