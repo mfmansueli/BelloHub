@@ -62,6 +62,8 @@ function send(response: ServerResponse, status: number, body: unknown): void {
 
 type Json = Record<string, unknown>;
 
+const SLOW_PAGE_MS = 1_000;
+
 export interface MockServer {
   readonly server: Server;
   readonly api: MockApi;
@@ -179,6 +181,12 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return send(response, 200, { items: api.waitlist });
       case '/__test/requests':
         return send(response, 200, { items: api.rescheduleRequests });
+      // A next page that takes its time (page-leave.spec.ts): the browser stays on the page it is leaving meanwhile.
+      case '/__test/slow-page':
+        await new Promise((resolve) => setTimeout(resolve, SLOW_PAGE_MS));
+        response.writeHead(302, { Location: '/privacy', 'Cache-Control': 'no-store' });
+        response.end();
+        return;
       default:
         throw new MockError('NOT_FOUND');
     }
@@ -236,6 +244,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       }
     });
   });
+  // Node closes a quiet connection after 5 seconds; a browser that sends at that very moment loses the request ("The
+  // network connection was lost", WebKit on a busy Mac). Longer than a whole test, so it never happens inside one.
+  server.keepAliveTimeout = 120_000;
   await new Promise<void>((done) => server.listen(port, '127.0.0.1', done));
   return {
     server,

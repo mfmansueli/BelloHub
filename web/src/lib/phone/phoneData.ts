@@ -3,9 +3,12 @@
 
 import { PHONE_DATA_PATH } from '../../../phone-engine/generated/phoneIndex.generated';
 import type { CodeData } from '../../../phone-engine/src/engine';
+import { pageLeave } from '../pageLeave';
 
 /** `again`: the last try failed, so the browser's own copy is not trusted. */
 export async function fetchCodeData(code: string, again: boolean, fetchImpl: typeof fetch = fetch): Promise<unknown> {
+  const leaving = pageLeave();
+  if (leaving !== null) await leaving;
   const response = await fetchImpl(`${PHONE_DATA_PATH}${code}.json`, {
     credentials: 'omit',
     referrerPolicy: 'no-referrer',

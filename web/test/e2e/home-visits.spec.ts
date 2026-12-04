@@ -20,8 +20,19 @@ async function shot(page: Page, testInfo: TestInfo, name: string): Promise<void>
   await page.screenshot({ path: folder === undefined ? testInfo.outputPath(`${name}.png`) : join(folder, `${name}.png`), fullPage: true, animations: 'disabled' });
 }
 
+/**
+ * In a window as tall as the page. With the airier rows (D160) the first service starts under the sticky bar of a Pixel 7,
+ * and axe's target-size rule reads what the bar covers at this scroll position as too small (R2-01,
+ * display-settings.spec.ts). With nothing under the bar the rule still measures every target.
+ */
 async function scan(page: Page, label: string): Promise<void> {
+  const viewport = page.viewportSize();
+  if (viewport) {
+    const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, pageHeight + 200) });
+  }
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
+  if (viewport) await page.setViewportSize(viewport);
   expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`), `axe on ${label}`).toEqual([]);
 }
 
