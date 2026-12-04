@@ -48,15 +48,6 @@ struct HeroContrastTests {
         ("gradient end", UIColor(HeroPalette.gradientEnd))
     ]
 
-    @Test("The hero's filled button reads on its own fill and stands out from the surface")
-    func heroActionMeetsAA() {
-        #expect(ContrastRatio.between(UIColor(HeroPalette.onAction), UIColor(HeroPalette.action)) >= 4.5)
-        for point in Self.worstPoints {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.action), point.color)
-            #expect(ratio >= 3, "hero button on \(point.name) is \(ratio):1")
-        }
-    }
-
     @Test("What to be careful about reads on the hero's raised block")
     func heroAlertMeetsAA() {
         for text in [HeroPalette.alert, HeroPalette.ink, HeroPalette.ink2] {

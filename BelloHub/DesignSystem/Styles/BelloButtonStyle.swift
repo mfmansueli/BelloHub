@@ -12,7 +12,7 @@ import SwiftUI
 /// 1. **Primary** (`.belloPrimary`): prominent glass (`.glassProminent`) in `Palette.action` with the `onAction` label.
 ///    At most one per screen or sheet.
 /// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
-///    border. The hero's one main button (`.belloOnHeroPrimary`, no screen now) is the primary level in white (9A).
+///    border.
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
 ///    text only in `roseText`, for light actions (See all, Skip, Not now, links); red with `role: .destructive`, where
 ///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.
@@ -37,8 +37,6 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
         case link
         /// Secondary on the dark hero surface: neutral glass kept dark in both appearances, hero ink label.
         case onHero
-        /// The hero card's main button: prominent glass in the hero's white with a dark label.
-        case onHeroPrimary
         /// First step of a destructive action: neutral glass, red label.
         case destructive
         /// Final confirmation of a destructive action: prominent red glass, white label.
@@ -69,7 +67,6 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloLink: BelloButtonStyle { BelloButtonStyle(variant: .link) }
     static var belloQuietLink: BelloButtonStyle { BelloButtonStyle(variant: .link, isQuiet: true) }
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
-    static var belloOnHeroPrimary: BelloButtonStyle { BelloButtonStyle(variant: .onHeroPrimary) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
@@ -186,7 +183,7 @@ extension BelloButtonStyle {
         }
 
         private var isProminent: Bool {
-            variant == .primary || variant == .onHeroPrimary || variant == .destructiveConfirm
+            variant == .primary || variant == .destructiveConfirm
         }
 
         /// The tertiary text button keeps the 56 pt row it always had under a primary; the glass levels get their
@@ -228,7 +225,6 @@ extension BelloButtonStyle {
                     isOnMist ? Palette.roseDeepText : Palette.roseText
                 }
             case .onHero: HeroPalette.ink
-            case .onHeroPrimary: HeroPalette.onAction
             case .destructive: Palette.coralText
             case .destructiveConfirm: Palette.onDestructive
             }
@@ -237,7 +233,6 @@ extension BelloButtonStyle {
         private var prominentTint: Color {
             switch variant {
             case .destructiveConfirm: Palette.destructiveFill
-            case .onHeroPrimary: HeroPalette.action
             default: Palette.action
             }
         }
@@ -248,7 +243,6 @@ extension BelloButtonStyle {
             case .primary: Palette.action
             case .destructiveConfirm: Palette.destructiveFill
             case .onHero: HeroPalette.raised
-            case .onHeroPrimary: HeroPalette.action
             default: Palette.surface
             }
         }

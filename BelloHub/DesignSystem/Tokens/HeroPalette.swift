@@ -32,9 +32,6 @@ enum HeroPalette {
     static let alert = Color(hex: 0xFFD9D2)
     /// The clients' color (D158) on the hero, which is dark in both appearances: "Last time" and its bar.
     static let clients = Color(hex: 0xD2BBFF)
-    /// The one filled button on the hero (Home's Open) and its label.
-    static let action = Color(hex: 0xF4F4F3)
-    static let onAction = Color(hex: 0x141414)
     /// Quiet chips and secondary buttons on the hero (a lighter graphite).
     static let raised = Color(hex: 0x3A3A3A)
     /// The edge of a chip or a row on the hero: 3:1 over the surface and the glow at its peak (`HeroContrastTests`).
