@@ -66,17 +66,13 @@ struct PlanPeriodRow: View {
             : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.row))
     }
 
-    /// The name, and the saving's pill right after it while both fit on one line; under it otherwise.
+    /// The name, and the saving's pill right after it while both fit on one line; under it otherwise. A flow and not a
+    /// `ViewThatFits` of two stacks: the Dynamic Type audit reads text inside a `ViewThatFits` as text that does not
+    /// scale, and the same two views now simply wrap.
     private var titleLine: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.sm) {
-                name
-                pill
-            }
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                name
-                pill
-            }
+        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs) {
+            name
+            pill
         }
     }
 
@@ -88,11 +84,12 @@ struct PlanPeriodRow: View {
     @ViewBuilder
     private var pill: some View {
         if let saving {
+            // Whole at every size: no shrinking, which clipped "Economize € 29,89"; a pill wider than the row wraps.
             Text(verbatim: saving)
                 .font(Typography.caption)
                 .foregroundStyle(Palette.roseDeepText)
-                .lineLimit(1)
-                .minimumScaleFactor(PlanLayout.badgeMinimumScale)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, Spacing.sm)
                 .padding(.vertical, Spacing.xxs)
                 .background(Palette.roseWash, in: Capsule())

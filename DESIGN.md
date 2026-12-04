@@ -1059,7 +1059,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   - **Fitting:** `PlanLayout.Density` tightens the page from its measured height (compact: Plan under 700 pt, the
     sheet under 760; tight: under 620 / 640): smaller hero and icon, closer sections; the footer always stays above the
     tab bar (`PlanFitsUITests`). From the largest standard text size (xxxLarge) up, a row's price goes under its words,
-    so the saving pill keeps its whole amount; at the largest sizes the member card's header stacks.
+    so the saving pill keeps its whole amount; at the largest sizes the member card's header stacks. The pill never
+    shrinks its words: it sits beside "Annual" while both fit on the line and wraps under it otherwise (`FlowLayout`,
+    not a `ViewThatFits`, whose text the Dynamic Type audit reads as text that does not scale).
   - **Motion:** every effect is a cheap `Canvas` or transform on `AmbientTimeline` (stops after 60 s); Reduce
     Motion, Low Power Mode and UI tests make it all still (confetti and rays are not drawn).
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
@@ -1896,7 +1898,8 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   the section.
 - **Cover** (`ClientCover`): with a photo, the photo as wide as the screen up to its top edge, shaded at the bar and
   behind the words (`CoverPalette`, `CoverContrastTests`); dark melts it into the page, light ends it in rounded
-  corners. With none, her initials on `MistBackdrop`. A tap opens the photo menu. Under the name, one line
+  corners. With none, her initials on `MistBackdrop`, growing with the text size like every other word on the
+  page (a fixed size was read by the Dynamic Type audit as text that does not scale). A tap opens the photo menu. Under the name, one line
   (`ClientCoverLine`): today, else the next booking, else "Last time · Nov 12", which opens that visit (or the form when
   nothing is written), else "First time with you"; "Suggested return by …" on its own line; then the labels.
 - **Actions** (`RoundActionRow`): Book, Register, Message, Call. Orange is the next step. With a visit booked, Message is
