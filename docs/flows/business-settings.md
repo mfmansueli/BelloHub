@@ -432,12 +432,12 @@ Copy issues: none found.
 ### 7.3 Plan and paywall  (Plan/, Shared/Registration/)
 Reached from three doors (D178, `PlanDoor`): More, Plan; the paywall sheet from New client (Clients/Form/NewClientView.swift), Import (Clients/Import/ImportClientsFlowView.swift) and Booking request approval (Inbox/BookingRequest/BookingRequestContentView.swift); the forms (Forms/Sheets/FormsProSheet.swift).
 Purpose: choose, buy, restore or manage the one plan; at the 11th registration or a Pro form, unlock it.
-Next step shown: "Start Pro" (Plan/PlanContentView.swift) - ✅ 🔧 flow/plan-pro (D178)
+Next step shown: "Get Pro" (Plan/PlanContentView.swift) - ✅ 🔧 flow/plan-pro (D178)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Status line under "Bello Hub PRO" | none | yes | 🔧 D178 | One line per door: forms, limit used up, or her real count from More |
 | Annual / Monthly rows | selection | yes | 🔧 D178 | Annual first with "Save €29.89" from the store's own prices |
-| Start Pro | StoreKit purchase, then the welcome | yes | 🔧 D178 | The welcome shows once; Continue closes it (and the sheet) |
+| Get Pro | StoreKit purchase, then the welcome | yes | 🔧 D178 | The welcome shows once; Continue closes it (and the sheet) |
 | Restore | restore | yes | ✅ | Notices: restored / nothing to restore |
 | Manage subscription (member) | App Store subscriptions | yes | ✅ | In the member section under the card; Update payment in grace |
 | What Pro includes (member) | `PlanIncludedSheet` | yes | 🔧 D178 | |
