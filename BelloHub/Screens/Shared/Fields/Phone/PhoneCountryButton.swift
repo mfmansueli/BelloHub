@@ -21,13 +21,7 @@ struct PhoneCountryButton: View {
     var body: some View {
         Button { showsList = true } label: {
             HStack(spacing: Spacing.xs) {
-                if let country = value.country, value.callingCode != nil {
-                    // Decoration: the button's value says the country's name. The system still exposes a button's
-                    // texts on their own, and a flag would be read by its Unicode name.
-                    Text(verbatim: CountryFlag.emoji(country)).font(Typography.body)
-                        .accessibilityHidden(true)
-                }
-                code.font(Typography.bodyStrong).fixedSize()
+                code.fixedSize()
                 Image(icon: .chevronDown).iconFont(11, weight: .semibold)
             }
             .foregroundStyle(Palette.ink)
@@ -49,10 +43,20 @@ struct PhoneCountryButton: View {
         }
     }
 
+    /// The flag and the code as one text ("🇺🇸 +1"), read "+1". The system exposes the texts inside a button to
+    /// accessibility on their own, even a hidden one, and a flag alone would be read by its emoji name; the button's
+    /// value already names the country. The code is isolated so "+1" keeps its order in Arabic, and read without the
+    /// marks.
     private var code: Text {
-        guard let code = value.callingCode else { return Text("phone.country.title") }
-        // Isolated so "+1" keeps its order in Arabic; read without the marks.
-        return Text(verbatim: BidiIsolate.wrapLeftToRight("+\(code)")).accessibilityLabel(Text(verbatim: "+\(code)"))
+        guard let code = value.callingCode else { return Text("phone.country.title").font(Typography.bodyStrong) }
+        var shown = AttributedString(BidiIsolate.wrapLeftToRight("+\(code)"))
+        shown.font = Typography.bodyStrong
+        if let country = value.country {
+            var flag = AttributedString("\(CountryFlag.emoji(country)) ")
+            flag.font = Typography.body
+            shown = flag + shown
+        }
+        return Text(shown).accessibilityLabel(Text(verbatim: "+\(code)"))
     }
 
     private var spokenValue: Text {
