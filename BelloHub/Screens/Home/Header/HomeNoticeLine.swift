@@ -5,12 +5,16 @@
 
 import SwiftUI
 
-/// The one notice under the greeting (D125): the one that weighs most, with "+2" for the rest. Nothing on a quiet day.
+/// The one notice under the greeting (D125, D162): the one that weighs most, with "+2" for the rest, which opens them.
+/// The page offer is one of them, so Home never shows it beside a time-zone line (IN-10). Nothing on a quiet day.
 struct HomeNoticeLine: View {
     let hoursFailed: Bool
+    /// The page offer's step while her page is not online yet (`HomeOffer.pageStep`).
+    let page: HomePageOffer.Step?
     let formatters: Formatters
     let now: Date
     let onRetry: () -> Void
+    let onGoOnline: () -> Void
     let onOpenBookingPage: () -> Void
 
     @Environment(ProfileService.self) private var profile
@@ -21,7 +25,8 @@ struct HomeNoticeLine: View {
     var body: some View {
         let notices = HomeNotices.ordered(
             sync: SyncNotice.current(inbox: inbox, publishing: publishing), hoursFailed: hoursFailed,
-            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil
+            showsTimeZone: timeZone?.mismatch(businessZoneID: profile.profile?.timeZoneID, now: now) != nil,
+            page: page
         )
         if !notices.isEmpty {
             NoticeStack(notices: notices, identifier: "home.notices", showsCountAtEnd: true) { notice in
@@ -34,6 +39,8 @@ struct HomeNoticeLine: View {
                         text: Text("home.hoursError"), tone: .attention, actionTitle: Text("scheduling.tryAgain"),
                         identifier: "home.hoursError", action: onRetry
                     )
+                case .page(let step):
+                    HomePageOfflineCard(step: step, onGoOnline: onGoOnline, onOpenBookingPage: onOpenBookingPage)
                 case .sync(let sync):
                     SyncNoticeLine(notice: sync, onOpenBookingPage: onOpenBookingPage)
                 }

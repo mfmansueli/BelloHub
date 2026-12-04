@@ -15,7 +15,7 @@ import Testing
 struct BelloButtonStyleTests {
     private static let levels: [BelloButtonStyle] = [
         .belloPrimary, .belloSecondary, .belloTertiary, .belloLink, .belloOnHero,
-        .belloDestructive, .belloDestructiveConfirm
+        .belloDestructive, .belloDestructiveConfirm, .belloCompactSecondary, .belloCompactDestructive
     ]
 
     private func makeButton(
@@ -67,6 +67,13 @@ struct BelloButtonStyleTests {
             #expect(long.width <= 320, "\(style.variant) grew to \(long.width) pt")
             #expect(long.height > short.height, "\(style.variant) did not wrap (\(long.height) pt)")
         }
+    }
+
+    @Test("The small glass takes less width than the regular one for the same words, so three fit in a row")
+    func compactIsNarrower() {
+        let regular = size(of: makeButton(.belloSecondary, title: "Completed").fixedSize()).width
+        let compact = size(of: makeButton(.belloCompactSecondary, title: "Completed").fixedSize()).width
+        #expect(compact < regular, "small is \(compact) pt, regular \(regular) pt")
     }
 
     @Test("A chip keeps 44 pt, and 56 pt at the glove size")

@@ -19,7 +19,11 @@ final class FollowUpsToastUITests: XCTestCase {
         app.scrollToAndTap(prefix: "home.reachOut.open")
         XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 5), "the queue did not open")
 
-        let menu = app.elements(prefix: "followUps.menu.").firstMatch
+        // A reminder's menu and an unfinished visit's have no Later: the first menu that can set a row aside.
+        let menu = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH 'followUps.menu.' AND NOT identifier BEGINSWITH 'followUps.menu.reminder:'"
+                + " AND NOT identifier BEGINSWITH 'followUps.menu.visit:'"
+        )).firstMatch
         try XCTSkipUnless(menu.waitToExist(timeout: 5), "the seed has no suggestion that can be set aside")
         let occurrence = String(menu.identifier.dropFirst("followUps.menu.".count))
         app.bringIntoView(menu)

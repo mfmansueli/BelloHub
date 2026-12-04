@@ -40,7 +40,20 @@ enum FollowUpAction: Equatable, Sendable {
         }
     }
 
-    /// "Book" next to the message, for the reasons that end in a new visit.
+    /// Whether the row has its ⋯ menu: something in it besides the main button ("I sent it", "Book", "Open
+    /// appointment", "Finish closing", "Later" and "Dismiss"). A reaction note has nothing more to offer.
+    static func hasMenu(_ item: FollowUpItem) -> Bool {
+        offersMarkSent(item) || offersBooking(item) || openableVisit(item) != nil || item.kind == .unfinishedVisit
+            || item.kind.canBeSetAside
+    }
+
+    /// "Open appointment" in a reminder's menu: the visit it is about, so the reminder row has its ⋯ like every other
+    /// row (canvas inicio-2026-12) even before a chat was opened.
+    static func openableVisit(_ item: FollowUpItem) -> UUID? {
+        item.kind == .reminder ? item.appointmentID : nil
+    }
+
+    /// "Book" in the ⋯ menu, for the reasons that end in a new visit.
     static func offersBooking(_ item: FollowUpItem) -> Bool {
         item.kind == .returnDue || item.kind == .notBack
     }
