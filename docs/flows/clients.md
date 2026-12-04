@@ -218,17 +218,17 @@ Copy issues: title "Client knowledge"; `clientKnowledge.allergies.footer` says "
 ### 4.5 Health and consents  (`Health/ClientHealthView.swift`, `ClientHealthContentView.swift`, `ClientHealthViewModel.swift`)
 Reached from: a health form in Documents or History, the record's news line, the appointment.
 Purpose: keep her own health form and consent papers (D55, D60), read what the client sent, log patch tests.
-Next step shown: none primary; three "+ Add" rows (health form, consent, patch test) - 🟡 (on a first visit the next step is "photograph the signed form", which is the second button inside a sheet)
+Next step shown: none primary; "Add" in the title of each of the three parts (D170) - 🟡 (on a first visit the next step is "photograph the signed form", which is the second button inside a sheet)
 Taps from Home / appointment / client: 5 / 4 / 2 (Documents, Manage)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Health forms: "Add health form" (`ConsentsCard.swift:101-115`, `ClientHealthContentView.swift:105-117`) | record sheet as kind health form | yes | ✅ | |
+| Health forms: Add in the title (`Cards/ConsentsCard.swift`) | record sheet as kind health form | yes | ✅ | |
 | Review line (`Components/HealthReviewLine.swift`) | text only | partly | 🟡 | "Review due" has no action next to it (add a new form) |
 | Health form / consent row (`Rows/ConsentRecordRow.swift`) | record sheet in edit mode | yes | ✅ | |
-| Answers section (`Cards/HealthHistoryCard.swift`) | the form asked for, else the latest, read-only; a menu picks among several | partly | 🟡 | 🔧 841d513a made every form readable (CLI-08) and dd5f89b6 renamed the heading "Health form answers" (CLI-25); left: no "Add allergy" from an answer (wave 5 AL-02) |
-| Minor notice (`HealthHistoryCard.swift:18-21`) | text: "Note their consent in the Consents list" | partly | 🟡 | No button to add the guardian consent right there |
-| Consents: "Add consent" (`ClientHealthContentView.swift:127-132`) | record sheet, kind treatment | yes | ✅ | |
-| Patch test log: "Record patch test" (`Cards/PatchTestCard.swift:63-77`) | Patch test sheet | yes | ✅ | |
+| Answers section (`Components/HealthAnswersLine.swift`, a line of dots since D170) | the form asked for, else the latest, read-only; a menu picks among several | partly | 🟡 | 🔧 841d513a made every form readable (CLI-08) and dd5f89b6 renamed the heading "Health form answers" (CLI-25); left: no "Add allergy" from an answer (wave 5 AL-02) |
+| Minor notice (`HealthAnswersLine.swift`) | text: "Note their consent in the Consents list" | partly | 🟡 | No button to add the guardian consent right there |
+| Consents: Add in the title | record sheet, kind treatment | yes | ✅ | |
+| Patch test log: Add in the title (`Cards/PatchTestCard.swift`) | Patch test sheet | yes | ✅ | |
 | Patch test row (`Rows/PatchTestRow.swift`) | Patch test sheet in edit mode | yes | 🔧 30a3fdc, 8006723 | A saved test opens to be changed, for example the result read 48 h later, and a new one starts with no result chosen; there is no delete (CLI-05) |
 | "Send health form" (record menu, D62-6) | client message sheet, the client's own form link (`ClientLinkService.formLink`) | yes | ✅ | 🔧 6346e625; with no link from a booking-page visit the sheet says so and sends nothing |
 States: loading skeleton ✅ · load error with Try again (`:79-99`) ✅ · empty lines per folder ✅ · sheet error kept above the content ✅.

@@ -16,30 +16,8 @@ struct HealthStringsTests {
         String(localized: resource.localized(in: Locale(identifier: localeID)))
     }
 
-    private func patchCount(_ count: Int, in localeID: String) -> String {
-        resolve(LocalizedStringResource("health.patch.count", defaultValue: "\(count) records"), in: localeID)
-    }
-
     private func months(_ count: Int, in localeID: String) -> String {
         resolve(LocalizedStringResource("formTemplates.months", defaultValue: "\(count) months"), in: localeID)
-    }
-
-    @Test("The number of patch tests uses each language's plural")
-    func patchCounts() {
-        #expect(patchCount(1, in: "en") == "1 record" && patchCount(2, in: "en") == "2 records")
-        #expect(patchCount(1, in: "pt-PT") == "1 registo" && patchCount(3, in: "pt-PT") == "3 registos")
-        #expect(patchCount(1, in: "fr") == "1 enregistrement" && patchCount(5, in: "fr") == "5 enregistrements")
-        #expect(patchCount(4, in: "id") == "4 catatan")
-    }
-
-    @Test("Arabic uses all six forms for the number of records")
-    func arabicRecords() {
-        #expect(patchCount(0, in: "ar") == "لا سجلات")
-        #expect(patchCount(1, in: "ar") == "سجل واحد")
-        #expect(patchCount(2, in: "ar") == "سجلان")
-        #expect(patchCount(3, in: "ar") == "3 سجلات")
-        #expect(patchCount(11, in: "ar") == "11 سجلًا")
-        #expect(patchCount(100, in: "ar") == "100 سجل")
     }
 
     @Test("The review periods read as months in the plural of each language", arguments: [3, 6, 12, 24])

@@ -103,7 +103,7 @@ Taps from Home / appointment / client: 1 + choices / - / 2 (profile menu > Book)
 | Service chips | selects (`:153`) | yes | ✅ | prefill falls back to the first active service (`NewAppointmentViewModel.swift:194`) |
 | "No active services. Switch one on in Services." | 6.1 Services sheet, then back here | yes | 🔧 dadc9ba | A button opens Services; on return the sheet reloads, so a service switched on can be booked at once (WORK-05) |
 | Add-on toggles | duration (`:190`) | yes | ✅ | shown only when she offers add-ons |
-| Guests: Add a guest / name / remove | back-to-back guests (`NewAppointmentGuestsSection.swift:21-48`) | yes | 🟡 | always shown, even to a professional who never books guests: one more section to scroll past |
+| Guests: Add a guest / name / remove | back-to-back guests (`NewAppointmentGuestRows.swift`) | yes | 🔧 D170 | the last rows of the card, no section of their own; with none there is only the row that adds one |
 | Date chips, date picker, time chips, "Show all times", "Another time" | day and start (`Calendar/Shared/SchedulingTimeSection.swift:53-132`) | yes | ✅ | |
 | "Next day" under "No free times this day" (date-picker mode) | the next day, time cleared (`SchedulingTimeSection.swift` `nextDayButton`) | yes | ✅ w5-qa4 | late in the evening today has no time left; one tap instead of the date picker |
 | Warnings (overlap, buffer, hours, day off, block, past, health form, patch test, cancels often) | inline notices (`Calendar/Shared/SchedulingWarningsView.swift`) | informs | 🟡 | text only: "No health form on record" and "No patch test on record" have no "Send the form" / "Message her" button (CA-12); 🔧 6346e625, e8d5f1b7 did Send health form and the consent / patch-test step on Appointment and Before you start (WORK-15); left: these New appointment warnings stay text only |
@@ -175,6 +175,7 @@ Taps from Home / appointment / client: 2 / 1 / -
 | "Message X on WhatsApp" toggle (on by default) | shows a Message button on the done screen (`:177-188`, `RescheduleViewModel.swift:34`) | yes | 🔧 c2afa701 | a switch that only reveals a later button; the done screen could always offer Message (w4-work: toggle removed; done always offers Message) |
 | Confirm | moves, published or sent to the server for link visits (`:195`) | yes | 🔧 | 51dd3d9: closed visits show "This appointment is closed" (`:68`) |
 | Occupied time | button reads "Choose another time" but is disabled (`:198, 205`) | no | 🔧 c2afa701 | CA-14 open; New appointment scrolls instead (w4-work: "Choose another time" scrolls back to the times) |
+| The visit on top (`RescheduleVisitHeader.swift`) | informs: client, service, when it is now | yes | ✅ D170 | face and name as at the top of a booking |
 | Done: Message the client / Back to calendar | 3.6 Message / dismiss (`:121, 127`) | yes | 🔧 c2afa701 | "Back to calendar" also when opened from the appointment; no "Open appointment" (CA-14) (w4-work: done offers Message first, then Done) |
 States: loading - skeletons (`:55`); not found - empty state (`:81`); error - Try again (`:78`); closed - notice (`:68`); save error - inline (`:192`); done - "Moved." + time.
 Friction: two steps to tell the client (toggle, then button, then the message sheet, then WhatsApp).

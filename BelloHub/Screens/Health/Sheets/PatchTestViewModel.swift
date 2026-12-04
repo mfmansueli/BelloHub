@@ -17,7 +17,7 @@ final class PatchTestViewModel: Identifiable {
     private(set) var errorMessage: String?
     private(set) var didSave = false
 
-    private let clientID: UUID
+    let clientID: UUID
     private let toasts: ToastService?
     /// The draft as the sheet opened, so Close asks before dropping what she typed (C40).
     private let initialDraft: PatchTestDraft

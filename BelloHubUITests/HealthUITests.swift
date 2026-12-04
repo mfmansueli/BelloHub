@@ -21,7 +21,7 @@ final class HealthUITests: XCTestCase {
 
         // An empty folder, and no questionnaire to fill in the app (D60).
         XCTAssertTrue(app.buttons["health.addFormButton"].waitToExist(timeout: 20))
-        XCTAssertTrue(app.staticTexts["health.forms.empty"].exists)
+        assertEmptyFolderWithAddInItsTitle(app)
         XCTAssertFalse(app.buttons["health.fillButton"].exists, "the app asks no health question (D60)")
         XCTAssertFalse(app.element(withPrefix: "health.answer.").exists)
         app.tapButton("health.addFormButton")
@@ -143,6 +143,18 @@ final class HealthUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// D170: Add is in the title of the folder, above its words, as in every list.
+    private func assertEmptyFolderWithAddInItsTitle(
+        _ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        let empty = app.staticTexts["health.forms.empty"]
+        XCTAssertTrue(empty.exists, file: file, line: line)
+        XCTAssertLessThan(
+            app.buttons["health.addFormButton"].frame.minY, empty.frame.minY, "Add is not in the title",
+            file: file, line: line
+        )
+    }
 
     /// The kind row (a native menu, D108) names the chosen kind in its label or value.
     private func assertKind(

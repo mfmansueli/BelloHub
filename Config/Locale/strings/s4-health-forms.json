@@ -470,61 +470,6 @@
    "لا توجد موافقات بعد. يمكن إضافة ما وقّعه العميل معك على الورق."
   ],
   [
-   "health.patch.count",
-   "Number of patch tests in the log",
-   {
-    "one": "%lld record",
-    "other": "%lld records"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registo",
-    "other": "%lld registos"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registrazione",
-    "other": "%lld registrazioni"
-   },
-   {
-    "one": "%lld enregistrement",
-    "other": "%lld enregistrements"
-   },
-   {
-    "one": "%lld Eintrag",
-    "other": "%lld Einträge"
-   },
-   {
-    "one": "%lld kayıt",
-    "other": "%lld kayıt"
-   },
-   {
-    "other": "%lld catatan"
-   },
-   {
-    "one": "%lld रिकॉर्ड",
-    "other": "%lld रिकॉर्ड"
-   },
-   {
-    "zero": "لا سجلات",
-    "one": "سجل واحد",
-    "two": "سجلان",
-    "few": "%lld سجلات",
-    "many": "%lld سجلًا",
-    "other": "%lld سجل"
-   }
-  ],
-  [
    "health.patch.empty",
    "Shown when the patch test log is empty",
    "No patch tests yet.",
@@ -1074,61 +1019,6 @@
    "Tambah persetujuan",
    "सहमति जोड़ें",
    "إضافة موافقة"
-  ],
-  [
-   "health.consent.count",
-   "Count of consent records in the section header. Plural.",
-   {
-    "one": "%lld record",
-    "other": "%lld records"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registo",
-    "other": "%lld registos"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld voce",
-    "other": "%lld voci"
-   },
-   {
-    "one": "%lld enregistrement",
-    "other": "%lld enregistrements"
-   },
-   {
-    "one": "%lld Eintrag",
-    "other": "%lld Einträge"
-   },
-   {
-    "one": "%lld kayıt",
-    "other": "%lld kayıt"
-   },
-   {
-    "other": "%lld catatan"
-   },
-   {
-    "one": "%lld रिकॉर्ड",
-    "other": "%lld रिकॉर्ड"
-   },
-   {
-    "zero": "لا سجلات",
-    "one": "سجل واحد",
-    "two": "سجلان",
-    "few": "%lld سجلات",
-    "many": "%lld سجلًا",
-    "other": "%lld سجل"
-   }
   ],
   [
    "health.consent.status.signed",

@@ -106,13 +106,13 @@ Questions are switches (yes or no, approved), review time a menu. Mist and float
 ## Checklist
 
 - [x] Every control above read in the code and placed
-- [ ] 1 New appointment
-- [ ] 2 Reschedule
-- [ ] 3 Edit appointment
-- [ ] 4 Block time
-- [ ] 5 Suggest and offer a time
-- [ ] 6 to 8 Health pages
-- [ ] DESIGN.md, docs/flows, tests, with each part
+- [x] 1 New appointment
+- [x] 2 Reschedule
+- [x] 3 Edit appointment
+- [x] 4 Block time
+- [x] 5 Suggest and offer a time
+- [x] 6 to 8 Health pages
+- [x] DESIGN.md, docs/flows, tests, with each part
 - [ ] Look at each screen on the mist: light, dark, Increase Contrast, right to left, the largest text
 
 Words: none changed, none drafted.

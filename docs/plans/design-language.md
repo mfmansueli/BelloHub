@@ -20,4 +20,4 @@ Approved as "the level of design I wanted for the app from the start". It starts
 | People | Face or initials on a two-color gradient (D159); rows with air (D160). |
 | Every state | Loading, error, offline, no Pro, locked, first time, long text, light, large text, right to left: drawn before built. |
 
-Not yet in this language: new booking, health form pages, camera and posts.
+Not in this language: camera and posts, which stay as approved on 2026-12-01.

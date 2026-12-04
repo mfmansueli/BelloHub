@@ -68,8 +68,8 @@ struct ConsentRecordSheet: View {
             )
         }
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
-        .background(Palette.bg)
+        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
+        .onClientMist(viewModel.clientID)
         .systemFullScreenCover(isPresented: $isScanning) {
             DocumentScannerSheet { pages in
                 isScanning = false
@@ -119,6 +119,7 @@ struct ConsentRecordSheet: View {
         .accessibilityIdentifier("consent.kindPicker")
         .padding(.horizontal, Spacing.md)
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
     }
 
     /// The switch and, while it is on, the day. The whole card is the native toggle, so VoiceOver finds one switch.
@@ -129,6 +130,7 @@ struct ConsentRecordSheet: View {
                 isOn: $viewModel.draft.isSigned, identifier: "consent.signedToggle"
             )
             .belloCard()
+            .environment(\.isOnMist, false)
             if viewModel.draft.isSigned {
                 DateFieldRow(
                     title: Text("consent.date").font(Typography.metaStrong).foregroundStyle(Palette.ink2),
@@ -196,6 +198,7 @@ struct ConsentRecordSheet: View {
                 )
             }
             .belloCard(cornerRadius: Radius.tile)
+            .environment(\.isOnMist, false)
         }
     }
 
@@ -216,23 +219,22 @@ struct ConsentRecordSheet: View {
     }
 
     private var saveBar: some View {
-        VStack(spacing: Spacing.sm) {
-            // Level 3 (D125): a save that failed sits on a card next to the button that failed.
-            if let message = viewModel.errorMessage {
-                ErrorNotice(message: message)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("consent.error")
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                // Level 3 (D125): a save that failed sits on a card next to the button that failed.
+                if let message = viewModel.errorMessage {
+                    ErrorNotice(message: message)
+                        .accessibilityAddTraits(.updatesFrequently)
+                        .accessibilityIdentifier("consent.error")
+                }
+                Button { viewModel.save() } label: { Text("health.save") }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSaving)
+                    // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
+                    .disabled(!viewModel.canSave && !viewModel.isSaving)
+                    .accessibilityIdentifier("consent.saveButton")
             }
-            Button { viewModel.save() } label: { Text("health.save") }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
-            .disabled(!viewModel.canSave && !viewModel.isSaving)
-            .accessibilityIdentifier("consent.saveButton")
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
     }
 
     // MARK: - Private
