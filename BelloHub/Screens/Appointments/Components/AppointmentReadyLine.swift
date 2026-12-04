@@ -7,8 +7,8 @@ import SwiftUI
 
 /// Getting ready for a visit, on one line of dots, while it still holds its time (D127, D166): the reminder, her photo
 /// reminder for the service, the pre-visit checks with their own steps (`PreVisitLines`) and the signed consent, which
-/// opens the client's Documents (D172). Amber words, sign and dot ask for her; a gray dot only says. With nothing to say
-/// it is not there (9E, 9F). It informs and never blocks (D16). Her allergies, sensitivities and important note are
+/// opens the client's Documents (D172). Amber words, sign and dot ask for her; a gray dot only says. With nothing to
+/// say it is not there (9E, 9F). It informs and never blocks (D16). Her allergies, sensitivities and important note are
 /// above it, in the summary.
 struct AppointmentReadyLine: View {
     let reminder: AppointmentReminder
