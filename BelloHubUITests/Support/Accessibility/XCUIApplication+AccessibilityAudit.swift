@@ -25,8 +25,10 @@ extension XCUIApplication {
             let kind = AuditIssueKind(issue.auditType)
             let element = issue.element.map { AuditedElement(element: $0) }
             let detail = issue.detailedDescription
+            // The short description says how much ("partially unsupported" or "unsupported"); the long one does not.
             let dismissed = AuditIssueFilter.dismissal(
-                kind: kind, element: element, detail: detail, screen: screen, geometry: geometry
+                kind: kind, element: element, detail: "\(issue.compactDescription): \(detail)", screen: screen,
+                geometry: geometry
             )
             guard dismissed == nil else { return true }
             if let element, options.exceptions.ignores(kind, element) { return true }

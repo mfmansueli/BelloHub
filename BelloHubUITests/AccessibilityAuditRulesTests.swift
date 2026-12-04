@@ -193,6 +193,27 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertNil(dismissal(.dynamicType, word))
     }
 
+    func testASegmentOfAOneRowChoiceMayHoldItsSize() {
+        var withGrid = geometry
+        withGrid.segmentGrids = [CGRect(x: 22, y: 440, width: 358, height: 64)]
+        let segment = makeElement(label: "Histórico", frame: CGRect(x: 22, y: 451, width: 89, height: 44))
+        XCTAssertNotNil(dismissal(.dynamicType, segment, geometry: withGrid))
+        XCTAssertNil(dismissal(.clipped, segment, geometry: withGrid), "a word cut in its segment still fails")
+        let below = makeElement(label: "Glow Facial", frame: CGRect(x: 90, y: 560, width: 92, height: 22))
+        XCTAssertNil(dismissal(.dynamicType, below, geometry: withGrid))
+    }
+
+    func testARowOfANativeListPushedOffWhileTheTextGrowsIsTheAuditsButAFixedSizeIsNot() {
+        var withList = geometry
+        withList.lists = [CGRect(x: 0, y: 108, width: 402, height: 682)]
+        let header = makeElement(label: "Options", frame: CGRect(x: 16, y: 663, width: 370, height: 28))
+        let partly = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
+        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
+        XCTAssertNotNil(dismissal(.dynamicType, header, detail: partly, geometry: withList))
+        XCTAssertNil(dismissal(.dynamicType, header, detail: fixed, geometry: withList))
+        XCTAssertNil(dismissal(.dynamicType, header, detail: partly), "outside a list it is the app's")
+    }
+
     func testAScreenWithoutTraitsCannotBeCheckedForAHeading() {
         XCTAssertNil(LabelSweep.hasHeader([makeElement(label: "Today")]))
         var heading = makeElement(label: "Today")
@@ -263,11 +284,12 @@ final class AccessibilityAuditRulesTests: XCTestCase {
     }
 
     private func dismissal(
-        _ kind: AuditIssueKind, _ element: AuditedElement, detail: String = "", locale: String = "en"
+        _ kind: AuditIssueKind, _ element: AuditedElement, detail: String = "", locale: String = "en",
+        geometry: AuditGeometry? = nil
     ) -> String? {
         AuditIssueFilter.dismissal(
             kind: kind, element: element, detail: detail,
-            screen: AuditScreen(locale: locale, largestText: false, name: "home"), geometry: geometry
+            screen: AuditScreen(locale: locale, largestText: false, name: "home"), geometry: geometry ?? self.geometry
         )
     }
 }
