@@ -104,7 +104,7 @@ struct FormReviewResults: View {
             return comparison.indicators.contains { $0.id == result.id }
                 ? FormsWording.comparisonSummary(comparison, locale: locale) : nil
         }
-        let day = formatters.recentDay(comparison.previousDate, now: Date(), midSentence: true)
+        let day = formatters.recentDate(comparison.previousDate, now: Date())
         return FormsWording.scoreChange(compared.points - compared.previousPoints, since: day, locale: locale)
     }
 
