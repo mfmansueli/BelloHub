@@ -2463,7 +2463,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   with " · " is `Text(spoken:locale:)` (or `Text(verbatim:spokenAs:locale:)` when the spoken parts differ, such as a
   wide duration; `Screens/Shared/Accessibility/Text+Spoken.swift`): it shows the dot and reads the clean label, so a
   combined card reads clean too. The audit fails on "·" and isolate marks in a label (`label.separator`,
-  `label.isolateMarks`) except on the screens listed as V-01..V-04 in docs/plans/accessibility-findings.md.
+  `label.isolateMarks`), on every screen. A navigation title takes `LocalizedStringResource.barTitle(in:)`: the bar
+  ignores a spoken label. SwiftLint `dotted_verbatim_text` stops a new `Text(verbatim:)` with a dot.
 - **VoiceOver rotors (w5-axv, accessibility-excellence §3 item 1)**: `View.rotors(_:in:locale:)` with
   `View.rotorStop(_:)` on each target (`Screens/Shared/Accessibility/`); the entries come from pure builders in each
   feature's `Support/`. Calendar day: **Appointments** and **Free slots** (the day's free stretches from now on, stops on
