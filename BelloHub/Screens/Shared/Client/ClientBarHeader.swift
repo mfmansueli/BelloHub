@@ -1,18 +1,23 @@
 //
-//  VisitNavClient.swift
+//  ClientBarHeader.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// Who the visit is for, in the bar of "Register visit" (D172): her small face and name, and under them what to be
-/// careful about in coral, one line cut at the end. It replaces the big header and the thin one that came while
-/// scrolling, so the allergy never leaves the screen and the choices get the room (canvas registrar-compacto-2026-12).
-/// VoiceOver reads the whole alert; a touch opens About, read only, over the draft.
-struct VisitNavClient: View {
+/// The client a screen is about, in its system bar (D172, D175): her small face and name, and under them what to be
+/// careful about in coral, one line cut at the end. "Register visit" shows it from the start; the client record shows
+/// it once its top has folded away. The allergy never leaves the screen, and the page keeps the room a big header
+/// would take (canvases registrar-compacto-2026-12, ficha-abas-2026-12). VoiceOver reads the whole alert; a touch
+/// opens About (read only over a visit draft, the About tab on the record).
+struct ClientBarHeader: View {
     let client: Client
     /// The allergies and sensitivities; nil when there are none.
     let alert: String?
+    /// On the button; the name inside it carries `<identifier>.name`.
+    let identifier: String
+    /// What a touch opens, for VoiceOver.
+    let hint: LocalizedStringKey
     let onOpen: () -> Void
 
     @Environment(\.locale) private var locale
@@ -22,7 +27,7 @@ struct VisitNavClient: View {
     var body: some View {
         Button(action: onOpen) {
             VStack(spacing: 0) {
-                ClientBarName(client: client, identifier: "visitForm.navClient.name", faceSize: Self.face)
+                ClientBarName(client: client, identifier: "\(identifier).name", faceSize: Self.face)
                 if let alert { alertLine(alert) }
             }
             .frame(minHeight: Spacing.touchTarget)
@@ -33,11 +38,11 @@ struct VisitNavClient: View {
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: SpokenLabel.join([client.name, alert], locale: locale)))
-        .accessibilityHint(Text("clientRecord.about.readOnly"))
+        .accessibilityHint(Text(hint))
         .accessibilityShowsLargeContentViewer {
             Text(verbatim: [client.name, alert].compactMap { $0 }.joined(separator: "\n"))
         }
-        .accessibilityIdentifier("visitForm.navClient")
+        .accessibilityIdentifier(identifier)
     }
 
     private func alertLine(_ alert: String) -> some View {
@@ -56,8 +61,9 @@ struct VisitNavClient: View {
         Color.clear
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    VisitNavClient(
-                        client: Client(name: "Ana Costa", createdAt: Date()), alert: "Allergies: fragrance, latex"
+                    ClientBarHeader(
+                        client: Client(name: "Ana Costa", createdAt: Date()), alert: "Allergies: fragrance, latex",
+                        identifier: "preview.navClient", hint: "clientRecord.about.readOnly"
                     ) {}
                 }
             }

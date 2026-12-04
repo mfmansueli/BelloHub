@@ -8,7 +8,8 @@ import SwiftUI
 /// 4.1 Client record: the center of following a client (D161). The cover (her photo or her initials on the mist, the
 /// one line that matters now, her labels); the round actions Book, Register, Message and Call with the day's next step
 /// in orange (`ClientRecordNextStep`, CLI-20); at most two notices; then History (one timeline, open by default),
-/// Photos, About and Documents. Export, reactions, plans and editing sit in the actions menu.
+/// Photos, About and Documents. A tap on a tab folds the top away and parks the tabs under the bar, the same place for
+/// every tab (D175). Message, Call, export, reactions, plans and editing sit in the actions menu.
 struct ClientProfileView: View {
     let onOpen: (ClientsRoute) -> Void
     /// Pushes a record screen (the visit details) on the tab's stack. Defaults to nothing so a preview needs none.
@@ -43,18 +44,24 @@ struct ClientProfileView: View {
     @Environment(FormsService.self) var formsService: FormsService?
     @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.motionPolicy) private var motionPolicy
     /// Who has a photo, for the cover; nil in previews.
     @Environment(AvatarPhotoService.self) var photos: AvatarPhotoService?
-    /// The bar takes her small photo, her name and Register once the cover has left the screen (C8).
+    /// The bar takes her small photo, her name, her allergy and Register once the cover has left the screen (C8, D175).
     @State var isCoverVisible = true
     /// The section on screen has nothing in it, so it sits on the mist (E1).
     @State var isPartEmpty = false
     /// The bar's height plus how far she pulls the page down: the cover's photo reaches the top edge behind both.
     @State var coverReach: CGFloat = 0
-    /// The height a section needs so its switcher can reach the top of the screen, also with little in it (14N).
-    @State private var sectionHeight: CGFloat = 0
+    /// The page between the bars and the tab picker's own height: every tab is at least the page under the parked
+    /// picker, so a tap on any tab parks it at the same place (D175, `RecordTabFold`).
+    @State private var visibleHeight: CGFloat = 0
+    @State private var pickerHeight: CGFloat = 0
     private static let sectionsID = "clientProfile.sections"
+    /// The parked picker stays this far under the bar, clear of its soft edge.
+    private static let pickerGap = Spacing.sm
+    private static let sectionSpacing = Spacing.md
+    private static let pageBottom = Spacing.xl
     /// How much of the cover still on screen counts as showing the name.
     private static let coverShare = 0.35
 
@@ -176,21 +183,22 @@ struct ClientProfileView: View {
                 // Outside the stagger: a rising cover would show the page above its photo.
                 cover(snapshot, now: now)
                     .onScrollVisibilityChange(threshold: Self.coverShare) { isCoverVisible = $0 }
-                StaggeredStack(spacing: Spacing.md) {
+                StaggeredStack(spacing: Self.sectionSpacing) {
                     coverActions(snapshot)
                     coverNotices(snapshot, now: now)
                     // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
                     ClientRecordSectionPicker(selection: $viewModel.section)
-                        .padding(.top, Spacing.sm)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pickerHeight = $0 }
+                        .padding(.top, Self.pickerGap)
                         .id(Self.sectionsID)
-                        .padding(.top, -Spacing.sm)
+                        .padding(.top, -Self.pickerGap)
                     section(snapshot, now: now)
                         .motionSwap(viewModel.section)
-                        .frame(minHeight: viewModel.section == .history ? nil : sectionHeight, alignment: .top)
+                        .frame(minHeight: tabMinHeight, alignment: .top)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.top, Spacing.sm)
-                .padding(.bottom, Spacing.xl)
+                .padding(.bottom, Self.pageBottom)
             }
             .refreshable { await viewModel.refreshAsync() }
             .accessibilityIdentifier("clientProfile.overview")
@@ -200,18 +208,29 @@ struct ClientProfileView: View {
                 coverReach = reach
             }
             .onScrollGeometryChange(for: CGFloat.self) { geometry in
-                geometry.containerSize.height - geometry.contentInsets.top - geometry.contentInsets.bottom
+                RecordTabFold.visibleHeight(
+                    scrollHeight: geometry.visibleRect.height, topInset: geometry.contentInsets.top,
+                    bottomInset: geometry.contentInsets.bottom
+                )
             } action: { _, height in
-                sectionHeight = max(0, height - Spacing.touchTarget - Spacing.md - Spacing.sm)
+                visibleHeight = height
             }
             .onChange(of: viewModel.newFirstRequests) { showSections(proxy) }
-            // A section she picks takes the screen: its switcher goes to the top (14B, 14C, 2B).
+            // A tab she picks folds the top away: the picker parks under the bar, the same place for every tab (D175).
             .onChange(of: viewModel.section) { showSections(proxy) }
         }
     }
 
+    private var tabMinHeight: CGFloat {
+        RecordTabFold.tabMinHeight(
+            visibleHeight: visibleHeight, pickerHeight: pickerHeight, spacing: Self.sectionSpacing,
+            bottomPadding: Self.pageBottom
+        )
+    }
+
+    /// Folds the top away. A block that changes place: with Reduce Motion it is simply there.
     private func showSections(_ proxy: ScrollViewProxy) {
-        withAnimation(reduceMotion ? nil : Motion.ease(Motion.Duration.fade)) {
+        withAnimation(MotionChange.animation(.settle, policy: motionPolicy)) {
             proxy.scrollTo(Self.sectionsID, anchor: .top)
         }
     }
@@ -282,9 +301,8 @@ private extension ClientProfileView {
             onEdit: { onOpen(.edit(clientID: clientID)) },
             onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
             onNewPlan: { onOpen(.sessionPlan(clientID: clientID, planID: nil)) },
-            onMessage: viewModel.canCall ? nil : {
-                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .general)))
-            },
+            onMessage: { onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .general))) },
+            onCall: viewModel.canCall ? { viewModel.call() } : nil,
             onSendForm: sendForm,
             onSendBookingLink: viewModel.snapshot.flatMap { step($0).offersBookingLink ? {
                 onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .bookingLink)))

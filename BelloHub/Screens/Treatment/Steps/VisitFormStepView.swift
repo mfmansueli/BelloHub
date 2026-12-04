@@ -37,7 +37,7 @@ struct VisitFormStepView: View {
     var body: some View {
         content
             .onClientMist(viewModel.clientID)
-            // The client stands in the bar (`VisitNavClient`); the title stays for VoiceOver and the app switcher.
+            // The client stands in the bar (`ClientBarHeader`); the title stays for VoiceOver and the app switcher.
             .navigationTitle(Text("visitForm.navTitle"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -200,7 +200,10 @@ struct VisitFormStepView: View {
     private var toolbar: some ToolbarContent {
         if viewModel.loadState == .ready, let client = viewModel.client {
             ToolbarItem(placement: .principal) {
-                VisitNavClient(client: client, alert: viewModel.summary?.alert(in: locale)) { sheet = .about }
+                ClientBarHeader(
+                    client: client, alert: viewModel.summary?.alert(in: locale), identifier: "visitForm.navClient",
+                    hint: "clientRecord.about.readOnly"
+                ) { sheet = .about }
             }
         }
         ToolbarItem(placement: .cancellationAction) {

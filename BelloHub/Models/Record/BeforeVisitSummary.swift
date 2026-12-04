@@ -118,8 +118,7 @@ struct BeforeVisitSummary: Equatable, Sendable {
 
     /// Only the allergies and sensitivities, in one line; nil when there are none.
     func alert(in locale: Locale) -> String? {
-        let parts = alwaysWhole.map { ImportantToKnow.text(of: $0, in: locale) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        important.alert(in: locale)
     }
 
     /// The short version starts with something to be careful about (an allergy or a sensitivity).

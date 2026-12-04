@@ -282,7 +282,7 @@ Next step shown: "Finalize" / "Save changes" (`Treatment/Steps/VisitFormStepView
 Taps from Home / appointment / client: 2 (Register visit, pick client) / 1 / 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Client in the bar: small face, name, allergy in coral on one line (`Components/VisitNavClient.swift`) | About the client | yes | 🔧 D172 | the bar stays while she scrolls, so the allergy never leaves the screen; the big header and the thin header are gone |
+| Client in the bar: small face, name, allergy in coral on one line (`Shared/Client/ClientBarHeader.swift`, also the record's bar since D175) | About the client | yes | 🔧 D172 | the bar stays while she scrolls, so the allergy never leaves the screen; the big header and the thin header are gone |
 | Service row, first on the line; with no service the page asks for it first, with Skip | `Treatment/Sheets/VisitServiceSheet.swift`: her services, the booking link and the day | yes | 🔧 D172 | same sheet; was a pill under the name (D163); not counted in "3/13" |
 | Plan row, after the service | `Treatment/Sheets/VisitPlanSheet.swift` | yes | 🔧 D172 | same sheet; was a pill (D163) |
 | "Draft saved at 16:42" in a pill under the bar for two seconds after each save (`Support/VisitSavedPill.swift`); Try again above the bottom bar only when a save failed | retry (`Treatment/Form/VisitNotSavedLine.swift`, words from `Support/VisitAutosaveText.swift`) | yes | 🔧 D172 | was a fixed line under the title (W8, D140c); the time is on the iPhone's clock (D129f); a failed save shows only above the bottom bar (D125) |
