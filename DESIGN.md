@@ -830,7 +830,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
-| 2.5 More (on the mist, her name on top: `ProfileHeader`, D166) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
+| 2.5 More (on the mist, her name on the dark card on top: `ProfileHeader` in `HeroCard`, with "Open account" written) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
 | Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
@@ -1096,7 +1096,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Quick access (Home avatar)
 
 - Her avatar on Home is a button (44 pt at accessibility sizes, never hidden) that opens the **Quick access** sheet:
-  her name with her face (`ProfileHeader`, the same as on More, with no card: avatar, name in serif, profession · region,
+  her name with her face (`ProfileHeader`, the parts of More's dark card, here with no card: avatar, name in serif, profession · region,
   arrow; VoiceOver says "Open account"; while iCloud is full the `ICloudFullLine` under them, which opens Privacy and
   security, D123), the booking link shared with the booking page settings (`BookingLinkHeader`, with no card: link,
   status, the next step as the one orange button, Copy and Share in gray; once online "View my page" is gray too), "Business" (booking page,

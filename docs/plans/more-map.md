@@ -1,6 +1,7 @@
 # More, Plan, onboarding and empty states: where everything goes (D166)
 
-Part 3, second half, of `new-look-everywhere.md`. There is no canvas for these screens. The rule is to stay close to
+Part 3, second half, of `new-look-everywhere.md`. There is no new canvas for these screens: where an approved
+picture exists, it is the base (Plan, More, booking link, the chips). The rule is to stay close to
 today, take out noise, and use the pieces the app already has. "Same" means the same words, rule, identifier and
 destination. No word changes. VoiceOver order, rotors, large text, right to left, Reduce Motion and Increase Contrast
 come with the shared pieces, and stay as they are.
@@ -9,7 +10,7 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Dark card: photo, name, profession and country, "Open account", arrow | `more.profileCard` | Same parts with no card, on the mist (`ProfileHeader`). "Open account" is what VoiceOver says the row does | One clear thing on top: a name with a face. The dark card belongs to the next visit on Home |
+| Dark card: photo, name, profession and country, "Open account", arrow | `more.profileCard` | Same card, on the mist of the page, "Open account" written | The approved picture (cores-2026-12, mais1-depois) is the base |
 | Photo, its menu | `more.profileCard.photo` and its items | Same | |
 | iCloud is full | `more.profileCard.iCloudFull` | Same line, under the name | |
 | Five lists (Business, Clients, Messages, Preferences, Account) and every row | `more.<row>Row`, `more.lockNowButton` | Same lists, on the mist | A settings list stays a native list; icons already have their area color |
@@ -18,7 +19,7 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Profile card | `home.quickAccess.profile`, `.photo`, `.iCloudFull` | The same `ProfileHeader` as More, on the plain sheet | Never two ways to draw her profile |
+| Profile card | `home.quickAccess.profile`, `.photo`, `.iCloudFull` | The parts of More's card (`ProfileHeader`) with no card; "Open account" is what VoiceOver says the row does | One set of parts draws her profile |
 | Link card | `bookingSettings.*` | See Booking page | |
 | The rest | | Same | |
 

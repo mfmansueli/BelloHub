@@ -26,7 +26,7 @@ Next step shown: none by design (a settings index). Booking page row shows the p
 Taps from Home / appointment / client: 1 (tab).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Her name with her face (`ProfileHeader`, D166: no card, "Open account" is spoken) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
+| Profile card (`ProfileHeader` on the dark card, "Open account" written) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
 | Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | |
 | Products (117) | 6.4 Products | yes | ✅ | Also reachable from Services and Personalization |
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
