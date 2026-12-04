@@ -47,18 +47,80 @@ struct FormsSnapshotTests {
                     LabelBadge(text: Text(verbatim: context.string("formSend.pro")), icon: .lock)
                 }
             }
-            .state("answer of one, chosen") { _ in
-                AnswerOption(title: Self.longForm().title, kind: .one, isOn: true) {}
-            }
-            .state("answer of several, not chosen") { _ in
-                AnswerOption(title: Self.longForm().title, kind: .any, isOn: false) {}
-            }
-            .state("template, needs Pro") { _ in
-                FormTemplateRow(
-                    template: FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm()), needsPro: true
+            .state("a question with answers and points") { _ in
+                FormQuestionCard(
+                    question: Self.longForm().questions[0], form: Self.longForm(), number: 12, showsIssue: false
                 )
             }
+            .state("ranges on a band") { _ in
+                RangeBand(segments: [
+                    .init(name: "Comfortable", span: "0–3"), .init(name: "Needs hydration", span: "4–7"),
+                    .init(name: "Very dry", span: "8–10")
+                ])
+            }
+            .state("a dashed add") { _ in
+                AddLinkButton(title: "formBuilder.addQuestion", identifier: "snapshot.add", isDashed: true) {}
+            }
+            .state("her form, read only") { _ in
+                FormLibraryRow(form: Self.longForm(), responses: 12, toSee: 3, isReadOnly: true)
+            }
+            .state("the health form and the archive") { _ in
+                ListCard {
+                    FormsHealthRow(version: 3, action: {})
+                    FormsArchivedRow(count: 12, action: {})
+                }
+            }
             .sweep()
+    }
+
+    @Test("The line of a form's page fits in every language, theme, text size and width")
+    func pageLine() async {
+        await ComponentSnapshot("FormPageRow")
+            .state("an answer to see, with points") { context in
+                Self.row(.answer(Self.waiting(points: 6)), context)
+            }
+            .state("an answer with no points") { context in
+                Self.row(.answer(Self.waiting(points: nil)), context)
+            }
+            .state("a link that waits") { context in
+                Self.row(.link(FormLinkEntry(
+                    link: makeFormLink(), state: .shared, clientName: "Maximiliane Schwarzenberger"
+                )), context)
+            }
+            .state("a link that expired") { context in
+                Self.row(.link(FormLinkEntry(link: makeFormLink(), state: .expired, clientName: nil)), context)
+            }
+            .sweep()
+    }
+
+    private static func row(_ kind: FormPageItem.Kind, _ context: SnapshotContext) -> some View {
+        FormPageRow(
+            item: FormPageItem(kind: kind, date: formsNow), currentVersion: 2, formatters: context.formatters,
+            now: formsNow, isLast: true, open: {}
+        )
+    }
+
+    @Test("To see and the templates fit in every language, theme, text size and width")
+    func strips() async {
+        let templates = [FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm())]
+        await ComponentSnapshot("FormStrips")
+            .state("a face with points") { context in
+                FormWaitingFace(row: Self.waiting(points: 6), formatters: context.formatters, now: formsNow)
+            }
+            .state("a face with no points") { context in
+                FormWaitingFace(row: Self.waiting(points: nil), formatters: context.formatters, now: formsNow)
+            }
+            .state("a template, needs Pro") { _ in
+                FormTemplateCard(template: templates[0], needsPro: true)
+            }
+            .sweep()
+    }
+
+    private static func waiting(points: Int?) -> FormAnswerRow {
+        FormAnswerRow(
+            id: makeID(1), clientID: makeID(500), clientName: "Maximiliane Schwarzenberger", date: formsNow,
+            version: 1, points: points.map { [.init(points: $0, maxPoints: 10)] } ?? [], isNew: true
+        )
     }
 
     @Test("What happened and its one way out fit in every language, theme, text size and width")
@@ -80,14 +142,28 @@ struct FormsSnapshotTests {
             .state("an add link") { _ in
                 AddLinkButton(title: "formBuilder.addQuestion", identifier: "snapshot.add") {}
             }
-            .state("the marks of a link's history") { _ in
-                VStack(alignment: .leading) {
+            .state("the line of a link's history") { _ in
+                VStack(alignment: .leading, spacing: 0) {
                     ForEach([FormLinkStep.Mark.done, .current, .later, .stopped], id: \.self) { mark in
-                        HStack {
-                            FormLinkStepMark(mark: mark)
+                        TimelineRow(dot: mark.dot, isLast: mark == .stopped) {
                             Text("formLink.step.closed").fixedSize(horizontal: false, vertical: true)
                         }
                     }
+                }
+            }
+            .state("the form to send") { _ in
+                ListCard {
+                    FormSendTargetRow(
+                        label: "formSend.form", value: Self.longForm().title, details: "6", needsPro: true,
+                        identifier: "snapshot.form", hint: "formSend.form.change", action: {},
+                        leading: { IconTile(icon: .document, area: .forms) }
+                    )
+                }
+            }
+            .state("the message") { _ in
+                MessageBubble {
+                    Text("formLink.reused.message").font(Typography.callout)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .state("page not online") { _ in FormSendProblemNotice(problem: .pageNotOnline, onFix: { _ in }) }

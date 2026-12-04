@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The form's name and what it is, Send, its answers (to see first), its links, Test and Edit. Duplicate, Archive and
-/// (never sent) Delete are in the menu. Without Pro everything reads: Send says when it comes back and Test stays open.
+/// The form's name and what it is, Send, Test and Edit as round actions, and one line of its answers and links (D163,
+/// F3). Duplicate, Archive and (never sent) Delete are in the menu. Without Pro everything reads: Send says when it
+/// comes back and Test stays open.
 struct FormPageContentView: View {
     @State private var viewModel: FormPageViewModel
     @Environment(\.locale) private var locale
@@ -24,8 +25,11 @@ struct FormPageContentView: View {
                     if let message = viewModel.errorMessage {
                         ErrorNotice(message: message, actionTitle: "health.retry", action: viewModel.reload)
                     }
-                    FormAnswersList(viewModel: viewModel.answers, limit: 3) { viewModel.host.route = $0 }
-                    rows(form)
+                    FormPageLine(answers: viewModel.answers, links: viewModel.linkList) { row in
+                        viewModel.host.route = .review(clientID: row.clientID, responseID: row.id)
+                    } openLink: { link in
+                        viewModel.host.open(link, formID: viewModel.formID)
+                    }
                 } else if viewModel.isDeleted {
                     EmptyView()
                 } else if viewModel.hasLoaded || viewModel.errorMessage != nil {
@@ -41,7 +45,7 @@ struct FormPageContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("formPage.scroll")
-        .background(Palette.bg)
+        .onClientMist(nil)
         .navigationTitle(Text("forms.page.title"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
@@ -64,18 +68,9 @@ struct FormPageContentView: View {
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("formPage.header")
-            if form.isArchived { archivedNotice } else { send(form) }
-        }
-    }
-
-    private func send(_ form: CustomForm) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            if viewModel.isLocked {
-                Button { viewModel.host.proReason = .send } label: {
-                    Label { Text("forms.page.send") } icon: { Image(icon: .lock) }
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("formPage.send")
+            if form.isArchived { archivedNotice }
+            RoundActionRow(actions: roundActions(form))
+            if viewModel.isLocked, !form.isArchived {
                 Text("forms.page.sendLocked")
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
@@ -83,12 +78,35 @@ struct FormPageContentView: View {
                     .frame(maxWidth: .infinity)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("formPage.sendLocked")
-            } else {
-                Button { viewModel.host.send(form) } label: { Text("forms.page.send") }
-                    .buttonStyle(.belloPrimary)
-                    .accessibilityIdentifier("formPage.send")
+            }
+            if viewModel.hasDraft, !form.isArchived, !viewModel.isLocked {
+                StatusLine(text: Text("forms.page.edit.draft"), icon: .pencil)
+                    .accessibilityIdentifier("formPage.draft")
             }
         }
+    }
+
+    /// Send, Test, Edit: the next step first. Archived, only Test; without Pro, Send has its lock and Edit is not
+    /// offered.
+    private func roundActions(_ form: CustomForm) -> [RoundAction] {
+        var actions: [RoundAction] = []
+        if !form.isArchived {
+            actions.append(RoundAction(
+                id: "formPage.send", icon: viewModel.isLocked ? .lock : .send, title: Text("forms.page.sendShort"),
+                isMain: !viewModel.isLocked, hint: Text("forms.page.send")
+            ) { viewModel.host.send(form) })
+        }
+        actions.append(RoundAction(
+            id: "formPage.test", icon: .play, title: Text("forms.action.test"),
+            hint: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
+        ) { viewModel.host.test(form) })
+        if !form.isArchived, !viewModel.isLocked {
+            actions.append(RoundAction(
+                id: "formPage.edit", icon: .pencil, title: Text("forms.action.edit"),
+                hint: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint")
+            ) { viewModel.host.edit(form) })
+        }
+        return actions
     }
 
     private var archivedNotice: some View {
@@ -97,70 +115,6 @@ struct FormPageContentView: View {
             actionIdentifier: "formPage.restore"
         ) { viewModel.setArchived(false) }
         .accessibilityIdentifier("formPage.archived")
-    }
-
-    // MARK: - Rows
-
-    /// Links in one card and Test with Edit in another; with nothing to edit (her plan ended, or archived) all in one.
-    private func rows(_ form: CustomForm) -> some View {
-        VStack(spacing: Spacing.md) {
-            if viewModel.isLocked || form.isArchived {
-                ListCard {
-                    linksRow
-                    testRow(form)
-                }
-            } else {
-                ListCard { linksRow }
-                ListCard {
-                    testRow(form)
-                    editRow(form)
-                }
-            }
-        }
-    }
-
-    private var linksRow: some View {
-        Button { viewModel.host.route = .links(formID: viewModel.formID) } label: {
-            row(.clock, title: "forms.page.links", detail: linksText.map { Text(verbatim: $0) })
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("formPage.links")
-    }
-
-    private func testRow(_ form: CustomForm) -> some View {
-        Button { viewModel.host.test(form) } label: {
-            row(
-                .play, title: "forms.action.test",
-                detail: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
-            )
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("formPage.test")
-    }
-
-    private func editRow(_ form: CustomForm) -> some View {
-        Button { viewModel.host.edit(form) } label: {
-            row(
-                .pencil, title: "forms.action.edit",
-                detail: Text(viewModel.hasDraft ? "forms.page.edit.draft" : "forms.page.edit.hint")
-            )
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("formPage.edit")
-    }
-
-    private func row(_ icon: Icon, title: LocalizedStringKey, detail: Text?) -> some View {
-        SettingsRow(icon: icon, area: .forms, title: Text(title), subtitle: detail, showsChevron: true)
-    }
-
-    /// Nothing while the links are not known.
-    private var linksText: String? {
-        guard let waiting = viewModel.waitingLinks, let count = viewModel.linkCount else { return nil }
-        if waiting > 0 {
-            return LocalizedStringResource("forms.page.links.waiting", defaultValue: "\(waiting) waiting for an answer")
-                .resolved(in: locale)
-        }
-        return words(count > 0 ? "forms.page.links.noneWaiting" : "forms.page.links.none")
     }
 
     // MARK: - Bar
@@ -184,10 +138,6 @@ struct FormPageContentView: View {
                 }
                 .accessibilityLabel(Text("forms.page.menu"))
                 .accessibilityIdentifier("formPage.menu")
-                .formArchiveDialog(
-                    $viewModel.archiving, openLinks: { viewModel.openLinks(of: $0) },
-                    onConfirm: { _ in viewModel.setArchived(true) }
-                )
                 .formDeleteDialog($viewModel.deleting, onConfirm: viewModel.delete)
             }
         }

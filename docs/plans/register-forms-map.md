@@ -88,3 +88,115 @@ has its own map.
 | Saved page: Book a check-up, Done | `incident.saved/.bookCheckButton/.doneButton` | Same |
 | Detail and its edit | `incidentDetail.*` | The line, read only; same actions |
 | Correction: field, new value, reason, problem, save error, discard question | `recordHistory.correction.*` | Same; the reasons (and the field) are a list with a check |
+
+# Delivery 2: the forms (D163, F1 to F5)
+
+The base is `design/prototype/formularios-r2-2026-12` (boards q6, q7, q7b, q8, q8b). Rules: nothing a person can do today
+is lost; identifiers stay word for word (new ones are marked *new*); a control that moves keeps what it says and does.
+
+## Answer (`Screens/Forms/Review/`, F1)
+
+| Today | Identifier | New place |
+|---|---|---|
+| Header: who answered, when, form, To see / Reviewed / Version N | `formReview.header` | Avatar, serif name, "Form · day" with the state in words |
+| Loading, failed (Try again), missing | `formReview.loading/.error` | Same |
+| Points card per score: points of max, range, her note | `formReview.result.<id>` | The ring of the first score with range, change, note; other scores in a line under it |
+| "Where the points come from" | `formReview.pointsRow` -> `formReview.points` | Tap on the ring, same sheet: counted, not counted, ranges, private |
+| Compare row and why it cannot compare | `formReview.compareRow`, `.compareGap` -> `formReview.compare` | On the same page: change beside the ring, "Before: …" under an answer; "About the comparison" row opens today's sheet (versions, partial, skipped, removed, ranges changed, whole total); the gap keeps its words |
+| No points: offer, Set up | `formReview.noPoints(.setUp)` | One line under the header |
+| Answers card | `formReview.answers`, `.answer.<id>` | The line; "Before" in the forms color, points at the end |
+| Only changed, compare with another answer | none | Filter menu: `formReview.filter(.<raw>)`, `formReview.compareWith.<id>` *new* |
+| Remember one answer | `formReview.remember`, `.remembered.<key>`, `.seeAbout` | Link under an answer that fits no field yet; green "In the record" under a kept one; the same sheet, all its steps |
+| Remember sheet: answer, field, why it does not fit, what it will say, source, new field, unchanged, failures, discard | `formRemember.*` | Same; only the look (serif title, list with radio) |
+| Note, saved, unsaved question, save failed | `formReview.note/.noteSaved/.back/.discard`, alert | Note field at the end of the line; reviewed shows it as a card with Edit |
+| Finish review / Save note, "Only you see this" | `formReview.finish` | The bar |
+| Next answer | none | The bar after Finish: `formReview.next` *new*, any form's next one |
+| Tab bar hidden, cannot be dismissed by swipe with a note | — | Same |
+
+## Forms (`Screens/Forms/Library/`, F2)
+
+| Today | Identifier | New place |
+|---|---|---|
+| Create form (toolbar), empty state create | `forms.createButton`, `forms.empty.create` | Same |
+| Search, no match | `forms.noMatch` | Same |
+| Pro ended card and See plans | `forms.ended(.seePlans)` | Card on top, rows say Pro and Read only |
+| Counts failed, retry | `forms.counts.failed/.retry` | Same |
+| Draft: Continue, Discard (question) | `forms.draft.<id>(.continue/.discard/.discard.confirm)` | Row with Continue; Discard in the long press and VoiceOver |
+| Form row and its long press (test, edit, duplicate, archive, delete, restore) | `forms.form.<id>`, `forms.action.*` | Same, with the count badge of answers to see |
+| Health form | `forms.healthRow` | First row under "Your forms" |
+| Templates | `forms.template.<key>` | Side by side cards under "Templates", Use |
+| Archived | `forms.archivedLink` -> `forms.archived.*` | Last row; same page |
+| Archive question | `forms.archive.confirm` | Gone: archives at once, the toast has Undo; delete keeps its question |
+| Delete question and what it removes | `forms.delete.confirm` | Same |
+| New answers | none | "To see": faces with points `forms.toSee.<id>` *new*, "See all" `forms.toSee.seeAll` *new* opens Clients on To see |
+| Home row | — | Same |
+
+## Form page (`Screens/Forms/Page/`, F3)
+
+| Today | Identifier | New place |
+|---|---|---|
+| Header, Pro lock, archived with Restore, loading, missing | `formPage.header/.sendLocked/.archived/.restore` | Same |
+| Send, Test, Edit | `formPage.send/.test/.edit` | Round actions |
+| Menu (duplicate, archive, delete, restore) | `formPage.menu`, `forms.action.*` | Same |
+| Answers list with To see / All, See all, retry, empty | `formAnswers.*` | One line by month with answers and links (`formPage.line` *new*); the filter is a menu (`formAnswers.filter.all/.toSee/.links`). `formAnswers.seeAll` and `formResponses.scroll` are gone: the line has them all |
+| Links row, count, waiting | `formLinks.row.<id>`, `.error`, `.empty` | In the line; Links in the filter shows every one. `formPage.links` and `formLinks.scroll` are gone |
+
+## Send (`Screens/Shared/FormLink/`, F4)
+
+| Today | Identifier | New place |
+|---|---|---|
+| Choosing the client, search, loading, failed, not listed | `formSend.client*` | Same, on the mist |
+| Choosing the form, no forms, not offered, Pro, create form | `formSend.choice.<id>`, `.createForm` | Same, on the mist |
+| Create link, offline, page offline, no health form | `formSend.createLinkButton/.error/.notice` | "Share" creates the link and opens the share sheet in one touch |
+| Copy, Share again, Cancel (question), See answer, Send another | `formLink.*` | Same; Copy also beside the address; the menu (`formLink.menu`, `.menu.copy`, `.menu.share` *new*) has Copy, Share and `formLink.cancelButton` |
+| The message before the link | none | `formSend.message`, `formSend.lifetime` *new* |
+| Expired | `formLink.status` | Empty state `formLink.expired` *new* with `formLink.sendAnotherButton`; the line stays |
+| Steps: created, copied, shared, answered, expired | `formLink.step.<id>` | Same line |
+| Address loading, retry, raced, reused, ending | `formLink.address*/.racedNotice/.reusedNotice/.endingNotice` | Same |
+
+## Build and test (`Screens/Forms/Builder/`, `Test/`, F5)
+
+| Today | Identifier | New place |
+|---|---|---|
+| Title, copy, details, language, Test, Save, Close | `formBuilder.*` | Same, on the mist; serif title |
+| Read only, draft failed, returns, new version notices | `formBuilder.*` | Same |
+| Questions, reorder sheet, add, template, duplicate, delete (question) | `formBuilder.question.<n>` ... | Each question a card that shows its answers and points |
+| Question page: kind, answers, points, required, discard | `formQuestion.*` | Kind is a list with a check; answers with the points stepper |
+| Points switch, scores, ranges, warnings | `formBuilder.pointsToggle`, `formIndicator.*` | Points card with Edit and a band of ranges |
+| Saved page | `formSaved.*` | Same |
+| Test: intro, question, review with Change, result, again, back and save | `formTest.*` | Same; options are a list with a check |
+| Pro gate | `formsPro.*` | Same |
+
+## Boards against the code, written while building
+
+| Board | Drawn | Built, and why |
+|---|---|---|
+| q6 answer | Tab bar under the answer | Hidden, as today |
+| q6 answer | A ⋯ button | Not built: it would hold nothing |
+| q6 answer | One "Always remember" under the first answer | Under the first answered question not kept yet; the sheet's Change picks another |
+| q6 answer | "To see" chip in the header | The orange Finish says it |
+| q6 answer | "In the record" stays for good | Only until she leaves the page: the saved data does not change |
+| q6 answer | Points beside every answer | Only with one score: with several it would need a list per answer |
+| q7 Forms | Archive asks | At once with Undo (the plan) |
+| q7 Forms | Templates only when empty | Also under her forms, so the next form is one touch away |
+| q7b form page | No filter | Filter with To see and Links, so nothing of the two old pages is lost |
+| q7b form page | No text under the names | The moment, the version when it changed and the points in words (the ring alone is not read by everyone) |
+| q8 send | Always two rows | From a client's record the forms are a list: she has not chosen one yet |
+| q8 send | "Share" | "Share link", the words the app already had |
+| q8 send | Spinner with "Creating the link" | The app's one busy button (spinner); VoiceOver reads "Creating the link" |
+| q8 send | No line about who reads the answers | Kept under the message |
+| q8 waiting | No message | The message and its address stay under the line, so the address can still be read and copied |
+| q8 waiting | The state only in the line | Also one line under the name |
+| q8 expired | Only the empty state | The line of what happened stays under it |
+| q8 offline | "The link goes when you are online" | Not built: nothing is sent later; the button says Try again (the plan) |
+| q8 page offline | Amber row with a chevron | The app's notice with its button |
+| q8 already open | Not drawn | The link is shown, not shared by itself: the same message would go twice |
+| q8b build | A handle on each question | Not drawn: dragging is in Reorder; the chevron says it opens |
+| q8b build | Title as plain serif text | The title field, with its label and its error |
+| q8b question | Title as serif text | The note field, with its label |
+| q8b test | Options as blocks | A list with a check (the plan) |
+| q8b test | "Nothing is sent" under the title | Over the button: the bar's subtitle cuts it in long languages and large text |
+| q8b test end | Points on one line under the title | The result card under it, with where the points came from |
+| q8b test end | Amber row that opens | A notice with "Check the points"; only from the builder, where she can fix it |
+| none | The form the client fills on the web | No board, so web/ changes nothing |
+| q8b | Remember sheet with a serif title | The system title; the sheet got the mist and the floating bar |

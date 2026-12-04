@@ -40,6 +40,7 @@ struct ArchivedFormsContentView: View {
                     ListCard {
                         ForEach(forms.archived) { row($0) }
                     }
+                    .environment(\.isOnMist, false)
                     .formDeleteDialog(
                         $deleting, anchor: .row { (request: RemovalRequest<CustomForm>) in request.item.id }
                     ) { form in
@@ -50,7 +51,7 @@ struct ArchivedFormsContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .background(Palette.bg)
+        .onClientMist(nil)
         .navigationTitle(Text("forms.archived.title"))
         .navigationBarTitleDisplayMode(.inline)
         .formsHost(host)

@@ -17,6 +17,12 @@ struct FilterMenu<Value: Hashable>: View {
     let identifier: String
     /// "clientRecord.photos.filter.before": one per choice, for the UI tests.
     let optionIdentifier: (Value) -> String
+    /// What the closed menu says when a choice leaves something out, where the choice's own words are long.
+    var shortLabel: ((Value) -> Text)?
+    /// The name of the choices ("Show"), when a second group follows them.
+    var title: Text?
+    /// A second group of the same menu ("Compare with"), drawn by the screen under the choices.
+    var more: AnyView?
 
     @Environment(\.isOnMist) private var isOnMist
 
@@ -26,19 +32,15 @@ struct FilterMenu<Value: Hashable>: View {
 
     var body: some View {
         Menu {
-            Picker(selection: $selection) {
-                ForEach([all] + options, id: \.self) { option in
-                    label(option)
-                        .tag(option)
-                        .accessibilityIdentifier(optionIdentifier(option))
-                }
-            } label: {
-                Text("common.filter")
+            if let more {
+                Section { choices } header: { title }
+                more
+            } else {
+                choices
             }
-            .pickerStyle(.inline)
         } label: {
             Label {
-                isFiltering ? label(selection) : Text("common.filter")
+                isFiltering ? (shortLabel ?? label)(selection) : Text("common.filter")
             } icon: {
                 Image(icon: .filter)
             }
@@ -51,6 +53,19 @@ struct FilterMenu<Value: Hashable>: View {
         .accessibilityLabel(Text("common.filter"))
         .accessibilityValue(label(selection))
         .accessibilityIdentifier(identifier)
+    }
+
+    private var choices: some View {
+        Picker(selection: $selection) {
+            ForEach([all] + options, id: \.self) { option in
+                label(option)
+                    .tag(option)
+                    .accessibilityIdentifier(optionIdentifier(option))
+            }
+        } label: {
+            Text("common.filter")
+        }
+        .pickerStyle(.inline)
     }
 }
 

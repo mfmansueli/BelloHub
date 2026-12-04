@@ -367,7 +367,10 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The name is "Bello" over "Hub" in one ink and one size (`BrandNameWord`, D165: Rubik Bold outlines kept as two vector images, so no font is bundled; the OFL asks nothing of outlines), never localized, always left-to-right |
 | `BrandOpening` (D165) | The animated icon at one moment of `BrandOpeningTimeline` (a pure function of time, 1.95 s): one drop is born as the tip of the b and fills the letter (ivory in dark, orange in light until the orange opens behind it), the green comes out from behind, the orange opens from inside the bowl, the icon rises 24 % smaller and "Bello" then "Hub" come out from under it as round blocks that slim into letters. Drawn in a `Canvas`; the melting is `alphaThreshold` over `blur`. The last frame is the icon itself, from the same two layers as `BrandMark`. Only `LaunchOpening` plays it: once per cold launch, over the app, until the first screen is ready; a touch skips it; Reduce Motion shows the still icon and name for half a second; VoiceOver goes to the screen under it; Face ID is asked when it ends. Back from the background nothing plays |
-| `ChoiceMark` + `AnswerOption` | The circle (one of several, a thick `selectionInk` ring once chosen) or square (any of several, filled with its check) before a choice; `AnswerOption` is one answer of a question as the client's page shows it: a white box with a `fieldBorder`, radius 16, that takes `selectionFill` and a 1.8 pt `selectionInk` ring. Used by the form's test and the form to send (D147) |
+| `ChoiceMark` | The circle (one of several, a thick `selectionInk` ring once chosen) or square (any of several, filled with its check) before a choice. Used by the form to send |
+| `ScoreRing` (D163) | Points out of the most there can be, as a ring in the forms color with the number in it; the part gained since the last answer is told apart by the line, and said in words beside it. Large on an answer, small at the end of a row, around a face in To see |
+| `MessageBubble` (D163) | A message as the client gets it, in the messages teal with one small corner; its links use `roseDeepText` |
+| `RangeBand` (D163) | Ranges side by side with name and span; one under the other when a word would not fit. The two washes only tell neighbors apart |
 | `ToolbarConfirmButton` | Save, Add or the closing check of a toolbar: `role: .confirm` in `Palette.action` with an `onAction` label (D107, D147) |
 | `RowPressStyle` (`.belloRow`) | Every row or card that opens something: 0.985 and a 3 % dim while pressed; with Reduce Motion a stronger dim only |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
@@ -801,7 +804,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8): + menu (Blank, a template), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formResponses.*`, `formLinks.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8): + menu (Blank, a template), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
@@ -1141,26 +1144,23 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Her own forms (FORMS-A, D131)
 
-- **Library** (6.14, boards 1C, 1E, 1F, 5H, 12B): intro line, then her forms and drafts in one list. The + in the
-  bar is a native menu: Blank, then the templates of her profession. A form's row opens its page; "To see" shows on the
-  row of a form with new answers. A draft's row says where it stopped and opens the builder there; a long press
-  offers Continue and Discard draft (the only one that asks). Below: the free health form and "See archived". With no
-  form of her own the templates show in full, with one primary "Create form". A count that could not be read is never
-  a zero: the count goes and a notice with Try again says so.
-- **A form's page** (5E, 12C): name, "5 questions · adds points · version 2", the primary "Send to a client", then its
-  answers (`FormAnswersList`: "To see (2)", up to three, with "All (6)" at the end of the title; the list it opens has
-  To see / All as chips), its links in a card of their own (clock), then Test and Edit, all in the forms color; with
-  nothing to edit (no Pro, archived) one card holds Links and Test. The ⋯ menu has Duplicate and Archive (or Restore)
-  and, for a form never sent, Delete. Opening a list marks nothing as seen. Without Pro, Send is secondary with a lock
-  and opens `FormsProSheet`. The name is a `WordFitTitle`. An answer to an older version says which.
-- **Links** (3A to 3I): links that could not be read are an `ErrorNotice` with Try again (`formLinks.error`), never "no
-  links yet". Waiting first, then ended. Each state has its own word: Created, Copied, Shared, Answered,
-  Expired, Turning off, Turned off (chips: Answered `confirmed`, Shared `pending`, Created, Copied and Turning off
-  `info`, the ended ones `completed`). Turning a link off asks first, says "Turning off" until the server answers, and
-  stays in the list as ended. When the server refuses, a notice says the link still opens, with Try again
-  (`formLink.ending.refused.*`). An answer that came in first is kept and said.
-- **Archive** (11E to 11G): asks, deletes nothing (answers, versions and links stay), leaves the library and the send
-  list; Restore, at the end of its row, brings it back.
+- **Library** (6.14; D163, F2): on the mist. "To see" is a row of faces with the points of each new answer and See all,
+  which opens Clients on To see. Then "Your forms": the health form first, her forms with the count of answers to see,
+  her drafts with Continue, and Archived last. The templates of her profession are cards side by side with Use. The +
+  in the bar is the same native menu. A count that could not be read is never a zero: a notice with Try again says so.
+  Without Pro the rows say Read only. A draft is discarded from its long press or a VoiceOver action, and that asks.
+- **A form's page** (D163, F3): serif name, "5 questions · adds points · version 2", then Send (orange), Test and Edit as
+  round actions; under them one line by month (`FormPageLine`, `FormPageItem`): answers with a filled dot, the person
+  and a small score ring; links with a hollow dot and their state, dim when over. The filter at the first header shows
+  all, To see or Links (every link, also the answered ones). Opening the page marks nothing as seen. Nothing yet: "No
+  answers yet", "Send the link to a client." Archived: Restore and Test. Without Pro, Send has a lock and opens
+  `FormsProSheet`. The ⋯ menu has Duplicate and Archive (or Restore) and, for a form never sent, Delete.
+- **Links**: links that could not be read are an `ErrorNotice` with Try again (`formLinks.error`), never "no links yet".
+  Each state has its own word: Created, Copied, Shared, Answered, Expired, Turning off, Turned off. Turning a link off
+  asks first, says "Turning off" until the server answers, and stays in the list as ended. When the server refuses, a
+  notice says the link still opens, with Try again (`formLink.ending.refused.*`). An answer that came first is kept.
+- **Archive** (D163, F2): at once, with Undo in the toast, which also says when links are still open. It deletes nothing
+  (answers, versions and links stay); Restore, at the end of its row, brings it back.
 - **Delete** (owner, 2026-12-03): only a form never sent: no version used, no link, no answer. The page's ⋯ menu, holding
   its row in the library or in the archive, and a VoiceOver action; `removalDialog` asks beside the control, then the
   page leaves with a toast that names no one. Links or answers that could not be read hide Delete. The vault checks again
@@ -1170,16 +1170,19 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   reading, reviewing, notes and testing stay. "Your Pro ended" is one notice with See plans.
 - **Builder** (1H to 1L, 1U to 1W, 11B to 11D): a full-screen cover with close, "Draft saved" and Save at the top. What
   she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
-  closing never asks and loses nothing. Sections: title, questions ("Reorder" opens a sheet with native drag; a long
-  press has Move up, Move down, Duplicate and Delete, also as VoiceOver actions; "Add question" is an `AddLinkButton`),
-  points (one row with the range and how many ranges; off is a toggle), the description (with one line: the client reads
-  her words as she writes them, nothing is translated), Test. Save is orange.
+  closing never asks and loses nothing. On the mist (D163, F5): title, description (with one line: the client reads her
+  words as she writes them, nothing is translated), the questions as cards (`FormQuestionCard`: number, how it is
+  answered, its answers with the points in pink when there is one score), a dashed "Add question"
+  (`AddLinkButton(isDashed:)`), the points card with Edit and the ranges on a band (`RangeBand`; off is a toggle), and
+  Test in the floating bar. "Reorder" opens a sheet with native drag; a long press has Move up, Move down, Duplicate and
+  Delete, also as VoiceOver actions. Save is orange.
   A form with no question says what is missing with the button to fix it; a used form says what saving makes (the next
   version, with how many answers and open links stay as they are).
-- **Question editor**: a native `List`: question (note field), answer type (five chips, the same as a record field's
-  type), the answers in one card (`FormOptionRow`: drag handle, the words edited in place with no box, the points at
-  the end of the row; several indicators and the accessibility sizes put the points under the words), "Add answer" (link),
-  Required, Delete (`removalDialog`). Swipe deletes an answer; VoiceOver has Delete, Move up and Move down as actions.
+- **Question editor**: a native `List` on the mist: question (note field), the answer type as one row with the system's
+  list (`MenuRow`), Required, the answers in one card (`FormOptionRow`: drag handle, the words edited in place with no
+  box, the points with − and + at the end of the row; several indicators and large text put the points under the
+  words), "Add answer" (link), Delete (`removalDialog`). Swipe deletes an answer; VoiceOver has Delete, Move up and
+  Move down as actions.
 - **Indicator editor**: name, ranges as compact cards (`FormRangeCard`: "4 to 7 points" with the native stepper on one
   line, the name and "Your text" edited in place). The stepper moves where a range starts; the first starts at 0, so
   its stepper moves where it ends. Delete is in the span's menu and in the accessibility actions. A range nobody can
@@ -1188,11 +1191,12 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   "Turn off points" are at the foot of the sheet.
 - **Test** (1N to 1P): the steps of the client's page (built from `PublicForm`, the same limits and checks): the
   introduction with how many questions and about how many minutes, one question per page, "Check your answers" with
-  Change on each, then the result only she sees, with the points and where they came from. From the result she goes back
-  and changes any answer. Nothing is sent or kept: the answers live in memory and go on closing, signing out or locking
-  (the test stays open, at its introduction).
+  Change on each. The options are a list with a check (D163, F5), the steps `SegmentedProgress`, the question serif. The
+  end has the seal, then the result only she sees, with the points and where they came from; a range no answer reaches
+  is an amber notice with "Check the points". She can go back and change any answer. Nothing is sent or kept: the
+  answers live in memory and go on closing, signing out or locking (the test stays open, at its introduction).
 - **Form saved** (1Q): after the first save, "Send to a client" or "Send later", which opens the page.
-- **Send** (1R to 1T, 1X, 1Y, 2A to 2F, 12D): who, which form, Create link, then the link and its history. From the
+- **Send** (1R to 1T, 1X, 1Y, 2A to 2F, 12D): who, which form, the message, Share, then the link and its history. From the
   record the client comes filled in; from the form she is asked who (`ClientPickerList`: search and + in the bar), with the clients that already have an
   open link marked by a chip. An open link is shown again instead of making a second one, and the notice says so. Offline, the same link
   is tried again. What is missing (page not online, no health form) has the button to fix it.
@@ -1757,27 +1761,24 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 
 ### Answer review (FORMS-C, 2026-11-30, D133)
 
-From the prototype's "Resposta" and "Atualizar campo" (legend 3). Pushed, title "Answer", one primary at the bottom
-(`sheetPrimaryAction`): "Finish review" while new, then "Save note" as the second button, with a line that says it was saved. The tab bar is
-hidden.
+D163, F1 (canvas `formularios-r2-2026-12`). Pushed, title "Answer", on the client's mist. The bar (`FormNextAnswerBar`) is
+"Finish review" while new, then the next answer to see. The tab bar is hidden.
 
-- **Header:** "<client> · answered today, 18:47" (meta, ink2), the form's title (`Typography.title`), chips To see
-  (attention) or Reviewed (finalized, green) and "Version N" (place), "Saved with the questions of version N." (footnote).
-- **Result by your rules** (points forms only): her range and points, one look whatever the range (no color for good or
-  bad), her text for the range. "Where the points come from" opens a sheet with the whole sum ("1 + 2 + 1 + 2 = 6"), then
-  "Added no points": the questions that could add and did not, an answer worth zero told apart from no answer.
+- **Header:** her photo, her name in serif, "form · day" and, when reviewed, the word. "Version N" only above version 1.
+- **Result** (points forms only): `ScoreRing` with the range, the change since the last answer, and her note for the
+  range; other scores are a line each. One look whatever the range (no color for good or bad). A tap opens "Where the
+  points come from" with the whole sum, then "Added no points".
 - **No points** (owner, 2026-12-03): an answer whose form adds up none and could gets one quiet line (`StatusLine`, no
   card), "This form does not add up points. If you set them up, they count from the next sends.", and "Set up points"
   (`belloLink`), which opens the form as it is now in the builder, at "Add up points". Not shown without Pro, for a form
   archived, missing or already adding them up, or with no question that can (`FormPointsOffer`). This answer never
   changes.
-- **Compare with the previous answer**: a row that opens a sheet, the changes first; both answers carry their date; partial says how many questions
-  both versions share, and the row says "Part of the questions" before she opens it; with nothing to compare the row says
-  the reason instead (first answer, other questions, or the version not on this iPhone yet). The sheet also says: a
-  question or an answer she reworded, with how it read before; other ranges since then; questions taken out; and a more
-  recent answer left out because its version has not arrived.
-- **Questions and answers** (`FormAnswersCard`): numbered, "(optional)" where she did not require it, "No answer" in
-  ink2. "Always remember" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
+- **Compare**: on the same page: the change beside the ring and "Before: ..." under an answer that changed. The filter
+  shows all or only what changed, and chooses which earlier answer to compare with. "About the comparison" opens the
+  sheet (versions, partial, reworded, other ranges, questions taken out, a newer answer left out). With nothing to
+  compare a line says why.
+- **Questions and answers** (`FormAnswersLine`): a line, "optional" where she did not require it, "No answer" in ink2,
+  the points at the end when there is one score, "In the record" under an answer she kept. "Always remember" opens a sheet to keep one answer in a field about the client: pick the field (one whose type
   does not take the answer is grey, with the reason, also a field of several answers when none matches), see what it says now and what it will say, confirm. No field
   yet: "New field" opens the one new-field sheet (`.newRecordField`) with the question's name, type and answers
   (`FormFieldDraft`), and comes back with the new field chosen. What it says and will say are `BeforeAfterBoxes`; the
@@ -1787,7 +1788,7 @@ hidden.
   The field and its trail are written together or not at all; a field changed
   meanwhile is said, never written over. The answer then shows "Kept in <field>" with "See in About", above the note. "Change" sits at the end of the answer,
   and "Where it came from" opens the answer inside the sheet (`FormRememberSourceView`).
-- **Your note:** `BelloNoteField` (sensitive), sealed with the answer.
+- **Your note:** `BelloNoteField` (sensitive), sealed with the answer; once reviewed, a card with Edit.
 - **States:** skeletons while loading; `ErrorNotice` with Try again when the answer or its version cannot be read; a
   failed save says so on the screen and keeps what she wrote; "Finish review" stays on the answer and shows Reviewed
   everywhere at once (`FormResponseService` is the one owner).
@@ -2271,18 +2272,19 @@ One screen, native skeleton, the brand on top. From top to bottom:
 - **Entry:** the record's ⋯ menu "Send form" (`RecordSheet.sendForm`), one sheet for the health form and her own
   forms. RECORD-1 opens the same `FormSendSheet(clientID:linkID:)` from Information/Documents and, with `linkID`, from
   the record's "Link shared · no answer yet" line (`FormLinkService.status(for:)` → `ClientFormsStatus`).
-- **Choosing** (prototype `sendLink`, `sendFree`): `ScreenIntro`; "To" (the client, fixed); "Form": one card with a row
-  per form (`FormSendRow`: its circle, `ChoiceMark`, then the name over "N questions · version V"; a "Pro" pill with a lock at the end, `LabelBadge(icon:)`, when her plan cannot send it), then the "Create new form" row (a plain
-  plus, `roseText` title, "Pro" pill without Pro; it opens the FORMS-A builder and comes back with the form chosen);
-  the level-1 `StatusLine` (lock) "The client answers in the browser…" (D125: it only informs); one primary "Create link" in the bottom inset, busy while the server
-  answers. A form she cannot send opens the Pro sheet (`PaywallSheet`), never a dead button.
-- **Link status** (`linkCreated`, `linkShared`): the state as title, "form · for
-  client" under it, both at the leading edge with no icon (D147), a `StatusChip` (No answer yet / Answered / Expired); the message card (the sentence the client reads, then the
-  address with no "https://", left-to-right in RTL, selectable) with Copy (`belloLink`) for both (`FormLinkMessage`, D147-9); the history (created, shared by
-  channel, waiting / answered / expired / closed, each a small circle, `FormLinkStepMark`, combined for VoiceOver); the footnote that creating the
-  link sends nothing and Bello Hub cannot know if it was delivered or read. Bottom: "Share link" / "Share again"
-  (`belloPrimary`, system share sheet through `FormLinkShareSheet`) and "Turn off link" (`belloDestructive`, anchored
-  confirmation); after an answer or expiry, "Send another form" (`belloSecondary`).
+- **Choosing** (D163, F4): on the client's mist, one card with "To" and "Form", each with Change
+  (`FormSendTargetCard`). From the record the form is a list instead (`FormSendRow`, `ChoiceMark`; a "Pro" pill with a
+  lock; "Create new form" last). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
+  with no address until there is one), how long the link lasts, and the line that says who can read the answers. Share,
+  in the floating bar, makes the link and opens the share sheet in one touch; a link that was already open is only
+  shown, so the same message never goes twice by itself. Offline the button is "Try again" and nothing is promised for
+  later. A form she cannot send opens the Pro sheet, never a dead button.
+- **Link status** (D163, F4): the client's photo and serif name, the form and the state; the history as a line
+  (`FormLinkStepsList` on `TimelineRow`: done in the forms color, what is waited for in orange, later hollow, ended
+  quiet); the message with its address (no "https://", left-to-right in RTL, selectable) and Copy, over the line before
+  she sends it and under it after. Bottom: "Share link" / "Share again". The ⋯ menu has Copy, Share and "Turn off link"
+  (asks first). Expired is an empty state with "Create another link". After an answer or when turned off, "See answer"
+  and "Send another form". The footnote says Bello Hub cannot know if it was delivered or read.
 - **States:** loading (`ListLoadingView`), client gone (`EmptyState`), client not read (`EmptyState` with Try again,
   `formSend.failed`, never "gone"), her forms not read (`ErrorNotice` with Try again over the list, `formSend.formsError`),
   the form she came with not offered (warning notice `formSend.notOffered`, nothing chosen and every form listed; another

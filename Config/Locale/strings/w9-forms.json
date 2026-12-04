@@ -1,0 +1,682 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "formReview.header.reviewed",
+   "An answer's page, under the client's name, once she has reviewed it. %1$@ is the form's name, %2$@ the day in the middle of a sentence ('today', 'Dec 3').",
+   "%1$@ · reviewed %2$@",
+   "%1$@ · revisada %2$@",
+   "%1$@ · revista %2$@",
+   "%1$@ · revisada %2$@",
+   "%1$@ · revisada %2$@",
+   "%1$@ · rivista %2$@",
+   "%1$@ · vue %2$@",
+   "%1$@ · gesehen %2$@",
+   "%1$@ · incelendi: %2$@",
+   "%1$@ · ditinjau %2$@",
+   "%1$@ · देख लिया: %2$@",
+   "%1$@ · تمت المراجعة %2$@"
+  ],
+  [
+   "formReview.ring.most",
+   "Inside the score ring of an answer, under the big number: the most the form can add ('6' over 'of 10'). Very short.",
+   "of %lld",
+   "de %lld",
+   "de %lld",
+   "de %lld",
+   "de %lld",
+   "di %lld",
+   "sur %lld",
+   "von %lld",
+   "/ %lld",
+   "dari %lld",
+   "%lld में से",
+   "من %lld"
+  ],
+  [
+   "formReview.change.more",
+   "An answer's page, beside the score ring: how many points more than the answer compared with. Never says better or worse. %1$lld points, %2$@ the day ('Oct 15').",
+   {
+    "one": "%1$lld point more than on %2$@",
+    "other": "%1$lld points more than on %2$@"
+   },
+   {
+    "one": "%1$lld ponto a mais que em %2$@",
+    "other": "%1$lld pontos a mais que em %2$@"
+   },
+   {
+    "one": "%1$lld ponto a mais do que em %2$@",
+    "other": "%1$lld pontos a mais do que em %2$@"
+   },
+   {
+    "one": "%1$lld punto más que el %2$@",
+    "other": "%1$lld puntos más que el %2$@"
+   },
+   {
+    "one": "%1$lld punto más que el %2$@",
+    "other": "%1$lld puntos más que el %2$@"
+   },
+   {
+    "one": "%1$lld punto in più rispetto a %2$@",
+    "other": "%1$lld punti in più rispetto a %2$@"
+   },
+   {
+    "one": "%1$lld point de plus que le %2$@",
+    "other": "%1$lld points de plus que le %2$@"
+   },
+   {
+    "one": "%1$lld Punkt mehr als am %2$@",
+    "other": "%1$lld Punkte mehr als am %2$@"
+   },
+   {
+    "one": "%2$@ tarihinden %1$lld puan fazla",
+    "other": "%2$@ tarihinden %1$lld puan fazla"
+   },
+   {
+    "*": "%1$lld poin lebih banyak daripada %2$@"
+   },
+   {
+    "one": "%2$@ से %1$lld अंक ज़्यादा",
+    "other": "%2$@ से %1$lld अंक ज़्यादा"
+   },
+   {
+    "*": "زيادة النقاط عن %2$@: %1$lld"
+   }
+  ],
+  [
+   "formReview.change.less",
+   "An answer's page, beside the score ring: how many points fewer than the answer compared with. Never says better or worse. %1$lld points, %2$@ the day.",
+   {
+    "one": "%1$lld point less than on %2$@",
+    "other": "%1$lld points less than on %2$@"
+   },
+   {
+    "one": "%1$lld ponto a menos que em %2$@",
+    "other": "%1$lld pontos a menos que em %2$@"
+   },
+   {
+    "one": "%1$lld ponto a menos do que em %2$@",
+    "other": "%1$lld pontos a menos do que em %2$@"
+   },
+   {
+    "one": "%1$lld punto menos que el %2$@",
+    "other": "%1$lld puntos menos que el %2$@"
+   },
+   {
+    "one": "%1$lld punto menos que el %2$@",
+    "other": "%1$lld puntos menos que el %2$@"
+   },
+   {
+    "one": "%1$lld punto in meno rispetto a %2$@",
+    "other": "%1$lld punti in meno rispetto a %2$@"
+   },
+   {
+    "one": "%1$lld point de moins que le %2$@",
+    "other": "%1$lld points de moins que le %2$@"
+   },
+   {
+    "one": "%1$lld Punkt weniger als am %2$@",
+    "other": "%1$lld Punkte weniger als am %2$@"
+   },
+   {
+    "one": "%2$@ tarihinden %1$lld puan az",
+    "other": "%2$@ tarihinden %1$lld puan az"
+   },
+   {
+    "*": "%1$lld poin lebih sedikit daripada %2$@"
+   },
+   {
+    "one": "%2$@ से %1$lld अंक कम",
+    "other": "%2$@ से %1$lld अंक कम"
+   },
+   {
+    "*": "نقص النقاط عن %2$@: %1$lld"
+   }
+  ],
+  [
+   "formReview.change.same",
+   "An answer's page, beside the score ring: the same points as the answer compared with. %@ is the day.",
+   "The same points as on %@",
+   "Os mesmos pontos de %@",
+   "Os mesmos pontos de %@",
+   "Los mismos puntos que el %@",
+   "Los mismos puntos que el %@",
+   "Gli stessi punti di %@",
+   "Les mêmes points que le %@",
+   "Gleiche Punkte wie am %@",
+   "%@ ile aynı puan",
+   "Poin sama seperti %@",
+   "%@ जितने ही अंक",
+   "نفس نقاط %@"
+  ],
+  [
+   "formReview.before",
+   "Under a changed answer on its line: what the client answered the time before. %@ is that answer.",
+   "Before: %@",
+   "Antes: %@",
+   "Antes: %@",
+   "Antes: %@",
+   "Antes: %@",
+   "Prima: %@",
+   "Avant : %@",
+   "Vorher: %@",
+   "Önce: %@",
+   "Sebelumnya: %@",
+   "पहले: %@",
+   "سابقًا: %@"
+  ],
+  [
+   "formReview.answers.optional",
+   "A question the client could leave empty, on the answer's line. %@ is the question.",
+   "%@ (optional)",
+   "%@ (opcional)",
+   "%@ (opcional)",
+   "%@ (opcional)",
+   "%@ (opcional)",
+   "%@ (facoltativa)",
+   "%@ (facultatif)",
+   "%@ (optional)",
+   "%@ (isteğe bağlı)",
+   "%@ (opsional)",
+   "%@ (वैकल्पिक)",
+   "%@ (اختياري)"
+  ],
+  [
+   "formReview.filter.all",
+   "Filter menu of an answer: every question. Short.",
+   "All",
+   "Todas",
+   "Todas",
+   "Todas",
+   "Todas",
+   "Tutte",
+   "Toutes",
+   "Alle",
+   "Tümü",
+   "Semua",
+   "सभी",
+   "الكل"
+  ],
+  [
+   "formReview.filter.changed",
+   "Filter menu of an answer, and the title while it is chosen: only the questions whose answer changed.",
+   "Only what changed",
+   "Só o que mudou",
+   "Só o que mudou",
+   "Solo lo que cambió",
+   "Solo lo que ha cambiado",
+   "Solo cosa è cambiato",
+   "Ce qui a changé",
+   "Nur Änderungen",
+   "Yalnızca değişenler",
+   "Hanya yang berubah",
+   "सिर्फ़ जो बदला",
+   "ما تغيّر فقط"
+  ],
+  [
+   "formReview.filter.changedShort",
+   "The Filter button of an answer while 'Only what changed' is chosen. One short word.",
+   "Changed",
+   "Mudou",
+   "Mudou",
+   "Cambió",
+   "Cambió",
+   "Cambiato",
+   "Changé",
+   "Geändert",
+   "Değişen",
+   "Berubah",
+   "बदला",
+   "تغيّر"
+  ],
+  [
+   "formReview.filter.show",
+   "Filter menu of an answer: name of the first group, what the line shows.",
+   "Show",
+   "Mostrar",
+   "Mostrar",
+   "Mostrar",
+   "Mostrar",
+   "Mostra",
+   "Afficher",
+   "Anzeigen",
+   "Göster",
+   "Tampilkan",
+   "दिखाएँ",
+   "عرض"
+  ],
+  [
+   "formReview.filter.compareWith",
+   "Filter menu of an answer: name of the second group, the earlier answer it is compared with ('Oct 15 · 3 points').",
+   "Compare with",
+   "Comparar com",
+   "Comparar com",
+   "Comparar con",
+   "Comparar con",
+   "Confronta con",
+   "Comparer avec",
+   "Vergleichen mit",
+   "Karşılaştır",
+   "Bandingkan dengan",
+   "इससे तुलना करें",
+   "مقارنة بـ"
+  ],
+  [
+   "formReview.sameCount",
+   "Under the changed answers while 'Only what changed' is chosen: how many stayed the same.",
+   {
+    "one": "%lld answer stayed the same.",
+    "other": "%lld answers stayed the same."
+   },
+   {
+    "one": "%lld resposta ficou igual.",
+    "other": "%lld respostas ficaram iguais."
+   },
+   {
+    "one": "%lld resposta ficou igual.",
+    "other": "%lld respostas ficaram iguais."
+   },
+   {
+    "one": "%lld respuesta quedó igual.",
+    "other": "%lld respuestas quedaron iguales."
+   },
+   {
+    "one": "%lld respuesta sigue igual.",
+    "other": "%lld respuestas siguen igual."
+   },
+   {
+    "one": "%lld risposta è rimasta uguale.",
+    "other": "%lld risposte sono rimaste uguali."
+   },
+   {
+    "one": "%lld réponse n'a pas changé.",
+    "other": "%lld réponses n'ont pas changé."
+   },
+   {
+    "one": "%lld Antwort ist gleich geblieben.",
+    "other": "%lld Antworten sind gleich geblieben."
+   },
+   {
+    "one": "%lld cevap aynı kaldı.",
+    "other": "%lld cevap aynı kaldı."
+   },
+   {
+    "*": "%lld jawaban tetap sama."
+   },
+   {
+    "one": "%lld जवाब वैसा ही रहा।",
+    "other": "%lld जवाब वैसे ही रहे।"
+   },
+   {
+    "*": "إجابات لم تتغيّر: %lld"
+   }
+  ],
+  [
+   "formReview.inRecord",
+   "Green mark under an answer she kept in the client's record (Always remember).",
+   "In the record",
+   "Na ficha",
+   "Na ficha",
+   "En la ficha",
+   "En la ficha",
+   "Nella scheda",
+   "Dans la fiche",
+   "In der Kartei",
+   "Kayıtta",
+   "Di catatan",
+   "रिकॉर्ड में",
+   "في السجل"
+  ],
+  [
+   "formReview.next",
+   "Bar of a reviewed answer, over the name of the client whose answer waits next.",
+   "Next answer",
+   "Próxima resposta",
+   "Próxima resposta",
+   "Siguiente respuesta",
+   "Siguiente respuesta",
+   "Prossima risposta",
+   "Réponse suivante",
+   "Nächste Antwort",
+   "Sıradaki cevap",
+   "Jawaban berikutnya",
+   "अगला जवाब",
+   "الإجابة التالية"
+  ],
+  [
+   "forms.toSee.seeAll",
+   "Link beside 'To see' in Forms: opens the Clients list on the clients whose answers wait for her.",
+   "See all",
+   "Ver todas",
+   "Ver todas",
+   "Ver todas",
+   "Ver todas",
+   "Vedi tutte",
+   "Tout voir",
+   "Alle ansehen",
+   "Tümünü gör",
+   "Lihat semua",
+   "सभी देखें",
+   "عرض الكل"
+  ],
+  [
+   "forms.empty.title",
+   "Forms, with none of hers yet: title of the empty state.",
+   "No form yet",
+   "Nenhum formulário ainda",
+   "Ainda não há formulários",
+   "Aún no hay formularios",
+   "Aún no hay formularios",
+   "Ancora nessun modulo",
+   "Pas encore de formulaire",
+   "Noch kein Formular",
+   "Henüz form yok",
+   "Belum ada formulir",
+   "अभी कोई फ़ॉर्म नहीं",
+   "لا توجد نماذج بعد"
+  ],
+  [
+   "forms.empty.message",
+   "Forms, with none of hers yet: what a form does, under the title.",
+   "Build a form and send its link. The answers come back here.",
+   "Monte um formulário e envie o link. As respostas voltam aqui.",
+   "Crie um formulário e envie a ligação. As respostas chegam aqui.",
+   "Crea un formulario y envía el enlace. Las respuestas llegan aquí.",
+   "Crea un formulario y envía el enlace. Las respuestas llegan aquí.",
+   "Crea un modulo e invia il link. Le risposte arrivano qui.",
+   "Créez un formulaire et envoyez le lien. Les réponses arrivent ici.",
+   "Erstelle ein Formular und schicke den Link. Die Antworten kommen hier an.",
+   "Bir form hazırlayın ve bağlantısını gönderin. Cevaplar buraya gelir.",
+   "Buat formulir dan kirim tautannya. Jawabannya masuk ke sini.",
+   "एक फ़ॉर्म बनाएँ और लिंक भेजें। जवाब यहीं आते हैं।",
+   "أنشئ نموذجًا وأرسل رابطه. تصل الإجابات إلى هنا."
+  ],
+  [
+   "forms.section.startTemplates",
+   "Forms, with none of hers yet: title over the template cards.",
+   "Or start from a template",
+   "Ou comece por um modelo",
+   "Ou comece por um modelo",
+   "O empieza con una plantilla",
+   "O empieza con una plantilla",
+   "Oppure parti da un modello",
+   "Ou partez d'un modèle",
+   "Oder starte mit einer Vorlage",
+   "Ya da bir şablonla başlayın",
+   "Atau mulai dari templat",
+   "या किसी टेम्पलेट से शुरू करें",
+   "أو البدء من قالب"
+  ],
+  [
+   "forms.row.readOnly",
+   "Badge of one of her forms in the list when her plan ended: she can read it, not edit or send it.",
+   "Read only",
+   "Só leitura",
+   "Só leitura",
+   "Solo lectura",
+   "Solo lectura",
+   "Sola lettura",
+   "Lecture seule",
+   "Nur lesen",
+   "Salt okunur",
+   "Hanya baca",
+   "सिर्फ़ पढ़ने के लिए",
+   "للقراءة فقط"
+  ],
+  [
+   "forms.archive.doneLinks",
+   "Toast after archiving a form, with Undo, when links to it can still be answered. %lld is how many open links.",
+   {
+    "one": "Form archived. %lld open link keeps working.",
+    "other": "Form archived. %lld open links keep working."
+   },
+   {
+    "one": "Formulário arquivado. %lld link aberto continua funcionando.",
+    "other": "Formulário arquivado. %lld links abertos continuam funcionando."
+   },
+   {
+    "one": "Formulário arquivado. %lld ligação aberta continua a funcionar.",
+    "other": "Formulário arquivado. %lld ligações abertas continuam a funcionar."
+   },
+   {
+    "one": "Formulario archivado. %lld enlace abierto sigue funcionando.",
+    "other": "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+   },
+   {
+    "one": "Formulario archivado. %lld enlace abierto sigue funcionando.",
+    "other": "Formulario archivado. %lld enlaces abiertos siguen funcionando."
+   },
+   {
+    "one": "Modulo archiviato. %lld link aperto resta attivo.",
+    "other": "Modulo archiviato. %lld link aperti restano attivi."
+   },
+   {
+    "one": "Formulaire archivé. %lld lien ouvert fonctionne toujours.",
+    "other": "Formulaire archivé. %lld liens ouverts fonctionnent toujours."
+   },
+   {
+    "one": "Formular archiviert. %lld offener Link gilt weiter.",
+    "other": "Formular archiviert. %lld offene Links gelten weiter."
+   },
+   {
+    "one": "Form arşivlendi. %lld açık bağlantı çalışmaya devam ediyor.",
+    "other": "Form arşivlendi. %lld açık bağlantı çalışmaya devam ediyor."
+   },
+   {
+    "*": "Formulir diarsipkan. %lld tautan terbuka tetap berfungsi."
+   },
+   {
+    "one": "फ़ॉर्म आर्काइव हुआ। %lld खुला लिंक काम करता रहेगा।",
+    "other": "फ़ॉर्म आर्काइव हुआ। %lld खुले लिंक काम करते रहेंगे।"
+   },
+   {
+    "*": "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
+   }
+  ],
+  [
+   "forms.page.sendShort",
+   "Round button on a form's page that sends the form to a client. One short word; VoiceOver adds 'Send to a client'.",
+   "Send",
+   "Enviar",
+   "Enviar",
+   "Enviar",
+   "Enviar",
+   "Invia",
+   "Envoyer",
+   "Senden",
+   "Gönder",
+   "Kirim",
+   "भेजें",
+   "إرسال"
+  ],
+  [
+   "formAnswers.empty.title",
+   "A form's page with no answer and no link: title of the empty state.",
+   "No answers yet",
+   "Nenhuma resposta ainda",
+   "Ainda não há respostas",
+   "Aún no hay respuestas",
+   "Aún no hay respuestas",
+   "Ancora nessuna risposta",
+   "Pas encore de réponse",
+   "Noch keine Antworten",
+   "Henüz cevap yok",
+   "Belum ada jawaban",
+   "अभी कोई जवाब नहीं",
+   "لا إجابات بعد"
+  ],
+  [
+   "formAnswers.empty.message",
+   "A form's page with no answer and no link: the next step, under the title.",
+   "Send the link to a client.",
+   "Envie o link para um cliente.",
+   "Envie a ligação a um cliente.",
+   "Envía el enlace a un cliente.",
+   "Envía el enlace a un cliente.",
+   "Invia il link a un cliente.",
+   "Envoyez le lien à un client.",
+   "Schicke den Link an jemanden.",
+   "Bağlantıyı bir müşteriye gönderin.",
+   "Kirim tautannya ke klien.",
+   "किसी क्लाइंट को लिंक भेजें।",
+   "أرسل الرابط إلى عميل."
+  ],
+  [
+   "formSend.message",
+   "Send form: title over the message the client will get.",
+   "Message",
+   "Mensagem",
+   "Mensagem",
+   "Mensaje",
+   "Mensaje",
+   "Messaggio",
+   "Message",
+   "Nachricht",
+   "Mesaj",
+   "Pesan",
+   "संदेश",
+   "الرسالة"
+  ],
+  [
+   "formSend.creating",
+   "VoiceOver: the Share button while the link is being made.",
+   "Creating the link",
+   "Criando o link",
+   "A criar a ligação",
+   "Creando el enlace",
+   "Creando el enlace",
+   "Creazione del link",
+   "Création du lien",
+   "Link wird erstellt",
+   "Bağlantı oluşturuluyor",
+   "Membuat tautan",
+   "लिंक बन रहा है",
+   "جارٍ إنشاء الرابط"
+  ],
+  [
+   "formLink.menu",
+   "VoiceOver: the … button of a form link that still opens.",
+   "Link options",
+   "Opções do link",
+   "Opções da ligação",
+   "Opciones del enlace",
+   "Opciones del enlace",
+   "Opzioni del link",
+   "Options du lien",
+   "Link-Optionen",
+   "Bağlantı seçenekleri",
+   "Opsi tautan",
+   "लिंक के विकल्प",
+   "خيارات الرابط"
+  ],
+  [
+   "formLink.expired.title",
+   "A form link that ran out with no answer.",
+   "This link expired",
+   "Este link expirou",
+   "Esta ligação expirou",
+   "Este enlace venció",
+   "Este enlace ha caducado",
+   "Questo link è scaduto",
+   "Ce lien a expiré",
+   "Dieser Link ist abgelaufen",
+   "Bu bağlantının süresi doldu",
+   "Tautan ini kedaluwarsa",
+   "इस लिंक का समय खत्म हो गया",
+   "انتهت صلاحية هذا الرابط"
+  ],
+  [
+   "formLink.expired.message",
+   "Under 'This link expired'. %1$@ is the client's first name, %2$@ the day it ran out.",
+   "%1$@ did not answer by %2$@.",
+   "%1$@ não respondeu até %2$@.",
+   "%1$@ não respondeu até %2$@.",
+   "%1$@ no respondió antes del %2$@.",
+   "%1$@ no respondió antes del %2$@.",
+   "%1$@ non ha risposto entro il %2$@.",
+   "%1$@ n'a pas répondu avant le %2$@.",
+   "%1$@ hat bis %2$@ nicht geantwortet.",
+   "%1$@ şu güne kadar yanıtlamadı: %2$@.",
+   "%1$@ tidak menjawab sampai %2$@.",
+   "%1$@ ने %2$@ तक जवाब नहीं दिया।",
+   "لم تصل إجابة من %1$@ حتى %2$@."
+  ],
+  [
+   "formLink.expired.another",
+   "Button on an expired link: choose the form again to make a new link.",
+   "Create another link",
+   "Criar outro link",
+   "Criar outra ligação",
+   "Crear otro enlace",
+   "Crear otro enlace",
+   "Crea un altro link",
+   "Créer un autre lien",
+   "Neuen Link erstellen",
+   "Yeni bağlantı oluştur",
+   "Buat tautan lain",
+   "दूसरा लिंक बनाएँ",
+   "إنشاء رابط آخر"
+  ],
+  [
+   "formTest.end.unreached",
+   "End of a form's test: a result range that no answers can reach. %@ is the range's name.",
+   "No answer reaches “%@”.",
+   "Nenhuma resposta alcança “%@”.",
+   "Nenhuma resposta alcança “%@”.",
+   "Ninguna respuesta llega a “%@”.",
+   "Ninguna respuesta llega a “%@”.",
+   "Nessuna risposta raggiunge “%@”.",
+   "Aucune réponse n'atteint « %@ ».",
+   "Keine Antwort erreicht „%@“.",
+   "Hiçbir cevap “%@” aralığına ulaşmıyor.",
+   "Tidak ada jawaban yang mencapai “%@”.",
+   "कोई जवाब “%@” तक नहीं पहुँचता।",
+   "لا تصل أي إجابة إلى “%@”."
+  ],
+  [
+   "formTest.end.unreached.message",
+   "Under 'No answer reaches …'.",
+   "Check the points and ranges.",
+   "Confira os pontos e as faixas.",
+   "Verifique os pontos e os intervalos.",
+   "Revisa los puntos y los rangos.",
+   "Revisa los puntos y los tramos.",
+   "Controlla i punti e le fasce.",
+   "Vérifiez les points et les tranches.",
+   "Prüfe die Punkte und Bereiche.",
+   "Puanları ve aralıkları kontrol edin.",
+   "Periksa poin dan rentangnya.",
+   "पॉइंट और रेंज जाँचें।",
+   "تُرجى مراجعة النقاط والنطاقات."
+  ],
+  [
+   "formTest.end.checkPoints",
+   "Button at the end of a form's test: goes back to the builder to fix the points.",
+   "Check the points",
+   "Conferir os pontos",
+   "Verificar os pontos",
+   "Revisar los puntos",
+   "Revisar los puntos",
+   "Controlla i punti",
+   "Vérifier les points",
+   "Punkte prüfen",
+   "Puanları kontrol et",
+   "Periksa poin",
+   "पॉइंट जाँचें",
+   "مراجعة النقاط"
+  ]
+ ]
+}

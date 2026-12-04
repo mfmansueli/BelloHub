@@ -19,15 +19,27 @@ enum FormReviewRules {
         of response: FormResponse, form: CustomForm, among responses: [FormResponse],
         version: (_ formID: UUID, _ version: Int) -> CustomForm?
     ) -> (response: FormResponse, form: CustomForm)? {
-        for candidate in earlier(of: response, among: responses) {
+        comparable(with: response, form: form, among: responses, version: version).first
+    }
+
+    /// Every earlier answer she may compare this one with, the newest first ("Compare with").
+    static func comparable(
+        with response: FormResponse, form: CustomForm, among responses: [FormResponse],
+        version: (_ formID: UUID, _ version: Int) -> CustomForm?
+    ) -> [(response: FormResponse, form: CustomForm)] {
+        earlier(of: response, among: responses).compactMap { candidate in
             guard let candidateForm = version(candidate.formID, candidate.version),
                   FormScoring.compare(
                       current: form, answers: response.answers, previous: candidateForm,
                       previousAnswers: candidate.answers
-                  ) != nil else { continue }
+                  ) != nil else { return nil }
             return (candidate, candidateForm)
         }
-        return nil
+    }
+
+    /// The answer she sees after this one: the newest that waits for her, of any form and any client.
+    static func next(after responseID: UUID, among waiting: [FormResponse]) -> FormResponse? {
+        waiting.first { $0.id != responseID }
     }
 
     /// The client's answers to the same form before this one, the newest first.

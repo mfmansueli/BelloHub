@@ -50,7 +50,7 @@ struct FormPageViewModelTests {
         let page = makePage(links: makeLinks())
         await page.load()
         #expect(page.form?.title == "Skin follow-up" && page.errorMessage == nil)
-        #expect(page.linkCount == 2 && page.waitingLinks == 1)
+        #expect(page.linkList.shown.count == 2 && page.linkList.shown.count { !$0.state.isClosed } == 1)
         #expect(page.answers.count(.all) == 1)
         #expect(!page.isLocked && !page.hasDraft)
     }
@@ -122,7 +122,7 @@ struct FormPageViewModelTests {
         #expect(!page.isDeleted && page.errorMessage != nil && page.form != nil)
     }
 
-    @Test("The list of links says whose each one is, the waiting ones apart from the ended")
+    @Test("Each link says whose it is and how it is")
     func links() async throws {
         _ = try await repository.save(makeClient(id: makeID(500), name: "Ana"))
         await repository.save(makeFormLink(id: makeID(30)))
@@ -133,7 +133,9 @@ struct FormPageViewModelTests {
         let viewModel = FormLinksViewModel(formID: makeID(1), links: makeLinks(), clients: repository)
         #expect(!viewModel.hasLoaded)
         await viewModel.load()
-        #expect(viewModel.waiting.map(\.id) == [makeID(30)] && viewModel.ended.map(\.id) == [makeID(31)])
+        #expect(viewModel.shown.filter { !$0.state.isClosed }.map(\.link.id) == [makeID(30)])
+        #expect(viewModel.shown.filter(\.state.isClosed).map(\.link.id) == [makeID(31)])
+        #expect(viewModel.shown.allSatisfy { $0.clientName == "Ana" })
         #expect(viewModel.names == [makeID(500): "Ana"])
     }
 
@@ -148,10 +150,10 @@ struct FormPageViewModelTests {
         #expect(viewModel.failed && !viewModel.hasLoaded)
         let page = makePage(links: closed)
         await page.load()
-        #expect(page.linkCount == nil && page.waitingLinks == nil)
+        #expect(page.linkList.failed && !page.linkList.hasLoaded)
 
         let open = FormLinksViewModel(formID: makeID(1), links: makeLinks(), clients: repository)
         await open.load()
-        #expect(open.hasLoaded && !open.failed && open.waiting.isEmpty)
+        #expect(open.hasLoaded && !open.failed && open.shown.isEmpty)
     }
 }

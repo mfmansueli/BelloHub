@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The number of a row in a list that has an order (the questions of a form): a small gray circle that grows with the
-/// text, and into a capsule for a longer number.
+/// The number of a row in a list that has an order (the questions of a form): a small circle in the forms' color that
+/// grows with the text, and into a capsule for a longer number.
 struct NumberBadge: View {
     let number: Int
     @ScaledMetric(relativeTo: .footnote) private var side: CGFloat = 28
@@ -14,10 +14,10 @@ struct NumberBadge: View {
     var body: some View {
         Text(number, format: .number)
             .font(Typography.footnoteStrong)
-            .foregroundStyle(Palette.ink2)
+            .foregroundStyle(IconTile.Area.forms.icon)
             .padding(.horizontal, Spacing.xs)
             .frame(minWidth: side, minHeight: side)
-            .background(Palette.sunken, in: Capsule())
+            .background(IconTile.Area.forms.wash, in: Capsule())
             .fixedSize()
     }
 }

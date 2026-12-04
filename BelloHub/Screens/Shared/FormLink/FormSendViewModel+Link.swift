@@ -41,6 +41,15 @@ extension FormSendViewModel {
         )
     }
 
+    /// The sentence that will go with the link, before there is one.
+    var messageSentence: String? {
+        guard let client, let selected else { return nil }
+        return FormLinkMessage.sentence(
+            clientName: client.name, professionalName: professionalName, formTitle: selected.title ?? "",
+            isHealth: selected.target.isHealth, localization: messageLocalization
+        )
+    }
+
     func copy() {
         guard let link, let message else { return }
         clipboard.write(message.text)

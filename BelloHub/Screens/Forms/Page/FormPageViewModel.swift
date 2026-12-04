@@ -11,18 +11,17 @@ import Observation
 @Observable
 final class FormPageViewModel {
     private(set) var errorMessage: String?
-    var archiving: CustomForm?
     var deleting: RemovalRequest<CustomForm>?
     /// She deleted it: the page leaves.
     private(set) var isDeleted = false
     let formID: UUID
     let answers: FormAnswersViewModel
+    let linkList: FormLinksViewModel
     let host: FormsHost
 
     private let forms: FormsService
-    private let links: FormLinkService?
-    private let toasts: ToastService?
     private let deletion: FormDeletion
+    private let archiving: FormArchiving
 
     init(
         formID: UUID, forms: FormsService, responses: FormResponseService?, links: FormLinkService?,
@@ -30,10 +29,10 @@ final class FormPageViewModel {
     ) {
         self.formID = formID
         self.forms = forms
-        self.links = links
-        self.toasts = toasts
+        archiving = FormArchiving(forms: forms, links: links, toasts: toasts)
         deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
         host = FormsHost(forms: forms)
+        linkList = FormLinksViewModel(formID: formID, links: links, clients: clients)
         answers = FormAnswersViewModel(formID: formID, forms: forms, responses: responses, clients: clients)
     }
 
@@ -46,15 +45,6 @@ final class FormPageViewModel {
     var isLocked: Bool { access.hasEnded(ownsForms: true) }
     /// She changed it and has not saved: Edit says so and goes on from there.
     var hasDraft: Bool { forms.draft(for: formID) != nil }
-    /// Nil while the links are not read: never shown as none.
-    var linkCount: Int? {
-        guard let links, links.hasLoaded else { return nil }
-        return links.links(ofForm: formID).count
-    }
-    var waitingLinks: Int? {
-        guard let links, links.hasLoaded else { return nil }
-        return links.links(ofForm: formID).count { !links.state(of: $0).isClosed }
-    }
 
     // MARK: - Loading
 
@@ -65,7 +55,7 @@ final class FormPageViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.load"))
         }
-        await links?.load()
+        await linkList.load()
         await answers.load()
     }
 
@@ -79,14 +69,9 @@ final class FormPageViewModel {
         guard let form else { return nil }
         return FormActions(
             test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
-            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form },
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.setArchived(true) },
             delete: deletion.canDelete(form) ? { [weak self] in self?.deleting = .delete(form) } : nil
         )
-    }
-
-    func openLinks(of form: CustomForm) -> Int {
-        guard let links else { return 0 }
-        return links.links(ofForm: form.formID).count { links.state(of: $0).isOpen }
     }
 
     func setArchived(_ isArchived: Bool) {
@@ -95,9 +80,11 @@ final class FormPageViewModel {
 
     func setArchivedNow(_ isArchived: Bool) async {
         do {
-            try await forms.setArchived(isArchived, formID: formID)
-            let toast: LocalizedStringResource = isArchived ? "forms.archive.done" : "forms.archive.restored"
-            toasts?.show(String(interface: toast))
+            if isArchived {
+                try await archiving.archive(formID: formID)
+            } else {
+                try await archiving.restore(formID: formID)
+            }
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
         }

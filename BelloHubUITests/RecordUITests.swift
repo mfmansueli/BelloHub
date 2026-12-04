@@ -63,7 +63,8 @@ final class RecordUITests: XCTestCase {
         let chips = app.buttons.matching(
             NSPredicate(format: "identifier BEGINSWITH 'recordHistory.correction.field.' AND isSelected == false")
         )
-        app.scrollUntilHittable(chips.firstMatch)
+        // The list is above the field: it is scrolled off the top once she typed, and this one scrolls both ways.
+        app.bringIntoView(chips.firstMatch)
         chips.firstMatch.tap()
         let discardField = app.buttons["recordHistory.correction.discardField"].firstMatch
         XCTAssertTrue(discardField.waitToExist(timeout: 5), "another field dropped the text without asking")

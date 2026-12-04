@@ -73,11 +73,11 @@ struct FormSendViewModelTests {
         defer { rig.clean() }
         let viewModel = makeViewModel(rig, clientID: rig.ana.id, formID: makeID(1))
         await viewModel.loadAsync()
+        #expect(try #require(viewModel.messageSentence).contains("Ana") && viewModel.message == nil)
         await viewModel.createLinkAsync()
         #expect(viewModel.linkState == .created && viewModel.address != nil && !viewModel.reusedOpenLink)
         #expect(viewModel.steps.map(\.kind) == [.created, .notSent, .waiting])
-        viewModel.share()
-        #expect(viewModel.sharing != nil)
+        #expect(viewModel.sharing != nil, "the share sheet opens in the same touch")
         viewModel.didShare(via: nil)
         #expect(viewModel.linkState == .created, "closing the share sheet sends nothing")
         viewModel.copy()
@@ -98,6 +98,9 @@ struct FormSendViewModelTests {
         #expect(viewModel.hasOpenLink(rig.ana.id))
         viewModel.pick(rig.ana)
         #expect(viewModel.link?.id == made.id && viewModel.reusedOpenLink)
+        viewModel.chooseAnother()
+        await viewModel.createLinkAsync()
+        #expect(viewModel.reusedOpenLink && viewModel.sharing == nil, "never the same message twice by itself")
         #expect(await rig.inbox.writes.filter { $0.hasPrefix("createFormLink") }.count == 1)
     }
 

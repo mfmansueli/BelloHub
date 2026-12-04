@@ -36,7 +36,7 @@ struct FormOrderSheet: View {
             .environment(\.editMode, .constant(.active))
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background(Palette.bg)
+            .onClientMist(nil)
             .navigationTitle(Text(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

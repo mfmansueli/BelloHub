@@ -28,6 +28,14 @@ final class FormAnswerReviewUITests: XCTestCase {
         app.tapButton("formReview.pointsRow")
         XCTAssertTrue(app.element("formReview.points").waitToExist(timeout: 5), "no sum of points")
         app.tapButton("formReview.points.close")
+        // D163, F1: one page. Filter leaves only what changed, and the comparison's details are a row under the line.
+        app.tapButton("formReview.filter")
+        app.tapButton("formReview.filter.changed")
+        XCTAssertTrue(app.element("formReview.sameCount").waitToExist(timeout: 5), "only what changed says nothing")
+        app.tapButton("formReview.filter")
+        app.tapButton("formReview.filter.all")
+        XCTAssertTrue(app.element("formReview.sameCount").waitToVanish(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["formReview.compareRow"]))
         app.tapButton("formReview.compareRow")
         XCTAssertTrue(app.element("formReview.compare").waitToExist(timeout: 5), "no comparison")
         app.tapButton("formReview.compare.close")
@@ -38,6 +46,25 @@ final class FormAnswerReviewUITests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "back on the record")
         XCTAssertTrue(news.waitToVanish(timeout: 10), "the answer left Para ver")
+    }
+
+    /// D163, F2: a face of "To see" opens its answer, and "See all" opens Clients on To see.
+    func testAFaceOfToSeeOpensItsAnswerAndSeeAllOpensClients() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"]
+        )
+        app.openSettingsRow("more.formsRow")
+        let seeAll = app.buttons["forms.toSee.seeAll"]
+        XCTAssertTrue(seeAll.waitToExist(timeout: 10), "no answers to see")
+        let faces = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'forms.toSee.' AND identifier != 'forms.toSee.seeAll'"
+        ))
+        faces.firstMatch.tap()
+        XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10), "the face opened nothing")
+        app.goBack()
+        XCTAssertTrue(seeAll.waitToExist(timeout: 10))
+        seeAll.tap()
+        XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 10), "Clients did not open")
     }
 
     /// Straight from Clients, with the forms library never opened: History names each answer's form all the same.

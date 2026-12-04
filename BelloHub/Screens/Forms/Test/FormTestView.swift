@@ -24,7 +24,7 @@ struct FormTestView: View {
     var body: some View {
         NavigationStack {
             content
-                .background(Palette.bg)
+                .onClientMist(nil)
                 .navigationTitle(Text("formTest.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -60,7 +60,8 @@ struct FormTestView: View {
             FormTestReviewView(run: $run)
         case .result:
             FormTestResultView(
-                form: run.form, answers: run.answers(locale: locale), again: { run.restart() }, back: back
+                form: run.form, answers: run.answers(locale: locale), again: { run.restart() }, back: back,
+                fixPoints: onBack == nil ? nil : { dismiss() }
             )
         }
     }

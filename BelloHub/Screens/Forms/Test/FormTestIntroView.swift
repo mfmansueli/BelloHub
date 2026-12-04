@@ -14,10 +14,7 @@ struct FormTestIntroView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text(verbatim: page.title)
-                    .font(Typography.title)
-                    .foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
+                WordFitTitle(text: page.title)
                     .accessibilityIdentifier("formTest.intro.title")
                 if !CustomFormRules.trimmed(page.details).isEmpty {
                     Text(verbatim: page.details)

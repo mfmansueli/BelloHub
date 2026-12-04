@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The value of one answer, from 0 to 999: typed in the number field or stepped with the system stepper's - and +.
 /// The label goes over the controls when both do not fit on one line (large text, a long indicator name). With no label
-/// it is the number alone, at the end of an answer's row.
+/// the number and its - and + stand at the end of an answer's row (D163, F5).
 struct FormPointsField: View {
     let label: Text?
     /// What VoiceOver reads for the field and the stepper ("Value for Comfortable").
@@ -26,15 +26,15 @@ struct FormPointsField: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: Spacing.sm) {
                     title(label).frame(maxWidth: .infinity, alignment: .leading)
-                    controls
+                    controls(minWidth: 64)
                 }
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     title(label)
-                    controls
+                    controls(minWidth: 64)
                 }
             }
         } else {
-            field(minWidth: 48).fixedSize()
+            controls(minWidth: 44)
         }
     }
 
@@ -46,9 +46,9 @@ struct FormPointsField: View {
             .accessibilityHidden(true)
     }
 
-    private var controls: some View {
+    private func controls(minWidth: CGFloat) -> some View {
         HStack(spacing: Spacing.sm) {
-            field(minWidth: 64)
+            field(minWidth: minWidth)
             Stepper(value: clamped, in: 0...CustomFormRules.maxOptionPoints) { spokenLabel }
                 .labelsHidden()
                 .accessibilityIdentifier("\(identifier).stepper")

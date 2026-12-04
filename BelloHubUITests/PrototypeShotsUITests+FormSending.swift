@@ -13,7 +13,7 @@ extension PrototypeShotsUITests {
             screen.shot("FO-60", "clientPicker.list")
             pickClient("Marina Costa", screen)
             screen.shot("FO-61", "formSend.chosenForm")
-            screen.tap("formSend.createLinkButton")
+            screen.app.createFormLink()
             screen.shot("FO-62", "formLink.status", timeout: 15)
             screen.strayed()
             screen.tap("formSend.closeButton")

@@ -246,22 +246,6 @@
    "يمكن إعداد الاستمارة الصحية من المزيد، النماذج."
   ],
   [
-   "formSend.createLink",
-   "Send form sheet: primary button. Creates the individual link; it sends nothing by itself.",
-   "Create link",
-   "Criar link",
-   "Criar link",
-   "Crear enlace",
-   "Crear enlace",
-   "Crea link",
-   "Créer le lien",
-   "Link erstellen",
-   "Bağlantı oluştur",
-   "Buat tautan",
-   "लिंक बनाएँ",
-   "إنشاء الرابط"
-  ],
-  [
    "formSend.error.load",
    "Send form sheet error line: her forms could not be read from the iPhone vault.",
    "Couldn't open your forms. Try again.",

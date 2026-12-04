@@ -14,8 +14,6 @@ struct FormsHostPresenter: ViewModifier {
             .navigationDestination(item: $host.route) { route in
                 switch route {
                 case .page(let formID): FormPageView(formID: formID)
-                case .responses(let formID): FormResponsesView(formID: formID)
-                case .links(let formID): FormLinksView(formID: formID)
                 case .review(let clientID, let responseID):
                     FormResponseReviewView(clientID: clientID, responseID: responseID)
                 case .archived: ArchivedFormsView()

@@ -15,7 +15,7 @@ extension BoardsFormsUITests {
         shot(app, "1R", "clientPicker.list")
         pick(app, "Marina Costa")
         shot(app, "1S", "formSend.chosenForm")
-        app.tapButton("formSend.createLinkButton")
+        app.createFormLink()
         shot(app, "1T", "formLink.status")
         app.tapButton("formSend.closeButton")
         _ = app.element("formLink.status").waitToVanish(timeout: 5)
@@ -90,7 +90,9 @@ extension BoardsFormsUITests {
         let row = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'formLinks.row.' AND label CONTAINS %@", name
         )).firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 10), "no link of \(name)")
+        // The line is lazy: an older link is built only when it comes near the screen.
+        app.scrollUntilHittable(row)
+        XCTAssertTrue(row.exists, "no link of \(name)")
         row.tap()
     }
 

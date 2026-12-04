@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// One answer in the question editor: the handle to drag, its words edited in place (Yes and No are fixed, in her
-/// language) and, on a form that adds up points, what it adds, at the end of the row. Several indicators, and the
-/// accessibility text sizes, put the points under the words, each with its name. Only she sees them.
+/// language) and, on a form that adds up points, what it adds, at the end of the row. Several indicators, and
+/// large text, put the points under the words, each with its name. Only she sees them.
 struct FormOptionRow: View {
     @Binding var option: FormOption
     let number: Int
@@ -24,7 +24,7 @@ struct FormOptionRow: View {
 
     private var words: String { FormsWording.optionText(id: option.id, text: option.text, locale: locale) }
 
-    private var pointsUnder: Bool { indicators.count > 1 || dynamicTypeSize.isAccessibilitySize }
+    private var pointsUnder: Bool { indicators.count > 1 || dynamicTypeSize >= .xLarge }
 
     var body: some View {
         HStack(spacing: Spacing.row) {

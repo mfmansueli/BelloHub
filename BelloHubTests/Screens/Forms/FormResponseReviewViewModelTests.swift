@@ -71,6 +71,39 @@ struct FormResponseReviewViewModelTests {
         #expect(rig.viewModel.comparisonGap == .firstAnswer)
     }
 
+    @Test("Compare with changes the answer compared, and what she chose before it is the newest")
+    func comparesWithTheChosenAnswer() async throws {
+        let older = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-200), reviewedAt: formsNow)
+        let newer = makeAnswer(reviewedAnswers, submittedAt: formsNow.addingTimeInterval(-100), reviewedAt: formsNow)
+        let rig = try await makeRig(earlier: [older, newer])
+        #expect(rig.viewModel.candidates.map(\.id) == [newer.id, older.id])
+        #expect(rig.viewModel.candidates.map(\.points) == [7, 2])
+        #expect(rig.viewModel.chosenCandidateID == newer.id)
+        rig.viewModel.comparedID = older.id
+        #expect(rig.viewModel.content(words: reviewWords)?.comparison?.previousID == older.id)
+    }
+
+    @Test("The next answer is another client's that waits, with the name; none waits, none is offered")
+    func nextAnswer() async throws {
+        let alone = try await makeRig()
+        #expect(alone.viewModel.next == nil)
+        let bia = makeClient(id: makeID(501), name: "Bia Lima")
+        _ = try await repository.save(bia)
+        let waiting = makeAnswer(reviewedAnswers, clientID: bia.id)
+        _ = await repository.importFormResponse(waiting)
+        await alone.responses.load()
+        await alone.viewModel.loadAsync()
+        #expect(alone.viewModel.next?.responseID == waiting.id && alone.viewModel.next?.clientName == "Bia Lima")
+    }
+
+    @Test("A kept answer is marked on its question")
+    func keptQuestion() async throws {
+        let rig = try await makeRig()
+        let row = try #require(rig.viewModel.fieldRows.first)
+        #expect(await rig.viewModel.updateField(row, value: "Gel", questionID: makeID(10)))
+        #expect(rig.viewModel.keptQuestionIDs == [makeID(10)])
+    }
+
     @Test("Opening an answer does not mark it as reviewed")
     func openingChangesNothing() async throws {
         let rig = try await makeRig()

@@ -31,18 +31,16 @@ struct FormSavedView: View {
         }
         .accessibilityIdentifier("formSaved.scroll")
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: Spacing.xs) {
-                Button { onNext(.send(formID: form.formID)) } label: { Text("forms.page.send") }
-                    .buttonStyle(.belloPrimary)
-                    .accessibilityIdentifier("formSaved.send")
-                Button { onNext(.page(formID: form.formID)) } label: { Text("forms.saved.later") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("formSaved.later")
+            FloatingDock {
+                VStack(spacing: Spacing.xs) {
+                    Button { onNext(.send(formID: form.formID)) } label: { Text("forms.page.send") }
+                        .buttonStyle(.belloPrimary)
+                        .accessibilityIdentifier("formSaved.send")
+                    Button { onNext(.page(formID: form.formID)) } label: { Text("forms.saved.later") }
+                        .buttonStyle(.belloTertiary)
+                        .accessibilityIdentifier("formSaved.later")
+                }
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.vertical, Spacing.md)
-            .background(Palette.bg)
-            .motionBar()
         }
         .navigationBarBackButtonHidden()
         .presentationDragIndicator(.visible)

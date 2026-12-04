@@ -37,7 +37,7 @@ struct FormBuilderContentView: View {
                 }
             }
         }
-        .background(Palette.bg)
+        .onClientMist(nil)
         .toolbar { toolbar }
         .interactiveDismissDisabled(viewModel.autosave == .failed)
         .onAppear(perform: viewModel.resume)
@@ -57,12 +57,14 @@ struct FormBuilderContentView: View {
         ScrollView {
             StaggeredStack(spacing: Spacing.section) {
                 FormBuilderNotices(viewModel: viewModel)
-                details
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    details
+                    introduction
+                }
                 FormBuilderQuestionsSection(viewModel: viewModel)
                 if !viewModel.draft.questions.isEmpty {
                     FormBuilderPointsSection(viewModel: viewModel).id(Self.pointsID)
                 }
-                introduction
                 if let message = viewModel.errorMessage {
                     ErrorNotice(message: message)
                         .accessibilityIdentifier("formBuilder.error")
@@ -74,7 +76,7 @@ struct FormBuilderContentView: View {
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("formBuilder.form")
         .safeAreaInset(edge: .bottom) {
-            if viewModel.canTest { testButton.motionBar() }
+            if viewModel.canTest { testButton }
         }
         .navigationTitle(Text("formBuilder.title"))
         .navigationSubtitle(Text(subtitle))
@@ -100,8 +102,7 @@ struct FormBuilderContentView: View {
         .onChange(of: viewModel.draft.title) { viewModel.changed() }
     }
 
-    /// What clients read before the questions: after what every form needs (the board draws the title, the questions
-    /// and the points).
+    /// What clients read before the questions, under the title as they read it (D163, F5).
     private var introduction: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             BelloNoteField(
@@ -117,14 +118,13 @@ struct FormBuilderContentView: View {
     }
 
     private var testButton: some View {
-        Button { viewModel.showsTest = true } label: {
-            Label { Text("formBuilder.test") } icon: { Image(icon: .play) }
+        FloatingDock {
+            Button { viewModel.showsTest = true } label: {
+                Label { Text("formBuilder.test") } icon: { Image(icon: .play) }
+            }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("formBuilder.test")
         }
-        .buttonStyle(.belloSecondary)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("formBuilder.test")
     }
 
     // MARK: - Bar

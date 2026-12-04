@@ -16,13 +16,16 @@ struct FormRememberSourceView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                FormReviewHeader(clientName: clientName, response: response, form: form, formatters: formatters)
-                FormAnswersCard(rows: content.answers)
+                FormReviewHeader(
+                    clientID: response.clientID, clientName: clientName, response: response, form: form,
+                    formatters: formatters
+                )
+                FormAnswersLine(lines: FormAnswerLine.make(content))
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.md)
         }
-        .background(Palette.bg)
+        .onClientMist(response.clientID)
         .navigationTitle(Text("formReview.title"))
         .navigationBarTitleDisplayMode(.inline)
         .accessibilityIdentifier("formRemember.sourceAnswer")

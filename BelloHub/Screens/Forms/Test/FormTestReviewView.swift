@@ -24,6 +24,7 @@ struct FormTestReviewView: View {
                         row(question, index: index)
                     }
                 }
+                .environment(\.isOnMist, false)
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)

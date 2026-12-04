@@ -50,8 +50,7 @@ extension PrototypeShotsUITests {
             screen.tap("formPage.menu")
             screen.shot("FO-36", "forms.action.archive")
             screen.tap("forms.action.archive")
-            screen.shot("FO-37", "forms.archive.confirm")
-            screen.tap("forms.archive.confirm")
+            screen.shot("FO-37", "formPage.archived")
             screen.shot("FO-84", "formPage.restore")
             screen.back()
             screen.tap("forms.archivedLink")
@@ -71,14 +70,14 @@ extension PrototypeShotsUITests {
 
     func walkFormAnswersAndLinks() {
         walkFormPage { screen in
-            screen.tap("formAnswers.seeAll")
-            screen.shot("FO-40", "formResponses.scroll")
+            screen.shot("FO-40", "formPage.line")
+            screen.tap("formAnswers.filter")
             screen.tap("formAnswers.filter.toSee")
-            screen.shot("FO-83", "formResponses.scroll")
+            screen.shot("FO-83", "formPage.line")
         }
         walkFormPage { screen in
-            screen.tap("formPage.links")
-            screen.shot("FO-41", "formLinks.scroll")
+            screen.app.showFormLinks()
+            screen.shot("FO-41", "formPage.line")
             for (code, name) in [
                 ("FO-42", "Carla Souza"), ("FO-43", "Duda Melo"), ("FO-44", "Marina Costa"), ("FO-45", "Eva Prado")
             ] {
@@ -89,7 +88,7 @@ extension PrototypeShotsUITests {
                 _ = screen.app.element("formLink.status").waitToVanish(timeout: 5)
             }
             guard openFormLink(of: "Carla Souza", screen) else { return }
-            screen.tap("formLink.cancelButton")
+            screen.app.askToTurnOffFormLink()
             screen.shot("FO-46", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
             screen.shot("FO-47", "formLink.sendAnotherButton")
@@ -98,14 +97,14 @@ extension PrototypeShotsUITests {
 
     func walkFormLinkStates() {
         walkFormPage(["-uiFormFailure", "offline"]) { screen in
-            screen.tap("formPage.links")
+            screen.app.showFormLinks()
             guard openFormLink(of: "Carla Souza", screen) else { return }
-            screen.tap("formLink.cancelButton")
+            screen.app.askToTurnOffFormLink()
             screen.tap("formLink.cancelConfirmButton")
             screen.shot("FO-48", "formLink.endingNotice")
         }
         walkFormPage(["-uiFormBoardsState", "raced"]) { screen in
-            screen.tap("formPage.links")
+            screen.app.showFormLinks()
             guard openFormLink(of: "Marina Costa", screen) else { return }
             screen.shot("FO-49", "formLink.racedNotice")
         }

@@ -337,18 +337,18 @@
   [
    "formReview.answers.title",
    "Section title: every question with the client's answer",
-   "Questions and answers",
-   "Perguntas e respostas",
-   "Perguntas e respostas",
-   "Preguntas y respuestas",
-   "Preguntas y respuestas",
-   "Domande e risposte",
-   "Questions et réponses",
-   "Fragen und Antworten",
-   "Sorular ve yanıtlar",
-   "Pertanyaan dan jawaban",
-   "सवाल और जवाब",
-   "الأسئلة والإجابات"
+   "Answers",
+   "Respostas",
+   "Respostas",
+   "Respuestas",
+   "Respuestas",
+   "Risposte",
+   "Réponses",
+   "Antworten",
+   "Cevaplar",
+   "Jawaban",
+   "जवाब",
+   "الإجابات"
   ],
   [
    "formReview.answers.question",
@@ -365,22 +365,6 @@
    "%1$lld. %2$@",
    "%1$lld. %2$@",
    "%1$lld. %2$@"
-  ],
-  [
-   "formReview.answers.questionOptional",
-   "One question she did not require. %1$lld number, %2$@ question",
-   "%1$lld. %2$@ (optional)",
-   "%1$lld. %2$@ (opcional)",
-   "%1$lld. %2$@ (opcional)",
-   "%1$lld. %2$@ (opcional)",
-   "%1$lld. %2$@ (opcional)",
-   "%1$lld. %2$@ (facoltativa)",
-   "%1$lld. %2$@ (facultative)",
-   "%1$lld. %2$@ (optional)",
-   "%1$lld. %2$@ (isteğe bağlı)",
-   "%1$lld. %2$@ (opsional)",
-   "%1$lld. %2$@ (वैकल्पिक)",
-   "%1$lld. %2$@ (اختياري)"
   ],
   [
    "formReview.note.title",

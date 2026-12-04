@@ -179,4 +179,15 @@ struct FormTestRunTests {
         run.lockChanged(isLocked: true)
         #expect(run == FormTestRun(form: makeSkinForm()))
     }
+
+    @Test("The end of the test names the ranges no answer reaches, and none on a form with no points")
+    func unreached() {
+        let english = Locale(identifier: "en")
+        var form = makeSkinForm(indicators: [
+            FormIndicator(id: totalID, name: "Total", ranges: makeRanges([0, 4, 900]))
+        ])
+        #expect(FormTestRun.unreachedRanges(of: form, locale: english) == ["R3"])
+        form.scoresPoints = false
+        #expect(FormTestRun.unreachedRanges(of: form, locale: english).isEmpty)
+    }
 }

@@ -67,7 +67,7 @@ struct ReuseVisitSheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                FlowBottomBar {
+                FloatingDock {
                     Button { onStart(parts) } label: { Text(startTitle) }
                         .buttonStyle(.belloPrimary)
                         .accessibilityIdentifier("reuseVisit.start")

@@ -12,6 +12,8 @@ struct FormRememberSheet: View {
     let viewModel: FormResponseReviewViewModel
     let words: FormReviewContent.Words
     let formatters: Formatters
+    /// The answer she asked to keep; nil is the first one.
+    var startsAt: UUID?
 
     @State private var questionID: UUID?
     @State private var fieldKey: String?
@@ -55,11 +57,8 @@ struct FormRememberSheet: View {
                     }
                 }
             }
-            .sheetPrimaryAction(
-                confirmTitle, identifier: "formRemember.confirm", isLoading: viewModel.isSaving,
-                isEnabled: canConfirm, note: note, action: confirm
-            )
-            .background(Palette.bg)
+            .safeAreaInset(edge: .bottom) { bar }
+            .onClientMist(viewModel.client?.id)
             .navigationTitle(Text("formRemember.title"))
             .navigationSubtitle(Text(LocalizedStringResource("formRemember.about", defaultValue: "About \(firstName)")))
             .navigationBarTitleDisplayMode(.inline)
@@ -129,6 +128,7 @@ struct FormRememberSheet: View {
                     .modifier(discard(.newField))
                     .accessibilityIdentifier("formRemember.newField")
                 }
+                .environment(\.isOnMist, false)
             }
         }
     }
@@ -189,10 +189,25 @@ struct FormRememberSheet: View {
         viewModel.fieldFailure == .notSaved ? Text("formSend.tryAgain") : Text("formRemember.title")
     }
 
-    /// Why the button is off: the field says it already.
-    private var note: SheetPrimaryBar.Note? {
-        guard !canConfirm, selectedField?.entry != nil, !hasTyped else { return nil }
-        return SheetPrimaryBar.Note(text: Text("formRemember.unchanged"), identifier: "formRemember.unchanged")
+    /// The one action, in the bar of every step of the path; why it is off is said over it.
+    private var bar: some View {
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if !canConfirm, selectedField?.entry != nil, !hasTyped {
+                    Text("formRemember.unchanged")
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.ink2)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("formRemember.unchanged")
+                }
+                Button(action: confirm) { confirmTitle }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSaving)
+                    .disabled(!canConfirm && !viewModel.isSaving)
+                    .accessibilityIdentifier("formRemember.confirm")
+            }
+        }
     }
 
     // MARK: - Choosing
@@ -256,7 +271,7 @@ struct FormRememberSheet: View {
     /// The first answer, and the first field that takes it.
     private func start() {
         guard questionID == nil else { return }
-        questionID = viewModel.answeredQuestions.first?.id
+        questionID = startsAt ?? viewModel.answeredQuestions.first?.id
         choose(firstFitting)
     }
 
@@ -284,7 +299,7 @@ struct FormRememberSheet: View {
     private func confirm() {
         guard let field = selectedField else { return }
         Task {
-            if await viewModel.updateField(field, value: value) {
+            if await viewModel.updateField(field, value: value, questionID: questionID) {
                 dismiss()
             } else if viewModel.fieldFailure == .changedMeanwhile {
                 value = selectedField.flatMap { fit($0)?.value } ?? value

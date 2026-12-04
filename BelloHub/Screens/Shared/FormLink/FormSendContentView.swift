@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The send sheet, as the approved prototype: who it is for (filled in, and changeable), the form (chosen, or the list
-/// with the new form first), the one line that says nothing is sent yet, and "Create link". What stops a link is said
-/// where she is, with the way out; the client and the form stay chosen.
+/// The send sheet (D163, F4): who it is for and the form, each with Change (or the list of forms, the new one first),
+/// the message as the client gets it, and Share, which makes the link and opens the share sheet in one touch. What
+/// stops a link is said where she is, with the way out; the client and the form stay chosen.
 struct FormSendContentView<NewForm: View>: View {
     @State private var viewModel: FormSendViewModel
     @State private var fix: FormSendFix?
@@ -31,7 +31,7 @@ struct FormSendContentView<NewForm: View>: View {
     var body: some View {
         NavigationStack {
             content
-                .background(Palette.bg)
+                .onClientMist(viewModel.clientID)
                 .navigationTitle(Text(viewModel.phase == .choosingClient ? "formSend.client.title" : "formSend.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
@@ -91,6 +91,9 @@ struct FormSendContentView<NewForm: View>: View {
                     .keyboardShortcut(.cancelAction)
             }
         }
+        if case .link = viewModel.phase, viewModel.linkState?.isOpen == true {
+            ToolbarItem(placement: .primaryAction) { FormLinkMenu(viewModel: viewModel) }
+        }
     }
 
     private var sharing: Binding<Bool> {
@@ -134,14 +137,17 @@ struct FormSendContentView<NewForm: View>: View {
     private var choosing: some View {
         ScrollView {
             StaggeredStack(spacing: 0) {
-                if let client = viewModel.client {
-                    SectionHeader(title: "formSend.to")
-                    recipient(client)
-                }
-                SectionHeader(title: "formSend.form")
+                FormSendTargetCard(viewModel: viewModel)
+                    .padding(.top, Spacing.sm)
+                if !viewModel.showsOnlySelected || viewModel.selected == nil { SectionHeader(title: "formSend.form") }
                 formsNotice
                 FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms)
                     .disabled(viewModel.isWorking)
+                if let problem = viewModel.problem {
+                    FormSendProblemNotice(problem: problem) { fix = $0 }
+                        .padding(.top, Spacing.row)
+                }
+                if let sentence = viewModel.messageSentence { message(sentence) }
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     if !viewModel.showsOnlySelected, viewModel.canCreateForms {
                         Text("formSend.notListed")
@@ -155,17 +161,13 @@ struct FormSendContentView<NewForm: View>: View {
                         .accessibilityIdentifier("formSend.notice")
                 }
                 .padding(.top, Spacing.lg)
-                if let problem = viewModel.problem {
-                    FormSendProblemNotice(problem: problem) { fix = $0 }
-                        .padding(.top, Spacing.row)
-                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.md)
         }
         .accessibilityIdentifier("formSend.choose")
         .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch)
-        .safeAreaInset(edge: .bottom) { createButton.motionBar() }
+        .safeAreaInset(edge: .bottom) { createButton }
     }
 
     /// Why the form she came with is not chosen: her forms could not be read, or it is not offered any more.
@@ -184,43 +186,40 @@ struct FormSendContentView<NewForm: View>: View {
         }
     }
 
-    private func recipient(_ client: Client) -> some View {
-        ListCard {
-            Button { viewModel.changeClient() } label: {
-                ListRowContent(title: Text(verbatim: client.name), accessories: [.chevron]) {
-                    PhotoAvatar(name: client.name, ownerID: client.id, size: 44)
-                } details: {
-                    Text("formSend.client.change")
-                } badges: {
-                    EmptyView()
-                }
-                .padding(Spacing.md)
-                .frame(minHeight: Spacing.touchTarget)
-                .contentShape(Rectangle())
+    /// The message before its link: the address shows only after it exists.
+    private func message(_ sentence: String) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: "formSend.message")
+            MessageBubble {
+                Text(verbatim: sentence)
+                    .font(Typography.callout)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("formSend.message")
             }
-            .buttonStyle(.belloRow)
-            .disabled(viewModel.isWorking)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint(Text("formSend.client.change"))
-            .accessibilityIdentifier("formSend.client")
+            Text("formLink.footnote.lifetime")
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink2)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, Spacing.sm)
+                .accessibilityIdentifier("formSend.lifetime")
         }
     }
 
     private var createButton: some View {
-        Button { viewModel.createLink() } label: {
-            if viewModel.problem == .offline {
-                Label { Text("formSend.tryAgain") } icon: { Image(icon: .refresh) }
-            } else {
-                Text("formSend.createLink")
+        FloatingDock {
+            Button { viewModel.createLink() } label: {
+                if viewModel.problem == .offline {
+                    Label { Text("formSend.tryAgain") } icon: { Image(icon: .refresh) }
+                } else {
+                    Label { Text("formLink.share") } icon: { Image(icon: .share) }
+                }
             }
+            .buttonStyle(.belloPrimary)
+            .buttonLoading(viewModel.isWorking)
+            .disabled(!viewModel.canCreateLink && !viewModel.isWorking)
+            .accessibilityValue(viewModel.isWorking ? Text("formSend.creating") : Text(verbatim: ""))
+            .accessibilityIdentifier("formSend.createLinkButton")
         }
-        .buttonStyle(.belloPrimary)
-        .buttonLoading(viewModel.isWorking)
-        .disabled(!viewModel.canCreateLink && !viewModel.isWorking)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
-        .accessibilityIdentifier("formSend.createLinkButton")
     }
 
     // MARK: - Words
