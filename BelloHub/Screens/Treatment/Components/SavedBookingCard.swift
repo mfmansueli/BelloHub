@@ -6,8 +6,10 @@
 import SwiftUI
 
 /// The visit's booking, still open after the record was saved (D163, S1; board 24): one line saying which booking and
-/// that it still shows as booked, with a small "Complete" at its end (`RowWithEnd`, the shared row with one short
-/// action, beside the words while they fit whole and under them otherwise). What went wrong is said on the card with
+/// that it still shows as booked, with a small Completed at its end (`RowWithEnd`, the shared row with one short
+/// action, beside the words while they fit whole and under them otherwise). The button is the same small one, with the
+/// same word, as Home's "To sort out" and the Alerts card (`VisitToCloseButtons`), so the action reads alike
+/// everywhere. What went wrong is said on the card with
 /// Try again (D125); once it works the card goes.
 struct SavedBookingCard: View {
     let viewModel: TreatmentFlowViewModel
@@ -24,11 +26,12 @@ struct SavedBookingCard: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityElement(children: .combine)
             } end: {
-                Button { viewModel.completeBooking() } label: { Text("visitForm.saved.completeShort") }
-                    .buttonStyle(.belloSecondary)
+                Button { viewModel.completeBooking() } label: { Text("toClose.action.complete") }
+                    .buttonStyle(.belloCompactSecondary)
                     .buttonLoading(viewModel.bookingCompletion == .working)
                     // The short word on the button; VoiceOver hears the whole action.
                     .accessibilityLabel(Text("appointment.action.complete"))
+                    .accessibilityInputLabels([Text("toClose.action.complete"), Text("appointment.action.complete")])
                     .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
             }
             if viewModel.bookingCompletion == .failed {

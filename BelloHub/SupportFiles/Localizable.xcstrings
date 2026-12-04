@@ -373700,7 +373700,7 @@
       }
     },
     "visitForm.saved.bookingOpen" : {
-      "comment" : "Saved step: one line under '16:00 appointment' saying the booking of this visit is still marked as booked; a small Complete button (visitForm.saved.completeShort) sits at the end of the line.",
+      "comment" : "Saved step: one line under '16:00 appointment' saying the booking of this visit is still marked as booked; the small Completed button (toClose.action.complete) sits at the end of the line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -373785,96 +373785,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hâlâ randevulu görünüyor"
-          }
-        }
-      }
-    },
-    "visitForm.saved.completeShort" : {
-      "comment" : "Saved step: small button at the end of the open booking's line; marks the booking completed. VoiceOver reads appointment.action.complete. Keep it one short word.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إكمال"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abschließen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Complete"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Complete"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Completar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Completar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Completar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Terminer"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "पूरा करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Selesaikan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Completa"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Concluir"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Concluir"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tamamla"
           }
         }
       }

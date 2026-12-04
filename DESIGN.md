@@ -360,7 +360,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InlineNotice` | Level 3 only (D125): `.safety` (coral) and `.warning` (amber); `.info` (slate, with an icon for what it is about: the client, a document, a copy, the clock; D147) is for the client areas and the forms, `.done` (sage, a check) for what she has just kept and stays on screen (7E). One size, the small one (title `metaStrong`, message `meta`, `Spacing.row` padding, 15 pt icon; `isCompact` is gone). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1). It can hold one short underlined link under the words (`Action`: "See in About Marina"), in its own color, 44 pt tall, read as its own element |
 | `FormNotice` (`Screens/Forms/Components`) | An `InlineNotice` with the one way out as a link inside the box; used by every forms notice |
 | `AddLinkButton` | "+ Add …" centered under a card, 44 pt tall: what adds one more of what the card lists |
-| `RowWithEnd` | A row with an action at its end (Use, Restore, Change, the Saved step's small "Complete"); the action goes under the words when both don't fit, so no word breaks |
+| `RowWithEnd` | A row with an action at its end (Use, Restore, Change, the Saved step's small "Completed"); the action goes under the words when both don't fit, so no word breaks |
 | `ValueDisclosure` | A short row that opens its own list in place: the name in bold, the answer under it, the system chevron (native `DisclosureGroup`). The rows under a visit's Reaction (board 15) |
 | Notice levels (D125) | Every notice has a level: 1, a status line with no box (icon + `ink2`, the icon carries the tone); 2, an action line (dot, words, the action word, the whole row a button; several fold into "N notices"); 3, a card (`InlineNotice`/`ErrorNotice`, smaller, coral only for safety) for what blocks or is risky. One notice per place, the most serious first; gone when resolved. Each notice's level: `docs/plans/notice-levels.md`. The booking site uses the same levels (`StatusLine`, `Notice`, `pickNotice`) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's offers (`HomeOfferCard`, SNAP-1) |
@@ -1956,7 +1956,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   reaction check for the incident's visit service.
 - **Saved step** (D163, S1; before it: VISIT-1, W8): the seal, the title, service and client, "Editable until 16:00
   tomorrow" (`SavedHeader`); the two photos (`SavedPhotos`); a booking still open as one line, "16:13 appointment ·
-  Still shows as booked", with a small "Complete" at its end (`SavedBookingCard` on `RowWithEnd`, board 24; VoiceOver
+  Still shows as booked", with the small "Completed" button of Home and Alerts at its end (`SavedBookingCard` on `RowWithEnd` + `.belloCompactSecondary`, board 24; VoiceOver
   hears "Mark as completed") and its failure with Try again; one line to remember (`RememberAlwaysCard`); "What's next" as a line of
   steps (`SavedStepsLine`, `SavedStepRow`; order and current step from `SavedNextSteps`, done from `SavedProgress`): Book
   return, Send aftercare, Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
