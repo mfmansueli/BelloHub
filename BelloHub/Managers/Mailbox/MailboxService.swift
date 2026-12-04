@@ -326,6 +326,14 @@ extension MailboxService {
         persist()
     }
 
+    /// She opened a health form's answers, from wherever (D173): the import that brought it leaves the inbox, so the
+    /// record no longer says "To see". Nothing changes for a form that came in some other way.
+    func markFormSeen(formID: UUID) {
+        guard imports.contains(where: { $0.formID == formID }) else { return }
+        imports.removeAll { $0.formID == formID }
+        persist()
+    }
+
     /// A health form that matched no client: she chose the client, so it is opened again and imported into that
     /// record, then acknowledged like any other form. False when it could not be opened or read again (it stays in
     /// the list) or the vault is closed.

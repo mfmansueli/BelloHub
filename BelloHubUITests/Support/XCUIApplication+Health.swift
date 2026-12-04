@@ -6,8 +6,8 @@
 import XCTest
 
 extension XCUIApplication {
-    /// Launches on the Health and consents screen of the seeded client Ana Costa (`-uiSeed clientWithHealth`,
-    /// `-uiRoute health`), who has no health form yet.
+    /// Launches on the Documents of the seeded client Ana Costa (`-uiSeed clientWithHealth`, `-uiRoute health`), where
+    /// her papers live since the "Health and consents" folder went (D173). She has no paper yet.
     @MainActor
     static func launchedOnHealth(
         locale: String? = nil, largestText: Bool = false, extraArguments: [String] = []
@@ -16,6 +16,18 @@ extension XCUIApplication {
             locale: locale, largestText: largestText,
             arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"] + extraArguments
         )
+    }
+
+    /// Taps Add on Documents and then one of its choices (`clientRecord.documents.addConsent`, `.recordPatchTest`,
+    /// `.sendForm`). Add is the empty state's button while nothing is kept, then the one in the Kept title.
+    @MainActor
+    func addDocument(_ choice: String, file: StaticString = #filePath, line: UInt = #line) {
+        let add = buttons["clientRecord.documents.add"].firstMatch
+        let found = add.waitToExist(timeout: 15) || scrollUntilExists(add)
+        XCTAssertTrue(found, "no Add on Documents", file: file, line: line)
+        scrollUntilHittable(add)
+        add.tap()
+        tapButton(choice, file: file, line: line)
     }
 
     /// Launches on the form settings (6.14) of the seeded professional.

@@ -319,22 +319,6 @@
    "تبقى الورقة لديك، وما يُدوَّن هنا يبقى مختومًا."
   ],
   [
-   "health.forms.footnote",
-   "Footnote under the health forms folder (D60): her own forms, no health question in the app, sealed on the iPhone (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
-   "Your own paper forms. The app has no health questions of its own; what you keep stays sealed.",
-   "Seus formulários de saúde em papel. O app não tem perguntas de saúde próprias; o que você guarda fica selado.",
-   "Os seus questionários de saúde em papel. A app não tem perguntas de saúde próprias; o que guarda fica selado.",
-   "Tus cuestionarios de salud en papel. La app no tiene preguntas de salud propias; lo que guardas queda sellado.",
-   "Tus cuestionarios de salud en papel. La app no tiene preguntas de salud propias; lo que guardas queda sellado.",
-   "I tuoi questionari salute cartacei. L’app non ha domande sanitarie proprie; ciò che conservi resta sigillato.",
-   "Vos questionnaires santé sur papier. L’app ne pose aucune question de santé d’elle-même ; ce que vous gardez reste scellé.",
-   "Deine eigenen Papierbögen. Die App stellt keine eigenen Gesundheitsfragen; was du ablegst, bleibt versiegelt.",
-   "Kendi kâğıt formlarınız. Uygulamanın kendi sağlık soruları yoktur; sakladıklarınız mühürlü kalır.",
-   "Formulir kesehatan kertas milikmu sendiri. Aplikasi tidak punya pertanyaan kesehatan sendiri; yang kamu simpan tetap tersegel.",
-   "आपके अपने कागज़ी स्वास्थ्य फ़ॉर्म। ऐप अपनी तरफ़ से स्वास्थ्य के सवाल नहीं पूछता; जो आप रखते हैं, वह सील रहता है।",
-   "استماراتك الصحية الورقية. لا يطرح التطبيق أسئلة صحية من عنده، وما يُحفظ يبقى مختومًا."
-  ],
-  [
    "consent.document.hint",
    "Hint in the document section. (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
    "Optional. Kept encrypted, like a treatment photo.",

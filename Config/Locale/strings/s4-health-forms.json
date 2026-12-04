@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "health.title",
-   "Title of screen 4.5.",
-   "Health and consents",
-   "Saúde e consentimentos",
-   "Saúde e consentimentos",
-   "Salud y consentimientos",
-   "Salud y consentimientos",
-   "Salute e consensi",
-   "Santé et consentements",
-   "Gesundheit und Einwilligungen",
-   "Sağlık ve onamlar",
-   "Kesehatan dan persetujuan",
-   "स्वास्थ्य और सहमतियाँ",
-   "الصحة والموافقات"
-  ],
-  [
    "health.private",
    "Line under the title of 4.5: only the professional sees this",
    "Private. Only you can see this.",
@@ -45,22 +29,6 @@
    "Pribadi. Hanya kamu yang dapat melihatnya.",
    "निजी। इसे सिर्फ़ आप देख सकते हैं।",
    "خاص. لا يراه سواك."
-  ],
-  [
-   "health.section.consent",
-   "Section title: the consent records the professional keeps (D55).",
-   "Consents",
-   "Consentimentos",
-   "Consentimentos",
-   "Consentimientos",
-   "Consentimientos",
-   "Consensi",
-   "Consentements",
-   "Einwilligungen",
-   "Onamlar",
-   "Persetujuan",
-   "सहमतियाँ",
-   "الموافقات"
   ],
   [
    "health.section.patchTests",
@@ -358,22 +326,6 @@
    "تم ملؤها لشخص دون سن 18"
   ],
   [
-   "health.minor.message",
-   "Notice on 4.5 for a form filled in for a minor (D17, D55).",
-   "A parent or guardian answered. Note their consent in the Consents list.",
-   "Um responsável respondeu. Anote o consentimento dele na lista de consentimentos.",
-   "Um encarregado respondeu. Anote o consentimento dele na lista de consentimentos.",
-   "Un tutor respondió. Anota su consentimiento en la lista de consentimientos.",
-   "Un tutor respondió. Anota su consentimiento en la lista de consentimientos.",
-   "Ha risposto un genitore o tutore. Annota il suo consenso nell’elenco dei consensi.",
-   "Un parent ou tuteur a répondu. Notez son consentement dans la liste des consentements.",
-   "Ein Elternteil oder eine sorgeberechtigte Person hat geantwortet. Vermerke die Einwilligung in der Liste der Einwilligungen.",
-   "Bir ebeveyn veya veli yanıtladı. Onamını Onamlar listesine not edin.",
-   "Orang tua atau wali yang menjawab. Catat persetujuannya di daftar persetujuan.",
-   "माता-पिता या अभिभावक ने उत्तर दिया। उनकी सहमति सहमतियों की सूची में नोट करें।",
-   "أجاب أحد الوالدين أو ولي الأمر. يُرجى تدوين موافقته في قائمة الموافقات."
-  ],
-  [
    "health.minor.name",
    "Row and field label: the name of the person under 18",
    "Name of the young person",
@@ -452,38 +404,6 @@
    "Membuka catatan persetujuan ini.",
    "यह सहमति रिकॉर्ड खोलता है।",
    "يفتح سجل الموافقة هذا."
-  ],
-  [
-   "health.consent.empty",
-   "Empty state of the consents list.",
-   "No consent noted yet. Add what the client signed with you on paper.",
-   "Nenhum consentimento anotado ainda. Adicione o que o cliente assinou em papel com você.",
-   "Ainda sem consentimentos anotados. Adicione o que o cliente assinou em papel consigo.",
-   "Aún no hay consentimientos. Agrega lo que el cliente firmó contigo en papel.",
-   "Aún no hay consentimientos. Añade lo que el cliente firmó contigo en papel.",
-   "Nessun consenso annotato. Aggiungi ciò che il cliente ha firmato con te su carta.",
-   "Aucun consentement noté. Ajoutez ce que le client a signé avec vous sur papier.",
-   "Noch keine Einwilligung vermerkt. Halte fest, was bei dir auf Papier unterschrieben wurde.",
-   "Henüz onam yok. Müşterinin sizinle kâğıt üzerinde imzaladığı onamı ekleyin.",
-   "Belum ada persetujuan. Tambahkan apa yang ditandatangani klien bersamamu di kertas.",
-   "अभी कोई सहमति नहीं है। क्लाइंट ने आपके साथ कागज़ पर जो साइन किया, वह जोड़ें।",
-   "لا توجد موافقات بعد. يمكن إضافة ما وقّعه العميل معك على الورق."
-  ],
-  [
-   "health.patch.empty",
-   "Shown when the patch test log is empty",
-   "No patch tests yet.",
-   "Nenhum teste de alergia ainda.",
-   "Ainda sem testes de alergia.",
-   "Aún no hay pruebas de alergia.",
-   "Todavía no hay pruebas de alergia.",
-   "Nessun patch test registrato.",
-   "Aucun test cutané enregistré.",
-   "Noch kein Allergietest erfasst.",
-   "Henüz alerji testi yok.",
-   "Belum ada uji alergi.",
-   "अभी कोई एलर्जी टेस्ट नहीं है।",
-   "لا توجد اختبارات حساسية بعد."
   ],
   [
    "health.patch.record",
@@ -1131,22 +1051,6 @@
    "Catatan",
    "नोट",
    "ملاحظة"
-  ],
-  [
-   "health.consent.footnote",
-   "Footnote under the consents list (D55).",
-   "Your own log of what the client signed on paper. The app has no consent text and takes no signature.",
-   "Seu registro do que o cliente assinou em papel. O app não tem texto de consentimento nem coleta assinaturas.",
-   "O seu registo do que o cliente assinou em papel. A app não tem texto de consentimento nem recolhe assinaturas.",
-   "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas.",
-   "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas.",
-   "Il tuo registro di ciò che il cliente ha firmato su carta. L’app non ha testi di consenso e non raccoglie firme.",
-   "Votre registre de ce que le client a signé sur papier. L’app n’a aucun texte de consentement et ne recueille aucune signature.",
-   "Deine Übersicht über das, was auf Papier unterschrieben wurde. Die App hat keinen Einwilligungstext und nimmt keine Unterschrift auf.",
-   "Müşterinin kâğıt üzerinde imzaladıklarının kaydı. Uygulamada onam metni yoktur, imza da alınmaz.",
-   "Catatanmu tentang apa yang ditandatangani klien di kertas. Aplikasi tidak punya teks persetujuan dan tidak mengambil tanda tangan.",
-   "क्लाइंट ने कागज़ पर जो साइन किया, उसका आपका रिकॉर्ड। ऐप में कोई सहमति पाठ नहीं है और यह हस्ताक्षर नहीं लेता।",
-   "سجلك لما وقّعه العميل على الورق. لا يحتوي التطبيق على نص موافقة ولا يجمع توقيعات."
   ],
   [
    "consent.title.new",

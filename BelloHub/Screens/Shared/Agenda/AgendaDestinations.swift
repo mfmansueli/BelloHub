@@ -19,7 +19,7 @@ extension View {
             case .bookingRequest(let id): BookingRequestView(bookingID: id)
             case .rescheduleRequest(let id): RescheduleRequestView(requestID: id)
             case .waitlist: WaitlistView()
-            case .clientRecord, .clientHealth: clientDestination(route)
+            case .clientRecord, .healthAnswer: clientDestination(route)
             }
         }
     }
@@ -28,7 +28,7 @@ extension View {
     @ViewBuilder
     private func clientDestination(_ route: AgendaRoute) -> some View {
         switch route {
-        case .clientHealth(let clientID): ClientHealthView(clientID: clientID)
+        case .healthAnswer(let clientID, let formID): HealthFormAnswerView(clientID: clientID, formID: formID)
         case .clientRecord(let clientID): ClientRecordScreen(clientID: clientID)
         default: EmptyView()
         }

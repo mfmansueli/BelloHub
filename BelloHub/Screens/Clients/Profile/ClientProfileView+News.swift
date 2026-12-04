@@ -37,10 +37,10 @@ extension ClientProfileView {
         navigation?.open(NotificationDestination(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: id))))
     }
 
-    /// A health form's answers; opening one that just arrived is looking at it, so it leaves "Para ver".
+    /// A health form's answers, on their own page (D173). The page marks a form that just arrived as seen, so it
+    /// leaves "To see" whichever way she opens it.
     func openHealthForm(_ formID: UUID) {
-        for item in (mailbox?.imports ?? []) where item.formID == formID { mailbox?.markImportSeen(id: item.id) }
-        onOpen(.health(clientID: viewModel.clientID, formID: formID))
+        onOpen(.healthAnswer(clientID: viewModel.clientID, formID: formID))
     }
 
     /// "Send form": the form picker (health form and her own forms, D132), from the ⋯ menu and Documents.

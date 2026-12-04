@@ -166,19 +166,23 @@ extension PrototypeShotsUITests {
         }
     }
 
+    /// Her papers on Documents (D173: the "Health and consents" folder is gone) and the sheets its Add opens.
     func walkHealth() {
         let route = ["-uiSeed", "clientWithHealth", "-uiRoute", "health"]
         walk(route) { screen in
-            screen.shot("FC-34", "health.recordPatchTestButton", timeout: 20)
-            screen.tap("health.recordPatchTestButton")
+            screen.shot("FC-34", "clientRecord.documents", timeout: 20)
+            screen.tap("clientRecord.documents.add")
+            screen.tap("clientRecord.documents.recordPatchTest")
             screen.shot("FC-35", "patch.saveButton")
         }
         walk(route) { screen in
-            screen.tap("health.addFormButton", timeout: 20)
+            screen.tap("clientRecord.documents.add", timeout: 20)
+            screen.tap("clientRecord.documents.addConsent")
             screen.shot("FC-56", screen.app.buttons.firstMatch, named: "the paper's form")
         }
         walk(route + ["-uiCamera", "scripted"]) { screen in
-            screen.tap("health.addConsentButton", timeout: 20)
+            screen.tap("clientRecord.documents.add", timeout: 20)
+            screen.tap("clientRecord.documents.addConsent")
             screen.shot("FC-36", "consent.saveButton")
             screen.peek("FC-57", "consent.kindPicker")
             screen.strayed()
@@ -188,12 +192,13 @@ extension PrototypeShotsUITests {
             screen.shot("FC-38", "consent.discardConfirmButton")
         }
         walk(route + ["-uiCamera", "scripted"]) { screen in
-            screen.tap("health.addConsentButton", timeout: 20)
+            screen.tap("clientRecord.documents.add", timeout: 20)
+            screen.tap("clientRecord.documents.addConsent")
             screen.tap("consent.scanButton")
             screen.waits("consent.documentPreview", timeout: 20)
             screen.tap("consent.saveButton")
             _ = screen.app.buttons["consent.saveButton"].waitToVanish(timeout: 8)
-            screen.shot("FC-58", "health.recordPatchTestButton")
+            screen.shot("FC-58", prefix: "clientRecord.documents.consent.")
         }
     }
 

@@ -93,8 +93,8 @@ struct ClientsTabView: View {
                 clientID: clientID, vault: vault, registrar: registration, toasts: toasts,
                 onFinish: { path.removeLast() }
             )
-        case .health(let clientID, let formID):
-            ClientHealthView(clientID: clientID, formID: formID)
+        case .healthAnswer(let clientID, let formID):
+            HealthFormAnswerView(clientID: clientID, formID: formID)
         case .sessionPlan(let clientID, let planID):
             SessionPlanView(clientID: clientID, planID: planID)
         }

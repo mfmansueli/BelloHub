@@ -16,7 +16,8 @@ struct AlertBlockIDsTests {
             waitingCount: 2, hasOpenTime: false
         )
         let mailbox = MailboxAlerts(
-            items: [.unopened(id: "m1")], imported: [MailboxAlerts.Imported(id: "f1", clientID: UUID(), name: "Ana")]
+            items: [.unopened(id: "m1")],
+            imported: [MailboxAlerts.Imported(id: "f1", clientID: UUID(), formID: UUID(), name: "Ana")]
         )
 
         let ids = AlertBlockIDs.make(list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: mailbox, reachOut: 3)

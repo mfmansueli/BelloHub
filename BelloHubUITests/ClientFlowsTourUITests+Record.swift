@@ -147,27 +147,31 @@ extension ClientFlowsTourUITests {
         if app.element("exportRecord.ready").waitToExist(timeout: 20) { shot(app, "export-record-ready") }
     }
 
+    /// Her papers on Documents (D173: the health folder is gone), a health form's answer page and the two sheets.
     func walkHealth() {
-        let light = launch(["-uiSeed", "clientWithHealth", "-uiRoute", "health"], light: true)
-        _ = light.buttons["health.recordPatchTestButton"].waitToExist(timeout: 20)
-        shot(light, "health", light: true)
+        let arguments = ["-uiSeed", "clientWithHealth", "-uiHealthForms", "-uiRoute", "health"]
+        let light = launch(arguments, light: true)
+        _ = light.element("clientRecord.documents").waitToExist(timeout: 20)
+        shot(light, "health-documents", light: true)
         light.terminate()
 
-        let app = launch(["-uiSeed", "clientWithHealth", "-uiRoute", "health"])
-        guard wait(app, "health.recordPatchTestButton", timeout: 20) else { return }
-        shot(app, "health")
-        scrollShots(app, "health", pages: 2)
-        if tap(app, "health.answers.picker", timeout: 2) {
-            shot(app, "health-answers-picker")
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+        let app = launch(arguments)
+        guard wait(app, "clientRecord.documents", timeout: 20) else { return }
+        shot(app, "health-documents")
+        if tap(app, prefix: "clientRecord.documents.form.") {
+            if wait(app, "healthAnswer.header", timeout: 10) {
+                shot(app, "health-answer")
+                scrollShots(app, "health-answer", pages: 1)
+            }
+            app.navigationBars.buttons.element(boundBy: 0).tap()
         }
-        if tap(app, "health.recordPatchTestButton") {
+        if tap(app, "clientRecord.documents.add"), tap(app, "clientRecord.documents.recordPatchTest") {
             shot(app, "patch-test-sheet")
             if tap(app, prefix: "patch.result.", timeout: 2) { shot(app, "patch-test-result") }
             scrollShots(app, "patch-test-sheet", pages: 1)
             close(app, ["patch.cancelButton"])
         }
-        if tap(app, "health.addConsentButton") {
+        if tap(app, "clientRecord.documents.add"), tap(app, "clientRecord.documents.addConsent") {
             shot(app, "consent-sheet")
             if tap(app, "consent.kindPicker", timeout: 2) {
                 shot(app, "consent-kind")

@@ -6,9 +6,10 @@
 #if DEBUG
 import SwiftUI
 
-/// `-uiRoute health`, `formTemplates`, `treatmentFlow`, `recordHistory`, `aiSettings` and `photoPost`: shows one of the
-/// screens directly, in its own stack, so a UI test can drive it before the tab that pushes it is wired in. DEBUG only;
-/// it never ships.
+/// `-uiRoute health`, `healthAnswer`, `formTemplates`, `treatmentFlow`, `recordHistory`, `aiSettings` and `photoPost`:
+/// shows one of the screens directly, in its own stack, so a UI test can drive it without the tabs. `health` is the
+/// seeded client's record on Documents, where her papers live since the folder went (D173); `healthAnswer` is the
+/// answer page of the seeded adult health form (`-uiHealthForms`). DEBUG only; it never ships.
 struct HealthDebugRoute: View {
     let route: String
 
@@ -24,7 +25,11 @@ struct HealthDebugRoute: View {
                 case "formTemplates": FormTemplatesView()
                 case "recordHistory": RecordHistoryView(clientID: UITestSeeding.healthClientID)
                 case "aiSettings": AISettingsView()
-                default: ClientHealthView(clientID: UITestSeeding.healthClientID)
+                case "healthAnswer":
+                    HealthFormAnswerView(
+                        clientID: UITestSeeding.healthClientID, formID: HealthFormUITestSeeding.adultFormID
+                    )
+                default: ClientRecordScreen(clientID: UITestSeeding.healthClientID, section: .documents)
                 }
             }
         }

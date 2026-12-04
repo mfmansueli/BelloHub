@@ -24,7 +24,7 @@ struct InlineNoticeSnapshotTests {
             .state("safety") { context in
                 InlineNotice(
                     style: .safety, title: Text(verbatim: context.string("health.minor.title")),
-                    message: Text(verbatim: context.string("health.minor.message"))
+                    message: Text(verbatim: context.string("visitDetail.missing.message"))
                 )
             }
             .state("warning, title only") { context in
