@@ -561,7 +561,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 1. Primary | `.belloPrimary` | Prominent glass (`.glassProminent`) tinted `Palette.action`, `onAction` label (near-black; white with Increase Contrast in light) | The one main next step. **At most one visible per screen or sheet** (mutually exclusive states may each have theirs) |
 | 2. Secondary | `.belloSecondary` | Neutral glass (`.glass`), `ink` label, no border | Every other action with words |
 | 1. on the hero | `.belloOnHeroPrimary` | Prominent glass in the hero's white (`HeroPalette.action`), dark label (`onAction`) | no screen now: Home's Open is a round action (D162) |
-| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (no screen now, D166) |
+| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (booking link card: Copy, Share, View my page; its next step is `.belloPrimary`) |
 | 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
 | 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
@@ -1098,8 +1098,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - Her avatar on Home is a button (44 pt at accessibility sizes, never hidden) that opens the **Quick access** sheet:
   her name with her face (`ProfileHeader`, the parts of More's dark card, here with no card: avatar, name in serif, profession · region,
   arrow; VoiceOver says "Open account"; while iCloud is full the `ICloudFullLine` under them, which opens Privacy and
-  security, D123), the booking link shared with the booking page settings (`BookingLinkHeader`, with no card: link,
-  status, the next step as the one orange button, Copy and Share in gray; once online "View my page" is gray too), "Business" (booking page,
+  security, D123), the booking link shared with the booking page settings (`BookingLinkCard`, dark: link,
+  status, the next step as the one orange button, Copy and Share in the glass of the hero; once online "View my page" too), "Business" (booking page,
   services, availability, products, record fields), "Preferences" (plan, notifications, language and region), then
   Lock now and All settings. A row closes the sheet and opens the same screen on the More tab (`QuickAccessItem.path`),
   so each setting has one screen. The row subtitles come from `SettingsSubtitles`, shared with More.

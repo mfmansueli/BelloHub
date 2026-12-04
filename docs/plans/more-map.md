@@ -27,10 +27,10 @@ come with the shared pieces, and stay as they are.
 
 | Today | Identifier | New place | Why |
 |---|---|---|---|
-| Dark card: link, line, status | `bookingSettings.linkText`, `.onlineStatus`, `.notOnline` | Same words on the page, no card | Three buttons in a dark box looked the same; nothing said what came next |
-| Choose your link, Go online, Add a service | `.chooseAddressButton`, `.goOnlineButton`, `.addServiceButton` | Same, as the one orange button | One clear next step |
-| View my page (once online) | `.viewPageButton` | Same, gray | |
-| Copy, Share | `.copyButton`, `.shareButton` | Same, gray, side by side | |
+| Dark card: link, line, status | `bookingSettings.linkText`, `.onlineStatus`, `.notOnline` | Same card | The approved board (V2-App-Pagina, 2026-11-28) and picture (MA-04) have the dark card |
+| Choose your link, Go online, Add a service | `.chooseAddressButton`, `.goOnlineButton`, `.addServiceButton` | Same, as the one orange button of the card, as the board draws Go online | One clear next step |
+| View my page (once online) | `.viewPageButton` | Same, glass | |
+| Copy, Share | `.copyButton`, `.shareButton` | Same, glass, side by side | |
 | QR row, Take offline, lists, switches, notices | | Same | Already a list |
 
 ## What the page needs (`ChecklistRow`: Booking page and the last step of the setup)

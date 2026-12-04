@@ -151,7 +151,7 @@ Copy issues: `products.editor.shareHint` "Shows in their journey after a visit" 
 ### 6.7 Booking settings  (BookingSettings/)
 Reached from: More, Booking page; Integrations "Instagram bio link" (Integrations/IntegrationsContentView.swift:99).
 Purpose: put her page online, keep it right, and set how clients book.
-Next step shown: "Go online" under the link while not live (Shared/BookingLink/BookingLinkHeader.swift, the one orange button); when live the line says "Online. Clients can book you with this link." - ✅
+Next step shown: "Go online" on the link card while not live (Shared/BookingLink/BookingLinkCard.swift, the one orange button); when live the line says "Online. Clients can book you with this link." - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -159,7 +159,7 @@ Taps from Home / appointment / client: 2.
 | Save error + Dismiss (83) | dismiss | yes | ✅ | |
 | PublishFailureNotice + Try again (87; Cards/PublishFailureNotice.swift:18-22) | retry publish | yes | ✅ | Says whether the page already online keeps working |
 | PublishBlockedNotice (91; Cards/PublishBlockedNotice.swift:18-23) + Services button | 6.1 | yes | 🔧 308dfd9 | |
-| Link: Copy (BookingLinkHeader.swift, D166: no card) | clipboard | yes | ✅ | |
+| Link card: Copy (BookingLinkCard.swift) | clipboard | yes | ✅ | |
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
 | Link card: Go online (87) | publish | yes | 🔧 1a7e010 | While no service is active, "Add a service" (to Services) takes its place (SET-16) |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |
