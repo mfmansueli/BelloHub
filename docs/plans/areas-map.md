@@ -1,6 +1,6 @@
 # Calendar, booking, Alerts, Follow-ups, Clients list: where every control goes (D166, part 3, first half)
 
-**State, 2026-12-04: WIP. Only this map is written. No code, test or word was changed.** Work stopped at the usage limit. Nothing below has been built, compiled or run.
+**State, 2026-12-04: built on `flow/areas` (booking detail, Alerts, calendar lists, Clients list). The tests are written and not run.**
 
 Read with `design-language.md`. "Same" means the same words, rule, identifier and destination.
 Part 1 and part 2 (icons, `FilterMenu`, Add in headers) belong to `flow/look`: not here.
@@ -38,7 +38,7 @@ Round actions, always in these places (pure rule `AppointmentRoundActions`, from
 | 4 | Reschedule while it can move; Book after a cancel or a no-show |
 
 Orange: the layout's main action; with none (more than an hour ahead) Message, as `ClientRecordNextStep` does.
-Short words that already exist: `clientRecord.action.register`, `home.action.late`, `clientRecord.action.book`; the full words are the VoiceOver hint. To check: whether "Mark as completed" fits under a circle in all localizations (`appointment.status.completed` is the shorter one that exists).
+Short words that already exist: `clientRecord.action.register`, `home.action.late`, `clientRecord.action.book`; the full words are the VoiceOver hint. "Mark as completed" stands on two or three lines in every language but German, where the whole row becomes the list shape of `RoundActionRow` (icon beside the words): moving one action in one language would put the orange step in another place.
 
 ## 2. Alerts (`Screens/Alerts`)
 
@@ -53,7 +53,7 @@ One `ListCard` per category in place of one card per alert; icons on `IconTile` 
 | Requests, attention, "Is this Ana?", from your clients | | Always whole | They wait for her; the rotor and a tapped notification must reach every one |
 | Permission line, empty, loading, error, pull to refresh, rotor "Waiting for you", `AlertsFocus` | | Same. The scroll anchor goes inside the row, on a clear view: `ListCard` gives its children their own ids | |
 
-Two users of `AlertCard` outside this list stay on the same piece: `VisitsToCloseContent` and `MailboxRequestCard`.
+`AlertCard` is now `AlertRow` in an `AlertListCard` (`Screens/Shared/Alerts`), also used by `VisitsToCloseContent`.
 UI tests that end in `.action` for the first row of this table need the new identifier (request, reschedule, waiting list).
 
 ## 3. Follow-ups: already in the language, left
@@ -65,7 +65,7 @@ Mist, `FilterMenu`, `PersonRow`, no cards, one list by family, set aside folded.
 | Screen | New | Why |
 |---|---|---|
 | Day, regular text | Same | A time grid must keep its heights; it is the one clear thing |
-| Day and Week as lists (accessibility sizes: `DayAgendaList`, `WeekAgendaList`, `VisitListRow`) | `TimelineRow(isTime:)`, as Home's rest of today: no washes; a chip only when not confirmed; breaks gray dot, free time hollow dot. Same identifiers, menus, rotors, labels | Anything with an order is a line |
+| Day and Week as lists (accessibility sizes: `DayAgendaList`, `WeekAgendaList`, `VisitListRow`) | `TimelineRow(isTime:)`, as Home's rest of today: no washes; a chip only when not confirmed; breaks and blocks gray dot, free time hollow dot with the look of what adds (`AddRowLabel`). Same identifiers, menus, rotors, labels | Anything with an order is a line |
 | Week grid, month calendar, header, strip, day line, toolbar | Same | Native; one Add in the corner |
 | Day off, empty day card | Same | D118: neutral; one step each |
 | Mist | None | The header must hide the pages under it; dense times |
@@ -80,19 +80,19 @@ Left for the owner: in the grid a booked visit is orange (`StatusPalette.nextUp`
 | Page color | | Brand mist, also behind the empty, loading and error states | As the forms library |
 | Peach strip "Not back in 2+ months" | `clients.winBack` | `ActionLine`, same words and identifier | One notice shape |
 | Skeleton with 48 pt circles | `clients.loading` | `PersonRowMetrics` sizes | Same size as the rows |
-| Filter chips | `clients.filter.*` | `flow/look` (L2): not touched | |
+| Filter menu | `clients.filters`, `clients.filter.*` | Done by `flow/look` (D167): same | |
 | Rows, swipe, long press, search, +, count, free registrations, rotors, no matches | | Same | D160, D151 |
 
 ## Checklist
 
 - [x] Every control above read in the code and placed
-- [ ] 1 Booking detail
-- [ ] 2 Alerts
+- [x] 1 Booking detail
+- [x] 2 Alerts
 - [x] 3 Follow-ups (nothing to build)
-- [ ] 4 Calendar lists
-- [ ] 5 Clients list
+- [x] 4 Calendar lists
+- [x] 5 Clients list
 - [ ] Check each row on the mist: light, dark, Increase Contrast, right to left, Reduce Motion
-- [ ] DESIGN.md, docs/flows, unit, snapshot, contrast and UI tests, with each part
-- [ ] Not done yet: the fit of the round words in every localization; the links of `design/prototype/app` that use the old identifiers
+- [x] DESIGN.md, docs/flows, unit, snapshot, contrast and UI tests, with each part
+- [x] The fit of the round words; the ids of `design/prototype/app` (links, catalog). Its pictures come with the next capture
 
 Words: none changed, none drafted.

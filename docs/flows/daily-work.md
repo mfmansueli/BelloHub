@@ -41,7 +41,7 @@ Taps from Home / appointment / client: 1 (tab) / back / not linked from the clie
 | Day off: Book anyway / Change working days | New appointment at 9:00 or her first working time; More › Availability (`Day/CalendarDayOffView.swift`) | yes | ✅ w5-cal | |
 | Week column tap | New appointment at the tapped time (`Week/WeekGridView.swift:95-97`) | yes | ✅ | |
 | Week heading | opens that day in Day mode (`Week/WeekGridView.swift:52`) | yes | ✅ | |
-| Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift:20`) | yes | ✅ | |
+| Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift`) | yes | ✅ | the lists of the accessibility sizes are a line of time, as Home's today (flow/areas, D166) |
 | Visit long-press > Reschedule / Cancel | sheets, only for open visits (`Day/VisitBlock.swift:47-53`) | yes | 🔧 | 51dd3d9 (CA-01). No Message, Mark completed or No-show in the menu for a past visit |
 | Blocked band tap | "Remove this block?" confirmation (`Day/DayTimelineView.swift:97`, `CalendarContentView.swift:41-51`) | partly | 🔧 9a340801 | a block cannot be edited (hours, reason, days), only removed; and only in Day mode (week bands are inert, `Week/WeekGridView.swift:103-108`) (w4-work: a tap on a band (day, list, week) opens Block time on that block: change or remove it) |
 | Accessibility sizes: free rows (day), "Add an appointment" (week list) | New appointment at the free stretch's first time, or the day's first working time (`Day/DayAgendaList.swift`, `Week/WeekAgendaList.swift`) | yes | ✅ w5-cal | |

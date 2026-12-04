@@ -42,19 +42,19 @@ Every icon tile under `BelloHub/Screens`: file:line, the icon and what it is (it
 | Alerts/AlertsContentView.swift:211 | .clock  | agenda |
 | Alerts/AlertsContentView.swift:235 | .clock alerts.upcoming.title | agenda |
 | Alerts/AlertsContentView.swift:254 | .repeatArrows home.reachOut.title | messages |
-| Alerts/Cards/BookingActivityCards.swift:44 |  | agenda |
-| Alerts/Cards/BookingAttemptCards.swift:28 | .alert  | agenda |
-| Alerts/Cards/BookingAttentionCards.swift:26 | .calendar alerts.overlap.title | agenda |
-| Alerts/Cards/BookingAttentionCards.swift:45 | .alert alerts.moveRefused.title | agenda |
-| Alerts/Cards/BookingRequestAlertCard.swift:23 | .calendar  | agenda |
-| Alerts/Cards/MailboxAlertCards.swift:42 | .alert alerts.mailbox.unopened.title | rest |
-| Alerts/Cards/MailboxCheckinCard.swift:24 | .chat  | messages |
-| Alerts/Cards/MailboxImportedCard.swift:18 | .document  | forms |
-| Alerts/Cards/MailboxRequestCard.swift:36 | .shield  | clients |
-| Alerts/Cards/MailboxUnmatchedCard.swift:21 | .document alerts.mailbox.unmatched.title | forms or messages |
-| Alerts/Cards/RecordPendingAlertCards.swift:30 |  | clients |
-| Alerts/Cards/SuggestionAlertCard.swift:21 | .clock  | agenda |
-| Alerts/Cards/UnprovenBookingCards.swift:31 | .shield  | agenda |
+| Alerts/Sections/BookingActivitySection.swift:44 |  | agenda |
+| Alerts/Sections/BookingAttemptSection.swift:28 | .alert  | agenda |
+| Alerts/Sections/BookingAttentionSection.swift:26 | .calendar alerts.overlap.title | agenda |
+| Alerts/Sections/BookingAttentionSection.swift:45 | .alert alerts.moveRefused.title | agenda |
+| Alerts/Rows/BookingRequestAlertRow.swift:23 | .calendar  | agenda |
+| Alerts/Sections/MailboxAlertsSection.swift:42 | .alert alerts.mailbox.unopened.title | rest |
+| Alerts/Rows/MailboxCheckinRow.swift:24 | .chat  | messages |
+| Alerts/Rows/MailboxImportedRow.swift:18 | .document  | forms |
+| Alerts/Rows/MailboxRequestRow.swift:36 | .shield  | clients |
+| Alerts/Rows/MailboxUnmatchedRow.swift:21 | .document alerts.mailbox.unmatched.title | forms or messages |
+| Alerts/Sections/RecordPendingSection.swift:30 |  | clients |
+| Alerts/Rows/SuggestionAlertRow.swift:21 | .clock  | agenda |
+| Alerts/Sections/UnprovenBookingsCard.swift:31 | .shield  | agenda |
 | Appointments/AppointmentContentView.swift:242 | .clock  | agenda |
 | Appointments/Components/AppointmentMoreSection.swift | .shield health.title | clients |
 | Appointments/Support/AppointmentAction+Display.swift:21 | .registerVisit, .continueRecord, .openRecord | clients |
