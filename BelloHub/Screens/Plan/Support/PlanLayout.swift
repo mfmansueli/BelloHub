@@ -96,16 +96,6 @@ enum PlanLayout {
         }
     }
 
-    /// The hero's inset; at the accessibility text sizes the tight one, so the title keeps the width.
-    static func heroPadding(_ density: Density, accessibilitySize: Bool = false) -> CGFloat {
-        if accessibilitySize { return Spacing.row }
-        return switch density {
-        case .regular: Spacing.lg
-        case .compact: Spacing.md
-        case .tight: Spacing.row
-        }
-    }
-
     /// Above the first section.
     static func topPadding(_ density: Density) -> CGFloat {
         density == .regular ? Spacing.sm : Spacing.xs

@@ -22,20 +22,20 @@ extension PrototypeShotsUITests {
 
     func walkBookingRequest() {
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.request.req-ana.action")
+            openRequest(screen, "alerts.request.req-ana")
             screen.shot("AL-05", "bookingRequest.reason")
             screen.tap("bookingRequest.acceptButton")
             screen.shot("AL-06", "bookingRequest.outcome")
         }
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.request.req-ana.action")
+            openRequest(screen, "alerts.request.req-ana")
             screen.tap("bookingRequest.declineButton")
             screen.shot("AL-07", "bookingRequest.declineConfirmButton")
             screen.tap("bookingRequest.declineConfirmButton")
             screen.shot("AL-08", "bookingRequest.outcome")
         }
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.request.req-ana.action")
+            openRequest(screen, "alerts.request.req-ana")
             let suggest = screen.app.buttons["bookingRequest.suggestButton"]
             if suggest.waitToExist(timeout: 8) {
                 screen.app.bringIntoView(suggest, clearOf: screen.app.buttons["bookingRequest.acceptButton"])
@@ -46,38 +46,38 @@ extension PrototypeShotsUITests {
             screen.shot("AL-10", "bookingRequest.suggest.held")
         }
         walk(["-uiSeed", "onboarded", "-uiInbox", "unverified"]) { screen in
-            openRequest(screen, "alerts.request.req-ana.action")
+            openRequest(screen, "alerts.request.req-ana")
             screen.shot("AL-11", "bookingRequest.unverified")
         }
         walk([
             "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
         ]) { screen in
-            openRequest(screen, "alerts.request.req-lara.action")
+            openRequest(screen, "alerts.request.req-lara")
             screen.shot("AL-12", "bookingRequest.reason.planNeeded")
         }
     }
 
     func walkRescheduleAndWaitlist() {
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.reschedule.rr-camila.action")
+            openRequest(screen, "alerts.reschedule.rr-camila")
             screen.shot("AL-13", "rescheduleRequest.requested")
             screen.tap("rescheduleRequest.acceptButton")
             screen.shot("AL-14", "rescheduleRequest.outcome")
         }
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.reschedule.rr-camila.action")
+            openRequest(screen, "alerts.reschedule.rr-camila")
             screen.tap("rescheduleRequest.declineButton")
             screen.shot("AL-21", screen.app.navigationBars.firstMatch, named: "declined")
         }
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.waitlist.action")
+            openRequest(screen, "alerts.waitlist")
             screen.waits("waitlist.openTime")
             screen.tap("waitlist.offerAllButton")
             _ = screen.app.buttons["waitlist.offer.wl-paula"].waitToVanish(timeout: 8)
             screen.shot("AL-22", "waitlist.openTime")
         }
         walk(Self.inbox) { screen in
-            openRequest(screen, "alerts.waitlist.action")
+            openRequest(screen, "alerts.waitlist")
             screen.shot("AL-15", "waitlist.openTime")
             screen.tap("waitlist.offer.wl-paula")
             _ = screen.app.buttons["waitlist.offer.wl-paula"].waitToVanish(timeout: 8)

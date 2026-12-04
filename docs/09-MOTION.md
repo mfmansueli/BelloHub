@@ -53,7 +53,7 @@ The system `Toggle` already animates its knob; set the track tint to `sageStrong
 - Haptic `.success` at the circle's peak.
 Screens that show it: `Bk-10-Review, Bk-8-Confirmed, BlockTime, BookingRequest, CancelAppointment, Cl-3-Rebook, Cl-4-Intake, Cl-5-CheckIn, Cl-6-Cancel, Cl-9-Reschedule, ExportAll, ExportRecord, ImportClients, Incident, NoShowMark, Onb-7-Ready, Permissions, RecoveryKey, Reschedule, RescheduleRequest` (the `Bk-*` and `Cl-*` ones are the web equivalents, see `10-WEB-BOOKING.md` §7). Check-only (no circle) on `FollowUps`.
 
-### 3.7 Hero ambient (`m-hero`): Home "next up", `Plan`, `Waitlist`
+### 3.7 Hero ambient (`m-hero`): Home "next up", `Waitlist`
 The graphite hero card carries two slow-moving glows and one sheen.
 - Glow drift: two radial gradients (rose top right, sage bottom left) that translate between (−6 %, −4 %) and (+6 %, +5 %) while scaling 1 → 1.12 over **14 s**, `easeInOut`, autoreverse, repeating.
 - Mist (added 2026-10-11 at the owner's request): on the Home "next up" card a third, fainter orange radial cloud (16 % peak) wanders on its own path (19 s across, 13 s up and down, 9 s breathing, ±28 % and ±22 % of the card). Same limits as the drift; it freezes in place when the 60 s end. The text on the card is measured where the mist and the orange glow overlap.
@@ -61,7 +61,7 @@ The graphite hero card carries two slow-moving glows and one sheen.
 - Limits (deliberate refinements for battery and calm): run the glow only while the card is on screen and the scene is active; stop the drift, where it is, after 60 s on screen (each time the screen shows again it moves for another 60 s, from where it stopped: `AmbientClock`); at most one hero animates at a time; no glow with Low Power Mode or Reduce Motion (static gradient instead).
 - On Home the hero stands on the mist of the whole screen (`MistBackdrop`, D162). The mist stands still with Reduce Motion, in Low Power Mode, in pictures and while the app is not active.
 
-### 3.7b Mist of a page (`MistBackdrop`, D164): the client record with no photo, and its empty parts
+### 3.7b Mist of a page (`MistBackdrop`, D164): the client record with no photo and its empty parts, Home, forms, and (D166) More, Plan, welcome, sign-in, the setup and every whole-screen empty state
 Four soft round clouds (orange, the client's two colors, teal) drift over `Palette.bg`, each on its own closed path
 (`MistDrift`): 40 s for the orange one, and 48, 56 and 52 s for the others. It rests where it is after 60 s on screen
 (`Motion.ambientLimit`), and it is still with Reduce Motion, Low Power, the app inactive, UI tests and snapshots

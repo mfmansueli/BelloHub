@@ -64,7 +64,7 @@ family, `sage…` the green, `peach…` the slate**, `sand` a neutral grey.
 | `roseDeepText` | `#8F2E06` | `#FFC4A6` | Small text on deep orange washes, the "left" count |
 | `sageWash` / `sageDeepWash` | `#E4F2E8` / `#D2EADA` | `#14291B` / `#1C3826` | Quiet tinted surfaces: chips, notices |
 | `roseWash` / `roseDeepWash` | `#FFECE2` / `#FFDCC9` | `#3A1D10` / `#4A2414` | Quiet tinted surfaces |
-| `peachWash` | `#ECEDF3` | `#1F2230` | Win-back strip |
+| `peachWash` | `#ECEDF3` | `#1F2230` | Locked's seal |
 | `rose`, `sage`, `ivory`, `brandMark` | `#FF5A1F`, `#2F8F5A`, `#FAFAF9`, `#E84A10` | `#FF5A1F`, `#4CC27A`, `#FAFAF9`, `#E84A10` | Brand identity: the logo orange (dots, glows), the confirmed green (switch track, success graphics), the icon tile behind the app's mark (`BrandPalette.tile`; the web mark has no tile, D119) |
 | `peach` | `#8C95B3` | `#8C95B3` | Tag dot (slate) |
 | `amberText` / `amberBg` | `#7A5C16` / `#F6ECD6` | `#E8CD85` / `#3B3118` | Pending, warnings (status only) |
@@ -296,8 +296,8 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
   the first nine, 0.36 s for the rest, once per screen presentation; a block that shows up later is simply there. **Bottom bar:** `motionBar()`, last, after 0.18 s.
 - **Press:** the glass button levels use the system's own interactive glass response (and respect Reduce Motion by themselves) with a light haptic on the tap; chips scale to 0.97 with the `.selection` haptic; rows and cards to 0.985 (`.belloRow`); the text levels dim. **Segments:** the thumb slides (`ease(0.3)`), and the content it swaps crossfades (`.motionSwap`).
 - **`SuccessSeal`:** circle pop with one overshoot, check drawn, one ring, success haptic.
-- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). The sheen (`HeroSheen`) keeps its strength from edge to edge and crosses again each time Home is chosen. The drift runs only while on screen and active, stops after 60 s where it is, goes on from there for another 60 s each time the screen shows (`AmbientClock`), and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`). `HeroCard(showsSheen: false)` keeps the drift and the mist without the sheen where another element is the screen's one shining element (Plan, 2026-11-29); `padding:` takes a tighter inset on a page that must fit (Plan on a small iPhone).
-- **`CountRing`** (Plan's hero, 2026-11-29): a count out of a total as a 76 pt ring (scales with Dynamic Type, stroke 7, round caps) on the hero: an orange arc (`HeroPalette.ringStart` #FF8A5C to `ringEnd` #FFB48A, 3:1 or more over the glow and the mist at their peaks) on a faint track (`ringTrack`), the count in the middle (`numeral`, hero ink; dimmed to ink2 at 0) and a small word under it (`caption`, ink2). On appear the arc draws in from empty while the number counts up to its value (`Motion.Duration.gauge` 0.9 s, ease-out, from `Motion.gaugeDelay` 0.2 s); a later change moves the same way. Reduce Motion and UI tests: the value at once. Fills in the reading direction (counter-clockwise in Arabic). Hidden from VoiceOver: the caption beside it says the same in words.
+- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). The sheen (`HeroSheen`) keeps its strength from edge to edge and crosses again each time Home is chosen. The drift runs only while on screen and active, stops after 60 s where it is, goes on from there for another 60 s each time the screen shows (`AmbientClock`), and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`).
+- **`CountRing`** (Plan's hero, 2026-11-29; on the mist since D166): a count out of a total as a 76 pt ring (scales with Dynamic Type, stroke 7, round caps): an orange arc (`accent`, 3:1 or more on the worst mist, `MistContrastTests`) on a faint track (`hairline`), the count in the middle (`numeral`, ink; dimmed to ink2 at 0) and a small word under it (`caption`, ink2). On appear the arc draws in from empty while the number counts up to its value (`Motion.Duration.gauge` 0.9 s, ease-out, from `Motion.gaugeDelay` 0.2 s); a later change moves the same way. Reduce Motion and UI tests: the value at once. Fills in the reading direction (counter-clockwise in Arabic). Hidden from VoiceOver: the caption beside it says the same in words.
 - **`.shineSweep(isActive:)`** (`ShineSweep`, `ShineBand`; ported from Cue Studio at the owner's request, 2026-11-29): a band of light 70 pt wide, tilted 15°, peak 35 % white, crosses a primary button in 0.8 s every 3.6 s, the first 1.2 s after it appears (`Motion.shineInterval`, `shineFirstDelay`, `shinePeakOpacity`, `Duration.shineSweep`), and stops after `Motion.ambientLimit` (60 s, like the hero's drift). Composited with the overlay blend, so it lights the orange and leaves the dark label dark (a plain white band greyed the label to 2.9:1); `ShineContrastTests` measures the label at the band's brightest point in the four appearances. One `Canvas`, clipped to the capsule, never hit-testable, hidden from VoiceOver. Not drawn with Reduce Motion, Prefer Cross-Fade Transitions, Low Power Mode, in UI tests, while the scene is inactive, or while the button is busy or disabled. At most one shining element per screen: today only Plan's purchase button.
 - **`MotionPolicy`** (pure, tested): Reduce Motion removes movement, loops, overshoot, sheen and ring and keeps a
   0.2 s fade; Low Power Mode stops loops; `-uiTesting` stops everything (the root sets `isMotionDisabled`).
@@ -347,8 +347,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `CardMetaLine` (D139a) | A card's first line (when, what kind) in `footnoteStrong` `ink2` with a status chip at its end, the chip under the words when both don't fit; an optional leading mark and a color for the hero surface |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the card's text edge (16 pt) |
 | `InsightTile` | Its area's wash (D158), the area's badge with its icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
-| `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
-| `CountRing` | A count out of a total as a ring on the hero, drawing in on appear (Plan's free registrations left) |
+| `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen |
+| `CountRing` | A count out of a total as a ring, drawing in on appear (Plan's free registrations left) |
 | `EmptyState` | Composed shapes in the illustration fills (`roseFill`, `sageFill`, `peachFill`), title, next action, and its buttons as `EmptyStateAction` values (`.primary`, `.secondary`, `.tertiary`, `.share`): the state lays them out itself, every glass button at the full content width (the host's margin, 20 pt gutter), primary first, 12 pt apart, the tertiary text actions under them, then an optional footnote (an address to copy). Artwork: the brand's composed shapes, which float slowly (`EmptyArtDrift`, 5 to 9 s each way, at most 10 pt, resting as every ambient motion; D161 E1), or `.neutral` (one neutral `IconTile`, 64 pt growing with the text up to 88 pt) for neutral news. No host stacks its own buttons beside a state. A button says what it does with its noun ("Add client", "New tag"); a bare verb only for system and escape actions (Try again, Close, Go back, Open Settings) |
 | `CenteredScreen` (`.centeredOnScreen()`) + `OpticalCenterLayout` | A screen that is one block (a full-screen empty, missing or error state): the block sits a touch above the middle between the navigation bar and the tab bar (40 % of the free height above it, 60 % below), measured inside the layout by a `containerRelativeFrame` probe as the scroll view's visible height, which is the space between the bars on a tab, a pushed screen, a sheet and the Calendar's day page (never through a `@State`: a `GeometryReader` or `onScrollGeometryChange` feeding one, on the Calendar's day pages, left its toolbar menu dead about one time in three; the safe-area and content insets name the bars again, so subtracting them put the block 80 pt high); `centers: false` is the same container as a plain top-aligned stack, so a screen whose content switches (the Calendar's day page) keeps one scroll view, a notice or intro before it stays on top, and it is a scroll view, so it scrolls at the largest text sizes and keeps pull to refresh. Every full-screen state uses it; an empty state inside a section of a longer screen (Home's clear day, a profile's history or photos, an import list, a search sheet) stays inline |
 | `SheetHeader` | Title, subtitle, the round system-glass close button (optional `closeIdentifier`), for native sheets that have no navigation bar; at the accessibility sizes the title goes under the close button; its foot is `SheetPrimaryBar` (D126) |
@@ -400,9 +400,9 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
-| `GlowBackdrop` | The page color with an orange glow (`rose`) from the top leading corner (300 pt) and a faint warm one (`HeroPalette.glowSage`) from the top trailing corner (240 pt), peak 16 %. Only `ink`, `ink2` and `coralText` may sit on a glow (`BackdropContrastTests`); `roseText` links live lower, on the plain page color |
-| `MistBackdrop` (D164) | The page of a client record with no photo and of its empty parts: four soft clouds (orange, the client's two colors, teal) over `bg`, on closed paths of 40 to 56 s, resting after 60 s (`AmbientTimeline`). Under it `isOnMist` is true, and orange text uses `roseDeepText` (`MistContrastTests`) |
-| `RoundActionRow` (D161 C4) | Up to four round 54 pt actions with a word under each, one of them orange; two of them stay together in the middle; from xxxLarge one per line, icon beside word |
+| `FloatingDock` (D163 R5) | The bar that floats over a page on its own rounded surface, buttons where the screen's margins put them: the visit, the forms, and since D166 welcome, sign-in and the setup. Under it `isOnMist` is false |
+| `MistBackdrop` (D164) | The page of a client record with no photo and of its empty parts, Home, the visit and the forms, and since D166 More, Plan, welcome, sign-in, the setup and every `.centeredOnScreen()` state: four soft clouds (orange, the client's two colors, teal) over `bg`, on closed paths of 40 to 56 s, resting after 60 s (`AmbientTimeline`). Under it `isOnMist` is true, and orange text uses `roseDeepText` (`MistContrastTests`) |
+| `RoundActionRow` (D161 C4) | Up to four round 54 pt actions with a word under each, one of them orange; two of them stay together in the middle; words longer than one go on two or three lines under their circle (`RoundAction.words`); from xxxLarge, and where a whole word is wider than its place, one per line, icon beside word |
 | `FilterMenu` (D161 H1, P1) | One native menu with the kinds of a list; its label names the chosen one |
 | `TimelineRow` + `TimelineDot` (D161 H1) | Day and month at the start, a 10 pt dot in the area's color on a line (coral for a reaction, `ink2` for nothing to do, hollow for no day), the words; one column at the accessibility sizes |
 | `SegmentedProgress` (D161 A2) | A plan's sessions as 6 pt segments, done, current and ahead; past 12 one continuous bar |
@@ -545,9 +545,9 @@ problem: `PhoneFailureText`, one owner; the number is never quoted.
 
 - **`IconTile`** (DesignSystem): the one icon tile of rows and cards: 44 pt (`compactSide` 28 pt in tile cards, beside the 28 pt check), `Radius.control` scaled, its color is its area's (`IconTile.Area`, D158), coral for a row that deletes, orange or neutral on a choice card; SF Symbols through `Icon`, outline. `SettingsRow`, Quick access, Services, Team, Products, quick replies and the Home cards use it.
 - **`ChoiceCard`** gained a leading icon tile (rose while chosen, neutral otherwise), a short trailing detail ("75 min", at the row's end; the check takes a place only while chosen), a `.checklist` layout (an empty ring that fills with the check, the words, and room for a control at the end; at accessibility sizes the words go under the ring; a word wider than the card steps its text size down, `DynamicTypeSize.stepsDown`, and never splits), and a `.tile` layout for grids (compact tile and check on top, the title in `metaStrong` wrapping between whole words, `WordFitLayout`). Selection: `surface` + `selectionInk` outline + `action` check (scales in with movement, fades otherwise), `Motion.ease(fade)`, `.sensoryFeedback(.selection)`; press shrink from `ChoicePressStyle`.
-- **`ChecklistRow`** + **`ReadinessChecklist`**: the readiness list of Ready and of Booking page (link, where you see clients, services, hours, WhatsApp on Ready). Built on `ListRowContent`: tile in its area's color (the chip says what is missing), title, value, note; under the words a `StatusChip` says how much the row matters until it is done (owner, 2026-11-28): "Required" (`StatusPalette.attention`, coral) only on what keeps the page offline (the link, a service), "Optional" (`completed`, grey) on the place and WhatsApp while not set, "Check" (`pending`, amber) on the suggested starter hours; the sage check and no chip when done; chevron when the row opens something. On Booking page the section is titled "Before going online", and its notice says "Add the required items to go online" until the link and a service are there, then "Ready to go online" (the hours may still say Check: they never block).
+- **`ChecklistRow`** + **`ReadinessChecklist`**: the readiness list of Ready and of Booking page (link, where you see clients, services, hours, WhatsApp on Ready). Built on `ListRowContent`: tile in its area's color (the chip says what is missing), title, value, note; under the words a `StatusChip` says how much the row matters until it is done (owner, 2026-11-28): "Required" (`StatusPalette.attention`, coral) only on what keeps the page offline (the link, a service), "Optional" (a quiet `ink2` word, no chip since D166) on the place and WhatsApp while not set, "Check" (`pending`, amber) on the suggested starter hours; the sage check and no chip when done; chevron when the row opens something. On Booking page the section is titled "Before going online", and its notice says "Add the required items to go online" until the link and a service are there, then "Ready to go online" (the hours may still say Check: they never block).
 - **`PhoneNumberField`** (`Screens/Shared/Fields/Phone/`; its own section, "Phone field"), **`RegionChoiceRow`** (the region row of Language and region), **`WorkplaceModeCards`**, **`WorkplaceAddressRow`** (a field-like search button, then the picked address with Change), **`ServiceAreaField`** (80 characters, the travel-time line), **`AddressSearchSheet`** (system `searchable` list, Cancel, empty and offline states), **`ProfessionChoiceGrid`**, **`LinkAddressField`** (Share your link and Ready's Change sheet).
-- Setup header: the system glass back button (`.glass`, circle, 44 pt) beside the progress over the four counted steps (About, Where, Profession, Services); Ready has a `SuccessSeal` above its title and no progress.
+- Setup: one mist behind every step (it stays while the steps slide), Continue and its line in the `FloatingDock` (D166). Steps done are `accent`. Header: the system glass back button (`.glass`, circle, 44 pt) beside the progress over the four counted steps (About, Where, Profession, Services); Ready has a `SuccessSeal` above its title and no progress.
 - Screens: 1.3a "Where do you see clients?" (new), Ready rewritten (checklist, no import, no tiles), 6.7b "Where you see clients" (cards on top; address, who sees it and the preview only for her place; the area only for home visits), 7.1b Account › Profession (cards, Save in the toolbar), Home first-day card (Put my page online in one tap with a saved link; otherwise "Choose your link…" and Open Booking page).
 - Screenshots: `OnboardingReviewUITests` (dark; `TEST_RUNNER_SCREENSHOT_LOCALES`, `TEST_RUNNER_SCREENSHOT_DIR`).
 
@@ -561,7 +561,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 1. Primary | `.belloPrimary` | Prominent glass (`.glassProminent`) tinted `Palette.action`, `onAction` label (near-black; white with Increase Contrast in light) | The one main next step. **At most one visible per screen or sheet** (mutually exclusive states may each have theirs) |
 | 2. Secondary | `.belloSecondary` | Neutral glass (`.glass`), `ink` label, no border | Every other action with words |
 | 1. on the hero | `.belloOnHeroPrimary` | Prominent glass in the hero's white (`HeroPalette.action`), dark label (`onAction`) | no screen now: Home's Open is a round action (D162) |
-| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (booking link card) |
+| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (no screen now, D166) |
 | 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
 | 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
@@ -788,7 +788,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 2.7 To reach out (2.8 Win back is its "Not back" filter) | `Screens/FollowUps/` (`FollowUpRow`) | `FollowUpsViewModel` (`FollowUpQueue`, `FollowUpAction`) | `followUps.*` (`followUps.filter.<filter>`, `followUps.row.<client>`, `followUps.reason.<occurrence>`, `followUps.action.<occurrence>`) |
 | Client message (sheet, `AgendaSheet.clientMessage`) | `Screens/Shared/ClientMessage/` | `ClientMessageViewModel` (`ClientMessageComposer` is pure; nothing is sent by the app, D14) | `clientMessage.*` |
 | 7.11 Shared states | `Screens/Shared/States/` (`ScreenPhase`, `ScreenStateView`, `ListLoadingView`) | none | caller-defined |
-| 2.2 Clients | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filters` (the menu), `clients.filter.<filter>`, `clients.addButton`, `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
+| 2.2 Clients (on the brand mist in every state; "Not back" is an `ActionLine`, `clients.winBack`, D166) | `Screens/Clients/ClientsTabView` (stack, `ClientsRoute`) + `ClientsView` | `ClientsViewModel` | `clients.empty`, `clients.row.<uuid>`, `clients.filters` (the menu), `clients.filter.<filter>`, `clients.addButton`, `clients.empty.addButton`, `clients.empty.importButton`, `clients.empty.shareLinkButton` |
 | 4.1 Client record (the center of a client) | `Clients/Profile/ClientProfileView` (`Cover/` (`ClientCover`, `ClientCoverWords`, `ClientCoverChips`, `ClientCoverPhoto`, `ClientCoverActions`, `ClientCoverNotices`, `ClientCoverSkeleton`), `ClientNewsLine`, `ClientRecordSectionPicker`, `ClientRecordActionsMenu`; sections `History/` (`RecordTimelineSection`, `RecordTimelineLine`, `RecordTimelineRow`, `RecordEventRow`, `VisitTimelineRow`, `TimelineBookingRow`, `NextBookingRow`), `Photos/`, `Info/` (the About tab: `AboutClientCard`, `SessionPlanCard`, `HabitsCard`, `ClientNoteSheet`, `ClientFieldFillSheet`, plans), `Documents/` (one list: `ClientDocumentsSection`, `ClientDocumentRow`)); pushed from the agenda as `Screens/Shared/ClientRecord/ClientRecordScreen` | `ClientProfileViewModel` (pure: `ClientTimelineBuilder`, `RecordTimelineBuilder`, `RecordChanges`, `ClientNews`, `ClientFieldRows`, `PhotoGroup`, `ClientCoverLine`, `ClientCoverAction`, `RecordTimelineGroup`, `AboutClientRow`, `ClientDocumentGroups`, `ClientPhotoCounts`, `HabitsSummary`); Documents owns a `ClientHealthViewModel` | `clientProfile.*`, `clientRecord.news`, `clientProfile.line`, `clientProfile.photoMenu`, `clientRecord.bar[.name, .registerButton]`, `clientRecord.registerButton`, `clientRecord.sections`, `clientRecord.menu[.edit, .book, .newPlan, .sendForm, .message, .sendLink, .incident, .export]`, `clientRecord.history`, `clientRecord.timeline.filters`, `clientRecord.timeline.filter.<all, visits, answers, checkins>`, `clientRecord.timeline.<kind>.<id>`, `clientRecord.timeline.change.<key>`, `clientRecord.visit.<id>`, `clientRecord.pending.fill.<id>`, `clientRecord.unlinked[.organize]`, `clientRecord.photos[.filters, .filter.<id>, .latest[.<id>], .compare, .counts, .organize, .needTwo, .photo.<id>, .visit.<id>, .openVisit.<id>, .createPost.<id>, .sessions.<id>, .session.<id>, .createPost.sessions.<id>, .createLatestPost]`, `clientRecord.info`, `clientProfile.knowledge[.header, .<list>, .note, .field.<key>]`, `clientRecord.remember.newField`, `clientNote.<sheet, line.<id>, since.<id>, remove.<id>, writeAnother, newLine, save, cancel, discard, error>`, `clientRecord.fillField.<save, cancel, discard, error>`, `clientRecord.documents[.form.<id>, .consent.<id>, .patchTest.<id>, .review, .add[.sheet, .close], .sendForm, .addConsent, .recordPatchTest, .export]`, `clientRecord.about.add[.sheet, .close, .<row>]`, `clientProfile.habits[.toggle]` |
 | Visit details (pushed, `RecordRoute.visit`; sheets: Use as base, Visit day) | `Screens/Records/Visit/` (`VisitCoverPhotos`, `VisitDetailHeader`, `VisitDetailActions`, `VisitAnswersLine`, `VisitPhotosCard`, `VisitLinksCard`, `ReuseVisitSheet`, `VisitDaySheet`) | `VisitDetailViewModel` (+ corrections, visit day; `RecordCurrentValues`, `VisitReuse`, `VisitCorrectionMarks`, `RecordTrailBuilder` pure) | `visitDetail.*`, `reuseVisit.*`, `visitDay.*` |
 | Organize photos (sheet, `RecordSheet.organizePhotos`) | `Screens/Records/Organize/` | `OrganizePhotosViewModel` | `organizePhotos.*` |
@@ -814,8 +814,8 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
-| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; one top card with the client, "Today, 16:00 · service", the chips and the plan chip (`AppointmentTopCard`; at the accessibility sizes one plain line, 13J), the summary (`BeforeVisitCard`), "Before you start" only with something to say (a signed consent, a warning), the Health and consents row (it says a missing consent), the safe actions as icon rows of one card and No-show and Cancel as red words, main action pinned; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
-| 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard` (its icon above the words at the accessibility sizes, SNAP-1), `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
+| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the round actions (`AppointmentRoundActions`, D166), the summary (`BeforeVisitCard`), "Before you start" as a line of dots only with something to say, one card with the history, Health and consents and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
+| 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Components/VisitFormTop`, `Components/VisitThinHeader`, `Components/VisitBottomBar`, `Components/VisitRepeatCard`, `Line/VisitFieldsLine`, `Line/VisitLineRow`, `Line/VisitFieldEditor`, `Sheets/VisitWritingPage`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitPhotosSection`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Components/SavedStepsLine`) | `TreatmentFlowViewModel` (+ draft, line, photos, options, review, voice, saved; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitLine`, `VisitFieldText`, `SavedNextSteps`, `SavedProgress` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
@@ -830,7 +830,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
-| 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
+| 2.5 More (on the mist, her name on top: `ProfileHeader`, D166) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
 | Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
@@ -887,13 +887,13 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Progress** is six segments (About to Record) instead of four.
 - **Ready** shows the booking link as "Ready once you go online": the link needs the server (S8). The import shortcut is
   hidden until the import screen exists (S4).
-- **Tabs** that have no data yet show an honest empty state without a button; **More** shows the profile card and the two
+- **Tabs** that have no data yet show an honest empty state without a button; **More** shows her name with her face and the two
   actions that work (Lock now, Sign out). Sign-out moves to Account in S10.
 - The prototype's custom permission dialogs are the system's own; the page before each one is ours.
 
 ### Changes from the prototype (S5)
 
-- **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
+- **Services**: a row says its settings (follow-up, photos, aftercare, patch test) in the quiet second line; only Off and contraindications are chips (D166). Contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
 - **Products and credentials**: products stay in her records only (the Shared/Private chip and the form's share switch are hidden in v1, D62-5, until a client view shows products); the professional registration number is a credential of kind `registration`; no certificate photo until S7.
 - **Team** is static: it lists what she will be able to decide once teams exist.
 - **Availability**: a starting week (Monday to Friday, 09:00 to 18:00) shown with a notice until she saves; a day can have several stretches (hours sheet); days off from here do not touch booked visits (the cancel-or-invite choice is 6.6, S6).
@@ -935,7 +935,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Respostas salvas (D130)**: index by "Do atendimento", "Da ficha", "Outras listas"; one list per field with the
   usage under each answer, Arquivadas with Restaurar, swipe Archive/Delete with the one confirmation (`removalDialog`),
   every rename shows `BeforeAfterView` (plus "their records keep the old words" when records use it); empty state "Nada salvo ainda" with "Nova opção".
-- **Tags (6.12)**: intro line, four named colors (never color alone) as chips in the editor, dot tile and the count in
+- **Tags (6.12)**: intro line, four named colors (never color alone) as a list with a check in the editor (D166), dot tile and the count in
   her client term per row, delete under "Mais opções" in the sheet and on swipe.
 
 ### Changes from the prototype (S6 to S8)
@@ -966,7 +966,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `InlineNotice` saying which time was refused, why, and where the visit stays; "Choose another time" and "Message the
   client" `.belloSecondary`, "Keep this time" as a rose text button; `appointment.moveRefused`,
   `appointment.moveRefused.{chooseTime,message,keep}`). Alerts opens with a "Needs your attention" section
-  (`BookingAttentionCards`, one `AlertCard` per visit, "Open" pushes the visit; `alerts.moveRefused.<id>`).
+  (`BookingAttentionSection`, one `AlertRow` per visit, which pushes it; `alerts.moveRefused.<id>`).
 - **Online booking per client (CLIENTS-HEALTH-02)**: under "Stop online booking" (ClientEdit) and after "Allow online
   booking again" (NoShowHistory) `OnlineBookingStatusNote` (Screens/Shared/OnlineBooking) says when the change still
   waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
@@ -988,15 +988,15 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   records and photos sync encrypted, the keys in her iCloud Keychain.
   iCloud full (HOME-2, D123) is no banner: Home's avatar carries an amber cloud `WarningBadge` on its outer edge, bottom
   corner (HOME-3; accessibility value
-  `syncNotice.iCloudFull`), and her profile card in Quick access and on More shows `ICloudFullLine` (Screens/Shared/
+  `syncNotice.iCloudFull`), and her name in Quick access and on More (`ProfileHeader`) shows `ICloudFullLine` (Screens/Shared/
   Sync: cloud, `syncNotice.iCloudFull`, chevron, amberText on amberBg, `home.quickAccess.iCloudFull` /
   `more.profileCard.iCloudFull`), which opens Privacy and security. Signed out is said in Privacy only (no daily
   warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|
   signedOut|error|off` fixes the state in a UI-test launch.
 - **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
-  bookings that overlap a visit she added (`alerts.overlap.<id>`, Open pushes her visit). A "Booking activity" section
-  (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
-  confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
+  bookings that overlap a visit she added (`alerts.overlap.<id>`, the row pushes her visit). A "Booking activity" section
+  (`BookingActivitySection`) lists what clients did through the link in the last week (booked, cancelled, moved,
+  confirmed, running late; up to 8 and "And N more", three before "See all"), opening each (or Got it) marks it seen, "Mark all as seen" clears it
   (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
   reschedule requests, refused moves, overlaps and new activity, and the client messages still to handle (check-ins,
   data requests, items to open or match, HOME-03) (`AlertsBadge`).
@@ -1009,14 +1009,14 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   offers the export first, then asks "Delete everything?", then shows a done screen (the server answers first, D44).
 - **7.3 Plan** (one page, owner-approved canvas option A "anel", 2026-11-29): everything fits between the navigation
   bar and the tab bar of an iPhone 17 at the default text size, in every language (de the longest), and in the paywall
-  sheet; larger text sizes scroll. Top to bottom: no intro; the hero (`PlanHero`: "★ Bello Hub Pro", her status,
+  sheet; larger text sizes scroll. The page is on the mist (`MistBackdrop`, D166). Top to bottom: no intro; the hero
+  (`PlanHero`, no card: "★ Bello Hub Pro", her status,
   one caption line and, without a plan, the `CountRing` of free registrations left: full with 10 left, partial,
   empty with a dimmed 0; captions `plan.registrations.unused` / `.left` / `.usedUp`, and once new clients who
   booked online wait for the plan (D61, `HeldNewClients`) `plan.registrations.held` ("2 new clients waiting for
   approval · R$ 240"; `.held.noValue` when no requested service has a price) in place of `.usedUp`, same two-line
   limit, measured by PlanFitsUITests in en and de; with a plan, grace, payment
-  issue, refund or while checking, today's words and no ring); its effect is the living surface (the mist) and the ring
-  drawing in; it does not shine. Then the five included lines (sage check, one line each, no card, no title); Monthly
+  issue, refund or while checking, today's words and no ring); its effect is the ring drawing in; it does not shine. Then the five included lines (sage check, one line each, no card, no title); Monthly
   and Yearly side by side (`PlanPeriodChoice`, `PlanPeriodTile`: name, the store's price, "a month"/"a year"; the
   chosen one raised on `surface` with a 2 pt `action` outline and a filled check, the other flat on `sunken` with an
   empty circle; "Save N%" as a tab on the yearly tile's top edge, shrinking to 75 % before it would be cut; the price on
@@ -1095,20 +1095,20 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Quick access (Home avatar)
 
 - Her avatar on Home is a button (44 pt at accessibility sizes, never hidden) that opens the **Quick access** sheet:
-  her profile card (avatar, name, profession · region, "Open account"; while iCloud is full the `ICloudFullLine` under
-  them, which opens Privacy and security, D123), the booking link card shared with the booking
-  page settings (`BookingLinkCard`: link, status, Copy and Share, or "Choose your address"), "Business" (booking page,
+  her name with her face (`ProfileHeader`, the same as on More, with no card: avatar, name in serif, profession · region,
+  arrow; VoiceOver says "Open account"; while iCloud is full the `ICloudFullLine` under them, which opens Privacy and
+  security, D123), the booking link shared with the booking page settings (`BookingLinkHeader`, with no card: link,
+  status, the next step as the one orange button, Copy and Share in gray; once online "View my page" is gray too), "Business" (booking page,
   services, availability, products, record fields), "Preferences" (plan, notifications, language and region), then
   Lock now and All settings. A row closes the sheet and opens the same screen on the More tab (`QuickAccessItem.path`),
   so each setting has one screen. The row subtitles come from `SettingsSubtitles`, shared with More.
-- Under the profile card (PHOTO-1), a list card with "Add photo" / "Change photo" (a system menu: Choose from library,
-  Take photo on the front camera) and, when she has a photo, "Remove photo". Her photo then shows in Home's avatar,
-  the quick access card, More and Account.
+- Her photo is changed by a tap on the circle (`EditablePhotoAvatar`). It then shows in Home's avatar, Quick access,
+  More and Account.
 
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
 - **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
-- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
+- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's header, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
 - **Move and scale (PHOTO-2, 2026-11-28, `docs/agent-notes/w5-crop.md`, D112):** every new photo, from the library or the
   camera, and Crop photo on the one she has, opens one full-screen step before anything is saved, as in Contacts:
   the photo under a circle as large as the safe area allows (16 pt margins), the rest of the photo dimmed
@@ -1235,10 +1235,23 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `consent.{closeButton,kind.<kind>,labelField,signedToggle,datePicker,noteField,addPhotoButton,addFileButton,
   removeDocumentButton,documentPreview,preparingDocument,deleteButton,deleteConfirmButton,error,saveButton}`.
 
+### Alerts in the new look (D166)
+
+- **One card of rows per category** (`AlertListCard`, a `ListCard`; a row is `AlertRow` on `ListRowContent` with the
+  `IconTile` of its area) in place of one box per alert, on the brand mist, pale and drifting, in the list and in its
+  empty, loading and error states. The cards and the permission line are off the mist (`isOnMist` false).
+- **An alert with one thing to open** (request, reschedule, suggestion, waitlist, overlap, refused move, coming up,
+  to reach out, record to finish) is itself the button, with a chevron; the word its button had is the VoiceOver hint.
+  **An alert that asks for a decision** keeps its buttons under its words. Booking activity: the row opens the visit,
+  its other step stays a button; Done only where there is no visit to open.
+- **Three rows, then "See all"** (`home.seeAll`, opens in place) for booking activity, tried to book, visits to close
+  and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). What waits for an answer is always whole, so the
+  "Waiting for you" rotor and a tapped notification reach every row (the scroll's anchor is inside the row).
+
 ### Changes from the prototype (S8 inbox: 2.9, 2.10, 2.11)
 
-- **Entry**: the three screens are pushed from cards at the top of Alerts ("Waiting for your answer"): one card per
-  booking request (rose when the no-show limit holds it), one per reschedule request, and one Waitlist card ("A time
+- **Entry**: the three screens are pushed from rows at the top of Alerts ("Waiting for your answer"): one row per
+  booking request, one per reschedule request, and one Waitlist row ("A time
   opened up" when a cancelled time can be offered, with the number of people waiting).
 - **2.10 BookingRequest**: the reason it waits is a notice per `PendingReason` (no-show limit: coral, with "See history"
   when the phone matches one of her clients; free registrations used: amber; new client: sage). "Start the count from
@@ -1268,7 +1281,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 ### Changes from the security review (S8 leftovers)
 
-- **Alerts, "From your clients"** (`MailboxAlertCards`, pure `MailboxAlerts`): after the request cards, one `AlertCard`
+- **Alerts, "From your clients"** (`MailboxAlertsSection`, pure `MailboxAlerts`): after the requests, one `AlertRow`
   per thing her clients sent through their sealed links: a check-in (feeling and her note in quotes; rose for
   irritation or a reaction, sage otherwise), a copy or deletion request (name and phone as the client typed them, and
   what to do), a form that could not be opened (rose, "Ask the client to send it again") or that waits for its client
@@ -1504,7 +1517,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
   Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, More's plan
   row reads "x of 10 free registrations used" from the first registration ("No plan yet" while none is used) and the
-  Plan hero shows the ring of what is left with its caption (`plan.registrations`, 2026-11-29; a read 0 is known, not
+  Plan hero (no card since D166) shows the ring of what is left with its caption (`plan.registrations`, 2026-11-29; a read 0 is known, not
   "nothing yet": `RegistrationUsage.isKnown`); a plan bought in the paywall closes it. A
   message or a quick-reply preview without a page online carries no link and says so (`messageClient.linkNote.none`,
   `quickReplyEditor.noLinkNote`).
@@ -1867,20 +1880,22 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   (`VisitNotSavedLine`). Closing with a draft asks Keep draft / Delete draft / Keep writing.
 - **Dictate** (D163, R10): Listening, Organizing and Review on the same mist with the same floating bar; Review is a line
   and each answer is Use / Don't use as a list with a check (`ReviewRow`).
-- **Appointment** (D127, the one screen about a booking; "Before you start" is no longer a sheet): top to bottom, the
-  kit's `ClientSummaryHeader` (Important to know: allergies, sensitivities, her note; a tap opens her record), the
-  title block (day and time, the service as the title, status / home visit / late chips, the plan chip that opens the
-  plan), the booking's notices one at a time (`AppointmentNotice` + `NoticeStack`: time taken online and a refused
-  move level 3, "not on your booking page" a level-2 `ActionLine` with Try again), the reminder as a level-1 status
-  line with its links, "Before you start" while the visit holds its time ("Remember today" in rose wash, the photo
-  reminder as a status line, the checks card whose lines carry their steps: Send health form, Add consent, Record a
-  patch test, and the last row "Open health and consents"; no line for a service that asks for no patch test), the
-  last visit (its card, then technique, products, result and reaction, `LastVisitDetails`), the extras, the no-show
-  row, then the other actions as one group of stacked full-width secondary buttons, No-show and Cancel last in the
-  destructive tone (`belloDestructive`; D140d, it mixed buttons, links and red text before). The main action is pinned at the
-  bottom (`AppointmentPrimaryBar`): none more than an hour ahead, Register visit / Continue from an hour before and
-  while it runs, "Mark as completed" after, the record action once completed. "Mark as completed" never finalizes a
-  record; with nothing written it asks "Register now" or "Later".
+- **Appointment** (D127, D166, the one screen about a booking), on the client's mist: the client's 60 pt face, name and
+  "Today, 16:00 · service" (`AppointmentHeader`; a tap opens the client's record), then what is not normal (booked, late, at the
+  client's, the plan; "First visit" is quiet words and a confirmed visit says nothing). Round actions in four fixed
+  places (`AppointmentRoundActions` from `AppointmentActionRules`): the record, Message, Late (Completed once the visit has
+  started), Reschedule (Book on a closed one). Orange is what leads: the message more than an hour ahead, Register or
+  Continue from an hour before and while it runs, "Mark as completed" after, the record once completed, a new time
+  after a no-show or a cancel. Long words go on two or three lines under their circle (`RoundAction.words`); where a
+  whole word is wider than its place (German) the four stand one per line. Once the row is off the screen the same
+  step is an icon in the bar, with her face and name (`ClientBarName`, as C8). Then the booking's notices one at a time
+  (`AppointmentNotice` + `NoticeStack`), what to read (`BeforeVisitCard`), and "Before you start" as a line of dots while
+  the visit holds its time (`AppointmentReadyLine`): the reminder with its links (teal), the photo reminder and the
+  signed consent (violet), each check with its step (`PreVisitLines`; amber asks for her, gray only says; no line for a
+  service that asks for no patch test). Then the extras and one card (`AppointmentMoreSection`): no-show history, Health
+  and consents, the safe actions that are not round; No-show and Cancel last as red words. At the accessibility sizes
+  the top is one plain line and the round actions come after what to read (13J). "Mark as completed" never finalizes a
+  record; with nothing written it asks "Register now" or "Later" next to what she tapped.
 - **Home and Alerts**: "Visits to close" (Alerts every one; Home one line, D162) lists past
   visits of the last 30 days still booked or confirmed (`VisitsToClose`), each with Mark completed, No-show (sheet)
   and Cancel appointment (sheet). The record line of Home's "To sort out" and "Records to finish" (Alerts,
@@ -1923,6 +1938,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Documents**: four parts, private documentation, sent by the client, sharing with the client and portfolio use; a
   consent can name the visit it belongs to.
 - **Record fields**: "Needed to finalize" (never blocks a draft) and "Only for…" services per field.
+  With two or more professions one row with a native menu chooses which (`recordTemplate.profession`, D166).
 - **Welcome**: "Organize your agenda. Follow every client." with a sample record card; voice and the assistant are
   shown as optional, never as active. Replaced by layout B (D114, "Welcome, layout B" below).
 
@@ -2037,7 +2053,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Cancel**: an optional private reason (vault only, shown on the canceled visit), "Reschedule instead" (secondary)
   before confirming, and on done a link offering the freed time to the waitlist.
 - **Calendar at accessibility sizes** (w4-calfix): a visit in the week list (the week at AX sizes) has the same long-press
-  menu as on the grid and the day list (Reschedule, Cancel); it is the shared `VisitListRow`. When the date and its
+  menu as on the grid and the day list (Reschedule, Cancel); it is the shared `VisitListRow`. D166: the day and the week lists are one line of
+  time (`AgendaMoment` on `TimelineRow`, as Home's rest of today): no washes, the hours first, a chip only when not
+  confirmed, at the client's or something to remember; breaks and blocks quiet; free time in the look of what adds
+  (`AddRowLabel`). The day grid, the week grid and the month stay as they are. When the date and its
   buttons do not fit one row (English at AX5), Today, previous and next go under the date instead of pushing the
   tab wider than the screen.
 - **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
@@ -2214,8 +2233,8 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
   (`Icon.record`), Visit after visit with "Photos, what you did, the next follow-up." (`Icon.history`; it names the
   photos because on an iPhone SE the record steps aside), Today's calendar (`Icon.calendar`), Clients book themselves
   (`Icon.link`); titles `bodyStrong`, lines `footnote`. Sign in with Apple (`AppleSignInButton`, the screen's one
-  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are pinned under
-  them on `bg` (`WelcomeActions`).
+  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are in the floating bar
+  under them (`WelcomeActions` in `FloatingDock`), and the page is on the mist (D166).
 - **Fit (owner's rule):** at the default text size everything is on one plane, in all 14 localizations, with and
   without the phone button: on a 390 x 844 iPhone and taller the record shows; where it would push the rows off the
   screen (an iPhone SE, a mini) the record steps aside and the rest is centered, never the rows (`WelcomeFit` decides,
@@ -2376,6 +2395,8 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty
 state, error with retry; precedence is one rule in `ScreenPhase`). An empty day on Home is an `EmptyState`.
+Every `.centeredOnScreen()` state floats on the mist (D166), once: a screen already on the mist keeps its own; the black
+camera and the storage screen stay without it. A sheet starts on its own page (`belloSheet` turns `isOnMist` off).
 When the empty, missing or error state is the whole screen it sits in `CenteredScreen` (2026-11-29, owner's Proposal A for
 the Clients tab): Clients (empty and error), Services' add-ons, products, tags, categories and choice lists, Alerts and
 Follow-ups with nothing to show (their notice or requests row stays on top), the waitlist with nobody waiting, block
@@ -2383,7 +2404,7 @@ list, Reschedule not found, booking and reschedule requests that are gone, the r
 "missing" and error states, the camera unavailable or denied, the storage screen, the photo viewers and the Calendar's day
 off with nothing booked (under the day header; its `EmptyState` uses the neutral artwork, a day off being neither good nor
 bad news, with "Book anyway" secondary and "Change working days" tertiary). Services keeps its
-empty state inline, above the add-ons and products rows. The Clients empty list offers "Add client" (primary), "Import
+empty state inline, above the add-ons and products rows, with the mist behind the screen while it is empty. The Clients empty list offers "Add client" (primary), "Import
 clients" (secondary, same width) with her term, then "Share your booking link"; while it is empty the toolbar shows only
 the +.
 The treatment flow, record history, incident and export define their own states (failed, missing, empty, saved). The Locked screen has an error state (`InlineNotice`): the face did not match, or this
@@ -2529,7 +2550,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
 - **Booking activity (FT-07, FT-08)**: a client's move reads "{old day, time} → {new}" when the iPhone knew the old
   start; a move then a confirmation reads Confirmed. A booking made at the no-show limit reads "{name} booked online after
   reaching your no-show limit" with Start the count again (No-show history). A new section **Tried to book**
-  (`BookingAttemptCards`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
+  (`BookingAttemptSection`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
   and the tries; Message, Start the count again / Allow online booking again, Done.
 - **Services (FT-09)**: the delete dialog also says how many people on the waitlist asked for the service.
   **Availability**: a new break over a booked visit opens the closing-hours review like a shorter day.
@@ -2544,7 +2565,7 @@ states, Personalization has an empty line per list and an error alert for a dupl
   whose typed number is neither the client's nor the booking's reads "This number doesn't match the one on file, so
   nothing can be sent or deleted from here." with Mark as handled only. Tell writes to the number on file.
 - **Is this {client}? (D82, SEC-05)**: a link booking whose phone was not proven and is the number of a client she
-  already had is an agenda card at the top of the booking news (`UnprovenBookingCards`, `alerts.identity.<bookingID>`):
+  already had is an agenda card at the top of the booking news (`UnprovenBookingsCard`, `alerts.identity.<bookingID>`):
   "{typed name} booked {service}, {day, time}, with the phone number of {client} but didn't confirm the number.
   Until you answer, nothing sent through this booking is filed in that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
   **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save

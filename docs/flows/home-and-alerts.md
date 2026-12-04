@@ -58,19 +58,21 @@ Copy issues: `home.empty.message` promises bookings while the page may be offlin
 Reached from: the Alerts tab (badge: requests, reschedules, refused moves, overlaps, booking activity); Home "See all"
 rows; most notification taps.
 Purpose: everything that waits for her answer, in one list, each with its action.
-Next step shown: per card (Review, Open, Log a reaction, Export their data...) - ✅
+Next step shown: one card of rows per category (🔧 flow/areas, D166): a row with one thing to open is the button, with a
+chevron; a decision keeps its buttons (Log a reaction, Export their data...). Three rows then See all for activity, tried to
+book, visits to close and records - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Permission strip | system prompt / Settings | yes | ✅ | |
 | Needs your attention: refused move | Choose another time / Message / Keep | yes | 🔧 a76ff39 | daily-work.md 3.2 |
 | Needs your attention: overlap with a visit she added | the visit to move | yes | 🔧 4abd555 | |
-| Requests: booking request card, Review | 2.10 | yes | ✅ | 🔧 a13554ed: "Not verified" and the expiry on the card (HOME-INBOX-22, HOME-09) |
-| Requests: reschedule card, Review | 2.11 | yes | ✅ | |
-| Requests: waitlist card | 2.9 | yes | ✅ | |
-| Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
+| Requests: booking request row | 2.10 | yes | ✅ | 🔧 a13554ed: "Not verified" and the expiry on the row (HOME-INBOX-22, HOME-09) |
+| Requests: reschedule row | 2.11 | yes | ✅ | |
+| Requests: waitlist row | 2.9 | yes | ✅ | |
+| Booking activity: booked, cancelled, moved, confirmed, running late | the row opens the visit, plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen (a toast with Undo, TS-04 🔧 w5-ts4 cc1102f9) | yes | 🔧 41c4c131 | HOME-07 |
 | From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80, D73 (answer-by only where verified), D99 (per-market deadlines, w5-lg1), D74 (Tell after a confirmed deletion) |
 | Visits to close / Records to finish | sheets / visit form | yes | ✅ | Scroll target of "Records to finish" taps |
-| Coming up: Open | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
+| Coming up: the row | 3.2 Appointment (push) | yes | 🔧 APPT-1 | D127: the appointment holds what Before you start showed |
 | To reach out: open | 2.7 | yes | ✅ | |
 | Pull to refresh | inbox + mailbox + digest | yes | ✅ | |
 States: loading skeletons; error with retry; empty "No alerts / Booking requests and reminders will show up here." (no
@@ -143,7 +145,7 @@ depends on iOS budgets and needs a device check.
 | HOME-04 | Booking request | Decline is one tap with no confirmation although it e-mails the client (`Inbox/Components/RequestAnswerBar.swift:19`, HOME-INBOX-12); after Approve the screen ends on "Approved. The visit is in your calendar." with no Open visit or Message (HOME-INBOX-09). Needs: a confirmation with "Suggest another time instead"; after an answer, Open visit and Message <name> | P2 | 🔧 4d594f43 (Decline asks, with "Suggest another time instead"; after an answer Open visit and Message <name>) | audit home-inbox.md HOME-INBOX-09, 12 |
 | HOME-05 | Suggest a time, waitlist offers | The hold key of a suggested time and of a waitlist offer lives only in the screen's memory (`BookingRequestViewModel.suggestion`, `WaitlistViewModel.results`): leaving the screen loses the link, and an "Offered" person can never be offered again (HOME-INBOX-03, 04). Needs: offers in flight kept in the inbox snapshot until they expire, with Send again / Offer again | P2 | 🔧 0fbadc6d (offers and suggested times kept in the inbox snapshot until they expire; Send again, Offer again, Alerts card) | audit home-inbox.md HOME-INBOX-03, 04 |
 | HOME-06 | Reschedule request | When the asked time is taken only Decline is left (`Inbox/RescheduleRequest/RescheduleRequestContentView.swift:70-76`); no Choose another time (Reschedule of the linked visit) and no free/busy line (HOME-INBOX-13) | P2 | 🔧 905592a0 (Choose another time opens Reschedule of her visit; a free/busy line for the asked time; a request the server closed reads closed) | audit home-inbox.md HOME-INBOX-13 |
-| HOME-07 | Booking activity | Activity cards offer Open only (`Alerts/Cards/BookingActivityCards.swift:46-55`): "is running late" has no Reply, "cancelled" no Offer the time to the waitlist (HOME-INBOX-10 rest, WORK-09) | P2 | 🔧 41c4c131 (late → Reply; cancelled → Offer the time when the waitlist fits it, else Message) | audit home-inbox.md HOME-INBOX-10 |
+| HOME-07 | Booking activity | Activity cards offer Open only (`Alerts/Sections/BookingActivitySection.swift:46-55`): "is running late" has no Reply, "cancelled" no Offer the time to the waitlist (HOME-INBOX-10 rest, WORK-09) | P2 | 🔧 41c4c131 (late → Reply; cancelled → Offer the time when the waitlist fits it, else Message) | audit home-inbox.md HOME-INBOX-10 |
 | HOME-08 | Waitlist | The board shows one open time (the earliest cancellation) and offers the cancelled service, not the person's own; people without an open time have only Remove; reachable only from Alerts (HOME-INBOX-14) | P2 | 🔧 789d675d (every open time, the person's own service, Offer a time for the others, Home row; unit tests green, 48927d12) | audit home-inbox.md HOME-INBOX-14 |
 | HOME-09 | Home small hand-offs | "Booking requests" row only switches to Alerts (one request could open itself); reach-out preview rows are inert; pull to refresh on Home does not sync the inbox and mailbox; Language and region opens with two different Back paths (HOME-INBOX-19, 20, 15 part, 21) | P3 | 🔧 a13554ed (one request opens itself; reach-out rows act; pull to refresh syncs inbox and mailbox; Language and region opens from More; Not verified and expiry on the card) | audit home-inbox.md HOME-INBOX-15, 19-21 |
 

@@ -42,7 +42,7 @@ struct WeekAgendaList: View {
 
     private func section(_ day: Date) -> some View {
         let dayVisits = visits(day)
-        return VStack(alignment: .leading, spacing: Spacing.sm) {
+        return VStack(alignment: .leading, spacing: 0) {
             Button { onSelectDay(day) } label: {
                 SectionHeader(title: Text(verbatim: formatters.weekdayDayMonth(day)), placement: .inline)
                     .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
@@ -52,10 +52,12 @@ struct WeekAgendaList: View {
             .accessibilityIdentifier("calendar.agenda.day.\(formatters.calendar.component(.day, from: day))")
             if dayVisits.isEmpty {
                 Text("calendar.agenda.noVisits").font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .padding(.vertical, Spacing.xs)
             }
             ForEach(dayVisits) { visit in
                 VisitListRow(
                     appointment: visit, clientName: clientName(visit), text: text,
+                    isLast: visit.id == dayVisits.last?.id,
                     onReschedule: { onReschedule(visit.id) }, onCancel: { onCancel(visit.id) }
                 )
                 .motionRow()

@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// A count out of a total as a ring on the dark hero surface: an orange arc on a faint track, with the count in the
+/// A count out of a total as a ring: an orange arc on a faint track, with the count in the
 /// middle and a small word under it ("6 / free"). The arc is full at the total and empty at 0, where the number dims.
 /// When it appears the arc draws in from empty while the number counts up to it (`Motion.Duration.gauge`, ease-out,
 /// from `Motion.gaugeDelay`), and a later change moves there the same way; with Reduce Motion, or in UI tests, it
@@ -72,25 +72,21 @@ extension CountRing {
             let fraction = CountRing.fraction(count: count, total: total)
             let whole = Int(count.rounded())
             ZStack {
-                Circle().stroke(HeroPalette.ringTrack, lineWidth: CountRing.lineWidth)
+                Circle().stroke(Palette.hairline, lineWidth: CountRing.lineWidth)
                 Circle()
                     .trim(from: 0, to: fraction)
                     .stroke(
-                        AngularGradient(
-                            colors: [HeroPalette.ringStart, HeroPalette.ringEnd], center: .center,
-                            startAngle: .zero, endAngle: .degrees(360 * max(fraction, 0.01))
-                        ),
-                        style: StrokeStyle(lineWidth: CountRing.lineWidth, lineCap: .round)
+                        Palette.accent, style: StrokeStyle(lineWidth: CountRing.lineWidth, lineCap: .round)
                     )
                     .rotationEffect(.degrees(-90))
                     .scaleEffect(x: mirrors ? -1 : 1)
                 VStack(spacing: 0) {
                     Text(whole, format: .number)
                         .font(Typography.numeral)
-                        .foregroundStyle(whole == 0 ? HeroPalette.ink2 : HeroPalette.ink)
+                        .foregroundStyle(whole == 0 ? Palette.ink2 : Palette.ink)
                     caption
                         .font(Typography.caption)
-                        .foregroundStyle(HeroPalette.ink2)
+                        .foregroundStyle(Palette.ink2)
                 }
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -107,5 +103,5 @@ extension CountRing {
         CountRing(count: 0, total: 10, caption: Text(verbatim: "free"))
     }
     .padding()
-    .background(HeroPalette.gradientStart)
+    .background(Palette.bg)
 }

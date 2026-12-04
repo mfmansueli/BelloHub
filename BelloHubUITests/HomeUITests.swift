@@ -128,7 +128,7 @@ final class HomeUITests: XCTestCase {
 
     func testTheRecordStartsFromTheAppointmentAheadOfTheBookedTime() {
         let app = XCUIApplication.launchedOnHome()
-        // Camila's visit starts in half an hour: the appointment's pinned button already opens her record (D127).
+        // Camila's visit starts in half an hour: the appointment's round action already opens her record (D127, D166).
         app.tapButton("home.next.open")
         XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "no appointment")
         XCTAssertTrue(app.element("appointment.beforeVisit").waitToExist(timeout: 10), "no summary before the visit")

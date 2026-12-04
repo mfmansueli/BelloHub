@@ -5,10 +5,24 @@
 
 import SwiftUI
 
-/// The words and the icon of each action, one table for the pinned main button and the buttons under the visit.
+/// The words and the icon of each action, one table for the round actions, the bar and the rows under the visit.
 extension AppointmentAction {
     @MainActor var title: LocalizedStringKey {
         Self.titles[self] ?? "appointment.action.message"
+    }
+
+    /// One or two words for under a round action; the whole title where there is no shorter one.
+    var roundTitle: LocalizedStringResource {
+        switch self {
+        case .registerVisit: "clientRecord.action.register"
+        case .continueRecord: "forms.draft.continue"
+        case .openRecord: "visitForm.saved.openShort"
+        case .runningLate: "home.action.late"
+        case .bookAgain: "clientRecord.action.book"
+        case .reschedule: "appointment.action.reschedule"
+        case .complete: "appointment.action.complete"
+        default: "appointment.action.message"
+        }
     }
 
     var icon: Icon {

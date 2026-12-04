@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The day as a list in time order: the visits, her breaks, the time she blocked and her free stretches (dashed, each a
-/// button that books its first time, as the free blocks of the timeline do). It replaces the timeline at accessibility
-/// text sizes, where two visits side by side or an hour of 60 minutes cannot hold readable text.
+/// The day as one line in time order (D166): the visits, her breaks, the time she blocked and her free stretches
+/// (each a button that books its first time, as the free blocks of the timeline do). It replaces the timeline at the
+/// accessibility text sizes, where two visits side by side or an hour of 60 minutes cannot hold readable text.
 struct DayAgendaList: View {
     let layout: CalendarDayLayout
     let appointments: [Appointment]
@@ -55,20 +55,22 @@ struct DayAgendaList: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
+        let items = items
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(items) { item in
+                let isLast = item.id == items.last?.id
                 switch item {
                 case .visit(let appointment):
                     VisitListRow(
                         appointment: appointment, clientName: clientName(appointment), text: text,
-                        reminder: reminder(appointment),
+                        reminder: reminder(appointment), isLast: isLast,
                         onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
                     )
                     .motionRow()
                 case .band(let band):
-                    bandRow(band).motionRow()
+                    bandRow(band, isLast: isLast).motionRow()
                 case .free(let window, let index):
-                    freeRow(window, index: index).motionRow()
+                    freeRow(window, index: index, isLast: isLast).motionRow()
                 }
             }
         }
@@ -88,48 +90,70 @@ struct DayAgendaList: View {
         ], in: rotorSpace, locale: formatters.locale)
     }
 
-    /// A free stretch: "Free · 16:00–18:00" in a dashed outline, booking its first time.
-    private func freeRow(_ window: FreeWindow, index: Int) -> some View {
-        Button { onBook(window.firstStart) } label: {
-            FreeTimeBlock(window: window, isWholeDay: false, formatters: formatters)
-                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+    /// A free stretch: its hours and "Free" in the look of what adds something, booking its first time.
+    private func freeRow(_ window: FreeWindow, index: Int, isLast: Bool) -> some View {
+        let span = span(window.interval)
+        let free = String(localized: LocalizedStringResource(
+            "calendar.free.title", defaultValue: "Free", locale: formatters.locale
+        ))
+        return Button { onBook(window.firstStart) } label: {
+            AgendaMoment(
+                start: window.interval.start, span: span, dot: .hollow, isLast: isLast, formatters: formatters
+            ) {
+                AddRowLabel(title: "calendar.free.title")
+            }
         }
         .buttonStyle(.belloRow)
+        .accessibilityLabel(Text(verbatim: SpokenLabel.join([free, span], locale: formatters.locale)))
+        .accessibilityHint(Text(verbatim: text.addLabel(at: window.firstStart)))
         .rotorStop(CalendarRotorEntries.freeID(index))
         .accessibilityIdentifier("calendar.free.\(index)")
     }
 
     @ViewBuilder
-    private func bandRow(_ band: CalendarDayLayout.Band) -> some View {
-        let span = (band.interval.start..<band.interval.end).formatted(
-            Date.IntervalFormatStyle(locale: formatters.locale, calendar: formatters.calendar,
-                                     timeZone: formatters.timeZone).hour().minute()
-        )
+    private func bandRow(_ band: CalendarDayLayout.Band, isLast: Bool) -> some View {
+        let span = span(band.interval)
         switch band.kind {
         case .breakTime(let label):
-            row(
-                Text(spoken: "\(label) · \(span)", locale: formatters.locale), fill: Palette.sunken,
-                foreground: Palette.ink2
-            )
+            quietRow(band, span: span, isLast: isLast, title: Text(verbatim: label))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: SpokenLabel.join([label, span], locale: formatters.locale)))
         case .blocked(let id):
             let reason = blocks.first { $0.id == id }?.reason
             let base = String(localized: LocalizedStringResource(
                 "calendar.band.blocked", defaultValue: "Blocked · \(span)", locale: formatters.locale
             ))
             Button { onEditBlock(id) } label: {
-                row(Text(spoken: reason.map { "\(base) · \($0)" } ?? base, locale: formatters.locale),
-                    fill: Palette.neutralWash, foreground: Palette.neutralText)
+                quietRow(
+                    band, span: span, isLast: isLast, title: Text("availability.dayOff.kind.blocked"), note: reason
+                )
             }
             .buttonStyle(.belloRow)
+            .accessibilityLabel(Text(verbatim: SpokenLabel.join([base, reason], locale: formatters.locale)))
             .accessibilityIdentifier("calendar.block.\(id.uuidString)")
         }
     }
 
-    private func row(_ label: Text, fill: Color, foreground: Color) -> some View {
-        label.font(Typography.meta).foregroundStyle(foreground)
+    private func quietRow(
+        _ band: CalendarDayLayout.Band, span: String, isLast: Bool, title: Text, note: String? = nil
+    ) -> some View {
+        AgendaMoment(
+            start: band.interval.start, span: span, dot: .quiet, isLast: isLast, formatters: formatters
+        ) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                if let note { Text(verbatim: note).font(Typography.meta).foregroundStyle(Palette.ink2) }
+            }
             .multilineTextAlignment(.leading)
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .background(fill, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func span(_ interval: DateInterval) -> String {
+        (interval.start..<interval.end).formatted(
+            Date.IntervalFormatStyle(
+                locale: formatters.locale, calendar: formatters.calendar, timeZone: formatters.timeZone
+            ).hour().minute()
+        )
     }
 }

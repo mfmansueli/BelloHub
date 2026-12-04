@@ -16,7 +16,7 @@ final class InboxUITests: XCTestCase {
 
     func testApprovingABookingRequestWithTheCountReset() {
         let app = launchedOnAlerts()
-        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
         XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 5), "the reason is missing")
         XCTAssertTrue(app.element("bookingRequest.client").label.contains("Ana Costa"))
 
@@ -48,7 +48,7 @@ final class InboxUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "unverified"])
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "the inbox did not sync")
-        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
 
         XCTAssertTrue(app.element("bookingRequest.unverified").waitToExist(timeout: 5), "the badge is missing")
         XCTAssertTrue(app.element("bookingRequest.unverified").label.contains("K7M2P"), "the reference is missing")
@@ -69,7 +69,7 @@ final class InboxUITests: XCTestCase {
         ])
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-lara").waitToExist(timeout: 10), "the inbox did not sync")
-        app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-lara")
         XCTAssertTrue(
             app.element("bookingRequest.reason.planNeeded").waitToExist(timeout: 5), "the plan notice is missing"
         )
@@ -88,7 +88,7 @@ final class InboxUITests: XCTestCase {
     /// HOME-04: Decline e-mails the client, so it asks first and offers to suggest another time instead.
     func testDecliningABookingRequestAsksFirst() {
         let app = launchedOnAlerts()
-        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
         XCTAssertTrue(app.element("bookingRequest.client").waitToExist(timeout: 5))
 
         app.tapButton("bookingRequest.declineButton")
@@ -109,7 +109,7 @@ final class InboxUITests: XCTestCase {
 
     func testAcceptingARescheduleRequest() {
         let app = launchedOnAlerts()
-        app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila.action")
+        app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila")
         XCTAssertTrue(app.element("rescheduleRequest.requested").waitToExist(timeout: 5), "no asked time")
         XCTAssertTrue(app.element("rescheduleRequest.current").exists)
         XCTAssertTrue(app.element("rescheduleRequest.note").exists, "the client's note is missing")
@@ -121,7 +121,7 @@ final class InboxUITests: XCTestCase {
 
     func testOfferingTheOpenTimeToSomebodyWaiting() {
         let app = launchedOnAlerts()
-        app.scrollToAndTap(prefix: "alerts.waitlist.action")
+        app.scrollToAndTap(prefix: "alerts.waitlist")
         XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 5), "no open time")
         XCTAssertTrue(app.element("waitlist.openTime").label.contains("Júlia Mendes"))
         XCTAssertTrue(app.element("waitlist.person.wl-paula").exists)

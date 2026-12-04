@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// The round actions of a cover (D161): up to four, always in the same order, the next step in orange. Each is one
-/// element with its word, 54 pt round and 44 pt or more to touch. At the accessibility sizes, and wherever a word does
-/// not fit under its circle, the icon sits beside its word, one action per line.
+/// element with its word, 54 pt round and 44 pt or more to touch. Long words (`RoundAction.words`) go on two or three
+/// lines under their circle. At the accessibility sizes, and wherever a whole word is wider than its place, the icon
+/// sits beside the words, one action per line.
 struct RoundActionRow: View {
     let actions: [RoundAction]
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -21,37 +22,69 @@ struct RoundActionRow: View {
 
     var body: some View {
         if isListed {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                ForEach(actions) { action in
-                    button(action) {
-                        HStack(spacing: Spacing.row) {
-                            circle(action)
-                            action.title
-                                .font(Typography.bodyStrong)
-                                .foregroundStyle(Palette.ink)
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
+            list
+        } else {
+            ViewThatFits(in: .horizontal) {
+                row
+                list
+            }
+        }
+    }
+
+    private var row: some View {
+        FittingRow(spacing: Spacing.sm, fillsWidth: true) {
+            ForEach(actions) { action in
+                button(action) {
+                    VStack(spacing: Spacing.sm) {
+                        circle(action)
+                        word(action)
                     }
+                    // From the top: a word on two lines leaves its neighbors' circles in line with its own.
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                }
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: actions.count < 3 ? Self.pairWidth : .infinity)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var list: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            ForEach(actions) { action in
+                button(action) {
+                    HStack(spacing: Spacing.row) {
+                        circle(action)
+                        action.title
+                            .font(Typography.bodyStrong)
+                            .foregroundStyle(Palette.ink)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func word(_ action: RoundAction) -> some View {
+        if let words = action.words {
+            WordFitLayout {
+                Text(verbatim: words)
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                ForEach(Array(WordFitLayout.words(of: words).enumerated()), id: \.offset) { _, word in
+                    Text(verbatim: word).font(Typography.footnote).fixedSize().hidden()
                 }
             }
         } else {
-            FittingRow(spacing: Spacing.sm, fillsWidth: true) {
-                ForEach(actions) { action in
-                    button(action) {
-                        VStack(spacing: Spacing.sm) {
-                            circle(action)
-                            action.title
-                                .font(Typography.footnote)
-                                .foregroundStyle(Palette.ink)
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                }
-            }
-            .frame(maxWidth: actions.count < 3 ? Self.pairWidth : .infinity)
-            .frame(maxWidth: .infinity)
+            action.title
+                .font(Typography.footnote)
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.center)
         }
     }
 

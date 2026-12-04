@@ -57,7 +57,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(
             name: "import-paywall", kind: .sheet,
             arguments: ["-uiSeed", "onboarded", "-uiContacts", "four", "-uiRegisteredClients", "8"],
-            ready: "paywall.title"
+            reachesEdges: true, ready: "paywall.title"
         ) { app in
             app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.contacts")
@@ -91,7 +91,8 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "plan-paywall", kind: .sheet,
-            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"], ready: "plan.status"
+            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"],
+            reachesEdges: true, ready: "plan.status"
         ) { app in
             app.tapButton("home.registrationCard.plansButton")
         },
@@ -107,10 +108,10 @@ extension SheetSurfaceAuditUITests {
             arguments: [
                 "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
             ],
-            ready: "paywall.title"
+            reachesEdges: true, ready: "paywall.title"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-lara")
             app.tapButton("bookingRequest.acceptButton")
         },
         SheetSurfaceVisit(
@@ -118,7 +119,7 @@ extension SheetSurfaceAuditUITests {
             isPartial: true, ready: "bookingRequest.suggest.picker"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-ana")
             let suggest = app.buttons["bookingRequest.suggestButton"]
             _ = suggest.waitToExist(timeout: 5)
             app.bringIntoView(suggest)
@@ -307,7 +308,8 @@ extension SheetSurfaceAuditUITests {
             )
         },
         SheetSurfaceVisit(
-            name: "block-list", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"], ready: "blockList.empty"
+            name: "block-list", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"],
+            reachesEdges: true, ready: "blockList.empty"
         ) { app in
             app.openCalendarTab()
             app.chooseMenuItem(
@@ -335,7 +337,9 @@ extension SheetSurfaceAuditUITests {
             ],
             ready: "treatmentFlow.form"
         ) { _ in },
-        SheetSurfaceVisit(name: "setup-preview", kind: .cover, ready: "onboarding.about.nameField") { app in
+        SheetSurfaceVisit(
+            name: "setup-preview", kind: .cover, reachesEdges: true, ready: "onboarding.about.nameField"
+        ) { app in
             app.openSettingsRow("more.accountRow")
             _ = app.scrollUntilExists(app.buttons["account.previewSetupButton"])
             app.tapButton("account.previewSetupButton")

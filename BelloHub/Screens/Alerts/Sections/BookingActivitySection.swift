@@ -1,0 +1,135 @@
+//
+//  BookingActivitySection.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The "Booking activity" section of Alerts: what her clients did through the link since she last looked. Opening one
+/// marks it seen; "Mark all as seen" clears the section (HOME-INBOX-10). "Running late" has Reply, a cancellation
+/// Offer the time (when somebody waits) or Message (HOME-07); a booking at her no-show limit Start the count again
+/// (JOURNEY-07).
+struct BookingActivitySection: View {
+    let activity: BookingActivity
+    let formatters: Formatters
+    /// Somebody is on the waitlist: a canceled time can go to them.
+    var hasWaitlist = false
+    let onSeen: (String) -> Void
+    let onAllSeen: () -> Void
+    /// Opens 3.6 MessageClient about the visit.
+    var onMessage: (UUID) -> Void = { _ in }
+
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        // "Mark all as seen" under the title when both do not fit whole (ROW-1).
+        SectionHeader(
+            title: "alerts.section.activity", actionTitle: "alerts.activity.allSeen", action: onAllSeen,
+            actionIdentifier: "alerts.activity.allSeen"
+        )
+        .motionRow()
+        AlertListCard(
+            items: activity.items, limit: AlertListLimit.rows, seeAllIdentifier: "alerts.activity.seeAll", row: row
+        )
+        if activity.moreCount > 0 {
+            Text(LocalizedStringResource(
+                "alerts.activity.more", defaultValue: "And \(activity.moreCount) more in your calendar."
+            ).localized(in: locale))
+            .font(Typography.footnote).foregroundStyle(Palette.ink2)
+            .motionRow()
+        }
+    }
+
+    private func row(_ item: BookingActivity.Item) -> some View {
+        AlertRow(
+            icon: icon(item.kind),
+            area: .agenda,
+            title: Text(message(item).localized(in: locale)),
+            message: Text(spoken: when(item), locale: locale),
+            identifier: "alerts.activity.\(item.id)",
+            opening: item.visitID.map { visitID in
+                .route(.appointment(id: visitID), hint: Text("home.next.open")) { onSeen(item.id) }
+            }
+        ) {
+            let followUp = BookingActivity.followUp(for: item, hasWaitlist: hasWaitlist)
+            if followUp != nil || item.visitID == nil {
+                FittingRow(fillsWidth: true) {
+                    if item.visitID == nil { doneButton(item) }
+                    if let followUp { followUpButton(followUp, item: item) }
+                }
+            }
+        }
+    }
+
+    /// The visit's time; a move says where it came from when this iPhone knew it (JOURNEY-19).
+    private func when(_ item: BookingActivity.Item) -> String {
+        let new = "\(formatters.weekdayDayMonth(item.startsAt)), \(formatters.time(item.startsAt))"
+        guard let old = item.movedFrom else { return new }
+        let from = "\(formatters.weekdayDayMonth(old)), \(formatters.time(old))"
+        return String(localized: LocalizedStringResource(
+            "alerts.activity.movedFromTo", defaultValue: "\(from) → \(new)"
+        ).localized(in: locale))
+    }
+
+    /// A change with no visit to open has Done instead.
+    private func doneButton(_ item: BookingActivity.Item) -> some View {
+        Button { onSeen(item.id) } label: { Text("alerts.mailbox.imported.done") }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("alerts.activity.\(item.id).action")
+    }
+
+    /// Acting on a change is looking at it: the row leaves the section.
+    @ViewBuilder
+    private func followUpButton(_ followUp: BookingActivity.FollowUp, item: BookingActivity.Item) -> some View {
+        switch followUp {
+        case .reply(let visitID), .message(let visitID):
+            Button {
+                onSeen(item.id)
+                onMessage(visitID)
+            } label: {
+                Text(followUp == .reply(visitID: visitID) ? "alerts.activity.reply" : "alerts.activity.message")
+            }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("alerts.activity.\(item.id).followUp")
+        case .offerTime:
+            NavigationLink(value: AgendaRoute.waitlist) { Text("alerts.activity.offerTime") }
+                .buttonStyle(.belloSecondary)
+                .simultaneousGesture(TapGesture().onEnded { onSeen(item.id) })
+                .accessibilityIdentifier("alerts.activity.\(item.id).followUp")
+        case .noShowLimit(let clientID):
+            // Start the count again lives in No-show history, with its confirmation (one owner of the reset).
+            NavigationLink(value: AgendaRoute.noShowHistory(clientID: clientID)) {
+                Text("noShowHistory.reset.button")
+            }
+            .buttonStyle(.belloSecondary)
+            .simultaneousGesture(TapGesture().onEnded { onSeen(item.id) })
+            .accessibilityIdentifier("alerts.activity.\(item.id).followUp")
+        }
+    }
+
+    private func icon(_ kind: BookingActivity.Kind) -> Icon {
+        switch kind {
+        case .booked, .confirmed: .calendar
+        case .cancelled: .alert
+        case .moved: .repeatArrows
+        case .late: .clock
+        }
+    }
+
+    private func message(_ item: BookingActivity.Item) -> LocalizedStringResource {
+        let who = BidiIsolate.wrap(item.clientName)
+        switch item.kind {
+        case .booked where item.atNoShowLimit:
+            return LocalizedStringResource(
+                "alerts.activity.bookedAtLimit", defaultValue: "\(who) booked online after reaching your no-show limit"
+            )
+        case .booked: return LocalizedStringResource("alerts.activity.booked", defaultValue: "\(who) booked online")
+        case .cancelled:
+            return LocalizedStringResource("alerts.activity.cancelled", defaultValue: "\(who) canceled")
+        case .moved: return LocalizedStringResource("alerts.activity.moved", defaultValue: "\(who) rescheduled")
+        case .confirmed:
+            return LocalizedStringResource("alerts.activity.confirmed", defaultValue: "\(who) confirmed")
+        case .late: return LocalizedStringResource("alerts.activity.late", defaultValue: "\(who) is running late")
+        }
+    }
+}

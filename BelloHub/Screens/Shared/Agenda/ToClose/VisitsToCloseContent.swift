@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The cards of "Visits to close" (`VisitsToCloseSection`). Closing a visit is what lets its follow-ups, its plan
-/// progress and "Records to finish" move, so each card offers the three ways a past visit ends.
+/// The rows of "Visits to close" (`VisitsToCloseSection`), three before "See all". Closing a visit is what lets its
+/// follow-ups, its plan progress and "Records to finish" move, so each row offers the three ways a past visit ends.
 struct VisitsToCloseContent: View {
     @State private var viewModel: VisitsToCloseViewModel
     private let visits: [Appointment]
@@ -36,23 +36,26 @@ struct VisitsToCloseContent: View {
             SectionHeader(title: "toClose.title")
             if let message = viewModel.errorMessage {
                 ErrorNotice(message: message, actionTitle: "appointment.error.dismiss", action: viewModel.dismissError)
+                    .environment(\.isOnMist, false)
                     .accessibilityIdentifier("toClose.error")
             }
-            ForEach(visits) { visit in card(visit).motionRow() }
+            AlertListCard(
+                items: visits, limit: AlertListLimit.rows, seeAllIdentifier: "toClose.seeAll", row: row
+            )
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("toClose")
     }
 
-    // MARK: - Card
+    // MARK: - Row
 
-    private func card(_ visit: Appointment) -> some View {
+    private func row(_ visit: Appointment) -> some View {
         let id = visit.id.uuidString
         let service = BidiIsolate.wrap(visit.serviceName)
         let day = formatters.recentDate(visit.startsAt, now: now)
         let time = BidiIsolate.wrapLeftToRight(formatters.time(visit.startsAt))
         let isClosing = viewModel.closingIDs.contains(visit.id)
-        return AlertCard(
+        return AlertRow(
             icon: .clock, area: .agenda, title: Text(verbatim: clientNames[visit.clientID] ?? ""),
             message: Text(spoken: LocalizedStringResource(
                 "toClose.card.message", defaultValue: "\(service) · \(day), \(time). Still marked as booked."

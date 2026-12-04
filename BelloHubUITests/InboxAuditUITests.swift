@@ -37,17 +37,17 @@ final class InboxAuditUITests: XCTestCase {
             XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "\(tag) inbox synced")
             try audit(app, "\(tag) alerts with requests")
 
-            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-ana")
             XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 10), "\(tag) request")
             try auditScrolling(app, "\(tag) booking request")
             app.goBack()
 
-            app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila.action")
+            app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila")
             XCTAssertTrue(app.element("rescheduleRequest.requested").waitToExist(timeout: 10), "\(tag) move")
             try auditScrolling(app, "\(tag) reschedule request")
             app.goBack()
 
-            app.scrollToAndTap(prefix: "alerts.waitlist.action")
+            app.scrollToAndTap(prefix: "alerts.waitlist")
             XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 10), "\(tag) waitlist")
             try auditScrolling(app, "\(tag) waitlist")
             app.terminate()

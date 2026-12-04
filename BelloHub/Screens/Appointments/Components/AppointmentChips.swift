@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The pills of a visit: how it stands ("First visit" while a first one is confirmed, 9E), at the client's, late, and
-/// the treatment plan it counts for, which is a link.
+/// What is not normal about a visit, as pills: how it stands unless it is confirmed, at the client's, late; "First
+/// visit" as quiet words (D160); and the treatment plan it counts for, which is a link. Nothing at all for a confirmed
+/// visit with none of these.
 struct AppointmentChips: View {
     let appointment: Appointment
     let isFirstVisit: Bool
@@ -15,16 +16,37 @@ struct AppointmentChips: View {
     let formatters: Formatters
     @Environment(\.locale) private var locale
 
+    private var showsFirstVisit: Bool { isFirstVisit && appointment.status == .confirmed }
+
+    private var showsStatus: Bool { appointment.status != .confirmed }
+
+    private var late: Int? {
+        guard let late = appointment.lateByMinutes, late > 0, appointment.status.holdsTime else { return nil }
+        return late
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                if isFirstVisit, appointment.status == .confirmed {
-                    FirstVisitChip()
-                } else {
-                    AppointmentStatusChip(status: appointment.status)
+        if showsFirstVisit || showsStatus || appointment.isHomeVisit || late != nil || plan != nil {
+            VStack(alignment: .leading, spacing: 0) {
+                if showsFirstVisit {
+                    Text("clients.badge.new")
+                        .font(Typography.meta)
+                        .foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("appointment.firstVisitChip")
                 }
+                pills
+                if let plan { planChip(plan) }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var pills: some View {
+        if showsStatus || appointment.isHomeVisit || late != nil {
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                if showsStatus { AppointmentStatusChip(status: appointment.status) }
                 if appointment.isHomeVisit { HomeVisitChip() }
-                if let late = appointment.lateByMinutes, late > 0, appointment.status.holdsTime {
+                if let late {
                     HStack(spacing: Spacing.sm) {
                         StatusChip(label: "appointment.late.chip", style: StatusPalette.pending)
                         Text(verbatim: formatters.minutes(late)).font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -33,7 +55,7 @@ struct AppointmentChips: View {
                     .accessibilityIdentifier("appointment.lateChip")
                 }
             }
-            if let plan { planChip(plan) }
+            .padding(.top, showsFirstVisit ? Spacing.xs : 0)
         }
     }
 

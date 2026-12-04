@@ -119,7 +119,7 @@ row in the same commit that changes the screen.
 | Service editor | contraindications | multi | catalog | pushed ✓ list | same | already right | n.a. | n.a. | |
 | Product editor | kind | single | fixed 5 | chips | `MenuRow` | done | n.a. | n.a. | |
 | Form templates | ask again every | single | fixed 4 | chips | `MenuRow` | done | n.a. | n.a. | one versioned template (D60): nothing else to pick |
-| Record template | profession, fields | – | few / the list itself | chips / toggles | same | already right | yes | yes | a management screen |
+| Record template | profession, fields | – | few / the list itself | native menu (D166) / toggles | same | already right | yes | yes | a management screen |
 | Field editor, form question | kind of answer | single | fixed 5 | chips / menu | list with a check (`OptionCheckList`, D167) | done | n.a. | n.a. | all five in sight |
 
 ## More, settings, messages

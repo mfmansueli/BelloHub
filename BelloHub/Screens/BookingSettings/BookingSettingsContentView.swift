@@ -83,7 +83,7 @@ struct BookingSettingsContentView: View {
 
     private var linkSection: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            BookingLinkCard(
+            BookingLinkHeader(
                 link: viewModel.link,
                 shareMessage: ShareTexts(
                     localization: viewModel.localization, professionalName: viewModel.professionalName,

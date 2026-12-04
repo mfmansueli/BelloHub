@@ -10,7 +10,7 @@ Wave 1 fixes verified in the current code (not re-reported as open):
 - 🔧 CA-01 closed visits keep out of Reschedule/Cancel, also in the calendar menus (51dd3d9).
 - 🔧 CA-03 manual visits are not sent to the booking site when the page is not live or the client has no phone (873103f).
 - 🔧 CA-04 / RT-10 (second half) past visits still booked are listed to close; Saved offers Mark completed (a66c7cf).
-- 🔧 CA-05 the record can start up to 60 min before the booked time (07eb910); since D127 from the appointment's pinned main button (Before you start is part of the appointment).
+- 🔧 CA-05 the record can start up to 60 min before the booked time (07eb910); since D127 from the appointment's main action (Before you start is part of the appointment).
 - 🔧 CA-06 Allow online booking again reaches the server (7a0ba0c).
 - 🔧 CA-07 a move the booking page refuses is shown on the visit and in Alerts (a76ff39).
 - 🔧 CA-08 (partly) a sync banner on Home and Calendar and an Alerts card (4abd555); the visit block itself still has no badge.
@@ -41,7 +41,7 @@ Taps from Home / appointment / client: 1 (tab) / back / not linked from the clie
 | Day off: Book anyway / Change working days | New appointment at 9:00 or her first working time; More › Availability (`Day/CalendarDayOffView.swift`) | yes | ✅ w5-cal | |
 | Week column tap | New appointment at the tapped time (`Week/WeekGridView.swift:95-97`) | yes | ✅ | |
 | Week heading | opens that day in Day mode (`Week/WeekGridView.swift:52`) | yes | ✅ | |
-| Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift:20`) | yes | ✅ | |
+| Visit block / row | 3.2 Appointment push (`Day/VisitBlock.swift:27`, `Day/VisitListRow.swift`) | yes | ✅ | the lists of the accessibility sizes are a line of time, as Home's today (flow/areas, D166) |
 | Visit long-press > Reschedule / Cancel | sheets, only for open visits (`Day/VisitBlock.swift:47-53`) | yes | 🔧 | 51dd3d9 (CA-01). No Message, Mark completed or No-show in the menu for a past visit |
 | Blocked band tap | "Remove this block?" confirmation (`Day/DayTimelineView.swift:97`, `CalendarContentView.swift:41-51`) | partly | 🔧 9a340801 | a block cannot be edited (hours, reason, days), only removed; and only in Day mode (week bands are inert, `Week/WeekGridView.swift:103-108`) (w4-work: a tap on a band (day, list, week) opens Block time on that block: change or remove it) |
 | Accessibility sizes: free rows (day), "Add an appointment" (week list) | New appointment at the free stretch's first time, or the day's first working time (`Day/DayAgendaList.swift`, `Week/WeekAgendaList.swift`) | yes | ✅ w5-cal | |
@@ -121,7 +121,7 @@ Copy issues: visit type "New treatment" is the default even for a regular client
 ### 3.2 Appointment  (Appointments/)
 Reached from: Calendar block; Home next visit and day rows; client profile timeline; Alerts cards; the "Upcoming appointment" notification (T1, 7f99c60).
 Purpose: everything about one visit and the one action that moves it forward now.
-Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): more than an hour before - none (D127); from an hour before and during - Register visit / Continue, pinned at the bottom; after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
+Next step shown: one primary by time and status (`Appointments/Support/AppointmentActionRules.swift`): more than an hour before - none (D127); from an hour before and during - Register visit / Continue, the orange round action (D166; in the bar once the row is off the screen); after - Mark completed; completed - the record action; no-show or cancelled - Book a new time (🔧 257c523, WORK-06) - ✅
 Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -129,19 +129,19 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | "Not on the booking site" + Try again | queue retry (`:191-205`) | yes | 🔧 | 873103f: only shows when registration applies; TS-02 W19 (w5-ts2): a working toast, then "On your booking page" / "It goes out when you're online" / "Couldn't add it" with Try again |
 | "The new time was not saved": Choose another time / Message / Keep this time | Reschedule / Message / clears (`:83-93`, `Components/MoveRefusedNotice.swift`) | yes | 🔧 | a76ff39 (CA-07) |
 | Allergy notice | informs (`:209`) | yes | 🔧 | a1f7c48 (allergies can be written now) |
-| Pre-visit checks card | lines only (`Components/PreVisitChecksCard.swift:65`) | informs | 🔧 6346e625, e8d5f1b7 | "No health form on record yet" / "No consent on record yet" / "No patch test on record" offer no step (send the form link, record consent, record a patch test) (w4-work: No health form: Send health form; No consent / No patch test open the health step) |
+| Before you start, a line of dots | the lines (`Components/AppointmentReadyLine.swift`, `Support/PreVisitLines.swift`) | informs | 🔧 6346e625, e8d5f1b7 | "No health form on record yet" / "No consent on record yet" / "No patch test on record" offer no step (send the form link, record consent, record a patch test) (w4-work: No health form: Send health form; No consent / No patch test open the health step) |
 | Reminder: "I sent it" / "Remind again" / "She confirmed" | marks / 3.6 Message / confirmed | yes | 🔧 a4b9005 | "She confirmed" records a yes on WhatsApp or in person and ends "No answer yet"; a link visit tells the server through the queue (CA-13, WORK-08) |
 | Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
 | Treatment plan row | 4.8 (`AppointmentContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): "Legs, session 3 of 6" for a visit in a plan; for a visit in none while the client has a plan running, "next is session n of N"; opens the plan |
 | No-show history row | 4.11 (`:281-286`) | yes | ✅ | shown after a no-show or when something counts |
-| Pinned primary / one group of stacked buttons | Mark as completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`AppointmentPrimaryBar`, `AppointmentActionsSection`) | yes | 🔧 APPT-1, VISIT-2 | 07eb910: Register from 60 min before (CA-05); D127: no tiles, main action pinned; D140d: every action under the content in one secondary look, No-show and Cancel last in the destructive tone (were links and red text) |
+| Round actions / rows / red words | Mark as completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`AppointmentRoundRow`, `AppointmentMoreSection`) | yes | 🔧 APPT-1, VISIT-2, D166 | D166: four fixed round places, the next step in orange, the rest in one card and red words at the end; 07eb910: Register from 60 min before (CA-05); D127: no tiles, main action pinned; D140d: every action under the content in one secondary look, No-show and Cancel last in the destructive tone (were links and red text) |
 | Mark completed | completes, then "Register this visit now?" Register now / Later | yes | 🔧 257c523, 137daf04 | An undo is offered right after; tapped after its 15 minutes it says why (CA-12, WORK-06) |
 | Completed visit | primary record action + Message only (`AppointmentActionRules.swift:28-31`) | partly | 🟡 | no "Book next visit" from a completed visit; she must go to the client or the Saved step |
 | No-show / cancelled visit | Book a new time (primary) + Message; undo right after the change | yes | 🔧 257c523 | Book a new time leads, and the no-show or cancellation can be undone right after it (CA-12, WORK-06) |
 | Edit (service, add-ons, guests, note) | Edit appointment sheet (`Appointments/Edit/`) | yes | 🔧 8c0b498, c3003e87 | Toolbar Edit changes the service, add-ons, guests and private note until the visit is completed (CA-10, WORK-07) |
 | Pull to refresh | reload (`:123`) | yes | ✅ | |
 States: loading - skeletons (`Components/VisitStateView.swift:31`); missing - "This appointment is gone" with no button (`:17`; the nav bar back works); error - "We could not open this appointment." with Try again (`:23`); action error - alert "Not saved" (`AppointmentContentView.swift:50`), except an undo tapped too late, which is a problem toast (TS-02 W15); results the screen shows in place are said to VoiceOver (TS-02); offline - all local; manual sync and refused move shown inline.
-Friction: 🔧 APPT-1 (D127): Before you start is a section of this screen, the health facts live in one checks card, Important to know is in the client header, and the main action is pinned.
+Friction: 🔧 APPT-1 (D127): Before you start is a section of this screen, the health facts live in one checks card, Important to know is in the summary, and the main action is the orange round one (D166).
 Copy issues: `appointment.manualSync.failed.message` "Check your account, then try again before promising an online link" is engineer talk and says "booking site" (glossary: booking page); `appointment.register.message` "it stays pending on the client's record" is long for a dialog; "Register visit" (button), "Register now" (dialog), "Record" (glossary) - one verb. Status 2026-11-26 (w5-c0): manualSync message already rewritten in the catalog (fixed); register message and the one verb drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 3.3 Before you start  (deleted by D127: a section of 3.2 Appointment; table kept for history)

@@ -7,7 +7,8 @@
 import SwiftUI
 import Testing
 
-/// Every text pair the visit detail and its sheets draw, measured in every appearance (CLAUDE.md section 5).
+/// Every text pair the visit detail and its sheets draw, measured in every appearance (CLAUDE.md section 5). The words
+/// and the dots that stand on the client's mist are measured by `MistContrastTests`.
 @Suite("Appointment screens contrast")
 struct AppointmentContrastTests {
     private static let text: [ContrastPair] = [
@@ -16,6 +17,8 @@ struct AppointmentContrastTests {
         ContrastPair(name: "details and hints: ink2 on the screen", foreground: Palette.ink2, background: Palette.bg,
                      minimum: 4.5),
         ContrastPair(name: "details on a card: ink2 on the surface", foreground: Palette.ink2,
+                     background: Palette.surface, minimum: 4.5),
+        ContrastPair(name: "a row's line on a card: ink on the surface", foreground: Palette.ink,
                      background: Palette.surface, minimum: 4.5),
         ContrastPair(name: "plan and ready notices: sageText on sageWash", foreground: Palette.sageText,
                      background: Palette.sageWash, minimum: 4.5),

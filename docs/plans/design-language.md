@@ -20,5 +20,4 @@ Approved as "the level of design I wanted for the app from the start". It starts
 | People | Face or initials on a two-color gradient (D159); rows with air (D160). |
 | Every state | Loading, error, offline, no Pro, locked, first time, long text, light, large text, right to left: drawn before built. |
 
-Not yet in this language: calendar, booking detail and new booking, alerts, clients list details, more and settings, plan and paywall, onboarding, health form pages, camera and posts, the booking site.
-Order to propose: calendar and booking, alerts, more and settings, paywall, onboarding, booking site.
+Not yet in this language: new booking, health form pages, camera and posts.
