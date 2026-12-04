@@ -60,7 +60,7 @@
    "Yeni fotoğraf kullanılsın mı?",
    "Pakai foto baru?",
    "नई फ़ोटो लगाएँ?",
-   "هل تستخدمين الصورة الجديدة؟"
+   "استخدام الصورة الجديدة؟"
   ],
   [
    "clientRecord.photoOffer.use",
@@ -80,19 +80,19 @@
   ],
   [
    "clientRecord.photoOffer.notNow",
-   "D177. Button under \"Use the new photo?\" (clientRecord.photoOffer.title) on a client's record: the current photo stays and the new one is discarded.",
-   "Not now",
-   "Agora não",
-   "Agora não",
-   "Ahora no",
-   "Ahora no",
-   "Non ora",
-   "Pas maintenant",
-   "Jetzt nicht",
-   "Şimdi değil",
-   "Nanti saja",
-   "अभी नहीं",
-   "ليس الآن"
+   "D177. Button under \"Use the new photo?\" (clientRecord.photoOffer.title) on a client's record: the current photo stays and the new one is deleted for good (it cannot be offered again), so the wording says \"keep the current one\", not \"later\".",
+   "Keep current",
+   "Manter a atual",
+   "Manter a atual",
+   "Dejar la actual",
+   "Mantener la actual",
+   "Tieni quella attuale",
+   "Garder l’actuelle",
+   "Aktuelles behalten",
+   "Eskisi kalsın",
+   "Tetap yang lama",
+   "मौजूदा रखें",
+   "إبقاء الحالية"
   ]
  ]
 }

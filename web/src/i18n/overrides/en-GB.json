@@ -3,6 +3,7 @@
   "bk4.waitSub": "Join the waiting list and {name} will message you.",
   "cl6.reason.conflict": "Clash with another plan",
   "info.help.answerTime": "We reply within 5 working days.",
+  "photo.ask.text": "It helps {name} recognise you. Only {name} can see it.",
   "wait.submit": "Join the waiting list",
   "wait.title": "Join the waiting list"
 }

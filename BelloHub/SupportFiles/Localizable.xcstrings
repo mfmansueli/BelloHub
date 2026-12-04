@@ -89480,85 +89480,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح تبويب المعلومات"
+            "value" : "يفتح تبويب المعلومات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Öffnet den Tab Infos"
+            "value" : "Öffnet den Tab Infos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Opens About"
+            "value" : "Opens the About tab."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opens About"
+            "value" : "Opens the About tab."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre la pestaña Sobre"
+            "value" : "Abre la pestaña Sobre."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre la pestaña Sobre"
+            "value" : "Abre la pestaña Sobre."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre la pestaña Sobre"
+            "value" : "Abre la pestaña Sobre."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ouvre l’onglet Infos"
+            "value" : "Ouvre l’onglet Infos."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जानकारी टैब खोलता है"
+            "value" : "जानकारी टैब खोलता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuka tab Tentang"
+            "value" : "Membuka tab Tentang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apre la scheda Info"
+            "value" : "Apre la scheda Info."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre a aba Sobre"
+            "value" : "Abre a aba Sobre."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre o separador Sobre"
+            "value" : "Abre o separador Sobre."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hakkında sekmesini açar"
+            "value" : "Hakkında sekmesini açar."
           }
         }
       }
@@ -90824,91 +90824,91 @@
       }
     },
     "clientRecord.photoOffer.notNow" : {
-      "comment" : "D177. Button under \"Use the new photo?\" (clientRecord.photoOffer.title) on a client's record: the current photo stays and the new one is discarded.",
+      "comment" : "D177. Button under \"Use the new photo?\" (clientRecord.photoOffer.title) on a client's record: the current photo stays and the new one is deleted for good (it cannot be offered again), so the wording says \"keep the current one\", not \"later\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ليس الآن"
+            "value" : "إبقاء الحالية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jetzt nicht"
+            "value" : "Aktuelles behalten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not now"
+            "value" : "Keep current"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not now"
+            "value" : "Keep current"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora no"
+            "value" : "Mantener la actual"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora no"
+            "value" : "Dejar la actual"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora no"
+            "value" : "Dejar la actual"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas maintenant"
+            "value" : "Garder l’actuelle"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी नहीं"
+            "value" : "मौजूदा रखें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nanti saja"
+            "value" : "Tetap yang lama"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non ora"
+            "value" : "Tieni quella attuale"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agora não"
+            "value" : "Manter a atual"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agora não"
+            "value" : "Manter a atual"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şimdi değil"
+            "value" : "Eskisi kalsın"
           }
         }
       }
@@ -90920,7 +90920,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تستخدمين الصورة الجديدة؟"
+            "value" : "استخدام الصورة الجديدة؟"
           }
         },
         "de" : {
