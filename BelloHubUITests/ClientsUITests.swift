@@ -118,7 +118,7 @@ final class ClientsUITests: XCTestCase {
         let stop = app.switches["clientEdit.stopBookingToggle"]
         XCTAssertTrue(stop.waitToExist(timeout: 5))
         for _ in 0 ..< 8 where !stop.isHittable { app.swipeUp() }
-        stop.tap()
+        app.flipSwitch("clientEdit.stopBookingToggle", opens: app.element("clientEdit.stopReasonField"))
         XCTAssertTrue(app.element("clientEdit.stopReasonField").waitToExist(timeout: 5), "the switch is off")
         let phone = app.textFields["clientEdit.phoneField"]
         for _ in 0 ..< 6 where !phone.isHittable { app.swipeDown() }

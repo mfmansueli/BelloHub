@@ -27,64 +27,57 @@ struct ToggleRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        arranged
+        row
             .tint(Palette.sage)
-        .padding(.horizontal, insetsContent ? Spacing.md : 0)
-        .padding(.vertical, Spacing.sm)
-        .frame(minHeight: 52)
-        .accessibilityIdentifier(identifier ?? "")
+            .padding(.horizontal, insetsContent ? Spacing.md : 0)
+            .padding(.vertical, Spacing.sm)
+            .frame(minHeight: 52)
+            .accessibilityIdentifier(identifier ?? "")
     }
 
     /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
-    /// it (D139m). VoiceOver, Switch Control and the audits meet one switch for the whole row, named by the words: with
-    /// the words as hidden texts beside an unlabeled switch, the audit measured them as clipped at AX5 although they
-    /// show whole (Audit 2026-12-01, the credentials switch).
-    @ViewBuilder
-    private var arranged: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                words
-                Toggle(isOn: $isOn) { EmptyView() }.labelsHidden()
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityRepresentation {
-                Toggle(isOn: $isOn) {
-                    Text(verbatim: [spokenTitle ?? title, spokenSubtitle ?? subtitle].compactMap { $0 }
-                        .joined(separator: ", "))
-                }
-            }
-        } else {
-            Toggle(isOn: $isOn) {
-                HStack(spacing: Spacing.row) {
-                    if let tile { tile }
-                    words
-                }
-            }
+    /// it (D139m). The same words and the same switch in both arrangements: swapping the switch with its words inside
+    /// for a stack of the two showed a copy of the words when the text grew, and the Dynamic Type audit read it as text
+    /// that does not scale (MoreAudit 2026-12-03, the field sheet).
+    ///
+    /// VoiceOver, Switch Control and the audits meet one switch for the whole row, named by the words: with the words
+    /// as hidden texts beside an unlabeled switch, the audit measured them as clipped at AX5 although they show whole
+    /// (Audit 2026-12-01, the credentials switch).
+    private var row: some View {
+        layout {
+            if let tile, !dynamicTypeSize.isAccessibilitySize { tile }
+            words
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Toggle(isOn: $isOn) { EmptyView() }
+                .labelsHidden()
         }
+        .accessibilityRepresentation {
+            Toggle(isOn: $isOn) { Text(verbatim: spokenWords) }
+        }
+    }
+
+    private var layout: AnyLayout {
+        dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Spacing.row))
+    }
+
+    private var spokenWords: String {
+        [spokenTitle ?? title, spokenSubtitle ?? subtitle].compactMap { $0 }.joined(separator: ", ")
     }
 
     /// Each line takes the height it needs: beside the switch a two-line line under the title was given one line's
     /// height and read as clipped text (Audit 2026-12-01, record fields and credentials).
     private var words: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            titleText
+            Text(verbatim: title)
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
-                subtitleText(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(verbatim: subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-
-    private var titleText: Text {
-        guard let spokenTitle else { return Text(verbatim: title) }
-        return Text(verbatim: title).accessibilityLabel(Text(verbatim: spokenTitle))
-    }
-
-    private func subtitleText(_ subtitle: String) -> Text {
-        guard let spokenSubtitle else { return Text(verbatim: subtitle) }
-        return Text(verbatim: subtitle).accessibilityLabel(Text(verbatim: spokenSubtitle))
     }
 }

@@ -26,7 +26,7 @@ final class FormTemplatesUITests: XCTestCase {
         let sun = app.switches["formTemplates.question.sunExposure"]
         XCTAssertTrue(sun.waitToExist(timeout: 15))
         XCTAssertEqual(sun.value as? String, "0")
-        sun.tap()
+        app.flipSwitch("formTemplates.question.sunExposure")
         XCTAssertEqual(sun.value as? String, "1")
         // How often is a native menu on one row (PICK-1, D108): choosing 6 months shows it as the row's value.
         let sixMonths = app.buttons.matching(NSPredicate(
