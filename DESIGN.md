@@ -813,7 +813,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
-| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the round actions (`AppointmentRoundActions`, D166), the summary (`BeforeVisitCard`), "Before you start" as a line of dots only with something to say, one card with the history, Health and consents and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
+| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the main step pinned in the `FloatingDock` (`AppointmentPrimaryBar`, D127), the other actions round (`AppointmentRoundActions`, D169), the summary (`BeforeVisitCard`), "Before you start" as a line of dots only with something to say, one card with the history, Health and consents and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Components/VisitFormTop`, `Components/VisitThinHeader`, `Components/VisitBottomBar`, `Components/VisitRepeatCard`, `Line/VisitFieldsLine`, `Line/VisitLineRow`, `Line/VisitFieldEditor`, `Sheets/VisitWritingPage`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitPhotosSection`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Components/SavedStepsLine`) | `TreatmentFlowViewModel` (+ draft, line, photos, options, review, voice, saved; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitLine`, `VisitFieldText`, `SavedNextSteps`, `SavedProgress` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
@@ -1246,8 +1246,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   **An alert that asks for a decision** keeps its buttons under its words. Booking activity: the row opens the visit,
   its other step stays a button; Done only where there is no visit to open.
 - **Three rows, then "See all"** (`home.seeAll`, opens in place) for booking activity, tried to book, visits to close
-  and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). What waits for an answer is always whole, so the
-  "Waiting for you" rotor and a tapped notification reach every row (the scroll's anchor is inside the row).
+  and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). With VoiceOver every list is whole, and what waits for an
+  answer always is, so the "Waiting for you" rotor (these four lists too) and a tapped notification reach every row (the scroll's anchor is inside the row).
 
 ### Changes from the prototype (S8 inbox: 2.9, 2.10, 2.11)
 
@@ -1881,16 +1881,17 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   and each answer is Use / Don't use as a list with a check (`ReviewRow`).
 - **Appointment** (D127, D166, the one screen about a booking), on the client's mist: the client's 60 pt face, name and
   "Today, 16:00 · service" (`AppointmentHeader`; a tap opens the client's record), then what is not normal (booked, late, at the
-  client's, the plan; "First visit" is quiet words and a confirmed visit says nothing). Round actions in four fixed
-  places (`AppointmentRoundActions` from `AppointmentActionRules`): the record, Message, Late (Completed once the visit has
-  started), Reschedule (Book on a closed one). Orange is what leads: the message more than an hour ahead, Register or
-  Continue from an hour before and while it runs, "Mark as completed" after, the record once completed, a new time
-  after a no-show or a cancel. Long words go on two or three lines under their circle (`RoundAction.words`); where a
-  whole word is wider than its place (German) the four stand one per line. Once the row is off the screen the same
-  step is an icon in the bar, with her face and name (`ClientBarName`, as C8). Then the booking's notices one at a time
+  client's, the plan; "First visit" is quiet words and a confirmed visit says nothing). The main step stays
+  pinned with its words in the `FloatingDock` (`AppointmentPrimaryBar`, D127, D169), with its loading state and the
+  question "Register the visit now?": Register or Continue from an hour before and while it runs, "Mark as completed"
+  after, the record once completed, a new time after a no-show or a cancel; none more than an hour ahead. Round actions
+  for the others, in a fixed order and none orange (`AppointmentRoundActions` from `AppointmentActionRules`): the record,
+  Message, Late (Completed once the visit has started), Reschedule (Book). Long words go on two or three lines under their circle (`RoundAction.words`); where a
+  whole word is wider than its place (German) they stand one per line. Once the top is off the screen the bar
+  holds her face and name (`ClientBarName`, as C8). Then the booking's notices one at a time
   (`AppointmentNotice` + `NoticeStack`), what to read (`BeforeVisitCard`), and "Before you start" as a line of dots while
   the visit holds its time (`AppointmentReadyLine`): the reminder with its links (teal), the photo reminder and the
-  signed consent (violet), each check with its step (`PreVisitLines`; amber asks for her, gray only says; no line for a
+  signed consent (violet), each check with its step (`PreVisitLines`; amber words, sign and dot ask for her, gray only says; no line for a
   service that asks for no patch test). Then the extras and one card (`AppointmentMoreSection`): no-show history, Health
   and consents, the safe actions that are not round; No-show and Cancel last as red words. At the accessibility sizes
   the top is one plain line and the round actions come after what to read (13J). "Mark as completed" never finalizes a
@@ -2465,7 +2466,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   feature's `Support/`. Calendar day: **Appointments** and **Free slots** (the day's free stretches from now on, stops on
   each dashed block, D118). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
   the week says each stop's day). Alerts: **Waiting for you** (refused moves, overlaps, booking and reschedule
-  requests, "Is this {client}?", mailbox copy, deletion and unmatched items). Clients: **Allergies** and **Cancels
+  requests, "Is this {client}?", booking activity, tried to book, mailbox copy, deletion and unmatched items, visits to close,
+  records to finish). Clients: **Allergies** and **Cancels
   often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
   so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
   not offered.
