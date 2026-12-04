@@ -24,7 +24,14 @@ struct AlertRowSnapshotTests {
             .state("long name, not verified, answer by, then a suggestion") { context in
                 ListCard(dividerInset: 72) {
                     BookingRequestAlertRow(booking: Self.longRequest(), formatters: context.formatters)
-                    SuggestionAlertRow(suggestion: makeIncomingBooking(id: "s1"), formatters: context.formatters)
+                    SuggestionAlertRow(
+                        suggestion: .init(
+                            id: "s1", clientName: "Maria Fernanda Albuquerque Vasconcelos",
+                            startsAt: TestClock.now.addingTimeInterval(86_400),
+                            expiresAt: TestClock.now.addingTimeInterval(3600)
+                        ),
+                        formatters: context.formatters
+                    )
                 }
             }
             .state("a change with its buttons, capped") { context in
