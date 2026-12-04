@@ -97436,13 +97436,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاسم والهاتف فقط. يكبر السجل مع كل زيارة."
+            "value" : "الاسم ورقم الهاتف فقط. يكبر السجل مع كل زيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur Name und Telefon. Die Kartei wächst mit jedem Besuch."
+            "value" : "Nur Name und Nummer. Die Akte wächst mit jedem Besuch."
           }
         },
         "en" : {
@@ -97478,25 +97478,25 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Juste un nom et un téléphone. La fiche s'enrichit à chaque visite."
+            "value" : "Juste un nom et un numéro. Le dossier s’enrichit à chaque visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बस नाम और फ़ोन। हर विज़िट के साथ रिकॉर्ड बढ़ता है।"
+            "value" : "बस नाम और फ़ोन नंबर। रिकॉर्ड हर विज़िट के साथ बढ़ता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cukup nama dan nomor HP. Catatannya bertambah setiap kunjungan."
+            "value" : "Cukup nama dan nomor HP. Berkasnya makin lengkap tiap kunjungan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo nome e telefono. La scheda cresce a ogni visita."
+            "value" : "Solo nome e numero. La scheda cresce a ogni visita."
           }
         },
         "pt-BR" : {
@@ -97508,13 +97508,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só nome e telefone. A ficha cresce a cada visita."
+            "value" : "Só nome e telefone. A ficha cresce a cada atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sadece ad ve telefon. Kayıt her ziyaretle büyür."
+            "value" : "Sadece ad ve telefon numarası. Müşteri dosyası her ziyaretle büyür."
           }
         }
       }
@@ -97616,7 +97616,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نقرأ فقط جهات الاتصال التي تختارها."
+            "value" : "لا نقرأ إلا جهات الاتصال المختارة."
           }
         },
         "de" : {
@@ -97658,7 +97658,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nous lisons uniquement les contacts que vous choisissez."
+            "value" : "Nous ne lisons que les contacts que vous choisissez."
           }
         },
         "hi" : {
@@ -97808,13 +97808,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From your phone's contacts or a spreadsheet"
+            "value" : "From your iPhone contacts or a spreadsheet"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your phone's contacts or a spreadsheet"
+            "value" : "From your iPhone contacts or a spreadsheet"
           }
         },
         "es" : {
@@ -97898,13 +97898,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Whoever books through it shows up here."
+            "value" : "Anyone who books through it shows up here."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Whoever books through it shows up here."
+            "value" : "Anyone who books through it shows up here."
           }
         },
         "es" : {
@@ -97934,13 +97934,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जो लिंक से बुकिंग करेगा, वह यहाँ दिखेगा।"
+            "value" : "जो भी लिंक से बुक करेंगे, वे यहाँ दिखेंगे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yang memesan lewat tautan muncul di sini."
+            "value" : "Siapa pun yang memesan lewat tautan akan muncul di sini."
           }
         },
         "it" : {
