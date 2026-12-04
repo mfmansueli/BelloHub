@@ -77,8 +77,9 @@ struct BackgroundChoiceTile: View {
     }
 
     /// How the tiles sit together: side by side as in iOS Settings, one over the other from the largest standard text
-    /// size, where half a screen cuts long words (German "Dunkelmodus" at xxxLarge, `BackgroundChoiceTileSnapshotTests`). Give it `.fixedSize(horizontal: false, vertical: true)` so both tiles
-    /// are as tall as the taller one.
+    /// size, where half a screen cuts long words (German "Dunkelmodus" at xxxLarge,
+    /// `BackgroundChoiceTileSnapshotTests`). Give it `.fixedSize(horizontal: false, vertical: true)` so both tiles are
+    /// as tall as the taller one.
     static func layout(for size: DynamicTypeSize) -> AnyLayout {
         size >= .xxxLarge
             ? AnyLayout(VStackLayout(spacing: Spacing.sm))
