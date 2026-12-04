@@ -333,6 +333,17 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 /* Photo preview */
 .photo { position: relative; inline-size: 120px; block-size: 120px; border-radius: var(--radius-tile); overflow: hidden; border: 1px solid var(--hairline); }
 .photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* D177: the card that offers to send her photo after booking. Centred like the canvas; the buttons fill the card. The
+   picture is a circle, as the professional will see it; when sent it shrinks to a 44 px circle beside the line. */
+.photo-offer { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); text-align: center; }
+.photo-offer > .btn { align-self: stretch; }
+.photo-offer > .notice { align-self: stretch; text-align: start; }
+.photo-offer-silhouette { display: inline-flex; align-items: center; justify-content: center; inline-size: 64px; block-size: 64px; border-radius: 50%; background: var(--sunken); color: var(--ink-2); }
+.photo-offer-silhouette .icon { inline-size: 32px; block-size: 32px; stroke-width: 1.6; }
+.photo-offer-ring { display: block; inline-size: 160px; block-size: 160px; border-radius: 50%; overflow: hidden; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--rose); }
+.photo-offer-ring img, .photo-offer-mini img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.photo-offer-sent { flex-direction: row; align-items: center; gap: var(--space-row); text-align: start; }
+.photo-offer-mini { flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; overflow: hidden; border: 1px solid var(--hairline); }
 
 /* Motion: one layer (docs/09). Everything lives inside no-preference, so Reduce Motion shows the final state at once. */
 @media (prefers-reduced-motion: no-preference) {
@@ -342,6 +353,8 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   @keyframes pop { 0% { transform: scale(0.45); opacity: 0; } 58% { transform: scale(1.09); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
   @keyframes ring { 0% { transform: scale(0.9); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
   @keyframes draw { to { stroke-dashoffset: 0; } }
+  /* D177: her photo fades in where it appears (the preview, then the small circle once sent). */
+  .photo-offer-ring, .photo-offer-mini { animation: fade var(--dur-fade) var(--ease) backwards; }
   .rise > * { animation: rise var(--dur-rise) var(--ease) backwards; }
   .rise > *:nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
   .rise > *:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }

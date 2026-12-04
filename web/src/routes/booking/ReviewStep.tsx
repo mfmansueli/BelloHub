@@ -3,7 +3,8 @@
 // registrations: nothing about money or limits, D42) or "personal" (she confirms this client's bookings herself, the
 // no-show limit, never with a count), so a returning client is never told she is new. And the other case: online booking is
 // paused for this client only, with a way to message her. A verified request shows its own personal link (WEB-08): it
-// opens the request's page, which says whether she confirmed and lets the client change or cancel.
+// opens the request's page, which says whether she confirmed and lets the client change or cancel. A verified request
+// may also send her photo (D177, PhotoOffer): a new client is the one the professional does not know yet.
 //
 // A request made with "Confirm on WhatsApp" (the code never arrived, API.md 5.8 `whatsapp`) has its own version: the
 // reference code, the message to send her (prefilled in the page language with the first name, service, time and
@@ -30,6 +31,7 @@ import { HomeVisitCard } from '../../components/PlaceCard';
 import { useI18n } from '../../i18n';
 import { linkBase } from '../../lib/config';
 import { whatsAppUrl } from '../../lib/whatsapp';
+import { PhotoOffer } from './PhotoOffer';
 
 export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element | null {
   const { t } = useI18n();
@@ -178,6 +180,10 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
       <StatusLine tone="success" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
         {t('bk10.sentText', { name: profile.firstName })}
       </StatusLine>
+
+      {result.status !== 'pendingApproval' ? null : (
+        <PhotoOffer slug={profile.slug} firstName={profile.firstName} inboxKey={profile.inboxKey} manageToken={result.manageToken} bookingId={result.bookingId} />
+      )}
 
       {/* WEB-08: the request's own link is there now, not only in the e-mail that comes with her answer. */}
       {result.status !== 'pendingApproval' ? null : (

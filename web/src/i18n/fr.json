@@ -564,5 +564,18 @@
   "cl10.ended.manual": "Votre navigateur n’a pas permis la copie. Les réponses sont sélectionnées : copiez-les à la main.",
   "cl10.err.refused": "Ces réponses ne peuvent pas être envoyées depuis cette page. Elles sont toujours là. Écrivez à {name}.",
   "cl4.notActive.title": "Ce rendez-vous n’est plus actif.",
-  "cl4.notActive.text": "Le questionnaire ne peut plus être envoyé."
+  "cl4.notActive.text": "Le questionnaire ne peut plus être envoyé.",
+  "photo.ask.title": "Envoyer une photo de vous ?",
+  "photo.ask.text": "Ainsi, {name} vous reconnaîtra dans son agenda. Seul {name} la voit.",
+  "photo.ask.choose": "Prendre ou choisir une photo",
+  "photo.ask.later": "Pas maintenant",
+  "photo.preview.title": "Votre photo",
+  "photo.preview.alt": "Votre photo, telle que {name} la verra",
+  "photo.preview.text": "Voici comment {name} vous verra.",
+  "photo.preview.use": "Utiliser cette photo",
+  "photo.preview.other": "En choisir une autre",
+  "photo.sent.title": "Photo envoyée à {name}",
+  "photo.sent.text": "Elle part scellée. Seul {name} peut l'ouvrir.",
+  "photo.err.unreadable": "Cette photo est inutilisable. Essayez-en une autre.",
+  "photo.err.tooBig": "Cette photo est trop lourde. Essayez-en une autre."
 }

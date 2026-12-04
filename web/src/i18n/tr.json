@@ -564,5 +564,18 @@
   "cl10.ended.manual": "Tarayıcınız kopyalamaya izin vermedi. Yanıtlar seçildi: Elle kopyalayın.",
   "cl10.err.refused": "Bu yanıtlar bu sayfadan gönderilemiyor. Burada duruyorlar. {name} ile iletişime geçin.",
   "cl4.notActive.title": "Bu randevu artık etkin değil.",
-  "cl4.notActive.text": "Form artık gönderilemez."
+  "cl4.notActive.text": "Form artık gönderilemez.",
+  "photo.ask.title": "Kendi fotoğrafınızı göndermek ister misiniz?",
+  "photo.ask.text": "Böylece {name} sizi takviminde tanır. Fotoğrafı yalnızca {name} görür.",
+  "photo.ask.choose": "Fotoğraf çekin veya seçin",
+  "photo.ask.later": "Şimdi değil",
+  "photo.preview.title": "Fotoğrafınız",
+  "photo.preview.alt": "Fotoğrafınız, {name} kişisinin göreceği şekilde",
+  "photo.preview.text": "{name} sizi böyle görecek.",
+  "photo.preview.use": "Bu fotoğrafı kullan",
+  "photo.preview.other": "Başka birini seç",
+  "photo.sent.title": "Fotoğrafınız {name} kişisine gönderildi",
+  "photo.sent.text": "Mühürlü gider. Yalnızca {name} açabilir.",
+  "photo.err.unreadable": "Bu fotoğraf kullanılamadı. Başka birini deneyin.",
+  "photo.err.tooBig": "Bu fotoğraf çok büyük. Başka birini deneyin."
 }

@@ -600,5 +600,18 @@
   "cl10.ended.manual": "لم يسمح المتصفح بالنسخ. الإجابات محددة: يمكن نسخها يدويًا.",
   "cl10.err.refused": "لا يمكن إرسال هذه الإجابات من هذه الصفحة. ما زالت هنا. يرجى مراسلة {name}.",
   "cl4.notActive.title": "لم يعد هذا الموعد قائمًا.",
-  "cl4.notActive.text": "لم يعد بالإمكان إرسال الاستمارة."
+  "cl4.notActive.text": "لم يعد بالإمكان إرسال الاستمارة.",
+  "photo.ask.title": "إرسال صورتك؟",
+  "photo.ask.text": "ليتعرّف عليك {name} في الجدول. لا يرى الصورة سوى {name}.",
+  "photo.ask.choose": "التقاط صورة أو اختيارها",
+  "photo.ask.later": "ليس الآن",
+  "photo.preview.title": "صورتك",
+  "photo.preview.alt": "صورتك كما سيراها {name}",
+  "photo.preview.text": "هكذا سيراك {name}.",
+  "photo.preview.use": "استخدام هذه الصورة",
+  "photo.preview.other": "اختيار صورة أخرى",
+  "photo.sent.title": "تم إرسال الصورة إلى {name}",
+  "photo.sent.text": "تُرسَل مختومة، ولا يستطيع فتحها سوى {name}.",
+  "photo.err.unreadable": "تعذّر استخدام هذه الصورة. يرجى تجربة صورة أخرى.",
+  "photo.err.tooBig": "هذه الصورة كبيرة جدًا. يرجى تجربة صورة أخرى."
 }
