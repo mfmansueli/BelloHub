@@ -117,7 +117,7 @@ docs/agent-notes/flow-copy2.md; that set only shrinks.
 
 Most professionals are women, but not all: barbers, male aestheticians, men's salons in the Gulf, many of the Indian
 market. Their clients are men and women. So **no text in the app, on the booking pages, in e-mails, push or legal
-assumes the gender of the professional or of the client**. The feminine is allowed only in marketing aimed at a
+assumes the gender of the professional or of the client**. One exception (owner, D180, 2026-12-05): a profession's own name shows both forms where the language genders it, as pt-BR *Depiladora(o)*; the translator sets the form per language. The feminine is allowed only in marketing aimed at a
 women-majority niche (an ad, a social post or a landing page for nails, lashes, brows or skin care) in pt-BR, pt-PT,
 es, es-MX, es-419, it and fr, when docs/MARKETING.md and the marketing agent approve that campaign; the Appolium site
 pages and the App Store listing speak to every professional and stay neutral. In hi and ar marketing stays neutral too.
