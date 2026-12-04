@@ -20,7 +20,8 @@ extension SendQueuePlanner {
     /// a visit booked from now on is left out. A return that waited 2 weeks becomes "not back".
     static func returns(_ input: Input, clients: [UUID: Client]) -> [SendQueueItem] {
         let calendar = input.calendar
-        let ahead = calendar.date(byAdding: .day, value: returnLeadDays, to: input.now) ?? input.now
+        // Far enough ahead for "See all" to show the next days' returns; `make` drops what is past its horizon.
+        let ahead = calendar.date(byAdding: .day, value: returnLeadDays + horizonDays, to: input.now) ?? input.now
         let booked = Set(input.appointments.filter { $0.status.holdsTime && $0.startsAt >= input.now }.map(\.clientID))
         let due = FollowUpPlanner.dueFollowUps(
             clients: input.clients, appointments: input.appointments, services: input.services,
