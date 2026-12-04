@@ -1,15 +1,13 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-04 06:50).** The owner approved the new look (D158 to D168), asked for all of it, and delegated every decision ("tome as decisoes vc"). **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
+**RESUME HERE (2026-12-04 11:15).** The owner approved the new look (D158 to D168), asked for all of it, and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
-| Work | Branch, worktree | State |
-|---|---|---|
-| **Everything, the branch to ship:** record, Home, register, forms, phones, opening, look parts 1-3, More/Plan/entry, accessibility (F2-01..03, V-01..04, D-01), new booking and health pages (D170), site fixes, walks, docs | **flow/areas eaca09de, w8-onboarding** (has flow/final, flow/sitefix merged) | Unit 5171 passed, 0 failed. Screens: 192 passed, 5 failed on the run before the last fixes; the 5 fixed (3 test-side, 2 long German words) and their classes rerun: 30 passed. **Installed on the three iPhones 2026-12-04 06:47** (15 Pro opened; 18 Pro Max and iago Lima installed, not opened: locked) |
-| Site | flow/sitefix (merged) | Playwright 604 passed, 48 skipped, 0 failed; vitest 3212. Not deployed (the prompts withhold it) |
-| Fallback | flow/fix 2b1e0167, w6-post | Installed 04:28, superseded |
+- **Branch to ship: flow/areas (w8-onboarding)**, head 021d9e5a + this note. It holds everything: record, Home, register, forms, phones, opening, look parts 1-3, More/Plan/entry, accessibility, new booking and health pages (D170), site fixes (Playwright 604/0), and the canvas comparison fixes of 2026-12-04 (flow/cmp-home, cmp-record, cmp-forms, cmp-register merged; copy + native passes done).
+- **Installed on the three iPhones 2026-12-04 11:12** (15 Pro and 18 Pro Max opened; iago Lima installed, locked).
+- Tests on it: unit 5188 passed, 0 failed. Screen tests of the changed parts: all passed except ContactsImportUITests (the simulator's sample contacts have US numbers; the test workspace's country makes one invalid, so 1 of 2 is offered; the import was not changed today; fix the test's country).
+- Canvas comparison (agent, pictures in the session scratchpad compare/): 69 boards first pass, 18 register boards second pass; every MUST fixed except: the faint copies under the record's thin bar (the owner's soft edge, D152, kept; offered as a choice). Pinned record tabs were tried and taken out (flickered). D171 records it.
+- Tour fixes: AD-06/AD-07 (new booking from a calendar slot) still not reached by walkBooking; CL-12 and FC-67 fixed.
 
-Changes of this round: the snapshot check ignores the hidden words that measure a label (WordFitLayout); a row title she wrote shrinks before a word breaks at every size; an add row shrinks too; a button's icon goes above its words at the accessibility sizes (`IconAboveLabelStyle`).
-
-**Next:** (1) captures of the new look (`scripts/prototype.sh app`, then `prototype.sh test`), compare each new screen with its last approved canvas, tell the owner, publish the prototype once (artifact 2Jdm6pvEaSGNKZFTRDGZ57). (2) Wait for the owner's ok on the iPhones, then the long tests once (`test.sh full`, `audit`). (3) Docs: phone P10.1-P10.3, F13.1/3/8/9/10, M5, `check-prototype-rows.py --final`. (4) Fast-forward layout-tweaks, PR to main (owner merges). Deploy of web/firebase only with the owner (both prompts withhold it).
+**Next:** (1) owner looks at the iPhones; (2) after the ok: long tests once (`test.sh full`, `audit`), the whole capture (`prototype.sh all`; run it with a timeout that moves it to the background, it takes over 2 h), compare, publish the prototype once (artifact 2Jdm6pvEaSGNKZFTRDGZ57); (3) docs: phone P10.1-P10.3, F13.x, M5; (4) fast-forward layout-tweaks, PR to main (owner merges). No deploy of web/firebase without the owner.
 <!-- /RESUME HERE -->
 
 # PROGRESS
