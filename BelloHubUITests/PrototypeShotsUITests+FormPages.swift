@@ -70,14 +70,14 @@ extension PrototypeShotsUITests {
 
     func walkFormAnswersAndLinks() {
         walkFormPage { screen in
-            screen.tap("formAnswers.seeAll")
-            screen.shot("FO-40", "formResponses.scroll")
+            screen.shot("FO-40", "formPage.line")
+            screen.tap("formAnswers.filter")
             screen.tap("formAnswers.filter.toSee")
-            screen.shot("FO-83", "formResponses.scroll")
+            screen.shot("FO-83", "formPage.line")
         }
         walkFormPage { screen in
-            screen.tap("formPage.links")
-            screen.shot("FO-41", "formLinks.scroll")
+            screen.app.showFormLinks()
+            screen.shot("FO-41", "formPage.line")
             for (code, name) in [
                 ("FO-42", "Carla Souza"), ("FO-43", "Duda Melo"), ("FO-44", "Marina Costa"), ("FO-45", "Eva Prado")
             ] {
@@ -97,14 +97,14 @@ extension PrototypeShotsUITests {
 
     func walkFormLinkStates() {
         walkFormPage(["-uiFormFailure", "offline"]) { screen in
-            screen.tap("formPage.links")
+            screen.app.showFormLinks()
             guard openFormLink(of: "Carla Souza", screen) else { return }
             screen.tap("formLink.cancelButton")
             screen.tap("formLink.cancelConfirmButton")
             screen.shot("FO-48", "formLink.endingNotice")
         }
         walkFormPage(["-uiFormBoardsState", "raced"]) { screen in
-            screen.tap("formPage.links")
+            screen.app.showFormLinks()
             guard openFormLink(of: "Marina Costa", screen) else { return }
             screen.shot("FO-49", "formLink.racedNotice")
         }

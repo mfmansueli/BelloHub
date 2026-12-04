@@ -65,6 +65,33 @@ struct FormsSnapshotTests {
             .sweep()
     }
 
+    @Test("The line of a form's page fits in every language, theme, text size and width")
+    func pageLine() async {
+        await ComponentSnapshot("FormPageRow")
+            .state("an answer to see, with points") { context in
+                Self.row(.answer(Self.waiting(points: 6)), context)
+            }
+            .state("an answer with no points") { context in
+                Self.row(.answer(Self.waiting(points: nil)), context)
+            }
+            .state("a link that waits") { context in
+                Self.row(.link(FormLinkEntry(
+                    link: makeFormLink(), state: .shared, clientName: "Maximiliane Schwarzenberger"
+                )), context)
+            }
+            .state("a link that expired") { context in
+                Self.row(.link(FormLinkEntry(link: makeFormLink(), state: .expired, clientName: nil)), context)
+            }
+            .sweep()
+    }
+
+    private static func row(_ kind: FormPageItem.Kind, _ context: SnapshotContext) -> some View {
+        FormPageRow(
+            item: FormPageItem(kind: kind, date: formsNow), currentVersion: 2, formatters: context.formatters,
+            now: formsNow, isLast: true, open: {}
+        )
+    }
+
     @Test("To see and the templates fit in every language, theme, text size and width")
     func strips() async {
         let templates = [FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm())]

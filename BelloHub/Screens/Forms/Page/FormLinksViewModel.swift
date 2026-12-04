@@ -6,7 +6,7 @@
 import Foundation
 import Observation
 
-/// The links made from one of her forms: those still waiting, and those that ended.
+/// The links made from one of her forms, for the line of its page.
 @MainActor
 @Observable
 final class FormLinksViewModel {
@@ -24,8 +24,11 @@ final class FormLinksViewModel {
         self.clients = clients
     }
 
-    var waiting: [FormLink] { all.filter { !state(of: $0).isClosed } }
-    var ended: [FormLink] { all.filter { state(of: $0).isClosed } }
+    /// Each link with how it is and who it is for; none until they were read.
+    var shown: [FormLinkEntry] {
+        guard hasLoaded else { return [] }
+        return all.map { FormLinkEntry(link: $0, state: state(of: $0), clientName: names[$0.clientID]) }
+    }
 
     func state(of link: FormLink) -> FormLinkState {
         links?.state(of: link) ?? .created

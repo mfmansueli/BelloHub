@@ -12,13 +12,12 @@ import Testing
 struct FormAnswersViewModelTests {
     private let repository = InMemoryClientRecordRepository()
 
-    private func makeViewModel(isOpen: Bool = true, filter: FormAnswersViewModel.Filter = .toSee) async throws
-        -> (FormAnswersViewModel, FormResponseService) {
+    private func makeViewModel(isOpen: Bool = true) async throws -> (FormAnswersViewModel, FormResponseService) {
         let forms = FormsService(repository: repository, now: { formsNow })
         try await forms.load()
         let responses = FormResponseService(source: { [repository] in isOpen ? repository : nil }, now: { formsNow })
         let viewModel = FormAnswersViewModel(
-            formID: makeID(1), forms: forms, responses: responses, clients: repository, filter: filter
+            formID: makeID(1), forms: forms, responses: responses, clients: repository
         )
         return (viewModel, responses)
     }
@@ -33,11 +32,11 @@ struct FormAnswersViewModelTests {
         let (viewModel, _) = try await makeViewModel()
         #expect(viewModel.count(.all) == nil, "not read yet is not zero")
         await viewModel.load()
-        #expect(viewModel.shown.map(\.clientName) == ["Ana"])
-        #expect(viewModel.shown.first?.points == [FormAnswerRow.Points(points: 7, maxPoints: 8)])
+        let new = viewModel.rows.filter(\.isNew)
+        #expect(new.map(\.clientName) == ["Ana"])
+        #expect(new.first?.points == [FormAnswerRow.Points(points: 7, maxPoints: 8)])
         #expect(viewModel.count(.toSee) == 1 && viewModel.count(.all) == 2)
-        viewModel.filter = .all
-        #expect(viewModel.shown.count == 2)
+        #expect(viewModel.rows.count == 2)
     }
 
     @Test("Opening the list marks nothing as seen")
@@ -46,7 +45,6 @@ struct FormAnswersViewModelTests {
         _ = await repository.importFormResponse(makeFormResponse())
         let (viewModel, _) = try await makeViewModel()
         await viewModel.load()
-        viewModel.filter = .all
         #expect(await repository.newFormResponses().count == 1)
     }
 
@@ -68,7 +66,7 @@ struct FormAnswersViewModelTests {
         _ = try await responses.review(response, note: "", decision: .historyOnly)
         #expect(viewModel.revision != before)
         await viewModel.load()
-        #expect(viewModel.shown.isEmpty && viewModel.count(.all) == 1)
+        #expect(viewModel.count(.toSee) == 0 && viewModel.count(.all) == 1)
     }
 
     @Test("A form without points, or whose version is gone, has no points to show")

@@ -9,8 +9,6 @@ import Foundation
 enum FormsRoute: Hashable, Sendable {
     /// A saved form's own page.
     case page(formID: UUID)
-    case responses(formID: UUID)
-    case links(formID: UUID)
     case review(clientID: UUID, responseID: UUID)
     case archived
     case health

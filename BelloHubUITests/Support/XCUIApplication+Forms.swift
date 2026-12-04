@@ -17,6 +17,16 @@ extension XCUIApplication {
         XCTAssertTrue(element("formPage.header").waitToExist(timeout: 10), "no form page", file: file, line: line)
     }
 
+    /// On a form's page, shows its links on the line (D163, F3).
+    @MainActor
+    func showFormLinks(file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("formAnswers.filter", file: file, line: line)
+        tapButton("formAnswers.filter.links", file: file, line: line)
+        XCTAssertTrue(
+            button(withPrefix: "formLinks.row.").waitToExist(timeout: 10), "no links", file: file, line: line
+        )
+    }
+
     /// In the builder, adds one question with two answers.
     @MainActor
     func addFormQuestion(file: StaticString = #filePath, line: UInt = #line) {

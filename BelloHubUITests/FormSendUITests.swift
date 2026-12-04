@@ -86,7 +86,7 @@ final class FormSendUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"])
         app.openSettingsRow("more.formsRow")
         app.openBoardForm()
-        app.tapButton("formPage.links")
+        app.showFormLinks()
         let row = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'formLinks.row.' AND label CONTAINS 'Marina Costa'"
         )).firstMatch

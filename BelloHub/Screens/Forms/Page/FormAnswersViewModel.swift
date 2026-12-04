@@ -6,8 +6,8 @@
 import Foundation
 import Observation
 
-/// The answers to one of her forms, with who answered, for the form's page and its list of answers. Opening the list
-/// marks nothing as seen: only finishing a review does.
+/// The answers to one of her forms, with who answered, for the line of its page. Opening it marks nothing as seen: only
+/// finishing a review does.
 @MainActor
 @Observable
 final class FormAnswersViewModel {
@@ -21,7 +21,6 @@ final class FormAnswersViewModel {
     private(set) var rows: [FormAnswerRow] = []
     private(set) var hasLoaded = false
     private(set) var loadFailed = false
-    var filter = Filter.toSee
 
     let formID: UUID
     private let forms: FormsService
@@ -29,21 +28,18 @@ final class FormAnswersViewModel {
     private let clients: (any ClientRepository)?
 
     init(
-        formID: UUID, forms: FormsService, responses: FormResponseService?, clients: (any ClientRepository)?,
-        filter: Filter = .toSee
+        formID: UUID, forms: FormsService, responses: FormResponseService?, clients: (any ClientRepository)?
     ) {
         self.formID = formID
         self.forms = forms
         self.responses = responses
         self.clients = clients
-        self.filter = filter
     }
 
     // MARK: - State
 
     /// Changes when an answer is kept or reviewed anywhere, so the list reads again.
     var revision: Int { responses?.revision ?? 0 }
-    var shown: [FormAnswerRow] { rows(for: filter) }
     /// An answer says its version when it is not this one.
     var currentVersion: Int? { forms.form(formID)?.version }
 

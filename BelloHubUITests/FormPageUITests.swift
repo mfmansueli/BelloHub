@@ -5,8 +5,8 @@
 
 import XCTest
 
-/// A saved form's own page: its answers and links, archiving (asked) and bringing back, duplicating; without a plan it
-/// reads and Send says when it comes back.
+/// A saved form's own page: its answers and links, archiving (at once) and bringing back, duplicating; without a plan
+/// it reads and Send says when it comes back.
 @MainActor
 final class FormPageUITests: XCTestCase {
     override func setUp() async throws {
@@ -16,8 +16,7 @@ final class FormPageUITests: XCTestCase {
     func testThePageShowsAnswersAndLinks() {
         let app = launchedOnPage(plan: "active")
         XCTAssertTrue(app.buttons["formAnswers.row.\(XCUIApplication.boardAnswerID)"].waitToExist(timeout: 10))
-        app.tapButton("formPage.links")
-        XCTAssertTrue(app.element("formLinks.scroll").waitToExist(timeout: 10), "no links")
+        app.showFormLinks()
         XCTAssertEqual(app.buttons.matching(Self.prefix("formLinks.row.")).count, 5)
         app.button(withPrefix: "formLinks.row.").tap()
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 10), "a link did not open its status")

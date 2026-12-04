@@ -485,6 +485,54 @@
    {
     "*": "تمت أرشفة النموذج. روابط مفتوحة ما زالت تعمل: %lld"
    }
+  ],
+  [
+   "forms.page.sendShort",
+   "Round button on a form's page that sends the form to a client. One short word; VoiceOver adds 'Send to a client'.",
+   "Send",
+   "Enviar",
+   "Enviar",
+   "Enviar",
+   "Enviar",
+   "Invia",
+   "Envoyer",
+   "Senden",
+   "Gönder",
+   "Kirim",
+   "भेजें",
+   "إرسال"
+  ],
+  [
+   "formAnswers.empty.title",
+   "A form's page with no answer and no link: title of the empty state.",
+   "No answers yet",
+   "Nenhuma resposta ainda",
+   "Ainda não há respostas",
+   "Aún no hay respuestas",
+   "Aún no hay respuestas",
+   "Ancora nessuna risposta",
+   "Pas encore de réponse",
+   "Noch keine Antworten",
+   "Henüz cevap yok",
+   "Belum ada jawaban",
+   "अभी कोई जवाब नहीं",
+   "لا إجابات بعد"
+  ],
+  [
+   "formAnswers.empty.message",
+   "A form's page with no answer and no link: the next step, under the title.",
+   "Send the link to a client.",
+   "Envie o link para um cliente.",
+   "Envie a ligação a um cliente.",
+   "Envía el enlace a un cliente.",
+   "Envía el enlace a un cliente.",
+   "Invia il link a un cliente.",
+   "Envoyez le lien à un client.",
+   "Schicke den Link an jemanden.",
+   "Bağlantıyı bir müşteriye gönderin.",
+   "Kirim tautannya ke klien.",
+   "किसी क्लाइंट को लिंक भेजें।",
+   "أرسل الرابط إلى عميل."
   ]
  ]
 }

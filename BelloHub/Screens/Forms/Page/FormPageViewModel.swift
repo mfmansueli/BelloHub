@@ -16,10 +16,10 @@ final class FormPageViewModel {
     private(set) var isDeleted = false
     let formID: UUID
     let answers: FormAnswersViewModel
+    let linkList: FormLinksViewModel
     let host: FormsHost
 
     private let forms: FormsService
-    private let links: FormLinkService?
     private let deletion: FormDeletion
     private let archiving: FormArchiving
 
@@ -29,10 +29,10 @@ final class FormPageViewModel {
     ) {
         self.formID = formID
         self.forms = forms
-        self.links = links
         archiving = FormArchiving(forms: forms, links: links, toasts: toasts)
         deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
         host = FormsHost(forms: forms)
+        linkList = FormLinksViewModel(formID: formID, links: links, clients: clients)
         answers = FormAnswersViewModel(formID: formID, forms: forms, responses: responses, clients: clients)
     }
 
@@ -45,15 +45,6 @@ final class FormPageViewModel {
     var isLocked: Bool { access.hasEnded(ownsForms: true) }
     /// She changed it and has not saved: Edit says so and goes on from there.
     var hasDraft: Bool { forms.draft(for: formID) != nil }
-    /// Nil while the links are not read: never shown as none.
-    var linkCount: Int? {
-        guard let links, links.hasLoaded else { return nil }
-        return links.links(ofForm: formID).count
-    }
-    var waitingLinks: Int? {
-        guard let links, links.hasLoaded else { return nil }
-        return links.links(ofForm: formID).count { !links.state(of: $0).isClosed }
-    }
 
     // MARK: - Loading
 
@@ -64,7 +55,7 @@ final class FormPageViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.load"))
         }
-        await links?.load()
+        await linkList.load()
         await answers.load()
     }
 
