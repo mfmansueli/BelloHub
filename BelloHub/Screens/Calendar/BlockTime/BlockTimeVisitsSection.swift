@@ -20,6 +20,7 @@ struct BlockTimeVisitsSection: View {
                     visitRow(visit, index: index)
                 }
             }
+            .environment(\.isOnMist, false)
             VStack(spacing: Spacing.sm) {
                 ChoiceCard(
                     title: String(localized: LocalizedStringResource(

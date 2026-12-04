@@ -44,6 +44,7 @@ struct BlockTimeRangePickers: View {
         .environment(\.calendar, formatters.calendar)
         .tint(Palette.roseText)
         .padding(.horizontal, Spacing.md)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+        .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
     }
 }

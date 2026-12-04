@@ -29,7 +29,7 @@ struct BlockTimeContent: View {
             Group {
                 switch viewModel.phase {
                 case .editing: editing
-                case .removed: removed
+                case .removed: BlockTimeRemovedView { dismiss() }
                 case .done(let outcome):
                     BlockTimeDoneView(
                         outcome: outcome, formatters: formatters, clientName: viewModel.clientName(for:),
@@ -45,7 +45,7 @@ struct BlockTimeContent: View {
                     )
                 }
             }
-            .background(Palette.bg)
+            .onClientMist(nil)
             .navigationTitle(Text(viewModel.editing == nil ? "blockTime.title" : "blockTime.edit.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -67,23 +67,6 @@ struct BlockTimeContent: View {
     private var isDone: Bool {
         if case .editing = viewModel.phase { return false }
         return true
-    }
-
-    /// Edit mode: the block was removed, so the time can be booked again.
-    private var removed: some View {
-        VStack(spacing: Spacing.md) {
-            SuccessSeal(size: 72).padding(.top, Spacing.lg).announcesScreen("blockTime.removed.title")
-            Text("blockTime.removed.title")
-                .font(Typography.title).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("blockTime.removed")
-            Text("calendar.block.remove.message").font(Typography.body).foregroundStyle(Palette.ink2)
-            Button { dismiss() } label: { Text("appointment.done") }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("blockTime.removed.doneButton")
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, Spacing.gutter)
     }
 
     // MARK: - Editing
@@ -118,7 +101,7 @@ struct BlockTimeContent: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
+        .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
     }
 
     private var daysChips: some View {
@@ -161,7 +144,8 @@ struct BlockTimeContent: View {
                     }
                 }
                 .padding(.horizontal, Spacing.md)
-                .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+                .belloCard(cornerRadius: Radius.tile)
+                .environment(\.isOnMist, false)
                 if viewModel.issue == .emptyHours {
                     Text("blockTime.error.emptyHours")
                         .font(Typography.footnote).foregroundStyle(Palette.coralText)
@@ -199,7 +183,8 @@ struct BlockTimeContent: View {
             }
         }
         .padding(.horizontal, Spacing.md)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+        .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
         .accessibilityIdentifier("blockTime.reasonMenu")
     }
 
@@ -216,35 +201,36 @@ struct BlockTimeContent: View {
     }
 
     private var saveBar: some View {
-        VStack(spacing: Spacing.sm) {
-            if let message = viewModel.saveErrorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("blockTime.saveError")
-            }
-            Button { Task { await viewModel.saveAsync(reasonText: reasonText) } } label: { saveTitle }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // canSave is false while saving; the loading button already ignores taps, so it is not greyed out too.
-            .disabled(!viewModel.isSaving && !viewModel.canSave)
-            .accessibilityIdentifier("blockTime.saveButton")
-            if viewModel.editing != nil {
-                Button(role: .destructive) { asksToRemove = true } label: { Text("calendar.block.remove.confirm") }
-                    .buttonStyle(.belloDestructive)
-                    .disabled(viewModel.isSaving)
-                    .accessibilityIdentifier("blockTime.removeButton")
-                    .anchoredConfirmation(Text("calendar.block.remove.title"), isPresented: $asksToRemove) {
-                        Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
-                            Text("calendar.block.remove.confirm")
-                        }
-                        .accessibilityIdentifier("calendar.block.removeConfirm")
-                        Button(role: .cancel) {} label: { Text("common.cancel") }
-                    } message: {
-                        Text("calendar.block.remove.message")
-                    }
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if let message = viewModel.saveErrorMessage {
+                    ErrorNotice(message: message).accessibilityIdentifier("blockTime.saveError")
+                }
+                Button { Task { await viewModel.saveAsync(reasonText: reasonText) } } label: { saveTitle }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSaving)
+                    // canSave is false while saving; the loading button ignores taps, so it is not greyed out too.
+                    .disabled(!viewModel.isSaving && !viewModel.canSave)
+                    .accessibilityIdentifier("blockTime.saveButton")
+                if viewModel.editing != nil { removeButton }
             }
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
+    }
+
+    private var removeButton: some View {
+        Button(role: .destructive) { asksToRemove = true } label: { Text("calendar.block.remove.confirm") }
+            .buttonStyle(.belloDestructive)
+            .disabled(viewModel.isSaving)
+            .accessibilityIdentifier("blockTime.removeButton")
+            .anchoredConfirmation(Text("calendar.block.remove.title"), isPresented: $asksToRemove) {
+                Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
+                    Text("calendar.block.remove.confirm")
+                }
+                .accessibilityIdentifier("calendar.block.removeConfirm")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("calendar.block.remove.message")
+            }
     }
 
     private var saveTitle: Text {
