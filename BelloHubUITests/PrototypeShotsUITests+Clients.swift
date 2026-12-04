@@ -71,7 +71,9 @@ extension PrototypeShotsUITests {
             screen.peek("CL-28", "clientEdit.birthdayYear")
             screen.peek("CL-29", "clientEdit.birthdayMonth")
             screen.strayed()
-            screen.tap("clientEdit.stopBookingToggle")
+            // A tap on the row's words does not flip a switch; the helper taps the switch itself.
+            let reason = screen.app.element("clientEdit.stopReasonField")
+            screen.app.flipSwitch("clientEdit.stopBookingToggle", opens: reason)
             screen.shot("CL-12", bringing: "clientEdit.stopReasonField")
         }
         walk(Self.home) { screen in

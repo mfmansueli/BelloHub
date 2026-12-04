@@ -9,7 +9,7 @@ import XCTest
 extension PrototypeShotsUITests {
     func walkOtherClients() {
         walkProfile { screen in
-            screen.tap("clientProfile.messageButton")
+            screen.tap(Self.messageButton(screen.app), named: "Message")
             screen.shot("FC-67", "clientMessage.form")
         }
         walk(Self.appointments) { screen in
@@ -34,12 +34,19 @@ extension PrototypeShotsUITests {
         }
     }
 
+    /// The record's Message: its own button, or the one beside her next visit when she has one.
+    private static func messageButton(_ app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(
+            format: "identifier IN %@", ["clientProfile.messageButton", "clientRecord.next.messageButton"]
+        )).firstMatch
+    }
+
     private func openClient(_ number: Int, page: String, message: String) {
         walk(Self.home) { screen in
             screen.tab(1)
             screen.tap("clients.row.A9902200-0000-4000-8000-00000000000\(number)")
             screen.shot(page, "clientProfile.name")
-            screen.tap("clientProfile.messageButton")
+            screen.tap(Self.messageButton(screen.app), named: "Message")
             screen.shot(message, "clientMessage.form")
         }
     }

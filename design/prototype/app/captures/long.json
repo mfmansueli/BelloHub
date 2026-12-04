@@ -87,6 +87,6 @@
 "MA-62":{"file":"MA-62.long.jpg","x":0,"w":402,"top":116,"bottom":874,"height":1905,"at":0,"tabs":"MA-62.tabs.jpg"},
 "MA-71":{"file":"MA-71.long.jpg","x":0,"w":402,"top":116,"bottom":874,"height":2457,"at":0,"tabs":"MA-71.tabs.jpg"},
 "RA-01":{"file":"RA-01.long.jpg","x":0,"w":402,"top":116,"bottom":752,"height":5328,"at":0},
-"WB-03":{"file":"WB-03.long.jpg","x":0,"w":402,"top":105,"bottom":874,"height":1011,"at":0,"high":30},
-"WB-50":{"file":"WB-50.long.jpg","x":0,"w":402,"top":105,"bottom":874,"height":1403,"at":0,"high":30}
+"WB-03":{"file":"WB-03.long.jpg","x":0,"w":402,"top":105,"bottom":874,"height":995,"at":0,"high":30},
+"WB-50":{"file":"WB-50.long.jpg","x":0,"w":402,"top":105,"bottom":874,"height":1397,"at":0,"high":30}
 }
