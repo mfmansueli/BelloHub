@@ -120,9 +120,10 @@ final class AccountUITests: XCTestCase {
         // Masked until Face ID (the test biometrics succeed), then twelve words, and nothing to confirm.
         let firstWord = app.element("recoveryKey.word.1")
         XCTAssertTrue(firstWord.waitToExist(timeout: 5))
-        XCTAssertTrue(firstWord.label.contains("••••••"), firstWord.label)
+        let hidden = firstWord.label
+        XCTAssertFalse(hidden.contains("•"), "VoiceOver reads the dots: \(hidden)")
         app.tapButton("recoveryKey.revealButton")
-        XCTAssertTrue(waitUntil { !firstWord.label.contains("••••••") }, firstWord.label)
+        XCTAssertTrue(waitUntil { firstWord.label != hidden }, hidden)
         XCTAssertTrue(app.element("recoveryKey.word.12").exists)
         XCTAssertFalse(app.buttons["recoveryKey.confirmButton"].exists)
     }

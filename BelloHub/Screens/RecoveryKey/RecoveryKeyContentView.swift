@@ -99,7 +99,8 @@ struct RecoveryKeyContentView: View {
                 .padding(.horizontal, Spacing.row)
                 .frame(minHeight: Spacing.touchTarget)
                 .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                .accessibilityElement(children: .combine)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(verbatim: cell.spokenText(in: locale)))
                 .accessibilityIdentifier("recoveryKey.word.\(cell.position)")
             }
         }

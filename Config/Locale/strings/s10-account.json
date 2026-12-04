@@ -3839,6 +3839,22 @@
    "يُرجى تدوين الكلمات بالترتيب. تختفي مجددًا عند المغادرة."
   ],
   [
+   "recoveryKey.word.hidden",
+   "Recovery key: what VoiceOver reads for one of the 12 words while it is masked. %lld is its place, 1 to 12.",
+   "Word %lld, hidden",
+   "Palavra %lld, oculta",
+   "Palavra %lld, oculta",
+   "Palabra %lld, oculta",
+   "Palabra %lld, oculta",
+   "Parola %lld, nascosta",
+   "Mot %lld, masqué",
+   "Wort %lld, verborgen",
+   "%lld. kelime, gizli",
+   "Kata %lld, tersembunyi",
+   "शब्द %lld, छिपा हुआ",
+   "الكلمة %lld، مخفية"
+  ],
+  [
    "recoveryKey.reveal.faceID",
    "Recovery key: reveal button with Face ID.",
    "Show with Face ID",
