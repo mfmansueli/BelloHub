@@ -8,7 +8,7 @@ import XCTest
 /// A visit for someone under 18 (D17): the guardian's consent is noted as a consent record of the guardian kind, on
 /// the record's Documents, not as a health form. No guardian text and no signature (D55, D60). A health form filled in
 /// for a minor says so on its answer page in one line, whose action opens the consent sheet on the guardian kind
-/// (D172). Part of the Full plan only; the logic is covered by unit tests.
+/// (D173). Part of the Full plan only; the logic is covered by unit tests.
 @MainActor
 final class HealthMinorUITests: XCTestCase {
     /// `HealthFormUITestSeeding.minorFormID`.
@@ -34,7 +34,7 @@ final class HealthMinorUITests: XCTestCase {
         XCTAssertFalse(app.element("health.guardianName").exists, "no guardian name is stored (D55)")
     }
 
-    /// D172: one line says the form is for someone under 18, and its action opens the guardian's consent.
+    /// D173: one line says the form is for someone under 18, and its action opens the guardian's consent.
     func testTheMinorLineOpensTheGuardianConsent() {
         let app = XCUIApplication.launchedOnHealth(extraArguments: ["-uiHealthForms"])
         let row = app.buttons["clientRecord.documents.form.\(Self.minorFormID)"]

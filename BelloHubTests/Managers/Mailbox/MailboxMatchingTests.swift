@@ -138,7 +138,7 @@ struct MailboxMatchingTests {
         #expect(rig.mailbox.imports.isEmpty)
     }
 
-    @Test("Opening a form's answers clears the import that brought it, and only that one (D172)")
+    @Test("Opening a form's answers clears the import that brought it, and only that one (D173)")
     func formSeenByItsAnswers() async throws {
         let rig = try await MailboxRig.make()
         defer { rig.cleanUp() }

@@ -51,7 +51,7 @@ struct AppointmentContentView: View {
             // Back from the visit form: the record state (draft, finalized) changed.
             .onChange(of: visitFlow) { _, new in if new == nil { viewModel.refresh() } }
             .recordDestination(item: $recordRoute)
-            // "No consent" and "No patch test" open their sheet right here (WORK-15, D172).
+            // "No consent" and "No patch test" open their sheet right here (WORK-15, D173).
             .healthStartSheets(clientID: viewModel.visit?.client.id, start: $healthStart, onClose: viewModel.refresh)
             .navigationDestination(item: $opensClientRecord) { section in
                 if let clientID = viewModel.visit?.client.id {

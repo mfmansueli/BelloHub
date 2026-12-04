@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// A health form filled in for someone under 18 (D17): one quiet line with the info icon, not a box (D125 level 1),
-/// and under it the way to note the parent's or guardian's consent, which opens the consent sheet on that kind (D172).
+/// and under it the way to note the parent's or guardian's consent, which opens the consent sheet on that kind (D173).
 struct HealthMinorLine: View {
     let onRecordConsent: () -> Void
 

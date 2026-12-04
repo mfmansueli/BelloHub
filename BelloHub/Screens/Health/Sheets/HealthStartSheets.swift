@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// Opens the consent or patch test sheet straight from another screen (WORK-15): the "No consent" and "No patch test"
-/// lines before a visit lead to the form itself. Before D172 they opened the "Health and consents" folder, which then
+/// lines before a visit lead to the form itself. Before D173 they opened the "Health and consents" folder, which then
 /// opened the sheet; the folder is gone, so the sheet opens over the screen she is on. The sheets and their rules stay
 /// with `ClientHealthViewModel`, made here for the time the sheet is open.
 struct HealthStartSheets: ViewModifier {

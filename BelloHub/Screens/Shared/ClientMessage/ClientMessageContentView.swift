@@ -171,7 +171,7 @@ struct ClientMessageContentView: View {
     }
 
     /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
-    /// paper form at the visit, kept on the record's Documents (D60, D172).
+    /// paper form at the visit, kept on the record's Documents (D60, D173).
     private var noFormLink: some View {
         // D125: it explains a missing option, so a status line, not a card.
         StatusLine(

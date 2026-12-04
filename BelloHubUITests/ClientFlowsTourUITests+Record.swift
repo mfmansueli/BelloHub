@@ -147,7 +147,7 @@ extension ClientFlowsTourUITests {
         if app.element("exportRecord.ready").waitToExist(timeout: 20) { shot(app, "export-record-ready") }
     }
 
-    /// Her papers on Documents (D172: the health folder is gone), a health form's answer page and the two sheets.
+    /// Her papers on Documents (D173: the health folder is gone), a health form's answer page and the two sheets.
     func walkHealth() {
         let arguments = ["-uiSeed", "clientWithHealth", "-uiHealthForms", "-uiRoute", "health"]
         let light = launch(arguments, light: true)

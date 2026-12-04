@@ -16,7 +16,7 @@
  "strings": [
   [
    "healthAnswer.minor.recordConsent",
-   "Health form answer page (D172): text button under the line 'Filled in for someone under 18'. Opens the consent sheet on the guardian kind, to note the parent's or guardian's consent signed in person.",
+   "Health form answer page (D173): text button under the line 'Filled in for someone under 18'. Opens the consent sheet on the guardian kind, to note the parent's or guardian's consent signed in person.",
    "Note the guardian's consent",
    "Anotar o consentimento do responsável",
    "Registar o consentimento do encarregado",
@@ -32,7 +32,7 @@
   ],
   [
    "healthAnswer.missing.title",
-   "Health form answer page (D172): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
+   "Health form answer page (D173): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
    "This health form is gone",
    "Este formulário de saúde não existe mais",
    "Este questionário de saúde já não existe",

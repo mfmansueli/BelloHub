@@ -87,7 +87,7 @@ struct ClientHealthViewModelTests {
         #expect(rig.model.currentTemplate?.version == 2)
     }
 
-    @Test("The answer page shows the form it opened, an earlier one too, never another form's answers (D172)")
+    @Test("The answer page shows the form it opened, an earlier one too, never another form's answers (D173)")
     func shownForm() async throws {
         let older = makeHealthForm(version: 1, answers: ["medication": .yes], signedAt: TestClock.days(-90))
         let rig = try await makeRig(formID: older.id)
@@ -293,7 +293,7 @@ struct ClientHealthViewModelTests {
         #expect(rig.model.consents.first?.id == record.id, "editing updates the same record")
     }
 
-    @Test("For a form filled in for someone under 18, the consent sheet opens on the guardian's kind, once (D172)")
+    @Test("For a form filled in for someone under 18, the consent sheet opens on the guardian's kind, once (D173)")
     func guardianConsent() async throws {
         let rig = try await makeRig()
         await rig.model.load()

@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The end of a booking (D166): one card with the ways on (the no-show history, the client's Documents, which say
-/// whether a consent is missing, D172) and the safe actions that are not round, then No-show and Cancel as red words,
+/// whether a consent is missing, D173) and the safe actions that are not round, then No-show and Cancel as red words,
 /// since their sheets confirm a destructive step. It decides nothing: it draws what it is given and reports the tap.
 struct AppointmentMoreSection: View {
     let clientID: UUID

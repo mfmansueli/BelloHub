@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of the client's papers (Documents and its sheets: a health form or consent record, and the patch
-/// test), the health form answer page (D172) and the form settings (6.14), in several localizations, at the default
+/// test), the health form answer page (D173) and the form settings (6.14), in several localizations, at the default
 /// size and at AX5. Slow, so it
 /// runs in the Audit plan and
 /// is skipped by UISmoke. Every audit type but pixel contrast, which unit tests measure (CLAUDE.md section 5).
@@ -50,7 +50,7 @@ final class HealthAuditUITests: XCTestCase {
             XCTAssertTrue(minor.waitToExist(timeout: 20), "\(tag) documents")
             try audit(app, "\(tag) documents")
 
-            // The answer page of a form for someone under 18, and the guardian's consent it opens (D172).
+            // The answer page of a form for someone under 18, and the guardian's consent it opens (D173).
             app.scrollUntilHittable(minor)
             minor.tap()
             XCTAssertTrue(app.element("healthAnswer.minor").waitToExist(timeout: 15), "\(tag) answer page")

@@ -65,7 +65,7 @@ struct MailboxAlerts: Equatable, Sendable {
         /// The mailbox item id.
         let id: String
         let clientID: UUID
-        /// The health form it added, which its Open shows (D172).
+        /// The health form it added, which its Open shows (D173).
         let formID: UUID
         /// Nil when the client is no longer in her lists.
         let name: String?

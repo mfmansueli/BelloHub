@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// The parts of the health form answer page (D172) in the new look (D170), in every snapshot cell.
+/// The parts of the health form answer page (D173) in the new look (D170), in every snapshot cell.
 @MainActor
 @Suite("Health page snapshots")
 struct HealthPageSnapshotTests {

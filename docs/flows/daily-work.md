@@ -155,7 +155,7 @@ Taps from Home / appointment / client: 2 / 1 / -
 | Plan row | 4.8 (`BeforeYouStartContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): the visit's own session, or the next one of the running plan |
 | Last visit (with photos) / last booking | Visit details (`:89-98`) | yes | ✅ | |
 | Checks card | lines only (`:99`) | informs | 🔧 e8d5f1b7 | same as 3.2 (w4-work: same as 3.2; Send health form also here) |
-| Open health and consent | the client record on Documents (D172: the folder is gone); "No consent" / "No patch test" open their sheet over the visit | yes | 🔧 D172 | |
+| Open health and consent | the client record on Documents (D173: the folder is gone); "No consent" / "No patch test" open their sheet over the visit | yes | 🔧 D173 | |
 | Register visit / Continue | visit form on this booking (`:213`) | yes | 🔧 | 07eb910; hidden more than 60 min before (`AppointmentActionRules.swift:16`) |
 | Mark completed | completes, then Register now / Later (`:221`, `:40-51`) | yes | ✅ | |
 | Close | dismiss (`:33`) | yes | ✅ | |

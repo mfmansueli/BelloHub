@@ -76490,7 +76490,7 @@
       }
     },
     "clientMessage.healthForm.noLink.message" : {
-      "comment" : "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept on the client record's Documents tab, clientRecord.section.documents; D172).",
+      "comment" : "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept on the client record's Documents tab, clientRecord.section.documents; D173).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -173168,7 +173168,7 @@
       }
     },
     "healthAnswer.minor.recordConsent" : {
-      "comment" : "Health form answer page (D172): text button under the line 'Filled in for someone under 18'. Opens the consent sheet on the guardian kind, to note the parent's or guardian's consent signed in person.",
+      "comment" : "Health form answer page (D173): text button under the line 'Filled in for someone under 18'. Opens the consent sheet on the guardian kind, to note the parent's or guardian's consent signed in person.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -173258,7 +173258,7 @@
       }
     },
     "healthAnswer.missing.title" : {
-      "comment" : "Health form answer page (D172): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
+      "comment" : "Health form answer page (D173): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -308234,7 +308234,7 @@
       }
     },
     "scheduling.warning.patchReaction.message" : {
-      "comment" : "Warning message under the patch-reaction title: where her note is (the client record's tab clientRecord.section.documents; D172 removed Health and consents). No instruction about the procedure.",
+      "comment" : "Warning message under the patch-reaction title: where her note is (the client record's tab clientRecord.section.documents; D173 removed Health and consents). No instruction about the procedure.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {

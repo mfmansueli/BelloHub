@@ -17,7 +17,7 @@ Paths are relative to `BelloHub/Screens/` unless they start with another top fol
 | An appointment | client name | 1 |
 | A tapped "health form received" notification | `NotificationRoute` healthForm → client (7f99c60) | 1 |
 | Alerts, booking request | "No-show history" only (`Inbox/BookingRequest/BookingRequestContentView.swift:141`), not the record | ⛔ for the record |
-| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens that form's answer page (D172), a check-in or data request has Open record (`Alerts/Rows/MailboxImportedRow.swift`, `MailboxCheckinRow.swift`, `MailboxRequestRow.swift`) | 1 🔧 b509ce8f |
+| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens that form's answer page (D173), a check-in or data request has Open record (`Alerts/Rows/MailboxImportedRow.swift`, `MailboxCheckinRow.swift`, `MailboxRequestRow.swift`) | 1 🔧 b509ce8f |
 
 ---
 
@@ -57,7 +57,7 @@ Every function of the prototype's coverage table and of this inventory is kept; 
 | Photos by kind and compare | kept | Photos: Filter menu, latest before and after, one Compare, the one-photo notice (D161) |
 | Details, next booking, habits | kept, moved (D161) | About › Details and Habits; next booking: first line of History |
 | What you know / "From your list" | refined, joined | About › About <client> (only filled rows; one Add lists the rest; a row opens what it shows: the lists editor, the note line by line, or the field) |
-| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161); the folder is gone, a health form opens its answer page (D172) |
+| Documents; Health and consents; health form up to date or to review | refined, joined | Documents: one list (waiting, to see, kept), one Add, the review line, Export (D161); the folder is gone, a health form opens its answer page (D173) |
 | Consent, patch test | refined | added and opened from Documents with the Health sheets (`ClientHealthViewModel`) |
 | Pending from the agenda: Register | kept | History line "Visit with no record" › Register |
 | Appointment open / register | kept | History lines and Next step |
@@ -94,10 +94,10 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
 | (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |
-| (missing) Session plan, No-show history in the menu | - | - | 💡 | 🔧 D172: Health and consents is gone; her papers are on Documents and a health form opens its answer page |
+| (missing) Session plan, No-show history in the menu | - | - | 💡 | 🔧 D173: Health and consents is gone; her papers are on Documents and a health form opens its answer page |
 | Pull to refresh (`:129`) | reload | yes | ✅ | |
 States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ · missing (merged or deleted while open) - "This profile is no longer here / It may have been merged into another profile." with Go back (🔧 cd6e9e02, wave 5 FT-11) 🟡: after a merge the kept profile is not linked (nothing records which profile kept the merged one) · empty sections - each has its own line (below) ✅ · offline - n/a.
-Friction: Allergy editing 3 taps deep; the booking action in a menu. (🔧 D172: a health form's answers are 2 taps away, Documents then the form, with nothing else on the page.)
+Friction: Allergy editing 3 taps deep; the booking action in a menu. (🔧 D173: a health form's answers are 2 taps away, Documents then the form, with nothing else on the page.)
 Copy issues: two labels for one Edit ("Edit", "Edit details"); "New appointment" (menu) vs the round "Book" for one action; "Report an incident" (menu) vs "Log a reaction" (the sheet title, `incident.title`) vs "Note an incident" (visit details) for one sheet; `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader; "Client knowledge" is an internal name for "What you know about her".
 
 #### 4.1a History section  (`Clients/Profile/History/RecordTimelineSection.swift`, one timeline since D128)
@@ -145,9 +145,9 @@ States: nothing noted - empty state with Add ✅.
 |---|---|---|---|---|
 | Consent row (`ClientDocumentRow.swift`) | its own sheet | yes | 🔧 D161 | |
 | Add | form, consent or patch test | yes | 🔧 D161 | One Add (`AddChoicesSheet`) |
-| Health form row (`ClientDocumentsSection.swift`) | 4.5 that form's answer page (`ClientsRoute.healthAnswer`) | yes | 🔧 D172 | Each answered form is its own row and opens only its answers; opening one that just arrived takes it out of "To see" (CLI-08) |
+| Health form row (`ClientDocumentsSection.swift`) | 4.5 that form's answer page (`ClientsRoute.healthAnswer`) | yes | 🔧 D173 | Each answered form is its own row and opens only its answers; opening one that just arrived takes it out of "To see" (CLI-08) |
 | Photo counts | in Photos, under the privacy note | partly | 🟡 | Counts only |
-| Health and consents (4.5) | removed (D172) | - | 🔧 D172 | Consents and patch tests open in their own sheets from Documents; a health form opens its answer page |
+| Health and consents (4.5) | removed (D173) | - | 🔧 D173 | Consents and patch tests open in their own sheets from Documents; a health form opens its answer page |
 | (dead code) `HealthConsentRow`, `ClientHealthSummary`, `ClientProfileSnapshot.health` | removed | - | 🔧 b90544f1, 96722e98 | The unused row, summary and snapshot field are deleted (CLI-23) |
 States: each part has an empty line ✅.
 
@@ -216,18 +216,18 @@ States: loading spinner ✅ · error Try again ✅ · missing text ✅ · save e
 Copy issues: title "Client knowledge"; `clientKnowledge.allergies.footer` says "her profile" (gendered address of the client, the slice rule is "no gendered words"); the type's doc comment still says "three lists" (`:8-9`).
 
 ### 4.5 Health form answer  (`Health/Answer/HealthFormAnswerView.swift`, `HealthFormAnswerContentView.swift`, `HealthMinorLine.swift`, `ClientHealthViewModel.swift`)
-D172 replaced the "Health and consents" folder with this page. Her papers (health forms, consents, patch tests, the review line, one Add) are on the record's Documents.
+D173 replaced the "Health and consents" folder with this page. Her papers (health forms, consents, patch tests, the review line, one Add) are on the record's Documents.
 Reached from: a health form in Documents or History, the record's news line, Alerts ("Health form from Ana"), the send sheet.
 Purpose: read what the client (or a guardian) answered, and note the guardian's consent for someone under 18.
 Next step shown: for a minor, "Note the guardian's consent" right under the line that says so ✅; for an adult, nothing to do but read.
 Taps from Home / appointment / client: 3 / 3 / 2 (Documents, the form)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Header (`Shared/Client/ClientAnswerHeader.swift`) | text: photo, name, "Health form · yesterday, 18:20" | yes | 🔧 D172 | Same header as the review of her own forms |
-| Minor line (`HealthMinorLine.swift`) | "Note the guardian's consent" opens the consent sheet on the guardian kind | yes | 🔧 D172 | One line with the info icon, not a box |
+| Header (`Shared/Client/ClientAnswerHeader.swift`) | text: photo, name, "Health form · yesterday, 18:20" | yes | 🔧 D173 | Same header as the review of her own forms |
+| Minor line (`HealthMinorLine.swift`) | "Note the guardian's consent" opens the consent sheet on the guardian kind | yes | 🔧 D173 | One line with the info icon, not a box |
 | Answers (`Components/HealthAnswersLine.swift`) | read-only line of answers, the young person's name, who answered | partly | 🟡 | Left: no "Add allergy" from an answer (wave 5 AL-02) |
-| Before you start: "No consent" / "No patch test" (appointment) | the sheet itself, over the appointment (`Sheets/HealthStartSheets.swift`) | yes | 🔧 D172 | Before, it went through the folder |
-| Appointment row into her papers (`AppointmentMoreSection.swift`) | the record on Documents | yes | 🔧 D172 | Was "Health and consents" |
+| Before you start: "No consent" / "No patch test" (appointment) | the sheet itself, over the appointment (`Sheets/HealthStartSheets.swift`) | yes | 🔧 D173 | Before, it went through the folder |
+| Appointment row into her papers (`AppointmentMoreSection.swift`) | the record on Documents | yes | 🔧 D173 | Was "Health and consents" |
 States: loading skeleton ✅ · load error with Try again ✅ · form gone ("This health form is gone") ✅ · sheet error kept above the answers ✅.
 Copy issues: "Filled in for someone under 18" is reused as the minor line (the canvas said "Answered by a guardian. She is under 18."); the copywriter decides.
 
@@ -328,7 +328,7 @@ Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:
 | Item | Lands | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening that form's answer page (`MailboxImportedRow.swift`, D172); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
+| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening that form's answer page (`MailboxImportedRow.swift`, D173); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
 | Check-in (feeling, note, photo; "reports a reaction") | Alerts card naming the client and visit, with Log a reaction and Book a check visit for a reaction, Message, Open record and Handled (`MailboxCheckinRow.swift`) | partly | ⛔ | 🔧 b509ce8f did the client name, Log a reaction, Message and Open record; left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled drops it and its photo without asking (wave 5 FT-10) (CLI-01) |
 | Copy / deletion request | Alerts card naming the matched client, with Export, Delete data, Open record, Tell and Mark as handled (`MailboxRequestRow.swift`) | yes | 🔧 b509ce8f | Leads to the matched client's Export or Delete; without a match she chooses the client (CLI-10) |
 | Unmatched / unopened | unmatched form: Choose client or Dismiss, which asks first; unopened: Dismiss | yes | 🔧 b509ce8f | An unmatched form can go into the client she picks, and dismissing it asks first (`MailboxUnmatchedRow.swift`); one that only looks like a client (the booking's phone, an older form's name) says "Looks like {name}" with It's {name} (D82, SEC-03, 🔧 35038773) |

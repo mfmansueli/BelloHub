@@ -326,7 +326,7 @@ extension MailboxService {
         persist()
     }
 
-    /// She opened a health form's answers, from wherever (D172): the import that brought it leaves the inbox, so the
+    /// She opened a health form's answers, from wherever (D173): the import that brought it leaves the inbox, so the
     /// record no longer says "To see". Nothing changes for a form that came in some other way.
     func markFormSeen(formID: UUID) {
         guard imports.contains(where: { $0.formID == formID }) else { return }

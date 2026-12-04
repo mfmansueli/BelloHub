@@ -5,7 +5,7 @@
 
 import XCTest
 
-/// The papers of one client on her record's Documents (D60, D172: the "Health and consents" folder is gone): her own
+/// The papers of one client on her record's Documents (D60, D173: the "Health and consents" folder is gone): her own
 /// health form, signed with the client in person, is kept as a record (a label, signed or not, the date; the app asks
 /// no health question), a consent is noted the same way (D55), the record reopens for editing and can be marked not
 /// signed, and a patch test is recorded. The test opens the seeded client's Documents directly (`-uiRoute health`).

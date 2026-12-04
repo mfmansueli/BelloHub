@@ -11,9 +11,9 @@ import Observation
 /// The app keeps a record of each paper (label, date, a photo or file of it); it asks no questions itself. It loads
 /// from the vault, derives what the screens show with the pure rules, and owns the two sheets (a patch test, a form or
 /// consent record) so their lifetime is the screen's. The record's Documents uses it for the papers, the sheets and
-/// the review rule; the health form answer page (`HealthFormAnswerView`, D172) uses it for one form's answers; the
+/// the review rule; the health form answer page (`HealthFormAnswerView`, D173) uses it for one form's answers; the
 /// pre-visit line uses it to open a sheet (`HealthStartSheets`). It used to back the "Health and consents" folder,
-/// which D172 removed.
+/// which D173 removed.
 @MainActor
 @Observable
 final class ClientHealthViewModel {
@@ -29,7 +29,7 @@ final class ClientHealthViewModel {
     private(set) var catalog: HealthFormCatalog?
     /// Her visits, newest first, so a document can say which visit it belongs to (optional).
     private(set) var visits: [TreatmentRecord] = []
-    /// The health form whose answers the answer page shows (D172); nil where no single form is shown (Documents).
+    /// The health form whose answers the answer page shows (D173); nil where no single form is shown (Documents).
     let formID: UUID?
     /// The sheets. Setting one to nil closes it; the view reloads when a sheet goes away.
     var patchSheet: PatchTestViewModel?
@@ -215,7 +215,7 @@ final class ClientHealthViewModel {
     }
 
     /// A health form filled in for someone under 18 (D17): the consent sheet opens on the guardian's kind, so she notes
-    /// the parent's or guardian's consent from the answer page itself (D172).
+    /// the parent's or guardian's consent from the answer page itself (D173).
     func startGuardianConsent() {
         startConsent(kind: .guardian)
     }

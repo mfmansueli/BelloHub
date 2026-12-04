@@ -7,7 +7,7 @@ import SwiftUI
 
 /// What asks for her attention before a visit: a warning she flagged, the health form, the patch test, each with its
 /// step. It informs and never blocks (D16), and it shows no answer of the health form, only whether a warning applies.
-/// A missing consent is not a line: the row into the client's Documents says so (D172). A patch-test line that only
+/// A missing consent is not a line: the row into the client's Documents says so (D173). A patch-test line that only
 /// says the service asks for none is not shown (D127).
 struct PreVisitLines {
     let checklist: PreVisitChecklist

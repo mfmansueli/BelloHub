@@ -166,7 +166,7 @@ extension PrototypeShotsUITests {
         }
     }
 
-    /// Her papers on Documents (D172: the "Health and consents" folder is gone) and the sheets its Add opens.
+    /// Her papers on Documents (D173: the "Health and consents" folder is gone) and the sheets its Add opens.
     func walkHealth() {
         let route = ["-uiSeed", "clientWithHealth", "-uiRoute", "health"]
         walk(route) { screen in

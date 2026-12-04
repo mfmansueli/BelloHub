@@ -31,7 +31,7 @@ final class AppointmentUITests: XCTestCase {
     }
 
     /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the round actions
-    /// (`BeforeVisitCard`), and the row into the client's Documents (D172), which says a consent is missing.
+    /// (`BeforeVisitCard`), and the row into the client's Documents (D173), which says a consent is missing.
     func testWhatMattersBeforeTheVisitIsOnTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
@@ -57,7 +57,7 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
     }
 
-    /// WORK-15: a missing consent is added from the visit's row into her Documents (D172).
+    /// WORK-15: a missing consent is added from the visit's row into her Documents (D173).
     func testAMissingConsentIsAddedFromTheVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")

@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The line (D163) of the answers of one health form, answered in the app before D60 or sent from the booking page,
 /// and who gave them and when. Read-only. For a form filled in for someone under 18 it ends with the young person's
-/// name (D17); the page above it says the form is for a minor (`HealthMinorLine`, D172).
+/// name (D17); the page above it says the form is for a minor (`HealthMinorLine`, D173).
 struct HealthAnswersLine: View {
     let viewModel: ClientHealthViewModel
     let form: HealthForm
