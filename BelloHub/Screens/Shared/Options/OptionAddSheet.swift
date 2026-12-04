@@ -7,7 +7,8 @@ import SwiftUI
 
 /// "+ New option" for a list of descriptive options (a technique, a product, a preference, a choice of her own field),
 /// opened as a small sheet so she never leaves the visit (the kit's New option sheet, D126). As she types, the options
-/// she already has are suggested; tapping one uses it. "Add" uses the new name at once, kept for next time in her saved
+/// she already has are suggested as the same list with a check every option list uses (`OptionCheckList`, D163:
+/// never capsules); tapping one uses it. "Add" uses the new name at once, kept for next time in her saved
 /// answers unless she turns "Keep for next time" off.
 /// The same name with other spaces or letter case is the existing option, never a second one (`OptionNameRules`).
 struct OptionAddSheet: View {
@@ -82,13 +83,11 @@ struct OptionAddSheet: View {
     private var suggestions: some View {
         let found = OptionNameRules.suggestions(for: text, in: existing)
         if !found.isEmpty {
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(found, id: \.self) { name in
-                    Button { use(name, save: false) } label: { Text(verbatim: name) }
-                        .buttonStyle(.belloChip(selected: false))
-                        .accessibilityIdentifier("optionAdd.suggestion.\(name)")
-                }
-            }
+            // Nothing here is chosen yet: a tap uses the option and closes the sheet.
+            OptionCheckList(
+                title: title, options: found, isSelected: { _ in false },
+                identifier: { "optionAdd.suggestion.\($0)" }, onTap: { use($0, save: false) }, showsTitle: false
+            )
         }
     }
 

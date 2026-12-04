@@ -7,9 +7,10 @@ import SwiftUI
 
 /// The floating bar of the visit form (D163, R5): how much is filled with the next empty field, and Finalize. The
 /// orange is on Next until everything is filled, then on Finalize. Finalize always works: what her template still
-/// needs turns the left side amber with how many are missing, and takes her there. Side by side the orange one is the
-/// wider; the name of the next field may take more lines, its arrow gives way to the words, and the two stack before
-/// any word would break. At the accessibility sizes they always stack.
+/// needs turns the left side amber, with the ring and how many are missing, and takes her there; Finalize stays quiet
+/// until that is filled (board 16, "Faltam campos"). Side by side the colored one is the wider; the name of the next
+/// field may take more lines, its arrow gives way to the words, and the two stack before any word would break. At the
+/// accessibility sizes they always stack.
 struct VisitBottomBar: View {
     let line: VisitLine
     /// The name of the entry Next opens; nil when nothing else is empty.
@@ -28,6 +29,10 @@ struct VisitBottomBar: View {
     private var missingCount: Int { line.missing.count }
     /// While something is empty and nothing is missing, the orange is on Next.
     private var leads: Bool { nextName != nil && missingCount == 0 && !isFinalized }
+    /// What her template still needs, once she tried to finalize: the amber takes the left side.
+    private var isMissing: Bool { missingCount > 0 && missingName != nil }
+    /// The left side is the colored, wider one: orange Next, or amber Missing. Finalize is then quiet.
+    private var leftLeads: Bool { leads || isMissing }
 
     var body: some View {
         FloatingDock {
@@ -36,7 +41,7 @@ struct VisitBottomBar: View {
             } else {
                 ViewThatFits(in: .horizontal) {
                     sideBySide(showsArrow: true)
-                    if leads { sideBySide(showsArrow: false) }
+                    if leftLeads { sideBySide(showsArrow: false) }
                     stacked
                 }
             }
@@ -46,8 +51,8 @@ struct VisitBottomBar: View {
     /// The quiet one keeps the width of its words and the orange one takes the rest.
     private func sideBySide(showsArrow: Bool) -> some View {
         HStack(spacing: Spacing.sm) {
-            left(showsArrow: showsArrow).fixedSize(horizontal: !leads, vertical: false)
-            finalize.fixedSize(horizontal: leads, vertical: false)
+            left(showsArrow: showsArrow).fixedSize(horizontal: !leftLeads, vertical: false)
+            finalize.fixedSize(horizontal: leftLeads, vertical: false)
         }
     }
 
@@ -64,12 +69,14 @@ struct VisitBottomBar: View {
     private func left(showsArrow: Bool) -> some View {
         if missingCount > 0, let missingName {
             Button(action: onMissing) {
-                label(top: missingWords, name: missingName)
+                ringLabel(top: missingWords, name: missingName, showsArrow: showsArrow)
                     .foregroundStyle(Palette.amberText)
             }
-            .buttonStyle(.belloSecondary)
-            .accessibilityLabel(Text(verbatim: SpokenLabel.join([missingWords, missingName], locale: locale)))
-            .accessibilityIdentifier("visitForm.nextField")
+                .buttonStyle(.belloAttention)
+                .accessibilityLabel(Text(verbatim: SpokenLabel.join(
+                    [countWords, missingWords, missingName], locale: locale
+                )))
+                .accessibilityIdentifier("visitForm.nextField")
         } else if let nextName, leads {
             Button(action: onNext) {
                 nextLabel(nextName, showsArrow: showsArrow).foregroundStyle(Palette.onAction)
@@ -97,12 +104,17 @@ struct VisitBottomBar: View {
     }
 
     private func nextLabel(_ name: String, showsArrow: Bool) -> some View {
+        ringLabel(top: nextWord, name: name, showsArrow: showsArrow)
+    }
+
+    /// The ring, what it is ("Next", "2 missing") over the field's name, and the arrow that takes her there.
+    private func ringLabel(top: String, name: String, showsArrow: Bool) -> some View {
         HStack(spacing: Spacing.sm) {
             if dynamicTypeSize.isAccessibilitySize {
-                label(top: "\(line.filled)/\(line.total) · \(nextWord)", name: name)
+                label(top: "\(line.filled)/\(line.total) · \(top)", name: name)
             } else {
                 FillRing(filled: line.filled, total: line.total)
-                label(top: nextWord, name: name, idealWidth: leads ? widestWord(of: name) : nil)
+                label(top: top, name: name, idealWidth: leftLeads ? widestWord(of: name, top: top) : nil)
                 if showsArrow {
                     Image(icon: .moveDown).iconFont(16, weight: .semibold).accessibilityHidden(true)
                 }
@@ -119,13 +131,15 @@ struct VisitBottomBar: View {
         .frame(idealWidth: idealWidth, maxWidth: .infinity, alignment: .leading)
     }
 
-    /// The narrowest the words of Next may be: the longest word of the field's name, or "Next" above it, on one line.
-    private func widestWord(of name: String) -> CGFloat {
+    /// The narrowest the words may be: the longest word of the field's name, or the words above it, on one line.
+    private func widestWord(of name: String, top: String) -> CGFloat {
         max(
             Typography.metaStrong.widestWord(
                 of: WordFitLayout.words(of: name), at: dynamicTypeSize, legibilityWeight: legibilityWeight
             ),
-            Typography.footnote.widestWord(of: [nextWord], at: dynamicTypeSize, legibilityWeight: legibilityWeight)
+            Typography.footnote.widestWord(
+                of: WordFitLayout.words(of: top), at: dynamicTypeSize, legibilityWeight: legibilityWeight
+            )
         )
     }
 
@@ -139,7 +153,7 @@ struct VisitBottomBar: View {
         // The spinner is for her own finalize; a tap while a draft or a photo still saves waits for that save.
         .buttonLoading(isFinalizing)
         .accessibilityIdentifier("treatmentFlow.form.saveButton")
-        if leads {
+        if leftLeads {
             button.buttonStyle(.belloSecondary)
         } else {
             button.buttonStyle(.belloPrimary)

@@ -338,7 +338,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 
 | Component | Notes |
 |---|---|
-| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules; under `.controlSize(.large)`, which the treatment flow sets, the target around the capsule is 56 pt (`gloveTarget`); a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
+| `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloLink`, `.belloOnHero`, `.belloDestructive`, `.belloDestructiveConfirm`, `.belloAttention`, `.belloChip(selected:)`) | The one button style and the single owner of the button hierarchy (D107, BTN-1; see Buttons below): a `PrimitiveButtonStyle` that wraps the system's `.glassProminent` / `.glass` styles. Chips stay 44 pt capsules; under `.controlSize(.large)`, which the treatment flow sets, the target around the capsule is 56 pt (`gloveTarget`); a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room |
 | `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
 | `StatusChip` | 26 pt capsule and a word, as drawn (no dot); with Differentiate Without Color the status' symbol leads the word, and a style that is not a status (`leadsWithSymbol`: `StatusPalette.place`) always shows its symbol. Its tone follows the one table below ("Status tones", D140b) |
 | `SectionHeader` (D139a) | The one section title: `section` 18/600 `ink` (heading trait) and a `trailing` end, `.action` (a `.belloLink`, 44 pt without making the header taller, its identifier, optionally disabled), `.add` (the plus and "Add", D161), `.control` (a Filter menu) or `.note` (`footnote` `ink2`, an optional icon: "3 records", "🔒 Only you", a date); the title and its end share the line only while both fit whole, otherwise the end goes under the title (`LabelValueLayout`, ROW-1); a `.control` stays on the title's first line and the title wraps beside it, except at the accessibility sizes (D171). `placement` `.page` (24 pt above, 12 below) or `.inline` (spaced by its stack, a card or a native list's section header). With `opening` the title itself is a button with a chevron (a visit over its photos). Every section title of every screen is this view (rule 11) |
@@ -360,7 +360,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `InlineNotice` | Level 3 only (D125): `.safety` (coral) and `.warning` (amber); `.info` (slate, with an icon for what it is about: the client, a document, a copy, the clock; D147) is for the client areas and the forms, `.done` (sage, a check) for what she has just kept and stays on screen (7E). One size, the small one (title `metaStrong`, message `meta`, `Spacing.row` padding, 15 pt icon; `isCompact` is gone). At the accessibility text sizes the icon sits above the title, so the words keep the card's width and never break inside a word (SNAP-1). It can hold one short underlined link under the words (`Action`: "See in About Marina"), in its own color, 44 pt tall, read as its own element |
 | `FormNotice` (`Screens/Forms/Components`) | An `InlineNotice` with the one way out as a link inside the box; used by every forms notice |
 | `AddLinkButton` | "+ Add …" centered under a card, 44 pt tall: what adds one more of what the card lists |
-| `RowWithEnd` | A row with an action at its end (Use, Restore, Change); the action goes under the words when both don't fit, so no word breaks |
+| `RowWithEnd` | A row with an action at its end (Use, Restore, Change, the Saved step's small "Completed"); the action goes under the words when both don't fit, so no word breaks |
+| `ValueDisclosure` | A short row that opens its own list in place: the name in bold, the answer under it, the system chevron (native `DisclosureGroup`). The rows under a visit's Reaction (board 15) |
 | Notice levels (D125) | Every notice has a level: 1, a status line with no box (icon + `ink2`, the icon carries the tone); 2, an action line (dot, words, the action word, the whole row a button; several fold into "N notices"); 3, a card (`InlineNotice`/`ErrorNotice`, smaller, coral only for safety) for what blocks or is risky. One notice per place, the most serious first; gone when resolved. Each notice's level: `docs/plans/notice-levels.md`. The booking site uses the same levels (`StatusLine`, `Notice`, `pickNotice`) |
 | `IconBesideText` | A card's icon tile beside its words, above them at the accessibility text sizes (the `InlineNotice` rule for cards that are not notices): Home's offers (`HomeOfferCard`, SNAP-1) |
 | `WarningBadge` (`.warningBadge(_:isShown:diameter:)`) | A 22 pt amber disc with an icon on a round picture's outer edge at its bottom corner (like an iOS badge), ringed in `bg`; only the ring overlaps the circle, so it never covers initials or a face (HOME-3, `WarningBadgeTests`); grows with the text up to xxxLarge. Home's avatar while iCloud is full (D123). Hidden from VoiceOver; the view carrying it says the same in its value |
@@ -445,7 +446,7 @@ Fewer, quieter, by priority, one at a time, where it matters, gone when resolved
 
 | Level | Component | When |
 |---|---|---|
-| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`amberText` for what is still to fill in, `coralText` when something failed, `sageText` when something just worked); a spinner while it runs; an optional title (`footnoteStrong` `ink`) above the words for an explanation that used to be a titled card (D125, like the booking site's). "Not saved" with Try again (`VisitNotSavedLine`), offline (`SyncNoticeLine`), "Starting hours" |
+| 1 | `StatusLine` (`Components/Notices`) | A state that needs nothing from her: a small icon and one line, no box, `footnote` `ink2` (`amberText` for what is still to fill in, `coralText` when something failed, `sageText` when something just worked); a spinner while it runs; an optional title (`footnoteStrong` `ink`) above the words for an explanation that used to be a titled card (D125, like the booking site's). offline (`SyncNoticeLine`), "Starting hours" |
 | 2 | `ActionLine` | Something to look at that does not block her: one line, a colored dot (`NoticeTone`), a short action at the end ("View", `roseText`), the whole row the button, 44 pt, on `surface` with a hairline. "iCloud is full" in Quick access and More (`ICloudFullLine`), "2 new · answer and check-in" on the record (RECORD-1) |
 | 3 | `InlineNotice`, `ErrorNotice` (both the small size, D125) | Something that blocks, is at risk or failed: the tinted cards. Coral only for a client's safety; a save error sits next to the button that failed |
 | — | `NoticeStack` | Several notices in one place: the first (the caller orders by priority) and a quiet "3 notices" line that opens the rest ("Show less" closes). Tags' load and save errors use it. With `showsCountAtEnd` (Home, D162) the first notice and a round "+2" share one line, except at the accessibility sizes |
@@ -571,6 +572,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
 | Small | `.belloCompactSecondary`, `.belloCompactDestructive` | The same glass, 44 pt high, `metaStrong` words and a tighter side inset | Up to three short actions side by side in one row (a visit to close: Completed, No-show, Cancel), in a `FittingRow` that stacks them when a word does not fit |
 | 4. Confirmation | `.belloDestructiveConfirm` | Prominent glass in `destructiveFill` (the system red deepened so white reads on it), white label | Only the final in-body confirmation (Delete account's last step) |
+| 5. Attention | `.belloAttention` | Prominent glass tinted `amberBg`, `amberText` label | The one button that takes her to what still blocks the screen's action (the visit bar's "2 missing", board 16). It replaces the primary while that action waits, so orange and amber never show together |
 
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
   glass, and the label at 40% like every other level, since the measured label color would otherwise stay full ink). **Loading:** `.buttonLoading(isWorking)` puts a spinner in the label color inside the button, keeps its size
@@ -1899,13 +1901,18 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   filled when answered, orange on the open one, amber when needed. One row is open at a time (`VisitFieldEditor`):
   options as `OptionCheckList`, numbers with a stepper, products with amount and unit inside the product's words
   (`ProductDose`), words on a writing page with Previous and Next (`VisitWritingPage`; the allergy is there too). An empty
-  field offers "Last time: ... Use" (`LastTimeOffer`). "How it went" opens the reaction, how strong it was and the follow-up
-  (`VisitResultPanel`); "Come back in" has the intervals, a date and "No return". The bar (`VisitBottomBar` in
-  `FloatingDock`) says how many are filled and goes to the next empty field, then Finalize; what is missing is said in
-  amber words. Side by side the orange one is the wider; the field's name may take more lines, and the two stack before a
-  word would break. An option's check (`OptionCheckRow`) goes under its words when their longest one would break beside
-  it. The auto-save words stay under the title; a draft that was not saved takes a line with Try again
-  (`VisitNotSavedLine`). Closing with a draft asks Keep draft / Delete draft / Keep writing.
+  field offers "Last time: ... Use" (`LastTimeOffer`). "How it went" (`VisitResultPanel`): after Reaction, three short
+  rows (board 15, `ValueDisclosure`): What happened, Severity and, once there is a severity, Follow up (Tomorrow / Don't
+  follow up). Each row shows its answer under its name and opens its own list in place; one is open at a time, and the
+  first empty one opens by itself (`VisitReactionDetails`). "Come back in" has the intervals, a date and "No return".
+  The bar (`VisitBottomBar` in `FloatingDock`) says how many are filled and goes to the next empty field, then Finalize.
+  When she tries to finalize with required fields empty, the left side turns amber (`.belloAttention`) with the ring,
+  "2 missing" and the field's name, and Finalize stays gray until they are filled (board 16). Side by side the colored
+  one is the wider; the field's name may take more lines, and the two stack before a word would break. An option's check
+  (`OptionCheckRow`) goes under its words when their longest one would break beside it. The auto-save words stay under
+  the title; a draft that was not saved shows a toast pill with Try again just above the bar (`VisitNotSavedLine` on
+  `ToastPill`, board 19), so it stays in view while she scrolls. Closing with a draft asks Keep draft / Delete draft /
+  Keep writing.
 - **Dictate** (D163, R10): Listening, Organizing and Review on the same mist with the same floating bar; Review is a line
   and each answer is Use / Don't use as a list with a check (`ReviewRow`).
 - **Appointment** (D127, D166, the one screen about a booking), on the client's mist: the client's 60 pt face, name and
@@ -1948,8 +1955,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.
 - **Saved step** (D163, S1; before it: VISIT-1, W8): the seal, the title, service and client, "Editable until 16:00
-  tomorrow" (`SavedHeader`); the two photos (`SavedPhotos`); a booking still open as a card with "Mark as completed" and
-  its failure with Try again (`SavedBookingCard`); one line to remember (`RememberAlwaysCard`); "What's next" as a line of
+  tomorrow" (`SavedHeader`); the two photos (`SavedPhotos`); a booking still open as one line, "16:13 appointment ·
+  Still shows as booked", with the small "Completed" button of Home and Alerts at its end (`SavedBookingCard` on `RowWithEnd` + `.belloCompactSecondary`, board 24; VoiceOver
+  hears "Mark as completed") and its failure with Try again; one line to remember (`RememberAlwaysCard`); "What's next" as a line of
   steps (`SavedStepsLine`, `SavedStepRow`; order and current step from `SavedNextSteps`, done from `SavedProgress`): Book
   return, Send aftercare, Log a reaction, Remind me tomorrow, Create a post. The next step has the orange dot; a done one a
   check and what the app knows ("Booked", "Chat opened", "Saved"); a step that does not apply is not shown. The recap is

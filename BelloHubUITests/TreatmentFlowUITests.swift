@@ -203,8 +203,17 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(reaction.waitToExist(timeout: 5), "how it went did not open")
         app.scrollAboveBottomBar(reaction)
         reaction.tap()
-        // How strong it was and the follow up show right there (D163, R8).
-        XCTAssertTrue(app.buttons["visitForm.reaction.severity.mild"].waitToExist(timeout: 5), "no severity")
+        // What happened, how strong it was and the follow up are short rows right there, each opening its own list
+        // (D163, R8; board 15).
+        let severityRow = app.element("visitForm.reaction.severityRow")
+        XCTAssertTrue(severityRow.waitToExist(timeout: 5), "no severity row")
+        app.scrollAboveBottomBar(severityRow)
+        severityRow.tap()
+        let mild = app.buttons["visitForm.reaction.severity.mild"]
+        XCTAssertTrue(mild.waitToExist(timeout: 5), "the severity list did not open")
+        app.scrollAboveBottomBar(mild)
+        mild.tap()
+        XCTAssertTrue(app.element("visitForm.reaction.followUpRow").waitToExist(timeout: 5), "no follow up row")
         app.tapButton("treatmentFlow.form.saveButton")
 
         let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
