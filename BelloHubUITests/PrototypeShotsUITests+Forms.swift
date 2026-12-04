@@ -13,7 +13,7 @@ extension PrototypeShotsUITests {
             screen.settings("more.formsRow")
             screen.shot("FO-01", "forms.createButton")
             screen.tap("forms.createButton")
-            screen.shot("FO-03", "formsPro.notNow")
+            screen.shot("FO-03", "paywall.closeButton")
         }
         walk(Self.home + ["-uiPlan", "active"]) { screen in
             screen.settings("more.formsRow")

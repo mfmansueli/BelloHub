@@ -7,8 +7,8 @@
 import Foundation
 import Testing
 
-/// Plan (toasts.md S43, S44): a purchase and a restore are announced over their notice; a "Manage" sheet that could
-/// not open, which used to do nothing, is a problem toast.
+/// Plan (toasts.md S43, S44): a restore is announced over its notice; a purchase has its welcome instead (D178), so
+/// nothing else speaks; a "Manage" sheet that could not open, which used to do nothing, is a problem toast.
 @MainActor
 @Suite("PlanViewModel toasts")
 struct PlanToastTests {
@@ -17,22 +17,21 @@ struct PlanToastTests {
     ) async -> PlanViewModel {
         let service = makeSubscriptionService(provider: provider)
         await service.refreshState()
-        let viewModel = PlanViewModel(subscription: service, mode: .plan, toasts: probe.service)
+        let viewModel = PlanViewModel(subscription: service, door: .plan, toasts: probe.service)
         await viewModel.load()
         return viewModel
     }
 
-    @Test("A purchase announces the active plan with the success haptic and draws no pill")
-    func purchaseIsAnnounced() async {
+    @Test("A purchase opens the welcome and nothing else: no announcement, no pill")
+    func purchaseIsWelcomed() async {
         let probe = SettingsToastProbe()
         let viewModel = await makeViewModel(provider: FakeSubscriptionProvider(), probe: probe)
 
         await viewModel.buyAsync()
 
-        #expect(viewModel.notice == .purchased)
-        #expect(probe.spoken == [PlanViewModel.activeText])
+        #expect(viewModel.showsWelcome)
+        #expect(probe.spoken.isEmpty)
         #expect(probe.current == nil)
-        #expect(probe.service.hapticCue?.haptic == .success)
     }
 
     @Test("A restore that brings the plan back is announced; nothing to restore is not")

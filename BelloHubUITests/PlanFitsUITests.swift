@@ -67,7 +67,7 @@ final class PlanFitsUITests: XCTestCase {
             XCTAssertTrue(app.element("alerts.request.req-lara").waitToExist(timeout: 10), "the held request")
             app.scrollToAndTap(prefix: "alerts.request.req-lara")
             app.tapButton("bookingRequest.acceptButton")
-            XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "the paywall")
+            XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5), "the paywall")
             XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
             assertFits(app, "paywall \(locale)", insideSheet: true)
             keepScreenshot(app, named: "paywall-\(locale)")

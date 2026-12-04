@@ -59,7 +59,7 @@ extension PrototypeShotsUITests {
             screen.tap("clients.addButton")
             fillClient(screen)
             screen.tap("newClient.saveButton")
-            screen.shot("CL-10", "paywall.title")
+            screen.shot("CL-10", "plan.headline")
         }
     }
 

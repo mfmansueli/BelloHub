@@ -72,6 +72,7 @@ extension PrototypeShotsUITests {
             screen.shot("FO-77", "formSend.choose")
             screen.tap(prefix: "formSend.choice.B0A2D500")
             screen.tap("plan.buyButton", timeout: 15)
+            screen.tap("plan.welcome.continueButton", timeout: 10)
             _ = screen.app.buttons["plan.buyButton"].waitToVanish(timeout: 10)
             screen.shot("FO-78", "formSend.createLinkButton")
         }

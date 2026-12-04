@@ -47,70 +47,6 @@
    "تم استخدام %1$lld من %2$lld تسجيلات مجانية"
   ],
   [
-   "paywall.title",
-   "D42: headline of the paywall, shown when the professional tries to add the 11th client",
-   "You've used your 10 free registrations",
-   "Você usou seus 10 cadastros grátis",
-   "Utilizou os seus 10 registos gratuitos",
-   "Usaste tus 10 registros gratis",
-   "Has usado tus 10 registros gratuitos",
-   "Hai usato le tue 10 registrazioni gratuite",
-   "Vous avez utilisé vos 10 dossiers gratuits",
-   "Du hast deine 10 kostenlosen Registrierungen genutzt",
-   "10 ücretsiz kaydınızı kullandınız",
-   "Kamu sudah memakai 10 pendaftaran gratis",
-   "आपने अपने 10 मुफ़्त रजिस्ट्रेशन इस्तेमाल कर लिए हैं",
-   "اكتملت تسجيلاتك المجانية العشرة"
-  ],
-  [
-   "paywall.message",
-   "D42: what the paywall asks the professional to do",
-   "Choose a plan to keep adding new clients.",
-   "Escolha um plano para continuar cadastrando novos clientes.",
-   "Escolha um plano para continuar a registar novos clientes.",
-   "Elige un plan para seguir agregando clientes nuevos.",
-   "Elige un plan para seguir añadiendo clientes nuevos.",
-   "Scegli un piano per continuare ad aggiungere nuovi clienti.",
-   "Choisissez un abonnement pour continuer à ajouter de nouveaux clients.",
-   "Wähle ein Abo, um weiter neue Kundschaft hinzuzufügen.",
-   "Yeni müşteri eklemeye devam etmek için bir plan seçin.",
-   "Pilih paket untuk terus menambahkan klien baru.",
-   "नए क्लाइंट जोड़ते रहने के लिए एक प्लान चुनें।",
-   "لمتابعة إضافة عملاء جدد، يلزم اختيار خطة."
-  ],
-  [
-   "paywall.reassurance",
-   "D42: the promise that nothing existing is lost or locked",
-   "Your clients, appointments and records stay open and editable.",
-   "Seus clientes, agendamentos e fichas continuam disponíveis e editáveis.",
-   "Os seus clientes, marcações e fichas continuam disponíveis e editáveis.",
-   "Tus clientes, citas y fichas siguen disponibles y editables.",
-   "Tus clientes, citas y fichas siguen disponibles y editables.",
-   "Clienti, appuntamenti e schede restano disponibili e modificabili.",
-   "Vos clients, rendez-vous et dossiers restent accessibles et modifiables.",
-   "Deine Kundschaft, Termine und Akten bleiben verfügbar und bearbeitbar.",
-   "Müşterileriniz, randevularınız ve kayıtlarınız erişilebilir ve düzenlenebilir kalır.",
-   "Klien, janji temu, dan catatanmu tetap bisa dibuka dan diedit.",
-   "आपके क्लाइंट, अपॉइंटमेंट और रिकॉर्ड उपलब्ध रहते हैं और बदले जा सकते हैं।",
-   "يبقى عملاؤك ومواعيدك وسجلاتك متاحة وقابلة للتعديل."
-  ],
-  [
-   "plan.saving",
-   "D33/D42: badge on the yearly plan; the number is computed from the StoreKit prices",
-   "Save %lld%%",
-   "Economize %lld%%",
-   "Poupe %lld%%",
-   "Ahorra %lld%%",
-   "Ahorra %lld%%",
-   "Risparmia il %lld%%",
-   "Économisez %lld %%",
-   "Spare %lld %%",
-   "%%%lld tasarruf edin",
-   "Hemat %lld%%",
-   "%lld%% बचाएँ",
-   "وفّر %lld%%"
-  ],
-  [
    "plan.monthly",
    "D33: label of the monthly plan option",
    "Monthly",
@@ -129,7 +65,7 @@
   [
    "plan.yearly",
    "D33: label of the yearly plan option",
-   "Yearly",
+   "Annual",
    "Anual",
    "Anual",
    "Anual",
@@ -141,22 +77,6 @@
    "Tahunan",
    "वार्षिक",
    "سنوي"
-  ],
-  [
-   "plan.sameFeatures",
-   "Plan: one centered line under the Monthly and Yearly tiles; both options include the same features (D33).",
-   "Both include everything. Only billing differs.",
-   "Os dois incluem tudo. Só muda a cobrança.",
-   "Os dois incluem tudo. Só muda a faturação.",
-   "Los dos incluyen todo. Solo cambia el cobro.",
-   "Los dos incluyen todo. Solo cambia el cobro.",
-   "Entrambi includono tutto. Cambia solo l’addebito.",
-   "Même contenu. Seule la facturation change.",
-   "Gleicher Umfang, nur andere Abrechnung.",
-   "İkisi de her şeyi içerir, sadece ödeme farklı.",
-   "Isi keduanya sama. Hanya penagihannya berbeda.",
-   "दोनों में सब कुछ शामिल है। सिर्फ़ बिलिंग अलग है।",
-   "تشمل الخطتان كل شيء. يختلف الدفع فقط."
   ]
  ]
 }

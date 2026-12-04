@@ -430,19 +430,21 @@ Friction: Save in the toolbar on a long screen 🟡. 🔧 747c004: with changes 
 Copy issues: none found.
 
 ### 7.3 Plan and paywall  (Plan/, Shared/Registration/)
-Reached from: More, Plan; the paywall sheet from New client (Clients/Form/NewClientView.swift:74), Import (Clients/Import/ImportClientsFlowView.swift:38) and Booking request approval (Inbox/BookingRequest/BookingRequestContentView.swift:31).
-Purpose: choose, buy, restore or manage the one plan; at the 11th registration, unlock it.
-Next step shown: "Continue with <period>" (Plan/PlanContentView.swift:150) - ✅
+Reached from three doors (D178, `PlanDoor`): More, Plan; the paywall sheet from New client (Clients/Form/NewClientView.swift), Import (Clients/Import/ImportClientsFlowView.swift) and Booking request approval (Inbox/BookingRequest/BookingRequestContentView.swift); the forms (Forms/Sheets/FormsProSheet.swift).
+Purpose: choose, buy, restore or manage the one plan; at the 11th registration or a Pro form, unlock it.
+Next step shown: "Start Pro" (Plan/PlanContentView.swift) - ✅ 🔧 flow/plan-pro (D178)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Period choice (101) | selection | yes | ✅ | |
-| Continue with (150) | StoreKit purchase | yes | ✅ | |
-| Restore (161) | restore | yes | ✅ | Notices: restored / nothing to restore (224-225) |
-| Manage (146) | App Store subscriptions | yes | ✅ | |
-| Legal section (PlanLegalSection) | legal sheet | yes | ✅ | |
-| Paywall Close (Shared/Registration/PaywallSheet.swift) | back to the form | yes | 🔧 d939ba0, 0b3c3a1 | The sheet closes itself once a plan is active, so the save, import or approval goes on (ENTRY-ACCOUNT-06, SET-07) |
-| "x of 10 used" | New client, Import, Plan screen and More Plan row (Shared/Registration/RegistrationLimitNote.swift) | yes | 🔧 d939ba0 | Also on the Plan screen and the More Plan row while she has no plan (SET-07) |
-States: loading (107) ✅ · error + retry (74) ✅ · pending, failed notices (226-227) ✅.
+| Status line under "Bello Hub PRO" | none | yes | 🔧 D178 | One line per door: forms, limit used up, or her real count from More |
+| Annual / Monthly rows | selection | yes | 🔧 D178 | Annual first with "Save €29.89" from the store's own prices |
+| Start Pro | StoreKit purchase, then the welcome | yes | 🔧 D178 | The welcome shows once; Continue closes it (and the sheet) |
+| Restore | restore | yes | ✅ | Notices: restored / nothing to restore |
+| Manage subscription (member) | App Store subscriptions | yes | ✅ | In the member section under the card; Update payment in grace |
+| What Pro includes (member) | `PlanIncludedSheet` | yes | 🔧 D178 | |
+| Legal section (PlanLegalSection) | legal sheet | yes | ✅ | Trust line, links, then the billing paragraph |
+| Paywall Close (Shared/Registration/PaywallSheet.swift) | back to the form | yes | 🔧 d939ba0, 0b3c3a1 | The sheet closes itself once a plan is active (after the welcome when bought there), so the save, import or approval goes on (ENTRY-ACCOUNT-06, SET-07). No "Not now" (D178) |
+| "x of 10 used" | New client, Import, Plan status line and More Plan row (Shared/Registration/RegistrationLimitNote.swift) | yes | 🔧 d939ba0 | On the Plan screen it is the status line ("9 of 10 free registrations left", D178) |
+States: loading (skeleton rows) ✅ · error + retry ✅ · pending, failed notices ✅ · member card ✅ · welcome ✅.
 Copy issues: none found.
 
 ### 7.4 Notifications  (NotificationSettings/)

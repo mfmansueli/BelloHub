@@ -57,7 +57,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(
             name: "import-paywall", kind: .sheet,
             arguments: ["-uiSeed", "onboarded", "-uiContacts", "four", "-uiRegisteredClients", "8"],
-            reachesEdges: true, ready: "paywall.title"
+            reachesEdges: true, ready: "plan.headline"
         ) { app in
             app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.contacts")
@@ -108,7 +108,7 @@ extension SheetSurfaceAuditUITests {
             arguments: [
                 "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
             ],
-            reachesEdges: true, ready: "paywall.title"
+            reachesEdges: true, ready: "plan.headline"
         ) { app in
             app.openAlertsTab()
             app.scrollToAndTap(prefix: "alerts.request.req-lara")

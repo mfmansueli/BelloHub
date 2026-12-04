@@ -87,9 +87,9 @@ struct SnapshotHarnessTests {
     @Test("Catalog keys and catalog strings come in the cell's language")
     func localized() throws {
         let german = SnapshotConfiguration(localization: .de, theme: .light, typeSize: .large, screenWidth: 375)
-        let expected = SnapshotContext(configuration: german).string("plan.sameFeatures")
-        let english = SnapshotContext(configuration: Self.english).string("plan.sameFeatures")
-        let capture = draw(Text("plan.sameFeatures"), in: german)
+        let expected = SnapshotContext(configuration: german).string("plan.legal.billing")
+        let english = SnapshotContext(configuration: Self.english).string("plan.legal.billing")
+        let capture = draw(Text("plan.legal.billing"), in: german)
         #expect(try #require(capture.texts.first).string == expected)
         #expect(expected != english)
     }

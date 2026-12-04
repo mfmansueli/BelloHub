@@ -75,11 +75,12 @@ final class InboxUITests: XCTestCase {
         )
 
         app.tapButton("bookingRequest.acceptButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "Approve did not open the plan")
+        XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5), "Approve did not open the plan")
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")
-        // A plan bought here closes the paywall by itself (SET-07), and the approval goes on.
-        XCTAssertTrue(app.waitUntilGone(app.staticTexts["paywall.title"]), "the purchase did not close the paywall")
+        // The welcome to Pro shows once; Continue closes it and the paywall (SET-07), and the approval goes on.
+        app.tapButton("plan.welcome.continueButton")
+        XCTAssertTrue(app.waitUntilGone(app.staticTexts["plan.headline"]), "the purchase did not close the paywall")
 
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "Lara was not accepted")
         XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")

@@ -7,7 +7,7 @@ import XCTest
 
 /// What the Plan screen says when the store is not simply "plan" or "no plan" (`-uiPlan`, the scripted store): a
 /// purchase waiting for approval keeps saying so after the screen closes, a failed payment offers Update payment and no
-/// purchase, a refund says so and offers the plans again.
+/// purchase, a refund says so and offers the plans again, and a purchase shows the welcome once, then the member card.
 @MainActor
 final class PlanStatesUITests: XCTestCase {
     override func setUp() async throws {
@@ -52,6 +52,31 @@ final class PlanStatesUITests: XCTestCase {
         XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("plan.status").label.contains("refunded"), app.element("plan.status").label)
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
+    }
+
+    /// D178: a purchase opens the welcome over everything, once; Continue shows her member card with What Pro includes.
+    func testAPurchaseShowsTheWelcomeOnceThenTheMemberCard() {
+        let app = launch(plan: "none")
+        app.openSettingsRow("more.planRow")
+        let buy = app.buttons["plan.buyButton"]
+        XCTAssertTrue(buy.waitToExist(timeout: 5))
+        app.bringIntoView(buy)
+        buy.tap()
+
+        XCTAssertTrue(app.staticTexts["plan.welcome.title"].waitToExist(timeout: 5), "no welcome")
+        XCTAssertFalse(app.element("plan.notice").exists, "a second message beside the welcome")
+        app.tapButton("plan.welcome.continueButton")
+        XCTAssertTrue(app.staticTexts["plan.welcome.title"].waitToVanish(timeout: 5), "the welcome stayed")
+
+        let card = app.element("plan.status")
+        XCTAssertTrue(card.waitToExist(timeout: 5))
+        XCTAssertTrue(card.label.contains("Bello Hub Pro"), card.label)
+        XCTAssertTrue(app.buttons["plan.manageButton"].exists, "no Manage subscription")
+        app.bringIntoView(app.buttons["plan.includedButton"])
+        app.tapButton("plan.includedButton")
+        XCTAssertTrue(app.buttons["plan.included.closeButton"].waitToExist(timeout: 5), "What Pro includes")
+        app.tapButton("plan.included.closeButton")
+        XCTAssertFalse(app.staticTexts["plan.welcome.title"].exists, "the welcome came back")
     }
 
     // MARK: - Helpers

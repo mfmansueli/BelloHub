@@ -5,23 +5,31 @@
 
 import Foundation
 
-/// What the Plan screen (7.3) derives from the store's answer: the saving on the yearly plan (from the localized
-/// prices, D42), which period is highlighted, and the status line. Pure, so the arithmetic and the wording rules are
-/// tested without StoreKit.
+/// What the Plan screen derives from the store's answer: the saving on the yearly plan and a month of it (from the
+/// store's prices, D178), which period is highlighted, and which layout shows (the offer or her member card). Pure, so
+/// the arithmetic and the rules are tested without StoreKit.
 struct PlanPresentation: Equatable, Sendable {
     let offers: [PlanOffer]
     let state: SubscriptionState
 
-    /// The yearly saving in whole percent, when both prices are known and the yearly one is cheaper.
-    var savingsPercent: Int? {
-        guard let monthly = offers.first(where: { $0.period == .monthly }),
-              let yearly = offers.first(where: { $0.period == .yearly }) else { return nil }
-        return PlanSavings.annualSavingsPercent(monthlyPrice: monthly.price, yearlyPrice: yearly.price)
+    private var monthly: PlanOffer? { offers.first { $0.period == .monthly } }
+    private var yearly: PlanOffer? { offers.first { $0.period == .yearly } }
+
+    /// "€29.89": 12 monthly payments minus the yearly price, in the store's currency; nil when the yearly plan is not
+    /// cheaper.
+    var savingsText: String? {
+        guard let monthly, let yearly else { return nil }
+        return PlanSavings.annualSavingsText(monthly: monthly, yearly: yearly)
+    }
+
+    /// "€12.50": a month of the yearly plan, for the line under "Annual".
+    var yearlyPerMonthText: String? {
+        yearly.map(PlanSavings.monthlyEquivalentText)
     }
 
     /// The yearly plan is highlighted whenever it saves something; otherwise nothing is.
     var highlighted: PlanPeriod? {
-        savingsPercent == nil ? nil : .yearly
+        savingsText == nil ? nil : .yearly
     }
 
     /// The period a new buyer starts on: the highlighted one, else monthly.
@@ -29,21 +37,19 @@ struct PlanPresentation: Equatable, Sendable {
 
     var isActive: Bool { state.hasActivePlan }
 
-    /// The monthly and yearly cards: while she can subscribe, and while the store has not answered yet.
+    /// Her member card in place of the offer: a plan runs (also while Apple retries a payment with access kept).
+    var showsMember: Bool { state.hasActivePlan }
+
+    /// The monthly and yearly rows: while she can subscribe, and while the store has not answered yet.
     var showsChoice: Bool { state.canSubscribe || state == .unknown }
 
-    /// The main action is Manage subscription: a plan runs, or Apple retries her payment (fixed in her Apple Account,
-    /// not by buying again).
-    var managesSubscription: Bool { state.hasActivePlan || state == .paymentIssue }
+    /// Without access because Apple retries her payment: the main action is Update payment (in her Apple Account),
+    /// not buying again.
+    var managesSubscription: Bool { state == .paymentIssue }
 
-    /// The features every plan includes (D33: identical on both periods), in display order.
-    static let features: [String] = [
-        "plan.feature.unlimited", "plan.feature.booking", "plan.feature.followUps", "plan.feature.photos",
-        "plan.feature.records"
+    /// Everything Pro includes, for "What Pro includes" (D33: identical on both periods), in display order.
+    static let features: [LocalizedStringResource] = [
+        "plan.feature.unlimited", "plan.feature.forms", "plan.feature.booking", "plan.feature.followUps",
+        "plan.feature.photos", "plan.feature.records"
     ]
-
-    /// The same lines, after the one she came for when something that needs the plan opened it (`PlanIntro`).
-    static func features(leading feature: String?) -> [String] {
-        [feature].compactMap(\.self) + features
-    }
 }

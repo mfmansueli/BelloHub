@@ -32,9 +32,12 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
     private let stream: AsyncStream<Void>
     private let continuation: AsyncStream<Void>.Continuation
 
+    /// The euro as the App Store writes it for an English iPhone.
+    static let euro = Decimal.FormatStyle.Currency(code: "EUR").locale(Locale(identifier: "en_US"))
+
     static let standardOffers = [
-        PlanOffer(period: .monthly, displayPrice: "€14.99", price: Decimal(string: "14.99") ?? 0),
-        PlanOffer(period: .yearly, displayPrice: "€149.99", price: Decimal(string: "149.99") ?? 0)
+        PlanOffer(period: .monthly, displayPrice: "€14.99", price: Decimal(string: "14.99") ?? 0, priceFormat: euro),
+        PlanOffer(period: .yearly, displayPrice: "€149.99", price: Decimal(string: "149.99") ?? 0, priceFormat: euro)
     ]
 
     /// `state` is turned into the entitlement that proves it; `restoreOutcome == .purchased` makes a restore bring a

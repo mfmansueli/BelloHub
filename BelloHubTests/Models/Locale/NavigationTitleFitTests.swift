@@ -35,7 +35,7 @@ struct NavigationTitleFitTests {
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title", "formReview.title",
         "forms.page.links", "forms.page.title", "formAnswers.title", "forms.archived.title", "formTest.title",
         "formRemember.title", "formRemember.about", "formReview.points.title", "formReview.compare.sheetTitle",
-        "formSend.client.title",
+        "formSend.client.title", "plan.included.title",
         "visitForm.service", "visitForm.plan.title", "visitForm.dictate", "visitForm.navTitle",
         "appointment.title", "availability.breakSheet.addTitle", "availability.breakSheet.editTitle",
         "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",

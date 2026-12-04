@@ -26,7 +26,10 @@ struct StoreKitSubscriptionProvider: SubscriptionProviding {
         try await StoreKit.Product.products(for: products.all)
             .compactMap { product in
                 products.period(forProductID: product.id).map {
-                    PlanOffer(period: $0, displayPrice: product.displayPrice, price: product.price)
+                    PlanOffer(
+                        period: $0, displayPrice: product.displayPrice, price: product.price,
+                        priceFormat: product.priceFormatStyle
+                    )
                 }
             }
             .sorted { $0.period == .monthly && $1.period == .yearly }
@@ -107,7 +110,8 @@ struct StoreKitSubscriptionProvider: SubscriptionProviding {
             return StoreEntitlement(
                 productID: transaction.productID, renewal: Self.renewal(status.state),
                 expiresAt: transaction.expirationDate, revokedAt: transaction.revocationDate,
-                graceExpiresAt: renewal?.gracePeriodExpirationDate, willAutoRenew: renewal?.willAutoRenew ?? true
+                graceExpiresAt: renewal?.gracePeriodExpirationDate, willAutoRenew: renewal?.willAutoRenew ?? true,
+                startedAt: transaction.originalPurchaseDate
             )
         }
     }
@@ -125,7 +129,8 @@ struct StoreKitSubscriptionProvider: SubscriptionProviding {
             let isPast = transaction.expirationDate.map { $0 <= Date() } ?? false
             found.append(StoreEntitlement(
                 productID: transaction.productID, renewal: isPast ? .expired : .subscribed,
-                expiresAt: transaction.expirationDate, revokedAt: transaction.revocationDate
+                expiresAt: transaction.expirationDate, revokedAt: transaction.revocationDate,
+                startedAt: transaction.originalPurchaseDate
             ))
         }
         return found

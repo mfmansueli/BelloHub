@@ -32,6 +32,6 @@ struct FormsHostPresenter: ViewModifier {
                 }
             }
             .belloSheet(item: $host.tested) { form in FormTestView(form: form) }
-            .belloSheet(item: $host.proReason) { reason in FormsProSheet(reason: reason) }
+            .belloSheet(item: $host.proReason) { _ in FormsProSheet() }
     }
 }

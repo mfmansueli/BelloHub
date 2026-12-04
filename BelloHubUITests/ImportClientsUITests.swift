@@ -48,7 +48,7 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(app.element("importClients.result.blocked").label.contains("2"), "two are waiting for a plan")
 
         app.tapButton("importClients.result.seePlansButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5))
         app.tapButton("paywall.closeButton")
 
         app.tapButton("importClients.result.viewClientsButton")
