@@ -75,9 +75,12 @@ struct PublishAvailabilityPayloadTests {
         ])
     }
 
-    @Test("Her reminder time goes as a whole hour, the only unit the server knows", arguments: [
-        (18 * 60, 18), (19 * 60 + 30, 19), (0, 0), (23 * 60 + 59, 23), (-5, 0), (24 * 60, 23)
-    ])
+    /// Her reminder time in minutes from midnight, and the hour the server gets.
+    private static let reminderHours: [(minutes: Int, hour: Int)] = [
+        (1080, 18), (1170, 19), (0, 0), (1439, 23), (-5, 0), (1440, 23)
+    ]
+
+    @Test("Her reminder time goes as a whole hour, the only unit the server knows", arguments: reminderHours)
     func reminderHour(minutes: Int, hour: Int) {
         #expect(PublishPayloads.reminderHourLocal(minutes: minutes) == hour)
     }
