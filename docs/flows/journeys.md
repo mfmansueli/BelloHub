@@ -49,7 +49,7 @@ the Home card, the readiness rows).
 |---|---|---|---|---|
 | 1 | Web Bk-1..Bk-8 | the client books; e-mail with her personal link `/m/{token}` | ✅ | client-web.md |
 | 2 | Server → push → app sync | the visit lands in Calendar and Home; a new phone becomes a client (counts one registration, D42) | ✅ | |
-| 3 | (her approval, when it waits) | 2.10 Approve / Decline (asks first) / Suggest another time; a suggested time stays held with Send the link again; after an answer Open visit and Message | 🔧 0fbadc6d | HOME-04 🔧 4d594f43; a suggested time is kept until it expires and listed on Alerts (HOME-05) |
+| 3 | (her approval, when it waits) | 2.10 Approve / Decline (asks first) / Suggest another time; a suggested time stays held with Send the link again (straight to the person's WhatsApp chat, D179); after an answer Open visit and Message | 🔧 0fbadc6d | HOME-04 🔧 4d594f43; a suggested time is kept until it expires and listed on Alerts (HOME-05) |
 | 4 | Day before | the client gets the reminder e-mail (D62-4); she gets "Reminders ready" to send by WhatsApp herself | ✅ | WEB-13 🔧 c3f8385 |
 | 5 | Client: "Will you be there?" / running late | push to her, card in Booking activity with Reply for running late | ✅ | HOME-07 🔧 41c4c131 |
 | 6 | "Your next visit is about to start" | tap → Appointment (Before you start is its section, D127) | ✅ | daily-work.md 3.2 |

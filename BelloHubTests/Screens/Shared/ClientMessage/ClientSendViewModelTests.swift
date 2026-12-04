@@ -6,6 +6,7 @@
 @testable import BelloHub
 import Foundation
 import Testing
+import UIKit
 
 /// Sending to one client (D179): her chat opens with the text, the app she used is remembered, the share sheet is the
 /// way when there is no chat to open, and every send says how it left.

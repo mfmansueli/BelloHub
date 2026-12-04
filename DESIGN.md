@@ -395,7 +395,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing A child longer than the row wraps inside it (`wrapsLongChildren`, on unless a host turns it off). |
 | `.heroRaised(cornerRadius:)` | A quiet chip or row on a hero: the lighter graphite with a 1 pt edge (`HeroPalette.raisedEdge`, 3:1 on every point of the hero). The client card's labels and its form-link row use it. |
-| `ClientLinkMessage` + `ClientLinkShareButton` (`Models/Messages`, `Screens/Shared/ClientMessage`) | A link to a client never goes alone: its sentence and the link are shared or copied as one text (booking link, form link, suggested time). "Copy link" of the booking page stays the bare address, because it goes into a bio. |
+| `ClientLinkMessage` + `ClientLinkShareButton` (`Models/Messages`, `Screens/Shared/ClientMessage`) | A link to a client never goes alone: its sentence and the link are shared or copied as one text (booking link, form link, suggested time). `ClientLinkShareButton` (the share sheet) is only for a link meant for anyone: her booking page (booking settings card, "Fill this day", Share link). "Copy link" of the booking page stays the bare address, because it goes into a bio. |
+| `ClientSendButton` / `ClientSendControls` + `ClientSendViewModel` (`Screens/Shared/ClientMessage`, rule `ClientSendPlan` in `Models/Messages`, D179) | The one way to send something to ONE client. The primary button opens her own chat with the text and link ready, so she only taps Send: "Open in WhatsApp", or "Send by SMS" when that is the app she used with this client last (remembered in `SendQueueService`) or her region's usual one. Under it, a link-style "Another way" menu: the other chat app and the share sheet (the screen's share words, e.g. "Share link"). With no number, or when neither chat app opened, the primary button is the share sheet; a failed chat is said in place (`StatusLine` "WhatsApp and Messages are not available"), never a surprise popup. Each send reports how it left (WhatsApp, SMS, another app, copied). Ids: the caller's main id, `<screen>.otherWay`, `.otherWay.whatsApp` / `.sms` / `.share`, `<screen>.chatsFailed`. Used by the form send (choose and link status) and the suggested time; "Send one by one" uses the same words and channel rule. |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
 | `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it when not; the same name in both, so it grows in place (Dynamic Type audit); the picker keeps it as its VoiceOver name; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
@@ -1428,8 +1429,10 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   number of a person who is not her client).
 - **2.10 BookingRequest, "Suggest another time"**: a tertiary button under the reason opens `SuggestTimeSheet` (graphical
   date and time picker in the business time zone, primary "Keep this time"); after the server held the time, an info
-  notice and a primary `ShareLink` "Send the link" with a ready message, in the place "Keep this time" had in the
-  `FloatingDock` (D170; Offer a time has the same bar, both on the brand mist). Identifiers `bookingRequest.suggestButton`,
+  notice and the primary send button (`SuggestionSendButton` on `ClientSendButton`, D179): "Open in WhatsApp" opens
+  the chat of the number the person typed, with the ready message and the link; "Another way" has SMS and the share
+  sheet. It sits where "Keep this time" was in the `FloatingDock` (D170; Offer a time has the same bar, both on the
+  brand mist). "Send the link again" on the request uses the same button. Identifiers `bookingRequest.suggestButton`,
   `bookingRequest.suggest.*`.
 - **"Cancels often" on 2.9 and 2.10** (`CancelsOftenBadge`): the client list's coral dot and words, under the person's
   details on the waitlist and inside the request's summary card.
@@ -2463,15 +2466,17 @@ One screen, native skeleton, the brand on top. From top to bottom:
 - **Choosing** (D163, F4): on the client's mist, one card with "To" and "Form", each with Change
   (`FormSendTargetCard`). From the record the form is a list instead (`FormSendRow`, `ChoiceMark`; a "Pro" pill with a
   lock; "Create new form" last). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
-  with no address until there is one), how long the link lasts, and the line that says who can read the answers. Share,
-  in the floating bar, makes the link and opens the share sheet in one touch; a link that was already open is only
+  with no address until there is one), how long the link lasts, and the line that says who can read the answers. The
+  send button in the floating bar ("Open in WhatsApp" / "Send by SMS", D179; "Share link" when she has no number)
+  makes the link and opens the client's chat with it in one touch; a link that was already open is only
   shown, so the same message never goes twice by itself. Offline the button is "Try again" and nothing is promised for
   later. A form she cannot send opens the Pro sheet, never a dead button.
 - **Link status** (D163, F4): the client's photo and serif name, the form and the state; the history as a line
   (`FormLinkStepsList` on `TimelineRow`: done in the forms color, what is waited for in orange, later hollow, ended
   quiet); the message with its address (no "https://", left-to-right in RTL, selectable) and Copy, over the line before
-  she sends it and under it after. Bottom: "Share link" / "Share again". The ⋯ menu has Copy, Share and "Turn off link"
-  (asks first). Expired is an empty state with "Create another link". After an answer or when turned off, "See answer"
+  she sends it and under it after. Bottom: the send button (`ClientSendControls`: her chat, "Another way" with the other
+  chat app and "Share link" / "Share again"). The history says "Shared on WhatsApp", "Shared by SMS", "Shared" or
+  "Copied". The ⋯ menu has Copy and "Turn off link" (asks first). Expired is an empty state with "Create another link". After an answer or when turned off, "See answer"
   and "Send another form". The footnote says Bello Hub cannot know if it was delivered or read.
 - **States:** loading (`ListLoadingView`), client gone (`EmptyState`), client not read (`EmptyState` with Try again,
   `formSend.failed`, never "gone"), her forms not read (`ErrorNotice` with Try again over the list, `formSend.formsError`),
