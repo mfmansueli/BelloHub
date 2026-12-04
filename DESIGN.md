@@ -280,14 +280,14 @@ of text inside one accessibility element (the plus of `AddRowLabel`, the icon of
 takes the text's `Typography` font instead and grows with the words at every size (w5-axf2; a row of words is never
 narrower than its icon, so nothing outgrows it).
 
-### Scroll edge (D152, D171)
+### Scroll edge (D152)
 
-Nothing at the top while a page is at its top. Once content goes under the navigation bar the system's hard edge hides
-it whole (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`; D171: the soft
-edge let faint copies of the record's buttons show through the thin bar) and the bar gets its veil (`BarVeil`,
-installed once): the page's own ground at 92 %, fading out under the title. The title stays readable over the dark
-hero cards (`BarVeilContrastTests`). The edge also covers a `safeAreaBar` under the bar (the record's pinned tabs). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
-screen sets a scroll edge or a bar background by hand.
+Nothing at the top while a page is at its top. Once content goes under the navigation bar it blurs away in the
+system's soft edge (`belloScrollEdge()`, set once in `RootView` and in `belloSheet` / `belloFullScreenCover`) and the
+bar gets its veil (`BarVeil`, installed once): the page's own ground at 92 %, fading out under the title. No box and no
+line (the hard edge of D139d had both), and the title stays readable over the dark hero cards
+(`BarVeilContrastTests`). A sheet with its own pinned `SheetHeader` uses `pinnedHeader`: the same edge and the same veil. No
+screen sets a scroll edge or a bar background by hand. On the client record the four tabs move into the bar once they scroll under it (a `safeAreaBar`, `RecordSectionsPin`, D171).
 
 ## Motion
 

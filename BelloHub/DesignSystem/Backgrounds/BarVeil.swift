@@ -7,9 +7,8 @@ import SwiftUI
 import UIKit
 
 /// The veil under every navigation bar (owner, 2026-12-03, D152): nothing while the page is at its top, and the page's
-/// own ground, fading out under the title, once content goes beneath it. Under it the system's top edge
-/// (`belloScrollEdge`, D171) hides what passes; the veil keeps the title readable over the dark hero cards, where the
-/// edge alone left black words on grey.
+/// own ground, fading out under the title, once content goes beneath it. With the soft scroll edge there is no box and
+/// no line, and the title stays readable over the dark hero cards, where the soft edge alone left black words on grey.
 ///
 /// Set once, through the bar's appearance: SwiftUI's `toolbarBackground` would have to be repeated on every screen.
 enum BarVeil {

@@ -10,7 +10,7 @@ confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (
 10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
 FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n),
 14 a phone number only as people write it (PhoneFormatter.shown), 15 one search (belloSearch, D151), 16 one bar (the
-scroll edge and the veil are set once in the design system, D152, D171), 17 a sheet's own header stays (pinnedHeader, D152),
+soft edge and the veil are set once in the design system, D152), 17 a sheet's own header stays (pinnedHeader, D152),
 18 the four large tab titles (inlineLarge, D153), 19 an icon tile names its area, never a color (D158),
 20 a row of a list of people only through PersonRow (D160), 21 registering or continuing a visit is Icon.register,
 never the pencil (D167), 22 a symbol only through Icon (D167)."""
@@ -318,7 +318,7 @@ def check(path, text):
     if not any(owner in str(rel) for owner in SEARCH_OWNERS):
         for match in re.finditer(r"\.searchable\(", code):
             yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: .searchable; use belloSearch"
-    # 16. One bar: the scroll edge and the veil under a title are set once (D152, D171); a screen that sets its own
+    # 16. One bar: the soft scroll edge and the veil under a title are set once (D152); a screen that sets its own
     #     looks different from the rest.
     if "BelloHub/DesignSystem/" not in str(rel):
         for match in re.finditer(BAR_SETTING, code):
