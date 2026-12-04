@@ -29,11 +29,9 @@ final class FormAnswerReviewUITests: XCTestCase {
         XCTAssertTrue(app.element("formReview.points").waitToExist(timeout: 5), "no sum of points")
         app.tapButton("formReview.points.close")
         // D163, F1: one page. Filter leaves only what changed, and the comparison's details are a row under the line.
-        app.tapButton("formReview.filter")
-        app.tapButton("formReview.filter.changed")
+        app.chooseFilter("formReview.filter.changed", at: 1, in: "formReview.filter")
         XCTAssertTrue(app.element("formReview.sameCount").waitToExist(timeout: 5), "only what changed says nothing")
-        app.tapButton("formReview.filter")
-        app.tapButton("formReview.filter.all")
+        app.chooseFilter("formReview.filter.all", at: 0, in: "formReview.filter")
         XCTAssertTrue(app.element("formReview.sameCount").waitToVanish(timeout: 5))
         XCTAssertTrue(app.scrollUntilExists(app.buttons["formReview.compareRow"]))
         app.tapButton("formReview.compareRow")

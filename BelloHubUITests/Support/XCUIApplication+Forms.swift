@@ -25,19 +25,25 @@ extension XCUIApplication {
         closeShareSheet()
     }
 
-    /// The system's share sheet: its close button, or a drag down where it has none. Nothing to do when it is not up.
+    /// The system's share sheet: its close button, a tap above it where it has none, or a drag down. Nothing to do when
+    /// it is not up.
     @MainActor
     func closeShareSheet() {
         let sheet = otherElements["ActivityListView"]
         let close = buttons["header.closeButton"]
         guard XCUIElement.poll(timeout: 10, { sheet.exists || close.exists }) else { return }
-        if close.exists, close.isHittable {
-            close.tap()
-        } else {
-            let top = sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02))
-            top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 600)))
+        // The sheet stops at half the screen and a drag is not always enough to put it away.
+        for attempt in 0..<3 where sheet.exists || close.exists {
+            if close.exists, close.isHittable {
+                close.tap()
+            } else if attempt == 0 {
+                coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+            } else {
+                let top = sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02))
+                top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 600)))
+            }
+            if sheet.waitToVanish(timeout: 4) { return }
         }
-        _ = sheet.waitToVanish(timeout: 5)
     }
 
     /// A link's menu, then "Turn off link".

@@ -75,6 +75,8 @@ final class FormPageUITests: XCTestCase {
         app.goBack()
         XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10))
         app.goBack()
+        // "Form archived" covers the last rows for a few seconds.
+        XCTAssertTrue(app.element("toast.message.done").waitToVanish(timeout: 12), "the notice stayed")
         app.scrollUntilHittable(app.buttons["forms.archivedLink"])
         app.tapButton("forms.archivedLink")
         let row = app.buttons.matching(Self.prefix("forms.archived.")).matching(Self.copy).firstMatch
