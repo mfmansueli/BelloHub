@@ -28,7 +28,7 @@ extension SheetSurfaceAuditUITests {
     } + [
         SheetSurfaceVisit(
             name: "push-client-profile", kind: .push, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
-            ready: "clientProfile.name"
+            reachesEdges: true, ready: "clientProfile.name"
         ) { app in
             openAna(app)
         },
@@ -43,7 +43,7 @@ extension SheetSurfaceAuditUITests {
         ) { _ in },
         SheetSurfaceVisit(
             name: "push-appointment", kind: .push, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
-            ready: "appointment.editButton"
+            reachesEdges: true, ready: "appointment.editButton"
         ) { app in
             app.tapButton("debugAppointments.upcoming")
         },
@@ -56,7 +56,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "push-follow-ups", kind: .push, arguments: ["-uiSeed", "onboarded", "-uiHome"],
-            ready: "followUps.screen"
+            reachesEdges: true, ready: "followUps.screen"
         ) { app in
             app.tapButton("home.today.reminders")
         }
