@@ -30,7 +30,7 @@ struct WelcomeView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background(Palette.bg)
+        .background { MistBackdrop() }
         .safeAreaInset(edge: .bottom) {
             WelcomeActions(appleSignIn: appleSignIn, offersPhone: offersPhone, onUsePhone: onUsePhone)
         }

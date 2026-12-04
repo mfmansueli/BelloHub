@@ -400,8 +400,8 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `.fieldBorder(focused:error:in:)` | The one input border (`DesignSystem/Styles/View+FieldBorder.swift`): every text field, note, sign-in field and field-shaped menu; focus recolors the border itself (owner, 2026-11-28) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
-| `GlowBackdrop` | The page color with an orange glow (`rose`) from the top leading corner (300 pt) and a faint warm one (`HeroPalette.glowSage`) from the top trailing corner (240 pt), peak 16 %. Only `ink`, `ink2` and `coralText` may sit on a glow (`BackdropContrastTests`); `roseText` links live lower, on the plain page color |
-| `MistBackdrop` (D164) | The page of a client record with no photo and of its empty parts: four soft clouds (orange, the client's two colors, teal) over `bg`, on closed paths of 40 to 56 s, resting after 60 s (`AmbientTimeline`). Under it `isOnMist` is true, and orange text uses `roseDeepText` (`MistContrastTests`) |
+| `FloatingDock` (D163 R5) | The bar that floats over a page on its own rounded surface, buttons where the screen's margins put them: the visit, the forms, and since D166 welcome, sign-in and the setup. Under it `isOnMist` is false |
+| `MistBackdrop` (D164) | The page of a client record with no photo and of its empty parts, Home, the visit and the forms, and since D166 More, Plan, welcome, sign-in, the setup and every `.centeredOnScreen()` state: four soft clouds (orange, the client's two colors, teal) over `bg`, on closed paths of 40 to 56 s, resting after 60 s (`AmbientTimeline`). Under it `isOnMist` is true, and orange text uses `roseDeepText` (`MistContrastTests`) |
 | `RoundActionRow` (D161 C4) | Up to four round 54 pt actions with a word under each, one of them orange; two of them stay together in the middle; from xxxLarge one per line, icon beside word |
 | `FilterMenu` (D161 H1, P1) | One native menu with the kinds of a list; its label names the chosen one |
 | `TimelineRow` + `TimelineDot` (D161 H1) | Day and month at the start, a 10 pt dot in the area's color on a line (coral for a reaction, `ink2` for nothing to do, hollow for no day), the words; one column at the accessibility sizes |
@@ -546,7 +546,7 @@ problem: `PhoneFailureText`, one owner; the number is never quoted.
 - **`ChoiceCard`** gained a leading icon tile (rose while chosen, neutral otherwise), a short trailing detail ("75 min", at the row's end; the check takes a place only while chosen), a `.checklist` layout (an empty ring that fills with the check, the words, and room for a control at the end; at accessibility sizes the words go under the ring; a word wider than the card steps its text size down, `DynamicTypeSize.stepsDown`, and never splits), and a `.tile` layout for grids (compact tile and check on top, the title in `metaStrong` wrapping between whole words, `WordFitLayout`). Selection: `surface` + `selectionInk` outline + `action` check (scales in with movement, fades otherwise), `Motion.ease(fade)`, `.sensoryFeedback(.selection)`; press shrink from `ChoicePressStyle`.
 - **`ChecklistRow`** + **`ReadinessChecklist`**: the readiness list of Ready and of Booking page (link, where you see clients, services, hours, WhatsApp on Ready). Built on `ListRowContent`: tile in its area's color (the chip says what is missing), title, value, note; under the words a `StatusChip` says how much the row matters until it is done (owner, 2026-11-28): "Required" (`StatusPalette.attention`, coral) only on what keeps the page offline (the link, a service), "Optional" (`completed`, grey) on the place and WhatsApp while not set, "Check" (`pending`, amber) on the suggested starter hours; the sage check and no chip when done; chevron when the row opens something. On Booking page the section is titled "Before going online", and its notice says "Add the required items to go online" until the link and a service are there, then "Ready to go online" (the hours may still say Check: they never block).
 - **`PhoneNumberField`** (`Screens/Shared/Fields/Phone/`; its own section, "Phone field"), **`RegionChoiceRow`** (the region row of Language and region), **`WorkplaceModeCards`**, **`WorkplaceAddressRow`** (a field-like search button, then the picked address with Change), **`ServiceAreaField`** (80 characters, the travel-time line), **`AddressSearchSheet`** (system `searchable` list, Cancel, empty and offline states), **`ProfessionChoiceGrid`**, **`LinkAddressField`** (Share your link and Ready's Change sheet).
-- Setup header: the system glass back button (`.glass`, circle, 44 pt) beside the progress over the four counted steps (About, Where, Profession, Services); Ready has a `SuccessSeal` above its title and no progress.
+- Setup: one mist behind every step (it stays while the steps slide), Continue and its line in the `FloatingDock` (D166). Steps done are `accent`. Header: the system glass back button (`.glass`, circle, 44 pt) beside the progress over the four counted steps (About, Where, Profession, Services); Ready has a `SuccessSeal` above its title and no progress.
 - Screens: 1.3a "Where do you see clients?" (new), Ready rewritten (checklist, no import, no tiles), 6.7b "Where you see clients" (cards on top; address, who sees it and the preview only for her place; the area only for home visits), 7.1b Account › Profession (cards, Save in the toolbar), Home first-day card (Put my page online in one tap with a saved link; otherwise "Choose your link…" and Open Booking page).
 - Screenshots: `OnboardingReviewUITests` (dark; `TEST_RUNNER_SCREENSHOT_LOCALES`, `TEST_RUNNER_SCREENSHOT_DIR`).
 
@@ -2213,8 +2213,8 @@ area: `AgendaToast` (Calendar, Appointment and its sheets, Visits to close), `Tr
   (`Icon.record`), Visit after visit with "Photos, what you did, the next follow-up." (`Icon.history`; it names the
   photos because on an iPhone SE the record steps aside), Today's calendar (`Icon.calendar`), Clients book themselves
   (`Icon.link`); titles `bodyStrong`, lines `footnote`. Sign in with Apple (`AppleSignInButton`, the screen's one
-  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are pinned under
-  them on `bg` (`WelcomeActions`).
+  primary) and "Use phone number instead" (`.belloSecondary`, only when the build can send a code) are in the floating bar
+  under them (`WelcomeActions` in `FloatingDock`), and the page is on the mist (D166).
 - **Fit (owner's rule):** at the default text size everything is on one plane, in all 14 localizations, with and
   without the phone button: on a 390 x 844 iPhone and taller the record shows; where it would push the rows off the
   screen (an iPhone SE, a mini) the record steps aside and the rest is centered, never the rows (`WelcomeFit` decides,
@@ -2375,6 +2375,8 @@ size, so nothing is cut. The editor follows light and dark; the post never does.
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty
 state, error with retry; precedence is one rule in `ScreenPhase`). An empty day on Home is an `EmptyState`.
+Every `.centeredOnScreen()` state floats on the mist (D166), once: a screen already on the mist keeps its own; the black
+camera and the storage screen stay without it. A sheet starts on its own page (`belloSheet` turns `isOnMist` off).
 When the empty, missing or error state is the whole screen it sits in `CenteredScreen` (2026-11-29, owner's Proposal A for
 the Clients tab): Clients (empty and error), Services' add-ons, products, tags, categories and choice lists, Alerts and
 Follow-ups with nothing to show (their notice or requests row stays on top), the waitlist with nobody waiting, block
@@ -2382,7 +2384,7 @@ list, Reschedule not found, booking and reschedule requests that are gone, the r
 "missing" and error states, the camera unavailable or denied, the storage screen, the photo viewers and the Calendar's day
 off with nothing booked (under the day header; its `EmptyState` uses the neutral artwork, a day off being neither good nor
 bad news, with "Book anyway" secondary and "Change working days" tertiary). Services keeps its
-empty state inline, above the add-ons and products rows. The Clients empty list offers "Add client" (primary), "Import
+empty state inline, above the add-ons and products rows, with the mist behind the screen while it is empty. The Clients empty list offers "Add client" (primary), "Import
 clients" (secondary, same width) with her term, then "Share your booking link"; while it is empty the toolbar shows only
 the +.
 The treatment flow, record history, incident and export define their own states (failed, missing, empty, saved). The Locked screen has an error state (`InlineNotice`): the face did not match, or this

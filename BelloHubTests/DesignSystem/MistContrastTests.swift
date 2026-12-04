@@ -94,10 +94,10 @@ struct MistContrastTests {
         }
     }
 
-    @Test("The arc of a count ring and the edge of a field stay visible on the worst frame", arguments: Appearance.all)
+    @Test("The arc of a count ring, the steps done and the edge of a field stay visible", arguments: Appearance.all)
     func shapes(appearance: Appearance) {
         let background = worst(meetings(), pair: nil, in: appearance)
-        for (name, color) in [("count ring", Palette.accent), ("field edge", Palette.fieldBorder)] {
+        for (name, color) in [("count ring and steps done", Palette.accent), ("field edge", Palette.fieldBorder)] {
             let ratio = ContrastRatio.between(UIColor(color).resolvedColor(with: appearance.traits), background)
             #expect(ratio >= 3, "\(name) in \(appearance.testDescription): \(ratio)")
         }

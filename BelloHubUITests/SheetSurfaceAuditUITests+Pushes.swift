@@ -6,6 +6,11 @@
 import XCTest
 
 extension SheetSurfaceAuditUITests {
+    /// Rows whose screen is on the mist: Plan, the forms, and the lists with nothing in them yet (D166).
+    private static let onMist: Set<String> = [
+        "more.planRow", "more.formsRow", "more.productsRow", "more.tagsRow", "more.personalizationRow"
+    ]
+
     /// Pushed screens that paint their own background under a scroll view or a bottom bar: the same strips would show
     /// there against the navigation container.
     static let pushes: [SheetSurfaceVisit] = [
@@ -15,7 +20,8 @@ extension SheetSurfaceAuditUITests {
         "more.tagsRow"
     ].map { row in
         SheetSurfaceVisit(
-            name: "push-" + row.replacingOccurrences(of: "more.", with: ""), kind: .push, ready: "BackButton"
+            name: "push-" + row.replacingOccurrences(of: "more.", with: ""), kind: .push,
+            reachesEdges: onMist.contains(row), ready: "BackButton"
         ) { app in
             app.openSettingsRow(row)
         }

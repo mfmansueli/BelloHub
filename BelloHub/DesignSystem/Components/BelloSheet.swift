@@ -23,7 +23,7 @@ extension View {
         isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
         sheet(isPresented: isPresented, onDismiss: onDismiss) {
-            content().presentationBackground(Palette.bg).belloScrollEdge()
+            content().onOwnPage()
         }
     }
 
@@ -31,7 +31,7 @@ extension View {
     func belloSheet<Item: Identifiable, Content: View>(
         item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View {
-        sheet(item: item, onDismiss: onDismiss) { content($0).presentationBackground(Palette.bg).belloScrollEdge() }
+        sheet(item: item, onDismiss: onDismiss) { content($0).onOwnPage() }
     }
 
     /// A full-screen cover on the app's background (`Palette.bg`).
@@ -39,7 +39,7 @@ extension View {
         isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
         fullScreenCover(isPresented: isPresented, onDismiss: onDismiss) {
-            content().presentationBackground(Palette.bg).belloScrollEdge()
+            content().onOwnPage()
         }
     }
 
@@ -48,7 +48,7 @@ extension View {
         item: Binding<Item?>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping (Item) -> Content
     ) -> some View {
         fullScreenCover(item: item, onDismiss: onDismiss) {
-            content($0).presentationBackground(Palette.bg).belloScrollEdge()
+            content($0).onOwnPage()
         }
     }
 
@@ -64,5 +64,12 @@ extension View {
         isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content
     ) -> some View {
         fullScreenCover(isPresented: isPresented, onDismiss: onDismiss, content: content)
+    }
+}
+
+private extension View {
+    /// The app's background, and no mist: what a sheet inherits from the screen under it says nothing about its page.
+    func onOwnPage() -> some View {
+        environment(\.isOnMist, false).presentationBackground(Palette.bg).belloScrollEdge()
     }
 }
