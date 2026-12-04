@@ -26,7 +26,7 @@ Next step shown: none by design (a settings index). Booking page row shows the p
 Taps from Home / appointment / client: 1 (tab).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Profile card (More/MoreView.swift:46) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
+| Her name with her face (`ProfileHeader`, D166: no card, "Open account" is spoken) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
 | Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | |
 | Products (117) | 6.4 Products | yes | ✅ | Also reachable from Services and Personalization |
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
@@ -151,7 +151,7 @@ Copy issues: `products.editor.shareHint` "Shows in their journey after a visit" 
 ### 6.7 Booking settings  (BookingSettings/)
 Reached from: More, Booking page; Integrations "Instagram bio link" (Integrations/IntegrationsContentView.swift:99).
 Purpose: put her page online, keep it right, and set how clients book.
-Next step shown: "Go online" on the link card while not live (Shared/BookingLink/BookingLinkCard.swift:59, 87-98); when live the card says "Online. Clients can book you with this link." - ✅
+Next step shown: "Go online" under the link while not live (Shared/BookingLink/BookingLinkHeader.swift, the one orange button); when live the line says "Online. Clients can book you with this link." - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -159,7 +159,7 @@ Taps from Home / appointment / client: 2.
 | Save error + Dismiss (83) | dismiss | yes | ✅ | |
 | PublishFailureNotice + Try again (87; Cards/PublishFailureNotice.swift:18-22) | retry publish | yes | ✅ | Says whether the page already online keeps working |
 | PublishBlockedNotice (91; Cards/PublishBlockedNotice.swift:18-23) + Services button | 6.1 | yes | 🔧 308dfd9 | |
-| Link card: Copy (BookingLinkCard.swift:61) | clipboard | yes | ✅ | |
+| Link: Copy (BookingLinkHeader.swift, D166: no card) | clipboard | yes | ✅ | |
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
 | Link card: Go online (87) | publish | yes | 🔧 1a7e010 | While no service is active, "Add a service" (to Services) takes its place (SET-16) |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |

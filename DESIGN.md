@@ -829,7 +829,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
-| 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
+| 2.5 More (on the mist, her name on top: `ProfileHeader`, D166) | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, help, account; no aiSettings row in v1, D83), `more.lockNowButton` (sign out moved to Account in S10) |
 | Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
@@ -887,7 +887,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Progress** is six segments (About to Record) instead of four.
 - **Ready** shows the booking link as "Ready once you go online": the link needs the server (S8). The import shortcut is
   hidden until the import screen exists (S4).
-- **Tabs** that have no data yet show an honest empty state without a button; **More** shows the profile card and the two
+- **Tabs** that have no data yet show an honest empty state without a button; **More** shows her name with her face and the two
   actions that work (Lock now, Sign out). Sign-out moves to Account in S10.
 - The prototype's custom permission dialogs are the system's own; the page before each one is ours.
 
@@ -988,7 +988,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   records and photos sync encrypted, the keys in her iCloud Keychain.
   iCloud full (HOME-2, D123) is no banner: Home's avatar carries an amber cloud `WarningBadge` on its outer edge, bottom
   corner (HOME-3; accessibility value
-  `syncNotice.iCloudFull`), and her profile card in Quick access and on More shows `ICloudFullLine` (Screens/Shared/
+  `syncNotice.iCloudFull`), and her name in Quick access and on More (`ProfileHeader`) shows `ICloudFullLine` (Screens/Shared/
   Sync: cloud, `syncNotice.iCloudFull`, chevron, amberText on amberBg, `home.quickAccess.iCloudFull` /
   `more.profileCard.iCloudFull`), which opens Privacy and security. Signed out is said in Privacy only (no daily
   warning on Home, D63). Rule: `ICloudSyncLines` (Screens/Shared/Sync/Support). `-uiSync full|syncing|offline|
@@ -1096,20 +1096,20 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Quick access (Home avatar)
 
 - Her avatar on Home is a button (44 pt at accessibility sizes, never hidden) that opens the **Quick access** sheet:
-  her profile card (avatar, name, profession · region, "Open account"; while iCloud is full the `ICloudFullLine` under
-  them, which opens Privacy and security, D123), the booking link card shared with the booking
-  page settings (`BookingLinkCard`: link, status, Copy and Share, or "Choose your address"), "Business" (booking page,
+  her name with her face (`ProfileHeader`, the same as on More, with no card: avatar, name in serif, profession · region,
+  arrow; VoiceOver says "Open account"; while iCloud is full the `ICloudFullLine` under them, which opens Privacy and
+  security, D123), the booking link shared with the booking page settings (`BookingLinkHeader`, with no card: link,
+  status, the next step as the one orange button, Copy and Share in gray; once online "View my page" is gray too), "Business" (booking page,
   services, availability, products, record fields), "Preferences" (plan, notifications, language and region), then
   Lock now and All settings. A row closes the sheet and opens the same screen on the More tab (`QuickAccessItem.path`),
   so each setting has one screen. The row subtitles come from `SettingsSubtitles`, shared with More.
-- Under the profile card (PHOTO-1), a list card with "Add photo" / "Change photo" (a system menu: Choose from library,
-  Take photo on the front camera) and, when she has a photo, "Remove photo". Her photo then shows in Home's avatar,
-  the quick access card, More and Account.
+- Her photo is changed by a tap on the circle (`EditablePhotoAvatar`). It then shows in Home's avatar, Quick access,
+  More and Account.
 
 ### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
 
 - **On her booking page (WEB-1, D109):** the booking page settings have a "Your photo" section with one switch, "Show my photo on my booking page" (`bookingSettings.photoSwitch`, on by default): her own avatar photo shows in the page's circles (96 pt hero, 44 pt headers, 32 pt confirmation) instead of her initials. A client's photo never goes there.
-- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's profile card, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
+- **Changing a photo (owner, 2026-11-28):** always a tap on the circle itself, through `EditablePhotoAvatar` (`Screens/Shared/Avatar`): Quick access, More's header, Account, the client record and Edit client. The menu: View photo and Crop photo (when there is one; one line in every language), Choose from library, Take photo, Remove photo. No badge, no separate row or note.
 - **Move and scale (PHOTO-2, 2026-11-28, `docs/agent-notes/w5-crop.md`, D112):** every new photo, from the library or the
   camera, and Crop photo on the one she has, opens one full-screen step before anything is saved, as in Contacts:
   the photo under a circle as large as the safe area allows (16 pt margins), the rest of the photo dimmed
