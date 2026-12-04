@@ -344,3 +344,21 @@ export async function noHorizontalScroll(page: Page): Promise<void> {
 export async function mainText(page: Page): Promise<string> {
   return (await page.locator('main').innerText()).replace(/\s+/g, ' ');
 }
+
+/**
+ * Shows a day with at least two free times. Late in the evening, today may have only one time left, so a test that
+ * picks the second time moves to the next free day instead of failing at night.
+ */
+export async function showDayWithTwoTimes(page: Page): Promise<void> {
+  const slots = page.locator('[data-testid^="slot-"]');
+  await expect(slots.first()).toBeVisible();
+  if ((await slots.count()) >= 2) return;
+  const days = page.locator('[data-state="free"]');
+  const total = await days.count();
+  for (let index = 0; index < total; index += 1) {
+    await days.nth(index).click();
+    await expect(slots.first()).toBeVisible();
+    if ((await slots.count()) >= 2) return;
+  }
+  throw new Error('no day in view has two free times');
+}
