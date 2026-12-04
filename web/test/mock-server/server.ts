@@ -244,6 +244,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       }
     });
   });
+  // Node closes a quiet connection after 5 seconds; a browser that sends at that very moment loses the request ("The
+  // network connection was lost", WebKit on a busy Mac). Longer than a whole test, so it never happens inside one.
+  server.keepAliveTimeout = 120_000;
   await new Promise<void>((done) => server.listen(port, '127.0.0.1', done));
   return {
     server,
