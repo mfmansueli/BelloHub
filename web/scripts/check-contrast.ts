@@ -12,6 +12,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { everyMix, readMist, type Mode } from './lib/mist';
 import {
   blend,
   contrastRatio,
@@ -22,7 +23,6 @@ import {
   type ColorToken,
 } from './lib/swift-tokens';
 
-type Mode = 'light' | 'dark' | 'lightIncreased' | 'darkIncreased';
 const MODES: readonly Mode[] = ['light', 'dark', 'lightIncreased', 'darkIncreased'];
 
 const palette = parseColors(readToken('Palette.swift'));
@@ -52,10 +52,10 @@ const PAIRS: readonly Pair[] = [
   { role: 'text', foreground: 'ink2', background: 'bg', why: 'secondary text on the page' },
   { role: 'text', foreground: 'ink2', background: 'surface', why: 'secondary text in cards' },
   { role: 'text', foreground: 'ink2', background: 'sunken', why: 'secondary text in wells' },
-  { role: 'text', foreground: 'onAction', background: 'action', why: 'primary button, checked checkbox, skip link, avatar' },
+  { role: 'text', foreground: 'onAction', background: 'action', why: 'primary button, skip link' },
   { role: 'text', foreground: 'selectionInk', background: 'selectionFill', why: 'selected chip, day, slot and date' },
   { role: 'text', foreground: 'roseText', background: 'bg', why: 'links and action text on the page' },
-  { role: 'text', foreground: 'roseText', background: 'surface', why: 'links in cards' },
+  { role: 'text', foreground: 'roseText', background: 'surface', why: 'links in cards; the check of a chosen option' },
   { role: 'text', foreground: 'roseDeepText', background: 'roseWash', why: '"next up" chip' },
   { role: 'text', foreground: 'roseDeepText', background: 'roseDeepWash', why: 'chip on a rose wash' },
   { role: 'text', foreground: 'sageText', background: 'sageWash', why: '"confirmed" chip, success text' },
@@ -79,7 +79,7 @@ const PAIRS: readonly Pair[] = [
   { role: 'ui', foreground: 'amberText', background: 'bg', why: 'level 1 status line icon, waiting or late (D125)' },
   { role: 'ui', foreground: 'amberText', background: 'surface', why: 'level 1 status line icon in a card or sheet (D125)' },
   { role: 'ui', foreground: 'sageText', background: 'bg', why: 'level 1 status line icon, done (D125)' },
-  { role: 'ui', foreground: 'selectionInk', background: 'surface', why: 'selected radio, option outline, chip and slot ring' },
+  { role: 'ui', foreground: 'selectionInk', background: 'surface', why: 'selected chip and slot ring' },
   { role: 'ui', foreground: 'selectionInk', background: 'bg', why: 'selected day ring on the page' },
   { role: 'ui', foreground: 'action', background: 'bg', why: 'filled progress segments; the brand mark "b" in the footer (D119)' },
   { role: 'ui', foreground: 'sage', background: 'bg', why: 'the brand mark relief in the footer (D119)' },
@@ -152,6 +152,31 @@ for (const [glow, alpha] of [['glowRose', roseGlow], ['glowSage', sageGlow]] as 
   const worst = blend(heroColor(glow), gradientStart, alpha);
   record('light', `hero ink on ${glow} peak`, 'hero text', contrastRatio(heroColor('ink'), worst), 4.5);
   record('light', `hero ink2 on ${glow} peak`, 'hero secondary text', contrastRatio(heroColor('ink2'), worst), 4.5);
+}
+
+// The mist (D164). Text and parts read on every color it can make, whatever the window and the moment: the number is
+// the worst of them. The brand mark's two colors keep the 3:1 of the page (a logotype, so also with Increase Contrast).
+const mist = readMist();
+const ON_MIST: readonly Pair[] = [
+  { role: 'text', foreground: 'ink', background: 'mist', why: 'titles on the mist' },
+  { role: 'text', foreground: 'ink2', background: 'mist', why: 'secondary text on the mist' },
+  { role: 'text', foreground: 'roseDeepText', background: 'mist', why: 'links on the mist (--link), and the focus ring' },
+  { role: 'text', foreground: 'coralText', background: 'mist', why: 'an error under a field' },
+  { role: 'ui', foreground: 'sageText', background: 'mist', why: 'status line icon, done' },
+  { role: 'ui', foreground: 'amberText', background: 'mist', why: 'status line icon, waiting' },
+  { role: 'ui', foreground: 'fieldBorder', background: 'mist', why: 'secondary button border' },
+];
+for (const mode of MODES) {
+  const ground = color('bg', mode);
+  const mixes = everyMix(mist, mode, ground);
+  const lowest = (foreground: string, colors: readonly string[]): number => Math.min(...colors.map((behind) => contrastRatio(foreground, behind)));
+  for (const pair of ON_MIST) {
+    const minimum = isIncreased(mode) ? (pair.role === 'ui' ? 4.5 : 7) : pair.role === 'ui' ? 3 : 4.5;
+    record(mode, `${kebab(pair.foreground)} on the mist's worst point`, pair.why, lowest(color(pair.foreground, mode), mixes), minimum);
+  }
+  for (const name of ['roseText', 'sage'] as const) {
+    record(mode, `brand mark ${kebab(name)} on the mist's worst point`, 'the mark in the footer', lowest(color(name, mode), mixes), 3);
+  }
 }
 
 // Static rule: the CSS may not set `color` to a token that is not for text (docs/08 section 2).

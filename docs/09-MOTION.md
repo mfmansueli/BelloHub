@@ -65,7 +65,8 @@ The graphite hero card carries two slow-moving glows and one sheen.
 Four soft round clouds (orange, the client's two colors, teal) drift over `Palette.bg`, each on its own closed path
 (`MistDrift`): 40 s for the orange one, and 48, 56 and 52 s for the others. It rests where it is after 60 s on screen
 (`Motion.ambientLimit`), and it is still with Reduce Motion, Low Power, the app inactive, UI tests and snapshots
-(`AmbientTimeline`). In Arabic the paths are mirrored.
+(`AmbientTimeline`). In Arabic the paths are mirrored. The booking site draws the same paths in CSS (first page and done
+pages): `gen-tokens.ts` writes the keyframes, each path runs 60 s and keeps its last place; still with Reduce Motion.
 
 ### 3.7c Empty state art (`EmptyArtDrift`, D161 E1): every `EmptyState`
 The shapes float there and back: the large circle in 7 s each way, the small one in 9 s, the tile in 8 s and the symbol in

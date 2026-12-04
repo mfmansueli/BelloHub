@@ -4,6 +4,7 @@ import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { Avatar, safePhoto } from '../../src/components/Layout';
+import { avatarPair } from '../../src/lib/avatarPair';
 
 // WEB-1 / D109: her own photo, published from the app as a small JPEG data URI, shows in the page's circles; without
 // one (or with anything that is not a small data image) the circle keeps her initials. The circle is decorative (her
@@ -29,7 +30,7 @@ afterEach(() => {
 
 function show(name: string, photo: string | undefined, size?: 'sm' | 'md' | 'lg'): HTMLElement {
   void act(() => {
-    render(<Avatar name={name} photo={photo} size={size} />, host);
+    render(<Avatar name={name} id="maria" photo={photo} size={size} />, host);
   });
   const circle = host.querySelector<HTMLElement>('.avatar');
   if (circle === null) throw new Error('no avatar');
@@ -56,6 +57,12 @@ describe('her photo on the booking page', () => {
     const circle = show('Maria Silva', undefined, 'lg');
     expect(circle.querySelector('img')).toBeNull();
     expect(circle.textContent).toBe('MS');
+  });
+
+  it('the initials sit on the gradient pair of her id, whatever her name (D159)', () => {
+    const pair = `avatar-${avatarPair('maria')}`;
+    expect(show('Maria Silva', undefined, 'lg').classList.contains(pair)).toBe(true);
+    expect(show('Estúdio Maria', undefined, 'sm').classList.contains(pair)).toBe(true);
   });
 
   it('anything but a small data image falls back to the initials', () => {

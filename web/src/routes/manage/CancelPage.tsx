@@ -75,7 +75,7 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
   if (done !== null) {
     const late = done.late;
     return (
-      <Screen>
+      <Screen mist>
         <div class="stack">
           <Seal />
           <Title>{late ? t('cl6.done.late', { name: pro.firstName }) : t('cl6.done.free')}</Title>

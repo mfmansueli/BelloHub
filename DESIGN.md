@@ -1355,6 +1355,20 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Cl-7**: the row is "Health form" (no "and consent", D55); the portfolio-photos row is a line to read, never a
   status (no server field for a client's choice, and the app enforces none, D143m): it says to tell the professional.
   No line of the page says that only the professional sees the photos.
+- **New look (part 4 of `docs/plans/new-look-everywhere.md`, D159, D160, D163, D164)**:
+  - Options are a list with a check (`OptionList`, `Option`): one card, a hairline between rows that starts at the words, the
+    check at the end edge in `--rose-text` and bold words only when chosen, no empty mark. Native radios and checkboxes; inside a
+    question's own card the list draws no second card. Choosing the chosen answer of a question again takes it back.
+    Yes or no, guests and where stay segmented (D108); running late stays chips (an action, not an answer).
+  - Initials sit on the app's eight gradient pairs, chosen by the page's address with the app's hash (`avatarPair`), with the
+    rim and shade of `AvatarPalette`; a photo fills the circle as before.
+  - Lists have the app's room (`PersonRowMetrics`); the separator starts after a picture or an icon.
+  - The mist (`Mist`, `Screen mist`): the app's four clouds behind Bk-1, the first page of a form link and the pages that end
+    something (Bk-8, Bk-10, sent form, check-in, cancelled, moved, booked again), never while she chooses or types. CSS only:
+    it drifts by transform and rests after 60 s; still with Reduce Motion, halved with more contrast, none in forced colours
+    or print, mirrored in Arabic. On it links, the focus ring and the brand mark's "b" turn deeper (`--rose-deep-text`,
+    `--rose-text`). `check-contrast.ts` measures every mix of the clouds: lowest text 4.5:1 or more, parts 3:1 or more.
+  - No area colors: a client sees one area only (D158).
 - **Motion**: colour fades of chips, buttons and options run only under `prefers-reduced-motion: no-preference`.
 - **Bk-6, the code does not come** (verify-fallback): under the lead line a tertiary "Change email" opens an inline
   e-mail field with "Send the code to this email" (primary, inline) and "Cancel" (tertiary); the code field hides while

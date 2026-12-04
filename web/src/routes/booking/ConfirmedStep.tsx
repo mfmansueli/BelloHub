@@ -85,7 +85,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
   const serviceNames = [result.serviceName, ...addOns.map((addOn) => addOn.name)];
 
   return (
-    <Screen>
+    <Screen mist>
       <div class="stack">
         <Seal tone="rose" />
         <Title>{t('bk8.title')}</Title>
@@ -112,7 +112,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
           </div>
         </div>
         <div class="row-flex mt-md">
-          <Avatar name={profile.displayName} photo={profile.photo} size="sm" />
+          <Avatar name={profile.displayName} id={profile.slug} photo={profile.photo} size="sm" />
           <div>
             <b class="strong">
               <bdi>{profile.displayName}</bdi>

@@ -41,6 +41,8 @@ Calendar and booking detail (the visit of D161's shape: cover line, round action
 | Mist (D164) | Yes, still or very slow, on the first page and on the done page; measured |
 | Deploy | Not now: waits for the owner |
 
+Built on `flow/site` (with N11); the result is in DESIGN.md, "Client web app".
+
 ## Words
 
 One copywriter pass, then one translator pass, over all the lists together, before the long tests: w8/left-app-strings.md, w8/left-web-strings.md, phone/app-strings.md, phone/web-strings.md, client-record-cover-strings.md, home-card-strings.md, register-forms-strings.md.

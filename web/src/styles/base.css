@@ -41,6 +41,8 @@
   --column: 560px;
   --lh: 1.45;
   --focus: var(--rose-text);
+  /* The accent of what she can tap; deeper on the mist (components.css). */
+  --link: var(--rose-text);
 }
 
 *,
@@ -160,7 +162,7 @@ bdi {
 }
 
 /* Headings: Fraunces for the Latin languages, the system fonts at weight 600 for Arabic and Hindi. */
-.title, .moment, .numeral {
+.title, .moment {
   font-family: var(--serif);
   font-weight: 500;
   letter-spacing: var(--display-tracking);
@@ -168,9 +170,8 @@ bdi {
 }
 .title { font-size: var(--fs-screen-title); }
 .moment { font-size: var(--fs-moment); font-variant-numeric: tabular-nums; }
-.numeral { font-size: var(--fs-numeral); font-variant-numeric: tabular-nums; }
-:lang(ar) .title, :lang(ar) .moment, :lang(ar) .numeral,
-:lang(hi) .title, :lang(hi) .moment, :lang(hi) .numeral {
+:lang(ar) .title, :lang(ar) .moment,
+:lang(hi) .title, :lang(hi) .moment {
   font-family: var(--sans-tall);
   font-weight: 600;
   letter-spacing: 0;
@@ -208,7 +209,6 @@ bdi {
 .center { text-align: center; }
 .mt-sm { margin-block-start: var(--space-sm); }
 .mt-md { margin-block-start: var(--space-md); }
-.mt-lg { margin-block-start: var(--space-lg); }
 .w-40 { inline-size: 40%; }
 .h-28 { block-size: 28px; }
 .row-flex { display: flex; align-items: center; gap: var(--space-row); }

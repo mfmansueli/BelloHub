@@ -8,6 +8,8 @@ import { useI18n, useT } from '../i18n';
 import { hasLegal } from '../legal';
 import { BrandMark, Icon } from './Icon';
 import { Link } from './Button';
+import { Mist } from './Mist';
+import { avatarPair } from '../lib/avatarPair';
 import { focusAfterNavigation, type Route } from '../app/router';
 
 export function initialsOf(name: string): string {
@@ -23,14 +25,17 @@ export function safePhoto(photo: string | undefined): string | undefined {
 
 interface AvatarProps {
   readonly name: string;
+  /** What never changes about the person (her page's slug): it chooses the colors behind the initials. */
+  readonly id: string;
   readonly photo?: string | undefined;
   readonly size?: 'sm' | 'md' | 'lg';
 }
 
-export function Avatar({ name, photo, size = 'md' }: AvatarProps): JSX.Element {
+export function Avatar({ name, id, photo, size = 'md' }: AvatarProps): JSX.Element {
   const safe = safePhoto(photo);
+  const sized = size === 'lg' ? ' avatar-lg' : size === 'sm' ? ' avatar-sm' : '';
   return (
-    <span class={`avatar${size === 'lg' ? ' avatar-lg' : size === 'sm' ? ' avatar-sm' : ''}`} aria-hidden="true">
+    <span class={`avatar avatar-${avatarPair(id)}${sized}`} aria-hidden="true">
       {safe === undefined ? initialsOf(name) : <img src={safe} alt="" width="96" height="96" />}
     </span>
   );
@@ -40,7 +45,7 @@ export function Avatar({ name, photo, size = 'md' }: AvatarProps): JSX.Element {
 export function ProHeader({ professional }: { professional: ProfessionalLite }): JSX.Element {
   return (
     <div class="brand-head">
-      <Avatar name={professional.displayName} photo={professional.photo} />
+      <Avatar name={professional.displayName} id={professional.slug} photo={professional.photo} />
       <bdi>{professional.displayName}</bdi>
     </div>
   );
@@ -94,6 +99,8 @@ interface ScreenProps {
   readonly help?: ComponentChildren;
   /** The brand line at the very end; pages with a help slot pass it here so it stays after the slot. */
   readonly footer?: boolean;
+  /** The page stands on the mist (D164): the first page and the pages that end something, no other. */
+  readonly mist?: boolean;
   /** Stagger the blocks in (docs/09 section 3.1). */
   readonly rise?: boolean;
 }
@@ -124,7 +131,7 @@ function useBarSize(barRef: RefObject<HTMLDivElement>, present: boolean): void {
   }, [barRef, present]);
 }
 
-export function Screen({ top, bar, barWaits = false, children, help, footer = false, rise = true }: ScreenProps): JSX.Element {
+export function Screen({ top, bar, barWaits = false, children, help, footer = false, mist = false, rise = true }: ScreenProps): JSX.Element {
   const t = useT();
   const barRef = useRef<HTMLDivElement>(null);
   const hasBar = bar !== undefined && bar !== null;
@@ -142,7 +149,8 @@ export function Screen({ top, bar, barWaits = false, children, help, footer = fa
     (document.getElementById('page-title') ?? document.getElementById('main'))?.focus({ preventScroll: true });
   }, []);
   return (
-    <div class="page route">
+    <div class={`page route${mist ? ' on-mist' : ''}`}>
+      {mist ? <Mist /> : null}
       {top}
       <main id="main" class={`content${rise ? ' rise' : ''}`} tabIndex={-1}>
         {children}

@@ -89,11 +89,11 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   );
 
   return (
-    <Screen bar={bar} help={noNumber ? <NoMessageNumber name={profile.firstName} /> : undefined} footer>
+    <Screen mist bar={bar} help={noNumber ? <NoMessageNumber name={profile.firstName} /> : undefined} footer>
       <LanguageChooser offered={profile.locales} />
 
       <div class="hero-head">
-        <Avatar name={profile.displayName} photo={profile.photo} size="lg" />
+        <Avatar name={profile.displayName} id={profile.slug} photo={profile.photo} size="lg" />
         <h1 ref={titleRef} id="page-title" class="title" tabIndex={-1}>
           <bdi>{identity.title}</bdi>
         </h1>
