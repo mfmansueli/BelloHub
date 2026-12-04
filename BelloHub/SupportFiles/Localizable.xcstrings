@@ -250652,91 +250652,91 @@
       }
     },
     "plan.benefit.booking" : {
-      "comment" : "Plan screen (D178): benefit line beside a blue agenda tile (the online booking page, where clients book themselves). One line of about 36 characters, no period.",
+      "comment" : "Plan screen (D178): benefit line beside a blue agenda tile (the online booking page, where clients book themselves, any hour). One line of about 32 characters, no period. Never promise results ('fills your agenda'): say what the page does.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مواعيد تمتلئ تلقائيًا"
+            "value" : "حجز عبر الإنترنت ليلًا ونهارًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Kalender, der sich von selbst füllt"
+            "value" : "Online-Buchungen rund um die Uhr"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A booking page that fills your agenda"
+            "value" : "Online booking, day and night"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A booking page that fills your agenda"
+            "value" : "Online booking, day and night"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una agenda que se llena sola"
+            "value" : "Reservas online, día y noche"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una agenda que se llena sola"
+            "value" : "Reservas en línea, día y noche"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una agenda que se llena sola"
+            "value" : "Reservas en línea, día y noche"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un agenda qui se remplit tout seul"
+            "value" : "Réservations en ligne, jour et nuit"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपने-आप भरने वाला कैलेंडर"
+            "value" : "दिन-रात ऑनलाइन बुकिंग"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agenda yang terisi sendiri"
+            "value" : "Pemesanan online, siang dan malam"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un'agenda che si riempie da sola"
+            "value" : "Prenotazioni online, giorno e notte"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agenda que se enche sozinha"
+            "value" : "Agendamento online, dia e noite"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma agenda que se preenche sozinha"
+            "value" : "Marcações online, dia e noite"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kendiliğinden dolan bir ajanda"
+            "value" : "7/24 online randevu"
           }
         }
       }
@@ -250754,7 +250754,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unbegrenzt viel Kundschaft"
+            "value" : "Kundschaft ohne Limit"
           }
         },
         "en" : {
@@ -250838,7 +250838,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بلا حد للعدد"
+            "value" : "إضافة أي عدد من العملاء"
           }
         },
         "de" : {
@@ -250880,7 +250880,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enregistrez-en autant que vous voulez"
+            "value" : "Ajoutez-en autant que vous voulez"
           }
         },
         "hi" : {
@@ -251012,91 +251012,91 @@
       }
     },
     "plan.benefit.forms.detail" : {
-      "comment" : "Welcome to Pro (D178): the quieter line under 'Your own forms'. One line of about 36 characters.",
+      "comment" : "Welcome to Pro (D178): the quieter line under 'Your own forms' (build a form from scratch or from a ready template). Must not repeat the title's words. One line of about 34 characters.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بطريقتك، مع قوالب جاهزة"
+            "value" : "من الصفر أو من قالب جاهز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wie du willst, mit fertigen Vorlagen"
+            "value" : "Neu oder aus einer Vorlage"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Made your way, with ready templates"
+            "value" : "From scratch or from a template"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Made your way, with ready templates"
+            "value" : "From scratch or from a template"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A tu medida, con plantillas listas"
+            "value" : "Desde cero o con una plantilla"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A tu manera, con plantillas listas"
+            "value" : "Desde cero o con una plantilla"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A tu manera, con plantillas listas"
+            "value" : "Desde cero o con una plantilla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À votre façon, avec des modèles prêts"
+            "value" : "De zéro ou à partir d'un modèle"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपने तरीके से, तैयार टेम्पलेट के साथ"
+            "value" : "शुरू से या टेम्पलेट से"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesuai keinginan, dengan templat siap pakai"
+            "value" : "Dari nol atau pakai templat"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Come vuoi tu, con modelli pronti"
+            "value" : "Da zero o partendo da un modello"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Do seu jeito, com modelos prontos"
+            "value" : "Do zero ou a partir de um modelo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À sua medida, com modelos prontos"
+            "value" : "Do zero ou a partir de um modelo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İstediğiniz gibi, hazır şablonlarla"
+            "value" : "Sıfırdan ya da hazır şablonla"
           }
         }
       }
@@ -252062,7 +252062,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isi Pro"
+            "value" : "Yang termasuk di Pro"
           }
         },
         "it" : {
@@ -252824,7 +252824,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne Bindung"
+            "value" : "Ohne Mindestlaufzeit"
           }
         },
         "en" : {
@@ -256238,49 +256238,49 @@
       }
     },
     "plan.start" : {
-      "comment" : "Plan screen (D178): the purchase button, the one primary action. Opens Apple's purchase sheet for the chosen period. At most about 22 characters.",
+      "comment" : "Plan screen (D178): the purchase button, the one primary action. Opens Apple's purchase sheet for the chosen period, which shows the price. A purchase verb, never a trial verb ('Start', 'Try'): Bello Hub has no free trial. At most about 22 characters.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بدء الاشتراك في Pro"
+            "value" : "الاشتراك في Pro"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pro starten"
+            "value" : "Pro holen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Pro"
+            "value" : "Get Pro"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start Pro"
+            "value" : "Get Pro"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empezar Pro"
+            "value" : "Hazte Pro"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empezar Pro"
+            "value" : "Hazte Pro"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Empezar Pro"
+            "value" : "Hazte Pro"
           }
         },
         "fr" : {
@@ -256292,37 +256292,37 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pro शुरू करें"
+            "value" : "Pro लें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mulai Pro"
+            "value" : "Langganan Pro"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inizia Pro"
+            "value" : "Passa a Pro"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Começar o Pro"
+            "value" : "Assinar o Pro"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Começar o Pro"
+            "value" : "Subscrever o Pro"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pro'yu başlat"
+            "value" : "Pro'ya geç"
           }
         }
       }
@@ -257186,7 +257186,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Annulable à tout moment · Facturé par Apple"
+            "value" : "Résiliable à tout moment · Facturé par Apple"
           }
         },
         "hi" : {
@@ -257204,7 +257204,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Annulli quando vuoi · Addebito tramite Apple"
+            "value" : "Disdici quando vuoi · Pagamento tramite Apple"
           }
         },
         "pt-BR" : {
@@ -257222,7 +257222,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İstediğiniz zaman iptal edin · Ücreti Apple alır"
+            "value" : "İstediğiniz an iptal · Ödeme Apple üzerinden"
           }
         }
       }
@@ -257546,7 +257546,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous êtes Pro"
+            "value" : "Vous voilà Pro"
           }
         },
         "hi" : {
