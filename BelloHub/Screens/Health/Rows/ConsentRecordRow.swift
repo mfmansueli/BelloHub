@@ -17,9 +17,7 @@ struct ConsentRecordRow: View {
 
     var body: some View {
         Button(action: action) {
-            ListRowContent(
-                title: Text(verbatim: record.displayLabel(kindTitle: text(record.kind.title))), accessories: [.chevron]
-            ) {
+            ListRowContent(title: Text(verbatim: title), titleWords: title, accessories: [.chevron]) {
                 IconTile(icon: .checkCircle, area: .forms)
             } details: {
                 Text(spoken: detail, locale: locale)
@@ -40,6 +38,8 @@ struct ConsentRecordRow: View {
     }
 
     // MARK: - Parts
+
+    private var title: String { record.displayLabel(kindTitle: text(record.kind.title)) }
 
     @ViewBuilder
     private var chip: some View {

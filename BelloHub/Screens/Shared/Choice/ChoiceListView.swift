@@ -23,7 +23,7 @@ struct ChoiceListView<ID: Hashable>: View {
     /// The row that clears a single choice ("No plan"); nil when a choice is required.
     var noneTitle: String?
     /// "New service": the caller opens its editor; what it creates comes back chosen.
-    var addTitle: LocalizedStringKey?
+    var addTitle: LocalizedStringResource?
     var onAdd: (() -> Void)?
     var emptyIcon = Icon.sparkle
     var emptyTitle: LocalizedStringKey = "choice.empty.title"

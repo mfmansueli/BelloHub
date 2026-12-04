@@ -21,7 +21,7 @@ struct TreatmentOptionList: View {
     let idPrefix: String
     /// The row that clears a single choice; nil for several.
     var noneTitle: String?
-    var addTitle: LocalizedStringKey = "treatmentFlow.choice.new"
+    var addTitle: LocalizedStringResource = "treatmentFlow.choice.new"
     /// The title of the add sheet ("Add to Areas").
     var addSheetTitle: Text?
     /// The name she added and whether to save it for reuse; nil leaves out "New …" (the review's edit).

@@ -9,11 +9,12 @@ import SwiftUI
 /// tap area. The caller wraps it in a `Button` and gives that the identifier. A screen that manages a list has Add in
 /// the list's header instead (`SectionHeader`, D167).
 struct AddRowLabel: View {
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     /// One line under the title, when the title alone does not say why.
     var detail: LocalizedStringKey?
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         arranged
@@ -45,10 +46,13 @@ struct AddRowLabel: View {
             .accessibilityHidden(true)
     }
 
-    /// Wraps between words instead of truncating (ROW-1).
+    /// Wraps between words instead of truncating (ROW-1), and gets smaller before a word of it breaks.
     private var words: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(title).font(Typography.bodyStrong)
+            WordFitTitle(
+                text: title.resolved(in: locale), fonts: [Typography.bodyStrong], color: Palette.roseText,
+                isHeader: false
+            )
             if let detail { Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2) }
         }
         .multilineTextAlignment(.leading)

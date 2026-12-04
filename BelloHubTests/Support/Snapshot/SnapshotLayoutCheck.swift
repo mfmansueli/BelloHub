@@ -58,7 +58,7 @@ enum SnapshotLayoutCheck {
         guard let word = text.string, text.lines.count == 1, !word.contains(where: \.isWhitespace) else { return false }
         return texts.contains { label in
             guard label.index < text.index, let string = label.string else { return false }
-            return abs(label.frame.minY - text.frame.minY) <= tolerance && label.frame.intersects(text.frame)
+            return abs(label.frame.minY - text.frame.minY) <= tolerance
                 && string.split(whereSeparator: \.isWhitespace).contains { $0 == word }
         }
     }
