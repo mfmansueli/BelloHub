@@ -366476,91 +366476,91 @@
       }
     },
     "visitForm.autosave.failed" : {
-      "comment" : "Visit form status line when the draft could not be saved (what she wrote is still on screen)",
+      "comment" : "Visit form: toast pill just above the bottom bar when the draft could not be saved, with Try again (treatmentFlow.retry); what she wrote is still on screen. Toast rule: at most 40 characters.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ بعد. ما كُتب لا يزال هنا."
+            "value" : "تعذّر حفظ المسودة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch nicht gespeichert. Was du geschrieben hast, ist noch da."
+            "value" : "Entwurf nicht gespeichert"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not saved yet. What you wrote is still here."
+            "value" : "Couldn't save the draft"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not saved yet. What you wrote is still here."
+            "value" : "Couldn't save the draft"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no se ha guardado. Lo que escribiste sigue aquí."
+            "value" : "No se ha podido guardar el borrador"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no se guardó. Lo que escribiste sigue aquí."
+            "value" : "No se pudo guardar el borrador"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no se guardó. Lo que escribiste sigue aquí."
+            "value" : "No se pudo guardar el borrador"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas encore enregistré. Ce que vous avez écrit est toujours là."
+            "value" : "Impossible d'enregistrer le brouillon"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी सहेजा नहीं गया। आपने जो लिखा, वह यहीं है।"
+            "value" : "ड्राफ़्ट सहेजा नहीं जा सका"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum tersimpan. Yang kamu tulis masih ada di sini."
+            "value" : "Draf tidak bisa disimpan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non ancora salvato. Quello che hai scritto è ancora qui."
+            "value" : "Impossibile salvare la bozza"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não foi salvo. O que você escreveu continua aqui."
+            "value" : "Não deu para guardar o rascunho"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não foi guardado. O que escreveu continua aqui."
+            "value" : "Não foi possível guardar o rascunho"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz kaydedilmedi. Yazdıklarınız burada duruyor."
+            "value" : "Taslak kaydedilemedi"
           }
         }
       }
@@ -371527,6 +371527,276 @@
         }
       }
     },
+    "visitForm.reaction.followUp.none" : {
+      "comment" : "Visit form, after Reaction: option of the Follow up row; no reminder and no 'To follow up' mark.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بلا متابعة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht nachfragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't follow up"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Don't follow up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hacer seguimiento"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No dar seguimiento"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No dar seguimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne pas reprendre contact"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉलो-अप नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak perlu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non ricontattare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não acompanhar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não acompanhar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Takip etme"
+          }
+        }
+      }
+    },
+    "visitForm.reaction.followUp.tomorrow" : {
+      "comment" : "Visit form, after Reaction: option of the Follow up row; a reminder to check on the client rings tomorrow.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غدًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Morgen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tomorrow"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tomorrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mañana"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mañana"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mañana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Demain"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Besok"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Domani"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amanhã"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Amanhã"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yarın"
+          }
+        }
+      }
+    },
+    "visitForm.reaction.followUpIn" : {
+      "comment" : "Visit form, after Reaction: title of a short row that opens a list (Tomorrow / Don't follow up); its choice shows under it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المتابعة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nachfragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow up"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Follow up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hacer seguimiento"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dar seguimiento"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dar seguimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prendre des nouvelles"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉलो-अप"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tindak lanjut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ricontattare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acompanhar em"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Acompanhar em"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Takip et"
+          }
+        }
+      }
+    },
     "visitForm.reaction.what" : {
       "comment" : "Title above the words of a reaction in the visit form.",
       "extractionState" : "manual",
@@ -373160,91 +373430,181 @@
       }
     },
     "visitForm.saved.bookingOpen" : {
-      "comment" : "Saved step: the appointment of this visit is still marked as booked; the Mark completed button (appointment.action.complete) follows.",
+      "comment" : "Saved step: one line under '16:00 appointment' saying the booking of this visit is still marked as booked; a small Complete button (visitForm.saved.completeShort) sits at the end of the line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُسجَّل هذا الموعد كمكتمل بعد."
+            "value" : "لا يزال يظهر كمحجوز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Termin ist noch nicht als abgeschlossen markiert."
+            "value" : "Noch als gebucht eingetragen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This appointment is not marked completed yet."
+            "value" : "Still shows as booked"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This appointment is not marked completed yet."
+            "value" : "Still shows as booked"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita aún no está marcada como completada."
+            "value" : "Todavía aparece como reservada"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita aún no está marcada como completada."
+            "value" : "Todavía aparece como agendada"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita aún no está marcada como completada."
+            "value" : "Todavía aparece como agendada"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce rendez-vous n’est pas encore marqué comme terminé."
+            "value" : "Toujours indiqué comme réservé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट अभी पूरा हुआ के रूप में दर्ज नहीं है।"
+            "value" : "अभी भी बुक दिख रही है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini belum ditandai selesai."
+            "value" : "Masih tercatat sebagai terjadwal"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo appuntamento non è ancora segnato come completato."
+            "value" : "Risulta ancora prenotato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este agendamento ainda não foi marcado como concluído."
+            "value" : "Ainda consta como agendado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta marcação ainda não está assinalada como concluída."
+            "value" : "Ainda consta como marcado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu henüz tamamlandı olarak işaretlenmedi."
+            "value" : "Hâlâ randevulu görünüyor"
+          }
+        }
+      }
+    },
+    "visitForm.saved.completeShort" : {
+      "comment" : "Saved step: small button at the end of the open booking's line; marks the booking completed. VoiceOver reads appointment.action.complete. Keep it one short word.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إكمال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abschließen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Complete"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Complete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Completar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Completar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Completar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terminer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पूरा करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selesaikan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Completa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Concluir"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Concluir"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tamamla"
           }
         }
       }
