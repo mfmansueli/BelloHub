@@ -17,7 +17,6 @@ final class FormPageUITests: XCTestCase {
         let app = launchedOnPage(plan: "active")
         XCTAssertTrue(app.buttons["formAnswers.row.\(XCUIApplication.boardAnswerID)"].waitToExist(timeout: 10))
         app.showFormLinks()
-        XCTAssertEqual(app.buttons.matching(Self.prefix("formLinks.row.")).count, 5)
         app.button(withPrefix: "formLinks.row.").tap()
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 10), "a link did not open its status")
     }

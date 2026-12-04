@@ -19,10 +19,23 @@ enum FormLinkMessage {
     }
 
     static func message(_ input: Input, localization: AppLocalization) -> ClientLinkMessage {
+        ClientLinkMessage(
+            sentence: sentence(
+                clientName: input.clientName, professionalName: input.professionalName, formTitle: input.formTitle,
+                isHealth: input.isHealth, localization: localization
+            ), url: input.link
+        )
+    }
+
+    /// The words alone, for the preview before the link exists.
+    static func sentence(
+        clientName: String, professionalName: String, formTitle: String, isHealth: Bool,
+        localization: AppLocalization
+    ) -> String {
         let isolate = { (text: String) in localization.isRightToLeft ? BidiIsolate.wrap(text) : text }
-        let client = isolate(first(input.clientName))
-        let sender = isolate(first(input.professionalName))
-        let sentence = input.isHealth
+        let client = isolate(first(clientName))
+        let sender = isolate(first(professionalName))
+        let sentence = isHealth
             ? LocalizedStringResource(
                 "formLink.message.health",
                 defaultValue: """
@@ -33,11 +46,11 @@ enum FormLinkMessage {
             : LocalizedStringResource(
                 "formLink.message.form",
                 defaultValue: """
-                Hi \(client)! This is \(sender), with a form for you to answer: “\(isolate(input.formTitle))”. It \
+                Hi \(client)! This is \(sender), with a form for you to answer: “\(isolate(formTitle))”. It \
                 opens in your browser, with nothing to install, and only I can read your answers:
                 """
             )
-        return ClientLinkMessage(sentence: sentence.resolved(in: localization.locale), url: input.link)
+        return sentence.resolved(in: localization.locale)
     }
 
     private static func first(_ name: String) -> String {

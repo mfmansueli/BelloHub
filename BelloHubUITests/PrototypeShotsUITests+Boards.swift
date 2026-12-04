@@ -104,6 +104,7 @@ extension PrototypeShotsUITests {
 
     func openFormLink(of name: String, _ screen: PrototypeWalk) -> Bool {
         let row = screen.app.button(prefix: "formLinks.row.", containing: name)
+        screen.app.scrollUntilHittable(row)
         return screen.tap(row, named: "the link of \(name)") && screen.waits("formLink.status")
     }
 

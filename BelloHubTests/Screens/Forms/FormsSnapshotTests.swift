@@ -134,14 +134,28 @@ struct FormsSnapshotTests {
             .state("an add link") { _ in
                 AddLinkButton(title: "formBuilder.addQuestion", identifier: "snapshot.add") {}
             }
-            .state("the marks of a link's history") { _ in
-                VStack(alignment: .leading) {
+            .state("the line of a link's history") { _ in
+                VStack(alignment: .leading, spacing: 0) {
                     ForEach([FormLinkStep.Mark.done, .current, .later, .stopped], id: \.self) { mark in
-                        HStack {
-                            FormLinkStepMark(mark: mark)
+                        TimelineRow(dot: mark.dot, isLast: mark == .stopped) {
                             Text("formLink.step.closed").fixedSize(horizontal: false, vertical: true)
                         }
                     }
+                }
+            }
+            .state("the form to send") { _ in
+                ListCard {
+                    FormSendTargetRow(
+                        label: "formSend.form", value: Self.longForm().title, details: "6", needsPro: true,
+                        identifier: "snapshot.form", hint: "formSend.form.change", action: {},
+                        leading: { IconTile(icon: .document, area: .forms) }
+                    )
+                }
+            }
+            .state("the message") { _ in
+                MessageBubble {
+                    Text("formLink.reused.message").font(Typography.callout)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .state("page not online") { _ in FormSendProblemNotice(problem: .pageNotOnline, onFix: { _ in }) }

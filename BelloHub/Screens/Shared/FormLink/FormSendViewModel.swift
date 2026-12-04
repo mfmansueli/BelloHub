@@ -281,6 +281,8 @@ final class FormSendViewModel {
         Task { await createLinkAsync() }
     }
 
+    /// Makes the link and opens the share sheet with it, in one touch (D163, F4). A link that was already open is only
+    /// shown: sharing at once could send the client the same message twice.
     func createLinkAsync() async {
         guard !isWorking, let clientID, let choice = selected else { return }
         if choice.needsPro {
@@ -295,6 +297,7 @@ final class FormSendViewModel {
             problem = nil
             show(made, reused: wasOpen)
             await loadAddressAsync()
+            if !wasOpen { share() }
         } catch {
             if error == .needsPro { showsPro = true } else { problem = Self.problem(for: error) }
         }

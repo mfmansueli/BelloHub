@@ -17,6 +17,36 @@ extension XCUIApplication {
         XCTAssertTrue(element("formPage.header").waitToExist(timeout: 10), "no form page", file: file, line: line)
     }
 
+    /// Share on the send sheet makes the link and opens the system's share sheet; closes it and waits for the status.
+    @MainActor
+    func createFormLink(file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("formSend.createLinkButton", file: file, line: line)
+        XCTAssertTrue(element("formLink.status").waitToExist(timeout: 15), "no link", file: file, line: line)
+        closeShareSheet()
+    }
+
+    /// The system's share sheet: its close button, or a drag down where it has none. Nothing to do when it is not up.
+    @MainActor
+    func closeShareSheet() {
+        let sheet = otherElements["ActivityListView"]
+        let close = buttons["header.closeButton"]
+        guard XCUIElement.poll(timeout: 10, { sheet.exists || close.exists }) else { return }
+        if close.exists, close.isHittable {
+            close.tap()
+        } else {
+            let top = sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02))
+            top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 600)))
+        }
+        _ = sheet.waitToVanish(timeout: 5)
+    }
+
+    /// A link's menu, then "Turn off link".
+    @MainActor
+    func askToTurnOffFormLink(file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("formLink.menu", file: file, line: line)
+        tapButton("formLink.cancelButton", file: file, line: line)
+    }
+
     /// On a form's page, shows its links on the line (D163, F3).
     @MainActor
     func showFormLinks(file: StaticString = #filePath, line: UInt = #line) {

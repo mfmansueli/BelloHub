@@ -16,10 +16,9 @@ struct FormLinkStepsList: View {
     var body: some View {
         let steps = viewModel.steps
         let next = steps.first(where: \.isAhead)
-        VStack(alignment: .leading, spacing: Spacing.md) {
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(steps) { step in
-                HStack(alignment: .top, spacing: Spacing.row) {
-                    FormLinkStepMark(mark: step.mark(isNext: step == next))
+                TimelineRow(dot: step.mark(isNext: step == next).dot, isLast: step == steps.last) {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(step.title).font(Typography.calloutStrong).foregroundStyle(Palette.ink)
                         Text(detail(of: step)).font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -40,9 +39,13 @@ struct FormLinkStepsList: View {
         case .notSent:
             return words("formLink.step.notSent.detail")
         case .waiting:
-            return String(localized: LocalizedStringResource(
+            let place = LocalizedStringResource(
                 "formLink.step.waiting.where", defaultValue: "The answer shows here and in \(firstName)'s record"
-            ).localized(in: locale))
+            ).resolved(in: locale)
+            guard let expiresAt = viewModel.link?.expiresAt else { return place }
+            let day = formatters.recentDate(expiresAt, now: viewModel.currentDate)
+            return LocalizedStringResource("formLinks.until", defaultValue: "Works until \(day)")
+                .resolved(in: locale) + " · " + place
         case .waitingToEnd:
             return String(localized: LocalizedStringResource(
                 "formLink.step.waitingToEnd.detail",

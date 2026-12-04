@@ -18,8 +18,8 @@ final class FormSendUITests: XCTestCase {
     func testCreateCopyAndTurnOffHealthFormLink() {
         let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures"])
         XCTAssertTrue(app.element("formSend.notice").exists)
-        app.tapButton("formSend.createLinkButton")
-        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+        XCTAssertTrue(app.element("formSend.message").exists, "the message shows before the link")
+        app.createFormLink()
         let url = app.staticTexts.matching(NSPredicate(format: "label CONTAINS '/f/'")).firstMatch
         XCTAssertTrue(url.waitToExist(timeout: 10), "the link's address shows in full")
         XCTAssertTrue(app.element("formLink.step.created").exists)
@@ -31,7 +31,7 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(app.element("formLink.step.copied").waitToExist(timeout: 10), "copying is its own step")
         XCTAssertFalse(app.element("formLink.step.shared").exists, "copying is not sharing")
 
-        app.tapButton("formLink.cancelButton")
+        app.askToTurnOffFormLink()
         app.tapButton("formLink.cancelConfirmButton")
         XCTAssertTrue(app.buttons["formLink.sendAnotherButton"].waitToExist(timeout: 10), "the ended link stays shown")
         app.tapButton("formLink.sendAnotherButton")
@@ -40,8 +40,7 @@ final class FormSendUITests: XCTestCase {
 
     func testALinkAlreadyOpenIsShownInsteadOfASecondOne() {
         let app = launchedOnChoice(arguments: ["-uiInbox", "fixtures"])
-        app.tapButton("formSend.createLinkButton")
-        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+        app.createFormLink()
         XCTAssertTrue(app.element("formLink.address").waitToExist(timeout: 10), "the address is not on screen")
         let address = app.element("formLink.address").label
         app.tapButton("formSend.closeButton")
@@ -78,8 +77,7 @@ final class FormSendUITests: XCTestCase {
         XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 10), "the client is not asked")
         app.tapButton("clientPicker.client.B0A2D500-0000-4000-8000-000000000001")
         XCTAssertTrue(app.element("formSend.chosenForm").waitToExist(timeout: 10), "the form is not the one chosen")
-        app.tapButton("formSend.createLinkButton")
-        XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 15))
+        app.createFormLink()
     }
 
     func testASwipeDownKeepsTheNoteSheIsWriting() {
@@ -90,7 +88,8 @@ final class FormSendUITests: XCTestCase {
         let row = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'formLinks.row.' AND label CONTAINS 'Marina Costa'"
         )).firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 10), "no answered link")
+        app.scrollUntilHittable(row)
+        XCTAssertTrue(row.exists, "no answered link")
         row.tap()
         app.tapButton("formLink.openAnswerButton")
         XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10), "no answer")

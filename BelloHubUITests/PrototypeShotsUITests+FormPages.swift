@@ -88,7 +88,7 @@ extension PrototypeShotsUITests {
                 _ = screen.app.element("formLink.status").waitToVanish(timeout: 5)
             }
             guard openFormLink(of: "Carla Souza", screen) else { return }
-            screen.tap("formLink.cancelButton")
+            screen.app.askToTurnOffFormLink()
             screen.shot("FO-46", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
             screen.shot("FO-47", "formLink.sendAnotherButton")
@@ -99,7 +99,7 @@ extension PrototypeShotsUITests {
         walkFormPage(["-uiFormFailure", "offline"]) { screen in
             screen.app.showFormLinks()
             guard openFormLink(of: "Carla Souza", screen) else { return }
-            screen.tap("formLink.cancelButton")
+            screen.app.askToTurnOffFormLink()
             screen.tap("formLink.cancelConfirmButton")
             screen.shot("FO-48", "formLink.endingNotice")
         }

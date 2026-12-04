@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The form to send: the one she came with as a single row, or one card with a row and its circle for each form (the
-/// one she just made first) and "Create new form" last.
+/// The forms to choose from: one card with a row and its circle for each (the one she just made first) and "Create new
+/// form" last.
 struct FormSendFormList: View {
     @Bindable var viewModel: FormSendViewModel
     let offersNewForm: Bool
@@ -25,14 +25,14 @@ struct FormSendFormList: View {
             )
                 .accessibilityIdentifier("formSend.empty")
         }
-        if viewModel.showsOnlySelected, let choice = viewModel.selected {
-            chosenForm(choice)
-        } else {
+        // One form chosen is a row of the card above (FormSendTargetCard).
+        if !viewModel.showsOnlySelected || viewModel.selected == nil {
             ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
                 if viewModel.hasNoMatch { noMatch }
                 ForEach(viewModel.visibleChoices) { choiceRow($0) }
                 if offersNewForm { createRow }
             }
+            .environment(\.isOnMist, false)
         }
     }
 
@@ -40,7 +40,8 @@ struct FormSendFormList: View {
         let isOn = viewModel.selectedID == choice.id
         return Button { viewModel.select(choice) } label: {
             FormSendRow(
-                title: title(of: choice), details: Text(details(of: choice)), wordIsTag: !choice.needsPro
+                title: title(of: choice), details: Text(verbatim: FormLinkWords.details(of: choice, locale: locale)),
+                wordIsTag: !choice.needsPro
             ) {
                 ChoiceMark(kind: .one, isOn: isOn, size: FormSendRowMetrics.mark)
             } word: {
@@ -64,27 +65,6 @@ struct FormSendFormList: View {
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("formSend.noMatch")
-    }
-
-    /// The form she came with, one row that opens the others.
-    private func chosenForm(_ choice: FormSendChoice) -> some View {
-        ListCard {
-            Button { viewModel.showAllForms() } label: {
-                ListRowContent(title: title(of: choice), accessories: [.chevron]) {
-                    IconTile(icon: .document, area: .forms)
-                } details: {
-                    Text(details(of: choice))
-                } badges: {
-                    if choice.needsPro { proBadge }
-                }
-                .padding(Spacing.md)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.belloRow)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint(Text("formSend.form.change"))
-            .accessibilityIdentifier("formSend.chosenForm")
-        }
     }
 
     /// "Create new form": the last row (Pro). It opens the builder, which comes back with the new form chosen.
@@ -116,18 +96,6 @@ struct FormSendFormList: View {
         return Text(verbatim: title)
     }
 
-    /// "Free · version 1" for the health form, "6 questions · version 3" for hers: two strings, so the count's plural
-    /// never depends on the version.
-    private func details(of choice: FormSendChoice) -> String {
-        let first = choice.target.isHealth
-            ? words("formSend.choice.free") : FormLinkWords.questions(choice.questionCount, locale: locale)
-        return first + " · " + FormLinkWords.version(choice.target.version, locale: locale)
-    }
-
     /// "Pro" with its lock: the tap asks for Pro.
     private var proBadge: LabelBadge { LabelBadge(text: Text("formSend.pro"), icon: .lock) }
-
-    private func words(_ resource: LocalizedStringResource) -> String {
-        String(localized: resource.localized(in: locale))
-    }
 }

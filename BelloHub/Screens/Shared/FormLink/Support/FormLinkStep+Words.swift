@@ -8,12 +8,22 @@ import Foundation
 /// How each step shows: its circle and its line. The detail under it needs the client and the clock, so it is the
 /// list's (`FormLinkStepsList`).
 extension FormLinkStep {
-    /// Done is a green check, what is waited for now an amber clock; what comes later or never came is neutral.
+    /// Done is filled in the forms' color, what is waited for now is the orange dot; what comes later is hollow and
+    /// what stopped is quiet.
     enum Mark {
         case done
         case current
         case later
         case stopped
+
+        var dot: TimelineDot {
+            switch self {
+            case .done: .area(.forms)
+            case .current: .open
+            case .later: .hollow
+            case .stopped: .quiet
+            }
+        }
     }
 
     func mark(isNext: Bool) -> Mark {

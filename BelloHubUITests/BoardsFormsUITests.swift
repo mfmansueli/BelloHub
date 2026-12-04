@@ -74,7 +74,7 @@ final class BoardsFormsUITests: XCTestCase {
             _ = app.element("formLink.status").waitToVanish(timeout: 5)
         }
         openLink(app, of: "Carla Souza")
-        app.tapButton("formLink.cancelButton")
+        app.askToTurnOffFormLink()
         shot(app, "3F", "formLink.cancelConfirmButton")
         app.tapButton("formLink.cancelConfirmButton")
         shot(app, "3H", "formLink.sendAnotherButton")
@@ -86,7 +86,7 @@ final class BoardsFormsUITests: XCTestCase {
         app.openBoardForm()
         app.showFormLinks()
         openLink(app, of: "Carla Souza")
-        app.tapButton("formLink.cancelButton")
+        app.askToTurnOffFormLink()
         app.tapButton("formLink.cancelConfirmButton")
         shot(app, "3G", "formLink.endingNotice")
     }

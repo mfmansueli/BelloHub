@@ -20,6 +20,15 @@ enum FormLinkWords {
         ).localized(in: locale))
     }
 
+    /// "Free · version 1" for the health form, "6 questions · version 3" for hers: two strings, so the count's plural
+    /// never depends on the version.
+    static func details(of choice: FormSendChoice, locale: Locale) -> String {
+        let first = choice.target.isHealth
+            ? LocalizedStringResource("formSend.choice.free").resolved(in: locale)
+            : questions(choice.questionCount, locale: locale)
+        return first + " · " + version(choice.target.version, locale: locale)
+    }
+
     /// The health form's name, or her title for her own form.
     static func title(of link: FormLink, locale: Locale) -> String {
         guard !link.target.isHealth else {

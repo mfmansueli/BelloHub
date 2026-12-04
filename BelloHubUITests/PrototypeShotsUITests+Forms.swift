@@ -61,11 +61,11 @@ extension PrototypeShotsUITests {
         walkProfile(["-uiInbox", "fixtures"]) { screen in
             openSend(screen)
             screen.shot("FO-12", "formSend.choice.health")
-            screen.tap("formSend.createLinkButton")
+            screen.app.createFormLink()
             screen.shot("FO-13", "formLink.status", timeout: 15)
             screen.tap("formLink.copyButton")
             screen.shot("FO-14", "formLink.step.copied")
-            screen.tap("formLink.cancelButton")
+            screen.app.askToTurnOffFormLink()
             screen.shot("FO-15", "formLink.cancelConfirmButton")
             screen.tap("formLink.cancelConfirmButton")
             _ = screen.app.buttons["formLink.cancelConfirmButton"].waitToVanish(timeout: 6)

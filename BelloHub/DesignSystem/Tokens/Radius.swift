@@ -20,6 +20,8 @@ enum Radius {
     /// One answer of a question (`AnswerOption`), and the square before an answer that may be one of several.
     static let option: CGFloat = 16
     static let tickBox: CGFloat = 6
+    /// The small corner of a message bubble.
+    static let bubbleTail: CGFloat = 6
     /// A visit block in the week grid, where a column is about 48 pt wide.
     static let block: CGFloat = 8
 
