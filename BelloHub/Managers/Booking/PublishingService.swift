@@ -37,8 +37,7 @@ final class PublishingService {
     @ObservationIgnored let repository: any BookingRepository
 
     @ObservationIgnored private let source: any PublishingSource
-    /// Her inbox key generations, for replacing the form key and for following a replacement made on another iPhone.
-    /// Nil in previews and in the publishing tests that do not look at the key.
+    /// Her inbox key generations (form key replacement, one replaced on another iPhone); nil in previews and tests.
     @ObservationIgnored private let keys: (any InboxKeyRotating)?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -105,7 +104,7 @@ final class PublishingService {
         listenTask = Task { [weak self, source] in
             for await _ in source.changes() {
                 guard !Task.isCancelled else { return }
-                self?.sourceDidChange()
+                self?.inputsDidChange()
             }
         }
     }
@@ -212,7 +211,8 @@ final class PublishingService {
 
     // MARK: - Changes
 
-    private func sourceDidChange() {
+    /// A vault change, or one outside it (her reminder hour, `NotificationSettingsService`): publishes a moment later.
+    func inputsDidChange() {
         guard wantsOnline else { return }
         debounceTask?.cancel()
         debounceTask = Task { [weak self, debounce, sleeper] in

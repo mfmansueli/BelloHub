@@ -27,4 +27,6 @@ struct PublishInputs: Equatable, Sendable {
     /// HER OWN avatar photo as the page's square JPEG (`PagePhotoReader`), read only while "Show my photo on my
     /// booking page" is on; nil when she has none. Never a client's photo: the reader takes only her profile's id.
     var ownPhotoJPEG: Data?
+    /// Her reminder time (`NotificationPrefs.reminderTimeMinutes`), kept in her notification prefs, not the vault.
+    var reminderTimeMinutes = NotificationPrefs.standard.reminderTimeMinutes
 }
