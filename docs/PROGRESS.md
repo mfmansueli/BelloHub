@@ -1,24 +1,15 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-04 01:35, the usage limit stopped the session).** The owner approved the new look (D158 to D168) and asked to build all of it. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
+**RESUME HERE (2026-12-04 06:50).** The owner approved the new look (D158 to D168), asked for all of it, and delegated every decision ("tome as decisoes vc"). **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
 | Work | Branch, worktree | State |
 |---|---|---|
-| **The branch to install from:** record, Home, register, forms, phones (12 defects fixed), opening, words of all of them (copy and native passes done) | **flow/fix, w6-post** | App type check rc 0, strings and lint pass. Its unit run (`test.sh fast`) was queued at 01:27: read build/logs |
-| Screen tests of flow/all (before the fixes) | w8-records, log test-Full-20261204-005524.log | 98 of 119 run at 01:31, 8 failed: BeforeVisitUITests first-visit chip and BookingStatusUITests undo of a cancel (cause not known yet), HomeUITests testTheStartsSit... (order of the card and the actions, not looked at), 2 after the sixth failure not read; fixed in flow/fix: ClientRecord Care/Return test, LaunchOpening (touches were lost in the fade), LayoutRoundChecks (circle on Account) |
-| New look parts 1 and 2 (icons, option lists, FilterMenu, Add in headers) | flow/look c424fc2f, w5-camera | Finished, no test run, not merged. 3 new words to review (products.section.yours, addOns.section.yours, quickReplies.section.yours) |
-| New look on the booking site | flow/site 797efc07 (also inside flow/areas), w8-onboarding | Finished, pictures seen, not merged in flow/fix. Run all vitest and Playwright. No deploy |
-| New look part 3, first half (calendar, booking, alerts, clients) | flow/areas, w8-onboarding | Only the map is written (12f78099, docs/plans/areas-map.md); no code yet. Follow-ups already follow the look; calendar grids stay |
-| New look part 3, second half (More, Plan, onboarding, sign-in, empty states) | not started | docs/plans/new-look-everywhere.md |
-| Yesterday's version, the fallback | flow/phone 614149bd, w6-photos | 150 tests passed, 4 failed (fixed in flow/fix only) |
+| **Everything, the branch to ship:** record, Home, register, forms, phones, opening, look parts 1-3, More/Plan/entry, accessibility (F2-01..03, V-01..04, D-01), new booking and health pages (D170), site fixes, walks, docs | **flow/areas eaca09de, w8-onboarding** (has flow/final, flow/sitefix merged) | Unit 5171 passed, 0 failed. Screens: 192 passed, 5 failed on the run before the last fixes; the 5 fixed (3 test-side, 2 long German words) and their classes rerun: 30 passed. **Installed on the three iPhones 2026-12-04 06:47** (15 Pro opened; 18 Pro Max and iago Lima installed, not opened: locked) |
+| Site | flow/sitefix (merged) | Playwright 604 passed, 48 skipped, 0 failed; vitest 3212. Not deployed (the prompts withhold it) |
+| Fallback | flow/fix 2b1e0167, w6-post | Installed 04:28, superseded |
 
-**Nothing is pushed or deployed.** On the three iPhones: ce012c99. The owner was promised a version on 2026-12-04 in the morning: **not installed yet.**
-**Next:** read the unit run of flow/fix and the 8 screen failures (export the pictures from w8-records build/results/test-Full-20261204-005416.xcresult) > fix > run those suites plus FormsUITests, FormPageUITests, FormSendUITests, FormAnswerReviewUITests, FormsReviewUITests, ProTestingUITests, AvatarFramingUITests on one simulator > install flow/fix on the three iPhones > look at the opening running > merge flow/look, flow/site, flow/areas > compare each new screen with its canvas > publish the prototype once > the long tests after the owner's ok > layout-tweaks and the pull request (the owner merges).
-**Tell the owner:** small words that differ from the approved drawing: "Agendar" / "Retorno agendado" (drawing: Marcar / Retorno marcado), "Atendimento sem registro / Registrar" (drawing: sem anotação / Anotar agora), "Só para ler" (drawing: Só para ver), "Conversa aberta" (drawing: Cuidados enviados).
-**The Mac:** 16 GB. One simulator per run while agents work.
-**Not measured:** the phone engine's time and the app's size on a real iPhone; web Playwright phone.spec.ts after the fixes.
-**Rows still open:** F13.1, F13.3, F13.8, F13.9, F13.10, M5; human only: F12.3, JA-A, JA-O.
-**Later, not with this delivery (the prompts withhold it):** deploy of the booking pages and of anything in firebase/.
-**Waiting for the owner:** what they see on the iPhones; the ok for the long tests; then turn the Face ID lock and Auto-Lock on again.
+Changes of this round: the snapshot check ignores the hidden words that measure a label (WordFitLayout); a row title she wrote shrinks before a word breaks at every size; an add row shrinks too; a button's icon goes above its words at the accessibility sizes (`IconAboveLabelStyle`).
+
+**Next:** (1) captures of the new look (`scripts/prototype.sh app`, then `prototype.sh test`), compare each new screen with its last approved canvas, tell the owner, publish the prototype once (artifact 2Jdm6pvEaSGNKZFTRDGZ57). (2) Wait for the owner's ok on the iPhones, then the long tests once (`test.sh full`, `audit`). (3) Docs: phone P10.1-P10.3, F13.1/3/8/9/10, M5, `check-prototype-rows.py --final`. (4) Fast-forward layout-tweaks, PR to main (owner merges). Deploy of web/firebase only with the owner (both prompts withhold it).
 <!-- /RESUME HERE -->
 
 # PROGRESS
