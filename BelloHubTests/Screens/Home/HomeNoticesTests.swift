@@ -25,6 +25,18 @@ struct HomeNoticesTests {
         #expect(notices == [.hoursFailed, .sync(.pageOutOfDate)])
     }
 
+    @Test("With the time zone, the page offer waits behind it, so Home shows one notice and +1 (IN-10)")
+    func pageBehindTimeZone() {
+        let notices = HomeNotices.ordered(sync: nil, hoursFailed: false, showsTimeZone: true, page: .needsLink)
+        #expect(notices == [.timeZone, .page(.needsLink)])
+    }
+
+    @Test("A page that failed to go online blocks, so it leads")
+    func failedPageLeads() {
+        let notices = HomeNotices.ordered(sync: .offline, hoursFailed: false, showsTimeZone: true, page: .failed)
+        #expect(notices == [.page(.failed), .timeZone, .sync(.offline)])
+    }
+
     @Test("Offline alone is the one line")
     func offlineAlone() {
         #expect(HomeNotices.ordered(sync: .waiting, hoursFailed: false, showsTimeZone: false) == [.sync(.waiting)])

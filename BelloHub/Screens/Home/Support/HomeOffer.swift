@@ -13,9 +13,11 @@ enum HomeOffer: Equatable, Sendable {
     case page(HomePageOffer.Step)
     case notifications
 
-    /// The page offer stands before the card: on the first day nothing brings a first online booking closer.
-    var isBeforeCard: Bool {
-        if case .page = self { true } else { false }
+    /// The page offer's step when this is the page offer. It stands in the one notice slot under the greeting
+    /// (`HomeNotices`), not in the day's list: on the first day nothing brings a first online booking closer, and
+    /// beside a time-zone line it was a second notice on Home (IN-10).
+    var pageStep: HomePageOffer.Step? {
+        if case .page(let step) = self { step } else { nil }
     }
 
     static func current(

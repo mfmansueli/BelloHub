@@ -451,7 +451,8 @@ Fewer, quieter, by priority, one at a time, where it matters, gone when resolved
 | — | `NoticePriority` / `NoticeCandidate` / `NoticeLevel` | The one ordering rule (D125): safety, then blocking or failed, then actions, then status lines; ties keep the place's order. Each place lists its candidates in a pure type in its `Support/` (`HomeNotices`, `CalendarNotice`, ...), tested |
 
 Where they stand (D125): Home has one line under the greeting (`home.notices`, `HomeNoticeLine`, "+2" at its end for the others: the time-zone row, hours that could
-not be read, a page out of date, then offline or changes waiting); Calendar one line under its header (the time-zone
+not be read, the page offer while her page is not online yet (first when it failed), a page out of date, then offline
+or changes waiting; IN-10: the page offer never stands as a second notice beside the time-zone row); Calendar one line under its header (the time-zone
 row, else the sync line; nothing while the day's error card shows). The booking page, share link, delete account,
 booking request, scheduling warnings and block-time result follow `docs/plans/notice-levels.md`. The next-step card
 ("Your booking page is not online yet", "Fill this day") is the screen's next step, not a notice: it does not count
@@ -567,6 +568,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 | 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
 | 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
+| Small | `.belloCompactSecondary`, `.belloCompactDestructive` | The same glass, 44 pt high, `metaStrong` words and a tighter side inset | Up to three short actions side by side in one row (a visit to close: Completed, No-show, Cancel), in a `FittingRow` that stacks them when a word does not fit |
 | 4. Confirmation | `.belloDestructiveConfirm` | Prominent glass in `destructiveFill` (the system red deepened so white reads on it), white label | Only the final in-body confirmation (Delete account's last step) |
 
 - **States.** Normal, pressed, focused and disabled are the system's own glass states (disabled: the system's dimmed
@@ -738,12 +740,12 @@ simulator's appearance switch does not reach apps.
 Home (D162) is on the mist (`MistBackdrop`, `isOnMist`), with no card around the page. From the top:
 
 1. `HomeHeader`: the greeting, the date, her avatar (Quick access; amber cloud badge while iCloud is full).
-2. `HomeNoticeLine`: one notice, the one that weighs most, "+2" for the others.
-3. The page offer, while her page is not online yet (`HomePageOffer`).
+2. `HomeNoticeLine`: one notice, the one that weighs most, "+2" for the others. The page offer, while her page is not
+   online yet (`HomePageOffer`, its `HomePageOfflineCard`), is one of these notices (IN-10), not a separate card.
 4. `HomeNextVisitCard`, the hero: "Next up · in 31 min", "Happening now", "Tomorrow, Friday" or the day; the time on its
-   own line (`moment`, 40 pt); face, name, service and length; chips only when something is not normal (not confirmed, at the client's)
+   own line (`moment`, 40 pt); face, name, service and length; chips only when something is not normal (not confirmed, cancelled, no-show, at the client's; `HomeVisitChips`: confirmed and completed say nothing)
    and "until 17:30" while it runs; allergies and sensitivities (`HomeNextVisitSummary`), and "Last time" with a bar in
-   the clients' color in the ten minutes before. The whole card opens the visit. At the accessibility sizes there is no
+   the clients' color until the visit starts (IN-31; it used to show only in the ten minutes before). The whole card opens the visit. At the accessibility sizes there is no
    card and no face: the words stand on the mist with a line under them. On a clear day, an `EmptyState`.
 5. `HomeActionRow`, on `RoundActionRow`: Open, Book, Register, Late. The order never changes; Open needs a visit, Late a
    visit of today whose client is in her list. Orange follows the moment (`HomePrimaryAction`): Open before, Register
@@ -755,8 +757,10 @@ Home (D162) is on the mist (`MistBackdrop`, `isOnMist`), with no card around the
 7. `HomeToSortSection`, "To sort out": one line by category, always in this order (`HomeToSort`): requests, time for the
    waiting list, visits to close, records to finish, visits left with Finish later, reminders, answers to see, people to
    reach out to, birthdays. Icon in the area's color, the count at the end. One visit to close opens in place
-   (`HomeVisitToCloseRow`, open at once when it is the only line); one record opens its form; several open Alerts there.
-8. One other offer (`HomeOffer`): new clients held or free registrations, else the page, else notifications. All are
+   (`HomeVisitToCloseRow`, open at once when it is the only line; its three small buttons Completed, No-show, Cancel sit
+   side by side, `VisitToCloseButtons`, shared with the Alerts card, and stack when a word does not fit); one record opens its form; several open Alerts there.
+8. One other offer (`HomeOffer`): new clients held or free registrations, else the page (drawn in the notice line, so
+   nothing here), else notifications. All are
    `HomeOfferCard`: tile, title, line, a `.belloLink` and, when there is a second choice, a `.belloQuietLink` (ink).
 9. `HomeWeekRow`, with a line above it and no card.
 
@@ -1683,8 +1687,10 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   requests kept apart in one labelled row that opens Alerts, one `FilterMenu` in the bar (D162; All, Reminders, After
   visits, Returns, Not back, Birthdays, each with its count), one `FollowUpRow` per client on the mist, under the family
   of her most urgent reason, with every reason (the plain sentence of `FollowUpReasonText`, the message state line once
-  she opened the chat, the main action, "I sent it" once a chat was opened, "Book" for returns
-  and not back, and a native menu with "Later (one week)" and "Dismiss"), a collapsible "Set aside" section with "Bring
+  she opened the chat, one main action button and a native ⋯ menu beside it, the same in every section (canvas
+  inicio-2026-12, IN-14): "I sent it" once a chat was opened, "Book" for returns and not back, "Open appointment" for
+  a reminder, "Finish closing" for a visit left with Finish later, and "Later (one week)" and "Dismiss"; a reaction
+  note has no menu (`FollowUpAction.hasMenu`)), a collapsible "Set aside" section with "Bring
   back", and a footer that says where the suggestions come from. 2.8 Win back is the queue on "Not back". Message
   states: "Ready to send", "Conversation opened … Opening WhatsApp does not confirm the message was sent.", "Marked
   as sent by you, …". Alerts (2.4) keeps requests, mailbox and the visit that starts soon, and replaces the reminders

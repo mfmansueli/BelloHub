@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The one offer of the moment (`HomeOffer`), with its card.
+/// The one offer of the moment (`HomeOffer`), with its card. The page offer is drawn in the notice slot under the
+/// greeting (`HomeNoticeLine`), so it draws nothing here.
 struct HomeOfferSection: View {
     /// What the cards open.
     struct Actions {
@@ -35,10 +36,8 @@ struct HomeOfferSection: View {
                     onDismiss: { viewModel.dismissRegistrationCard(card, now: now) }
                 )
             }
-        case .page(let step):
-            HomePageOfflineCard(
-                step: step, onGoOnline: viewModel.goOnline, onOpenBookingPage: actions.onOpenBookingPage
-            )
+        case .page:
+            EmptyView()
         case .notifications:
             HomeNotificationsCard(onTurnOn: viewModel.turnOnNotifications)
         }

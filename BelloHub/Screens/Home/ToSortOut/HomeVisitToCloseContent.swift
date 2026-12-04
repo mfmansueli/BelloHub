@@ -90,18 +90,10 @@ struct HomeVisitToCloseContent: View {
     }
 
     private var buttons: some View {
-        FittingRow(fillsWidth: true) {
-            Button { viewModel.complete(visit.id) } label: { Text("appointment.action.complete") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("\(identifier).complete")
-            Button { onNoShow(visit.id) } label: { Text("appointment.action.noShow") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("\(identifier).noShow")
-            // The first step: the cancel sheet the host opens asks before anything changes.
-            Button(role: .destructive) { onCancel(visit.id) } label: { Text("appointment.action.cancel") }
-                .buttonStyle(.belloDestructive)
-                .accessibilityIdentifier("\(identifier).cancel")
-        }
-        .disabled(viewModel.closingIDs.contains(visit.id))
+        VisitToCloseButtons(
+            identifier: identifier, isClosing: viewModel.closingIDs.contains(visit.id),
+            onComplete: { viewModel.complete(visit.id) }, onNoShow: { onNoShow(visit.id) },
+            onCancel: { onCancel(visit.id) }
+        )
     }
 }

@@ -17,6 +17,8 @@ final class BeforeVisitUITests: XCTestCase {
         let summary = app.element("home.next.summary")
         XCTAssertTrue(summary.waitToExist(timeout: 15), "no summary on Home")
         XCTAssertTrue(summary.label.contains("Fragrância"), summary.label)
+        // Her visit is 25 minutes away: what she wrote last time is on the card already (IN-31).
+        XCTAssertTrue(summary.label.contains("Leve ardência"), "no Last time on the card: \(summary.label)")
         summary.tap()
         let important = app.element("appointment.beforeVisit.important")
         XCTAssertTrue(important.waitToExist(timeout: 10), "no summary on the appointment")

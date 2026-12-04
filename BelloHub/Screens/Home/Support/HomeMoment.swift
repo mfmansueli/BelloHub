@@ -8,9 +8,6 @@ import Foundation
 /// Where the day stands, as Home's card and its actions need it: nothing ahead, a visit on another day, a visit today,
 /// or one under way. One reading of `AgendaDigest`, so the card and the actions never disagree. Pure.
 struct HomeMoment: Equatable, Sendable {
-    /// How long before a visit "Last time" joins its card.
-    static let lastTimeMinutes = 10
-
     var hasVisit = false
     var isToday = false
     var isInProgress = false
@@ -18,8 +15,9 @@ struct HomeMoment: Equatable, Sendable {
     /// Late is for a visit of today that still holds its time, of a client still in her list (JOURNEY-05).
     var canTellLate = false
 
-    /// Ten minutes before, she reads what she did last time; during the visit the card is short again.
-    var showsLastTime: Bool { isToday && !isInProgress && minutesUntil <= Self.lastTimeMinutes }
+    /// Before the visit the card says what she wrote last time (canvas inicio-2026-12, IN-31). It was only in the ten
+    /// minutes before, so on most looks at Home the card hid her notes; during the visit the card is short again.
+    var showsLastTime: Bool { hasVisit && !isInProgress }
 }
 
 extension HomeMoment {

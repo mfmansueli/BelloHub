@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// What to read before the visit on Home's card: allergies and sensitivities (always whole), what to remember, and, in
-/// the ten minutes before, the last time. It opens the visit, where the summary is whole. Draws nothing with nothing
+/// What to read before the visit on Home's card: allergies and sensitivities (always whole), what to remember, and,
+/// until the visit starts, the last time. It opens the visit, where the summary is whole. Draws nothing with nothing
 /// to say.
 struct HomeNextVisitSummary: View {
     let appointmentID: UUID

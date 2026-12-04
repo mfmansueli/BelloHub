@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// The body of Home (2.1, D162): the greeting over the mist and, under it, the notice that weighs most. Then the day:
-/// the page offer if any, the next visit (or the clear day), the round actions, the rest of today, everything that
-/// waits in one list, one other offer, and the week. The digest is rebuilt every minute (`TimelineView`), so "in 1 h 20
-/// min" and the visits that have already passed stay true while the screen is open. Book and Register are never
-/// missing, also while the day loads or fails.
+/// The body of Home (2.1, D162): the greeting over the mist and, under it, the one notice that weighs most (the page
+/// offer is one of them). Then the day: the next visit (or the clear day), the round actions, the rest of today,
+/// everything that waits in one list, one other offer, and the week. The digest is rebuilt every minute
+/// (`TimelineView`), so "in 1 h 20 min" and the visits that have already passed stay true while the screen is open.
+/// Book and Register are never missing, also while the day loads or fails.
 struct HomeContentView: View {
     @State private var viewModel: HomeViewModel
     private let settings: CalendarSettings
@@ -34,13 +34,15 @@ struct HomeContentView: View {
     var body: some View {
         ScrollView {
             TimelineView(.everyMinute) { context in
+                let offer = viewModel.offer(digest: viewModel.digest(now: context.date), now: context.date)
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     HomeHeader(now: context.date, formatters: formatters) { showsQuickAccess = true }
                     HomeNoticeLine(
-                        hoursFailed: viewModel.hoursFailed, formatters: formatters, now: context.date,
-                        onRetry: viewModel.retry, onOpenBookingPage: openBookingPage
+                        hoursFailed: viewModel.hoursFailed, page: offer?.pageStep, formatters: formatters,
+                        now: context.date, onRetry: viewModel.retry, onGoOnline: viewModel.goOnline,
+                        onOpenBookingPage: openBookingPage
                     )
-                    day(now: context.date)
+                    day(now: context.date, offer: offer)
                 }
             }
             .padding(.horizontal, Spacing.gutter)
@@ -68,7 +70,7 @@ struct HomeContentView: View {
     // MARK: - The day
 
     @ViewBuilder
-    private func day(now: Date) -> some View {
+    private func day(now: Date, offer: HomeOffer?) -> some View {
         switch viewModel.phase {
         case .loading:
             HomeLoadingView { starts }
@@ -81,7 +83,7 @@ struct HomeContentView: View {
             starts
         case .empty, .content:
             let digest = viewModel.digest(now: now)
-            sections(digest, now: now).rotors([visitsRotor(digest)], in: rotorSpace, locale: locale)
+            sections(digest, offer: offer, now: now).rotors([visitsRotor(digest)], in: rotorSpace, locale: locale)
         }
     }
 
@@ -90,13 +92,11 @@ struct HomeContentView: View {
         HomeActionRow(moment: HomeMoment()) { perform($0, visit: nil) }
     }
 
-    private func sections(_ digest: AgendaDigest, now: Date) -> some View {
+    private func sections(_ digest: AgendaDigest, offer: HomeOffer?, now: Date) -> some View {
         let toSort = viewModel.toSort(now: now)
-        let offer = viewModel.offer(digest: digest, now: now)
         // One container for the blocks that come and go, so a visit that is confirmed, moved or cancelled enters or
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
         return VStack(alignment: .leading, spacing: Spacing.lg) {
-            if let offer, offer.isBeforeCard { offerSection(offer, now: now) }
             lead(digest, now: now)
             if !digest.restOfToday.isEmpty {
                 HomeTodayTimeline(visits: digest.restOfToday, formatters: formatters) {
@@ -111,7 +111,7 @@ struct HomeContentView: View {
                 )
                 .motionRow()
             }
-            if let offer, !offer.isBeforeCard { offerSection(offer, now: now) }
+            if let offer, offer.pageStep == nil { offerSection(offer, now: now) }
             HomeWeekRow(openSlots: digest.week.openSlotCount)
         }
         .motionRows(ids: HomeBlockIDs.make(digest: digest, toSort: toSort, offer: offer))

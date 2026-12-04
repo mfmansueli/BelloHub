@@ -19,10 +19,10 @@ struct HomeOfferTests {
         #expect(HomeOffer.current(registration: nil, page: nil, notifications: false) == nil)
     }
 
-    @Test("Only the page offer stands before the card")
+    @Test("Only the page offer moves to the notice slot, with its step")
     func place() {
-        #expect(HomeOffer.page(.goOnline).isBeforeCard)
-        #expect(!HomeOffer.notifications.isBeforeCard)
-        #expect(!HomeOffer.registration(.usedUp).isBeforeCard)
+        #expect(HomeOffer.page(.goOnline).pageStep == .goOnline)
+        #expect(HomeOffer.notifications.pageStep == nil)
+        #expect(HomeOffer.registration(.usedUp).pageStep == nil)
     }
 }
