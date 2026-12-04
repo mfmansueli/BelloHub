@@ -1,13 +1,15 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-04 11:15).** The owner approved the new look (D158 to D168), asked for all of it, and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
+**RESUME HERE (2026-12-04 11:50).** The owner approved the new look (D158 to D168) and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
-- **Branch to ship: flow/areas (w8-onboarding)**, head 021d9e5a + this note. It holds everything: record, Home, register, forms, phones, opening, look parts 1-3, More/Plan/entry, accessibility, new booking and health pages (D170), site fixes (Playwright 604/0), and the canvas comparison fixes of 2026-12-04 (flow/cmp-home, cmp-record, cmp-forms, cmp-register merged; copy + native passes done).
-- **Installed on the three iPhones 2026-12-04 11:12** (15 Pro and 18 Pro Max opened; iago Lima installed, locked).
-- Tests on it: unit 5188 passed, 0 failed. Screen tests of the changed parts: all passed except ContactsImportUITests (the simulator's sample contacts have US numbers; the test workspace's country makes one invalid, so 1 of 2 is offered; the import was not changed today; fix the test's country).
-- Canvas comparison (agent, pictures in the session scratchpad compare/): 69 boards first pass, 18 register boards second pass; every MUST fixed except: the faint copies under the record's thin bar (the owner's soft edge, D152, kept; offered as a choice). Pinned record tabs were tried and taken out (flickered). D171 records it.
-- Tour fixes: AD-06/AD-07 (new booking from a calendar slot) still not reached by walkBooking; CL-12 and FC-67 fixed.
+- **Branch to ship: flow/areas (w8-onboarding).** Installed on the three iPhones at 11:12 (before the round below). The ContactsImport test is fixed (flow/contacts-test merged: John Appleseed's numbers are toll-free, so the test now ticks Kate Bell and Daniel Higgins).
+- **Round of 2026-12-04, owner-approved canvases (all in design/prototype/):**
+  1. registrar-compacto-2026-12: lighter register screen (name + allergy in the nav bar, saved time as a short pill, one "Save changes" button when editing a finalized record, service as the first line row). Agent on flow/register-lite (worktree w9-register).
+  2. saude-resposta-2026-12: tapping a health form opens only that answer; the "Health and consents" folder leaves the app (Documents already has everything). Agent on flow/health-answer (w9-health).
+  3. ficha-abas-2026-12: the record's four tabs keep one height (tapping a tab folds the top; short tabs leave space below; nav shows name + allergy; Call and Message join the ⋯). NOT started: start it from flow/register-lite once that is done, to reuse its name + allergy bar component.
+  4. fundo-2026-12: Appearance in More: background Mist or Plain, and Same as iPhone / Light / Dark. Agent on flow/background (w9-background).
+- **When the agents finish:** merge into flow/areas, then the copywriter + translator pass on the new strings (each agent lists them), the screen tests of the changed parts, check-warnings, then install on the three iPhones (`install3b.sh` in the session scratchpad) for the owner to test.
 
-**Next:** (1) owner looks at the iPhones; (2) after the ok: long tests once (`test.sh full`, `audit`), the whole capture (`prototype.sh all`; run it with a timeout that moves it to the background, it takes over 2 h), compare, publish the prototype once (artifact 2Jdm6pvEaSGNKZFTRDGZ57); (3) docs: phone P10.1-P10.3, F13.x, M5; (4) fast-forward layout-tweaks, PR to main (owner merges). No deploy of web/firebase without the owner.
+**Next after the owner's ok:** long tests once (`test.sh full`, `audit`), the whole capture (`prototype.sh all`, in the background), compare, publish the prototype once (artifact 2Jdm6pvEaSGNKZFTRDGZ57); docs P10.1-P10.3, F13.x, M5; fast-forward layout-tweaks, PR to main (owner merges). No deploy of web/firebase without the owner.
 <!-- /RESUME HERE -->
 
 # PROGRESS
