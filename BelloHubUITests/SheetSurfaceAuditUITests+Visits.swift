@@ -116,7 +116,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "suggest-time", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"],
-            isPartial: true, reachesEdges: true, ready: "bookingRequest.suggest.picker"
+            reachesEdges: true, isPartial: true, ready: "bookingRequest.suggest.picker"
         ) { app in
             app.openAlertsTab()
             app.scrollToAndTap(prefix: "alerts.request.req-ana")

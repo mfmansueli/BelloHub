@@ -52,8 +52,8 @@ enum SnapshotLayoutCheck {
         return defects
     }
 
-    /// A hidden copy of one word, which `WordFitLayout` puts behind the label it measures and the reader counts as drawn:
-    /// one word on one line, at the top of a text before it that has that word. Only overlaps leave it out.
+    /// A hidden copy of one word, which `WordFitLayout` puts behind the label it measures and the reader counts as
+    /// drawn: one word on one line, at the top of a text before it that has that word. Only overlaps leave it out.
     static func isMeasure(_ text: SnapshotText, among texts: [SnapshotText]) -> Bool {
         guard let word = text.string, text.lines.count == 1, !word.contains(where: \.isWhitespace) else { return false }
         return texts.contains { label in
