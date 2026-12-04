@@ -827,7 +827,8 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the main step pinned in the `FloatingDock` (`AppointmentPrimaryBar`, D127), the other actions round (`AppointmentRoundActions`, D169), the summary (`BeforeVisitCard`), "Before you start" as a line of dots only with something to say, one card with the history, the client's Documents (D173) and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
-| 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
+| 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `SendQueueAlertsSection`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts`, `RecordPending` and `SendQueuePlanner` are pure) | `alerts.*`, `alerts.sendQueue[.seeAll|.more|.calm]`, `alerts.section.notices`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
+| 2.4a Send queue, See all; 2.4b Send one by one (D176) | `Screens/SendQueue/` (`SendQueueView`, `SendQueueContentView`, `OneByOne/`, `Settings/`), `Screens/Shared/SendQueue/` (`SendQueueRow`, `SendQueueSource`, `Support/SendQueueWording`) | `SendQueueViewModel`, `SendOneByOneViewModel`, `SendQueueSettingsViewModel`; `SendQueueService` | `sendQueue.*`, `sendQueueSettings.*` |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the form with drafts at the root; Listening, Organizing, Review, Saved and the record pushed on it; the Camera a full-screen cover over it, portrait only, D140a) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Components/VisitBottomBar`, `Components/VisitRepeatCard`, `Line/VisitFieldsLine`, `Line/VisitLineRow`, `Line/VisitFieldEditor`, `Sheets/VisitWritingPage`, `Sheets/VisitServiceSheet`, `Sheets/VisitPlanSheet`, `Form/VisitPhotosSection`, `Steps/ReviewStepView`, `Steps/SavedStepView`, `Components/SavedStepsLine`) | `TreatmentFlowViewModel` (+ draft, line, photos, options, review, voice, saved; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitLine`, `VisitFieldText`, `SavedNextSteps`, `SavedProgress` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
@@ -1294,6 +1295,38 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Three rows, then "See all"** (`home.seeAll`, opens in place) for booking activity, tried to book, visits to close
   and records to finish (`alerts.<kind>.seeAll`, `toClose.seeAll`). With VoiceOver every list is whole, and what waits for an
   answer always is, so the "Waiting for you" rotor (these four lists too) and a tapped notification reach every row (the scroll's anchor is inside the row).
+
+### Send queue on Alerts (D176, canvas design/prototype/fila-envio-2026-12)
+
+- **Alerts in two parts.** On top, "To send" (`SendQueueAlertsSection`): a `SectionHeader` with "See all"
+  (`alerts.sendQueue`, `alerts.sendQueue.seeAll`), the screen's one primary button "Send one by one" with the count
+  (`sendQueue.sendOneByOne`, `.belloPrimary`), at most 3 rows in a `ListCard`, then one quiet line for the rest
+  ("2 more now · 2 later today · next at 17:30", `alerts.sendQueue.more`). With nothing due now it is one calm line
+  ("Nothing to send now. The next one at 17:30.", `alerts.sendQueue.calm`). Below, an "Updates" header
+  (`alerts.section.notices`) over the alert sections as they were. The "To reach out" row is gone.
+- **`SendQueueRow`** (`Screens/Shared/SendQueue/Rows`): a `PersonRow` with the client's picture and name, one line of
+  why ("Reminder · tomorrow, 14:00"; "No phone on file"), a small status ("Late" in amber, "Waiting for 5 days",
+  "Chat opened 10:32") and its one action under the words (D110): Send / SMS / Add while it waits, "I didn't send it"
+  when done, "Send anyway" when left behind. A later message shows its time at the end instead. Ids
+  `sendQueue.row.<id>`, `sendQueue.send.<id>`, `sendQueue.addPhone.<id>`, `sendQueue.notSent.<id>`,
+  `sendQueue.sendAnyway.<id>`, `sendQueue.status.<id>`. Its words come from `SendQueueWording`, the one owner.
+- **See all** (`SendQueueView`, pushed with `AgendaRoute.sendQueue`, on the mist, `sendQueue.screen`): Send one by one,
+  then Now, Later today, one section per coming day, Done today (`sendQueue.section.<now|laterToday|day|doneToday>`) and
+  a closed `DisclosureGroup` "Left behind today: N" (`sendQueue.leftBehind`). Empty, loading and error states are
+  `ScreenStateView`'s ("Nothing to send").
+- **Send one by one** (`SendOneByOneView`, a large sheet): "1 of 5" as the title, the client (`sendQueue.oneByOne.client`),
+  the text in a `MessageBubble` (`sendQueue.oneByOne.message`) with "Edit the text" (a `TextEditor` in place), the
+  native menu "Another way: SMS, call or copy" (`sendQueue.oneByOne.otherWay`), then at the bottom the primary "Open in
+  WhatsApp" or "Send by SMS" (`sendQueue.oneByOne.open`), "Later" (a native menu: in 1 hour, tonight, tomorrow;
+  `sendQueue.later`, `sendQueue.later.<option>`) and "Don't send" (a menu whose tap is Don't send and whose long press
+  has "Never send this to this client", `sendQueue.dontSend`, `sendQueue.neverAgain`). Done: an `EmptyState`
+  (`sendQueue.oneByOne.done`). Toasts with Undo for Later and Don't send.
+- **Appointment**: when the reminder was never sent and its time passed (2 hours before), "Before you start" shows
+  "Reminder not sent" with a Call link (`appointment.reminderMissed`, `appointment.reminderMissedCall`).
+- **More, Messages, "Messages to send"** (`more.sendQueueRow`, `SendQueueSettingsView`): the notice switch
+  (`sendQueueSettings.notifySwitch`), one `ToggleRow` per kind (`sendQueueSettings.switch.<kind>`) with its time while
+  on (a `DatePicker` `sendQueueSettings.time.<kind>`, or a `MenuRow` of hours `sendQueueSettings.hours.<kind>`), and the
+  fixed rule in the footer.
 
 ### Changes from the prototype (S8 inbox: 2.9, 2.10, 2.11)
 
