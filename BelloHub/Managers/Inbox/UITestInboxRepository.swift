@@ -21,7 +21,8 @@ import UIKit
 /// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
 /// (CALENDAR-APPOINTMENTS-07). `-uiInbox mailbox` adds a check-in, a deletion request and an unmatched form
 /// (flow-mailbox); `-uiInbox mailboxRefusesDeletion` is the same, and refuses the first client-data deletion for good
-/// (D74: the card offers Try again, and the second one goes through).
+/// (D74: the card offers Try again, and the second one goes through). `-uiInbox clientPhoto` adds two photos Helena
+/// sent after booking (D177, `UITestClientPhotoFixtures`).
 ///
 /// An actor, not a @MainActor class: `InboxRepository` is Sendable and the services call it from nonisolated tasks.
 actor UITestInboxRepository: InboxRepository {
@@ -39,6 +40,9 @@ actor UITestInboxRepository: InboxRepository {
         case mailbox
         /// `mailbox`, with the first `deleteClientServerData` refused for good (D74).
         case mailboxRefusesDeletion
+        /// `fixtures` plus two photos Helena sent after booking (D177): the first becomes her photo, the second waits
+        /// as an offer on her record.
+        case clientPhoto
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
         var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove, .homeVisit].contains(self) }
@@ -129,6 +133,9 @@ actor UITestInboxRepository: InboxRepository {
                 seal(form, to: key)
                 if scenario.servesMailbox {
                     for item in UITestInboxFixtures.mailboxItems(now: now) { seal(item, to: key) }
+                }
+                if scenario == .clientPhoto {
+                    for item in UITestClientPhotoFixtures.items(now: now) { seal(item, to: key) }
                 }
             }
         }

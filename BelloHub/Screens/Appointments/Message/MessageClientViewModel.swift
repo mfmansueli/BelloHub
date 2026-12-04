@@ -35,6 +35,8 @@ final class MessageClientViewModel {
     private(set) var isPreparingLink = false
     /// The standard aftercare text of the visit's service, for `{aftercare}`; nil when it has none.
     private(set) var serviceAftercare: String?
+    /// D177: the client already has a photo, so her link tells the page not to ask for one.
+    private var clientHasPhoto = false
 
     private let appointments: AppointmentService
     private let vault: VaultService
@@ -88,9 +90,9 @@ final class MessageClientViewModel {
             ClientLinkPlan.linksToCheckIn($0, endsAt: visit.appointment.endsAt, now: now())
         } ?? false
         let reply = AppointmentMessageComposer.template(of: selected, hasCheckInLink: opensCheckIn)
-        let link = linkChoice.flatMap {
+        let link = ClientPhotoLink.marked(linkChoice.flatMap {
             ClientLinkPlan.messageLink($0, builtInKey: reply.builtInKey, endsAt: visit.appointment.endsAt, now: now())
-        } ?? bookingPage?.messageText
+        } ?? bookingPage?.messageText, clientHasPhoto: clientHasPhoto)
         var values = AppointmentMessageComposer.values(
             client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
             businessName: effectiveBusinessName
@@ -156,6 +158,7 @@ final class MessageClientViewModel {
             try await setup.loadQuickReplies(localization: business.localization)
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
             visit = loaded
+            clientHasPhoto = await vault.repository?.hasAvatarPhoto(ownerID: loaded.client.id) ?? false
             replies = offeredReplies
             serviceAftercare = await aftercareText(of: loaded.appointment)
             if selectedID == nil || selectedReply == nil {

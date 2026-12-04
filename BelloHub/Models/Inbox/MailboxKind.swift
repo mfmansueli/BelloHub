@@ -14,6 +14,8 @@ enum MailboxKind: String, PersistedEnum {
     case datarequest
     /// A client's answers to one of her own forms, through an individual link (D132).
     case form
+    /// A small photo of herself the client sent after booking (D177): her avatar when she has none, else an offer.
+    case avatar
 
     static let fallback = MailboxKind.intake
 }

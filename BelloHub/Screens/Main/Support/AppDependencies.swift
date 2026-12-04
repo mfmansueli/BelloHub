@@ -76,6 +76,8 @@ struct AppDependencies {
         // D132: a link locks and publishes the version of her form it sends; an answer is filed against that version.
         inbox.formLinks.forms = forms
         inbox.mailbox.forms = forms
+        // D177: a photo a client sends goes through the same pipeline as one she takes.
+        inbox.mailbox.avatarPhotos = avatarPhotos
         return self
     }
 

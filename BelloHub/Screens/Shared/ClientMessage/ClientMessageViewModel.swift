@@ -108,6 +108,8 @@ final class ClientMessageViewModel {
                 link = await formLink(appointmentID: appointmentID, history: history)
                 hasNoFormLink = link == nil
             }
+            // D177: a client who already has a photo is not asked for one again on the page.
+            link = ClientPhotoLink.marked(link, clientHasPhoto: await repository.hasAvatarPhoto(ownerID: loaded.id))
             client = loaded
             if case .general = request.kind {
                 replies = ClientMessageComposer.repliesWithoutVisit(setup.quickReplies)

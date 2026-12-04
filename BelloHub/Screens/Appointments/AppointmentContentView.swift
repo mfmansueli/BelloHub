@@ -24,6 +24,8 @@ struct AppointmentContentView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
     @Environment(ToastService.self) private var toasts
+    /// Who has a photo, for "No photo yet"; nil in previews.
+    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
@@ -128,6 +130,7 @@ struct AppointmentContentView: View {
                 // 13J: at the accessibility sizes she reads first.
                 if !dynamicTypeSize.isAccessibilitySize { roundActions(visit) }
                 if !AppointmentNotice.ordered(for: visit.appointment).isEmpty { notices(visit, formatters: formatters) }
+                photoLine(visit)
                 beforeVisit(visit, formatters: formatters, now: now)
                 if dynamicTypeSize.isAccessibilitySize {
                     AppointmentHeaderDetails(
@@ -153,6 +156,18 @@ struct AppointmentContentView: View {
         }
         .refreshable { await viewModel.refreshAsync() }
         .accessibilityIdentifier("appointment.detail")
+    }
+
+    /// D177: the client has no photo yet, so the professional can take one when she arrives. Gone while one is being
+    /// saved and once she has one.
+    @ViewBuilder
+    private func photoLine(_ visit: VisitContext) -> some View {
+        if let photos, !photos.isSaving(visit.client.id),
+           AppointmentDetailRules.showsPhotoLine(
+               clientHasPhoto: photos.hasPhoto(visit.client.id), appointment: visit.appointment
+           ) {
+            AppointmentPhotoLine(clientID: visit.client.id)
+        }
     }
 
     private var roundPlaces: AppointmentRoundActions? { viewModel.layout.map(AppointmentRoundActions.init) }
