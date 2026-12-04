@@ -80,7 +80,7 @@ struct FormLinkStatusView: View {
         return EmptyState(
             icon: .link, title: Text("formLink.expired.title"),
             message: Text(LocalizedStringResource(
-                "formLink.expired.message", defaultValue: "\(name) did not answer by \(day)."
+                "formLink.expired.message", defaultValue: "\(name) didn't answer by \(day)."
             ).localized(in: locale)),
             actions: [.secondary(
                 Text("formLink.expired.another"), id: "formLink.sendAnotherButton", action: viewModel.chooseAnother

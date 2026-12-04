@@ -72,7 +72,7 @@ struct FormTestResultView: View {
         return InlineNotice(
             style: .warning,
             title: Text(LocalizedStringResource(
-                "formTest.end.unreached", defaultValue: "No answer reaches “\(range)”."
+                "formTest.end.unreached", defaultValue: "No answers reach the “\(range)” range"
             ).localized(in: locale)),
             message: Text("formTest.end.unreached.message"), icon: .alert,
             action: fixPoints.map {
