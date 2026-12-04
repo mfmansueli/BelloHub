@@ -23,6 +23,13 @@ extension PrototypeWalk {
         return opened
     }
 
+    /// Opens a `FilterMenu` and taps one of its choices: the system draws them without their identifiers, so it goes
+    /// by place, 0 being "All" (`filterChoice`).
+    @discardableResult
+    func filter(_ option: String, at index: Int, in menu: String) -> Bool {
+        tap(menu) && tap(app.filterChoice(option, at: index), named: option)
+    }
+
     // MARK: - Private
 
     private static var widestMenu: CGFloat { 320 }
