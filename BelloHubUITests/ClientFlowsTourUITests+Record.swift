@@ -82,9 +82,10 @@ extension ClientFlowsTourUITests {
         app.showRecordSection(1)
         shot(app, "photos-with-content")
         tap(app, "clientRecord.photos.filters", timeout: 3)
-        if tap(app, "clientRecord.photos.filter.before", timeout: 3) { shot(app, "photos-filter-before") }
+        let before = app.filterChoice("clientRecord.photos.filter.before", at: 1)
+        if tapSafely(app, before, "Before") { shot(app, "photos-filter-before") }
         tap(app, "clientRecord.photos.filters", timeout: 2)
-        tap(app, "clientRecord.photos.filter.all", timeout: 2)
+        _ = tapSafely(app, app.filterChoice("clientRecord.photos.filter.all", at: 0), "All")
         tap(app, "clientRecord.photos.compare", timeout: 3)
         if tap(app, "photoCompare.chooseOthers", timeout: 5) {
             shot(app, "photos-compare-mode")

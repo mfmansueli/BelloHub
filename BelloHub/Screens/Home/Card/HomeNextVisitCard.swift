@@ -36,8 +36,6 @@ struct HomeNextVisitCard: View {
                 }
             }
         }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("home.next")
     }
 
     private var content: some View {
@@ -62,6 +60,10 @@ struct HomeNextVisitCard: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        // On the words, not on the card: the glows of its surface are wider than it, and the group's frame would cover
+        // the round actions under it.
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("home.next")
     }
 
     // MARK: - Parts
