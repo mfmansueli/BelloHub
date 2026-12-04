@@ -1,14 +1,14 @@
 <!-- RESUME HERE -->
-**RESUME HERE (2026-12-04 12:45).** The owner approved the new look (D158 to D168) and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
+**RESUME HERE (2026-12-04 14:30).** The owner approved the new look (D158 to D168) and delegated every decision. **The last approved canvas is the base of everything** (docs/plans/design-language.md): newest wins, compare picture by picture.
 
 - **Branch to ship: flow/areas (w8-onboarding).** Installed on the three iPhones at 11:12 (before the round below). The ContactsImport test is fixed (flow/contacts-test merged: John Appleseed's numbers are toll-free, so the test now ticks Kate Bell and Daniel Higgins).
 - **Round of 2026-12-04, owner-approved canvases (all in design/prototype/):**
   1. registrar-compacto-2026-12: lighter register screen (name + allergy in the nav bar, saved time as a short pill, one "Save changes" button when editing a finalized record, service as the first line row). DONE and merged into flow/areas (e28aab73, D172).
-  2. saude-resposta-2026-12: tapping a health form opens only that answer; the "Health and consents" folder leaves the app (Documents already has everything). Agent on flow/health-answer (w9-health). Its decision row says D172: renumber it D173 at merge.
-  3. ficha-abas-2026-12: the record's four tabs keep one height (tapping a tab folds the top; short tabs leave space below; nav shows name + allergy; Call and Message join the ⋯). Agent on flow/record-tabs (worktree w9-tabs, from flow/areas after the register merge), decision D175.
-  4. fundo-2026-12: Appearance in More: background Mist or Plain, and Same as iPhone / Light / Dark. Agent on flow/background (w9-background). Its decision row says D172: renumber it D174 at merge.
+  2. saude-resposta-2026-12: tapping a health form opens only that answer; the "Health and consents" folder leaves the app (Documents already has everything). DONE and merged (D173).
+  3. ficha-abas-2026-12: the record's four tabs keep one height (tapping a tab folds the top; short tabs leave space below; nav shows name + allergy; Call and Message join the ⋯). DONE and merged (D175). Known limit: the record opens on History and a tap on the tab already chosen cannot fold the top (the system segmented control sends no event).
+  4. fundo-2026-12: Appearance in More: background Mist or Plain, and Same as iPhone / Light / Dark. DONE and merged (D174); copywriter + translator pass done.
 - **Also done 2026-12-04:** the opening animation keeps the still icon's size all through (70dab642, D165 amended, 7 tests pass).
-- **Send queue approved (design only):** canvas fila-envio-2026-12 (artifact EYDXuHBeMnU9gP9bc4ZuGL): Alerts in two parts, "Para enviar" (each client's own time) then "Avisos"; reviewed cases listed in the canvas. Build it after this round, decision D176.
+- **Send queue approved (design only):** canvas fila-envio-2026-12 (artifact EYDXuHBeMnU9gP9bc4ZuGL): Alerts in two parts, "Para enviar" (each client's own time) then "Avisos"; reviewed cases listed in the canvas. Agent on flow/send-queue (worktree w9-queue), decision D176; then copywriter + translator, then a second install (promised about 18:30).
 - **When the agents finish:** merge into flow/areas, then the copywriter + translator pass on the new strings (each agent lists them), the screen tests of the changed parts, check-warnings, then install on the three iPhones (`install3b.sh` in the session scratchpad) for the owner to test.
 
 **Next after the owner's ok:** long tests once (`test.sh full`, `audit`), the whole capture (`prototype.sh all`, in the background), compare, publish the prototype once (artifact 2Jdm6pvEaSGNKZFTRDGZ57); docs P10.1-P10.3, F13.x, M5; fast-forward layout-tweaks, PR to main (owner merges). No deploy of web/firebase without the owner.
