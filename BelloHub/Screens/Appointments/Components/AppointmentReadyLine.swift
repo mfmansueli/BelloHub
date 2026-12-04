@@ -7,9 +7,9 @@ import SwiftUI
 
 /// Getting ready for a visit, on one line of dots, while it still holds its time (D127, D166): the reminder, her photo
 /// reminder for the service, the pre-visit checks with their own steps (`PreVisitLines`) and the signed consent, which
-/// opens Health and consents. An amber dot asks for her; a gray one only says. With nothing to say it is not there
-/// (9E, 9F). It informs and never blocks (D16). Her allergies, sensitivities and important note are above it, in the
-/// summary.
+/// opens Health and consents. Amber words, sign and dot ask for her; a gray dot only says. With nothing to say it
+/// is not there (9E, 9F). It informs and never blocks (D16). Her allergies, sensitivities and important note are above
+/// it, in the summary.
 struct AppointmentReadyLine: View {
     let reminder: AppointmentReminder
     /// Nil until the checks are read.
@@ -101,17 +101,17 @@ struct AppointmentReadyLine: View {
         }
     }
 
-    private func words(_ text: Text) -> some View {
+    private func words(_ text: Text, color: Color = Palette.ink) -> some View {
         text
             .font(Typography.meta)
-            .foregroundStyle(Palette.ink)
+            .foregroundStyle(color)
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
     }
 
     private func check(_ line: PreVisitLine) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            words(line.text)
+            checkWords(line)
                 .accessibilityIdentifier("preVisit.line.\(line.id)")
             switch line.step {
             case .record(let start):
@@ -122,6 +122,23 @@ struct AppointmentReadyLine: View {
                 }
             case nil: EmptyView()
             }
+        }
+    }
+
+    /// A warning keeps its amber words and its sign: it must not read like the lines that only say.
+    @ViewBuilder
+    private func checkWords(_ line: PreVisitLine) -> some View {
+        if line.tone == .warning {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+                Image(icon: .alert)
+                    .iconFont(14, weight: .semibold)
+                    .accessibilityHidden(true)
+                words(line.text, color: Palette.amberDeepText)
+            }
+            .foregroundStyle(Palette.amberDeepText)
+            .accessibilityElement(children: .combine)
+        } else {
+            words(line.text)
         }
     }
 
