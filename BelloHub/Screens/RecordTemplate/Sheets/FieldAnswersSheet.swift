@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// The quick answers one of the profession's written fields offers on the visit form (SET-23): she swipes away the
-/// ones she never uses, and can put the suggested ones back. What saved records hold is never touched; only the chips
-/// of the next visits change. Saving and dropping work like the other editors (`discardChangesDialog`).
+/// ones she never uses, and can put the suggested ones back. What saved records hold is never touched; only the list
+/// of the next visits changes. Saving and dropping work like the other editors (`discardChangesDialog`).
 struct FieldAnswersSheet: View {
     let fieldName: String
     let suggested: [String]

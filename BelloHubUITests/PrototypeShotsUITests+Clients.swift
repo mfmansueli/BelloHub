@@ -11,13 +11,11 @@ extension PrototypeShotsUITests {
         walk(Self.home) { screen in
             screen.tab(1)
             screen.shot("CL-01", prefix: "clients.row.")
-            screen.tap("clients.filter.dueToReturn")
-            screen.shot("CL-25", "clients.filter.dueToReturn")
-            // The chips go past the screen's edge: the row is dragged until this one shows.
-            screen.app.element("clients.filter.dueToReturn").swipeLeft(velocity: .slow)
-            screen.tap("clients.filter.cancelsOften")
-            screen.shot("CL-26", "clients.filter.cancelsOften")
-            screen.tap("clients.filter.all")
+            screen.menu("clients.filter.dueToReturn", "Para retorno", from: "clients.filters")
+            screen.shot("CL-25", "clients.filters")
+            screen.menu("clients.filter.cancelsOften", "Cancela muito", from: "clients.filters")
+            screen.shot("CL-26", "clients.filters")
+            screen.menu("clients.filter.all", "Todos", from: "clients.filters")
             screen.waits("clients.list")
             screen.strayed()
             let row = screen.app.clientRows.firstMatch

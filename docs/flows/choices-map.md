@@ -8,8 +8,8 @@ Every place in the app where she chooses something, measured against the owner's
 3. **2–4 short peer options** → segmented (`SegmentedChoiceRow`), only while every word fits whole in its segment; otherwise the same options in one row of equal cells that wrap their words (`SegmentGrid`, SEG-2 D124, D136), drawn exactly like the native control (capsule track, gray capsule thumb, D139c), and the menu row only for more than four options or when even two rows cannot hold a word whole (SEG-1, D113).
 4. **4–7 fixed options** → the inline menu on the row (`MenuRow`).
 5. **Yes/no** → toggle.
-6. **Chips** only for filters and one-tap quick picks (client and follow-up filters, free time slots, minutes late,
-   insert-variable); template field options: chips up to 6, a pushed list above 6.
+6. **Filters** → one `FilterMenu` in the header of the list (D167). **Chips** only for one-tap quick picks (free time
+   slots, days, minutes late, insert-variable). A record's options → a list with a check (`OptionCheckList`, D163, D167).
 7. **Actions are never chips** → `.belloSecondary` buttons.
 
 **She can add new:** "New …" first on the pushed list (or "+ Add" on chips up to 6); it saves the item, so it is
@@ -81,7 +81,7 @@ row in the same commit that changes the screen.
 | Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | New / Edit client | tags | multi | grows | open chips + "New tag" chip | Tags row → multi list | done | yes (New tag) | yes ("on N clients" confirm) | management: Tags |
-| Clients list | filter | single | grows | chips | same | already right | n.a. | n.a. | a filter (rule 6) |
+| Clients list | filter | single | grows | chips | `FilterMenu` in the list's header (D167) | done | n.a. | n.a. | a filter (rule 6) |
 | Client record | section | single | 4 | segmented (two rows of two when a word does not fit, SEG-2) | `SegmentedChoiceRow` (two rows when a word does not fit its segment, menu row only past that; SEG-1, SEG-2) | done | n.a. | n.a. | two rows of two on a 375 pt iPhone in pt, es, de and at the larger text sizes; menu only at AX5 in long languages (owner IMG_7878, D124) |
 | Export record | copy for (the client / a health professional) | single | 2 | segmented | `SegmentedChoiceRow` (two rows when a word does not fit its segment, menu row only past that; SEG-1, SEG-2) | done | n.a. | n.a. | two rows on a 375 pt iPhone in de, it, fr |
 | Client knowledge | allergies, sensitivities, preferences, requests | multi | grows | chips + "+ Add" | per list a row → multi list | done | yes (New …, saved to her list) | yes (list swipe; management: Personalization) | |
@@ -120,6 +120,7 @@ row in the same commit that changes the screen.
 | Product editor | kind | single | fixed 5 | chips | `MenuRow` | done | n.a. | n.a. | |
 | Form templates | ask again every | single | fixed 4 | chips | `MenuRow` | done | n.a. | n.a. | one versioned template (D60): nothing else to pick |
 | Record template | profession, fields | – | few / the list itself | chips / toggles | same | already right | yes | yes | a management screen |
+| Field editor, form question | kind of answer | single | fixed 5 | chips / menu | list with a check (`OptionCheckList`, D167) | done | n.a. | n.a. | all five in sight |
 
 ## More, settings, messages
 
@@ -140,6 +141,6 @@ row in the same commit that changes the screen.
 
 | Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
 |---|---|---|---|---|---|---|---|---|---|
-| Follow-ups | filter | single | fixed 6 | chips | same | already right | n.a. | n.a. | a filter |
+| Follow-ups | filter | single | fixed 6 | chips | `FilterMenu` (D162) | done | n.a. | n.a. | a filter |
 | Waitlist | Offer, Choose time, Send | – | actions | chips | `.belloSecondary` buttons | done | n.a. | n.a. | rule 7 |
 | Booking request, suggest a time | accept, day and time | – | – | toggle / date picker | same | already right | n.a. | n.a. | |

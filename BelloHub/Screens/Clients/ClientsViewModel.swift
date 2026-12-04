@@ -8,7 +8,7 @@ import Observation
 import os
 
 /// State and actions of the Clients list: it watches the vault, builds the entries once per change
-/// (`ClientListBuilder`, off the main actor) and narrows them by the chip and the search (`ClientListFilter`,
+/// (`ClientListBuilder`, off the main actor) and narrows them by the filter and the search (`ClientListFilter`,
 /// `ClientSearch`). Views read `visible`; nothing recomputes while she scrolls or types in an unrelated field.
 @MainActor
 @Observable
@@ -20,8 +20,8 @@ final class ClientsViewModel {
     private(set) var errorMessage: String?
     private(set) var filter = ClientListFilter.all
     private(set) var searchText = ""
-    /// Archived clients the search would find; a search on another chip never shows them, so the empty result says
-    /// how many there are and offers the Archived chip.
+    /// Archived clients the search would find; a search on another filter never shows them, so the empty result says
+    /// how many there are and offers the Archived filter.
     private(set) var archivedMatchCount = 0
     /// A row's Call could not place the call (no SIM, the simulator): the screen says so.
     private(set) var callFailed = false
@@ -60,21 +60,21 @@ final class ClientsViewModel {
 
     // MARK: - Derived
 
-    /// The chips, in the order they are shown.
-    var chips: [ClientListFilter] {
-        ClientListFilter.chips(tags: profile.tags, hasArchived: list.hasArchived, hasNews: reviewCount > 0)
+    /// The filters, in the order they are shown.
+    var filters: [ClientListFilter] {
+        ClientListFilter.filters(tags: profile.tags, hasArchived: list.hasArchived, hasNews: reviewCount > 0)
     }
 
-    /// How many clients have something new ("To review 2").
+    /// How many clients have something new ("To see 2").
     var reviewCount: Int {
         list.entries.filter { !$0.client.isArchived && !(newsByClient[$0.id] ?? []).isEmpty }.count
     }
 
-    /// The mailbox changed: the rows' badges and "To review" follow it.
+    /// The mailbox changed: the rows' badges and "To see" follow it.
     func setNews(_ news: [UUID: Set<ClientNewsItem.Kind>]) {
         guard news != newsByClient else { return }
         newsByClient = news
-        if !chips.contains(filter) { filter = .all }
+        if !filters.contains(filter) { filter = .all }
         applyQuery()
     }
 
@@ -83,18 +83,18 @@ final class ClientsViewModel {
         Dictionary(profile.tags.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
     }
 
-    /// How many people the screen shows under the chips ("12 clients").
+    /// How many people the screen shows under the filter ("12 clients").
     var count: Int { visible.count }
 
     /// Nobody is registered at all (archived clients count): the screen invites her to add the first one.
     var isEmpty: Bool { list.entries.isEmpty }
 
-    /// Someone is registered, but the chip and the search leave no one.
+    /// Someone is registered, but the filter and the search leave no one.
     var hasNoMatches: Bool { !list.entries.isEmpty && visible.isEmpty }
 
     var isSearching: Bool { !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
-    /// The "haven't been back" strip, only on the chip of those due to return: the plain list is the clients (5J).
+    /// The "haven't been back" strip, only on the filter of those due to return: the plain list is the clients (5J).
     var winBackCount: Int { filter == .dueToReturn && !isSearching ? list.winBack.count : 0 }
 
     // MARK: - Query
@@ -116,15 +116,15 @@ final class ClientsViewModel {
         setSearchText("")
     }
 
-    /// "Show all" on a chip that leaves no one, or "Look in Archived" when only archived clients match the search.
+    /// "Show all" on a filter that leaves no one, or "Look in Archived" when only archived clients match the search.
     func showAll() { select(.all) }
 
     func showArchived() { select(.archived) }
 
-    /// The chip list changed under the filter (a tag was deleted or renamed): fall back to everyone if its chip is
+    /// Her tags changed under the filter (a tag was deleted or renamed): fall back to everyone if the filter is
     /// gone, and narrow again.
     func tagsChanged() {
-        if !chips.contains(filter) { filter = .all }
+        if !filters.contains(filter) { filter = .all }
         applyQuery()
     }
 
@@ -266,7 +266,7 @@ final class ClientsViewModel {
         list = built
         isLoading = false
         errorMessage = nil
-        if !chips.contains(filter) { filter = .all }
+        if !filters.contains(filter) { filter = .all }
         applyQuery()
     }
 

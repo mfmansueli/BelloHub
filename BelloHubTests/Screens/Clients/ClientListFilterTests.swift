@@ -7,8 +7,8 @@
 import Foundation
 import Testing
 
-/// The chips of the client list. "Cancels often" and its four-visit threshold are `HabitsCalculator`'s and "due to
-/// return" is `FollowUpPlanner`'s: these tests pin that the chips agree with them at the exact boundaries instead of
+/// The filters of the client list. "Cancels often" and its four-visit threshold are `HabitsCalculator`'s and "due to
+/// return" is `FollowUpPlanner`'s: these tests pin that they agree with them at the exact boundaries instead of
 /// restating the numbers.
 @Suite("ClientListFilter")
 struct ClientListFilterTests {
@@ -40,21 +40,21 @@ struct ClientListFilterTests {
 
     // MARK: - To review (D128)
 
-    @Test("To review shows only clients with something new, and its chip leads only while there is any")
+    @Test("To review shows only clients with something new, and its filter shows only while there is any")
     func toReview() {
         let ana = makeListedClient(name: "Ana")
         let bia = makeListedClient(name: "Bia")
         var entries = list([ana, bia]).entries
         entries[entries.firstIndex { $0.id == bia.id }!].news = [.checkin]
         #expect(ClientListFilter.toReview.apply(to: entries).map(\.client.name) == ["Bia"])
-        #expect(ClientListFilter.chips(tags: [], hasArchived: false, hasNews: true).first == .toReview)
-        #expect(!ClientListFilter.chips(tags: [], hasArchived: false).contains(.toReview))
+        #expect(ClientListFilter.filters(tags: [], hasArchived: false, hasNews: true).first == .toReview)
+        #expect(!ClientListFilter.filters(tags: [], hasArchived: false).contains(.toReview))
     }
 
     // MARK: - All and archived
 
-    @Test("Every chip but Archived leaves archived clients out, and Archived shows only them")
-    func archivedClientsLeaveEveryChip() {
+    @Test("Every filter but Archived leaves archived clients out, and Archived shows only them")
+    func archivedClientsLeaveEveryFilter() {
         let active = makeListedClient(name: "Ana")
         let archived = makeListedClient(name: "Beatriz", isArchived: true)
         let result = list([active, archived])
@@ -148,9 +148,9 @@ struct ClientListFilterTests {
         #expect(names(.dueToReturn, in: list([booked, silent], appointments)).isEmpty)
     }
 
-    // MARK: - Tags and the chip list
+    // MARK: - Tags and the list of filters
 
-    @Test("A tag chip shows the clients that carry the tag")
+    @Test("A tag filter shows the clients that carry the tag")
     func tagChip() {
         let sensitive = UUID()
         let vip = UUID()
@@ -170,10 +170,10 @@ struct ClientListFilterTests {
         let second = Tag(id: UUID(), name: "Bridal", colorToken: "sage", position: 1)
 
         #expect(
-            ClientListFilter.chips(tags: [second, first], hasArchived: false)
+            ClientListFilter.filters(tags: [second, first], hasArchived: false)
                 == [.all, .new, .dueToReturn, .cancelsOften, .tag(first.id), .tag(second.id)]
         )
-        #expect(ClientListFilter.chips(tags: [], hasArchived: true).last == .archived)
+        #expect(ClientListFilter.filters(tags: [], hasArchived: true).last == .archived)
     }
 
     @Test("Chip identifiers are stable and distinct")

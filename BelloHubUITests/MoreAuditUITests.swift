@@ -105,7 +105,7 @@ final class MoreAuditUITests: XCTestCase {
         }
         XCTAssertTrue(nameField.waitToExist(timeout: 5), "\(tag) field sheet")
         try audit(app, "\(tag) field sheet")
-        // "Pick one" (the answer types are chips since RECORD-2, not a menu): its answers list appears.
+        // "Pick one" (the answer types are a list with a check, D167): its answers list appears.
         let choice = app.buttons["fieldEditor.kind.choice"]
         if !choice.isHittable { _ = scrollTo(choice, in: app) }
         choice.tap()

@@ -11,7 +11,8 @@ extension PrototypeShotsUITests {
         walkForms { screen in
             screen.tab(1)
             screen.shot("CL-38", "clients.list")
-            screen.tap("clients.filter.toReview")
+            screen.tap("clients.filters")
+            screen.tap(screen.app.menuItem("clients.filter.toReview", labelPrefix: "Para ver"), named: "toReview")
             screen.shot("CL-39", "clients.list")
             let row = screen.app.clientRows.matching(NSPredicate(format: "label CONTAINS 'Marina Costa'")).firstMatch
             guard screen.tap(row, named: "Marina Costa") else { return }

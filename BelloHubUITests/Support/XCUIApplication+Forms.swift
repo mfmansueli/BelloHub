@@ -65,6 +65,11 @@ extension XCUIApplication {
             element("formQuestion.textField").waitToExist(timeout: 5), "no question editor", file: file, line: line
         )
         type("How does your skin feel today?", intoField: "formQuestion.textField")
+        // The list of answer types is above the answers: with the keyboard up their rows are not built yet.
+        dismissKeyboard()
+        XCTAssertTrue(
+            scrollUntilExists(element("formQuestion.answer.2"), limit: 6), "no answers", file: file, line: line
+        )
         type("Calm", intoField: "formQuestion.answer.1")
         type("Tight", intoField: "formQuestion.answer.2")
         tapButton("formQuestion.save", file: file, line: line)

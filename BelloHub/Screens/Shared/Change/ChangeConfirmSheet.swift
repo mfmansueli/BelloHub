@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The sheet that confirms a change to something she already has (D126): ✕ and the title at the top, one intro line,
-/// the flow's own content (a field to type in, chips to pick the field), the before → after block with "Nothing
+/// the flow's own content (a field to type in, a list to pick the field), the before → after block with "Nothing
 /// changes until you confirm", the Reason field when the change needs one, and one primary button at the bottom.
 /// One scaffold for updating a field from a client's answer, a correction after 24 h and renaming a saved answer in
 /// use, so the three look and read alike.
@@ -68,7 +68,7 @@ struct ChangeConfirmSheet<Content: View>: View {
                         title: "changeConfirm.reason", text: reason, prompt: "changeConfirm.reason.why",
                         isSensitive: true, identifier: "changeConfirm.reason"
                     )
-                    if !reasonChoices.isEmpty { reasonChips(reason) }
+                    if !reasonChoices.isEmpty { reasonList(reason) }
                 }
             }
             .padding(.horizontal, Spacing.gutter)
@@ -93,8 +93,8 @@ struct ChangeConfirmSheet<Content: View>: View {
         .interactiveDismissDisabled(isSaving || hasTyped)
     }
 
-    /// The field above names them, so the chips carry no title of their own.
-    private func reasonChips(_ reason: Binding<String>) -> some View {
+    /// The field above names them, so the list carries no title of their own.
+    private func reasonList(_ reason: Binding<String>) -> some View {
         OptionCheckList(
             title: Text("changeConfirm.reason"), options: reasonChoices,
             isSelected: { $0 == reason.wrappedValue },

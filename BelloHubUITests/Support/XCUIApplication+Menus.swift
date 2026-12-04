@@ -20,6 +20,16 @@ extension XCUIApplication {
         )).firstMatch
     }
 
+    /// An item whose words end with a number ("To see 2"): its identifier, or what its label starts with.
+    @MainActor
+    func menuItem(_ identifier: String, labelPrefix: String) -> XCUIElement {
+        descendants(matching: .any).matching(NSPredicate(
+            format: "(elementType == %d OR elementType == %d) AND (identifier == %@ OR label BEGINSWITH %@)",
+            XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.menuItem.rawValue,
+            identifier, labelPrefix
+        )).firstMatch
+    }
+
     /// Opens the menu behind the `trigger` button, chooses an item and waits for what it opens. A tap that lands while
     /// the menu is still growing out of its button does nothing (CalendarUITests, 2026-11-29: the ⋯ menu stayed open
     /// over "Block time" after the tap), so a menu still showing the item is tapped again and a closed one opened
