@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// The end of a booking (D166): one card with the ways on (the no-show history, Health and consents, which says whether
-/// a consent is missing) and the safe actions that are not round, then No-show and Cancel as red words, since their
-/// sheets confirm a destructive step. It decides nothing: it draws what it is given and reports the tap.
+/// The end of a booking (D166): one card with the ways on (the no-show history, the client's Documents, which say
+/// whether a consent is missing, D172) and the safe actions that are not round, then No-show and Cancel as red words,
+/// since their sheets confirm a destructive step. It decides nothing: it draws what it is given and reports the tap.
 struct AppointmentMoreSection: View {
     let clientID: UUID
     /// Her rows of `AppointmentRoundActions`.
@@ -62,7 +62,7 @@ struct AppointmentMoreSection: View {
     private func health(isConsentMissing: Bool) -> some View {
         Button(action: onOpenHealth) {
             SettingsRow(
-                icon: .shield, area: .clients, title: Text("health.title"),
+                icon: .shield, area: .clients, title: Text("clientRecord.section.documents"),
                 subtitle: isConsentMissing ? Text("preVisit.consent.none") : nil, showsChevron: true
             )
         }

@@ -9,8 +9,8 @@ import SwiftUI
 /// then what came and she has not looked at, then what is kept; one Add offers the three things she can add; Export
 /// ends it. When the health form should be asked again, that line is at the top; otherwise it follows the list.
 ///
-/// The sheets and the review rule belong to `ClientHealthViewModel`, the same owner as the Health screen, which stays
-/// for a form's answers and for the other ways in (Before you start, Alerts).
+/// The sheets and the review rule belong to `ClientHealthViewModel`, which also backs the health form answer page that
+/// a health form row opens (D172). Documents is the one place for her papers: the "Health and consents" folder is gone.
 struct ClientDocumentsSection: View {
     let forms: [HealthForm]
     let formatters: Formatters

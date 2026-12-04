@@ -137,4 +137,18 @@ struct MailboxMatchingTests {
         rig.mailbox.markImportSeen(id: itemID)
         #expect(rig.mailbox.imports.isEmpty)
     }
+
+    @Test("Opening a form's answers clears the import that brought it, and only that one (D172)")
+    func formSeenByItsAnswers() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        await rig.repository.setMailbox([MailboxRig.item(try rig.sealedIntake())])
+        await rig.start()
+        let formID = try #require(rig.mailbox.imports.first?.formID)
+
+        rig.mailbox.markFormSeen(formID: UUID())
+        #expect(rig.mailbox.imports.count == 1, "another form leaves it in To see")
+        rig.mailbox.markFormSeen(formID: formID)
+        #expect(rig.mailbox.imports.isEmpty)
+    }
 }

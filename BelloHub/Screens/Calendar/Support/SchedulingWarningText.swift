@@ -130,7 +130,7 @@ struct SchedulingWarningText {
                              "scheduling.warning.patchReaction.title",
                              defaultValue: "You noted a reaction on the latest patch test of \(client)."),
                          LocalizedStringResource("scheduling.warning.patchReaction.message",
-                                                 defaultValue: "Your note is in Health and consents."))
+                                                 defaultValue: "Your note is in Documents."))
         case .contraindicated(let matches):
             return entry(warning, "contraindication",
                          LocalizedStringResource("scheduling.warning.contraindication.title",

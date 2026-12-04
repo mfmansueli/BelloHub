@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// The toasts of Health and consents and Client forms (docs/plans/toasts.md 2.4, C35 to C41): the sheets close on
-/// save or delete, so the toast says what was kept on the folder beneath. Never what the paper says or whose it is
+/// The toasts of the health papers and Client forms (docs/plans/toasts.md 2.4, C35 to C41): the sheets close on
+/// save or delete, so the toast says what was kept on the screen beneath. Never what the paper says or whose it is
 /// (D76: nothing from a record reaches a toast).
 enum HealthToast: CaseIterable {
     /// A consent, health form or patch test was saved.

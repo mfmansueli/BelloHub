@@ -76490,91 +76490,91 @@
       }
     },
     "clientMessage.healthForm.noLink.message" : {
-      "comment" : "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept in Health and consents).",
+      "comment" : "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept on the client record's Documents tab, clientRecord.section.documents; D172).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يصل الرابط مع موعد في صفحة الحجز: لم يُعثر على موعد، أو لا يوجد اتصال بالإنترنت. يمكن حفظ نسخة من استمارتك الخاصة في «الصحة والموافقات»."
+            "value" : "يصل الرابط مع موعد في صفحة الحجز: لم يُعثر على موعد، أو لا يوجد اتصال بالإنترنت. يمكن حفظ نسخة من استمارتك الخاصة في «المستندات»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Link kommt mit einem Termin auf deiner Buchungsseite: Keiner wurde gefunden, oder du bist offline. Eine Kopie deines eigenen Fragebogens kannst du unter Gesundheit und Einwilligungen aufbewahren."
+            "value" : "Der Link kommt mit einem Termin auf deiner Buchungsseite: Keiner wurde gefunden, oder du bist offline. Eine Kopie deines eigenen Fragebogens kannst du unter Dokumente aufbewahren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The link comes with a visit on your booking page: none was found, or you're offline. You can keep a copy of your own form in Health and consents."
+            "value" : "The link comes with a visit on your booking page: none was found, or you're offline. You can keep a copy of your own form in Documents."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The link comes with a visit on your booking page: none was found, or you're offline. You can keep a copy of your own form in Health and consents."
+            "value" : "The link comes with a visit on your booking page: none was found, or you're offline. You can keep a copy of your own form in Documents."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace llega con una cita en tu página de reservas: no se ha encontrado ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Salud y consentimientos."
+            "value" : "El enlace llega con una cita en tu página de reservas: no se ha encontrado ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Salud y consentimientos."
+            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Salud y consentimientos."
+            "value" : "El enlace llega con una cita en tu página de reservas: no se encontró ninguna, o estás sin conexión. Puedes guardar una copia de tu propio cuestionario de salud en Documentos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le lien arrive avec un rendez-vous sur votre page de réservation : aucun n’a été trouvé, ou vous êtes hors ligne. Vous pouvez garder une copie de votre propre questionnaire santé dans Santé et consentements."
+            "value" : "Le lien arrive avec un rendez-vous sur votre page de réservation : aucun n’a été trouvé, ou vous êtes hors ligne. Vous pouvez garder une copie de votre propre questionnaire santé dans Documents."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लिंक आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है: कोई विज़िट नहीं मिली, या आप ऑफ़लाइन हैं। आप अपने फ़ॉर्म की कॉपी स्वास्थ्य और सहमतियाँ में रख सकते हैं।"
+            "value" : "लिंक आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है: कोई विज़िट नहीं मिली, या आप ऑफ़लाइन हैं। आप अपने फ़ॉर्म की कॉपी दस्तावेज़ में रख सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan datang bersama kunjungan di halaman pemesananmu: tidak ada yang ditemukan, atau kamu sedang offline. Kamu bisa menyimpan salinan formulirmu sendiri di Kesehatan dan persetujuan."
+            "value" : "Tautan datang bersama kunjungan di halaman pemesananmu: tidak ada yang ditemukan, atau kamu sedang offline. Kamu bisa menyimpan salinan formulirmu sendiri di Dokumen."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il link arriva con un appuntamento sulla tua pagina di prenotazione: non ne è stato trovato nessuno, oppure sei offline. Puoi conservare una copia del tuo questionario salute in Salute e consensi."
+            "value" : "Il link arriva con un appuntamento sulla tua pagina di prenotazione: non ne è stato trovato nessuno, oppure sei offline. Puoi conservare una copia del tuo questionario salute in Documenti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link vem com um atendimento da sua página de agendamento: nenhum foi encontrado, ou você está sem conexão. Você pode guardar uma cópia do seu próprio formulário de saúde em Saúde e consentimentos."
+            "value" : "O link vem com um atendimento da sua página de agendamento: nenhum foi encontrado, ou você está sem conexão. Você pode guardar uma cópia do seu próprio formulário de saúde em Documentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link vem com uma marcação na sua página de marcações: não foi encontrada nenhuma, ou está sem ligação. Pode guardar uma cópia do seu próprio questionário de saúde em Saúde e consentimentos."
+            "value" : "O link vem com uma marcação na sua página de marcações: não foi encontrada nenhuma, ou está sem ligação. Pode guardar uma cópia do seu próprio questionário de saúde em Documentos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bağlantı, randevu sayfanızdaki bir randevuyla gelir: randevu bulunamadı ya da çevrimdışısınız. Kendi formunuzun bir kopyasını Sağlık ve onamlar bölümünde saklayabilirsiniz."
+            "value" : "Bağlantı, randevu sayfanızdaki bir randevuyla gelir: randevu bulunamadı ya da çevrimdışısınız. Kendi formunuzun bir kopyasını Belgeler bölümünde saklayabilirsiniz."
           }
         }
       }
@@ -169375,186 +169375,6 @@
         }
       }
     },
-    "health.answers.pick" : {
-      "comment" : "Health folder: label of the menu that picks which form's answers are shown",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الاستمارة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Fragebogen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Form"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Form"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cuestionario de salud"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cuestionario de salud"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cuestionario de salud"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Questionnaire santé"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "फ़ॉर्म"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulir"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Questionario salute"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulário de saúde"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Questionário de saúde"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Form"
-          }
-        }
-      }
-    },
-    "health.answers.undated" : {
-      "comment" : "Health folder: menu item for a form with no date",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "بلا تاريخ"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ohne Datum"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Undated"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Undated"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sin fecha"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sin fecha"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sin fecha"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sans date"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "बिना तारीख़"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tanpa tanggal"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Senza data"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sem data"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sem data"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tarihsiz"
-          }
-        }
-      }
-    },
     "health.consent.add" : {
       "comment" : "Button: add a consent record.",
       "extractionState" : "manual",
@@ -169641,186 +169461,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Onam ekle"
-          }
-        }
-      }
-    },
-    "health.consent.empty" : {
-      "comment" : "Empty state of the consents list.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا توجد موافقات بعد. يمكن إضافة ما وقّعه العميل معك على الورق."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Noch keine Einwilligung vermerkt. Halte fest, was bei dir auf Papier unterschrieben wurde."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No consent noted yet. Add what the client signed with you on paper."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No consent noted yet. Add what the client signed with you on paper."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay consentimientos. Añade lo que el cliente firmó contigo en papel."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay consentimientos. Agrega lo que el cliente firmó contigo en papel."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay consentimientos. Agrega lo que el cliente firmó contigo en papel."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucun consentement noté. Ajoutez ce que le client a signé avec vous sur papier."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी कोई सहमति नहीं है। क्लाइंट ने आपके साथ कागज़ पर जो साइन किया, वह जोड़ें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada persetujuan. Tambahkan apa yang ditandatangani klien bersamamu di kertas."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nessun consenso annotato. Aggiungi ciò che il cliente ha firmato con te su carta."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhum consentimento anotado ainda. Adicione o que o cliente assinou em papel com você."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda sem consentimentos anotados. Adicione o que o cliente assinou em papel consigo."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Henüz onam yok. Müşterinin sizinle kâğıt üzerinde imzaladığı onamı ekleyin."
-          }
-        }
-      }
-    },
-    "health.consent.footnote" : {
-      "comment" : "Footnote under the consents list (D55).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "سجلك لما وقّعه العميل على الورق. لا يحتوي التطبيق على نص موافقة ولا يجمع توقيعات."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Übersicht über das, was auf Papier unterschrieben wurde. Die App hat keinen Einwilligungstext und nimmt keine Unterschrift auf."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your own log of what the client signed on paper. The app has no consent text and takes no signature."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your own log of what the client signed on paper. The app has no consent text and takes no signature."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre registre de ce que le client a signé sur papier. L’app n’a aucun texte de consentement et ne recueille aucune signature."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "क्लाइंट ने कागज़ पर जो साइन किया, उसका आपका रिकॉर्ड। ऐप में कोई सहमति पाठ नहीं है और यह हस्ताक्षर नहीं लेता।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Catatanmu tentang apa yang ditandatangani klien di kertas. Aplikasi tidak punya teks persetujuan dan tidak mengambil tanda tangan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il tuo registro di ciò che il cliente ha firmato su carta. L’app non ha testi di consenso e non raccoglie firme."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seu registro do que o cliente assinou em papel. O app não tem texto de consentimento nem coleta assinaturas."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O seu registo do que o cliente assinou em papel. A app não tem texto de consentimento nem recolhe assinaturas."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Müşterinin kâğıt üzerinde imzaladıklarının kaydı. Uygulamada onam metni yoktur, imza da alınmaz."
           }
         }
       }
@@ -171175,366 +170815,6 @@
         }
       }
     },
-    "health.forms.add" : {
-      "comment" : "Row button of the health forms folder: adds a record of a health form signed in person",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إضافة استمارة صحية"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anamnesebogen hinzufügen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add health form"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add health form"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añadir cuestionario de salud"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agregar cuestionario de salud"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agregar cuestionario de salud"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajouter un questionnaire santé"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म जोड़ें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tambah formulir kesehatan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aggiungi questionario salute"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicionar formulário de saúde"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicionar questionário de saúde"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sağlık formu ekle"
-          }
-        }
-      }
-    },
-    "health.forms.empty" : {
-      "comment" : "Empty health forms folder of 4.5 (D60): the app asks no health question; she keeps her own signed form",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا توجد استمارات صحية محفوظة بعد. يمكن إضافة صورة أو ملف للاستمارة الموقّعة مع العميل."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Noch kein Anamnesebogen abgelegt. Füge ein Foto oder eine Datei des unterschriebenen Bogens hinzu."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No health form kept yet. Add a photo or file of the one you signed with the client."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No health form kept yet. Add a photo or file of the one you signed with the client."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay cuestionarios de salud. Añade una foto o un archivo de la versión firmada con el cliente."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay cuestionarios de salud. Agrega una foto o un archivo de la versión firmada con el cliente."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay cuestionarios de salud. Agrega una foto o un archivo de la versión firmada con el cliente."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucun questionnaire santé conservé. Ajoutez une photo ou un fichier de celui signé avec le client."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी कोई स्वास्थ्य फ़ॉर्म नहीं रखा गया। क्लाइंट के साथ साइन किए फ़ॉर्म की फ़ोटो या फ़ाइल जोड़ें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada formulir kesehatan. Tambahkan foto atau file formulir yang kamu tanda tangani bersama klien."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nessun questionario salute conservato. Aggiungi una foto o un file di quello firmato con il cliente."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhum formulário de saúde guardado ainda. Adicione uma foto ou um arquivo da versão assinada com o cliente."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda sem questionários de saúde guardados. Adicione uma fotografia ou um ficheiro da versão assinada com o cliente."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Henüz saklanan sağlık formu yok. Müşteriyle imzaladığınız formun fotoğrafını ya da dosyasını ekleyin."
-          }
-        }
-      }
-    },
-    "health.forms.footnote" : {
-      "comment" : "Footnote under the health forms folder (D60): her own forms, no health question in the app, sealed on the iPhone (D102, wave 5 LP-08: iCloud sync on, so the text no longer says the records stay only on this iPhone.)",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "استماراتك الصحية الورقية. لا يطرح التطبيق أسئلة صحية من عنده، وما يُحفظ يبقى مختومًا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine eigenen Papierbögen. Die App stellt keine eigenen Gesundheitsfragen; was du ablegst, bleibt versiegelt."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your own paper forms. The app has no health questions of its own; what you keep stays sealed."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your own paper forms. The app has no health questions of its own; what you keep stays sealed."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus cuestionarios de salud en papel. La app no tiene preguntas de salud propias; lo que guardas queda sellado."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus cuestionarios de salud en papel. La app no tiene preguntas de salud propias; lo que guardas queda sellado."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus cuestionarios de salud en papel. La app no tiene preguntas de salud propias; lo que guardas queda sellado."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos questionnaires santé sur papier. L’app ne pose aucune question de santé d’elle-même ; ce que vous gardez reste scellé."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके अपने कागज़ी स्वास्थ्य फ़ॉर्म। ऐप अपनी तरफ़ से स्वास्थ्य के सवाल नहीं पूछता; जो आप रखते हैं, वह सील रहता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulir kesehatan kertas milikmu sendiri. Aplikasi tidak punya pertanyaan kesehatan sendiri; yang kamu simpan tetap tersegel."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I tuoi questionari salute cartacei. L’app non ha domande sanitarie proprie; ciò che conservi resta sigillato."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seus formulários de saúde em papel. O app não tem perguntas de saúde próprias; o que você guarda fica selado."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os seus questionários de saúde em papel. A app não tem perguntas de saúde próprias; o que guarda fica selado."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kendi kâğıt formlarınız. Uygulamanın kendi sağlık soruları yoktur; sakladıklarınız mühürlü kalır."
-          }
-        }
-      }
-    },
-    "health.minor.message" : {
-      "comment" : "Notice on 4.5 for a form filled in for a minor (D17, D55).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "أجاب أحد الوالدين أو ولي الأمر. يُرجى تدوين موافقته في قائمة الموافقات."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ein Elternteil oder eine sorgeberechtigte Person hat geantwortet. Vermerke die Einwilligung in der Liste der Einwilligungen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A parent or guardian answered. Note their consent in the Consents list."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A parent or guardian answered. Note their consent in the Consents list."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un tutor respondió. Anota su consentimiento en la lista de consentimientos."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un tutor respondió. Anota su consentimiento en la lista de consentimientos."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un tutor respondió. Anota su consentimiento en la lista de consentimientos."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un parent ou tuteur a répondu. Notez son consentement dans la liste des consentements."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "माता-पिता या अभिभावक ने उत्तर दिया। उनकी सहमति सहमतियों की सूची में नोट करें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Orang tua atau wali yang menjawab. Catat persetujuannya di daftar persetujuan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ha risposto un genitore o tutore. Annota il suo consenso nell’elenco dei consensi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um responsável respondeu. Anote o consentimento dele na lista de consentimentos."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um encarregado respondeu. Anote o consentimento dele na lista de consentimentos."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bir ebeveyn veya veli yanıtladı. Onamını Onamlar listesine not edin."
-          }
-        }
-      }
-    },
     "health.minor.name" : {
       "comment" : "Row and field label: the name of the person under 18",
       "extractionState" : "manual",
@@ -171891,96 +171171,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%1$@ · %2$@"
-          }
-        }
-      }
-    },
-    "health.patch.empty" : {
-      "comment" : "Shown when the patch test log is empty",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا توجد اختبارات حساسية بعد."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Noch kein Allergietest erfasst."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No patch tests yet."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No patch tests yet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Todavía no hay pruebas de alergia."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay pruebas de alergia."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay pruebas de alergia."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucun test cutané enregistré."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी कोई एलर्जी टेस्ट नहीं है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada uji alergi."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nessun patch test registrato."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhum teste de alergia ainda."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda sem testes de alergia."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Henüz alerji testi yok."
           }
         }
       }
@@ -173797,186 +172987,6 @@
         }
       }
     },
-    "health.section.answers" : {
-      "comment" : "Health folder 4.5: heading of the answers of one health form (filled in the app before D60 or sent from the booking page), read-only; the menu beside it picks the form",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إجابات الاستمارة الصحية"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Antworten im Anamnesebogen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Health form answers"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Health form answers"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Respuestas del cuestionario de salud"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Respuestas del cuestionario de salud"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Respuestas del cuestionario de salud"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Réponses du questionnaire santé"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म के जवाब"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jawaban formulir kesehatan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Risposte del questionario salute"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Respostas do formulário de saúde"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Respostas do questionário de saúde"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sağlık formu yanıtları"
-          }
-        }
-      }
-    },
-    "health.section.consent" : {
-      "comment" : "Section title: the consent records the professional keeps (D55).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الموافقات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einwilligungen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Consents"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consents"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consentimientos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consentimientos"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consentimientos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consentements"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सहमतियाँ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Persetujuan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consensi"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consentimentos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Consentimentos"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Onamlar"
-          }
-        }
-      }
-    },
     "health.section.forms" : {
       "comment" : "Section header of 4.5: the folder of the health forms she keeps (D60)",
       "extractionState" : "manual",
@@ -174157,92 +173167,182 @@
         }
       }
     },
-    "health.title" : {
-      "comment" : "Title of screen 4.5.",
+    "healthAnswer.minor.recordConsent" : {
+      "comment" : "Health form answer page (D172): text button under the line 'Filled in for someone under 18'. Opens the consent sheet on the guardian kind, to note the parent's or guardian's consent signed in person.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصحة والموافقات"
+            "value" : "تدوين موافقة ولي الأمر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheit und Einwilligungen"
+            "value" : "Einwilligung der Sorgeberechtigten vermerken"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Health and consents"
+            "value" : "Note the guardian's consent"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Health and consents"
+            "value" : "Note the guardian's consent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salud y consentimientos"
+            "value" : "Anotar el consentimiento del tutor"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salud y consentimientos"
+            "value" : "Anotar el consentimiento del tutor"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salud y consentimientos"
+            "value" : "Anotar el consentimiento del tutor"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Santé et consentements"
+            "value" : "Noter le consentement du tuteur"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्वास्थ्य और सहमतियाँ"
+            "value" : "अभिभावक की सहमति नोट करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kesehatan dan persetujuan"
+            "value" : "Catat persetujuan wali"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salute e consensi"
+            "value" : "Annota il consenso del tutore"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saúde e consentimentos"
+            "value" : "Anotar o consentimento do responsável"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saúde e consentimentos"
+            "value" : "Registar o consentimento do encarregado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık ve onamlar"
+            "value" : "Veli onamını not et"
+          }
+        }
+      }
+    },
+    "healthAnswer.missing.title" : {
+      "comment" : "Health form answer page (D172): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تعد هذه الاستمارة الصحية موجودة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Anamnesebogen ist nicht mehr da"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This health form is gone"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This health form is gone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cuestionario de salud ya no existe"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cuestionario de salud ya no existe"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cuestionario de salud ya no existe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce questionnaire santé n'existe plus"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह स्वास्थ्य फ़ॉर्म अब नहीं है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulir kesehatan ini sudah tidak ada"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo questionario salute non esiste più"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este formulário de saúde não existe mais"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este questionário de saúde já não existe"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu sağlık formu artık yok"
           }
         }
       }
@@ -309134,91 +308234,91 @@
       }
     },
     "scheduling.warning.patchReaction.message" : {
-      "comment" : "Warning message under the patch-reaction title: where her note is (the screen title health.title). No instruction about the procedure.",
+      "comment" : "Warning message under the patch-reaction title: where her note is (the client record's tab clientRecord.section.documents; D172 removed Health and consents). No instruction about the procedure.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الملاحظة موجودة في الصحة والموافقات."
+            "value" : "الملاحظة موجودة في المستندات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Notiz findest du unter Gesundheit und Einwilligungen."
+            "value" : "Deine Notiz findest du unter Dokumente."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your note is in Health and consents."
+            "value" : "Your note is in Documents."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your note is in Health and consents."
+            "value" : "Your note is in Documents."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu nota está en Salud y consentimientos."
+            "value" : "Tu nota está en Documentos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu nota está en Salud y consentimientos."
+            "value" : "Tu nota está en Documentos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu nota está en Salud y consentimientos."
+            "value" : "Tu nota está en Documentos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre note se trouve dans Santé et consentements."
+            "value" : "Votre note se trouve dans Documents."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका नोट स्वास्थ्य और सहमतियाँ में है।"
+            "value" : "आपका नोट दस्तावेज़ में है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatanmu ada di Kesehatan dan persetujuan."
+            "value" : "Catatanmu ada di Dokumen."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua nota è in Salute e consensi."
+            "value" : "La tua nota è in Documenti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A anotação está em Saúde e consentimentos."
+            "value" : "A anotação está em Documentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A nota está em Saúde e consentimentos."
+            "value" : "A nota está em Documentos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notunuz Sağlık ve onamlar bölümünde."
+            "value" : "Notunuz Belgeler bölümünde."
           }
         }
       }

@@ -220,13 +220,13 @@ extension SheetSurfaceAuditUITests {
             name: "patch-test", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
             reachesEdges: true, ready: "patch.saveButton"
         ) { app in
-            app.tapButton("health.recordPatchTestButton")
+            app.addDocument("clientRecord.documents.recordPatchTest")
         },
         SheetSurfaceVisit(
             name: "consent", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
             reachesEdges: true, ready: "consent.saveButton"
         ) { app in
-            app.tapButton("health.addConsentButton")
+            app.addDocument("clientRecord.documents.addConsent")
         },
         SheetSurfaceVisit(
             name: "incident", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],

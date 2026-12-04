@@ -33,8 +33,9 @@ extension SheetSurfaceAuditUITests {
             openAna(app)
         },
         SheetSurfaceVisit(
-            name: "push-health", kind: .push, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
-            reachesEdges: true, ready: "health.recordPatchTestButton"
+            name: "push-health-answer", kind: .push,
+            arguments: ["-uiSeed", "clientWithHealth", "-uiHealthForms", "-uiRoute", "healthAnswer"],
+            reachesEdges: true, ready: "healthAnswer.header"
         ) { _ in },
         SheetSurfaceVisit(
             name: "push-record-history", kind: .push,

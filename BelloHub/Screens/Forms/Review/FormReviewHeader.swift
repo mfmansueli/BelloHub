@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// Who answered, with the photo and the serif name, and under it the form's name as it was sent and when (or that she
-/// has seen it). The version shows once there is more than one to tell apart.
+/// has seen it). The version shows once there is more than one to tell apart. The layout is `ClientAnswerHeader`,
+/// shared with the health form answer page.
 struct FormReviewHeader: View {
     let clientID: UUID
     let clientName: String
@@ -14,39 +15,10 @@ struct FormReviewHeader: View {
     let form: CustomForm
     let formatters: Formatters
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
-    private static let avatarSize: CGFloat = 56
-
     var body: some View {
-        Group {
-            if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: Spacing.sm) { parts }
-            } else {
-                HStack(spacing: Spacing.row) { parts }
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.top, Spacing.md)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("formReview.header")
-    }
-
-    @ViewBuilder
-    private var parts: some View {
-        PhotoAvatar(name: clientName, ownerID: clientID, size: Self.avatarSize)
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: clientName)
-                .font(Typography.title)
-                .foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            Text(spoken: line, locale: locale)
-                .font(Typography.meta)
-                .foregroundStyle(Palette.ink2)
-        }
-        .multilineTextAlignment(.leading)
-        .fixedSize(horizontal: false, vertical: true)
+        ClientAnswerHeader(clientID: clientID, clientName: clientName, line: line, identifier: "formReview.header")
     }
 
     /// "Skin follow-up · today, 15:51", "Skin follow-up · reviewed today · Version 2".

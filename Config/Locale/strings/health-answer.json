@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "healthAnswer.minor.recordConsent",
+   "Health form answer page (D172): text button under the line 'Filled in for someone under 18'. Opens the consent sheet on the guardian kind, to note the parent's or guardian's consent signed in person.",
+   "Note the guardian's consent",
+   "Anotar o consentimento do responsável",
+   "Registar o consentimento do encarregado",
+   "Anotar el consentimiento del tutor",
+   "Anotar el consentimiento del tutor",
+   "Annota il consenso del tutore",
+   "Noter le consentement du tuteur",
+   "Einwilligung der Sorgeberechtigten vermerken",
+   "Veli onamını not et",
+   "Catat persetujuan wali",
+   "अभिभावक की सहमति नोट करें",
+   "تدوين موافقة ولي الأمر"
+  ],
+  [
+   "healthAnswer.missing.title",
+   "Health form answer page (D172): empty state when the form no longer exists (deleted with the client's data). Like 'This visit is gone'.",
+   "This health form is gone",
+   "Este formulário de saúde não existe mais",
+   "Este questionário de saúde já não existe",
+   "Este cuestionario de salud ya no existe",
+   "Este cuestionario de salud ya no existe",
+   "Questo questionario salute non esiste più",
+   "Ce questionnaire santé n'existe plus",
+   "Dieser Anamnesebogen ist nicht mehr da",
+   "Bu sağlık formu artık yok",
+   "Formulir kesehatan ini sudah tidak ada",
+   "यह स्वास्थ्य फ़ॉर्म अब नहीं है",
+   "لم تعد هذه الاستمارة الصحية موجودة"
+  ]
+ ]
+}

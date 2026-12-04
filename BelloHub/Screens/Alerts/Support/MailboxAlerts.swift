@@ -65,6 +65,8 @@ struct MailboxAlerts: Equatable, Sendable {
         /// The mailbox item id.
         let id: String
         let clientID: UUID
+        /// The health form it added, which its Open shows (D172).
+        let formID: UUID
         /// Nil when the client is no longer in her lists.
         let name: String?
     }
@@ -99,7 +101,7 @@ struct MailboxAlerts: Equatable, Sendable {
             return .unmatched(id: entry.id, isForm: isForm, likely: likely)
         }
         let forms = imports.sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map {
-            Imported(id: $0.id, clientID: $0.clientID, name: clientNames[$0.clientID])
+            Imported(id: $0.id, clientID: $0.clientID, formID: $0.formID, name: clientNames[$0.clientID])
         }
         return MailboxAlerts(items: opened + failed, imported: forms)
     }

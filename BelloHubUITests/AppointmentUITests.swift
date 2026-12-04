@@ -31,7 +31,7 @@ final class AppointmentUITests: XCTestCase {
     }
 
     /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the round actions
-    /// (`BeforeVisitCard`), and the row into Health and consents, which says a consent is missing.
+    /// (`BeforeVisitCard`), and the row into the client's Documents (D172), which says a consent is missing.
     func testWhatMattersBeforeTheVisitIsOnTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
@@ -49,21 +49,23 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertLessThan(message.frame.maxY, important.frame.minY, "the round actions are not above the summary")
         let health = app.buttons["appointment.healthLink"]
         for _ in 0 ..< 4 where !health.exists { app.swipeUp() }
-        XCTAssertTrue(health.waitToExist(timeout: 8), "no way into Health and consents")
+        XCTAssertTrue(health.waitToExist(timeout: 8), "no way into her Documents")
         XCTAssertTrue(health.label.contains("consent on record"), "a missing consent is not said: \(health.label)")
         XCTAssertFalse(app.element("preVisit.line.patchTest").exists, "a patch-test line with nothing to do")
         app.scrollToAndTap("appointment.healthLink")
-        XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "Health and consents did not open")
+        XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "her record did not open")
+        XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
     }
 
-    /// WORK-15: a missing consent is added from the visit's Health and consents row.
+    /// WORK-15: a missing consent is added from the visit's row into her Documents (D172).
     func testAMissingConsentIsAddedFromTheVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
         app.scrollToAndTap("appointment.healthLink")
-        app.scrollToAndTap("health.addConsentButton")
+        XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
+        app.addDocument("clientRecord.documents.addConsent")
         XCTAssertTrue(app.buttons["consent.closeButton"].waitToExist(timeout: 10), "the consent form did not open")
     }
 

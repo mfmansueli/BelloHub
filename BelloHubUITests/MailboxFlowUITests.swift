@@ -55,7 +55,7 @@ final class MailboxFlowUITests: XCTestCase {
         app.bringIntoView(open)
         open.tap()
 
-        XCTAssertTrue(app.element("health.private").waitToExist(timeout: 10), "her health section did not open")
+        XCTAssertTrue(app.element("healthAnswer.header").waitToExist(timeout: 10), "her answers did not open (D172)")
         XCTAssertFalse(open.exists, "seeing it clears the card")
     }
 

@@ -47,38 +47,6 @@
    "الاستمارات الصحية"
   ],
   [
-   "health.forms.empty",
-   "Empty health forms folder of 4.5 (D60): the app asks no health question; she keeps her own signed form",
-   "No health form kept yet. Add a photo or file of the one you signed with the client.",
-   "Nenhum formulário de saúde guardado ainda. Adicione uma foto ou um arquivo da versão assinada com o cliente.",
-   "Ainda sem questionários de saúde guardados. Adicione uma fotografia ou um ficheiro da versão assinada com o cliente.",
-   "Aún no hay cuestionarios de salud. Agrega una foto o un archivo de la versión firmada con el cliente.",
-   "Aún no hay cuestionarios de salud. Añade una foto o un archivo de la versión firmada con el cliente.",
-   "Nessun questionario salute conservato. Aggiungi una foto o un file di quello firmato con il cliente.",
-   "Aucun questionnaire santé conservé. Ajoutez une photo ou un fichier de celui signé avec le client.",
-   "Noch kein Anamnesebogen abgelegt. Füge ein Foto oder eine Datei des unterschriebenen Bogens hinzu.",
-   "Henüz saklanan sağlık formu yok. Müşteriyle imzaladığınız formun fotoğrafını ya da dosyasını ekleyin.",
-   "Belum ada formulir kesehatan. Tambahkan foto atau file formulir yang kamu tanda tangani bersama klien.",
-   "अभी कोई स्वास्थ्य फ़ॉर्म नहीं रखा गया। क्लाइंट के साथ साइन किए फ़ॉर्म की फ़ोटो या फ़ाइल जोड़ें।",
-   "لا توجد استمارات صحية محفوظة بعد. يمكن إضافة صورة أو ملف للاستمارة الموقّعة مع العميل."
-  ],
-  [
-   "health.forms.add",
-   "Row button of the health forms folder: adds a record of a health form signed in person",
-   "Add health form",
-   "Adicionar formulário de saúde",
-   "Adicionar questionário de saúde",
-   "Agregar cuestionario de salud",
-   "Añadir cuestionario de salud",
-   "Aggiungi questionario salute",
-   "Ajouter un questionnaire santé",
-   "Anamnesebogen hinzufügen",
-   "Sağlık formu ekle",
-   "Tambah formulir kesehatan",
-   "स्वास्थ्य फ़ॉर्म जोड़ें",
-   "إضافة استمارة صحية"
-  ],
-  [
    "consent.title.newForm",
    "Title of the record sheet when it records a new health form (D60)",
    "New health form",

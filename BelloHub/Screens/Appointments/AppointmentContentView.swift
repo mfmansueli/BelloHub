@@ -17,7 +17,6 @@ struct AppointmentContentView: View {
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var recordRoute: RecordRoute?
     @State private var healthStart: ClientHealthStart?
-    @State private var opensHealth = false
     @State private var opensClientRecord: ClientRecordSection?
     @State private var isTopVisible = true
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -52,12 +51,8 @@ struct AppointmentContentView: View {
             // Back from the visit form: the record state (draft, finalized) changed.
             .onChange(of: visitFlow) { _, new in if new == nil { viewModel.refresh() } }
             .recordDestination(item: $recordRoute)
-            .navigationDestination(item: $healthStart) { start in
-                if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID, start: start) }
-            }
-            .navigationDestination(isPresented: $opensHealth) {
-                if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID) }
-            }
+            // "No consent" and "No patch test" open their sheet right here (WORK-15, D172).
+            .healthStartSheets(clientID: viewModel.visit?.client.id, start: $healthStart, onClose: viewModel.refresh)
             .navigationDestination(item: $opensClientRecord) { section in
                 if let clientID = viewModel.visit?.client.id {
                     ClientRecordScreen(clientID: clientID, section: section)
@@ -148,7 +143,7 @@ struct AppointmentContentView: View {
                     clientID: visit.client.id, actions: roundPlaces?.rest ?? [],
                     showsNoShowHistory: viewModel.showsNoShowHistory,
                     isConsentMissing: viewModel.checklist.map { $0.consentSignedAt == nil },
-                    isWorking: viewModel.isWorking, onOpenHealth: { opensHealth = true },
+                    isWorking: viewModel.isWorking, onOpenHealth: { opensClientRecord = .documents },
                     onAction: { perform($0, visit: visit) }
                 )
             }
@@ -265,7 +260,7 @@ struct AppointmentContentView: View {
                     onRemind: { sheet = .message(appointmentID: visit.appointment.id) },
                     onRecord: { healthStart = $0 },
                     onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
-                    onOpenHealth: { opensHealth = true }
+                    onOpenHealth: { opensClientRecord = .documents }
                 ),
                 showsHealthForm: !offeredAbove
             )
