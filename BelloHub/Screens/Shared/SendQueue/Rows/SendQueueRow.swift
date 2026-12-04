@@ -27,14 +27,23 @@ struct SendQueueRow: View {
     let onAction: () -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// A later message's time sits at the row's end, but from xxLarge on it moves under the words: a 12-hour time
+    /// ("11:00 p.m.") beside a long name would split the name mid-word (snapshot sweep). `ListRowContent` stacks its
+    /// figures only at the accessibility sizes, which is late for a figure this wide.
+    private var timeUnderWords: Bool { dynamicTypeSize >= .xxLarge }
 
     var body: some View {
         PersonRow(
             name: item.client.name, person: .client(item.client.id),
-            accessories: style == .later ? [.figure(wording.nextMoment(item.due))] : [],
+            accessories: style == .later && !timeUnderWords ? [.figure(wording.nextMoment(item.due))] : [],
             wordsIdentifier: "sendQueue.row.\(item.id)"
         ) {
             Text(spoken: wording.line(item), locale: locale)
+            if style == .later, timeUnderWords {
+                Text(verbatim: wording.nextMoment(item.due)).font(Typography.footnote).foregroundStyle(Palette.ink2)
+            }
             if let status = statusText {
                 Text(verbatim: status)
                     .font(Typography.footnote)
