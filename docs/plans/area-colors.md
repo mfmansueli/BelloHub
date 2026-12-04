@@ -56,8 +56,7 @@ Every icon tile under `BelloHub/Screens`: file:line, the icon and what it is (it
 | Alerts/Cards/SuggestionAlertCard.swift:21 | .clock  | agenda |
 | Alerts/Cards/UnprovenBookingCards.swift:31 | .shield  | agenda |
 | Appointments/AppointmentContentView.swift:242 | .clock  | agenda |
-| Appointments/Components/AppointmentHealthRow.swift:16 | .shield health.title | clients |
-| Appointments/Components/PreVisitChecksCard.swift:121 | .shield  | clients |
+| Appointments/Components/AppointmentMoreSection.swift | .shield health.title | clients |
 | Appointments/Support/AppointmentAction+Display.swift:21 | .registerVisit, .continueRecord, .openRecord | clients |
 | Appointments/Support/AppointmentAction+Display.swift:22 | .message, .runningLate | messages |
 | BookingSettings/BookingSettingsContentView.swift:99 | .qr bookingSettings.link.more | agenda |

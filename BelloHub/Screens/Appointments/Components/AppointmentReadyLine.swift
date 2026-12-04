@@ -1,0 +1,162 @@
+//
+//  AppointmentReadyLine.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// Getting ready for a visit, on one line of dots, while it still holds its time (D127, D166): the reminder, her photo
+/// reminder for the service, the pre-visit checks with their own steps (`PreVisitLines`) and the signed consent, which
+/// opens Health and consents. An amber dot asks for her; a gray one only says. With nothing to say it is not there
+/// (9E, 9F). It informs and never blocks (D16). Her allergies, sensitivities and important note are above it, in the
+/// summary.
+struct AppointmentReadyLine: View {
+    let reminder: AppointmentReminder
+    /// Nil until the checks are read.
+    let checklist: PreVisitChecklist?
+    let serviceName: String
+    let showsPhotoReminder: Bool
+    let formatters: Formatters
+    let now: Date
+    let actions: Actions
+    /// False while the summary above already offers to send the form (9E).
+    var showsHealthForm = true
+    @Environment(\.locale) private var locale
+
+    /// What its rows do.
+    struct Actions {
+        var onConfirmed: () -> Void = {}
+        var onMarkSent: () -> Void = {}
+        var onRemind: () -> Void = {}
+        var onRecord: (ClientHealthStart) -> Void = { _ in }
+        /// Nil when it is not time to ask for the health form.
+        var onSendHealthForm: (() -> Void)?
+        var onOpenHealth: () -> Void = {}
+    }
+
+    private enum Row {
+        case reminder
+        case photos
+        case check(PreVisitLine)
+        case consent(Date)
+    }
+
+    private var rows: [Row] {
+        var rows: [Row] = []
+        if reminder != .notSent { rows.append(.reminder) }
+        if showsPhotoReminder { rows.append(.photos) }
+        if let checklist {
+            let lines = PreVisitLines(
+                checklist: checklist, serviceName: serviceName, formatters: formatters, now: now, locale: locale,
+                canSendHealthForm: actions.onSendHealthForm != nil, showsHealthForm: showsHealthForm
+            )
+            rows += lines.all.map(Row.check)
+            if let signed = checklist.consentSignedAt { rows.append(.consent(signed)) }
+        }
+        return rows
+    }
+
+    var body: some View {
+        let rows = rows
+        if !rows.isEmpty {
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                SectionHeader("appointment.beforeYouStart", placement: .inline)
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
+                        TimelineRow(dot: dot(row), isLast: index == rows.count - 1) { content(row) }
+                    }
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("appointment.beforeYouStart")
+        }
+    }
+
+    // MARK: - Rows
+
+    private func dot(_ row: Row) -> TimelineDot {
+        switch row {
+        case .reminder: .area(.messages)
+        case .photos, .consent: .area(.clients)
+        case .check(let line): line.tone == .warning ? .needed : .quiet
+        }
+    }
+
+    @ViewBuilder
+    private func content(_ row: Row) -> some View {
+        switch row {
+        case .reminder:
+            AppointmentReminderRow(
+                reminder: reminder, formatters: formatters, onConfirmed: actions.onConfirmed,
+                onMarkSent: actions.onMarkSent, onRemind: actions.onRemind
+            )
+        case .photos:
+            words(Text(spoken: LocalizedStringResource(
+                "appointment.photoReminder",
+                defaultValue: "Take the before and after photos. You set this reminder for \(serviceName)."
+            ), locale: locale))
+            .accessibilityIdentifier("appointment.photoReminder")
+        case .check(let line): check(line)
+        case .consent(let signed): consent(signed)
+        }
+    }
+
+    private func words(_ text: Text) -> some View {
+        text
+            .font(Typography.meta)
+            .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func check(_ line: PreVisitLine) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            words(line.text)
+                .accessibilityIdentifier("preVisit.line.\(line.id)")
+            switch line.step {
+            case .record(let start):
+                link("health.patch.record", identifier: "preVisit.action.\(start.rawValue)") { actions.onRecord(start) }
+            case .sendHealthForm:
+                if let send = actions.onSendHealthForm {
+                    link("appointment.sendHealthForm", identifier: "appointment.sendHealthFormButton", action: send)
+                }
+            case nil: EmptyView()
+            }
+        }
+    }
+
+    private func link(
+        _ title: LocalizedStringKey, identifier: String, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) { Text(title) }
+            .buttonStyle(.belloLink)
+            .accessibilityIdentifier(identifier)
+    }
+
+    private func consent(_ signed: Date) -> some View {
+        Button(action: actions.onOpenHealth) {
+            ListRowContent(title: Text("consent.title.edit"), accessories: [.chevron]) {
+                Text(spoken: LocalizedStringResource(
+                    "health.consent.signedOn", defaultValue: "Signed · \(formatters.recentDate(signed, now: now))"
+                ), locale: locale)
+            }
+            .frame(minHeight: Spacing.touchTarget, alignment: .top)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("preVisit.line.consent")
+    }
+}
+
+#if DEBUG
+#Preview {
+    AppointmentReadyLine(
+        reminder: .waiting(.conversationOpened(at: Date())), checklist: nil, serviceName: "Deep cleansing",
+        showsPhotoReminder: true, formatters: Formatters(locale: .current, timeZone: .current, currencyCode: "USD"),
+        now: Date(), actions: AppointmentReadyLine.Actions()
+    )
+    .padding()
+    .background(MistBackdrop())
+}
+#endif

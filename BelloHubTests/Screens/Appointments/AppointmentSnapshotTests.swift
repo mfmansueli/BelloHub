@@ -7,9 +7,10 @@
 import SwiftUI
 import Testing
 
-/// The appointment screen's parts (D127) in every snapshot cell (`ComponentSnapshot`): the top card with its chips and
-/// plan chip, Before you start (the photo reminder, the checks with their steps, a signed consent), the last visit
-/// with what she wrote, the action rows, the reminder line, and the share fallback row, with long names and words.
+/// The appointment screen's parts (D127, D166) in every snapshot cell (`ComponentSnapshot`): the header with its chips
+/// and plan chip, the round actions, the line of getting ready (the reminder, the photo reminder, the checks with their
+/// steps, a signed consent), the last visit with what she wrote, the rows at the end, and the share fallback row, with
+/// long names and words.
 @MainActor
 @Suite("Appointment snapshots")
 struct AppointmentSnapshotTests {
@@ -58,9 +59,9 @@ struct AppointmentSnapshotTests {
         ).previousVisit
     }
 
-    @Test("The visit's top card fits in every language, theme, text size and width")
-    func topCard() async {
-        await ComponentSnapshot("AppointmentTopCard")
+    @Test("The visit's header fits in every language, theme, text size and width")
+    func header() async {
+        await ComponentSnapshot("AppointmentHeader")
             .state("home visit, late, plan") { context in
                 Self.top(Self.makeVisit(home: true), plan: Self.makePlan(), context)
             }
@@ -73,11 +74,11 @@ struct AppointmentSnapshotTests {
     ) -> some View {
         let client = makeClient(name: "Maria Aparecida dos Santos")
         return VStack(spacing: Spacing.row) {
-            AppointmentTopCard(
+            AppointmentHeader(
                 client: client, appointment: visit, isFirstVisit: isFirst, plan: plan, formatters: context.formatters,
                 now: TestClock.now, onOpenClient: {}
             )
-            AppointmentTopDetails(
+            AppointmentHeaderDetails(
                 client: client, appointment: visit, isFirstVisit: isFirst, plan: plan, formatters: context.formatters,
                 now: TestClock.now
             )
@@ -85,7 +86,7 @@ struct AppointmentSnapshotTests {
         .environment(\.locale, context.locale)
     }
 
-    @Test("The action rows fit in every language, theme, text size and width")
+    @Test("The round actions and the rows at the end fit in every language, theme, text size and width")
     func actions() async {
         let layouts = [
             AppointmentActionLayout(
@@ -94,36 +95,68 @@ struct AppointmentSnapshotTests {
             ),
             AppointmentActionLayout(primary: .bookAgain, quick: [.message], secondary: [.undoNoShow])
         ]
-        await ComponentSnapshot("AppointmentActionsSection")
-            .state("during the visit") { _ in
-                AppointmentActionsSection(layout: layouts[0], isWorking: false, onAction: { _ in })
+        await ComponentSnapshot("AppointmentRoundRow")
+            .state("during the visit") { context in Self.round(layouts[0], context) }
+            .state("after a no-show") { context in Self.round(layouts[1], context) }
+            .sweep()
+        await ComponentSnapshot("AppointmentMoreSection")
+            .state("during the visit, history, consent missing") { context in
+                Self.more(layouts[0], showsNoShowHistory: true, context)
             }
-            .state("after a no-show") { _ in
-                AppointmentActionsSection(layout: layouts[1], isWorking: false, onAction: { _ in })
-            }
-            .state("health, consent missing") { _ in AppointmentHealthRow(isConsentMissing: true, onOpen: {}) }
+            .state("after a no-show") { context in Self.more(layouts[1], context) }
             .sweep()
     }
 
-    @Test("Before you start fits in every language, theme, text size and width")
-    func beforeYouStart() async {
+    private static func round(_ layout: AppointmentActionLayout, _ context: SnapshotContext) -> some View {
+        AppointmentRoundRow(
+            actions: AppointmentRoundActions(layout), isWorking: false, offersToRegister: .constant(false),
+            onRegisterNow: {}, onAction: { _ in }
+        )
+        .environment(\.locale, context.locale)
+    }
+
+    private static func more(
+        _ layout: AppointmentActionLayout, showsNoShowHistory: Bool = false, _ context: SnapshotContext
+    ) -> some View {
+        NavigationStack {
+            AppointmentMoreSection(
+                clientID: UUID(), actions: AppointmentRoundActions(layout).rest,
+                showsNoShowHistory: showsNoShowHistory, isConsentMissing: true, isWorking: false, onOpenHealth: {},
+                onAction: { _ in }
+            )
+        }
+        .environment(\.locale, context.locale)
+    }
+
+    @Test("The line of getting ready fits in every language, theme, text size and width")
+    func readyLine() async {
         let visit = Self.makeVisit()
-        await ComponentSnapshot("AppointmentBeforeYouStartSection")
-            .state("photo reminder, checks with steps") { context in
-                AppointmentBeforeYouStartSection(
-                    checklist: Self.makeChecklist(visit), serviceName: visit.serviceName,
-                    showsPhotoReminder: true, formatters: context.formatters, now: TestClock.now,
-                    onRecord: { _ in }, onSendHealthForm: {}, onOpenHealth: {}
+        await ComponentSnapshot("AppointmentReadyLine")
+            .state("reminder waiting, photo reminder, checks with steps") { context in
+                Self.ready(
+                    visit, reminder: .waiting(.conversationOpened(at: TestClock.days(-2))),
+                    checklist: Self.makeChecklist(visit), sendsForm: true, context
                 )
             }
             .state("a first visit: the form is offered above") { context in
-                AppointmentBeforeYouStartSection(
-                    checklist: Self.makeChecklist(visit, consents: [makeConsent()]), serviceName: visit.serviceName,
-                    showsPhotoReminder: false, formatters: context.formatters, now: TestClock.now,
-                    onRecord: { _ in }, onSendHealthForm: nil, showsHealthForm: false, onOpenHealth: {}
+                Self.ready(
+                    visit, reminder: .confirmed(at: TestClock.days(-1)),
+                    checklist: Self.makeChecklist(visit, consents: [makeConsent()]), sendsForm: false, context
                 )
             }
             .sweep()
+    }
+
+    private static func ready(
+        _ visit: Appointment, reminder: AppointmentReminder, checklist: PreVisitChecklist, sendsForm: Bool,
+        _ context: SnapshotContext
+    ) -> some View {
+        AppointmentReadyLine(
+            reminder: reminder, checklist: checklist, serviceName: visit.serviceName, showsPhotoReminder: sendsForm,
+            formatters: context.formatters, now: TestClock.now,
+            actions: AppointmentReadyLine.Actions(onSendHealthForm: sendsForm ? {} : nil), showsHealthForm: sendsForm
+        )
+        .environment(\.locale, context.locale)
     }
 
     @Test("What to read before a visit fits in every language, theme, text size and width")
@@ -173,15 +206,9 @@ struct AppointmentSnapshotTests {
             .sweep()
     }
 
-    @Test("The reminder line and the share fallback row fit in every language, theme, text size and width")
+    @Test("The share fallback row fits in every language, theme, text size and width")
     func lines() async {
         await ComponentSnapshot("AppointmentLines")
-            .state("reminder waiting") { context in
-                AppointmentReminderRow(
-                    reminder: .waiting(.conversationOpened(at: TestClock.days(-2))), formatters: context.formatters,
-                    onConfirmed: {}, onMarkSent: {}, onRemind: {}
-                )
-            }
             .state("share fallback") { _ in
                 ShareFallbackCard(text: "See you tomorrow at 15:00.")
             }

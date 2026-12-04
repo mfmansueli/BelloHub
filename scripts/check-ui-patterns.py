@@ -60,7 +60,6 @@ RAW_TINT = (r"\btint:\s*\.(?:rose|sage|peach|neutral|sand|coral)\b|\btone:\s*\.(
 PERSON_ROW_ALLOWED = (
     "Screens/Shared/Avatar/", "Screens/Welcome/WelcomeSampleCard.swift",
     "Screens/Shared/FormLink/FormSendContentView.swift", "Screens/Shared/Client/ClientSummaryHeader.swift",
-    "Screens/Appointments/Components/AppointmentTopCard.swift",
 )
 PERSON_ROW = r"\bListRowContent\((?:[^\n]*\n){1,4}?\s*(?:Photo)?Avatar\("
 # Registering or continuing a visit drawn with the pencil (rule 21): the action's case beside the icon in a table or a

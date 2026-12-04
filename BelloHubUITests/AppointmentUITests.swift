@@ -30,7 +30,7 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitToExist(timeout: 8))
     }
 
-    /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the visit's one card
+    /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the round actions
     /// (`BeforeVisitCard`), and the row into Health and consents, which says a consent is missing.
     func testWhatMattersBeforeTheVisitIsOnTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
@@ -41,10 +41,12 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(important.waitToExist(timeout: 5), "no Important to know card under the header")
         XCTAssertTrue(important.label.contains("Fragrance"), "the card leaves out the allergy: \(important.label)")
         XCTAssertFalse(app.element("appointment.allergyNotice").exists, "the allergy shows twice")
-        XCTAssertTrue(header.label.contains("Ana Costa"), "the visit's card leaves out the client: \(header.label)")
-        let chip = app.staticTexts["appointment.statusChip"]
-        XCTAssertTrue(chip.waitToExist(timeout: 5), "the visit's card has no status")
-        XCTAssertLessThan(chip.frame.maxY, important.frame.minY, "the status is not in the card above the summary")
+        XCTAssertTrue(header.label.contains("Ana Costa"), "the visit's top leaves out the client: \(header.label)")
+        // D166: a confirmed visit is the normal one, so no chip says it; the round actions come before the summary.
+        XCTAssertFalse(app.staticTexts["appointment.statusChip"].exists, "a chip says the visit is confirmed")
+        let message = app.buttons["appointment.messageButton"]
+        XCTAssertTrue(message.exists, "no round actions")
+        XCTAssertLessThan(message.frame.maxY, important.frame.minY, "the round actions are not above the summary")
         let health = app.buttons["appointment.healthLink"]
         for _ in 0 ..< 4 where !health.exists { app.swipeUp() }
         XCTAssertTrue(health.waitToExist(timeout: 8), "no way into Health and consents")
@@ -222,11 +224,28 @@ final class AppointmentUITests: XCTestCase {
         app.scrollToAndTap("appointment.completeButton")
         // "Register now?" shows as a popover on iOS 26 (its Later button is the tap outside).
         XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitToExist(timeout: 8))
-        // Outside the popover and away from the pinned button under it.
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+        // Outside the popover and away from the round actions above it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8)).tap()
 
         app.scrollToAndTap("appointment.undoCompleteButton")
         XCTAssertTrue(app.buttons["appointment.completeButton"].waitToExist(timeout: 8),
                       "Mark completed is not offered again after the undo")
+    }
+
+    /// D166: with the top off the screen, the bar holds the client and the next step.
+    func testTheBarHoldsTheClientAndTheNextStepOnceTheTopIsOffScreen() {
+        let app = XCUIApplication.launchedOnAppointments(largestText: true)
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        XCTAssertFalse(app.element("appointment.bar.name").exists, "the bar repeats the client")
+
+        app.swipeUp()
+        app.swipeUp()
+
+        XCTAssertTrue(app.element("appointment.bar.name").waitToExist(timeout: 5), "no client in the bar")
+        let next = app.buttons["appointment.bar.actionButton"]
+        for _ in 0 ..< 6 where !next.exists { app.swipeUp() }
+        XCTAssertTrue(next.waitToExist(timeout: 5), "no next step in the bar")
+        XCTAssertEqual(next.label, "Mark as completed")
     }
 }

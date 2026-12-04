@@ -60,17 +60,7 @@ extension ClientProfileView {
     func coverBar(_ snapshot: ClientProfileSnapshot) -> some ToolbarContent {
         if !isCoverVisible {
             ToolbarItem(placement: .principal) {
-                HStack(spacing: Spacing.sm) {
-                    PhotoAvatar(name: snapshot.client.name, ownerID: snapshot.client.id, size: 28)
-                        .fixedAvatarText()
-                        .accessibilityHidden(true)
-                    Text(verbatim: snapshot.client.name)
-                        .font(Typography.barName)
-                        .foregroundStyle(Palette.ink)
-                        .lineLimit(1)
-                        .accessibilityAddTraits(.isHeader)
-                }
-                .accessibilityIdentifier("clientRecord.bar.name")
+                ClientBarName(client: snapshot.client, identifier: "clientRecord.bar.name")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { perform(.register) } label: { Image(icon: .register) }

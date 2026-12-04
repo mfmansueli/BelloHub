@@ -1,12 +1,12 @@
 //
-//  AppointmentTopDetails.swift
+//  AppointmentHeaderDetails.swift
 //  BelloHub
 //
 
 import SwiftUI
 
-/// What the top card says, under the summary: only at the accessibility sizes, where the top is one line (13J).
-struct AppointmentTopDetails: View {
+/// What the header says, under the summary: only at the accessibility sizes, where the top is one line (13J).
+struct AppointmentHeaderDetails: View {
     let client: Client
     let appointment: Appointment
     let isFirstVisit: Bool
@@ -24,9 +24,7 @@ struct AppointmentTopDetails: View {
                     formatters: formatters
                 )
             }
-            .padding(Spacing.md)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .belloCard()
         }
     }
 }

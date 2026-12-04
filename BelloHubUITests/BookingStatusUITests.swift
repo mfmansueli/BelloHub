@@ -73,7 +73,7 @@ final class BookingStatusUITests: XCTestCase {
 
         leaveAndComeBack(app)
 
-        // Her first visit, confirmed again: the pill says New, and the status pill is back only if it is canceled.
+        // Her first visit, confirmed again: the line says New, and the status pill is back only if it is canceled.
         XCTAssertTrue(app.staticTexts["appointment.firstVisitChip"].waitToExist(timeout: 20),
                       "the visit screen did not come back")
         let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch

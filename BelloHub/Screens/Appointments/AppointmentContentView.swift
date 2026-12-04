@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// The body of 3.2 Appointment, the one screen about a booking (D127): one card with the client, when, what and how it
-/// stands (9C; a tap opens the client's record), the booking's notices one at a time (D125), what to read before it,
-/// the reminder, "Before you start" while the visit holds its time, the visit's extras, Health and consents and the
-/// actions, the main one pinned to the bottom (`AppointmentActionRules`). The other screens of the flow open as sheets
-/// or pushes through `AgendaSheet` and `AgendaRoute`.
+/// The body of 3.2 Appointment, the one screen about a booking (D127, D166), on the client's mist: who, when and what
+/// (a tap opens the client's record), the round actions with the next step in orange (`AppointmentRoundActions`), the
+/// booking's notices one at a time (D125), what to read before it, the line of getting ready while the visit holds its
+/// time, the visit's extras and one card with the rest. Once the top is off the screen, the bar holds the client and
+/// the next step (C8). The other screens of the flow open as sheets or pushes through `AgendaSheet` and `AgendaRoute`.
 struct AppointmentContentView: View {
     @State private var viewModel: AppointmentViewModel
     @State private var sheet: AgendaSheet?
@@ -18,6 +18,9 @@ struct AppointmentContentView: View {
     @State private var healthStart: ClientHealthStart?
     @State private var opensHealth = false
     @State private var opensClientRecord: ClientRecordSection?
+    @State private var isTopVisible = true
+    @State private var areActionsVisible = true
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
@@ -35,10 +38,13 @@ struct AppointmentContentView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
+            .onClientMist(viewModel.visit?.client.id)
             .navigationTitle(Text("appointment.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { editButton }
+            .toolbar {
+                editButton
+                bar
+            }
             .task { viewModel.startListening() }
             .agendaSheet(item: $sheet)
             .treatmentFlow(item: $visitFlow)
@@ -76,6 +82,25 @@ struct AppointmentContentView: View {
         }
     }
 
+    /// The client and the next step, once each has left the screen.
+    @ToolbarContentBuilder
+    private var bar: some ToolbarContent {
+        if let visit = viewModel.visit, !isTopVisible {
+            ToolbarItem(placement: .principal) {
+                ClientBarName(client: visit.client, identifier: "appointment.bar.name")
+            }
+        }
+        if let visit = viewModel.visit, let main = viewModel.layout?.primary, !areActionsVisible {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button { perform(main, visit: visit) } label: { Image(icon: main.icon) }
+                    .disabled(viewModel.isWorking)
+                    .registerNowQuestion(isPresented: offersToRegister(fromBar: true), onRegisterNow: registerNow)
+                    .accessibilityLabel(Text(main.title))
+                    .accessibilityIdentifier("appointment.bar.actionButton")
+            }
+        }
+    }
+
     // MARK: - States
 
     @ViewBuilder
@@ -96,55 +121,54 @@ struct AppointmentContentView: View {
         let now = viewModel.now()
         let formatters = viewModel.business.formatters(displayLocale: locale)
         return ScrollView {
-            StaggeredStack(spacing: Spacing.row) {
-                AppointmentTopCard(
+            StaggeredStack(spacing: Spacing.lg) {
+                AppointmentHeader(
                     client: visit.client, appointment: visit.appointment, isFirstVisit: viewModel.visitsBefore.isEmpty,
                     plan: viewModel.checklist?.plan, formatters: formatters, now: now,
                     onOpenClient: { opensClientRecord = .history }
                 )
+                .onScrollVisibilityChange(threshold: 0.3) { isTopVisible = $0 }
+                // 13J: at the accessibility sizes she reads first.
+                if !dynamicTypeSize.isAccessibilitySize { roundActions(visit) }
                 if !AppointmentNotice.ordered(for: visit.appointment).isEmpty { notices(visit, formatters: formatters) }
                 beforeVisit(visit, formatters: formatters, now: now)
-                AppointmentTopDetails(
-                    client: visit.client, appointment: visit.appointment, isFirstVisit: viewModel.visitsBefore.isEmpty,
-                    plan: viewModel.checklist?.plan, formatters: formatters, now: now
-                )
-                AppointmentReminderRow(
-                    reminder: viewModel.reminder, formatters: formatters, onConfirmed: viewModel.markClientConfirmed,
-                    onMarkSent: viewModel.markReminderSent,
-                    onRemind: { sheet = .message(appointmentID: visit.appointment.id) }
-                )
-                if let checklist = viewModel.checklist, AppointmentDetailRules.showsBeforeYouStart(visit.appointment) {
-                    beforeYouStart(checklist, visit: visit, formatters: formatters, now: now)
-                        .padding(.top, Spacing.sm)
-                }
-                AppointmentExtrasCard(appointment: visit.appointment, formatters: formatters)
-                if viewModel.showsNoShowHistory { noShowHistoryRow(visit) }
-                if let checklist = viewModel.checklist {
-                    AppointmentHealthRow(isConsentMissing: checklist.consentSignedAt == nil) { opensHealth = true }
-                }
-                if let layout = viewModel.layout {
-                    AppointmentActionsSection(
-                        layout: layout, isWorking: viewModel.isWorking, onAction: { perform($0, visit: visit) }
+                if dynamicTypeSize.isAccessibilitySize {
+                    AppointmentHeaderDetails(
+                        client: visit.client, appointment: visit.appointment,
+                        isFirstVisit: viewModel.visitsBefore.isEmpty, plan: viewModel.checklist?.plan,
+                        formatters: formatters, now: now
                     )
+                    roundActions(visit)
                 }
+                readyLine(visit, formatters: formatters, now: now)
+                AppointmentExtrasCard(appointment: visit.appointment, formatters: formatters)
+                AppointmentMoreSection(
+                    clientID: visit.client.id, actions: roundPlaces?.rest ?? [],
+                    showsNoShowHistory: viewModel.showsNoShowHistory,
+                    isConsentMissing: viewModel.checklist.map { $0.consentSignedAt == nil },
+                    isWorking: viewModel.isWorking, onOpenHealth: { opensHealth = true },
+                    onAction: { perform($0, visit: visit) }
+                )
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.sm)
             .padding(.bottom, Spacing.xl)
         }
         .refreshable { await viewModel.refreshAsync() }
-        // The identifier goes on the scroll view before the inset: after it, it would rename the bar's button too.
         .accessibilityIdentifier("appointment.detail")
-        .safeAreaInset(edge: .bottom) { primaryBar(visit).motionBar() }
     }
 
+    private var roundPlaces: AppointmentRoundActions? { viewModel.layout.map(AppointmentRoundActions.init) }
+
     @ViewBuilder
-    private func primaryBar(_ visit: VisitContext) -> some View {
-        if let primary = viewModel.layout?.primary {
-            AppointmentPrimaryBar(
-                action: primary, isWorking: viewModel.isWorking, offersToRegister: $viewModel.offersToRegister,
-                onRegisterNow: { visitFlow = viewModel.visitFlowRequest }, onAction: { perform($0, visit: visit) }
+    private func roundActions(_ visit: VisitContext) -> some View {
+        if let roundPlaces {
+            AppointmentRoundRow(
+                actions: roundPlaces, isWorking: viewModel.isWorking,
+                offersToRegister: offersToRegister(fromBar: false), onRegisterNow: registerNow,
+                onAction: { perform($0, visit: visit) }
             )
+            .onScrollVisibilityChange(threshold: 0.3) { areActionsVisible = $0 }
         }
     }
 
@@ -180,6 +204,7 @@ struct AppointmentContentView: View {
                 ) { retryManualBooking(visit.appointment.id) }
             }
         }
+        .environment(\.isOnMist, false)
     }
 
     /// What to read before it, right under the visit itself (9C). A closed visit keeps it, without the note she left
@@ -219,35 +244,32 @@ struct AppointmentContentView: View {
         ))
     }
 
-    private func beforeYouStart(
-        _ checklist: PreVisitChecklist, visit: VisitContext, formatters: Formatters, now: Date
-    ) -> some View {
-        // On a first visit the summary above already offers it, once (9E).
-        let offersForm = offersHealthForm(visit, now: now)
-        let offeredAbove = offersForm && viewModel.visitsBefore.isEmpty
-        return AppointmentBeforeYouStartSection(
-            checklist: checklist, serviceName: visit.appointment.serviceName,
-            showsPhotoReminder: AppointmentDetailRules.showsPhotoReminder(
-                checklist: checklist, appointment: visit.appointment, record: viewModel.record
-            ),
-            formatters: formatters, now: now, onRecord: { healthStart = $0 },
-            onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
-            showsHealthForm: !offeredAbove, onOpenHealth: { opensHealth = true }
-        )
-    }
-
-    private func noShowHistoryRow(_ visit: VisitContext) -> some View {
-        NavigationLink(value: AgendaRoute.noShowHistory(clientID: visit.client.id)) {
-            ListRowContent(title: Text("appointment.noShowHistory.title"), accessories: [.chevron]) {
-                IconTile(icon: .clock, area: .agenda)
-            } details: {}
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .belloCard(cornerRadius: Radius.tile, elevation: .e1)
-            .contentShape(Rectangle())
+    /// The reminder has something to say for as long as the visit holds its time, as the rest of the line.
+    @ViewBuilder
+    private func readyLine(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
+        if AppointmentDetailRules.showsBeforeYouStart(visit.appointment) {
+            // On a first visit the summary above already offers it, once (9E).
+            let offersForm = offersHealthForm(visit, now: now)
+            let offeredAbove = offersForm && viewModel.visitsBefore.isEmpty
+            AppointmentReadyLine(
+                reminder: viewModel.reminder, checklist: viewModel.checklist,
+                serviceName: visit.appointment.serviceName,
+                showsPhotoReminder: viewModel.checklist.map {
+                    AppointmentDetailRules.showsPhotoReminder(
+                        checklist: $0, appointment: visit.appointment, record: viewModel.record
+                    )
+                } ?? false,
+                formatters: formatters, now: now,
+                actions: AppointmentReadyLine.Actions(
+                    onConfirmed: viewModel.markClientConfirmed, onMarkSent: viewModel.markReminderSent,
+                    onRemind: { sheet = .message(appointmentID: visit.appointment.id) },
+                    onRecord: { healthStart = $0 },
+                    onSendHealthForm: offersForm && !offeredAbove ? { sendHealthForm(visit) } : nil,
+                    onOpenHealth: { opensHealth = true }
+                ),
+                showsHealthForm: !offeredAbove
+            )
         }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("appointment.noShowHistoryRow")
     }
 }
 
@@ -286,6 +308,18 @@ extension AppointmentContentView {
     }
 
     // MARK: - Helpers
+
+    private func registerNow() {
+        visitFlow = viewModel.visitFlowRequest
+    }
+
+    /// The question opens next to what she tapped: the row, or the bar while the row is off the screen.
+    private func offersToRegister(fromBar: Bool) -> Binding<Bool> {
+        Binding(
+            get: { viewModel.offersToRegister && areActionsVisible != fromBar },
+            set: { if !$0 { viewModel.offersToRegister = false } }
+        )
+    }
 
     /// W19: the retry used to end in silence; the pill now works, then says what came of it.
     private func retryManualBooking(_ id: UUID) {

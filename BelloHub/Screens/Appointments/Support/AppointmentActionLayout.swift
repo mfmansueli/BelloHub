@@ -3,8 +3,8 @@
 //  BelloHub
 //
 
-/// The actions of a visit: one main button pinned at the bottom, then the stacked buttons under the content, the
-/// quick ones before the rest (`AppointmentActionsSection` draws both groups in one look).
+/// The actions of a visit: the one that leads, the quick ones and the rest. `AppointmentRoundActions` gives each its
+/// place on the screen.
 struct AppointmentActionLayout: Equatable, Sendable {
     let primary: AppointmentAction?
     let quick: [AppointmentAction]

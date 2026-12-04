@@ -64,7 +64,7 @@ final class HomeVisitUITests: XCTestCase {
             // The chips sit under the client, the time and the service (9C), so the long pt-BR and de chips never share
             // a line with them.
             let top = app.buttons["appointment.clientRecordLink"]
-            XCTAssertTrue(top.waitToExist(timeout: 5), "\(locale): no client on the visit's card")
+            XCTAssertTrue(top.waitToExist(timeout: 5), "\(locale): no client on the visit")
             XCTAssertGreaterThanOrEqual(chip.frame.minY, top.frame.maxY, "\(locale): chips not under the words")
             keepScreenshot(app, named: "home-visit-detail-dark-\(locale)")
             app.scrollToAndTap("appointment.messageButton")
