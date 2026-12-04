@@ -17,6 +17,7 @@ struct PhoneCountryButton: View {
 
     @State private var showsList = false
     @Environment(\.locale) private var locale
+    @Environment(\.typographyLegibilityWeight) private var legibilityWeight
 
     var body: some View {
         Button { showsList = true } label: {
@@ -48,12 +49,13 @@ struct PhoneCountryButton: View {
     /// value already names the country. The code is isolated so "+1" keeps its order in Arabic, and read without the
     /// marks.
     private var code: Text {
-        guard let code = value.callingCode else { return Text("phone.country.title").font(Typography.bodyStrong) }
+        let strong = Typography.bodyStrong.font(legibilityWeight: legibilityWeight)
+        guard let code = value.callingCode else { return Text("phone.country.title").font(strong) }
         var shown = AttributedString(BidiIsolate.wrapLeftToRight("+\(code)"))
-        shown.font = Typography.bodyStrong
+        shown.font = strong
         if let country = value.country {
             var flag = AttributedString("\(CountryFlag.emoji(country)) ")
-            flag.font = Typography.body
+            flag.font = Typography.body.font(legibilityWeight: legibilityWeight)
             shown = flag + shown
         }
         return Text(shown).accessibilityLabel(Text(verbatim: "+\(code)"))
