@@ -53,12 +53,39 @@ struct FormsSnapshotTests {
             .state("answer of several, not chosen") { _ in
                 AnswerOption(title: Self.longForm().title, kind: .any, isOn: false) {}
             }
-            .state("template, needs Pro") { _ in
-                FormTemplateRow(
-                    template: FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm()), needsPro: true
-                )
+            .state("her form, read only") { _ in
+                FormLibraryRow(form: Self.longForm(), responses: 12, toSee: 3, isReadOnly: true)
+            }
+            .state("the health form and the archive") { _ in
+                ListCard {
+                    FormsHealthRow(version: 3, action: {})
+                    FormsArchivedRow(count: 12, action: {})
+                }
             }
             .sweep()
+    }
+
+    @Test("To see and the templates fit in every language, theme, text size and width")
+    func strips() async {
+        let templates = [FormTemplate(key: "skinFollowUp", professions: [], form: Self.longForm())]
+        await ComponentSnapshot("FormStrips")
+            .state("a face with points") { context in
+                FormWaitingFace(row: Self.waiting(points: 6), formatters: context.formatters, now: formsNow)
+            }
+            .state("a face with no points") { context in
+                FormWaitingFace(row: Self.waiting(points: nil), formatters: context.formatters, now: formsNow)
+            }
+            .state("a template, needs Pro") { _ in
+                FormTemplateCard(template: templates[0], needsPro: true)
+            }
+            .sweep()
+    }
+
+    private static func waiting(points: Int?) -> FormAnswerRow {
+        FormAnswerRow(
+            id: makeID(1), clientID: makeID(500), clientName: "Maximiliane Schwarzenberger", date: formsNow,
+            version: 1, points: points.map { [.init(points: $0, maxPoints: 10)] } ?? [], isNew: true
+        )
     }
 
     @Test("What happened and its one way out fit in every language, theme, text size and width")

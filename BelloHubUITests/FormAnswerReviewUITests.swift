@@ -48,6 +48,25 @@ final class FormAnswerReviewUITests: XCTestCase {
         XCTAssertTrue(news.waitToVanish(timeout: 10), "the answer left Para ver")
     }
 
+    /// D163, F2: a face of "To see" opens its answer, and "See all" opens Clients on To see.
+    func testAFaceOfToSeeOpensItsAnswerAndSeeAllOpensClients() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiFormBoards"]
+        )
+        app.openSettingsRow("more.formsRow")
+        let seeAll = app.buttons["forms.toSee.seeAll"]
+        XCTAssertTrue(seeAll.waitToExist(timeout: 10), "no answers to see")
+        let faces = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'forms.toSee.' AND identifier != 'forms.toSee.seeAll'"
+        ))
+        faces.firstMatch.tap()
+        XCTAssertTrue(app.element("formReview.header").waitToExist(timeout: 10), "the face opened nothing")
+        app.goBack()
+        XCTAssertTrue(seeAll.waitToExist(timeout: 10))
+        seeAll.tap()
+        XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 10), "Clients did not open")
+    }
+
     /// Straight from Clients, with the forms library never opened: History names each answer's form all the same.
     func testSeveralNewAnswersOpenHistoryWithThemFirst() {
         let app = XCUIApplication.launchedForUITests(arguments: [

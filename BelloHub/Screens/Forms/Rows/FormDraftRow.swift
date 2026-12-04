@@ -11,12 +11,14 @@ struct FormDraftRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        ListRowContent(title: title, accessories: [.chevron]) {
+        ListRowContent(title: title) {
             IconTile(icon: .pencil, area: .forms)
         } details: {
             Text(spoken: stoppedAt, locale: locale)
         } badges: {
             LabelBadge(text: Text("forms.draft.badge"), isQuiet: true)
+            // What a tap does: the words she looks for, the same on the menu.
+            LabelBadge(text: Text("forms.draft.continue"))
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.row)

@@ -13,13 +13,15 @@ struct FormsLibraryViewModelTests {
     private let repository = InMemoryClientRecordRepository()
 
     private func makeViewModel(
-        hasPro: Bool = true, isKnown: Bool = true, responses: FormResponseService? = nil, toasts: ToastService? = nil
+        hasPro: Bool = true, isKnown: Bool = true, responses: FormResponseService? = nil,
+        clients: (any ClientRepository)? = nil, toasts: ToastService? = nil
     ) -> FormsLibraryViewModel {
         let forms = FormsService(
             repository: repository, access: { FormsAccess(hasPro: hasPro, isKnown: isKnown) }, now: { formsNow }
         )
         return FormsLibraryViewModel(
-            forms: forms, professions: { [.esthetician] }, localization: .en, responses: responses, toasts: toasts
+            forms: forms, professions: { [.esthetician] }, localization: .en, responses: responses,
+            clients: clients, toasts: toasts
         )
     }
 
@@ -122,12 +124,39 @@ struct FormsLibraryViewModelTests {
         _ = await repository.importFormResponse(makeFormResponse())
         let viewModel = makeViewModel()
         await viewModel.load()
-        viewModel.actions(for: makeSkinForm()).archive()
-        #expect(viewModel.archiving?.formID == makeID(1))
         await viewModel.archiveNow(makeSkinForm())
         #expect(viewModel.yours.isEmpty && viewModel.archivedCount == 1)
         #expect(await repository.customForms().count == 1)
         #expect(await repository.formResponses(for: makeID(500)).count == 1)
+    }
+
+    @Test("Archiving asks nothing and its toast brings the form back")
+    func archiveUndo() async throws {
+        try await repository.save(makeSkinForm())
+        let toasts = ToastService()
+        let viewModel = makeViewModel(toasts: toasts)
+        await viewModel.load()
+        await viewModel.archiveNow(makeSkinForm())
+        let undo = try #require(toasts.current?.action)
+        undo.perform()
+        await Wait.untilMain { viewModel.yours.count == 1 }
+        #expect(viewModel.yours.count == 1 && viewModel.archivedCount == 0)
+    }
+
+    @Test("To see has the newest answers that wait, with who answered and the points")
+    func toSee() async throws {
+        try await repository.save(makeSkinForm())
+        _ = try await repository.save(makeClient(id: makeID(500), name: "Ana Costa"))
+        _ = await repository.importFormResponse(makeAnswer(reviewedAnswers))
+        _ = await repository.importFormResponse(makeAnswer(earlierAnswers, reviewedAt: formsNow))
+        // A client who is no longer on this iPhone has no face.
+        _ = await repository.importFormResponse(makeAnswer(reviewedAnswers, clientID: makeID(599)))
+        let repository = repository
+        let responses = FormResponseService(source: { repository }, now: { formsNow })
+        let viewModel = makeViewModel(responses: responses, clients: repository)
+        await viewModel.load()
+        #expect(viewModel.waiting.map(\.clientName) == ["Ana Costa"])
+        #expect(viewModel.waiting.first?.points == [.init(points: 7, maxPoints: 8)])
     }
 
     @Test("Discarding a draft removes only the draft")

@@ -23,11 +23,10 @@ final class FormPageUITests: XCTestCase {
         XCTAssertTrue(app.element("formLink.status").waitToExist(timeout: 10), "a link did not open its status")
     }
 
-    func testArchivingAsksAndBringingBackReturnsIt() {
+    func testArchivingAtOnceAndBringingBackReturnsIt() {
         let app = launchedOnPage(plan: "active")
         app.tapButton("formPage.menu")
         app.tapButton("forms.action.archive")
-        app.tapButton("forms.archive.confirm")
         XCTAssertTrue(app.element("formPage.archived").waitToExist(timeout: 10), "the page does not say it is archived")
         app.tapButton("formPage.restore")
         XCTAssertTrue(app.buttons["formPage.send"].waitToExist(timeout: 10), "it did not come back")
@@ -74,7 +73,6 @@ final class FormPageUITests: XCTestCase {
         duplicate(app)
         app.tapButton("formPage.menu")
         app.tapButton("forms.action.archive")
-        app.tapButton("forms.archive.confirm")
         XCTAssertTrue(app.element("formPage.archived").waitToExist(timeout: 10), "not archived")
         app.goBack()
         XCTAssertTrue(app.element("formPage.header").waitToExist(timeout: 10))

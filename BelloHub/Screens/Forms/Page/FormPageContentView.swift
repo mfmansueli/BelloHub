@@ -184,10 +184,6 @@ struct FormPageContentView: View {
                 }
                 .accessibilityLabel(Text("forms.page.menu"))
                 .accessibilityIdentifier("formPage.menu")
-                .formArchiveDialog(
-                    $viewModel.archiving, openLinks: { viewModel.openLinks(of: $0) },
-                    onConfirm: { _ in viewModel.setArchived(true) }
-                )
                 .formDeleteDialog($viewModel.deleting, onConfirm: viewModel.delete)
             }
         }

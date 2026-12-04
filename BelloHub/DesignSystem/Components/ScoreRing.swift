@@ -20,8 +20,17 @@ struct ScoreRing: View {
 
     enum Size {
         case large, small
+        /// Around a photo, with no number: the words under it say the points.
+        case face
 
-        var lineWidth: CGFloat { self == .large ? 8 : 4 }
+        var lineWidth: CGFloat {
+            switch self {
+            case .large: 8
+            case .small: 4
+            case .face: 3
+            }
+        }
+
         var font: TypographyToken { self == .large ? Typography.numeral : Typography.caption }
     }
 
@@ -30,7 +39,16 @@ struct ScoreRing: View {
     @ScaledMetric(relativeTo: .title2) private var largeSide: CGFloat = 92
     @ScaledMetric(relativeTo: .caption) private var smallSide: CGFloat = 40
 
-    private var side: CGFloat { size == .large ? largeSide : smallSide }
+    /// The side of the ring around a photo of 56 pt.
+    static let faceSide: CGFloat = 68
+
+    private var side: CGFloat {
+        switch size {
+        case .large: largeSide
+        case .small: smallSide
+        case .face: Self.faceSide
+        }
+    }
 
     var body: some View {
         let arcs = Arcs(points: points, previous: previous, most: most)
@@ -38,21 +56,25 @@ struct ScoreRing: View {
             Circle().strokeBorder(Palette.hairline, lineWidth: size.lineWidth)
             arc(to: arcs.whole).foregroundStyle(Palette.ink2)
             arc(from: arcs.sharedEnd, to: arcs.scoreEnd).foregroundStyle(IconTile.Area.forms.icon)
-            VStack(spacing: 0) {
-                Text(points, format: .number)
-                    .font(size.font)
-                    .foregroundStyle(Palette.ink)
-                if let caption {
-                    caption.font(Typography.caption).foregroundStyle(Palette.ink2)
-                }
-            }
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .padding(size.lineWidth + Spacing.xxs)
+            if size != .face { number }
         }
         .frame(width: side, height: side)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .accessibilityHidden(true)
+    }
+
+    private var number: some View {
+        VStack(spacing: 0) {
+            Text(points, format: .number)
+                .font(size.font)
+                .foregroundStyle(Palette.ink)
+            if let caption {
+                caption.font(Typography.caption).foregroundStyle(Palette.ink2)
+            }
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
+        .padding(size.lineWidth + Spacing.xxs)
     }
 
     private func arc(from start: Double = 0, to end: Double) -> some View {

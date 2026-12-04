@@ -15,8 +15,9 @@ final class FormsLibraryViewModel {
     private(set) var errorMessage: String?
     /// The version of the health form she asks today; nil until it is read.
     private(set) var healthVersion: Int?
-    /// The form she asked to archive, the draft she asked to discard, and the form (never sent) she asked to delete.
-    var archiving: CustomForm?
+    /// The newest answers that wait for her, with who answered and the points ("To see").
+    private(set) var waiting: [FormAnswerRow] = []
+    /// The draft she asked to discard, and the form (never sent) she asked to delete.
     var discarding: RemovalRequest<CustomFormDraft>?
     var deleting: RemovalRequest<CustomForm>?
     /// What she is looking for among her forms.
@@ -30,7 +31,9 @@ final class FormsLibraryViewModel {
     private let localization: AppLocalization
     private let health: (any HealthRepository)?
     private let responses: FormResponseService?
+    private let clients: (any ClientRepository)?
     private let deletion: FormDeletion
+    private let archiving: FormArchiving
     private let catalogProvider: any HealthFormCatalogProviding
     private let now: @Sendable () -> Date
 
@@ -40,6 +43,7 @@ final class FormsLibraryViewModel {
         localization: AppLocalization,
         health: (any HealthRepository)? = nil,
         responses: FormResponseService? = nil,
+        clients: (any ClientRepository)? = nil,
         links: FormLinkService? = nil,
         toasts: ToastService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
@@ -52,6 +56,8 @@ final class FormsLibraryViewModel {
         self.responses = responses
         self.links = links
         self.toasts = toasts
+        self.clients = clients
+        archiving = FormArchiving(forms: forms, links: links, toasts: toasts)
         deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
         host = FormsHost(forms: forms)
         self.catalogProvider = catalogProvider
@@ -91,11 +97,10 @@ final class FormsLibraryViewModel {
         countsFailed ? 0 : responses?.newCount(for: form.formID) ?? 0
     }
 
-    /// Links the clients can still answer.
-    func openLinks(of form: CustomForm) -> Int {
-        guard let links else { return 0 }
-        return links.links(ofForm: form.formID).count { links.state(of: $0).isOpen }
-    }
+    /// Changes when an answer is kept or reviewed anywhere, so "To see" reads again.
+    var revision: Int { responses?.revision ?? 0 }
+    /// Without Pro her own forms only read: their rows say so.
+    var isReadOnly: Bool { planEnded }
 
     // MARK: - Loading
 
@@ -112,6 +117,7 @@ final class FormsLibraryViewModel {
         }
         await responses?.load()
         await links?.load()
+        await loadWaiting()
         await loadHealthVersion()
     }
 
@@ -130,7 +136,7 @@ final class FormsLibraryViewModel {
     func actions(for form: CustomForm) -> FormActions {
         FormActions(
             test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
-            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archiving = form },
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archive(form) },
             delete: deletion.canDelete(form) ? { [weak self] in self?.deleting = .delete(form) } : nil
         )
     }
@@ -149,8 +155,7 @@ final class FormsLibraryViewModel {
 
     func archiveNow(_ form: CustomForm) async {
         do {
-            try await forms.setArchived(true, formID: form.formID)
-            toasts?.show(String(interface: LocalizedStringResource("forms.archive.done")))
+            try await archiving.archive(formID: form.formID)
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
         }
@@ -167,6 +172,22 @@ final class FormsLibraryViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
         }
+    }
+
+    /// Faces only for the first ones: the rest are in Clients, on To see.
+    static let waitingLimit = 12
+
+    func loadWaiting() async {
+        guard let responses, let clients else { return waiting = [] }
+        var rows: [FormAnswerRow] = []
+        for response in responses.newResponses.prefix(Self.waitingLimit) {
+            // A client who could not be read has no face to show; the answer still counts on its form's row.
+            guard let name = try? await clients.client(id: response.clientID)?.name else { continue }
+            rows.append(FormAnswerRow.make(
+                response, clientName: name, form: forms.version(response.version, of: response.formID)
+            ))
+        }
+        waiting = rows
     }
 
     // MARK: - Private

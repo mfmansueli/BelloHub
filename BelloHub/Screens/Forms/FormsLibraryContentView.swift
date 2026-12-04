@@ -5,14 +5,19 @@
 
 import SwiftUI
 
-/// Mais › Formulários: her forms first (with what waits for her and what she left half-done), the health form, and
-/// what she archived. New ones start from the + (blank or a template); with none yet the templates are in sight.
+/// Mais › Formulários (D163, F2), on the mist: who answered and waits for her, then "Your forms" (the health form,
+/// hers, the ones half-done and the archive) and the templates of her profession. New ones start from the + or a
+/// template.
 struct FormsLibraryContentView: View {
     @State private var viewModel: FormsLibraryViewModel
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile: ProfileService?
+    /// "See all": Clients on To see; nil where it cannot be opened.
+    private let onSeeAll: (() -> Void)?
 
-    init(viewModel: @autoclosure () -> FormsLibraryViewModel) {
+    init(viewModel: @autoclosure () -> FormsLibraryViewModel, onSeeAll: (() -> Void)? = nil) {
         _viewModel = State(initialValue: viewModel())
+        self.onSeeAll = onSeeAll
     }
 
     var body: some View {
@@ -20,15 +25,20 @@ struct FormsLibraryContentView: View {
             StaggeredStack(spacing: Spacing.section) {
                 if !viewModel.planEnded { ScreenIntro("forms.intro") }
                 notices
+                toSee
                 if viewModel.isLoading {
                     Skeleton(height: 160, cornerRadius: Radius.card)
                 } else if viewModel.isEmpty {
                     emptyState
+                    templates(title: "forms.section.startTemplates")
+                    healthForm
                 } else if viewModel.hasLoaded {
                     FormsLibraryList(viewModel: viewModel)
+                    if viewModel.query.isEmpty { templates(title: "forms.section.templates") }
+                } else {
+                    // Her forms could not be read: the health form still opens.
+                    healthForm
                 }
-                healthForm
-                if viewModel.archivedCount > 0 { archived }
                 if viewModel.isEmpty, !viewModel.isLoading {
                     StatusLine(text: Text("forms.footer.send"), icon: .info)
                 }
@@ -37,11 +47,12 @@ struct FormsLibraryContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("forms.scroll")
-        .background(Palette.bg)
+        .onClientMist(nil)
         .navigationTitle(Text("more.row.forms"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .task { await viewModel.load() }
+        .onChange(of: viewModel.revision) { Task { await viewModel.loadWaiting() } }
         .refreshable { await viewModel.load() }
         .belloSearch(text: $viewModel.query, isOn: viewModel.showsSearch)
         .formsHost(viewModel.host)
@@ -99,68 +110,52 @@ struct FormsLibraryContentView: View {
     // MARK: - Sections
 
     @ViewBuilder
-    private var emptyState: some View {
-        Button { viewModel.host.create() } label: {
-            HStack(spacing: Spacing.sm) {
-                Text("forms.create")
-                if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true) }
-            }
-        }
-        .buttonStyle(.belloPrimary)
-        .accessibilityIdentifier("forms.empty.create")
-        let templates = viewModel.templates
-        if !templates.isEmpty {
-            SettingsSection(title: "forms.section.templates") {
-                ListCard {
-                    ForEach(templates) { template in
-                        Button { viewModel.host.create(template) } label: {
-                            FormTemplateRow(template: template, needsPro: !viewModel.access.canCreate)
-                        }
-                        .buttonStyle(.belloRow)
-                        .accessibilityHint(Text("forms.template.use.hint"))
-                        .accessibilityIdentifier("forms.template.\(template.key)")
-                    }
-                }
-                Text("forms.templates.footer")
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
+    private var toSee: some View {
+        if !viewModel.waiting.isEmpty {
+            FormsToSeeSection(rows: viewModel.waiting, formatters: formatters, onSeeAll: onSeeAll) { row in
+                viewModel.host.route = .review(clientID: row.clientID, responseID: row.id)
             }
         }
     }
 
+    private var emptyState: some View {
+        VStack(alignment: .leading, spacing: Spacing.section) {
+            EmptyState(
+                icon: .document, title: "forms.empty.title", message: "forms.empty.message"
+            )
+            Button { viewModel.host.create() } label: {
+                HStack(spacing: Spacing.sm) {
+                    Text("forms.create")
+                    if !viewModel.access.canCreate { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true) }
+                }
+            }
+            .buttonStyle(.belloPrimary)
+            .accessibilityIdentifier("forms.empty.create")
+        }
+    }
+
+    @ViewBuilder
+    private func templates(title: LocalizedStringKey) -> some View {
+        let templates = viewModel.templates
+        if !templates.isEmpty {
+            FormTemplateStrip(title: title, templates: templates, needsPro: !viewModel.access.canCreate) {
+                viewModel.host.create($0)
+            }
+        }
+    }
+
+    /// With no form of hers, the health form stands alone under its own name.
     private var healthForm: some View {
         SettingsSection(title: "forms.section.health") {
             ListCard {
-                Button { viewModel.host.route = .health } label: {
-                    SettingsRow(
-                        icon: .shield, area: .forms, title: Text("forms.health.title"),
-                        subtitle: Text(verbatim: healthSubtitle), showsChevron: true
-                    )
+                FormsHealthRow(version: viewModel.healthVersion) { viewModel.host.route = .health }
+                if viewModel.archivedCount > 0 {
+                    FormsArchivedRow(count: viewModel.archivedCount) { viewModel.host.route = .archived }
                 }
-                .buttonStyle(.belloRow)
-                .accessibilityIdentifier("forms.healthRow")
             }
+            .environment(\.isOnMist, false)
         }
     }
 
-    private var archived: some View {
-        let count = viewModel.archivedCount
-        return Button { viewModel.host.route = .archived } label: {
-            Text(LocalizedStringResource("forms.archived.see", defaultValue: "See archived (\(count))"))
-                .frame(minHeight: Spacing.touchTarget)
-        }
-        .buttonStyle(.belloLink)
-        .frame(maxWidth: .infinity)
-        .accessibilityIdentifier("forms.archivedLink")
-    }
-
-    private var healthSubtitle: String {
-        let free = LocalizedStringResource("formSend.choice.free").resolved(in: locale)
-        guard let version = viewModel.healthVersion else { return free }
-        return [
-            free,
-            LocalizedStringResource("forms.health.version", defaultValue: "version \(version)").resolved(in: locale)
-        ].joined(separator: " · ")
-    }
+    private var formatters: Formatters { .forms(profile: profile, locale: locale) }
 }

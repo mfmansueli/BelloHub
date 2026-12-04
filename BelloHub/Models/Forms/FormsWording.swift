@@ -138,15 +138,6 @@ enum FormsWording {
         }
     }
 
-    /// What archiving keeps, and the links still open when there are any.
-    static func archiveMessage(openLinks: Int) -> LocalizedStringResource {
-        guard openLinks > 0 else { return LocalizedStringResource("forms.archive.message") }
-        return LocalizedStringResource(
-            "forms.archive.messageLinks",
-            defaultValue: "The answers stay. The \(openLinks) open links keep working until they expire."
-        )
-    }
-
     /// What to fix on a question, under its row and in its editor.
     static func issue(_ problem: FormIssue.QuestionProblem) -> LocalizedStringResource {
         switch problem {
