@@ -10,7 +10,8 @@ import SwiftUI
 /// on the trailing side the billed price, the biggest price on the screen (Apple's rule), over "a year" or "a month".
 /// The chosen row has a slowly turning gradient border with a soft glow (`rotatingGradientBorder`). At the
 /// largest standard text size and above the price goes under the words, so the pill keeps its whole amount
-/// ("Economize R$ 78,90" at xxxLarge on a 375 pt iPhone). Reads as one button, selected or not.
+/// ("Economize R$ 78,90" at xxxLarge on a 375 pt iPhone). Reads as one button, selected or not; every text in it is
+/// read without the isolate marks the Arabic prices come wrapped in (`Text(spoken:locale:)`).
 struct PlanPeriodRow: View {
     let title: String
     let saving: String?
@@ -23,6 +24,7 @@ struct PlanPeriodRow: View {
     let action: () -> Void
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
@@ -32,7 +34,7 @@ struct PlanPeriodRow: View {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         titleLine
                         if let detail {
-                            Text(verbatim: detail).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                            Text(spoken: detail, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                     }
@@ -81,14 +83,14 @@ struct PlanPeriodRow: View {
     }
 
     private var name: some View {
-        Text(verbatim: title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+        Text(spoken: title, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
             .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder
     private var pill: some View {
         if let saving {
-            Text(verbatim: saving)
+            Text(spoken: saving, locale: locale)
                 .font(Typography.caption)
                 .foregroundStyle(Palette.roseDeepText)
                 .lineLimit(1)
@@ -101,10 +103,10 @@ struct PlanPeriodRow: View {
 
     private var priceBlock: some View {
         VStack(alignment: stacksPrice ? .leading : .trailing, spacing: Spacing.xxs) {
-            Text(verbatim: price).font(Typography.emphasis).foregroundStyle(Palette.ink)
+            Text(spoken: price, locale: locale).font(Typography.emphasis).foregroundStyle(Palette.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(PlanLayout.priceMinimumScale)
-            Text(verbatim: perPeriod).font(Typography.footnote).foregroundStyle(Palette.ink2)
+            Text(spoken: perPeriod, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .fixedSize(horizontal: !stacksPrice, vertical: false)

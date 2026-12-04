@@ -90,6 +90,14 @@ struct AvatarPaletteTests {
         #expect(Initials.make(from: name, locale: Locale(identifier: "en_US")) == expected)
     }
 
+    @Test("Bidi isolates and direction marks around a name never take a letter's place")
+    func initialsSkipInvisibleMarks() {
+        let english = Locale(identifier: "en_US")
+        #expect(Initials.make(from: "\u{2068}Mariana Souza\u{2069}", locale: english) == "MS")
+        #expect(Initials.make(from: "\u{200E}Costa, Carla", locale: english) == "CC")
+        #expect(Initials.make(from: "\u{2068}\u{2069}", locale: english).isEmpty)
+    }
+
     @Test("Turkish casing is applied to initials")
     func turkishInitials() {
         #expect(Initials.make(from: "ilker yıldız", locale: Locale(identifier: "tr_TR")) == "İY")

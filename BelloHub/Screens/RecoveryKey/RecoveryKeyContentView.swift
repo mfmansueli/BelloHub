@@ -93,7 +93,7 @@ struct RecoveryKeyContentView: View {
             ForEach(viewModel.cells) { cell in
                 HStack(spacing: Spacing.sm) {
                     Text(verbatim: "\(cell.position)").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    Text(verbatim: cell.text).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    word(cell).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, Spacing.row)
@@ -107,6 +107,13 @@ struct RecoveryKeyContentView: View {
         .privacySensitive()
         .environment(\.layoutDirection, .leftToRight)
         .hiddenWhileCaptured()
+    }
+
+    /// The word, or the dots while it is hidden. The system still exposes the dots as their own text inside the cell,
+    /// so they say "Word 1, hidden" like the cell instead of reading out the dots.
+    private func word(_ cell: RecoveryWordsPresentation.Cell) -> Text {
+        let shown = Text(verbatim: cell.text)
+        return cell.isMasked ? shown.accessibilityLabel(Text(verbatim: cell.spokenText(in: locale))) : shown
     }
 
     private var exportRows: some View {

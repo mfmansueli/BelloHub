@@ -22,7 +22,10 @@ struct PhoneCountryButton: View {
         Button { showsList = true } label: {
             HStack(spacing: Spacing.xs) {
                 if let country = value.country, value.callingCode != nil {
+                    // Decoration: the button's value says the country's name. The system still exposes a button's
+                    // texts on their own, and a flag would be read by its Unicode name.
                     Text(verbatim: CountryFlag.emoji(country)).font(Typography.body)
+                        .accessibilityHidden(true)
                 }
                 code.font(Typography.bodyStrong).fixedSize()
                 Image(icon: .chevronDown).iconFont(11, weight: .semibold)
@@ -48,7 +51,8 @@ struct PhoneCountryButton: View {
 
     private var code: Text {
         guard let code = value.callingCode else { return Text("phone.country.title") }
-        return Text(verbatim: BidiIsolate.wrapLeftToRight("+\(code)"))
+        // Isolated so "+1" keeps its order in Arabic; read without the marks.
+        return Text(verbatim: BidiIsolate.wrapLeftToRight("+\(code)")).accessibilityLabel(Text(verbatim: "+\(code)"))
     }
 
     private var spokenValue: Text {

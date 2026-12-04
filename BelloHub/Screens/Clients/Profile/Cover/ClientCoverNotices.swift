@@ -28,7 +28,8 @@ struct ClientCoverNotices: View {
     private func careLine(_ line: String) -> some View {
         Button(action: onOpenAbout) {
             Label {
-                Text(verbatim: line)
+                // Spoken too: the system exposes the label's text as its own element, isolates and " · " included.
+                Text(spoken: line, locale: locale)
                     .font(Typography.metaStrong)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
