@@ -16,7 +16,8 @@ final class AppearanceUITests: XCTestCase {
     /// Plain and Dark chosen in Appearance: Home and a client's record lose the mist, More's row says what is chosen,
     /// and a relaunch keeps both.
     func testPlainAndDarkReachEveryScreenAndStay() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiMarkMist"])
+        // `-uiHome` adds the sample clients and visits, so a client's record can be opened.
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiMarkMist"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "Home")
         XCTAssertTrue(app.element("mistBackdrop.clouds").waitToExist(timeout: 5), "Home starts on the mist")
 
