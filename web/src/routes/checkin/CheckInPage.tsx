@@ -13,6 +13,7 @@ import { manageRoute } from '../../app/router';
 import type { Feeling } from '../../crypto/envelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
+import { Option, OptionList } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
@@ -111,7 +112,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   if (done !== null) {
     const care = done === 'irritated' || done === 'reaction';
     return (
-      <Screen top={<header class="topbar"><ProHeader professional={pro} /></header>}>
+      <Screen mist top={<header class="topbar"><ProHeader professional={pro} /></header>}>
         <div class="stack">
           <Seal />
           <Title>{t('cl5.thanks', { name: context.client.firstName })}</Title>
@@ -197,14 +198,21 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
 
       <fieldset>
         <legend class="sr-only">{t('cl5.title')}</legend>
-        <div class="stack-sm" role="radiogroup" aria-label={t('cl5.title')}>
-          {FEELINGS.map((option) => (
-            <label key={option.value} class="option">
-              <input type="radio" name="feeling" value={option.value} checked={feeling === option.value} data-testid={`feeling-${option.value}`} onChange={() => { setFeeling(option.value); setMissing(false); envelope.current = null; }} />
-              <span class="mark" aria-hidden="true" />
-              <span class="body"><b>{t(option.key)}</b></span>
-            </label>
-          ))}
+        <div role="radiogroup" aria-label={t('cl5.title')}>
+          <OptionList>
+            {FEELINGS.map((option) => (
+              <Option
+                key={option.value}
+                type="radio"
+                name="feeling"
+                value={option.value}
+                checked={feeling === option.value}
+                onChange={() => { setFeeling(option.value); setMissing(false); envelope.current = null; }}
+                title={t(option.key)}
+                testId={`feeling-${option.value}`}
+              />
+            ))}
+          </OptionList>
         </div>
       </fieldset>
       {missing ? <Notice kind="warning" icon="alert" live="assertive" testId="feeling-missing">{t('cl5.err.pick')}</Notice> : null}

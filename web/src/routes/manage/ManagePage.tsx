@@ -282,7 +282,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const questions =
     helloUrl === null ? undefined : (
       <ExternalLink href={helloUrl} class="card list-row" testId="message-pro">
-        <Avatar name={pro.displayName} photo={pro.photo} />
+        <Avatar name={pro.displayName} id={pro.slug} photo={pro.photo} />
         <span class="grow">
           <b class="strong">{t('bk9.questions', { name: pro.firstName })}</b>
           <span class="sub">{t('bk9.messageWa')}</span>

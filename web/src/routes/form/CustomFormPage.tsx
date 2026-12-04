@@ -16,7 +16,7 @@ import { useFormHistory } from '../../app/formHistory';
 import type { FormLinkContext, InboxKey, PublicForm, PublicFormQuestion, SealedEnvelope } from '../../api/types';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button } from '../../components/Button';
-import { Option } from '../../components/Choices';
+import { Option, OptionList } from '../../components/Choices';
 import { ErrorNotice, Notice, StatusLine } from '../../components/Feedback';
 import { TextArea, TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
@@ -213,7 +213,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   if (step.kind === 'intro') {
     return (
       <>
-      <Screen top={top} bar={<Button onClick={proceed} testId="cl10-start">{t('cl10.start')}</Button>} footer>
+      <Screen mist top={top} bar={<Button onClick={proceed} testId="cl10-start">{t('cl10.start')}</Button>} footer>
         <div data-testid="cl10-intro">
           <Title><bdi dir="auto">{form.title}</bdi></Title>
           {form.details.trim() === '' ? null : <p class="lead"><bdi dir="auto">{form.details}</bdi></p>}
@@ -333,7 +333,7 @@ interface AnswerProps {
   readonly maxLength: number;
 }
 
-/** The control for one question: a text box, a number field, or option cards (radios, or checkboxes for multiple). */
+/** The control for one question: a text box, a number field, or a list with a check (radios, or checkboxes for multiple). */
 function Answer({ question, draft, problem, onChange, maxLength }: AnswerProps): JSX.Element {
   const { t, locale } = useI18n();
   const error =
@@ -359,8 +359,9 @@ function Answer({ question, draft, problem, onChange, maxLength }: AnswerProps):
   const multiple = question.kind === 'multiple';
   return (
     <fieldset role={multiple ? 'group' : 'radiogroup'} aria-labelledby="page-title" aria-describedby={error === undefined ? undefined : 'cl10-error'}>
-      {isChoice(question)
-        ? question.options.map((option) => (
+      {isChoice(question) ? (
+        <OptionList>
+          {question.options.map((option) => (
             <Option
               key={option.id}
               type={multiple ? 'checkbox' : 'radio'}
@@ -373,8 +374,9 @@ function Answer({ question, draft, problem, onChange, maxLength }: AnswerProps):
               title={<bdi dir="auto">{optionLabel(t, option.id, option.text)}</bdi>}
               testId={`cl10-option-${fixedAnswer(option.id) ?? option.id}`}
             />
-          ))
-        : null}
+          ))}
+        </OptionList>
+      ) : null}
       {error === undefined ? null : (
         <p class="field-error" id="cl10-error" role="alert">
           <Icon name="alert" />

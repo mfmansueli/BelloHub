@@ -1,14 +1,15 @@
 // Generates src/styles/tokens.generated.css from the iOS design tokens, so the app and the web share one source
 // (docs/10-WEB-BOOKING.md section 7: "generated into CSS variables by a script that reads the DS token file").
 //
-// It reads BelloHub/DesignSystem/Tokens/{Palette,HeroPalette,AvatarPalette,Spacing,Radius,Elevation,Typography,
-// Motion}.swift, so a change to a color in Swift changes the page on the next build, and the contrast check
+// It reads BelloHub/DesignSystem/Tokens/{Palette,HeroPalette,AvatarPalette,MistPalette,PersonRowMetrics,Spacing,Radius,
+// Elevation,Typography,Motion}.swift and Motion/MistDrift.swift, so a change to a color in Swift changes the page on the next build, and the contrast check
 // (scripts/check-contrast.ts) reads the same files. The output is git-ignored and rebuilt by `npm run gen`.
 
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { cloudGradient, cloudPlace, readMist } from './lib/mist';
 import { kebab, parseAliases, parseAvatar, parseColors, parseNumbers, readToken, type ColorToken } from './lib/swift-tokens';
 
 const target = resolve(dirname(fileURLToPath(import.meta.url)), '../src/styles/tokens.generated.css');
@@ -40,9 +41,54 @@ function colors(): Appearance {
   }
   const avatar = parseAvatar(readToken('AvatarPalette.swift'));
   for (const part of ['start', 'end', 'text'] as const) {
-    for (const [kind, color] of Object.entries(avatar[part])) addColor(appearance, `avatar-${kind}-${part}`, color);
+    for (const [kind, color] of Object.entries(avatar[part])) addColor(appearance, `avatar-${kebab(kind)}-${part}`, color);
   }
+  // The light rim at the top of the circle and the soft shade at its bottom (D159): white or black at some opacity.
+  const source = readToken('AvatarPalette.swift');
+  const rim = /static let rim = [\s\S]*?\.dark \? ([\d.]+) : ([\d.]+)/.exec(source);
+  const shade = /static let shade = [\s\S]*?UIColor\(white: (\d), alpha: ([\d.]+)\) : UIColor\(white: (\d), alpha: ([\d.]+)\)/.exec(source);
+  if (rim === null || shade === null) throw new Error('avatar: no rim or shade');
+  const gray = (white: string | undefined, alpha: string | undefined): string => (Number(white) === 1 ? `rgba(255,255,255,${alpha ?? ''})` : `rgba(0,0,0,${alpha ?? ''})`);
+  appearance.light.push(line('avatar-rim', gray('1', rim[2])), line('avatar-shade', gray(shade[3], shade[4])));
+  appearance.dark.push(line('avatar-rim', gray('1', rim[1])), line('avatar-shade', gray(shade[1], shade[2])));
+  mist.clouds.forEach((cloud, index) => {
+    const name = `mist-cloud-${String(index + 1)}`;
+    appearance.light.push(line(name, cloudGradient(cloud.color.light, mist.edge)));
+    appearance.dark.push(line(name, cloudGradient(cloud.color.dark, mist.edge)));
+    const opacity = `mist-opacity-${String(index + 1)}`;
+    appearance.light.push(line(opacity, String(mist.opacities.light[index])));
+    appearance.dark.push(line(opacity, String(mist.opacities.dark[index])));
+    appearance.lightMore.push(line(opacity, String(mist.opacities.lightIncreased[index])));
+    appearance.darkMore.push(line(opacity, String(mist.opacities.darkIncreased[index])));
+  });
   return appearance;
+}
+
+/**
+ * The mist's size, speed and first places. It moves for `Motion.ambientLimit` seconds and rests where it is: that many
+ * seconds as a share of each cloud's round is how many times its path runs, so the page needs no script for it.
+ */
+function mistTokens(): string[] {
+  return [
+    line('mist-dir', '1'),
+    line('mist-line', '1vh'),
+    line('mist-diameter', `min(${String(mist.diameterShare * 100)}vw, ${String(mist.maxDiameter)}px)`),
+    line('mist-reach', String(mist.reach)),
+    ...mist.clouds.flatMap((cloud, index) => [
+      line(`mist-round-${String(index + 1)}`, `${String(Number(cloud.round.toFixed(2)))}s`),
+      line(`mist-rounds-${String(index + 1)}`, String(Number((mist.limit / cloud.round).toFixed(4)))),
+      ...cloud.stops.slice(0, 1).map((stop) => line(`mist-place-${String(index + 1)}`, cloudPlace(stop))),
+    ]),
+  ];
+}
+
+function mistPaths(): string {
+  return mist.clouds
+    .map((cloud, index) => {
+      const stops = cloud.stops.map((stop) => `  ${String(Number((stop.time * 100).toFixed(2)))}% { transform: ${cloudPlace(stop)}; }`);
+      return `@keyframes mist-${String(index + 1)} {\n${stops.join('\n')}\n}`;
+    })
+    .join('\n');
 }
 
 function hero(): string[] {
@@ -112,13 +158,15 @@ function indent(text: string): string {
     .join('\n');
 }
 
+const mist = readMist();
 const appearance = colors();
+const person = parseNumbers(readToken('PersonRowMetrics.swift')).map(([name, value]) => line(`person-${kebab(name)}`, `${value}px`));
 const spacing = parseNumbers(readToken('Spacing.swift')).map(([name, value]) => line(`space-${kebab(name)}`, `${value}px`));
 const radius = parseNumbers(readToken('Radius.swift')).map(([name, value]) => line(`radius-${kebab(name)}`, `${value}px`));
 
 const output = `/* Generated by scripts/gen-tokens.ts from BelloHub/DesignSystem/Tokens/*.swift. Do not edit. */
 
-${rule(':root', [...appearance.light, ...hero(), ...spacing, ...radius, ...shadows(), ...typography(), ...motion(), '  color-scheme: light;'])}
+${rule(':root', [...appearance.light, ...hero(), ...spacing, ...radius, ...person, ...shadows(), ...typography(), ...motion(), ...mistTokens(), '  color-scheme: light;'])}
 /* Order matters: the dark rules come after the light increased-contrast ones and override them in dark mode. */
 @media (prefers-contrast: more) {
 ${indent(rule(':root', appearance.lightMore))}}
@@ -126,6 +174,12 @@ ${indent(rule(':root', appearance.lightMore))}}
 ${indent(rule(':root', [...appearance.dark, '  color-scheme: dark;']))}}
 @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
 ${indent(rule(':root', appearance.darkMore))}}
+/* The largest the window gets, so a toolbar that comes and goes on a phone does not move the mist. */
+@supports (height: 1lvh) {
+  :root { --mist-line: 1lvh; }
+}
+[dir='rtl']:root { --mist-dir: -1; }
+${mistPaths()}
 `;
 
 mkdirSync(dirname(target), { recursive: true });

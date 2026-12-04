@@ -14,7 +14,7 @@ import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
 import { homeNoteKey, mentionsHomeVisits, offersWhereChoice } from '../../app/booking/where';
 import { Button } from '../../components/Button';
-import { Option, Segmented } from '../../components/Choices';
+import { Option, OptionList, Segmented } from '../../components/Choices';
 import { TextField } from '../../components/Field';
 import { Screen, TopBar, Title, useDocumentTitle } from '../../components/Layout';
 import { Notice, StatusLine } from '../../components/Feedback';
@@ -104,24 +104,27 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
           <p class="meta" role="status" data-testid="service-no-match">
             {t('bk2.noMatch', { query: query.trim() })}
           </p>
-        ) : null}
-        {shownServices.map((candidate) => (
-          <Option
-            key={candidate.id}
-            type="radio"
-            name="service"
-            value={candidate.id}
-            checked={candidate.id === draft.serviceId}
-            title={candidate.name}
-            detail={format.minutes(candidate.durationMinutes)}
-            price={priceText(servicePrice(candidate), format, t)}
-            testId={`option-${candidate.id}`}
-            onChange={() => {
-              dispatch({ type: 'preselect', serviceId: candidate.id });
-              setMissing(false);
-            }}
-          />
-        ))}
+        ) : (
+          <OptionList>
+            {shownServices.map((candidate) => (
+              <Option
+                key={candidate.id}
+                type="radio"
+                name="service"
+                value={candidate.id}
+                checked={candidate.id === draft.serviceId}
+                title={candidate.name}
+                detail={format.minutes(candidate.durationMinutes)}
+                price={priceText(servicePrice(candidate), format, t)}
+                testId={`option-${candidate.id}`}
+                onChange={() => {
+                  dispatch({ type: 'preselect', serviceId: candidate.id });
+                  setMissing(false);
+                }}
+              />
+            ))}
+          </OptionList>
+        )}
       </fieldset>
 
       {/* D62-12: a patch test is information, never a block; she arranges it with the client. */}
@@ -172,23 +175,25 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
           <legend class="section">{t('bk2.addOns')}</legend>
           <p class="lead mt-sm">{t('bk2.addOnsHint')}</p>
           <div class="mt-md">
-            {profile.addOns.map((addOn) => (
-              <Option
-                key={addOn.id}
-                type="checkbox"
-                name="addon"
-                value={addOn.id}
-                checked={draft.addOnIds.includes(addOn.id)}
-                title={addOn.name}
-                detail={`+${format.minutes(addOn.minutes)}`}
-                price={addOn.priceText}
-                testId={`addon-${addOn.id}`}
-                onChange={(on) => {
-                  const next = on ? [...draft.addOnIds, addOn.id] : draft.addOnIds.filter((id) => id !== addOn.id);
-                  dispatch({ type: 'setAddOns', addOnIds: next });
-                }}
-              />
-            ))}
+            <OptionList>
+              {profile.addOns.map((addOn) => (
+                <Option
+                  key={addOn.id}
+                  type="checkbox"
+                  name="addon"
+                  value={addOn.id}
+                  checked={draft.addOnIds.includes(addOn.id)}
+                  title={addOn.name}
+                  detail={`+${format.minutes(addOn.minutes)}`}
+                  price={addOn.priceText}
+                  testId={`addon-${addOn.id}`}
+                  onChange={(on) => {
+                    const next = on ? [...draft.addOnIds, addOn.id] : draft.addOnIds.filter((id) => id !== addOn.id);
+                    dispatch({ type: 'setAddOns', addOnIds: next });
+                  }}
+                />
+              ))}
+            </OptionList>
           </div>
         </fieldset>
       )}

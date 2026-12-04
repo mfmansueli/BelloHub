@@ -132,7 +132,7 @@ export function Intake({ context, target }: { context: FormContext; target: Inta
 
   if (done) {
     return (
-      <Screen top={<header class="topbar"><ProHeader professional={pro} /></header>}>
+      <Screen mist top={<header class="topbar"><ProHeader professional={pro} /></header>}>
         <div class="stack">
           <Seal />
           <Title>{t('cl4.thanks')}</Title>

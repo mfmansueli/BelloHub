@@ -151,7 +151,7 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
     );
   }
   return (
-    <Screen top={<header class="topbar"><ProHeader professional={profile} /></header>}>
+    <Screen mist top={<header class="topbar"><ProHeader professional={profile} /></header>}>
       <div class="stack">
         <Seal tone="amber" />
         <Title>{t('bk10.title', { name: profile.firstName })}</Title>
