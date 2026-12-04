@@ -46,14 +46,19 @@ extension XCUIApplication {
 
     /// Types into a multi-line note field (a vertical `TextField`), replacing nothing: the cursor goes to the end.
     @MainActor
-    func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        // The field's frame and its text view can share the identifier; typing goes to the one that takes focus.
+    /// The note field with this identifier. The field's frame and its text view can share the identifier, and only the
+    /// text view takes the typing and holds the words (the frame's value is empty).
+    func noteField(_ identifier: String) -> XCUIElement {
         let matches = descendants(matching: .any).matching(identifier: identifier)
         let editable = matches.matching(NSPredicate(
             format: "elementType IN %@",
             [XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue]
         )).firstMatch
-        let field = editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
+        return editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
+    }
+
+    func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        let field = noteField(identifier)
         XCTAssertTrue(field.waitToExist(timeout: 2), "no note field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
         // A tap at the center put the cursor before the text ("on the left cheekSwelling"); a tap in the empty space

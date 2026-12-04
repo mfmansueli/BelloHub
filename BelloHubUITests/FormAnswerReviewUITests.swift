@@ -144,8 +144,9 @@ final class FormAnswerReviewUITests: XCTestCase {
         let alert = app.alerts.firstMatch
         XCTAssertTrue(alert.waitToExist(timeout: 10), "the failure is not said")
         alert.buttons.firstMatch.tap()
-        app.scrollUntilHittable(app.element("formReview.note"))
-        XCTAssertEqual(app.element("formReview.note").value as? String, "Ask about sun")
+        let note = app.noteField("formReview.note")
+        app.scrollUntilHittable(note)
+        XCTAssertEqual(note.value as? String, "Ask about sun")
     }
 
     // MARK: - Helpers

@@ -260,7 +260,11 @@ final class AppointmentUITests: XCTestCase {
         app.tapButton("appointment.completeButton")
         let now = app.buttons["appointment.registerNowButton"]
         XCTAssertTrue(now.waitToExist(timeout: 8), "it does not ask to register")
-        XCTAssertEqual(app.buttons.matching(identifier: "appointment.registerNowButton").count, 1)
+        // The system's popover can hold a second, hidden copy of its buttons; one question means one Register now in
+        // reach.
+        let reachable = app.buttons.matching(identifier: "appointment.registerNowButton").allElementsBoundByIndex
+            .filter(\.isHittable)
+        XCTAssertEqual(reachable.count, 1, "it asks more than once")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
 
         XCTAssertTrue(now.waitToVanish(timeout: 5), "the question stayed")

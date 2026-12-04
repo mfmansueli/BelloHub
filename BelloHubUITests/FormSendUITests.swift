@@ -99,8 +99,9 @@ final class FormSendUITests: XCTestCase {
         top.press(forDuration: 0.1, thenDragTo: top.withOffset(CGVector(dx: 0, dy: 500)))
 
         XCTAssertFalse(app.element("formReview.header").waitToVanish(timeout: 2), "the sheet went with her note")
-        app.scrollUntilHittable(app.element("formReview.note"))
-        XCTAssertEqual(app.element("formReview.note").value as? String, "Ask about sun")
+        let note = app.noteField("formReview.note")
+        app.scrollUntilHittable(note)
+        XCTAssertEqual(note.value as? String, "Ask about sun")
     }
 
     func testWithoutAConnectionNoLinkIsMadeAndTryingAgainIsOffered() {

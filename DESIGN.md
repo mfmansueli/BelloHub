@@ -583,6 +583,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
   (`Radius.card`) instead of a capsule, whose round ends took a third of a wrapped label's width and broke German
   "Buchungsseite öffnen" and Spanish "Permitir notificaciones" inside the word on an SE (SNAP-1). **RTL:** labels and icons follow the reading direction.
   **Targets:** every level is 44 pt or taller, 56 pt or taller under `.controlSize(.large)` (`BelloButtonStyleTests`).
+  **Icons at large text:** at the accessibility sizes a button's icon sits above its words, so the words have the whole width (`IconAboveLabelStyle`; German "Als abgeschlossen markieren" broke inside a word beside the icon).
 - **Contrast.** `ButtonContrastTests` measures every label on what is behind it (the page and a card for the glass
   levels, the solid fills for Reduce Transparency, the hero), in light, dark and both with Increase Contrast. White on
   the brand orange is 3.9:1, so the primary label stays `onAction` (4.75:1 light, 6.5:1 dark; 7:1 or more with

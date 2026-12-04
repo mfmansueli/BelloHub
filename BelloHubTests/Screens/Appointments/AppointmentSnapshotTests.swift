@@ -130,13 +130,13 @@ struct AppointmentSnapshotTests {
     private static func more(
         _ layout: AppointmentActionLayout, showsNoShowHistory: Bool = false, _ context: SnapshotContext
     ) -> some View {
-        NavigationStack {
-            AppointmentMoreSection(
-                clientID: UUID(), actions: AppointmentRoundActions(layout).rest,
-                showsNoShowHistory: showsNoShowHistory, isConsentMissing: true, isWorking: false, onOpenHealth: {},
-                onAction: { _ in }
-            )
-        }
+        // No NavigationStack around it: a stack drawn at the size it needs is one line high, which cut every word of
+        // the card after its first letter. The no-show history link is drawn the same without one.
+        AppointmentMoreSection(
+            clientID: UUID(), actions: AppointmentRoundActions(layout).rest,
+            showsNoShowHistory: showsNoShowHistory, isConsentMissing: true, isWorking: false, onOpenHealth: {},
+            onAction: { _ in }
+        )
         .environment(\.locale, context.locale)
     }
 
