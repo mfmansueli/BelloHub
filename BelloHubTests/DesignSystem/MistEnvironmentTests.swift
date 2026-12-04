@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// The one switch of the plain page (D172): with the mist not allowed, every screen that says it is on the mist reads
+/// The one switch of the plain page (D174): with the mist not allowed, every screen that says it is on the mist reads
 /// as on the plain page, so its words take the tokens measured on `Palette.bg`.
 @MainActor
 @Suite("Mist environment")

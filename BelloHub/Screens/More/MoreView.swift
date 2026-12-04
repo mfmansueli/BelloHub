@@ -21,7 +21,7 @@ struct MoreView: View {
     @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     @Environment(\.locale) private var locale
 
-    /// Her Appearance choices (D172), for the line under its row.
+    /// Her Appearance choices (D174), for the line under its row.
     @AppStorage(DefaultsKey.appearanceBackground) private var background = BackgroundChoice.standard
     @AppStorage(DefaultsKey.appearanceLightDark) private var lightDark = LightDarkChoice.standard
 
@@ -72,7 +72,7 @@ struct MoreView: View {
         }
     }
 
-    /// Her plan, the look of the app (D172), notifications, integrations, privacy and help (S10). The AI settings row
+    /// Her plan, the look of the app (D174), notifications, integrations, privacy and help (S10). The AI settings row
     /// (7.5) is hidden until the assistant ships in wave 6 (D69, D83): it only said "Not available yet".
     /// `MoreRoute.aiSettings` and `AISettingsView` stay for then, as the Team row's do.
     private var preferencesSection: some View {

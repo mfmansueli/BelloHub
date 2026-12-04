@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// One look of the page as a small picture with its name under it, the way iOS Settings shows Light and Dark: the two
-/// background choices of Appearance (D172). Built here because a native `Picker` cannot show a picture of each option.
+/// background choices of Appearance (D174). Built here because a native `Picker` cannot show a picture of each option.
 /// Chosen: raised (`surface`) with the selection-ink outline and the action-colored check; not chosen: flat on
 /// `sunken` with an empty ring, so choosing never moves the words. The picture is decoration; the tile reads as one
 /// element ("Mist, Soft colors that drift slowly, selected").

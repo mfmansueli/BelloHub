@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// Light or dark, as she chose in More, Appearance (D172): the iPhone's own setting (as the app came), always light or
+/// Light or dark, as she chose in More, Appearance (D174): the iPhone's own setting (as the app came), always light or
 /// always dark. A setting of this iPhone (`DefaultsKey.appearanceLightDark`). The camera screens stay dark whatever
 /// she chose: they show a photo.
 enum LightDarkChoice: String, CaseIterable, Identifiable, Sendable {

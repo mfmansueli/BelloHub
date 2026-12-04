@@ -6,7 +6,7 @@
 import SwiftUI
 
 extension EnvironmentValues {
-    /// Whether the drifting mist is drawn at all. False when she chose the plain page in Appearance (D172): set once at
+    /// Whether the drifting mist is drawn at all. False when she chose the plain page in Appearance (D174): set once at
     /// the root, so every `MistBackdrop` draws only `Palette.bg` and `isOnMist` reads false everywhere, without
     /// touching the screens.
     @Entry var allowsMist = true

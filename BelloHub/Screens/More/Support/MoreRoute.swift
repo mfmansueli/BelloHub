@@ -41,7 +41,7 @@ enum MoreRoute: Hashable, Sendable {
     case profession
     /// 7.3 Plan.
     case plan
-    /// Appearance (D172): the mist or the plain page, light or dark.
+    /// Appearance (D174): the mist or the plain page, light or dark.
     case appearance
     /// 7.4 NotificationSettings.
     case notifications

@@ -11,7 +11,7 @@ import SwiftUI
 /// in Low Power Mode, while the app is not active and in pictures (`AmbientTimeline`).
 ///
 /// It goes behind a whole screen: `.background { MistBackdrop() }`, with `.environment(\.isOnMist, true)` on what sits
-/// on it. When she chose the plain page in Appearance (`allowsMist` false, D172) it draws only `Palette.bg`: one switch
+/// on it. When she chose the plain page in Appearance (`allowsMist` false, D174) it draws only `Palette.bg`: one switch
 /// for the whole app, no screen changes.
 struct MistBackdrop: View {
     var pair: AvatarPalette?

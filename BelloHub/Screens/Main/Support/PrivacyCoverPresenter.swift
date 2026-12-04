@@ -51,7 +51,7 @@ struct PrivacyCoverPresenter: UIViewRepresentable {
         private weak var scene: UIWindowScene?
         private var observers: [NSObjectProtocol] = []
         private let center: NotificationCenter
-        /// The app window's light or dark, which may be her own choice rather than the iPhone's (D172).
+        /// The app window's light or dark, which may be her own choice rather than the iPhone's (D174).
         private var style = UIUserInterfaceStyle.unspecified
 
         /// `center` is the default one in the app; a test passes its own, to move a scene without moving the app.

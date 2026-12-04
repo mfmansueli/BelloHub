@@ -1,7 +1,7 @@
 {
  "languages": ["en", "pt-BR", "pt-PT", "es-MX", "es", "it", "fr", "de", "tr", "id", "hi", "ar"],
  "strings": [
-  ["more.row.appearance","More, Preferences: row that opens Appearance (D172), where she chooses the background and light or dark.","Appearance","Aparência","Aparência","Apariencia","Apariencia","Aspetto","Apparence","Darstellung","Görünüm","Tampilan","दिखावट","المظهر"],
+  ["more.row.appearance","More, Preferences: row that opens Appearance (D174), where she chooses the background and light or dark.","Appearance","Aparência","Aparência","Apariencia","Apariencia","Aspetto","Apparence","Darstellung","Görünüm","Tampilan","दिखावट","المظهر"],
   ["appearance.title","Navigation title of the Appearance screen (inline).","Appearance","Aparência","Aparência","Apariencia","Apariencia","Aspetto","Apparence","Darstellung","Görünüm","Tampilan","दिखावट","المظهر"],
   ["appearance.section.background","Appearance: heading over the two background pictures (the mist or the plain page).","Background","Fundo","Fundo","Fondo","Fondo","Sfondo","Arrière-plan","Hintergrund","Arka plan","Latar belakang","पृष्ठभूमि","الخلفية"],
   ["appearance.section.lightDark","Appearance: heading over the three rows Same as iPhone, Light, Dark.","Light or dark","Claro ou escuro","Claro ou escuro","Claro u obscuro","Claro u oscuro","Chiaro o scuro","Clair ou sombre","Hell oder dunkel","Açık veya koyu","Terang atau gelap","लाइट या डार्क","فاتح أو داكن"],

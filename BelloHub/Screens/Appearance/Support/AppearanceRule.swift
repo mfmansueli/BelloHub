@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// What her Appearance choices (D172) mean for the app, in one place: the color scheme the root asks for and the words
+/// What her Appearance choices (D174) mean for the app, in one place: the color scheme the root asks for and the words
 /// under More's row.
 enum AppearanceRule {
     /// The scheme the root asks iOS for: none for "Same as iPhone", so iOS decides. `forcesDark` is the UI-test

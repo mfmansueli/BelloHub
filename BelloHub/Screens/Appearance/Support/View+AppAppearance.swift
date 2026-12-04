@@ -6,7 +6,7 @@
 import SwiftUI
 
 extension View {
-    /// Her Appearance choices (D172) over a whole window: the plain page (`allowsMist`, which every `MistBackdrop` and
+    /// Her Appearance choices (D174) over a whole window: the plain page (`allowsMist`, which every `MistBackdrop` and
     /// every `isOnMist` reads) and light or dark (`preferredColorScheme`, which sheets and full-screen covers follow;
     /// the camera screens ask for dark themselves). It also makes `defaults` the store of every `@AppStorage` under it,
     /// so Appearance and More read the same values: the test suite in a UI-test launch, the app's defaults otherwise.

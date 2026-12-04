@@ -151,7 +151,7 @@ enum Icon: String, CaseIterable {
     case filter = "line.3.horizontal.decrease"
     /// A patch test.
     case drop = "drop"
-    /// Appearance: the page's background and light or dark (D172).
+    /// Appearance: the page's background and light or dark (D174).
     case appearance = "circle.lefthalf.filled"
 
     var symbolName: String { rawValue }

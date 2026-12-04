@@ -154,7 +154,7 @@ struct LaunchOptions: Equatable {
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
 
-    /// The Appearance hooks (D172).
+    /// The Appearance hooks (D174).
     var appearance = AppearanceHooks()
 
     struct AppearanceHooks: Equatable {

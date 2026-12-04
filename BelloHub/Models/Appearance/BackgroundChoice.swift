@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The page behind every screen she chose in More, Appearance (D172): the drifting mist (D164), as the app came, or the
+/// The page behind every screen she chose in More, Appearance (D174): the drifting mist (D164), as the app came, or the
 /// plain page (`Palette.bg`: black in dark mode, white in light). A setting of this iPhone, kept in its defaults
 /// (`DefaultsKey.appearanceBackground`), so it stays when she signs out.
 enum BackgroundChoice: String, CaseIterable, Identifiable, Sendable {

@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// Appearance's two background tiles (D172) side by side, as the screen lays them out, and one over the other at the
+/// Appearance's two background tiles (D174) side by side, as the screen lays them out, and one over the other at the
 /// accessibility sizes: no cut, split or overlapping word in any language, theme, text size or width.
 @MainActor
 @Suite("Background choice tile snapshots")

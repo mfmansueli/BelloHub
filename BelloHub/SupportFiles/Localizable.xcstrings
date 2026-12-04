@@ -209210,7 +209210,7 @@
       }
     },
     "more.row.appearance" : {
-      "comment" : "More, Preferences: row that opens Appearance (D172), where she chooses the background and light or dark.",
+      "comment" : "More, Preferences: row that opens Appearance (D174), where she chooses the background and light or dark.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {

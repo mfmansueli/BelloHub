@@ -5,7 +5,7 @@
 
 import XCTest
 
-/// More, Appearance (D172): the plain page and light or dark reach every screen at once and stay after a relaunch.
+/// More, Appearance (D174): the plain page and light or dark reach every screen at once and stay after a relaunch.
 /// `-uiMarkMist` makes every mist that draws its clouds findable (`mistBackdrop.clouds`), so a test can see it go.
 @MainActor
 final class AppearanceUITests: XCTestCase {

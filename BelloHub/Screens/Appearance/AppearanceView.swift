@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// More, Appearance (D172, canvas fundo-2026-12): the page behind every screen, the mist or plain, as two pictures side
+/// More, Appearance (D174, canvas fundo-2026-12): the page behind every screen, the mist or plain, as two pictures side
 /// by side, then light or dark as three rows with a check. A choice applies at once, to the whole app, without Save: it
 /// is a setting of this iPhone (`DefaultsKey`), read at the root (`appAppearance`). No view model: the two values are
 /// all its state.
