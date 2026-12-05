@@ -426,6 +426,7 @@
     "contraindications.option.*": {"does":"A opção fica marcada."},
     "serviceCategories.*": {"does":"Arraste para mudar a ordem."},
     "addOns.empty.addButton": "MA-29",
+    "addOnEditor.showsWithRow": {"does":"Abre a lista: todos os serviços, ou as categorias e os serviços que ela marcar."},
     "services.addButton": {"does":"Abre o menu: novo serviço, novo pacote ou nova categoria."},
     "serviceEditor.addOptionButton": {"does":"Abre uma nova opção: nome, tempo e preço."},
     "packageEditor.serviceRow": {"does":"Abre a lista para escolher o serviço do pacote."},
