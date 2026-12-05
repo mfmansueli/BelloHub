@@ -104,8 +104,8 @@ final class SegmentedChoiceUITests: XCTestCase {
         let central: String
     }
 
-    /// Reads the choice back from the screenshot: as segments every word is drawn whole (no "…"); as the menu row its
-    /// value is drawn whole. Keeps the screenshot, the control's crop and what was read.
+    /// Reads the choice back from the screenshot: as the grid its chosen word is drawn whole (no "…"); as the menu row
+    /// its value is drawn whole. Keeps the screenshot, the control's crop and what was read.
     private func check(
         _ identifier: String, in app: XCUIApplication, locale: String, named name: String,
         file: StaticString = #filePath, line: UInt = #line
@@ -117,9 +117,6 @@ final class SegmentedChoiceUITests: XCTestCase {
         let control: XCUIElement
         let formName: String
         switch form {
-        case .segments:
-            control = app.segmentedControls[identifier]
-            formName = "segments"
         case .grid:
             control = app.segmentGridContainer(identifier)
             formName = "grid"
@@ -141,7 +138,6 @@ final class SegmentedChoiceUITests: XCTestCase {
         let read = words.map(\.text).joined(separator: " ")
         let expected: [String]
         switch form {
-        case .segments: expected = app.segmentedControls[identifier].buttons.allElementsBoundByIndex.map(\.label)
         // The grid is one element: its value is the chosen option, which the screenshot shows whole.
         case .grid: expected = [app.element(identifier).value as? String ?? ""]
         case .menu: expected = [app.buttons[identifier].firstMatch.label]
@@ -153,7 +149,7 @@ final class SegmentedChoiceUITests: XCTestCase {
         // The menu row's label is its title and value; the screenshot shows at least the value whole.
         let needed: [String]
         switch form {
-        case .segments, .grid: needed = expected.flatMap(ScreenText.tokens)
+        case .grid: needed = expected.flatMap(ScreenText.tokens)
         case .menu: needed = ScreenText.tokens(expected.first?.components(separatedBy: ", ").last ?? "")
         }
         let missing = needed.filter { !readTokens.contains($0) }

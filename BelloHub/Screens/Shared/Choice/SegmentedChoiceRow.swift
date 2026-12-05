@@ -5,15 +5,12 @@
 
 import SwiftUI
 
-/// Two to four short peer options (D108 rule 3) as the native segmented control, which VoiceOver reads as one control
-/// with its selected value, but only while every option's word fits whole in its segment at the width it has
-/// (SEG-1, D113). The system segment cuts a word that does not fit ("Wochen…", "Seman…") and keeps 13 pt text at every
-/// text size, so otherwise the same options take one row of equal cells (`SegmentGrid`, D136: always one row, as in
-/// the prototype), whose words follow Dynamic Type up to the largest size at which every option fits whole on one line,
-/// and hold it past that (the Large Content Viewer shows them large). Only more than four options give the inline menu
-/// row (`MenuRow`). `SegmentedChoiceForm` owns the order of the forms and the sizes tried; the words are measured
-/// (`SegmentFitLayout`, `SegmentGridLayout`), as `LabelValueLayout` measures a label and its value. Every segmented
-/// choice in the app is this view (`check-ui-patterns.py` rule 6). `Value` may be optional, for a choice that starts
+/// Two to four short peer options (D108 rule 3) as one row of equal cells on a rounded-square track (`SegmentGrid`,
+/// D136; D187, owner 2026-12-05: the same look everywhere, never the system's capsule segments), which VoiceOver reads
+/// as one control with its selected value. Its words follow Dynamic Type up to the largest size at which every option
+/// fits whole on one line, and hold it past that (the Large Content Viewer shows them large). Only more than four
+/// options give the inline menu row (`MenuRow`). `SegmentedChoiceForm` owns the forms and the sizes tried; the words
+/// are measured by `SegmentGridLayout`. Every segmented choice in the app is this view (`check-ui-patterns.py` rule 6). `Value` may be optional, for a choice that starts
 /// with none made: no segment is selected then, and the menu row reads `label(nil)` ("Choose").
 ///
 /// Every form carries `identifier` on its control; the grid's container also carries
@@ -46,21 +43,15 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
     @Binding var selection: Value
     let options: [Value]
     let label: (Value) -> String
-    /// On the control (the segmented picker or the menu row).
+    /// On the control (the grid or the menu row).
     let identifier: String
     var titleStyle = TitleStyle.label
     var placement = Placement.page
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @Environment(\.controlSize) private var controlSize
     @Environment(\.locale) private var locale
 
-    private var forms: [SegmentedChoiceForm] {
-        SegmentedChoiceForm.candidates(
-            optionCount: options.count, accessibilitySize: dynamicTypeSize.isAccessibilitySize,
-            gloveSize: controlSize >= .large
-        )
-    }
+    private var forms: [SegmentedChoiceForm] { SegmentedChoiceForm.candidates(optionCount: options.count) }
 
     var body: some View {
         let forms = forms
@@ -69,7 +60,6 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
         // one row once per text size, largest first, each option on one line. None fitting, it shows the last: the
         // smallest size on up to two lines (`SegmentedChoiceForm.rowTries`).
         ViewThatFits(in: .horizontal) {
-            if forms.contains(.segments) { segmented }
             if let oneRow {
                 // One `ForEach` with one id per try: two children with one id stop the app inside `ViewThatFits`.
                 ForEach(
@@ -84,26 +74,6 @@ struct SegmentedChoiceRow<Value: Hashable>: View {
 
     /// Some option is several words, which the last resort may break onto two lines.
     private var hasPhrases: Bool { options.contains { label($0).contains(" ") } }
-
-    // MARK: - Segments
-
-    private var segmented: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            heading
-            SegmentFitLayout {
-                Picker(selection: $selection) { choices } label: { Text(title.localized(in: locale)) }
-                    .pickerStyle(.segmented)
-                    .frame(minHeight: Spacing.touchTarget)
-                    .accessibilityIdentifier(identifier)
-                ForEach(options, id: \.self) { option in
-                    Text(verbatim: label(option)).font(Typography.systemSegmentLabel)
-                        .hidden()
-                        .accessibilityHidden(true)
-                }
-            }
-        }
-        .padding(placement == .listRow ? Spacing.md : 0)
-    }
 
     // MARK: - Grid
 

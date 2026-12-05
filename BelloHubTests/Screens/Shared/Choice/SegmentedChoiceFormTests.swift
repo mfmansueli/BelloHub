@@ -7,34 +7,21 @@
 import SwiftUI
 import Testing
 
-/// D136 (owner 2026-11-30, IMG_7884, replacing D124's two rows): a switch of two to four options is the system
-/// segments while its words fit, otherwise always one row, whose words stop growing at the size where they all fit.
+/// D136 (owner 2026-11-30, IMG_7884, replacing D124's two rows) and D187 (owner 2026-12-05): a switch of two to four
+/// options is always one row, whose words stop growing at the size where they all fit; the system segments are gone.
 @Suite("SegmentedChoiceForm")
 struct SegmentedChoiceFormTests {
-    @Test("Two to four options: the segments, then one row; never two rows, never a menu")
+    @Test("Two to four options: one row, never the system segments, two rows or a menu")
     func oneRow() {
         for count in 2...4 {
-            #expect(SegmentedChoiceForm.candidates(optionCount: count, accessibilitySize: false)
-                == [.segments, .grid(columns: count, rows: 1)])
+            #expect(SegmentedChoiceForm.candidates(optionCount: count) == [.grid(columns: count, rows: 1)])
         }
-    }
-
-    @Test("At the accessibility sizes the 13 pt segments never show: only the one row")
-    func accessibilitySizes() {
-        #expect(SegmentedChoiceForm.candidates(optionCount: 4, accessibilitySize: true) == [.grid(columns: 4, rows: 1)])
-        #expect(SegmentedChoiceForm.candidates(optionCount: 2, accessibilitySize: true) == [.grid(columns: 2, rows: 1)])
-    }
-
-    @Test("At the glove size of the treatment flow the 44 pt segments never show: only the one row, 56 pt tall")
-    func gloveSize() {
-        #expect(SegmentedChoiceForm.candidates(optionCount: 3, accessibilitySize: false, gloveSize: true)
-            == [.grid(columns: 3, rows: 1)])
     }
 
     @Test("More than four options keep the menu: a row of five or more reads as a form, not a switch")
     func longLists() {
-        #expect(SegmentedChoiceForm.candidates(optionCount: 5, accessibilitySize: false) == [.segments, .menu])
-        #expect(SegmentedChoiceForm.candidates(optionCount: 6, accessibilitySize: true) == [.menu])
+        #expect(SegmentedChoiceForm.candidates(optionCount: 5) == [.menu])
+        #expect(SegmentedChoiceForm.candidates(optionCount: 6) == [.menu])
     }
 
     @Test("The row tries her own text size first, then each smaller one, down to the smallest")

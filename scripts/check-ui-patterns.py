@@ -24,8 +24,7 @@ APP = ROOT / "BelloHub"
 SHARED_ROWS = ("DesignSystem/Components/ListRowContent.swift", "DesignSystem/Components/LabelValueLayout.swift")
 # What counts as a word at the end of a row: a text, a status chip, a button or link with words.
 WORD_AFTER = r"\bText\(|Chip\(|\.belloLink|\.belloChip"
-# The one segmented control, which measures its words (rule 6).
-SEGMENTED_OWNER = "Screens/Shared/Choice/SegmentedChoiceRow.swift"
+# The system segmented control, which no file uses since D187 (rule 6).
 SEGMENTED = r"\.pickerStyle\(\s*(?:\.segmented|SegmentedPickerStyle\(\))\s*\)"
 # The one owner of the system question, which opens it next to what asked (rule 8).
 CONFIRMATION_OWNER = "DesignSystem/Components/AnchoredConfirmation.swift"
@@ -243,12 +242,11 @@ def check(path, text):
             before, spacer, after = body.partition("Spacer(")
             if spacer and re.search(r"\bText\(", before) and re.search(WORD_AFTER, after):
                 yield f"{rel}:{line}: a word beside text after a Spacer; use ListRowContent or LabelValueLayout"
-    # 6. A segmented control is the shared SegmentedChoiceRow: the system segment cuts a word that does not fit
-    #    ("Wochen…", "Seman…") at the default size; the shared row measures every word and becomes the menu row when
-    #    one would not fit whole (SEG-1).
-    if SEGMENTED_OWNER not in str(rel):
-        for match in re.finditer(SEGMENTED, text):
-            yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: segmented picker; use SegmentedChoiceRow"
+    # 6. A segmented control is the shared SegmentedChoiceRow, whose one form is SegmentGrid's rounded-square track
+    #    (D187, owner 2026-12-05): the system segment is a capsule, cuts a word that does not fit ("Wochen…",
+    #    "Seman…") and keeps 13 pt words at every text size (SEG-1). No file uses the system one.
+    for match in re.finditer(SEGMENTED, text):
+        yield f"{rel}:{text.count(chr(10), 0, match.start()) + 1}: segmented picker; use SegmentedChoiceRow"
     # 8. A question opens next to what asked: on iOS 26 a confirmation dialog is a popover pointing at the view it is
     #    on, and on Account's ScrollView "Sign out of Bello Hub?" pointed at the middle of the screen (owner,
     #    2026-11-28). Every question goes through `anchoredConfirmation` (or a `...Dialog` built on it), on the

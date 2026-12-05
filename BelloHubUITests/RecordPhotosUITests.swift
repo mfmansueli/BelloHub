@@ -49,8 +49,8 @@ final class RecordPhotosUITests: XCTestCase {
         let preview = app.element("photoPost.preview.1")
         XCTAssertTrue(preview.waitToExist(timeout: 15))
         XCTAssertEqual(preview.frame.width, preview.frame.height, accuracy: 1, "not a square")
-        let format = app.segmentedControls["photoPost.format"]
-        XCTAssertTrue(format.buttons.element(boundBy: 0).isSelected, "Square is not the one chosen")
+        let format = app.element("photoPost.format")
+        XCTAssertEqual(format.value as? String, "Square", "Square is not the one chosen")
         XCTAssertTrue((preview.value as? String)?.contains("Before") == true)
         XCTAssertEqual(preview.spokenYears, 2, "the day of each photo: \(preview.value ?? "")")
         shot("8-latest-post")

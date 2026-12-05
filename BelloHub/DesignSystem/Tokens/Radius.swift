@@ -24,6 +24,9 @@ enum Radius {
     static let bubbleTail: CGFloat = 6
     /// A visit block in the week grid, where a column is about 48 pt wide.
     static let block: CGFloat = 8
+    /// The track of the segmented choice (`SegmentGrid`): a rounded square, not a capsule (D187, owner 2026-12-05,
+    /// from the forms canvas he liked). The thumb inside it takes the concentric radius.
+    static let segment: CGFloat = 12
 
     static func concentric(outer: CGFloat, inset: CGFloat) -> CGFloat {
         max(outer - inset, 0)
