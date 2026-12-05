@@ -53,13 +53,13 @@ struct ClientCoverChips: View {
                 Image(icon: .forward).iconFont(10, weight: .semibold).accessibilityHidden(true)
             }
         }
-        .foregroundStyle(onPhoto ? HeroPalette.ink : Palette.ink)
+        .foregroundStyle(onPhoto ? PhotoOverlayPalette.ink : Palette.ink)
         .multilineTextAlignment(.leading)
         .padding(.horizontal, Spacing.row)
         .padding(.vertical, Spacing.xs)
         .frame(minHeight: 28)
-        .background(onPhoto ? HeroPalette.raised : Palette.roundFill, in: shape)
-        .overlay { shape.strokeBorder(onPhoto ? HeroPalette.raisedEdge : Palette.roundEdge, lineWidth: 1) }
+        .background(onPhoto ? PhotoOverlayPalette.raised : Palette.roundFill, in: shape)
+        .overlay { shape.strokeBorder(onPhoto ? PhotoOverlayPalette.raisedEdge : Palette.roundEdge, lineWidth: 1) }
         .accessibilityElement(children: .combine)
     }
 

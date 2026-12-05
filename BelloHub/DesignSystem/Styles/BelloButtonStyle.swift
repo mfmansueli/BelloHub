@@ -137,7 +137,8 @@ extension BelloButtonStyle {
                 button.buttonStyle(.glassProminent).tint(prominentTint)
             } else if variant == .onHero {
                 // Glass takes its look from what is behind it and from the appearance; the hero is dark in both
-                // appearances, so the glass is kept dark too and the white hero ink stays readable on it.
+                // appearances (blue and purple in light, graphite in dark), so the glass is kept dark too and the white
+                // hero ink stays readable on it.
                 button.buttonStyle(.glass).environment(\.colorScheme, .dark)
             } else {
                 button.buttonStyle(.glass)

@@ -11,7 +11,8 @@ import SwiftUI
 struct SuccessSeal: View {
     enum Tone {
         case sage
-        case graphite
+        /// The hero's colors: its dark end, its orange and its white ink.
+        case hero
     }
 
     var size: CGFloat = 72

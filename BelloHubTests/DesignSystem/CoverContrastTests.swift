@@ -24,14 +24,14 @@ struct CoverContrastTests {
     @Test("White words read on a white and on a black photo, also with Increase Contrast (7:1)",
           arguments: [CGFloat(0), 0.5, 1])
     func words(photo: CGFloat) {
-        let ratio = ContrastRatio.between(UIColor(HeroPalette.ink), shaded(photo))
+        let ratio = ContrastRatio.between(UIColor(PhotoOverlayPalette.ink), shaded(photo))
         #expect(ratio >= 7, "\(ratio):1 on a photo of \(photo)")
     }
 
     @Test("A chip's words and edge read on its own fill")
     func chips() {
-        #expect(ContrastRatio.between(UIColor(HeroPalette.ink), UIColor(HeroPalette.raised)) >= 7)
-        #expect(ContrastRatio.between(UIColor(HeroPalette.raisedEdge), UIColor(HeroPalette.raised)) >= 3)
+        #expect(ContrastRatio.between(UIColor(PhotoOverlayPalette.ink), UIColor(PhotoOverlayPalette.raised)) >= 7)
+        #expect(ContrastRatio.between(UIColor(PhotoOverlayPalette.raisedEdge), UIColor(PhotoOverlayPalette.raised)) >= 3)
     }
 
     @Test("Chips on the mist read on their own fill", arguments: Appearance.all)

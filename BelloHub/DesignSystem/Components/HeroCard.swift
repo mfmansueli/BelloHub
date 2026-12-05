@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The one memorable card of a key screen: radius 30, graphite surface, glow, elevation e2.
+/// The one memorable card of a key screen: radius 30, `HeroSurface` (blue to purple in light,
+/// graphite in dark), glow, elevation e2.
 /// Content is the caller's; use `HeroPalette` colors for text on it. One per screen. `showsSheen` and `padding` are for
 /// a screen that must fit on one page (Plan): no sheen when another element shines, a tighter inset on a small iPhone.
 struct HeroCard<Content: View>: View {

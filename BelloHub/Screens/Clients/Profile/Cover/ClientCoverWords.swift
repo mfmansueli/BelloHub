@@ -19,7 +19,7 @@ struct ClientCoverWords: View {
     let onOpenLast: (BeforeVisitSummary.LastTime) -> Void
     @Environment(\.locale) private var locale
 
-    private var ink: Color { onPhoto ? HeroPalette.ink : Palette.ink }
+    private var ink: Color { onPhoto ? PhotoOverlayPalette.ink : Palette.ink }
 
     var body: some View {
         VStack(spacing: Spacing.xs) {
