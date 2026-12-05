@@ -59,7 +59,8 @@ struct ClientProfileView: View {
     @State private var pickerHeight: CGFloat = 0
     private static let sectionsID = "clientProfile.sections"
     /// The parked picker stays this far under the bar, clear of its soft edge. Measured on an iPhone 17 simulator
-    /// (2026-12-05): the tab names were blurred and grey against the bar and at 8 pt, and as sharp as mid-page from 16 pt.
+    /// (2026-12-05): the tab names were grey and blurred against the bar and at 8 pt, and as sharp as mid-page from
+    /// 16 pt.
     private static let pickerGap = Spacing.md
     private static let sectionSpacing = Spacing.md
     private static let pageBottom = Spacing.xl
