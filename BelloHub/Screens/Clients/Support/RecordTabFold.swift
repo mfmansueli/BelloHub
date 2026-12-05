@@ -24,6 +24,17 @@ enum RecordTabFold {
     /// is not taken off: with it taken off, a short tab still stopped the picker that gap short of its place in the UI
     /// test (RecordTabsUITests). A few points too many only let a short tab scroll a little further; too few make the
     /// jump this rule is for.
+    /// Where the parked picker's top sits, as a share of the page for the scroll anchor: `gap` below the bar, out of its
+    /// soft edge, which blurred the tab names while they touched the bar (owner, 2026-12-05). A unit-point anchor lines up
+    /// the same share of the picker and of the page, so the picker's top lands at share × (page − picker) under the bar.
+    /// Padding the scrolled-to view by the gap did nothing: the record's stack places its children by their outer
+    /// frame, so the picker still parked against the bar.
+    static func parkShare(gap: CGFloat, visibleHeight: CGFloat, pickerHeight: CGFloat) -> CGFloat {
+        let room = visibleHeight - pickerHeight
+        guard room > 0 else { return 0 }
+        return min(1, max(0, gap / room))
+    }
+
     static func tabMinHeight(
         visibleHeight: CGFloat, pickerHeight: CGFloat, spacing: CGFloat, bottomPadding: CGFloat
     ) -> CGFloat {
