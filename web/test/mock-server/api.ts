@@ -24,7 +24,8 @@ import type {
   WirePortal,
   WireProfile,
 } from '../../src/api/types';
-import { totals } from '../../src/app/booking/summary';
+import { composedName, totals } from '../../src/app/booking/summary';
+import { showsWith } from '../../src/app/booking/addOnScope';
 import { addDays, compareDateKeys, dayBounds, instantFromZoned, zonedDateKey } from '../../src/lib/datetime';
 import { cancelMode, freeUntil, rescheduleMode, type PolicyValues } from '../../src/lib/policy';
 import { decodeBase64Url } from '../../src/lib/base64url';
@@ -89,6 +90,8 @@ interface StoredBooking {
   slug: string;
   status: BookingStatus;
   serviceId: string;
+  /** D183: the options booked, for a service that has them. */
+  optionIds?: string[];
   addOnIds: string[];
   guests: number;
   startsAt: number;
@@ -373,10 +376,20 @@ export class MockApi {
     return { ...DEFAULT_RULES, timeZone: profile.timeZoneID, maxDaysAhead: profile.booking.maxDaysAhead };
   }
 
-  private duration(profile: WireProfile, serviceId: string, addOnIds: readonly string[], guests: number): number {
+  private duration(profile: WireProfile, serviceId: string, addOnIds: readonly string[], guests: number, optionIds: readonly string[] = []): number {
     const service = profile.services.find((s) => s.id === serviceId);
     if (service === undefined) throw new MockError('NOT_FOUND');
-    return totals(service, profile.addOns.filter((a) => addOnIds.includes(a.id)), guests).totalMinutes;
+    // D183, as the server: no options for a service without them; for one with them, known ids, one unless "oneOrMore".
+    const options = (service.options ?? []).filter((option) => optionIds.includes(option.id));
+    const several = service.optionChoice === 'oneOrMore';
+    const badOptions = (service.options ?? []).length === 0
+      ? optionIds.length > 0
+      : optionIds.length === 0 || new Set(optionIds).size !== optionIds.length || options.length !== optionIds.length || (!several && optionIds.length > 1);
+    if (badOptions) throw new MockError('INVALID_ARGUMENT', { fields: ['optionIds'] });
+    const addOns = profile.addOns.filter((a) => addOnIds.includes(a.id));
+    // D190, as the server: an add-on only with a service it shows with.
+    if (addOns.some((addOn) => !showsWith(addOn, service))) throw new MockError('INVALID_ARGUMENT', { fields: ['addOnIds'] });
+    return totals(service, addOns, guests, options).totalMinutes;
   }
 
   private isPaused(profile: WireProfile, now: number): boolean {
@@ -420,13 +433,15 @@ export class MockApi {
     if (service === undefined) throw new MockError('NOT_FOUND');
     const scenario = this.scenario(booking.slug);
     const addOns = profile.addOns.filter((a) => booking.addOnIds.includes(a.id));
+    const options = (service.options ?? []).filter((option) => (booking.optionIds ?? []).includes(option.id));
     return {
       bookingId: booking.id,
       status: booking.status,
       phase: this.phase(booking, now),
       slug: booking.slug,
       professional: this.header(profile),
-      service: { id: service.id, name: service.name },
+      service: { id: service.id, name: composedName(service, options) },
+      ...(options.length === 0 ? {} : { serviceOptions: options.map((option) => ({ id: option.id, name: option.name, minutes: option.minutes })) }),
       addOns: addOns.map((a) => ({ id: a.id, name: a.name, minutes: a.minutes })),
       guestCount: booking.guests,
       startsAt: iso(booking.startsAt),
@@ -464,7 +479,8 @@ export class MockApi {
       startsAt: iso(booking.startsAt),
       endsAt: iso(booking.endsAt),
       timeZoneID: profile.timeZoneID,
-      serviceName: service?.name ?? '',
+      // D183: the composed name, as the server writes it.
+      serviceName: service === undefined ? '' : composedName(service, (service.options ?? []).filter((option) => (booking.optionIds ?? []).includes(option.id))),
       // An unverified request is never e-mailed when it is made (the address is not proven).
       emailSent: booking.client.email !== undefined && booking.verification === undefined,
       ...(booking.reference === undefined ? {} : { reference: booking.reference, requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + DAY)) }),
@@ -508,7 +524,7 @@ export class MockApi {
       minutes = booking.durationMinutes;
       ignore = { bookingId: booking.id };
     } else {
-      minutes = this.duration(profile, str(input['serviceId'], 'serviceId'), idsOf(input['addOnIds'], 'addOnIds'), guestsOf(input['guests']));
+      minutes = this.duration(profile, str(input['serviceId'], 'serviceId'), idsOf(input['addOnIds'], 'addOnIds'), guestsOf(input['guests']), idsOf(input['optionIds'], 'optionIds'));
       if (typeof input['holdKey'] === 'string') ignore = { holdKey: input['holdKey'] };
       paused = this.isPaused(profile, now);
     }
@@ -526,7 +542,7 @@ export class MockApi {
     const profile = this.profile(slug);
     const holdKey = str(input['holdKey'], 'holdKey');
     if (holdKey.length < 16 || holdKey.length > 64) throw new MockError('INVALID_ARGUMENT', { fields: ['holdKey'] });
-    const minutes = this.duration(profile, str(input['serviceId'], 'serviceId'), idsOf(input['addOnIds'], 'addOnIds'), guestsOf(input['guests']));
+    const minutes = this.duration(profile, str(input['serviceId'], 'serviceId'), idsOf(input['addOnIds'], 'addOnIds'), guestsOf(input['guests']), idsOf(input['optionIds'], 'optionIds'));
     const start = instant(input['startsAt'], 'startsAt');
     if (this.isPaused(profile, now)) return { status: 'paused' };
     if (!isFree(start, minutes, this.rules(profile), this.busy(slug, now), now, { holdKey })) {
@@ -690,8 +706,9 @@ export class MockApi {
     } else {
       const serviceId = str(input['serviceId'], 'serviceId');
       const addOnIds = idsOf(input['addOnIds'], 'addOnIds');
+      const optionIds = idsOf(input['optionIds'], 'optionIds');
       const guests = guestsOf(input['guests']);
-      const minutes = this.duration(profile, serviceId, addOnIds, guests);
+      const minutes = this.duration(profile, serviceId, addOnIds, guests, optionIds);
       const start = instant(input['startsAt'], 'startsAt');
       const holdKey = typeof input['holdKey'] === 'string' ? input['holdKey'] : undefined;
       if (!isFree(start, minutes, this.rules(profile), this.busy(slug, now), now, holdKey === undefined ? {} : { holdKey })) {
@@ -709,6 +726,7 @@ export class MockApi {
           ...(unverified ? { verification: 'whatsapp' as const, reference: referenceCode() } : {}),
           ...(needsApproval ? { approval: noShow === 'approveNewBookings' ? ('personal' as const) : ('newClient' as const) } : {}),
           serviceId,
+          ...(optionIds.length === 0 ? {} : { optionIds }),
           addOnIds,
           guests,
           startsAt: start,
@@ -923,6 +941,7 @@ export class MockApi {
     let client: StoredBooking['client'];
     let serviceId: string;
     let addOnIds: string[];
+    let optionIds: string[];
     let guests = 0;
     let wasHome = false;
     let mode: Portal['mode'] | 'stopped';
@@ -931,6 +950,7 @@ export class MockApi {
       client = { name: portal.name, phone: portal.phone, locale: 'en' };
       serviceId = typeof input['serviceId'] === 'string' ? input['serviceId'] : 'brazilian';
       addOnIds = idsOf(input['addOnIds'], 'addOnIds');
+      optionIds = idsOf(input['optionIds'], 'optionIds');
       mode = portal.mode;
     } else {
       const base = this.bookingByToken(value, now);
@@ -938,6 +958,8 @@ export class MockApi {
       client = base.client;
       serviceId = typeof input['serviceId'] === 'string' ? input['serviceId'] : base.serviceId;
       addOnIds = input['addOnIds'] === undefined ? base.addOnIds : idsOf(input['addOnIds'], 'addOnIds');
+      // As the server: absent repeats the earlier options when the service is the same.
+      optionIds = input['optionIds'] !== undefined ? idsOf(input['optionIds'], 'optionIds') : serviceId === base.serviceId ? (base.optionIds ?? []) : [];
       const sameAddOns = addOnIds.length === base.addOnIds.length &&
         addOnIds.every((id) => base.addOnIds.includes(id));
       guests = serviceId === base.serviceId && sameAddOns ? base.guests : 0;
@@ -955,7 +977,7 @@ export class MockApi {
       result = { status: 'paused' };
     } else {
       if (guests > profile.booking.maxGuests) throw new MockError('INVALID_ARGUMENT', { fields: ['guests'] });
-      const minutes = this.duration(profile, serviceId, addOnIds, guests);
+      const minutes = this.duration(profile, serviceId, addOnIds, guests, optionIds);
       const start = instant(input['startsAt'], 'startsAt');
       if (!isFree(start, minutes, this.rules(profile), this.busy(slug, now), now)) {
         result = { status: 'slotTaken', alternatives: this.alternatives(slug, start, minutes, now) };
@@ -965,6 +987,7 @@ export class MockApi {
           slug,
           status: mode === 'approval' ? 'pendingApproval' : 'confirmed',
           serviceId,
+          ...(optionIds.length === 0 ? {} : { optionIds }),
           addOnIds,
           guests,
           startsAt: start,
@@ -1170,6 +1193,7 @@ export class MockApi {
         id: booking.id,
         status: booking.status,
         serviceId: booking.serviceId,
+        optionIds: booking.optionIds ?? [],
         addOnIds: booking.addOnIds,
         guests: booking.guests,
         startsAt: iso(booking.startsAt),

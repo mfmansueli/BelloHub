@@ -14,7 +14,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DIR = os.path.join(ROOT, "BelloHub", "Resources", "HealthForms")
 LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it", "fr", "de", "tr", "id", "hi", "ar"]
-PROFESSIONS = {"esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "other"}
+PROFESSIONS = {"esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "waxing", "braids",
+               "injectables", "footcare", "other"}
 KINDS = {"yesNo", "choices", "text"}
 KEY = re.compile(r"^[a-z][A-Za-z0-9]*$")
 

@@ -135,7 +135,7 @@ struct ComponentSnapshot {
 
     /// A state whose words `ImageRenderer` cannot see or draw (a UIKit-backed control such as a segmented picker
     /// or a menu) would pass every cell while checking nothing, so each state must draw at least one of its texts.
-    /// Hidden copies (`SegmentFitLayout`'s measured labels) are fine beside a drawn text.
+    /// Hidden copies (`WordFitLayout`'s measured words) are fine beside a drawn text.
     private func requireText(in configuration: SnapshotConfiguration, sourceLocation: SourceLocation) {
         for state in states {
             let view = state.make(SnapshotContext(configuration: configuration))

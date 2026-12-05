@@ -42,7 +42,12 @@ enum HomeUITestSeeding {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         let today = calendar.startOfDay(for: now)
-        let glow = Service(name: "Glow Facial", durationMinutes: 60, followUpWeeks: 4)
+        // The onboarding already made a "Glow Facial": a second one showed twice in Choose service, once under
+        // "No category". The visits here are of that one, with the return time Home reads.
+        let existing = (try? await repository.services()) ?? []
+        var glow = existing.first { $0.name == "Glow Facial" }
+            ?? Service(name: "Glow Facial", durationMinutes: 60, followUpWeeks: 4)
+        if glow.followUpWeeks == nil { glow.followUpWeeks = 4 }
         try? await repository.save(glow)
 
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: today) ?? today

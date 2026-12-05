@@ -36,7 +36,7 @@ All in `BelloHub/DesignSystem/Tokens/`. Screens use these names and never hex, f
 
 Every token is a light/dark pair. Tokens that carry text or UI parts also declare an Increase Contrast pair.
 `PaletteContrastTests` measures every text/background pair in all four combinations (light, dark, each with and
-without Increase Contrast), and `HeroContrastTests` measures text on the hero at the lightest point of the glow.
+without Increase Contrast), and `HeroContrastTests` measures text on the hero where its glow and mist are strongest, in light and dark.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -78,9 +78,8 @@ Area namespaces: `StatusPalette` (`confirmed`, `pending`, `nextUp`, `info`, `com
 visit happens, D116, in the slate `peach` family with the house symbol so it never reads as a status; foreground,
 background and dot), `AvatarPalette` (D159: eight two-color gradient pairs chosen by a stable FNV-1a hash of the id, a thin light rim at the
 top, a soft shade at the bottom, no ring; a photo has neither; initials 6.7:1 or more on both ends, 7.5:1 or more with
-Increase Contrast; values in `docs/plans/area-colors.md`), `HeroPalette` (the hero surface, a neutral graphite `#262626` to
-`#141414` in both appearances with an orange `#FF5A1F` glow at 34 % and a faint warm one, white text, `#D6D6D3`
-secondary, `#3A3A3A` raised), `Elevation.tint` (`#1A1A1A`, a plain neutral shadow).
+Increase Contrast; values in `docs/plans/area-colors.md`), `HeroPalette` (the hero surface: blue `#1F4FA3` to purple `#4A2A8C` with
+orange and pink glows in light, graphite `#262626` to `#141414` with an orange glow in dark; see "Hero colors", D192), `Elevation.tint` (`#1A1A1A`, a plain neutral shadow).
 
 **Status tones** (D140b, VISIT-2 item 48): one table for every status chip of the app (visit, appointment, form
 answer, booking request, document), so the same kind of state always has the same color.
@@ -117,20 +116,20 @@ Decisions, with the reason:
   never reads as the brand orange. Amber is unchanged.
 - **`fieldBorder` is darker than the separator** (3.9:1 / 5.2:1 on `bg`, 3.7:1 / 4.1:1 on the input fill): the
   separator `#DCDCD9` is decorative, a field boundary needs 3:1 (WCAG 1.4.11).
-- **The hero's next-up dot is the logo orange**: 4.9:1 on the start of the hero gradient, 5.9:1 on its end.
+- **The hero is blue to purple in light, graphite in dark (D192, 2026-12-05)**: see "Hero colors" below.
 - **The mark is the app icon, always on orange**: `BelloHub.icon` declares a dark appearance with the same orange
   fill, because without one iOS draws its own near-black tile in dark (owner, 2026-11-25). The mark in the app follows
   it (`BrandPalette.tile`, one color). Tinted and Clear home screens are the iPhone's own styles and stay the system's.
-- **Secondary text on the hero is a solid `#D6D6D3`** (6.3:1 at the lightest glow point): no `.opacity` is ever
-  applied to text.
+- **Secondary text on the hero is a solid color**, `#ECEAFB` light / `#D6D6D3` dark (5.4:1 / 5.3:1 where the glow
+  and the mist peak): no `.opacity` is ever applied to text.
 
 Contrast, measured (text/background), light then dark: `ink`/`bg` 16.7 / 17.7, `ink2`/`bg` 6.3 / 8.4,
 `onAction`/`action` 4.8 / 6.5, `selectionInk`/`selectionFill` 14.3 / 12.4, `onBrandCard` on green/slate/orange fills
 14.0 / 12.9 / 12.0 and 9.3 / 12.0 / 9.6, badge icons on badges 7.0 / 8.8 / 5.4 and 8.4 / 8.0 / 5.8,
 `roseText`/`surface` 5.4 / 7.5, `roseText`/`roseWash` 4.7 / 6.6, `sageText`/`sageWash` 6.0 / 9.4,
 `peachText`/`peachWash` 7.6 / 8.4, `coralText`/`coralBg` 5.6 / 7.9, `roseDeepText`/`roseWash` 7.2 / 10.0,
-`neutralText`/`neutralWash` 7.5 / 9.3, `fieldBorder`/`bg` 3.9 / 5.2, `ink3`/`bg` 3.4 / 4.7. Hero: white 9.2:1,
-secondary 6.3:1 at the orange glow peak. With Increase Contrast every pair is at least as high (a test asserts it
+`neutralText`/`neutralWash` 7.5 / 9.3, `fieldBorder`/`bg` 3.9 / 5.2, `ink3`/`bg` 3.4 / 4.7. Hero (where the glow and the mist
+peak): white 6.4 / 7.7, secondary 5.4 / 5.3. With Increase Contrast every pair is at least as high (a test asserts it
 never gets lower) and reaches the enhanced level (WCAG 1.4.6, decided 2026-11-26): text 7:1, parts and icons 4.5:1.
 To get there Increase Contrast deepens `roseText` (light 0x8A2C06), `ink3` (0x6A6A67 / 0x9E9E9B) and `sage` (light
 0x23774A), and in light turns the primary fill a deep burnt orange (`action` 0xA33000) with a white label
@@ -236,12 +235,42 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 `input` 14, `toast` 24 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
 
+### Hero colors (`HeroPalette`, D192)
+
+The hero card (`HeroCard` on `HeroSurface`) is one dark card per key screen, with two colorings. Every user of the card
+changes at once: Home's next visit, More's header, the waitlist, the booking link card, the Design Catalog and the
+hero tone of `SuccessSeal`.
+
+| Token | Light ("Anoitecer", D192) | Dark (graphite, unchanged) |
+|---|---|---|
+| `gradientStart` → `gradientEnd` (160°) | `#1F4FA3` agenda blue → `#4A2A8C` deep purple | `#262626` → `#141414` |
+| `glowRose` (top trailing), peak | `#FF5A1F` at 32 % | `#FF5A1F` at 34 % |
+| `glowSage` (bottom leading), peak | `#A1246B` pink at 36 % | `#FFB48A` at 10 % |
+| mist (animated hero), peak | `#FF5A1F` at 12 % | `#FF5A1F` at 16 % |
+| `ink` / `ink2` | `#FFFFFF` / `#ECEAFB` | `#FFFFFF` / `#D6D6D3` |
+| `alert` / `clients` | `#FFE3DD` / `#E4D6FF` | `#FFD9D2` / `#D2BBFF` |
+| `raised` / `raisedEdge` | `#2B4C9B` / `#B7B2E8` | `#3A3A3A` / `#A6A6A3` |
+
+Why: the owner found the graphite card too heavy on the light Home (canvas `design/prototype/cartao-claro-2026-12`,
+option B, approved 2026-12-05). B uses the app's own colors: agenda blue, clients purple, forms pink and the brand
+orange. Dark stays graphite. The opacities differ per appearance, so `HeroSurface` reads the color scheme
+(`HeroPalette.opacities(for:)`).
+
+Measured where the orange glow and the mist peak together over the lighter end (`HeroContrastTests`, all four
+appearances), light then dark: `ink` 6.4 / 7.7, `ink2` 5.4 / 5.3, `alert` 5.3 / 5.9, `clients` 4.7 / 4.5,
+`raisedEdge` 3.2 / 3.2. On `raised`: `ink` 8.0 / 11.4.
+
+Words on a photo never use `HeroPalette`: they use the fixed `PhotoOverlayPalette` (white, `#3A3A3A` chips with an
+`#A6A6A3` edge) on the dark `CoverPalette` shade, so the light hero never reaches a photo (`CoverContrastTests`).
+The toast's rim is 3:1 on the dark hero only; on the light hero it is about 1.8:1, and the toast is read by its own
+words (12:1 on its fill). It sits near the bottom, where no hero is.
+
 ### Toast colors (`ToastPalette`, w5-toast1)
 
 An area namespace like `HeroPalette`, opaque on purpose so one pair per appearance can be measured over glass, photos
 and the hero (`ToastContrastTests`, four appearances): `fill` graphite `#1F1F1F` light / `#333333` dark (one step
 above `surface`), `ink` ivory `#FAFAF9` (12:1 or more), `rim` `#7A7A7A` (`#9E9E9E` dark with Increase Contrast; 3:1
-against the page, a card, a well, the hero graphite and black), discs
+against the page, a card, a well, the dark hero's graphite and black; see "Hero colors" for the light hero), discs
 `waitingDisc` `#F0B33C`, `problemDisc` `#FF8A7E` with a graphite `glyph` `#141414` (every disc pair 5:1 or more). The
 button is `Palette.action` with `Palette.onAction`.
 
@@ -298,7 +327,7 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
   the first nine, 0.36 s for the rest, once per screen presentation; a block that shows up later is simply there. **Bottom bar:** `motionBar()`, last, after 0.18 s.
 - **Press:** the glass button levels use the system's own interactive glass response (and respect Reduce Motion by themselves) with a light haptic on the tap; chips scale to 0.97 with the `.selection` haptic; rows and cards to 0.985 (`.belloRow`); the text levels dim. **Segments:** the thumb slides (`ease(0.3)`), and the content it swaps crossfades (`.motionSwap`).
 - **`SuccessSeal`:** circle pop with one overshoot, check drawn, one ring, success haptic.
-- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak `HeroPalette.mistOpacity` 0.16) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). The sheen (`HeroSheen`) keeps its strength from edge to edge and crosses again each time Home is chosen. The drift runs only while on screen and active, stops after 60 s where it is, goes on from there for another 60 s each time the screen shows (`AmbientClock`), and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.worstGlowOpacity`). `HeroCard(showsSheen: false)` keeps the drift and the mist without the sheen where another element is the screen's one shining element (Plan, 2026-11-29); `padding:` takes a tighter inset on a page that must fit (Plan on a small iPhone).
+- **`HeroSurface`:** slow glow drift (28 s period), one sheen crossing, and on an animated hero (Home "next up") an orange "mist": a second fainter orange cloud (peak 12 % in light, 16 % in dark, `HeroPalette.opacities(for:)`) that roams on two periods (19 s across, 13 s up and down) and breathes (9 s). The sheen (`HeroSheen`) keeps its strength from edge to edge and crosses again each time Home is chosen. The drift runs only while on screen and active, stops after 60 s where it is, goes on from there for another 60 s each time the screen shows (`AmbientClock`), and never with Reduce Motion or Low Power Mode. Text on the hero is measured where the glow and the mist overlap (`HeroPalette.Opacities.worstGlow`). `HeroCard(showsSheen: false)` keeps the drift and the mist without the sheen where another element is the screen's one shining element (Plan, 2026-11-29); `padding:` takes a tighter inset on a page that must fit (Plan on a small iPhone).
 - **Pro effects** (D178, `Motion.Effect`, all on `AmbientTimeline`, all still with Reduce Motion, Low Power Mode and in UI tests): `AuroraBackdrop` (three soft clouds turning once in 22 s, fading out at the bottom; `ProPalette.auroraOpacities`, halved with Increase Contrast; text on it measured where the clouds peak, `ProContrastTests`), `TwinklingSparkles` (3.2 s), `.gentleFloat()` (6 pt up and down in 6 s), `.glossSweep(in:)` (a light band across a shape every 6 s), `.metallicShine(base:shine:)` (a light moving through a word, 4 s), `.rotatingGradientBorder(in:colors:glow:isActive:)` (a gradient border turning once in 6 s, with a glow; 3:1 on the row in every color), `.holographicSheen(in:)` (10 s), `LightRays` (40 s a turn), `ConfettiFall` (2.6 to 4 s a piece, once), `.popIn()` (0.9 s with one overshoot). Composed in `FloatingBrandMark` (icon, gloss, glow, float) and `ProWordmark` ("Bello Hub" + PRO).
 - **`.shineSweep(isActive:)`** (`ShineSweep`, `ShineBand`; ported from Cue Studio at the owner's request, 2026-11-29): a band of light 70 pt wide, tilted 15°, peak 35 % white, crosses a primary button in 0.8 s every 3.6 s, the first 1.2 s after it appears (`Motion.shineInterval`, `shineFirstDelay`, `shinePeakOpacity`, `Duration.shineSweep`), and stops after `Motion.ambientLimit` (60 s, like the hero's drift). Composited with the overlay blend, so it lights the orange and leaves the dark label dark (a plain white band greyed the label to 2.9:1); `ShineContrastTests` measures the label at the band's brightest point in the four appearances. One `Canvas`, clipped to the capsule, never hit-testable, hidden from VoiceOver. Not drawn with Reduce Motion, Prefer Cross-Fade Transitions, Low Power Mode, in UI tests, while the scene is inactive, or while the button is busy or disabled. At most one shining element per screen, except Plan (D178): its Get Pro button, PRO's metallic shine and the icon's gloss.
 - **`MotionPolicy`** (pure, tested): Reduce Motion removes movement, loops, overshoot, sheen and ring and keeps a
@@ -349,7 +378,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `CardMetaLine` (D139a) | A card's first line (when, what kind) in `footnoteStrong` `ink2` with a status chip at its end, the chip under the words when both don't fit; an optional leading mark and a color for the hero surface |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the card's text edge (16 pt) |
 | `InsightTile` | Its area's wash (D158), the area's badge with its icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
-| `HeroCard` + `HeroSurface` | Graphite with an orange glow, radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
+| `HeroCard` + `HeroSurface` | Blue to purple with orange and pink glows in light, graphite with an orange glow in dark (D192), radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
 | `FloatingBrandMark` (D178) | The brand icon floating, with a gloss crossing it and an orange glow under it; static with Reduce Motion. Plan's hero, the member card, the welcome |
 | `ProWordmark` (D178) | "Bello Hub" with PRO in heavy tracking and a metallic shine; read as "Bello Hub Pro" |
 | `AuroraBackdrop` (D178) | Three soft clouds of orange, pink and lilac behind a hero, fading out at the bottom |
@@ -371,7 +400,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `PagedScroller` (D118) | Full-width pages that follow the finger and settle one at a time (the page asked for is put at rest again when the pages are rebuilt): the system's paging scroll view (`scrollTargetBehavior(.paging)`) over a lazy stack, `position` bound to the page in the middle, `onSettle` once a swipe comes to rest; when it first appears and comes to rest on another page than `position` (one launch in eight on the iPhone SE), it is sent there again. Mirrors in Arabic by itself; a vertical scroll inside a page never fights it. The Calendar's days and weeks and its week strip |
 | `ScreenIntro`, `SettingsSection`, `FooterNote` | The three homes of secondary text (COPY-1, see Secondary text): the one short line under a screen's or a sheet's title; a titled block (18/600 heading, an optional one-line subtitle, then the content) for screens that are stacks of chips and cards rather than lists; a quiet note, with an icon where the drawing has one, under a form or a list. All three in `footnote` `ink2` |
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; title and value share the line only while both fit whole, otherwise the value goes under the title, left-aligned (`LabelValueLayout`, ROW-1). Every label + menu pair uses it: a `.pickerStyle(.menu)` outside it fails the build (`check-ui-patterns.py` rule 4). The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
-| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113) | The one segmented control: the native `Picker(.segmented)` while every option's word fits whole in its segment (`SegmentFitLayout` inside a `ViewThatFits`), otherwise the same options in one row of equal cells (`SegmentGrid`, D136: always one row, as in the prototype; at the accessibility sizes, where the system segments keep 13 pt words, never the segments). The row's words follow Dynamic Type up to the largest size at which every option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`, tried largest first in the `ViewThatFits`) and hold that size past it, with the Large Content Viewer on a long press; when nothing fits, her own size (at most the largest standard size, so the words keep following Dynamic Type) on up to two lines, breaking between words, a word still too long shrinking to 75 %. Never two rows, a cut word, a sideways scroll or a menu. The shared `MenuRow` with the same binding only for more than four options (a form, not a switch). `SegmentedChoiceForm` owns that order (pure, tested). `titleStyle`: `.label` (`metaStrong` `ink2` over the segments, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the segments; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Every form carries the control's identifier; the grid's container also `<identifier>.grid.<columns>x<rows>`, the menu's `<identifier>.menu`. A `.pickerStyle(.segmented)` outside it fails the build (`check-ui-patterns.py` rule 6) |
+| `SegmentedChoiceRow` (`Screens/Shared/Choice`, D108, SEG-1 D113, D187) | The one segmented control: two to four options always in one row of equal cells (`SegmentGrid`, D136), never the system's capsule segments (D187, owner 2026-12-05: the rounded-square look of the forms canvas, everywhere). The row's words follow Dynamic Type up to the largest size at which every option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`, tried largest first in a `ViewThatFits`) and hold that size past it, with the Large Content Viewer on a long press; when nothing fits, her own size (at most the largest standard size, so the words keep following Dynamic Type) on up to two lines, breaking between words, a word still too long shrinking to 75 %. Never two rows, a cut word, a sideways scroll or a menu. The shared `MenuRow` with the same binding only for more than four options (a form, not a switch). `SegmentedChoiceForm` owns that rule (pure, tested). `titleStyle`: `.label` (`metaStrong` `ink2` over the row, a heading), `.rowTitle` (`bodyStrong` `ink`, in a settings card), `.menuOnly` (no title over the row; the menu row shows it), `.header` (a section header above names it; the menu row shows only the value). `placement`: `.page` (the menu row in its own tile card), `.listRow` (a row of a `ListCard`), `.inset` (already padded: the bare 44 pt menu row). Both forms carry the control's identifier; the grid's container also `<identifier>.grid.<columns>x<rows>`, the menu's `<identifier>.menu`. A `.pickerStyle(.segmented)` anywhere fails the build (`check-ui-patterns.py` rule 6) |
 | `ChoiceLink` + `ChoiceRow` (`Screens/Shared/Choice`, D108) | The row of a choice made on its own screen: title (`bodyStrong` `ink`), the current choice (`body` `roseText`, or "Choose" / "None" in `ink2`) at the trailing end, the forward chevron (`ink3`; `chevron.forward` already points the reading way, so the row does not flip it); `leading` takes the client's avatar. At least 56 pt (44 pt as `isListRow` inside a native `Form`, which draws its own chevron); title and value on `LabelValueLayout` (ROW-1, D110): side by side only while both fit whole on one line, otherwise the value under the title, in any language and at any text size. One element: "Client, Maria Silva, button" |
 | `ChoiceListView` (`Screens/Shared/Choice`, D108) | The list a `ChoiceLink` pushes: inset grouped `List` on `bg`, rows on `surface`; "New …" first (`AddRowLabel`), an optional "None" row, each option with an optional line under it and the avatar for clients; the chosen ones in `bodyStrong` with a `roseText` check mark and the selected trait. System search from 8 options (`ChoiceSearch`), `ContentUnavailableView.search` when nothing matches; loading, error and empty (with the add action) from `ScreenStateView` |
 | `AddRowLabel` | The "+ New …" row that ends a list inside a form, a sheet or a day (guests, the calendar week, `ChoiceListView`). A screen that manages a list has Add in the list's header instead (`SectionHeader`, D167): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
@@ -389,12 +418,11 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ListRowContent` (ROW-1, D110) | The one row layout: an optional leading picture (avatar, icon tile, thumbnail), the title (wraps between whole words), the lines under it, the row's words (status chips, tags, badges, a small action) on their own line under those in a wrapping `FlowLayout`, and at the end only an `Accessory`: `.figure` (a time, a price in digits), `.count` (the rose capsule), `.icon`, `.chevron`, `.check`; there is no case for a word. At the accessibility sizes the figure and the count move under the title and the leading picture moves above it with the icons and the chevron at the end of that top line, so the title keeps the row's whole width (SNAP-1). In a native list the separator starts at the words (`.rowText` guide), whatever leads them (owner, 2026-12-03; `ListRowSeparatorTests`). Client, Home visit and count rows, More rows, action rows, consent, patch test, incident, week glance days, waitlist, no-show, session plan steps and the rest use it. See Row text layout below |
 | `LabelValueLayout` (ROW-1, D110) | A label and its value (a setting and its choice, a fact and its answer, a title and its link) on one line only while both fit whole on one line; otherwise the value under the label, at the same edge. `labelColumn` is the form-row variant (`LabeledFieldRow`, 96 pt): the field beside the label while the label fits the column. The shared rows are built on it (`MenuRow`, `ChoiceRow`, `LabeledFieldRow`, `LabeledValueRow`, `SectionHeader`, `FieldHeader`, `CardMetaLine`, `LineWithAction`); a screen never uses it directly (`check-ui-patterns.py` rule 10, D139a) |
 | `PriceField` (ONB-1) | The price of a `LabeledFieldRow`: decimal keyboard, the amount or its "Optional" prompt on the trailing edge where the duration menu's value sits, coral while what she typed is not a price. The setup's first service, the custom service sheet, the service editor and the add-on editor use it |
-| `SegmentGrid` + `SegmentGridLayout` (D136) | The segmented choice's second form: the options in one row of equal cells on a `sunken` track (`Radius.control`, 2 pt padding and gaps), each cell at least 44 pt high with its option whole on one line in `metaStrong` (Dynamic Type up to the size where all fit, then the Large Content Viewer; D136); drawn exactly like the system segmented control beside it (D139c, owner IMG_7888 vs IMG_7890): a 32 pt capsule track in the system's tertiary fill, a capsule thumb 2 pt inside it in the system's gray (`SegmentPalette`: #636366 dark, white with a soft shadow light), the words in San Francisco 13 pt (`Typography.segmentLabel`, medium when chosen) in `ink`, each cell still 44 pt tall to the touch; a check under Differentiate Without Color. The layout's ideal width is the columns times the widest cell (its option on one line) plus the gaps, so `ViewThatFits` takes it only while every word fits its cell whole; every cell takes the tallest cell's height; SwiftUI mirrors it in Arabic. VoiceOver reads one adjustable control, its name and the chosen option (swipe up or down to change), with the selection haptic. Custom because the system segmented control keeps fixed 13 pt words |
-| `SegmentFitLayout` (SEG-1, D113) | Holds a segmented control and a hidden copy of each segment's word in `Typography.systemSegmentLabel` (the system control's own 13 pt San Francisco, medium, which does not follow Dynamic Type), and reports as its ideal width the segment count times the widest word plus 6 pt on each side (iOS cuts a word within about 3.7 pt of its segment's edge; its own fitted width keeps 9 pt): `ViewThatFits` keeps the segments only within it. `requiredWidth` and `fits` are pure and tested |
+| `SegmentGrid` + `SegmentGridLayout` (D136, D187) | The segmented control of the app: the options in one row of equal cells, each cell at least 44 pt high to the touch (56 pt at the glove size) with its option whole on one line (Dynamic Type up to the size where all fit, then the Large Content Viewer; D136). A 32 pt rounded-square track (`Radius.segment` 12, D187) in the system's tertiary fill, a rounded-square thumb 2 pt inside it at the concentric radius (10) in `SegmentPalette.thumb` (#636366 dark, white with a soft shadow light), the words in San Francisco 13 pt (`Typography.segmentLabel`, medium when chosen) in `ink`; a check under Differentiate Without Color. The layout's ideal width is the columns times the widest cell (its option on one line) plus the gaps, so `ViewThatFits` takes a text size only while every word fits its cell whole; every cell takes the tallest cell's height; SwiftUI mirrors it in Arabic. The thumb slides to the chosen cell. VoiceOver reads one adjustable control, its name and the chosen option (swipe up or down to change), with the selection haptic. Custom because the system segmented control keeps fixed 13 pt words and is always a capsule (D187) |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal shares side by side (offered the row's height, so they match) and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic; SwiftUI mirrors a custom layout by itself, so it places leading to trailing only, ROW-1); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing A child longer than the row wraps inside it (`wrapsLongChildren`, on unless a host turns it off). |
-| `.heroRaised(cornerRadius:)` | A quiet chip or row on a hero: the lighter graphite with a 1 pt edge (`HeroPalette.raisedEdge`, 3:1 on every point of the hero). The client card's labels and its form-link row use it. |
+| `.heroRaised(cornerRadius:)` | A quiet chip or row on a hero: `HeroPalette.raised` (deep blue in light, lighter graphite in dark) with a 1 pt edge (`HeroPalette.raisedEdge`, 3:1 on every point of the hero). The client card's labels and its form-link row use it. |
 | `ClientLinkMessage` + `ClientLinkShareButton` (`Models/Messages`, `Screens/Shared/ClientMessage`) | A link to a client never goes alone: its sentence and the link are shared or copied as one text (booking link, form link, suggested time). `ClientLinkShareButton` (the share sheet) is only for a link meant for anyone: her booking page (booking settings card, "Fill this day", Share link). "Copy link" of the booking page stays the bare address, because it goes into a bio. |
 | `ClientSendButton` / `ClientSendControls` + `ClientSendViewModel` (`Screens/Shared/ClientMessage`, rule `ClientSendPlan` in `Models/Messages`, D179) | The one way to send something to ONE client. The primary button opens her own chat with the text and link ready, so she only taps Send: "Open in WhatsApp", or "Send by SMS" when that is the app she used with this client last (remembered in `SendQueueService`) or her region's usual one. Under it, a link-style "Another way" menu: the other chat app and the share sheet (the screen's share words, e.g. "Share link"). With no number, or when neither chat app opened, the primary button is the share sheet; a failed chat is said in place (`StatusLine` "WhatsApp and Messages are not available"), never a surprise popup. Each send reports how it left (WhatsApp, SMS, another app, copied). Ids: the caller's main id, `<screen>.otherWay`, `.otherWay.whatsApp` / `.sms` / `.share`, `<screen>.chatsFailed`. Used by the form send (choose and link status) and the suggested time; "Send one by one" uses the same words and channel rule. |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
@@ -479,9 +507,9 @@ map of every choice in the app, with its status, is `docs/flows/choices-map.md`.
    Tint"), then a plural count ("3 tags") (`ChoiceSummary`), or "None".
 3. **2–4 short peers** (Calendar Day / Week, visit result at a glance, patch-test hours and result, incident severity,
    record sections, week start and clock, no-show period, photo compare mode, export audience, Add option scope,
-   Block time scope): segmented (`SegmentedChoiceRow`) only while every option's word fits whole in its segment at
-   the width it has; otherwise, and at the accessibility sizes, the same options in one row of equal cells
-   (`SegmentGrid`, D136), its words no larger than the size at which all fit (SEG-1, D113; Row text layout rule 7).
+   Block time scope): the segmented choice (`SegmentedChoiceRow`), one row of equal cells on a rounded-square track
+   (`SegmentGrid`, D136, D187), its words no larger than the size at which all fit (SEG-1, D113; Row text layout
+   rule 7).
 4. **4–7 fixed options** (next session, block reason, affected area, cancel window, product kind, visit type with its
    long labels): the inline menu row (`MenuRow`), "None" first when the choice is optional.
 5. **Yes/no:** `ToggleRow`. **Dates and times:** the native `DatePicker`.
@@ -571,7 +599,7 @@ only pick a level. No screen builds a button look by hand (no fonts, fills or ca
 |---|---|---|---|
 | 1. Primary | `.belloPrimary` | Prominent glass (`.glassProminent`) tinted `Palette.action`, `onAction` label (near-black; white with Increase Contrast in light) | The one main next step. **At most one visible per screen or sheet** (mutually exclusive states may each have theirs) |
 | 2. Secondary | `.belloSecondary` | Neutral glass (`.glass`), `ink` label, no border | Every other action with words |
-| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the graphite hero (booking link card: Copy, Share, View my page; its next step is `.belloPrimary`) |
+| 2. on the hero | `.belloOnHero` | Neutral glass kept dark, `HeroPalette.ink` label | Actions on the hero (booking link card: Copy, Share, View my page; its next step is `.belloPrimary`) |
 | 3. Tertiary | `.belloTertiary` | Text only, `roseText` `calloutStrong`, full width, 56 pt | Skip, Not now, Keep this time: the light line under a primary |
 | 3. Link | `.belloLink` | Text only, `roseText` `metaStrong`, sized to its words, at least 44 x 44 pt (56 pt under `.controlSize(.large)`) | See all in a `SectionHeader`, a link in a row or card, legal links |
 | 4. Destructive | `.belloDestructive` + `Button(role: .destructive)` | Neutral glass, `coralText` label | The first step: it opens the confirmation |
@@ -666,28 +694,20 @@ its zone). One rule for every row and card, in every language and at every text 
 6. **Right to left:** SwiftUI mirrors a custom `Layout` by itself, so every layout places from the leading edge
    only. The earlier manual flips in `FlowLayout`, `FittingRow` and `FittingGrid` mirrored twice and put
    Arabic chips at the left (ROW-1 tests in `FittingLayoutTests`, `ListRowContentTests`).
-7. **Segments show only while every word fits whole** (SEG-1, D113, owner 2026-11-28): the system segmented control
-   cuts a word that does not fit its equal share ("Wochen…", "Seman…") and keeps its 13 pt words at every text
-   size, so `SegmentedChoiceRow` measures each word (`SegmentFitLayout`) and shows the segments only while the
-   widest word plus 6 pt on each side fits its share of the width; otherwise the same options take one row of equal
-   cells (`SegmentGrid`, D136, owner 2026-11-30: one row as in the prototype, never hidden), whose words stop growing
-   at the size where all fit whole, and only more than four options give the menu row. iOS
-   cuts a word within about 3.7 pt of its segment's edge, so 6 pt keeps every word clear, Bold Text included
-   (tested in every localization on the real control). The earlier "menu at the accessibility sizes" switch cut
-   German, Turkish, Indonesian, Hindi and Portuguese words at the default size. What the rule gives on a 375 pt
-   iPhone (335 pt on the page, 303 pt in a card row): Day / Week, the week start and the clock stay segments in
-   every language; the record's four sections take the one row in Portuguese, Spanish and German (English
-   "Documents" fits the segments at 332 pt); the export audience takes the one row in German, Italian and French; so
-   does the patch-test result in German, Italian, French and Indonesian, and Add option's scope in Turkish.
+7. **One segmented control, every word whole** (SEG-1, D113; D136; D187, owner 2026-12-05): the system segmented
+   control cuts a word that does not fit its equal share ("Wochen…", "Seman…"), keeps its 13 pt words at every text
+   size and is always a capsule, so every switch of two to four options is `SegmentGrid`'s one row on a
+   rounded-square track. Its words follow Dynamic Type and stop growing at the size where all fit whole; only more
+   than four options give the menu row. Until D187 the system segments showed while every word fit (`SegmentFitLayout`,
+   removed); the owner chose the squarer look of the forms canvas for the whole app.
 
 Components: `ListRowContent` (rows), `LabelValueLayout` (pairs, inside the shared rows only: `LabeledValueRow`,
 `FieldHeader`, `CardMetaLine`, `LineWithAction`; rule 10), `MenuRow`, `ChoiceRow`, `LabeledFieldRow`,
-`SectionHeader`, `SegmentedChoiceRow` with `SegmentFitLayout` (segments) and `SegmentGrid` (one row).
+`SectionHeader`, `SegmentedChoiceRow` with `SegmentGrid` (one row).
 `scripts/check-ui-patterns.py` fails the build on a `.pickerStyle(.menu)` beside a label (rule 4), on a word after
-a `Spacer` beside text in an `HStack` outside the shared rows (rule 5) and on a `.pickerStyle(.segmented)` outside
-`SegmentedChoiceRow` (rule 6). `SegmentedChoiceRowTests` draws every segmented choice of the app in all fourteen
-localizations at 335 and 303 pt and checks that the real `UISegmentedControl` shows each word whole wherever the
-rule keeps the segments, and `SegmentedChoiceFormTests`, `SegmentGridLayoutTests` and the `SegmentedChoiceRow`
+a `Spacer` beside text in an `HStack` outside the shared rows (rule 5) and on any `.pickerStyle(.segmented)` (rule 6).
+`SegmentedChoiceRowTests` draws every segmented choice of the app in all fourteen localizations at 335 and 303 pt
+and checks that no system segmented control shows, and `SegmentedChoiceFormTests`, `SegmentGridLayoutTests` and the `SegmentedChoiceRow`
 snapshots (German, Portuguese and Arabic from the default size to AX5, SE and Pro Max) hold the one-row form;
 `SegmentedChoiceUITests` reads them back from screenshots in German and Portuguese. Regression tests: a long German badge beside
 a long name at 375 pt (default, AX3, AX5, Arabic), "Fuso horário do negócio", "Região do negócio" beside "Itália".
@@ -786,7 +806,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | Setup (1.3 to 1.10) | `Screens/Onboarding/OnboardingView` (+ `SetupView`) | `OnboardingViewModel` | `onboarding.<step>.title`, `onboarding.<step>.continueButton`, `onboarding.backButton` |
 | About you (new, S3) | `Steps/AboutStepView` | shared | `onboarding.about.nameField`, `onboarding.about.businessField` |
 | 1.3 Profession | `Steps/ProfessionStepView` | shared | `onboarding.profession.choice.<id>` |
-| 1.4 Your services | `Steps/ServicesStepView`, `Rows/ServiceChoiceRow` | shared (`OnboardingProgressStore` keeps it across a relaunch) | `onboarding.services.choice.<id>`, `onboarding.services.edit.<id>` (the pencil, on chosen rows), `onboarding.services.section.<profession>`, `onboarding.services.status`, `onboarding.services.droppedLine`, `onboarding.services.addCustomButton` |
+| 1.4 Your services | `Steps/ServicesStepView`, `Rows/ServiceChoiceRow` | shared (`OnboardingProgressStore` keeps it across a relaunch) | `onboarding.services.choice.<id>`, `onboarding.services.edit.<id>` (the pencil, on chosen rows), `onboarding.services.section.<profession>`, `onboarding.services.category.<profession>.<category>` (a category heading, when the profession's suggestions fall in two or more), `onboarding.services.status`, `onboarding.services.droppedLine`, `onboarding.services.addCustomButton` |
 | 1.5 CustomService (sheet): add hers, or edit a row | `Onboarding/CustomServiceSheet` | local `@State` | `customService.nameField`, `nameError`, `categoryField`, `priceField`, `durationMenu`, `followUpMenu`, `photosToggle`, `aftercareToggle`, `addButton`, `saveButton`, `restoreButton` (an edited suggestion), `removeButton` (one of hers), `cancelButton` |
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
 | 1.7 Tags | removed from the setup (routine-a): defaults stored, edited in More, Tags | | |
@@ -912,6 +932,17 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Changes from the prototype (S5)
 
 - **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
+- **Services by category (D182-D190, canvas servicos-2026-12)**: the list is a native inset list of blocks, one per category, in
+  her order (`ServiceCategoryBlocks`): up to 2 blocks all open (a title only with 2), more start closed with 3 rows and
+  "See all N" in `roseText`; packages are the last block. Rows are lean (`ServiceRow`): name, then "60 min · $150",
+  "8 options · From $40" or "10 sessions · $1,200"; only "Off" stays as a badge. One "+" menu (New service, New package,
+  New category). The system search shows from 8 services and matches option names. The service form has an
+  "Options" card (name · time · price rows, the first 4 then "N more options", "Add option") and "Client picks"
+  (Just one / One or more) from 2 options; price and duration rows hide while there are options. New option and New
+  package are short sheets (package: service, sessions stepper, how often, package price, "On your page" Price / From /
+  On request). Categories: drag (Edit) or Move up / down; a category with no service says "No services yet".
+  The one service chooser (`ServiceChooserList`, New appointment and Edit visit) shows the same blocks; a service with
+  options opens them under it (check marks; "Just one" chooses and closes, "One or more" closes with Done).
 - **Products and credentials**: products stay in her records only (the Shared/Private chip and the form's share switch are hidden in v1, D62-5, until a client view shows products); the professional registration number is a credential of kind `registration`; no certificate photo until S7.
 - **Team** is static: it lists what she will be able to decide once teams exist.
 - **Availability**: a starting week (Monday to Friday, 09:00 to 18:00) shown with a notice until she saves; a day can have several stretches (hours sheet); days off from here do not touch booked visits (the cancel-or-invite choice is 6.6, S6).
@@ -1760,8 +1791,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
     Transparency. The wash is drawn over the glass, so the worst point does not depend on what the glass makes of it.
 - **Home, booking link:** its accessibility label is the card title plus the address.
 - The client terms in the plural are tab titles, so they are short: generic plurals in pt, es, it, fr ("convidados",
-  "alunos"), "Kundschaft", "Patienten" and "Schüler" in German; profession names are fields, not gendered job titles
-  ("Kosmetik", "Cabelo", "Acconciatura", "Coiffure").
+  "alunos"), "Kundschaft", "Patienten" and "Schüler" in German. Profession names are the exception (D180): they name
+  the person, with both forms where the language genders the title, feminine first ("Cabeleireira(o)", "Maquiadora(o)").
 
 ### Release hardening (S12)
 - **4.3 ClientEdit, "Export data"**: an `ActionRow` (share icon) right above "Delete data", opening 4.10
@@ -1783,7 +1814,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   tab and the More stack (also across a lock). What she wrote is never translated.
 - **Lock screen logo (item 2).** `BrandMark` is the official icon (see Components).
 - **Setup (item 3).** Three counted steps and Ready: About you, Profession, **Your services** (1.4:
-  six suggestions per profession, the usual ones of her business country, as `ChoiceCard` rows; some start chosen, a tap
+  six to twelve suggestions per profession, grouped by ready-made category since WP4 (see "Services by category,
+  onboarding"), the usual ones of her business country, as `ChoiceCard` rows; some start chosen, a tap
   chooses, the pencil edits name, time and price; "Add your own". At least one is needed. Another country changes only
   the suggestions nobody touched, says so once, and never changes a saved service). Terminology, Tags, Record
   and Permissions (1.6 to 1.9) are no longer steps: the catalog's defaults are stored, the word for clients is a menu
@@ -2461,6 +2493,29 @@ One screen, native skeleton, the brand on top. From top to bottom:
 - **States**: loading is the three skeletons per page (`CalendarSkeleton`; the weeks on each side are read with the
   one shown, so a swipe rarely meets it); error is the `ErrorNotice` with Try again; the week keeps "No appointments
   this week" and "Prefer a larger view? Open the day view.".
+
+### Services by category, onboarding (WP4, D180, D181, 2026-12-05, `docs/plans/services-categories-2026-12.md` §7)
+- **1.3 Profession: 13 tiles.** Esthetician, Hair stylist, Lash and brow artist (id `lash` kept), Nail artist, Makeup
+  artist, Tattoo and PMU artist, Barber, Massage therapist, Waxing specialist, Braider, Aesthetic injector, Foot care
+  specialist, Other (always last). Each tile names the person (D180); where the language genders the title, both forms
+  show, feminine first in pt-BR ("Cabeleireira(o)"). New icons: `drop.degreesign` (waxing), `comb` (braids),
+  `syringe` (injectables), `shoe` (foot care), outline like the rest. Two columns while every word fits; the grid
+  scrolls above Continue when the 13 do not fit the screen.
+- **1.4 Your services: blocks by category** (canvas servicos-2026-12, "Seus serviços, no começo"). Each profession has
+  ready-made categories (catalog `categories`; Esthetician: Face, Body, Hair removal). Its suggestions show under them,
+  in the profession's order of categories and the country's order inside each. A category with no suggestion is not
+  shown, so it is never created. One category alone has no heading (Other). With two professions or more, the
+  profession's name (`SectionHeader`, inline) comes first and the category headings (`metaStrong`, `ink2`)
+  under it. The rule is `OnboardingCategoryBlocks`. A chosen suggestion is saved in its category's name.
+- **New suggestions:** body (lymphatic drainage, body-shaping massage, body scrub or radiofrequency) and hair removal
+  (waxing, laser) for estheticians; brows (shaping, henna, lamination, tint, lash and brow combo) for lash artists;
+  smoothing and reconstruction in Brazil for hair; body-shaping massage for massage in the Latin markets and Turkey.
+  New professions have their own lists by country. Injectables only organize her own records: no text advises.
+- **Options inside a suggestion (phase B, D183):** some suggestions start with their options, each with its own time:
+  areas (waxing, laser, body radiofrequency, anti-wrinkle, fillers), hair or braid lengths, session lengths (massage,
+  lymphatic drainage, foot care) and how many nails (ingrown nail, nail reconstruction). Brow shaping with henna is an
+  option of brow shaping. The row's line says "6 options" (`onb.services.options`) instead of the minutes. Option
+  names live in `service-names-*.json` `options`; the saved service gets each option with its own id and order.
 
 ### Send form and link status (FORMS-B, D132, `Screens/Shared/FormLink/`)
 

@@ -21,6 +21,7 @@ final class ServicesDeleteToastUITests: XCTestCase {
 
         // Saved: the sheet closes and the toast lands on the list.
         app.tapButton("services.addButton")
+        app.tapButton("services.add.service")
         app.type("Brow Lamination", intoField: "serviceEditor.nameField")
         app.tapButton("serviceEditor.saveButton")
         let done = app.staticTexts["toast.message.done"]

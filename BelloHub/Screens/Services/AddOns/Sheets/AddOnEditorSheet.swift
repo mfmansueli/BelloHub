@@ -39,6 +39,7 @@ struct AddOnEditorSheet: View {
                         ErrorNotice(message: message).accessibilityIdentifier("addOnEditor.saveError")
                     }
                     fields
+                    showsWith
                     Text("addOns.editor.nameHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     if let addOn = mode.addOn { deleteButton(for: addOn) }
                 }
@@ -72,6 +73,24 @@ struct AddOnEditorSheet: View {
     }
 
     // MARK: - Parts
+
+    /// "Shows with" (D190): every service, or the categories and services she ticks.
+    private var showsWith: some View {
+        ChoiceLink(
+            title: LocalizedStringResource("addOns.showsWith"), value: showsWithSummary,
+            identifier: "addOnEditor.showsWithRow"
+        ) { AddOnShowsWithList(draft: $draft, services: viewModel.services) }
+        .belloCard(cornerRadius: Radius.tile)
+    }
+
+    /// "Every service", or the names she ticked ("Face, Waxing, Brow tint").
+    private var showsWithSummary: String {
+        let names = draft.categories + viewModel.services.filter { draft.serviceIDs.contains($0.id) }.map(\.name)
+        guard !names.isEmpty else {
+            return LocalizedStringResource("addOns.showsWith.every").resolved(in: locale)
+        }
+        return names.formatted(.list(type: .and).locale(locale))
+    }
 
     private var fields: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {

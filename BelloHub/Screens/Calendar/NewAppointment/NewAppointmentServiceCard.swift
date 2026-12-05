@@ -26,10 +26,19 @@ struct NewAppointmentServiceCard: View {
             if !viewModel.planChoices.isEmpty { NewAppointmentPlanRow(viewModel: viewModel) }
             ChoiceLink(
                 title: LocalizedStringResource("newAppointment.section.service"),
-                value: viewModel.selectedService?.name,
+                value: viewModel.selectedService.map {
+                    ServiceChooserRules.summary(of: $0, options: viewModel.optionIDs)
+                },
                 identifier: "newAppointment.serviceRow"
             ) { serviceList }
-            if !viewModel.addOns.isEmpty {
+            if viewModel.needsOptions {
+                Text("newAppointment.service.chooseOptions")
+                    .font(Typography.footnote).foregroundStyle(Palette.coralText)
+                    .padding(.horizontal, Spacing.md).padding(.bottom, Spacing.sm)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .accessibilityIdentifier("newAppointment.service.chooseOptions")
+            }
+            if !viewModel.offeredAddOns.isEmpty {
                 ChoiceLink(
                     title: LocalizedStringResource("newAppointment.section.addOns"),
                     value: ChoiceSummary.make(viewModel.chosenAddOns.map(\.name)).text(locale: locale) { count in
@@ -79,30 +88,15 @@ struct NewAppointmentServiceCard: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// The shared chooser (D182, D183): her blocks, and a service's options right after it is chosen.
     private var serviceList: some View {
-        ChoiceListView(
-            title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
-            options: viewModel.services.map {
-                ChoiceOption(
-                    id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes),
-                    isEditable: true
-                )
-            },
-            selection: .single(Binding(
-                get: { viewModel.serviceID },
-                set: { id in if let id { viewModel.selectService(id) } }
-            )),
-            idPrefix: "newAppointment.service",
-            addTitle: "newAppointment.service.new",
-            onAdd: onNewService,
-            emptyIcon: .sparkle,
-            emptyTitle: "newAppointment.serviceList.empty.title",
-            emptyMessage: "newAppointment.serviceList.empty.message",
-            isLoading: !viewModel.hasLoaded,
-            errorMessage: viewModel.errorMessage,
-            retry: viewModel.load,
-            onEdit: { serviceRequest = .edit($0) },
-            onDelete: { serviceRequest = .delete($0) }
+        ServiceChooserList(
+            services: viewModel.services, order: viewModel.profileService.profile?.categoryOrder,
+            chosenID: viewModel.serviceID, chosenOptions: viewModel.optionIDs, formatters: formatters,
+            idPrefix: "newAppointment.service", onAdd: onNewService, isLoading: !viewModel.hasLoaded,
+            errorMessage: viewModel.errorMessage, retry: viewModel.load,
+            onEdit: { serviceRequest = .edit($0) }, onDelete: { serviceRequest = .delete($0) },
+            onChoose: { id, options in viewModel.selectService(id, options: options) }
         )
         // Read again after an edit or a deletion: a chosen service that is gone or switched off is dropped.
         .serviceChoiceActions($serviceRequest, idPrefix: "newAppointment.service") {
@@ -113,7 +107,7 @@ struct NewAppointmentServiceCard: View {
     private var addOnList: some View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.section.addOns"),
-            options: viewModel.addOns.map {
+            options: viewModel.offeredAddOns.map {
                 ChoiceOption(
                     id: $0.id, title: $0.name, subtitle: "+ \(formatters.minutes($0.minutes))", isEditable: true
                 )

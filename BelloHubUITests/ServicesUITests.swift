@@ -24,8 +24,9 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(app.button(prefix: "services.row.", containing: "Glow Facial").waitToExist(timeout: 5))
         XCTAssertTrue(app.button(prefix: "services.row.", containing: "Deep Cleansing").exists)
 
-        // A new service with a price, a contraindication and a patch test.
+        // A new service with a price, a contraindication and a patch test, from the one "+" menu (D182).
         app.tapButton("services.addButton")
+        app.tapButton("services.add.service")
         app.type("Brow Lamination", intoField: "serviceEditor.nameField")
         app.type("45", intoField: "serviceEditor.priceField")
         app.scrollUntilVisible(app.buttons["serviceEditor.contraindicationsButton"])
@@ -45,8 +46,9 @@ final class ServicesUITests: XCTestCase {
 
         let brow = app.button(prefix: "services.row.", containing: "Brow Lamination")
         XCTAssertTrue(brow.waitToExist(timeout: 5))
-        XCTAssertTrue(brow.label.contains("Patch test"), brow.label)
-        XCTAssertTrue(brow.label.contains("1 contraindication"), brow.label)
+        // The row is lean (D185): its settings live inside the service now.
+        XCTAssertTrue(brow.label.contains("45"), brow.label)
+        XCTAssertFalse(brow.label.contains("Patch test"), brow.label)
 
         // An add-on, pushed from the services screen.
         app.tapButton("services.addOnsLink")

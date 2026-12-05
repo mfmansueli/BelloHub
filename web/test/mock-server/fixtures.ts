@@ -167,9 +167,67 @@ function withoutWhatsApp(profile: WireProfile): WireProfile {
   return Object.fromEntries(Object.entries(profile).filter(([key]) => key !== 'whatsappE164')) as unknown as WireProfile;
 }
 
+/**
+ * D182 to D184: a page with categories, options and packages. `blocks` decides how many categories it shows: 1 (no
+ * titles), 2 (titles, all open) or 4 (Face, Body, Hair removal and Packages: closed, 3 services each).
+ */
+function catalog(blocks: 1 | 2 | 4): Pick<WireProfile, 'services' | 'addOns' | 'categoryOrder'> {
+  const face = [
+    { id: 'skin', name: 'Deep cleansing facial', category: 'Face', durationMinutes: 60, price: { display: 'show' as const, amount: 150 } },
+    { id: 'hydra', name: 'Hydrating facial', category: 'Face', durationMinutes: 45, price: { display: 'show' as const, amount: 120 } },
+    { id: 'micro', name: 'Microneedling', category: 'Face', durationMinutes: 60, price: { display: 'show' as const, amount: 350 } },
+    { id: 'peel', name: 'Chemical peel', category: 'Face', durationMinutes: 50, price: { display: 'show' as const, amount: 180 } },
+    { id: 'lift', name: 'Facial lifting', category: 'Face', durationMinutes: 40, price: { display: 'show' as const, amount: 90 } },
+  ];
+  const body = [
+    {
+      id: 'drain', name: 'Lymphatic drainage', category: 'Body', durationMinutes: 60, price: { display: 'startingFrom' as const, amount: 140 },
+      options: [{ id: 'd60', name: '60 min', minutes: 60, price: 140 }, { id: 'd90', name: '90 min', minutes: 90, price: 190 }],
+    },
+    { id: 'model', name: 'Body sculpting massage', category: 'Body', durationMinutes: 50, price: { display: 'show' as const, amount: 150 } },
+  ];
+  const hair = [
+    {
+      id: 'laser', name: 'Laser hair removal', category: 'Hair removal', durationMinutes: 10, price: { display: 'startingFrom' as const, amount: 40 },
+      optionChoice: 'oneOrMore' as const,
+      options: [
+        { id: 'underarm', name: 'Underarm', minutes: 15, price: 60 },
+        { id: 'lip', name: 'Upper lip', minutes: 10, price: 40 },
+        { id: 'legs', name: 'Full legs', minutes: 50, price: 220 },
+      ],
+    },
+  ];
+  const packages = [
+    {
+      id: 'drain10', name: 'Lymphatic drainage', category: 'Body', durationMinutes: 60, price: { display: 'show' as const, amount: 1200 },
+      kind: 'package' as const, package: { serviceId: 'drain', sessions: 10, intervalWeeks: 1 },
+    },
+    {
+      id: 'skin4', name: 'Deep cleansing facial', durationMinutes: 60, price: { display: 'startingFrom' as const, amount: 480 },
+      kind: 'package' as const, package: { serviceId: 'skin', sessions: 4, intervalWeeks: 4 },
+    },
+    {
+      id: 'laser6', name: 'Laser hair removal', durationMinutes: 10, price: { display: 'onRequest' as const },
+      kind: 'package' as const, package: { serviceId: 'laser', sessions: 6, intervalWeeks: 5 },
+    },
+  ];
+  const addOns = [
+    { id: 'mask', name: 'Calming mask', minutes: 15, priceText: '+ R$ 30', showsWithCategories: ['face'] },
+    { id: 'gel', name: 'Cooling gel', minutes: 5, showsWithServiceIDs: ['laser'] },
+    { id: 'tea', name: 'Herbal tea', minutes: 5 },
+  ];
+  if (blocks === 1) return { services: [...body, ...hair.map((service) => ({ ...service, category: 'Body' }))], addOns };
+  if (blocks === 2) return { services: [...face.slice(0, 3), ...hair], addOns, categoryOrder: ['Hair removal', 'Face'] };
+  return { services: [...face, ...body, ...hair, ...packages], addOns, categoryOrder: ['Face', 'Body', 'Hair removal'] };
+}
+
 export function scenarios(): Scenario[] {
   const known = ['+551123456789'];
   return [
+    // D182 to D184: the same page with one, two and four blocks of services.
+    { slug: 'maria-blocks1', profile: (key) => base('maria-blocks1', key, catalog(1)), knownClients: known, noShow: {} },
+    { slug: 'maria-blocks2', profile: (key) => base('maria-blocks2', key, catalog(2)), knownClients: known, noShow: {} },
+    { slug: 'maria-blocks4', profile: (key) => base('maria-blocks4', key, catalog(4)), knownClients: known, noShow: {} },
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
     { slug: 'maria-photo', profile: (key) => base('maria-photo', key, { photo: PHOTO }), knownClients: known, noShow: {} },

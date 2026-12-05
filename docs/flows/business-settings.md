@@ -77,15 +77,18 @@ Copy issues: none (the "WhatsApp number" label is gone, 🔧 1a7e010).
 ### 6.1 Services  (Services/)
 Reached from: More, Services; PublishBlockedNotice "Services" (BookingSettings/Cards/PublishBlockedNotice.swift:20). Also from New appointment "No active services" (WORK-05, 🔧 dadc9ba, Open Services) and the readiness services row (SET-03, 🔧 1a7e010).
 Purpose: the list of what she sells, with price and duration, on and off.
-Next step shown: Add in the header of the list (D167); empty state CTA (95) - ✅
+Next step shown: one "+" menu in the toolbar (New service, New package, New category, D182); empty state CTA - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Add in the header of "Your services" (D167), empty CTA | 6.2 editor (add) | yes | ✅ | One door; the toolbar + and the add row are gone, here and in Add-ons and Products |
-| Row (113) | 6.2 editor (edit) | yes | ✅ | Badges for photos, aftercare, patch test (Services/Rows/ServiceRow.swift:72-74) |
+| "+" menu: New service · New package · New category (`services.add.service`, `.package`, `.category`), empty CTA | 6.2 editor, package sheet, name alert then 6.2 in the new category | yes | 🔧 w14 | One door for all three (canvas H) |
+| Blocks by category (D182, `ServiceCategoryBlocks`) | the same order as the page | yes | 🔧 w14 | Up to 2 blocks: all open; more: 3 rows and "See all N" (`services.seeAll.<block>`); packages last |
+| Row | 6.2 editor, or the package sheet | yes | 🔧 w14 | Lean: name, then time (or "N options" / "N sessions") and price; only "Off" stays as a badge |
+| Search (from 8 services) | filtered rows | yes | 🔧 w14 | Matches the name, the category and option names |
 | Swipe: Delete (137) | confirm, delete | yes | 🔧 5a9f92b | The dialog starts with how many upcoming appointments use it and stay booked (SET-14), then how many people on the waitlist asked for it (🔧 f4e29450) |
 | Swipe: Switch off / on (139) | toggles Offer | yes | ✅ | |
-| Edit (reorder) (216) | order on the page | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
+| Edit (reorder) | order on the page | yes | 🔧 w14 | Inside a block; closed blocks open while editing; also Move up / down in the long-press menu |
+| Categories link ("Order and names") | Categories | yes | 🔧 w14 | Drag to reorder (the page order, `categoryOrder`), rename, delete, New category |
 | Add-ons link (172) | 6.3 | yes | ✅ | |
 | Products link (179) | 6.4 | yes | ✅ | |
 States: empty: EmptyState with CTA ✅ · loading: skeleton · error: retry notice · offline: local, published later · done n/a.
@@ -98,7 +101,8 @@ Purpose: name, price, duration, timing, category, contraindications, reminders o
 Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:127) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Name, price, duration (ServiceBasicsSection) | saved | yes | ✅ | |
+| Name, price, duration (ServiceBasicsSection) | saved | yes | ✅ | Price and duration hide while the service has options (D183) |
+| Options (ServiceOptionsSection, ServiceOptionSheet) | page "from" price, the chooser | yes | 🔧 w14 | Name · time · price rows, Add option (max 20), "Client picks: Just one / One or more" from 2 options |
 | Price visibility (ServiceEditorSheet.swift:88) | page price text | yes | ✅ | Add-ons ignore it (see 6.3) |
 | Follow-up weeks (100) | FollowUpPlanner "Return due" | yes | ✅ | Interval plus completed bookings only (see WORK-02) |
 | Offer this service (113) | page | yes | ✅ | |
@@ -121,6 +125,7 @@ Next step shown: + toolbar (Services/AddOns/AddOnsContentView.swift:34), empty C
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | + (34), empty CTA (63), new row (144) | add-on editor | yes | ✅ | |
+| Editor › Shows with (AddOnShowsWithList, D190) | the choosers | yes | 🔧 w14 | Every service (default), or chosen categories and services; New appointment offers only the ones that fit |
 | Row toggle Offered (128) | page | yes | ✅ | |
 | Swipe delete (133) + confirm (47-51) | delete | yes | ✅ | |
 | Edit reorder (30) | order | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |

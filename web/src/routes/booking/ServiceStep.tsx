@@ -1,5 +1,7 @@
 // Bk-2: choose a service and the extras that add time (D19). Guests are chosen here too, not on the details
 // screen as in the prototype, because they add time and the times offered on the next screen depend on the total.
+// Services come in blocks by category (D182); a service with options opens them under it (D183); a package says that
+// the client books its first session now (D184).
 
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
@@ -9,7 +11,11 @@ import { useFormatter } from '../../app/context';
 import { navigate, slugRoute } from '../../app/router';
 import { useBooking } from '../../app/booking/store';
 import { priceText } from '../../app/booking/priceText';
-import { selectedAddOns, servicePrice, totals } from '../../app/booking/summary';
+import { selectedAddOns } from '../../app/booking/summary';
+import { addOnsFor } from '../../app/booking/addOnScope';
+import { draftChoice } from '../../app/booking/choice';
+import { takeCategoryFocus } from '../../app/booking/categoryFocus';
+import { optionsReady } from '../../app/booking/serviceOptions';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
 import { homeNoteKey, mentionsHomeVisits, offersWhereChoice } from '../../app/booking/where';
@@ -19,47 +25,62 @@ import { TextField } from '../../components/Field';
 import { Screen, TopBar, Title, useDocumentTitle } from '../../components/Layout';
 import { Notice, StatusLine } from '../../components/Feedback';
 import { useI18n } from '../../i18n';
-import { filterChoices, SEARCH_THRESHOLD } from '../../lib/choiceSearch';
+import { SEARCH_THRESHOLD } from '../../lib/choiceSearch';
+import { ServiceChoices } from './ServiceChoices';
 
 export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Element {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const format = useFormatter();
   const [state, dispatch] = useBooking(profile.slug, profile.regionCode);
   const [missing, setMissing] = useState(false);
+  const [optionMissing, setOptionMissing] = useState(false);
   const [query, setQuery] = useState('');
+  const [focusKey] = useState(() => takeCategoryFocus(profile.slug));
   // A long catalog gets a search field, as the app's lists do from eight options (D108); the chosen service stays chosen.
   const searchable = profile.services.length >= SEARCH_THRESHOLD;
-  const shownServices = searchable ? filterChoices(profile.services, query, (candidate) => candidate.name, locale) : profile.services;
   useDocumentTitle(t('bk2.title'));
 
   const { draft } = state;
-  const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
-  const chosenAddOns = selectedAddOns(profile.addOns, draft.addOnIds);
-  const summary = service === undefined ? null : totals(service, chosenAddOns, draft.guests);
+  const chosen = draftChoice(profile, draft);
+  const service = chosen?.service;
+  // D190: only the add-ons that go with this service; a stored choice that does not is dropped.
+  const offeredAddOns = addOnsFor(service, profile.addOns);
+  const chosenAddOns = selectedAddOns(offeredAddOns, draft.addOnIds);
+  const chosenIds = chosenAddOns.map((addOn) => addOn.id);
+  const chosenOptionIds = chosen?.options.map((option) => option.id) ?? [];
+  const summary = chosen?.totals ?? null;
+  const ready = service !== undefined && optionsReady(service, draft.optionIds);
   const maxGuests = profile.booking.maxGuests;
 
   // Ask for the next screen's free times now, while she reads the add-ons: a cold server takes seconds to answer, and
-  // the month should not wait for it (slotsPrefetch.ts). A change of add-ons or guests asks for its own answer.
+  // the month should not wait for it (slotsPrefetch.ts). A change of options, add-ons or guests asks for its own answer.
   const addOnKey = draft.addOnIds.join(',');
+  const optionKey = draft.optionIds.join(',');
   useEffect(() => {
     const choice = prefetchChoice(profile, draft);
     if (choice !== null) prefetchSlots(profile, choice, draft);
     // The request depends on exactly these values.
-  }, [draft.serviceId, addOnKey, draft.guests, draft.startsAt]);
+  }, [draft.serviceId, optionKey, addOnKey, draft.guests, draft.startsAt]);
+
+  // A package's bar says it is its first session; any other service says its time and price.
+  const meta =
+    service?.kind === 'package' && service.package !== undefined
+      ? [t('bk2.package.firstOf', { count: service.package.sessions }), format.minutes(summary?.totalMinutes ?? 0)]
+      : [format.minutes(summary?.totalMinutes ?? 0), priceText(summary?.price ?? null, format, t)];
 
   const bar = (
     <>
       <div class="bar-note" aria-live="polite" data-testid="summary">
-        {service === undefined ? (
+        {chosen === null ? (
           <span>{t('bk2.pick')}</span>
         ) : (
           <>
             <b class="strong">
-              <bdi>{service.name}</bdi>
+              <bdi>{chosen.name}</bdi>
               {chosenAddOns.length > 0 ? <> + <bdi>{format.list(chosenAddOns.map((addOn) => addOn.name))}</bdi></> : null}
             </b>
             <br />
-            {[format.minutes(summary?.totalMinutes ?? 0), priceText(summary?.price ?? null, format, t)].filter(Boolean).join(' · ')}
+            {meta.filter(Boolean).join(' · ')}
           </>
         )}
       </div>
@@ -72,7 +93,11 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
             setMissing(true);
             return;
           }
-          dispatch({ type: 'chooseService', serviceId: service.id, addOnIds: draft.addOnIds });
+          if (!ready) {
+            setOptionMissing(true);
+            return;
+          }
+          dispatch({ type: 'chooseService', serviceId: service.id, optionIds: chosenOptionIds, addOnIds: chosenIds });
           navigate(slugRoute(profile.slug, 'time'));
         }}
       >
@@ -98,34 +123,35 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
         <TextField label={t('bk2.search')} type="search" value={query} onInput={setQuery} autoComplete="off" testId="service-search" />
       ) : null}
 
-      <fieldset>
-        <legend class="sr-only">{t('bk2.title')}</legend>
-        {shownServices.length === 0 ? (
-          <p class="meta" role="status" data-testid="service-no-match">
-            {t('bk2.noMatch', { query: query.trim() })}
-          </p>
-        ) : (
-          <OptionList>
-            {shownServices.map((candidate) => (
-              <Option
-                key={candidate.id}
-                type="radio"
-                name="service"
-                value={candidate.id}
-                checked={candidate.id === draft.serviceId}
-                title={candidate.name}
-                detail={format.minutes(candidate.durationMinutes)}
-                price={priceText(servicePrice(candidate), format, t)}
-                testId={`option-${candidate.id}`}
-                onChange={() => {
-                  dispatch({ type: 'preselect', serviceId: candidate.id });
-                  setMissing(false);
-                }}
-              />
-            ))}
-          </OptionList>
-        )}
-      </fieldset>
+      {optionMissing && service !== undefined && !ready ? (
+        <Notice kind="warning" icon="alert" live="assertive" testId="option-missing">
+          {t('bk2.optionError')}
+        </Notice>
+      ) : null}
+
+      <ServiceChoices
+        profile={profile}
+        serviceId={draft.serviceId}
+        optionIds={draft.optionIds}
+        query={query}
+        focusKey={focusKey}
+        onPick={(serviceId) => {
+          dispatch({ type: 'preselect', serviceId });
+          setMissing(false);
+          setOptionMissing(false);
+        }}
+        onOptions={(optionIds) => {
+          dispatch({ type: 'setOptions', optionIds });
+          setOptionMissing(false);
+        }}
+      />
+
+      {/* D184: a package is information only; the client books its first session and plans the rest with her. */}
+      {service?.kind === 'package' ? (
+        <StatusLine icon="info" testId="package-note">
+          {t('bk2.package.first', { name: profile.firstName })}
+        </StatusLine>
+      ) : null}
 
       {/* D62-12: a patch test is information, never a block; she arranges it with the client. */}
       {((hours) =>
@@ -133,7 +159,7 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
           <StatusLine icon="info" testId="patch-test">
             {t('bk2.patchTest', { name: profile.firstName, hours: format.hours(hours) })}
           </StatusLine>
-        ))(profile.services.find((candidate) => candidate.id === draft.serviceId)?.patchTestHoursBefore)}
+        ))(service?.patchTestHoursBefore)}
 
       {/* D116: "Where?" only on a page that offers both; a home-visits-only page just says how the address is asked. */}
       {offersWhereChoice(profile) ? (
@@ -170,25 +196,25 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
         </StatusLine>
       ) : null}
 
-      {profile.addOns.length === 0 ? null : (
+      {offeredAddOns.length === 0 ? null : (
         <fieldset>
           <legend class="section">{t('bk2.addOns')}</legend>
           <p class="lead mt-sm">{t('bk2.addOnsHint')}</p>
           <div class="mt-md">
             <OptionList>
-              {profile.addOns.map((addOn) => (
+              {offeredAddOns.map((addOn) => (
                 <Option
                   key={addOn.id}
                   type="checkbox"
                   name="addon"
                   value={addOn.id}
-                  checked={draft.addOnIds.includes(addOn.id)}
+                  checked={chosenIds.includes(addOn.id)}
                   title={addOn.name}
                   detail={`+${format.minutes(addOn.minutes)}`}
                   price={addOn.priceText}
                   testId={`addon-${addOn.id}`}
                   onChange={(on) => {
-                    const next = on ? [...draft.addOnIds, addOn.id] : draft.addOnIds.filter((id) => id !== addOn.id);
+                    const next = on ? [...chosenIds, addOn.id] : chosenIds.filter((id) => id !== addOn.id);
                     dispatch({ type: 'setAddOns', addOnIds: next });
                   }}
                 />

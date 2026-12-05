@@ -11,7 +11,8 @@ import Foundation
 func makeCatalog() -> ProfessionCatalog {
     let json = """
     {"localization": "en", "status": "needs_review", "professions": [
-      {"id": "esthetician", "name": "Esthetician", "plural": "estheticians", "serviceCategory": "Facial",
+      {"id": "esthetician", "name": "Esthetician", "plural": "estheticians",
+       "categories": [{"key": "face", "name": "Facial"}, {"key": "body", "name": "Body"}],
        "tags": [
          {"key": "est.vip", "name": "VIP", "color": "rose", "selected": false},
          {"key": "est.sensitive", "name": "Sensitive Skin", "color": "sage", "selected": true}],
@@ -19,11 +20,13 @@ func makeCatalog() -> ProfessionCatalog {
          {"key": "est.skin", "name": "Skin condition", "on": true},
          {"key": "est.technique", "name": "Technique", "on": false}],
        "intake": ["healthHistory", "consentForm"]},
-      {"id": "hair", "name": "Hair stylist", "plural": "hair stylists", "serviceCategory": "Hair",
+      {"id": "hair", "name": "Hair stylist", "plural": "hair stylists",
+       "categories": [{"key": "cut", "name": "Hair"}],
        "tags": [{"key": "hair.blonde", "name": "Blonde", "color": "sand", "selected": true}],
        "fields": [{"key": "hair.formula", "name": "Formula", "on": true}],
        "intake": ["patchTestLog"]},
-      {"id": "other", "name": "Other", "plural": "professionals", "serviceCategory": "Services",
+      {"id": "other", "name": "Other", "plural": "professionals",
+       "categories": [{"key": "services", "name": "Services"}],
        "tags": [{"key": "other.vip", "name": "VIP", "color": "rose", "selected": false}],
        "fields": [{"key": "other.notes", "name": "Notes", "on": true}],
        "intake": []}

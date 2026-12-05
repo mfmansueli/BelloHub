@@ -62,6 +62,10 @@ export const getBooking = defineUseCase({
         ...(profile.whatsappE164 ? { whatsappE164: profile.whatsappE164 } : {})
       },
       service: { id: booking.serviceId, name: booking.serviceName },
+      ...(booking.serviceOptions && booking.serviceOptions.length > 0
+        ? { serviceOptions: booking.serviceOptions.map(({ id, name, minutes }) => ({ id, name, minutes })) }
+        : {}),
+      ...(booking.package ? { package: { sessions: booking.package.sessions, intervalWeeks: booking.package.intervalWeeks } } : {}),
       addOns: booking.addOns,
       guestCount: booking.guestCount,
       startsAt: iso(ms(booking.startsAt)),

@@ -83,7 +83,7 @@ struct ExportBundleBuilderTests {
         let appointments = builder.appointmentsTable(snapshot)
         #expect(appointments.rows.count == 3)
         #expect(appointments.rows.map { $0[0] } == ["Ana, Costa", "Ana, Costa", "Bia"], "oldest first")
-        #expect(appointments.rows[0][5] == "cancelled")
+        #expect(appointments.rows[0][6] == "cancelled")
 
         let records = builder.recordsTable(snapshot)
         #expect(records.rows.count == 1)
@@ -91,6 +91,19 @@ struct ExportBundleBuilderTests {
         #expect(records.rows[0].contains("Serum A; Mask B"))
         #expect(records.rows[0][3] == "LED mask; Brow tint" && records.rows[0].count == records.header.count)
         #expect(!records.text.contains(snapshot.clients[1].id.uuidString))
+    }
+
+    @Test("A visit's options are on its line, each with its minutes (D183)")
+    func appointmentOptions() {
+        var snapshot = makeSnapshot()
+        snapshot.appointments[0].serviceOptions = [
+            AppointmentServiceOption(optionID: UUID(), name: "Underarm", minutes: 15),
+            AppointmentServiceOption(optionID: UUID(), name: "Upper lip", minutes: 10)
+        ]
+        let table = builder.appointmentsTable(snapshot)
+        let line = table.rows.first { $0[1] == snapshot.appointments[0].serviceName && !$0[2].isEmpty }
+        #expect(line?[2] == "Underarm (15 min); Upper lip (10 min)")
+        #expect(table.header.count == table.rows[0].count)
     }
 
     @Test("The archive holds the record and account sheets and the PDF, photos only when asked, under a dated name")

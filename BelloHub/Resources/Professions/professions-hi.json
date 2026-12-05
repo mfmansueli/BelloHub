@@ -6,7 +6,20 @@
    "id": "esthetician",
    "name": "एस्थेटीशियन",
    "plural": "एस्थेटीशियन",
-   "serviceCategory": "फ़ेशियल",
+   "categories": [
+    {
+     "key": "face",
+     "name": "चेहरा"
+    },
+    {
+     "key": "body",
+     "name": "बॉडी"
+    },
+    {
+     "key": "hairRemoval",
+     "name": "हेयर रिमूवल"
+    }
+   ],
    "tags": [
     {
      "key": "esthetician.vip",
@@ -210,7 +223,24 @@
    "id": "hair",
    "name": "हेयर स्टाइलिस्ट",
    "plural": "हेयर स्टाइलिस्ट",
-   "serviceCategory": "बाल",
+   "categories": [
+    {
+     "key": "cut",
+     "name": "हेयरकट"
+    },
+    {
+     "key": "color",
+     "name": "हेयर कलर"
+    },
+    {
+     "key": "treatment",
+     "name": "ट्रीटमेंट"
+    },
+    {
+     "key": "styling",
+     "name": "ब्लो-ड्राय और स्टाइलिंग"
+    }
+   ],
    "tags": [
     {
      "key": "hair.vip",
@@ -430,9 +460,18 @@
   },
   {
    "id": "lash",
-   "name": "लैश आर्टिस्ट",
-   "plural": "लैश आर्टिस्ट",
-   "serviceCategory": "पलकें",
+   "name": "लैश और ब्रो आर्टिस्ट",
+   "plural": "लैश और ब्रो आर्टिस्ट",
+   "categories": [
+    {
+     "key": "lashes",
+     "name": "लैशेज़"
+    },
+    {
+     "key": "brows",
+     "name": "आइब्रो"
+    }
+   ],
    "tags": [
     {
      "key": "lash.vip",
@@ -644,7 +683,16 @@
    "id": "nail",
    "name": "नेल आर्टिस्ट",
    "plural": "नेल आर्टिस्ट",
-   "serviceCategory": "नाखून",
+   "categories": [
+    {
+     "key": "handsFeet",
+     "name": "हाथ और पैर"
+    },
+    {
+     "key": "extensions",
+     "name": "एक्सटेंशन"
+    }
+   ],
    "tags": [
     {
      "key": "nail.vip",
@@ -831,7 +879,20 @@
    "id": "makeup",
    "name": "मेकअप आर्टिस्ट",
    "plural": "मेकअप आर्टिस्ट",
-   "serviceCategory": "मेकअप",
+   "categories": [
+    {
+     "key": "makeup",
+     "name": "मेकअप"
+    },
+    {
+     "key": "bridal",
+     "name": "ब्राइडल और पार्टी"
+    },
+    {
+     "key": "lessons",
+     "name": "मेकअप क्लास"
+    }
+   ],
    "tags": [
     {
      "key": "makeup.vip",
@@ -1013,9 +1074,18 @@
   },
   {
    "id": "tattoo",
-   "name": "टैटू / PMU",
+   "name": "टैटू और PMU आर्टिस्ट",
    "plural": "टैटू और PMU आर्टिस्ट",
-   "serviceCategory": "टैटू और PMU",
+   "categories": [
+    {
+     "key": "pmu",
+     "name": "परमानेंट मेकअप"
+    },
+    {
+     "key": "tattoo",
+     "name": "टैटू"
+    }
+   ],
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1224,7 +1294,16 @@
    "id": "barber",
    "name": "बार्बर",
    "plural": "बार्बर",
-   "serviceCategory": "बार्बर",
+   "categories": [
+    {
+     "key": "hair",
+     "name": "बाल"
+    },
+    {
+     "key": "beard",
+     "name": "दाढ़ी"
+    }
+   ],
    "tags": [
     {
      "key": "barber.vip",
@@ -1409,9 +1488,22 @@
   },
   {
    "id": "massage",
-   "name": "मसाज / वेलनेस",
-   "plural": "मसाज और वेलनेस थेरेपिस्ट",
-   "serviceCategory": "मसाज",
+   "name": "मसाज थेरेपिस्ट",
+   "plural": "मसाज थेरेपिस्ट",
+   "categories": [
+    {
+     "key": "relaxing",
+     "name": "रिलैक्सिंग"
+    },
+    {
+     "key": "therapeutic",
+     "name": "थेरेप्यूटिक"
+    },
+    {
+     "key": "drainage",
+     "name": "ड्रेनेज"
+    }
+   ],
    "tags": [
     {
      "key": "massage.vip",
@@ -1615,10 +1707,697 @@
    ]
   },
   {
+   "id": "waxing",
+   "name": "वैक्सिंग स्पेशलिस्ट",
+   "plural": "वैक्सिंग स्पेशलिस्ट",
+   "categories": [
+    {
+     "key": "waxing",
+     "name": "वैक्सिंग"
+    },
+    {
+     "key": "laser",
+     "name": "लेज़र"
+    }
+   ],
+   "tags": [
+    {
+     "key": "waxing.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.regular",
+     "name": "नियमित ग्राहक",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "waxing.sensitiveSkin",
+     "name": "संवेदनशील त्वचा",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "waxing.firstVisit",
+     "name": "पहली विज़िट",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.ingrownProne",
+     "name": "अंदर बढ़ने वाले बाल",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "waxing.laserClient",
+     "name": "लेज़र ग्राहक",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "waxing.areas",
+     "name": "हिस्से",
+     "on": true,
+     "tags": [
+      "ऊपरी होंठ",
+      "ठुड्डी",
+      "आइब्रो",
+      "अंडरआर्म्स",
+      "बाँहें",
+      "हाफ़ लेग्स",
+      "फ़ुल लेग्स",
+      "बिकिनी लाइन",
+      "फ़ुल बिकिनी",
+      "ब्राज़ीलियन",
+      "पीठ",
+      "पेट की लाइन"
+     ]
+    },
+    {
+     "key": "waxing.method",
+     "name": "तरीका",
+     "on": true,
+     "tags": [
+      "हॉट वैक्स",
+      "स्ट्रिप वैक्स",
+      "रोल-ऑन वैक्स",
+      "शुगरिंग",
+      "थ्रेडिंग",
+      "लेज़र"
+     ]
+    },
+    {
+     "key": "waxing.skin",
+     "name": "त्वचा और बाल",
+     "on": true,
+     "tags": [
+      "पतले बाल",
+      "घने बाल",
+      "काले बाल",
+      "हल्के रंग के बाल",
+      "संवेदनशील त्वचा",
+      "रूखी त्वचा",
+      "अंदर बढ़े बाल",
+      "टैन त्वचा"
+     ]
+    },
+    {
+     "key": "waxing.regrowth",
+     "name": "बालों की दोबारा ग्रोथ",
+     "on": true,
+     "tags": [
+      "2 हफ़्ते से कम",
+      "2–3 हफ़्ते",
+      "3–4 हफ़्ते",
+      "4 हफ़्ते से ज़्यादा",
+      "कहीं-कहीं",
+      "एक जैसी"
+     ]
+    },
+    {
+     "key": "waxing.laserSettings",
+     "name": "लेज़र सेटिंग्स",
+     "on": false,
+     "tags": [
+      "स्किन टाइप I–II",
+      "स्किन टाइप III–IV",
+      "स्किन टाइप V–VI",
+      "सेशन 1",
+      "सेशन 2",
+      "सेशन 3",
+      "सेशन 4 या ज़्यादा",
+      "पैच टेस्ट किया"
+     ]
+    },
+    {
+     "key": "waxing.result",
+     "name": "नतीजा",
+     "on": true,
+     "tags": [
+      "स्मूद",
+      "कुछ बाल रह गए",
+      "बाद में ट्वीज़िंग की",
+      "लालिमा",
+      "नतीजे से खुश"
+     ]
+    },
+    {
+     "key": "waxing.preferences",
+     "name": "पसंद",
+     "on": false,
+     "tags": [
+      "जल्दी और शांति से",
+      "बातें करना पसंद",
+      "खुशबू-रहित",
+      "शुगरिंग पसंद",
+      "नंबिंग क्रीम"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "कोई नहीं",
+    "लालिमा",
+    "दाने",
+    "अंदर बढ़े बाल",
+    "त्वचा उतरी",
+    "नील पड़ना",
+    "खुजली"
+   ],
+   "aftercareTags": [
+    "24 घंटे गर्म पानी से न नहाएँ",
+    "48 घंटे धूप से बचें",
+    "24 घंटे जिम न जाएँ",
+    "ढीले कपड़े पहनें",
+    "48 घंटे बाद स्क्रब करें",
+    "रोज़ मॉइस्चराइज़ करें",
+    "4 हफ़्ते में फिर बुक करें"
+   ]
+  },
+  {
+   "id": "braids",
+   "name": "ब्रेडिंग आर्टिस्ट",
+   "plural": "ब्रेडिंग आर्टिस्ट",
+   "categories": [
+    {
+     "key": "braids",
+     "name": "ब्रेड्स"
+    },
+    {
+     "key": "locs",
+     "name": "लॉक्स"
+    },
+    {
+     "key": "maintenance",
+     "name": "मेंटेनेंस"
+    }
+   ],
+   "tags": [
+    {
+     "key": "braids.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.regular",
+     "name": "नियमित ग्राहक",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "braids.tenderScalp",
+     "name": "संवेदनशील स्कैल्प",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "braids.firstVisit",
+     "name": "पहली विज़िट",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.locs",
+     "name": "लॉक्स ग्राहक",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "braids.kids",
+     "name": "बच्चे",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "braids.style",
+     "name": "स्टाइल",
+     "on": true,
+     "tags": [
+      "नॉटलेस",
+      "बॉक्स ब्रेड्स",
+      "कॉर्नरोज़",
+      "फ़ुलानी",
+      "गॉडेस",
+      "ट्विस्ट्स",
+      "फ़ॉक्स लॉक्स",
+      "स्टार्टर लॉक्स",
+      "रीट्विस्ट",
+      "क्रोशे"
+     ]
+    },
+    {
+     "key": "braids.size",
+     "name": "साइज़",
+     "on": true,
+     "tags": [
+      "माइक्रो",
+      "छोटी",
+      "मीडियम",
+      "बड़ी",
+      "जंबो"
+     ]
+    },
+    {
+     "key": "braids.length",
+     "name": "लंबाई",
+     "on": true,
+     "tags": [
+      "कंधे तक",
+      "ब्रा स्ट्रैप तक",
+      "पीठ के बीच तक",
+      "कमर तक",
+      "हिप तक",
+      "घुटने तक"
+     ]
+    },
+    {
+     "key": "braids.hairUsed",
+     "name": "इस्तेमाल किए बाल",
+     "on": true,
+     "tags": [
+      "प्री-स्ट्रेच्ड",
+      "ह्यूमन हेयर",
+      "सिंथेटिक",
+      "अपने ही बाल",
+      "3 पैक",
+      "5 पैक",
+      "7 पैक",
+      "कलर 1B",
+      "कलर 27",
+      "कलर 30",
+      "कलर 613"
+     ]
+    },
+    {
+     "key": "braids.naturalHair",
+     "name": "नैचुरल बाल",
+     "on": true,
+     "tags": [
+      "टाइप 3",
+      "टाइप 4",
+      "पतले",
+      "घने",
+      "रिलैक्स्ड",
+      "नैचुरल",
+      "छोटे",
+      "लंबे",
+      "रूखे सिरे"
+     ]
+    },
+    {
+     "key": "braids.tension",
+     "name": "खिंचाव और हेयरलाइन",
+     "on": true,
+     "tags": [
+      "हल्का खिंचाव",
+      "नॉर्मल खिंचाव",
+      "हेयरलाइन के बाल खुले छोड़ें",
+      "नाज़ुक हेयरलाइन",
+      "हेयरलाइन पर कसाव नहीं"
+     ]
+    },
+    {
+     "key": "braids.preferences",
+     "name": "पसंद",
+     "on": false,
+     "tags": [
+      "कर्ली सिरे",
+      "सील किए सिरे",
+      "बीड्स",
+      "कफ़्स",
+      "बीच की माँग",
+      "साइड की माँग",
+      "अपने बाल साथ लाते हैं"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory"
+   ],
+   "reactionTags": [
+    "कोई नहीं",
+    "स्कैल्प में दर्द",
+    "स्कैल्प में खुजली",
+    "सिरदर्द",
+    "स्कैल्प पर दाने",
+    "बहुत टाइट"
+   ],
+   "aftercareTags": [
+    "सैटिन स्कार्फ़ में सोएँ",
+    "स्कैल्प पर तेल लगाएँ",
+    "खुजलाएँ नहीं",
+    "2 हफ़्ते बाद हल्के से धोएँ",
+    "8 हफ़्ते के अंदर खुलवाएँ",
+    "4–6 हफ़्ते में रीट्विस्ट"
+   ]
+  },
+  {
+   "id": "injectables",
+   "name": "एस्थेटिक इंजेक्टर",
+   "plural": "एस्थेटिक इंजेक्टर",
+   "categories": [
+    {
+     "key": "toxin",
+     "name": "एंटी-रिंकल"
+    },
+    {
+     "key": "fillers",
+     "name": "फ़िलर्स"
+    },
+    {
+     "key": "skinBoosters",
+     "name": "स्किन बूस्टर"
+    },
+    {
+     "key": "review",
+     "name": "कंसल्टेशन और फ़ॉलो-अप"
+    }
+   ],
+   "tags": [
+    {
+     "key": "injectables.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.regular",
+     "name": "नियमित ग्राहक",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "injectables.sensitiveSkin",
+     "name": "संवेदनशील त्वचा",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "injectables.firstVisit",
+     "name": "पहली विज़िट",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.reviewDue",
+     "name": "फ़ॉलो-अप बाकी",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "injectables.event",
+     "name": "इवेंट से पहले",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "injectables.areas",
+     "name": "ट्रीट किए गए हिस्से",
+     "on": true,
+     "tags": [
+      "माथा",
+      "भौंहों के बीच की लाइनें",
+      "क्रोज़ फ़ीट",
+      "होंठ",
+      "गाल",
+      "ठुड्डी",
+      "जॉलाइन",
+      "आँखों के नीचे",
+      "स्माइल लाइन्स",
+      "गर्दन",
+      "हाथ"
+     ]
+    },
+    {
+     "key": "injectables.product",
+     "name": "प्रोडक्ट और बैच",
+     "on": true,
+     "tags": []
+    },
+    {
+     "key": "injectables.amount",
+     "name": "इस्तेमाल की गई मात्रा",
+     "on": true,
+     "tags": [
+      "0.5 ml",
+      "1 ml",
+      "1.5 ml",
+      "2 ml",
+      "यूनिट्स नोट्स में"
+     ]
+    },
+    {
+     "key": "injectables.technique",
+     "name": "तकनीक",
+     "on": true,
+     "tags": [
+      "सुई",
+      "कैनुला",
+      "माइक्रोड्रॉपलेट्स",
+      "लीनियर थ्रेडिंग",
+      "बोलस",
+      "फ़ैनिंग"
+     ]
+    },
+    {
+     "key": "injectables.numbing",
+     "name": "नंबिंग",
+     "on": false,
+     "tags": [
+      "टॉपिकल क्रीम",
+      "बर्फ़",
+      "कोई नहीं",
+      "प्रोडक्ट में शामिल"
+     ]
+    },
+    {
+     "key": "injectables.photos",
+     "name": "फ़ोटो",
+     "on": true,
+     "tags": [
+      "सामने से",
+      "बाईं ओर से",
+      "दाईं ओर से",
+      "मुस्कुराते हुए",
+      "चेहरा रिलैक्स",
+      "भौंहें सिकोड़े हुए"
+     ]
+    },
+    {
+     "key": "injectables.review",
+     "name": "फ़ॉलो-अप",
+     "on": true,
+     "tags": [
+      "2 हफ़्ते",
+      "4 हफ़्ते",
+      "टॉप-अप किया",
+      "टॉप-अप नहीं",
+      "अगला 3 महीने में",
+      "अगला 6 महीने में"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "कोई नहीं",
+    "लालिमा",
+    "सूजन",
+    "नील पड़ना",
+    "छूने पर दर्द",
+    "छोटे उभार",
+    "सिरदर्द"
+   ],
+   "aftercareTags": [
+    "24 घंटे मसाज नहीं",
+    "24 घंटे जिम नहीं",
+    "12 घंटे मेकअप नहीं",
+    "4 घंटे लेटें नहीं",
+    "ठंडी सिकाई",
+    "24 घंटे शराब नहीं",
+    "2 हफ़्ते में फ़ॉलो-अप"
+   ]
+  },
+  {
+   "id": "footcare",
+   "name": "फ़ुट केयर स्पेशलिस्ट",
+   "plural": "फ़ुट केयर स्पेशलिस्ट",
+   "categories": [
+    {
+     "key": "footCare",
+     "name": "फ़ुट केयर"
+    },
+    {
+     "key": "nails",
+     "name": "नाखून"
+    }
+   ],
+   "tags": [
+    {
+     "key": "footcare.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.regular",
+     "name": "नियमित ग्राहक",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "footcare.sensitiveFeet",
+     "name": "संवेदनशील पैर",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "footcare.firstVisit",
+     "name": "पहली विज़िट",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.runner",
+     "name": "रनर",
+     "color": "sand",
+     "selected": false
+    },
+    {
+     "key": "footcare.homeVisit",
+     "name": "घर पर विज़िट",
+     "color": "peach",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "footcare.nails",
+     "name": "नाखून",
+     "on": true,
+     "tags": [
+      "मोटे",
+      "भुरभुरे",
+      "अंदर बढ़े",
+      "मुड़े हुए",
+      "बदरंग",
+      "छोटे",
+      "लंबे",
+      "ब्रेसिंग लगी है"
+     ]
+    },
+    {
+     "key": "footcare.skin",
+     "name": "त्वचा",
+     "on": true,
+     "tags": [
+      "कैलस",
+      "कॉर्न",
+      "फटी एड़ियाँ",
+      "रूखी",
+      "पसीने वाली",
+      "छाले",
+      "मुलायम"
+     ]
+    },
+    {
+     "key": "footcare.done",
+     "name": "क्या किया",
+     "on": true,
+     "tags": [
+      "नाखून काटे",
+      "नाखून फ़ाइल किए",
+      "कैलस कम किए",
+      "कॉर्न कम किए",
+      "अंदर बढ़ा कोना निकाला",
+      "ब्रेसिंग लगाई",
+      "नाखून रीबिल्ड किया",
+      "मॉइस्चराइज़ किया"
+     ]
+    },
+    {
+     "key": "footcare.tools",
+     "name": "औज़ार और प्रोडक्ट",
+     "on": false,
+     "tags": [
+      "स्टेरलाइज़्ड किट",
+      "डिस्पोज़ेबल ब्लेड",
+      "बर",
+      "यूरिया क्रीम",
+      "एंटीसेप्टिक",
+      "गॉज़"
+     ]
+    },
+    {
+     "key": "footcare.footwear",
+     "name": "जूते-चप्पल",
+     "on": false,
+     "tags": [
+      "टाइट जूते",
+      "हाई हील्स",
+      "स्पोर्ट्स शूज़",
+      "सैंडल",
+      "इनसोल"
+     ]
+    },
+    {
+     "key": "footcare.nextSteps",
+     "name": "अगले कदम",
+     "on": true,
+     "tags": [
+      "4 हफ़्ते में दोबारा",
+      "6 हफ़्ते में दोबारा",
+      "घर पर देखभाल",
+      "डॉक्टर को रेफ़र किया"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "कोई नहीं",
+    "छूने पर दर्द",
+    "छोटा कट",
+    "खून आना",
+    "लालिमा",
+    "असहजता"
+   ],
+   "aftercareTags": [
+    "आज सूखा रखें",
+    "खुले जूते पहनें",
+    "रोज़ मॉइस्चराइज़ करें",
+    "नाखून सीधे काटें",
+    "रोज़ मोज़े बदलें",
+    "4–6 हफ़्ते में दोबारा आएँ"
+   ]
+  },
+  {
    "id": "other",
    "name": "अन्य",
    "plural": "प्रोफ़ेशनल",
-   "serviceCategory": "सेवाएँ",
+   "categories": [
+    {
+     "key": "services",
+     "name": "सेवाएँ"
+    }
+   ],
    "tags": [
     {
      "key": "other.vip",
@@ -1663,7 +2442,7 @@
      "tags": [
       "फ़ॉलो-अप विज़िट",
       "घर पर देखभाल",
-      "डॉक्टर को दिखाएँ"
+      "डॉक्टर को रेफ़र किया"
      ]
     }
    ],

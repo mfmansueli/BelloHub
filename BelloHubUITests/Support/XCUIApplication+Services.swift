@@ -89,4 +89,16 @@ extension XCUIApplication {
     func flip(_ toggle: XCUIElement) {
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
     }
+
+    /// Goes to Home and opens New appointment from its quick actions, wherever the test was.
+    @MainActor
+    func openNewAppointmentFromHome(file: StaticString = #filePath, line: UInt = #line) {
+        tab(0).tap()
+        let newAppointment = buttons["home.quick.newAppointment"]
+        XCTAssertTrue(newAppointment.waitToExist(timeout: 10), "no New appointment on Home", file: file, line: line)
+        if !newAppointment.isHittable { swipeUp() }
+        newAppointment.tap()
+        let serviceRow = buttons["newAppointment.serviceRow"]
+        XCTAssertTrue(serviceRow.waitToExist(timeout: 5), "no New appointment", file: file, line: line)
+    }
 }

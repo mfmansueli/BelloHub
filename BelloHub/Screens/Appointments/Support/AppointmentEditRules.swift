@@ -19,6 +19,8 @@ enum AppointmentEditRules {
     struct Change: Equatable, Sendable {
         /// The service chosen; nil keeps the visit's own.
         var service: Service?
+        /// Its options she picked (D183); empty for a plain service.
+        var options: [ServiceOption] = []
         var addOns: [AppointmentAddOn]
         var guests: [String]
         var note: String
@@ -94,20 +96,27 @@ enum AppointmentEditRules {
             let padded = kept + Array(repeating: "", count: max(count - kept.count, 0))
             result.guests = padded.allSatisfy(\.isEmpty) && appointment.guests.isEmpty ? [] : padded
         }
+        // Another service, or other options of the same one (D183), is a change of service.
+        let options = change.service.map { ServiceOptionRules.chosen(change.options.map(\.id), of: $0) } ?? []
         let newService = change.service.flatMap { service in
-            service.id != appointment.serviceID && canChangeService(appointment) ? service : nil
+            let otherOptions = ServiceOptionRules.hasOptions(service)
+                && options.map(\.id) != (appointment.serviceOptions ?? []).map(\.optionID)
+            return (service.id != appointment.serviceID || otherOptions) && canChangeService(appointment)
+                ? service : nil
         }
         if let newService {
             result.serviceID = newService.id
-            result.serviceName = newService.name
-            result.serviceMinutes = newService.durationMinutes
+            result.serviceName = ServiceOptionRules.composedName(newService, chosen: options)
+            result.serviceOptions = ServiceOptionRules.snapshot(options)
+            result.serviceMinutes = ServiceOptionRules.minutes(newService, chosen: options)
             result.serviceTiming = newService.visitTiming
         }
         let lengthChanges = newService != nil || result.addOns != appointment.addOns
             || result.numberOfGuests != appointment.numberOfGuests
         guard lengthChanges else { return result }
         let minutes = VisitDuration.totalMinutes(
-            serviceMinutes: newService?.durationMinutes ?? baseMinutes(of: appointment),
+            serviceMinutes: newService.map { ServiceOptionRules.minutes($0, chosen: options) }
+                ?? baseMinutes(of: appointment),
             addOnMinutes: result.addOns.map(\.minutes), guests: result.numberOfGuests
         )
         result.totalMinutes = minutes

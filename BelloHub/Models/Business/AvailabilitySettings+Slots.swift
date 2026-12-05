@@ -25,10 +25,10 @@ extension AvailabilitySettings {
     var keepsDayCompact: Bool { compactDay ?? true }
 
     /// Her shortest offer with its extra time, from the services she offers: what a gap must hold not to be dead.
-    /// 0 when she offers none (then nothing is ranked).
+    /// A service with options counts as its shortest option (D183). 0 when she offers none (then nothing is ranked).
     static func shortestOfferMinutes(of services: [Service]) -> Int {
         services.filter(\.isActive)
-            .map { $0.visitTiming.footprintMinutes(visibleMinutes: $0.durationMinutes) }
+            .map { $0.visitTiming.footprintMinutes(visibleMinutes: ServiceOptionRules.shortestMinutes($0)) }
             .min() ?? 0
     }
 }

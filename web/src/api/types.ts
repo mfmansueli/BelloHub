@@ -30,10 +30,36 @@ export interface PublicService {
   readonly id: string;
   readonly name: string;
   readonly category?: string;
+  /** With options, the shortest option's minutes (the length shown as "from"). */
   readonly durationMinutes: number;
+  /** With options, "from" the lowest option. */
   readonly price?: Money;
   /** D62-12: she asks for a patch test this many hours before the first visit. Information only, never a block. */
   readonly patchTestHoursBefore?: number;
+  /** D183: the options, in her order. A booking of this service must name one (or several with `oneOrMore`). */
+  readonly options?: readonly PublicServiceOption[];
+  /** D183: absent means one option. */
+  readonly optionChoice?: 'one' | 'oneOrMore';
+  /** D184: absent is a plain service. */
+  readonly kind?: 'service' | 'package';
+  /** D184: only on a package. */
+  readonly package?: PublicPackage;
+}
+
+/** D183: one choice inside a service (an area, a length), with its own time and price. */
+export interface PublicServiceOption {
+  readonly id: string;
+  readonly name: string;
+  readonly minutes: number;
+  /** Only when the service shows its price. */
+  readonly price?: number;
+}
+
+/** D184: sessions of one service, one every `intervalWeeks`. Information only: nothing is charged. */
+export interface PublicPackage {
+  readonly serviceId: string;
+  readonly sessions: number;
+  readonly intervalWeeks: number;
 }
 
 export interface PublicAddOn {
@@ -42,6 +68,9 @@ export interface PublicAddOn {
   readonly minutes: number;
   /** Free text ("+ R$ 20"); never summed. */
   readonly priceText?: string;
+  /** D190: offered only with these services or these categories; both absent or empty means every service. */
+  readonly showsWithServiceIDs?: readonly string[];
+  readonly showsWithCategories?: readonly string[];
 }
 
 export interface PublicCredential {
@@ -92,6 +121,8 @@ export interface WireProfile {
   readonly whatsappE164?: string;
   readonly credentials: readonly PublicCredential[];
   readonly services: readonly PublicService[];
+  /** D182: the order of her categories; absent is first-seen order. */
+  readonly categoryOrder?: readonly string[];
   readonly addOns: readonly PublicAddOn[];
   readonly booking: BookingSettings;
   readonly policy: PolicyValues;
@@ -117,6 +148,8 @@ export interface PublicPageResponse {
 export interface SlotQuery {
   readonly slug: string;
   readonly serviceId: string;
+  /** D183: the chosen options of a service that has options. */
+  readonly optionIds?: readonly string[];
   readonly addOnIds?: readonly string[];
   readonly guests?: number;
   readonly from: string;
@@ -139,6 +172,7 @@ export interface WireSlotsResponse {
 export interface HoldRequest {
   readonly slug: string;
   readonly serviceId: string;
+  readonly optionIds?: readonly string[];
   readonly addOnIds?: readonly string[];
   readonly guests?: number;
   readonly startsAt: string;
@@ -184,6 +218,8 @@ export interface SendCodeResponse {
 export interface CreateBookingRequest {
   readonly slug: string;
   readonly serviceId: string;
+  /** D183: required for a service with options; the server works out the name, length and price from them. */
+  readonly optionIds?: readonly string[];
   readonly addOnIds?: readonly string[];
   readonly guests?: number;
   readonly startsAt: string;
@@ -292,7 +328,12 @@ export interface WireBooking {
   readonly phase: BookingPhase;
   readonly slug: string;
   readonly professional: { readonly displayName: string; readonly businessName?: string; readonly whatsappE164?: string };
+  /** With options, `name` is the composed one ("Laser hair removal: Underarm + Upper lip"). */
   readonly service: { readonly id: string; readonly name: string };
+  /** D183: the options booked; absent without options. */
+  readonly serviceOptions?: readonly { readonly id: string; readonly name: string; readonly minutes: number }[];
+  /** D184: the first session of a package. */
+  readonly package?: { readonly sessions: number; readonly intervalWeeks: number };
   readonly addOns: readonly { readonly id: string; readonly name: string; readonly minutes: number }[];
   readonly guestCount: number;
   readonly startsAt: string;
@@ -368,6 +409,8 @@ export interface MovedResponse {
 export interface RebookRequest {
   readonly token: string;
   readonly serviceId?: string;
+  /** D183: absent repeats the earlier booking's options when the service is the same. */
+  readonly optionIds?: readonly string[];
   readonly addOnIds?: readonly string[];
   readonly startsAt: string;
   readonly idempotencyKey: string;
@@ -395,7 +438,7 @@ export interface WirePortal {
   readonly past: readonly { readonly serviceName: string; readonly date: string; readonly summary?: string }[];
   readonly aftercare: readonly { readonly title: string; readonly lines: readonly string[]; readonly date?: string }[];
   readonly products: readonly { readonly name: string; readonly note?: string }[];
-  readonly rebook?: { readonly serviceId: string; readonly addOnIds: readonly string[] };
+  readonly rebook?: { readonly serviceId: string; readonly optionIds?: readonly string[]; readonly addOnIds: readonly string[] };
   readonly expiresAt: string;
 }
 
@@ -485,6 +528,8 @@ export interface PublicProfile extends ProfessionalLite {
   readonly bio?: string;
   readonly credentials: readonly PublicCredential[];
   readonly services: readonly PublicService[];
+  /** D182: the order of her categories; absent is first-seen order. */
+  readonly categoryOrder?: readonly string[];
   readonly addOns: readonly PublicAddOn[];
   readonly rules: RulesByLocale;
   readonly policy: PolicyValues;
@@ -517,6 +562,8 @@ export interface HoldResponse {
 /** 5.4 `getHold`: the time the professional kept for a person on her waiting list (`/{slug}/time?offer=<holdKey>`). */
 export interface OfferedHold {
   readonly serviceId: string;
+  /** D183: only when the held service has options. */
+  readonly optionIds?: readonly string[];
   readonly addOnIds: readonly string[];
   readonly guests: number;
   readonly startsAt: string;

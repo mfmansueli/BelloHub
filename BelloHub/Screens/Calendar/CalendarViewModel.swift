@@ -147,7 +147,7 @@ final class CalendarViewModel {
             weekOf: day,
             WeekSummary.Input(
                 now: now, settings: availability, appointments: appointments, blocks: blocks,
-                shortestServiceMinutes: FreeWindows.shortestService(services)?.durationMinutes
+                shortestServiceMinutes: FreeWindows.shortestService(services).map(ServiceOptionRules.shortestMinutes)
                     ?? FreeWindows.fallbackMinutes,
                 services: services
             ),

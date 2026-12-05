@@ -11,7 +11,8 @@ import XCTest
 @MainActor
 final class BoardsOnboardingUITests: XCTestCase {
     private static let professions = [
-        "esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "other"
+        "esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "waxing", "braids",
+        "injectables", "footcare", "other"
     ]
 
     override func setUp() async throws {
@@ -123,7 +124,7 @@ final class BoardsOnboardingUITests: XCTestCase {
         XCTAssertTrue(app.waitUntilGone(app.buttons["customService.saveButton"]))
     }
 
-    /// The nine lists of a country: one profession at a time.
+    /// The thirteen lists of a country: one profession at a time.
     private func lists(_ region: String, locale: String) {
         let app = open([Self.professions[0]], locale: locale)
         for (index, profession) in Self.professions.enumerated() {

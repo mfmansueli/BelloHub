@@ -30,9 +30,10 @@ enum SlotPreviewBuilder {
         calendar.timeZone = settings.timeZone
         guard let day = nextWorkingDay(after: now, settings: settings, calendar: calendar) else { return nil }
 
-        let active = services.filter(\.isActive)
+        // Packages are booked as their service; a service with options previews its shortest option (D183, D184).
+        let active = services.filter { $0.isActive && !$0.isPackage }
         let previewed = active.first { $0.id == serviceID } ?? defaultService(in: active)
-        let duration = previewed?.durationMinutes ?? fallbackMinutes
+        let duration = previewed.map(ServiceOptionRules.shortestMinutes) ?? fallbackMinutes
         let sample = sampleVisit(on: day, settings: settings, services: active, calendar: calendar)
 
         var sampleSettings = settings
@@ -80,21 +81,24 @@ enum SlotPreviewBuilder {
     private static func sampleVisit(
         on day: Date, settings: AvailabilitySettings, services: [Service], calendar: Calendar
     ) -> (visit: SlotPreview.SampleVisit, interval: TimedInterval)? {
-        guard let shortest = services.min(by: { $0.durationMinutes < $1.durationMinutes }) else { return nil }
+        guard let shortest = services.min(by: {
+            ServiceOptionRules.shortestMinutes($0) < ServiceOptionRules.shortestMinutes($1)
+        }) else { return nil }
+        let minutes = ServiceOptionRules.shortestMinutes(shortest)
         let weekday = calendar.component(.weekday, from: day)
         guard let first = settings.weekly.filter({ $0.weekday == weekday }).min(by: {
             $0.startMinutes < $1.startMinutes
         }) else { return nil }
         let timing = shortest.visitTiming
         let startMinutes = first.startMinutes + sampleVisitOffsetMinutes
-        guard startMinutes + shortest.durationMinutes + max(timing.cleanupMinutes, 0) <= first.endMinutes,
+        guard startMinutes + minutes + max(timing.cleanupMinutes, 0) <= first.endMinutes,
               let nextDay = calendar.date(byAdding: .day, value: 1, to: day),
               let interval = FreeSlotsCalculator.interval(
-                  startMinutes: startMinutes, endMinutes: startMinutes + shortest.durationMinutes,
+                  startMinutes: startMinutes, endMinutes: startMinutes + minutes,
                   dayStart: day, nextDayStart: nextDay, calendar: calendar
               ) else { return nil }
         let visit = SlotPreview.SampleVisit(
-            serviceName: shortest.name, start: interval.start, minutes: shortest.durationMinutes
+            serviceName: shortest.name, start: interval.start, minutes: minutes
         )
         return (visit, TimedInterval(interval, timing: timing))
     }

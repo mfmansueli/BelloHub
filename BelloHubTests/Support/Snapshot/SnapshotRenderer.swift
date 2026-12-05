@@ -77,7 +77,7 @@ enum SnapshotRenderer {
     }
 
     /// The texts of `drawn` that left no pixel of their own: hidden (`.hidden()`, opacity 0) copies such as the
-    /// measured words of `SegmentFitLayout`, which publish a layout like any text. `bare` is the same drawing with
+    /// measured words of `WordFitLayout`, which publish a layout like any text. `bare` is the same drawing with
     /// every text empty. A text is looked at only where no other text's lines are (a hidden copy under a shown word
     /// would otherwise borrow its pixels); one with no such place left counts as shown, so a text buried under
     /// another is still reported. Rounds repeat, since setting a hidden copy aside frees the place of the next.

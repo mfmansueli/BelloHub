@@ -36,6 +36,9 @@ struct ProfessionalProfile: Identifiable, Hashable, Codable, Sendable {
     var professions: [ProfessionID]
     var clientTerm: ClientTerm
     var vocabulary: [VocabularyTerm]
+    /// The order of her service categories, on the app and the page (D182). A category missing from it goes after the
+    /// listed ones, in first-seen order (`ServiceCategoryBlocks`). Nil: first-seen order, as before.
+    var categoryOrder: [String]?
     var createdAt: Date
     var updatedAt: Date
 
@@ -53,6 +56,7 @@ struct ProfessionalProfile: Identifiable, Hashable, Codable, Sendable {
         professions: [ProfessionID] = [],
         clientTerm: ClientTerm = .client,
         vocabulary: [VocabularyTerm] = [],
+        categoryOrder: [String]? = nil,
         createdAt: Date,
         updatedAt: Date? = nil
     ) {
@@ -70,6 +74,7 @@ struct ProfessionalProfile: Identifiable, Hashable, Codable, Sendable {
         self.professions = professions
         self.clientTerm = clientTerm
         self.vocabulary = vocabulary
+        self.categoryOrder = categoryOrder
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
     }

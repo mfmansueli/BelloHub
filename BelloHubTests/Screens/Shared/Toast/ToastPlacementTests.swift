@@ -22,6 +22,17 @@ struct ToastPlacementTests {
         #expect(padding + 34 == 118)
     }
 
+    @Test("Over a floating dock it floats above the dock, not over its button")
+    func clearsTheDock() {
+        let padding = ToastPlacement.padding(safeArea: 34, inPresentation: false, dock: 150)
+        #expect(padding == 150 + ToastPlacement.dockGap)
+    }
+
+    @Test("A low dock keeps the usual place")
+    func lowDock() {
+        #expect(ToastPlacement.padding(safeArea: 34, inPresentation: false, dock: 40) + 34 == 96)
+    }
+
     @Test("Over the keyboard it sits right above it")
     func keyboard() {
         #expect(ToastPlacement.padding(safeArea: 336, inPresentation: false) == Spacing.md)

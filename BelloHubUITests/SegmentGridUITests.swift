@@ -69,7 +69,6 @@ final class SegmentGridUITests: XCTestCase {
 
     private static func name(_ form: XCUIApplication.SegmentedChoiceForm?) -> String {
         switch form {
-        case .segments: "segments"
         case let .grid(columns, rows): "grid-\(columns)x\(rows)"
         case .menu: "menu"
         case nil: "none"

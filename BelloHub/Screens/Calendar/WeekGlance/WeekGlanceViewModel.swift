@@ -125,7 +125,8 @@ final class WeekGlanceViewModel {
         guard let repository = vault.repository else { return VaultData() }
         var data = VaultData()
         data.services = try await repository.services()
-        data.shortestServiceMinutes = data.services.filter(\.isActive).map(\.durationMinutes).min() ?? 60
+        data.shortestServiceMinutes = data.services.filter(\.isActive)
+            .map(ServiceOptionRules.shortestMinutes).min() ?? 60
         data.clients = try await repository.allClients()
         let history = DateInterval(start: Date(timeIntervalSince1970: 0), end: end.addingTimeInterval(31_536_000))
         data.everyone = try await appointments.appointments(in: history)

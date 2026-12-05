@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// 1.4 Onb-3, "Your services". Six suggestions per profession, the ones usual in her business country, some already
-/// chosen: a tap chooses, the pencil edits name, time and price, and her own service is one sheet away (1.5). At least
-/// one is needed. Her own and the ones she edited that left the list come first, as hers.
+/// 1.4 Onb-3, "Your services". The suggestions of each profession usual in her business country, some already chosen,
+/// under the ready-made categories they land in (canvas servicos-2026-12, "Seus serviços, no começo"): a tap chooses,
+/// the pencil edits name, time and price, and her own service is one sheet away (1.5). At least one is needed. Her own
+/// and the ones she edited that left the list come first, as hers.
 struct ServicesStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @State private var sheet: ServiceSheetMode?
@@ -40,14 +41,30 @@ struct ServicesStepView: View {
 
     // MARK: - Sections
 
+    /// A profession: its name when she chose two or more, then its categories.
     private func section(_ group: OnboardingServiceGroup) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             if let title = group.title {
+                SectionHeader(
+                    title: Text(verbatim: title), placement: .inline,
+                    identifier: "onboarding.services.section.\(group.id)"
+                )
+            }
+            ForEach(group.categories) { category in
+                categoryBlock(category, in: group)
+            }
+        }
+    }
+
+    /// One category's rows, under its name when the profession has two or more.
+    private func categoryBlock(_ category: OnboardingServiceCategory, in group: OnboardingServiceGroup) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            if let title = category.title {
                 Text(verbatim: title).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                     .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("onboarding.services.section.\(group.id)")
+                    .accessibilityIdentifier("onboarding.services.category.\(group.id).\(category.id)")
             }
-            ForEach(group.rows) { row in
+            ForEach(category.rows) { row in
                 ServiceChoiceRow(
                     row: row, formatters: formatters, onToggle: { viewModel.toggleService(row) },
                     onEdit: { sheet = .edit(row) }

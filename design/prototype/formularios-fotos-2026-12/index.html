@@ -1,0 +1,210 @@
+<title>Fotos e arquivos nos formulários</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+:root{--bg:#F4F4F3;--card:#FFFFFF;--fg:#141414;--fg2:#5A5A58;--line:#DCDCD9;--accent:#BF3E0A;--soft:#FFF1E8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0E;--card:#1A1A1A;--fg:#F5F5F4;--fg2:#ABABA8;--line:#3A3A3A;--accent:#FF8A5C;--soft:#2A1A12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0E0E;--card:#1A1A1A;--fg:#F5F5F4;--fg2:#ABABA8;--line:#3A3A3A;--accent:#FF8A5C;--soft:#2A1A12;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 "DM Sans",system-ui,sans-serif;padding-block:32px 72px}
+main{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 38px/1.12 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}h2{font:600 27px/1.2 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+section{margin-top:56px}main p,main li{color:var(--fg2);max-width:68ch}main p{margin:0 0 14px}.lede{font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin:18px 0}.dec-box{border:2px solid var(--accent);background:var(--soft)}.box b{color:var(--fg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px 28px;align-items:start;margin-top:18px}
+figure{margin:0;min-width:0}figcaption{font-weight:700;font-size:16px;margin-bottom:10px;color:var(--fg)}figcaption span{display:block;font-weight:400;color:var(--fg2);font-size:14px;margin-top:2px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;min-width:560px;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}th{color:var(--fg2);font-weight:600}td:first-child{font-weight:600;color:var(--fg)}td{color:var(--fg2)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:16px}.flow div{flex:1 1 200px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.flow b{display:block;color:var(--fg)}.flow span{font-size:14px;color:var(--fg2)}.flow i{align-self:center;font-style:normal;color:var(--accent);font-size:22px}
+/* phones: always the light appearance */
+.ph{position:relative;background:#F4F4F3;color:#141414;border-radius:40px;border:1px solid var(--line);padding:22px 16px 24px;max-width:360px;overflow:hidden;box-sizing:border-box;color-scheme:light;font-family:"DM Sans",system-ui,sans-serif}
+.ph.tall{min-height:640px}.ph p{margin:0;color:inherit;max-width:none}
+.anav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.anav b{font-size:17px;flex:1;text-align:center;line-height:1.25}
+.circ,.pill{display:inline-grid;place-items:center;min-width:40px;height:40px;border-radius:20px;background:#fff;border:1px solid #DCDCD9;font-size:18px;box-sizing:border-box}.pill{font-size:15px;padding:0 14px;font-weight:600}.sp{width:40px}
+.ahdr{display:flex;justify-content:space-between;align-items:baseline;margin:18px 6px 6px;font-weight:700;font-size:15px}.ahdr em{font-style:normal;color:#5A5A58;font-weight:500;font-size:13px}
+.alist{background:#fff;border-radius:20px;overflow:hidden}.alist.gap{margin-top:14px}
+.arow{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:44px;position:relative;box-sizing:border-box}.arow:not(:last-child)::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:1px;background:#DCDCD9}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column}.tx b{font-weight:600;font-size:15px;line-height:1.3}.tx span{font-size:13px;color:#5A5A58;line-height:1.35}
+.it{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}.it svg{width:19px;height:19px}.it.q{background:#FBE4F0;color:#A1246B}.it.ph1{background:#EFE6FA;color:#6A35A0}.it.fl{background:#E1EBFB;color:#1F4FA3}
+.menu{margin-top:16px;background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.16);padding:8px}.mh{font-size:13px;color:#5A5A58!important;padding:4px 8px 6px}.mi{display:flex;gap:12px;align-items:center;padding:9px 8px;border-radius:12px}.mi:nth-child(3){background:#F3EEFB}
+.seg,.seg4{display:flex;background:#E6E6E4;border-radius:12px;padding:3px;font-size:14px;font-weight:600}.seg span,.seg4 span{flex:1;text-align:center;padding:8px 4px;border-radius:10px;color:#5A5A58}.seg .on,.seg4 .on{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(0,0,0,.12)}.seg4{font-size:12px;margin-bottom:4px}
+.step{border:1px solid #DCDCD9;border-radius:9px;padding:3px 10px;color:#141414;font-size:14px;white-space:nowrap}
+.sw{width:46px;height:28px;border-radius:14px;background:#D6D6D3;position:relative;flex:none}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}.sw.on{background:#2E8B57}.sw.on i{left:21px}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px}.chips2 span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid #A3A3A0}
+.foot{font-size:13px;color:#5A5A58!important;margin:12px 6px 0!important}
+.web{border-radius:28px}.wb{font-size:12px;color:#5A5A58;background:#E6E6E4;border-radius:10px;padding:6px 10px;margin:-6px 0 14px;text-align:center}
+.wt{font:600 24px/1.15 Fraunces,Georgia,serif}.ws{font-size:14px;color:#5A5A58!important;margin:4px 0 12px!important}
+.wq{background:#fff;border-radius:18px;padding:14px;margin-top:12px}.wq>b{display:block;font-size:16px}.wq>b i{font-style:normal;font-weight:500;font-size:13px;color:#5A5A58}.wq>span{display:block;font-size:14px;color:#5A5A58;margin-top:2px}.wq.dim{opacity:.6}
+.tip{font-size:13px;background:#F3EEFB;color:#4F247C!important;border-radius:10px;padding:8px 10px;margin-top:10px!important}
+.ths{display:flex;gap:8px;margin-top:10px}.th{flex:1;aspect-ratio:3/4;border-radius:12px;position:relative;display:grid;place-items:end center;overflow:hidden}.th em{font-style:normal;font-size:11px;font-weight:600;color:#141414;background:rgba(255,255,255,.85);border-radius:6px;padding:1px 6px;margin-bottom:6px}
+.th.add{background:#F4F4F3;border:1.5px dashed #8A8A87;place-items:center;color:#6A35A0;text-align:center}.th.add em{background:none;color:#4F247C;margin:0 4px}
+.ths.big .th{aspect-ratio:1}
+.cnt{font-size:12px;color:#5A5A58!important;margin-top:6px!important}
+.file{display:flex;gap:10px;align-items:center;background:#F4F4F3;border-radius:12px;padding:8px 10px;margin-top:10px}.rm{width:28px;height:28px;border-radius:50%;background:#E6E6E4;display:grid;place-items:center;color:#141414}
+.addf{display:flex;gap:6px;align-items:center;color:#BF3E0A;font-weight:600;font-size:14px;margin-top:10px;min-height:32px}.addf svg{width:18px;height:18px}
+.consent{display:flex;gap:12px;background:#fff;border:2px solid #141414;border-radius:16px;padding:14px;margin-top:14px}.consent p{font-size:14px;line-height:1.45}.cb{width:24px;height:24px;border-radius:7px;border:2px solid #8A8A87;flex:none;display:grid;place-items:center;box-sizing:border-box;margin-top:2px}.cb.on{background:#E84A10;border-color:#E84A10;color:#141414}
+.how{display:flex;gap:6px;align-items:center;font-size:13px;color:#BF3E0A!important;font-weight:600;margin:10px 4px 0!important}
+.send{margin-top:14px;background:#E84A10;color:#141414;font-weight:700;border-radius:14px;padding:14px;text-align:center}.sm{font-size:12px;color:#5A5A58!important;margin-top:10px!important}
+.meta{font-size:13px;color:#5A5A58!important;margin:-6px 6px 10px!important;text-align:center}
+.arow .tx span+b{font-size:15px}
+.auth{display:flex;gap:6px;align-items:center;font-size:13px;color:#1E6B3A!important;margin:14px 6px 0!important;font-weight:600}
+.badge{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:#4F247C!important;margin:8px 4px 0!important}.badge svg{width:15px;height:15px}
+.cv{color:#8A8A87;display:grid}
+.tl{display:flex;gap:10px;background:#fff;border-radius:18px;padding:12px}.tl .d{font-size:20px;font-weight:600;text-align:center;line-height:1}.tl .d em{display:block;font-style:normal;font-size:12px;color:#5A5A58;font-weight:400}.tl .dot{width:10px;height:10px;border-radius:50%;background:#FF8FC0;margin-top:5px;flex:none}
+.mini3{display:flex;gap:6px;margin-top:6px}.mini3 .th{flex:none;width:44px;aspect-ratio:1;border-radius:8px}
+.pt{position:relative;flex:1;aspect-ratio:3/4;border-radius:12px;overflow:hidden}.pt em{position:absolute;left:6px;font-style:normal;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px}.pt .pk{top:6px;background:rgba(20,20,20,.72);color:#fff}.pt .pc{bottom:6px;background:#EFE6FA;color:#4F247C}
+.pts{display:flex;gap:8px;margin-top:10px}
+.fch{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.fch span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid #A3A3A0;background:#fff}.fch .on{background:#FFE3D3;border-color:#BF3E0A}.fch .cl{color:#4F247C;border-color:#6A35A0}
+.vcard{background:#fff;border-radius:18px;padding:12px;margin-top:12px}.vh{display:flex;align-items:center;gap:8px}.vf{font-size:12px;color:#4F247C!important;margin-top:8px!important;font-weight:600}
+.tags{display:flex!important;gap:6px;margin-top:4px}.tags em{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px}.tc{background:#EFE6FA;color:#4F247C}.tn{background:#FFE3D3;color:#8A2A06}
+.it.rs{background:#ECECEA;color:#4A4A48}
+.tlist{background:#fff;border-radius:18px;padding:4px 12px;margin-top:12px}.tl2{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #DCDCD9}.tl2:last-child{border-bottom:0}.tl2 .d{font-size:20px;font-weight:600;text-align:center;line-height:1;min-width:34px}.tl2 .d em{display:block;font-style:normal;font-size:12px;color:#5A5A58;font-weight:400}.tl2 .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}.dot.b{background:#1F4FA3}.dot.p{background:#A1246B}.dot.o{background:#E84A10}
+.fmini{width:44px;height:44px;border-radius:8px;background:#E1EBFB;color:#1F4FA3;display:grid;place-items:center}
+</style>
+<main>
+<h1>Fotos e arquivos nos formulários</h1>
+<p class="lede">Hoje o formulário só faz perguntas. A proposta: além de perguntas, ela pode pedir <b>fotos</b> e <b>arquivos</b> (exames, laudos, receitas). A cliente manda pelo celular, de onde estiver. Tudo chega lacrado e entra sozinho no lugar certo da ficha: as fotos com o propósito escolhido (Antes, Evolução ou Depois) e os arquivos em Documentos.</p>
+<div class="box dec-box"><p><b>O que preciso de você:</b> aprovar as três peças (pedido de fotos, pedido de arquivos e a caixa de autorização) e o texto da autorização. Os limites da tabela no fim já estão decididos; mudo se você quiser.</p></div>
+
+<section><h2>1. Ela monta o formulário</h2>
+<p>No criador de formulários, o botão "Adicionar" passa a ter três escolhas. Os pedidos ficam na mesma lista das perguntas e podem ser arrastados como elas.</p>
+<div class="cols">
+<figure><figcaption>Adicionar: pergunta, fotos ou arquivos<span>Cada tipo com a cor da sua área: perguntas em rosa (formulários), fotos em lilás (clientes), arquivos em azul.</span></figcaption><div class="ph tall"><div class="anav"><span class="circ">‹</span><b>Antes da harmonização</b><span class="pill">Salvar</span></div>
+<div class="ahdr">Perguntas e pedidos</div>
+<div class="alist">
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></span><span class="tx"><b>Você já fez algum procedimento no rosto?</b><span>Sim ou não</span></span></div>
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></span><span class="tx"><b>Tem alergia a algum produto?</b><span>Texto</span></span></div>
+<div class="arow"><span class="it ph1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></span><span class="tx"><b>Fotos do rosto</b><span>Pedido de fotos · Antes · 3 fotos</span></span></div>
+<div class="arow"><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg></span><span class="tx"><b>Exames recentes</b><span>Pedido de arquivos · até 2 · opcional</span></span></div>
+</div>
+<div class="menu"><p class="mh">Adicionar</p>
+<div class="mi"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></span><span class="tx"><b>Pergunta</b><span>Texto, número, escolha, sim ou não</span></span></div>
+<div class="mi"><span class="it ph1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></span><span class="tx"><b>Pedido de fotos</b><span>A cliente tira ou escolhe as fotos</span></span></div>
+<div class="mi"><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg></span><span class="tx"><b>Pedido de arquivos</b><span>Exames, laudos, receitas: PDF ou imagem</span></span></div>
+</div></div></figure>
+<figure><figcaption>Pedido de fotos<span>O que fotografar, para que servem (as três opções que o app já usa), quantas e se é obrigatório.</span></figcaption><div class="ph "><div class="anav"><span class="circ">✕</span><b>Pedido de fotos</b><span class="pill">OK</span></div>
+<div class="ahdr">O que fotografar</div>
+<div class="alist"><div class="arow field"><span class="tx"><b>Fotos do rosto</b><span>Frente e os dois perfis, com luz do dia e sem maquiagem.</span></span></div></div>
+<div class="ahdr">Para que servem <em>entram no app assim</em></div>
+<div class="seg"><span class="on">Antes</span><span>Evolução</span><span>Depois</span></div>
+<div class="alist gap">
+<div class="arow"><span class="tx"><b>Quantas fotos</b></span><span class="step">− 3 +</span></div>
+<div class="arow"><span class="tx"><b>Obrigatório</b></span><span class="sw on"><i></i></span></div>
+<div class="arow"><span class="tx"><b>Mostrar dicas para a foto</b><span>Luz do dia, sem filtro, a área inteira</span></span><span class="sw on"><i></i></span></div>
+</div>
+<p class="foot">As fotos chegam na ficha como fotos de "Antes". Se o formulário foi enviado para um atendimento, entram nesse atendimento.</p></div></figure>
+<figure><figcaption>Pedido de arquivos<span>Que arquivo pedir, quantos, e se é obrigatório. Aceita PDF e foto.</span></figcaption><div class="ph "><div class="anav"><span class="circ">✕</span><b>Pedido de arquivos</b><span class="pill">OK</span></div>
+<div class="ahdr">Que arquivo pedir</div>
+<div class="alist"><div class="arow field"><span class="tx"><b>Exames recentes</b><span>Hemograma dos últimos 3 meses, se tiver.</span></span></div></div>
+<div class="alist gap">
+<div class="arow"><span class="tx"><b>Quantos arquivos</b><span>Até 3</span></span><span class="step">− 2 +</span></div>
+<div class="arow"><span class="tx"><b>Obrigatório</b></span><span class="sw"><i></i></span></div>
+</div>
+<div class="ahdr">Aceita</div>
+<div class="chips2"><span>PDF</span><span>Foto (JPG, PNG, HEIC)</span></div>
+<p class="foot">Até 10 MB cada. Os arquivos chegam em Documentos, na ficha da cliente, com o nome do formulário.</p></div></figure>
+</div></section>
+
+<section><h2>2. A cliente responde no celular</h2>
+<p>Ela abre o link, como já faz hoje com os formulários. Tira a foto na hora ou escolhe da galeria. Quando o formulário pede fotos ou arquivos, aparece a caixa de autorização antes do botão Enviar.</p>
+<div class="cols">
+<figure><figcaption>Fotos e arquivos no formulário<span>A dica da foto aparece se ela ligou "Mostrar dicas". O contador diz quantas faltam.</span></figcaption><div class="ph web"><div class="wb">bellohub.app/maria/f/…</div>
+<p class="wt">Antes da harmonização</p><p class="ws">Maria Silva pediu para você preencher antes do seu atendimento.</p>
+<div class="wq"><b>Fotos do rosto</b><span>Frente e os dois perfis, com luz do dia e sem maquiagem.</span>
+<p class="tip">Dica: perto de uma janela, sem filtro, mostrando a área inteira.</p>
+<div class="ths"><span class="th" style="background:linear-gradient(150deg,hsl(20,45%,82%),hsl(40,40%,66%))"><em>Frente</em></span><span class="th" style="background:linear-gradient(150deg,hsl(330,45%,82%),hsl(350,40%,66%))"><em>Perfil</em></span><span class="th add"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg><em>Tirar ou escolher</em></span></div>
+<p class="cnt">2 de 3 fotos</p></div>
+<div class="wq"><b>Exames recentes <i>opcional</i></b><span>Hemograma dos últimos 3 meses, se tiver.</span>
+<div class="file"><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>hemograma-nov.pdf</b><span>820 KB</span></span><span class="rm"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span></div>
+<div class="addf"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg> Adicionar arquivo</div></div>
+</div></figure>
+<figure><figcaption>A autorização antes de enviar<span>Desmarcada no começo. Sem ela, não envia.</span></figcaption><div class="ph web"><div class="wb">bellohub.app/maria/f/…</div>
+<div class="wq dim"><b>Exames recentes <i>opcional</i></b><div class="file"><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>hemograma-nov.pdf</b><span>820 KB</span></span></div></div>
+<div class="consent"><span class="cb on"><svg viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.5l4 4 9-9"/></svg></span><p>Autorizo enviar estas fotos e arquivos para <b>Maria Silva</b>, para acompanhar meu atendimento. Eles vão lacrados: o Bello Hub não abre, não vê e não guarda o conteúdo, e não responde por ele. Ficam guardados com Maria, no iPhone dela, e ela cuida deles.</p></div>
+<p class="how"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> Como seus arquivos são protegidos</p>
+<div class="send">Enviar</div>
+<p class="sm">Sem marcar a autorização, o botão Enviar fica desligado. Se o formulário não pede fotos nem arquivos, a caixa não aparece.</p>
+</div></figure>
+</div></section>
+
+<section><h2>3. Como viaja</h2>
+<p>O mesmo caminho fechado que o app já usa para a ficha de saúde e para a foto da cliente:</p>
+<div class="flow">
+<div><b>1. Celular da cliente</b><span>Diminui as fotos, apaga a localização e lacra tudo com a chave da profissional.</span></div>
+<i>→</i>
+<div><b>2. Servidor do Bello Hub</b><span>Só guarda o envelope fechado. Não consegue abrir. Apaga quando o iPhone recebe, ou em 30 dias.</span></div>
+<i>→</i>
+<div><b>3. iPhone da profissional</b><span>Abre o envelope e guarda na ficha: respostas, fotos com o propósito, arquivos.</span></div>
+<i>→</i>
+<div><b>4. iCloud dela</b><span>Uma cópia, também fechada pelo app. Nem a Apple abre.</span></div>
+</div>
+</section>
+
+<section><h2>4. Onde chega no app</h2>
+<p>Cada coisa vai para a sua aba, como o resto da ficha. Nenhuma seção nova: uma marca <b>"Da cliente"</b> mostra o que ela mandou.</p>
+<div class="cols">
+<figure><figcaption>A resposta<span>Perguntas, fotos e arquivos juntos, e quando a cliente autorizou.</span></figcaption><div class="ph "><div class="anav"><span class="circ">‹</span><b>Antes da harmonização</b><span class="sp"></span></div>
+<p class="meta">Ana Costa · respondeu hoje, 14:02</p>
+<div class="alist">
+<div class="arow"><span class="tx"><span>Você já fez algum procedimento no rosto?</span><b>Não</b></span></div>
+<div class="arow"><span class="tx"><span>Tem alergia a algum produto?</span><b>Látex</b></span></div>
+</div>
+<div class="ahdr">Fotos do rosto <em>Antes · 3</em></div>
+<div class="ths big"><span class="th" style="background:linear-gradient(150deg,hsl(20,45%,82%),hsl(40,40%,66%))"><em></em></span><span class="th" style="background:linear-gradient(150deg,hsl(330,45%,82%),hsl(350,40%,66%))"><em></em></span><span class="th" style="background:linear-gradient(150deg,hsl(280,45%,82%),hsl(300,40%,66%))"><em></em></span></div>
+<div class="ahdr">Exames recentes</div>
+<div class="alist"><div class="arow"><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>hemograma-nov.pdf</b><span>Abrir</span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div></div>
+<p class="auth"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> Autorizado por Ana em 5 dez., 14:02</p></div></figure>
+<figure><figcaption>Aba Fotos<span>As fotos entram no atendimento a que pertencem, com o tipo (Antes) e a marca "Da cliente". Sem filtro novo: a marca basta.</span></figcaption><div class="ph "><div class="anav"><span class="circ">‹</span><b>Ana Costa</b><span class="sp"></span></div><div class="seg4"><span>Histórico</span><span class="on">Fotos</span><span>Informações</span><span>Documentos</span></div>
+<div class="fch"><span class="on">Todas</span><span>Antes</span><span>Depois</span><span>Evolução</span></div>
+<div class="vcard"><div class="vh"><span class="tx"><b>Harmonização facial</b><span>10 de dez. · agendado</span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div>
+<div class="pts"><span class="pt" style="background:linear-gradient(150deg,hsl(20,45%,82%),hsl(40,40%,64%))"><em class="pk">Antes</em><em class="pc">Da cliente</em></span><span class="pt" style="background:linear-gradient(150deg,hsl(330,45%,82%),hsl(350,40%,64%))"><em class="pk">Antes</em><em class="pc">Da cliente</em></span><span class="pt" style="background:linear-gradient(150deg,hsl(280,45%,82%),hsl(300,40%,64%))"><em class="pk">Antes</em><em class="pc">Da cliente</em></span></div>
+<p class="vf">Enviadas por Ana no formulário "Antes da harmonização", 5 dez.</p></div>
+<div class="vcard"><div class="vh"><span class="tx"><b>Limpeza de pele</b><span>2 de dez.</span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div>
+<div class="pts"><span class="pt" style="background:linear-gradient(150deg,hsl(30,45%,82%),hsl(50,40%,64%))"><em class="pk">Antes</em></span><span class="pt" style="background:linear-gradient(150deg,hsl(35,45%,82%),hsl(55,40%,64%))"><em class="pk">Depois</em></span></div></div></div></figure>
+<figure><figcaption>Aba Documentos<span>O arquivo chega em "Para ver", com a marca "Da cliente". Depois de aberto, desce para "Guardados".</span></figcaption><div class="ph "><div class="anav"><span class="circ">‹</span><b>Ana Costa</b><span class="sp"></span></div><div class="seg4"><span>Histórico</span><span>Fotos</span><span>Informações</span><span class="on">Documentos</span></div>
+<div class="ahdr">Para ver</div>
+<div class="alist">
+<div class="arow"><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>hemograma-nov.pdf</b><span>Exames recentes · 820 KB</span><span class="tags"><em class="tc">Da cliente</em><em class="tn">Novo</em></span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div>
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Antes da harmonização</b><span>Respondido hoje · 3 fotos · 1 arquivo</span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div>
+</div>
+<div class="ahdr">Guardados</div>
+<div class="alist">
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Ficha de saúde</b><span>Respondida em 2 dez.</span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div>
+<div class="arow"><span class="it rs"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Termo de consentimento</b><span>Assinado em 2 dez.</span></span><span class="cv"><svg viewBox="0 0 8 14" width="8" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6-6 6"/></svg></span></div>
+</div></div></figure>
+<figure><figcaption>Aba Histórico<span>Uma linha só para a resposta, com as fotos e o arquivo que vieram com ela.</span></figcaption><div class="ph "><div class="anav"><span class="circ">‹</span><b>Ana Costa</b><span class="sp"></span></div><div class="seg4"><span class="on">Histórico</span><span>Fotos</span><span>Informações</span><span>Documentos</span></div>
+<div class="tlist">
+<div class="tl2"><span class="d">10<em>dez.</em></span><span class="dot b"></span><span class="tx"><b>Harmonização facial</b><span>Agendado · 14:00</span></span></div>
+<div class="tl2"><span class="d">5<em>dez.</em></span><span class="dot p"></span><span class="tx"><b>Antes da harmonização</b><span>Respondido · 3 fotos · 1 arquivo</span><span class="mini3"><span class="th" style="background:linear-gradient(150deg,hsl(20,45%,82%),hsl(40,40%,66%))"><em></em></span><span class="th" style="background:linear-gradient(150deg,hsl(330,45%,82%),hsl(350,40%,66%))"><em></em></span><span class="th" style="background:linear-gradient(150deg,hsl(280,45%,82%),hsl(300,40%,66%))"><em></em></span><span class="fmini"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span></span></span></div>
+<div class="tl2"><span class="d">2<em>dez.</em></span><span class="dot o"></span><span class="tx"><b>Limpeza de pele</b><span>Atendimento · 2 fotos</span></span></div>
+</div></div></figure>
+</div>
+<div class="box dec-box"><p><b>Seções novas ou marca? Recomendo a marca.</b></p>
+<p>Com a marca, as fotos ficam junto do atendimento, ao lado das que ela mesma tira, e a comparação de antes e depois continua funcionando. Uma seção nova a cada envio separaria as fotos do mesmo atendimento em dois lugares.</p></div>
+<ul>
+<li><b>Ligado a um atendimento:</b> se ela mandou o formulário a partir de um agendamento, as fotos entram nesse atendimento. Se não, ficam no cartão "Fotos sem atendimento", que já existe, para ela organizar.</li>
+<li><b>Comparar antes e depois:</b> as fotos da cliente entram na comparação como as outras, com a marca, porque a luz e o enquadramento são outros.</li>
+<li><b>Exportar e apagar:</b> fotos e arquivos entram na exportação da ficha e somem quando ela apaga a cliente.</li>
+</ul></section>
+
+<section><h2>5. O texto da autorização (rascunho)</h2>
+<div class="box"><p><b>Autorizo enviar estas fotos e arquivos para Maria Silva, para acompanhar meu atendimento. Eles vão lacrados: o Bello Hub não abre, não vê e não guarda o conteúdo, e não responde por ele. Ficam guardados com Maria, no iPhone dela, e ela cuida deles.</b></p>
+<p>Abaixo, o link "Como seus arquivos são protegidos" abre a parte da política de privacidade que explica o caminho fechado.</p></div>
+<ul>
+<li><b>Por que essas palavras:</b> dizem quem guarda e quem cuida. As leis de dados (LGPD, GDPR) pedem que a pessoa autorize de forma clara e saiba para que serve, ainda mais com exames, que são dados de saúde.</li>
+<li><b>O app guarda a prova:</b> a resposta registra que a cliente marcou a caixa, com data, hora e a versão do texto.</li>
+<li><b>Antes de publicar:</b> o texto final passa pelo redator e pela tradução nas 14 línguas, e a política de privacidade ganha um parágrafo sobre fotos e arquivos enviados pela cliente.</li>
+</ul></section>
+
+<section><h2>6. Regras e limites</h2>
+<div class="tbl"><table><thead><tr><th>O quê</th><th>Regra</th></tr></thead><tbody>
+<tr><td>Fotos por pedido</td><td>1 a 4. A foto é diminuída no celular da cliente (até 2048 px) e perde a localização antes de sair.</td></tr>
+<tr><td>Arquivos por pedido</td><td>1 a 3, em PDF ou foto (JPG, PNG, HEIC), até 10 MB cada.</td></tr>
+<tr><td>Por formulário</td><td>Até 10 fotos e arquivos no total.</td></tr>
+<tr><td>Se a conexão cair</td><td>Cada foto e arquivo segue em um envelope próprio. O que já foi não volta. A resposta só aparece no app quando tudo chegou; se faltar algo, ela vê "1 arquivo não chegou".</td></tr>
+<tr><td>Aviso no celular dela</td><td>"Uma cliente respondeu um formulário", sem nome, como hoje.</td></tr>
+<tr><td>Plano</td><td>Faz parte do Pro, como os formulários.</td></tr>
+<tr><td>O que o app não faz</td><td>Não lê exames e não avalia fotos. Só guarda e organiza, como em toda a ficha.</td></tr>
+<tr><td>Abuso</td><td>O servidor limita quantos envios um link aceita, junto com a correção de segurança já planejada para a caixa de entrada (SEC-09).</td></tr>
+</tbody></table></div>
+</section>
+</main>

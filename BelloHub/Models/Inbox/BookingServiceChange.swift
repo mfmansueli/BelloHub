@@ -19,6 +19,8 @@ struct BookingServiceChange: Hashable, Codable, Sendable {
     let serviceName: String
     let serviceId: String?
     let serviceMinutes: Int
+    /// D183: the new service's options, adding up to `serviceMinutes`; nil (also in older queued changes) for none.
+    let serviceOptions: [ServiceOptionPayload]?
     let addOns: [AddOn]
     let guestCount: Int
     let timing: VisitTiming?
@@ -30,9 +32,10 @@ struct BookingServiceChange: Hashable, Codable, Sendable {
         guard let bookingID = appointment.bookingID,
               let minutes = Self.serviceMinutes(of: appointment), minutes >= 5 else { return nil }
         bookingId = bookingID
-        serviceName = appointment.serviceName
+        serviceName = String(appointment.serviceName.prefix(400))
         serviceId = appointment.serviceID?.uuidString.lowercased()
         serviceMinutes = minutes
+        serviceOptions = ServiceOptionPayload.payloads(of: appointment, serviceMinutes: minutes)
         addOns = appointment.addOns.map {
             AddOn(id: $0.addOnID.uuidString.lowercased(), name: $0.name, minutes: $0.minutes)
         }

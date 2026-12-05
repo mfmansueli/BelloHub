@@ -11,7 +11,7 @@ import SwiftUI
 /// the grid to one column: no word is ever broken in the middle (ROW-1).
 ///
 /// The first child is the visible label; the rest are hidden one-line copies of each word (give them `.hidden()`),
-/// measured like `SegmentFitLayout` measures its words.
+/// measured by `sizeThatFits` below.
 struct WordFitLayout: Layout {
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         guard let label = subviews.first else { return .zero }

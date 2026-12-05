@@ -34,8 +34,9 @@ enum ServiceRules {
 
     /// Whether `raw` can be the name of a service. Names are unique ignoring case and accents; `id` is the service
     /// being edited, whose own name does not count as taken.
+    /// A package takes its service's name, so packages do not count here (D184).
     static func nameCheck(_ raw: String, among services: [Service], editing id: UUID? = nil) -> CatalogNameCheck {
-        CatalogNameRules.check(raw, among: services.filter { $0.id != id }.map(\.name))
+        CatalogNameRules.check(raw, among: services.filter { $0.id != id && !$0.isPackage }.map(\.name))
     }
 
     /// Everything wrong with the draft, in the order the form shows it. Empty means it can be saved.
@@ -49,7 +50,8 @@ enum ServiceRules {
         case .tooLong: found.append(.nameTooLong)
         case .duplicate: found.append(.nameTaken)
         }
-        if PriceInput(draft.priceText, locale: locale).isInvalid { found.append(.priceInvalid) }
+        // With options the price field is hidden (D183): each option has its own.
+        if draft.options.isEmpty, PriceInput(draft.priceText, locale: locale).isInvalid { found.append(.priceInvalid) }
         if let timing = timing(for: draft), !timing.processingFits(visibleMinutes: draft.minutes) {
             found.append(.processingDoesNotFit)
         }
@@ -67,12 +69,16 @@ enum ServiceRules {
         guard issues(in: draft, among: services, editing: existing?.id, locale: locale).isEmpty,
               let name = nameCheck(draft.name, among: services, editing: existing?.id).acceptedName else { return nil }
         let aftercare = draft.aftercareText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let options = PositionRules.renumbered(draft.options)
         return Service(
             id: existing?.id ?? makeID(),
             name: name,
             category: OnboardingRules.cleaned(draft.category),
-            durationMinutes: draft.minutes,
-            priceAmount: PriceInput(draft.priceText, locale: locale).amount,
+            // With options her length and price are the options' (D183); the service keeps the shortest and the
+            // lowest, so anything that reads only these fields still reads sense.
+            durationMinutes: options.map(\.minutes).min() ?? draft.minutes,
+            priceAmount: options.isEmpty ? PriceInput(draft.priceText, locale: locale).amount
+                : options.compactMap(\.priceAmount).min(),
             priceDisplay: draft.priceDisplay,
             followUpWeeks: draft.followUpWeeks,
             remindBeforeAfterPhotos: draft.remindsPhotos,
@@ -82,8 +88,19 @@ enum ServiceRules {
             contraindications: unique(draft.contraindications),
             requiresPatchTest: draft.requiresPatchTest,
             patchTestHoursBefore: draft.patchTestHoursBefore,
-            timing: timing(for: draft)
+            timing: timing(for: draft),
+            options: options.isEmpty ? nil : options,
+            optionChoice: options.isEmpty ? nil : draft.optionChoice
         )
+    }
+
+    /// The draft after its options changed: the length the form keeps for the time around the visit becomes the
+    /// shortest option (D183), and processing moves to fit it.
+    static func fittingOptions(_ draft: ServiceDraft) -> ServiceDraft {
+        guard let shortest = draft.options.map(\.minutes).min() else { return draft }
+        var fitted = draft
+        fitted.minutes = shortest
+        return fittingProcessing(fitted)
     }
 
     // MARK: - Time around the visit (D56)
@@ -146,7 +163,7 @@ enum ServiceRules {
     /// the same one ignoring case and accents ("facial" and "Facial").
     static func categories(among services: [Service], including current: String = "") -> [String] {
         var seen: Set<String> = []
-        return (services.sorted { $0.position < $1.position }.map(\.category) + [current])
+        return (services.filter { !$0.isPackage }.sorted { $0.position < $1.position }.map(\.category) + [current])
             .map { OnboardingRules.cleaned($0) }
             .filter { !$0.isEmpty && seen.insert(OnboardingRules.comparisonKey($0)).inserted }
     }

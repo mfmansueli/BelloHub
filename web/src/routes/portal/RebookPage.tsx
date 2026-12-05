@@ -13,6 +13,8 @@ import { TokenLayout } from '../../app/TokenLayout';
 import { useFormatter } from '../../app/context';
 import { newIdempotencyKey } from '../../app/booking/machine';
 import { currentRebookMinutes, rebookOfferState, type RebookOfferState } from '../../app/booking/rebookOffer';
+import { selectedOptions } from '../../app/booking/serviceOptions';
+import { composedName } from '../../app/booking/summary';
 import { loadPublicPage } from '../../app/pageData';
 import { manageRoute, routePath, type Route } from '../../app/router';
 import { groupByDay } from '../../app/booking/slotDays';
@@ -30,6 +32,7 @@ interface RebookInfo {
   readonly professional: ProfessionalLite;
   readonly firstName: string | undefined;
   readonly service: { readonly id: string; readonly name: string; readonly durationMinutes: number };
+  readonly optionIds: readonly string[];
   readonly addOnIds: readonly string[];
   readonly guests: number;
   readonly offerState: RebookOfferState;
@@ -48,16 +51,18 @@ export function RebookPage({ token, kind }: { token: string; kind: 'manage' | 'p
           if (portal.rebook === undefined) throw new ApiError('notFound');
           const profile = await loadPublicPage(portal.slug);
           const service = profile.services.find((candidate) => candidate.id === portal.rebook?.serviceId);
+          const choice = { serviceId: portal.rebook.serviceId, optionIds: portal.rebook.optionIds ?? [], addOnIds: portal.rebook.addOnIds };
           return {
             professional: portal.professional,
             firstName: portal.clientFirstName,
             service: service === undefined
               ? { id: portal.rebook.serviceId, name: '', durationMinutes: 0 }
-              : { id: service.id, name: service.name,
-                durationMinutes: currentRebookMinutes(profile, service.id, portal.rebook.addOnIds, 0) ?? 0 },
-            addOnIds: portal.rebook.addOnIds,
+              : { id: service.id, name: composedName(service, selectedOptions(service, choice.optionIds)),
+                durationMinutes: currentRebookMinutes(profile, choice, 0) ?? 0 },
+            optionIds: choice.optionIds,
+            addOnIds: choice.addOnIds,
             guests: 0,
-            offerState: rebookOfferState(profile, portal.rebook.serviceId, portal.rebook.addOnIds, 0),
+            offerState: rebookOfferState(profile, choice, 0),
             recommendedDate: portal.next?.recommendedDate,
             back: `/p/${token}`,
           };
@@ -65,15 +70,16 @@ export function RebookPage({ token, kind }: { token: string; kind: 'manage' | 'p
         const booking = await api.getBooking(token);
         const profile = await loadPublicPage(booking.professional.slug);
         const addOnIds = booking.addOns.map((addOn) => addOn.id);
+        const choice = { serviceId: booking.service.id, optionIds: (booking.serviceOptions ?? []).map((option) => option.id), addOnIds };
         return {
           professional: booking.professional,
           firstName: booking.client.firstName,
           service: { id: booking.service.id, name: booking.service.name,
-            durationMinutes: currentRebookMinutes(profile, booking.service.id, addOnIds, booking.guestCount)
-              ?? booking.durationMinutes },
+            durationMinutes: currentRebookMinutes(profile, choice, booking.guestCount) ?? booking.durationMinutes },
+          optionIds: choice.optionIds,
           addOnIds,
           guests: booking.guestCount,
-          offerState: rebookOfferState(profile, booking.service.id, addOnIds, booking.guestCount),
+          offerState: rebookOfferState(profile, choice, booking.guestCount),
           recommendedDate: undefined,
           back: manageRoute(token),
         };
@@ -106,13 +112,15 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
   const [result, setResult] = useState<BookingOutcome | null>(null);
   // One key per time she picks: a retry of the same request reuses it, a different time is a new attempt.
   const idempotencyKey = useMemo(() => newIdempotencyKey(), [pick]);
+  // D183: the same options again, sent only for a service that has them.
+  const optionField = info.optionIds.length === 0 ? {} : { optionIds: info.optionIds };
 
   useEffect(() => {
     if (info.offerState !== 'ready') return;
     let current = true;
     setLoad({ status: 'loading' });
     api
-      .getSlots({ slug: pro.slug, serviceId: info.service.id, addOnIds: info.addOnIds, guests: info.guests, from: today, to: lastDay })
+      .getSlots({ slug: pro.slug, serviceId: info.service.id, ...optionField, addOnIds: info.addOnIds, guests: info.guests, from: today, to: lastDay })
       .then(
         (response) => {
           if (!current) return;
@@ -160,7 +168,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
     setBusy(true);
     setFailure(null);
     try {
-      const response = await api.rebook({ token, serviceId: info.service.id, addOnIds: info.addOnIds, startsAt: pick, idempotencyKey });
+      const response = await api.rebook({ token, serviceId: info.service.id, ...optionField, addOnIds: info.addOnIds, startsAt: pick, idempotencyKey });
       if (response.status === 'slotTaken') {
         setPick(null);
         setAttempt((value) => value + 1);

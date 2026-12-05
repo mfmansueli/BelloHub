@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// The profession cards (D115): one tile card per profession, with its icon, in two columns while every word of
-/// every name fits a column (`FittingGrid` + `WordFitLayout`), so the nine fit one iPhone screen at the default text
-/// size; one column when a word cannot fit. The setup's step and Account, Profession share it.
+/// every name fits a column (`FittingGrid` + `WordFitLayout`); one column when a word cannot fit. With thirteen
+/// professions (D181) the grid scrolls on a small iPhone. The setup's step and Account, Profession share it.
 struct ProfessionChoiceGrid: View {
     let entries: [ProfessionEntry]
     let isSelected: (ProfessionID) -> Bool

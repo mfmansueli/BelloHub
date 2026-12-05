@@ -22,6 +22,7 @@ export const getHold = defineUseCase({
     if (ms(hold.data.expiresAt) <= deps.now()) throw new AppError('TOKEN_EXPIRED');
     return {
       serviceId: hold.data.serviceId,
+      ...(hold.data.optionIds && hold.data.optionIds.length > 0 ? { optionIds: hold.data.optionIds } : {}),
       addOnIds: hold.data.addOnIds,
       guests: hold.data.guests,
       startsAt: iso(ms(hold.data.startsAt)),

@@ -195,7 +195,8 @@ test('WB-05 approval', async ({ page, slugFor }) => {
 
 test('WB-06 paused for this client', async ({ page, mock, slugFor }) => {
   const slug = slugFor('maria-noshow');
-  const device = await mock.seedDevice(slug, DEFAULTS.email, '+5511900000002');
+  // A number the fixture pauses online ('pauseOnline'), as the paused-gate e2e uses.
+  const device = await mock.seedDevice(slug, DEFAULTS.email, '+551131234567');
   await page.context().addInitScript(
     ([key, value]) => {
       window.localStorage.setItem(key ?? '', value ?? '');

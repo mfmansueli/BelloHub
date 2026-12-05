@@ -4,9 +4,22 @@
  "professions": [
   {
    "id": "esthetician",
-   "name": "Esthetician",
-   "plural": "estheticians",
-   "serviceCategory": "Facial",
+   "name": "Beauty therapist",
+   "plural": "beauty therapists",
+   "categories": [
+    {
+     "key": "face",
+     "name": "Face"
+    },
+    {
+     "key": "body",
+     "name": "Body"
+    },
+    {
+     "key": "hairRemoval",
+     "name": "Hair removal"
+    }
+   ],
    "tags": [
     {
      "key": "esthetician.vip",
@@ -210,7 +223,24 @@
    "id": "hair",
    "name": "Hair stylist",
    "plural": "hair stylists",
-   "serviceCategory": "Hair",
+   "categories": [
+    {
+     "key": "cut",
+     "name": "Cut"
+    },
+    {
+     "key": "color",
+     "name": "Colour"
+    },
+    {
+     "key": "treatment",
+     "name": "Treatment"
+    },
+    {
+     "key": "styling",
+     "name": "Blow-dry and styling"
+    }
+   ],
    "tags": [
     {
      "key": "hair.vip",
@@ -430,9 +460,18 @@
   },
   {
    "id": "lash",
-   "name": "Lash artist",
-   "plural": "lash artists",
-   "serviceCategory": "Lashes",
+   "name": "Lash and brow artist",
+   "plural": "lash and brow artists",
+   "categories": [
+    {
+     "key": "lashes",
+     "name": "Lashes"
+    },
+    {
+     "key": "brows",
+     "name": "Brows"
+    }
+   ],
    "tags": [
     {
      "key": "lash.vip",
@@ -644,7 +683,16 @@
    "id": "nail",
    "name": "Nail artist",
    "plural": "nail artists",
-   "serviceCategory": "Nails",
+   "categories": [
+    {
+     "key": "handsFeet",
+     "name": "Hands and feet"
+    },
+    {
+     "key": "extensions",
+     "name": "Extensions"
+    }
+   ],
    "tags": [
     {
      "key": "nail.vip",
@@ -831,7 +879,20 @@
    "id": "makeup",
    "name": "Makeup artist",
    "plural": "makeup artists",
-   "serviceCategory": "Make-up",
+   "categories": [
+    {
+     "key": "makeup",
+     "name": "Make-up"
+    },
+    {
+     "key": "bridal",
+     "name": "Bridal and occasions"
+    },
+    {
+     "key": "lessons",
+     "name": "Lessons"
+    }
+   ],
    "tags": [
     {
      "key": "makeup.vip",
@@ -1013,9 +1074,18 @@
   },
   {
    "id": "tattoo",
-   "name": "Tattoo / PMU",
+   "name": "Tattoo and PMU artist",
    "plural": "tattoo and PMU artists",
-   "serviceCategory": "Tattoo and PMU",
+   "categories": [
+    {
+     "key": "pmu",
+     "name": "Permanent make-up"
+    },
+    {
+     "key": "tattoo",
+     "name": "Tattoo"
+    }
+   ],
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1224,7 +1294,16 @@
    "id": "barber",
    "name": "Barber",
    "plural": "barbers",
-   "serviceCategory": "Barber",
+   "categories": [
+    {
+     "key": "hair",
+     "name": "Hair"
+    },
+    {
+     "key": "beard",
+     "name": "Beard"
+    }
+   ],
    "tags": [
     {
      "key": "barber.vip",
@@ -1409,9 +1488,22 @@
   },
   {
    "id": "massage",
-   "name": "Massage / Wellness",
-   "plural": "massage and wellness therapists",
-   "serviceCategory": "Massage",
+   "name": "Massage therapist",
+   "plural": "massage therapists",
+   "categories": [
+    {
+     "key": "relaxing",
+     "name": "Relaxing"
+    },
+    {
+     "key": "therapeutic",
+     "name": "Therapeutic"
+    },
+    {
+     "key": "drainage",
+     "name": "Drainage"
+    }
+   ],
    "tags": [
     {
      "key": "massage.vip",
@@ -1615,10 +1707,697 @@
    ]
   },
   {
+   "id": "waxing",
+   "name": "Waxing specialist",
+   "plural": "waxing specialists",
+   "categories": [
+    {
+     "key": "waxing",
+     "name": "Waxing"
+    },
+    {
+     "key": "laser",
+     "name": "Laser"
+    }
+   ],
+   "tags": [
+    {
+     "key": "waxing.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.regular",
+     "name": "Regular",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "waxing.sensitiveSkin",
+     "name": "Sensitive Skin",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "waxing.firstVisit",
+     "name": "First Visit",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.ingrownProne",
+     "name": "Ingrown Hairs",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "waxing.laserClient",
+     "name": "Laser Client",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "waxing.areas",
+     "name": "Areas",
+     "on": true,
+     "tags": [
+      "Upper lip",
+      "Chin",
+      "Brows",
+      "Underarms",
+      "Arms",
+      "Half legs",
+      "Full legs",
+      "Bikini line",
+      "Full bikini",
+      "Brazilian",
+      "Back",
+      "Belly line"
+     ]
+    },
+    {
+     "key": "waxing.method",
+     "name": "Method",
+     "on": true,
+     "tags": [
+      "Hot wax",
+      "Strip wax",
+      "Roll-on wax",
+      "Sugaring",
+      "Threading",
+      "Laser"
+     ]
+    },
+    {
+     "key": "waxing.skin",
+     "name": "Skin and hair",
+     "on": true,
+     "tags": [
+      "Fine hair",
+      "Thick hair",
+      "Dark hair",
+      "Light hair",
+      "Sensitive skin",
+      "Dry skin",
+      "Ingrown hairs",
+      "Tanned skin"
+     ]
+    },
+    {
+     "key": "waxing.regrowth",
+     "name": "Regrowth",
+     "on": true,
+     "tags": [
+      "Under 2 weeks",
+      "2–3 weeks",
+      "3–4 weeks",
+      "Over 4 weeks",
+      "Patchy",
+      "Even"
+     ]
+    },
+    {
+     "key": "waxing.laserSettings",
+     "name": "Laser settings",
+     "on": false,
+     "tags": [
+      "Skin type I–II",
+      "Skin type III–IV",
+      "Skin type V–VI",
+      "Session 1",
+      "Session 2",
+      "Session 3",
+      "Session 4 or more",
+      "Patch test done"
+     ]
+    },
+    {
+     "key": "waxing.result",
+     "name": "Result",
+     "on": true,
+     "tags": [
+      "Smooth",
+      "A few hairs left",
+      "Tweezed after",
+      "Redness",
+      "Happy with it"
+     ]
+    },
+    {
+     "key": "waxing.preferences",
+     "name": "Preferences",
+     "on": false,
+     "tags": [
+      "Quick and quiet",
+      "Likes to chat",
+      "Fragrance-free",
+      "Prefers sugaring",
+      "Numbing cream"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "None",
+    "Redness",
+    "Bumps",
+    "Ingrown hairs",
+    "Lifted skin",
+    "Bruising",
+    "Itching"
+   ],
+   "aftercareTags": [
+    "No hot bath for 24 h",
+    "No sun for 48 h",
+    "No gym for 24 h",
+    "Loose clothing",
+    "Exfoliate after 48 h",
+    "Moisturise daily",
+    "Book again in 4 weeks"
+   ]
+  },
+  {
+   "id": "braids",
+   "name": "Braider",
+   "plural": "braiders",
+   "categories": [
+    {
+     "key": "braids",
+     "name": "Braids"
+    },
+    {
+     "key": "locs",
+     "name": "Locs"
+    },
+    {
+     "key": "maintenance",
+     "name": "Maintenance"
+    }
+   ],
+   "tags": [
+    {
+     "key": "braids.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.regular",
+     "name": "Regular",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "braids.tenderScalp",
+     "name": "Tender Scalp",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "braids.firstVisit",
+     "name": "First Visit",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.locs",
+     "name": "Loc Client",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "braids.kids",
+     "name": "Kids",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "braids.style",
+     "name": "Style",
+     "on": true,
+     "tags": [
+      "Knotless",
+      "Box braids",
+      "Cornrows",
+      "Fulani",
+      "Goddess",
+      "Twists",
+      "Faux locs",
+      "Starter locs",
+      "Retwist",
+      "Crochet"
+     ]
+    },
+    {
+     "key": "braids.size",
+     "name": "Size",
+     "on": true,
+     "tags": [
+      "Micro",
+      "Small",
+      "Medium",
+      "Large",
+      "Jumbo"
+     ]
+    },
+    {
+     "key": "braids.length",
+     "name": "Length",
+     "on": true,
+     "tags": [
+      "Shoulder",
+      "Bra strap",
+      "Mid-back",
+      "Waist",
+      "Hip",
+      "Knee"
+     ]
+    },
+    {
+     "key": "braids.hairUsed",
+     "name": "Hair used",
+     "on": true,
+     "tags": [
+      "Pre-stretched",
+      "Human hair",
+      "Synthetic",
+      "Own hair",
+      "3 packs",
+      "5 packs",
+      "7 packs",
+      "Colour 1B",
+      "Colour 27",
+      "Colour 30",
+      "Colour 613"
+     ]
+    },
+    {
+     "key": "braids.naturalHair",
+     "name": "Natural hair",
+     "on": true,
+     "tags": [
+      "Type 3",
+      "Type 4",
+      "Fine",
+      "Thick",
+      "Relaxed",
+      "Natural",
+      "Short",
+      "Long",
+      "Dry ends"
+     ]
+    },
+    {
+     "key": "braids.tension",
+     "name": "Tension and edges",
+     "on": true,
+     "tags": [
+      "Light tension",
+      "Normal tension",
+      "Leave edges out",
+      "Fragile edges",
+      "Nothing tight at the hairline"
+     ]
+    },
+    {
+     "key": "braids.preferences",
+     "name": "Preferences",
+     "on": false,
+     "tags": [
+      "Curly ends",
+      "Sealed ends",
+      "Beads",
+      "Cuffs",
+      "Middle part",
+      "Side part",
+      "Brings own hair"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory"
+   ],
+   "reactionTags": [
+    "None",
+    "Tender scalp",
+    "Itchy scalp",
+    "Headache",
+    "Bumps on the scalp",
+    "Too tight"
+   ],
+   "aftercareTags": [
+    "Sleep with a satin scarf",
+    "Oil the scalp",
+    "Don't scratch",
+    "Gentle wash after 2 weeks",
+    "Take out within 8 weeks",
+    "Retwist in 4–6 weeks"
+   ]
+  },
+  {
+   "id": "injectables",
+   "name": "Aesthetic injector",
+   "plural": "aesthetic injectors",
+   "categories": [
+    {
+     "key": "toxin",
+     "name": "Anti-wrinkle"
+    },
+    {
+     "key": "fillers",
+     "name": "Fillers"
+    },
+    {
+     "key": "skinBoosters",
+     "name": "Skin boosters"
+    },
+    {
+     "key": "review",
+     "name": "Consultations and reviews"
+    }
+   ],
+   "tags": [
+    {
+     "key": "injectables.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.regular",
+     "name": "Regular",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "injectables.sensitiveSkin",
+     "name": "Sensitive Skin",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "injectables.firstVisit",
+     "name": "First Visit",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.reviewDue",
+     "name": "Review Due",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "injectables.event",
+     "name": "Before an Event",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "injectables.areas",
+     "name": "Areas treated",
+     "on": true,
+     "tags": [
+      "Forehead",
+      "Frown lines",
+      "Crow's feet",
+      "Lips",
+      "Cheeks",
+      "Chin",
+      "Jawline",
+      "Under-eyes",
+      "Smile lines",
+      "Neck",
+      "Hands"
+     ]
+    },
+    {
+     "key": "injectables.product",
+     "name": "Product and batch",
+     "on": true,
+     "tags": []
+    },
+    {
+     "key": "injectables.amount",
+     "name": "Amount used",
+     "on": true,
+     "tags": [
+      "0.5 ml",
+      "1 ml",
+      "1.5 ml",
+      "2 ml",
+      "Units in the notes"
+     ]
+    },
+    {
+     "key": "injectables.technique",
+     "name": "Technique",
+     "on": true,
+     "tags": [
+      "Needle",
+      "Cannula",
+      "Microdroplets",
+      "Linear threading",
+      "Bolus",
+      "Fanning"
+     ]
+    },
+    {
+     "key": "injectables.numbing",
+     "name": "Numbing",
+     "on": false,
+     "tags": [
+      "Topical cream",
+      "Ice",
+      "None",
+      "In the product"
+     ]
+    },
+    {
+     "key": "injectables.photos",
+     "name": "Photos",
+     "on": true,
+     "tags": [
+      "Front",
+      "Left side",
+      "Right side",
+      "Smiling",
+      "At rest",
+      "Frowning"
+     ]
+    },
+    {
+     "key": "injectables.review",
+     "name": "Review",
+     "on": true,
+     "tags": [
+      "2 weeks",
+      "4 weeks",
+      "Top-up done",
+      "No top-up",
+      "Next in 3 months",
+      "Next in 6 months"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "None",
+    "Redness",
+    "Swelling",
+    "Bruising",
+    "Tenderness",
+    "Small bumps",
+    "Headache"
+   ],
+   "aftercareTags": [
+    "No massage for 24 h",
+    "No gym for 24 h",
+    "No makeup for 12 h",
+    "Stay upright for 4 h",
+    "Cold compress",
+    "No alcohol for 24 h",
+    "Review in 2 weeks"
+   ]
+  },
+  {
+   "id": "footcare",
+   "name": "Foot health practitioner",
+   "plural": "foot health practitioners",
+   "categories": [
+    {
+     "key": "footCare",
+     "name": "Foot care"
+    },
+    {
+     "key": "nails",
+     "name": "Nails"
+    }
+   ],
+   "tags": [
+    {
+     "key": "footcare.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.regular",
+     "name": "Regular",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "footcare.sensitiveFeet",
+     "name": "Sensitive Feet",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "footcare.firstVisit",
+     "name": "First Visit",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.runner",
+     "name": "Runner",
+     "color": "sand",
+     "selected": false
+    },
+    {
+     "key": "footcare.homeVisit",
+     "name": "Home Visit",
+     "color": "peach",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "footcare.nails",
+     "name": "Nails",
+     "on": true,
+     "tags": [
+      "Thick",
+      "Brittle",
+      "Ingrown",
+      "Curved",
+      "Discoloured",
+      "Short",
+      "Long",
+      "Bracing in place"
+     ]
+    },
+    {
+     "key": "footcare.skin",
+     "name": "Skin",
+     "on": true,
+     "tags": [
+      "Calluses",
+      "Corns",
+      "Cracked heels",
+      "Dry",
+      "Sweaty",
+      "Blisters",
+      "Soft"
+     ]
+    },
+    {
+     "key": "footcare.done",
+     "name": "What was done",
+     "on": true,
+     "tags": [
+      "Nails cut",
+      "Nails filed",
+      "Calluses reduced",
+      "Corns reduced",
+      "Ingrown corner freed",
+      "Bracing fitted",
+      "Nail rebuilt",
+      "Moisturised"
+     ]
+    },
+    {
+     "key": "footcare.tools",
+     "name": "Tools and products",
+     "on": false,
+     "tags": [
+      "Sterilised kit",
+      "Disposable blade",
+      "Burr",
+      "Urea cream",
+      "Antiseptic",
+      "Gauze"
+     ]
+    },
+    {
+     "key": "footcare.footwear",
+     "name": "Footwear",
+     "on": false,
+     "tags": [
+      "Tight shoes",
+      "High heels",
+      "Sports shoes",
+      "Sandals",
+      "Insoles"
+     ]
+    },
+    {
+     "key": "footcare.nextSteps",
+     "name": "Next steps",
+     "on": true,
+     "tags": [
+      "Return in 4 weeks",
+      "Return in 6 weeks",
+      "Home care",
+      "Referred to a doctor"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "None",
+    "Tenderness",
+    "Small cut",
+    "Bleeding",
+    "Redness",
+    "Discomfort"
+   ],
+   "aftercareTags": [
+    "Keep dry today",
+    "Wear open shoes",
+    "Moisturise daily",
+    "Cut nails straight",
+    "Change socks daily",
+    "Return in 4–6 weeks"
+   ]
+  },
+  {
    "id": "other",
    "name": "Other",
    "plural": "professionals",
-   "serviceCategory": "Services",
+   "categories": [
+    {
+     "key": "services",
+     "name": "Services"
+    }
+   ],
    "tags": [
     {
      "key": "other.vip",
@@ -1663,7 +2442,7 @@
      "tags": [
       "Follow-up visit",
       "Home care",
-      "See a doctor"
+      "Referred to a doctor"
      ]
     }
    ],

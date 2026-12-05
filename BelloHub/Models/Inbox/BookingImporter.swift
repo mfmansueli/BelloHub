@@ -24,6 +24,8 @@ import Foundation
 /// - The client is matched by phone. A new phone becomes a new client with `source: .bookingLink`; the server already
 ///   counted her for the free registrations (D42), so saving her here only mirrors that count.
 /// - A confirmed booking overlapping a visit she booked by hand is a `BookingConflict`; both stay.
+/// - A package booked for the first time gives the client a treatment plan, and the new visit is its first session
+///   (`BookingPackagePlan`, D184). Only a new visit makes one, so a later sync never makes it again.
 enum BookingImporter {
     struct Plan: Equatable, Sendable {
         var newClients: [Client] = []
@@ -31,8 +33,10 @@ enum BookingImporter {
         var conflicts: [BookingConflict] = []
         /// Duplicate mirrors to delete.
         var removals: [UUID] = []
+        /// Treatment plans of packages booked for the first time (D184), saved before their visits.
+        var sessionPlans: [SessionPlan] = []
 
-        var isEmpty: Bool { newClients.isEmpty && appointments.isEmpty && removals.isEmpty }
+        var isEmpty: Bool { newClients.isEmpty && appointments.isEmpty && removals.isEmpty && sessionPlans.isEmpty }
     }
 
     static func plan(
@@ -67,12 +71,23 @@ enum BookingImporter {
             }
             guard booking.status != .cancelledByClient, booking.status != .cancelledByPro else { continue }
             let clientID = clientID(for: booking, byPhone: &byPhone, plan: &plan)
-            let visit = newVisit(for: booking, clientID: clientID, serviceIDs: serviceIDs)
+            var visit = newVisit(for: booking, clientID: clientID, serviceIDs: serviceIDs)
+            visit.sessionPlanID = packagePlan(of: booking, clientID: clientID, services: services, plan: &plan)
             plan.appointments.append(apply(booking, to: visit, now: now))
         }
 
         plan.conflicts = conflicts(of: plan.appointments, with: manual)
         return plan
+    }
+
+    /// The treatment plan of a package booked for the first time (D184), added to `plan`; its id links the visit.
+    private static func packagePlan(
+        of booking: IncomingBooking, clientID: UUID, services: [Service], plan: inout Plan
+    ) -> UUID? {
+        guard let sessionPlan = BookingPackagePlan.plan(for: booking, clientID: clientID, services: services)
+        else { return nil }
+        plan.sessionPlans.append(sessionPlan)
+        return sessionPlan.id
     }
 
     /// The visits mirrored from each booking, the one to keep first: the one with her own data on it, then the oldest.
@@ -136,6 +151,7 @@ enum BookingImporter {
                     AppointmentAddOn(addOnID: $0, name: addOn.name, minutes: addOn.minutes)
                 }
             },
+            serviceOptions: booking.importedOptions,
             guestCount: booking.guestCount,
             serviceTiming: booking.visitTiming ?? .noExtraTime,
             serviceMinutes: booking.baseServiceMinutes,
@@ -209,6 +225,7 @@ enum BookingImporter {
                     AppointmentAddOn(addOnID: $0, name: addOn.name, minutes: addOn.minutes)
                 }
             }
+            visit.serviceOptions = booking.importedOptions
             visit.guestCount = booking.guestCount
             visit.serviceTiming = booking.visitTiming
                 ?? (visit.origin == .manual ? visit.serviceTiming : .noExtraTime)

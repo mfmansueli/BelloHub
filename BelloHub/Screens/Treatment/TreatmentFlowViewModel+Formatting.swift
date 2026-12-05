@@ -7,8 +7,18 @@ import Foundation
 
 extension TreatmentFlowViewModel {
     var serviceName: String {
-        let name = service?.name ?? appointment?.serviceName ?? savedRecord?.serviceName ?? ""
+        let name = chosenServiceName ?? appointment?.serviceName ?? savedRecord?.serviceName ?? ""
         return name.isEmpty ? names.serviceFallback : name
+    }
+
+    /// The service she chose, with its options when she ticked some (D183). A service with options and none ticked
+    /// yet keeps the name the visit already has (a reopened draft, a booking), so nothing she picked is lost.
+    private var chosenServiceName: String? {
+        guard let service else { return nil }
+        guard ServiceOptionRules.hasOptions(service), serviceOptionIDs.isEmpty else {
+            return ServiceChooserRules.summary(of: service, options: serviceOptionIDs)
+        }
+        return savedRecord?.serviceName ?? appointment?.serviceName ?? service.name
     }
 
     /// Dates and numbers in her language, in the business time zone.

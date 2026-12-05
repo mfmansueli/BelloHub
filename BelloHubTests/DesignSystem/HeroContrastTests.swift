@@ -8,105 +8,99 @@ import SwiftUI
 import Testing
 import UIKit
 
-/// Text on the hero is measured at the lightest point of the glow, not the average
-/// (CLAUDE.md section 5): the glow at its peak opacity over the start of the gradient.
+/// Words and parts on the hero, measured at every worst point of its surface (`HeroSurfacePoints`: the glows and the
+/// mist at their peaks over both ends of the gradient), in light ("Anoitecer", blue to purple, D192) and in dark
+/// (graphite), each with and without Increase Contrast.
+@MainActor
 @Suite("Hero contrast")
 struct HeroContrastTests {
-    private struct RGB {
-        let red: CGFloat
-        let green: CGFloat
-        let blue: CGFloat
+    private struct Token {
+        let name: String
+        let color: Color
+        /// 4.5 for text, 3 for an edge.
+        let minimum: Double
     }
 
-    private static func components(of color: UIColor) -> RGB {
-        var red: CGFloat = 0
-        var green: CGFloat = 0
-        var blue: CGFloat = 0
-        var alpha: CGFloat = 0
-        color.resolvedColor(with: UITraitCollection()).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
-        return RGB(red: red, green: green, blue: blue)
-    }
-
-    private static func worstCase(glow: Color, opacity: Double) -> UIColor {
-        let base = components(of: UIColor(HeroPalette.gradientStart))
-        let overlay = components(of: UIColor(glow))
-        let mix = { (over: CGFloat, under: CGFloat) in over * opacity + under * (1 - opacity) }
-        return UIColor(
-            red: mix(overlay.red, base.red), green: mix(overlay.green, base.green), blue: mix(overlay.blue, base.blue),
-            alpha: 1
-        )
-    }
-
-    private static let worstPoints: [(name: String, color: UIColor)] = [
-        ("rose glow peak", worstCase(glow: HeroPalette.glowRose, opacity: HeroPalette.glowRoseOpacity)),
-        (
-            "rose glow and mist overlapping",
-            worstCase(glow: HeroPalette.glowRose, opacity: HeroPalette.worstGlowOpacity)
-        ),
-        ("sage glow peak", worstCase(glow: HeroPalette.glowSage, opacity: HeroPalette.glowSageOpacity)),
-        ("gradient start", UIColor(HeroPalette.gradientStart)),
-        ("gradient end", UIColor(HeroPalette.gradientEnd))
+    private static let onTheSurface: [Token] = [
+        Token(name: "ink", color: HeroPalette.ink, minimum: 4.5),
+        Token(name: "ink2", color: HeroPalette.ink2, minimum: 4.5),
+        // An allergy on Home's card (D162).
+        Token(name: "alert", color: HeroPalette.alert, minimum: 4.5),
+        // "Last time" and its bar on Home's card (D162).
+        Token(name: "clients", color: HeroPalette.clients, minimum: 4.5),
+        // The edge of a chip or a row.
+        Token(name: "raisedEdge", color: HeroPalette.raisedEdge, minimum: 3)
     ]
 
-    @Test("What to be careful about reads on the hero's raised block")
-    func heroAlertMeetsAA() {
-        for text in [HeroPalette.alert, HeroPalette.ink, HeroPalette.ink2] {
-            #expect(ContrastRatio.between(UIColor(text), UIColor(HeroPalette.raised)) >= 4.5)
+    private static let onTheRaisedBlock: [Token] = [
+        Token(name: "ink", color: HeroPalette.ink, minimum: 4.5),
+        Token(name: "ink2", color: HeroPalette.ink2, minimum: 4.5),
+        Token(name: "alert", color: HeroPalette.alert, minimum: 4.5),
+        Token(name: "raisedEdge", color: HeroPalette.raisedEdge, minimum: 3)
+    ]
+
+    private func ratio(_ token: Token, on background: UIColor, in appearance: Appearance) -> Double {
+        ContrastRatio.between(HeroSurfacePoints.resolved(token.color, in: appearance), background)
+    }
+
+    @Test("Words reach 4.5:1 and edges 3:1 at every point of the hero", arguments: Appearance.all)
+    func everyPointOfTheSurface(appearance: Appearance) {
+        for point in HeroSurfacePoints.all(in: appearance) {
+            for token in Self.onTheSurface {
+                let value = ratio(token, on: point.color, in: appearance)
+                #expect(
+                    value >= token.minimum,
+                    "hero \(token.name) on \(point.name) is \(value):1 in \(appearance.testDescription)"
+                )
+            }
         }
     }
 
-    @Test("Primary hero text reaches 4.5:1 at every point of the surface")
-    func heroInkMeetsAA() {
-        for point in Self.worstPoints {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.ink), point.color)
-            #expect(ratio >= 4.5, "hero ink on \(point.name) is \(ratio):1")
+    @Test("Quiet chips and buttons keep their words and their edge", arguments: Appearance.all)
+    func theRaisedBlock(appearance: Appearance) {
+        let raised = HeroSurfacePoints.resolved(HeroPalette.raised, in: appearance)
+        for token in Self.onTheRaisedBlock {
+            let value = ratio(token, on: raised, in: appearance)
+            #expect(
+                value >= token.minimum, "hero \(token.name) on raised is \(value):1 in \(appearance.testDescription)"
+            )
         }
     }
 
-    @Test("An allergy reads on the hero itself at every point of the surface (Home's card, D162)")
-    func heroAlertOnTheSurface() {
-        for point in Self.worstPoints {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.alert), point.color)
-            #expect(ratio >= 4.5, "hero alert on \(point.name) is \(ratio):1")
+    @Test("Increase Contrast never lowers a hero ratio", arguments: [false, true])
+    func increasedContrastIsNeverWorse(isDark: Bool) {
+        let normal = Appearance(isDark: isDark, isIncreasedContrast: false)
+        let increased = Appearance(isDark: isDark, isIncreasedContrast: true)
+        let normalPoints = HeroSurfacePoints.all(in: normal)
+        let increasedPoints = HeroSurfacePoints.all(in: increased)
+        for (before, after) in zip(normalPoints, increasedPoints) {
+            for token in Self.onTheSurface {
+                #expect(
+                    ratio(token, on: after.color, in: increased) >= ratio(token, on: before.color, in: normal) - 0.001,
+                    "hero \(token.name) on \(before.name) got worse with Increase Contrast"
+                )
+            }
         }
     }
 
-    @Test("\"Last time\" reads in the clients' color at every point of the surface (Home's card, D162)")
-    func heroClientsOnTheSurface() {
-        for point in Self.worstPoints {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.clients), point.color)
-            #expect(ratio >= 4.5, "hero clients on \(point.name) is \(ratio):1")
+    @Test("Dark keeps the graphite hero exactly as it was (D192 changes light only)")
+    func darkIsUnchanged() {
+        let dark = Appearance(isDark: true, isIncreasedContrast: false)
+        let expected: [(Color, UInt32)] = [
+            (HeroPalette.gradientStart, 0x262626), (HeroPalette.gradientEnd, 0x141414),
+            (HeroPalette.glowRose, 0xFF5A1F), (HeroPalette.glowSage, 0xFFB48A), (HeroPalette.ink, 0xFFFFFF),
+            (HeroPalette.ink2, 0xD6D6D3), (HeroPalette.alert, 0xFFD9D2), (HeroPalette.clients, 0xD2BBFF),
+            (HeroPalette.raised, 0x3A3A3A), (HeroPalette.raisedEdge, 0xA6A6A3)
+        ]
+        for (color, hex) in expected {
+            // Components, not `==`: two UIColor objects with the same color can still differ as objects.
+            let actual = HeroSurfacePoints.resolved(color, in: dark).cgColor.components ?? []
+            let wanted = UIColor(hex: hex).cgColor.components ?? []
+            #expect(actual.count == wanted.count, "\(String(hex, radix: 16)) has another color space")
+            for (got, want) in zip(actual, wanted) {
+                #expect(abs(got - want) < 0.002, "dark hero color \(String(hex, radix: 16)) changed")
+            }
         }
-    }
-
-    @Test("Secondary hero text reaches 4.5:1 at every point of the surface")
-    func heroInk2MeetsAA() {
-        for point in Self.worstPoints {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.ink2), point.color)
-            #expect(ratio >= 4.5, "hero ink2 on \(point.name) is \(ratio):1")
-        }
-    }
-
-    @Test("The next-up dot (the logo rose) reaches 3:1 on both ends of the hero gradient")
-    func nextUpDotIsVisible() {
-        for point in Self.worstPoints where point.name.hasPrefix("gradient") {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.glowRose), point.color)
-            #expect(ratio >= 3, "next-up dot on \(point.name) is \(ratio):1")
-        }
-    }
-
-    @Test("The edge of a chip or a row on the hero keeps 3:1 at every point of the surface")
-    func raisedEdgeIsVisible() {
-        for point in Self.worstPoints {
-            let ratio = ContrastRatio.between(UIColor(HeroPalette.raisedEdge), point.color)
-            #expect(ratio >= 3, "raised edge on \(point.name) is \(ratio):1")
-        }
-    }
-
-    @Test("Quiet hero chips and buttons keep their label at 4.5:1")
-    func raisedSurfaceKeepsLabelsReadable() {
-        let ratio = ContrastRatio.between(UIColor(HeroPalette.ink), UIColor(HeroPalette.raised))
-
-        #expect(ratio >= 4.5, "hero ink on raised is \(ratio):1")
+        #expect(HeroPalette.opacities(for: .dark) == HeroPalette.Opacities(glowRose: 0.34, glowSage: 0.10, mist: 0.16))
     }
 }

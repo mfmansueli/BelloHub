@@ -29,11 +29,14 @@ export function parseDraft(text: string | null, slug: string, defaultCountry: st
     if (!isRecord(parsed) || parsed['v'] !== 1 || !isRecord(parsed['draft'])) return fresh;
     const stored = parsed['draft'];
     if (stored['slug'] !== slug) return fresh;
+    const ids = (value: unknown): string[] => (Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : []);
     const addOns = Array.isArray(stored['addOnIds']) ? stored['addOnIds'].filter((id): id is string => typeof id === 'string') : [];
     const guests = typeof stored['guests'] === 'number' && stored['guests'] >= 0 && stored['guests'] <= 2 ? stored['guests'] : 0;
     return {
       slug,
       serviceId: nullableStr(stored['serviceId']),
+      // Absent in a draft from before D183. An option she removed since is dropped where the page reads it.
+      optionIds: ids(stored['optionIds']),
       addOnIds: addOns,
       guests,
       atClientHome: stored['atClientHome'] === true,

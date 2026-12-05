@@ -6,12 +6,10 @@
 import XCTest
 
 extension XCUIApplication {
-    /// The three forms of the shared segmented choice (`SegmentedChoiceRow`, SEG-1 and SEG-2): the system segments
-    /// while every word fits whole, then the segment grid (one element for VoiceOver, its container
-    /// `<identifier>.grid.<columns>x<rows>`), otherwise the menu row, whose container is `<identifier>.menu`. Every
-    /// form carries `identifier` on its control.
+    /// The two forms of the shared segmented choice (`SegmentedChoiceRow`, D136, D187): the segment grid for two to
+    /// four options (one element for VoiceOver, its container `<identifier>.grid.<columns>x<rows>`), the menu row for
+    /// more, whose container is `<identifier>.menu`. Both carry `identifier` on their control.
     enum SegmentedChoiceForm: Equatable {
-        case segments
         case grid(columns: Int, rows: Int)
         case menu
     }
@@ -19,11 +17,9 @@ extension XCUIApplication {
     /// Which form the choice shows, waiting up to `timeout` for any; nil when none came.
     @MainActor
     func segmentedChoiceForm(_ identifier: String, timeout: TimeInterval = 5) -> SegmentedChoiceForm? {
-        let segments = segmentedControls[identifier]
         let grid = segmentGridContainer(identifier)
         let menu = descendants(matching: .any)["\(identifier).menu"]
-        guard XCUIElement.poll(timeout: timeout, { segments.exists || grid.exists || menu.exists }) else { return nil }
-        if segments.exists { return .segments }
+        guard XCUIElement.poll(timeout: timeout, { grid.exists || menu.exists }) else { return nil }
         if grid.exists, let shape = Self.gridShape(grid.identifier, of: identifier) {
             return .grid(columns: shape.columns, rows: shape.rows)
         }
@@ -39,12 +35,10 @@ extension XCUIApplication {
     }
 
     /// Picks option `index` (in the order the choice lists them, in every language) of a shared segmented choice,
-    /// in whichever form it shows: a tap on the segment, on the grid's cell, or the menu row and then its item.
+    /// in whichever form it shows: a tap on the grid's cell, or the menu row and then its item.
     @MainActor
     func chooseSegment(_ identifier: String, index: Int, file: StaticString = #filePath, line: UInt = #line) {
         switch segmentedChoiceForm(identifier) {
-        case .segments:
-            segmentedControls[identifier].buttons.element(boundBy: index).tap()
         case let .grid(columns, rows):
             // The grid is one adjustable element for VoiceOver, so its cells are not elements: tap where the cell is.
             let grid = descendants(matching: .any).matching(identifier: identifier).firstMatch

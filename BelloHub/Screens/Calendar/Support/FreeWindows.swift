@@ -44,14 +44,15 @@ enum FreeWindows {
 
     /// Her shortest active service, the visit a free stretch must hold.
     static func shortestService(_ services: [Service]) -> Service? {
-        services.filter(\.isActive).min { $0.durationMinutes < $1.durationMinutes }
+        services.filter(\.isActive)
+            .min { ServiceOptionRules.shortestMinutes($0) < ServiceOptionRules.shortestMinutes($1) }
     }
 
     static func windows(on day: Date, _ input: Input, days: CalendarDays) -> [FreeWindow] {
         let settings = input.settings.inTimeZone(days.calendar.timeZone)
         let shortest = shortestService(input.services)
         let request = OpenTimes.Request(
-            durationMinutes: shortest?.durationMinutes ?? fallbackMinutes, settings: settings,
+            durationMinutes: shortest.map(ServiceOptionRules.shortestMinutes) ?? fallbackMinutes, settings: settings,
             appointments: input.appointments, blocks: input.blocks, now: input.now, services: input.services,
             timing: shortest?.visitTiming ?? .noExtraTime
         )
