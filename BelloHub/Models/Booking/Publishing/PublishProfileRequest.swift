@@ -85,7 +85,7 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// never a block; sent only when the service asks for one.
         var patchTestHoursBefore: Int?
         /// D183: the options in her order; sent only when the service has some.
-        var options: [Option]?
+        var options: [PublishedOption]?
         /// D183: `oneOrMore`; absent means one option.
         var optionChoice: String?
         /// D184: `package`; absent is a plain service.
@@ -93,7 +93,8 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         var package: Package?
     }
 
-    struct Option: Encodable, Equatable, Sendable {
+    /// D183: one option of a service (`Option` is the health form's).
+    struct PublishedOption: Encodable, Equatable, Sendable {
         var id: String
         var name: String
         var minutes: Int

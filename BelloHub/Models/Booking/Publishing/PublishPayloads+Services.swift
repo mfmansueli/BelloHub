@@ -72,7 +72,7 @@ extension PublishPayloads {
         }
     }
 
-    private static func option(_ option: ServiceOption, showsPrice: Bool) -> PublishProfileRequest.Option {
+    private static func option(_ option: ServiceOption, showsPrice: Bool) -> PublishProfileRequest.PublishedOption {
         .init(
             id: option.id.uuidString.lowercased(), name: clip(option.name, to: 60),
             minutes: min(max(option.minutes, 5), 720), price: showsPrice ? option.priceAmount.map(rounded) : nil
