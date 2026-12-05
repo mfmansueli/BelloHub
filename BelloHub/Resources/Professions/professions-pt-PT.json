@@ -877,7 +877,7 @@
   },
   {
    "id": "makeup",
-   "name": "Maquilhadora(or)",
+   "name": "Maquilhadora(o)",
    "plural": "maquilhadoras(es)",
    "categories": [
     {
@@ -1074,7 +1074,7 @@
   },
   {
    "id": "tattoo",
-   "name": "Tatuadora(or) e micropigmentadora(or)",
+   "name": "Tatuadora(o) e micropigmentadora(o)",
    "plural": "tatuadoras(es) e micropigmentadoras(es)",
    "categories": [
     {
@@ -1843,7 +1843,7 @@
       "Ficaram alguns pelos",
       "Acabado com pinça",
       "Vermelhidão",
-      "Ficou satisfeita"
+      "Gostou do resultado"
      ]
     },
     {
@@ -1989,7 +1989,7 @@
       "Pré-esticado",
       "Cabelo humano",
       "Sintético",
-      "Cabelo da própria cliente",
+      "Cabelo próprio",
       "3 pacotes",
       "5 pacotes",
       "7 pacotes",
@@ -2081,7 +2081,7 @@
     },
     {
      "key": "review",
-     "name": "Consultas e revisões"
+     "name": "Avaliações e revisões"
     }
    ],
    "tags": [
@@ -2235,8 +2235,8 @@
   },
   {
    "id": "footcare",
-   "name": "Podologista",
-   "plural": "podologistas",
+   "name": "Especialista em cuidados dos pés",
+   "plural": "especialistas em cuidados dos pés",
    "categories": [
     {
      "key": "footCare",
@@ -2363,7 +2363,7 @@
       "Voltar daqui a 4 semanas",
       "Voltar daqui a 6 semanas",
       "Cuidados em casa",
-      "Consultar um médico"
+      "Encaminhamento para o médico"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Consulta de seguimento",
       "Cuidados em casa",
-      "Consultar um médico"
+      "Encaminhamento para o médico"
      ]
     }
    ],

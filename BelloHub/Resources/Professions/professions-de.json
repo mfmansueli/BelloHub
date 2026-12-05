@@ -4,7 +4,7 @@
  "professions": [
   {
    "id": "esthetician",
-   "name": "Kosmetikerin/Kosmetiker",
+   "name": "Kosmetikerin oder Kosmetiker",
    "plural": "Kosmetikerinnen und Kosmetiker",
    "categories": [
     {
@@ -221,7 +221,7 @@
   },
   {
    "id": "hair",
-   "name": "Friseurin/Friseur",
+   "name": "Friseurin oder Friseur",
    "plural": "Friseurinnen und Friseure",
    "categories": [
     {
@@ -460,7 +460,7 @@
   },
   {
    "id": "lash",
-   "name": "Wimpern- und Brauenstylistin/-stylist",
+   "name": "Wimpern- und Brauenstylistin oder -stylist",
    "plural": "Wimpern- und Brauenstylistinnen und -stylisten",
    "categories": [
     {
@@ -681,7 +681,7 @@
   },
   {
    "id": "nail",
-   "name": "Nageldesignerin/Nageldesigner",
+   "name": "Nageldesignerin oder Nageldesigner",
    "plural": "Nageldesignerinnen und Nageldesigner",
    "categories": [
     {
@@ -877,7 +877,7 @@
   },
   {
    "id": "makeup",
-   "name": "Visagistin/Visagist",
+   "name": "Visagistin oder Visagist",
    "plural": "Visagistinnen und Visagisten",
    "categories": [
     {
@@ -1292,7 +1292,7 @@
   },
   {
    "id": "barber",
-   "name": "Barbier/Barbierin",
+   "name": "Barbier oder Barbierin",
    "plural": "Barbiere und Barbierinnen",
    "categories": [
     {
@@ -1488,7 +1488,7 @@
   },
   {
    "id": "massage",
-   "name": "Masseurin/Masseur",
+   "name": "Masseurin oder Masseur",
    "plural": "Masseurinnen und Masseure",
    "categories": [
     {
@@ -1519,7 +1519,7 @@
     },
     {
      "key": "massage.athlete",
-     "name": "Sportler/in",
+     "name": "Sportlich aktiv",
      "color": "sage",
      "selected": false
     },
@@ -1708,7 +1708,7 @@
   },
   {
    "id": "waxing",
-   "name": "Waxing-Spezialistin/-Spezialist",
+   "name": "Waxing-Spezialistin oder -Spezialist",
    "plural": "Waxing-Spezialistinnen und -Spezialisten",
    "categories": [
     {
@@ -1884,7 +1884,7 @@
   },
   {
    "id": "braids",
-   "name": "Braiding-Stylistin/-Stylist",
+   "name": "Braiding-Stylistin oder -Stylist",
    "plural": "Braiding-Stylistinnen und -Stylisten",
    "categories": [
     {
@@ -2235,7 +2235,7 @@
   },
   {
    "id": "footcare",
-   "name": "Fußpflegerin/Fußpfleger",
+   "name": "Fußpflegerin oder Fußpfleger",
    "plural": "Fußpflegerinnen und Fußpfleger",
    "categories": [
     {
@@ -2274,7 +2274,7 @@
     },
     {
      "key": "footcare.runner",
-     "name": "Läufer/in",
+     "name": "Läuft regelmäßig",
      "color": "sand",
      "selected": false
     },
@@ -2363,7 +2363,7 @@
       "In 4 Wochen wieder",
       "In 6 Wochen wieder",
       "Pflege zu Hause",
-      "Ärztlich abklären"
+      "An Arztpraxis verwiesen"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Folgetermin",
       "Pflege zu Hause",
-      "Ärztlich abklären"
+      "An Arztpraxis verwiesen"
      ]
     }
    ],

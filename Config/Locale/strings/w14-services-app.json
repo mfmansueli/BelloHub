@@ -401,7 +401,7 @@
       "“Bir veya daha fazla” seçilince süreler ve fiyatlar toplanır, bölgesel ağdada olduğu gibi. “Yalnızca bir”, saç uzunluğu veya masaj süresi için uygundur.",
       "“Satu atau lebih” menjumlahkan durasi dan harga, seperti waxing per area. “Satu saja” cocok untuk panjang rambut atau durasi pijat.",
       "“एक या ज़्यादा” में समय और कीमत जुड़ जाते हैं, जैसे एरिया के हिसाब से वैक्सिंग। “सिर्फ़ एक” बालों की लंबाई या मसाज की अवधि के लिए है।",
-      "«واحد أو أكثر» يجمع الوقت والسعر، كإزالة الشعر بالشمع حسب المنطقة. «واحد فقط» يناسب طول الشعر أو مدة التدليك."
+      "«واحد أو أكثر» يجمع الوقت والسعر، كإزالة الشعر بالشمع حسب المنطقة. «واحد فقط» يناسب طول الشعر أو مدة المساج."
     ],
     [
       "services.options.emptyHint",
@@ -421,7 +421,7 @@
     ],
     [
       "services.options.hintFrom",
-      "Service form: note under the options, the one thing the rows don't show. %@ is the lowest option price, as her booking page shows it (same wording as services.price.from).",
+      "Service form: note under the options, the one thing the rows don't show. %@ is the lowest option price. Quote the booking page's own words for a 'from' price (web/src/i18n price.from), since that is what she will see there.",
       "Your booking page shows “From %@”.",
       "Sua página de agendamento mostra “A partir de %@”.",
       "A sua página de marcações mostra “A partir de %@”.",
@@ -430,8 +430,8 @@
       "La tua pagina di prenotazione mostra “Da %@”.",
       "Votre page de réservation affiche « À partir de %@ ».",
       "Deine Buchungsseite zeigt „Ab %@“.",
-      "Randevu sayfanızda “%@'den başlayan” yazar.",
-      "Halaman pemesananmu menampilkan “Mulai %@”.",
+      "Randevu sayfanızda “%@ ile başlayan” yazar.",
+      "Halaman pemesananmu menampilkan “Mulai dari %@”.",
       "आपके बुकिंग पेज पर “%@ से शुरू” दिखता है।",
       "تعرض صفحة الحجز «ابتداءً من %@»."
     ],
@@ -470,18 +470,18 @@
     [
       "services.option.namePrompt",
       "Placeholder of the option's name field: an example of an option.",
-      "Full leg",
+      "Full legs",
       "Perna inteira",
       "Perna inteira",
       "Pierna completa",
-      "Pierna entera",
+      "Piernas enteras",
       "Gamba intera",
       "Jambes entières",
-      "Beine komplett",
+      "Ganze Beine",
       "Tüm bacak",
       "Kaki penuh",
       "फ़ुल लेग्स",
-      "الساقان كاملتان"
+      "الساق كاملة"
     ],
     [
       "services.option.hint",
@@ -497,7 +497,7 @@
       "Örneğin: bir vücut bölgesi, bir saç uzunluğu veya bir masaj süresi.",
       "Misalnya: area tubuh, panjang rambut, atau durasi pijat.",
       "जैसे: शरीर का कोई एरिया, बालों की लंबाई या मसाज की अवधि।",
-      "مثلًا: منطقة من الجسم، أو طول الشعر، أو مدة التدليك."
+      "مثلًا: منطقة من الجسم، أو طول الشعر، أو مدة المساج."
     ],
     [
       "services.option.nameTaken",
@@ -701,18 +701,18 @@
     [
       "services.package.priceHint",
       "Package form: note under the price fields. The app never charges for a package and keeps no balance of paid sessions; say so plainly, no promise beyond that.",
-      "For information only: the app doesn't charge clients.",
-      "É só informação: o app não cobra nada dos clientes.",
-      "É apenas informativo: a app não cobra nada aos clientes.",
-      "Es solo informativo: la app no les cobra a los clientes.",
-      "Es solo informativo: la app no cobra nada a los clientes.",
-      "Solo a titolo informativo: l’app non fa pagare nulla ai clienti.",
-      "À titre indicatif : l’app ne facture rien aux clients.",
-      "Nur zur Information: Die App verlangt kein Geld von der Kundschaft.",
-      "Yalnızca bilgi amaçlıdır: uygulama müşterilerden ödeme almaz.",
-      "Hanya sebagai informasi: aplikasi tidak menagih klien.",
-      "सिर्फ़ जानकारी के लिए: ऐप क्लाइंट से कोई पेमेंट नहीं लेता।",
-      "للعلم فقط: لا يتقاضى التطبيق أي مبلغ من العملاء."
+      "For information only: the app doesn't charge clients or track paid sessions.",
+      "É só informação: o app não cobra dos clientes nem controla sessões pagas.",
+      "É apenas informativo: a app não cobra nada aos clientes nem controla sessões pagas.",
+      "Es solo informativo: la app no les cobra a los clientes ni lleva la cuenta de sesiones pagadas.",
+      "Es solo informativo: la app no cobra nada a los clientes ni lleva la cuenta de las sesiones pagadas.",
+      "Solo a titolo informativo: l’app non fa pagare nulla ai clienti e non tiene il conto delle sedute pagate.",
+      "À titre indicatif : l’app ne facture rien aux clients et ne suit pas les séances payées.",
+      "Nur zur Information: Die App verlangt kein Geld von der Kundschaft und zählt keine bezahlten Sitzungen.",
+      "Yalnızca bilgi amaçlıdır: uygulama müşterilerden ödeme almaz ve ödenen seansları takip etmez.",
+      "Hanya sebagai informasi: aplikasi tidak menagih klien dan tidak mencatat sesi yang sudah dibayar.",
+      "सिर्फ़ जानकारी के लिए: ऐप क्लाइंट से कोई पेमेंट नहीं लेता और चुकाए गए सेशन का हिसाब नहीं रखता।",
+      "للعلم فقط: لا يتقاضى التطبيق أي مبلغ من العملاء ولا يتتبّع الجلسات المدفوعة."
     ],
     [
       "services.package.planHint",
@@ -765,17 +765,17 @@
     [
       "serviceCategories.intro",
       "Categories screen: one line at the top (one line on an iPhone 15 Pro). Dragging changes the order in the app and on her booking page.",
-      "Drag to reorder. Your booking page follows.",
-      "Arraste para ordenar; sua página acompanha.",
-      "Arraste para ordenar; a sua página acompanha.",
-      "Arrastra para ordenar, también en tu página.",
-      "Arrastra para ordenar, también en tu página.",
-      "Trascina per riordinare, anche sulla pagina.",
-      "Glissez pour réordonner, la page suit.",
-      "Zieh zum Sortieren, deine Seite folgt.",
-      "Sürükleyerek sıralayın; sayfanız da değişir.",
-      "Seret untuk mengurutkan, halamanmu ikut berubah.",
-      "क्रम बदलने के लिए खींचें, पेज पर भी बदलेगा।",
+      "Drag to reorder, here and on your booking page.",
+      "Arraste para mudar a ordem aqui e na sua página.",
+      "Arraste para mudar a ordem aqui e na sua página.",
+      "Arrastra para cambiar el orden aquí y en tu página.",
+      "Arrastra para cambiar el orden aquí y en tu página.",
+      "Trascina per riordinare, qui e sulla tua pagina.",
+      "Glissez pour réordonner, ici et sur votre page.",
+      "Ziehe zum Sortieren, hier und auf deiner Seite.",
+      "Sürükleyerek sıralayın; sayfanızda da bu sıra görünür.",
+      "Seret untuk mengurutkan, di sini dan di halamanmu.",
+      "क्रम बदलने के लिए खींचें, यहाँ और आपके पेज पर।",
       "يُغيّر السحب الترتيب هنا وفي صفحة الحجز."
     ],
     [

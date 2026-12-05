@@ -235451,37 +235451,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "الخيارات: %lld"
+                  "value" : "%lld خيارات"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "الخيارات: %lld"
+                  "value" : "%lld خيارًا"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "الخيارات: %lld"
+                  "value" : "خيار واحد"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "الخيارات: %lld"
+                  "value" : "%lld خيار"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "الخيارات: %lld"
+                  "value" : "خياران"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "الخيارات: %lld"
+                  "value" : "لا خيارات"
                 }
               }
             }
@@ -235637,7 +235637,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld pilihan"
+                  "value" : "%lld opsi"
                 }
               }
             }
@@ -320108,79 +320108,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zieh zum Sortieren, deine Seite folgt."
+            "value" : "Ziehe zum Sortieren, hier und auf deiner Seite."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drag to reorder. Your booking page follows."
+            "value" : "Drag to reorder, here and on your booking page."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Drag to reorder. Your booking page follows."
+            "value" : "Drag to reorder, here and on your booking page."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arrastra para ordenar, también en tu página."
+            "value" : "Arrastra para cambiar el orden aquí y en tu página."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arrastra para ordenar, también en tu página."
+            "value" : "Arrastra para cambiar el orden aquí y en tu página."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arrastra para ordenar, también en tu página."
+            "value" : "Arrastra para cambiar el orden aquí y en tu página."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Glissez pour réordonner, la page suit."
+            "value" : "Glissez pour réordonner, ici et sur votre page."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्रम बदलने के लिए खींचें, पेज पर भी बदलेगा।"
+            "value" : "क्रम बदलने के लिए खींचें, यहाँ और आपके पेज पर।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seret untuk mengurutkan, halamanmu ikut berubah."
+            "value" : "Seret untuk mengurutkan, di sini dan di halamanmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Trascina per riordinare, anche sulla pagina."
+            "value" : "Trascina per riordinare, qui e sulla tua pagina."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arraste para ordenar; sua página acompanha."
+            "value" : "Arraste para mudar a ordem aqui e na sua página."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arraste para ordenar; a sua página acompanha."
+            "value" : "Arraste para mudar a ordem aqui e na sua página."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sürükleyerek sıralayın; sayfanız da değişir."
+            "value" : "Sürükleyerek sıralayın; sayfanızda da bu sıra görünür."
           }
         }
       }
@@ -327080,7 +327080,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مثلًا: منطقة من الجسم، أو طول الشعر، أو مدة التدليك."
+            "value" : "مثلًا: منطقة من الجسم، أو طول الشعر، أو مدة المساج."
           }
         },
         "de" : {
@@ -327170,31 +327170,31 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الساقان كاملتان"
+            "value" : "الساق كاملة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beine komplett"
+            "value" : "Ganze Beine"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Full leg"
+            "value" : "Full legs"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full leg"
+            "value" : "Full legs"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pierna entera"
+            "value" : "Piernas enteras"
           }
         },
         "es-419" : {
@@ -327530,7 +327530,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«واحد أو أكثر» يجمع الوقت والسعر، كإزالة الشعر بالشمع حسب المنطقة. «واحد فقط» يناسب طول الشعر أو مدة التدليك."
+            "value" : "«واحد أو أكثر» يجمع الوقت والسعر، كإزالة الشعر بالشمع حسب المنطقة. «واحد فقط» يناسب طول الشعر أو مدة المساج."
           }
         },
         "de" : {
@@ -327884,7 +327884,7 @@
       }
     },
     "services.options.hintFrom" : {
-      "comment" : "Service form: note under the options, the one thing the rows don't show. %@ is the lowest option price, as her booking page shows it (same wording as services.price.from).",
+      "comment" : "Service form: note under the options, the one thing the rows don't show. %@ is the lowest option price. Quote the booking page's own words for a 'from' price (web/src/i18n price.from), since that is what she will see there.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -327944,7 +327944,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halaman pemesananmu menampilkan “Mulai %@”."
+            "value" : "Halaman pemesananmu menampilkan “Mulai dari %@”."
           }
         },
         "it" : {
@@ -327968,7 +327968,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu sayfanızda “%@'den başlayan” yazar."
+            "value" : "Randevu sayfanızda “%@ ile başlayan” yazar."
           }
         }
       }
@@ -329354,85 +329354,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "للعلم فقط: لا يتقاضى التطبيق أي مبلغ من العملاء."
+            "value" : "للعلم فقط: لا يتقاضى التطبيق أي مبلغ من العملاء ولا يتتبّع الجلسات المدفوعة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur zur Information: Die App verlangt kein Geld von der Kundschaft."
+            "value" : "Nur zur Information: Die App verlangt kein Geld von der Kundschaft und zählt keine bezahlten Sitzungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For information only: the app doesn't charge clients."
+            "value" : "For information only: the app doesn't charge clients or track paid sessions."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For information only: the app doesn't charge clients."
+            "value" : "For information only: the app doesn't charge clients or track paid sessions."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es solo informativo: la app no cobra nada a los clientes."
+            "value" : "Es solo informativo: la app no cobra nada a los clientes ni lleva la cuenta de las sesiones pagadas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es solo informativo: la app no les cobra a los clientes."
+            "value" : "Es solo informativo: la app no les cobra a los clientes ni lleva la cuenta de sesiones pagadas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es solo informativo: la app no les cobra a los clientes."
+            "value" : "Es solo informativo: la app no les cobra a los clientes ni lleva la cuenta de sesiones pagadas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À titre indicatif : l’app ne facture rien aux clients."
+            "value" : "À titre indicatif : l’app ne facture rien aux clients et ne suit pas les séances payées."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ जानकारी के लिए: ऐप क्लाइंट से कोई पेमेंट नहीं लेता।"
+            "value" : "सिर्फ़ जानकारी के लिए: ऐप क्लाइंट से कोई पेमेंट नहीं लेता और चुकाए गए सेशन का हिसाब नहीं रखता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya sebagai informasi: aplikasi tidak menagih klien."
+            "value" : "Hanya sebagai informasi: aplikasi tidak menagih klien dan tidak mencatat sesi yang sudah dibayar."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo a titolo informativo: l’app non fa pagare nulla ai clienti."
+            "value" : "Solo a titolo informativo: l’app non fa pagare nulla ai clienti e non tiene il conto delle sedute pagate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É só informação: o app não cobra nada dos clientes."
+            "value" : "É só informação: o app não cobra dos clientes nem controla sessões pagas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É apenas informativo: a app não cobra nada aos clientes."
+            "value" : "É apenas informativo: a app não cobra nada aos clientes nem controla sessões pagas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca bilgi amaçlıdır: uygulama müşterilerden ödeme almaz."
+            "value" : "Yalnızca bilgi amaçlıdır: uygulama müşterilerden ödeme almaz ve ödenen seansları takip etmez."
           }
         }
       }

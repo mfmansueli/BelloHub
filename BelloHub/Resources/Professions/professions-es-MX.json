@@ -1753,7 +1753,7 @@
     },
     {
      "key": "waxing.laserClient",
-     "name": "Clienta de láser",
+     "name": "Cliente de láser",
      "color": "sand",
      "selected": false
     }
@@ -1773,7 +1773,7 @@
       "Pierna completa",
       "Línea de bikini",
       "Bikini completo",
-      "Brasileño",
+      "Bikini brasileño",
       "Espalda",
       "Línea del abdomen"
      ]
@@ -1843,7 +1843,7 @@
       "Quedaron algunos vellos",
       "Repasado con pinzas",
       "Enrojecimiento",
-      "Quedó contenta"
+      "Le gustó el resultado"
      ]
     },
     {
@@ -1927,7 +1927,7 @@
     },
     {
      "key": "braids.locs",
-     "name": "Clienta de locs",
+     "name": "Cliente de locs",
      "color": "peach",
      "selected": false
     },
@@ -2235,8 +2235,8 @@
   },
   {
    "id": "footcare",
-   "name": "Podóloga(o)",
-   "plural": "podólogas(os)",
+   "name": "Especialista en cuidado de los pies",
+   "plural": "especialistas en cuidado de los pies",
    "categories": [
     {
      "key": "footCare",
@@ -2363,7 +2363,7 @@
       "Regresa en 4 semanas",
       "Regresa en 6 semanas",
       "Cuidados en casa",
-      "Consulta a un médico"
+      "Canalizado al médico"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Cita de seguimiento",
       "Cuidados en casa",
-      "Ir al médico"
+      "Canalizado al médico"
      ]
     }
    ],

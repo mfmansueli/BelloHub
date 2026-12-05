@@ -609,9 +609,9 @@
     "other": "a cada {count} semanas"
   },
   "bk2.package.each": "{minutes} cada",
-  "bk2.package.first": "Você agenda a 1ª sessão agora. As outras você marca com {name}, uma de cada vez.",
+  "bk2.package.first": "Você agenda a primeira sessão agora. As outras você marca com {name}, uma de cada vez.",
   "bk2.package.firstOf": {
-    "one": "1ª de {count} sessões",
-    "other": "1ª de {count} sessões"
+    "one": "Sessão 1 de {count}",
+    "other": "Sessão 1 de {count}"
   }
 }

@@ -575,18 +575,18 @@
   "bk1.packageCount": {
     "other": "{count} paket"
   },
-  "bk2.packages": "Paket",
+  "bk2.packages": "Paket perawatan",
   "bk2.other": "Layanan lain",
   "bk2.seeMore": {
     "other": "Lihat {count} lagi di {name}"
   },
   "bk2.options.two": "{first} atau {second}",
   "bk2.options.count": {
-    "other": "{count} pilihan"
+    "other": "{count} opsi"
   },
   "bk2.options.one": "Pilih satu",
   "bk2.options.some": "Pilih satu atau lebih",
-  "bk2.optionError": "Pilih salah satu pilihan dulu.",
+  "bk2.optionError": "Pilih satu opsi dulu.",
   "bk2.package.sessions": {
     "other": "{count} sesi"
   },
@@ -594,7 +594,7 @@
     "other": "setiap {count} minggu"
   },
   "bk2.package.each": "masing-masing {minutes}",
-  "bk2.package.first": "Anda memesan sesi ke-1 sekarang. Sesi lainnya Anda atur dengan {name}, satu per satu.",
+  "bk2.package.first": "Anda memesan sesi pertama sekarang. Sesi lainnya Anda atur dengan {name}, satu per satu.",
   "bk2.package.firstOf": {
     "other": "Sesi 1 dari {count}"
   }
