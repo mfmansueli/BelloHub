@@ -609,7 +609,7 @@
     "other": "cada {count} semanas"
   },
   "bk2.package.each": "{minutes} cada una",
-  "bk2.package.first": "Ahora reservas la 1.ª sesión. Las demás las reservas con {name}, una a una.",
+  "bk2.package.first": "Ahora reservas la primera sesión. Las demás las reservas con {name}, una a una.",
   "bk2.package.firstOf": {
     "one": "Sesión 1 de {count}",
     "other": "Sesión 1 de {count}"

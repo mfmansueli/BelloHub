@@ -1753,7 +1753,7 @@
     },
     {
      "key": "waxing.laserClient",
-     "name": "Clienta de láser",
+     "name": "Cliente de láser",
      "color": "sand",
      "selected": false
     }
@@ -1927,7 +1927,7 @@
     },
     {
      "key": "braids.locs",
-     "name": "Clienta de locs",
+     "name": "Cliente de locs",
      "color": "peach",
      "selected": false
     },

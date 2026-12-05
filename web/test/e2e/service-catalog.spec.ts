@@ -148,7 +148,7 @@ test.describe('packages (D184) and add-ons that show with some services (D190)',
     await expect(page.getByTestId('option-drain10').locator('xpath=..')).toContainText('10 sessions · once a week · 60 min each');
     await expect(page.getByTestId('option-laser6').locator('xpath=..')).toContainText('Price on request');
     await page.getByTestId('option-drain10').check();
-    await expect(page.getByTestId('package-note')).toContainText('You book the 1st session now.');
+    await expect(page.getByTestId('package-note')).toContainText('You book the first session now.');
     await expect(page.getByTestId('summary')).toContainText('Session 1 of 10');
     await page.getByTestId('continue').click();
     await chooseSlot(page);

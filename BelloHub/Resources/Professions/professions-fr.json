@@ -460,8 +460,8 @@
   },
   {
    "id": "lash",
-   "name": "Lash artist",
-   "plural": "lash artists",
+   "name": "Spécialiste cils et sourcils",
+   "plural": "spécialistes cils et sourcils",
    "categories": [
     {
      "key": "lashes",

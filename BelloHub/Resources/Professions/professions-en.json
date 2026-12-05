@@ -1989,7 +1989,7 @@
       "Pre-stretched",
       "Human hair",
       "Synthetic",
-      "Her own hair",
+      "Own hair",
       "3 packs",
       "5 packs",
       "7 packs",
@@ -2038,7 +2038,7 @@
       "Cuffs",
       "Middle part",
       "Side part",
-      "Brings her own hair"
+      "Brings own hair"
      ]
     }
    ],
@@ -2081,7 +2081,7 @@
     },
     {
      "key": "review",
-     "name": "Consultations and reviews"
+     "name": "Consultations and follow-ups"
     }
    ],
    "tags": [
@@ -2111,7 +2111,7 @@
     },
     {
      "key": "injectables.reviewDue",
-     "name": "Review Due",
+     "name": "Follow-up Due",
      "color": "peach",
      "selected": false
     },
@@ -2198,7 +2198,7 @@
     },
     {
      "key": "injectables.review",
-     "name": "Review",
+     "name": "Follow-up",
      "on": true,
      "tags": [
       "2 weeks",
@@ -2230,7 +2230,7 @@
     "Stay upright for 4 h",
     "Cold compress",
     "No alcohol for 24 h",
-    "Review in 2 weeks"
+    "Follow-up in 2 weeks"
    ]
   },
   {

@@ -589,8 +589,8 @@
   "bk2.packages": "Pakete",
   "bk2.other": "Weitere Leistungen",
   "bk2.seeMore": {
-    "one": "{count} weitere in {name}",
-    "other": "{count} weitere in {name}"
+    "one": "{name}: {count} weitere anzeigen",
+    "other": "{name}: {count} weitere anzeigen"
   },
   "bk2.options.two": "{first} oder {second}",
   "bk2.options.count": {
@@ -609,7 +609,7 @@
     "other": "alle {count} Wochen"
   },
   "bk2.package.each": "je {minutes}",
-  "bk2.package.first": "Sie buchen jetzt die 1. Sitzung. Die weiteren vereinbaren Sie mit {name}, eine nach der anderen.",
+  "bk2.package.first": "Sie buchen jetzt die erste Sitzung. Die weiteren vereinbaren Sie mit {name}, eine nach der anderen.",
   "bk2.package.firstOf": {
     "one": "Sitzung 1 von {count}",
     "other": "Sitzung 1 von {count}"

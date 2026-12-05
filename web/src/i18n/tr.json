@@ -589,8 +589,8 @@
   "bk2.packages": "Paketler",
   "bk2.other": "Diğer hizmetler",
   "bk2.seeMore": {
-    "one": "{name} içinde {count} tane daha",
-    "other": "{name} içinde {count} tane daha"
+    "one": "{name}: {count} hizmet daha göster",
+    "other": "{name}: {count} hizmet daha göster"
   },
   "bk2.options.two": "{first} veya {second}",
   "bk2.options.count": {
@@ -609,9 +609,9 @@
     "other": "{count} haftada bir"
   },
   "bk2.package.each": "her biri {minutes}",
-  "bk2.package.first": "1. seansı şimdi alıyorsunuz. Diğerlerini {name} ile tek tek planlarsınız.",
+  "bk2.package.first": "İlk seansı şimdi alıyorsunuz. Diğerlerini {name} ile tek tek planlarsınız.",
   "bk2.package.firstOf": {
-    "one": "{count} seansın 1.si",
-    "other": "{count} seansın 1.si"
+    "one": "Seans 1 / {count}",
+    "other": "Seans 1 / {count}"
   }
 }

@@ -5,7 +5,7 @@
   {
    "id": "esthetician",
    "name": "Estetista",
-   "plural": "estetiste",
+   "plural": "estetiste(i)",
    "categories": [
     {
      "key": "face",
@@ -460,8 +460,8 @@
   },
   {
    "id": "lash",
-   "name": "Lash artist",
-   "plural": "lash artist",
+   "name": "Lash e brow artist",
+   "plural": "lash e brow artist",
    "categories": [
     {
      "key": "lashes",
@@ -1709,7 +1709,7 @@
   {
    "id": "waxing",
    "name": "Specialista in epilazione",
-   "plural": "specialiste in epilazione",
+   "plural": "specialiste(i) in epilazione",
    "categories": [
     {
      "key": "waxing",
@@ -1885,7 +1885,7 @@
   {
    "id": "braids",
    "name": "Treccista",
-   "plural": "trecciste",
+   "plural": "trecciste(i)",
    "categories": [
     {
      "key": "braids",
@@ -2065,7 +2065,7 @@
   {
    "id": "injectables",
    "name": "Specialista in medicina estetica",
-   "plural": "specialiste in medicina estetica",
+   "plural": "specialiste(i) in medicina estetica",
    "categories": [
     {
      "key": "toxin",
@@ -2236,7 +2236,7 @@
   {
    "id": "footcare",
    "name": "Specialista in cura del piede",
-   "plural": "specialiste in cura del piede",
+   "plural": "specialiste(i) in cura del piede",
    "categories": [
     {
      "key": "footCare",
@@ -2390,8 +2390,8 @@
   },
   {
    "id": "other",
-   "name": "Altra",
-   "plural": "professioniste",
+   "name": "Altro",
+   "plural": "professioniste(i)",
    "categories": [
     {
      "key": "services",

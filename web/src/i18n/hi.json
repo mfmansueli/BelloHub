@@ -611,7 +611,7 @@
   "bk2.package.each": "हर एक {minutes}",
   "bk2.package.first": "अभी पहला सेशन बुक होगा। बाकी सेशन {name} के साथ एक-एक करके तय करें।",
   "bk2.package.firstOf": {
-    "one": "{count} में से सेशन 1",
-    "other": "{count} में से सेशन 1"
+    "one": "सेशन {count} में से 1",
+    "other": "सेशन {count} में से 1"
   }
 }
