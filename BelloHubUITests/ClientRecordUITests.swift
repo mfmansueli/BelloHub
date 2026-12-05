@@ -36,10 +36,11 @@ final class ClientRecordUITests: XCTestCase {
     /// line under it.
     @MainActor
     func testAShortHistoryKeepsItsLinesTogether() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clientWithHealth"])
+        // Camila of the demo clients has two past bookings and nothing else: a History shorter than the tab.
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients"])
         app.openClientsTab()
-        let row = app.clientRows.firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 15), "no client row")
+        let row = app.clientRows.matching(NSPredicate(format: "label CONTAINS 'Camila Rocha'")).firstMatch
+        XCTAssertTrue(app.scrollUntilExists(row), "no Camila Rocha")
         row.tap()
         XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
         let lines = app.descendants(matching: .any).matching(NSPredicate(format: """
