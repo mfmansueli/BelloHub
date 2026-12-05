@@ -175,10 +175,8 @@ final class SessionPlanViewModel {
         // A package fills in its service, sessions and interval (D184); she can still change them.
         if let terms = services.first(where: { $0.id == id }).flatMap(PackageRules.planTerms(of:)) {
             draft.serviceID = terms.serviceID
-            setTotalSessions(min(max(terms.sessions, SessionPlanRules.sessionRange.lowerBound),
-                                 SessionPlanRules.sessionRange.upperBound))
-            setIntervalWeeks(min(max(terms.intervalWeeks, SessionPlanRules.intervalWeekRange.lowerBound),
-                                 SessionPlanRules.intervalWeekRange.upperBound))
+            setTotalSessions(terms.sessions)
+            setIntervalWeeks(terms.intervalWeeks)
             return
         }
         draft.serviceID = id

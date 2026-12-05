@@ -8,8 +8,9 @@ import Foundation
 /// The rules of the plan form (4.8): the allowed sizes, whether it can be saved, the plan a draft stores and its
 /// ending. Pure.
 enum SessionPlanRules {
-    static let sessionRange = 2...30
-    static let intervalWeekRange = 1...26
+    /// The sizes of a package (D184), because a booked package becomes a plan she can open and change here.
+    static let sessionRange = PackageTerms.sessionsRange
+    static let intervalWeekRange = PackageTerms.intervalWeeksRange
     static let maxNameLength = 60
     static let maxNotesLength = 1_000
 

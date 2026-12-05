@@ -254,6 +254,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
             // A new phone from the booking page becomes her client here; the vault ledger counts her (D42).
             for client in plan.newClients { try await repository.save(client) }
             if !plan.newClients.isEmpty { await clientsDidArrive?() }
+            try await savePackagePlans(plan.sessionPlans, in: repository)
             for visit in plan.appointments { try await appointments.book(visit) }
             for id in plan.removals { try await repository.deleteAppointment(id: id) }
             conflicts = plan.conflicts
