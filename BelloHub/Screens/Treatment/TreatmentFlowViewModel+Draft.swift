@@ -74,11 +74,19 @@ extension TreatmentFlowViewModel {
     /// For a visit with no appointment: the service that was done.
     func selectService(_ id: UUID?) {
         service = services.first { $0.id == id }
+        serviceOptionIDs = []
         nextWeeks = NextSessionRules.suggestedWeeks(serviceFollowUpWeeks: service?.followUpWeeks)
         // Her template may ask other fields for this service; what she already wrote stays.
         buildFieldsKeepingAnswers()
         prefillAftercare()
         refreshSuggestedPlan()
+        draftChanged()
+    }
+
+    /// A tap on one option of the chosen service (D183): "Just one" replaces it, "One or more" ticks it on or off.
+    func toggleServiceOption(_ id: UUID) {
+        guard let service else { return }
+        serviceOptionIDs = ServiceChooserRules.toggling(id, in: serviceOptionIDs, of: service)
         draftChanged()
     }
 

@@ -78,7 +78,7 @@ struct AgendaDigest: Equatable, Sendable {
             .filter { CalendarDayLayout.isShown($0) && $0.id != next?.id && today.contains($0.startsAt) }
             .sorted { ($0.startsAt, $0.id.uuidString) < ($1.startsAt, $1.id.uuidString) }
             .map { Visit(appointment: $0, client: byID[$0.clientID], isFirst: isFirstVisit($0, input: input)) }
-        let shortest = input.services.filter(\.isActive).map(\.durationMinutes).min() ?? 60
+        let shortest = input.services.filter(\.isActive).map(ServiceOptionRules.shortestMinutes).min() ?? 60
         let weekRange = days.weekInterval(containing: now)
         let week = WeekSummary.make(
             WeekSummary.Input(

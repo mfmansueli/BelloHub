@@ -32,6 +32,8 @@ final class TreatmentFlowViewModel {
     var loadState = LoadState.loading
     var client: Client?
     var service: Service?
+    /// The options of the chosen service she ticked (D183); empty for a plain service.
+    var serviceOptionIDs: [UUID] = []
     var appointment: Appointment?
     /// Her services, for a visit with no appointment: she picks what was done.
     var services: [Service] = []
@@ -374,7 +376,7 @@ extension TreatmentFlowViewModel {
     /// Her services: the active ones to pick from, and every id (on or off) for the record fields they narrow (FT-03).
     func loadServices(from repository: any ClientRecordRepository) async throws -> [Service] {
         let all = try await repository.services()
-        services = all.filter(\.isActive)
+        services = all.filter { $0.isActive && !$0.isPackage }
         knownServiceIDs = Set(all.map(\.id))
         return all
     }

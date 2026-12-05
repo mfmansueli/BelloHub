@@ -43,7 +43,9 @@ enum AddOnRules {
         return AddOn(
             id: existing?.id ?? makeID(), name: name, minutes: draft.minutes,
             priceAmount: PriceInput(draft.priceText, locale: locale).amount, isOffered: draft.isOffered,
-            position: existing?.position ?? PositionRules.next(after: addOns)
+            position: existing?.position ?? PositionRules.next(after: addOns),
+            showsWithServiceIDs: draft.serviceIDs.isEmpty ? nil : draft.serviceIDs,
+            showsWithCategories: draft.categories.isEmpty ? nil : draft.categories
         )
     }
 

@@ -11,6 +11,9 @@ struct AddOnDraft: Equatable, Sendable {
     var minutes = 15
     var priceText = ""
     var isOffered = true
+    /// "Shows with" (D190): nothing chosen means every service.
+    var serviceIDs: [UUID] = []
+    var categories: [String] = []
 
     /// A new add-on, offered, adding 15 minutes (the choice the prototype starts on).
     init() {}
@@ -22,5 +25,7 @@ struct AddOnDraft: Equatable, Sendable {
         minutes = addOn.minutes
         priceText = PriceInput.text(for: addOn.priceAmount, locale: locale)
         isOffered = addOn.isOffered
+        serviceIDs = addOn.showsWithServiceIDs ?? []
+        categories = addOn.showsWithCategories ?? []
     }
 }
