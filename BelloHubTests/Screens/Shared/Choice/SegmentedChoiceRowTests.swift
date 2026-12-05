@@ -18,13 +18,17 @@ struct SegmentedChoiceRowTests {
     private static let pageWidth: CGFloat = 375 - 2 * Spacing.gutter
     private static let cardRowWidth: CGFloat = pageWidth - 2 * Spacing.md
 
-    @Test("Every segmented choice, in every localization: the one row, never the system segments", arguments: AppLocalization.allCases)
+    @Test(
+        "Every segmented choice, in every localization: the one row, never the system segments",
+        arguments: AppLocalization.allCases
+    )
     func everyChoiceIsTheOneRow(localization: AppLocalization) throws {
         for (name, words) in Self.wordSets(localization).sorted(by: { $0.key < $1.key }) {
             for width in [Self.pageWidth, Self.cardRowWidth] {
                 let rendered = try Rendered(words: words, width: width, localization: localization)
                 defer { rendered.close() }
-                #expect(rendered.control == nil, "\(localization.rawValue) \(name) at \(Int(width)) pt: system segments")
+                let place = "\(localization.rawValue) \(name) at \(Int(width)) pt"
+                #expect(rendered.control == nil, "\(place): system segments")
             }
         }
     }

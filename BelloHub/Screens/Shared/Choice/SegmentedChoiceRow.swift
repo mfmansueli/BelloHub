@@ -10,8 +10,9 @@ import SwiftUI
 /// as one control with its selected value. Its words follow Dynamic Type up to the largest size at which every option
 /// fits whole on one line, and hold it past that (the Large Content Viewer shows them large). Only more than four
 /// options give the inline menu row (`MenuRow`). `SegmentedChoiceForm` owns the forms and the sizes tried; the words
-/// are measured by `SegmentGridLayout`. Every segmented choice in the app is this view (`check-ui-patterns.py` rule 6). `Value` may be optional, for a choice that starts
-/// with none made: no segment is selected then, and the menu row reads `label(nil)` ("Choose").
+/// are measured by `SegmentGridLayout`. Every segmented choice in the app is this view (`check-ui-patterns.py`
+/// rule 6). `Value` may be optional, for a choice that starts with none made: no segment is selected then, and the
+/// menu row reads `label(nil)` ("Choose").
 ///
 /// Every form carries `identifier` on its control; the grid's container also carries
 /// `<identifier>.grid.<columns>x<rows>` and the menu's `<identifier>.menu`, so a UI test knows which form it met.

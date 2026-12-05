@@ -54,7 +54,8 @@ extension XCUIApplication {
     /// the menu row (`chooseSegment`).
     @MainActor
     func selectSegment(_ index: Int, in identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertNotNil(segmentedChoiceForm(identifier, timeout: 10), "no segmented \(identifier)", file: file, line: line)
+        let form = segmentedChoiceForm(identifier, timeout: 10)
+        XCTAssertNotNil(form, "no segmented \(identifier)", file: file, line: line)
         dismissKeyboard()
         chooseSegment(identifier, index: index, file: file, line: line)
     }

@@ -122,7 +122,9 @@ struct SegmentGrid<Value: Hashable>: View {
     /// No ring: the chosen option is also told by its heavier word, VoiceOver's value and, under Differentiate Without
     /// Color, the check (D139c).
     private var thumb: some View {
-        RoundedRectangle(cornerRadius: Radius.concentric(outer: Radius.segment, inset: Self.thumbInset), style: .continuous)
+        RoundedRectangle(
+            cornerRadius: Radius.concentric(outer: Radius.segment, inset: Self.thumbInset), style: .continuous
+        )
             .fill(SegmentPalette.thumb)
             .shadow(color: SegmentPalette.thumbShadow, radius: 2, y: 1)
     }
