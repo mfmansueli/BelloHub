@@ -26,7 +26,7 @@ import {
   looseText,
   text
 } from './common.js';
-import { PublicFormSchema } from './forms.js';
+import { PublicConsentSchema, PublicFormSchema } from './forms.js';
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
 const RulesText = z.partialRecord(LocaleSchema, z.string());
@@ -402,9 +402,13 @@ export const getFormLinkContext = {
     inboxKey: InboxKeySchema,
     expiresAt: Instant,
     answered: z.boolean(),
+    /** D188 (D): the visit the link was sent for (a time and her time zone), so the page names the appointment. */
+    visit: z.strictObject({ startsAt: Instant, timeZone: z.string() }).optional(),
     content: z.discriminatedUnion('kind', [
       z.strictObject({ kind: z.literal('custom'), form: PublicFormSchema }),
-      z.strictObject({ kind: z.literal('health'), formVersion: z.number().int(), template: z.record(z.string(), z.unknown()) })
+      z.strictObject({ kind: z.literal('health'), formVersion: z.number().int(), template: z.record(z.string(), z.unknown()) }),
+      /** D188 (G): one of her consents, to read, agree to and sign (D191). */
+      z.strictObject({ kind: z.literal('consent'), consent: PublicConsentSchema })
     ])
   })
 };

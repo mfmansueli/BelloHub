@@ -36,6 +36,12 @@ enum FormIssue: Hashable, Sendable {
     case noQuestions
     case tooManyQuestions
     case noIndicator
+    /// Photos and files asked for add up to more than `FormRequestRules.maxItemsPerForm`.
+    case tooManyItems
+    /// A consent with no words yet.
+    case noConsentText
+    /// A consent longer than `FormConsentText.maxCharacters`.
+    case consentTooLong
     case question(UUID, QuestionProblem)
     case indicator(UUID, IndicatorProblem)
 }

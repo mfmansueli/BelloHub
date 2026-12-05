@@ -18,6 +18,8 @@ enum FormsWording {
         case .multipleChoice: LocalizedStringResource("formQuestion.kind.multiple")
         case .number: LocalizedStringResource("formQuestion.kind.number")
         case .yesNo: LocalizedStringResource("formQuestion.kind.yesNo")
+        case .photoRequest: LocalizedStringResource("formQuestion.kind.photo")
+        case .fileRequest: LocalizedStringResource("formQuestion.kind.file")
         }
     }
 

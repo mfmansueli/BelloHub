@@ -78,8 +78,17 @@ struct FormTemplateLibrary: Sendable, Equatable {
                 }
                 return (key: option.key, values: values)
             }
-            questions.append(makeQuestion(kind: kind, required: question.required ?? true,
-                                          text: questionWords, options: options))
+            var made = makeQuestion(kind: kind, required: question.required ?? true,
+                                    text: questionWords, options: options)
+            if kind == .photoRequest {
+                made.photo = FormPhotoRequest(
+                    purpose: question.purpose.flatMap(PhotoKind.init(rawValue:)) ?? .before,
+                    count: question.count ?? 1, showsTips: question.showsTips ?? true
+                )
+            } else if kind == .fileRequest {
+                made.file = FormFileRequest(count: question.count ?? 1)
+            }
+            questions.append(FormRequestRules.normalized(made))
         }
         guard !questions.isEmpty, !words.title.isEmpty else { return nil }
         let form = CustomForm(
@@ -111,7 +120,7 @@ struct FormTemplateLibrary: Sendable, Equatable {
                 guard let words = text.options?[option.key] else { return nil }
                 return FormOption(text: words, values: option.values)
             }
-        case .text, .number:
+        case .text, .number, .photoRequest, .fileRequest:
             built = []
         }
         return CustomFormQuestion(text: text.text, kind: kind, isRequired: required, options: built)

@@ -8,6 +8,7 @@
     "push.booking.new",
     "push.booking.request",
     "push.mailbox.new",
+    "push.mailbox.signed",
     "push.reschedule.request",
     "push.waitlist.new"
   ]

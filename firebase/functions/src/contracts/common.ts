@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 
+import { SIZE } from '../config/limits.js';
 import { hasCountryCallingCode } from '../lib/callingCode.js';
 import { cleanText } from '../lib/sanitize.js';
 import { isLocalDate, isValidTimeZone } from '../lib/time.js';
@@ -106,14 +107,24 @@ export const InboxKeySchema = z.strictObject({
   pub: z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 });
 
+/**
+ * Every kind of sealed item (docs/06 section 3.4). D188: `formPhoto` and `formFile` (one photo or file of a form link,
+ * each in its own envelope) and `consentSignature` (a consent signed by link, D191).
+ */
+export const MAILBOX_KINDS = ['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature'] as const;
+
+/** The longest ciphertext any kind may carry, in base64url characters: the largest cap (a file) plus the slack. */
+const MAX_CT_CHARS = Math.ceil(((SIZE.formFileBytes + SIZE.envelopeSlackBytes) * 4) / 3) + 4;
+
 export const EnvelopeSchema = z.strictObject({
   v: z.literal(1),
   suite: z.literal('hpke-x25519-hkdf-sha256-chacha20poly1305'),
   keyId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
-  kind: z.enum(['intake', 'checkin', 'datarequest', 'form', 'avatar']),
+  kind: z.enum(MAILBOX_KINDS),
   itemId: Uuid,
   enc: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-  ct: z.string().regex(/^[A-Za-z0-9_-]{22,}$/).max(4 * 1024 * 1024 + 4096)
+  // The per-kind cap is checked on the decoded size (submitSealed); this only bounds the string before the regex runs.
+  ct: z.string().max(MAX_CT_CHARS).regex(/^[A-Za-z0-9_-]{22,}$/)
 });
 
 export type Envelope = z.infer<typeof EnvelopeSchema>;

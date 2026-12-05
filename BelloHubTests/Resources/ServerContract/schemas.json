@@ -698,7 +698,9 @@
                       "single",
                       "multiple",
                       "number",
-                      "yesNo"
+                      "yesNo",
+                      "photo",
+                      "file"
                     ]
                   },
                   "isRequired": {
@@ -725,6 +727,47 @@
                       ],
                       "additionalProperties": false
                     }
+                  },
+                  "photo": {
+                    "type": "object",
+                    "properties": {
+                      "purpose": {
+                        "type": "string",
+                        "enum": [
+                          "before",
+                          "progress",
+                          "after"
+                        ]
+                      },
+                      "count": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "showsTips": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "purpose",
+                      "count",
+                      "showsTips"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "file": {
+                    "type": "object",
+                    "properties": {
+                      "count": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 3
+                      }
+                    },
+                    "required": [
+                      "count"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -744,6 +787,63 @@
             "title",
             "details",
             "questions"
+          ],
+          "additionalProperties": false
+        },
+        "consent": {
+          "type": "object",
+          "properties": {
+            "consentID": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 320
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20000
+            },
+            "textHash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "asksSelfie": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "consentID",
+            "version",
+            "title",
+            "text",
+            "textHash",
+            "asksSelfie"
+          ],
+          "additionalProperties": false
+        },
+        "visit": {
+          "type": "object",
+          "properties": {
+            "startsAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeZone": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "startsAt",
+            "timeZone"
           ],
           "additionalProperties": false
         }
@@ -846,6 +946,14 @@
         "portalClientRef": {
           "type": "string",
           "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "formLinkIds": {
+          "maxItems": 200,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
         }
       },
       "additionalProperties": false
@@ -886,6 +994,11 @@
               "type": "integer",
               "minimum": -9007199254740991,
               "maximum": 9007199254740991
+            },
+            "formLinks": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
             }
           },
           "required": [
@@ -894,7 +1007,8 @@
             "requests",
             "waitlist",
             "portals",
-            "contacts"
+            "contacts",
+            "formLinks"
           ],
           "additionalProperties": false
         }
@@ -1832,6 +1946,23 @@
         "answered": {
           "type": "boolean"
         },
+        "visit": {
+          "type": "object",
+          "properties": {
+            "startsAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timeZone": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "startsAt",
+            "timeZone"
+          ],
+          "additionalProperties": false
+        },
         "content": {
           "oneOf": [
             {
@@ -1885,7 +2016,9 @@
                               "single",
                               "multiple",
                               "number",
-                              "yesNo"
+                              "yesNo",
+                              "photo",
+                              "file"
                             ]
                           },
                           "isRequired": {
@@ -1912,6 +2045,47 @@
                               ],
                               "additionalProperties": false
                             }
+                          },
+                          "photo": {
+                            "type": "object",
+                            "properties": {
+                              "purpose": {
+                                "type": "string",
+                                "enum": [
+                                  "before",
+                                  "progress",
+                                  "after"
+                                ]
+                              },
+                              "count": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 4
+                              },
+                              "showsTips": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "purpose",
+                              "count",
+                              "showsTips"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "file": {
+                            "type": "object",
+                            "properties": {
+                              "count": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 3
+                              }
+                            },
+                            "required": [
+                              "count"
+                            ],
+                            "additionalProperties": false
                           }
                         },
                         "required": [
@@ -1965,6 +2139,60 @@
                 "kind",
                 "formVersion",
                 "template"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "const": "consent"
+                },
+                "consent": {
+                  "type": "object",
+                  "properties": {
+                    "consentID": {
+                      "type": "string",
+                      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                    },
+                    "version": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100000
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 20000
+                    },
+                    "textHash": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "asksSelfie": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "consentID",
+                    "version",
+                    "title",
+                    "text",
+                    "textHash",
+                    "asksSelfie"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "kind",
+                "consent"
               ],
               "additionalProperties": false
             }
@@ -2074,7 +2302,10 @@
             "checkin",
             "datarequest",
             "form",
-            "avatar"
+            "avatar",
+            "formPhoto",
+            "formFile",
+            "consentSignature"
           ]
         },
         "bookingId": {
@@ -2107,7 +2338,10 @@
                 "checkin",
                 "datarequest",
                 "form",
-                "avatar"
+                "avatar",
+                "formPhoto",
+                "formFile",
+                "consentSignature"
               ]
             },
             "itemId": {},
@@ -2117,7 +2351,7 @@
             },
             "ct": {
               "type": "string",
-              "maxLength": 4198400,
+              "maxLength": 19574788,
               "pattern": "^[A-Za-z0-9_-]{22,}$"
             }
           },
@@ -5900,7 +6134,10 @@
                 "checkin",
                 "datarequest",
                 "form",
-                "avatar"
+                "avatar",
+                "formPhoto",
+                "formFile",
+                "consentSignature"
               ]
             },
             "itemId": {
@@ -5913,7 +6150,7 @@
             },
             "ct": {
               "type": "string",
-              "maxLength": 4198400,
+              "maxLength": 19574788,
               "pattern": "^[A-Za-z0-9_-]{22,}$"
             }
           },

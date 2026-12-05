@@ -102,13 +102,15 @@ enum CustomFormRules {
             if !question.kind.hasOwnOptions {
                 updated.options = [FormOption(text: ""), FormOption(text: "")]
             }
+        case .photoRequest, .fileRequest:
+            updated.options = []
         }
-        return updated
+        return FormRequestRules.normalized(updated)
     }
 
     /// The question as it is saved: words trimmed, blank answers dropped.
     static func cleaned(_ question: CustomFormQuestion) -> CustomFormQuestion {
-        var updated = question
+        var updated = FormRequestRules.normalized(question)
         updated.text = trimmed(question.text)
         if question.kind.hasOwnOptions {
             updated.options = question.options.compactMap { option in
@@ -131,7 +133,7 @@ enum CustomFormRules {
             if Set(names).count != names.count { return .repeatedOption }
         case .yesNo:
             if Set(cleaned.options.map(\.id)) != [FormOption.yesID, FormOption.noID] { return .tooFewOptions }
-        case .text, .number:
+        case .text, .number, .photoRequest, .fileRequest:
             break
         }
         return nil
@@ -175,8 +177,17 @@ enum CustomFormRules {
     static func saveIssues(_ form: CustomForm) -> [FormIssue] {
         var issues: [FormIssue] = []
         if trimmed(form.title).isEmpty { issues.append(.noTitle) }
+        if form.kind == .consent {
+            // A consent is its words: no questions, no points (D188, G).
+            if form.consent?.isEmpty ?? true { issues.append(.noConsentText) }
+            if (form.consent?.text.count ?? 0) > FormConsentText.maxCharacters { issues.append(.consentTooLong) }
+            return issues
+        }
         if form.questions.isEmpty { issues.append(.noQuestions) }
         if form.questions.count > maxQuestions { issues.append(.tooManyQuestions) }
+        if FormRequestRules.itemCount(of: form.questions) > FormRequestRules.maxItemsPerForm {
+            issues.append(.tooManyItems)
+        }
         for question in form.questions {
             if let problem = issue(of: question) { issues.append(.question(question.id, problem)) }
         }
@@ -198,6 +209,7 @@ enum CustomFormRules {
         updated.title = trimmed(form.title)
         updated.details = trimmed(form.details)
         updated.questions = form.questions.map(cleaned)
+        updated.consent = form.consent.map { FormConsentText(text: $0.text, asksSelfie: $0.asksSelfie) }
         updated.indicators = form.indicators.map { indicator in
             var indicator = indicator
             indicator.name = trimmed(indicator.name)
@@ -233,6 +245,8 @@ enum CustomFormRules {
             updated.questions = cleanedDraft.questions
             updated.scoresPoints = cleanedDraft.scoresPoints
             updated.indicators = cleanedDraft.indicators
+            updated.kind = cleanedDraft.kind
+            updated.consent = cleanedDraft.consent
             updated.updatedAt = now
             return updated
         }
@@ -241,7 +255,7 @@ enum CustomFormRules {
             details: cleanedDraft.details, questions: cleanedDraft.questions, scoresPoints: cleanedDraft.scoresPoints,
             indicators: cleanedDraft.indicators, templateKey: current.templateKey,
             firstCreatedAt: current.firstCreatedAt, createdAt: now, archivedAt: current.archivedAt,
-            archiveChangedAt: current.archiveChangedAt
+            archiveChangedAt: current.archiveChangedAt, kind: cleanedDraft.kind, consent: cleanedDraft.consent
         )
     }
 

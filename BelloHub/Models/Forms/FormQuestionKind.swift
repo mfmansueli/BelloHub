@@ -19,6 +19,13 @@ enum FormQuestionKind: String, PersistedEnum, Identifiable {
     /// Yes or no. Stored as the two fixed options `FormOption.yes` and `FormOption.no`, so each can carry values
     /// like any other answer; their words come from the app and the page, in the client's language.
     case yesNo
+    /// Photos the client takes or picks on her phone (D188, C1): what to photograph, their purpose, how many and
+    /// whether the page shows tips live in `CustomFormQuestion.photo`. Each photo travels in its own sealed envelope
+    /// and lands in the visit with its purpose. Never counted.
+    case photoRequest = "photo"
+    /// Files the client sends (an exam, a report: a PDF or a photo, D188, C2); how many in `CustomFormQuestion.file`.
+    /// Each file travels in its own sealed envelope and lands in Documents. Never counted.
+    case fileRequest = "file"
 
     static let fallback = FormQuestionKind.text
 
@@ -28,8 +35,13 @@ enum FormQuestionKind: String, PersistedEnum, Identifiable {
     var hasOptions: Bool {
         switch self {
         case .singleChoice, .multipleChoice, .yesNo: true
-        case .text, .number: false
+        case .text, .number, .photoRequest, .fileRequest: false
         }
+    }
+
+    /// The client answers with photos or files instead of words (`FormRequestRules`).
+    var isRequest: Bool {
+        self == .photoRequest || self == .fileRequest
     }
 
     /// She writes the options herself (yes/no has its two fixed ones).

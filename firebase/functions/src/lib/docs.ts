@@ -4,7 +4,7 @@
 import type { Timestamp } from 'firebase-admin/firestore';
 
 import type { LocaleId } from '../contracts/common.js';
-import type { PublicFormWire } from '../contracts/forms.js';
+import type { PublicConsentWire, PublicFormWire } from '../contracts/forms.js';
 import type { VisitMode } from '../contracts/profile.js';
 import type { NotificationPrefsDoc } from './notificationPrefs.js';
 import type { OptionSnapshot, PublishedOption } from './serviceOptions.js';
@@ -371,7 +371,11 @@ export interface HoldDoc extends TimingFields {
 }
 
 /** `avatar` (D177): the client's own photo, sent after she booked; only wakes the app (D67). */
-export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar';
+/**
+ * D188: `formPhoto` and `formFile`, one photo or file sent for a request of her own form (one envelope each, large
+ * ones in Storage; they only wake the app), and `consentSignature`, a consent signed by link (D191).
+ */
+export type MailboxKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
 
 export interface InboxItemDoc {
   ownerUid: string;
@@ -399,11 +403,27 @@ export interface InboxItemDoc {
 export interface FormLinkDoc {
   ownerUid: string;
   tokenHash: string;
-  kind: 'custom' | 'health';
+  /** D188: `consent`, one of her consents to sign by link. */
+  kind: 'custom' | 'health' | 'consent';
   /** Only for `custom`: the version as the client's page shows it (`PublicFormWire`). */
   form?: PublicFormWire;
-  /** `custom`: `form.version`; `health`: her published intake form version when the link was made. */
+  /** Only for `consent`: her words, their version and hash, the selfie choice (`PublicConsentWire`). */
+  consent?: PublicConsentWire;
+  /** `custom`: `form.version`; `consent`: `consent.version`; `health`: her intake form version when the link was made. */
   formVersion: number;
+  /**
+   * D188 (D, H2.2): the visit the link was sent for, so the page can say which appointment it is about. Only a time and
+   * her time zone: never the client, the service or anything else of the booking.
+   */
+  visit?: { startsAt: Timestamp; timeZone: string };
+  /** SEC-09 (D188): the photo and file envelopes this link accepts, from its form's requests. Absent when none. */
+  photoSlots?: number;
+  fileSlots?: number;
+  /**
+   * The photo and file envelopes taken so far, by item id, with their ciphertext hash: the same envelope again is a
+   * success (also after the app collected it), a new one past the slots is refused. At most `photoSlots + fileSlots`.
+   */
+  items?: Record<string, { kind: 'formPhoto' | 'formFile'; ctHash: string }>;
   createdAt: Timestamp;
   /** `createdAt` + `FORM_LINK_DAYS`. */
   expiresAt: Timestamp;

@@ -88,6 +88,16 @@ extension Photo: VaultStorable {
     }
 }
 
+extension ClientFile: VaultStorable {
+    static var kind: VaultKind { .clientFile }
+    static var sensitiveKeys: Set<String> { ["label", "document"] }
+
+    var index: VaultIndex {
+        VaultIndex(ownerID: clientID, secondaryID: recordID, dateA: createdAt,
+                   statusRaw: fromClient ? "fromClient" : "kept")
+    }
+}
+
 extension AvatarPhoto: VaultStorable {
     static var kind: VaultKind { .avatarPhoto }
 
@@ -108,7 +118,8 @@ extension HealthForm: VaultStorable {
 extension ConsentRecord: VaultStorable {
     /// The raw value stays `consent` (part of the sealing's associated data); records from before D55 read fine.
     static var kind: VaultKind { .consent }
-    static var sensitiveKeys: Set<String> { ["label", "note", "document"] }
+    /// D188: the names and the signature of a consent by link are the client's data, sealed like the paper's photo.
+    static var sensitiveKeys: Set<String> { ["label", "note", "document", "signedName", "guardian", "signature"] }
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, dateA: effectiveDate, statusRaw: kind.rawValue)

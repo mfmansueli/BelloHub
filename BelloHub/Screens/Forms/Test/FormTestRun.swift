@@ -149,6 +149,8 @@ struct FormTestRun: Equatable, Sendable {
 
     func problem(of question: PublicForm.Question, locale: Locale) -> Problem? {
         let value = value(of: question, locale: locale)
+        // Photos and files are never sent from a test (D188, E): nothing to block on.
+        if question.kind.isRequest { return nil }
         if question.kind == .number, value == nil, !trimmed(question).isEmpty { return .number }
         return question.isRequired && value == nil ? .required : nil
     }
@@ -170,6 +172,8 @@ struct FormTestRun: Equatable, Sendable {
             let picked = choices[question.id] ?? []
             let known = question.options.map(\.id).filter(picked.contains)
             return known.isEmpty ? nil : .choices(known)
+        case .photoRequest, .fileRequest:
+            return nil
         }
     }
 }
