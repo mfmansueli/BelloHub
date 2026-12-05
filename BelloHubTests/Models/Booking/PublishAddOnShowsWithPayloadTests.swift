@@ -38,7 +38,7 @@ struct PublishAddOnShowsWithPayloadTests {
             $0.showsWithCategories = nil
         }
         #expect(sent.showsWithServiceIDs == nil && sent.showsWithCategories == nil)
-        let json = try String(decoding: CallableJSON.encoder.encode(sent), as: UTF8.self)
+        let json = try #require(String(bytes: CallableJSON.encoder.encode(sent), encoding: .utf8))
         #expect(!json.contains("showsWith"))
     }
 
