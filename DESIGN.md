@@ -2480,6 +2480,11 @@ One screen, native skeleton, the brand on top. From top to bottom:
   (waxing, laser) for estheticians; brows (shaping, henna, lamination, tint, lash and brow combo) for lash artists;
   smoothing and reconstruction in Brazil for hair; body-shaping massage for massage in the Latin markets and Turkey.
   New professions have their own lists by country. Injectables only organize her own records: no text advises.
+- **Options inside a suggestion (phase B, D183):** some suggestions start with their options, each with its own time:
+  areas (waxing, laser, body radiofrequency, anti-wrinkle, fillers), hair or braid lengths, session lengths (massage,
+  lymphatic drainage, foot care) and how many nails (ingrown nail, nail reconstruction). Brow shaping with henna is an
+  option of brow shaping. The row's line says "6 options" (`onb.services.options`) instead of the minutes. Option
+  names live in `service-names-*.json` `options`; the saved service gets each option with its own id and order.
 
 ### Send form and link status (FORMS-B, D132, `Screens/Shared/FormLink/`)
 
