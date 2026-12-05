@@ -60,7 +60,18 @@ struct SessionPlanFormFields: View {
     private var serviceList: some View {
         ChoiceListView(
             title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
-            options: viewModel.services.map { ChoiceOption(id: $0.id, title: $0.name, isEditable: true) },
+            // Her packages too (D184): choosing one fills in its sessions and interval.
+            options: viewModel.services.map { service in
+                ChoiceOption(
+                    id: service.id, title: PackageRules.title(of: service, among: viewModel.services),
+                    subtitle: service.package.map { terms in
+                        LocalizedStringResource(
+                            "sessionPlan.service.package", defaultValue: "Package · \(terms.sessions) sessions"
+                        ).resolved(in: locale)
+                    },
+                    isEditable: !service.isPackage
+                )
+            },
             selection: .single(serviceSelection),
             idPrefix: "sessionPlan.service",
             noneTitle: LocalizedStringResource("sessionPlan.service.none").resolved(in: locale),

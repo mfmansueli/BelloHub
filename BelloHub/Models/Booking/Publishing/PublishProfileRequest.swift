@@ -119,6 +119,9 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         var name: String
         var minutes: Int
         var priceText: String?
+        /// D190: offered only with these services or the services of these categories; nil means every service.
+        var showsWithServiceIDs: [String]?
+        var showsWithCategories: [String]?
     }
 
     struct Booking: Encodable, Equatable, Sendable {

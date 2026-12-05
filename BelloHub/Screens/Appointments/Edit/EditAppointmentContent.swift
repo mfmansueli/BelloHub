@@ -24,6 +24,7 @@ struct EditAppointmentContent: View {
     @State private var addOnRequest: CatalogChoiceRequest?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile
 
     init(viewModel: EditAppointmentViewModel, settings: CalendarSettings, onChangeTime: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
@@ -277,7 +278,7 @@ struct EditAppointmentContent: View {
 
 extension EditAppointmentContent {
     private var chosenServiceName: String? {
-        if let service = viewModel.services.first(where: { $0.id == viewModel.serviceID }) { return service.name }
+        if let summary = viewModel.serviceSummary { return summary }
         return viewModel.keepsUnlistedService ? viewModel.appointment?.serviceName : nil
     }
 
@@ -288,25 +289,17 @@ extension EditAppointmentContent {
         }
     }
 
+    /// The shared chooser (D182, D183): her blocks, and a service's options right after it is chosen.
     private var serviceList: some View {
-        ChoiceListView(
-            title: LocalizedStringResource("newAppointment.serviceList.title", defaultValue: "Choose service"),
-            options: viewModel.services.map {
-                ChoiceOption(
-                    id: $0.id, title: $0.name, subtitle: formatters.duration(minutes: $0.durationMinutes),
-                    isEditable: true
-                )
-            },
-            selection: .single($viewModel.serviceID),
-            idPrefix: "appointmentEdit.service",
+        ServiceChooserList(
+            services: viewModel.services, order: profile.profile?.categoryOrder, chosenID: viewModel.serviceID,
+            chosenOptions: viewModel.optionIDs, formatters: formatters, idPrefix: "appointmentEdit.service",
             // The service the visit was booked with, no longer on her list, stays a choice (keeps the visit as is).
             noneTitle: viewModel.keepsUnlistedService ? viewModel.appointment?.serviceName : nil,
-            addTitle: "newAppointment.service.new",
+            onNone: { viewModel.chooseService(nil, options: []) },
             onAdd: { addsService = true },
-            emptyTitle: "newAppointment.serviceList.empty.title",
-            emptyMessage: "newAppointment.serviceList.empty.message",
-            onEdit: { serviceRequest = .edit($0) },
-            onDelete: { serviceRequest = .delete($0) }
+            onEdit: { serviceRequest = .edit($0) }, onDelete: { serviceRequest = .delete($0) },
+            onChoose: { id, options in viewModel.chooseService(id, options: options) }
         )
         // Read again after an edit or a deletion: a chosen service that is gone goes back to the visit's own.
         .serviceChoiceActions($serviceRequest, idPrefix: "appointmentEdit.service") {

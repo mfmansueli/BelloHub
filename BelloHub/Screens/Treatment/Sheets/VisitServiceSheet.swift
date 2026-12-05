@@ -16,6 +16,7 @@ struct VisitServiceSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(ProfileService.self) private var profile
     @State private var addsService = false
     @State private var serviceRequest: CatalogChoiceRequest?
 
@@ -57,19 +58,19 @@ struct VisitServiceSheet: View {
 
     private var services: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            ListCard(dividerInset: Spacing.md) {
-                ForEach(Array(viewModel.services.enumerated()), id: \.element.id) { index, service in
-                    radio(title: service.name, isOn: viewModel.service?.id == service.id,
-                          identifier: "visitForm.service.\(index)") { viewModel.selectService(service.id) }
-                        .contextMenu {
-                            Button { serviceRequest = .edit(service.id) } label: {
-                                Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) }
-                            }
-                            Button(role: .destructive) { serviceRequest = .delete(service.id) } label: {
-                                Label { Text("choice.action.delete") } icon: { Image(icon: .trash) }
-                            }
-                        }
+            // Her services in the blocks of the Services screen (D182), with a title once there are two or more.
+            ForEach(blocks) { block in
+                if ServiceCategoryBlocks.showsTitles(blocks) {
+                    Text(verbatim: block.categoryName ?? LocalizedStringResource("services.block.uncategorized")
+                        .resolved(in: locale))
+                    .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                    .accessibilityAddTraits(.isHeader)
                 }
+                ListCard(dividerInset: Spacing.md) {
+                    ForEach(block.services) { service in serviceRows(service) }
+                }
+            }
+            ListCard(dividerInset: Spacing.md) {
                 radio(title: viewModel.names.serviceFallback, isOn: viewModel.service == nil,
                       identifier: "visitForm.service.none") { viewModel.selectService(nil) }
                 Button { addsService = true } label: { AddRowLabel(title: "newAppointment.service.new") }
@@ -127,6 +128,34 @@ struct VisitServiceSheet: View {
     }
 
     // MARK: - Parts
+
+    private var blocks: [ServiceCategoryBlock] {
+        ServiceCategoryBlocks.blocks(of: viewModel.services, order: profile.profile?.categoryOrder)
+    }
+
+    /// A service, and under it its options once it is the chosen one (D183): radios for "Just one", check marks for
+    /// "One or more".
+    @ViewBuilder
+    private func serviceRows(_ service: Service) -> some View {
+        let index = viewModel.services.firstIndex { $0.id == service.id } ?? 0
+        radio(title: service.name, isOn: viewModel.service?.id == service.id,
+              identifier: "visitForm.service.\(index)") { viewModel.selectService(service.id) }
+            .contextMenu {
+                Button { serviceRequest = .edit(service.id) } label: {
+                    Label { Text("choice.action.edit") } icon: { Image(icon: .pencil) }
+                }
+                Button(role: .destructive) { serviceRequest = .delete(service.id) } label: {
+                    Label { Text("choice.action.delete") } icon: { Image(icon: .trash) }
+                }
+            }
+        if viewModel.service?.id == service.id {
+            ForEach(Array(ServiceOptionRules.options(of: service).enumerated()), id: \.element.id) { offset, option in
+                radio(title: option.name, isOn: viewModel.serviceOptionIDs.contains(option.id),
+                      identifier: "visitForm.service.option.\(offset)") { viewModel.toggleServiceOption(option.id) }
+                    .padding(.leading, Spacing.lg)
+            }
+        }
+    }
 
     private func radio(title: String, isOn: Bool, identifier: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {

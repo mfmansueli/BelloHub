@@ -28,7 +28,7 @@ struct ServiceEditorSheet: View {
         self.mode = mode
         self.viewModel = viewModel
         self.formatters = formatters
-        let start = mode.service.map(viewModel.draft(for:)) ?? viewModel.newDraft()
+        let start = mode.service.map(viewModel.draft(for:)) ?? viewModel.newDraft(category: mode.category)
         initialDraft = start
         _draft = State(initialValue: start)
         _categories = State(initialValue: viewModel.categories(including: start.category))
@@ -42,8 +42,9 @@ struct ServiceEditorSheet: View {
                         ErrorNotice(message: message).accessibilityIdentifier("serviceEditor.saveError")
                     }
                     ServiceBasicsSection(draft: $draft, formatters: formatters, nameError: nameError)
-                    ServiceTimingSection(draft: $draft, formatters: formatters)
                     ServiceCategorySection(draft: $draft, categories: $categories, viewModel: viewModel)
+                    ServiceOptionsSection(draft: $draft, formatters: formatters)
+                    ServiceTimingSection(draft: $draft, formatters: formatters)
                     pageAndFollowUp
                     ServiceContraindicationsSection(draft: $draft, groups: viewModel.contraindicationGroups)
                     ServiceRemindersSection(draft: $draft, formatters: formatters)

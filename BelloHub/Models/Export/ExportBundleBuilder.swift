@@ -53,6 +53,9 @@ struct ExportBundleBuilder: Sendable {
             [
                 names[appointment.clientID] ?? "",
                 appointment.serviceName,
+                // The options of the service as booked (D183), with their own minutes: the export holds everything.
+                (appointment.serviceOptions ?? []).map { "\($0.name) (\(formatters.minutes($0.minutes)))" }
+                    .joined(separator: "; "),
                 formatters.shortDate(appointment.startsAt),
                 formatters.time(appointment.startsAt, use24Hour: snapshot.profile?.use24Hour),
                 formatters.minutes(appointment.totalMinutes),
@@ -62,8 +65,8 @@ struct ExportBundleBuilder: Sendable {
             ]
         }
         return CSVTable(header: [
-            "export.csv.client", "export.csv.service", "export.csv.date", "export.csv.time", "export.csv.duration",
-            "export.csv.status", "export.csv.origin", "export.csv.note"
+            "export.csv.client", "export.csv.service", "export.csv.options", "export.csv.date", "export.csv.time",
+            "export.csv.duration", "export.csv.status", "export.csv.origin", "export.csv.note"
         ].map(text), rows: rows)
     }
 

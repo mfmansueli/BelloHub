@@ -25,7 +25,6 @@ struct ServiceCategoryList: View {
     let onDelete: (String) -> Void
 
     @State private var showsNewCategory = false
-    @State private var newName = ""
     @State private var renaming: String?
     @State private var pendingDeletion: String?
     @Environment(\.locale) private var locale
@@ -45,22 +44,11 @@ struct ServiceCategoryList: View {
             onEdit: { renaming = $0 },
             onDelete: { pendingDeletion = $0 }
         )
-        .alert(Text("services.category.name"), isPresented: $showsNewCategory) {
-            TextField(text: $newName) { Text("onb.service.category") }
-                .accessibilityIdentifier("\(idPrefix).nameField")
-            Button { commit() } label: { Text("optionAdd.add") }
-                .accessibilityIdentifier("\(idPrefix).addButton")
-            Button(role: .cancel) { newName = "" } label: { Text("common.cancel") }
-        }
+        .newServiceCategoryAlert(isPresented: $showsNewCategory, idPrefix: idPrefix, onAdd: onCreate)
         .serviceCategoryRenameAlert($renaming, idPrefix: idPrefix, onRename: onRename)
         .serviceCategoryDeletionDialog(
             $pendingDeletion, anchor: .row, serviceCount: serviceCount, identifier: "\(idPrefix).deleteConfirmButton",
             onConfirm: onDelete
         )
-    }
-
-    private func commit() {
-        onCreate(newName)
-        newName = ""
     }
 }

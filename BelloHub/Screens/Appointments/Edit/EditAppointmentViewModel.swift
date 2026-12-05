@@ -27,6 +27,8 @@ final class EditAppointmentViewModel {
     private(set) var services: [Service] = []
     /// The service chosen; nil keeps the visit's own (a service switched off or deleted since).
     var serviceID: UUID?
+    /// The options of the chosen service (D183), as the visit has them until she picks others.
+    var optionIDs: [UUID] = []
     var note = ""
     /// The add-ons she can tick: the ones she offers, plus any the visit has that she no longer offers.
     private(set) var availableAddOns: [AppointmentAddOn] = []
@@ -90,9 +92,25 @@ final class EditAppointmentViewModel {
 
     private var chosenService: Service? { services.first { $0.id == serviceID } }
 
+    /// Whether the chosen service still needs its options (a service with options asks for them, D183).
+    var needsOptions: Bool { chosenService.map { !ServiceOptionRules.isValidChoice(optionIDs, for: $0) } ?? false }
+
+    /// The service row's value: "Laser hair removal: Underarm + Upper lip".
+    var serviceSummary: String? {
+        chosenService.map { ServiceChooserRules.summary(of: $0, options: optionIDs) }
+    }
+
+    /// The chooser's answer: the service and its options.
+    func chooseService(_ id: UUID?, options: [UUID]) {
+        serviceID = id
+        optionIDs = options
+    }
+
     private var change: AppointmentEditRules.Change {
         AppointmentEditRules.Change(
-            service: chosenService, addOns: availableAddOns.filter { addOnIDs.contains($0.addOnID) },
+            service: chosenService,
+            options: chosenService.map { ServiceOptionRules.chosen(optionIDs, of: $0) } ?? [],
+            addOns: availableAddOns.filter { addOnIDs.contains($0.addOnID) },
             guests: guestNames, note: note,
             plan: sessionPlanID == loadedPlanID ? .keep : .set(sessionPlanID)
         )
@@ -114,7 +132,7 @@ final class EditAppointmentViewModel {
     }
 
     var canSave: Bool {
-        phase == .editing && hasChanges && overlaps.isEmpty && !isSaving
+        phase == .editing && hasChanges && !needsOptions && overlaps.isEmpty && !isSaving
             && !VisitDuration.exceedsMaximum(preview?.totalMinutes ?? 0)
     }
 
@@ -139,8 +157,9 @@ final class EditAppointmentViewModel {
                 phase = .closed
                 return
             }
-            services = ((try? await vault.repository?.services()) ?? []).filter(\.isActive)
+            services = ((try? await vault.repository?.services()) ?? []).filter { $0.isActive && !$0.isPackage }
             serviceID = services.contains { $0.id == found.serviceID } ? found.serviceID : nil
+            optionIDs = (found.serviceOptions ?? []).map(\.optionID)
             showAddOns((try? await vault.repository?.addOns()) ?? [], bookedWith: found)
             addOnIDs = Set(found.addOns.map(\.addOnID))
             guestNames = AppointmentEditRules.guestFields(of: found)
@@ -227,15 +246,15 @@ final class EditAppointmentViewModel {
     func serviceWasCreated(_ service: Service) {
         guard canChangeService, service.isActive else { return }
         if !services.contains(where: { $0.id == service.id }) { services.append(service) }
-        serviceID = service.id
+        chooseService(service.id, options: [])
     }
 
     /// Edit or Delete on the pushed service list (PICK-2): reads her active services again. A chosen service that is
     /// gone or switched off goes back to the visit's own (nil), which the list offers by its name.
     func servicesDidChange() async {
         guard canChangeService, let loaded = try? await vault.repository?.services() else { return }
-        services = loaded.filter(\.isActive)
-        if !services.contains(where: { $0.id == serviceID }) { serviceID = nil }
+        services = loaded.filter { $0.isActive && !$0.isPackage }
+        if !services.contains(where: { $0.id == serviceID }) { chooseService(nil, options: []) }
     }
 
     /// "New add-on" on the pushed list: the add-on just created is offered and added to the visit.

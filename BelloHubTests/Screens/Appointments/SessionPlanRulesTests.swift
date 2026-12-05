@@ -37,9 +37,11 @@ struct SessionPlanRulesTests {
     func limits() {
         let id = laser.id
         #expect(!SessionPlanRules.canSave(draft(serviceID: id, total: 1)))
-        #expect(!SessionPlanRules.canSave(draft(serviceID: id, total: 31)))
+        // The plan takes every package size (D184): up to 50 sessions, up to 52 weeks apart.
+        #expect(SessionPlanRules.canSave(draft(serviceID: id, total: 50)))
+        #expect(!SessionPlanRules.canSave(draft(serviceID: id, total: 51)))
         #expect(!SessionPlanRules.canSave(draft(serviceID: id, weeks: 0)))
-        #expect(!SessionPlanRules.canSave(draft(serviceID: id, weeks: 27)))
+        #expect(!SessionPlanRules.canSave(draft(serviceID: id, weeks: 53)))
         #expect(!SessionPlanRules.canSave(draft(serviceID: id, total: 4, before: 4)))
         #expect(!SessionPlanRules.canSave(draft(name: String(repeating: "a", count: 61))))
         #expect(!SessionPlanRules.canSave(draft(serviceID: id, notes: String(repeating: "a", count: 1_001))))
