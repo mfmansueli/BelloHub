@@ -10,6 +10,7 @@ import { navigate, slugRoute } from '../../app/router';
 import { useBooking } from '../../app/booking/store';
 import { priceText } from '../../app/booking/priceText';
 import { selectedAddOns, servicePrice, totals } from '../../app/booking/summary';
+import { addOnsFor } from '../../app/booking/addOnScope';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
 import { homeNoteKey, mentionsHomeVisits, offersWhereChoice } from '../../app/booking/where';
@@ -34,7 +35,10 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
 
   const { draft } = state;
   const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
-  const chosenAddOns = selectedAddOns(profile.addOns, draft.addOnIds);
+  // D190: only the add-ons that go with this service; a stored choice that does not is dropped.
+  const offeredAddOns = addOnsFor(service, profile.addOns);
+  const chosenAddOns = selectedAddOns(offeredAddOns, draft.addOnIds);
+  const chosenIds = chosenAddOns.map((addOn) => addOn.id);
   const summary = service === undefined ? null : totals(service, chosenAddOns, draft.guests);
   const maxGuests = profile.booking.maxGuests;
 
@@ -72,7 +76,7 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
             setMissing(true);
             return;
           }
-          dispatch({ type: 'chooseService', serviceId: service.id, addOnIds: draft.addOnIds });
+          dispatch({ type: 'chooseService', serviceId: service.id, addOnIds: chosenIds });
           navigate(slugRoute(profile.slug, 'time'));
         }}
       >
@@ -170,25 +174,25 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
         </StatusLine>
       ) : null}
 
-      {profile.addOns.length === 0 ? null : (
+      {offeredAddOns.length === 0 ? null : (
         <fieldset>
           <legend class="section">{t('bk2.addOns')}</legend>
           <p class="lead mt-sm">{t('bk2.addOnsHint')}</p>
           <div class="mt-md">
             <OptionList>
-              {profile.addOns.map((addOn) => (
+              {offeredAddOns.map((addOn) => (
                 <Option
                   key={addOn.id}
                   type="checkbox"
                   name="addon"
                   value={addOn.id}
-                  checked={draft.addOnIds.includes(addOn.id)}
+                  checked={chosenIds.includes(addOn.id)}
                   title={addOn.name}
                   detail={`+${format.minutes(addOn.minutes)}`}
                   price={addOn.priceText}
                   testId={`addon-${addOn.id}`}
                   onChange={(on) => {
-                    const next = on ? [...draft.addOnIds, addOn.id] : draft.addOnIds.filter((id) => id !== addOn.id);
+                    const next = on ? [...chosenIds, addOn.id] : chosenIds.filter((id) => id !== addOn.id);
                     dispatch({ type: 'setAddOns', addOnIds: next });
                   }}
                 />

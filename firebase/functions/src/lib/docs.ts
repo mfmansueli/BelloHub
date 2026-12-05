@@ -151,6 +151,9 @@ export interface ProfileAddOn {
   name: string;
   minutes: number;
   priceText?: string;
+  /** D190: offered only with these services or categories; both absent or empty means every service. */
+  showsWithServiceIDs?: string[];
+  showsWithCategories?: string[];
 }
 
 export interface PublicProfileDoc {

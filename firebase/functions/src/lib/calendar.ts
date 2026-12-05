@@ -17,6 +17,7 @@ import type { AccountDoc, AvailabilityDoc, BookingDoc, HoldDoc, PackageTerms, Pu
 import { ACTIVE_BOOKING_STATUSES } from './docs.js';
 import type { AvailabilitySettings, Interval, SlotPlan, TimedInterval, VisitTiming } from './freeSlots.js';
 import { SLOT_STEP_MINUTES, hasOccupiedConflict, planSlots } from './freeSlots.js';
+import { showsWith } from './addOnScope.js';
 import { MAX_TOTAL_MINUTES, totalMinutes } from './rules.js';
 import type { OptionSnapshot } from './serviceOptions.js';
 import { chosenOptions, composedName, serviceMinutesOf, shortestMinutes } from './serviceOptions.js';
@@ -169,6 +170,8 @@ export function resolveOffer(profile: PublicProfileDoc, input: OfferInput): Reso
   const addOns = ids.map((id) => {
     const found = profile.addOns.find((candidate) => candidate.id === id);
     if (!found) throw new AppError('NOT_FOUND');
+    // D190: an add-on that does not show with this service cannot be booked with it.
+    if (!showsWith(found, service)) throw new AppError('INVALID_ARGUMENT', { fields: ['addOnIds'] });
     return { id: found.id, name: found.name, minutes: found.minutes };
   });
   const guests = input.guests ?? 0;

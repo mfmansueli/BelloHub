@@ -68,6 +68,9 @@ export interface PublicAddOn {
   readonly minutes: number;
   /** Free text ("+ R$ 20"); never summed. */
   readonly priceText?: string;
+  /** D190: offered only with these services or these categories; both absent or empty means every service. */
+  readonly showsWithServiceIDs?: readonly string[];
+  readonly showsWithCategories?: readonly string[];
 }
 
 export interface PublicCredential {
