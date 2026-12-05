@@ -341,6 +341,14 @@
           "type": "string",
           "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
         },
+        "optionIds": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
         "addOnIds": {
           "maxItems": 10,
           "type": "array",
@@ -1241,6 +1249,49 @@
           ],
           "additionalProperties": false
         },
+        "serviceOptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {},
+              "name": {
+                "type": "string"
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "minutes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "package": {
+          "type": "object",
+          "properties": {
+            "sessions": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "intervalWeeks": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "sessions",
+            "intervalWeeks"
+          ],
+          "additionalProperties": false
+        },
         "addOns": {
           "type": "array",
           "items": {
@@ -1958,6 +2009,10 @@
       "type": "object",
       "properties": {
         "serviceId": {},
+        "optionIds": {
+          "type": "array",
+          "items": {}
+        },
         "addOnIds": {
           "type": "array",
           "items": {}
@@ -2247,6 +2302,10 @@
           "type": "object",
           "properties": {
             "serviceId": {},
+            "optionIds": {
+              "type": "array",
+              "items": {}
+            },
             "addOnIds": {
               "type": "array",
               "items": {}
@@ -2479,6 +2538,75 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 336
+                  },
+                  "options": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {},
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 60
+                        },
+                        "minutes": {
+                          "type": "integer",
+                          "minimum": 5,
+                          "maximum": 720
+                        },
+                        "price": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "multipleOf": 0.01
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "minutes"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "optionChoice": {
+                    "type": "string",
+                    "enum": [
+                      "one",
+                      "oneOrMore"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "service",
+                      "package"
+                    ]
+                  },
+                  "package": {
+                    "type": "object",
+                    "properties": {
+                      "serviceId": {},
+                      "sessions": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 50
+                      },
+                      "intervalWeeks": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 52
+                      }
+                    },
+                    "required": [
+                      "serviceId",
+                      "sessions",
+                      "intervalWeeks"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -2487,6 +2615,15 @@
                   "durationMinutes"
                 ],
                 "additionalProperties": false
+              }
+            },
+            "categoryOrder": {
+              "maxItems": 60,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 60
               }
             },
             "addOns": {
@@ -2812,6 +2949,14 @@
             }
           ]
         },
+        "optionIds": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
         "addOnIds": {
           "maxItems": 10,
           "type": "array",
@@ -2928,6 +3073,14 @@
         "serviceId": {
           "type": "string",
           "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "optionIds": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
         },
         "addOnIds": {
           "maxItems": 10,
@@ -3320,6 +3473,14 @@
         "serviceId": {
           "type": "string",
           "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "optionIds": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
         },
         "addOnIds": {
           "maxItems": 10,
@@ -3856,6 +4017,14 @@
                   "type": "string",
                   "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
                 },
+                "optionIds": {
+                  "maxItems": 20,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                  }
+                },
                 "addOnIds": {
                   "maxItems": 10,
                   "type": "array",
@@ -4134,6 +4303,80 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 336
+                  },
+                  "options": {
+                    "minItems": 1,
+                    "maxItems": 20,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                        },
+                        "name": {
+                          "type": "string",
+                          "maxLength": 240
+                        },
+                        "minutes": {
+                          "type": "integer",
+                          "minimum": 5,
+                          "maximum": 720
+                        },
+                        "price": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "multipleOf": 0.01
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "minutes"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "optionChoice": {
+                    "type": "string",
+                    "enum": [
+                      "one",
+                      "oneOrMore"
+                    ]
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "service",
+                      "package"
+                    ]
+                  },
+                  "package": {
+                    "type": "object",
+                    "properties": {
+                      "serviceId": {
+                        "type": "string",
+                        "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+                      },
+                      "sessions": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 50
+                      },
+                      "intervalWeeks": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 52
+                      }
+                    },
+                    "required": [
+                      "serviceId",
+                      "sessions",
+                      "intervalWeeks"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -4142,6 +4385,14 @@
                   "durationMinutes"
                 ],
                 "additionalProperties": false
+              }
+            },
+            "categoryOrder": {
+              "maxItems": 60,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 240
               }
             },
             "addOns": {
@@ -4470,6 +4721,14 @@
           "type": "string",
           "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
         },
+        "optionIds": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+          }
+        },
         "addOnIds": {
           "maxItems": 10,
           "type": "array",
@@ -4688,7 +4947,7 @@
         },
         "serviceName": {
           "type": "string",
-          "maxLength": 320
+          "maxLength": 1600
         },
         "serviceId": {
           "type": "string",
@@ -4698,6 +4957,41 @@
           "type": "integer",
           "minimum": 5,
           "maximum": 720
+        },
+        "serviceOptions": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 720
+              },
+              "price": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000,
+                "multipleOf": 0.01
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "minutes"
+            ],
+            "additionalProperties": false
+          }
         },
         "addOns": {
           "maxItems": 20,
@@ -5799,7 +6093,7 @@
         },
         "serviceName": {
           "type": "string",
-          "maxLength": 320
+          "maxLength": 1600
         },
         "serviceId": {
           "type": "string",
@@ -5809,6 +6103,41 @@
           "type": "integer",
           "minimum": 5,
           "maximum": 720
+        },
+        "serviceOptions": {
+          "minItems": 1,
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 240
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 720
+              },
+              "price": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000,
+                "multipleOf": 0.01
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "minutes"
+            ],
+            "additionalProperties": false
+          }
         },
         "addOns": {
           "maxItems": 20,

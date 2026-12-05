@@ -13,11 +13,13 @@ import type { Reader } from './store.js';
 import { dataOf, ms, refs, ts, txReader } from './store.js';
 import { ALTERNATIVES_SEARCH_DAYS, MAX_ALTERNATIVES } from '../config/limits.js';
 import { AppError } from './errors.js';
-import type { AccountDoc, AvailabilityDoc, BookingDoc, HoldDoc, PublicProfileDoc, SlugDoc, TimingFields } from './docs.js';
+import type { AccountDoc, AvailabilityDoc, BookingDoc, HoldDoc, PackageTerms, PublicProfileDoc, SlugDoc, TimingFields } from './docs.js';
 import { ACTIVE_BOOKING_STATUSES } from './docs.js';
 import type { AvailabilitySettings, Interval, SlotPlan, TimedInterval, VisitTiming } from './freeSlots.js';
 import { SLOT_STEP_MINUTES, hasOccupiedConflict, planSlots } from './freeSlots.js';
 import { MAX_TOTAL_MINUTES, totalMinutes } from './rules.js';
+import type { OptionSnapshot } from './serviceOptions.js';
+import { chosenOptions, composedName, serviceMinutesOf, shortestMinutes } from './serviceOptions.js';
 import { addDays, localDateOf } from './time.js';
 
 const MINUTE_MS = 60_000;
@@ -84,11 +86,12 @@ export function slotPolicy(calendar: Calendar): SlotPolicy {
   };
 }
 
-/** Her shortest published service with its extra time (D56); 0 when she publishes none. */
+/** Her shortest published service with its extra time (D56); a service with options counts as its shortest option (D183).
+ *  0 when she publishes none. */
 export function shortestOfferMinutes(profile: PublicProfileDoc): number {
   const lengths = profile.services.map((service) => {
     const timing = timingOf(service);
-    return timing.prepMinutes + service.durationMinutes + timing.cleanupMinutes;
+    return timing.prepMinutes + shortestMinutes(service) + timing.cleanupMinutes;
   });
   return lengths.length === 0 ? 0 : Math.min(...lengths);
 }
@@ -130,25 +133,37 @@ export function bookingOffer(booking: BookingDoc): SlotOffer {
 
 export interface OfferInput {
   serviceId: string;
+  /** D183: the chosen options; none for a service without options. */
+  optionIds?: readonly string[] | undefined;
   addOnIds?: readonly string[] | undefined;
   guests?: number | undefined;
 }
 
 export interface ResolvedOffer {
   serviceId: string;
+  /** With options, the composed name ("Laser hair removal: Underarm + Upper lip"). */
   serviceName: string;
+  /** D183: the chosen options in her order, with their published minutes and price; empty without options. */
+  options: OptionSnapshot[];
+  /** D184: the package's terms when the service is a package. */
+  package?: PackageTerms;
   addOns: { id: string; name: string; minutes: number }[];
   guests: number;
-  /** Service + add-ons + guests back to back (D19). */
+  /** Service (or its chosen options) + add-ons + guests back to back (D19, D183). */
   durationMinutes: number;
   /** The service's extra and processing time (D56); it wraps the whole visit. */
   timing: VisitTiming;
 }
 
-/** The service and add-ons the professional published, and the total time they take. Never trusts a client duration. */
+/**
+ * The service, its options and add-ons the professional published, and the total time they take. Never trusts a client
+ * duration or price. Unknown options, several for a "one" service or none when the service has options are refused
+ * (`INVALID_ARGUMENT`, field `optionIds`); a client that never sends options books a service without options as before.
+ */
 export function resolveOffer(profile: PublicProfileDoc, input: OfferInput): ResolvedOffer {
   const service = profile.services.find((candidate) => candidate.id === input.serviceId);
   if (!service) throw new AppError('NOT_FOUND');
+  const options = chosenOptions(service, input.optionIds);
   const ids = input.addOnIds ?? [];
   if (new Set(ids).size !== ids.length) throw new AppError('INVALID_ARGUMENT', { fields: ['addOnIds'] });
   const addOns = ids.map((id) => {
@@ -158,9 +173,44 @@ export function resolveOffer(profile: PublicProfileDoc, input: OfferInput): Reso
   });
   const guests = input.guests ?? 0;
   if (guests > profile.booking.maxGuests) throw new AppError('INVALID_ARGUMENT', { fields: ['guests'] });
-  const durationMinutes = totalMinutes(service.durationMinutes, addOns.map((addOn) => addOn.minutes), guests);
+  const perPerson = serviceMinutesOf(service.durationMinutes, options.map((option) => option.minutes));
+  const durationMinutes = totalMinutes(perPerson, addOns.map((addOn) => addOn.minutes), guests);
   if (durationMinutes > MAX_TOTAL_MINUTES) throw new AppError('INVALID_ARGUMENT', { fields: ['addOnIds'] });
-  return { serviceId: service.id, serviceName: service.name, addOns, guests, durationMinutes, timing: timingOf(service) };
+  return {
+    serviceId: service.id,
+    serviceName: composedName(service.name, options.map((option) => option.name)),
+    options,
+    ...(service.kind === 'package' && service.package ? { package: service.package } : {}),
+    addOns,
+    guests,
+    durationMinutes,
+    timing: timingOf(service)
+  };
+}
+
+/** What a hold keeps of an offer: the ids, so the page can book the same thing (`optionIds` only with options). */
+export function heldOffer(offer: ResolvedOffer): Pick<HoldDoc, 'serviceId' | 'optionIds' | 'addOnIds' | 'guests'> {
+  return {
+    serviceId: offer.serviceId,
+    ...(offer.options.length > 0 ? { optionIds: offer.options.map((option) => option.id) } : {}),
+    addOnIds: offer.addOns.map((addOn) => addOn.id),
+    guests: offer.guests
+  };
+}
+
+/** D183: options the app sends with a visit it booked must add up to its `serviceMinutes` (none sent: nothing to check). */
+export function optionsMatch(options: readonly { id: string; minutes: number }[] | undefined, serviceMinutes: number | undefined): boolean {
+  if (options === undefined) return true;
+  if (serviceMinutes === undefined || new Set(options.map((option) => option.id)).size !== options.length) return false;
+  return serviceMinutesOf(0, options.map((option) => option.minutes)) === serviceMinutes;
+}
+
+/** What a booking keeps of an offer's options and package (nothing for a plain service, so old bookings look the same). */
+export function bookedOffer(offer: ResolvedOffer): Pick<BookingDoc, 'serviceOptions' | 'package'> {
+  return {
+    ...(offer.options.length > 0 ? { serviceOptions: offer.options } : {}),
+    ...(offer.package ? { package: offer.package } : {})
+  };
 }
 
 // MARK: - What occupies time

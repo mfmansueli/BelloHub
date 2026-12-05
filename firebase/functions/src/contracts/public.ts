@@ -49,6 +49,8 @@ export const getSlots = {
     slug: SlugSchema,
     // A manual booking uses this sentinel on its manage page; with rescheduleToken the stored offer is authoritative.
     serviceId: z.union([Uuid, z.literal('manual')]),
+    /** D183: the chosen options of a service that has options (one, or several for "one or more"). */
+    optionIds: z.array(Uuid).max(20).optional(),
     addOnIds: z.array(Uuid).max(10).optional(),
     guests: GuestsSchema.optional(),
     from: LocalDateSchema,
@@ -68,6 +70,11 @@ export const getSlots = {
 const offerFields = {
   slug: SlugSchema,
   serviceId: Uuid,
+  /**
+   * D183: the chosen options. Required (at least one) for a service with options, exactly one unless the service is
+   * "one or more"; absent for a service without options. The server computes the length and the price from them.
+   */
+  optionIds: z.array(Uuid).max(20).optional(),
   addOnIds: z.array(Uuid).max(10).optional(),
   guests: GuestsSchema.optional()
 };
@@ -85,6 +92,8 @@ export const getHold = {
   input: z.strictObject({ slug: SlugSchema, holdKey: HoldKey }),
   output: z.strictObject({
     serviceId: Uuid,
+    /** D183: only when the held service has options. */
+    optionIds: z.array(Uuid).optional(),
     addOnIds: z.array(Uuid),
     guests: z.number().int(),
     startsAt: Instant,
@@ -238,6 +247,10 @@ export const getBooking = {
       whatsappE164: E164.optional()
     }),
     service: z.strictObject({ id: Uuid, name: z.string() }),
+    /** D183: the options booked (the service name is already the composed one). Absent without options. */
+    serviceOptions: z.array(z.strictObject({ id: Uuid, name: z.string(), minutes: z.number().int() })).optional(),
+    /** D184: the first session of a package: its sessions and rhythm, for "1st of 10 sessions". */
+    package: z.strictObject({ sessions: z.number().int(), intervalWeeks: z.number().int() }).optional(),
     addOns: z.array(z.strictObject({ id: Uuid, name: z.string(), minutes: z.number().int() })),
     guestCount: z.number().int(),
     startsAt: Instant,
@@ -333,6 +346,8 @@ export const rebook = {
   input: z.strictObject({
     token: Token,
     serviceId: Uuid.optional(),
+    /** D183: the options to book; absent repeats the earlier booking's when the service is the same. */
+    optionIds: z.array(Uuid).max(20).optional(),
     addOnIds: z.array(Uuid).max(10).optional(),
     startsAt: Instant,
     idempotencyKey: Uuid
@@ -413,7 +428,7 @@ export const getPortal = {
     past: z.array(z.strictObject({ serviceName: z.string(), date: LocalDateSchema, summary: z.string().optional() })),
     aftercare: z.array(z.strictObject({ title: z.string(), lines: z.array(z.string()), date: LocalDateSchema.optional() })),
     products: z.array(z.strictObject({ name: z.string(), note: z.string().optional() })),
-    rebook: z.strictObject({ serviceId: Uuid, addOnIds: z.array(Uuid) }).optional(),
+    rebook: z.strictObject({ serviceId: Uuid, optionIds: z.array(Uuid).optional(), addOnIds: z.array(Uuid) }).optional(),
     expiresAt: Instant
   })
 };

@@ -4,7 +4,7 @@ import { instantMs, iso } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
 import { ownerLinkToken, tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { emailHashOf, phoneHashOf } from '../lib/emailProof.js';
-import { bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, readCalendarLock, timingFields } from '../lib/calendar.js';
+import { bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, optionsMatch, readCalendarLock, timingFields } from '../lib/calendar.js';
 import { AppError } from '../lib/errors.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
@@ -32,13 +32,17 @@ export const registerManualBooking = defineUseCase({
     const durationMinutes = Math.round((endsAtMs - startsAtMs) / 60_000);
     const timing = input.timing ?? { prepMinutes: 0, cleanupMinutes: 0, processingStartMinutes: 0, processingMinutes: 0 };
     if (input.serviceMinutes === undefined &&
-      (input.serviceId !== undefined || input.addOns !== undefined || input.guestCount !== undefined || input.timing !== undefined)) {
+      (input.serviceId !== undefined || input.addOns !== undefined || input.guestCount !== undefined || input.timing !== undefined ||
+        input.serviceOptions !== undefined)) {
       throw new AppError('INVALID_ARGUMENT', { fields: ['serviceMinutes'] });
     }
     if (input.serviceMinutes !== undefined &&
       input.serviceMinutes * (1 + (input.guestCount ?? 0)) +
       (input.addOns ?? []).reduce((total, addOn) => total + addOn.minutes, 0) !== durationMinutes) {
       throw new AppError('INVALID_ARGUMENT', { fields: ['endsAt'] });
+    }
+    if (!optionsMatch(input.serviceOptions, input.serviceMinutes)) {
+      throw new AppError('INVALID_ARGUMENT', { fields: ['serviceOptions'] });
     }
     if (timing.processingStartMinutes + timing.processingMinutes > durationMinutes ||
       (timing.processingMinutes === 0 && timing.processingStartMinutes !== 0) ||
@@ -83,6 +87,8 @@ export const registerManualBooking = defineUseCase({
           durationMinutes,
           serviceId: input.serviceId ?? existing.serviceId,
           addOns: input.addOns ?? existing.addOns,
+          // D183: the options she booked; a re-sync without them (an older app) leaves the ones the server has.
+          ...(input.serviceOptions ? { serviceOptions: input.serviceOptions } : {}),
           guestCount: input.guestCount ?? existing.guestCount,
           ...(input.timing ?? {}),
           timeZoneID: input.timeZoneID,
@@ -107,6 +113,7 @@ export const registerManualBooking = defineUseCase({
           serviceName: input.serviceName,
           durationMinutes,
           addOns: input.addOns ?? [],
+          ...(input.serviceOptions ? { serviceOptions: input.serviceOptions } : {}),
           guestCount: input.guestCount ?? 0,
           ...timingFields(timing),
           startsAt: ts(startsAtMs),

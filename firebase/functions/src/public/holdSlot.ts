@@ -2,7 +2,7 @@ import { defineUseCase } from '../app/UseCase.js';
 import { MAX_LIVE_HOLDS_PER_IP, RATE } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
 import { instantMs, iso } from '../contracts/common.js';
-import { bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from '../lib/calendar.js';
+import { bumpCalendarLock, checkSlot, heldOffer, loadCalendar, readCalendarLock, resolveOffer, timingFields } from '../lib/calendar.js';
 import type { HoldDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { findHoldsByKey, holdKeyHash } from '../lib/holds.js';
@@ -56,9 +56,7 @@ export const holdSlot = defineUseCase({
       tx.set(ref, {
         ownerUid: calendar.ownerUid,
         slug: calendar.slug,
-        serviceId: offer.serviceId,
-        addOnIds: offer.addOns.map((addOn) => addOn.id),
-        guests: offer.guests,
+        ...heldOffer(offer),
         startsAt: ts(startsAt),
         endsAt: ts(startsAt + offer.durationMinutes * 60_000),
         ...timingFields(offer.timing),
