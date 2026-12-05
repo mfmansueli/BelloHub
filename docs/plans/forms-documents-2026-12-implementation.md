@@ -41,17 +41,22 @@ for the owner's merge.
 | 12.4 The PDF copy of a signed consent (text, name, date and time, text code) | F6 |
 | 12.5 "Patients" suggested in onboarding for injectors and foot care | F7 (a `clientTerm` suggestion in the profession catalog, and the onboarding line) |
 
-**Proposal waiting for the owner.** This is section 13 of the same canvas:
+**Approved (owner, 2026-12-05, D191).** This is section 13 of the same canvas:
 - **A signature with the finger,** always, on every consent by link.
-- **A selfie taken at that moment,** switched on per consent. It is suggested on for injectables, tattoo and PMU. Only
-  the front camera inside the page (`getUserMedia`); there is no gallery button. For a minor, the guardian who signs
-  takes it.
+- **A selfie taken at that moment,** with one rule per profession (`consentSelfie` in the profession catalog):
+  - aesthetic injectables: always, and she cannot switch it off;
+  - tattoo and PMU: on, and she can switch it off;
+  - every other profession: off, and she can switch it on per consent.
 
-If the owner says yes, the work goes to these packages:
+  It uses only the front camera inside the page (`getUserMedia`); there is no gallery button. For a minor, the guardian
+  who signs takes it. On a computer, the page shows a code to open it on a phone.
+
+The work goes to these packages:
 - **F1:** the signature payload carries the signature drawing and the selfie, sealed, with size limits.
 - **F3:** the signature pad, and the live camera. The site's headers allow the camera for our own pages only
   (`Permissions-Policy: camera=(self)`).
-- **F6:** the switch on each consent, and both items in the PDF copy.
+- **F6:** the switch on each consent (locked for injectables), and both items in the PDF copy.
+- **F7:** `consentSelfie` for all 13 professions.
 - **Legal:** the privacy policy gets a paragraph. A face photo used to show who signed is sensitive data (biometric
   under LGPD and GDPR), so the paragraph names its purpose. It is kept with the consent and deleted with the client.
 
@@ -163,6 +168,15 @@ Agents start each package as soon as what it needs is done. These dates assume t
 - **Legal.** Published texts are never rewritten. The Terms and the privacy policy get new versions, and the
   professional accepts the new Terms the way she does today.
 - **The build lock.** At most 3 packages build at once. F7 builds very little.
+
+- **App Review, rule 5.1.1(ix).** Apple says apps that need sensitive user information "should be submitted by a legal
+  entity", not by an individual developer. Today the account is an individual one (docs/14 H16 item 3). The risk is
+  older than this plan: health forms already count. Consents and selfies add to it. The owner decides whether to move
+  to an organization account before the first submission.
+- **App Review, rule 5.1.3(ii).** Apple says health apps "may not store personal health information in iCloud". The
+  vault syncs to her private iCloud (D102). The sensitive part is sealed by the app before it leaves the iPhone, with a
+  key Apple does not have (docs/06 §4.5). The review notes must say so. If Apple still refuses, the way out is to keep
+  health answers and consents out of the iCloud copy. They would then stay on the iPhone and in the export.
 
 ## 6. What the owner still decides
 

@@ -429,7 +429,13 @@ opening a market is your call. Waves: `16-MARKETS.md` §2; update the "Market re
 2. 👤 **EU trader status:** a seller of subscriptions to EU customers is a "trader" under the Digital Services Act and must
    publish contact details (item 7). Before any EU storefront.
 3. 👤 **Seller name:** an Individual account lists *Iago Xavier de Lima*. An Organization account (D-U-N-S, legal entity) can
-   come later and the app be transferred; decide before real revenue.
+   come later and the app be transferred; decide before real revenue. **Also App Review 5.1.1(ix) (checked
+   2026-12-05):** apps that need sensitive user information "should be submitted by a legal entity", not an individual
+   developer. Health forms, consents and selfies count, so Apple may ask for an organization account at review.
+   Best decided before the first submission.
+5. 👤 **App Review 5.1.3(ii) (checked 2026-12-05):** health apps "may not store personal health information in iCloud".
+   The vault's iCloud copy (D102) is sealed by the app with a key Apple does not have (docs/06 §4.5). The review notes
+   must say so. If Apple refuses anyway, health answers and consents leave the iCloud copy.
 4. ✅ **Release Xcode:** `xcodebuild -version` gives Xcode 27.2, build 27B52, at `/Applications/Xcode.app` (a release build
    number; checked 2026-11-25).
 
