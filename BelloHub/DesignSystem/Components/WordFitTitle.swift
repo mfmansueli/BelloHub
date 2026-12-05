@@ -41,6 +41,9 @@ struct WordFitTitle: View {
         WordFitLayout {
             Text(verbatim: text)
                 .font(font)
+                // For the accessibility audit, which reads this text inside the title's element: it holds a smaller
+                // size on purpose so no word breaks. The title's own identifier, set by its screen, stays outside.
+                .accessibilityIdentifier("wordFit.title")
                 .multilineTextAlignment(isCentered ? .center : .leading)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: isCentered ? .center : .leading)

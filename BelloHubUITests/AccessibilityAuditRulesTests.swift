@@ -291,7 +291,7 @@ extension AccessibilityAuditRulesTests {
 
     func testARowTitleOfHerWordsMayHoldASmallerSizeButNotAFixedOne() {
         let title = makeElement(
-            identifier: "listRow.titleWords", label: "Consentimento de tratamento",
+            identifier: "wordFit.title", label: "Consentimento de tratamento",
             frame: CGRect(x: 92, y: 575, width: 250, height: 22)
         )
         let held = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"

@@ -74,11 +74,11 @@ enum AuditIssueFilter {
         if held, geometry.isInsideList(element.frame) {
             return "a row of a native list, pushed off the screen while the audit enlarges the text in place"
         }
-        // A row's title of her own words (ListRowContent's `titleWords`, a WordFitTitle) grows until its longest word
+        // A title of her own words (WordFitTitle, a row's `titleWords`) grows until its longest word
         // no longer fits the line, then holds that size so no word breaks in the middle (pt-BR "Consentimento de
         // tratamento", de "Behandlungseinwilligung"). A fixed size reads "unsupported" and still fails.
-        if held, element.identifier == "listRow.titleWords" {
-            return "a row title that holds a smaller size so no word breaks (WordFitTitle)"
+        if held, element.identifier == "wordFit.title" {
+            return "a title that holds a smaller size so no word breaks (WordFitTitle)"
         }
         // D136: a one-row choice's words grow until the longest no longer fits its segment whole, then hold that
         // size, and a long press shows the option large (Large Content Viewer), as the system tab bar and segmented

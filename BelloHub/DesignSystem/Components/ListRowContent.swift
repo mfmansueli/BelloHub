@@ -133,9 +133,6 @@ struct ListRowContent<Leading: View, Details: View, Badges: View>: View {
             // At every size, so the title never swaps for another view when the text size changes (F2-11).
             if let titleWords {
                 WordFitTitle(text: titleWords, fonts: [titleFont], color: titleColor, isHeader: titleIsHeader)
-                    // Tells the accessibility audit this title holds a smaller size on purpose, so a word she wrote
-                    // never breaks ("Consentimento" at AX5); the row keeps its own identifier.
-                    .accessibilityIdentifier("listRow.titleWords")
             } else {
                 title
                     .font(titleFont)
