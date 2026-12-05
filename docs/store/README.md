@@ -207,9 +207,20 @@ not shown to customers):
 > Bello Hub makes no clinical judgments: it organizes what the professional writes. Health forms that clients fill
 > in on the web are encrypted in their browser, and only her iPhone can open them.
 >
+> Bello Hub is a business tool. It does not provide healthcare or any other regulated service: the professional runs
+> her own business, and her clients' details are hers. Bello Hub cannot read them. Her records sync only to her own
+> private iCloud database. Before anything leaves the iPhone, the app encrypts it with a key that stays in her iCloud
+> Keychain, so neither Apple nor Bello Hub can read what is stored (guidelines 5.1.1(ix) and 5.1.3(ii)).
+>
 > The app is for iPhone. On iPad it runs in compatibility mode.
 
 Contact for App Review: the owner's name, phone and the support address (D79), entered by the owner.
+
+**If App Review cites 5.1.1(ix) (individual account) or 5.1.3(ii) (health information in iCloud)** (D191a):
+1. Reply in Resolution Center with the paragraph above, and appeal once.
+2. For 5.1.3(ii), if they still refuse: health answers and consents leave the iCloud copy. They stay on the iPhone and
+   in the export.
+3. For 5.1.1(ix), if they still refuse: the owner opens an organization account and transfers the app.
 
 **Subscription review notes** (each product, App Store Connect > Subscriptions > the product > Review Information):
 
