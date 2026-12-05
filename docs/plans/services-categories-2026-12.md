@@ -125,7 +125,7 @@ Each suggestion gets a category key. Each profession gets its ready-made categor
 - **Market lists.** Each country keeps its own list in `service-markets.json`, and `scripts/check-professions.sh` stays green.
 - **Brows join lashes (owner, 2026-12-05).** There are no brow suggestions at all today. Most lash artists also do brows, and booking apps group them together. So the lash profession becomes "Lash and brow artist" with two categories, Lashes and Brows (two or fewer, so both lists always show open). A brow-only artist picks the same tile and keeps only the brow suggestions. The id stays `lash`, so the profession already saved on an account keeps working.
 
-### 7a. Four new professions (proposed 2026-12-05; brows moved into lashes by the owner, foot care took the free place)
+### 7a. Four new professions (approved by the owner on 2026-12-05, D181; brows moved into lashes, foot care took the free place)
 
 The owner asked whether 4 more professions could join the onboarding list, built from market research. Today the list has 9 tiles: Esthetician, Hair stylist, Lash artist, Nail artist, Makeup artist, Tattoo / PMU, Barber, Massage / Wellness, Other.
 
