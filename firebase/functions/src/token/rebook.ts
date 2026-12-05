@@ -17,6 +17,8 @@ interface Identity {
   slug: string;
   client: BookingClient;
   serviceId: string;
+  /** D183: the earlier booking's options. */
+  optionIds: string[];
   addOnIds: string[];
   guests: number;
   phoneUnproven?: boolean;
@@ -41,14 +43,16 @@ export const rebook = defineUseCase({
     const now = deps.now();
     const identity = await identify(deps, input.token, now);
     const sameService = input.serviceId === undefined || input.serviceId === identity.serviceId;
-    const sameAddOns = input.addOnIds === undefined ||
-      (input.addOnIds.length === identity.addOnIds.length && input.addOnIds.every((id) => identity.addOnIds.includes(id)));
+    const sameAddOns = sameIds(input.addOnIds, identity.addOnIds);
+    // D183: another service starts with no options (the page asks for them); the same one repeats the earlier ones.
+    const optionIds = input.optionIds ?? (sameService ? identity.optionIds : []);
     return createBookingCore(deps, {
       slug: identity.slug,
       offer: {
         serviceId: input.serviceId ?? identity.serviceId,
+        optionIds,
         addOnIds: input.addOnIds ?? identity.addOnIds,
-        guests: sameService && sameAddOns ? identity.guests : 0
+        guests: sameService && sameAddOns && sameIds(input.optionIds, identity.optionIds) ? identity.guests : 0
       },
       startsAt: instantMs(input.startsAt),
       client: identity.client,
@@ -61,6 +65,11 @@ export const rebook = defineUseCase({
   }
 });
 
+/** Absent means "the same as before"; otherwise the same ids in any order. */
+function sameIds(asked: readonly string[] | undefined, before: readonly string[]): boolean {
+  return asked === undefined || (asked.length === before.length && asked.every((id) => before.includes(id)));
+}
+
 async function identify(deps: Deps, token: string, now: number): Promise<Identity> {
   const portal = dataOf<PortalDoc>(await refs(deps.db).portal(portalHash(token)).get());
   if (portal) {
@@ -71,6 +80,7 @@ async function identify(deps: Deps, token: string, now: number): Promise<Identit
       slug: portal.slug,
       client: content.rebook.client,
       serviceId: content.rebook.serviceId,
+      optionIds: content.rebook.optionIds ?? [],
       addOnIds: content.rebook.addOnIds,
       guests: 0
     };
@@ -80,6 +90,7 @@ async function identify(deps: Deps, token: string, now: number): Promise<Identit
     slug: booking.data.slug,
     client: booking.data.client,
     serviceId: booking.data.serviceId,
+    optionIds: (booking.data.serviceOptions ?? []).map((option) => option.id),
     addOnIds: booking.data.addOns.map((addOn) => addOn.id),
     guests: booking.data.guestCount,
     // D82: a link of a booking whose phone nobody proved proves no more than that booking did.

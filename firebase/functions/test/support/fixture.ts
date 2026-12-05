@@ -57,12 +57,36 @@ export interface RegistrationQuotaCase {
   expected: { decision: 'allowed' | 'needsSubscription' | 'allowedPartially'; count?: number; used: number; remainingFree: number };
 }
 
+/** D183: options inside a service, the visit's length and price, as the Swift `ServiceOptionRules` answers them. */
+export interface ServiceOptionsCase {
+  name: string;
+  service: {
+    id: string;
+    name: string;
+    durationMinutes: number;
+    optionChoice?: 'one' | 'oneOrMore';
+    options?: { id: string; name: string; minutes: number; price?: number }[];
+  };
+  optionIds: string[];
+  addOnMinutes: number[];
+  guests: number;
+  expected: {
+    valid: boolean;
+    shortestMinutes: number;
+    serviceName?: string;
+    serviceMinutes?: number;
+    totalMinutes?: number;
+    price?: number | null;
+  };
+}
+
 export interface RulesFixture {
   slotStepMinutes: number;
   freeSlots: FreeSlotsCase[];
   cancellation: CancellationCase[];
   lateCancellation: LateCancellationCase[];
   registrationQuota: RegistrationQuotaCase[];
+  serviceOptions: ServiceOptionsCase[];
 }
 
 export function loadRulesFixture(): RulesFixture {

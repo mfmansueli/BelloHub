@@ -4,7 +4,7 @@ import { instantMs, iso } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
-import { bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, readCalendarLock, timingFields } from '../lib/calendar.js';
+import { bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, optionsMatch, readCalendarLock, timingFields } from '../lib/calendar.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { profileFor } from '../lib/movedSlug.js';
@@ -18,7 +18,8 @@ import { FieldValue } from 'firebase-admin/firestore';
 /**
  * She changes the service of a visit the server knows (WORK-07, Edit visit): a link visit or a hand-added one already
  * on the booking site. The start stays (a time change is `moveBookingByOwner`); the end follows the new length, which
- * must be `serviceMinutes × (1 + guestCount) + add-on minutes` as in `registerManualBooking`. The new shape is checked
+ * must be `serviceMinutes × (1 + guestCount) + add-on minutes` as in `registerManualBooking` (with options,
+ * `serviceMinutes` is their minutes added up, D183). The new shape is checked
  * against her calendar (`CONFLICT` when it would overlap), snapshotted, and the client is e-mailed with a fresh
  * personal link. `BOOKING_NOT_ACTIVE` once the visit ended or no longer holds its time.
  */
@@ -35,6 +36,9 @@ export const updateBookingByOwner = defineUseCase({
     const addOns = input.addOns ?? [];
     const guestCount = input.guestCount ?? 0;
     if (new Set(addOns.map((addOn) => addOn.id)).size !== addOns.length) throw new AppError('INVALID_ARGUMENT', { fields: ['addOns'] });
+    if (!optionsMatch(input.serviceOptions, input.serviceMinutes)) {
+      throw new AppError('INVALID_ARGUMENT', { fields: ['serviceOptions'] });
+    }
     const manageToken = deps.random.token();
 
     const result = await runTransaction(deps.db, async (tx) => {
@@ -62,6 +66,7 @@ export const updateBookingByOwner = defineUseCase({
         durationMinutes === old.durationMinutes &&
         guestCount === old.guestCount &&
         JSON.stringify(addOns) === JSON.stringify(old.addOns) &&
+        JSON.stringify(input.serviceOptions ?? []) === JSON.stringify(old.serviceOptions ?? []) &&
         (shape.prepMinutes ?? 0) === (old.prepMinutes ?? 0) &&
         (shape.cleanupMinutes ?? 0) === (old.cleanupMinutes ?? 0) &&
         (shape.processingStartMinutes ?? 0) === (old.processingStartMinutes ?? 0) &&
@@ -83,6 +88,8 @@ export const updateBookingByOwner = defineUseCase({
         serviceName: input.serviceName,
         durationMinutes,
         addOns,
+        // D183: the new service's options, or none: the old ones belong to the old service.
+        serviceOptions: input.serviceOptions ?? FieldValue.delete(),
         guestCount,
         prepMinutes: shape.prepMinutes ?? FieldValue.delete(),
         cleanupMinutes: shape.cleanupMinutes ?? FieldValue.delete(),

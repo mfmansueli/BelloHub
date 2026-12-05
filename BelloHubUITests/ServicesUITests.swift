@@ -46,7 +46,7 @@ final class ServicesUITests: XCTestCase {
 
         let brow = app.button(prefix: "services.row.", containing: "Brow Lamination")
         XCTAssertTrue(brow.waitToExist(timeout: 5))
-        // The row is lean (D182): its settings live inside the service now.
+        // The row is lean (D185): its settings live inside the service now.
         XCTAssertTrue(brow.label.contains("45"), brow.label)
         XCTAssertFalse(brow.label.contains("Patch test"), brow.label)
 

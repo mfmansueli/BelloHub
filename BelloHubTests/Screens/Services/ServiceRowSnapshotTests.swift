@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// A service's row in every snapshot cell (`ComponentSnapshot`): lean since D182 (name, then time or options or
+/// A service's row in every snapshot cell (`ComponentSnapshot`): lean since D185 (name, then time or options or
 /// sessions, and price; only "Off" as a badge).
 @MainActor
 @Suite("ServiceRow snapshots")

@@ -32,6 +32,8 @@ export type Outcome = BookingResult | { status: 'slotTaken'; alternatives: strin
 export interface BookOptions {
   startsAt?: string;
   serviceId?: string;
+  /** D183: the chosen options of a service that has options. */
+  optionIds?: string[];
   addOnIds?: string[];
   guests?: 0 | 1 | 2;
   client?: { name: string; phone: string; email?: string | undefined };
@@ -55,6 +57,7 @@ export async function book(env: TestEnv, pro: Professional, options: BookOptions
   const input = {
     slug: options.slug ?? pro.slug,
     serviceId: options.serviceId ?? SERVICE.glowFacial,
+    ...(options.optionIds ? { optionIds: options.optionIds } : {}),
     ...(options.addOnIds ? { addOnIds: options.addOnIds } : {}),
     ...(options.guests !== undefined ? { guests: options.guests } : {}),
     startsAt: options.startsAt ?? FRIDAY_10,

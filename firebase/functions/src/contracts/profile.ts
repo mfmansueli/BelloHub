@@ -60,6 +60,24 @@ export const LocationPublishSchema = z.strictObject({
   visibility: z.enum(['confirmed', 'public'])
 });
 
+/** D183: one choice inside a service (an area, a length), with its own time and price. Sent in her order. */
+export const ServiceOptionPublishSchema = z.strictObject({
+  id: Uuid,
+  name: text(60),
+  minutes: z.number().int().min(5).max(12 * 60),
+  /** Only when the service shows its price ("show" or "from"); the page shows "from" the lowest. */
+  price: z.number().min(0).max(1_000_000).multipleOf(0.01).optional()
+});
+
+/** D184: a package is sessions of one service, one every `intervalWeeks`. Information only, never a charge. */
+export const PackagePublishSchema = z.strictObject({
+  serviceId: Uuid,
+  sessions: z.number().int().min(2).max(50),
+  intervalWeeks: z.number().int().min(1).max(52)
+});
+
+export const MAX_OPTIONS_PER_SERVICE = 20;
+
 export const ServicePublishSchema = z.strictObject({
   id: Uuid,
   name: text(80),
@@ -72,8 +90,20 @@ export const ServicePublishSchema = z.strictObject({
   processingStartMinutes: z.number().int().min(0).max(12 * 60).optional(),
   processingMinutes: z.number().int().min(0).max(12 * 60).optional(),
   // D62-12: the service asks for a patch test this long before the first visit. Shown as information, never a block.
-  patchTestHoursBefore: z.number().int().min(1).max(14 * 24).optional()
-}).refine(processingInsideVisit, { error: 'processing must lie inside the visit', path: ['processingMinutes'] });
+  patchTestHoursBefore: z.number().int().min(1).max(14 * 24).optional(),
+  // D183: the options; a booking of this service then names one (`one`, the default) or several (`oneOrMore`). Options
+  // do not count toward the 60 services.
+  options: z.array(ServiceOptionPublishSchema).min(1).max(MAX_OPTIONS_PER_SERVICE).optional(),
+  optionChoice: z.enum(['one', 'oneOrMore']).optional(),
+  // D184: absent is a plain service. A package carries `package`; a plain service never does.
+  kind: z.enum(['service', 'package']).optional(),
+  package: PackagePublishSchema.optional()
+})
+  .refine(processingInsideVisit, { error: 'processing must lie inside the visit', path: ['processingMinutes'] })
+  .refine((value) => (value.kind === 'package') === (value.package !== undefined), {
+    error: 'a package carries its terms, and only a package does',
+    path: ['package']
+  });
 
 export const AddOnPublishSchema = z.strictObject({
   id: Uuid,
@@ -135,6 +165,8 @@ const profileFields = {
   // At least one service while the page takes bookings (`validateProfile`); none is fine for a page she took offline
   // with every service deleted (flow-booking item 1), so "Take page offline" always goes through.
   services: z.array(ServicePublishSchema).max(60),
+  /** D182: the order of her categories on the page; a category missing from it goes after, in first-seen order. */
+  categoryOrder: z.array(text(60)).max(60).optional(),
   addOns: z.array(AddOnPublishSchema).max(30),
   booking: BookingSettingsPublishSchema,
   policy: CancellationPolicySchema,

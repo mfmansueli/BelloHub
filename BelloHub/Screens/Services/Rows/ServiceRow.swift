@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// One service in the list, lean (D182): its name, then its length (or how many options or sessions it has) and its
+/// One service in the list, lean (D185): its name, then its length (or how many options or sessions it has) and its
 /// price. The settings that used to show as chips (follow-up, photos, aftercare) live inside the service now; only a
 /// service that is switched off still says so, because it no longer shows on her page. One element for VoiceOver.
 struct ServiceRow: View {
