@@ -1,6 +1,6 @@
 # Forms, client photos and files, consents by link, her own paper form (plan, 2026-12-05)
 
-Status: **plan, waiting for the owner's answers in section 3.** Nothing here is built yet, except the squarer
+Status: **approved by the owner on 2026-12-05 (D188, D189); Q5 open (default Pro). Build order: `forms-documents-2026-12-implementation.md`.** Nothing here is built yet, except the squarer
 segmented control (D187), which is already on `flow/services`.
 
 Canvases (the newest wins, [[last-canvas-is-base]]):
