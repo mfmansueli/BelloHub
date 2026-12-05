@@ -255,7 +255,9 @@ test.describe('photo and file requests', () => {
 
 /** Draws a signature across the pad with the mouse (a finger on a phone takes the same path). */
 async function drawSignature(page: Page): Promise<void> {
-  const box = await page.getByTestId('cl11-signature-pad').boundingBox();
+  const pad = page.getByTestId('cl11-signature-pad');
+  await pad.scrollIntoViewIfNeeded();
+  const box = await pad.boundingBox();
   if (box === null) throw new Error('no pad');
   await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.6);
   await page.mouse.down();
@@ -273,7 +275,8 @@ async function fakeCamera(page: Page, mode: 'front' | 'denied'): Promise<void> {
     const devices = navigator.mediaDevices as MediaDevices | undefined;
     if (devices === undefined) return;
     (window as unknown as { __cameraAsks: unknown[] }).__cameraAsks = [];
-    devices.getUserMedia = (constraints?: MediaStreamConstraints): Promise<MediaStream> => {
+    // Defined on the prototype: WebKit does not let a page assign the method on the instance.
+    const fake = (constraints?: MediaStreamConstraints): Promise<MediaStream> => {
       (window as unknown as { __cameraAsks: unknown[] }).__cameraAsks.push(constraints);
       if (how === 'denied') return Promise.reject(new DOMException('denied', 'NotAllowedError'));
       const canvas = document.createElement('canvas');
@@ -289,6 +292,7 @@ async function fakeCamera(page: Page, mode: 'front' | 'denied'): Promise<void> {
       }, 50);
       return Promise.resolve(canvas.captureStream(20));
     };
+    Object.defineProperty(Object.getPrototypeOf(devices) as object, 'getUserMedia', { value: fake, configurable: true, writable: true });
   }, mode);
 }
 
@@ -310,6 +314,7 @@ test.describe('the consent page', () => {
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await tap(page, 'cl11-agree');
     // A tap is not a signature.
+    await page.getByTestId('cl11-signature-pad').scrollIntoViewIfNeeded();
     const box = await page.getByTestId('cl11-signature-pad').boundingBox();
     await page.mouse.click((box?.x ?? 0) + 20, (box?.y ?? 0) + 20);
     await page.getByTestId('cl11-sign').click();
@@ -352,11 +357,11 @@ test.describe('the consent page', () => {
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await expect(page.getByTestId('cl11-signature-typed')).toContainText('Ana Souza');
     await tap(page, 'cl11-agree');
+    const results = await new AxeBuilder({ page }).include('main').analyze();
+    expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`)).toEqual([]);
     await page.getByTestId('cl11-sign').click();
     const signed = signedOf(await page.getByTestId('harness-signed').textContent());
     expect(signed['signature']).toEqual({ method: 'typed' });
-    const results = await new AxeBuilder({ page }).include('main').analyze();
-    expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 
   test('the selfie: a second step, the front camera only, no gallery, the camera off once taken (D191)', async ({ page }) => {
