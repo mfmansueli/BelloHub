@@ -25,7 +25,17 @@ extension XCUIApplication {
         }
         // The system may draw a picker's choices without their identifiers: then by place.
         let index = FollowUpKindFilter.allCases.firstIndex(of: kind) ?? 0
-        let choice = collectionViews.buttons.element(boundBy: index)
+        let choices = collectionViews.buttons
+        _ = choices.firstMatch.waitToExist(timeout: 3)
+        var place = index
+        // At AX5 the menu shows only its first choices (four of six): it scrolls to its end, and the place is counted
+        // from there. Asking for a place the menu does not show stops the test instead of answering "no".
+        if choices.count <= index {
+            collectionViews.firstMatch.swipeUp()
+            let fromEnd = FollowUpKindFilter.allCases.count - 1 - index
+            place = max(0, choices.count - 1 - fromEnd)
+        }
+        let choice = choices.element(boundBy: place)
         XCTAssertTrue(choice.waitToExist(timeout: 3), "no \(kind.rawValue) in the filter", file: file, line: line)
         choice.tap()
     }
