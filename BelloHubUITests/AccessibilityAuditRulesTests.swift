@@ -193,30 +193,6 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertNil(dismissal(.dynamicType, word))
     }
 
-    func testASegmentOfAOneRowChoiceMayHoldItsSize() {
-        var withGrid = geometry
-        withGrid.segmentGrids = [CGRect(x: 22, y: 440, width: 358, height: 64)]
-        let segment = makeElement(label: "Histórico", frame: CGRect(x: 22, y: 451, width: 89, height: 44))
-        let held = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
-        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
-        XCTAssertNotNil(dismissal(.dynamicType, segment, detail: held, geometry: withGrid))
-        XCTAssertNotNil(dismissal(.dynamicType, segment, detail: fixed, geometry: withGrid), "held at AX5 (D136)")
-        XCTAssertNil(dismissal(.clipped, segment, geometry: withGrid), "a word cut in its segment still fails")
-        let below = makeElement(label: "Glow Facial", frame: CGRect(x: 90, y: 560, width: 92, height: 22))
-        XCTAssertNil(dismissal(.dynamicType, below, detail: held, geometry: withGrid))
-    }
-
-    func testARowOfANativeListPushedOffWhileTheTextGrowsIsTheAuditsButAFixedSizeIsNot() {
-        var withList = geometry
-        withList.lists = [CGRect(x: 0, y: 108, width: 402, height: 682)]
-        let header = makeElement(label: "Options", frame: CGRect(x: 16, y: 663, width: 370, height: 28))
-        let partly = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
-        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
-        XCTAssertNotNil(dismissal(.dynamicType, header, detail: partly, geometry: withList))
-        XCTAssertNil(dismissal(.dynamicType, header, detail: fixed, geometry: withList))
-        XCTAssertNil(dismissal(.dynamicType, header, detail: partly), "outside a list it is the app's")
-    }
-
     func testAScreenWithoutTraitsCannotBeCheckedForAHeading() {
         XCTAssertNil(LabelSweep.hasHeader([makeElement(label: "Today")]))
         var heading = makeElement(label: "Today")
@@ -294,5 +270,45 @@ final class AccessibilityAuditRulesTests: XCTestCase {
             kind: kind, element: element, detail: detail,
             screen: AuditScreen(locale: locale, largestText: false, name: "home"), geometry: geometry ?? self.geometry
         )
+    }
+}
+
+// MARK: - Text sizes held on purpose
+
+extension AccessibilityAuditRulesTests {
+    func testASegmentOfAOneRowChoiceMayHoldItsSize() {
+        var withGrid = geometry
+        withGrid.segmentGrids = [CGRect(x: 22, y: 440, width: 358, height: 64)]
+        let segment = makeElement(label: "Histórico", frame: CGRect(x: 22, y: 451, width: 89, height: 44))
+        let held = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
+        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
+        XCTAssertNotNil(dismissal(.dynamicType, segment, detail: held, geometry: withGrid))
+        XCTAssertNotNil(dismissal(.dynamicType, segment, detail: fixed, geometry: withGrid), "held at AX5 (D136)")
+        XCTAssertNil(dismissal(.clipped, segment, geometry: withGrid), "a word cut in its segment still fails")
+        let below = makeElement(label: "Glow Facial", frame: CGRect(x: 90, y: 560, width: 92, height: 22))
+        XCTAssertNil(dismissal(.dynamicType, below, detail: held, geometry: withGrid))
+    }
+
+    func testARowTitleOfHerWordsMayHoldASmallerSizeButNotAFixedOne() {
+        let title = makeElement(
+            identifier: "listRow.titleWords", label: "Consentimento de tratamento",
+            frame: CGRect(x: 92, y: 575, width: 250, height: 22)
+        )
+        let held = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
+        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
+        XCTAssertNotNil(dismissal(.dynamicType, title, detail: held))
+        XCTAssertNil(dismissal(.dynamicType, title, detail: fixed), "a fixed size still fails")
+        XCTAssertNil(dismissal(.clipped, title, detail: held), "a cut title still fails")
+    }
+
+    func testARowOfANativeListPushedOffWhileTheTextGrowsIsTheAuditsButAFixedSizeIsNot() {
+        var withList = geometry
+        withList.lists = [CGRect(x: 0, y: 108, width: 402, height: 682)]
+        let header = makeElement(label: "Options", frame: CGRect(x: 16, y: 663, width: 370, height: 28))
+        let partly = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
+        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
+        XCTAssertNotNil(dismissal(.dynamicType, header, detail: partly, geometry: withList))
+        XCTAssertNil(dismissal(.dynamicType, header, detail: fixed, geometry: withList))
+        XCTAssertNil(dismissal(.dynamicType, header, detail: partly), "outside a list it is the app's")
     }
 }

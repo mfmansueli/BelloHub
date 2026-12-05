@@ -91,10 +91,10 @@ final class ServicesUITests: XCTestCase {
         let first = glowWasFirst ? glow : deep
 
         first.press(forDuration: 1.2)
-        let moveUp = app.buttons["reorder.moveUp"]
+        let moveUp = menuItem("reorder.moveUp", label: "Move up", in: app)
         XCTAssertTrue(moveUp.waitToExist(timeout: 5), "no Move up in the row's menu")
         XCTAssertFalse(moveUp.isEnabled, "Move up on the first row should do nothing")
-        app.tapButton("reorder.moveDown")
+        menuItem("reorder.moveDown", label: "Move down", in: app).tap()
 
         XCTAssertTrue(app.waitUntilGone(moveUp, timeout: 5))
         let swapped = { (glow.frame.minY < deep.frame.minY) != glowWasFirst }
@@ -153,5 +153,11 @@ final class ServicesUITests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.1))
         }
         return condition()
+    }
+
+    /// A long-press menu's item. The system menu does not always carry the item's identifier, so its English words
+    /// find it too (as in ServiceCategoryActionsUITests).
+    private func menuItem(_ identifier: String, label: String, in app: XCUIApplication) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "identifier == %@ OR label == %@", identifier, label)).firstMatch
     }
 }

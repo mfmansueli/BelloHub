@@ -20,16 +20,28 @@ extension XCUIApplication {
     ) throws {
         let screen = AuditScreen(taggedScreen)
         let geometry = AuditGeometry(app: self)
+        var settled: AuditGeometry?
         var findings: [AuditFinding] = []
         try performAccessibilityAudit(for: AuditIssueKind.audited) { issue in
             let kind = AuditIssueKind(issue.auditType)
             let element = issue.element.map { AuditedElement(element: $0) }
             let detail = issue.detailedDescription
             // The short description says how much ("partially unsupported" or "unsupported"); the long one does not.
-            let dismissed = AuditIssueFilter.dismissal(
+            var dismissed = AuditIssueFilter.dismissal(
                 kind: kind, element: element, detail: "\(issue.compactDescription): \(detail)", screen: screen,
                 geometry: geometry
             )
+            // A page still gliding after a drag (bringIntoView) moves between the first look and the audit's: at AX5
+            // the record's tabs were reported where the first look had not seen their grid ("consents", 2026-12-05).
+            // A second look, taken once and only for a text-size finding, sees the page where the audit found it.
+            if dismissed == nil, kind == .dynamicType || kind == .clipped {
+                let fresh = settled ?? AuditGeometry(app: self)
+                settled = fresh
+                dismissed = AuditIssueFilter.dismissal(
+                    kind: kind, element: element, detail: "\(issue.compactDescription): \(detail)", screen: screen,
+                    geometry: fresh
+                )
+            }
             guard dismissed == nil else { return true }
             if let element, options.exceptions.ignores(kind, element) { return true }
             findings.append(AuditFinding(

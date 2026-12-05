@@ -71,6 +71,12 @@ enum AuditIssueFilter {
         // where the words already hold well below the chosen size, as "unsupported" ("Histórico", "Fotos", "Sobre",
         // "Documentos"). Both are the owner's choice (D136: one row, every word whole). A word cut in its segment
         // ("Text clipped") still fails.
+        // A row's title of her own words (ListRowContent's `titleWords`, a WordFitTitle) grows until its longest word
+        // no longer fits the line, then holds that size so no word breaks in the middle (pt-BR "Consentimento de
+        // tratamento", de "Behandlungseinwilligung"). A fixed size reads "unsupported" and still fails.
+        if kind == .dynamicType, detail.contains("partially unsupported"), element.identifier == "listRow.titleWords" {
+            return "a row title that holds a smaller size so no word breaks (WordFitTitle)"
+        }
         if kind == .dynamicType, geometry.isInsideSegmentGrid(element.frame) {
             return "a segment of a one-row choice, held where every option fits whole (SegmentGrid, D136)"
         }
