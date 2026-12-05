@@ -109,6 +109,10 @@ th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font
 .fld{background:#fff;border-radius:14px;padding:12px;font-size:14px;color:#141414;margin-bottom:12px}.fld small{display:block;color:#5A5A58;font-size:12px;margin-bottom:2px}
 .ctext{background:#fff;border-radius:14px;padding:12px;font-size:13.5px;line-height:1.45;color:#3A3A38}.ctext a{color:#1F4FA3;text-decoration:underline;display:block;margin-top:8px}
 .tagc{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 8px;margin-left:6px;background:#E4ECF8;color:#1F4FA3}.tagw{background:#FFF1DC;color:#8A4B00}.tago{background:#E3F1E7;color:#1E6B3A}
+
+.addrow{background:#fff;border-radius:14px;padding:12px 14px;color:#C2410C;font-weight:700;font-size:14.5px;margin:12px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.chips span{border:1.5px solid #8A8A87;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;color:#141414}.chips .on{background:#FBD9C8;border-color:#141414}
+.vcard{background:#fff;border-radius:16px;padding:12px}.vcard b{font-size:14.5px}.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 6px}.thumbs i{aspect-ratio:1;border-radius:10px;position:relative;display:block}.thumbs em{position:absolute;left:4px;bottom:4px;font-style:normal;font-size:10px;font-weight:700;background:rgba(20,20,20,.72);color:#fff;border-radius:999px;padding:2px 6px}
 </style>
 <main>
 <h1>Formulários mais fáceis</h1>
@@ -324,15 +328,15 @@ th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font
 <div class="fld"><small>Seu nome completo</small>Ana Souza</div>
 <div class="wlock"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg> Sua assinatura é selada neste aparelho antes de sair. Só Maria consegue lê-la.</div>
 <div class="send">Assinar</div></div></figure>
-<figure><figcaption>Em Documentos, sozinho<span>Assinou, o termo vira "Assinado" com a data. Sem ela fazer nada.</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Ana Souza</p>
+<figure><figcaption>Em Documentos, sozinho<span>Assinou, o termo sai de "Aguardando resposta" e vai para "Guardados", com a marca "Assinado" e a data. Sem ela fazer nada. Item 10 mostra a aba inteira.</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Ana Costa</p>
 <div class="seg4"><span>Histórico</span><span>Fotos</span><span>Informações</span><span class="on">Documentos</span></div>
-<div class="ahdr" style="margin-top:14px">Termos</div>
-<div class="alist">
-<div class="arow"><span class="tx"><b>Termo de microagulhamento <span class="tagc tago">Assinado</span></b><span>5 dez., 14:02 · pelo link · nome: Ana Souza</span></span></div>
-<div class="arow"><span class="tx"><b>Uso de imagem <span class="tagc tagw">Esperando</span></b><span>Enviado hoje, 10:15</span></span></div>
-<div class="arow"><span class="tx"><b>Termo de cílios <span class="tagc">Papel</span></b><span>Assinado em 12 out. · foto do papel</span></span></div>
-</div>
-<p class="wsub" style="margin-top:10px!important">Tocar num termo assinado abre a cópia: o texto, o nome, a data e a hora.</p></div></figure>
+<div class="addrow">+ Adicionar documento</div>
+<div class="ahdr">Aguardando resposta</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Antes da harmonização</b><span>Formulário · enviado hoje, 10:15</span></span></div><div class="arow"><span class="tx"><b>Termo de microagulhamento</b><span>Para assinar · enviado hoje, 10:16</span></span></div></div>
+<div class="ahdr">Para ver</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Exames recentes <span class="tagc ">Da cliente</span></b><span>1 arquivo · ontem</span></span></div><div class="arow"><span class="tx"><b>Acompanhamento da pele <span class="tagc tagw">Nova</span></b><span>Respostas · ontem</span></span></div></div>
+<div class="ahdr">Guardados</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Termo de microagulhamento <span class="tagc tago">Assinado</span></b><span>Assinado pelo link · 5 dez., 14:02</span></span></div><div class="arow"><span class="tx"><b>Termo de cílios</b><span>Papel assinado · 12 out.</span></span></div><div class="arow"><span class="tx"><b>Teste de mecha</b><span>Sem reação · 3 out.</span></span></div></div></div></figure>
 </div>
 <ul>
 <li><b class="k">O texto continua sendo dela.</b> O Bello Hub não escreve nenhum termo. Essa parte da D55 fica.</li>
@@ -340,13 +344,54 @@ th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font
 <li><b class="k">A assinatura volta lacrada,</b> como as respostas dos formulários. Só ela lê.</li>
 <li>O termo em papel continua possível, como hoje: "Papel" com a foto da folha.</li>
 </ul></section>
-<section><h2>10. O que continua igual</h2>
+<section><h2>10. Tudo dentro da ficha da cliente</h2>
+<p>Nada de aba ou seção nova. O que a cliente responde, envia ou assina cai nas quatro abas de sempre, cada coisa no lugar em que já mora hoje.</p>
+<div class="cols">
+<figure><figcaption>Documentos: a mesma lista<span>Primeiro o que espera a cliente, depois o que chegou e ela não viu, depois o que está guardado. O termo assinado entra em Guardados com a marca "Assinado". O exame vem com "Da cliente".</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Ana Costa</p>
+<div class="seg4"><span>Histórico</span><span>Fotos</span><span>Informações</span><span class="on">Documentos</span></div>
+<div class="addrow">+ Adicionar documento</div>
+<div class="ahdr">Aguardando resposta</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Antes da harmonização</b><span>Formulário · enviado hoje, 10:15</span></span></div><div class="arow"><span class="tx"><b>Termo de microagulhamento</b><span>Para assinar · enviado hoje, 10:16</span></span></div></div>
+<div class="ahdr">Para ver</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Exames recentes <span class="tagc ">Da cliente</span></b><span>1 arquivo · ontem</span></span></div><div class="arow"><span class="tx"><b>Acompanhamento da pele <span class="tagc tagw">Nova</span></b><span>Respostas · ontem</span></span></div></div>
+<div class="ahdr">Guardados</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Termo de microagulhamento <span class="tagc tago">Assinado</span></b><span>Assinado pelo link · 5 dez., 14:02</span></span></div><div class="arow"><span class="tx"><b>Termo de cílios</b><span>Papel assinado · 12 out.</span></span></div><div class="arow"><span class="tx"><b>Teste de mecha</b><span>Sem reação · 3 out.</span></span></div></div></div></figure>
+<figure><figcaption>Adicionar: as mesmas três escolhas<span>"Enviar formulário" passa a se chamar "Enviar formulário ou termo".</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Adicionar documento</p>
+<div class="alist">
+<div class="arow"><span class="tx"><b>Enviar formulário ou termo</b><span>Resposta ou assinatura pelo link</span></span></div>
+<div class="arow"><span class="tx"><b>Consentimento em papel</b><span>Foto ou arquivo do papel assinado</span></span></div>
+<div class="arow"><span class="tx"><b>Registrar teste de mecha</b><span>Data, produto e resultado</span></span></div>
+</div>
+<p class="wsub" style="margin-top:12px!important">As mesmas três escolhas de hoje. Só a primeira passa a levar também os termos dela.</p></div></figure>
+<figure><figcaption>Fotos: no atendimento de sempre<span>As fotos que a cliente manda entram no cartão do atendimento, com a marca "Da cliente". Sem filtro novo.</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Ana Costa</p>
+<div class="seg4"><span>Histórico</span><span class="on">Fotos</span><span>Informações</span><span>Documentos</span></div>
+<div class="chips"><span class="on">Todas</span><span>Antes</span><span>Depois</span><span>Evolução</span></div>
+<div class="vcard"><b>Harmonização · 10 dez.</b>
+<div class="thumbs"><i style="background:linear-gradient(140deg,#E9CDBF,#C99A86)"><em>Da cliente</em></i><i style="background:linear-gradient(140deg,#E6C4B3,#BC8A75)"><em>Da cliente</em></i><i style="background:linear-gradient(140deg,#DDB7A3,#AF7C66)"></i></div>
+<span class="wmeta">3 fotos · Antes</span></div></div></figure>
+<figure><figcaption>Histórico: em Respostas<span>Respondeu, enviou ou assinou vira uma linha com a data, no filtro Respostas, que já existe.</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Ana Costa</p>
+<div class="seg4"><span class="on">Histórico</span><span>Fotos</span><span>Informações</span><span>Documentos</span></div>
+<div class="chips"><span>Tudo</span><span>Atendimentos</span><span class="on">Respostas</span><span>Check-ins</span></div>
+<div class="alist">
+<div class="arow"><span class="tx"><b>Assinou o Termo de microagulhamento</b><span>Hoje, 14:02 · pelo link</span></span></div>
+<div class="arow"><span class="tx"><b>Enviou 3 fotos e 1 arquivo</b><span>Ontem · Antes da harmonização</span></span></div>
+<div class="arow"><span class="tx"><b>Respondeu Acompanhamento da pele</b><span>Ontem</span></span></div>
+</div></div></figure>
+<figure><figcaption>Informações: igual<span>Nada muda. O que ela quer lembrar de uma resposta continua indo para "O que lembrar".</span></figcaption><div class="ph tall"><p class="wttl" style="font-size:22px">Ana Costa</p>
+<div class="seg4"><span>Histórico</span><span>Fotos</span><span class="on">Informações</span><span>Documentos</span></div>
+<div class="ahdr">O que lembrar</div>
+<div class="alist"><div class="arow"><span class="tx"><b>Alergias</b><span>Ácido salicílico · da resposta de ontem</span></span></div><div class="arow"><span class="tx"><b>Observação</b><span>Prefere horários de manhã</span></span></div></div>
+<p class="wsub" style="margin-top:12px!important">Igual a hoje. De uma resposta, ela escolhe o que guardar aqui.</p></div></figure>
+</div>
+<p><b class="k">Na tela Formulários,</b> os termos dela ficam na mesma lista "Seus formulários", com a marca "Termo". Na hora de enviar, formulários e termos aparecem juntos.</p>
+</section>
+<section><h2>11. O que continua igual</h2>
 <ul>
 <li>A página de cada formulário (Enviar, Testar, Editar), a tela "Formulário salvo", a resposta e os links.</li>
 <li>A ficha de saúde grátis e o resto no Pro.</li>
 <li>Rascunho salvo sozinho enquanto ela monta.</li>
 </ul>
-<p>As mudanças, em resumo:</p>
+<p>Tudo o que a cliente responde, envia ou assina cai nas abas de sempre da ficha (item 10). As mudanças, em resumo:</p>
 <ol>
 <li>Cartão "Novo formulário" no topo, com "Em branco" e "De um modelo".</li>
 <li>Botão de enviar em cada formulário da lista.</li>
