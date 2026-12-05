@@ -6,7 +6,8 @@ Two checks.
 1. The profession catalogs in BelloHub/Resources/Professions (docs/07-LOCALIZATION.md section 5): all fourteen
    localizations exist, every profession is present in the same order, every localization has the same keys, every name
    is filled, keys are unique within each kind (tags, fields), and every profession has its ready-made categories (the
-   same keys in every language, each named) and at least one record field on. Quick answers (a field's `tags`, a profession's `reactionTags` and
+   same keys in every language, each named) and at least one record field on. No name or quick answer carries a word
+   LANG-49 refuses (docs/07 section 4.18: German slashes, the French bracket order, protected titles, client gender). Quick answers (a field's `tags`, a profession's `reactionTags` and
    `aftercareTags`) come in the same number as in English, each filled, at most 32 characters and once per list (spaces
    and letter case aside). Structure (defaults, colors) must match the English file.
 
@@ -49,7 +50,27 @@ REFUSED = {
     "ar": (r"رجالي|نسائي|تدليك", "says who the client is (رجالي), or the massage word is not مساج"),
     "tr": (r"(?i)kirpik bakım", "a lash fill is Dolgu, the word of the profession catalog"),
     "id": (r"(?i)janggut", "the beard is Jenggot, the word of the profession catalog"),
+    "es": (r"(?i)pod[oó]log", "podólogo is a regulated title in Spain; the trade says cuidado de pies (LANG-49)"),
+    "es-MX": (r"(?i)reductiv|pod[oó]log", "a weight-loss promise (Masaje modelador), or a regulated title (LANG-49)"),
+    "es-419": (r"(?i)reductiv|pod[oó]log", "a weight-loss promise (Masaje modelador), or a regulated title (LANG-49)"),
+    "pt-PT": (r"(?i)podolog", "podologista is a regulated title in Portugal; the trade says cuidados dos pés (LANG-49)"),
 }
+# LANG-49 (docs/07 section 4.18): words the profession catalogs never carry. "names" is a profession's name and plural;
+# "answers" is every other word she sees (categories, tags, record fields and quick answers).
+CATALOG_REFUSED = [
+    ("de", "names", r"[/*:·]", "no slash, star or colon in German (section 2.1); write Kosmetikerin oder Kosmetiker"),
+    ("de", "answers", r"\w/-?in(nen)?\b|\*in\b|:in\b", "no gender slash in German (section 2.1); write Läuft regelmäßig"),
+    ("fr", "names", r"(ienne|euse|ère|trice)\(", "French puts the feminine ending in brackets: Esthéticien(ne)"),
+    ("fr", "names", r"(?i)médecin", "a doctor's title; the name says what she does"),
+    ("it", "names", r"(?i)medicina", "a medical field; the name says what she does"),
+    (("es", "es-MX", "es-419", "pt-PT"), "names", r"(?i)pod[oó]log", "a regulated title in those markets"),
+    (("en", "en-GB"), "answers", r"(?i)\bsee a (doctor|GP)\b", "advice from the app; her record says Referred to a doctor"),
+    ("fr", "answers", r"\b[Cc]lientes?\b|\b(contente|satisfaite)\b", "LANG-01: le client, never a feminine for the client"),
+    (("es", "es-MX", "es-419"), "answers", r"(?i)\b(contenta|satisfecha|clientas?)\b", "LANG-01: no feminine for the client"),
+    ("it", "answers", r"(?i)\b(soddisfatta|contenta|accigliata)\b", "LANG-01: no feminine for the client"),
+    (("pt-BR", "pt-PT"), "answers", r"(?i)\bsatisfeita\b", "LANG-01: no feminine for the client"),
+    ("ar", "answers", r"(^|\s)(تحب|تفضّل|تفضل|تمارس|راضية)(\s|$)", "LANG-01: the client takes the masculine generic"),
+]
 SHARP_S = chr(0xDF)
 # The services that existed before the catalog by country keep their follow-up and photo reminder; a new one has none
 # until somebody checks it (nothing is guessed). Changing this list is a product decision.
@@ -154,6 +175,26 @@ def check_professions(errors):
                     errors.append(f"{code}/{name}: a quick answer repeats")
             if not set(p["intake"]) <= INTAKE:
                 errors.append(f"{code}/{p['id']}: unknown intake item")
+            check_catalog_words(code, p, errors)
+
+
+def catalog_words(p):
+    """A profession's words by kind, for CATALOG_REFUSED."""
+    answers = [c["name"] for c in p.get("categories", [])] + [t["name"] for t in p["tags"]]
+    for f in p["fields"]:
+        answers += [f["name"], *f.get("tags", [])]
+    answers += p.get("reactionTags", []) + p.get("aftercareTags", [])
+    return {"names": [p["name"], p["plural"]], "answers": answers}
+
+
+def check_catalog_words(code, p, errors):
+    words = catalog_words(p)
+    for codes, kind, pattern, why in CATALOG_REFUSED:
+        if code not in ((codes,) if isinstance(codes, str) else codes):
+            continue
+        for word in words[kind]:
+            if re.search(pattern, word):
+                errors.append(f"{code}/{p['id']}: {word}: LANG-49, {why}")
 
 
 # --- The suggested services by country -------------------------------------------------------------------------------

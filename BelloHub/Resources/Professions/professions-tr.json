@@ -2022,7 +2022,7 @@
      "tags": [
       "Hafif gerginlik",
       "Normal gerginlik",
-      "Saç çizgisini dışarıda bırak",
+      "Saç çizgisi serbest",
       "Hassas saç çizgisi",
       "Saç çizgisinde sıkı örgü yok"
      ]
@@ -2069,7 +2069,7 @@
    "categories": [
     {
      "key": "toxin",
-     "name": "Kırışıklık karşıtı"
+     "name": "Kırışıklık karşıtı uygulamalar"
     },
     {
      "key": "fillers",
@@ -2363,7 +2363,7 @@
       "4 hafta sonra tekrar",
       "6 hafta sonra tekrar",
       "Evde bakım",
-      "Doktora görünmek"
+      "Doktora yönlendirildi"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Kontrol randevusu",
       "Evde bakım",
-      "Doktora görünmek"
+      "Doktora yönlendirildi"
      ]
     }
    ],

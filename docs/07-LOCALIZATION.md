@@ -117,7 +117,7 @@ docs/agent-notes/flow-copy2.md; that set only shrinks.
 
 Most professionals are women, but not all: barbers, male aestheticians, men's salons in the Gulf, many of the Indian
 market. Their clients are men and women. So **no text in the app, on the booking pages, in e-mails, push or legal
-assumes the gender of the professional or of the client**. One exception (owner, D180, 2026-12-05): a profession's own name shows both forms where the language genders it, as pt-BR *Depiladora(o)*; the translator sets the form per language. The feminine is allowed only in marketing aimed at a
+assumes the gender of the professional or of the client**. One exception (owner, D180, 2026-12-05): a profession's own name shows both forms where the language genders it, as pt-BR *Depiladora(o)*; the translator sets the form per language (§4.18). The feminine is allowed only in marketing aimed at a
 women-majority niche (an ad, a social post or a landing page for nails, lashes, brows or skin care) in pt-BR, pt-PT,
 es, es-MX, es-419, it and fr, when docs/MARKETING.md and the marketing agent approve that campaign; the Appolium site
 pages and the App Store listing speak to every professional and stay neutral. In hi and ar marketing stays neutral too.
@@ -1062,6 +1062,63 @@ texts; every one stays `needs_review`.
 - ar massage is *مساج* in the app's sentences too (LANG-32).
 
 No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.18 Profession names and the services catalog, native pass (LANG-49, translator, decided 2026-12-05)
+
+**LANG-49: the native pass over the services batch (D180 to D192).** It settles the forms LANG-48 left open.
+
+- **Both forms, in each language's usual short way (D180).** pt-BR and pt-PT use the owner's form: feminine first,
+  then the masculine's last letter in brackets: *Cabeleireira(o)*, *Depiladora(o)*, *Maquiadora(o)*, *Maquilhadora(o)*.
+  Barbers start with the masculine: *Barbeiro(a)*. es and it also put the feminine first, with the masculine ending in
+  brackets (*Peluquera(o)*, *Maquilladora(or)*, *Massaggiatrice(tore)*).
+  **fr** writes the masculine with the feminine ending in brackets, as French diplomas and job ads do:
+  *Esthéticien(ne)*, *Coiffeur(euse)*, *Barbier(ère)*, plural *esthéticien(ne)s*. A reversed form like
+  *Esthéticienne(ien)* looks like a typo in French.
+  **de** never uses a slash, star or colon (§2.1). One person is the pair joined by *oder*: *Kosmetikerin oder
+  Kosmetiker*, and barbers *Barbier oder Barbierin*. The plural pair uses *und*.
+  **ar** keeps the slash between two full words, feminine first: *خبيرة/خبير تجميل*. Nothing forbids the slash in
+  Arabic, and it is the usual way to write both forms. The plural pairs with و.
+  en, tr, id and hi have no gendered titles.
+- **No protected or medical title.** A profession's name says what she does. It never uses a title the law keeps for
+  doctors or registered health professionals:
+  - fr *Spécialiste des injections esthétiques*, not *Médecin esthétique*.
+  - it *Specialista in trattamenti iniettivi* and *Consulenza trattamenti iniettivi*, not *medicina estetica*.
+  - Foot care is *Especialista en cuidado de (los) pies* in es, es-MX and es-419, *Especialista em cuidados dos pés*
+    in pt-PT and *Foot health practitioner* in en-GB. *Podólogo*, *podologista*, *podiatrist* and *chiropodist* are
+    regulated titles in those markets. pt-BR keeps *Podóloga(o)* (D181, the owner's word).
+  - fr massage is *Praticien(ne) en massage bien-être*: in France, *massage* alone belongs to physiotherapists.
+- **No promised result in a service name.** es-MX and es-419 say *Masaje modelador*, never *reductivo*. The name shows
+  on her public booking page, and *reductivo* promises weight loss.
+- **A quick answer records what she did. It never gives advice.** The next step that was *See a doctor* (foot care and
+  Other) now means *Referred to a doctor*: pt-BR *Encaminhamento ao médico*, pt-PT *Encaminhamento para o médico*, es
+  and es-419 *Derivación al médico*, es-MX *Canalizado al médico*, it *Invio al medico*, fr *Orientation vers un
+  médecin*, de *An Arztpraxis verwiesen*, tr *Doktora yönlendirildi*, id *Dirujuk ke dokter*, hi *डॉक्टर को रेफ़र
+  किया*, ar *إحالة إلى الطبيب*.
+- **Quick answers about the client follow LANG-01** (§4.3):
+  - fr *Client laser*, *Porte des locks*, *Résultat apprécié*.
+  - es *Le gustó el resultado*; it *Risultato gradito*, *Fronte aggrottata*; pt-PT *Gostou do resultado*.
+  - ar uses the masculine generic: *يحب*, *يفضّل*, *يمارس*, *راضٍ*.
+  - de has no *Läufer/in*: write *Läuft regelmäßig*, *Sportlich aktiv*.
+- **Waxing areas use each market's own price list.**
+  - es (Spain): *Ingles*, *Ingles brasileñas*, *Ingles integrales*.
+  - es-MX: *Línea de bikini*, *Bikini completo*, *Bikini brasileño*.
+  - it: *Inguine parziale*, *Inguine completo*, *Inguine brasiliano*.
+  - pt: *Virilha simples / cavada / completa* (pt-PT *brasileira*); fr *Maillot simple / échancré / brésilien*.
+  - *Flanks* is a body-contouring area: pt and es *Flancos*, it *Fianchi*, fr *Flancs*, de *Flanken*, tr *Bel
+    yanları*, ar *الخاصرتان*.
+  - *Shaping only* is brow design without tint: pt *Só design*, es *Solo diseño*, fr *Restructuration seule*, de *Nur
+    Formen*.
+- **Injectables categories.** en keeps *Anti-wrinkle* and *Consultations and follow-ups* (en-GB *Consultations and
+  reviews*). tr says *Kırışıklık karşıtı uygulamalar*, because a Turkish adjective cannot stand alone as a heading.
+  pt-PT says *Avaliações e revisões* and *Avaliação de harmonização facial*, because a first talk in pt is *Avaliação*
+  (LANG-32).
+- **en-GB uses the UK trade's words:** *Beauty therapist*, *Foot health practitioner*, *Colour*, *Make-up*, *Bridal and
+  occasions*, and British spelling in quick answers (*Discoloured*, *Moisturise*, *Sterilised*). en (US) says *Bridal
+  and events*.
+- **pt-BR hair color** is *Coloração*, the word on Brazilian salon menus.
+
+`scripts/check-professions.sh` checks German slashes, the French bracket order, the protected titles, *reductivo*,
+*See a doctor* and the client forms above. No native person has reviewed these words; every file stays `needs_review`.
 
 ## 5. Profession catalog
 

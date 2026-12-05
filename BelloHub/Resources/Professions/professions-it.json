@@ -1771,7 +1771,7 @@
       "Braccia",
       "Mezza gamba",
       "Gamba intera",
-      "Inguine",
+      "Inguine parziale",
       "Inguine completo",
       "Inguine brasiliano",
       "Schiena",
@@ -1843,7 +1843,7 @@
       "Qualche pelo residuo",
       "Rifinito con pinzetta",
       "Arrossamento",
-      "Soddisfatta"
+      "Risultato gradito"
      ]
     },
     {
@@ -2064,8 +2064,8 @@
   },
   {
    "id": "injectables",
-   "name": "Specialista in medicina estetica",
-   "plural": "specialiste(i) in medicina estetica",
+   "name": "Specialista in trattamenti iniettivi",
+   "plural": "specialiste(i) in trattamenti iniettivi",
    "categories": [
     {
      "key": "toxin",
@@ -2193,7 +2193,7 @@
       "Lato destro",
       "Sorriso",
       "A riposo",
-      "Accigliata"
+      "Fronte aggrottata"
      ]
     },
     {
@@ -2363,7 +2363,7 @@
       "Tornare tra 4 settimane",
       "Tornare tra 6 settimane",
       "Cura a casa",
-      "Consultare un medico"
+      "Invio al medico"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Visita di controllo",
       "Cura a casa",
-      "Consultare un medico"
+      "Invio al medico"
      ]
     }
    ],

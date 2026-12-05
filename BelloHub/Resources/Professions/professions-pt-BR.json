@@ -230,7 +230,7 @@
     },
     {
      "key": "color",
-     "name": "Cor"
+     "name": "Coloração"
     },
     {
      "key": "treatment",
@@ -2363,7 +2363,7 @@
       "Retorno em 4 semanas",
       "Retorno em 6 semanas",
       "Cuidados em casa",
-      "Procure um médico"
+      "Encaminhamento ao médico"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Consulta de retorno",
       "Cuidados em casa",
-      "Procure um médico"
+      "Encaminhamento ao médico"
      ]
     }
    ],

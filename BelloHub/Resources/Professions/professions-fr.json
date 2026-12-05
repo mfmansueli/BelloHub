@@ -4,8 +4,8 @@
  "professions": [
   {
    "id": "esthetician",
-   "name": "Esthéticienne(ien)",
-   "plural": "esthéticiennes(iens)",
+   "name": "Esthéticien(ne)",
+   "plural": "esthéticien(ne)s",
    "categories": [
     {
      "key": "face",
@@ -221,8 +221,8 @@
   },
   {
    "id": "hair",
-   "name": "Coiffeuse(eur)",
-   "plural": "coiffeuses(eurs)",
+   "name": "Coiffeur(euse)",
+   "plural": "coiffeur(euse)s",
    "categories": [
     {
      "key": "cut",
@@ -877,8 +877,8 @@
   },
   {
    "id": "makeup",
-   "name": "Maquilleuse(eur)",
-   "plural": "maquilleuses(eurs)",
+   "name": "Maquilleur(euse)",
+   "plural": "maquilleur(euse)s",
    "categories": [
     {
      "key": "makeup",
@@ -1074,8 +1074,8 @@
   },
   {
    "id": "tattoo",
-   "name": "Tatoueuse(eur) et dermopigmentiste",
-   "plural": "tatoueuses(eurs) et dermopigmentistes",
+   "name": "Tatoueur(euse) et dermopigmentiste",
+   "plural": "tatoueur(euse)s et dermopigmentistes",
    "categories": [
     {
      "key": "pmu",
@@ -1293,7 +1293,7 @@
   {
    "id": "barber",
    "name": "Barbier(ère)",
-   "plural": "barbiers(ères)",
+   "plural": "barbier(ère)s",
    "categories": [
     {
      "key": "hair",
@@ -1488,8 +1488,8 @@
   },
   {
    "id": "massage",
-   "name": "Praticienne(ien) en massage",
-   "plural": "praticiennes(iens) en massage",
+   "name": "Praticien(ne) en massage bien-être",
+   "plural": "praticien(ne)s en massage bien-être",
    "categories": [
     {
      "key": "relaxing",
@@ -1753,7 +1753,7 @@
     },
     {
      "key": "waxing.laserClient",
-     "name": "Cliente laser",
+     "name": "Client laser",
      "color": "sand",
      "selected": false
     }
@@ -1843,7 +1843,7 @@
       "Quelques poils restants",
       "Finition à la pince",
       "Rougeur",
-      "Contente du résultat"
+      "Résultat apprécié"
      ]
     },
     {
@@ -1884,8 +1884,8 @@
   },
   {
    "id": "braids",
-   "name": "Tresseuse(eur)",
-   "plural": "tresseuses(eurs)",
+   "name": "Tresseur(euse)",
+   "plural": "tresseur(euse)s",
    "categories": [
     {
      "key": "braids",
@@ -1927,7 +1927,7 @@
     },
     {
      "key": "braids.locs",
-     "name": "Cliente locks",
+     "name": "Porte des locks",
      "color": "peach",
      "selected": false
     },
@@ -2064,8 +2064,8 @@
   },
   {
    "id": "injectables",
-   "name": "Médecin esthétique",
-   "plural": "médecins esthétiques",
+   "name": "Spécialiste des injections esthétiques",
+   "plural": "spécialistes des injections esthétiques",
    "categories": [
     {
      "key": "toxin",
@@ -2363,7 +2363,7 @@
       "Revenir dans 4 semaines",
       "Revenir dans 6 semaines",
       "Soins à la maison",
-      "Voir un médecin"
+      "Orientation vers un médecin"
      ]
     }
    ],
@@ -2442,7 +2442,7 @@
      "tags": [
       "Visite de suivi",
       "Soins à la maison",
-      "Consulter un médecin"
+      "Orientation vers un médecin"
      ]
     }
    ],

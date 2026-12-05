@@ -4,8 +4,8 @@
  "professions": [
   {
    "id": "esthetician",
-   "name": "Esthetician",
-   "plural": "estheticians",
+   "name": "Beauty therapist",
+   "plural": "beauty therapists",
    "categories": [
     {
      "key": "face",
@@ -230,7 +230,7 @@
     },
     {
      "key": "color",
-     "name": "Color"
+     "name": "Colour"
     },
     {
      "key": "treatment",
@@ -882,11 +882,11 @@
    "categories": [
     {
      "key": "makeup",
-     "name": "Makeup"
+     "name": "Make-up"
     },
     {
      "key": "bridal",
-     "name": "Brides and parties"
+     "name": "Bridal and occasions"
     },
     {
      "key": "lessons",
@@ -1079,7 +1079,7 @@
    "categories": [
     {
      "key": "pmu",
-     "name": "Permanent makeup"
+     "name": "Permanent make-up"
     },
     {
      "key": "tattoo",
@@ -1878,7 +1878,7 @@
     "No gym for 24 h",
     "Loose clothing",
     "Exfoliate after 48 h",
-    "Moisturize daily",
+    "Moisturise daily",
     "Book again in 4 weeks"
    ]
   },
@@ -1993,10 +1993,10 @@
       "3 packs",
       "5 packs",
       "7 packs",
-      "Color 1B",
-      "Color 27",
-      "Color 30",
-      "Color 613"
+      "Colour 1B",
+      "Colour 27",
+      "Colour 30",
+      "Colour 613"
      ]
     },
     {
@@ -2235,8 +2235,8 @@
   },
   {
    "id": "footcare",
-   "name": "Foot care specialist",
-   "plural": "foot care specialists",
+   "name": "Foot health practitioner",
+   "plural": "foot health practitioners",
    "categories": [
     {
      "key": "footCare",
@@ -2295,7 +2295,7 @@
       "Brittle",
       "Ingrown",
       "Curved",
-      "Discolored",
+      "Discoloured",
       "Short",
       "Long",
       "Bracing in place"
@@ -2327,7 +2327,7 @@
       "Ingrown corner freed",
       "Bracing fitted",
       "Nail rebuilt",
-      "Moisturized"
+      "Moisturised"
      ]
     },
     {
@@ -2335,7 +2335,7 @@
      "name": "Tools and products",
      "on": false,
      "tags": [
-      "Sterilized kit",
+      "Sterilised kit",
       "Disposable blade",
       "Burr",
       "Urea cream",
@@ -2363,7 +2363,7 @@
       "Return in 4 weeks",
       "Return in 6 weeks",
       "Home care",
-      "See a doctor"
+      "Referred to a doctor"
      ]
     }
    ],
@@ -2382,7 +2382,7 @@
    "aftercareTags": [
     "Keep dry today",
     "Wear open shoes",
-    "Moisturize daily",
+    "Moisturise daily",
     "Cut nails straight",
     "Change socks daily",
     "Return in 4–6 weeks"
@@ -2442,7 +2442,7 @@
      "tags": [
       "Follow-up visit",
       "Home care",
-      "See a doctor"
+      "Referred to a doctor"
      ]
     }
    ],
