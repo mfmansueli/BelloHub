@@ -56,12 +56,12 @@ function ConsentHarness({ professional }: { professional: ProfessionalLite }): J
   const params = query();
   const [signed, setSigned] = useState<ConsentSigned | null>(null);
   if (signed !== null) {
-    const shown = { ...signed, signature: signed.signature.method === 'drawn' ? { method: 'drawn', pngBytes: signed.signature.png.length, strokes: signed.signature.strokes.length } : signed.signature, selfieJpeg: signed.selfieJpeg === null ? null : signed.selfieJpeg.length };
+    const shown = { ...signed, signature: signed.signature.method === 'drawn' ? { method: 'drawn', pngBytes: signed.signature.png.length, strokes: signed.signature.strokes.length } : { method: 'typed', pngBytes: signed.signature.png.length }, selfieJpeg: signed.selfieJpeg === null ? null : signed.selfieJpeg.length };
     return (
       <Screen>
         <Title>Signed</Title>
         <pre data-testid="harness-signed">{JSON.stringify(shown)}</pre>
-        <span data-testid="harness-png">{signed.signature.method === 'drawn' ? signed.signature.png : ''}</span>
+        <span data-testid="harness-png">{signed.signature.png}</span>
         <span data-testid="harness-selfie">{signed.selfieJpeg ?? ''}</span>
         <BackToChat professional={professional} />
       </Screen>

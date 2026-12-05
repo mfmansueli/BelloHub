@@ -13,8 +13,8 @@ export interface ConsentToSign {
   readonly asksSelfie: boolean;
 }
 
-/** The guardian's relation to the client under 18 (D17): mother, father or another guardian. */
-export type GuardianRelation = 'mother' | 'father' | 'guardian';
+/** The guardian's relation to the client under 18 (D17): mother, father or another guardian (F1's `ConsentGuardianRelation`). */
+export type GuardianRelation = 'mother' | 'father' | 'otherGuardian';
 
 export interface Stroke {
   /** Points in the pad's own units: x from 0 to 1 across, y from 0 to 1 down (the pad keeps its proportions). */
@@ -44,7 +44,8 @@ export interface ConsentSigned {
   readonly signedName: string;
   readonly minor: { readonly name: string; readonly relation: GuardianRelation } | null;
   readonly agreedAt: string;
-  readonly signature: { readonly method: 'drawn'; readonly png: string; readonly strokes: readonly Stroke[] } | { readonly method: 'typed' };
+  /** The picture of the signature (a PNG, base64): the drawing, or her typed name written out (the accessible way). */
+  readonly signature: { readonly method: 'drawn'; readonly png: string; readonly strokes: readonly Stroke[] } | { readonly method: 'typed'; readonly png: string };
   readonly selfieJpeg: string | null;
   readonly localeId: string;
 }

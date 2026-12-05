@@ -361,7 +361,10 @@ test.describe('the consent page', () => {
     expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`)).toEqual([]);
     await page.getByTestId('cl11-sign').click();
     const signed = signedOf(await page.getByTestId('harness-signed').textContent());
-    expect(signed['signature']).toEqual({ method: 'typed' });
+    expect(signed['signature']).toMatchObject({ method: 'typed' });
+    // Her typed name is drawn as the signature's picture: the copy always has one.
+    const png = Buffer.from((await page.getByTestId('harness-png').textContent()) ?? '', 'base64');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([900, 300]);
   });
 
   test('the selfie: a second step, the front camera only, no gallery, the camera off once taken (D191)', async ({ page }) => {

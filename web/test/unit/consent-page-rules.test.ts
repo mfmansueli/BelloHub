@@ -72,9 +72,9 @@ describe('the consent page', () => {
 
   it('a guardian signs for the minor; a selfie that the consent did not ask for never goes', () => {
     const draft = makeDraft({ forMinor: true, minorName: ' Laura ', relation: 'father', typedSignature: true, selfie: 'JPEG' });
-    const signed = signedConsent(draft, makeConsent(), { png: null, localeId: 'en', now: new Date(0) });
+    const signed = signedConsent(draft, makeConsent(), { png: 'NAME-PNG', localeId: 'en', now: new Date(0) });
     expect(signed?.minor).toEqual({ name: 'Laura', relation: 'father' });
-    expect(signed?.signature).toEqual({ method: 'typed' });
+    expect(signed?.signature).toEqual({ method: 'typed', png: 'NAME-PNG' });
     expect(signed?.selfieJpeg).toBeNull();
   });
 

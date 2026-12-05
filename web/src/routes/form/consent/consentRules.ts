@@ -61,17 +61,20 @@ export function stepsOf(consent: ConsentToSign): 1 | 2 {
   return consent.asksSelfie ? 2 : 1;
 }
 
-/** The signed result, or null while something is missing. `png` is the drawing as the page rendered it. */
+/**
+ * The signed result, or null while something is missing. `png` is the picture of the signature as the page rendered it:
+ * the drawing, or her typed name written out when she signed with it (F1's payload always carries a picture).
+ */
 export function signedConsent(draft: ConsentDraft, consent: ConsentToSign, input: { readonly png: string | null; readonly localeId: string; readonly now: Date }): ConsentSigned | null {
   if (consentProblems(draft, consent, true).length > 0) return null;
-  if (!draft.typedSignature && input.png === null) return null;
+  if (input.png === null) return null;
   return {
     version: consent.version,
     textHash: consent.textHash,
     signedName: draft.signerName.trim(),
     minor: draft.forMinor && draft.relation !== null ? { name: draft.minorName.trim(), relation: draft.relation } : null,
     agreedAt: input.now.toISOString(),
-    signature: draft.typedSignature || input.png === null ? { method: 'typed' } : { method: 'drawn', png: input.png, strokes: draft.strokes },
+    signature: draft.typedSignature ? { method: 'typed', png: input.png } : { method: 'drawn', png: input.png, strokes: draft.strokes },
     selfieJpeg: consent.asksSelfie ? draft.selfie : null,
     localeId: input.localeId,
   };

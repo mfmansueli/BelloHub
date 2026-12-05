@@ -21,7 +21,7 @@ import { useStepFocus } from '../useStepFocus';
 import { EMPTY_CONSENT, MAX_NAME, consentProblems, hasConsentDraft, signedConsent, stepsOf, type ConsentProblem } from './consentRules';
 import { SelfieCamera } from './SelfieCamera';
 import { compactStrokes } from './signature';
-import { signaturePng } from './signatureImage';
+import { signaturePng, typedSignaturePng } from './signatureImage';
 import { SignaturePad } from './SignaturePad';
 import type { ConsentDraft, ConsentSigned, ConsentToSign, GuardianRelation } from './types';
 
@@ -41,11 +41,11 @@ interface Props {
   readonly onDraft?: (hasDraft: boolean) => void;
 }
 
-const RELATIONS: readonly GuardianRelation[] = ['mother', 'father', 'guardian'];
+const RELATIONS: readonly GuardianRelation[] = ['mother', 'father', 'otherGuardian'];
 const RELATION_KEYS: Readonly<Record<GuardianRelation, string>> = {
   mother: 'cl11.relation.mother',
   father: 'cl11.relation.father',
-  guardian: 'cl11.relation.guardian',
+  otherGuardian: 'cl11.relation.guardian',
 };
 const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
   minorName: 'cl11.err.minorName',
@@ -82,7 +82,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
       window.requestAnimationFrame(focusFirstInvalid);
       return;
     }
-    const png = draft.typedSignature ? null : signaturePng(draft.strokes);
+    const png = draft.typedSignature ? typedSignaturePng(draft.signerName) : signaturePng(draft.strokes);
     const signed = signedConsent({ ...draft, strokes: compactStrokes(draft.strokes) }, consent, { png, localeId: locale, now: new Date() });
     if (signed !== null) onSign(signed);
   };
