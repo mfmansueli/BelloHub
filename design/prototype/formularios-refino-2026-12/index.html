@@ -1,0 +1,230 @@
+<title>Formulários mais fáceis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+<style>
+:root{--bg:#F4F4F3;--card:#FFFFFF;--fg:#141414;--fg2:#5A5A58;--line:#DCDCD9;--accent:#BF3E0A;--soft:#FFF1E8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0E;--card:#1A1A1A;--fg:#F5F5F4;--fg2:#ABABA8;--line:#3A3A3A;--accent:#FF8A5C;--soft:#2A1A12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0E0E;--card:#1A1A1A;--fg:#F5F5F4;--fg2:#ABABA8;--line:#3A3A3A;--accent:#FF8A5C;--soft:#2A1A12;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 "DM Sans",system-ui,sans-serif;padding-block:32px 72px}
+main{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 38px/1.12 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}h2{font:600 27px/1.2 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+section{margin-top:56px}main p,main li{color:var(--fg2);max-width:68ch}main p{margin:0 0 14px}.lede{font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;margin:18px 0}.dec-box{border:2px solid var(--accent);background:var(--soft)}.box b{color:var(--fg)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px 28px;align-items:start;margin-top:18px}
+figure{margin:0;min-width:0}figcaption{font-weight:700;font-size:16px;margin-bottom:10px;color:var(--fg)}figcaption span{display:block;font-weight:400;color:var(--fg2);font-size:14px;margin-top:2px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;min-width:560px;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}th{color:var(--fg2);font-weight:600}td:first-child{font-weight:600;color:var(--fg)}td{color:var(--fg2)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin-top:16px}.flow div{flex:1 1 200px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}.flow b{display:block;color:var(--fg)}.flow span{font-size:14px;color:var(--fg2)}.flow i{align-self:center;font-style:normal;color:var(--accent);font-size:22px}
+/* phones: always the light appearance */
+.ph{position:relative;background:#F4F4F3;color:#141414;border-radius:40px;border:1px solid var(--line);padding:22px 16px 24px;max-width:360px;overflow:hidden;box-sizing:border-box;color-scheme:light;font-family:"DM Sans",system-ui,sans-serif}
+.ph.tall{min-height:640px}.ph p{margin:0;color:inherit;max-width:none}
+.anav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 14px}.anav b{font-size:17px;flex:1;text-align:center;line-height:1.25}
+.circ,.pill{display:inline-grid;place-items:center;min-width:40px;height:40px;border-radius:20px;background:#fff;border:1px solid #DCDCD9;font-size:18px;box-sizing:border-box}.pill{font-size:15px;padding:0 14px;font-weight:600}.sp{width:40px}
+.ahdr{display:flex;justify-content:space-between;align-items:baseline;margin:18px 6px 6px;font-weight:700;font-size:15px}.ahdr em{font-style:normal;color:#5A5A58;font-weight:500;font-size:13px}
+.alist{background:#fff;border-radius:20px;overflow:hidden}.alist.gap{margin-top:14px}
+.arow{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:44px;position:relative;box-sizing:border-box}.arow:not(:last-child)::after{content:"";position:absolute;left:14px;right:0;bottom:0;height:1px;background:#DCDCD9}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column}.tx b{font-weight:600;font-size:15px;line-height:1.3}.tx span{font-size:13px;color:#5A5A58;line-height:1.35}
+.it{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none}.it svg{width:19px;height:19px}.it.q{background:#FBE4F0;color:#A1246B}.it.ph1{background:#EFE6FA;color:#6A35A0}.it.fl{background:#E1EBFB;color:#1F4FA3}
+.menu{margin-top:16px;background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.16);padding:8px}.mh{font-size:13px;color:#5A5A58!important;padding:4px 8px 6px}.mi{display:flex;gap:12px;align-items:center;padding:9px 8px;border-radius:12px}.mi:nth-child(3){background:#F3EEFB}
+.seg,.seg4{display:flex;background:#E6E6E4;border-radius:12px;padding:3px;font-size:14px;font-weight:600}.seg span,.seg4 span{flex:1;text-align:center;padding:8px 4px;border-radius:10px;color:#5A5A58}.seg .on,.seg4 .on{background:#fff;color:#141414;box-shadow:0 1px 3px rgba(0,0,0,.12)}.seg4{font-size:12px;margin-bottom:4px}
+.step{border:1px solid #DCDCD9;border-radius:9px;padding:3px 10px;color:#141414;font-size:14px;white-space:nowrap}
+.sw{width:46px;height:28px;border-radius:14px;background:#D6D6D3;position:relative;flex:none}.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2)}.sw.on{background:#2E8B57}.sw.on i{left:21px}
+.chips2{display:flex;gap:8px;flex-wrap:wrap;margin:0 4px}.chips2 span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid #A3A3A0}
+.foot{font-size:13px;color:#5A5A58!important;margin:12px 6px 0!important}
+.web{border-radius:28px}.wb{font-size:12px;color:#5A5A58;background:#E6E6E4;border-radius:10px;padding:6px 10px;margin:-6px 0 14px;text-align:center}
+.wt{font:600 24px/1.15 Fraunces,Georgia,serif}.ws{font-size:14px;color:#5A5A58!important;margin:4px 0 12px!important}
+.wq{background:#fff;border-radius:18px;padding:14px;margin-top:12px}.wq>b{display:block;font-size:16px}.wq>b i{font-style:normal;font-weight:500;font-size:13px;color:#5A5A58}.wq>span{display:block;font-size:14px;color:#5A5A58;margin-top:2px}.wq.dim{opacity:.6}
+.tip{font-size:13px;background:#F3EEFB;color:#4F247C!important;border-radius:10px;padding:8px 10px;margin-top:10px!important}
+.ths{display:flex;gap:8px;margin-top:10px}.th{flex:1;aspect-ratio:3/4;border-radius:12px;position:relative;display:grid;place-items:end center;overflow:hidden}.th em{font-style:normal;font-size:11px;font-weight:600;color:#141414;background:rgba(255,255,255,.85);border-radius:6px;padding:1px 6px;margin-bottom:6px}
+.th.add{background:#F4F4F3;border:1.5px dashed #8A8A87;place-items:center;color:#6A35A0;text-align:center}.th.add em{background:none;color:#4F247C;margin:0 4px}
+.ths.big .th{aspect-ratio:1}
+.cnt{font-size:12px;color:#5A5A58!important;margin-top:6px!important}
+.file{display:flex;gap:10px;align-items:center;background:#F4F4F3;border-radius:12px;padding:8px 10px;margin-top:10px}.rm{width:28px;height:28px;border-radius:50%;background:#E6E6E4;display:grid;place-items:center;color:#141414}
+.addf{display:flex;gap:6px;align-items:center;color:#BF3E0A;font-weight:600;font-size:14px;margin-top:10px;min-height:32px}.addf svg{width:18px;height:18px}
+.consent{display:flex;gap:12px;background:#fff;border:2px solid #141414;border-radius:16px;padding:14px;margin-top:14px}.consent p{font-size:14px;line-height:1.45}.cb{width:24px;height:24px;border-radius:7px;border:2px solid #8A8A87;flex:none;display:grid;place-items:center;box-sizing:border-box;margin-top:2px}.cb.on{background:#E84A10;border-color:#E84A10;color:#141414}
+.how{display:flex;gap:6px;align-items:center;font-size:13px;color:#BF3E0A!important;font-weight:600;margin:10px 4px 0!important}
+.send{margin-top:14px;background:#E84A10;color:#141414;font-weight:700;border-radius:14px;padding:14px;text-align:center}.sm{font-size:12px;color:#5A5A58!important;margin-top:10px!important}
+.meta{font-size:13px;color:#5A5A58!important;margin:-6px 6px 10px!important;text-align:center}
+.arow .tx span+b{font-size:15px}
+.auth{display:flex;gap:6px;align-items:center;font-size:13px;color:#1E6B3A!important;margin:14px 6px 0!important;font-weight:600}
+.badge{display:flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:#4F247C!important;margin:8px 4px 0!important}.badge svg{width:15px;height:15px}
+.cv{color:#8A8A87;display:grid}
+.tl{display:flex;gap:10px;background:#fff;border-radius:18px;padding:12px}.tl .d{font-size:20px;font-weight:600;text-align:center;line-height:1}.tl .d em{display:block;font-style:normal;font-size:12px;color:#5A5A58;font-weight:400}.tl .dot{width:10px;height:10px;border-radius:50%;background:#FF8FC0;margin-top:5px;flex:none}
+.mini3{display:flex;gap:6px;margin-top:6px}.mini3 .th{flex:none;width:44px;aspect-ratio:1;border-radius:8px}
+.pt{position:relative;flex:1;aspect-ratio:3/4;border-radius:12px;overflow:hidden}.pt em{position:absolute;left:6px;font-style:normal;font-size:11px;font-weight:600;border-radius:99px;padding:2px 8px}.pt .pk{top:6px;background:rgba(20,20,20,.72);color:#fff}.pt .pc{bottom:6px;background:#EFE6FA;color:#4F247C}
+.pts{display:flex;gap:8px;margin-top:10px}
+.fch{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.fch span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:99px;border:1px solid #A3A3A0;background:#fff}.fch .on{background:#FFE3D3;border-color:#BF3E0A}.fch .cl{color:#4F247C;border-color:#6A35A0}
+.vcard{background:#fff;border-radius:18px;padding:12px;margin-top:12px}.vh{display:flex;align-items:center;gap:8px}.vf{font-size:12px;color:#4F247C!important;margin-top:8px!important;font-weight:600}
+.tags{display:flex!important;gap:6px;margin-top:4px}.tags em{font-style:normal;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px}.tc{background:#EFE6FA;color:#4F247C}.tn{background:#FFE3D3;color:#8A2A06}
+.it.rs{background:#ECECEA;color:#4A4A48}
+.tlist{background:#fff;border-radius:18px;padding:4px 12px;margin-top:12px}.tl2{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #DCDCD9}.tl2:last-child{border-bottom:0}.tl2 .d{font-size:20px;font-weight:600;text-align:center;line-height:1;min-width:34px}.tl2 .d em{display:block;font-style:normal;font-size:12px;color:#5A5A58;font-weight:400}.tl2 .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none}.dot.b{background:#1F4FA3}.dot.p{background:#A1246B}.dot.o{background:#E84A10}
+.fmini{width:44px;height:44px;border-radius:8px;background:#E1EBFB;color:#1F4FA3;display:grid;place-items:center}
+
+.ph.tb{padding-bottom:96px}
+.tabs2{position:absolute;left:12px;right:12px;bottom:14px;display:flex;justify-content:space-around;background:rgba(255,255,255,.94);border:1px solid #DCDCD9;border-radius:30px;padding:8px 6px;font-size:11px;font-weight:600}.tabs2 span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;border-radius:20px}.tabs2 .on{background:#E9E9E7}
+.newc{background:#fff;border-radius:22px;padding:16px;box-shadow:0 6px 20px rgba(161,36,107,.10);border:1px solid #F3D3E4}.nt{font:600 22px/1.15 Fraunces,Georgia,serif}.ns{font-size:14px;color:#5A5A58!important;margin:4px 0 12px!important}
+.nb{display:flex;gap:8px}.nb span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;font-weight:700;font-size:15px}.nb .b1{background:#E84A10;color:#141414}.nb .b2{background:#FBE4F0;color:#7E1A52}.nb svg{width:17px;height:17px}.nb.sm span{min-height:44px;font-size:14px}
+.faces{display:flex;gap:16px;padding:0 6px}.faces span{display:flex;flex-direction:column;align-items:center;font-size:13px;font-weight:600;gap:4px}.faces i{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:700;box-shadow:0 0 0 3px #F4F4F3,0 0 0 5px #E84A10}
+.snd{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#FFF1E8;color:#BF3E0A;flex:none}
+.cont{font-size:14px;font-weight:700;color:#BF3E0A}
+.mods2{display:flex;gap:10px;overflow:hidden}.mods2 div{flex:0 0 78%;background:#fff;border-radius:18px;padding:14px;box-sizing:border-box}.mods2 b{display:block;font-size:15px}.mods2 span{font-size:13px;color:#5A5A58}.mods2 ol{margin:8px 0 10px;padding-left:18px;font-size:13px;color:#3A3A38}.mods2 li{margin:2px 0}.mods2 em{font-style:normal;font-weight:700;font-size:14px;color:#BF3E0A}
+.hero2{background:#fff;border-radius:22px;padding:18px 16px;text-align:center}.art2{width:58px;height:58px;border-radius:18px;display:inline-grid;place-items:center;background:#FBE4F0;color:#A1246B}.art2 svg{width:28px;height:28px}.ht{font:600 22px/1.15 Fraunces,Georgia,serif;margin-top:10px!important}.hs{font-size:14px;color:#5A5A58!important;margin:6px 0 14px!important}
+.grab{width:40px;height:5px;border-radius:3px;background:#C9C9C6;margin:-10px auto 12px}
+.pt1{font:600 26px/1.15 Fraunces,Georgia,serif}.pt2{font-size:14px;color:#5A5A58!important;margin:4px 0 12px!important}
+.qn{width:26px;height:26px;border-radius:50%;background:#FBE4F0;color:#7E1A52;font-size:13px;font-weight:700;display:grid;place-items:center;flex:none}
+.nc2{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.nc2 .mid{text-align:center;display:flex;flex-direction:column}.nc2 .mid small{font-size:12px;color:#5A5A58}.circ.ok{background:#E84A10;border-color:#E84A10;color:#141414}
+.ttlp{font:600 28px/1.15 Fraunces,Georgia,serif;color:#8A8A87!important}.dsp{font-size:15px;color:#8A8A87!important;margin:6px 0 8px!important}
+.ttl2{font:600 28px/1.15 Fraunces,Georgia,serif}.dsp2{font-size:15px;color:#5A5A58!important;margin:6px 0 4px!important}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles div{background:#fff;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:6px;min-height:118px;box-sizing:border-box}.tiles b{font-size:15px}.tiles small{font-size:12px;color:#5A5A58;line-height:1.3}
+.sugg{display:flex;flex-direction:column;gap:6px}.sugg span{background:#fff;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;color:#7E1A52;min-height:24px}
+.qcards{display:flex;flex-direction:column;gap:8px}.qcards>div{display:flex;gap:10px;background:#fff;border-radius:16px;padding:12px}.ty{display:flex!important;align-items:center;gap:5px;margin-top:3px}.ty svg{width:15px;height:15px;color:#A1246B}.ty.pp svg{color:#6A35A0}.ty.bb svg{color:#1F4FA3}
+.addbar{margin-top:10px;border:1.5px dashed #BF3E0A;border-radius:16px;min-height:48px;display:grid;place-items:center;color:#BF3E0A;font-weight:700}.addbar span{display:flex;gap:6px;align-items:center}
+.fbar2{margin-top:14px}.fbar2 .tb1{display:block;text-align:center;background:#fff;border:1px solid #DCDCD9;border-radius:14px;padding:13px;font-weight:700}
+.ttl3{font:600 22px/1.2 Fraunces,Georgia,serif;margin-bottom:12px!important}
+.val{display:flex;align-items:center;gap:6px;color:#BF3E0A;font-weight:600;font-size:15px}.val svg{color:#A1246B}
+.hd{color:#8A8A87;font-size:18px}.or2{color:#BF3E0A}
+.cview{background:#fff;border:1.5px dashed #C9C9C6;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}.cview p{font-weight:600;font-size:14px}.cview span{border:1px solid #A3A3A0;border-radius:12px;padding:8px 10px;font-size:14px}.cview .on{border:2px solid #E84A10;background:#FFF1E8}
+.av2{width:40px;height:40px;border-radius:50%;background:linear-gradient(140deg,#E6DAFA,#F5EFFF);color:#4F247C;font-weight:700;display:grid;place-items:center;flex:none}
+.srch2{display:flex;gap:8px;align-items:center;background:#E6E6E4;border-radius:12px;padding:10px 12px;color:#5A5A58;font-size:15px;margin-top:12px}
+.arow.sel{background:#FFF1E8}.ckb{width:26px;height:26px;border-radius:50%;background:#E84A10;color:#141414;display:grid;place-items:center;flex:none}
+.or{color:#BF3E0A!important;font-weight:700!important}
+.chg{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0 0}.chg b{color:var(--fg)}
+.was{font-size:14px;color:var(--fg2);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0 0 10px}.was b{color:var(--fg)}
+</style>
+<main>
+<h1>Formulários mais fáceis</h1>
+<p class="lede">Um refinamento do que já existe, sem mudar o jeito de usar. O objetivo é um só: ela bate o olho e sabe onde começar um formulário novo e onde escolher um que já existe.</p>
+<div class="box dec-box"><p><b>O que preciso de você:</b> aprovar as seis mudanças abaixo, ou dizer quais ficam de fora. Fotos e arquivos no formulário vêm do outro canvas e já aparecem aqui no lugar certo.</p></div>
+
+<section><h2>1. A tela Formulários</h2>
+<p class="was"><b>Hoje:</b> quando ela já tem formulários, criar fica só num "+" pequeno no canto de cima. Os modelos mostram só o nome e quantas perguntas têm. Para enviar um formulário, ela abre a página dele primeiro.</p>
+<div class="cols">
+<figure><figcaption>Com formulários<span>Um cartão "Novo formulário" no topo, com as duas portas: em branco ou de um modelo. Cada formulário tem um botão de enviar na própria linha. Os modelos mostram as duas primeiras perguntas.</span></figcaption><div class="ph tall tb"><div class="anav"><span class="circ">‹</span><b>Formulários</b><span class="sp"></span></div>
+<div class="newc"><p class="nt">Novo formulário</p><p class="ns">Monte uma vez e mande para qualquer cliente.</p>
+<div class="nb"><span class="b1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Em branco</span><span class="b2"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg> De um modelo</span></div></div>
+<div class="ahdr">Para ver <em>Ver todas</em></div>
+<div class="faces"><span><i style="background:linear-gradient(140deg,#8A3B3B,#7E2465)">MC</i>Marina</span><span><i style="background:linear-gradient(140deg,#2C4A8A,#5B3F98)">BL</i>Bia</span></div>
+<div class="ahdr">Seus formulários</div>
+<div class="alist">
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Acompanhamento da pele</b><span>5 perguntas · enviado há 3 dias</span></span><span class="snd" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span></div>
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Ficha de saúde</b><span>Grátis · 4 respostas</span></span><span class="snd" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span></div>
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Satisfação</b><span>Rascunho · parou na pergunta 2</span></span><span class="cont">Continuar</span></div>
+</div>
+<div class="ahdr">Modelos da sua profissão</div>
+<div class="mods2">
+<div><b>Avaliação facial</b><span>4 perguntas</span><ol><li>Qual é seu tipo de pele?</li><li>Usa protetor solar todo dia?</li></ol><em>Ver e usar</em></div>
+<div><b>Rotina em casa</b><span>4 perguntas · pontos</span><ol><li>Quantas vezes lava o rosto?</li><li>Usa algum ácido?</li></ol><em>Ver e usar</em></div>
+</div><div class="tabs2"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-5h-4v5H6v-9H3z"/></svg>Início</span><span><svg viewBox="0 0 24 24" width="24" height="22" fill="currentColor"><circle cx="8.5" cy="8" r="3.5"/><circle cx="16.5" cy="8.5" r="3"/><path d="M2 19c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6zM14.5 19c.2-2.2-.6-4.1-2-5.4 1.3-.7 2.6-.9 4-.9 3 0 5.5 2.2 5.5 5.3V19z"/></svg>Clientes</span><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="16" cy="13" r="1.1"/><circle cx="8" cy="16.6" r="1.1"/><circle cx="12" cy="16.6" r="1.1"/></g></svg>Agenda</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 18a2 2 0 0 0 4 0z"/></svg>Alertas</span><span class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</span></div></div></figure>
+<figure><figcaption>Primeira vez<span>Em vez de "Nenhum formulário ainda", um convite: o que é, para que serve e as duas portas. A ficha de saúde aparece pronta para enviar.</span></figcaption><div class="ph tall tb"><div class="anav"><span class="circ">‹</span><b>Formulários</b><span class="sp"></span></div>
+<div class="hero2"><span class="art2"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><p class="ht">Seu primeiro formulário</p><p class="hs">A cliente responde pelo celular antes do atendimento. As respostas chegam na ficha dela.</p>
+<div class="nb"><span class="b1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Em branco</span><span class="b2"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg> De um modelo</span></div></div>
+<div class="ahdr">Prontos para usar</div>
+<div class="alist">
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Ficha de saúde</b><span>Grátis · já pronta para enviar</span></span><span class="snd" aria-label="Enviar"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span></div>
+</div>
+<div class="ahdr">Modelos da sua profissão</div>
+<div class="mods2">
+<div><b>Avaliação facial</b><span>4 perguntas</span><ol><li>Qual é seu tipo de pele?</li><li>Usa protetor solar todo dia?</li></ol><em>Ver e usar</em></div>
+<div><b>Depois do atendimento</b><span>3 perguntas</span><ol><li>Como a pele ficou?</li><li>Sentiu alguma reação?</li></ol><em>Ver e usar</em></div>
+</div><div class="tabs2"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3l9 8h-3v9h-4v-5h-4v5H6v-9H3z"/></svg>Início</span><span><svg viewBox="0 0 24 24" width="24" height="22" fill="currentColor"><circle cx="8.5" cy="8" r="3.5"/><circle cx="16.5" cy="8.5" r="3"/><path d="M2 19c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6zM14.5 19c.2-2.2-.6-4.1-2-5.4 1.3-.7 2.6-.9 4-.9 3 0 5.5 2.2 5.5 5.3V19z"/></svg>Clientes</span><span><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 3v3M16 3v3"/><g fill="currentColor" stroke="none"><circle cx="8" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="16" cy="13" r="1.1"/><circle cx="8" cy="16.6" r="1.1"/><circle cx="12" cy="16.6" r="1.1"/></g></svg>Agenda</span><span><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 18a2 2 0 0 0 4 0z"/></svg>Alertas</span><span class="on"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</span></div></div></figure>
+</div></section>
+
+<section><h2>2. Ver o modelo antes de usar</h2>
+<p class="was"><b>Hoje:</b> tocar num modelo já abre a cópia para editar, sem ver o que tem dentro.</p>
+<div class="cols">
+<figure><figcaption>O modelo inteiro numa folha<span>As perguntas e o tempo que a cliente leva. "Usar este modelo" abre a cópia para editar.</span></figcaption><div class="ph tall"><div class="grab"></div><div class="anav"><span class="circ">✕</span><b>Modelo</b><span class="sp"></span></div>
+<p class="pt1">Avaliação facial</p><p class="pt2">4 perguntas · uns 2 minutos para a cliente</p>
+<div class="alist">
+<div class="arow"><span class="qn">1</span><span class="tx"><b>Qual é seu tipo de pele?</b><span>Uma opção · Seca, mista, oleosa, normal</span></span></div>
+<div class="arow"><span class="qn">2</span><span class="tx"><b>Usa protetor solar todo dia?</b><span>Sim ou não</span></span></div>
+<div class="arow"><span class="qn">3</span><span class="tx"><b>O que mais incomoda na sua pele?</b><span>Várias opções</span></span></div>
+<div class="arow"><span class="qn">4</span><span class="tx"><b>Algo mais que eu deva saber?</b><span>Texto livre</span></span></div>
+</div>
+<p class="foot">Você edita uma cópia. O modelo não muda.</p>
+<div class="send">Usar este modelo</div></div></figure>
+</div></section>
+
+<section><h2>3. Montar: o começo</h2>
+<p class="was"><b>Hoje:</b> um formulário novo abre com um aviso amarelo, "Falta pelo menos uma pergunta", antes de ela escrever qualquer coisa.</p>
+<div class="cols">
+<figure><figcaption>Começar sem aviso<span>O nome e a descrição já no lugar. Embaixo, as três coisas que ela pode pedir e perguntas prontas da profissão dela, que entram com um toque. O aviso só aparece se ela tentar testar ou salvar sem nenhuma pergunta.</span></figcaption><div class="ph tall"><div class="nc2"><span class="circ">✕</span><span class="mid"><b>Montar</b><small>Rascunho salvo</small></span><span class="circ ok">✓</span></div>
+<p class="ttlp">Nome do formulário</p><p class="dsp">O que a cliente lê antes das perguntas (opcional)</p>
+<div class="ahdr">O que você quer pedir?</div>
+<div class="tiles">
+<div><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg></span><b>Pergunta</b><small>Texto, escolha, sim ou não, número</small></div>
+<div><span class="it ph1"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg></span><b>Fotos</b><small>A cliente tira ou escolhe</small></div>
+<div><span class="it fl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg></span><b>Arquivos</b><small>Exames, laudos, receitas</small></div>
+</div>
+<div class="ahdr">Perguntas prontas <em>da sua profissão</em></div>
+<div class="sugg"><span>+ Tem alergia a algum produto?</span><span>+ Está grávida ou amamentando?</span><span>+ Usa algum ácido na pele?</span><span>+ Já fez este procedimento antes?</span></div></div></figure>
+<figure><figcaption>Com as perguntas<span>Cada item mostra o tipo com um ícone: perguntas em rosa, fotos em roxo, arquivos em azul. "Adicionar" abre as mesmas três escolhas e as perguntas prontas.</span></figcaption><div class="ph tall"><div class="nc2"><span class="circ">✕</span><span class="mid"><b>Montar</b><small>Rascunho salvo</small></span><span class="circ ok">✓</span></div>
+<p class="ttl2">Antes da harmonização</p><p class="dsp2">Leva uns 3 minutos. Suas respostas me ajudam a preparar o atendimento.</p>
+<div class="ahdr">4 itens <em class="or">Ordenar</em></div>
+<div class="qcards">
+<div><span class="qn">1</span><span class="tx"><b>Já fez algum procedimento no rosto?</b><span class="ty"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12l3 3 5-6M14 9l6 6M20 9l-6 6"/></svg> Sim ou não · necessária</span></span></div>
+<div><span class="qn">2</span><span class="tx"><b>Tem alergia a algum produto?</b><span class="ty"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg> Texto livre</span></span></div>
+<div><span class="qn">3</span><span class="tx"><b>Fotos do rosto</b><span class="ty pp"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H8l1.5-2h5L16 6h2.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.5" r="3.6"/></svg> Fotos · Antes · 3</span></span></div>
+<div><span class="qn">4</span><span class="tx"><b>Exames recentes</b><span class="ty bb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7"/></svg> Arquivos · até 2 · opcional</span></span></div>
+</div>
+<div class="addbar"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Adicionar</span></div>
+<div class="fbar2"><span class="tb1">Testar</span></div></div></figure>
+</div></section>
+
+<section><h2>4. Uma pergunta</h2>
+<p class="was"><b>Hoje:</b> ela escolhe o tipo de resposta e as opções, mas só vê como a cliente vai receber quando testa o formulário inteiro.</p>
+<div class="cols">
+<figure><figcaption>"Como a cliente vê"<span>Uma prévia pequena embaixo, que muda enquanto ela escreve. O resto continua igual.</span></figcaption><div class="ph tall"><div class="nc2"><span class="circ">✕</span><span class="mid"><b>Pergunta 1</b></span><span class="circ ok">✓</span></div>
+<p class="ttl3">Como sua pele tem ficado ao longo do dia?</p>
+<div class="alist">
+<div class="arow"><span class="tx"><b>Como responde</b></span><span class="val"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg> Uma opção ⌃</span></div>
+<div class="arow"><span class="tx"><b>Necessária</b><span>A cliente só avança depois de responder</span></span><span class="sw on"><i></i></span></div>
+</div>
+<div class="ahdr">Respostas <em>pontos</em></div>
+<div class="alist">
+<div class="arow"><span class="hd">≡</span><span class="tx"><b>Confortável</b></span><span class="step">− 0 +</span></div>
+<div class="arow"><span class="hd">≡</span><span class="tx"><b>Repuxa um pouco</b></span><span class="step">− 1 +</span></div>
+<div class="arow"><span class="hd">≡</span><span class="tx"><b>Repuxa e descama</b></span><span class="step">− 2 +</span></div>
+<div class="arow"><span class="tx"><b class="or2">+ Resposta</b></span></div>
+</div>
+<div class="ahdr">Como a cliente vê</div>
+<div class="cview"><p>Como sua pele tem ficado ao longo do dia?</p><span>Confortável</span><span class="on">Repuxa um pouco</span><span>Repuxa e descama</span></div></div></figure>
+</div></section>
+
+<section><h2>5. Escolher um formulário para enviar</h2>
+<p class="was"><b>Hoje:</b> em "Enviar formulário", a ficha de saúde vem primeiro e depois os formulários dela, sempre na mesma ordem. "Criar formulário novo" fica no fim da lista e abre outra folha para escolher entre em branco e modelo.</p>
+<div class="cols">
+<figure><figcaption>Os usados por último primeiro<span>Primeiro os que ela mandou por último. Depois todos. A busca que já existe fica no topo. No fim, as duas portas para criar na hora, sem outra folha: em branco ou de um modelo. Ao salvar, ela volta para cá com o novo já escolhido, como hoje.</span></figcaption><div class="ph tall"><div class="grab"></div><div class="anav"><span class="circ">✕</span><b>Enviar formulário</b><span class="sp"></span></div>
+<div class="alist"><div class="arow"><span class="av2">AC</span><span class="tx"><b>Ana Costa</b><span>Para</span></span></div></div>
+<div class="srch2"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> Buscar formulário</div>
+<div class="ahdr">Usados por último</div>
+<div class="alist">
+<div class="arow sel"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Antes da harmonização</b><span>4 itens · enviado ontem</span></span><span class="ckb"><svg viewBox="0 0 16 12" width="14" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.5l4 4 9-9"/></svg></span></div>
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Ficha de saúde</b><span>Grátis · 7 perguntas</span></span></div>
+</div>
+<div class="ahdr">Todos</div>
+<div class="alist">
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Acompanhamento da pele</b><span>5 perguntas</span></span></div>
+<div class="arow"><span class="it q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span><span class="tx"><b>Satisfação</b><span>4 perguntas</span></span></div>
+</div>
+<div class="ahdr">Ou crie um agora</div>
+<div class="nb sm"><span class="b1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Em branco</span><span class="b2"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg> De um modelo</span></div>
+<div class="send">Criar link</div></div></figure>
+</div></section>
+
+<section><h2>6. O que continua igual</h2>
+<ul>
+<li>A página de cada formulário, as respostas, os links e o teste.</li>
+<li>A ficha de saúde grátis e o resto no Pro.</li>
+<li>Rascunho salvo sozinho enquanto ela monta.</li>
+</ul>
+<p>As seis mudanças, em resumo:</p>
+<ol>
+<li>Cartão "Novo formulário" no topo, com "Em branco" e "De um modelo".</li>
+<li>Botão de enviar em cada formulário da lista.</li>
+<li>Modelos com as duas primeiras perguntas, e uma folha para ver o modelo inteiro antes de usar.</li>
+<li>Montar começa sem aviso, com as três escolhas (pergunta, fotos, arquivos) e perguntas prontas da profissão.</li>
+<li>"Como a cliente vê" na tela de uma pergunta.</li>
+<li>Escolher para enviar: os usados por último primeiro, e criar em branco ou de um modelo ali mesmo.</li>
+</ol>
+</section>
+</main>
