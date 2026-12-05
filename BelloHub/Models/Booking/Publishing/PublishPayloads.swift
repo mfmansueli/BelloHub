@@ -216,7 +216,11 @@ enum PublishPayloads {
         limitedAddOns(addOns).map { addOn in
             .init(
                 id: addOn.id.uuidString.lowercased(), name: clip(addOn.name), minutes: min(max(addOn.minutes, 1), 240),
-                priceText: addOn.priceAmount.map { String(formatters.money(rounded($0)).prefix(160)) }
+                priceText: addOn.priceAmount.map { String(formatters.money(rounded($0)).prefix(160)) },
+                showsWithServiceIDs: showsWithList(
+                    (addOn.showsWithServiceIDs ?? []).map { $0.uuidString.lowercased() }
+                ),
+                showsWithCategories: showsWithList((addOn.showsWithCategories ?? []).map { clip($0, to: 60) })
             )
         }
     }
@@ -277,6 +281,13 @@ enum PublishPayloads {
             .filter { $0.endDate >= today && $0.endDate >= $0.startDate }
             .sorted { ($0.startDate, $0.endDate) < ($1.startDate, $1.endDate) }
             .prefix(100).map { $0 }
+    }
+
+    /// D190: at most 60 entries, as the server takes; an empty list is not sent, so the add-on shows with every
+    /// service and the payload is the same as from an older app.
+    private static func showsWithList(_ items: [String]) -> [String]? {
+        let kept = Array(items.filter { !$0.isEmpty }.prefix(60))
+        return kept.isEmpty ? nil : kept
     }
 
     static func clip(_ text: String, to limit: Int = nameLimit) -> String {
