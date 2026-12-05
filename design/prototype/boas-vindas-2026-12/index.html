@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boas-vindas · app em uso</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap">
+<style>
+:root{--bg:#F4F4F3;--card:#FFFFFF;--fg:#141414;--fg2:#5A5A58;--line:#DCDCD9;--accent:#BF3E0A;--soft:#FFF1E8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E0E0E;--card:#1A1A1A;--fg:#F5F5F4;--fg2:#ABABA8;--line:#3A3A3A;--accent:#FF8A5C;--soft:#2A1A12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E0E0E;--card:#1A1A1A;--fg:#F5F5F4;--fg2:#ABABA8;--line:#3A3A3A;--accent:#FF8A5C;--soft:#2A1A12;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "DM Sans",system-ui,sans-serif;padding-block:24px 72px}
+main{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 38px/1.12 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 28px/1.2 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 6px}
+section{margin-top:64px}
+main p,main li{color:var(--fg2);max-width:70ch}main p{margin:0 0 14px}
+main ul,main ol{margin:0 0 16px;padding-left:22px}
+b.k,main li b,main p b{color:var(--fg)}
+.lede{font-size:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin:18px 0}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.dec-box{border:2px solid var(--accent);background:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;min-width:640px;width:100%;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+th{color:var(--fg2);font-weight:600}td:first-child{font-weight:600}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.four .box{margin:0}.four b{display:block;color:var(--fg);font-size:16px;margin-bottom:4px}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .lbl{font-size:14px;color:var(--fg2);margin-right:4px}
+.tg{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #8E8E8B;background:var(--card);color:var(--fg);font:600 15px "DM Sans",system-ui,sans-serif;cursor:pointer}
+.tg[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tg:focus-visible,.pz:focus-visible,.tlbar:focus-visible{outline:3px solid #E84A10;outline-offset:2px}
+/* option block */
+.opt-h{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.opt-h .let{font:600 40px/1 Fraunces,Georgia,serif;color:var(--accent)}
+.pair{display:flex;flex-wrap:wrap;gap:28px;margin-top:18px;align-items:flex-start}
+.fit{position:relative;flex:none}
+.fit figcaption{font-weight:700;font-size:14px;color:var(--fg2);margin-bottom:8px}
+.fit .scale{width:calc(390px * var(--z,1));height:calc(844px * var(--z,1))}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:18px}
+.notes .box{margin:0}.notes b{display:block;color:var(--fg);margin-bottom:4px}
+/* timeline */
+.tl{margin-top:18px;max-width:808px}
+.tlbar{position:relative;display:flex;height:48px;border-radius:14px;overflow:hidden;cursor:pointer;background:var(--card);border:1px solid var(--line)}
+.tlbar span{flex:1;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:13px;font-weight:600;color:var(--fg);border-right:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tlbar span:last-child{border-right:0}
+.tlbar span i{font-style:normal;color:var(--fg2);font-weight:500}
+.tlbar .ph-{position:absolute;top:0;bottom:0;width:2px;background:#E84A10;left:0;pointer-events:none}
+.tlrows{display:grid;gap:0;margin-top:6px}
+.tlrows div{display:flex;gap:10px;font-size:14px;color:var(--fg2);padding:4px 0}.tlrows div b{min-width:74px;color:var(--fg);font-weight:600}
+/* ---------- phone ---------- */
+.ph{--z:1;position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;transform:scale(var(--z));transform-origin:0 0;isolation:isolate;font-family:"DM Sans",system-ui,sans-serif;background:var(--pb);color:var(--i1);box-shadow:0 0 0 1px var(--line),0 18px 44px rgba(0,0,0,.14)}
+.ph.lt{--pb:#F4F4F3;--ps:#FFFFFF;--pk:#EDEDEB;--ph:#DCDCD9;--i1:#141414;--i2:#5A5A58;--i3:#858582;--fb:#7A7A77;--rdt:#8F2E06;--rw:#FFECE2;--ct:#AE2419;--cb:#FDE2E0;--agI:#1F4FA3;--agW:#E1EBFB;--clI:#6A35A0;--clW:#EFE6FA;--fmI:#A1246B;--fmW:#FBE4F0;--msI:#0B5D62;--msW:#D8F0F0;--msOn:#FFFFFF;--sgT:#1D6638;--edgeIC:#5A5A57;--abg:#000;--afg:#fff;--m1:#FFD2BD;--m2:#E2D5FF;--m3:#FFDCEC;--m4:#CBEDEA;--mo:.62;--sh:0 1px 2px rgba(20,20,20,.06),0 10px 26px rgba(20,20,20,.09);--trk:#DCDCD9;color-scheme:light}
+.ph.dk{--pb:#0E0E0E;--ps:#1A1A1A;--pk:#262626;--ph:#3A3A3A;--i1:#F5F5F4;--i2:#ABABA8;--i3:#7E7E7B;--fb:#858582;--rdt:#FFC4A6;--rw:#3A1D10;--ct:#FF9C92;--cb:#3A1816;--agI:#A9C7FF;--agW:#1B2C4F;--clI:#D2BBFF;--clW:#33245A;--fmI:#FFB0D6;--fmW:#4A1A36;--msI:#86D9D6;--msW:#113C3F;--msOn:#0C2B2D;--sgT:#8EDBA6;--edgeIC:#B0B0AD;--abg:#fff;--afg:#000;--m1:#B23A12;--m2:#5A2E9C;--m3:#7E2465;--m4:#0E5A5C;--mo:.34;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.5);--trk:#3A3A3A;color-scheme:dark}
+.ph svg{display:block}
+.mist{position:absolute;inset:0;z-index:0;pointer-events:none}
+.cl{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0,var(--c) 18%,transparent 100%);opacity:var(--mo);animation:drift var(--d) ease-in-out infinite alternate}
+.cl.c1{--c:var(--m1);left:-260px;top:-200px;--d:44s}.cl.c2{--c:var(--m2);right:-280px;top:80px;--d:52s;animation-delay:-12s}.cl.c3{--c:var(--m3);left:-240px;top:420px;--d:48s;animation-delay:-20s}.cl.c4{--c:var(--m4);right:-260px;top:600px;--d:56s;animation-delay:-6s}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(60px,40px)}100%{transform:translate(-30px,90px)}}
+body.ic .cl{opacity:calc(var(--mo) * .5)}
+body.rm .cl{animation-play-state:paused}
+.sbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:16px 30px 0 48px;font:600 17px -apple-system,"SF Pro Text","DM Sans",system-ui,sans-serif;z-index:6;color:var(--i1)}
+.sbar .ic{display:flex;gap:6px;align-items:center}
+.ct{position:absolute;top:54px;left:20px;right:20px;bottom:126px;display:flex;flex-direction:column;z-index:2}
+.stage{position:relative;flex:1;min-height:0;margin-top:8px}
+.txt{flex:none;padding-top:20px}
+.lk{display:flex;align-items:center;gap:12px;direction:ltr}
+.mk{width:40px;height:40px;border-radius:9px;background:#E84A10;position:relative;overflow:hidden;flex:none}
+.mk img{position:absolute;inset:0;width:100%;height:100%}
+.wm{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--i1)}.wm svg{height:17px;width:auto}
+.hl{font:500 34px/1.1 Fraunces,Georgia,serif;margin:14px 0 0;letter-spacing:-.3px;color:var(--i1)}
+.bl{position:relative;min-height:52px;margin-top:10px;padding-inline-end:52px}
+.bl .ln{position:absolute;top:4px;inset-inline-start:0;inset-inline-end:52px;display:flex;gap:10px;align-items:center;font:600 19px/1.3 "DM Sans",system-ui,sans-serif;color:var(--i1);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}
+.bl .ln.on{opacity:1;transform:none}
+.bl .ln.st{display:none}
+body.rm .bl .ln{display:none}body.rm .bl .ln.st{display:flex;opacity:1;transform:none}
+.pz{position:absolute;top:0;inset-inline-end:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--ps);color:var(--i1);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh);padding:0}
+body.ic .pz{box-shadow:inset 0 0 0 1px var(--edgeIC)}
+body.rm .pz{display:none}
+.pz svg{width:16px;height:16px}
+.dock{position:absolute;left:12px;right:12px;bottom:42px;padding:8px;border-radius:36px;background:var(--ps);z-index:5}
+body.ic .dock{box-shadow:inset 0 0 0 1px var(--edgeIC)}
+.apple{height:52px;border-radius:26px;background:var(--abg);color:var(--afg);display:flex;align-items:center;justify-content:center;gap:7px;font:500 19px -apple-system,"SF Pro Text","DM Sans",system-ui,sans-serif;letter-spacing:-.2px}
+.apple svg{width:18px;height:18px;margin-top:-3px}
+.hind{position:absolute;bottom:8px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--i1);z-index:6}
+/* parts */
+.tile{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:none}.tile svg{width:16px;height:16px}
+.tile.l{width:36px;height:36px;border-radius:11px}.tile.l svg{width:19px;height:19px}
+.ag{background:var(--agW);color:var(--agI)}.cl-{background:var(--clW);color:var(--clI)}.fm{background:var(--fmW);color:var(--fmI)}.ms{background:var(--msW);color:var(--msI)}
+.cd{background:var(--ps);border-radius:24px;padding:14px;box-shadow:var(--sh)}
+body.ic .cd{box-shadow:inset 0 0 0 1px var(--edgeIC)}
+.row{display:flex;align-items:center;gap:12px;min-width:0}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.tx b{font:600 17px/1.25 "DM Sans",system-ui,sans-serif;color:var(--i1)}
+.tx span{font:400 14px/1.35 "DM Sans",system-ui,sans-serif;color:var(--i2)}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 16px "DM Sans",system-ui,sans-serif;color:#1D5A35;background:linear-gradient(160deg,#E2F5E9,#B4E0C4);flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.av.s{width:36px;height:36px;font-size:13px}.av.l{width:52px;height:52px;font-size:18px}
+.av.v2{color:#4A2380;background:linear-gradient(160deg,#EEE4FF,#CDB8F5)}.av.v3{color:#7A3A10;background:linear-gradient(160deg,#FFE9D9,#FFC8A3)}.av.v4{color:#163A7A;background:linear-gradient(160deg,#E3EDFF,#B5CCF7)}
+.chip{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:0 10px;border-radius:13px;font:600 12px/1 "DM Sans",system-ui,sans-serif;white-space:nowrap;flex:none}
+.chip svg{width:13px;height:13px}
+.chip.q{background:var(--pk);color:var(--i2)}.chip.ag{background:var(--agW);color:var(--agI)}
+.mhd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mhd b{flex:1;font:600 13px "DM Sans",system-ui,sans-serif;color:var(--i2)}.mhd em{font:400 13px "DM Sans",system-ui,sans-serif;color:var(--i2);font-style:normal}
+.note{background:var(--rw);color:var(--rdt);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:3px;font:400 14px/1.35 "DM Sans",system-ui,sans-serif}
+.note b{font:600 13px/1.3 "DM Sans",system-ui,sans-serif}
+.alg{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border-radius:10px;padding:3px 8px;margin:2px 0 0 -8px;transition:background-color .45s,color .45s,box-shadow .45s}
+.alg .bang{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 "DM Sans",system-ui,sans-serif;border:1.5px solid currentColor;flex:none}
+.alg.lit{background:var(--cb);color:var(--ct);font-weight:600;animation:glowonce 1.2s ease-out 1}
+@keyframes glowonce{0%{box-shadow:0 0 0 0 rgba(174,36,25,.35)}100%{box-shadow:0 0 0 12px rgba(174,36,25,0)}}
+body.rm .alg.lit{animation:none}
+/* photo */
+.photo{--x:50%;position:relative;border-radius:18px;overflow:hidden;height:var(--h,150px);background:#C98E70}
+.ill{position:absolute;inset:-4%;transform:scale(var(--kb,1));transform-origin:50% 45%}
+.ill.bf{background:
+ radial-gradient(5% 4% at 31% 38%,rgba(150,52,40,.55),transparent 80%),
+ radial-gradient(4% 3.5% at 58% 30%,rgba(150,52,40,.5),transparent 80%),
+ radial-gradient(6% 5% at 47% 63%,rgba(150,52,40,.45),transparent 80%),
+ radial-gradient(3.5% 3% at 70% 55%,rgba(150,52,40,.5),transparent 80%),
+ radial-gradient(20% 14% at 38% 52%,rgba(190,86,70,.35),transparent 75%),
+ radial-gradient(24% 16% at 64% 44%,rgba(190,86,70,.28),transparent 75%),
+ radial-gradient(70% 90% at 112% 60%,rgba(70,32,22,.45),transparent 62%),
+ radial-gradient(circle at 50% 50%,rgba(120,60,40,.18) 0 1px,transparent 1.6px) 0 0/9px 9px,
+ linear-gradient(155deg,var(--s1,#D5A083),var(--s2,#BE8466))}
+.ill.af{clip-path:inset(0 0 0 calc(var(--x) + 4%));background:
+ radial-gradient(38% 26% at 36% 30%,rgba(255,246,236,.55),transparent 72%),
+ radial-gradient(18% 10% at 52% 26%,rgba(255,255,255,.35),transparent 75%),
+ radial-gradient(70% 90% at 112% 60%,rgba(70,32,22,.38),transparent 62%),
+ linear-gradient(155deg,var(--s3,#E3B497),var(--s4,#CF9879))}
+.photo.t2{--s1:#8E5A3E;--s2:#6E4029;--s3:#9C6648;--s4:#7A4A31;background:#6E4029}.photo.t3{--s1:#EBC3A8;--s2:#D9A88A;--s3:#F2CFB6;--s4:#E2B497;background:#D9A88A}
+.dv{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.25)}
+.dv i{position:absolute;top:50%;left:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);display:grid;place-items:center;color:#141414}
+.dv i svg{width:16px;height:16px}
+.lab{position:absolute;bottom:10px;padding:5px 10px;border-radius:12px;background:var(--ps);color:var(--i1);font:600 12px/1 "DM Sans",system-ui,sans-serif}
+.lab.l{left:10px}.lab.r{right:10px}
+.lock{position:absolute;top:10px;left:10px;display:flex;gap:5px;align-items:center;padding:5px 10px;border-radius:12px;background:var(--ps);color:var(--i1);font:600 12px/1 "DM Sans",system-ui,sans-serif}
+.lock svg{width:13px;height:13px}
+.cap{font:400 13px "DM Sans",system-ui,sans-serif;color:var(--i2);margin-top:10px;display:flex;gap:6px;align-items:center}.cap svg{width:15px;height:15px}
+/* message */
+.bub{align-self:flex-end;max-width:86%;background:var(--msW);color:var(--i1);border-radius:18px 18px 6px 18px;padding:9px 12px;font:400 15px/1.35 "DM Sans",system-ui,sans-serif}
+.sendrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.via{font:400 13px/1.3 "DM Sans",system-ui,sans-serif;color:var(--i2)}
+.sbtn{width:44px;height:44px;border-radius:50%;background:var(--msI);color:var(--msOn);display:grid;place-items:center;flex:none;transition:transform .14s ease-out;position:relative}
+.sbtn svg{width:18px;height:18px}
+.sbtn.press{transform:scale(.84)}
+.sbtn::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 var(--msI);opacity:0}
+.sbtn.press::after{animation:ring .6s ease-out 1}
+@keyframes ring{0%{opacity:.5;box-shadow:0 0 0 0 var(--msI)}100%{opacity:0;box-shadow:0 0 0 14px var(--msI)}}
+.sent{display:flex;gap:5px;align-items:center;justify-content:flex-end;font:600 12px "DM Sans",system-ui,sans-serif;color:var(--sgT);margin-top:6px;opacity:0;transition:opacity .3s}
+.sent svg{width:13px;height:13px}.sent.on{opacity:1}
+.msgcol{display:flex;flex-direction:column}
+/* signature */
+.lines{display:flex;flex-direction:column;gap:7px;margin:2px 0 12px}.lines i{display:block;height:7px;border-radius:4px;background:var(--pk)}
+.sig{position:relative;border:1.5px dashed var(--fb);border-radius:14px;height:74px;padding:4px 10px}
+.sig svg{width:100%;height:100%}
+.sig path{fill:none;stroke:var(--i1);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:var(--sd,1)}
+.ok{display:flex;gap:6px;align-items:center;font:600 13px "DM Sans",system-ui,sans-serif;color:var(--sgT);margin-top:10px;opacity:0;transition:opacity .3s}.ok.on{opacity:1}.ok svg{width:14px;height:14px}
+/* still (Reduce Motion) */
+.still{display:none}
+body.rm .stage>.anim{display:none}
+body.rm .stage>.still{display:flex;position:absolute;inset:0;flex-direction:column;justify-content:center}
+/* ---------- 1: stories ---------- */
+.segs{display:flex;gap:4px;height:24px;align-items:center}
+.segs i{flex:1;height:3px;border-radius:2px;background:var(--trk);overflow:hidden;display:block}.segs i b{display:block;height:100%;width:0;background:var(--i1)}
+[dir=rtl] .segs i b{margin-left:auto}
+.ph{--dir:1}.ph[dir=rtl]{--dir:-1}
+.scn{position:absolute;top:32px;left:0;right:0;bottom:0}
+.mo{position:absolute;inset:0;opacity:0;transform:translateX(calc(30px * var(--dir)));transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.mo.on{opacity:1;transform:none}
+.mo.was{opacity:0;transform:translateX(calc(-30px * var(--dir))) scale(.97)}
+body.rm .mo{transition:opacity .2s}
+.ph.lt{--scrE:0 0 0 1px rgba(20,20,20,.05);--chat:#ECE8E1}.ph.dk{--scrE:0 0 0 1px #2A2A2A;--chat:#111817}
+.scr{position:absolute;inset:0;border-radius:32px;background:var(--pb);overflow:hidden;box-shadow:var(--scrE),var(--sh);padding:16px 14px 14px;display:flex;flex-direction:column;gap:12px}
+body.ic .scr{box-shadow:inset 0 0 0 1px var(--edgeIC)}
+.sh-{display:flex;flex-direction:column;padding:2px 4px 0}.sday{font:600 13px/1.3 "DM Sans",system-ui,sans-serif;color:var(--i2)}.stitle{font:500 32px/1.1 Fraunces,Georgia,serif;color:var(--i1)}
+.bn{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:22px;opacity:0;transform:translateY(110%);transition:opacity .35s,transform .6s cubic-bezier(.22,1,.36,1)}
+.bn.on{opacity:1;transform:none}.bn em{font:400 12px "DM Sans",system-ui,sans-serif;color:var(--i2);font-style:normal;align-self:flex-start;margin-top:2px}
+.bn .tx b{font-size:15px}.bn .tx span{font-size:13px}
+.agl{background:var(--ps);border-radius:22px;padding:2px 0;overflow:hidden}
+.ar{display:flex;align-items:center;gap:10px;padding:10px 14px;position:relative;min-height:58px}
+.agl>.ar:not(:last-child)::after,.nrw::after{content:"";position:absolute;left:68px;right:0;bottom:0;height:1px;background:var(--ph)}
+.nrw{position:relative;max-height:0;opacity:0;overflow:hidden;transition:max-height .65s cubic-bezier(.22,1,.36,1),opacity .45s}.nrw.on{max-height:70px;opacity:1}
+.nr{background:var(--agW)}
+.tm{width:44px;flex:none;font:600 15px "DM Sans",system-ui,sans-serif;color:var(--i1);font-variant-numeric:tabular-nums}
+.ar .tx b{font-size:15px}.ar .tx span{font-size:13px}
+.free{min-height:48px}.free .tx span{font-size:14px}
+.free::before{content:"";position:absolute;left:68px;right:14px;top:9px;bottom:9px;border:1.5px dashed var(--ph);border-radius:12px}.free .tx{padding-left:12px}
+.snav{display:flex;align-items:center;gap:10px;min-height:40px}
+.sback{width:40px;height:40px;border-radius:50%;background:var(--ps);display:grid;place-items:center;color:var(--i1);box-shadow:var(--sh);flex:none}.sback svg{width:18px;height:18px}
+.snav b{display:block;font:600 16px/1.25 "DM Sans",system-ui,sans-serif;color:var(--i1)}.snav div span{display:block;font:400 12px/1.3 "DM Sans",system-ui,sans-serif;color:var(--i2)}
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.av.xl{width:60px;height:60px;font-size:21px;margin-bottom:6px}
+.cname{font:500 26px/1.1 Fraunces,Georgia,serif;color:var(--i1)}.csub{font:400 13px/1.4 "DM Sans",system-ui,sans-serif;color:var(--i2)}
+.segc{display:flex;background:var(--pk);border-radius:12px;padding:3px}
+.segc span{flex:1;text-align:center;font:600 13px/1 "DM Sans",system-ui,sans-serif;padding:8px 0;border-radius:9px;color:var(--i2)}
+.segc .on{background:var(--ps);color:var(--i1);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cd.flat{box-shadow:none;padding:12px;border-radius:22px}
+.lv{display:flex;gap:10px;align-items:center;margin-top:12px}.lv .tx b{font-size:15px}.lv .tx span{font-size:13px}
+.agree{display:flex;align-items:center;gap:10px;font:400 15px "DM Sans",system-ui,sans-serif;color:var(--i1);margin:0 0 12px}
+.cbx{width:22px;height:22px;border-radius:6px;background:#E84A10;color:#141414;display:grid;place-items:center;flex:none}.cbx svg{width:14px;height:14px}
+.ph.dk .cbx{background:#FF6B33}
+.sig.big{height:130px}
+.bigph{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden}
+.bigph .photo{position:absolute;inset:0;height:auto;border-radius:0}
+.thumbs{display:flex;gap:8px}
+.th{flex:1;height:50px;border-radius:12px;background:radial-gradient(40% 30% at 40% 30%,rgba(255,246,236,.5),transparent 72%),radial-gradient(70% 90% at 110% 60%,rgba(70,32,22,.35),transparent 62%),linear-gradient(155deg,#E3B497,#CF9879)}
+.th.t2{background:radial-gradient(5% 6% at 35% 40%,rgba(150,52,40,.5),transparent 80%),radial-gradient(5% 6% at 60% 55%,rgba(150,52,40,.45),transparent 80%),linear-gradient(155deg,#D5A083,#BE8466)}
+.th.t3{background:radial-gradient(60% 50% at 30% 20%,rgba(255,246,236,.45),transparent 70%),linear-gradient(200deg,#E3B497,#C98E70)}
+.th.more{display:grid;place-items:center;background:var(--pk);font:600 14px "DM Sans",system-ui,sans-serif;color:var(--i1)}
+.scr .cap{margin-top:0}
+.scr.chat{background:var(--chat);padding:14px 12px 12px}
+.chat .snav .av{margin-left:-2px}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:0 2px;min-height:0}
+.day{align-self:center;font:600 11px/1 "DM Sans",system-ui,sans-serif;color:var(--i2);background:var(--ps);padding:6px 10px;border-radius:10px;margin-bottom:4px}
+.inb{align-self:flex-start;max-width:80%;background:var(--ps);color:var(--i1);border-radius:18px 18px 18px 6px;padding:9px 12px;font:400 15px/1.35 "DM Sans",system-ui,sans-serif}
+.outb{align-self:flex-end;max-width:84%;background:var(--msW);color:var(--i1);border-radius:18px 18px 6px 18px;padding:0 12px;font:400 15px/1.35 "DM Sans",system-ui,sans-serif;max-height:0;opacity:0;overflow:hidden;transform:translateY(30px) scale(.96);transform-origin:100% 100%;transition:max-height .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1),opacity .3s,transform .55s cubic-bezier(.22,1,.36,1)}
+.chat.sent .outb{max-height:140px;padding:9px 12px;opacity:1;transform:none}
+.outb i{display:inline-flex;vertical-align:-2px;margin-left:6px;color:var(--sgT)}.outb i svg{width:14px;height:14px}
+.comp{display:flex;gap:8px;align-items:flex-end}
+.field{flex:1;background:var(--ps);border-radius:22px;padding:11px 14px;font:400 15px/1.35 "DM Sans",system-ui,sans-serif;color:var(--i1);min-height:44px}
+.ftx{display:block;max-height:100px;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1),opacity .2s}
+.chat.sent .ftx{max-height:20px;opacity:0}
+/* ---------- 2: live record ---------- */
+.stage>.anim:has(.live){position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.live{position:relative;display:flex;flex-direction:column;transition:none}
+.live.arrive{animation:arrive .7s cubic-bezier(.22,1,.36,1) 1}
+@keyframes arrive{0%{opacity:0;transform:translateY(-18px) scale(.98)}100%{opacity:1;transform:none}}
+.pc{overflow:hidden;max-height:0;opacity:0;margin-top:0;transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s,margin-top .6s cubic-bezier(.22,1,.36,1)}
+.pc.on{max-height:240px;opacity:1;margin-top:10px}
+.badge{align-self:flex-start;max-height:0;min-height:0;margin-top:0;overflow:hidden;opacity:0;transform:scale(.85);transform-origin:0 50%;transition:max-height .6s cubic-bezier(.22,1,.36,1),min-height .6s cubic-bezier(.22,1,.36,1),margin-top .6s cubic-bezier(.22,1,.36,1),opacity .35s,transform .5s cubic-bezier(.22,1,.36,1)}.badge.on{max-height:26px;min-height:26px;margin-top:6px;opacity:1;transform:none}
+.strip{display:flex;align-items:center;gap:10px;border-radius:14px;padding:8px 10px;background:var(--agW);color:var(--agI);font:600 14px "DM Sans",system-ui,sans-serif}
+.strip svg{width:16px;height:16px}.strip span{flex:1}.strip em{font-style:normal;font-weight:400;font-size:13px}
+
+.mini{display:flex;gap:10px;align-items:center}
+.mini .bub{flex:1;max-width:none}
+
+body.rm .bl .ln.st{inset-inline-end:0}
+.sgp.on{display:flex;gap:10px;align-items:center}
+.sgp .sig{flex:1;height:50px}
+.sgp .ok{margin-top:0;flex:none;max-width:124px;font-size:12px;line-height:1.3}
+.live.final .sgp .ok{max-width:none}
+body.five .live .photo{height:96px}
+.lab.l{left:auto;inset-inline-start:10px}.lab.r{right:auto;inset-inline-end:10px}
+.lock{left:auto;inset-inline-start:10px}
+[dir=rtl] .photo .dv{left:calc(100% - var(--x))}
+[dir=rtl] .ill.af{clip-path:inset(0 calc(var(--x) + 4%) 0 0)}
+</style>
+</head>
+<body>
+
+<main>
+<header>
+  <span class="tag">Canvas · 2026-12-06 · Boas-vindas</span>
+  <h1>Boas-vindas que mostram o app em uso</h1>
+  <p class="lede">A primeira tela, antes de entrar, vira uma vitrine curta que se repete: uma cliente, uma história circular de 12 s em 4 batidas de 3 s. A última batida leva à primeira, então o loop fecha sozinho. O título fica parado; só a frase da batida muda. Dois jeitos de mostrar o mesmo roteiro, cada um no escuro e no claro, tocando sozinho: <b>1. Histórias</b> (uma tela do app por batida) e <b>2. A ficha que se monta</b> (uma cena só que se constrói).</p>
+  <p>Tudo aqui é desenhado com as peças reais do app (cartão, nota "Para lembrar", divisória de antes e depois, envio pelo WhatsApp), não com capturas: fica nítido, traduz para os 14 idiomas, espelha em árabe e segue claro e escuro. A foto de antes e depois é uma <b>ilustração de pele</b>, nunca um rosto real.</p>
+</header>
+
+<div class="bar" role="toolbar" aria-label="Controles do canvas">
+  <span class="lbl">Ver como:</span>
+  <button class="tg" id="tg-rm" aria-pressed="false">Reduzir movimento</button>
+  <button class="tg" id="tg-ic" aria-pressed="false">Aumentar contraste</button>
+  <button class="tg" id="tg-five" aria-pressed="false">15 s com assinatura</button>
+  <button class="tg" id="tg-rtl" aria-pressed="false">Direita para esquerda</button>
+  <button class="tg" id="tg-all">Pausar tudo</button>
+</div>
+
+<section style="margin-top:36px">
+  <h2>O roteiro (do dono, 2026-12-06)</h2>
+  <div class="tbl"><table>
+    <tr><th>Tempo</th><th>Frase da batida</th><th>O que aparece</th><th>Por que é diferente</th></tr>
+    <tr><td>0–3 s</td><td>Ela agenda sozinha.</td><td>Chega um agendamento: Ana Costa · Sáb 10:00 · Glow Facial · "pelo seu link".</td><td>A cliente agenda pelo link, sem app e sem senha, enquanto ela atende. É a porta de entrada ("Tem horário amanhã?").</td></tr>
+    <tr><td>3–6 s</td><td>A ficha lembra de tudo.</td><td>A ficha da Ana: "6º atendimento"; a linha "Alergia: fragrância" acende em vermelho.</td><td>O que ela anotou aparece sozinho na próxima visita. É a anotação dela, nunca um laudo.</td></tr>
+    <tr><td>6–9 s</td><td>Antes e depois, só seu.</td><td>A divisória varre uma foto (ilustrativa), com o cadeado "privado".</td><td>As fotos ficam na ficha, seladas no iPhone e no iCloud dela, fora do rolo da câmera.</td></tr>
+    <tr><td>9–12 s</td><td>O retorno no WhatsApp.</td><td>Mensagem pronta ("Oi, Ana! Já faz 4 semanas…"), Enviar tocado uma vez; fade para a batida 1.</td><td>Abre a conversa da própria cliente com o texto pronto; é ela quem toca Enviar. Sem robô, sem número novo. O retorno traz a cliente de volta: o próximo agendamento.</td></tr>
+    <tr><td>opcional</td><td>Assinado com o dedo.</td><td>Termo de consentimento assinado com o dedo (versão de 15 s).</td><td>Formulários e termos assinados na tela, guardados na ficha.</td></tr>
+  </table></div>
+  <p><b>Onde entra a 5ª batida:</b> na versão de 15 s ela fica entre a ficha e as fotos (agendou → ficha → assinou → fotos → retorno), porque é a ordem real de um atendimento, e a última batida precisa continuar sendo a mensagem que traz o próximo agendamento, senão o loop não fecha.</p>
+  <h3>O que o mercado faz e o que a gente destaca</h3>
+  <p>Fresha, Booksy, Vagaro, Trinks, Avec e Square Appointments vendem principalmente agenda online, marketplace e pagamentos; a ficha costuma ficar no servidor da plataforma e o retorno, quando existe, é um lembrete automático. Quem trabalha só com WhatsApp e caderno guarda tudo de cabeça, na galeria e no papel. Agendar pelo link é comum no mercado, por isso entra só como gancho (batida 1). O que diferencia o Bello Hub fica nas batidas 2 a 4: a ficha que lembra, as fotos privadas e o retorno pela conversa dela.</p>
+  <p style="font-size:14px">Palavras: rascunhos curtos em pt-BR para o dono ler. O texto final passa pelo agente copywriter, primeiro em inglês, depois nos 14 idiomas. Atenção: "Ela agenda sozinha" fala da cliente no feminino; a regra LANG-01 pede "o cliente" em pt-BR (como na linha de hoje, "O cliente agenda sozinho"). O copywriter decide.</p>
+</section>
+
+
+
+<section data-opt="1">
+  <div class="opt-h"><span class="let">1</span><h2>Histórias: o app em uso, tela a tela</h2></div>
+  <p>Cada batida é uma tela inteira do app, como ela vai ver: Hoje com o agendamento chegando, a ficha da Ana, o termo, as fotos e a conversa com o texto pronto. Barrinhas finas no alto, como Stories; o título fica parado e a frase da batida muda embaixo dele.</p>
+  <div data-mount="1"></div>
+  <div class="notes">
+    <div class="box"><b>Por que vende</b><p>Parece Stories, que ela já assiste todo dia, e mostra o app de verdade, tela cheia: ela se vê usando. Cada tela tem um só gesto (o aviso desce, a alergia acende, a divisória varre, Enviar é tocado), então dá para entender em 3 s.</p></div>
+    <div class="box"><b>O que se move e o loop</b><p>Uma tela por batida. A nova entra empurrando 30 pt na direção da leitura (0,75 s, a curva <code>Motion.ease</code>); a anterior sai para o outro lado, encolhendo a 97%. Dentro de cada tela, um gesto no tempo marcado na linha do tempo. A barrinha enche em 3 s. Loop de 12 s (15 s com o termo).</p></div>
+    <div class="box"><b>Como se constrói no app (SwiftUI)</b><p>Um relógio puro (<code>WelcomeReel</code>: batida e progresso a partir do tempo, testável) num <code>TimelineView(.animation(paused:))</code>. Cada tela é montada com os componentes reais em tamanho menor (a linha da agenda, a capa da ficha, <code>SegmentedChoice</code>, a nota do <code>BeforeVisitCard</code>, o slider de antes e depois, a assinatura), com dados fixos de exemplo. A conversa é desenhada com as nossas peças, sem a marca do WhatsApp. Barrinhas = <code>StepProgressBar</code> com preenchimento contínuo. Custo: 3 a 4 dias com testes (4 telas × 14 idiomas nos snapshots, <code>WelcomeFit</code>).</p></div>
+    <div class="box"><b>Riscos</b><p>São 4 miniaturas de telas para manter iguais ao app: cada mudança de layout pede atualizar a de boas-vindas. Texto em tamanho de tela de verdade fica pequeno no iPhone SE (lá a cena sai de vista, como o cartão hoje). Carrossel que avança sozinho costuma ser ignorado (NN/g); o roteiro curto e a pausa ajudam.</p></div>
+  </div>
+</section>
+<section data-opt="2">
+  <div class="opt-h"><span class="let">2</span><h2>A ficha que se monta: uma cena viva</h2></div>
+  <p>Uma cena só, montada com as peças reais do app: a ficha da Ana chega com o agendamento, ganha a nota e a alergia que acende, o termo, as fotos com a divisória e a mensagem pronta. O quadro final é a própria ficha, e é também a versão parada.</p>
+  <div data-mount="2"></div>
+  <div class="notes">
+    <div class="box"><b>Por que vende</b><p>Conta o app numa ficha só: a mesma cliente, do agendamento ao retorno. Quem assiste entende que tudo fica junto, e o quadro final é exatamente o que ela vai ter: a ficha de cada cliente, a promessa do título.</p></div>
+    <div class="box"><b>O que se move e o loop</b><p>A ficha da Ana desce (0,7 s) e cresce um bloco por batida, cada bloco abrindo em 0,6 s: agendamento → "6º atendimento" e a nota, com a alergia acendendo → fotos com a divisória varrendo → mensagem pronta e Enviar. Aos 12 s os blocos recolhem e chega o próximo agendamento: o retorno trouxe a cliente de volta. Loop de 12 s (15 s com o termo).</p></div>
+    <div class="box"><b>Como se constrói no app (SwiftUI)</b><p>É o <code>WelcomeSampleCard</code> de hoje com estados: um enum de batidas e uma transição por bloco (<code>.opacity</code> combinada com <code>.move(edge: .top)</code>), a alergia com a cor animada e a divisória dirigida pelo mesmo relógio. A altura do quadro final fica reservada, então o título e a barra nunca pulam. Custo: cerca de 2 dias, o menor, porque o layout B, o <code>WelcomeFit</code> e as peças já existem.</p></div>
+    <div class="box"><b>Riscos</b><p>Tem menos impacto de "tela cheia" que a 1. O quadro final é alto: no iPhone SE ele sai de vista como o cartão hoje (o resto nunca). Na versão de 15 s fica justo em 390 × 844, mas cabe.</p></div>
+  </div>
+</section>
+<section><p style="font-size:14px">Ficaram de fora (o dono pediu 2): a vitrine em fileiras correndo e a foto de antes e depois como herói. Da foto herói veio a tela de fotos grande da opção 1 e a divisória que vai ao antes, varre até o depois e volta ao meio.</p></section>
+<section>
+  <h2>Regras que valem para as duas</h2>
+  <div class="four">
+    <div class="box"><b>Pausa visível (WCAG 2.2.2)</b>O botão redondo de 44 pt no fim da linha da batida pausa e continua; ele não cobre nada da cena. Também para sozinho depois de 60 s (5 voltas, <code>Motion.ambientLimit</code>), no quadro mais completo.</div>
+    <div class="box"><b>Reduzir movimento</b>Liga "Reduzir movimento" acima: a cena vira um cartão parado com os quatro momentos juntos (o quadro final da opção 2), a frase vira "Agenda, ficha, fotos e retorno." e o botão de pausa some, porque nada se move. Vale também para Modo de Pouca Energia e testes de interface.</div>
+    <div class="box"><b>Contraste 4,5:1</b>Todo texto está em superfície opaca ou na névoa com <code>ink</code>/<code>ink2</code> (já medidos por <code>MistContrastTests</code>). Nenhum texto fica direto sobre a foto: Antes, Depois e "privado" são etiquetas opacas. Alergia: <code>coralText</code> sobre <code>coralBg</code>, 5,6:1 / 7,9:1.</div>
+    <div class="box"><b>Uma ação principal</b>"Continuar com a Apple" é o único botão principal (preto no claro, branco no escuro). O Enviar da cena é verde-azulado, da área de mensagens, e não é tocável: a cena é decorativa e o VoiceOver a ignora, lendo o título e uma frase fixa.</div>
+    <div class="box"><b>Barra sem a linha de 1 pt</b>O fundo da barra fica; a borda some (refinamento nº 1 do dono, decidido). Ela volta só com "Aumentar contraste" (<code>roundEdge</code> do contraste alto).</div>
+    <div class="box"><b>Árabe e 14 idiomas</b>"Direita para esquerda" espelha as barrinhas, a divisória e a direção das fileiras. Frases com até 6 palavras; o espaço reserva duas linhas, então uma frase longa em alemão não empurra nada.</div>
+  </div>
+</section>
+
+<section>
+  <h2>Recomendação</h2>
+  <div class="box dec-box">
+    <p><b>2, a ficha que se monta</b>, no loop de 12 s. Ela conta a história inteira com uma cliente só e termina na própria ficha, que é a promessa do título ("a ficha de cada cliente"). É a mais nativa e a mais barata (o cartão e o encaixe de hoje já existem), traduz sem risco e o quadro final já é a versão parada. Da opção 1 eu levaria as barrinhas finas, se o dono quiser que se veja quanto falta. A opção 1 inteira serve melhor para a prévia da App Store e para a página /bello, onde a tela cheia vende mais e não precisa caber junto do título e do botão.</p>
+    <p>A versão de 15 s com o termo só vale quando os formulários estiverem no ar.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Referências</h2>
+  <ul>
+    <li><b>Revolut, tela de boas-vindas no iOS</b>: animação do produto em loop atrás do título, com indicador de progresso e dois botões (<a href="https://mobbin.com/explore/screens/726d2ecd-e245-4871-b8d9-86308cbf8afe">Mobbin</a>, <a href="https://60fps.design/shots/revolut-welcome-3d-phone-animation">60fps.design</a>).</li>
+    <li><b>Padrão Stories no onboarding</b>: barrinhas segmentadas e avanço automático (<a href="https://www.bitcot.com/interactive-onboarding-flow-in-react-native/">Bitcot</a>).</li>
+    <li><b>NN/g, carrossel que avança sozinho</b>: muitas vezes ignorado e irritante, por isso é curto e tem pausa (<a href="https://www.nngroup.com/articles/auto-forwarding/">nngroup.com</a>).</li>
+    <li><b>W3C, critério 2.2.2 Pausar, parar, ocultar</b>: movimento automático com mais de 5 s precisa de controle (<a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html">w3.org</a>).</li>
+    <li><b>Apple HIG, Onboarding</b>: breve, levar logo ao conteúdo (<a href="https://developer.apple.com/design/human-interface-guidelines/onboarding">developer.apple.com</a>).</li>
+    <li><b>Apple, prévias de app na App Store</b>: mostrar o app em uso em poucos segundos, com legendas por momento (<a href="https://developer.apple.com/app-store/app-previews/">developer.apple.com</a>).</li>
+  </ul>
+</section>
+</main>
+<script>(function pageMain() {
+  const BELLO = 'M25 710Q14 710 7 702.5Q0 695 0 685V35Q0 24 7 17Q14 10 25 10H330Q416 10 471 34Q526 58 552.5 102.5Q579 147 579 208Q579 244 565.5 271.5Q552 299 532.5 317Q513 335 496 343Q534 361 563.5 402Q593 443 593 498Q593 564 563.5 611.5Q534 659 477.5 684.5Q421 710 339 710ZM180 580H319Q362 580 384 555Q406 530 406 498Q406 463 383.5 439Q361 415 319 415H180ZM180 288H310Q351 288 371.5 266.5Q392 245 392 213Q392 181 371.5 160.5Q351 140 310 140H180ZM918 720Q800 720 730 656Q660 592 657 466Q657 459 657 448Q657 437 657 431Q660 352 692.5 295.5Q725 239 782.5 209.5Q840 180 917 180Q1005 180 1062.5 215Q1120 250 1149 310Q1178 370 1178 447V471Q1178 482 1171 489Q1164 496 1153 496H833Q833 497 833 499Q833 501 833 503Q834 532 843.5 556Q853 580 871.5 594Q890 608 917 608Q937 608 950.5 601.5Q964 595 973 586.5Q982 578 987 572Q996 561 1001.5 558.5Q1007 556 1019 556H1143Q1153 556 1159.5 562Q1166 568 1165 578Q1164 595 1148 619Q1132 643 1101.5 666.5Q1071 690 1025 705Q979 720 918 720ZM833 397H1002V395Q1002 362 992.5 338.5Q983 315 963.5 302Q944 289 917 289Q891 289 872 302Q853 315 843 338.5Q833 362 833 395ZM1282 710Q1271 710 1264 702.5Q1257 695 1257 685V25Q1257 14 1264 7Q1271 0 1282 0H1400Q1411 0 1418 7Q1425 14 1425 25V685Q1425 695 1418 702.5Q1411 710 1400 710ZM1553 710Q1542 710 1535 702.5Q1528 695 1528 685V25Q1528 14 1535 7Q1542 0 1553 0H1671Q1682 0 1689 7Q1696 14 1696 25V685Q1696 695 1689 702.5Q1682 710 1671 710ZM2045 720Q1961 720 1903.5 693Q1846 666 1815.5 615.5Q1785 565 1781 495Q1780 475 1780 449.5Q1780 424 1781 405Q1785 334 1817 284Q1849 234 1906.5 207Q1964 180 2045 180Q2127 180 2184.5 207Q2242 234 2274 284Q2306 334 2310 405Q2311 424 2311 449.5Q2311 475 2310 495Q2306 565 2275.5 615.5Q2245 666 2187.5 693Q2130 720 2045 720ZM2045 598Q2090 598 2110.5 571Q2131 544 2134 490Q2135 475 2135 450Q2135 425 2134 410Q2131 357 2110.5 329.5Q2090 302 2045 302Q2002 302 1980.5 329.5Q1959 357 1957 410Q1956 425 1956 450Q1956 475 1957 490Q1959 544 1980.5 571Q2002 598 2045 598Z';
+  const HUB = 'M25 710Q14 710 7 703Q0 696 0 685V35Q0 24 7 17Q14 10 25 10H154Q165 10 172.5 17Q180 24 180 35V276H426V35Q426 24 433 17Q440 10 451 10H580Q591 10 598 17Q605 24 605 35V685Q605 695 598 702.5Q591 710 580 710H451Q440 710 433 702.5Q426 695 426 685V436H180V685Q180 695 172.5 702.5Q165 710 154 710ZM910 720Q853 720 808.5 694Q764 668 739 617.5Q714 567 714 494V215Q714 204 721 197Q728 190 739 190H864Q875 190 882.5 197Q890 204 890 215V488Q890 586 977 586Q1018 586 1042.5 560.5Q1067 535 1067 488V215Q1067 204 1074 197Q1081 190 1092 190H1217Q1228 190 1235 197Q1242 204 1242 215V685Q1242 695 1235 702.5Q1228 710 1217 710H1101Q1091 710 1083.5 702.5Q1076 695 1076 685V647Q1050 683 1008.5 701.5Q967 720 910 720ZM1663 720Q1608 720 1570 701Q1532 682 1508 653V685Q1508 695 1500.5 702.5Q1493 710 1483 710H1370Q1359 710 1352 702.5Q1345 695 1345 685V25Q1345 14 1352 7Q1359 0 1370 0H1492Q1503 0 1510 7Q1517 14 1517 25V239Q1542 213 1578 196.5Q1614 180 1663 180Q1713 180 1751.5 196.5Q1790 213 1817 243.5Q1844 274 1859 317.5Q1874 361 1876 414Q1877 434 1877 449.5Q1877 465 1876 485Q1874 541 1859 584.5Q1844 628 1816.5 658.5Q1789 689 1751 704.5Q1713 720 1663 720ZM1609 586Q1643 586 1662 572Q1681 558 1689.5 534Q1698 510 1700 481Q1702 450 1700 419Q1698 390 1689.5 366Q1681 342 1662 328Q1643 314 1609 314Q1578 314 1558 327.5Q1538 341 1528 362.5Q1518 384 1517 409Q1516 428 1516 446Q1516 464 1517 484Q1519 511 1528 534Q1537 557 1557 571.5Q1577 586 1609 586Z';
+  const sv = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${d}</svg>`;
+  const I = {
+    link: sv('<path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1"/><path d="M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/>'),
+    rec: sv('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.2c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>'),
+    lock: sv('<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+    chat: sv('<path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/>'),
+    plane: sv('<path d="M5 12 20 4.5 15.5 20l-3.2-6.3z" fill="currentColor" stroke="none"/><path d="M12.3 13.7 20 4.5" stroke="currentColor"/>'),
+    doc: sv('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/>'),
+    check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 'stroke-width="2.4"'),
+    photos: sv('<rect x="3" y="6" width="15" height="13" rx="2.5"/><path d="M7 3h11a3 3 0 0 1 3 3v10"/><path d="m3 16 4-4 4 4 3-3 4 4"/>'),
+    lr: sv('<path d="M9 7 4 12l5 5M15 7l5 5-5 5"/>', 'stroke-width="2.2"'),
+    pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1" fill="currentColor"/><rect x="9.4" y="2" width="3.6" height="12" rx="1" fill="currentColor"/></svg>',
+    play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.8.8 0 0 0 1.2.7l9.4-5.8a.8.8 0 0 0 0-1.4L5.2 1.5A.8.8 0 0 0 4 2.2z" fill="currentColor"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>',
+  };
+  const SIG = 'M8 52 C 20 20, 30 18, 28 40 S 22 66, 40 44 S 58 14, 62 34 S 60 60, 78 46 C 90 36, 96 30, 104 40 S 112 58, 126 42 C 136 30, 146 34, 150 44 S 168 54, 182 40 C 196 28, 214 36, 236 30 S 272 26, 292 22';
+  const sig = (cls = '') => `<div class="sig ${cls}"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path pathLength="1" d="${SIG}"/></svg></div>`;
+
+  // ---- the story (owner's script, 2026-12-06) ----
+  const BEATS = {
+    book: { line: 'Ela agenda sozinha.', tile: 'ag', icon: I.link, area: 'agI', wash: 'agW' },
+    rec: { line: 'A ficha lembra de tudo.', tile: 'cl-', icon: I.rec, area: 'clI', wash: 'clW' },
+    sign: { line: 'Assinado com o dedo.', tile: 'fm', icon: I.doc, area: 'fmI', wash: 'fmW' },
+    ba: { line: 'Antes e depois, só seu.', tile: 'cl-', icon: I.photos, area: 'clI', wash: 'clW' },
+    msg: { line: 'O retorno no WhatsApp.', tile: 'ms', icon: I.chat, area: 'msI', wash: 'msW' },
+  };
+  const STILL_LINE = 'Agenda, ficha, fotos e retorno.';
+  const BEAT_S = 3;
+  let five = false;
+  const keys = () => five ? ['book', 'rec', 'sign', 'ba', 'msg'] : ['book', 'rec', 'ba', 'msg'];
+
+  // ---- moments (the app's own parts, drawn) ----
+  const mBook = () => `<div class="cd"><div class="mhd"><span class="tile ag">${I.link}</span><b>Novo agendamento</b><em>agora</em></div>
+    <div class="row"><span class="av">AC</span><div class="tx"><b>Ana Costa</b><span>Sáb, 10:00 · Glow Facial</span></div><span class="chip ag">${I.link}pelo seu link</span></div></div>`;
+  const mRec = () => `<div class="cd"><div class="row" style="margin-bottom:12px"><span class="av l">AC</span><div class="tx"><b style="font:500 24px/1.15 Fraunces,Georgia,serif">Ana Costa</b><span>Glow Facial</span></div><span class="chip q">6º atendimento</span></div>
+    <div class="note"><b>Para lembrar · anotado por você</b><span>Pele sensível</span><span class="alg"><span class="bang">!</span>Alergia: fragrância</span></div></div>`;
+  const photo = (h, cls = '', lock = true) => `<div class="photo ${cls}" style="--h:${h}px"><div class="ill bf"></div><div class="ill af"></div><div class="dv"><i>${I.lr}</i></div><span class="lab l">Antes</span><span class="lab r">Depois</span>${lock ? `<span class="lock">${I.lock}privado</span>` : ''}</div>`;
+  const mBa = (h = 230) => `<div class="cd">${photo(h)}<div class="cap">${I.photos}Glow Facial · 6 fotos privadas</div></div>`;
+  const mMsg = () => `<div class="cd msgcol"><div class="mhd"><span class="tile ms">${I.chat}</span><b>Retorno · Ana Costa</b><em>4 semanas</em></div>
+    <div class="bub">Oi, Ana! Já faz 4 semanas do seu Glow Facial. Vamos marcar o retorno?</div>
+    <div class="sendrow"><span class="via">No seu WhatsApp, com o texto pronto.</span><span class="sbtn">${I.plane}</span></div>
+    <div class="sent">${I.check}Enviada por você</div></div>`;
+  const mSign = () => `<div class="cd"><div class="mhd"><span class="tile fm">${I.doc}</span><b>Termo de consentimento</b><em>Glow Facial</em></div>
+    <div class="lines"><i></i><i></i><i style="width:62%"></i></div>${sig()}<div class="ok">${I.check}Assinado por Ana Costa</div></div>`;
+  const MOMENT = { book: mBook, rec: mRec, ba: () => mBa(), msg: mMsg, sign: mSign };
+
+  // The Reduce Motion still: the four moments in one card (the record as B ends).
+  const liveCard = (still) => `<div class="cd live${still ? ' final' : ''}">
+    <div class="row" style="align-items:flex-start"><span class="av">AC</span><div class="tx"><b>Ana Costa</b><span>Sáb, 10:00 · Glow Facial</span><span class="chip q badge${still ? ' on' : ''}">6º atendimento</span></div></div>
+    <div class="pc${still ? ' on' : ''}" data-b="book"><div class="strip">${I.link}<span>Agendou pelo seu link</span><em>agora</em></div></div>
+    <div class="pc${still ? ' on' : ''}" data-b="rec"><div class="note"><b>Para lembrar · anotado por você</b><span class="alg${still ? ' lit' : ''}"><span class="bang">!</span>Alergia: fragrância</span></div></div>
+    <div class="pc${still ? ' on' : ''} sgp" data-b="sign">${still ? `<div class="ok on" style="margin-top:0">${I.check}Termo assinado com o dedo</div>` : `${sig()}<div class="ok">${I.check}Termo assinado com o dedo</div>`}</div>
+    <div class="pc${still ? ' on' : ''}" data-b="ba">${photo(still ? 104 : 116)}</div>
+    <div class="pc${still ? ' on' : ''}" data-b="msg"><div class="mini"><div class="bub">Oi, Ana! Já faz 4 semanas. Vamos marcar o retorno?</div><span class="sbtn">${I.plane}</span></div><div class="sent${still ? ' on' : ''}">${I.check}Enviada por você no WhatsApp</div></div>
+  </div>`;
+
+
+  // ---- option 1: one full screen of the app per beat ----
+  const back = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+  const nav = (title, sub) => '<div class="snav"><span class="sback">' + back + '</span><div><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div></div>';
+  const S = {
+    book: () => `<div class="scr"><div class="sh-"><span class="sday">Sábado, 6 de dezembro</span><span class="stitle">Hoje</span></div>
+      <div class="bn cd"><span class="tile l ag">${I.link}</span><div class="tx"><b>Ana Costa agendou</b><span>Pelo seu link · Sáb, 10:00</span></div><em>agora</em></div>
+      <div class="agl"><div class="ar"><span class="tm">9:00</span><span class="av s v2">BL</span><div class="tx"><b>Bia Lopes</b><span>Design de sobrancelha</span></div></div>
+      <div class="nrw"><div class="ar nr"><span class="tm">10:00</span><span class="av s">AC</span><div class="tx"><b>Ana Costa</b><span>Glow Facial · 60 min</span></div><span class="chip ag">${I.link}link</span></div></div>
+      <div class="ar"><span class="tm">14:30</span><span class="av s v3">CR</span><div class="tx"><b>Carla Reis</b><span>Limpeza de pele</span></div></div>
+      <div class="ar free"><span class="tm">16:00</span><div class="tx"><span>Livre · 1 h 30</span></div></div></div></div>`,
+    rec: () => `<div class="scr">${nav('Clientes')}<div class="cover"><span class="av xl">AC</span><span class="cname">Ana Costa</span><span class="csub">Cliente desde março · 6º atendimento</span></div>
+      <div class="segc"><span class="on">Resumo</span><span>Visitas</span><span>Fotos</span><span>Docs</span></div>
+      <div class="cd flat"><div class="note"><b>Para lembrar · anotado por você</b><span>Pele sensível, prefere luz baixa</span><span class="alg"><span class="bang">!</span>Alergia: fragrância</span></div>
+      <div class="lv"><span class="tile cl-">${I.photos}</span><div class="tx"><b>Última visita · 8 nov.</b><span>Glow Facial · 6 fotos privadas</span></div></div></div></div>`,
+    sign: () => `<div class="scr">${nav('Termo de consentimento', 'Glow Facial · Ana Costa')}<div class="cd flat"><div class="lines"><i></i><i></i><i></i><i style="width:70%"></i></div>
+      <div class="agree"><span class="cbx">${I.check}</span>Li e concordo com o termo</div>${sig('big')}<div class="ok">${I.check}Assinado por Ana Costa · 10:04</div></div></div>`,
+    ba: () => `<div class="scr">${nav('Antes e depois', 'Ana Costa · 8 nov.')}<div class="bigph">${photo(0)}</div>
+      <div class="thumbs"><span class="th"></span><span class="th t2"></span><span class="th t3"></span><span class="th more">+3</span></div><div class="cap">${I.lock}Só nesta ficha, no seu iPhone.</div></div>`,
+    msg: () => `<div class="scr chat"><div class="snav"><span class="sback">${back}</span><span class="av s">AC</span><div><b>Ana Costa</b><span>WhatsApp</span></div></div>
+      <div class="msgs"><span class="day">8 de nov.</span><div class="inb">Obrigada, amei o resultado!</div><div class="outb">Oi, Ana! Já faz 4 semanas do seu Glow Facial. Vamos marcar o retorno?<i>${I.check}</i></div></div>
+      <div class="comp"><div class="field"><span class="ftx">Oi, Ana! Já faz 4 semanas do seu Glow Facial. Vamos marcar o retorno?</span></div><span class="sbtn">${I.plane}</span></div></div>`,
+  };
+
+  const OPTS = {
+    1: { notes: {
+      book: 'Tela Hoje. Aos 0,3 s desce o aviso "Ana Costa agendou"; aos 0,9 s a linha das 10:00 entra na agenda.', rec: 'Ficha da Ana (capa, abas, "Para lembrar"); aos 0,9 s a alergia acende em vermelho.', sign: 'Termo: "Li e concordo" marcado; o dedo assina em 1,8 s.',
+      ba: 'Fotos: a divisória vai do meio ao antes (0,5 s), varre até o depois (1,7 s) e volta ao meio.', msg: 'Conversa da Ana com o texto pronto; aos 1,5 s Enviar é tocado e a mensagem sobe. A tela Hoje entra empurrando.' } },
+    2: { notes: {
+      book: 'A ficha da Ana desce (0,7 s) com a faixa azul "Agendou pelo seu link".', rec: 'A faixa recolhe; entram "6º atendimento" e a nota; aos 0,9 s a alergia acende.', sign: 'O termo entra e a assinatura se desenha.',
+      ba: 'As fotos abrem embaixo; a divisória varre.', msg: 'A mensagem entra; aos 1,5 s Enviar é tocado: é o quadro final (o mesmo do Reduzir movimento). Aos 12 s tudo recolhe e o próximo agendamento chega.' } },
+  };
+
+  const stageHTML = (o) => {
+    if (o === '1') {
+      const segs = ['book', 'rec', 'sign', 'ba', 'msg'].map(k => `<i data-b="${k}"><b></b></i>`).join('');
+      const mos = ['book', 'rec', 'sign', 'ba', 'msg'].map(k => `<div class="mo" data-b="${k}">${S[k]()}</div>`).join('');
+      return `<div class="anim"><div class="segs">${segs}</div><div class="scn">${mos}</div></div>`;
+    }
+    return `<div class="anim">${liveCard(false)}</div>`;
+  };
+
+  const phoneHTML = (o, theme) => {
+    const lines = Object.entries(BEATS).map(([k, b]) => `<span class="ln" data-b="${k}"><span class="tile ${b.tile}">${b.icon}</span>${b.line}</span>`).join('')
+      + `<span class="ln st"><span class="tile cl-">${I.rec}</span>${STILL_LINE}</span>`;
+    return `<div class="ph ${theme}" data-o="${o}" role="img" aria-label="Opção ${o}, quadro de exemplo, ${theme === 'lt' ? 'claro' : 'escuro'}">
+      <div class="mist"><i class="cl c1"></i><i class="cl c2"></i><i class="cl c3"></i><i class="cl c4"></i></div>
+      <div class="sbar"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.5 7a6.4 6.4 0 0 1 9 0l1.5-1.5a8.5 8.5 0 0 0-12 0zM.5 4a10.6 10.6 0 0 1 15 0L16 3.4A11.6 11.6 0 0 0 0 3.4z" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="currentColor"/><rect x="24.5" y="4.5" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".5"/></svg></span></div>
+      <div class="ct">
+        <div class="stage">${stageHTML(o)}<div class="still">${liveCard(true)}</div></div>
+        <div class="txt">
+          <div class="lk"><span class="mk"><img src="img/mark-relief.png" alt=""><img src="img/mark-front.png" alt=""></span><span class="wm"><svg viewBox="0 0 2311 720"><path fill="currentColor" d="${BELLO}"/></svg><svg viewBox="0 0 1877 720"><path fill="currentColor" d="${HUB}"/></svg></span></div>
+          <p class="hl">Sua agenda e a ficha de cada cliente.</p>
+          <div class="bl">${lines}<button class="pz" type="button" aria-label="Pausar animação">${I.pause}</button></div>
+        </div>
+      </div>
+      <div class="dock"><div class="apple">${I.apple}Continuar com a Apple</div></div>
+      <div class="hind"></div>
+    </div>`;
+  };
+
+  // ---- mount ----
+  const reels = {};
+  document.querySelectorAll('[data-mount]').forEach(m => {
+    const o = m.dataset.mount;
+    m.innerHTML = `<div class="pair">${['dk', 'lt'].map(t => `<figure class="fit" style="margin:0"><figcaption>${t === 'dk' ? 'Escuro' : 'Claro'}</figcaption><div class="scale">${phoneHTML(o, t)}</div></figure>`).join('')}</div>
+      <div class="tl"><div class="tlbar" tabindex="0" role="slider" aria-label="Linha do tempo da opção ${o}" aria-valuemin="0" aria-valuenow="0"></div><div class="tlrows"></div></div>`;
+    reels[o] = { o, t: 0, playing: true, phones: [...m.querySelectorAll('.ph')], bar: m.querySelector('.tlbar'), rows: m.querySelector('.tlrows'), last: -1, cycle: -1, trackW: [] };
+  });
+
+  const drawTimeline = (r) => {
+    const ks = keys(); const L = ks.length * BEAT_S;
+    r.bar.innerHTML = ks.map((k, i) => `<span><i>${i * BEAT_S}–${(i + 1) * BEAT_S} s</i>${BEATS[k].line}</span>`).join('') + '<div class="ph-"></div>';
+    r.bar.setAttribute('aria-valuemax', String(L));
+    r.rows.innerHTML = ks.map((k, i) => `<div><b>${i * BEAT_S}–${(i + 1) * BEAT_S} s</b><span>${OPTS[r.o].notes[k]}</span></div>`).join('')
+      + `<div><b>${L} s</b><span>Volta ao começo sem corte: a última batida leva à primeira. Loop de ${L} s.</span></div>`;
+    r.bar.onclick = (e) => { const b = r.bar.getBoundingClientRect(); const f = (e.clientX - b.left) / b.width; r.t = Math.max(0, Math.min(.999, f)) * L; r.last = -1; };
+    r.bar.onkeydown = (e) => { if (e.key === 'ArrowRight') r.t += 1; else if (e.key === 'ArrowLeft') r.t = Math.max(0, r.t - 1); else return; e.preventDefault(); r.last = -1; };
+  };
+  Object.values(reels).forEach(drawTimeline);
+
+  // ---- pure clock helpers ----
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const dividerX = (p) => p < .18 ? lerp(50, 86, ease(p / .18)) : p < .74 ? lerp(86, 14, ease((p - .18) / .56)) : lerp(14, 50, ease((p - .74) / .26));
+
+  const setOn = (el, on) => { if (el.classList.contains('on') !== on) el.classList.toggle('on', on); };
+
+  const render = (r) => {
+    const ks = keys(); const L = ks.length * BEAT_S;
+    const tt = ((r.t % L) + L) % L; const i = Math.floor(tt / BEAT_S); const k = ks[i]; const p = (tt - i * BEAT_S) / BEAT_S;
+    const cycle = Math.floor(r.t / L);
+    r.bar.querySelector('.ph-').style.left = (tt / L * 100) + '%';
+    r.bar.setAttribute('aria-valuenow', tt.toFixed(1));
+    const isNew = i !== r.last; const restarted = cycle !== r.cycle && i === 0;
+    for (const ph of r.phones) {
+      ph.querySelectorAll('.bl .ln[data-b]').forEach(el => setOn(el, el.dataset.b === k));
+      const pz = ph.querySelector('.pz'); const want = r.playing ? 'Pausar animação' : 'Continuar animação';
+      if (pz.getAttribute('aria-label') !== want) { pz.setAttribute('aria-label', want); pz.innerHTML = r.playing ? I.pause : I.play; }
+      const anim = ph.querySelector('.anim');
+      if (r.o === '1') {
+        ph.querySelectorAll('.segs i').forEach(s => { const j = ks.indexOf(s.dataset.b); s.style.display = j < 0 ? 'none' : ''; s.firstChild.style.width = (j < i ? 100 : j === i ? p * 100 : 0) + '%'; });
+        ph.querySelectorAll('.mo').forEach(m => { const j = ks.indexOf(m.dataset.b); const on = j === i; const was = !on && j === (i + ks.length - 1) % ks.length; setOn(m, on); if (m.classList.contains('was') !== was) m.classList.toggle('was', was); });
+        const bk = k === 'book';
+        ph.querySelectorAll('.bn').forEach(b => setOn(b, bk && p > .1 && p < .7));
+        ph.querySelectorAll('.nrw').forEach(b => setOn(b, bk && p > .3));
+        ph.querySelectorAll('.chat').forEach(c => c.classList.toggle('sent', k === 'msg' && p > .56));
+      }
+      if (r.o === '2') {
+        const card = anim.querySelector('.live');
+        if (restarted && isNew) { card.classList.remove('arrive'); void card.offsetWidth; card.classList.add('arrive'); }
+        card.querySelectorAll('.pc').forEach(pc => { const j = ks.indexOf(pc.dataset.b); const on = pc.dataset.b === 'book' ? i === 0 : (j >= 0 && j <= i); setOn(pc, on); });
+        setOn(card.querySelector('.badge'), i >= ks.indexOf('rec'));
+      }
+      // shared moment states, scoped to the active piece
+      const scope = anim;
+      const recIdx = ks.indexOf('rec'), baIdx = ks.indexOf('ba'), msgIdx = ks.indexOf('msg'), sgIdx = ks.indexOf('sign');
+      const cumulative = r.o === '2';
+      const litNow = (k === 'rec' && p > .3) || (cumulative && i > recIdx);
+      scope.querySelectorAll('.alg').forEach(a => { const lit = litNow; if (a.classList.contains('lit') !== lit) a.classList.toggle('lit', lit); });
+      const x = k === 'ba' ? dividerX(p) : 50;
+      scope.querySelectorAll('.photo').forEach(ph2 => ph2.style.setProperty('--x', x.toFixed(2) + '%'));
+      const press = k === 'msg' && p > .48 && p < .58;
+      const sent = (k === 'msg' && p > .58);
+      scope.querySelectorAll('.sbtn').forEach(b => { if (b.classList.contains('press') !== press) b.classList.toggle('press', press); });
+      scope.querySelectorAll('.sent').forEach(s => setOn(s, sent));
+      const sd = k === 'sign' ? 1 - clamp((p - .08) / .6) : (cumulative && sgIdx >= 0 && i > sgIdx ? 0 : 1);
+      scope.querySelectorAll('.sig').forEach(s => s.style.setProperty('--sd', sd.toFixed(3)));
+      scope.querySelectorAll('.ok').forEach(s => setOn(s, (k === 'sign' && p > .7) || (cumulative && sgIdx >= 0 && i > sgIdx)));
+    }
+    r.last = i; r.cycle = cycle;
+  };
+
+  // ---- controls ----
+  const params = new URLSearchParams(location.search);
+  const body = document.body;
+  const bindToggle = (id, fn) => { const b = document.getElementById(id); b.onclick = () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); fn(v); }; return b; };
+  bindToggle('tg-rm', v => body.classList.toggle('rm', v));
+  bindToggle('tg-ic', v => body.classList.toggle('ic', v));
+  bindToggle('tg-five', v => { five = v; body.classList.toggle('five', v); Object.values(reels).forEach(r => { r.t = 0; r.last = -1; r.trackW = []; drawTimeline(r); }); });
+  bindToggle('tg-rtl', v => document.querySelectorAll('.ph').forEach(p => p.setAttribute('dir', v ? 'rtl' : 'ltr')));
+  const allBtn = document.getElementById('tg-all');
+  allBtn.onclick = () => { const anyPlaying = Object.values(reels).some(r => r.playing); Object.values(reels).forEach(r => r.playing = !anyPlaying); allBtn.textContent = anyPlaying ? 'Tocar tudo' : 'Pausar tudo'; };
+  document.querySelectorAll('.ph').forEach(ph => ph.querySelector('.pz').onclick = () => { const r = reels[ph.dataset.o]; r.playing = !r.playing; });
+  if (params.get('rm')) document.getElementById('tg-rm').click();
+  if (params.get('ic')) document.getElementById('tg-ic').click();
+  if (params.get('five')) document.getElementById('tg-five').click();
+  if (params.get('rtl')) document.getElementById('tg-rtl').click();
+  if (params.get('t')) { Object.values(reels).forEach(r => { r.t = parseFloat(params.get('t')); }); }
+  if (params.get('pause')) Object.values(reels).forEach(r => r.playing = false);
+  if (params.get('solo')) document.querySelectorAll('main > *').forEach(s => { if (s.dataset.opt !== params.get('solo')) s.style.display = 'none'; });
+  if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme');
+
+  // ---- fit phones to the column ----
+  const fit = () => document.querySelectorAll('.pair').forEach(pair => {
+    const w = pair.clientWidth; const z = Math.min(1, (w >= 808 ? 390 : w) / 390);
+    pair.querySelectorAll('.fit').forEach(f => { f.style.setProperty('--z', z); f.querySelector('.ph').style.setProperty('--z', z); });
+  });
+  addEventListener('resize', fit); fit();
+
+  // ---- the clock: one per option, both appearances share it ----
+  let prev = performance.now();
+  const frame = (now) => {
+    const dt = Math.min(.1, (now - prev) / 1000); prev = now;
+    const rm = body.classList.contains('rm');
+    for (const r of Object.values(reels)) { if (r.playing && !rm) r.t += dt; render(r); }
+    requestAnimationFrame(frame);
+  };
+  Object.values(reels).forEach(render);
+  requestAnimationFrame(frame);
+  if (document.fonts) document.fonts.ready.then(() => Object.values(reels).forEach(r => r.trackW = []));
+})();</script>
+</body>
+</html>
