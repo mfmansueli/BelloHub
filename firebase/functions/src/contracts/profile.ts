@@ -109,7 +109,10 @@ export const AddOnPublishSchema = z.strictObject({
   id: Uuid,
   name: text(80),
   minutes: z.number().int().min(1).max(4 * 60),
-  priceText: text(40).optional()
+  priceText: text(40).optional(),
+  /** D190: offered only with these services or these categories; both absent or empty means every service. */
+  showsWithServiceIDs: z.array(Uuid).max(60).optional(),
+  showsWithCategories: z.array(text(60)).max(60).optional()
 });
 
 export const CredentialPublishSchema = z.strictObject({
