@@ -648,6 +648,480 @@
       ]
     },
     {
+      "key": "browDesign",
+      "professions": [
+        "lash"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "shape",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "natural"
+            },
+            {
+              "key": "defined"
+            },
+            {
+              "key": "arched"
+            },
+            {
+              "key": "straight"
+            },
+            {
+              "key": "unsure"
+            }
+          ]
+        },
+        {
+          "key": "routine",
+          "kind": "single",
+          "required": false,
+          "options": [
+            {
+              "key": "nothing"
+            },
+            {
+              "key": "pencil"
+            },
+            {
+              "key": "gel"
+            },
+            {
+              "key": "tint"
+            }
+          ]
+        },
+        {
+          "key": "pastWork",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "pastDetails",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "beforeSession",
+      "professions": [
+        "tattoo"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "work",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "tattoo"
+            },
+            {
+              "key": "brows"
+            },
+            {
+              "key": "lips"
+            },
+            {
+              "key": "eyeliner"
+            },
+            {
+              "key": "touchUp"
+            }
+          ]
+        },
+        {
+          "key": "placement",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "size",
+          "kind": "single",
+          "required": false,
+          "options": [
+            {
+              "key": "small"
+            },
+            {
+              "key": "medium"
+            },
+            {
+              "key": "large"
+            },
+            {
+              "key": "unsure"
+            }
+          ]
+        },
+        {
+          "key": "design",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "first",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "existing",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "firstWaxing",
+      "professions": [
+        "waxing"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "areas",
+          "kind": "multiple",
+          "required": true,
+          "options": [
+            {
+              "key": "face"
+            },
+            {
+              "key": "underarms"
+            },
+            {
+              "key": "arms"
+            },
+            {
+              "key": "legs"
+            },
+            {
+              "key": "bikini"
+            },
+            {
+              "key": "backChest"
+            },
+            {
+              "key": "other"
+            }
+          ]
+        },
+        {
+          "key": "sensitive",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "recentSun",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "ingrown",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "never"
+            },
+            {
+              "key": "sometimes"
+            },
+            {
+              "key": "often"
+            }
+          ]
+        },
+        {
+          "key": "phototype",
+          "kind": "single",
+          "required": false,
+          "options": [
+            {
+              "key": "alwaysBurns"
+            },
+            {
+              "key": "burnsEasily"
+            },
+            {
+              "key": "sometimesBurns"
+            },
+            {
+              "key": "rarelyBurns"
+            },
+            {
+              "key": "hardlyBurns"
+            },
+            {
+              "key": "neverBurns"
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "yourBraids",
+      "professions": [
+        "braids"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "style",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "boxBraids"
+            },
+            {
+              "key": "knotless"
+            },
+            {
+              "key": "cornrows"
+            },
+            {
+              "key": "twists"
+            },
+            {
+              "key": "other"
+            }
+          ]
+        },
+        {
+          "key": "size",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "small"
+            },
+            {
+              "key": "medium"
+            },
+            {
+              "key": "large"
+            }
+          ]
+        },
+        {
+          "key": "length",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "shoulders"
+            },
+            {
+              "key": "midBack"
+            },
+            {
+              "key": "waist"
+            },
+            {
+              "key": "longer"
+            }
+          ]
+        },
+        {
+          "key": "hairUsed",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "iBring"
+            },
+            {
+              "key": "youBring"
+            },
+            {
+              "key": "none"
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "beforeProcedure",
+      "professions": [
+        "injectables"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "goal",
+          "kind": "text",
+          "required": true
+        },
+        {
+          "key": "pastProcedure",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "pastDetails",
+          "kind": "text",
+          "required": false
+        },
+        {
+          "key": "event",
+          "kind": "yesNo",
+          "required": true
+        },
+        {
+          "key": "eventDetails",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "reviewTwoWeeks",
+      "professions": [
+        "injectables"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "result",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "love"
+            },
+            {
+              "key": "adjust"
+            },
+            {
+              "key": "worried"
+            }
+          ]
+        },
+        {
+          "key": "area",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "normal"
+            },
+            {
+              "key": "little"
+            },
+            {
+              "key": "lot"
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "key": "yourFeet",
+      "professions": [
+        "footcare"
+      ],
+      "scoresPoints": false,
+      "questions": [
+        {
+          "key": "footwear",
+          "kind": "multiple",
+          "required": true,
+          "options": [
+            {
+              "key": "sneakers"
+            },
+            {
+              "key": "flats"
+            },
+            {
+              "key": "heels"
+            },
+            {
+              "key": "boots"
+            },
+            {
+              "key": "sandals"
+            }
+          ]
+        },
+        {
+          "key": "discomfort",
+          "kind": "multiple",
+          "required": true,
+          "options": [
+            {
+              "key": "toes"
+            },
+            {
+              "key": "nails"
+            },
+            {
+              "key": "heel"
+            },
+            {
+              "key": "sole"
+            },
+            {
+              "key": "nowhere"
+            }
+          ]
+        },
+        {
+          "key": "visitPlace",
+          "kind": "single",
+          "required": true,
+          "options": [
+            {
+              "key": "yourPlace"
+            },
+            {
+              "key": "myHome"
+            },
+            {
+              "key": "either"
+            }
+          ]
+        },
+        {
+          "key": "notes",
+          "kind": "text",
+          "required": false
+        }
+      ]
+    },
+    {
       "key": "visitFeedback",
       "professions": [],
       "scoresPoints": true,

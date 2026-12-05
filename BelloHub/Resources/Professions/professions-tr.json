@@ -217,6 +217,22 @@
     "Nemlendirici serum",
     "24 saat makyaj yok",
     "48 saat sauna ve spor yok"
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "esthetician.face",
+     "count": 3,
+     "title": "Your face",
+     "details": "From the front and from each side, in daylight, without makeup."
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "esthetician.medicalClearance",
+     "title": "Medical clearance",
+     "details": "If you had surgery recently: your doctor's note that you can have this treatment."
+    }
    ]
   },
   {
@@ -456,7 +472,17 @@
     "Isı koruyucu",
     "6 hafta sonra gloss",
     "Soğuk suyla durulamak"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "hair.hairToday",
+     "count": 4,
+     "title": "Your hair today",
+     "details": "From the front, the back and each side, in daylight."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "lash",
@@ -677,7 +703,23 @@
     "48 saat buhar yok",
     "Sırtüstü uyumak",
     "2–3 hafta sonra dolgu"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "lash.eyes",
+     "count": 2,
+     "title": "Your eyes",
+     "details": "From the front: one with your eyes open, one with them closed."
+    },
+    {
+     "key": "lash.brows",
+     "count": 1,
+     "title": "Your brows",
+     "details": "From the front, without brow makeup."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "nail",
@@ -873,7 +915,23 @@
     "3 hafta sonra dolgu",
     "Evde kütikül kesmemek",
     "Asetonsuz çıkarıcı"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "nail.hands",
+     "count": 1,
+     "title": "Your hands",
+     "details": "Both hands from above, in daylight."
+    },
+    {
+     "key": "nail.nails",
+     "count": 2,
+     "title": "Your nails up close",
+     "details": "Each hand up close, in daylight."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "makeup",
@@ -1070,7 +1128,29 @@
     "Dudak rötuşu",
     "Kirpikleri nazikçe çıkarmak",
     "Gece nemlendirmek"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "makeup.bareFace",
+     "count": 1,
+     "title": "Your face, no makeup",
+     "details": "From the front, in daylight, with clean skin."
+    },
+    {
+     "key": "makeup.looks",
+     "count": 3,
+     "title": "Looks you like",
+     "details": "Pictures of makeup looks you love."
+    },
+    {
+     "key": "makeup.outfit",
+     "count": 1,
+     "title": "Your outfit",
+     "details": "The outfit or the colors you will wear."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "tattoo",
@@ -1288,7 +1368,17 @@
     "3–5 gün ikinci deri",
     "Bölgeye makyaj yok",
     "Dudak öncesi antiviral"
-   ]
+   ],
+   "consentSelfie": "suggested",
+   "photoPresets": [
+    {
+     "key": "tattoo.area",
+     "count": 2,
+     "title": "The area",
+     "details": "One photo up close and one from farther away."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "barber",
@@ -1484,7 +1574,17 @@
     "Kıl yönünde tıraş olmak",
     "Tek bıçaklı jilet",
     "Dar şapkadan kaçınmak"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "barber.hairToday",
+     "count": 4,
+     "title": "Your hair today",
+     "details": "From the front, each side and the back."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "massage",
@@ -1704,6 +1804,15 @@
     "Ağrıda buz",
     "Hafif yürüyüş",
     "2 saat dinlenmek"
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": [
+    {
+     "key": "massage.medicalClearance",
+     "title": "Medical clearance",
+     "details": "If you had surgery recently: your doctor's note that you can have this treatment."
+    }
    ]
   },
   {
@@ -1880,7 +1989,10 @@
     "48 saat sonra peeling",
     "Her gün nemlendirmek",
     "4 hafta sonra randevu"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": []
   },
   {
    "id": "braids",
@@ -2060,7 +2172,17 @@
     "2 hafta sonra nazik yıkama",
     "En geç 8 haftada çıkarmak",
     "4–6 hafta sonra retwist"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [
+    {
+     "key": "braids.hairToday",
+     "count": 2,
+     "title": "Your hair today",
+     "details": "From the front and the back."
+    }
+   ],
+   "fileSuggestions": []
   },
   {
    "id": "injectables",
@@ -2231,6 +2353,23 @@
     "Soğuk kompres",
     "24 saat alkol yok",
     "2 hafta sonra kontrol"
+   ],
+   "consentSelfie": "required",
+   "clientTerm": "patient",
+   "photoPresets": [
+    {
+     "key": "injectables.face",
+     "count": 4,
+     "title": "Your face",
+     "details": "From the front, from each side and one smiling, in daylight, without makeup."
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "injectables.recentExams",
+     "title": "Recent exams",
+     "details": "Recent test results, if you have them."
+    }
    ]
   },
   {
@@ -2386,6 +2525,28 @@
     "Tırnakları düz kesmek",
     "Çorapları her gün değiştirmek",
     "4–6 hafta sonra tekrar gelmek"
+   ],
+   "consentSelfie": "off",
+   "clientTerm": "patient",
+   "photoPresets": [
+    {
+     "key": "footcare.feet",
+     "count": 2,
+     "title": "Your feet",
+     "details": "One from above and one of the soles."
+    }
+   ],
+   "fileSuggestions": [
+    {
+     "key": "footcare.recentExams",
+     "title": "Recent exams",
+     "details": "Recent test results, if you have them."
+    },
+    {
+     "key": "footcare.medicalReport",
+     "title": "Medical report",
+     "details": "A report from your doctor about your feet, if you have one."
+    }
    ]
   },
   {
@@ -2459,7 +2620,10 @@
     "Dinlenmek",
     "Bol su içmek",
     "Verilen talimatlara uymak"
-   ]
+   ],
+   "consentSelfie": "off",
+   "photoPresets": [],
+   "fileSuggestions": []
   }
  ]
 }
