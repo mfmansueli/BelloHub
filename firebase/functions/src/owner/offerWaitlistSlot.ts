@@ -3,7 +3,7 @@ import { OFFER_DEFAULT_MINUTES, RATE } from '../config/limits.js';
 import { instantMs, iso } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
 import { ensureAccountExists } from '../lib/account.js';
-import { bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from '../lib/calendar.js';
+import { bumpCalendarLock, checkSlot, heldOffer, loadCalendar, readCalendarLock, resolveOffer, timingFields } from '../lib/calendar.js';
 import type { HoldDoc, WaitlistDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { holdKeyHash } from '../lib/holds.js';
@@ -49,9 +49,7 @@ export const offerWaitlistSlot = defineUseCase({
       tx.create(holdRef, {
         ownerUid: uid,
         slug,
-        serviceId: offer.serviceId,
-        addOnIds: offer.addOns.map((addOn) => addOn.id),
-        guests: offer.guests,
+        ...heldOffer(offer),
         startsAt: ts(startsAt),
         endsAt: ts(startsAt + offer.durationMinutes * 60_000),
         ...timingFields(offer.timing),

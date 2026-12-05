@@ -233,6 +233,13 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .question .option { padding-inline: 0; }
 .question .option + .option::before { inset-inline-start: 0; }
 .question .option:has(input:focus-visible) { outline-offset: 2px; border-radius: var(--radius-control); }
+/* D183: the options of the chosen service open right under it, set in from the start edge, inside the same card. */
+.option-sub { position: relative; padding-inline-start: 16px; }
+.option-sub::before, .option-sub + .option::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: 16px 0; border-block-start: 1px solid var(--hairline); pointer-events: none; }
+.option-sub > legend { float: inline-start; inline-size: 100%; padding: 12px 16px 4px; }
+.option-sub > legend + .option::before { display: none; }
+/* D182: "See more" under a closed block of services; a plain row with the accent text, at least 44 px tall. */
+.see-more { min-block-size: 44px; color: var(--rose-text); font-weight: 600; }
 
 /* Yes/No and other short choices */
 /* Segments share the row while their words fit; a long language at 320 px (German "+2 Begleitpersonen") wraps the

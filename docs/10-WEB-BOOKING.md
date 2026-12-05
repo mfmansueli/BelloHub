@@ -18,8 +18,8 @@ Screens are in the prototype as `Bk-1…Bk-11` (booking) and `Cl-1…Cl-9` (clie
 
 | Route | Screen | Notes |
 |---|---|---|
-| `/{slug}` | `Bk-1-Page` | Public page: profile, credentials, services, rules, language chooser, "Already booked? Find my appointment", paused/approval notices |
-| `/{slug}/service` | `Bk-2-Service` | Service + add-ons; bottom bar with name, total time, summed price (if shown) |
+| `/{slug}` | `Bk-1-Page` | Public page: profile, credentials, services, rules, language chooser, "Already booked? Find my appointment", paused/approval notices. Services by category (D182): with more than 2 blocks, one row per category (count, lowest price) that opens Bk-2 at it |
+| `/{slug}/service` | `Bk-2-Service` | Service + add-ons; bottom bar with name, total time, summed price (if shown). Blocks by category (more than 2: 3 services each and "See more"), the chosen service's options under it (D183), packages last with "You book the 1st session now" (D184), only the add-ons that go with the service (D190) |
 | `/{slug}/professional` | `Bk-3-Professional` | Only when the account has a team (not in v1; route exists, redirects) |
 | `/{slug}/time` | `Bk-4-DateTime` | Calendar + slots; waitlist when none |
 | `/{slug}/you` | `Bk-5-Info` | Name, phone (D156: a compact country control with a searchable list, formatted as she types), optional email, optional guests, "Good to know" rules |

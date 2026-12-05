@@ -54,10 +54,10 @@ enum PublishPayloads {
         let timeZone = TimeZone(identifier: profile.timeZoneID) ?? .current
         let pause = BookingPause.state(of: page, now: now, timeZone: timeZone)
         var booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
-        var services = limited(offeredServices(inputs.services)).map(service)
+        var services = publishedServices(offeredServices(inputs.services))
         if services.isEmpty {
             booking.acceptingBookings = false
-            services = previousServices.isEmpty ? limited(catalog(inputs.services)).map(service) : previousServices
+            services = previousServices.isEmpty ? publishedServices(catalog(inputs.services)) : previousServices
         }
 
         var rules: [String: String] = [:]
@@ -81,6 +81,7 @@ enum PublishPayloads {
             locales: locales.map(\.rawValue),
             credentials: credentials(inputs.credentials, business: business),
             services: services,
+            categoryOrder: categoryOrder(profile, services: inputs.services),
             addOns: addOns(inputs.addOns, formatters: formatters),
             booking: booking,
             policy: policy(inputs.setup.cancellation),
@@ -115,7 +116,7 @@ enum PublishPayloads {
         catalog(services).filter(\.isActive)
     }
 
-    private static func catalog(_ services: [Service]) -> [Service] {
+    static func catalog(_ services: [Service]) -> [Service] {
         services.sorted { ($0.position, $0.name) < ($1.position, $1.name) }
     }
 
@@ -211,32 +212,6 @@ enum PublishPayloads {
         )
     }
 
-    private static func service(_ service: Service) -> PublishProfileRequest.Service {
-        let minutes = min(max(service.durationMinutes, 5), 720)
-        let timing = PublishTimingFields(service.visitTiming, visibleMinutes: minutes)
-        return .init(
-            id: service.id.uuidString.lowercased(),
-            name: clip(service.name),
-            category: service.category.isEmpty ? nil : clip(service.category),
-            durationMinutes: minutes,
-            price: price(service),
-            prepMinutes: timing.prepMinutes,
-            cleanupMinutes: timing.cleanupMinutes,
-            processingStartMinutes: timing.processingStartMinutes,
-            processingMinutes: timing.processingMinutes,
-            patchTestHoursBefore: service.requiresPatchTest ? min(max(service.patchTestHoursBefore, 1), 336) : nil
-        )
-    }
-
-    private static func price(_ service: Service) -> PublishProfileRequest.Price? {
-        switch service.priceDisplay {
-        case .hide: nil
-        case .onRequest: .init(display: "onRequest", amount: nil)
-        case .show: service.priceAmount.map { .init(display: "show", amount: rounded($0)) }
-        case .startingFrom: service.priceAmount.map { .init(display: "startingFrom", amount: rounded($0)) }
-        }
-    }
-
     private static func addOns(_ addOns: [AddOn], formatters: Formatters) -> [PublishProfileRequest.AddOn] {
         limitedAddOns(addOns).map { addOn in
             .init(
@@ -304,11 +279,11 @@ enum PublishPayloads {
             .prefix(100).map { $0 }
     }
 
-    private static func clip(_ text: String, to limit: Int = nameLimit) -> String {
+    static func clip(_ text: String, to limit: Int = nameLimit) -> String {
         String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(limit))
     }
 
-    private static func rounded(_ amount: Decimal) -> Decimal {
+    static func rounded(_ amount: Decimal) -> Decimal {
         var source = amount
         var result = Decimal()
         NSDecimalRound(&result, &source, 2, .plain)

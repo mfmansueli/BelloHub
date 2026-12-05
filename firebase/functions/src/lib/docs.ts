@@ -7,6 +7,7 @@ import type { LocaleId } from '../contracts/common.js';
 import type { PublicFormWire } from '../contracts/forms.js';
 import type { VisitMode } from '../contracts/profile.js';
 import type { NotificationPrefsDoc } from './notificationPrefs.js';
+import type { OptionSnapshot, PublishedOption } from './serviceOptions.js';
 import type { CancellationPolicy, NoShowAction, NoShowMark, NoShowPolicy, PendingReason, PlanState } from './rules.js';
 
 export const C = {
@@ -130,6 +131,19 @@ export interface ProfileService extends TimingFields {
   category?: string;
   durationMinutes: number;
   price?: { display: 'show' | 'startingFrom' | 'onRequest'; amount?: number };
+  /** D183: the options, in her order; a booking names one (`one`, the default) or several (`oneOrMore`). */
+  options?: PublishedOption[];
+  optionChoice?: 'one' | 'oneOrMore';
+  /** D184: absent is a plain service. */
+  kind?: 'service' | 'package';
+  package?: PackageTerms;
+}
+
+/** D184: a package's sessions of one service, one every `intervalWeeks`. Information only. */
+export interface PackageTerms {
+  serviceId: string;
+  sessions: number;
+  intervalWeeks: number;
 }
 
 export interface ProfileAddOn {
@@ -137,6 +151,9 @@ export interface ProfileAddOn {
   name: string;
   minutes: number;
   priceText?: string;
+  /** D190: offered only with these services or categories; both absent or empty means every service. */
+  showsWithServiceIDs?: string[];
+  showsWithCategories?: string[];
 }
 
 export interface PublicProfileDoc {
@@ -158,6 +175,8 @@ export interface PublicProfileDoc {
   whatsappE164?: string;
   credentials: { title: string; institution?: string; year?: number; registrationNumber?: string }[];
   services: ProfileService[];
+  /** D182: the order of her categories; absent is first-seen order. */
+  categoryOrder?: string[];
   addOns: ProfileAddOn[];
   booking: {
     acceptingBookings: boolean;
@@ -246,8 +265,13 @@ export interface BookingDoc extends TimingFields {
   status: BookingStatus;
   pendingReason?: PendingReason;
   serviceId: string;
+  /** With options, the composed name ("Laser hair removal: Underarm + Upper lip", D183). */
   serviceName: string;
   durationMinutes: number;
+  /** D183: the options booked, with their minutes and price as published then. Absent: a service without options. */
+  serviceOptions?: OptionSnapshot[];
+  /** D184: the first session of a package was booked; the app gives the client its treatment plan. */
+  package?: PackageTerms;
   addOns: { id: string; name: string; minutes: number }[];
   guestCount: number;
   startsAt: Timestamp;
@@ -332,6 +356,8 @@ export interface HoldDoc extends TimingFields {
   ipHash?: string;
   slug: string;
   serviceId: string;
+  /** D183: the options held; absent for a service without options. */
+  optionIds?: string[];
   addOnIds: string[];
   guests: number;
   startsAt: Timestamp;

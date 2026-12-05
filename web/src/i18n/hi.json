@@ -577,5 +577,41 @@
   "photo.sent.title": "फ़ोटो {name} को भेज दी गई",
   "photo.sent.text": "यह फ़ोटो इसी डिवाइस पर सील की गई। सिर्फ़ {name} इसे खोल सकते हैं।",
   "photo.err.unreadable": "वह फ़ोटो इस्तेमाल नहीं हो सकी। कोई दूसरी आज़माएँ।",
-  "photo.err.tooBig": "यह फ़ोटो बहुत बड़ी है। कोई दूसरी आज़माएँ।"
+  "photo.err.tooBig": "यह फ़ोटो बहुत बड़ी है। कोई दूसरी आज़माएँ।",
+  "bk1.serviceCount": {
+    "one": "{count} सेवा",
+    "other": "{count} सेवाएँ"
+  },
+  "bk1.packageCount": {
+    "one": "{count} पैकेज",
+    "other": "{count} पैकेज"
+  },
+  "bk2.packages": "पैकेज",
+  "bk2.other": "अन्य सेवाएँ",
+  "bk2.seeMore": {
+    "one": "{name} में {count} और देखें",
+    "other": "{name} में {count} और देखें"
+  },
+  "bk2.options.two": "{first} या {second}",
+  "bk2.options.count": {
+    "one": "{count} विकल्प",
+    "other": "{count} विकल्प"
+  },
+  "bk2.options.one": "एक चुनें",
+  "bk2.options.some": "एक या ज़्यादा चुनें",
+  "bk2.optionError": "पहले एक विकल्प चुनें।",
+  "bk2.package.sessions": {
+    "one": "{count} सेशन",
+    "other": "{count} सेशन"
+  },
+  "bk2.package.every": {
+    "one": "हफ़्ते में 1",
+    "other": "हर {count} हफ़्ते"
+  },
+  "bk2.package.each": "हर एक {minutes}",
+  "bk2.package.first": "अभी पहला सेशन बुक होगा। बाकी सेशन {name} के साथ एक-एक करके तय करें।",
+  "bk2.package.firstOf": {
+    "one": "{count} में से सेशन 1",
+    "other": "{count} में से सेशन 1"
+  }
 }

@@ -37,6 +37,8 @@ export function validateProfile(profile: PublicProfileInput): void {
   }
   assertUnique(profile.services.map((service) => service.id), 'profile.services');
   assertUnique(profile.addOns.map((addOn) => addOn.id), 'profile.addOns');
+  // D183: a booking names an option by its id, so two options of one service never share one.
+  for (const service of profile.services) assertUnique((service.options ?? []).map((option) => option.id), 'profile.services.options');
   assertUnique(profile.locales, 'profile.locales');
   if (inboxKeyId(profile.inboxKey.pub) !== profile.inboxKey.keyId) {
     throw new AppError('INVALID_ARGUMENT', { fields: ['profile.inboxKey'] });

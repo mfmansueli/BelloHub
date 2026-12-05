@@ -193,7 +193,8 @@ export function isPausedFor(input: PauseInput): boolean {
 
 export const MAX_TOTAL_MINUTES = 12 * 60;
 
-/** Service plus add-ons plus guests, back to back with the same service (D19). */
+/** Service plus add-ons plus guests, back to back with the same service (D19). With options, `serviceMinutes` is the
+ *  chosen options added up (`serviceMinutesOf` in serviceOptions.ts, D183). */
 export function totalMinutes(serviceMinutes: number, addOnMinutes: readonly number[], guests: number): number {
   return serviceMinutes + addOnMinutes.reduce((sum, minutes) => sum + minutes, 0) + guests * serviceMinutes;
 }

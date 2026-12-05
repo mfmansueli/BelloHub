@@ -14,7 +14,7 @@ import { allowedStep, FLOW_STEPS } from '../../app/booking/machine';
 import { groupByDay } from '../../app/booking/slotDays';
 import { initialView, slotsCache, slotsKey, slotsQuery, slotsRange } from '../../app/booking/slotsPrefetch';
 import { useBooking } from '../../app/booking/store';
-import { selectedAddOns, totals } from '../../app/booking/summary';
+import { draftChoice } from '../../app/booking/choice';
 import { Button } from '../../components/Button';
 import { Calendar } from '../../components/Calendar';
 import { SlotChoices } from '../../components/SlotChoices';
@@ -48,7 +48,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const { draft } = state;
   useDocumentTitle(t('bk4.title'));
 
-  const redirect = allowedStep('time', state) !== 'time';
+  const redirect = allowedStep('time', state, profile.services) !== 'time';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug, 'service'), true);
   }, [redirect, profile.slug]);
@@ -70,12 +70,17 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
   const [advanced, setAdvanced] = useState(false);
   const [missing, setMissing] = useState(false);
 
-  const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
-  const addOns = selectedAddOns(profile.addOns, draft.addOnIds);
-  const summary = service === undefined ? null : totals(service, addOns, draft.guests);
+  const chosen = draftChoice(profile, draft);
+  const service = chosen?.service;
+  const summary = chosen?.totals ?? null;
   const deviceZone = deviceTimeZone();
 
-  const choice = { serviceId: draft.serviceId ?? '', addOnIds: draft.addOnIds, guests: draft.guests };
+  const choice = {
+    serviceId: draft.serviceId ?? '',
+    optionIds: chosen?.options.map((option) => option.id) ?? [],
+    addOnIds: draft.addOnIds,
+    guests: draft.guests,
+  };
   const requestKey = `${slotsKey(choice, view)}|${attempt}`;
   useEffect(() => {
     if (service === undefined) return;
@@ -151,6 +156,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
       const hold = await api.holdSlot({
         slug: profile.slug,
         serviceId: service.id,
+        ...(choice.optionIds.length === 0 ? {} : { optionIds: choice.optionIds }),
         addOnIds: draft.addOnIds,
         guests: draft.guests,
         startsAt: pick,
@@ -195,7 +201,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
       <div>
         <Title>{t('bk4.title')}</Title>
         <p class="lead">
-          {[service?.name, summary === null ? '' : format.minutes(summary.totalMinutes), profile.displayName].filter(Boolean).join(' · ')}
+          {[chosen?.name, summary === null ? '' : format.minutes(summary.totalMinutes), profile.displayName].filter(Boolean).join(' · ')}
         </p>
       </div>
 

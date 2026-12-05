@@ -1,6 +1,7 @@
 import type { Deps } from '../app/Deps.js';
 import { bookingOffer, loadCalendar, loadOccupied, planOn, timingOf } from './calendar.js';
 import type { BookingDoc, WaitlistDoc } from './docs.js';
+import { shortestMinutes } from './serviceOptions.js';
 import { plainReader, refs } from './store.js';
 import { localDateOf } from './time.js';
 
@@ -77,12 +78,14 @@ async function serviceFitsFreedTime(
     const service = calendar.profile.services.find((candidate) => candidate.id === serviceId);
     if (!service) continue;
     const timing = timingOf(service);
-    const starts = planOn(calendar, day, { durationMinutes: service.durationMinutes, timing }, now, occupied).all;
+    // D183: a service with options fits when its shortest option does (the client picks the options when she books).
+    const minutes = shortestMinutes(service);
+    const starts = planOn(calendar, day, { durationMinutes: minutes, timing }, now, occupied).all;
     fits.set(
       serviceId,
       starts.some((start) => {
         const from = start - timing.prepMinutes * MINUTE_MS;
-        const to = start + (service.durationMinutes + timing.cleanupMinutes) * MINUTE_MS;
+        const to = start + (minutes + timing.cleanupMinutes) * MINUTE_MS;
         return from < freed.end && to > freed.start;
       })
     );

@@ -45,6 +45,8 @@ export interface StoredBookingView {
   readonly id: string;
   readonly status: string;
   readonly serviceId: string;
+  /** D183: the options booked; empty for a service without options. */
+  readonly optionIds: string[];
   readonly addOnIds: string[];
   readonly guests: number;
   readonly startsAt: string;

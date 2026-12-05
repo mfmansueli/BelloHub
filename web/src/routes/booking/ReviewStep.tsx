@@ -32,6 +32,7 @@ import { useI18n } from '../../i18n';
 import { linkBase } from '../../lib/config';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { PhotoOffer } from './PhotoOffer';
+import { draftChoice } from '../../app/booking/choice';
 
 export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element | null {
   const { t } = useI18n();
@@ -89,7 +90,8 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
   }
 
   const draft = state.draft;
-  const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
+  const chosen = draftChoice(profile, draft);
+  const service = chosen?.service;
   if (result.status === 'pendingApproval' && result.reference !== undefined) {
     const firstName = draft.name.trim().split(/\s+/)[0] ?? '';
     const message = whatsAppUrl(
@@ -168,7 +170,7 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
             {t('bk10.request')}
           </h2>
           <b class="strong section">
-            <bdi>{service.name}</bdi>
+            <bdi>{chosen?.name ?? service.name}</bdi>
           </b>
           <p class="meta tn">{`${format.longDate(draft.startsAt)} · ${format.time(draft.startsAt)}`}</p>
         </section>

@@ -42,10 +42,12 @@ export function readEntry(state: unknown, slug: string): RecalledResult | null {
   if (value['slug'] !== slug || typeof result !== 'object' || result === null) return null;
   const status = (result as Record<string, unknown>)['status'];
   if (status !== 'confirmed' && status !== 'pendingApproval' && status !== 'paused') return null;
+  const optionIds = Array.isArray(value['optionIds']) ? value['optionIds'].filter((id): id is string => typeof id === 'string') : [];
   const addOnIds = Array.isArray(value['addOnIds']) ? value['addOnIds'].filter((id): id is string => typeof id === 'string') : [];
   return {
     result: result as RecalledResult['result'],
     serviceId: typeof value['serviceId'] === 'string' ? value['serviceId'] : null,
+    ...(optionIds.length === 0 ? {} : { optionIds }),
     addOnIds,
     guests: typeof value['guests'] === 'number' ? value['guests'] : 0,
     startsAt: typeof value['startsAt'] === 'string' ? value['startsAt'] : null,

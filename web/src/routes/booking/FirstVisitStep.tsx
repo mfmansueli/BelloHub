@@ -24,7 +24,7 @@ export function FirstVisitStep({ profile }: { profile: PublicProfile }): JSX.Ele
   const answers = state.firstVisit;
   useDocumentTitle(t('bk7.title', { name: profile.firstName }));
 
-  const redirect = allowedStep('questions', state) !== 'questions';
+  const redirect = allowedStep('questions', state, profile.services) !== 'questions';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug, 'verify'), true);
   }, [redirect, profile.slug]);
