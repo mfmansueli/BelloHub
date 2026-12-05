@@ -24,6 +24,8 @@ struct ManualBookingRegistration: Equatable, Sendable, Encodable {
     let serviceName: String
     let serviceId: String?
     let serviceMinutes: Int?
+    /// D183: the visit's options, adding up to `serviceMinutes`.
+    let serviceOptions: [ServiceOptionPayload]?
     let addOns: [AddOnPayload]?
     let guestCount: Int?
     let timing: VisitTiming?
@@ -34,11 +36,13 @@ struct ManualBookingRegistration: Equatable, Sendable, Encodable {
 
     init(appointment: Appointment, timeZoneID: String, client: ClientPayload) {
         appointmentId = appointment.id.uuidString.lowercased()
-        serviceName = appointment.serviceName
+        // A composed name (D183) can be longer than a service name; the server takes up to 400 characters.
+        serviceName = String(appointment.serviceName.prefix(400))
         let guestTotal = appointment.numberOfGuests
         let minutes = BookingServiceChange.serviceMinutes(of: appointment) ?? 0
         serviceMinutes = minutes >= 5 ? minutes : nil
         serviceId = serviceMinutes == nil ? nil : appointment.serviceID?.uuidString.lowercased()
+        serviceOptions = ServiceOptionPayload.payloads(of: appointment, serviceMinutes: serviceMinutes)
         addOns = serviceMinutes == nil ? nil : appointment.addOns.map {
             AddOnPayload(id: $0.addOnID.uuidString.lowercased(), name: $0.name, minutes: $0.minutes)
         }

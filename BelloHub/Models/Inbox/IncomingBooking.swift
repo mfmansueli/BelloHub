@@ -35,6 +35,10 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
     var serviceName: String
     var durationMinutes: Int
     var addOns: [AddOn]
+    /// D183: the options booked; nil for a service without options and for older bookings.
+    var serviceOptions: [ServiceOptionPayload]?
+    /// D184: the first session of a package was booked.
+    var package: IncomingBookingPackage?
     var guestCount: Int
     var prepMinutes: Int?
     var cleanupMinutes: Int?
@@ -84,6 +88,8 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         serviceName: String,
         durationMinutes: Int,
         addOns: [AddOn] = [],
+        serviceOptions: [ServiceOptionPayload]? = nil,
+        package: IncomingBookingPackage? = nil,
         guestCount: Int = 0,
         prepMinutes: Int? = nil,
         cleanupMinutes: Int? = nil,
@@ -121,6 +127,8 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         self.serviceName = serviceName
         self.durationMinutes = durationMinutes
         self.addOns = addOns
+        self.serviceOptions = serviceOptions
+        self.package = package
         self.guestCount = guestCount
         self.prepMinutes = prepMinutes
         self.cleanupMinutes = cleanupMinutes
@@ -164,6 +172,12 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         )
     }
 
+    /// The options as the visit keeps them (D183); nil without any.
+    var importedOptions: [AppointmentServiceOption]? {
+        let options = (serviceOptions ?? []).compactMap(\.snapshot)
+        return options.isEmpty ? nil : options
+    }
+
     var baseServiceMinutes: Int? {
         let remaining = totalMinutes - addOns.reduce(0) { $0 + $1.minutes }
         guard guestCount >= 0, remaining > 0, remaining % (guestCount + 1) == 0 else { return nil }
@@ -187,6 +201,8 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         serviceName = try container.decode(String.self, forKey: .serviceName)
         durationMinutes = try container.decodeIfPresent(Int.self, forKey: .durationMinutes) ?? 0
         addOns = try container.decodeIfPresent([AddOn].self, forKey: .addOns) ?? []
+        serviceOptions = try? container.decodeIfPresent([ServiceOptionPayload].self, forKey: .serviceOptions)
+        package = try? container.decodeIfPresent(IncomingBookingPackage.self, forKey: .package)
         guestCount = try container.decodeIfPresent(Int.self, forKey: .guestCount) ?? 0
         prepMinutes = try container.decodeIfPresent(Int.self, forKey: .prepMinutes)
         cleanupMinutes = try container.decodeIfPresent(Int.self, forKey: .cleanupMinutes)

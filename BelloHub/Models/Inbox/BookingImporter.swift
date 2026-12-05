@@ -136,6 +136,7 @@ enum BookingImporter {
                     AppointmentAddOn(addOnID: $0, name: addOn.name, minutes: addOn.minutes)
                 }
             },
+            serviceOptions: booking.importedOptions,
             guestCount: booking.guestCount,
             serviceTiming: booking.visitTiming ?? .noExtraTime,
             serviceMinutes: booking.baseServiceMinutes,
@@ -209,6 +210,7 @@ enum BookingImporter {
                     AppointmentAddOn(addOnID: $0, name: addOn.name, minutes: addOn.minutes)
                 }
             }
+            visit.serviceOptions = booking.importedOptions
             visit.guestCount = booking.guestCount
             visit.serviceTiming = booking.visitTiming
                 ?? (visit.origin == .manual ? visit.serviceTiming : .noExtraTime)
