@@ -6,7 +6,20 @@
    "id": "esthetician",
    "name": "Estetisyen",
    "plural": "estetisyenler",
-   "serviceCategory": "Cilt Bakımı",
+   "categories": [
+    {
+     "key": "face",
+     "name": "Yüz"
+    },
+    {
+     "key": "body",
+     "name": "Vücut"
+    },
+    {
+     "key": "hairRemoval",
+     "name": "Tüy alma"
+    }
+   ],
    "tags": [
     {
      "key": "esthetician.vip",
@@ -210,7 +223,24 @@
    "id": "hair",
    "name": "Kuaför",
    "plural": "kuaförler",
-   "serviceCategory": "Saç",
+   "categories": [
+    {
+     "key": "cut",
+     "name": "Kesim"
+    },
+    {
+     "key": "color",
+     "name": "Boya"
+    },
+    {
+     "key": "treatment",
+     "name": "Bakım"
+    },
+    {
+     "key": "styling",
+     "name": "Fön ve şekillendirme"
+    }
+   ],
    "tags": [
     {
      "key": "hair.vip",
@@ -430,9 +460,18 @@
   },
   {
    "id": "lash",
-   "name": "Kirpik uzmanı",
-   "plural": "kirpik uzmanları",
-   "serviceCategory": "Kirpik",
+   "name": "Kirpik ve kaş uzmanı",
+   "plural": "kirpik ve kaş uzmanları",
+   "categories": [
+    {
+     "key": "lashes",
+     "name": "Kirpik"
+    },
+    {
+     "key": "brows",
+     "name": "Kaş"
+    }
+   ],
    "tags": [
     {
      "key": "lash.vip",
@@ -644,7 +683,16 @@
    "id": "nail",
    "name": "Tırnak uzmanı",
    "plural": "tırnak uzmanları",
-   "serviceCategory": "Tırnak",
+   "categories": [
+    {
+     "key": "handsFeet",
+     "name": "El ve ayak"
+    },
+    {
+     "key": "extensions",
+     "name": "Protez tırnak"
+    }
+   ],
    "tags": [
     {
      "key": "nail.vip",
@@ -831,7 +879,20 @@
    "id": "makeup",
    "name": "Makyöz",
    "plural": "makyözler",
-   "serviceCategory": "Makyaj",
+   "categories": [
+    {
+     "key": "makeup",
+     "name": "Makyaj"
+    },
+    {
+     "key": "bridal",
+     "name": "Gelin ve davet"
+    },
+    {
+     "key": "lessons",
+     "name": "Makyaj dersleri"
+    }
+   ],
    "tags": [
     {
      "key": "makeup.vip",
@@ -1013,9 +1074,18 @@
   },
   {
    "id": "tattoo",
-   "name": "Dövme / Kalıcı Makyaj",
-   "plural": "dövme sanatçıları ve kalıcı makyaj uzmanları",
-   "serviceCategory": "Dövme ve Kalıcı Makyaj",
+   "name": "Dövme ve kalıcı makyaj uzmanı",
+   "plural": "dövme ve kalıcı makyaj uzmanları",
+   "categories": [
+    {
+     "key": "pmu",
+     "name": "Kalıcı makyaj"
+    },
+    {
+     "key": "tattoo",
+     "name": "Dövme"
+    }
+   ],
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1224,7 +1294,16 @@
    "id": "barber",
    "name": "Berber",
    "plural": "berberler",
-   "serviceCategory": "Berber",
+   "categories": [
+    {
+     "key": "hair",
+     "name": "Saç"
+    },
+    {
+     "key": "beard",
+     "name": "Sakal"
+    }
+   ],
    "tags": [
     {
      "key": "barber.vip",
@@ -1409,9 +1488,22 @@
   },
   {
    "id": "massage",
-   "name": "Masaj / Sağlıklı Yaşam",
-   "plural": "masaj ve sağlıklı yaşam terapistleri",
-   "serviceCategory": "Masaj",
+   "name": "Masaj terapisti",
+   "plural": "masaj terapistleri",
+   "categories": [
+    {
+     "key": "relaxing",
+     "name": "Rahatlatıcı masajlar"
+    },
+    {
+     "key": "therapeutic",
+     "name": "Terapötik masajlar"
+    },
+    {
+     "key": "drainage",
+     "name": "Drenaj"
+    }
+   ],
    "tags": [
     {
      "key": "massage.vip",
@@ -1615,10 +1707,697 @@
    ]
   },
   {
+   "id": "waxing",
+   "name": "Ağda uzmanı",
+   "plural": "ağda uzmanları",
+   "categories": [
+    {
+     "key": "waxing",
+     "name": "Ağda"
+    },
+    {
+     "key": "laser",
+     "name": "Lazer"
+    }
+   ],
+   "tags": [
+    {
+     "key": "waxing.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.regular",
+     "name": "Düzenli Müşteri",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "waxing.sensitiveSkin",
+     "name": "Hassas Cilt",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "waxing.firstVisit",
+     "name": "İlk Ziyaret",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.ingrownProne",
+     "name": "Batık Kıllar",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "waxing.laserClient",
+     "name": "Lazer Müşterisi",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "waxing.areas",
+     "name": "Bölgeler",
+     "on": true,
+     "tags": [
+      "Üst dudak",
+      "Çene",
+      "Kaşlar",
+      "Koltuk altı",
+      "Kollar",
+      "Yarım bacak",
+      "Tüm bacak",
+      "Bikini hattı",
+      "Tam bikini",
+      "Brezilya ağda",
+      "Sırt",
+      "Göbek hattı"
+     ]
+    },
+    {
+     "key": "waxing.method",
+     "name": "Yöntem",
+     "on": true,
+     "tags": [
+      "Sıcak ağda",
+      "Bantlı ağda",
+      "Roll-on ağda",
+      "Şeker ağda",
+      "İple alma",
+      "Lazer"
+     ]
+    },
+    {
+     "key": "waxing.skin",
+     "name": "Cilt ve kıl",
+     "on": true,
+     "tags": [
+      "İnce kıl",
+      "Kalın kıl",
+      "Koyu kıl",
+      "Açık renk kıl",
+      "Hassas cilt",
+      "Kuru cilt",
+      "Batık kıllar",
+      "Bronz cilt"
+     ]
+    },
+    {
+     "key": "waxing.regrowth",
+     "name": "Kıl çıkışı",
+     "on": true,
+     "tags": [
+      "2 haftadan az",
+      "2–3 hafta",
+      "3–4 hafta",
+      "4 haftadan fazla",
+      "Düzensiz",
+      "Eşit"
+     ]
+    },
+    {
+     "key": "waxing.laserSettings",
+     "name": "Lazer ayarları",
+     "on": false,
+     "tags": [
+      "Cilt tipi I–II",
+      "Cilt tipi III–IV",
+      "Cilt tipi V–VI",
+      "1. seans",
+      "2. seans",
+      "3. seans",
+      "4. seans ve sonrası",
+      "Test atışı yapıldı"
+     ]
+    },
+    {
+     "key": "waxing.result",
+     "name": "Sonuç",
+     "on": true,
+     "tags": [
+      "Pürüzsüz",
+      "Birkaç kıl kaldı",
+      "Sonra cımbızlandı",
+      "Kızarıklık",
+      "Memnun"
+     ]
+    },
+    {
+     "key": "waxing.preferences",
+     "name": "Tercihler",
+     "on": false,
+     "tags": [
+      "Hızlı ve sessiz",
+      "Sohbeti sever",
+      "Parfümsüz",
+      "Şeker ağda tercih eder",
+      "Anestezik krem"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Yok",
+    "Kızarıklık",
+    "Kabarıklık",
+    "Batık kıllar",
+    "Deri kalkması",
+    "Morarma",
+    "Kaşıntı"
+   ],
+   "aftercareTags": [
+    "24 saat sıcak banyo yok",
+    "48 saat güneş yok",
+    "24 saat spor yok",
+    "Bol kıyafetler",
+    "48 saat sonra peeling",
+    "Her gün nemlendirmek",
+    "4 hafta sonra randevu"
+   ]
+  },
+  {
+   "id": "braids",
+   "name": "Saç örgü uzmanı",
+   "plural": "saç örgü uzmanları",
+   "categories": [
+    {
+     "key": "braids",
+     "name": "Örgüler"
+    },
+    {
+     "key": "locs",
+     "name": "Rasta"
+    },
+    {
+     "key": "maintenance",
+     "name": "Bakım"
+    }
+   ],
+   "tags": [
+    {
+     "key": "braids.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.regular",
+     "name": "Düzenli Müşteri",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "braids.tenderScalp",
+     "name": "Hassas Saç Derisi",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "braids.firstVisit",
+     "name": "İlk Ziyaret",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.locs",
+     "name": "Rasta Müşterisi",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "braids.kids",
+     "name": "Çocuk",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "braids.style",
+     "name": "Model",
+     "on": true,
+     "tags": [
+      "Knotless",
+      "Box braid",
+      "Cornrow",
+      "Fulani",
+      "Goddess",
+      "Twist",
+      "Faux locs",
+      "Başlangıç rasta",
+      "Retwist",
+      "Crochet"
+     ]
+    },
+    {
+     "key": "braids.size",
+     "name": "Kalınlık",
+     "on": true,
+     "tags": [
+      "Mikro",
+      "İnce",
+      "Orta",
+      "Kalın",
+      "Jumbo"
+     ]
+    },
+    {
+     "key": "braids.length",
+     "name": "Uzunluk",
+     "on": true,
+     "tags": [
+      "Omuz",
+      "Sütyen hizası",
+      "Sırt ortası",
+      "Bel",
+      "Kalça",
+      "Diz"
+     ]
+    },
+    {
+     "key": "braids.hairUsed",
+     "name": "Kullanılan saç",
+     "on": true,
+     "tags": [
+      "Ön gerdirilmiş",
+      "Gerçek saç",
+      "Sentetik",
+      "Kendi saçı",
+      "3 paket",
+      "5 paket",
+      "7 paket",
+      "Renk 1B",
+      "Renk 27",
+      "Renk 30",
+      "Renk 613"
+     ]
+    },
+    {
+     "key": "braids.naturalHair",
+     "name": "Doğal saç",
+     "on": true,
+     "tags": [
+      "Tip 3",
+      "Tip 4",
+      "İnce telli",
+      "Kalın telli",
+      "Düzleştirilmiş",
+      "Doğal",
+      "Kısa",
+      "Uzun",
+      "Kuru uçlar"
+     ]
+    },
+    {
+     "key": "braids.tension",
+     "name": "Gerginlik ve saç çizgisi",
+     "on": true,
+     "tags": [
+      "Hafif gerginlik",
+      "Normal gerginlik",
+      "Saç çizgisi serbest",
+      "Hassas saç çizgisi",
+      "Saç çizgisinde sıkı örgü yok"
+     ]
+    },
+    {
+     "key": "braids.preferences",
+     "name": "Tercihler",
+     "on": false,
+     "tags": [
+      "Kıvırcık uçlar",
+      "Mühürlü uçlar",
+      "Boncuklar",
+      "Saç halkaları",
+      "Ortadan ayrık",
+      "Yandan ayrık",
+      "Kendi saçını getirir"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory"
+   ],
+   "reactionTags": [
+    "Yok",
+    "Hassas saç derisi",
+    "Saç derisi kaşıntısı",
+    "Baş ağrısı",
+    "Saç derisinde sivilce",
+    "Çok sıkı"
+   ],
+   "aftercareTags": [
+    "Saten boneyle uyumak",
+    "Saç derisini yağlamak",
+    "Kaşımamak",
+    "2 hafta sonra nazik yıkama",
+    "En geç 8 haftada çıkarmak",
+    "4–6 hafta sonra retwist"
+   ]
+  },
+  {
+   "id": "injectables",
+   "name": "Estetik enjeksiyon uzmanı",
+   "plural": "estetik enjeksiyon uzmanları",
+   "categories": [
+    {
+     "key": "toxin",
+     "name": "Kırışıklık karşıtı uygulamalar"
+    },
+    {
+     "key": "fillers",
+     "name": "Dolgular"
+    },
+    {
+     "key": "skinBoosters",
+     "name": "Skin booster"
+    },
+    {
+     "key": "review",
+     "name": "Ön görüşme ve kontrol"
+    }
+   ],
+   "tags": [
+    {
+     "key": "injectables.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.regular",
+     "name": "Düzenli Müşteri",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "injectables.sensitiveSkin",
+     "name": "Hassas Cilt",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "injectables.firstVisit",
+     "name": "İlk Ziyaret",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.reviewDue",
+     "name": "Kontrol Zamanı",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "injectables.event",
+     "name": "Etkinlik Öncesi",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "injectables.areas",
+     "name": "Uygulanan bölgeler",
+     "on": true,
+     "tags": [
+      "Alın",
+      "Kaş arası",
+      "Kaz ayağı",
+      "Dudaklar",
+      "Elmacık",
+      "Çene",
+      "Çene hattı",
+      "Göz altı",
+      "Gülme çizgileri",
+      "Boyun",
+      "Eller"
+     ]
+    },
+    {
+     "key": "injectables.product",
+     "name": "Ürün ve lot",
+     "on": true,
+     "tags": []
+    },
+    {
+     "key": "injectables.amount",
+     "name": "Kullanılan miktar",
+     "on": true,
+     "tags": [
+      "0,5 ml",
+      "1 ml",
+      "1,5 ml",
+      "2 ml",
+      "Ünite notlarda"
+     ]
+    },
+    {
+     "key": "injectables.technique",
+     "name": "Teknik",
+     "on": true,
+     "tags": [
+      "İğne",
+      "Kanül",
+      "Mikro damlacık",
+      "Lineer teknik",
+      "Bolus",
+      "Yelpaze tekniği"
+     ]
+    },
+    {
+     "key": "injectables.numbing",
+     "name": "Uyuşturma",
+     "on": false,
+     "tags": [
+      "Topikal krem",
+      "Buz",
+      "Yok",
+      "Ürünün içinde"
+     ]
+    },
+    {
+     "key": "injectables.photos",
+     "name": "Fotoğraflar",
+     "on": true,
+     "tags": [
+      "Önden",
+      "Sol taraf",
+      "Sağ taraf",
+      "Gülümserken",
+      "Mimiksiz",
+      "Kaş çatarken"
+     ]
+    },
+    {
+     "key": "injectables.review",
+     "name": "Kontrol",
+     "on": true,
+     "tags": [
+      "2 hafta",
+      "4 hafta",
+      "Rötuş yapıldı",
+      "Rötuş yok",
+      "3 ay sonra tekrar",
+      "6 ay sonra tekrar"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Yok",
+    "Kızarıklık",
+    "Şişlik",
+    "Morarma",
+    "Hassasiyet",
+    "Küçük kabarıklıklar",
+    "Baş ağrısı"
+   ],
+   "aftercareTags": [
+    "24 saat masaj yok",
+    "24 saat spor yok",
+    "12 saat makyaj yok",
+    "4 saat dik durmak",
+    "Soğuk kompres",
+    "24 saat alkol yok",
+    "2 hafta sonra kontrol"
+   ]
+  },
+  {
+   "id": "footcare",
+   "name": "Ayak bakım uzmanı",
+   "plural": "ayak bakım uzmanları",
+   "categories": [
+    {
+     "key": "footCare",
+     "name": "Ayak bakımı"
+    },
+    {
+     "key": "nails",
+     "name": "Tırnaklar"
+    }
+   ],
+   "tags": [
+    {
+     "key": "footcare.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.regular",
+     "name": "Düzenli Müşteri",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "footcare.sensitiveFeet",
+     "name": "Hassas Ayaklar",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "footcare.firstVisit",
+     "name": "İlk Ziyaret",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.runner",
+     "name": "Koşucu",
+     "color": "sand",
+     "selected": false
+    },
+    {
+     "key": "footcare.homeVisit",
+     "name": "Ev Ziyareti",
+     "color": "peach",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "footcare.nails",
+     "name": "Tırnaklar",
+     "on": true,
+     "tags": [
+      "Kalın",
+      "Kırılgan",
+      "Batık",
+      "Kıvrık",
+      "Renk değişmiş",
+      "Kısa",
+      "Uzun",
+      "Tırnak teli takılı"
+     ]
+    },
+    {
+     "key": "footcare.skin",
+     "name": "Cilt",
+     "on": true,
+     "tags": [
+      "Nasır",
+      "Göz nasırı",
+      "Topuk çatlakları",
+      "Kuru",
+      "Terli",
+      "Su toplaması",
+      "Yumuşak"
+     ]
+    },
+    {
+     "key": "footcare.done",
+     "name": "Yapılanlar",
+     "on": true,
+     "tags": [
+      "Tırnaklar kesildi",
+      "Tırnaklar törpülendi",
+      "Nasır inceltildi",
+      "Göz nasırı inceltildi",
+      "Batık köşe kurtarıldı",
+      "Tırnak teli takıldı",
+      "Tırnak onarıldı",
+      "Nemlendirildi"
+     ]
+    },
+    {
+     "key": "footcare.tools",
+     "name": "Aletler ve ürünler",
+     "on": false,
+     "tags": [
+      "Steril set",
+      "Tek kullanımlık bıçak",
+      "Frez ucu",
+      "Üre kremi",
+      "Antiseptik",
+      "Gazlı bez"
+     ]
+    },
+    {
+     "key": "footcare.footwear",
+     "name": "Ayakkabı",
+     "on": false,
+     "tags": [
+      "Dar ayakkabı",
+      "Topuklu ayakkabı",
+      "Spor ayakkabı",
+      "Sandalet",
+      "Tabanlık"
+     ]
+    },
+    {
+     "key": "footcare.nextSteps",
+     "name": "Sonraki adımlar",
+     "on": true,
+     "tags": [
+      "4 hafta sonra tekrar",
+      "6 hafta sonra tekrar",
+      "Evde bakım",
+      "Doktora yönlendirildi"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Yok",
+    "Hassasiyet",
+    "Küçük kesik",
+    "Kanama",
+    "Kızarıklık",
+    "Rahatsızlık"
+   ],
+   "aftercareTags": [
+    "Bugün ıslatmamak",
+    "Açık ayakkabı giymek",
+    "Her gün nemlendirmek",
+    "Tırnakları düz kesmek",
+    "Çorapları her gün değiştirmek",
+    "4–6 hafta sonra tekrar gelmek"
+   ]
+  },
+  {
    "id": "other",
    "name": "Diğer",
    "plural": "uzmanlar",
-   "serviceCategory": "Hizmetler",
+   "categories": [
+    {
+     "key": "services",
+     "name": "Hizmetler"
+    }
+   ],
    "tags": [
     {
      "key": "other.vip",
@@ -1663,7 +2442,7 @@
      "tags": [
       "Kontrol randevusu",
       "Evde bakım",
-      "Doktora görünmek"
+      "Doktora yönlendirildi"
      ]
     }
    ],

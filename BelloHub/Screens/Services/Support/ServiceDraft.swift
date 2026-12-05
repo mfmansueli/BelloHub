@@ -28,6 +28,9 @@ struct ServiceDraft: Equatable, Sendable {
     var hasProcessing = false
     var processingMinutes = 20
     var processingStartMinutes = 20
+    /// D183: the choices inside the service, in her order. Empty for a plain service.
+    var options: [ServiceOption] = []
+    var optionChoice = OptionChoice.one
 
     /// A new service with the defaults the setup uses.
     init() {}
@@ -49,6 +52,8 @@ struct ServiceDraft: Equatable, Sendable {
         patchTestHoursBefore = service.patchTestHoursBefore
         contraindications = service.contraindications
         isActive = service.isActive
+        options = ServiceOptionRules.options(of: service)
+        optionChoice = ServiceOptionRules.choice(of: service)
         let timing = service.visitTiming
         prepMinutes = timing.prepMinutes
         cleanupMinutes = timing.cleanupMinutes

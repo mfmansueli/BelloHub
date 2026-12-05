@@ -6,7 +6,20 @@
    "id": "esthetician",
    "name": "Esteticista",
    "plural": "esteticistas",
-   "serviceCategory": "Facial",
+   "categories": [
+    {
+     "key": "face",
+     "name": "Facial"
+    },
+    {
+     "key": "body",
+     "name": "Corporal"
+    },
+    {
+     "key": "hairRemoval",
+     "name": "Depilación"
+    }
+   ],
    "tags": [
     {
      "key": "esthetician.vip",
@@ -208,9 +221,26 @@
   },
   {
    "id": "hair",
-   "name": "Peluquería",
-   "plural": "profesionales de la peluquería",
-   "serviceCategory": "Peluquería",
+   "name": "Peluquera(o)",
+   "plural": "peluqueras(os)",
+   "categories": [
+    {
+     "key": "cut",
+     "name": "Corte"
+    },
+    {
+     "key": "color",
+     "name": "Color"
+    },
+    {
+     "key": "treatment",
+     "name": "Tratamientos"
+    },
+    {
+     "key": "styling",
+     "name": "Secado y peinado"
+    }
+   ],
    "tags": [
     {
      "key": "hair.vip",
@@ -430,9 +460,18 @@
   },
   {
    "id": "lash",
-   "name": "Pestañas y cejas",
+   "name": "Especialista en pestañas y cejas",
    "plural": "especialistas en pestañas y cejas",
-   "serviceCategory": "Pestañas",
+   "categories": [
+    {
+     "key": "lashes",
+     "name": "Pestañas"
+    },
+    {
+     "key": "brows",
+     "name": "Cejas"
+    }
+   ],
    "tags": [
     {
      "key": "lash.vip",
@@ -642,9 +681,18 @@
   },
   {
    "id": "nail",
-   "name": "Manicura",
+   "name": "Manicurista",
    "plural": "manicuristas",
-   "serviceCategory": "Uñas",
+   "categories": [
+    {
+     "key": "handsFeet",
+     "name": "Manos y pies"
+    },
+    {
+     "key": "extensions",
+     "name": "Extensiones"
+    }
+   ],
    "tags": [
     {
      "key": "nail.vip",
@@ -829,9 +877,22 @@
   },
   {
    "id": "makeup",
-   "name": "Maquillaje",
-   "plural": "maquilladores",
-   "serviceCategory": "Maquillaje",
+   "name": "Maquilladora(or)",
+   "plural": "maquilladoras(es)",
+   "categories": [
+    {
+     "key": "makeup",
+     "name": "Maquillaje"
+    },
+    {
+     "key": "bridal",
+     "name": "Novias y fiestas"
+    },
+    {
+     "key": "lessons",
+     "name": "Clases"
+    }
+   ],
    "tags": [
     {
      "key": "makeup.vip",
@@ -1013,9 +1074,18 @@
   },
   {
    "id": "tattoo",
-   "name": "Micropigmentación y tatuaje",
-   "plural": "micropigmentadores y tatuadores",
-   "serviceCategory": "Micropigmentación y tatuaje",
+   "name": "Micropigmentadora(or) y tatuadora(or)",
+   "plural": "micropigmentadoras(es) y tatuadoras(es)",
+   "categories": [
+    {
+     "key": "pmu",
+     "name": "Micropigmentación"
+    },
+    {
+     "key": "tattoo",
+     "name": "Tatuaje"
+    }
+   ],
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1222,9 +1292,18 @@
   },
   {
    "id": "barber",
-   "name": "Barbería",
-   "plural": "barberos",
-   "serviceCategory": "Barbería",
+   "name": "Barbero(a)",
+   "plural": "barberos(as)",
+   "categories": [
+    {
+     "key": "hair",
+     "name": "Pelo"
+    },
+    {
+     "key": "beard",
+     "name": "Barba"
+    }
+   ],
    "tags": [
     {
      "key": "barber.vip",
@@ -1411,7 +1490,20 @@
    "id": "massage",
    "name": "Masajista",
    "plural": "masajistas",
-   "serviceCategory": "Masaje",
+   "categories": [
+    {
+     "key": "relaxing",
+     "name": "Relajantes"
+    },
+    {
+     "key": "therapeutic",
+     "name": "Terapéuticos"
+    },
+    {
+     "key": "drainage",
+     "name": "Drenaje"
+    }
+   ],
    "tags": [
     {
      "key": "massage.vip",
@@ -1615,10 +1707,697 @@
    ]
   },
   {
+   "id": "waxing",
+   "name": "Depiladora(or)",
+   "plural": "depiladoras(es)",
+   "categories": [
+    {
+     "key": "waxing",
+     "name": "Depilación con cera"
+    },
+    {
+     "key": "laser",
+     "name": "Láser"
+    }
+   ],
+   "tags": [
+    {
+     "key": "waxing.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.regular",
+     "name": "Habitual",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "waxing.sensitiveSkin",
+     "name": "Piel sensible",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "waxing.firstVisit",
+     "name": "Primera visita",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.ingrownProne",
+     "name": "Pelos encarnados",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "waxing.laserClient",
+     "name": "Cliente de láser",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "waxing.areas",
+     "name": "Zonas",
+     "on": true,
+     "tags": [
+      "Labio superior",
+      "Mentón",
+      "Cejas",
+      "Axilas",
+      "Brazos",
+      "Medias piernas",
+      "Piernas enteras",
+      "Ingles",
+      "Ingles brasileñas",
+      "Ingles integrales",
+      "Espalda",
+      "Línea del ombligo"
+     ]
+    },
+    {
+     "key": "waxing.method",
+     "name": "Método",
+     "on": true,
+     "tags": [
+      "Cera caliente",
+      "Cera con bandas",
+      "Cera roll-on",
+      "Azúcar",
+      "Hilo",
+      "Láser"
+     ]
+    },
+    {
+     "key": "waxing.skin",
+     "name": "Piel y vello",
+     "on": true,
+     "tags": [
+      "Vello fino",
+      "Vello grueso",
+      "Vello oscuro",
+      "Vello claro",
+      "Piel sensible",
+      "Piel seca",
+      "Pelos encarnados",
+      "Piel bronceada"
+     ]
+    },
+    {
+     "key": "waxing.regrowth",
+     "name": "Crecimiento del vello",
+     "on": true,
+     "tags": [
+      "Menos de 2 semanas",
+      "2–3 semanas",
+      "3–4 semanas",
+      "Más de 4 semanas",
+      "Irregular",
+      "Uniforme"
+     ]
+    },
+    {
+     "key": "waxing.laserSettings",
+     "name": "Parámetros del láser",
+     "on": false,
+     "tags": [
+      "Fototipo I–II",
+      "Fototipo III–IV",
+      "Fototipo V–VI",
+      "Sesión 1",
+      "Sesión 2",
+      "Sesión 3",
+      "Sesión 4 o más",
+      "Prueba previa hecha"
+     ]
+    },
+    {
+     "key": "waxing.result",
+     "name": "Resultado",
+     "on": true,
+     "tags": [
+      "Piel suave",
+      "Quedan algunos pelos",
+      "Repaso con pinzas",
+      "Enrojecimiento",
+      "Le gustó el resultado"
+     ]
+    },
+    {
+     "key": "waxing.preferences",
+     "name": "Preferencias",
+     "on": false,
+     "tags": [
+      "Rápido y en silencio",
+      "Le gusta charlar",
+      "Sin perfume",
+      "Prefiere azúcar",
+      "Crema anestésica"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Ninguna",
+    "Enrojecimiento",
+    "Granitos",
+    "Pelos encarnados",
+    "Piel levantada",
+    "Hematomas",
+    "Picor"
+   ],
+   "aftercareTags": [
+    "Sin baño caliente 24 h",
+    "Sin sol 48 h",
+    "Sin gimnasio 24 h",
+    "Ropa holgada",
+    "Exfolia a partir de 48 h",
+    "Hidrata a diario",
+    "Nueva cita en 4 semanas"
+   ]
+  },
+  {
+   "id": "braids",
+   "name": "Trenzadora(or)",
+   "plural": "trenzadoras(es)",
+   "categories": [
+    {
+     "key": "braids",
+     "name": "Trenzas"
+    },
+    {
+     "key": "locs",
+     "name": "Locs"
+    },
+    {
+     "key": "maintenance",
+     "name": "Mantenimiento"
+    }
+   ],
+   "tags": [
+    {
+     "key": "braids.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.regular",
+     "name": "Habitual",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "braids.tenderScalp",
+     "name": "Cuero cabelludo sensible",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "braids.firstVisit",
+     "name": "Primera visita",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.locs",
+     "name": "Lleva locs",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "braids.kids",
+     "name": "Infantil",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "braids.style",
+     "name": "Estilo",
+     "on": true,
+     "tags": [
+      "Knotless",
+      "Box braids",
+      "Cornrows",
+      "Fulani",
+      "Goddess",
+      "Twists",
+      "Faux locs",
+      "Starter locs",
+      "Retwist",
+      "Crochet"
+     ]
+    },
+    {
+     "key": "braids.size",
+     "name": "Grosor",
+     "on": true,
+     "tags": [
+      "Micro",
+      "Finas",
+      "Medianas",
+      "Gruesas",
+      "Jumbo"
+     ]
+    },
+    {
+     "key": "braids.length",
+     "name": "Largo",
+     "on": true,
+     "tags": [
+      "Hombros",
+      "Altura del sujetador",
+      "Media espalda",
+      "Cintura",
+      "Cadera",
+      "Rodilla"
+     ]
+    },
+    {
+     "key": "braids.hairUsed",
+     "name": "Pelo utilizado",
+     "on": true,
+     "tags": [
+      "Pre-estirado",
+      "Pelo humano",
+      "Sintético",
+      "Su propio pelo",
+      "3 paquetes",
+      "5 paquetes",
+      "7 paquetes",
+      "Color 1B",
+      "Color 27",
+      "Color 30",
+      "Color 613"
+     ]
+    },
+    {
+     "key": "braids.naturalHair",
+     "name": "Pelo natural",
+     "on": true,
+     "tags": [
+      "Tipo 3",
+      "Tipo 4",
+      "Fino",
+      "Grueso",
+      "Con alisado químico",
+      "Natural",
+      "Corto",
+      "Largo",
+      "Puntas secas"
+     ]
+    },
+    {
+     "key": "braids.tension",
+     "name": "Tensión y contorno",
+     "on": true,
+     "tags": [
+      "Tensión suave",
+      "Tensión normal",
+      "Contorno libre",
+      "Contorno frágil",
+      "Nada tirante en el contorno"
+     ]
+    },
+    {
+     "key": "braids.preferences",
+     "name": "Preferencias",
+     "on": false,
+     "tags": [
+      "Puntas rizadas",
+      "Puntas selladas",
+      "Cuentas",
+      "Anillas",
+      "Raya al medio",
+      "Raya al lado",
+      "Trae su propio pelo"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory"
+   ],
+   "reactionTags": [
+    "Ninguna",
+    "Cuero cabelludo dolorido",
+    "Picor en el cuero cabelludo",
+    "Dolor de cabeza",
+    "Granitos en el cuero cabelludo",
+    "Demasiado tirante"
+   ],
+   "aftercareTags": [
+    "Duerme con pañuelo de satén",
+    "Aceite en el cuero cabelludo",
+    "No te rasques",
+    "Lavado suave a las 2 semanas",
+    "Quítalas antes de 8 semanas",
+    "Retwist en 4–6 semanas"
+   ]
+  },
+  {
+   "id": "injectables",
+   "name": "Especialista en inyectables",
+   "plural": "especialistas en inyectables",
+   "categories": [
+    {
+     "key": "toxin",
+     "name": "Antiarrugas"
+    },
+    {
+     "key": "fillers",
+     "name": "Rellenos"
+    },
+    {
+     "key": "skinBoosters",
+     "name": "Skinboosters"
+    },
+    {
+     "key": "review",
+     "name": "Valoraciones y revisiones"
+    }
+   ],
+   "tags": [
+    {
+     "key": "injectables.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.regular",
+     "name": "Habitual",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "injectables.sensitiveSkin",
+     "name": "Piel sensible",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "injectables.firstVisit",
+     "name": "Primera visita",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.reviewDue",
+     "name": "Revisión pendiente",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "injectables.event",
+     "name": "Antes de un evento",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "injectables.areas",
+     "name": "Zonas tratadas",
+     "on": true,
+     "tags": [
+      "Frente",
+      "Entrecejo",
+      "Patas de gallo",
+      "Labios",
+      "Pómulos",
+      "Mentón",
+      "Línea mandibular",
+      "Ojeras",
+      "Surcos nasogenianos",
+      "Cuello",
+      "Manos"
+     ]
+    },
+    {
+     "key": "injectables.product",
+     "name": "Producto y lote",
+     "on": true,
+     "tags": []
+    },
+    {
+     "key": "injectables.amount",
+     "name": "Cantidad usada",
+     "on": true,
+     "tags": [
+      "0,5 ml",
+      "1 ml",
+      "1,5 ml",
+      "2 ml",
+      "Unidades en las notas"
+     ]
+    },
+    {
+     "key": "injectables.technique",
+     "name": "Técnica",
+     "on": true,
+     "tags": [
+      "Aguja",
+      "Cánula",
+      "Microgotas",
+      "Retroinyección lineal",
+      "Bolo",
+      "Abanico"
+     ]
+    },
+    {
+     "key": "injectables.numbing",
+     "name": "Anestesia",
+     "on": false,
+     "tags": [
+      "Crema anestésica",
+      "Hielo",
+      "Ninguna",
+      "Incluida en el producto"
+     ]
+    },
+    {
+     "key": "injectables.photos",
+     "name": "Fotos",
+     "on": true,
+     "tags": [
+      "Frontal",
+      "Lado izquierdo",
+      "Lado derecho",
+      "Sonriendo",
+      "En reposo",
+      "Frunciendo el ceño"
+     ]
+    },
+    {
+     "key": "injectables.review",
+     "name": "Revisión",
+     "on": true,
+     "tags": [
+      "2 semanas",
+      "4 semanas",
+      "Retoque hecho",
+      "Sin retoque",
+      "Próxima en 3 meses",
+      "Próxima en 6 meses"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Ninguna",
+    "Enrojecimiento",
+    "Hinchazón",
+    "Hematomas",
+    "Sensibilidad",
+    "Bultitos",
+    "Dolor de cabeza"
+   ],
+   "aftercareTags": [
+    "Sin masajes 24 h",
+    "Sin gimnasio 24 h",
+    "Sin maquillaje 12 h",
+    "No te tumbes en 4 h",
+    "Frío local",
+    "Sin alcohol 24 h",
+    "Revisión en 2 semanas"
+   ]
+  },
+  {
+   "id": "footcare",
+   "name": "Especialista en cuidado de pies",
+   "plural": "especialistas en cuidado de pies",
+   "categories": [
+    {
+     "key": "footCare",
+     "name": "Cuidado de pies"
+    },
+    {
+     "key": "nails",
+     "name": "Uñas"
+    }
+   ],
+   "tags": [
+    {
+     "key": "footcare.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.regular",
+     "name": "Habitual",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "footcare.sensitiveFeet",
+     "name": "Pies sensibles",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "footcare.firstVisit",
+     "name": "Primera visita",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.runner",
+     "name": "Hace running",
+     "color": "sand",
+     "selected": false
+    },
+    {
+     "key": "footcare.homeVisit",
+     "name": "A domicilio",
+     "color": "peach",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "footcare.nails",
+     "name": "Uñas",
+     "on": true,
+     "tags": [
+      "Gruesas",
+      "Quebradizas",
+      "Encarnadas",
+      "Curvadas",
+      "Color alterado",
+      "Cortas",
+      "Largas",
+      "Ortonixia colocada"
+     ]
+    },
+    {
+     "key": "footcare.skin",
+     "name": "Piel",
+     "on": true,
+     "tags": [
+      "Durezas",
+      "Callos",
+      "Talones agrietados",
+      "Seca",
+      "Sudoración",
+      "Ampollas",
+      "Suave"
+     ]
+    },
+    {
+     "key": "footcare.done",
+     "name": "Qué se hizo",
+     "on": true,
+     "tags": [
+      "Uñas cortadas",
+      "Uñas limadas",
+      "Durezas rebajadas",
+      "Callos rebajados",
+      "Esquina encarnada liberada",
+      "Ortonixia puesta",
+      "Uña reconstruida",
+      "Hidratación"
+     ]
+    },
+    {
+     "key": "footcare.tools",
+     "name": "Instrumental y productos",
+     "on": false,
+     "tags": [
+      "Kit esterilizado",
+      "Hoja desechable",
+      "Fresa",
+      "Crema de urea",
+      "Antiséptico",
+      "Gasa"
+     ]
+    },
+    {
+     "key": "footcare.footwear",
+     "name": "Calzado",
+     "on": false,
+     "tags": [
+      "Zapato estrecho",
+      "Tacón alto",
+      "Zapatillas deportivas",
+      "Sandalias",
+      "Plantillas"
+     ]
+    },
+    {
+     "key": "footcare.nextSteps",
+     "name": "Próximos pasos",
+     "on": true,
+     "tags": [
+      "Volver en 4 semanas",
+      "Volver en 6 semanas",
+      "Cuidados en casa",
+      "Derivación al médico"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Ninguna",
+    "Sensibilidad",
+    "Pequeño corte",
+    "Sangrado",
+    "Enrojecimiento",
+    "Molestia"
+   ],
+   "aftercareTags": [
+    "Mantén los pies secos hoy",
+    "Calzado abierto",
+    "Hidrata a diario",
+    "Corta las uñas rectas",
+    "Calcetines limpios a diario",
+    "Vuelve en 4–6 semanas"
+   ]
+  },
+  {
    "id": "other",
    "name": "Otra",
    "plural": "profesionales",
-   "serviceCategory": "Servicios",
+   "categories": [
+    {
+     "key": "services",
+     "name": "Servicios"
+    }
+   ],
    "tags": [
     {
      "key": "other.vip",
@@ -1663,7 +2442,7 @@
      "tags": [
       "Visita de seguimiento",
       "Cuidados en casa",
-      "Consultar con un médico"
+      "Derivación al médico"
      ]
     }
    ],

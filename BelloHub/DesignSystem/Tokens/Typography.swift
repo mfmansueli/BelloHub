@@ -51,16 +51,11 @@ enum Typography {
     /// Tracking for Fraunces at display sizes, as a fraction of the font size (-0.015 em).
     static let displayTracking: CGFloat = -0.015
 
-    // MARK: System controls (measuring only)
+    // MARK: Segmented choice
 
-    /// The words of the system segmented control as iOS 26 draws them: San Francisco 13 pt, medium in the chosen
-    /// segment and regular (narrower) in the others, at every text size, because the control does not follow Dynamic
-    /// Type (measured against `UISegmentedControl` in `SegmentedChoiceRowTests`). Only `SegmentFitLayout` uses it,
-    /// to measure whether a word fits its segment; it never draws text, so it stays outside the type scale.
-    static let systemSegmentLabel = Font.system(size: 13, weight: .medium)
-    /// The same words drawn by `SegmentGrid`, the segments' second form, so both forms read alike (D139c): San
-    /// Francisco 13 pt at the default size, regular and medium when chosen, following Dynamic Type up to the size the
-    /// row allows (the system font, so Bold Text bolds it by itself).
+    /// The words of `SegmentGrid`, the app's one segmented control (D139c, D187): San Francisco 13 pt at the default
+    /// size, regular and medium when chosen, following Dynamic Type up to the size the row allows (the system font, so
+    /// Bold Text bolds it by itself).
     static let segmentLabel = Font.system(.footnote)
     static let segmentLabelChosen = Font.system(.footnote, weight: .medium)
 

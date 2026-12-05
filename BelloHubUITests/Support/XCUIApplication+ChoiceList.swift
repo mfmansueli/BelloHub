@@ -50,23 +50,14 @@ extension XCUIApplication {
         return field
     }
 
-    /// Picks a segment of a segmented choice (`SegmentedChoiceRow`, rule 3 of D108) by its position: the system draws
-    /// the segments and does not pass them identifiers. In a long language the same choice may be the segment grid or
-    /// the menu row (SEG-1, SEG-2): `chooseSegment` picks it there.
+    /// Picks an option of a segmented choice (`SegmentedChoiceRow`, rule 3 of D108) by its position, in the grid or
+    /// the menu row (`chooseSegment`).
     @MainActor
     func selectSegment(_ index: Int, in identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        if let form = segmentedChoiceForm(identifier, timeout: 10), form != .segments {
-            dismissKeyboard()
-            chooseSegment(identifier, index: index, file: file, line: line)
-            return
-        }
-        let control = segmentedControls[identifier].firstMatch
-        XCTAssertTrue(control.waitToExist(timeout: 10), "no segmented \(identifier)", file: file, line: line)
+        let form = segmentedChoiceForm(identifier, timeout: 10)
+        XCTAssertNotNil(form, "no segmented \(identifier)", file: file, line: line)
         dismissKeyboard()
-        scrollAboveBottomBar(control)
-        let segment = control.buttons.element(boundBy: index)
-        segment.tap()
-        XCTAssertTrue(segment.isSelected, "segment \(index) of \(identifier) not chosen", file: file, line: line)
+        chooseSegment(identifier, index: index, file: file, line: line)
     }
 
     /// A row of the open choice list, scrolled into view (a list builds only the rows near the screen). It scrolls

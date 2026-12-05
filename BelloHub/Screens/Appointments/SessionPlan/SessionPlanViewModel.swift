@@ -172,6 +172,13 @@ final class SessionPlanViewModel {
     // MARK: - Editing
 
     func selectService(_ id: UUID?) {
+        // A package fills in its service, sessions and interval (D184); she can still change them.
+        if let terms = services.first(where: { $0.id == id }).flatMap(PackageRules.planTerms(of:)) {
+            draft.serviceID = terms.serviceID
+            setTotalSessions(terms.sessions)
+            setIntervalWeeks(terms.intervalWeeks)
+            return
+        }
         draft.serviceID = id
         // Her own interval for this service, when the service has one; the app never proposes one of its own.
         if isNew, !intervalChosen, let weeks = selectedService?.followUpWeeks,

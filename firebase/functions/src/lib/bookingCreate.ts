@@ -14,7 +14,7 @@ import { tokenHash, withNewTokenHash } from './bookingAccess.js';
 import { bookingAttemptId, writeAttempt } from './bookingAttempts.js';
 import { sendBookingEmail } from './bookingEmails.js';
 import type { OfferInput } from './calendar.js';
-import { bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from './calendar.js';
+import { bookedOffer, bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from './calendar.js';
 import { noShowState, withEmailHash, writeContact, writeRegistration } from './contacts.js';
 import { sha256Hex } from './crypto.js';
 import type { BookingAttemptDoc, BookingDoc, ContactDoc, IdempotencyDoc, WaitlistDoc } from './docs.js';
@@ -131,6 +131,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     JSON.stringify([
       request.offer.serviceId,
       [...(request.offer.addOnIds ?? [])].sort(),
+      // D183: only with options, so a key made before options keeps its fingerprint.
+      ...((request.offer.optionIds ?? []).length > 0 ? [['options', ...[...(request.offer.optionIds ?? [])].sort()]] : []),
       request.offer.guests ?? 0,
       request.startsAt,
       request.client.phone,
@@ -279,6 +281,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       serviceId: offer.serviceId,
       serviceName: offer.serviceName,
       durationMinutes: offer.durationMinutes,
+      // D183, D184: the options (with the minutes and price she published) and a package's terms, never the client's.
+      ...bookedOffer(offer),
       // D56: the shape of the visit is kept with it, so editing the service later never moves what is booked.
       ...timingFields(offer.timing),
       addOns: offer.addOns,

@@ -57,11 +57,11 @@ enum OnboardingServiceMigration {
         changed.selectedServiceKeys = []
         for earlier in chosen.union(draft.serviceMinutes.keys).union(draft.servicePrices.keys).sorted() {
             guard let profession = catalog.services.profession(of: earlier), draft.professions.contains(profession),
-                  let category = catalog.professions.entry(for: profession)?.serviceCategory else { continue }
+                  let categories = catalog.professions.entry(for: profession)?.categories else { continue }
             let key = todaysKey(earlier, in: draft, catalog: catalog)
             let offered = menu.service(key)
             let source = offered
-                ?? catalog.services.earlierService(key, region: draft.regionCode, category: category)
+                ?? catalog.services.earlierService(key, region: draft.regionCode, categories: categories)
             guard let source, offered != nil || chosen.contains(earlier) else { continue }
             var service = DraftService(source)
             // The time beside a service she had chosen is the one she agreed to, whatever her country suggests now.

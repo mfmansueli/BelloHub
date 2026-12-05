@@ -12,7 +12,7 @@ Bello Hub is an **iPhone app for independent beauty and aesthetic-health profess
 
 Non-negotiables (full list in `01-PRODUCT.md`):
 
-1. **No financial operations**: no payments, deposits, invoices, commissions, revenue, packages with prices. Service prices are optional information only. (The only money in the system is the professional's own Bello Hub subscription through StoreKit.)
+1. **No financial operations**: no payments, deposits, invoices, commissions, revenue or balance of paid sessions. Service prices are optional information only. A package (D184) may show a price as information, like a service; nothing is charged and no paid sessions are counted. (The only money in the system is the professional's own Bello Hub subscription through StoreKit.)
 2. **The professional uses an iPhone only.** Her clients can use **any device** (a web page). There is no Android, iPad, Mac or Windows app and no web app for the professional in v1.
 3. **Client health data is private by construction**: the clinical record lives **on the iPhone and in the professional's own iCloud**. Our servers hold only the minimum operational data (see `06-PRIVACY-SECURITY.md`). The client's health form is **sealed in her browser** with the professional's public key; our server can never read it.
 4. **AI runs on the device** (Apple Intelligence / on-device models). It always passes through the professional's review and never diagnoses.

@@ -4,12 +4,13 @@
 //
 
 /// The services suggested for a set of professions in one country: a section per profession, in the order she chose
-/// them. When two sections have a service of the same name (hair and barber both cut hair), the one with a shared
-/// wording takes it, because two of her services never have the same name.
+/// them, with the profession's ready-made categories. When two sections have a service of the same name (hair and
+/// barber both cut hair), the one with a shared wording takes it, because two of her services never have the same name.
 struct ServiceMenu: Equatable, Sendable {
     struct Section: Equatable, Sendable {
         let profession: ProfessionID
         let title: String
+        let categories: [ServiceCategorySuggestion]
         let services: [SuggestedService]
     }
 
@@ -19,14 +20,16 @@ struct ServiceMenu: Equatable, Sendable {
         let plain = professions.compactMap { profession -> Section? in
             guard let entry = catalog.professions.entry(for: profession) else { return nil }
             let services = catalog.services.services(
-                for: profession, region: regionCode, category: entry.serviceCategory
+                for: profession, region: regionCode, categories: entry.categories
             )
-            return Section(profession: profession, title: entry.name, services: services)
+            return Section(
+                profession: profession, title: entry.name, categories: entry.categories, services: services
+            )
         }
         let uses = Dictionary(grouping: plain.flatMap(\.services), by: { OnboardingRules.comparisonKey($0.name) })
         sections = plain.map { section in
             Section(
-                profession: section.profession, title: section.title,
+                profession: section.profession, title: section.title, categories: section.categories,
                 services: section.services.map { service in
                     guard (uses[OnboardingRules.comparisonKey(service.name)]?.count ?? 0) > 1,
                           let shared = catalog.services.sharedName(of: service.key) else { return service }

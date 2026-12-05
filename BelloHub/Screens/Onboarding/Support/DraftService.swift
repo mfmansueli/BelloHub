@@ -15,10 +15,15 @@ struct DraftService: Identifiable, Equatable, Codable, Sendable {
     var followUpWeeks: Int?
     var remindsPhotos: Bool
     var sharesAftercare: Bool
+    /// The options it starts with (areas, lengths, session lengths); nil for a plain service (D183).
+    var options: [DraftOption]?
+    /// One option or one or more; nil reads as one.
+    var optionChoice: OptionChoice?
 
     init(
         id: UUID = UUID(), name: String = "", category: String = "", priceAmount: Decimal? = nil, minutes: Int = 60,
-        followUpWeeks: Int? = 4, remindsPhotos: Bool = true, sharesAftercare: Bool = true
+        followUpWeeks: Int? = 4, remindsPhotos: Bool = true, sharesAftercare: Bool = true,
+        options: [DraftOption]? = nil, optionChoice: OptionChoice? = nil
     ) {
         self.id = id
         self.name = name
@@ -28,14 +33,18 @@ struct DraftService: Identifiable, Equatable, Codable, Sendable {
         self.followUpWeeks = followUpWeeks
         self.remindsPhotos = remindsPhotos
         self.sharesAftercare = sharesAftercare
+        self.options = options
+        self.optionChoice = optionChoice
     }
 
-    /// A suggestion's values. Its price is hers to type and its aftercare starts off. The id is not kept: the saved
-    /// service gets its own (`OnboardingBuilder`).
+    /// A suggestion's values, with its options. Its price is hers to type and its aftercare starts off. The id is not
+    /// kept: the saved service gets its own (`OnboardingBuilder`).
     init(_ suggestion: SuggestedService, id: UUID = DraftService.suggestionID) {
+        let options = suggestion.options.map { DraftOption(name: $0.name, minutes: $0.minutes) }
         self.init(
             id: id, name: suggestion.name, category: suggestion.category, minutes: suggestion.minutes,
-            followUpWeeks: suggestion.followUpWeeks, remindsPhotos: suggestion.photos, sharesAftercare: false
+            followUpWeeks: suggestion.followUpWeeks, remindsPhotos: suggestion.photos, sharesAftercare: false,
+            options: options.isEmpty ? nil : options, optionChoice: options.isEmpty ? nil : suggestion.optionChoice
         )
     }
 

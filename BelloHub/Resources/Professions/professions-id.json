@@ -6,7 +6,20 @@
    "id": "esthetician",
    "name": "Estetisi",
    "plural": "estetisi",
-   "serviceCategory": "Perawatan Wajah",
+   "categories": [
+    {
+     "key": "face",
+     "name": "Wajah"
+    },
+    {
+     "key": "body",
+     "name": "Tubuh"
+    },
+    {
+     "key": "hairRemoval",
+     "name": "Penghilangan bulu"
+    }
+   ],
    "tags": [
     {
      "key": "esthetician.vip",
@@ -210,7 +223,24 @@
    "id": "hair",
    "name": "Penata rambut",
    "plural": "penata rambut",
-   "serviceCategory": "Rambut",
+   "categories": [
+    {
+     "key": "cut",
+     "name": "Potong"
+    },
+    {
+     "key": "color",
+     "name": "Warna"
+    },
+    {
+     "key": "treatment",
+     "name": "Perawatan"
+    },
+    {
+     "key": "styling",
+     "name": "Blow dan penataan"
+    }
+   ],
    "tags": [
     {
      "key": "hair.vip",
@@ -430,9 +460,18 @@
   },
   {
    "id": "lash",
-   "name": "Lash artist",
-   "plural": "lash artist",
-   "serviceCategory": "Bulu Mata",
+   "name": "Lash dan brow artist",
+   "plural": "lash dan brow artist",
+   "categories": [
+    {
+     "key": "lashes",
+     "name": "Bulu mata"
+    },
+    {
+     "key": "brows",
+     "name": "Alis"
+    }
+   ],
    "tags": [
     {
      "key": "lash.vip",
@@ -644,7 +683,16 @@
    "id": "nail",
    "name": "Nail artist",
    "plural": "nail artist",
-   "serviceCategory": "Kuku",
+   "categories": [
+    {
+     "key": "handsFeet",
+     "name": "Tangan dan kaki"
+    },
+    {
+     "key": "extensions",
+     "name": "Ekstensi"
+    }
+   ],
    "tags": [
     {
      "key": "nail.vip",
@@ -831,7 +879,20 @@
    "id": "makeup",
    "name": "Penata rias",
    "plural": "penata rias",
-   "serviceCategory": "Rias",
+   "categories": [
+    {
+     "key": "makeup",
+     "name": "Makeup"
+    },
+    {
+     "key": "bridal",
+     "name": "Pengantin dan pesta"
+    },
+    {
+     "key": "lessons",
+     "name": "Kelas makeup"
+    }
+   ],
    "tags": [
     {
      "key": "makeup.vip",
@@ -1013,9 +1074,18 @@
   },
   {
    "id": "tattoo",
-   "name": "Tato / PMU",
+   "name": "Seniman tato dan PMU",
    "plural": "seniman tato dan PMU",
-   "serviceCategory": "Tato dan PMU",
+   "categories": [
+    {
+     "key": "pmu",
+     "name": "Permanent makeup"
+    },
+    {
+     "key": "tattoo",
+     "name": "Tato"
+    }
+   ],
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1224,7 +1294,16 @@
    "id": "barber",
    "name": "Barber",
    "plural": "barber",
-   "serviceCategory": "Barber",
+   "categories": [
+    {
+     "key": "hair",
+     "name": "Rambut"
+    },
+    {
+     "key": "beard",
+     "name": "Jenggot"
+    }
+   ],
    "tags": [
     {
      "key": "barber.vip",
@@ -1409,9 +1488,22 @@
   },
   {
    "id": "massage",
-   "name": "Pijat / Kebugaran",
-   "plural": "terapis pijat dan kebugaran",
-   "serviceCategory": "Pijat",
+   "name": "Terapis pijat",
+   "plural": "terapis pijat",
+   "categories": [
+    {
+     "key": "relaxing",
+     "name": "Relaksasi"
+    },
+    {
+     "key": "therapeutic",
+     "name": "Terapi"
+    },
+    {
+     "key": "drainage",
+     "name": "Drainase"
+    }
+   ],
    "tags": [
     {
      "key": "massage.vip",
@@ -1615,10 +1707,697 @@
    ]
   },
   {
+   "id": "waxing",
+   "name": "Spesialis waxing",
+   "plural": "spesialis waxing",
+   "categories": [
+    {
+     "key": "waxing",
+     "name": "Waxing"
+    },
+    {
+     "key": "laser",
+     "name": "Laser"
+    }
+   ],
+   "tags": [
+    {
+     "key": "waxing.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.regular",
+     "name": "Pelanggan Tetap",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "waxing.sensitiveSkin",
+     "name": "Kulit Sensitif",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "waxing.firstVisit",
+     "name": "Kunjungan Pertama",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.ingrownProne",
+     "name": "Rambut Tumbuh ke Dalam",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "waxing.laserClient",
+     "name": "Pelanggan Laser",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "waxing.areas",
+     "name": "Area",
+     "on": true,
+     "tags": [
+      "Bibir atas",
+      "Dagu",
+      "Alis",
+      "Ketiak",
+      "Lengan",
+      "Setengah kaki",
+      "Kaki penuh",
+      "Garis bikini",
+      "Bikini penuh",
+      "Brazilian",
+      "Punggung",
+      "Garis perut"
+     ]
+    },
+    {
+     "key": "waxing.method",
+     "name": "Metode",
+     "on": true,
+     "tags": [
+      "Hot wax",
+      "Strip wax",
+      "Roll-on wax",
+      "Sugaring",
+      "Threading",
+      "Laser"
+     ]
+    },
+    {
+     "key": "waxing.skin",
+     "name": "Kulit dan rambut",
+     "on": true,
+     "tags": [
+      "Rambut halus",
+      "Rambut tebal",
+      "Rambut gelap",
+      "Rambut terang",
+      "Kulit sensitif",
+      "Kulit kering",
+      "Rambut tumbuh ke dalam",
+      "Kulit kecokelatan"
+     ]
+    },
+    {
+     "key": "waxing.regrowth",
+     "name": "Pertumbuhan kembali",
+     "on": true,
+     "tags": [
+      "Kurang dari 2 minggu",
+      "2–3 minggu",
+      "3–4 minggu",
+      "Lebih dari 4 minggu",
+      "Tidak merata",
+      "Merata"
+     ]
+    },
+    {
+     "key": "waxing.laserSettings",
+     "name": "Pengaturan laser",
+     "on": false,
+     "tags": [
+      "Tipe kulit I–II",
+      "Tipe kulit III–IV",
+      "Tipe kulit V–VI",
+      "Sesi 1",
+      "Sesi 2",
+      "Sesi 3",
+      "Sesi 4 atau lebih",
+      "Patch test sudah dilakukan"
+     ]
+    },
+    {
+     "key": "waxing.result",
+     "name": "Hasil",
+     "on": true,
+     "tags": [
+      "Mulus",
+      "Tersisa sedikit rambut",
+      "Dicabut pinset setelahnya",
+      "Kemerahan",
+      "Puas"
+     ]
+    },
+    {
+     "key": "waxing.preferences",
+     "name": "Preferensi",
+     "on": false,
+     "tags": [
+      "Cepat dan tenang",
+      "Suka mengobrol",
+      "Tanpa pewangi",
+      "Lebih suka sugaring",
+      "Krim anestesi"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Tidak ada",
+    "Kemerahan",
+    "Bintik-bintik",
+    "Rambut tumbuh ke dalam",
+    "Kulit terangkat",
+    "Memar",
+    "Gatal"
+   ],
+   "aftercareTags": [
+    "Hindari mandi air panas 24 jam",
+    "Hindari matahari 48 jam",
+    "Hindari gym 24 jam",
+    "Pakaian longgar",
+    "Eksfoliasi setelah 48 jam",
+    "Pelembap setiap hari",
+    "Jadwalkan lagi dalam 4 minggu"
+   ]
+  },
+  {
+   "id": "braids",
+   "name": "Penata kepang rambut",
+   "plural": "penata kepang rambut",
+   "categories": [
+    {
+     "key": "braids",
+     "name": "Kepang"
+    },
+    {
+     "key": "locs",
+     "name": "Locs"
+    },
+    {
+     "key": "maintenance",
+     "name": "Perawatan"
+    }
+   ],
+   "tags": [
+    {
+     "key": "braids.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.regular",
+     "name": "Pelanggan Tetap",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "braids.tenderScalp",
+     "name": "Kulit Kepala Sensitif",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "braids.firstVisit",
+     "name": "Kunjungan Pertama",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.locs",
+     "name": "Pelanggan Locs",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "braids.kids",
+     "name": "Anak",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "braids.style",
+     "name": "Gaya",
+     "on": true,
+     "tags": [
+      "Knotless",
+      "Box braids",
+      "Cornrows",
+      "Fulani",
+      "Goddess",
+      "Twists",
+      "Faux locs",
+      "Starter locs",
+      "Retwist",
+      "Crochet"
+     ]
+    },
+    {
+     "key": "braids.size",
+     "name": "Ukuran",
+     "on": true,
+     "tags": [
+      "Mikro",
+      "Kecil",
+      "Sedang",
+      "Besar",
+      "Jumbo"
+     ]
+    },
+    {
+     "key": "braids.length",
+     "name": "Panjang",
+     "on": true,
+     "tags": [
+      "Bahu",
+      "Tali bra",
+      "Tengah punggung",
+      "Pinggang",
+      "Pinggul",
+      "Lutut"
+     ]
+    },
+    {
+     "key": "braids.hairUsed",
+     "name": "Rambut yang dipakai",
+     "on": true,
+     "tags": [
+      "Pre-stretched",
+      "Rambut manusia",
+      "Sintetis",
+      "Rambut sendiri",
+      "3 pak",
+      "5 pak",
+      "7 pak",
+      "Warna 1B",
+      "Warna 27",
+      "Warna 30",
+      "Warna 613"
+     ]
+    },
+    {
+     "key": "braids.naturalHair",
+     "name": "Rambut alami",
+     "on": true,
+     "tags": [
+      "Tipe 3",
+      "Tipe 4",
+      "Tipis",
+      "Tebal",
+      "Di-relaxer",
+      "Alami",
+      "Pendek",
+      "Panjang",
+      "Ujung kering"
+     ]
+    },
+    {
+     "key": "braids.tension",
+     "name": "Tarikan dan garis rambut",
+     "on": true,
+     "tags": [
+      "Tarikan ringan",
+      "Tarikan normal",
+      "Biarkan baby hair",
+      "Garis rambut rapuh",
+      "Jangan kencang di garis rambut"
+     ]
+    },
+    {
+     "key": "braids.preferences",
+     "name": "Preferensi",
+     "on": false,
+     "tags": [
+      "Ujung keriting",
+      "Ujung disegel",
+      "Manik-manik",
+      "Cincin rambut",
+      "Belah tengah",
+      "Belah samping",
+      "Bawa rambut sendiri"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory"
+   ],
+   "reactionTags": [
+    "Tidak ada",
+    "Kulit kepala sensitif",
+    "Kulit kepala gatal",
+    "Sakit kepala",
+    "Bintik di kulit kepala",
+    "Terlalu kencang"
+   ],
+   "aftercareTags": [
+    "Tidur pakai scarf satin",
+    "Beri minyak kulit kepala",
+    "Jangan digaruk",
+    "Keramas lembut setelah 2 minggu",
+    "Lepas dalam 8 minggu",
+    "Retwist dalam 4–6 minggu"
+   ]
+  },
+  {
+   "id": "injectables",
+   "name": "Praktisi injeksi estetik",
+   "plural": "praktisi injeksi estetik",
+   "categories": [
+    {
+     "key": "toxin",
+     "name": "Antikerut"
+    },
+    {
+     "key": "fillers",
+     "name": "Filler"
+    },
+    {
+     "key": "skinBoosters",
+     "name": "Skin booster"
+    },
+    {
+     "key": "review",
+     "name": "Konsultasi dan kontrol"
+    }
+   ],
+   "tags": [
+    {
+     "key": "injectables.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.regular",
+     "name": "Pelanggan Tetap",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "injectables.sensitiveSkin",
+     "name": "Kulit Sensitif",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "injectables.firstVisit",
+     "name": "Kunjungan Pertama",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.reviewDue",
+     "name": "Waktunya Kontrol",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "injectables.event",
+     "name": "Sebelum Acara",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "injectables.areas",
+     "name": "Area yang dirawat",
+     "on": true,
+     "tags": [
+      "Dahi",
+      "Kerutan antara alis",
+      "Kerutan sudut mata",
+      "Bibir",
+      "Pipi",
+      "Dagu",
+      "Garis rahang",
+      "Bawah mata",
+      "Garis senyum",
+      "Leher",
+      "Tangan"
+     ]
+    },
+    {
+     "key": "injectables.product",
+     "name": "Produk dan lot",
+     "on": true,
+     "tags": []
+    },
+    {
+     "key": "injectables.amount",
+     "name": "Jumlah yang dipakai",
+     "on": true,
+     "tags": [
+      "0,5 ml",
+      "1 ml",
+      "1,5 ml",
+      "2 ml",
+      "Unit di catatan"
+     ]
+    },
+    {
+     "key": "injectables.technique",
+     "name": "Teknik",
+     "on": true,
+     "tags": [
+      "Jarum",
+      "Kanula",
+      "Mikrodroplet",
+      "Linear threading",
+      "Bolus",
+      "Fanning"
+     ]
+    },
+    {
+     "key": "injectables.numbing",
+     "name": "Anestesi",
+     "on": false,
+     "tags": [
+      "Krim topikal",
+      "Es",
+      "Tidak ada",
+      "Di dalam produk"
+     ]
+    },
+    {
+     "key": "injectables.photos",
+     "name": "Foto",
+     "on": true,
+     "tags": [
+      "Depan",
+      "Sisi kiri",
+      "Sisi kanan",
+      "Tersenyum",
+      "Wajah rileks",
+      "Mengerutkan dahi"
+     ]
+    },
+    {
+     "key": "injectables.review",
+     "name": "Kontrol",
+     "on": true,
+     "tags": [
+      "2 minggu",
+      "4 minggu",
+      "Touch-up dilakukan",
+      "Tanpa touch-up",
+      "Berikutnya 3 bulan lagi",
+      "Berikutnya 6 bulan lagi"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Tidak ada",
+    "Kemerahan",
+    "Bengkak",
+    "Memar",
+    "Nyeri tekan",
+    "Benjolan kecil",
+    "Sakit kepala"
+   ],
+   "aftercareTags": [
+    "Tanpa pijat 24 jam",
+    "Hindari gym 24 jam",
+    "Tanpa makeup 12 jam",
+    "Tetap tegak 4 jam",
+    "Kompres dingin",
+    "Tanpa alkohol 24 jam",
+    "Kontrol dalam 2 minggu"
+   ]
+  },
+  {
+   "id": "footcare",
+   "name": "Spesialis perawatan kaki",
+   "plural": "spesialis perawatan kaki",
+   "categories": [
+    {
+     "key": "footCare",
+     "name": "Perawatan kaki"
+    },
+    {
+     "key": "nails",
+     "name": "Kuku"
+    }
+   ],
+   "tags": [
+    {
+     "key": "footcare.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.regular",
+     "name": "Pelanggan Tetap",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "footcare.sensitiveFeet",
+     "name": "Kaki Sensitif",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "footcare.firstVisit",
+     "name": "Kunjungan Pertama",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.runner",
+     "name": "Pelari",
+     "color": "sand",
+     "selected": false
+    },
+    {
+     "key": "footcare.homeVisit",
+     "name": "Kunjungan ke Rumah",
+     "color": "peach",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "footcare.nails",
+     "name": "Kuku",
+     "on": true,
+     "tags": [
+      "Tebal",
+      "Rapuh",
+      "Tumbuh ke dalam",
+      "Melengkung",
+      "Berubah warna",
+      "Pendek",
+      "Panjang",
+      "Kawat kuku terpasang"
+     ]
+    },
+    {
+     "key": "footcare.skin",
+     "name": "Kulit",
+     "on": true,
+     "tags": [
+      "Kapalan",
+      "Mata ikan",
+      "Tumit pecah-pecah",
+      "Kering",
+      "Berkeringat",
+      "Lecet",
+      "Lembut"
+     ]
+    },
+    {
+     "key": "footcare.done",
+     "name": "Yang dikerjakan",
+     "on": true,
+     "tags": [
+      "Kuku dipotong",
+      "Kuku dikikir",
+      "Kapalan dikurangi",
+      "Mata ikan dikurangi",
+      "Sudut cantengan dibebaskan",
+      "Kawat kuku dipasang",
+      "Kuku direkonstruksi",
+      "Diberi pelembap"
+     ]
+    },
+    {
+     "key": "footcare.tools",
+     "name": "Alat dan produk",
+     "on": false,
+     "tags": [
+      "Alat steril",
+      "Pisau sekali pakai",
+      "Mata bor",
+      "Krim urea",
+      "Antiseptik",
+      "Kasa"
+     ]
+    },
+    {
+     "key": "footcare.footwear",
+     "name": "Alas kaki",
+     "on": false,
+     "tags": [
+      "Sepatu sempit",
+      "Sepatu hak tinggi",
+      "Sepatu olahraga",
+      "Sandal",
+      "Insole"
+     ]
+    },
+    {
+     "key": "footcare.nextSteps",
+     "name": "Langkah berikutnya",
+     "on": true,
+     "tags": [
+      "Kembali 4 minggu lagi",
+      "Kembali 6 minggu lagi",
+      "Perawatan di rumah",
+      "Dirujuk ke dokter"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "Tidak ada",
+    "Nyeri tekan",
+    "Luka kecil",
+    "Berdarah",
+    "Kemerahan",
+    "Tidak nyaman"
+   ],
+   "aftercareTags": [
+    "Jaga tetap kering hari ini",
+    "Pakai sepatu terbuka",
+    "Pelembap setiap hari",
+    "Potong kuku lurus",
+    "Ganti kaus kaki tiap hari",
+    "Kembali dalam 4–6 minggu"
+   ]
+  },
+  {
    "id": "other",
    "name": "Lainnya",
    "plural": "profesional",
-   "serviceCategory": "Layanan",
+   "categories": [
+    {
+     "key": "services",
+     "name": "Layanan"
+    }
+   ],
    "tags": [
     {
      "key": "other.vip",
@@ -1663,7 +2442,7 @@
      "tags": [
       "Kunjungan lanjutan",
       "Perawatan di rumah",
-      "Periksa ke dokter"
+      "Dirujuk ke dokter"
      ]
     }
    ],

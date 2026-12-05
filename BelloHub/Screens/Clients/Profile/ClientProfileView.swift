@@ -58,8 +58,10 @@ struct ClientProfileView: View {
     @State private var visibleHeight: CGFloat = 0
     @State private var pickerHeight: CGFloat = 0
     private static let sectionsID = "clientProfile.sections"
-    /// The parked picker stays this far under the bar, clear of its soft edge.
-    private static let pickerGap = Spacing.sm
+    /// The parked picker stays this far under the bar, clear of its soft edge. Measured on an iPhone 17 simulator
+    /// (2026-12-05): the tab names were grey and blurred against the bar and at 8 pt, and as sharp as mid-page from
+    /// 16 pt.
+    private static let pickerGap = Spacing.md
     private static let sectionSpacing = Spacing.md
     private static let pageBottom = Spacing.xl
     /// How much of the cover still on screen counts as showing the name.
@@ -187,14 +189,16 @@ struct ClientProfileView: View {
                     coverActions(snapshot)
                     coverNotices(snapshot, now: now)
                     photoOfferLine(snapshot)
-                    // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
+                    // Parked a little below the bar, clear of the soft edge (`RecordTabFold.parkShare`).
                     ClientRecordSectionPicker(selection: $viewModel.section)
                         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pickerHeight = $0 }
-                        .padding(.top, Self.pickerGap)
                         .id(Self.sectionsID)
-                        .padding(.top, -Self.pickerGap)
                     section(snapshot, now: now)
                         .motionSwap(viewModel.section)
+                        // The tab keeps its own height and the space stays below it. Without this the tab's minimum
+                        // height went to the timeline's rails, and a short History showed a long empty line between
+                        // the next booking and the visit under it.
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(minHeight: tabMinHeight, alignment: .top)
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -232,7 +236,9 @@ struct ClientProfileView: View {
     /// Folds the top away. A block that changes place: with Reduce Motion it is simply there.
     private func showSections(_ proxy: ScrollViewProxy) {
         withAnimation(MotionChange.animation(.settle, policy: motionPolicy)) {
-            proxy.scrollTo(Self.sectionsID, anchor: .top)
+            proxy.scrollTo(Self.sectionsID, anchor: UnitPoint(x: 0.5, y: RecordTabFold.parkShare(
+                gap: Self.pickerGap, visibleHeight: visibleHeight, pickerHeight: pickerHeight
+            )))
         }
     }
 

@@ -117,7 +117,7 @@ docs/agent-notes/flow-copy2.md; that set only shrinks.
 
 Most professionals are women, but not all: barbers, male aestheticians, men's salons in the Gulf, many of the Indian
 market. Their clients are men and women. So **no text in the app, on the booking pages, in e-mails, push or legal
-assumes the gender of the professional or of the client**. One exception (owner, D180, 2026-12-05): a profession's own name shows both forms where the language genders it, as pt-BR *Depiladora(o)*; the translator sets the form per language. The feminine is allowed only in marketing aimed at a
+assumes the gender of the professional or of the client**. One exception (owner, D180, 2026-12-05): a profession's own name shows both forms where the language genders it, as pt-BR *Depiladora(o)*; the translator sets the form per language (§4.18). The feminine is allowed only in marketing aimed at a
 women-majority niche (an ad, a social post or a landing page for nails, lashes, brows or skin care) in pt-BR, pt-PT,
 es, es-MX, es-419, it and fr, when docs/MARKETING.md and the marketing agent approve that campaign; the Appolium site
 pages and the App Store listing speak to every professional and stay neutral. In hi and ar marketing stays neutral too.
@@ -1037,13 +1037,104 @@ texts; every one stays `needs_review`.
 
 `scripts/check-strings.py` checks the one wording of Read only and the ar filter.
 
+### 4.17 Services, options and packages (LANG-48, copywriter, decided 2026-12-05)
+
+**LANG-48: the words of the services batch (D180 to D190).** The glossary rows *package*, *service option* and
+*service category* hold the terms.
+
+- **A session in a package reads like a session in a plan** (glossary *session*, LANG-29): *Session 1 of 10*, pt *Sessão 1 de
+  10*, tr *Seans 1 / 10*, hi *सेशन 10 में से 1*. In a sentence the ordinal is a word: *the first session*, *a primeira sessão*, *la
+  primera sesión*, *la prima seduta*, *la première séance*, *die erste Sitzung*, *ilk seans*, *sesi pertama*; never *1ª*, *1.ª*,
+  *1re* or *ke-1*.
+- **id *paket perawatan***, in the app and on the page: *Paket* alone is the subscription plan. id an option is *opsi*, never *pilihan*.
+- **A quoted page price quotes the page** (`services.options.hintFrom`): tr *%@ ile başlayan*, id *Mulai dari %@*, as the web's
+  `price.from` writes it.
+- **The toxin suggestion says what it does, not the drug** (`injectables.toxin`, the pt-BR `toxin` category): *Anti-wrinkle
+  injections* in every language (pt-BR *Aplicação antirrugas*, fr *Injections antirides*, de *Anti-Falten-Injektionen*). The
+  suggestion is published on her booking page, and many markets forbid naming a prescription drug to the public. She can
+  rename it.
+- **US English says follow-up for an injector's check visit** (*Follow-up Visit*, *Consultations and follow-ups*); en-GB keeps
+  *Review Appointment* and *review*, the UK clinics' word.
+- **Lash and brow** in every language (D181): it *Lash e brow artist*, fr *Spécialiste cils et sourcils*. it *Other* is *Altro*,
+  the list word; the it plurals name both forms (*estetiste(i)*).
+- **No client gender in quick answers** (LANG-01): en *Own hair*, *Brings own hair*; pt *Cabelo próprio*; es *Cliente de láser*;
+  hi *लाते हैं*; ar *يُحضر شعره معه*. es (Spain) *quiropodia* is a podiatrist's act: the session is *Sesión de cuidado de pies*.
+- ar massage is *مساج* in the app's sentences too (LANG-32).
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.18 Profession names and the services catalog, native pass (LANG-49, translator, decided 2026-12-05)
+
+**LANG-49: the native pass over the services batch (D180 to D192).** It settles the forms LANG-48 left open.
+
+- **Both forms, in each language's usual short way (D180).** pt-BR and pt-PT use the owner's form: feminine first,
+  then the masculine's last letter in brackets: *Cabeleireira(o)*, *Depiladora(o)*, *Maquiadora(o)*, *Maquilhadora(o)*.
+  Barbers start with the masculine: *Barbeiro(a)*. es and it also put the feminine first, with the masculine ending in
+  brackets (*Peluquera(o)*, *Maquilladora(or)*, *Massaggiatrice(tore)*).
+  **fr** writes the masculine with the feminine ending in brackets, as French diplomas and job ads do:
+  *Esthéticien(ne)*, *Coiffeur(euse)*, *Barbier(ère)*, plural *esthéticien(ne)s*. A reversed form like
+  *Esthéticienne(ien)* looks like a typo in French.
+  **de** never uses a slash, star or colon (§2.1). One person is the pair joined by *oder*: *Kosmetikerin oder
+  Kosmetiker*, and barbers *Barbier oder Barbierin*. The plural pair uses *und*.
+  **ar** keeps the slash between two full words, feminine first: *خبيرة/خبير تجميل*. Nothing forbids the slash in
+  Arabic, and it is the usual way to write both forms. The plural pairs with و.
+  en, tr, id and hi have no gendered titles.
+- **No protected or medical title.** A profession's name says what she does. It never uses a title the law keeps for
+  doctors or registered health professionals:
+  - fr *Spécialiste des injections esthétiques*, not *Médecin esthétique*.
+  - it *Specialista in trattamenti iniettivi* and *Consulenza trattamenti iniettivi*, not *medicina estetica*.
+  - Foot care is *Especialista en cuidado de (los) pies* in es, es-MX and es-419, *Especialista em cuidados dos pés*
+    in pt-PT and *Foot health practitioner* in en-GB. *Podólogo*, *podologista*, *podiatrist* and *chiropodist* are
+    regulated titles in those markets. pt-BR keeps *Podóloga(o)* (D181, the owner's word).
+  - fr massage is *Praticien(ne) en massage bien-être*: in France, *massage* alone belongs to physiotherapists.
+- **No promised result in a service name.** es-MX and es-419 say *Masaje modelador*, never *reductivo*. The name shows
+  on her public booking page, and *reductivo* promises weight loss.
+- **A quick answer records what she did. It never gives advice.** The next step that was *See a doctor* (foot care and
+  Other) now means *Referred to a doctor*: pt-BR *Encaminhamento ao médico*, pt-PT *Encaminhamento para o médico*, es
+  and es-419 *Derivación al médico*, es-MX *Canalizado al médico*, it *Invio al medico*, fr *Orientation vers un
+  médecin*, de *An Arztpraxis verwiesen*, tr *Doktora yönlendirildi*, id *Dirujuk ke dokter*, hi *डॉक्टर को रेफ़र
+  किया*, ar *إحالة إلى الطبيب*.
+- **Quick answers about the client follow LANG-01** (§4.3):
+  - fr *Client laser*, *Porte des locks*, *Résultat apprécié*.
+  - es *Le gustó el resultado*; it *Risultato gradito*, *Fronte aggrottata*; pt-PT *Gostou do resultado*.
+  - ar uses the masculine generic: *يحب*, *يفضّل*, *يمارس*, *راضٍ*.
+  - de has no *Läufer/in*: write *Läuft regelmäßig*, *Sportlich aktiv*.
+- **Waxing areas use each market's own price list.**
+  - es (Spain): *Ingles*, *Ingles brasileñas*, *Ingles integrales*.
+  - es-MX: *Línea de bikini*, *Bikini completo*, *Bikini brasileño*.
+  - it: *Inguine parziale*, *Inguine completo*, *Inguine brasiliano*.
+  - pt: *Virilha simples / cavada / completa* (pt-PT *brasileira*); fr *Maillot simple / échancré / brésilien*.
+  - *Flanks* is a body-contouring area: pt and es *Flancos*, it *Fianchi*, fr *Flancs*, de *Flanken*, tr *Bel
+    yanları*, ar *الخاصرتان*.
+  - *Shaping only* is brow design without tint: pt *Só design*, es *Solo diseño*, fr *Restructuration seule*, de *Nur
+    Formen*.
+- **Injectables categories.** en keeps *Anti-wrinkle* and *Consultations and follow-ups* (en-GB *Consultations and
+  reviews*). tr says *Kırışıklık karşıtı uygulamalar*, because a Turkish adjective cannot stand alone as a heading.
+  pt-PT says *Avaliações e revisões* and *Avaliação de harmonização facial*, because a first talk in pt is *Avaliação*
+  (LANG-32).
+- **en-GB uses the UK trade's words:** *Beauty therapist*, *Foot health practitioner*, *Colour*, *Make-up*, *Bridal and
+  occasions*, and British spelling in quick answers (*Discoloured*, *Moisturise*, *Sterilised*). en (US) says *Bridal
+  and events*.
+- **pt-BR hair color** is *Coloração*, the word on Brazilian salon menus.
+
+`scripts/check-professions.sh` checks German slashes, the French bracket order, the protected titles, *reductivo*,
+*See a doctor* and the client forms above. No native person has reviewed these words; every file stays `needs_review`.
+
+### 4.19 How long, not what time (LANG-50, translator, decided 2026-12-05)
+
+- **A row that says how long something lasts uses the language's word for duration, never its word for a time of day.** This covers duration rows and the add-on's time row (`addOns.editor.extraTime`, en "Time").
+  - id: *Durasi*, never *Waktu*.
+  - hi: *अवधि*, never *समय*.
+  - fr, de, tr, ar: *Durée*, *Dauer*, *Süre*, *المدة*.
+  - pt, es, it: *Tempo* or *Tiempo* is fine, because a time of day there is *Hora* or *Horário* (*Ora* or *Orario* in Italian).
+
 ## 5. Profession catalog
 
-`Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, the category of its services, suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
+`Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
 
 ### 5.1 Suggested services: the country chooses, the language names
 
-- **Country.** `Resources/Services/service-markets.json` lists six services for each of the 9 professions in each of the 24 business countries (1,296 rows): order, minutes and what starts chosen. The app's language never changes a list: a professional in Brazil who reads the app in English gets Brazil's services in English.
+- **Country.** `Resources/Services/service-markets.json` lists 6 to 12 services for each of the 13 professions in each of the 24 business countries (2,102 rows): order, minutes and what starts chosen. Each service names its ready-made category (`category`, a key of the profession's `categories` in `professions-<localization>.json`, D181). The app's language never changes a list: a professional in Brazil who reads the app in English gets Brazil's services in English.
 - **Language.** `service-names-<localization>.json` holds one name per service (48 characters at most). Two more lists: `regional` (a country that says it another way) and `sharedNames` (the wording used when two of her professions offer the same name, such as a haircut).
 - **Fallbacks, in this order.** A missing word: the country's own language, then English. An unknown country: the one closest to the app's language, then the United States.
 - **Keys.** One key per technique. A key is never used for something else: an old one becomes an alias or is retired.

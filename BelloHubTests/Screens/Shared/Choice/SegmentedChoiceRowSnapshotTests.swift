@@ -8,12 +8,9 @@ import SwiftUI
 import Testing
 
 /// `SegmentedChoiceRow` in every snapshot cell (`ComponentSnapshot`): the export's periods with a label and a row
-/// title in a card, and the record's four sections and the patch test's three results, which take the segment grid
-/// (SEG-2, D124) wherever a word would not fit its system segment. The system segmented control and the menu that
-/// replaces it are UIKit, which `ImageRenderer` leaves blank: those cells check the title and the measured words; the
-/// grid is SwiftUI, so its cells are drawn and held to every check (no cut, split or overlapping word, nothing past
-/// the width). Whether the row picks the segments stays with `SegmentFitLayout`'s own tests and the Larger Text UI
-/// tests.
+/// title in a card, and the record's four sections and the patch test's three results, all in the segment grid (D136,
+/// D187). The grid is SwiftUI, so its cells are drawn and held to every check (no cut, split or overlapping word,
+/// nothing past the width).
 @MainActor
 @Suite("SegmentedChoiceRow snapshots")
 struct SegmentedChoiceRowSnapshotTests {

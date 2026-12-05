@@ -55,4 +55,17 @@ struct RecordTabFoldTests {
         #expect(minHeight(page: 0) == 0)
         #expect(minHeight(page: 60) == 0)
     }
+
+    @Test("The parked picker's top sits the gap under the bar: share × (page − picker) is the gap")
+    func parkShare() {
+        let share = RecordTabFold.parkShare(gap: 16, visibleHeight: 675, pickerHeight: 31)
+        #expect(abs(share * (675 - 31) - 16) < 0.001)
+        #expect(RecordTabFold.parkShare(gap: 0, visibleHeight: 675, pickerHeight: 31) == 0)
+    }
+
+    @Test("Before the page is measured the anchor is the top, and it never leaves the page")
+    func parkShareBounds() {
+        #expect(RecordTabFold.parkShare(gap: 16, visibleHeight: 0, pickerHeight: 31) == 0)
+        #expect(RecordTabFold.parkShare(gap: 900, visibleHeight: 675, pickerHeight: 31) == 1)
+    }
 }

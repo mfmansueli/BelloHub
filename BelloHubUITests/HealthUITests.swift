@@ -68,7 +68,7 @@ final class HealthUITests: XCTestCase {
         app.scrollUntilHittable(patch)
         patch.tap()
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
-        assertResultSegment(app, is: 1) // it opens with what she saved: mild reaction
+        assertResult(app, is: "Mild reaction") // it opens with what she saved
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
         app.chooseSegment("patch.resultPicker", index: 0) // no reaction
         app.tapButton("patch.saveButton")
@@ -152,15 +152,10 @@ final class HealthUITests: XCTestCase {
         )
     }
 
-    /// The result segment that is on, when the choice shows as segments (the grid and the menu forms say it in their
-    /// value, which the saved row's label checks instead).
-    private func assertResultSegment(
-        _ app: XCUIApplication, is index: Int, file: StaticString = #filePath, line: UInt = #line
+    /// The result that is on: the grid says it in its value (D187).
+    private func assertResult(
+        _ app: XCUIApplication, is title: String, file: StaticString = #filePath, line: UInt = #line
     ) {
-        guard app.segmentedChoiceForm("patch.resultPicker") == .segments else { return }
-        XCTAssertTrue(
-            app.segmentedControls["patch.resultPicker"].buttons.element(boundBy: index).isSelected,
-            "result \(index) is not on", file: file, line: line
-        )
+        XCTAssertEqual(app.element("patch.resultPicker").value as? String, title, file: file, line: line)
     }
 }

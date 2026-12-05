@@ -171,6 +171,8 @@ export function parsePublicPage(raw: unknown): PublicProfile {
     ...(bio === undefined ? {} : { bio }),
     credentials: wire.credentials,
     services: wire.services,
+    // D182: her order of the categories, when she set one.
+    ...(wire.categoryOrder === undefined ? {} : { categoryOrder: wire.categoryOrder }),
     addOns: wire.addOns,
     rules: rulesFromText(wire.rulesText),
     policy: wire.policy,
@@ -221,6 +223,7 @@ export function parseOfferedHold(raw: unknown): OfferedHold {
   const guests = whole(value['guests']);
   return {
     serviceId: text(value['serviceId']),
+    ...(value['optionIds'] === undefined ? {} : { optionIds: list(value['optionIds']).map(text) }),
     addOnIds: list(value['addOnIds']).map(text),
     guests: Math.min(guests, 2),
     startsAt: text(value['startsAt']),

@@ -32,7 +32,15 @@ enum UITestSeeding {
         await CatalogUITestSeeding.seedIfRequested(dependencies)
         await CalendarUITestSeeding.seedIfRequested(dependencies)
         await AppointmentUITestSeeding.seedIfRequested(dependencies, options: options)
+        await seedWorkspaceIfRequested(dependencies, options: options)
+        // After the workspace, so Home's visits are of its "Glow Facial": seeded before it, Home made a second one
+        // and Choose service showed it twice, once under "No category".
         await HomeUITestSeeding.seedIfRequested(dependencies)
+    }
+
+    /// The onboarded workspace (`-uiSeed onboarded` and the seeds built on it), then the single features' seeds.
+    @MainActor
+    private static func seedWorkspaceIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
         let seeds = ["onboarded", "clientWithHealth", "clients", "appointments"]
         guard let seed = options.seed, seeds.contains(seed), !options.keepsState
         else { return }

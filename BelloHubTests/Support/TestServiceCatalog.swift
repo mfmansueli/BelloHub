@@ -7,9 +7,10 @@
 import Foundation
 
 /// A small services catalog written inline. Brazil and the United States share some services and differ in others;
-/// Portugal and Spain share a currency. Hair and Other both cut hair, so one of them has a shared wording. `est.gone`
-/// is a retired suggestion, `est.old` and `est.talk` are earlier keys of `est.glow` and `est.consult`, and Portuguese
-/// has no word for the mask.
+/// Portugal and Spain share a currency. The mask is a Body service, so the United States' esthetician list has two
+/// categories; the peel names no category and lands in the first. Hair and Other both cut hair, so one of them has a
+/// shared wording. `est.gone` is a retired suggestion, `est.old` and `est.talk` are earlier keys of `est.glow` and
+/// `est.consult`, and Portuguese has no word for the mask.
 func makeServiceCatalog(localization: AppLocalization = .en) -> ServiceCatalog {
     let english = ServiceNames(
         localization: "en", status: "needs_review",
@@ -44,10 +45,12 @@ func makeSetupCatalog(localization: AppLocalization = .en) -> SetupCatalog {
 
 private let testServiceMarkets = """
 {"concepts": {
-   "est.glow": {"profession": "esthetician", "followUpWeeks": 4, "photos": true, "earlierMinutes": 60},
+   "est.glow": {"profession": "esthetician", "category": "face", "followUpWeeks": 4, "photos": true,
+     "earlierMinutes": 60},
    "est.peel": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": 45},
-   "est.consult": {"profession": "esthetician", "followUpWeeks": null, "photos": false, "earlierMinutes": 30},
-   "est.mask": {"profession": "esthetician", "followUpWeeks": null, "photos": false},
+   "est.consult": {"profession": "esthetician", "category": "face", "followUpWeeks": null, "photos": false,
+     "earlierMinutes": 30},
+   "est.mask": {"profession": "esthetician", "category": "body", "followUpWeeks": null, "photos": false},
    "hair.cut": {"profession": "hair", "followUpWeeks": 6, "photos": false, "earlierMinutes": 45},
    "hair.gloss": {"profession": "hair", "followUpWeeks": null, "photos": false},
    "other.session": {"profession": "other", "followUpWeeks": null, "photos": false, "earlierMinutes": 60},

@@ -91,4 +91,52 @@ struct EditAppointmentCatalogChangeTests {
         #expect(model.availableAddOns.map(\.addOnID) == [tint.id])
         #expect(model.offeredAddOnIDs.isEmpty, "no longer on her list: nothing to edit or delete")
     }
+
+    // MARK: - Shows with (D190)
+
+    @Test("Only the add-ons that show with the chosen service are offered, as in New appointment")
+    func addOnsFollowTheChosenService() async throws {
+        let store = await AppointmentTestStore()
+        let brows = Service(name: "Brow lamination", category: "Brows", durationMinutes: 45)
+        let peel = Service(name: "Peel", durationMinutes: 30, position: 1)
+        await store.repository.save(brows)
+        await store.repository.save(peel)
+        let tint = AddOn(
+            id: UUID(), name: "Tint", minutes: 10, priceAmount: nil, isOffered: true, position: 0,
+            showsWithCategories: ["Brows"]
+        )
+        let mask = AddOn(id: UUID(), name: "Mask", minutes: 15, priceAmount: nil, isOffered: true, position: 1)
+        await store.repository.save(tint)
+        await store.repository.save(mask)
+        let visit = await store.save(hoursFromNow: 24)
+        let model = await loaded(store, visitID: visit.id)
+
+        model.chooseService(peel.id, options: [])
+        #expect(model.availableAddOns.map(\.addOnID) == [mask.id], "Tint shows with Brows only")
+
+        model.chooseService(brows.id, options: [])
+        #expect(model.availableAddOns.map(\.addOnID) == [tint.id, mask.id])
+        #expect(model.offeredAddOnIDs == [tint.id, mask.id])
+    }
+
+    @Test("An add-on the visit was booked with stays, even when it does not show with the new service")
+    func bookedAddOnStaysAfterServiceChange() async throws {
+        let store = await AppointmentTestStore()
+        let peel = Service(name: "Peel", durationMinutes: 30)
+        await store.repository.save(peel)
+        let tint = AddOn(
+            id: UUID(), name: "Tint", minutes: 10, priceAmount: nil, isOffered: true, position: 0,
+            showsWithCategories: ["Brows"]
+        )
+        await store.repository.save(tint)
+        var visit = await store.save(hoursFromNow: 24)
+        visit.addOns = [AppointmentAddOn(addOnID: tint.id, name: "Tint", minutes: 10)]
+        await store.repository.save(visit)
+        let model = await loaded(store, visitID: visit.id)
+
+        model.chooseService(peel.id, options: [])
+
+        #expect(model.availableAddOns.map(\.addOnID) == [tint.id])
+        #expect(model.addOnIDs == [tint.id])
+    }
 }

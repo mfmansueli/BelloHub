@@ -19,6 +19,8 @@ final class AddOnsViewModel {
     private(set) var errorMessage: String?
     /// A change could not be saved; the screen shows it above the list and the list stays as it was.
     private(set) var saveErrorMessage: String?
+    /// Her services, for "Shows with" (D190); empty when the vault cannot list them.
+    private(set) var services: [Service] = []
 
     private let repository: (any CatalogRepository)?
     private let locale: Locale
@@ -76,6 +78,10 @@ final class AddOnsViewModel {
         guard let repository else {
             errorMessage = Self.loadFailure
             return
+        }
+        // Best effort: without them "Shows with" offers only every service.
+        if let agenda = repository as? any AgendaRepository, let all = try? await agenda.services() {
+            services = ServiceRules.ordered(all.filter { !$0.isPackage })
         }
         do {
             addOns = AddOnRules.ordered(try await repository.addOns())

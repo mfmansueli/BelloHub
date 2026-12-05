@@ -31,6 +31,9 @@ final class RecordTabsUITests: XCTestCase {
         }
         XCTAssertTrue(navClient.label.contains("Fragrance"), "the bar does not say her allergy: \(navClient.label)")
         XCTAssertLessThan(navClient.frame.maxY, places[0] + 1, "the client is not above the parked tabs")
+        // Clear of the bar's soft edge, which blurred the tab names while they touched the bar (owner, 2026-12-05).
+        let gap = places[0] - app.navigationBars.firstMatch.frame.maxY
+        XCTAssertGreaterThanOrEqual(gap, 15, "the tabs parked \(gap) pt under the bar, inside its soft edge")
 
         navClient.tap()
         XCTAssertTrue(app.element("clientProfile.knowledge").waitToExist(timeout: 5), "her name did not open About")

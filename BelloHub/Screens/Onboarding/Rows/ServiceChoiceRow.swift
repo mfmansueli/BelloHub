@@ -45,11 +45,16 @@ struct ServiceChoiceRow: View {
         .accessibilityIdentifier("onboarding.services.edit.\(row.id)")
     }
 
-    /// "90 min", "R$ 150,00 · 105 min", and for hers "Your service · R$ 120,00 · 60 min".
+    /// "90 min", "R$ 150,00 · 105 min", "6 options" for a service with options (canvas servicos-2026-12: "6 áreas"),
+    /// and for hers "Your service · R$ 120,00 · 60 min".
     private var subtitle: Text {
         var parts: [String] = []
         if let price = row.service.priceAmount { parts.append(formatters.money(price)) }
-        parts.append(formatters.minutes(row.service.minutes))
+        if let count = row.service.options?.count, count > 0 {
+            parts.append(LocalizedStringResource("onb.services.options \(count)").resolved(in: locale))
+        } else {
+            parts.append(formatters.minutes(row.service.minutes))
+        }
         guard row.isHers else { return Text(spoken: parts.joined(separator: " · "), locale: locale) }
         let yours = LocalizedStringResource("onb.services.yourService", defaultValue: "Your service")
         let mark = Text(verbatim: yours.resolved(in: locale)).foregroundStyle(Palette.roseText)

@@ -27,6 +27,14 @@ struct Service: Identifiable, Hashable, Codable, Sendable, Positioned {
     var patchTestHoursBefore: Int
     /// Prep, clean-up and processing time (D56). Nil for a service saved before D56 and for one with none.
     var timing: VisitTiming?
+    /// The choices inside the service (D183), in her order by `position`. Nil or empty: a plain service, as before.
+    var options: [ServiceOption]?
+    /// How many options the client picks. Nil reads as `.one` (`ServiceOptionRules.choice(of:)`).
+    var optionChoice: OptionChoice?
+    /// A service or a package (D184). Nil reads as `.service`, so services saved before decode unchanged.
+    var kind: ServiceKind?
+    /// Set only on a package: its sessions and interval.
+    var package: PackageTerms?
 
     /// The shape of a visit of this service: no extra time when she set none.
     var visitTiming: VisitTiming { timing ?? .noExtraTime }
@@ -46,7 +54,11 @@ struct Service: Identifiable, Hashable, Codable, Sendable, Positioned {
         contraindications: [String] = [],
         requiresPatchTest: Bool = false,
         patchTestHoursBefore: Int = 48,
-        timing: VisitTiming? = nil
+        timing: VisitTiming? = nil,
+        options: [ServiceOption]? = nil,
+        optionChoice: OptionChoice? = nil,
+        kind: ServiceKind? = nil,
+        package: PackageTerms? = nil
     ) {
         self.id = id
         self.name = name
@@ -63,5 +75,9 @@ struct Service: Identifiable, Hashable, Codable, Sendable, Positioned {
         self.requiresPatchTest = requiresPatchTest
         self.patchTestHoursBefore = patchTestHoursBefore
         self.timing = timing
+        self.options = options
+        self.optionChoice = optionChoice
+        self.kind = kind
+        self.package = package
     }
 }

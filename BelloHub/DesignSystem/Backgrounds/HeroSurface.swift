@@ -5,11 +5,12 @@
 
 import SwiftUI
 
-/// The graphite hero surface: a 160 degree gradient with two radial glows (rose from the top
-/// trailing corner, sage from the bottom leading corner). With `isAnimated` the glows drift slowly and
-/// a sheen crosses the card once (docs/09-MOTION.md section 3.7). The drift runs only while the view is on
-/// screen and the scene is active, stops after 60 s, and never runs with Reduce Motion or Low Power Mode. Each time the
-/// screen shows again it moves for another 60 s, from where it stopped (`AmbientTimeline`). The animated
+/// The hero surface: a 160 degree gradient with two radial glows, orange from the top trailing corner and a second one
+/// from the bottom leading corner (`HeroPalette`: blue to purple with a pink glow in light, graphite in dark, D192).
+/// With `isAnimated` the glows drift slowly and a sheen crosses the card once (docs/09-MOTION.md section 3.7). The
+/// drift runs only while the view is on screen and the scene is active, stops after 60 s, and never runs with Reduce
+/// Motion or Low Power Mode. Each time the screen shows again it moves for another 60 s, from where it stopped
+/// (`AmbientTimeline`). The animated
 /// card also carries a "mist": a second, fainter orange cloud on its own slow path, so the glow seems to breathe and
 /// roam instead of only sliding. It uses the same limits, and it freezes where it is when the 60 s end.
 /// `showsSheen: false` keeps the drift and the mist without the sheen, on a screen whose one shining element is
@@ -19,6 +20,9 @@ struct HeroSurface: View {
     var showsSheen = true
     @Environment(\.motionPolicy) private var policy
     @Environment(\.tabVisits) private var tabVisits
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var opacities: HeroPalette.Opacities { HeroPalette.opacities(for: colorScheme) }
 
     var body: some View {
         AmbientTimeline(isOn: isAnimated) { elapsed in
@@ -28,8 +32,8 @@ struct HeroSurface: View {
                     colors: [HeroPalette.gradientStart, HeroPalette.gradientEnd],
                     startPoint: UnitPoint(x: 0.3, y: 0), endPoint: UnitPoint(x: 0.7, y: 1)
                 )
-                glow(HeroPalette.glowRose, opacity: HeroPalette.glowRoseOpacity, corner: .topTrailing, drift: drift)
-                glow(HeroPalette.glowSage, opacity: HeroPalette.glowSageOpacity, corner: .bottomLeading, drift: -drift)
+                glow(HeroPalette.glowRose, opacity: opacities.glowRose, corner: .topTrailing, drift: drift)
+                glow(HeroPalette.glowSage, opacity: opacities.glowSage, corner: .bottomLeading, drift: -drift)
                 mist(elapsed: elapsed)
             }
         }
@@ -70,7 +74,7 @@ struct HeroSurface: View {
             GeometryReader { proxy in
                 let side = max(proxy.size.width, proxy.size.height) * 0.8
                 RadialGradient(
-                    colors: [HeroPalette.glowRose.opacity(HeroPalette.mistOpacity), HeroPalette.glowRose.opacity(0)],
+                    colors: [HeroPalette.glowRose.opacity(opacities.mist), HeroPalette.glowRose.opacity(0)],
                     center: .center, startRadius: 0, endRadius: side / 2
                 )
                 .frame(width: side, height: side)

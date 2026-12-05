@@ -26,8 +26,8 @@ row in the same commit that changes the screen.
 | Screen | What she chooses | Single/multi | How many | Before PICK-1 | Now | Status | She can add new | She can delete | Note |
 |---|---|---|---|---|---|---|---|---|---|
 | 1.2 About you | country | single | 24 presets | `MenuRow` | pushed list with search | done | n.a. | n.a. | the step sits in a stack with a hidden bar |
-| 1.3 Profession | her professions | multi | fixed, ~10 | `ChoiceCard`s | same | already right | n.a. | n.a. | a step whose content is the choice |
-| 1.4 Your services | her services | multi | 6 per profession, by country | `ChoiceCard` checklist rows | same | already right | yes ("Add custom") | yes (Services, later) | a step whose content is the choice |
+| 1.3 Profession | her professions | multi | fixed, 13 (D181; names say the person, D180) | `ChoiceCard`s | same | already right | n.a. | n.a. | a step whose content is the choice |
+| 1.4 Your services | her services | multi | 6 to 12 per profession, by country, under the profession's ready-made categories; some start with options ("6 options", WP4) | `ChoiceCard` checklist rows | same | already right | yes ("Add custom") | yes (Services, later) | a step whose content is the choice |
 | Custom service | duration, follow-up weeks | single | fixed 5–7 | menu / chips | `MenuRow` | done | n.a. | n.a. | |
 | Sign in | phone country | single | 24 | menu next to the field | same | kept (decision) | n.a. | n.a. | the calling code sits inside the phone field, as in Phone and Contacts; sign-in has no stack to push on, and v1 signs in by e-mail |
 

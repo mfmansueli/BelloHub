@@ -163,9 +163,7 @@ final class PrototypeWalk {
     @discardableResult
     func segment(_ identifier: String, _ index: Int) -> Bool {
         guard app.segmentedChoiceForm(identifier) != nil else { return lose("no choice \(identifier)") }
-        let control = app.segmentedControls[identifier]
-        let segment = control.exists ? control.buttons.element(boundBy: index) : app.element(identifier)
-        touched(segment, as: "\(identifier)#\(index)")
+        touched(app.element(identifier), as: "\(identifier)#\(index)")
         app.chooseSegment(identifier, index: index)
         return true
     }

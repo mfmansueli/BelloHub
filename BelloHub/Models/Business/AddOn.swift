@@ -14,4 +14,8 @@ struct AddOn: Identifiable, Hashable, Codable, Sendable, Positioned {
     var priceAmount: Decimal?
     var isOffered: Bool
     var position: Int
+    /// "Shows with" (D190): the services it is offered with, by id, and the categories, by name. Both nil or empty:
+    /// with every service, as before. Read through `AddOnShowsWith`.
+    var showsWithServiceIDs: [UUID]?
+    var showsWithCategories: [String]?
 }

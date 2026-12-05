@@ -120,6 +120,7 @@ extension PrototypeShotsUITests {
             screen.shot("MA-98", prefix: "services.row.")
             screen.tap("services.editButton")
             screen.tap("services.addButton")
+            screen.tap("services.add.service")
             screen.shot("MA-23", "serviceEditor.nameField")
             screen.tap("serviceEditor.contraindicationsButton")
             screen.shot("MA-26", prefix: "contraindications.option.")
@@ -135,6 +136,12 @@ extension PrototypeShotsUITests {
             screen.settings("more.servicesRow")
             screen.tap("services.categoriesLink")
             screen.shot("MA-27", prefix: "serviceCategories.")
+        }
+        walk(Self.more) { screen in
+            screen.settings("more.servicesRow")
+            screen.tap("services.addButton")
+            screen.tap("services.add.package")
+            screen.shot("MA-25", "packageEditor.serviceRow")
         }
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")

@@ -30,7 +30,9 @@ struct NavigationTitleFitTests {
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
-        "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
+        "account.delete.title", "addOns.editor.addTitle", "services.option.addTitle", "services.option.editTitle",
+        "services.package.addTitle", "services.package.editTitle", "addOns.showsWith",
+        "newAppointment.serviceList.title", "appointmentEdit.title", "addOns.editor.editTitle",
         "photoPost.title", "photoPost.handle.add", "appearance.title", "more.row.sendQueue",
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title", "formReview.title",
         "forms.page.links", "forms.page.title", "formAnswers.title", "forms.archived.title", "formTest.title",

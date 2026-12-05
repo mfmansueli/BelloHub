@@ -23,8 +23,8 @@ enum TimeBetweenClients {
     /// Judgement from how each trade books (`ProfessionAgendaDefaults` has the rest of the routine).
     private static func minutes(for profession: ProfessionID) -> Int {
         switch profession {
-        case .esthetician, .lash, .makeup, .massage: 15
-        case .hair, .nail: 10
+        case .esthetician, .lash, .makeup, .massage, .braids, .injectables, .footcare: 15
+        case .hair, .nail, .waxing: 10
         case .tattoo: 30
         case .barber: 5
         case .other: AvailabilitySettings.defaultBufferMinutes

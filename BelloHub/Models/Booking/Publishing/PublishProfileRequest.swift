@@ -21,6 +21,8 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         var locales: [String]
         var credentials: [Credential]
         var services: [Service]
+        /// D182: her category order; sent only once she ordered them.
+        var categoryOrder: [String]?
         var addOns: [AddOn]
         var booking: Booking
         var policy: Policy
@@ -82,6 +84,28 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// D62-12: the service asks for a patch test this many hours before the first visit. Information on the page,
         /// never a block; sent only when the service asks for one.
         var patchTestHoursBefore: Int?
+        /// D183: the options in her order; sent only when the service has some.
+        var options: [PublishedOption]?
+        /// D183: `oneOrMore`; absent means one option.
+        var optionChoice: String?
+        /// D184: `package`; absent is a plain service.
+        var kind: String?
+        var package: Package?
+    }
+
+    /// D183: one option of a service (`Option` is the health form's).
+    struct PublishedOption: Encodable, Equatable, Sendable {
+        var id: String
+        var name: String
+        var minutes: Int
+        /// Only when the service shows its price.
+        var price: Decimal?
+    }
+
+    struct Package: Encodable, Equatable, Sendable {
+        var serviceId: String
+        var sessions: Int
+        var intervalWeeks: Int
     }
 
     struct Price: Encodable, Equatable, Sendable {
@@ -95,6 +119,9 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         var name: String
         var minutes: Int
         var priceText: String?
+        /// D190: offered only with these services or the services of these categories; nil means every service.
+        var showsWithServiceIDs: [String]?
+        var showsWithCategories: [String]?
     }
 
     struct Booking: Encodable, Equatable, Sendable {

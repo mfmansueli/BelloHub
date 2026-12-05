@@ -57,7 +57,15 @@ export const getPortal = defineUseCase({
       past: content.past,
       aftercare: content.aftercare,
       products: content.products,
-      ...(content.rebook ? { rebook: { serviceId: content.rebook.serviceId, addOnIds: content.rebook.addOnIds } } : {}),
+      ...(content.rebook
+        ? {
+            rebook: {
+              serviceId: content.rebook.serviceId,
+              ...(content.rebook.optionIds && content.rebook.optionIds.length > 0 ? { optionIds: content.rebook.optionIds } : {}),
+              addOnIds: content.rebook.addOnIds
+            }
+          }
+        : {}),
       expiresAt: iso(expiresAt)
     };
   }

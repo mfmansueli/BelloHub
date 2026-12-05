@@ -577,5 +577,41 @@
   "photo.sent.title": "Foto enviada a {name}",
   "photo.sent.text": "Se selló en este dispositivo. Solo {name} puede abrirla.",
   "photo.err.unreadable": "No pudimos usar esa foto. Prueba con otra.",
-  "photo.err.tooBig": "Esa foto es demasiado grande. Prueba con otra."
+  "photo.err.tooBig": "Esa foto es demasiado grande. Prueba con otra.",
+  "bk1.serviceCount": {
+    "one": "{count} servicio",
+    "other": "{count} servicios"
+  },
+  "bk1.packageCount": {
+    "one": "{count} paquete",
+    "other": "{count} paquetes"
+  },
+  "bk2.packages": "Paquetes",
+  "bk2.other": "Otros servicios",
+  "bk2.seeMore": {
+    "one": "Ver {count} más de {name}",
+    "other": "Ver {count} más de {name}"
+  },
+  "bk2.options.two": "{first} o {second}",
+  "bk2.options.count": {
+    "one": "{count} opción",
+    "other": "{count} opciones"
+  },
+  "bk2.options.one": "Elige una",
+  "bk2.options.some": "Elige una o más",
+  "bk2.optionError": "Primero elige una opción.",
+  "bk2.package.sessions": {
+    "one": "{count} sesión",
+    "other": "{count} sesiones"
+  },
+  "bk2.package.every": {
+    "one": "1 por semana",
+    "other": "cada {count} semanas"
+  },
+  "bk2.package.each": "{minutes} cada una",
+  "bk2.package.first": "Ahora agendas la primera sesión. Las demás las agendas con {name}, una a la vez.",
+  "bk2.package.firstOf": {
+    "one": "Sesión 1 de {count}",
+    "other": "Sesión 1 de {count}"
+  }
 }

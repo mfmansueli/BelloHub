@@ -577,5 +577,41 @@
   "photo.sent.title": "Fotoğrafınız {name} kişisine gönderildi",
   "photo.sent.text": "Bu cihazda mühürlendi. Yalnızca {name} açabilir.",
   "photo.err.unreadable": "Bu fotoğraf kullanılamadı. Başka bir fotoğraf deneyin.",
-  "photo.err.tooBig": "Bu fotoğraf çok büyük. Başka bir fotoğraf deneyin."
+  "photo.err.tooBig": "Bu fotoğraf çok büyük. Başka bir fotoğraf deneyin.",
+  "bk1.serviceCount": {
+    "one": "{count} hizmet",
+    "other": "{count} hizmet"
+  },
+  "bk1.packageCount": {
+    "one": "{count} paket",
+    "other": "{count} paket"
+  },
+  "bk2.packages": "Paketler",
+  "bk2.other": "Diğer hizmetler",
+  "bk2.seeMore": {
+    "one": "{name}: {count} hizmet daha göster",
+    "other": "{name}: {count} hizmet daha göster"
+  },
+  "bk2.options.two": "{first} veya {second}",
+  "bk2.options.count": {
+    "one": "{count} seçenek",
+    "other": "{count} seçenek"
+  },
+  "bk2.options.one": "Birini seçin",
+  "bk2.options.some": "Bir veya daha fazlasını seçin",
+  "bk2.optionError": "Önce bir seçenek seçin.",
+  "bk2.package.sessions": {
+    "one": "{count} seans",
+    "other": "{count} seans"
+  },
+  "bk2.package.every": {
+    "one": "haftada 1",
+    "other": "{count} haftada bir"
+  },
+  "bk2.package.each": "her biri {minutes}",
+  "bk2.package.first": "İlk seansı şimdi alıyorsunuz. Diğerlerini {name} ile tek tek planlarsınız.",
+  "bk2.package.firstOf": {
+    "one": "Seans 1 / {count}",
+    "other": "Seans 1 / {count}"
+  }
 }

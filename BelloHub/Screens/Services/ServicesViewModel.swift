@@ -29,6 +29,8 @@ final class ServicesViewModel {
     /// Her visits still to come could not be read, so `upcomingVisits` is not known (not zero): the delete dialog says
     /// it could not check instead of saying nothing (toasts.md 4.3, S59).
     private(set) var upcomingVisitsUnknown = false
+    /// The order of her categories (D182), as her profile keeps it; nil means first-seen order.
+    private(set) var categoryOrder: [String]?
 
     private let repository: (any ServicesRepository)?
     private let catalogProvider: any HealthFormCatalogProviding
@@ -38,11 +40,14 @@ final class ServicesViewModel {
     /// Her waitlist as the server last sent it (`BookingSyncService.snapshot`); empty without a booking server.
     private let waitlist: @MainActor () -> [WaitlistRequest]
     /// What she just did, said once (toasts.md S58-S60); nil in previews and in tests that do not look.
-    private let toasts: ToastService?
+    let toasts: ToastService?
+    /// Where the category order is kept (her profile); nil in previews and in the sheets that only add a service.
+    private let categoryStore: (any CategoryOrderStore)?
 
     init(
         repository: (any ServicesRepository)?,
         locale: Locale = .current,
+        categoryStore: (any CategoryOrderStore)? = nil,
         waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] },
         toasts: ToastService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
@@ -56,16 +61,8 @@ final class ServicesViewModel {
         self.now = now
         self.waitlist = waitlist
         self.toasts = toasts
-    }
-
-    /// The visits still to come that use `service`: they stay booked, with its name, if she deletes it.
-    func upcomingVisitCount(for service: Service) -> Int {
-        upcomingVisits[service.id] ?? 0
-    }
-
-    /// The people on her waitlist who asked for `service`: they stay on the list if she deletes it.
-    func waitingCount(for service: Service) -> Int {
-        waitingPeople[service.id] ?? 0
+        self.categoryStore = categoryStore
+        categoryOrder = categoryStore?.categoryOrder
     }
 
     // MARK: - Reading
@@ -76,10 +73,13 @@ final class ServicesViewModel {
     /// Whether to draw placeholder rows: the first read is running and there is nothing to show yet.
     var showsSkeleton: Bool { isLoading && !hasLoaded && services.isEmpty }
 
-    /// What the form needs to start a new service: the defaults, and the category most services use.
-    func newDraft() -> ServiceDraft {
+    /// Her services in blocks by category (D182), in her order, packages last.
+    var blocks: [ServiceCategoryBlock] { ServiceCategoryBlocks.blocks(of: services, order: categoryOrder) }
+
+    /// What the form needs to start a new service: the defaults, and `category` or the one most services use.
+    func newDraft(category: String? = nil) -> ServiceDraft {
         var draft = ServiceDraft()
-        draft.category = ServiceRules.suggestedCategory(among: services)
+        draft.category = category ?? ServiceRules.suggestedCategory(among: services.filter { !$0.isPackage })
         return draft
     }
 
@@ -87,9 +87,9 @@ final class ServicesViewModel {
         ServiceDraft(service, locale: locale)
     }
 
-    /// The categories the form offers as chips, with the one in the draft.
+    /// The categories the form offers, in her order, with the one in the draft.
     func categories(including current: String) -> [String] {
-        ServiceRules.categories(among: services, including: current)
+        CategoryOrderRules.adding(current, to: categories) ?? categories
     }
 
     func issues(in draft: ServiceDraft, editing id: UUID?) -> [ServiceFormIssue] {
@@ -117,6 +117,7 @@ final class ServicesViewModel {
         }
         do {
             services = ServiceRules.ordered(try await repository.services())
+            categoryOrder = categoryStore?.categoryOrder ?? categoryOrder
             // Best effort: without the count the delete dialog says it could not check, and what stays.
             let moment = now()
             let ahead = (try? await repository.loadAppointments(in: DateInterval(start: moment, end: .distantFuture)))
@@ -157,7 +158,7 @@ final class ServicesViewModel {
     /// issue returns false without touching anything (the form shows why while she types).
     @discardableResult
     func save(_ draft: ServiceDraft, editing service: Service?) async -> Bool {
-        guard let repository else {
+        guard repository != nil else {
             // No vault (it is locked or unavailable): the form says it could not save instead of doing nothing.
             saveErrorMessage = Self.saveFailure
             return false
@@ -165,6 +166,25 @@ final class ServicesViewModel {
         guard let built = ServiceRules.build(
             draft, among: services, editing: service, locale: locale, makeID: makeID
         ) else { return false }
+        return await store(built)
+    }
+
+    /// Adds a package, or applies the draft to the one being edited (D184). Returns whether it was saved.
+    @discardableResult
+    func savePackage(_ draft: PackageDraft, editing package: Service?) async -> Bool {
+        guard repository != nil else {
+            saveErrorMessage = Self.saveFailure
+            return false
+        }
+        guard let built = PackageRules.build(
+            draft, among: services, editing: package, locale: locale, makeID: makeID
+        ) else { return false }
+        return await store(built)
+    }
+
+    /// Writes one service or package and shows it once the vault confirms.
+    private func store(_ built: Service) async -> Bool {
+        guard let repository else { return false }
         saveErrorMessage = nil
         do {
             try await repository.save(built)
@@ -224,9 +244,25 @@ final class ServicesViewModel {
     }
 
     func moveAsync(from source: IndexSet, to destination: Int) async {
+        await writeOrder(PositionRules.moving(services, from: source, to: destination)) { [weak self] in
+            await self?.moveAsync(from: source, to: destination)
+        }
+    }
+
+    /// Entry point for a drag inside one block of the list (D182); `moveAsync(in:from:to:)` is what tests await.
+    func move(in block: ServiceCategoryBlock, from source: IndexSet, to destination: Int) {
+        Task { await moveAsync(in: block, from: source, to: destination) }
+    }
+
+    func moveAsync(in block: ServiceCategoryBlock, from source: IndexSet, to destination: Int) async {
+        let after = ServicesListRules.moving(services, in: block, from: source, to: destination, order: categoryOrder)
+        await writeOrder(after) { [weak self] in await self?.moveAsync(in: block, from: source, to: destination) }
+    }
+
+    /// Shows the list in its new order at once, so the row does not snap back, and moves it back if the write fails.
+    private func writeOrder(_ after: [Service], retry: @escaping @MainActor () async -> Void) async {
         guard let repository else { return }
         let before = services
-        let after = PositionRules.moving(before, from: source, to: destination)
         let changed = PositionRules.changed(from: before, to: after)
         guard !changed.isEmpty else { return }
         services = after
@@ -235,49 +271,15 @@ final class ServicesViewModel {
             try await repository.save(changed)
         } catch {
             services = before
-            report { [weak self] in await self?.moveAsync(from: source, to: destination) }
+            report(retry: retry)
         }
     }
 
-    // MARK: - Categories
-
-    /// Her categories in the order they first appear (`ServiceRules.categories`): the rows of the Categories screen.
-    var categories: [String] { ServiceRules.categories(among: services) }
-
-    /// How many of her services are in `category`: a row of the Categories screen and "N services will have no
-    /// category".
-    func serviceCount(in category: String) -> Int {
-        ServiceCategoryRules.count(of: category, among: services)
-    }
-
-    /// Renames `category` on every service in it, in one write (PICK-2). A name of another category (of `names`,
-    /// her categories by default) joins the two under that one's spelling. Returns the name the category has now; nil
-    /// when nothing changed (an empty or identical name, or a write that failed, which says so). A category only the
-    /// service form knows yet has no service to rewrite, so it is renamed without a write.
-    @discardableResult
-    func renameCategory(_ category: String, to raw: String, among names: [String]? = nil) async -> String? {
-        guard let name = ServiceCategoryRules.newName(renaming: category, to: raw, among: names ?? categories)
-        else { return nil }
-        let changed = ServiceCategoryRules.renaming(category, to: name, among: services)
-        let written = await writeCategoryChange(changed) { [weak self] in
-            _ = await self?.renameCategory(category, to: raw, among: names)
-        }
-        return written ? name : nil
-    }
-
-    /// Deletes `category`: its services stay, with no category, written together. Returns whether it was done. She
-    /// confirmed it first, so the toast has no Undo.
-    @discardableResult
-    func deleteCategory(_ category: String) async -> Bool {
-        let changed = ServiceCategoryRules.clearing(category, among: services)
-        let written = await writeCategoryChange(changed) { [weak self] in _ = await self?.deleteCategory(category) }
-        if written { toasts?.show(ServicesToast.categoryDeleted.message) }
-        return written
-    }
+    // MARK: - Category writes (used by ServicesViewModel+Categories)
 
     /// Writes the services a category change touched, in one write, and shows them once the vault confirms. Nothing
     /// to write is a success.
-    private func writeCategoryChange(
+    func writeCategoryChange(
         _ changed: [Service], retry: @escaping @MainActor () async -> Void
     ) async -> Bool {
         guard !changed.isEmpty else { return true }
@@ -293,6 +295,24 @@ final class ServicesViewModel {
             return true
         } catch {
             report(retry: retry)
+            return false
+        }
+    }
+
+    /// Stores the order of her categories and shows it once her profile confirms. Without a place to keep it (a
+    /// preview, the add-a-service sheet) the order lives on this screen only.
+    func writeCategoryOrder(_ order: [String]) async -> Bool {
+        guard let categoryStore else {
+            categoryOrder = order
+            return true
+        }
+        saveErrorMessage = nil
+        do {
+            try await categoryStore.saveCategoryOrder(order)
+            categoryOrder = order
+            return true
+        } catch {
+            report { [weak self] in _ = await self?.writeCategoryOrder(order) }
             return false
         }
     }

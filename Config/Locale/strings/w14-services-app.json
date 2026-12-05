@@ -1,0 +1,981 @@
+{
+  "languages": [
+    "en",
+    "pt-BR",
+    "pt-PT",
+    "es-MX",
+    "es",
+    "it",
+    "fr",
+    "de",
+    "tr",
+    "id",
+    "hi",
+    "ar"
+  ],
+  "strings": [
+    [
+      "services.add.service",
+      "Services '+' menu: makes a new service.",
+      "New service",
+      "Novo serviço",
+      "Novo serviço",
+      "Nuevo servicio",
+      "Nuevo servicio",
+      "Nuovo servizio",
+      "Nouvelle prestation",
+      "Neue Leistung",
+      "Yeni hizmet",
+      "Layanan baru",
+      "नई सेवा",
+      "خدمة جديدة"
+    ],
+    [
+      "services.add.package",
+      "Services '+' menu: makes a new package (several sessions of one service).",
+      "New package",
+      "Novo pacote",
+      "Novo pacote",
+      "Nuevo paquete",
+      "Nuevo bono",
+      "Nuovo pacchetto",
+      "Nouveau forfait",
+      "Neues Paket",
+      "Yeni paket",
+      "Paket perawatan baru",
+      "नया पैकेज",
+      "باقة جديدة"
+    ],
+    [
+      "services.add.menu",
+      "VoiceOver name of the '+' button on Services, which opens a menu: new service, new package or new category.",
+      "Add",
+      "Adicionar",
+      "Adicionar",
+      "Agregar",
+      "Añadir",
+      "Aggiungi",
+      "Ajouter",
+      "Hinzufügen",
+      "Ekle",
+      "Tambah",
+      "जोड़ें",
+      "إضافة"
+    ],
+    [
+      "services.row.options",
+      "Services list: line under a service that has options (areas, lengths). %lld is how many options.",
+      {
+        "one": "%lld option",
+        "other": "%lld options"
+      },
+      {
+        "one": "%lld opção",
+        "other": "%lld opções"
+      },
+      {
+        "one": "%lld opção",
+        "other": "%lld opções"
+      },
+      {
+        "one": "%lld opción",
+        "other": "%lld opciones"
+      },
+      {
+        "one": "%lld opción",
+        "other": "%lld opciones"
+      },
+      {
+        "one": "%lld opzione",
+        "other": "%lld opzioni"
+      },
+      {
+        "one": "%lld option",
+        "other": "%lld options"
+      },
+      {
+        "one": "%lld Option",
+        "other": "%lld Optionen"
+      },
+      {
+        "one": "%lld seçenek",
+        "other": "%lld seçenek"
+      },
+      {
+        "other": "%lld opsi"
+      },
+      {
+        "one": "%lld विकल्प",
+        "other": "%lld विकल्प"
+      },
+      {
+        "zero": "لا خيارات",
+        "one": "خيار واحد",
+        "two": "خياران",
+        "few": "%lld خيارات",
+        "many": "%lld خيارًا",
+        "other": "%lld خيار"
+      }
+    ],
+    [
+      "services.row.sessions",
+      "Services list: line under a package. %lld is how many sessions it has.",
+      {
+        "one": "%lld session",
+        "other": "%lld sessions"
+      },
+      {
+        "one": "%lld sessão",
+        "other": "%lld sessões"
+      },
+      {
+        "one": "%lld sessão",
+        "other": "%lld sessões"
+      },
+      {
+        "one": "%lld sesión",
+        "other": "%lld sesiones"
+      },
+      {
+        "one": "%lld sesión",
+        "other": "%lld sesiones"
+      },
+      {
+        "one": "%lld seduta",
+        "other": "%lld sedute"
+      },
+      {
+        "one": "%lld séance",
+        "other": "%lld séances"
+      },
+      {
+        "one": "%lld Sitzung",
+        "other": "%lld Sitzungen"
+      },
+      {
+        "one": "%lld seans",
+        "other": "%lld seans"
+      },
+      {
+        "other": "%lld sesi"
+      },
+      {
+        "one": "%lld सेशन",
+        "other": "%lld सेशन"
+      },
+      {
+        "zero": "لا جلسات",
+        "one": "جلسة واحدة",
+        "two": "جلستان",
+        "few": "%lld جلسات",
+        "many": "%lld جلسة",
+        "other": "%lld جلسة"
+      }
+    ],
+    [
+      "services.block.seeAll",
+      "Services list: last row of a closed category block; opens the rest in place. %lld is how many services the category has in total.",
+      "See all %lld",
+      "Ver os %lld",
+      "Ver os %lld",
+      "Ver los %lld",
+      "Ver los %lld",
+      "Vedi tutti e %lld",
+      "Voir les %lld",
+      "Alle %lld anzeigen",
+      "Tümünü gör (%lld)",
+      "Lihat semua %lld",
+      "सभी %lld देखें",
+      "عرض الكل (%lld)"
+    ],
+    [
+      "services.block.seeAll.spoken",
+      "VoiceOver name of 'See all N'. %1$lld is the number of services, %2$@ the category's name.",
+      "See all %1$lld in %2$@",
+      "Ver os %1$lld serviços de %2$@",
+      "Ver os %1$lld serviços de %2$@",
+      "Ver los %1$lld servicios de %2$@",
+      "Ver los %1$lld servicios de %2$@",
+      "Vedi tutti i %1$lld servizi di %2$@",
+      "Voir les %1$lld prestations de %2$@",
+      "Alle %1$lld Leistungen in %2$@ anzeigen",
+      "%2$@ kategorisindeki %1$lld hizmetin tümünü gör",
+      "Lihat semua %1$lld layanan di %2$@",
+      "%2$@ की सभी %1$lld सेवाएँ देखें",
+      "عرض كل خدمات %2$@ (%1$lld)"
+    ],
+    [
+      "services.block.uncategorized",
+      "Services list: title of the block of services that have no category.",
+      "No category",
+      "Sem categoria",
+      "Sem categoria",
+      "Sin categoría",
+      "Sin categoría",
+      "Senza categoria",
+      "Sans catégorie",
+      "Ohne Kategorie",
+      "Kategorisiz",
+      "Tanpa kategori",
+      "बिना श्रेणी",
+      "بدون فئة"
+    ],
+    [
+      "services.block.packages",
+      "Services list: title of the last block, the packages.",
+      "Packages",
+      "Pacotes",
+      "Pacotes",
+      "Paquetes",
+      "Bonos",
+      "Pacchetti",
+      "Forfaits",
+      "Pakete",
+      "Paketler",
+      "Paket perawatan",
+      "पैकेज",
+      "الباقات"
+    ],
+    [
+      "services.link.categories.order",
+      "Services list: line under the 'Categories' link; that screen changes their order and names.",
+      "Order and names",
+      "Ordem e nomes",
+      "Ordem e nomes",
+      "Orden y nombres",
+      "Orden y nombres",
+      "Ordine e nomi",
+      "Ordre et noms",
+      "Reihenfolge und Namen",
+      "Sıra ve adlar",
+      "Urutan dan nama",
+      "क्रम और नाम",
+      "الترتيب والأسماء"
+    ],
+    [
+      "services.options.title",
+      "Service form: title of the section with the options inside one service (body areas, hair lengths, massage lengths).",
+      "Options",
+      "Opções",
+      "Opções",
+      "Opciones",
+      "Opciones",
+      "Opzioni",
+      "Options",
+      "Optionen",
+      "Seçenekler",
+      "Opsi",
+      "विकल्प",
+      "الخيارات"
+    ],
+    [
+      "services.options.add",
+      "Service form: button that adds an option to the service.",
+      "Add option",
+      "Adicionar opção",
+      "Adicionar opção",
+      "Agregar opción",
+      "Añadir opción",
+      "Aggiungi opzione",
+      "Ajouter une option",
+      "Option hinzufügen",
+      "Seçenek ekle",
+      "Tambah opsi",
+      "विकल्प जोड़ें",
+      "إضافة خيار"
+    ],
+    [
+      "services.options.more",
+      "Service form: row under the first 4 options that shows the rest. %lld is how many more.",
+      {
+        "one": "%lld more option",
+        "other": "%lld more options"
+      },
+      {
+        "one": "Mais %lld opção",
+        "other": "Mais %lld opções"
+      },
+      {
+        "one": "Mais %lld opção",
+        "other": "Mais %lld opções"
+      },
+      {
+        "one": "%lld opción más",
+        "other": "%lld opciones más"
+      },
+      {
+        "one": "%lld opción más",
+        "other": "%lld opciones más"
+      },
+      {
+        "one": "%lld opzione in più",
+        "other": "%lld opzioni in più"
+      },
+      {
+        "one": "%lld autre option",
+        "other": "%lld autres options"
+      },
+      {
+        "one": "%lld weitere Option",
+        "other": "%lld weitere Optionen"
+      },
+      {
+        "one": "%lld seçenek daha",
+        "other": "%lld seçenek daha"
+      },
+      {
+        "other": "%lld opsi lagi"
+      },
+      {
+        "one": "%lld और विकल्प",
+        "other": "%lld और विकल्प"
+      },
+      {
+        "zero": "لا خيارات أخرى",
+        "one": "خيار آخر",
+        "two": "خياران آخران",
+        "few": "%lld خيارات أخرى",
+        "many": "%lld خيارًا آخر",
+        "other": "%lld خيار آخر"
+      }
+    ],
+    [
+      "services.options.choice",
+      "Service form: row title of a menu (value shown on the right: 'Just one' or 'One or more'); whether the client picks one option or one or more. Keep it short: it shares the row with the value.",
+      "Client picks",
+      "O cliente escolhe",
+      "O cliente escolhe",
+      "El cliente elige",
+      "El cliente elige",
+      "Il cliente sceglie",
+      "Le client choisit",
+      "Kundschaft wählt",
+      "Müşteri seçimi",
+      "Klien memilih",
+      "क्लाइंट चुनते हैं",
+      "اختيار العميل"
+    ],
+    [
+      "services.options.choice.one",
+      "Service form, 'Client picks' menu: the client picks only one option (a hair length, a massage length).",
+      "Just one",
+      "Só uma",
+      "Apenas uma",
+      "Solo una",
+      "Solo una",
+      "Solo una",
+      "Une seule",
+      "Nur eine",
+      "Yalnızca bir",
+      "Satu saja",
+      "सिर्फ़ एक",
+      "واحد فقط"
+    ],
+    [
+      "services.options.choice.oneOrMore",
+      "Service form, 'Client picks' menu: the client can pick several options, and their times and prices add up (waxing by area).",
+      "One or more",
+      "Uma ou mais",
+      "Uma ou mais",
+      "Una o más",
+      "Una o más",
+      "Una o più",
+      "Une ou plusieurs",
+      "Eine oder mehrere",
+      "Bir veya daha fazla",
+      "Satu atau lebih",
+      "एक या ज़्यादा",
+      "واحد أو أكثر"
+    ],
+    [
+      "services.options.choice.hint",
+      "Service form: note under 'Client picks'. The quoted words are the two menu choices (services.options.choice.oneOrMore and .one): quote them exactly as translated there.",
+      "“One or more” adds up time and price, like waxing by area. “Just one” suits a hair or massage length.",
+      "“Uma ou mais” soma o tempo e o preço, como na depilação por área. “Só uma” serve para comprimento de cabelo ou tempo de massagem.",
+      "“Uma ou mais” soma o tempo e o preço, como na depilação por zonas. “Apenas uma” serve para o comprimento do cabelo ou a duração da massagem.",
+      "“Una o más” suma el tiempo y el precio, como en la depilación por zona. “Solo una” sirve para el largo del cabello o la duración del masaje.",
+      "“Una o más” suma tiempo y precio, como en la depilación por zonas. “Solo una” va bien para el largo del pelo o la duración del masaje.",
+      "“Una o più” somma tempi e prezzi, come la ceretta per zone. “Solo una” va bene per la lunghezza dei capelli o la durata del massaggio.",
+      "« Une ou plusieurs » additionne durée et prix, comme l’épilation par zone. « Une seule » convient à une longueur de cheveux ou une durée de massage.",
+      "„Eine oder mehrere“ addiert Dauer und Preis, etwa beim Waxing nach Zonen. „Nur eine“ passt für eine Haarlänge oder Massagedauer.",
+      "“Bir veya daha fazla” seçilince süreler ve fiyatlar toplanır, bölgesel ağdada olduğu gibi. “Yalnızca bir”, saç uzunluğu veya masaj süresi için uygundur.",
+      "“Satu atau lebih” menjumlahkan durasi dan harga, seperti waxing per area. “Satu saja” cocok untuk panjang rambut atau durasi pijat.",
+      "“एक या ज़्यादा” में समय और कीमत जुड़ जाते हैं, जैसे एरिया के हिसाब से वैक्सिंग। “सिर्फ़ एक” बालों की लंबाई या मसाज की अवधि के लिए है।",
+      "«واحد أو أكثر» يجمع الوقت والسعر، كإزالة الشعر بالشمع حسب المنطقة. «واحد فقط» يناسب طول الشعر أو مدة المساج."
+    ],
+    [
+      "services.options.emptyHint",
+      "Service form: note under 'Add option' before the service has any option.",
+      "Use options for areas, lengths or sizes, each with its own time and price.",
+      "Use opções para áreas, comprimentos ou tamanhos, cada uma com seu tempo e seu preço.",
+      "Use opções para zonas, comprimentos ou tamanhos, cada uma com o seu tempo e o seu preço.",
+      "Usa opciones para zonas, largos o tamaños, cada una con su tiempo y su precio.",
+      "Usa opciones para zonas, largos o tamaños, cada una con su tiempo y su precio.",
+      "Usa le opzioni per zone, lunghezze o misure, ognuna con il suo tempo e il suo prezzo.",
+      "Utilisez des options pour des zones, des longueurs ou des tailles, chacune avec sa durée et son prix.",
+      "Nutze Optionen für Zonen, Längen oder Größen, jede mit eigener Dauer und eigenem Preis.",
+      "Bölge, uzunluk veya boyut için seçenek kullanın; her birinin kendi süresi ve fiyatı olur.",
+      "Pakai opsi untuk area, panjang, atau ukuran, masing-masing dengan durasi dan harganya sendiri.",
+      "एरिया, लंबाई या साइज़ के लिए विकल्प इस्तेमाल करें, हर एक का अपना समय और अपनी कीमत।",
+      "يمكن استخدام الخيارات للمناطق أو الأطوال أو الأحجام، ولكل خيار وقته وسعره."
+    ],
+    [
+      "services.options.hintFrom",
+      "Service form: note under the options, the one thing the rows don't show. %@ is the lowest option price. Quote the booking page's own words for a 'from' price (web/src/i18n price.from), since that is what she will see there.",
+      "Your booking page shows “From %@”.",
+      "Sua página de agendamento mostra “A partir de %@”.",
+      "A sua página de marcações mostra “A partir de %@”.",
+      "Tu página de reservas muestra “Desde %@”.",
+      "Tu página de reservas muestra “Desde %@”.",
+      "La tua pagina di prenotazione mostra “Da %@”.",
+      "Votre page de réservation affiche « À partir de %@ ».",
+      "Deine Buchungsseite zeigt „Ab %@“.",
+      "Randevu sayfanızda “%@ ile başlayan” yazar.",
+      "Halaman pemesananmu menampilkan “Mulai dari %@”.",
+      "आपके बुकिंग पेज पर “%@ से शुरू” दिखता है।",
+      "تعرض صفحة الحجز «ابتداءً من %@»."
+    ],
+    [
+      "services.option.addTitle",
+      "Title of the sheet that adds one option to a service.",
+      "New option",
+      "Nova opção",
+      "Nova opção",
+      "Nueva opción",
+      "Nueva opción",
+      "Nuova opzione",
+      "Nouvelle option",
+      "Neue Option",
+      "Yeni seçenek",
+      "Opsi baru",
+      "नया विकल्प",
+      "خيار جديد"
+    ],
+    [
+      "services.option.editTitle",
+      "Title of the sheet that changes one option of a service.",
+      "Option",
+      "Opção",
+      "Opção",
+      "Opción",
+      "Opción",
+      "Opzione",
+      "Option",
+      "Option",
+      "Seçenek",
+      "Opsi",
+      "विकल्प",
+      "الخيار"
+    ],
+    [
+      "services.option.namePrompt",
+      "Placeholder of the option's name field: an example of an option.",
+      "Full legs",
+      "Perna inteira",
+      "Perna inteira",
+      "Pierna completa",
+      "Piernas enteras",
+      "Gamba intera",
+      "Jambes entières",
+      "Ganze Beine",
+      "Tüm bacak",
+      "Kaki penuh",
+      "फ़ुल लेग्स",
+      "الساق كاملة"
+    ],
+    [
+      "services.option.hint",
+      "New option sheet: note under the fields.",
+      "For example: a body area, a hair length or a massage length.",
+      "Exemplos: uma área do corpo, um comprimento de cabelo, um tempo de massagem.",
+      "Por exemplo: uma zona do corpo, um comprimento de cabelo ou uma duração de massagem.",
+      "Por ejemplo: una zona del cuerpo, un largo de cabello o una duración de masaje.",
+      "Por ejemplo: una zona del cuerpo, un largo de pelo o una duración de masaje.",
+      "Per esempio: una zona del corpo, una lunghezza dei capelli o una durata di massaggio.",
+      "Par exemple : une zone du corps, une longueur de cheveux ou une durée de massage.",
+      "Zum Beispiel: eine Körperzone, eine Haarlänge oder eine Massagedauer.",
+      "Örneğin: bir vücut bölgesi, bir saç uzunluğu veya bir masaj süresi.",
+      "Misalnya: area tubuh, panjang rambut, atau durasi pijat.",
+      "जैसे: शरीर का कोई एरिया, बालों की लंबाई या मसाज की अवधि।",
+      "مثلًا: منطقة من الجسم، أو طول الشعر، أو مدة المساج."
+    ],
+    [
+      "services.option.nameTaken",
+      "New option sheet: error under the name.",
+      "This service already has an option with this name.",
+      "Este serviço já tem uma opção com esse nome.",
+      "Este serviço já tem uma opção com este nome.",
+      "Este servicio ya tiene una opción con ese nombre.",
+      "Este servicio ya tiene una opción con ese nombre.",
+      "Questo servizio ha già un’opzione con questo nome.",
+      "Cette prestation a déjà une option avec ce nom.",
+      "Diese Leistung hat schon eine Option mit diesem Namen.",
+      "Bu hizmette bu adda bir seçenek zaten var.",
+      "Layanan ini sudah punya opsi dengan nama ini.",
+      "इस सेवा में इस नाम का विकल्प पहले से है।",
+      "يوجد في هذه الخدمة خيار بهذا الاسم بالفعل."
+    ],
+    [
+      "services.option.delete",
+      "Option sheet: button that removes the option from the service (saved with the service).",
+      "Remove option",
+      "Remover opção",
+      "Remover opção",
+      "Quitar opción",
+      "Quitar opción",
+      "Rimuovi opzione",
+      "Retirer l’option",
+      "Option entfernen",
+      "Seçeneği kaldır",
+      "Hapus opsi",
+      "विकल्प हटाएँ",
+      "إزالة الخيار"
+    ],
+    [
+      "services.package.addTitle",
+      "Title of the sheet that makes a package.",
+      "New package",
+      "Novo pacote",
+      "Novo pacote",
+      "Nuevo paquete",
+      "Nuevo bono",
+      "Nuovo pacchetto",
+      "Nouveau forfait",
+      "Neues Paket",
+      "Yeni paket",
+      "Paket perawatan baru",
+      "नया पैकेज",
+      "باقة جديدة"
+    ],
+    [
+      "services.package.editTitle",
+      "Title of the sheet that changes a package.",
+      "Package",
+      "Pacote",
+      "Pacote",
+      "Paquete",
+      "Bono",
+      "Pacchetto",
+      "Forfait",
+      "Paket",
+      "Paket",
+      "Paket perawatan",
+      "पैकेज",
+      "الباقة"
+    ],
+    [
+      "services.package.service",
+      "Package form: row that picks which service the package is of.",
+      "Service",
+      "Serviço",
+      "Serviço",
+      "Servicio",
+      "Servicio",
+      "Servizio",
+      "Prestation",
+      "Leistung",
+      "Hizmet",
+      "Layanan",
+      "सेवा",
+      "الخدمة"
+    ],
+    [
+      "services.package.sessions",
+      "Package form: stepper row, how many sessions the package has.",
+      "Sessions",
+      "Sessões",
+      "Sessões",
+      "Sesiones",
+      "Sesiones",
+      "Sedute",
+      "Séances",
+      "Sitzungen",
+      "Seans sayısı",
+      "Jumlah sesi",
+      "सेशन",
+      "عدد الجلسات"
+    ],
+    [
+      "services.package.interval",
+      "Package form: menu title, how often the client comes for a session.",
+      "How often",
+      "Frequência",
+      "Frequência",
+      "Frecuencia",
+      "Frecuencia",
+      "Frequenza",
+      "Fréquence",
+      "Wie oft",
+      "Sıklık",
+      "Seberapa sering",
+      "कितने अंतराल पर",
+      "التكرار"
+    ],
+    [
+      "services.package.everyWeeks",
+      "Package form: a choice of the 'How often' menu. %lld is a number of weeks.",
+      {
+        "one": "Every week",
+        "other": "Every %lld weeks"
+      },
+      {
+        "one": "Toda semana",
+        "other": "A cada %lld semanas"
+      },
+      {
+        "one": "Todas as semanas",
+        "other": "A cada %lld semanas"
+      },
+      {
+        "one": "Cada semana",
+        "other": "Cada %lld semanas"
+      },
+      {
+        "one": "Cada semana",
+        "other": "Cada %lld semanas"
+      },
+      {
+        "one": "Ogni settimana",
+        "other": "Ogni %lld settimane"
+      },
+      {
+        "one": "Chaque semaine",
+        "other": "Toutes les %lld semaines"
+      },
+      {
+        "one": "Jede Woche",
+        "other": "Alle %lld Wochen"
+      },
+      {
+        "one": "Her hafta",
+        "other": "%lld haftada bir"
+      },
+      {
+        "other": "Setiap %lld minggu"
+      },
+      {
+        "one": "हर हफ़्ते",
+        "other": "हर %lld हफ़्ते"
+      },
+      {
+        "zero": "كل %lld أسبوع",
+        "one": "كل أسبوع",
+        "two": "كل أسبوعين",
+        "few": "كل %lld أسابيع",
+        "many": "كل %lld أسبوعًا",
+        "other": "كل %lld أسبوع"
+      }
+    ],
+    [
+      "services.package.price",
+      "Package form: the price of the whole package.",
+      "Package price",
+      "Preço do pacote",
+      "Preço do pacote",
+      "Precio del paquete",
+      "Precio del bono",
+      "Prezzo del pacchetto",
+      "Prix du forfait",
+      "Paketpreis",
+      "Paket fiyatı",
+      "Harga paket perawatan",
+      "पैकेज की कीमत",
+      "سعر الباقة"
+    ],
+    [
+      "services.package.onPage",
+      "Package form: row title of a menu, how the package price shows on her booking page; its values are the service price choices (Show price, Starting from, Price on request). Short: it shares the row with the value.",
+      "On your page",
+      "Na página",
+      "Na página",
+      "En tu página",
+      "En tu página",
+      "Sulla pagina",
+      "Sur votre page",
+      "Auf deiner Seite",
+      "Sayfanızda",
+      "Di halamanmu",
+      "आपके पेज पर",
+      "في صفحة الحجز"
+    ],
+    [
+      "services.package.priceHint",
+      "Package form: note under the price fields. The app never charges for a package and keeps no balance of paid sessions; say so plainly, no promise beyond that.",
+      "For information only: the app doesn't charge clients or track paid sessions.",
+      "É só informação: o app não cobra dos clientes nem controla sessões pagas.",
+      "É apenas informativo: a app não cobra nada aos clientes nem controla sessões pagas.",
+      "Es solo informativo: la app no les cobra a los clientes ni lleva la cuenta de sesiones pagadas.",
+      "Es solo informativo: la app no cobra nada a los clientes ni lleva la cuenta de las sesiones pagadas.",
+      "Solo a titolo informativo: l’app non fa pagare nulla ai clienti e non tiene il conto delle sedute pagate.",
+      "À titre indicatif : l’app ne facture rien aux clients et ne suit pas les séances payées.",
+      "Nur zur Information: Die App verlangt kein Geld von der Kundschaft und zählt keine bezahlten Sitzungen.",
+      "Yalnızca bilgi amaçlıdır: uygulama müşterilerden ödeme almaz ve ödenen seansları takip etmez.",
+      "Hanya sebagai informasi: aplikasi tidak menagih klien dan tidak mencatat sesi yang sudah dibayar.",
+      "सिर्फ़ जानकारी के लिए: ऐप क्लाइंट से कोई पेमेंट नहीं लेता और चुकाए गए सेशन का हिसाब नहीं रखता।",
+      "للعلم فقط: لا يتقاضى التطبيق أي مبلغ من العملاء ولا يتتبّع الجلسات المدفوعة."
+    ],
+    [
+      "services.package.planHint",
+      "Package form: note under the fields. %lld is the number of sessions (2 to 50). 'Treatment plan' is the glossary term. The client is any gender (en uses they).",
+      "When a client books it, their record gets a treatment plan of %lld sessions. You'll see which one they're on.",
+      "Quando um cliente agenda este pacote, a ficha dele ganha um plano de tratamento de %lld sessões. Você vê em qual sessão ele está.",
+      "Quando um cliente marca este pacote, a ficha dele recebe um plano de tratamento de %lld sessões. Vê em que sessão ele vai.",
+      "Cuando un cliente agenda este paquete, su ficha recibe un plan de tratamiento de %lld sesiones. Verás en qué sesión va.",
+      "Cuando un cliente reserva este bono, su ficha recibe un plan de tratamiento de %lld sesiones. Verás en qué sesión va.",
+      "Quando un cliente prenota questo pacchetto, la sua scheda riceve un piano di trattamento di %lld sedute. Vedrai a che seduta è arrivato.",
+      "Quand un client réserve ce forfait, son dossier reçoit un programme de soins de %lld séances. Vous voyez à quelle séance il en est.",
+      "Bucht jemand dieses Paket, bekommt die Akte der Person einen Behandlungsplan mit %lld Sitzungen. Du siehst, bei welcher Sitzung sie gerade ist.",
+      "Bir müşteri bu paketten randevu aldığında müşteri dosyasına %lld seanslık bir seans planı eklenir. Hangi seansta olduğunu görürsünüz.",
+      "Saat klien memesan paket perawatan ini, berkas kliennya mendapat rencana perawatan %lld sesi. Kamu bisa melihat klien sudah sampai sesi ke berapa.",
+      "जब कोई क्लाइंट यह पैकेज बुक करते हैं, तो उनके रिकॉर्ड में %lld सेशन का ट्रीटमेंट प्लान जुड़ जाता है। आप देख सकते हैं कि वे किस सेशन पर हैं।",
+      "عند حجز العميل لهذه الباقة، تُضاف إلى سجل العميل خطة جلسات عددها %lld، ويظهر رقم الجلسة التي وصل إليها."
+    ],
+    [
+      "services.package.duplicate",
+      "Package form: error when she already has a package of this service with as many sessions.",
+      "You already have a package with this service and number of sessions.",
+      "Você já tem um pacote deste serviço com esse número de sessões.",
+      "Já tem um pacote deste serviço com este número de sessões.",
+      "Ya tienes un paquete de este servicio con ese número de sesiones.",
+      "Ya tienes un bono de este servicio con ese número de sesiones.",
+      "Hai già un pacchetto di questo servizio con questo numero di sedute.",
+      "Vous avez déjà un forfait de cette prestation avec ce nombre de séances.",
+      "Du hast schon ein Paket dieser Leistung mit dieser Anzahl an Sitzungen.",
+      "Bu hizmet için bu seans sayısında bir paketiniz zaten var.",
+      "Kamu sudah punya paket perawatan untuk layanan ini dengan jumlah sesi yang sama.",
+      "इस सेवा का इतने ही सेशन वाला पैकेज आपके पास पहले से है।",
+      "توجد بالفعل باقة لهذه الخدمة بعدد الجلسات نفسه."
+    ],
+    [
+      "services.package.delete",
+      "Package form: button that deletes the package.",
+      "Delete package",
+      "Excluir pacote",
+      "Eliminar pacote",
+      "Eliminar paquete",
+      "Eliminar bono",
+      "Elimina pacchetto",
+      "Supprimer le forfait",
+      "Paket löschen",
+      "Paketi sil",
+      "Hapus paket perawatan",
+      "पैकेज हटाएँ",
+      "حذف الباقة"
+    ],
+    [
+      "serviceCategories.intro",
+      "Categories screen: one line at the top (one line on an iPhone 15 Pro). Dragging changes the order in the app and on her booking page.",
+      "Drag to reorder, here and on your booking page.",
+      "Arraste para mudar a ordem aqui e na sua página.",
+      "Arraste para mudar a ordem aqui e na sua página.",
+      "Arrastra para cambiar el orden aquí y en tu página.",
+      "Arrastra para cambiar el orden aquí y en tu página.",
+      "Trascina per riordinare, qui e sulla tua pagina.",
+      "Glissez pour réordonner, ici et sur votre page.",
+      "Ziehe zum Sortieren, hier und auf deiner Seite.",
+      "Sürükleyerek sıralayın; sayfanızda da bu sıra görünür.",
+      "Seret untuk mengurutkan, di sini dan di halamanmu.",
+      "क्रम बदलने के लिए खींचें, यहाँ और आपके पेज पर।",
+      "يُغيّر السحب الترتيب هنا وفي صفحة الحجز."
+    ],
+    [
+      "serviceCategories.noServices",
+      "Categories screen: line under a category she made that has no service yet.",
+      "No services yet",
+      "Nenhum serviço ainda",
+      "Ainda sem serviços",
+      "Aún no hay servicios",
+      "Aún no hay servicios",
+      "Ancora nessun servizio",
+      "Aucune prestation pour l’instant",
+      "Noch keine Leistungen",
+      "Henüz hizmet yok",
+      "Belum ada layanan",
+      "अभी कोई सेवा नहीं",
+      "لا توجد خدمات بعد"
+    ],
+    [
+      "newAppointment.service.chooseOptions",
+      "New appointment and Edit visit: note under the Service row when the chosen service has options and none is picked yet.",
+      "Pick at least one option.",
+      "Escolha pelo menos uma opção.",
+      "Escolha pelo menos uma opção.",
+      "Elige al menos una opción.",
+      "Elige al menos una opción.",
+      "Scegli almeno un’opzione.",
+      "Choisissez au moins une option.",
+      "Wähle mindestens eine Option.",
+      "En az bir seçenek seçin.",
+      "Pilih minimal satu opsi.",
+      "कम से कम एक विकल्प चुनें।",
+      "يلزم اختيار خيار واحد على الأقل."
+    ],
+    [
+      "sessionPlan.service.package",
+      "Treatment plan, service list: line under one of her packages. %lld is its number of sessions; choosing it fills in the sessions and the interval.",
+      {
+        "one": "Package · %lld session",
+        "other": "Package · %lld sessions"
+      },
+      {
+        "one": "Pacote · %lld sessão",
+        "other": "Pacote · %lld sessões"
+      },
+      {
+        "one": "Pacote · %lld sessão",
+        "other": "Pacote · %lld sessões"
+      },
+      {
+        "one": "Paquete · %lld sesión",
+        "other": "Paquete · %lld sesiones"
+      },
+      {
+        "one": "Bono · %lld sesión",
+        "other": "Bono · %lld sesiones"
+      },
+      {
+        "one": "Pacchetto · %lld seduta",
+        "other": "Pacchetto · %lld sedute"
+      },
+      {
+        "one": "Forfait · %lld séance",
+        "other": "Forfait · %lld séances"
+      },
+      {
+        "one": "Paket · %lld Sitzung",
+        "other": "Paket · %lld Sitzungen"
+      },
+      {
+        "one": "Paket · %lld seans",
+        "other": "Paket · %lld seans"
+      },
+      {
+        "other": "Paket perawatan · %lld sesi"
+      },
+      {
+        "one": "पैकेज · %lld सेशन",
+        "other": "पैकेज · %lld सेशन"
+      },
+      {
+        "zero": "باقة · بلا جلسات",
+        "one": "باقة · جلسة واحدة",
+        "two": "باقة · جلستان",
+        "few": "باقة · %lld جلسات",
+        "many": "باقة · %lld جلسة",
+        "other": "باقة · %lld جلسة"
+      }
+    ],
+    [
+      "addOns.showsWith",
+      "Add-on form: row title and screen title; which services this add-on is offered with.",
+      "Shows with",
+      "Aparece com",
+      "Aparece com",
+      "Aparece con",
+      "Aparece con",
+      "Compare con",
+      "Proposé avec",
+      "Angeboten bei",
+      "Göründüğü hizmetler",
+      "Muncul di",
+      "इनके साथ दिखता है",
+      "يظهر مع"
+    ],
+    [
+      "addOns.showsWith.every",
+      "'Shows with' choice: the add-on is offered with every service (the default).",
+      "Every service",
+      "Todos os serviços",
+      "Todos os serviços",
+      "Todos los servicios",
+      "Todos los servicios",
+      "Tutti i servizi",
+      "Toutes les prestations",
+      "Alle Leistungen",
+      "Tüm hizmetler",
+      "Semua layanan",
+      "सभी सेवाएँ",
+      "كل الخدمات"
+    ],
+    [
+      "addOns.showsWith.hint",
+      "'Shows with' screen: note under 'Every service'.",
+      "Or pick categories and services below. Clients see it only with those.",
+      "Ou escolha categorias e serviços abaixo. O cliente só vê o adicional junto com eles.",
+      "Ou escolha categorias e serviços abaixo. O cliente só vê o extra com eles.",
+      "O elige categorías y servicios abajo. Tus clientes solo verán el adicional con ellos.",
+      "O elige categorías y servicios abajo. Tus clientes solo verán el complemento con ellos.",
+      "Oppure scegli categorie e servizi qui sotto. I clienti vedranno l’extra solo con quelli.",
+      "Ou choisissez des catégories et des prestations ci-dessous. Vos clients ne verront le supplément qu’avec celles-ci.",
+      "Oder wähle unten Kategorien und Leistungen. Deine Kundschaft sieht die Zusatzleistung nur dort.",
+      "Ya da aşağıdan kategori ve hizmet seçin. Müşterileriniz ek hizmeti yalnızca bunlarla görür.",
+      "Atau pilih kategori dan layanan di bawah. Klien hanya melihat tambahan ini di layanan tersebut.",
+      "या नीचे श्रेणियाँ और सेवाएँ चुनें। क्लाइंट को यह अतिरिक्त सेवा सिर्फ़ इन्हीं के साथ दिखेगी।",
+      "أو يمكن تحديد فئات وخدمات أدناه، فلا تظهر الإضافة للعملاء إلا معها."
+    ],
+    [
+      "addOns.showsWith.categories",
+      "'Shows with' screen: title of the section with her service categories.",
+      "Categories",
+      "Categorias",
+      "Categorias",
+      "Categorías",
+      "Categorías",
+      "Categorie",
+      "Catégories",
+      "Kategorien",
+      "Kategoriler",
+      "Kategori",
+      "श्रेणियाँ",
+      "الفئات"
+    ],
+    [
+      "recordTemplate.services.allOf",
+      "Record field 'Shows in' sheet: switch that turns on every service of one category. %@ is the category's name.",
+      "All of %@",
+      "Todos os de %@",
+      "Todos os de %@",
+      "Todos los de %@",
+      "Todos los de %@",
+      "Tutti quelli di %@",
+      "Toute la catégorie %@",
+      "Alle aus %@",
+      "%@ kategorisinin tümü",
+      "Semua di %@",
+      "%@ की सभी सेवाएँ",
+      "كل خدمات %@"
+    ],
+    [
+      "export.csv.options",
+      "Column title in the exported appointments spreadsheet: the options of the service booked (body areas, lengths).",
+      "Options",
+      "Opções",
+      "Opções",
+      "Opciones",
+      "Opciones",
+      "Opzioni",
+      "Options",
+      "Optionen",
+      "Seçenekler",
+      "Opsi",
+      "विकल्प",
+      "الخيارات"
+    ],
+    [
+      "services.package.save",
+      "Save button of the New package / Edit package sheet.",
+      "Save package",
+      "Salvar pacote",
+      "Guardar pacote",
+      "Guardar paquete",
+      "Guardar bono",
+      "Salva pacchetto",
+      "Enregistrer le forfait",
+      "Paket speichern",
+      "Paketi kaydet",
+      "Simpan paket perawatan",
+      "पैकेज सहेजें",
+      "حفظ الباقة"
+    ]
+  ]
+}

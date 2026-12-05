@@ -20,7 +20,7 @@ struct VisitDetailHeader: View {
     let onPhoto: Bool
     @Environment(\.locale) private var locale
 
-    private var ink: Color { onPhoto ? HeroPalette.ink : Palette.ink }
+    private var ink: Color { onPhoto ? PhotoOverlayPalette.ink : Palette.ink }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {

@@ -14,7 +14,9 @@ struct ProfessionCatalogTests {
         let catalog = makeCatalog()
         #expect(catalog.localization == "en")
         #expect(catalog.professions == [.esthetician, .hair, .other])
-        #expect(catalog.entry(for: .esthetician)?.serviceCategory == "Facial")
+        #expect(catalog.entry(for: .esthetician)?.categories.map(\.name) == ["Facial", "Body"])
+        #expect(catalog.entry(for: .esthetician)?.category("body").name == "Body")
+        #expect(catalog.entry(for: .esthetician)?.category("gone").name == "Facial", "an unknown key: the first")
         #expect(catalog.entry(for: .esthetician)?.intake == [.healthHistory, .consentForm])
     }
 
@@ -50,7 +52,8 @@ struct ProfessionCatalogTests {
         #expect(catalog.professions.count == ProfessionID.allCases.count)
         for entry in catalog.entries {
             #expect(!entry.name.isEmpty && !entry.plural.isEmpty)
-            #expect(!entry.serviceCategory.isEmpty, "\(entry.id) needs a category for its services")
+            #expect(!entry.categories.isEmpty, "\(entry.id) needs ready-made categories for its services")
+            #expect(entry.categories.allSatisfy { !$0.name.isEmpty && $0.name.count <= 32 }, "\(entry.id) category")
             #expect(entry.fields.contains { $0.on }, "\(entry.id) needs a record field that starts on")
         }
     }
@@ -83,6 +86,34 @@ struct ProfessionCatalogTests {
                 #expect(field.tags.allSatisfy { !$0.isEmpty && $0.count <= 32 }, "\(field.key) answer length")
             }
         }
+    }
+
+    @Test("Thirteen tiles in every language, with Other last (D181)", arguments: AppLocalization.allCases)
+    func thirteenTiles(localization: AppLocalization) throws {
+        let catalog = try ProfessionCatalog.loadBundled(localization: localization)
+        #expect(catalog.professions == [
+            .esthetician, .hair, .lash, .nail, .makeup, .tattoo, .barber, .massage, .waxing, .braids, .injectables,
+            .footcare, .other
+        ])
+    }
+
+    @Test("Every profession has the same ready-made categories in every language, each named",
+          arguments: AppLocalization.allCases)
+    func categoriesInEveryLanguage(localization: AppLocalization) throws {
+        let english = try ProfessionCatalog.loadBundled(localization: .en)
+        let other = try ProfessionCatalog.loadBundled(localization: localization)
+        for (left, right) in zip(english.entries, other.entries) {
+            #expect(left.categories.map(\.key) == right.categories.map(\.key), "\(localization.rawValue) \(left.id)")
+            let names = right.categories.map { OnboardingRules.comparisonKey($0.name) }
+            #expect(!names.contains("") && Set(names).count == names.count, "\(localization.rawValue) \(left.id)")
+        }
+    }
+
+    @Test("Lash and brow artist keeps the id lash, with Lashes and Brows (D181)")
+    func lashAndBrows() throws {
+        let catalog = try ProfessionCatalog.loadBundled(localization: .en)
+        #expect(catalog.entry(for: .lash)?.categories.map(\.key) == ["lashes", "brows"])
+        #expect(catalog.entry(for: .lash)?.name == "Lash and brow artist")
     }
 
     @Test("A catalog written before quick answers still decodes, with none")

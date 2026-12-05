@@ -10,11 +10,14 @@
 
 import { api } from '../../api/client';
 import type { PublicProfile, SlotQuery, SlotsResponse } from '../../api/types';
+import { hasOptions, optionsReady, selectedOptions } from './serviceOptions';
 import { addDays, compareDateKeys, instantFromZoned, monthBounds, zonedDateKey, zonedParts, type DateKey } from '../../lib/datetime';
 
-/** What the free times depend on besides the month: the service, its add-ons and the guests. */
+/** What the free times depend on besides the month: the service, its options (D183), its add-ons and the guests. */
 export interface SlotsChoice {
   readonly serviceId: string;
+  /** Absent or empty for a service without options. */
+  readonly optionIds?: readonly string[];
   readonly addOnIds: readonly string[];
   readonly guests: number;
 }
@@ -29,7 +32,7 @@ const MAX_ENTRIES = 4;
 
 /** Bk-4's request key without its retry counter: the same choice and month ask the server the same question. */
 export function slotsKey(choice: SlotsChoice, view: MonthView): string {
-  return `${choice.serviceId}|${choice.addOnIds.join(',')}|${choice.guests}|${view.year}-${view.month}`;
+  return `${choice.serviceId}${(choice.optionIds ?? []).length === 0 ? '' : `+${(choice.optionIds ?? []).join(',')}`}|${choice.addOnIds.join(',')}|${choice.guests}|${view.year}-${view.month}`;
 }
 
 /** The month Bk-4 opens on: the one of the time she already chose, else the current one, in the business zone. */
@@ -53,7 +56,17 @@ export function slotsRange(view: MonthView, timeZone: string, maxDaysAhead: numb
 
 /** The one getSlots query of a booking-page month, so the prefetch and Bk-4 can only ever ask the same thing. */
 export function slotsQuery(slug: string, choice: SlotsChoice, range: { from: DateKey; to: DateKey }, holdKey: string): SlotQuery {
-  return { slug, serviceId: choice.serviceId, addOnIds: [...choice.addOnIds], guests: choice.guests, from: range.from, to: range.to, holdKey };
+  return {
+    slug,
+    serviceId: choice.serviceId,
+    // Sent only when chosen: a service without options is asked about exactly as before.
+    ...(choice.optionIds === undefined || choice.optionIds.length === 0 ? {} : { optionIds: [...choice.optionIds] }),
+    addOnIds: [...choice.addOnIds],
+    guests: choice.guests,
+    from: range.from,
+    to: range.to,
+    holdKey,
+  };
 }
 
 /**
@@ -62,14 +75,23 @@ export function slotsQuery(slug: string, choice: SlotsChoice, range: { from: Dat
  */
 export function prefetchChoice(
   profile: Pick<PublicProfile, 'services' | 'booking'>,
-  draft: { readonly serviceId: string | null; readonly addOnIds: readonly string[]; readonly guests: number },
+  draft: {
+    readonly serviceId: string | null;
+    readonly optionIds?: readonly string[];
+    readonly addOnIds: readonly string[];
+    readonly guests: number;
+  },
 ): SlotsChoice | null {
   if (!profile.booking.acceptingBookings) return null;
-  if (draft.serviceId !== null && profile.services.some((service) => service.id === draft.serviceId)) {
-    return { serviceId: draft.serviceId, addOnIds: draft.addOnIds, guests: draft.guests };
+  const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
+  if (service !== undefined) {
+    // A service with options has no length until an option is picked (D183): nothing to ask yet.
+    if (!optionsReady(service, draft.optionIds ?? [])) return null;
+    const optionIds = selectedOptions(service, draft.optionIds ?? []).map((option) => option.id);
+    return { serviceId: service.id, ...(optionIds.length === 0 ? {} : { optionIds }), addOnIds: draft.addOnIds, guests: draft.guests };
   }
   const only = profile.services.length === 1 ? profile.services[0] : undefined;
-  return only === undefined ? null : { serviceId: only.id, addOnIds: [], guests: draft.guests };
+  return only === undefined || hasOptions(only) ? null : { serviceId: only.id, addOnIds: [], guests: draft.guests };
 }
 
 export interface SlotsCache {

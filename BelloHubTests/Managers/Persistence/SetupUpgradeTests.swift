@@ -239,7 +239,8 @@ struct SetupUpgradeTests {
         let names: Set = ["Haircut", "Social Makeup", "Bridal Makeup", "Color", "Brow design"]
         #expect(Set(byName.keys) == names)
         #expect(byName["Haircut"]?.durationMinutes == 45 && byName["Haircut"]?.followUpWeeks == 6)
-        #expect(byName["Haircut"]?.category == "Hair" && byName["Haircut"]?.priceAmount == nil)
+        // A suggestion lands in its ready-made category since the services plan (D181): a haircut is "Cut".
+        #expect(byName["Haircut"]?.category == "Cut" && byName["Haircut"]?.priceAmount == nil)
         #expect(byName["Social Makeup"]?.durationMinutes == 60)
         #expect(byName["Social Makeup"]?.remindBeforeAfterPhotos == true)
         #expect(byName["Social Makeup"]?.priceAmount == Decimal(string: "80.5"))

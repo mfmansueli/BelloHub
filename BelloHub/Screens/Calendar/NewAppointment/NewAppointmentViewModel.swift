@@ -13,6 +13,8 @@ final class NewAppointmentViewModel {
     private(set) var clientID: UUID?
     var visitType = VisitType.treatment
     private(set) var serviceID: UUID?
+    /// The options of the chosen service she picked (D183).
+    private(set) var optionIDs: [UUID] = []
     private(set) var addOnIDs: Set<UUID> = []
     private(set) var guestNames: [String] = []
     /// The day the time is on, as the start of the day in the business time zone.
@@ -110,22 +112,6 @@ final class NewAppointmentViewModel {
 
     static let maximumGuests = 4
 
-    var chosenAddOns: [AddOn] { addOns.filter { addOnIDs.contains($0.id) } }
-
-    var totalMinutes: Int {
-        guard let service = selectedService else { return 0 }
-        return VisitDuration.totalMinutes(
-            serviceMinutes: service.durationMinutes, addOnMinutes: chosenAddOns.map(\.minutes),
-            guests: guestNames.count
-        )
-    }
-
-    var endsAt: Date? {
-        start.map { $0.addingTimeInterval(TimeInterval(totalMinutes * 60)) }
-    }
-
-    var exceedsMaximumDuration: Bool { VisitDuration.exceedsMaximum(totalMinutes) }
-
     var canAddGuest: Bool { guestNames.count < Self.maximumGuests }
 
     /// The free starts of the chosen day for this visit (D56: her slot interval, extra and processing time).
@@ -156,7 +142,7 @@ final class NewAppointmentViewModel {
     var hasOccupiedTime: Bool { warnings.contains { $0.preventsBooking } }
 
     var canBook: Bool {
-        clientID != nil && selectedService != nil && start != nil && !exceedsMaximumDuration
+        clientID != nil && selectedService != nil && !needsOptions && start != nil && !exceedsMaximumDuration
             && !hasOccupiedTime && !isSaving
     }
 
@@ -181,7 +167,7 @@ final class NewAppointmentViewModel {
         do {
             clients = try await repository.allClients()
                 .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-            services = try await repository.services().filter(\.isActive)
+            services = try await repository.services().filter { $0.isActive && !$0.isPackage }
             addOns = try await repository.addOns().filter(\.isOffered)
             await loadRecentVisits()
             try await bookingSetup.load(timeZoneID: timeZoneID)
@@ -217,7 +203,7 @@ final class NewAppointmentViewModel {
             from: AppointmentBuilder.Choice(
                 clientID: clientID, service: service, visitType: visitType, addOns: chosenAddOns,
                 guestNames: guestNames, startsAt: start, linkedAppointmentID: linked?.id,
-                sessionPlanID: chosenPlanID
+                sessionPlanID: chosenPlanID, options: chosenOptions
             ),
             now: now()
         )
@@ -329,8 +315,10 @@ extension NewAppointmentViewModel {
         }
     }
 
-    func selectService(_ id: UUID) {
+    /// The service and, for one with options, the options she picked in the chooser (D183).
+    func selectService(_ id: UUID?, options: [UUID] = []) {
         serviceID = id
+        optionIDs = options
     }
 
     /// The add-ons as the multiple choice list reads and writes them (D108).
@@ -342,11 +330,12 @@ extension NewAppointmentViewModel {
     /// created, if any, and drops a choice that is gone or switched off (she chooses again).
     func servicesDidChange() async {
         guard let repository = vault.repository,
-              let loaded = try? await repository.services().filter(\.isActive) else { return }
+              let loaded = try? await repository.services().filter({ $0.isActive && !$0.isPackage }) else { return }
         let known = Set(services.map(\.id))
         services = loaded
-        if let created = loaded.first(where: { !known.contains($0.id) }) { serviceID = created.id }
-        if !loaded.contains(where: { $0.id == serviceID }) { serviceID = nil }
+        if let created = loaded.first(where: { !known.contains($0.id) }) { selectService(created.id) }
+        if !loaded.contains(where: { $0.id == serviceID }) { selectService(nil) }
+        optionIDs = selectedService.map { ServiceOptionRules.chosen(optionIDs, of: $0).map(\.id) } ?? []
     }
 
     /// "New add-on", Edit or Delete on the pushed list: reads the offered add-ons again, adds the ones just created to

@@ -5,16 +5,17 @@
 
 import SwiftUI
 
-/// The same two to four options as a segmented control, in equal cells on a sunken track: what `SegmentedChoiceRow`
-/// shows when a word would not fit its system segment whole (D136: always one row, as in the prototype; it replaces
-/// D124's two rows). Unlike the system control its words follow Dynamic Type; the row caps their size where every
+/// Two to four options as a segmented control, in equal cells on a sunken track: the one segmented control of the app
+/// (`SegmentedChoiceRow`, D136: always one row; D187: always this one, never the system's). Unlike the system control
+/// its words follow Dynamic Type; the row caps their size where every
 /// option fits whole on one line (`SegmentedChoiceForm.textSizes(upTo:)`), and past that the Large Content Viewer shows
 /// the option under her finger large, as the system tab bar and segmented control do. When no size holds them on one
 /// line, the last resort wraps a phrase between words and a word still too long shrinks a little, never cut. The chosen
 /// cell carries the selection fill with a ring in its ink (the chip's selected look, 3:1 by the ring) and a check under
 /// Differentiate Without Color. VoiceOver reads the row as one adjustable control, its name and the chosen option
 /// ("Sections, Photos"), swiping up or down to change it, as it reads the system segments. Custom because the system
-/// segmented control keeps 13 pt words at every text size.
+/// segmented control keeps 13 pt words at every text size and is always a capsule; the owner wants the rounded square
+/// track everywhere (D187, owner 2026-12-05: it matches the cards' corners and gives the words more room).
 struct SegmentGrid<Value: Hashable>: View {
     /// What VoiceOver calls the control.
     let accessibilityTitle: String
@@ -55,7 +56,9 @@ struct SegmentGrid<Value: Hashable>: View {
         }
         .padding(.horizontal, Self.thumbInset)
         .background {
-            Capsule().fill(SegmentPalette.track).padding(.vertical, reach)
+            RoundedRectangle(cornerRadius: Radius.segment, style: .continuous)
+                .fill(SegmentPalette.track)
+                .padding(.vertical, reach)
         }
         .animation(MotionChange.animation(.settle, policy: policy), value: selection)
         .sensoryFeedback(.selection, trigger: selection)
@@ -115,11 +118,13 @@ struct SegmentGrid<Value: Hashable>: View {
         }
     }
 
-    /// The system's thumb: a gray capsule (white with a soft shadow in light mode). No ring: the owner wants the two
-    /// forms identical, and the chosen option is also told by its heavier word, VoiceOver's value and, under
-    /// Differentiate Without Color, the check (D139c).
+    /// The thumb: a rounded square inside the track (white with a soft shadow in light mode), at the concentric radius.
+    /// No ring: the chosen option is also told by its heavier word, VoiceOver's value and, under Differentiate Without
+    /// Color, the check (D139c).
     private var thumb: some View {
-        Capsule()
+        RoundedRectangle(
+            cornerRadius: Radius.concentric(outer: Radius.segment, inset: Self.thumbInset), style: .continuous
+        )
             .fill(SegmentPalette.thumb)
             .shadow(color: SegmentPalette.thumbShadow, radius: 2, y: 1)
     }

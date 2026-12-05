@@ -140,13 +140,22 @@ export const restoreBookingByOwner = {
   output: z.strictObject({ status: z.literal('confirmed') })
 };
 
+/** D183: the options of the visit as the app booked them (the service name is the composed one). */
+const ServiceOptionsSnapshot = z.array(z.strictObject({
+  id: Uuid, name: text(60), minutes: z.number().int().min(5).max(720),
+  price: z.number().min(0).max(1_000_000).multipleOf(0.01).optional()
+})).min(1).max(20);
+
 /** WORK-07: she changes the service of a visit the server knows; the start stays, the end follows the new length. */
 export const updateBookingByOwner = {
   input: z.strictObject({
     bookingId: DocId,
-    serviceName: text(80),
+    // D183: a composed name ("Laser hair removal: Underarm + Upper lip") is longer than a service name.
+    serviceName: text(400),
     serviceId: Uuid.optional(),
+    /** With options, their minutes added up (`serviceOptions`). */
     serviceMinutes: z.number().int().min(5).max(720),
+    serviceOptions: ServiceOptionsSnapshot.optional(),
     addOns: z.array(z.strictObject({
       id: Uuid, name: text(80), minutes: z.number().int().min(1).max(240)
     })).max(20).optional(),
@@ -213,9 +222,12 @@ export const cancelFormLink = {
 export const registerManualBooking = {
   input: z.strictObject({
     appointmentId: Uuid,
-    serviceName: text(80),
+    // D183: a composed name ("Laser hair removal: Underarm + Upper lip") is longer than a service name.
+    serviceName: text(400),
     serviceId: Uuid.optional(),
+    /** With options, their minutes added up (`serviceOptions`). */
     serviceMinutes: z.number().int().min(5).max(720).optional(),
+    serviceOptions: ServiceOptionsSnapshot.optional(),
     addOns: z.array(z.strictObject({
       id: Uuid, name: text(80), minutes: z.number().int().min(1).max(240)
     })).max(20).optional(),
@@ -259,6 +271,8 @@ export const offerWaitlistSlot = {
   input: z.strictObject({
     waitlistId: DocId,
     serviceId: Uuid,
+    /** D183: the options she offers the time for; required for a service with options. */
+    optionIds: z.array(Uuid).max(20).optional(),
     addOnIds: z.array(Uuid).max(10).optional(),
     guests: GuestsSchema.optional(),
     startsAt: Instant,
@@ -327,6 +341,8 @@ const PortalContent = z.strictObject({
   rebook: z
     .strictObject({
       serviceId: Uuid,
+      /** D183: the options to book again, for a service with options. */
+      optionIds: z.array(Uuid).max(20).optional(),
       addOnIds: z.array(Uuid).max(10),
       client: z.strictObject({ name: text(80), phone: E164, email: Email.optional(), locale: LocaleSchema })
     })
