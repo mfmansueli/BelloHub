@@ -16,9 +16,10 @@ enum ServiceCategoryRules {
         return !wanted.isEmpty && key(name) == wanted
     }
 
-    /// The form a category is compared by: cleaned, then without case or accents.
+    /// The form a category is compared by: cleaned, then without case or accents (one owner,
+    /// `ServiceCategoryBlocks.key`).
     static func key(_ name: String) -> String {
-        OnboardingRules.comparisonKey(OnboardingRules.cleaned(name))
+        ServiceCategoryBlocks.key(name)
     }
 
     /// How many of `services` are in `category`.

@@ -17,6 +17,8 @@ struct ServiceNames: Equatable, Codable, Sendable {
     let regional: [String: [String: String]]
     /// Names of the retired services and of the aliases, by key.
     let retired: [String: String]
+    /// Names of the options of the suggested services, by option key ("area.underarms": "Underarms").
+    var options: [String: String]?
 
     func name(of key: String, region: String) -> String? {
         regional[region]?[key] ?? names[key]

@@ -4,9 +4,22 @@
  "professions": [
   {
    "id": "esthetician",
-   "name": "التجميل",
-   "plural": "التجميل",
-   "serviceCategory": "العناية بالبشرة",
+   "name": "خبيرة/خبير تجميل",
+   "plural": "خبيرات وخبراء التجميل",
+   "categories": [
+    {
+     "key": "face",
+     "name": "الوجه"
+    },
+    {
+     "key": "body",
+     "name": "الجسم"
+    },
+    {
+     "key": "hairRemoval",
+     "name": "إزالة الشعر"
+    }
+   ],
    "tags": [
     {
      "key": "esthetician.vip",
@@ -208,9 +221,26 @@
   },
   {
    "id": "hair",
-   "name": "تصفيف الشعر",
-   "plural": "تصفيف الشعر",
-   "serviceCategory": "الشعر",
+   "name": "مصففة/مصفف شعر",
+   "plural": "مصففات ومصففو الشعر",
+   "categories": [
+    {
+     "key": "cut",
+     "name": "القص"
+    },
+    {
+     "key": "color",
+     "name": "الصبغة"
+    },
+    {
+     "key": "treatment",
+     "name": "علاجات الشعر"
+    },
+    {
+     "key": "styling",
+     "name": "السشوار والتسريح"
+    }
+   ],
    "tags": [
     {
      "key": "hair.vip",
@@ -430,9 +460,18 @@
   },
   {
    "id": "lash",
-   "name": "الرموش",
-   "plural": "الرموش",
-   "serviceCategory": "الرموش",
+   "name": "فنانة/فنان رموش وحواجب",
+   "plural": "فنانات وفنانو الرموش والحواجب",
+   "categories": [
+    {
+     "key": "lashes",
+     "name": "الرموش"
+    },
+    {
+     "key": "brows",
+     "name": "الحواجب"
+    }
+   ],
    "tags": [
     {
      "key": "lash.vip",
@@ -642,9 +681,18 @@
   },
   {
    "id": "nail",
-   "name": "الأظافر",
-   "plural": "الأظافر",
-   "serviceCategory": "الأظافر",
+   "name": "فنانة/فنان أظافر",
+   "plural": "فنانات وفنانو الأظافر",
+   "categories": [
+    {
+     "key": "handsFeet",
+     "name": "اليدان والقدمان"
+    },
+    {
+     "key": "extensions",
+     "name": "تركيب الأظافر"
+    }
+   ],
    "tags": [
     {
      "key": "nail.vip",
@@ -829,9 +877,22 @@
   },
   {
    "id": "makeup",
-   "name": "المكياج",
-   "plural": "المكياج",
-   "serviceCategory": "المكياج",
+   "name": "خبيرة/خبير مكياج",
+   "plural": "خبيرات وخبراء المكياج",
+   "categories": [
+    {
+     "key": "makeup",
+     "name": "المكياج"
+    },
+    {
+     "key": "bridal",
+     "name": "العرائس والمناسبات"
+    },
+    {
+     "key": "lessons",
+     "name": "دروس المكياج"
+    }
+   ],
    "tags": [
     {
      "key": "makeup.vip",
@@ -1013,9 +1074,18 @@
   },
   {
    "id": "tattoo",
-   "name": "وشم / مكياج دائم",
-   "plural": "فنانو الوشم والمكياج الدائم",
-   "serviceCategory": "الوشم والمكياج الدائم",
+   "name": "فنانة/فنان وشم ومكياج دائم",
+   "plural": "فنانات وفنانو الوشم والمكياج الدائم",
+   "categories": [
+    {
+     "key": "pmu",
+     "name": "المكياج الدائم"
+    },
+    {
+     "key": "tattoo",
+     "name": "الوشم"
+    }
+   ],
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1222,9 +1292,18 @@
   },
   {
    "id": "barber",
-   "name": "حلّاق",
-   "plural": "الحلّاقون",
-   "serviceCategory": "الحلاقة",
+   "name": "حلّاق/حلّاقة",
+   "plural": "حلّاقون وحلّاقات",
+   "categories": [
+    {
+     "key": "hair",
+     "name": "الشعر"
+    },
+    {
+     "key": "beard",
+     "name": "اللحية"
+    }
+   ],
    "tags": [
     {
      "key": "barber.vip",
@@ -1409,9 +1488,22 @@
   },
   {
    "id": "massage",
-   "name": "مساج / عافية",
-   "plural": "معالجو ومعالجات المساج والعافية",
-   "serviceCategory": "المساج",
+   "name": "معالجة/معالج مساج",
+   "plural": "معالجات ومعالجو المساج",
+   "categories": [
+    {
+     "key": "relaxing",
+     "name": "مساج استرخائي"
+    },
+    {
+     "key": "therapeutic",
+     "name": "مساج علاجي"
+    },
+    {
+     "key": "drainage",
+     "name": "التصريف اللمفاوي"
+    }
+   ],
    "tags": [
     {
      "key": "massage.vip",
@@ -1615,10 +1707,697 @@
    ]
   },
   {
+   "id": "waxing",
+   "name": "أخصائية/أخصائي إزالة الشعر",
+   "plural": "أخصائيات وأخصائيو إزالة الشعر",
+   "categories": [
+    {
+     "key": "waxing",
+     "name": "الشمع"
+    },
+    {
+     "key": "laser",
+     "name": "الليزر"
+    }
+   ],
+   "tags": [
+    {
+     "key": "waxing.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.regular",
+     "name": "منتظم",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "waxing.sensitiveSkin",
+     "name": "بشرة حساسة",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "waxing.firstVisit",
+     "name": "أول زيارة",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "waxing.ingrownProne",
+     "name": "شعر منغرس",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "waxing.laserClient",
+     "name": "جلسات ليزر",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "waxing.areas",
+     "name": "المناطق",
+     "on": true,
+     "tags": [
+      "الشفة العليا",
+      "الذقن",
+      "الحواجب",
+      "الإبطان",
+      "الذراعان",
+      "نصف الساق",
+      "الساق كاملة",
+      "خط البكيني",
+      "بكيني كامل",
+      "برازيلي",
+      "الظهر",
+      "خط البطن"
+     ]
+    },
+    {
+     "key": "waxing.method",
+     "name": "الطريقة",
+     "on": true,
+     "tags": [
+      "شمع ساخن",
+      "شمع بالشرائط",
+      "شمع رول أون",
+      "حلاوة السكر",
+      "الخيط",
+      "ليزر"
+     ]
+    },
+    {
+     "key": "waxing.skin",
+     "name": "البشرة والشعر",
+     "on": true,
+     "tags": [
+      "شعر خفيف",
+      "شعر كثيف",
+      "شعر داكن",
+      "شعر فاتح",
+      "بشرة حساسة",
+      "بشرة جافة",
+      "شعر منغرس",
+      "بشرة مسمرّة"
+     ]
+    },
+    {
+     "key": "waxing.regrowth",
+     "name": "نمو الشعر من جديد",
+     "on": true,
+     "tags": [
+      "أقل من أسبوعين",
+      "2–3 أسابيع",
+      "3–4 أسابيع",
+      "أكثر من 4 أسابيع",
+      "غير متساوٍ",
+      "متساوٍ"
+     ]
+    },
+    {
+     "key": "waxing.laserSettings",
+     "name": "إعدادات الليزر",
+     "on": false,
+     "tags": [
+      "نوع البشرة I–II",
+      "نوع البشرة III–IV",
+      "نوع البشرة V–VI",
+      "الجلسة 1",
+      "الجلسة 2",
+      "الجلسة 3",
+      "الجلسة 4 أو أكثر",
+      "تم اختبار الحساسية"
+     ]
+    },
+    {
+     "key": "waxing.result",
+     "name": "النتيجة",
+     "on": true,
+     "tags": [
+      "ناعمة",
+      "بقيت بعض الشعيرات",
+      "نتف بالملقاط بعدها",
+      "احمرار",
+      "راضية عن النتيجة"
+     ]
+    },
+    {
+     "key": "waxing.preferences",
+     "name": "التفضيلات",
+     "on": false,
+     "tags": [
+      "سريع وهادئ",
+      "تحب الدردشة",
+      "بدون عطور",
+      "تفضّل الحلاوة",
+      "كريم مخدّر"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "لا شيء",
+    "احمرار",
+    "نتوءات",
+    "شعر منغرس",
+    "انسلاخ الجلد",
+    "كدمات",
+    "حكة"
+   ],
+   "aftercareTags": [
+    "بدون حمّام ساخن 24 ساعة",
+    "تجنّب الشمس 48 ساعة",
+    "بدون رياضة 24 ساعة",
+    "ملابس فضفاضة",
+    "تقشير بعد 48 ساعة",
+    "ترطيب يوميًا",
+    "موعد جديد بعد 4 أسابيع"
+   ]
+  },
+  {
+   "id": "braids",
+   "name": "مصففة/مصفف ضفائر",
+   "plural": "مصففات ومصففو الضفائر",
+   "categories": [
+    {
+     "key": "braids",
+     "name": "الضفائر"
+    },
+    {
+     "key": "locs",
+     "name": "اللوكس"
+    },
+    {
+     "key": "maintenance",
+     "name": "الصيانة"
+    }
+   ],
+   "tags": [
+    {
+     "key": "braids.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.regular",
+     "name": "منتظم",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "braids.tenderScalp",
+     "name": "فروة رأس حساسة",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "braids.firstVisit",
+     "name": "أول زيارة",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "braids.locs",
+     "name": "شعر لوكس",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "braids.kids",
+     "name": "أطفال",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "braids.style",
+     "name": "التسريحة",
+     "on": true,
+     "tags": [
+      "نوتلس",
+      "بوكس بريدز",
+      "كورن رو",
+      "فولاني",
+      "جوديس",
+      "تويستس",
+      "لوكس صناعية",
+      "بداية اللوكس",
+      "إعادة لفّ",
+      "كروشيه"
+     ]
+    },
+    {
+     "key": "braids.size",
+     "name": "الحجم",
+     "on": true,
+     "tags": [
+      "مايكرو",
+      "صغيرة",
+      "متوسطة",
+      "كبيرة",
+      "جامبو"
+     ]
+    },
+    {
+     "key": "braids.length",
+     "name": "الطول",
+     "on": true,
+     "tags": [
+      "حتى الكتف",
+      "حتى حمالة الصدر",
+      "منتصف الظهر",
+      "حتى الخصر",
+      "حتى الورك",
+      "حتى الركبة"
+     ]
+    },
+    {
+     "key": "braids.hairUsed",
+     "name": "الشعر المستخدم",
+     "on": true,
+     "tags": [
+      "ممدود مسبقًا",
+      "شعر بشري",
+      "شعر صناعي",
+      "شعرها الخاص",
+      "3 عبوات",
+      "5 عبوات",
+      "7 عبوات",
+      "اللون 1B",
+      "اللون 27",
+      "اللون 30",
+      "اللون 613"
+     ]
+    },
+    {
+     "key": "braids.naturalHair",
+     "name": "الشعر الطبيعي",
+     "on": true,
+     "tags": [
+      "النوع 3",
+      "النوع 4",
+      "رفيع",
+      "كثيف",
+      "مفرود كيميائيًا",
+      "طبيعي",
+      "قصير",
+      "طويل",
+      "أطراف جافة"
+     ]
+    },
+    {
+     "key": "braids.tension",
+     "name": "الشد وحواف الشعر",
+     "on": true,
+     "tags": [
+      "شد خفيف",
+      "شد عادي",
+      "ترك الحواف حرة",
+      "حواف ضعيفة",
+      "بدون شد عند خط الشعر"
+     ]
+    },
+    {
+     "key": "braids.preferences",
+     "name": "التفضيلات",
+     "on": false,
+     "tags": [
+      "أطراف مجعّدة",
+      "أطراف مغلقة",
+      "خرز",
+      "حلقات",
+      "فرق في المنتصف",
+      "فرق جانبي",
+      "تحضر شعرها معها"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory"
+   ],
+   "reactionTags": [
+    "لا شيء",
+    "ألم في الفروة",
+    "حكة في الفروة",
+    "صداع",
+    "حبوب في الفروة",
+    "مشدودة جدًا"
+   ],
+   "aftercareTags": [
+    "النوم بوشاح ساتان",
+    "تزييت فروة الرأس",
+    "عدم الحك",
+    "غسل لطيف بعد أسبوعين",
+    "الفك خلال 8 أسابيع",
+    "إعادة اللف بعد 4–6 أسابيع"
+   ]
+  },
+  {
+   "id": "injectables",
+   "name": "أخصائية/أخصائي حقن تجميلية",
+   "plural": "أخصائيات وأخصائيو الحقن التجميلية",
+   "categories": [
+    {
+     "key": "toxin",
+     "name": "مكافحة التجاعيد"
+    },
+    {
+     "key": "fillers",
+     "name": "الفيلر"
+    },
+    {
+     "key": "skinBoosters",
+     "name": "سكين بوستر"
+    },
+    {
+     "key": "review",
+     "name": "الاستشارات والمتابعة"
+    }
+   ],
+   "tags": [
+    {
+     "key": "injectables.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.regular",
+     "name": "منتظم",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "injectables.sensitiveSkin",
+     "name": "بشرة حساسة",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "injectables.firstVisit",
+     "name": "أول زيارة",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "injectables.reviewDue",
+     "name": "حان موعد المتابعة",
+     "color": "peach",
+     "selected": false
+    },
+    {
+     "key": "injectables.event",
+     "name": "قبل مناسبة",
+     "color": "sand",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "injectables.areas",
+     "name": "المناطق المعالجة",
+     "on": true,
+     "tags": [
+      "الجبهة",
+      "خطوط العبوس",
+      "خطوط زاوية العين",
+      "الشفاه",
+      "الخدود",
+      "الذقن",
+      "خط الفك",
+      "تحت العين",
+      "خطوط الابتسامة",
+      "الرقبة",
+      "اليدان"
+     ]
+    },
+    {
+     "key": "injectables.product",
+     "name": "المنتج ورقم التشغيلة",
+     "on": true,
+     "tags": []
+    },
+    {
+     "key": "injectables.amount",
+     "name": "الكمية المستخدمة",
+     "on": true,
+     "tags": [
+      "0.5 ml",
+      "1 ml",
+      "1.5 ml",
+      "2 ml",
+      "الوحدات في الملاحظات"
+     ]
+    },
+    {
+     "key": "injectables.technique",
+     "name": "التقنية",
+     "on": true,
+     "tags": [
+      "إبرة",
+      "كانيولا",
+      "قطرات دقيقة",
+      "حقن خطي",
+      "بولس",
+      "تقنية المروحة"
+     ]
+    },
+    {
+     "key": "injectables.numbing",
+     "name": "التخدير",
+     "on": false,
+     "tags": [
+      "كريم موضعي",
+      "ثلج",
+      "بدون",
+      "ضمن المنتج"
+     ]
+    },
+    {
+     "key": "injectables.photos",
+     "name": "الصور",
+     "on": true,
+     "tags": [
+      "من الأمام",
+      "الجانب الأيسر",
+      "الجانب الأيمن",
+      "مع الابتسامة",
+      "الوجه مسترخٍ",
+      "مع العبوس"
+     ]
+    },
+    {
+     "key": "injectables.review",
+     "name": "المتابعة",
+     "on": true,
+     "tags": [
+      "أسبوعان",
+      "4 أسابيع",
+      "تمت جرعة تكميلية",
+      "بدون جرعة تكميلية",
+      "التالية بعد 3 أشهر",
+      "التالية بعد 6 أشهر"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "لا شيء",
+    "احمرار",
+    "تورّم",
+    "كدمات",
+    "ألم عند اللمس",
+    "نتوءات صغيرة",
+    "صداع"
+   ],
+   "aftercareTags": [
+    "بدون مساج 24 ساعة",
+    "بدون رياضة 24 ساعة",
+    "بدون مكياج 12 ساعة",
+    "عدم الاستلقاء 4 ساعات",
+    "كمادات باردة",
+    "بدون كحول 24 ساعة",
+    "متابعة بعد أسبوعين"
+   ]
+  },
+  {
+   "id": "footcare",
+   "name": "أخصائية/أخصائي العناية بالقدم",
+   "plural": "أخصائيات وأخصائيو العناية بالقدم",
+   "categories": [
+    {
+     "key": "footCare",
+     "name": "العناية بالقدم"
+    },
+    {
+     "key": "nails",
+     "name": "الأظافر"
+    }
+   ],
+   "tags": [
+    {
+     "key": "footcare.vip",
+     "name": "VIP",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.regular",
+     "name": "منتظم",
+     "color": "sand",
+     "selected": true
+    },
+    {
+     "key": "footcare.sensitiveFeet",
+     "name": "أقدام حساسة",
+     "color": "sage",
+     "selected": true
+    },
+    {
+     "key": "footcare.firstVisit",
+     "name": "أول زيارة",
+     "color": "rose",
+     "selected": false
+    },
+    {
+     "key": "footcare.runner",
+     "name": "تمارس الجري",
+     "color": "sand",
+     "selected": false
+    },
+    {
+     "key": "footcare.homeVisit",
+     "name": "زيارة منزلية",
+     "color": "peach",
+     "selected": false
+    }
+   ],
+   "fields": [
+    {
+     "key": "footcare.nails",
+     "name": "الأظافر",
+     "on": true,
+     "tags": [
+      "سميكة",
+      "هشة",
+      "منغرسة",
+      "مقوّسة",
+      "متغيرة اللون",
+      "قصيرة",
+      "طويلة",
+      "مثبّت تقويم موجود"
+     ]
+    },
+    {
+     "key": "footcare.skin",
+     "name": "الجلد",
+     "on": true,
+     "tags": [
+      "تصلّبات",
+      "مسامير القدم",
+      "كعب متشقق",
+      "جاف",
+      "متعرّق",
+      "فقاعات",
+      "ناعم"
+     ]
+    },
+    {
+     "key": "footcare.done",
+     "name": "ما تم إنجازه",
+     "on": true,
+     "tags": [
+      "قص الأظافر",
+      "برد الأظافر",
+      "تخفيف التصلّبات",
+      "تخفيف مسامير القدم",
+      "تحرير زاوية الظفر المنغرس",
+      "تركيب مثبّت تقويم",
+      "إعادة بناء الظفر",
+      "ترطيب"
+     ]
+    },
+    {
+     "key": "footcare.tools",
+     "name": "الأدوات والمنتجات",
+     "on": false,
+     "tags": [
+      "عدة معقّمة",
+      "شفرة لمرة واحدة",
+      "رأس صنفرة",
+      "كريم اليوريا",
+      "مطهّر",
+      "شاش"
+     ]
+    },
+    {
+     "key": "footcare.footwear",
+     "name": "الأحذية",
+     "on": false,
+     "tags": [
+      "حذاء ضيق",
+      "كعب عالٍ",
+      "حذاء رياضي",
+      "صندل",
+      "نعل داخلي"
+     ]
+    },
+    {
+     "key": "footcare.nextSteps",
+     "name": "الخطوات التالية",
+     "on": true,
+     "tags": [
+      "العودة بعد 4 أسابيع",
+      "العودة بعد 6 أسابيع",
+      "عناية منزلية",
+      "مراجعة الطبيب"
+     ]
+    }
+   ],
+   "intake": [
+    "healthHistory",
+    "consentForm"
+   ],
+   "reactionTags": [
+    "لا شيء",
+    "ألم عند اللمس",
+    "جرح صغير",
+    "نزيف",
+    "احمرار",
+    "انزعاج"
+   ],
+   "aftercareTags": [
+    "إبقاء القدم جافة اليوم",
+    "ارتداء حذاء مفتوح",
+    "ترطيب يوميًا",
+    "قص الأظافر بشكل مستقيم",
+    "تغيير الجوارب يوميًا",
+    "العودة بعد 4–6 أسابيع"
+   ]
+  },
+  {
    "id": "other",
    "name": "أخرى",
-   "plural": "مختصون",
-   "serviceCategory": "الخدمات",
+   "plural": "مختصات ومختصون",
+   "categories": [
+    {
+     "key": "services",
+     "name": "الخدمات"
+    }
+   ],
    "tags": [
     {
      "key": "other.vip",

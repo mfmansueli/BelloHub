@@ -16,7 +16,8 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 DIR = os.path.join(ROOT, "BelloHub", "Resources", "FormTemplates")
 LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it", "fr", "de", "tr", "id", "hi", "ar"]
-PROFESSIONS = {"esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "other"}
+PROFESSIONS = {"esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "waxing", "braids",
+               "injectables", "footcare", "other"}
 KINDS = {"text", "single", "multiple", "number", "yesNo"}
 KEY = re.compile(r"^[a-z][A-Za-z0-9]*$")
 LIMITS = {"title": 80, "details": 400, "question": 240, "option": 120, "indicator": 40, "range": 60}

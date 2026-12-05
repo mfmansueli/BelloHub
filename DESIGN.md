@@ -806,7 +806,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | Setup (1.3 to 1.10) | `Screens/Onboarding/OnboardingView` (+ `SetupView`) | `OnboardingViewModel` | `onboarding.<step>.title`, `onboarding.<step>.continueButton`, `onboarding.backButton` |
 | About you (new, S3) | `Steps/AboutStepView` | shared | `onboarding.about.nameField`, `onboarding.about.businessField` |
 | 1.3 Profession | `Steps/ProfessionStepView` | shared | `onboarding.profession.choice.<id>` |
-| 1.4 Your services | `Steps/ServicesStepView`, `Rows/ServiceChoiceRow` | shared (`OnboardingProgressStore` keeps it across a relaunch) | `onboarding.services.choice.<id>`, `onboarding.services.edit.<id>` (the pencil, on chosen rows), `onboarding.services.section.<profession>`, `onboarding.services.status`, `onboarding.services.droppedLine`, `onboarding.services.addCustomButton` |
+| 1.4 Your services | `Steps/ServicesStepView`, `Rows/ServiceChoiceRow` | shared (`OnboardingProgressStore` keeps it across a relaunch) | `onboarding.services.choice.<id>`, `onboarding.services.edit.<id>` (the pencil, on chosen rows), `onboarding.services.section.<profession>`, `onboarding.services.category.<profession>.<category>` (a category heading, when the profession's suggestions fall in two or more), `onboarding.services.status`, `onboarding.services.droppedLine`, `onboarding.services.addCustomButton` |
 | 1.5 CustomService (sheet): add hers, or edit a row | `Onboarding/CustomServiceSheet` | local `@State` | `customService.nameField`, `nameError`, `categoryField`, `priceField`, `durationMenu`, `followUpMenu`, `photosToggle`, `aftercareToggle`, `addButton`, `saveButton`, `restoreButton` (an edited suggestion), `removeButton` (one of hers), `cancelButton` |
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
 | 1.7 Tags | removed from the setup (routine-a): defaults stored, edited in More, Tags | | |
@@ -1780,8 +1780,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
     Transparency. The wash is drawn over the glass, so the worst point does not depend on what the glass makes of it.
 - **Home, booking link:** its accessibility label is the card title plus the address.
 - The client terms in the plural are tab titles, so they are short: generic plurals in pt, es, it, fr ("convidados",
-  "alunos"), "Kundschaft", "Patienten" and "Schüler" in German; profession names are fields, not gendered job titles
-  ("Kosmetik", "Cabelo", "Acconciatura", "Coiffure").
+  "alunos"), "Kundschaft", "Patienten" and "Schüler" in German. Profession names are the exception (D180): they name
+  the person, with both forms where the language genders the title, feminine first ("Cabeleireira(o)", "Maquiadora(o)").
 
 ### Release hardening (S12)
 - **4.3 ClientEdit, "Export data"**: an `ActionRow` (share icon) right above "Delete data", opening 4.10
@@ -1803,7 +1803,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   tab and the More stack (also across a lock). What she wrote is never translated.
 - **Lock screen logo (item 2).** `BrandMark` is the official icon (see Components).
 - **Setup (item 3).** Three counted steps and Ready: About you, Profession, **Your services** (1.4:
-  six suggestions per profession, the usual ones of her business country, as `ChoiceCard` rows; some start chosen, a tap
+  six to twelve suggestions per profession, grouped by ready-made category since WP4 (see "Services by category,
+  onboarding"), the usual ones of her business country, as `ChoiceCard` rows; some start chosen, a tap
   chooses, the pencil edits name, time and price; "Add your own". At least one is needed. Another country changes only
   the suggestions nobody touched, says so once, and never changes a saved service). Terminology, Tags, Record
   and Permissions (1.6 to 1.9) are no longer steps: the catalog's defaults are stored, the word for clients is a menu
@@ -2481,6 +2482,29 @@ One screen, native skeleton, the brand on top. From top to bottom:
 - **States**: loading is the three skeletons per page (`CalendarSkeleton`; the weeks on each side are read with the
   one shown, so a swipe rarely meets it); error is the `ErrorNotice` with Try again; the week keeps "No appointments
   this week" and "Prefer a larger view? Open the day view.".
+
+### Services by category, onboarding (WP4, D180, D181, 2026-12-05, `docs/plans/services-categories-2026-12.md` §7)
+- **1.3 Profession: 13 tiles.** Esthetician, Hair stylist, Lash and brow artist (id `lash` kept), Nail artist, Makeup
+  artist, Tattoo and PMU artist, Barber, Massage therapist, Waxing specialist, Braider, Aesthetic injector, Foot care
+  specialist, Other (always last). Each tile names the person (D180); where the language genders the title, both forms
+  show, feminine first in pt-BR ("Cabeleireira(o)"). New icons: `drop.degreesign` (waxing), `comb` (braids),
+  `syringe` (injectables), `shoe` (foot care), outline like the rest. Two columns while every word fits; the grid
+  scrolls above Continue when the 13 do not fit the screen.
+- **1.4 Your services: blocks by category** (canvas servicos-2026-12, "Seus serviços, no começo"). Each profession has
+  ready-made categories (catalog `categories`; Esthetician: Face, Body, Hair removal). Its suggestions show under them,
+  in the profession's order of categories and the country's order inside each. A category with no suggestion is not
+  shown, so it is never created. One category alone has no heading (Other). With two professions or more, the
+  profession's name (`SectionHeader`, inline) comes first and the category headings (`metaStrong`, `ink2`)
+  under it. The rule is `OnboardingCategoryBlocks`. A chosen suggestion is saved in its category's name.
+- **New suggestions:** body (lymphatic drainage, body-shaping massage, body scrub or radiofrequency) and hair removal
+  (waxing, laser) for estheticians; brows (shaping, henna, lamination, tint, lash and brow combo) for lash artists;
+  smoothing and reconstruction in Brazil for hair; body-shaping massage for massage in the Latin markets and Turkey.
+  New professions have their own lists by country. Injectables only organize her own records: no text advises.
+- **Options inside a suggestion (phase B, D183):** some suggestions start with their options, each with its own time:
+  areas (waxing, laser, body radiofrequency, anti-wrinkle, fillers), hair or braid lengths, session lengths (massage,
+  lymphatic drainage, foot care) and how many nails (ingrown nail, nail reconstruction). Brow shaping with henna is an
+  option of brow shaping. The row's line says "6 options" (`onb.services.options`) instead of the minutes. Option
+  names live in `service-names-*.json` `options`; the saved service gets each option with its own id and order.
 
 ### Send form and link status (FORMS-B, D132, `Screens/Shared/FormLink/`)
 

@@ -5,7 +5,7 @@
 
 import Foundation
 
-/// The Services step: the six suggestions of each profession in her country, and the services she creates.
+/// The Services step: the suggestions of each profession in her country, and the services she creates.
 extension OnboardingViewModel {
     var serviceList: OnboardingServiceList { catalog.list(for: draft) }
 

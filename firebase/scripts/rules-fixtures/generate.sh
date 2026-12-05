@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerates firebase/functions/test/fixtures/rules.fixture.json from the iOS rule types.
 #
-# The booking rules exist twice: in Swift (FreeSlotsCalculator, CancellationEvaluator, RegistrationQuota) and in
+# The booking rules exist twice: in Swift (FreeSlotsCalculator, CancellationEvaluator, RegistrationQuota, VisitDuration and
+# ServiceOptionRules) and in
 # TypeScript (functions/src/lib). This script compiles the REAL Swift sources with a small generator and writes the
 # expected answers of many cases; the TypeScript unit tests read the same file, so a change on either side that is not
 # mirrored on the other fails a test (docs/11-BACKEND-FIREBASE.md section 4).
@@ -39,7 +40,21 @@ swiftc -O -module-name RulesFixtures -o "$WORK/generate" \
     "$MODELS/Policy/AfterWindowCancel.swift" \
     "$MODELS/Policy/AfterWindowReschedule.swift" \
     "$MODELS/Plan/RegistrationQuota.swift" \
-    "$MODELS/Plan/RegistrationDecision.swift"
+    "$MODELS/Plan/RegistrationDecision.swift" \
+    "$MODELS/Common/Positioned.swift" \
+    "$MODELS/Agenda/VisitDuration.swift" \
+    "$MODELS/Agenda/AppointmentServiceOption.swift" \
+    "$MODELS/Business/Service.swift" \
+    "$MODELS/Business/ServiceOption.swift" \
+    "$MODELS/Business/ServiceOptionRules.swift" \
+    "$MODELS/Business/OptionChoice.swift" \
+    "$MODELS/Business/ServiceKind.swift" \
+    "$MODELS/Business/PackageTerms.swift" \
+    "$MODELS/Business/PriceDisplay.swift" \
+    "$MODELS/Business/PriceLabel.swift" \
+    "$MODELS/Business/PriceTotal.swift" \
+    "$MODELS/Business/Pricing.swift" \
+    "$MODELS/Business/AddOn.swift"
 
 "$WORK/generate" > "$OUT"
 echo "wrote ${OUT#"$ROOT"/}"

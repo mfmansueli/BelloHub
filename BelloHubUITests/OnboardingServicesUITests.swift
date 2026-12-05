@@ -5,8 +5,9 @@
 
 import XCTest
 
-/// The Services step of the setup: the six suggestions of the business country, editing one, her own, and the country
-/// change. One flow in Brazil and one in the United States; what reaches Services after the setup is checked too.
+/// The Services step of the setup: the suggestions of the business country under their ready-made categories, editing
+/// one, her own, and the country change. One flow in Brazil and one in the United States; what reaches Services after
+/// the setup is checked too.
 @MainActor
 final class OnboardingServicesUITests: XCTestCase {
     override func setUp() async throws {
@@ -16,7 +17,12 @@ final class OnboardingServicesUITests: XCTestCase {
     func testInBrazilSheEditsASuggestionAddsHerOwnAndBothAreSaved() {
         let app = XCUIApplication.launchedForUITests(locale: "pt-BR")
         app.openServicesStep(professions: ["esthetician"])
-        XCTAssertEqual(choices(app).count, 6, "six suggestions")
+        XCTAssertEqual(choices(app).count, 11, "Brazil's eleven suggestions")
+        // One profession: no profession heading, and its suggestions under Face, Body and Hair removal (§7).
+        XCTAssertFalse(app.staticTexts["onboarding.services.section.esthetician"].exists)
+        for category in ["face", "body", "hairRemoval"] {
+            XCTAssertTrue(app.staticTexts["onboarding.services.category.esthetician.\(category)"].exists, category)
+        }
         let deep = app.buttons["onboarding.services.choice.esthetician.deep"]
         let hydra = app.buttons["onboarding.services.choice.esthetician.hydra"]
         XCTAssertTrue(deep.isSelected && hydra.isSelected, "two start chosen")
@@ -43,15 +49,28 @@ final class OnboardingServicesUITests: XCTestCase {
         XCTAssertTrue(deep.waitToExist(timeout: 5))
         XCTAssertTrue(deep.label.contains("150"), deep.label)
 
+        // A Body suggestion goes to her services in its category.
+        let lymph = app.buttons["onboarding.services.choice.esthetician.lymph"]
+        XCTAssertTrue(app.scrollUntilExists(lymph))
+        app.scrollAboveBottomBar(lymph)
+        lymph.tap()
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { lymph.isSelected }, "lymph was not chosen")
+
+        // Waxing, under Hair removal, starts with its six areas, shown as options instead of minutes (D183).
+        let waxing = app.buttons["onboarding.services.choice.esthetician.waxing"]
+        XCTAssertTrue(app.scrollUntilExists(waxing))
+        XCTAssertTrue(waxing.label.contains("6 opções"), waxing.label)
+        app.scrollToTop(limit: 6)
+
         app.addOwnService("Design de sobrancelhas")
-        XCTAssertEqual(choices(app).count, 7)
+        XCTAssertEqual(choices(app).count, 12)
         XCTAssertTrue(choices(app).firstMatch.label.contains("Design de sobrancelhas"), "newest on top")
         app.tapButton("onboarding.services.continueButton")
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.continueButton")
 
         app.openSettingsRow("more.servicesRow")
-        for name in ["Design de sobrancelhas", "Limpeza de pele"] {
+        for name in ["Design de sobrancelhas", "Limpeza de pele", "Drenagem linfática"] {
             let saved = app.descendants(matching: .any)
                 .matching(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
             XCTAssertTrue(app.scrollUntilExists(saved), "\(name) was not saved")

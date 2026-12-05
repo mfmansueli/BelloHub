@@ -62,7 +62,10 @@
     "makeup",
     "tattoo",
     "massage",
-    "other"
+    "other",
+    "waxing",
+    "injectables",
+    "footcare"
    ],
    "isOnByDefault": true,
    "allowsNone": false,
@@ -80,7 +83,10 @@
     "tattoo",
     "massage",
     "barber",
-    "other"
+    "other",
+    "waxing",
+    "injectables",
+    "footcare"
    ],
    "isOnByDefault": true,
    "allowsNone": true,
@@ -116,7 +122,10 @@
     "esthetician",
     "tattoo",
     "massage",
-    "other"
+    "other",
+    "waxing",
+    "injectables",
+    "footcare"
    ],
    "isOnByDefault": true,
    "allowsNone": true,
@@ -155,7 +164,9 @@
    "professions": [
     "esthetician",
     "tattoo",
-    "other"
+    "other",
+    "waxing",
+    "injectables"
    ],
    "isOnByDefault": true,
    "allowsNone": true,
@@ -190,7 +201,9 @@
    "professions": [
     "esthetician",
     "tattoo",
-    "other"
+    "other",
+    "waxing",
+    "injectables"
    ],
    "isOnByDefault": false,
    "allowsNone": false,
@@ -232,7 +245,8 @@
    "key": "nailConditions",
    "kind": "choices",
    "professions": [
-    "nail"
+    "nail",
+    "footcare"
    ],
    "isOnByDefault": true,
    "allowsNone": true,
@@ -262,7 +276,8 @@
    "kind": "yesNo",
    "professions": [
     "hair",
-    "barber"
+    "barber",
+    "braids"
    ],
    "isOnByDefault": true,
    "allowsNone": false,
@@ -275,7 +290,8 @@
    "kind": "choices",
    "professions": [
     "hair",
-    "barber"
+    "barber",
+    "braids"
    ],
    "isOnByDefault": true,
    "allowsNone": true,

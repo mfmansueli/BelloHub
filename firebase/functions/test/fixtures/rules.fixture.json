@@ -24564,5 +24564,443 @@
       "serverCount" : 12
     }
   ],
+  "serviceOptions" : [
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "price" : 120,
+        "serviceMinutes" : 60,
+        "serviceName" : "Facial",
+        "shortestMinutes" : 60,
+        "totalMinutes" : 60,
+        "valid" : true
+      },
+      "guests" : 0,
+      "name" : "plain service",
+      "optionIds" : [
+
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000010",
+        "name" : "Facial"
+      }
+    },
+    {
+      "addOnMinutes" : [
+        15,
+        10
+      ],
+      "expected" : {
+        "price" : 120,
+        "serviceMinutes" : 60,
+        "serviceName" : "Facial",
+        "shortestMinutes" : 60,
+        "totalMinutes" : 145,
+        "valid" : true
+      },
+      "guests" : 1,
+      "name" : "plain service with add-ons and a guest",
+      "optionIds" : [
+
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000010",
+        "name" : "Facial"
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "shortestMinutes" : 60,
+        "valid" : false
+      },
+      "guests" : 0,
+      "name" : "plain service given an option",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000010",
+        "name" : "Facial"
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "price" : 60,
+        "serviceMinutes" : 15,
+        "serviceName" : "Laser hair removal: Upper lip",
+        "shortestMinutes" : 10,
+        "totalMinutes" : 15,
+        "valid" : true
+      },
+      "guests" : 0,
+      "name" : "one option of a one-choice service",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000002"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000011",
+        "name" : "Laser hair removal",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "shortestMinutes" : 10,
+        "valid" : false
+      },
+      "guests" : 0,
+      "name" : "two options of a one-choice service",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000011",
+        "name" : "Laser hair removal",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "shortestMinutes" : 10,
+        "valid" : false
+      },
+      "guests" : 0,
+      "name" : "no option of a one-choice service",
+      "optionIds" : [
+
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000011",
+        "name" : "Laser hair removal",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "price" : 100,
+        "serviceMinutes" : 25,
+        "serviceName" : "Laser hair removal: Underarm + Upper lip",
+        "shortestMinutes" : 10,
+        "totalMinutes" : 25,
+        "valid" : true
+      },
+      "guests" : 0,
+      "name" : "two options picked in reverse order",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000002",
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000012",
+        "name" : "Laser hair removal",
+        "optionChoice" : "oneOrMore",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+        20
+      ],
+      "expected" : {
+        "price" : 100,
+        "serviceMinutes" : 65,
+        "serviceName" : "Laser hair removal: Underarm + Upper lip + Legs",
+        "shortestMinutes" : 10,
+        "totalMinutes" : 215,
+        "valid" : true
+      },
+      "guests" : 2,
+      "name" : "every option with add-ons and two guests",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000003",
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000002"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000012",
+        "name" : "Laser hair removal",
+        "optionChoice" : "oneOrMore",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "price" : null,
+        "serviceMinutes" : 40,
+        "serviceName" : "Laser hair removal: Legs",
+        "shortestMinutes" : 10,
+        "totalMinutes" : 40,
+        "valid" : true
+      },
+      "guests" : 0,
+      "name" : "an option with no price",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000003"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000012",
+        "name" : "Laser hair removal",
+        "optionChoice" : "oneOrMore",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "shortestMinutes" : 10,
+        "valid" : false
+      },
+      "guests" : 0,
+      "name" : "no option of a one-or-more service",
+      "optionIds" : [
+
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000012",
+        "name" : "Laser hair removal",
+        "optionChoice" : "oneOrMore",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "shortestMinutes" : 10,
+        "valid" : false
+      },
+      "guests" : 0,
+      "name" : "an unknown option",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000099"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000012",
+        "name" : "Laser hair removal",
+        "optionChoice" : "oneOrMore",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    },
+    {
+      "addOnMinutes" : [
+
+      ],
+      "expected" : {
+        "shortestMinutes" : 10,
+        "valid" : false
+      },
+      "guests" : 0,
+      "name" : "the same option twice",
+      "optionIds" : [
+        "00000000-0000-4000-8000-000000000001",
+        "00000000-0000-4000-8000-000000000001"
+      ],
+      "service" : {
+        "durationMinutes" : 60,
+        "id" : "00000000-0000-4000-8000-000000000012",
+        "name" : "Laser hair removal",
+        "optionChoice" : "oneOrMore",
+        "options" : [
+          {
+            "id" : "00000000-0000-4000-8000-000000000001",
+            "minutes" : 10,
+            "name" : "Underarm",
+            "price" : 40
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000002",
+            "minutes" : 15,
+            "name" : "Upper lip",
+            "price" : 60
+          },
+          {
+            "id" : "00000000-0000-4000-8000-000000000003",
+            "minutes" : 40,
+            "name" : "Legs"
+          }
+        ]
+      }
+    }
+  ],
   "slotStepMinutes" : 15
 }

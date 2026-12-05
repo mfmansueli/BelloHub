@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "onb.services.options %lld",
+   "Setup, Your services: the line under a suggested service that has options inside it (areas, hair lengths, session lengths), instead of its minutes. Canvas: '6 áreas'.",
+   {
+    "one": "%lld option",
+    "other": "%lld options"
+   },
+   {
+    "one": "%lld opção",
+    "other": "%lld opções"
+   },
+   {
+    "one": "%lld opção",
+    "other": "%lld opções"
+   },
+   {
+    "one": "%lld opción",
+    "other": "%lld opciones"
+   },
+   {
+    "one": "%lld opción",
+    "other": "%lld opciones"
+   },
+   {
+    "one": "%lld opzione",
+    "other": "%lld opzioni"
+   },
+   {
+    "one": "%lld option",
+    "other": "%lld options"
+   },
+   {
+    "one": "%lld Option",
+    "other": "%lld Optionen"
+   },
+   {
+    "*": "%lld seçenek"
+   },
+   {
+    "*": "%lld pilihan"
+   },
+   {
+    "*": "%lld विकल्प"
+   },
+   {
+    "*": "الخيارات: %lld"
+   }
+  ]
+ ]
+}
