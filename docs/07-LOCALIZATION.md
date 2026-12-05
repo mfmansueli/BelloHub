@@ -1037,6 +1037,32 @@ texts; every one stays `needs_review`.
 
 `scripts/check-strings.py` checks the one wording of Read only and the ar filter.
 
+### 4.17 Services, options and packages (LANG-48, copywriter, decided 2026-12-05)
+
+**LANG-48: the words of the services batch (D180 to D190).** The glossary rows *package*, *service option* and
+*service category* hold the terms.
+
+- **A session in a package reads like a session in a plan** (glossary *session*, LANG-29): *Session 1 of 10*, pt *Sessão 1 de
+  10*, tr *Seans 1 / 10*, hi *सेशन 10 में से 1*. In a sentence the ordinal is a word: *the first session*, *a primeira sessão*, *la
+  primera sesión*, *la prima seduta*, *la première séance*, *die erste Sitzung*, *ilk seans*, *sesi pertama*; never *1ª*, *1.ª*,
+  *1re* or *ke-1*.
+- **id *paket perawatan***, in the app and on the page: *Paket* alone is the subscription plan. id an option is *opsi*, never *pilihan*.
+- **A quoted page price quotes the page** (`services.options.hintFrom`): tr *%@ ile başlayan*, id *Mulai dari %@*, as the web's
+  `price.from` writes it.
+- **The toxin suggestion says what it does, not the drug** (`injectables.toxin`, the pt-BR `toxin` category): *Anti-wrinkle
+  injections* in every language (pt-BR *Aplicação antirrugas*, fr *Injections antirides*, de *Anti-Falten-Injektionen*). The
+  suggestion is published on her booking page, and many markets forbid naming a prescription drug to the public. She can
+  rename it.
+- **US English says follow-up for an injector's check visit** (*Follow-up Visit*, *Consultations and follow-ups*); en-GB keeps
+  *Review Appointment* and *review*, the UK clinics' word.
+- **Lash and brow** in every language (D181): it *Lash e brow artist*, fr *Spécialiste cils et sourcils*. it *Other* is *Altro*,
+  the list word; the it plurals name both forms (*estetiste(i)*).
+- **No client gender in quick answers** (LANG-01): en *Own hair*, *Brings own hair*; pt *Cabelo próprio*; es *Cliente de láser*;
+  hi *लाते हैं*; ar *يُحضر شعره معه*. es (Spain) *quiropodia* is a podiatrist's act: the session is *Sesión de cuidado de pies*.
+- ar massage is *مساج* in the app's sentences too (LANG-32).
+
+No native person has reviewed these texts; every one stays `needs_review`.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
