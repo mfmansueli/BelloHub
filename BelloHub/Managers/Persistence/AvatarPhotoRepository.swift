@@ -34,3 +34,11 @@ protocol AvatarPhotoRepository: Sendable {
     /// Removes the owner's photo and its original. An owner with none changes nothing.
     func deleteAvatarPhoto(ownerID: UUID) async throws
 }
+
+extension AvatarPhotoRepository {
+    /// Whether the owner has a photo now, from the clear part only (nothing is decrypted). False when it cannot be
+    /// read: the callers only use it to skip a question (D177), never to delete anything.
+    func hasAvatarPhoto(ownerID: UUID) async -> Bool {
+        (try? await allAvatarPhotos())?.contains { $0.ownerID == ownerID } ?? false
+    }
+}

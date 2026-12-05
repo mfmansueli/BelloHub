@@ -71,7 +71,7 @@ final class RecordShotsUITests: XCTestCase {
             if index == 1 { shootPhotos(app, prefix) }
         }
         app.showRecordSection(2)
-        let edit = app.buttons["clientProfile.knowledgeEditButton"]
+        let edit = app.buttons["clientProfile.knowledge.allergies"]
         if app.scrollUntilExists(edit) {
             app.bringIntoView(edit)
             edit.tap()
@@ -86,7 +86,7 @@ final class RecordShotsUITests: XCTestCase {
     /// D143: a tile's long-press menu, the viewer with its "Type" row, and the visit details' photos card.
     private func shootPhotos(_ app: XCUIApplication, _ prefix: String) {
         let locked = XCUIApplication.lockedRecordID
-        let create = app.buttons["clientRecord.photos.createPost.\(locked)"]
+        let create = app.buttons["clientRecord.photos.openVisit.\(locked)"]
         if app.scrollUntilExists(create) {
             app.bringIntoView(create)
             save(app, "\(prefix)-5-photos-pair")

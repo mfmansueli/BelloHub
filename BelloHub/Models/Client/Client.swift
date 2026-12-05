@@ -37,6 +37,9 @@ struct Client: Identifiable, Hashable, Codable, Sendable {
     /// keyed by the template field's `key` with the field's name when saved, like a visit's entries. Nil for a client
     /// saved before client fields existed, which reads as none.
     var fieldEntries: [RecordFieldEntry]?
+    /// What she chose to remember always, one dated line each ("Lembrar sempre"), after `importantNote`, which stays as
+    /// it was written. Nil for a client saved before dated lines existed, which reads as none.
+    var rememberedLines: [RememberedLine]?
 
     init(
         id: UUID = UUID(),
@@ -58,7 +61,8 @@ struct Client: Identifiable, Hashable, Codable, Sendable {
         preferences: [String] = [],
         recurringRequests: [String] = [],
         stopReason: String? = nil,
-        fieldEntries: [RecordFieldEntry]? = nil
+        fieldEntries: [RecordFieldEntry]? = nil,
+        rememberedLines: [RememberedLine]? = nil
     ) {
         self.id = id
         self.name = name
@@ -80,5 +84,6 @@ struct Client: Identifiable, Hashable, Codable, Sendable {
         self.recurringRequests = recurringRequests
         self.stopReason = stopReason
         self.fieldEntries = fieldEntries
+        self.rememberedLines = rememberedLines
     }
 }

@@ -91,47 +91,20 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitToExist(timeout: 5))
     }
 
-    /// E10 (TS-06): one tap removes her own service; the toast says so and its Undo puts the card back.
-    func testRemovingHerOwnServiceCanBeUndone() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiToastHold"])
-        app.createAccount()
-        app.type("Maria", intoField: "onboarding.about.nameField")
-        app.tapButton("onboarding.about.continueButton")
-        app.tapButton("onboarding.workplace.continueButton")
-        app.tapButton("onboarding.profession.choice.hair")
-        app.tapButton("onboarding.profession.continueButton")
-        app.tapButton("onboarding.services.addCustomButton")
-        app.type("Brow lamination", intoField: "customService.nameField")
-        app.type("Brows", intoField: "customService.categoryField")
-        app.tapButton("customService.addButton")
-
-        let card = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "onboarding.services.custom.")).firstMatch
-        XCTAssertTrue(card.waitToExist(timeout: 5), "the service was not added")
-        let cardID = card.identifier
-        card.tap()
-
-        let toast = app.staticTexts["toast.message.done"]
-        XCTAssertTrue(toast.waitToExist(timeout: 5), "removing said nothing")
-        XCTAssertTrue(app.waitUntilGone(app.descendants(matching: .any)[cardID]), "the card stayed")
-        app.tapButton("toast.action")
-        XCTAssertTrue(app.waitUntilGone(toast), "Undo left the toast up")
-        XCTAssertTrue(app.descendants(matching: .any)[cardID].waitToExist(timeout: 5), "Undo did not put it back")
-    }
-
     func testTheSetupResumesWhereSheLeftItAfterARelaunch() {
-        let first = XCUIApplication.launchedForUITests()
+        let first = XCUIApplication.launchedForUITests(locale: "en")
         first.createAccount()
         first.type("Maria", intoField: "onboarding.about.nameField")
         first.tapButton("onboarding.about.continueButton")
         first.tapButton("onboarding.workplace.continueButton")
         first.tapButton("onboarding.profession.choice.hair")
         first.tapButton("onboarding.profession.continueButton")
-        XCTAssertTrue(first.buttons["onboarding.services.firstMenu"].waitToExist(timeout: 5))
-        XCTAssertTrue(first.textFields["onboarding.services.priceField"].exists)
+        XCTAssertTrue(first.buttons["onboarding.services.choice.hair.cut"].waitToExist(timeout: 5))
         first.terminate()
 
-        let second = XCUIApplication.launchedForUITests(arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"])
+        let second = XCUIApplication.launchedForUITests(
+            locale: "en", arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"]
+        )
         if second.buttons["locked.unlockButton"].waitToExist(timeout: 3) {
             second.tapButton("locked.unlockButton")
         }

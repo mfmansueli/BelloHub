@@ -7,31 +7,83 @@
 import SwiftUI
 import Testing
 
-/// Home's cards in every snapshot cell (`ComponentSnapshot`): Today with every kind of line (`HomeCountRow` on
-/// `ListRowContent`) and its See all, the booking page offer, the free registrations card and the new clients waiting
-/// card (`HomeHeldClientsCard`, with each market's longest sums), and the next visit (`HomeNextVisitCard`, its two
-/// actions stacked, HOME-3), in their states.
+/// Home's parts in every snapshot cell (`ComponentSnapshot`): the next visit at each moment, the round actions, the
+/// line of today, "To sort out" with every kind of line, the offers (`HomeHeldClientsCard` with each market's longest
+/// sums) and the notice with its count.
 @MainActor
 @Suite("Home cards snapshots")
 struct HomeCardsSnapshotTests {
-    @Test("Today fits in every language, theme, text size and width")
-    func today() async {
-        let pending = HomePending(items: [
-            .bookingRequests(count: 3), .waitlist(count: 2), .reminders(count: 12), .unfinishedVisits(count: 1),
-            .notifications
-        ])
-        await ComponentSnapshot("HomeTodayCard")
-            .state("every line") { context in
-                HomeTodayCard(
-                    pending: pending, formatters: context.formatters, onBookingRequests: {},
-                    onTurnOnNotifications: {}
+    @Test("To sort out fits in every language, theme, text size and width")
+    func toSort() async {
+        let ana = makeClient(name: "Maria Aparecida dos Santos")
+        let visit = makeVisit(clientID: ana.id, start: TestClock.date("2026-09-30 13:00"))
+        let record = RecordPending.Item(
+            kind: .unwritten, clientID: ana.id, appointmentID: visit.id, recordID: nil, serviceID: nil,
+            serviceName: "Glow Facial", date: TestClock.now
+        )
+        let counts: [HomeToSort.Line] = [
+            .requests(count: 3), .waitlist(count: 2), .visitsToClose(count: 2), .records(count: 4),
+            .unfinishedVisits(count: 1), .reminders(count: 12), .answers(count: 2, clientID: nil),
+            .followUps(count: 5), .birthdays(count: 1)
+        ]
+        await ComponentSnapshot("HomeToSortSection")
+            .state("one of each") { context in
+                Self.toSortSection([.record(record), .answers(count: 2, clientID: ana.id), .reminders(count: 2)], ana,
+                                   context)
+            }
+            .state("every count") { context in
+                VStack(spacing: 0) {
+                    ForEach(counts) { line in Self.toSortRow(line, ana, context) }
+                }
+            }
+            .state("a visit to close, open") { context in
+                HomeVisitToCloseContent(
+                    viewModel: VisitsToCloseViewModel(
+                        appointments: AppointmentService(vault: VaultService(repository: nil))
+                    ),
+                    visit: visit, clientName: ana.name, startsOpen: true, formatters: context.formatters,
+                    now: TestClock.now, onNoShow: { _ in }, onCancel: { _ in }
                 )
             }
-            .state("notifications offer") { context in
-                HomeTodayCard(
-                    pending: HomePending(items: [.notifications]), formatters: context.formatters,
-                    onBookingRequests: {}, onTurnOnNotifications: {}
-                )
+            .sweep()
+    }
+
+    @Test("The line of today fits in every language, theme, text size and width")
+    func today() async {
+        await ComponentSnapshot("HomeTodayTimeline")
+            .state("three of five, one not confirmed") { context in
+                HomeTodayTimeline(visits: Self.restOfToday, formatters: context.formatters, onOpenDay: {})
+            }
+            .sweep()
+    }
+
+    @Test("The round actions and the week fit in every language, theme, text size and width")
+    func actions() async {
+        await ComponentSnapshot("HomeActionRow")
+            .state("four, before the visit") { _ in
+                HomeActionRow(moment: HomeMoment(hasVisit: true, isToday: true, canTellLate: true)) { _ in }
+            }
+            .state("clear day") { _ in HomeActionRow(moment: HomeMoment()) { _ in } }
+            .state("the week") { _ in HomeWeekRow(openSlots: 12) }
+            .sweep()
+    }
+
+    @Test("The notifications offer fits in every language, theme, text size and width")
+    func notifications() async {
+        await ComponentSnapshot("HomeNotificationsCard")
+            .state("offer") { _ in HomeNotificationsCard(onTurnOn: {}) }
+            .sweep()
+    }
+
+    @Test("Two notices fit on one line with their count, in every language, theme, text size and width")
+    func notices() async {
+        await ComponentSnapshot("HomeNoticeLine")
+            .state("two") { _ in
+                NoticeStack(
+                    notices: [HomeNotice.sync(.offline), .hoursFailed], identifier: "snapshot", showsCountAtEnd: true
+                ) { _ in
+                    SyncNoticeLine(notice: .offline) {}
+                }
             }
             .sweep()
     }
@@ -98,25 +150,43 @@ struct HomeCardsSnapshotTests {
     @Test("The next visit card fits in every language, theme, text size and width, today and on another day")
     func nextVisit() async {
         await ComponentSnapshot("HomeNextVisitCard")
-            .state("today, running late") { context in
-                Self.nextVisitCard(daysFromNow: 0, context)
+            .state("today") { context in
+                Self.nextVisitCard(minutesFromNow: 80, context)
+            }
+            .state("tomorrow") { context in
+                Self.nextVisitCard(minutesFromNow: 24 * 60, context)
             }
             .state("another day") { context in
-                Self.nextVisitCard(daysFromNow: 3, context)
+                Self.nextVisitCard(minutesFromNow: 3 * 24 * 60, context)
+            }
+            .state("not confirmed, at home, under way") { context in
+                Self.nextVisitCard(minutesFromNow: -10, context, status: .booked, isHomeVisit: true)
+            }
+            .state("ten minutes before, with what to read") { context in
+                Self.nextVisitCard(minutesFromNow: 10, context, summary: BeforeVisitSummary(
+                    important: ImportantToKnow(
+                        allergies: ["Fragrance", "Latex"], sensitivities: ["Acids over 20%"], note: nil
+                    ),
+                    last: [.written(Self.lastVisit)]
+                ))
             }
             .sweep()
     }
 
     // MARK: - Helpers
 
-    /// A booked visit of Ana Costa, today at a later hour or `daysFromNow` days ahead (no Running late then).
-    static func nextVisitCard(daysFromNow: Int, _ context: SnapshotContext) -> some View {
+    /// A visit of Ana Costa, so many minutes from now.
+    static func nextVisitCard(
+        minutesFromNow: Int, _ context: SnapshotContext, status: AppointmentStatus = .confirmed,
+        isHomeVisit: Bool = false, summary: BeforeVisitSummary? = nil
+    ) -> some View {
         let client = makeClient(name: "Ana Costa")
-        let start = TestClock.now.addingTimeInterval(TimeInterval(daysFromNow * 86_400 + 2 * 3_600))
-        let visit = Appointment(
+        let start = TestClock.now.addingTimeInterval(TimeInterval(minutesFromNow * 60))
+        var visit = Appointment(
             clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3_600),
-            status: .confirmed, createdAt: TestClock.now
+            status: status, createdAt: TestClock.now
         )
+        if isHomeVisit { visit.atClientHome = true }
         let digest = AgendaDigest.make(
             AgendaDigest.Input(
                 appointments: [visit], clients: [client], services: [], blocks: [], availability: makeAvailability(),
@@ -125,9 +195,53 @@ struct HomeCardsSnapshotTests {
             days: CalendarDays(timeZone: TestClock.saoPaulo, firstWeekday: 2)
         )
         return HomeNextVisitCard(
-            digest: digest, visit: AgendaDigest.Visit(appointment: visit, client: client),
-            formatters: context.formatters, onRunningLate: {},
-            showsRunningLate: daysFromNow == 0
+            moment: HomeMoment(digest), visit: AgendaDigest.Visit(appointment: visit, client: client),
+            formatters: context.formatters, now: TestClock.now, summary: summary
+        )
+    }
+
+    /// Five visits of today, the second not confirmed and the first a first visit.
+    static var restOfToday: [AgendaDigest.Visit] {
+        (0..<5).map { index in
+            let client = makeClient(name: "Maria Aparecida dos Santos \(index)")
+            let start = TestClock.now.addingTimeInterval(TimeInterval((index + 1) * 3_600))
+            let visit = Appointment(
+                clientID: client.id, serviceName: "Brazilian Glow Facial", startsAt: start,
+                endsAt: start.addingTimeInterval(5_400), status: index == 1 ? .booked : .confirmed,
+                createdAt: TestClock.now
+            )
+            return AgendaDigest.Visit(appointment: visit, client: client, isFirst: index == 0)
+        }
+    }
+
+    static func toSortSection(_ lines: [HomeToSort.Line], _ client: Client, _ context: SnapshotContext) -> some View {
+        HomeToSortSection(
+            toSort: HomeToSort(lines: lines), clientNames: [client.id: client.name], formatters: context.formatters,
+            now: TestClock.now, actions: toSortActions, onSeeAlerts: {}
+        )
+    }
+
+    static func toSortRow(_ line: HomeToSort.Line, _ client: Client, _ context: SnapshotContext) -> some View {
+        HomeToSortRow(
+            line: line, isAlone: false, clientNames: [client.id: client.name], formatters: context.formatters,
+            now: TestClock.now, actions: toSortActions
+        )
+    }
+
+    static var toSortActions: HomeToSortRow.Actions {
+        HomeToSortRow.Actions(
+            onRequests: {}, onVisitsToClose: {}, onRecord: { _ in }, onRecords: {}, onAnswers: {}, onNoShow: { _ in },
+            onCancel: { _ in }
+        )
+    }
+
+    /// A finished visit with one line about how the client felt.
+    static var lastVisit: VisitSummary {
+        var record = makeRecord(clientID: UUID(), createdAt: TestClock.days(-20))
+        record.reaction = "Mild stinging on the cheeks"
+        return VisitSummary(
+            record: record, visitDate: .resolve(record, appointmentStart: nil), photos: [], incidents: [],
+            state: .locked, summary: nil
         )
     }
 

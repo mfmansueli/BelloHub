@@ -41,42 +41,69 @@ struct SheetHeader<CloseQuestion: ViewModifier>: View {
         self.onClose = onClose
     }
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
-            VStack(alignment: .leading, spacing: Spacing.xs) {
-                title
-                    .font(Typography.title)
-                    .foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("sheetHeader.title")
-                if let subtitle {
-                    Text(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("sheetHeader.subtitle")
+        // At the accessibility sizes the title goes under the close button, as under a navigation bar: beside it German
+        // "hinzufügen" and "Dokument" broke inside the word on an SE.
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    closeButton.frame(maxWidth: .infinity, alignment: .trailing)
+                    words
+                }
+            } else {
+                HStack(alignment: .top, spacing: Spacing.row) {
+                    words
+                    closeButton
                 }
             }
-            Spacer(minLength: 0)
-            // The system's round glass close button, as in a toolbar (BTN-1); the glyph frame plus the glass padding
-            // keeps the 44 pt target.
-            Button(action: onClose) {
-                Image(icon: .close)
-                    .iconFont(15, weight: .semibold)
-                    .foregroundStyle(Palette.ink)
-                    .frame(width: Spacing.lg, height: Spacing.lg)
-            }
-            .buttonStyle(.glass)
-            .buttonBorderShape(.circle)
-            .controlSize(.large)
-            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            .accessibilityLabel(closeLabel)
-            // The glyph stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
-            .accessibilityShowsLargeContentViewer()
-            // Escape closes the sheet from a hardware keyboard (Full Keyboard Access), like a toolbar Cancel.
-            .keyboardShortcut(.cancelAction)
-            .accessibilityIdentifier(closeIdentifier ?? "")
-            .modifier(closeQuestion)
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.top, Spacing.md)
+    }
+
+    /// It takes all the room beside the button and all the lines it needs: in a frame as tight as its own measure an
+    /// Arabic title was cut with an ellipsis, at the default size too.
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            title
+                .font(Typography.title)
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("sheetHeader.title")
+            if let subtitle {
+                Text(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("sheetHeader.subtitle")
+            }
+        }
+    }
+
+    /// The system's round glass close button, as in a toolbar (BTN-1); the glyph frame plus the glass padding keeps the
+    /// 44 pt target.
+    private var closeButton: some View {
+        Button(action: onClose) {
+            Image(icon: .close)
+                .iconFont(15, weight: .semibold)
+                .foregroundStyle(Palette.ink)
+                .frame(width: Spacing.lg, height: Spacing.lg)
+        }
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+        .controlSize(.large)
+        .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+        .accessibilityLabel(closeLabel)
+        // The glyph stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
+        .accessibilityShowsLargeContentViewer()
+        // Escape closes the sheet from a hardware keyboard (Full Keyboard Access), like a toolbar Cancel.
+        .keyboardShortcut(.cancelAction)
+        .accessibilityIdentifier(closeIdentifier ?? "")
+        .modifier(closeQuestion)
     }
 }
 

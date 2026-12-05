@@ -23,7 +23,7 @@ struct NoShowMarkViewModelTests {
         let repository = InMemoryClientRecordRepository(clock: { now })
         let vault = VaultService(repository: repository)
         let client = Client(name: "Beatriz Lima", phoneE164: "+5511970001111", createdAt: now)
-        await repository.save(client)
+        try await repository.save(client)
         let start = now.addingTimeInterval(-startedHoursAgo * 3600)
         let visit = Appointment(
             clientID: client.id, serviceName: "Facial", startsAt: start, endsAt: start.addingTimeInterval(3600),

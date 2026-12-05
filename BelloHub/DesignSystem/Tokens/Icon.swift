@@ -16,6 +16,10 @@ enum Icon: String, CaseIterable {
     case bell = "bell"
     case plus = "plus"
     case minus = "minus"
+    case play = "play"
+    case power = "power"
+    case archive = "archivebox"
+    case restore = "arrow.uturn.backward"
     /// An empty round choice (one answer of several), as a client sees it.
     case radio = "circle"
     /// An empty square choice (any answers of several), as a client sees it.
@@ -36,6 +40,8 @@ enum Icon: String, CaseIterable {
     case lock = "lock"
     case camera = "camera"
     case crop = "crop"
+    /// View a photo full screen.
+    case expand = "arrow.up.left.and.arrow.down.right"
     /// Scanning a paper with the document camera.
     case scan = "doc.viewfinder"
     case mic = "mic"
@@ -43,6 +49,8 @@ enum Icon: String, CaseIterable {
     case phone = "phone"
     case chat = "bubble.left"
     case clock = "clock"
+    /// A row that can be dragged to another place in its list.
+    case grip = "equal"
     case user = "person"
     /// One client's record (Welcome's "Every client, remembered" row): a person beside the lines of her notes.
     case record = "person.text.rectangle"
@@ -52,6 +60,8 @@ enum Icon: String, CaseIterable {
     case gear = "gearshape"
     case image = "photo"
     case document = "doc.text"
+    /// Something to know before she goes on (a new version, another form's result).
+    case note = "note.text"
     case download = "arrow.down.to.line"
     case share = "square.and.arrow.up"
     case qr = "qrcode"
@@ -62,11 +72,15 @@ enum Icon: String, CaseIterable {
     case info = "info.circle"
     case sparkle = "sparkles"
     case repeatArrows = "arrow.triangle.2.circlepath"
+    /// Once more from the start (Try again, Test again).
+    case refresh = "arrow.clockwise"
     case mail = "envelope"
     case globe = "globe"
     /// Where she works and the map links.
     case mapPin = "mappin.and.ellipse"
     case faceID = "faceid"
+    case touchID = "touchid"
+    case opticID = "opticid"
     case star = "star"
     case bolt = "bolt"
     /// The camera's flash, on and off.
@@ -89,9 +103,13 @@ enum Icon: String, CaseIterable {
     case wifi = "wifi"
     case wifiSlash = "wifi.slash"
     case alert = "exclamationmark.triangle"
+    /// The corner mark of a visit that needs her, on a block too small for words.
+    case attention = "exclamationmark.circle.fill"
     case logout = "rectangle.portrait.and.arrow.right"
     case gift = "gift"
     case moon = "moon"
+    /// A no-show (D167): the crossed-out person, never the shield, which is privacy and health.
+    case noShow = "person.slash"
     case more = "ellipsis.circle"
     case history = "clock.arrow.circlepath"
     case compose = "square.and.pencil"
@@ -127,6 +145,14 @@ enum Icon: String, CaseIterable {
     case layers = "square.stack.3d.up"
     case calendarCheck = "calendar.badge.checkmark"
     case smile = "face.smiling"
+    /// Register a visit: the clipboard with the pen (D161).
+    case register = "pencil.and.list.clipboard"
+    /// The Filter menu over a timeline or a grid (`FilterMenu`).
+    case filter = "line.3.horizontal.decrease"
+    /// A patch test.
+    case drop = "drop"
+    /// Appearance: the page's background and light or dark (D174).
+    case appearance = "circle.lefthalf.filled"
 
     var symbolName: String { rawValue }
 }

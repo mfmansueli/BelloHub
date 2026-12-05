@@ -29,13 +29,7 @@ struct AddOnRow: View {
         layout {
             Button(action: onEdit) {
                 HStack(spacing: Spacing.row) {
-                    Image(icon: .sparkle)
-                        .foregroundStyle(Palette.sageText)
-                        .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                        .background(
-                            Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                        )
-                        .accessibilityHidden(true)
+                    IconTile(icon: .sparkle, area: .rest)
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: addOn.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                         Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -46,7 +40,7 @@ struct AddOnRow: View {
                 .frame(minHeight: 56)
                 .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityElement(children: .combine)
             .accessibilityHint(Text("addOns.row.hint"))
             .accessibilityIdentifier("addOns.row.\(addOn.id.uuidString)")

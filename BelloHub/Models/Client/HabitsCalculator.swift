@@ -7,8 +7,11 @@ import Foundation
 
 /// Computes `ClientHabits` (docs/05-DATA-MODEL.md, "Derived, never stored"). Pure: `now` and the calendar are inputs.
 enum HabitsCalculator {
-    static func habits(for clientID: UUID, appointments all: [Appointment], now: Date, calendar: Calendar)
-        -> ClientHabits {
+    /// `written` are the records of her visits: a visit she wrote counts too when no completed booking already does
+    /// (C10). The rate and the rhythm stay the bookings'.
+    static func habits(
+        for clientID: UUID, appointments all: [Appointment], written: [RecordMark] = [], now: Date, calendar: Calendar
+    ) -> ClientHabits {
         let appointments = all.filter { $0.clientID == clientID }
         let completed = appointments.filter { $0.status == .completed }.sorted { $0.startsAt < $1.startsAt }
         let cancelledByClient = appointments.filter { $0.status == .cancelled && $0.cancelledBy == .client }
@@ -17,7 +20,7 @@ enum HabitsCalculator {
         let visits = completed.count
 
         return ClientHabits(
-            visits: visits,
+            visits: visits + writtenVisits(written, of: clientID, besides: completed),
             cancelled: cancelledByClient.count,
             noShows: noShows.count,
             lateCancellations: cancelledByClient.filter(\.isLateCancellation).count,
@@ -30,6 +33,20 @@ enum HabitsCalculator {
             lastVisit: completed.last?.startsAt,
             reminderResponseDays: reminderResponseDays(appointments: appointments)
         )
+    }
+
+    /// Her finished records that no completed booking already counts: a walk-in, an earlier visit written later, a
+    /// booking she wrote up and never marked as done.
+    private static func writtenVisits(
+        _ marks: [RecordMark], of clientID: UUID, besides completed: [Appointment]
+    ) -> Int {
+        let counted = Set(completed.map(\.id))
+        let own = marks.filter { mark in
+            mark.clientID == clientID && !mark.isDraft && !(mark.appointmentID.map(counted.contains) ?? false)
+        }
+        // Two records of one booking are one visit.
+        let booked = Set(own.compactMap(\.appointmentID)).count
+        return booked + own.filter { $0.appointmentID == nil }.count
     }
 
     // MARK: - Rate

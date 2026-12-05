@@ -13,7 +13,7 @@ export const SUITE_NAME = 'hpke-x25519-hkdf-sha256-chacha20poly1305' as const;
 export const ENVELOPE_VERSION = 1 as const;
 export const INFO_TEXT = 'bellohub/inbox/v1';
 
-export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form';
+export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar';
 
 /** Largest plaintext per kind, after padding (docs/06 section 3.4). */
 export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
@@ -22,6 +22,9 @@ export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
   datarequest: 8 * 1024,
   // Her own form (FORMS-B): at most 50 questions of short text, no photo, so a quarter of the health form's cap.
   form: 64 * 1024,
+  // D177: her photo of herself, a 400 px JPEG of at most 120 KB as base64 in 16 KiB blocks: under 200 KB sealed, so
+  // the server keeps it in Firestore.
+  avatar: 192 * 1024,
 };
 
 export class SealError extends Error {
@@ -66,9 +69,12 @@ export async function verifiedPublicKey(key: InboxKey): Promise<Uint8Array> {
   return pub;
 }
 
-/** The padding block: 1 KiB, or 16 KiB for a check-in that carries a photo, to blur sizes (docs/06 section 3.1). */
+/**
+ * The padding block: 1 KiB, or 16 KiB for a check-in that carries a photo and for a client's photo (`avatar`, which
+ * always carries one), to blur sizes (docs/06 section 3.1).
+ */
 export function paddingUnit(kind: PayloadKind, hasPhoto: boolean): number {
-  return kind === 'checkin' && hasPhoto ? 16 * 1024 : 1024;
+  return kind === 'avatar' || (kind === 'checkin' && hasPhoto) ? 16 * 1024 : 1024;
 }
 
 /**
@@ -159,8 +165,21 @@ export interface FormAnswersPayload {
   readonly submittedAt: string;
 }
 
+/**
+ * Kind `avatar` (D177): a photo of herself she chose to send after booking, so the professional knows her face. A
+ * 400 by 400 px JPEG re-encoded in a canvas (no EXIF, no location), at most 120 KB.
+ */
+export interface AvatarPayload {
+  readonly schema: 1;
+  readonly bookingId: string;
+  /** The JPEG as base64 (standard alphabet, no `data:` prefix). */
+  readonly photoJpeg: string;
+  readonly submittedAt: string;
+}
+
 export type SealablePayload =
   | { readonly kind: 'intake'; readonly payload: IntakePayload }
   | { readonly kind: 'checkin'; readonly payload: CheckinPayload }
   | { readonly kind: 'datarequest'; readonly payload: DataRequestPayload }
-  | { readonly kind: 'form'; readonly payload: FormAnswersPayload };
+  | { readonly kind: 'form'; readonly payload: FormAnswersPayload }
+  | { readonly kind: 'avatar'; readonly payload: AvatarPayload };

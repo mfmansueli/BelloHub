@@ -21,6 +21,30 @@ Not listed here, on purpose:
 Sizes: "default" is the default text size, "AX5" the largest accessibility size. Frames are in points on a 402 pt
 wide screen.
 
+## State on 2026-12-04
+
+"Open" means that the entry is still in `AccessibilityFindings.known`; "closed" means that it is not, so a suite fails
+if the problem comes back. Fixed and checked by reading the code and the logs of the 2026-12-02 and 2026-12-03 runs; **no audit suite has run on
+these fixes yet**, so a run must still confirm them. Not closed by any commit: the new booking screens and the health
+form pages, which another slice was changing. `StepperRow` and `RowWithEnd` still swap their views at the accessibility
+sizes; no run has reported them.
+
+| Findings | State | What to know |
+|---|---|---|
+| F1-02, F1-03, F2-04, F2-05, F2-08, F2-09, F2-10, F2-12 to F2-19 | closed | |
+| F2-01 | closed edaf9203 | `TimelineRow` swapped its words for a copy at the accessibility sizes; now one set of words |
+| F2-02 | closed, no code left | Not reported in the five languages on 2026-12-02; plain `footnote` text in a scroll view |
+| F2-03 | closed, no code left | Not reported in the five languages on 2026-12-02; the line is a `FittingRow` |
+| F2-11 | partly closed 3489cae3, d17461ba | Closed: credentials, record-field switches, add-ons, products, profile, knowledge. Open: the Services link rows and the list headers "Before the first visit" and "Options" (native rows with nothing to swap: the list most likely drops them when the larger text pushes them off the screen, so a false alarm); availability, quick replies, stop confirmation and recovery key (no audit run since the change) |
+| V-01 | closed 5f10bbac | Bar titles with `barTitle(in:)`, the rest with `Text(spoken:)` |
+| V-02 | closed d2cfdfd6 | History, documents and About with `Text(spoken:)`; SwiftLint `dotted_verbatim_text` |
+| V-03 | closed a9aebaa5 | Plan, Privacy, time zones; the region and currency rows were already clean |
+| V-04 | closed ee66918a | "Word 1, hidden" (`recoveryKey.word.hidden`) |
+| D-01 | closed df43b128 | `.belloLink` has had a 44 pt minimum width since c11aa6e2; now a test measures it |
+| HealthAudit `DateFieldRow` | closed 79405ea0 | One name in both arrangements |
+| MoreAudit field sheet | closed 3489cae3, header open | The switch rows keep their words; the "Options" header is under F2-11 |
+| AUD-2 rows | closed | Their fixes are in the table below |
+
 ## F1: Home, Calendar, Alerts and the visit screens they open
 
 | Id | Screen | Issue | Size | Where to fix |

@@ -20,6 +20,7 @@ extension PhotoPostViewModel {
         do {
             let images = try await finishedImages()
             try await tools.library.save((0..<pageCount).map { try picture($0, images: images, locale: locale) })
+            didSave = true
             toasts.show(String(interface: LocalizedStringResource(
                 "toast.photoPost.saved", defaultValue: "Saved to Photos"
             )))

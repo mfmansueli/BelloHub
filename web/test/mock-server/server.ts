@@ -62,6 +62,8 @@ function send(response: ServerResponse, status: number, body: unknown): void {
 
 type Json = Record<string, unknown>;
 
+const SLOW_PAGE_MS = 1_000;
+
 export interface MockServer {
   readonly server: Server;
   readonly api: MockApi;
@@ -145,7 +147,7 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       case '/__test/seed':
         return send(response, 200, api.seedBooking(body as never));
       case '/__test/seed-portal':
-        return send(response, 200, { portalToken: api.seedPortal(String(body['slug']), String(body['name'] ?? 'Ana'), String(body['phone'] ?? '+5511987654321'), (body['mode'] as 'direct' | 'approval' | 'paused' | undefined) ?? 'direct') });
+        return send(response, 200, { portalToken: api.seedPortal(String(body['slug']), String(body['name'] ?? 'Ana'), String(body['phone'] ?? '+5511912345678'), (body['mode'] as 'direct' | 'approval' | 'paused' | undefined) ?? 'direct') });
       case '/__test/seed-offer':
         return send(response, 200, api.seedOffer(String(body['slug']), { expired: body['expired'] === true }));
       case '/__test/seed-device':
@@ -159,6 +161,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return send(response, 200, { ok: true });
       case '/__test/seed-form-link':
         return send(response, 200, api.seedFormLink(body as never));
+      case '/__test/end-form-link':
+        api.endFormLink(String(body['token']), body['how'] === 'expired' ? 'expired' : 'cancelled');
+        return send(response, 200, { ok: true });
       case '/__test/seed-expired':
         return send(response, 200, { token: api.seedExpired(String(body['slug'])) });
       case '/__test/config':
@@ -176,6 +181,12 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return send(response, 200, { items: api.waitlist });
       case '/__test/requests':
         return send(response, 200, { items: api.rescheduleRequests });
+      // A next page that takes its time (page-leave.spec.ts): the browser stays on the page it is leaving meanwhile.
+      case '/__test/slow-page':
+        await new Promise((resolve) => setTimeout(resolve, SLOW_PAGE_MS));
+        response.writeHead(302, { Location: '/privacy', 'Cache-Control': 'no-store' });
+        response.end();
+        return;
       default:
         throw new MockError('NOT_FOUND');
     }
@@ -191,7 +202,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
     let file = join(distDirectory, requested);
     const isAsset = /\.[a-z0-9]+$/i.test(requested);
     if (!file.startsWith(distDirectory) || !existsSync(file) || statSync(file).isDirectory()) {
-      if (isAsset) {
+      // Hosting answers index.html with 200 for any missing file. The tests want a plain 404 for the build's own files,
+      // but the telephone data must survive what Hosting really does.
+      if (isAsset && !requested.startsWith('/phone/')) {
         response.writeHead(404, { 'Content-Type': 'text/plain' });
         response.end('not found');
         return;
@@ -231,6 +244,9 @@ export async function startMock(port: number, distDirectory: string | null): Pro
       }
     });
   });
+  // Node closes a quiet connection after 5 seconds; a browser that sends at that very moment loses the request ("The
+  // network connection was lost", WebKit on a busy Mac). Longer than a whole test, so it never happens inside one.
+  server.keepAliveTimeout = 120_000;
   await new Promise<void>((done) => server.listen(port, '127.0.0.1', done));
   return {
     server,

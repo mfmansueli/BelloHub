@@ -5,24 +5,37 @@
 
 import SwiftUI
 
-/// The review of one answer to one of her forms (FORMS-C, D133), pushed as `RecordRoute.formResponse` from the
-/// record's "Para ver", a History or Documents line and the link's status. It reads the Services from the environment
-/// and hands them to `FormResponseReviewContentView`, which owns the ViewModel.
+/// The review's entry: an answer of one client, opened from the record, the Clients list, the form's page or a link.
 struct FormResponseReviewView: View {
     let clientID: UUID
     let responseID: UUID
+    /// "See in About", which takes her to the client's record. Off inside a sheet, which would stay in front of it.
+    var offersAbout = true
     @Environment(VaultService.self) private var vault
     @Environment(FormsService.self) private var forms
     @Environment(ProfileService.self) private var profile
-    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var responses: FormResponseService?
     @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    /// The next answer she asked for, in place of this one: back goes to where she came from, not through each answer.
+    @State private var next: FormResponseReviewViewModel.Next?
 
     var body: some View {
+        let clientID = next?.clientID ?? clientID
+        let responseID = next?.responseID ?? responseID
         FormResponseReviewContentView(
             viewModel: FormResponseReviewViewModel(
                 clientID: clientID, responseID: responseID, vault: vault, forms: forms, profile: profile,
-                formLinks: formLinks, toasts: toasts
-            )
+                responses: responses, toasts: toasts
+            ),
+            onSeeAbout: seeAbout, onNext: { next = $0 }
         )
+        .id(responseID)
+    }
+
+    private var seeAbout: ((String) -> Void)? {
+        guard offersAbout, let navigation else { return nil }
+        let clientID = next?.clientID ?? clientID
+        return { key in navigation.openClientAbout(clientID, fieldKey: key) }
     }
 }

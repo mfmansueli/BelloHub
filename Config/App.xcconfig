@@ -22,6 +22,10 @@ DEVELOPMENT_TEAM = X5392U638Q
 // App icon: the Icon Composer package BelloHub/SupportFiles/BelloHub.icon (layers, light/dark/tinted appearances).
 // Minimum iOS 26, so no legacy AppIcon set is needed.
 ASSETCATALOG_COMPILER_APPICON_NAME = BelloHub
+// The app's tint wherever no screen sets one (the screens before sign-in, the lock and privacy windows, alerts, text
+// carets): the same ink as Palette.selectionInk, which MainView sets for everything after it. Without it iOS draws its
+// own blue there. AccentColorTests holds the two together.
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
 
 ENABLE_PREVIEWS = YES
 LD_RUNPATH_SEARCH_PATHS = @executable_path/Frameworks

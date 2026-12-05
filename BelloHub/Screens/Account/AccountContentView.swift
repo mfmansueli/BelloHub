@@ -53,10 +53,9 @@ struct AccountContentView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save)
+                ToolbarConfirmButton(action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("account.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
         .belloSheet(isPresented: deletionSheetBinding) {
@@ -130,11 +129,11 @@ struct AccountContentView: View {
             ListCard(dividerInset: 72) {
                 NavigationLink(value: MoreRoute.languageRegion) {
                     SettingsRow(
-                        icon: .globe, tint: .sage, title: Text("account.row.languageRegion"),
+                        icon: .globe, area: .rest, title: Text("account.row.languageRegion"),
                         subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("account.languageRegionRow")
             }
         }
@@ -145,7 +144,7 @@ struct AccountContentView: View {
             ListCard(dividerInset: 72) {
                 Button { confirmsSignOut = true } label: {
                     SettingsRow(
-                        icon: .logout, tint: .neutral, title: Text("more.signOut"),
+                        icon: .logout, area: .rest, title: Text("more.signOut"),
                         subtitle: Text("account.signOut.subtitle")
                     )
                 }
@@ -164,8 +163,8 @@ struct AccountContentView: View {
                 }
                 Button { viewModel.send(.tappedDelete) } label: {
                     SettingsRow(
-                        icon: .trash, tint: .rose, title: Text("account.delete"),
-                        subtitle: Text("account.delete.subtitle")
+                        icon: .trash, area: .rest, title: Text("account.delete"),
+                        subtitle: Text("account.delete.subtitle"), isDestructive: true
                     )
                 }
                 .accessibilityIdentifier("account.deleteButton")
@@ -190,7 +189,7 @@ struct AccountContentView: View {
             .padding(.vertical, Spacing.sm)
             .contentShape(.rect)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("account.professionRow")
     }
@@ -198,7 +197,7 @@ struct AccountContentView: View {
     private func factRow(_ title: LocalizedStringKey, value: String, identifier: String) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(title).font(Typography.meta).foregroundStyle(Palette.ink2)
-            Text(verbatim: value.isEmpty ? "—" : value).font(Typography.body).foregroundStyle(Palette.ink)
+            Text(spoken: value.isEmpty ? "—" : value, locale: locale).font(Typography.body).foregroundStyle(Palette.ink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.md)
@@ -250,10 +249,7 @@ struct AccountContentView: View {
     }
 
     private var phoneText: String {
-        guard let phone = viewModel.phoneE164, let catalog = try? RegionCatalog.loadBundled() else {
-            return viewModel.phoneE164 ?? ""
-        }
-        return PhoneFormatter(catalog: catalog).international(phone)
+        viewModel.phoneE164.map(PhoneFormatter.shown) ?? ""
     }
 
     private var professionText: String {

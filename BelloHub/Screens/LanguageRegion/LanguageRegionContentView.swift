@@ -64,10 +64,9 @@ struct LanguageRegionContentView: View {
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button(role: .confirm, action: viewModel.save)
+                ToolbarConfirmButton(action: viewModel.save)
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("languageRegion.saveButton")
-                    .keyboardShortcut(.defaultAction)
             }
         }
         .task { await viewModel.loadPolicies() }
@@ -119,14 +118,11 @@ struct LanguageRegionContentView: View {
     }
 
     private func previewBubble(_ text: String, identifier: String) -> some View {
-        Text(verbatim: text)
-            .font(Typography.body)
-            .foregroundStyle(Palette.ink)
-            .environment(\.layoutDirection, viewModel.draft.localization.isRightToLeft ? .rightToLeft : .leftToRight)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Spacing.md)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-            .accessibilityIdentifier(identifier)
+        MessageBubble {
+            Text(verbatim: text).font(Typography.body)
+        }
+        .environment(\.layoutDirection, viewModel.draft.localization.isRightToLeft ? .rightToLeft : .leftToRight)
+        .accessibilityIdentifier(identifier)
     }
 
     private var wordsSection: some View {

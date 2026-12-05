@@ -18,18 +18,27 @@ import Observation
 final class FormLinkService {
     /// Every link she made, oldest first.
     private(set) var links: [FormLink] = []
-    /// Answers to her own forms she has not reviewed yet, any client, newest first.
-    private(set) var newResponses: [FormResponse] = []
     private(set) var hasLoaded = false
-    private(set) var isLoading = false
+    /// The links the server refused to turn off, for good: they still open, and her screen says so with Try again. A
+    /// later load asks again too.
+    private(set) var refusedCancellations: Set<UUID> = []
 
-    @ObservationIgnored private let vault: VaultService
-    @ObservationIgnored private let inbox: any InboxRepository
+    @ObservationIgnored let vault: VaultService
+    @ObservationIgnored let inbox: any InboxRepository
     @ObservationIgnored private let queue: OutboundQueue?
     /// Her own forms (`FormsService`), wired after both exist; nil sends only the health form.
     @ObservationIgnored weak var forms: (any FormVersionProviding)?
     @ObservationIgnored private let catalogs: any HealthFormCatalogProviding
-    @ObservationIgnored private let now: @Sendable () -> Date
+    @ObservationIgnored let now: @Sendable () -> Date
+    /// Asked for and never confirmed, kept so a retry asks for the same id (`FormLink.pendingSince`). Not links yet.
+    @ObservationIgnored var unconfirmed: [FormLink] = []
+    @ObservationIgnored private var queueToken: UUID?
+    @ObservationIgnored private var loadTask: Task<Void, Never>?
+    @ObservationIgnored private var readsAgain = false
+    /// Changes with every lock or sign-out, so a reading that began before it brings nothing back.
+    @ObservationIgnored private var generation = 0
+    /// The generation of the latest `load`.
+    @ObservationIgnored private var askedIn = 0
 
     init(
         vault: VaultService, inbox: any InboxRepository, queue: OutboundQueue?,
@@ -41,26 +50,56 @@ final class FormLinkService {
         self.queue = queue
         self.catalogs = catalogs
         self.now = now
+        queueToken = queue?.observe { [weak self] action, outcome in
+            guard case .cancelFormLink(let linkID) = action.kind, let id = UUID(uuidString: linkID) else { return }
+            if case .failed = outcome {
+                self?.refusedCancellations.insert(id)
+            } else {
+                Task { await self?.confirmCancelled(id) }
+            }
+        }
     }
 
     // MARK: - Reading
 
-    /// Reads her links and the new answers. A failure keeps what was shown (a locked vault must not blank a record).
+    /// Reads her links. A failure keeps what was shown (a locked vault must not blank a record). What the server has
+    /// not confirmed is sent again: a link turned off while offline, and a link that was asked for and never confirmed
+    /// is forgotten there too once it is too old to retry.
     func load() async {
-        guard !isLoading, let repository = vault.repository else { return }
-        isLoading = true
-        defer { isLoading = false }
-        guard let stored = try? await repository.formLinks(), let fresh = try? await repository.newFormResponses()
-        else { return }
-        links = stored
-        newResponses = fresh
+        askedIn = generation
+        if let loadTask {
+            // Something may have changed while the list was being read: it is read once more, and this waits for it.
+            readsAgain = true
+            return await loadTask.value
+        }
+        let task = Task {
+            repeat {
+                readsAgain = false
+                await read(askedIn)
+            } while readsAgain
+            loadTask = nil
+        }
+        loadTask = task
+        await task.value
+    }
+
+    private func read(_ started: Int) async {
+        guard started == generation, let repository = vault.repository,
+              let stored = try? await repository.formLinks(), started == generation else { return }
+        links = stored.filter { !$0.isPending }
+        unconfirmed = stored.filter(\.isPending)
         hasLoaded = true
+        for link in links where FormLinkRules.awaitsCancellation(link, now: now()) { sendCancellation(of: link) }
+        await forgetStaleAttempts(repository)
     }
 
     /// Fire-and-forget, for a new answer that arrived (`MailboxService`) and for the app coming back.
     func reload() {
         Task { await load() }
     }
+
+    /// The iPhone cannot reach the server, so what she asked for waits.
+    var isOffline: Bool { queue?.waitsForNetwork ?? false }
 
     func link(id: UUID) -> FormLink? {
         links.first { $0.id == id }
@@ -78,9 +117,17 @@ final class FormLinkService {
         return try? await repository.currentHealthFormTemplate(catalog: catalog, professions: professions, now: now())
     }
 
-    /// What the client's record shows about her links and answers (RECORD-1).
-    func status(for clientID: UUID) -> ClientFormsStatus {
-        ClientFormsStatus.make(clientID: clientID, links: links, newResponses: newResponses, now: now())
+    /// The links made from one of her forms (any version), newest first.
+    func links(ofForm formID: UUID) -> [FormLink] {
+        links.filter { $0.target.formID == formID }
+            .sorted { ($0.createdAt, $0.id.uuidString) > ($1.createdAt, $1.id.uuidString) }
+    }
+
+    /// How many links a form ever had, the ones the server has not confirmed included. Nil while they are not read:
+    /// never taken as none.
+    func linkCount(ofForm formID: UUID) -> Int? {
+        guard hasLoaded else { return nil }
+        return (links + unconfirmed).count { $0.target.formID == formID }
     }
 
     func state(of link: FormLink) -> FormLinkState {
@@ -94,130 +141,144 @@ final class FormLinkService {
 
     // MARK: - Writing
 
+    /// Whether a link for this client and form version is already open, as the vault has it (a lock empties the list in
+    /// memory, and her other iPhone may have made it).
+    func hasOpenLink(for clientID: UUID, target: FormLinkTarget) async -> Bool {
+        let stored = (try? await vault.repository?.formLinks()) ?? links
+        return FormLinkRules.openLink(
+            for: clientID, target: target, among: stored.filter { !$0.isPending }, now: now()
+        ) != nil
+    }
+
     /// Makes the link for `clientID` and `target`, or returns the open one already made for them. Her own forms
-    /// need Pro (D121) and lock their version first (`markUsed`, FORMS-A); the health form is always free. Creating
-    /// a link sends nothing: it reaches the client only when she shares it.
+    /// need Pro (D121), and their version is locked (`markUsed`, FORMS-A) only once the server has the link: a refusal
+    /// leaves the form as it was. The health form is always free. Creating a link sends nothing: it reaches the client
+    /// only when she shares it.
     @discardableResult
     func create(for clientID: UUID, target: FormLinkTarget) async throws(FormLinkError) -> FormLink {
         if let open = openLink(for: clientID, target: target) { return open }
         guard let repository = vault.repository else { throw .vaultUnavailable }
         let draft = try await prepare(target, repository: repository)
-        let link = FormLink(
-            clientID: clientID, target: draft.target, title: draft.title, questionCount: draft.questionCount,
-            createdAt: now(), expiresAt: FormLinkRules.expiry(createdAt: now())
-        )
-        let address = try await publish(link, form: draft.form)
-        var made = link
+        let attempt: FormLink
+        switch try await startAttempt(draft, clientID: clientID, repository: repository) {
+        case .open(let link):
+            replace(link)
+            return link
+        case .unconfirmed(let link):
+            attempt = link
+        }
+        let address: FormLinkAddress
+        do {
+            address = try await publish(attempt, form: publishedForm(of: attempt))
+        } catch {
+            // No answer, or the server was busy: the link may exist there. The next try asks for this same id.
+            if !error.isWorthRetrying { await drop(attempt, repository: repository) }
+            throw error
+        }
+        try await lockVersion(of: attempt, as: draft, repository: repository)
+        var made = attempt
         made.expiresAt = address.expiresAt
+        made.pendingSince = nil
         do {
             try await repository.save(made)
         } catch {
-            // The server has a link nobody will ever share: forget it there too.
-            queue?.enqueue(.cancelFormLink(linkId: made.wireID))
+            // Made on the server and still kept here as unconfirmed: trying again finishes it, with the same id.
             throw .vaultUnavailable
         }
-        links.append(made)
+        unconfirmed.removeAll { $0.id == made.id }
+        replace(made)
         return made
     }
 
     /// The address to share. Asked again each time: it is never stored (the same id always gives the same URL).
     func address(of link: FormLink) async throws(FormLinkError) -> FormLinkAddress {
-        let form: PublicForm?
-        switch link.target {
-        case .health:
-            form = nil
-        case .custom(let formID, let version):
-            guard let stored = forms?.version(version, of: formID) else { throw .formUnavailable }
-            form = PublicForm(stored)
-        }
-        return try await publish(link, form: form)
+        try await publish(link, form: publishedForm(of: link))
     }
 
     /// She shared the link (WhatsApp, the share sheet, or copied it). Only what she did: Bello Hub never knows
-    /// whether it was delivered or read.
-    func markShared(_ link: FormLink, via channel: FormLinkChannel) async {
-        let shared = FormLinkRules.shared(link, via: channel, now: now())
-        guard shared != link, let repository = vault.repository else { return }
-        guard (try? await repository.save(shared)) != nil else { return }
+    /// whether it was delivered or read. False when the vault could not keep it: she shared, and the status would go on
+    /// saying it was not sent.
+    @discardableResult
+    func markShared(_ link: FormLink, via channel: FormLinkChannel) async -> Bool {
+        // The link as it is now: the copy her screen holds may be older than the answer it brought.
+        let current = self.link(id: link.id) ?? link
+        let shared = FormLinkRules.shared(current, via: channel, now: now())
+        guard shared != current else { return true }
+        guard let repository = vault.repository, (try? await repository.save(shared)) != nil else { return false }
         replace(shared)
+        return true
     }
 
-    /// Cancels the link: gone from her phone at once, and from the server through the queue (offline or not), so
-    /// the page says it no longer works.
+    /// Turns the link off: the request is kept here and sent through the queue (offline or not). Until the server
+    /// confirms, the link may still open and the app says so; then it stays in the list as ended. An answer that was
+    /// already on its way is filed like any other.
     func cancel(_ link: FormLink) async throws(FormLinkError) {
         guard let repository = vault.repository else { throw .vaultUnavailable }
+        let ending = FormLinkRules.cancelRequested(self.link(id: link.id) ?? link, now: now())
+        guard ending.cancelRequestedAt != nil else { return }
         do {
-            try await repository.deleteFormLink(id: link.id)
+            try await repository.save(ending)
         } catch {
             throw .vaultUnavailable
         }
-        links.removeAll { $0.id == link.id }
-        queue?.enqueue(.cancelFormLink(linkId: link.wireID))
+        replace(ending)
+        sendCancellation(of: ending)
     }
 
-    /// Cancels every link of a client whose data she deleted (the vault already removed them with her).
-    func forgetClient(_ clientID: UUID) {
-        for link in links where link.clientID == clientID {
-            queue?.enqueue(.cancelFormLink(linkId: link.wireID))
-        }
-        links.removeAll { $0.clientID == clientID }
-        newResponses.removeAll { $0.clientID == clientID }
+    /// Asks the server again to turn off a link it had refused to.
+    func retryCancel(_ link: FormLink) {
+        guard FormLinkRules.awaitsCancellation(self.link(id: link.id) ?? link, now: now()) else { return }
+        sendCancellation(of: link)
     }
 
     /// Lock or sign-out: nothing stays in memory.
     func clear() {
+        generation += 1
         links = []
-        newResponses = []
+        unconfirmed = []
+        refusedCancellations = []
         hasLoaded = false
     }
 
     // MARK: - Private
 
-    private struct Draft {
-        let target: FormLinkTarget
-        let title: String
-        let questionCount: Int
-        let form: PublicForm?
+    /// An attempt that ends without a link: nobody ever had its address. The server is asked to forget it too, in case
+    /// it made it and the answer could not be read.
+    func drop(_ attempt: FormLink, repository: any ClientRecordRepository) async {
+        guard (try? await repository.deleteFormLink(id: attempt.id)) != nil else { return }
+        unconfirmed.removeAll { $0.id == attempt.id }
+        sendCancellation(of: attempt)
     }
 
-    private func prepare(
-        _ target: FormLinkTarget, repository: any ClientRecordRepository
-    ) async throws(FormLinkError) -> Draft {
-        switch target {
-        case .health:
-            // The page serves her published health form; the link records the version she has now.
-            let templates = (try? await repository.healthFormTemplates()) ?? []
-            guard let current = HealthFormTemplateRules.current(of: templates) else { throw .noHealthForm }
-            return Draft(
-                target: .health(version: current.version), title: "", questionCount: current.questionKeys.count,
-                form: nil
-            )
-        case .custom(let formID, let version):
-            guard let forms else { throw .formUnavailable }
-            guard !FormLinkRules.needsPro(target, access: forms.currentAccess) else { throw .needsPro }
-            guard let stored = forms.version(version, of: formID), !stored.questions.isEmpty else {
-                throw .formUnavailable
-            }
-            do {
-                try await forms.markUsed(formID: formID, version: version)
-            } catch {
-                throw .vaultUnavailable
-            }
-            return Draft(target: target, title: stored.title, questionCount: stored.questions.count,
-                         form: PublicForm(stored))
+    private func forgetStaleAttempts(_ repository: any ClientRecordRepository) async {
+        for attempt in unconfirmed where !FormLinkRules.isRetryable(attempt, now: now()) {
+            await drop(attempt, repository: repository)
         }
     }
 
-    private func publish(_ link: FormLink, form: PublicForm?) async throws(FormLinkError) -> FormLinkAddress {
-        do {
-            return try await inbox.createFormLink(linkId: link.wireID, form: form)
-        } catch {
-            throw .server((error as? BookingRepositoryError) ?? .rejected)
-        }
+    private func sendCancellation(of link: FormLink) {
+        let isQueued = queue?.pending.contains { $0.kind == .cancelFormLink(linkId: link.wireID) } ?? false
+        refusedCancellations.remove(link.id)
+        guard !isQueued else { return }
+        queue?.enqueue(.cancelFormLink(linkId: link.wireID))
+    }
+
+    /// The server confirmed a link no longer opens. Missed while the vault is locked: the next `load` sends the
+    /// request again, which the server takes as done.
+    private func confirmCancelled(_ id: UUID) async {
+        refusedCancellations.remove(id)
+        guard let repository = vault.repository,
+              let stored = try? await repository.formLinks().first(where: { $0.id == id }) else { return }
+        let ended = FormLinkRules.cancelled(stored, at: now())
+        guard ended != stored, (try? await repository.save(ended)) != nil else { return }
+        replace(ended)
     }
 
     private func replace(_ link: FormLink) {
-        guard let index = links.firstIndex(where: { $0.id == link.id }) else { return }
-        links[index] = link
+        if let index = links.firstIndex(where: { $0.id == link.id }) {
+            links[index] = link
+        } else {
+            links.append(link)
+        }
     }
 }

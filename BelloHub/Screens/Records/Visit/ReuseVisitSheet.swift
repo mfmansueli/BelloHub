@@ -51,7 +51,7 @@ struct ReuseVisitSheet: View {
                             }
                         }
                     }
-                    FooterNote(text: "reuseVisit.neverCopied", icon: .info)
+                    FooterNote(text: "reuseVisit.neverCopied", icon: nil)
                 }
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
@@ -67,7 +67,7 @@ struct ReuseVisitSheet: View {
                 }
             }
             .safeAreaInset(edge: .bottom) {
-                FlowBottomBar {
+                FloatingDock {
                     Button { onStart(parts) } label: { Text(startTitle) }
                         .buttonStyle(.belloPrimary)
                         .accessibilityIdentifier("reuseVisit.start")

@@ -52,7 +52,7 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 - **`ar` uses Western digits (`latn`) on every surface** (D124): app, booking web, e-mails and push, for times, dates, prices, counts and codes. Why: one `ar` localization serves every Arabic market; the Emirates and the Maghreb already write Western digits; trade on WhatsApp and Instagram is written in them; codes, phone numbers and the prices she types are Western; and the catalog strings and the e-mails (`ar-u-nu-latn`) carry them, so Arabic-Indic digits from `ar_SA` made one screen mix both. Only the numbering system is set: the region keeps its separators and clock. App: `LocaleDigits.westernInArabic` (pure, the one owner) is applied to the interface locale (`InterfaceLanguage.locale`) and to `AppLocalization.locale`, so tests, previews and snapshots agree; the one exception is a numbering system her iPhone locale names itself (her Language & Region > Numbers choice, `@numbers=arab`), which is kept. Web: `intlTag` gives `ar-<REGION>-u-nu-latn` (or `ar-u-nu-latn`) for every `Intl` call and for `makeTranslate`. Every other language, `hi` included, keeps the numerals Foundation and `Intl` choose. Fields that carry data (phone, codes, prices typed by the user) **accept any digit system** and normalize to ASCII digits before storing (`DigitNormalizer`, pure, tested with Arabic-Indic `٠١٢٣٤٥٦٧٨٩`, Extended Arabic-Indic `۰۱۲۳۴۵۶۷۸۹` and Devanagari `०१२३४५६७८९`).
 - **Week start and clock** default from Foundation for the region (`Calendar(identifier: .gregorian)` with the region locale, `Locale.hourCycle`) and are stored in `LocalePrefs`, so she can override. Tests assert these known defaults: US Sunday/12 h, BR Sunday/24 h, MX Sunday/12 h, ES Monday/24 h, PT Sunday/24 h, DE Monday/24 h, FR Monday/24 h, IT Monday/24 h, GB Monday/24 h. For other regions the test only asserts the value is the Foundation value (do not assert from memory).
 - **Calendar system**: Gregorian everywhere in v1, also for `ar` and `hi`. Do not switch to Hijri or other calendars automatically.
-- **Phone numbers**: store E.164. `PhoneFormatter` and `PhoneNormalizer` use `regions.json` (`16-MARKETS.md`); country picker lists the preset countries first, then all regions (data file with calling codes, no third-party library).
+- **Phone numbers** (D154 to D156): store E.164. `PhoneNormalizer` and `PhoneFormatter` ask one engine (`PhoneParsing`): libphonenumber-js with Google's pinned metadata and our strict rules, the same file in the app and on the booking site, run on the device. Nothing is repaired or guessed: text that is not one whole number is refused with a reason and stays in the field. A phone's country is chosen beside the number and is not the business country; the list is every country of the metadata, in a searchable sheet, the suggested one first. `regions.json` keeps business data only. How to call it: `docs/plans/phone/engine-api.md`.
 - **Time zones**: appointments are UTC instants plus the business `timeZoneID`. The app renders in the business zone and, when the device zone differs, shows "Business time" under the time. DST tests per `16-MARKETS.md` §3.
 - **Sorting and search** use `localizedStandardCompare` and diacritic- and width-insensitive matching (client "María" is found by "maria"; Turkish "İlker" by "ilker"; Arabic names with or without diacritics).
 
@@ -104,10 +104,12 @@ cliente" for everything they keep about a client; *prontuário* is the clinical 
   In the plural it is everything she keeps about her clients: "Suas fichas continuam seladas neste iPhone".
 - **registro** = what she writes about one visit (the treatment record, its fields, drafts, lock and history:
   "Campos do registro", "Este registro está bloqueado"), and a log entry ("registro de consentimento").
-- **ficha de saúde** stays the health form (glossary); a form on the web is *formulário*.
+- **formulário de saúde** is the health form (the approved wave 8 boards, 2026-12-03; it was *ficha de saúde*): a form
+  is *formulário* in the app and on the web, and *ficha* is only the client record. The other languages: LANG-33,
+  §4.13. The published legal texts keep *ficha de saúde* until their next version.
 - Never *prontuário*; sealed is *selado*, never *lacrado*.
 
-`check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente" and "ficha do atendimento"
+`check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente", "ficha do atendimento" and *ficha de saúde*
 (`COPY-02` rules). Keys still waiting for this pass are listed in `COPY_PENDING` in scripts/check-strings.py and in
 docs/agent-notes/flow-copy2.md; that set only shrinks.
 
@@ -115,7 +117,7 @@ docs/agent-notes/flow-copy2.md; that set only shrinks.
 
 Most professionals are women, but not all: barbers, male aestheticians, men's salons in the Gulf, many of the Indian
 market. Their clients are men and women. So **no text in the app, on the booking pages, in e-mails, push or legal
-assumes the gender of the professional or of the client**. The feminine is allowed only in marketing aimed at a
+assumes the gender of the professional or of the client**. One exception (owner, D180, 2026-12-05): a profession's own name shows both forms where the language genders it, as pt-BR *Depiladora(o)*; the translator sets the form per language. The feminine is allowed only in marketing aimed at a
 women-majority niche (an ad, a social post or a landing page for nails, lashes, brows or skin care) in pt-BR, pt-PT,
 es, es-MX, es-419, it and fr, when docs/MARKETING.md and the marketing agent approve that campaign; the Appolium site
 pages and the App Store listing speak to every professional and stay neutral. In hi and ar marketing stays neutral too.
@@ -148,12 +150,12 @@ writes about one visit (glossary "treatment record"); the two never swap, and ne
 | Language | Client's whole record | One visit's record | A form (booking form, its key, templates) |
 |---|---|---|---|
 | en | record ("the client's record") | record / treatment record | form |
-| pt-BR | ficha (§4.2) | registro | formulário (*ficha de saúde* = health form) |
-| pt-PT | ficha | registo | formulário |
-| es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*ficha de salud* = health form) |
-| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*scheda sanitaria* = health form) |
-| fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*fiche santé* = health form) |
-| de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen |
+| pt-BR | ficha (§4.2) | registro | formulário (*formulário de saúde* = health form) |
+| pt-PT | ficha | registo | formulário (*questionário de saúde* = health form) |
+| es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*cuestionario de salud* = health form) |
+| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*questionario salute* = health form) |
+| fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*questionnaire santé* = health form) |
+| de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen (*Anamnesebogen* = health form) |
 | tr | müşteri dosyası | uygulama kaydı / kayıt | form |
 | id | **berkas klien** (never *rekam*, a calque of *rekam medis*) | catatan perawatan / catatan | formulir |
 | hi | क्लाइंट का रिकॉर्ड | ट्रीटमेंट रिकॉर्ड | फ़ॉर्म |
@@ -242,15 +244,13 @@ Apple Maps is another word and is not matched.
 
 **LANG-08 (decided 2026-11-26): one name for the quick replies, and only they carry it.** The ready-made messages are
 called what WhatsApp Business calls them: tr *Hızlı yanıtlar* (not *Hazır yanıtlar*), hi *त्वरित जवाब* (*जवाब* as in
-WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The answer chips of a record field (glossary "suggested answers",
-recordTemplate.answers.*) must not read as the same feature, so every localization calls them *suggested answers*
-(*Suggested answers, Respostas sugeridas, Respuestas sugeridas, Risposte suggerite, Réponses suggérées,
-Antwortvorschläge, Önerilen yanıtlar, Jawaban yang disarankan, सुझाए गए जवाब, الإجابات المقترحة*), the words the Restore
-button already used. Help's subtitle (help.subtitle) says *answers to common questions, or write to us* (*Respostas às
+WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The chips of a record field (glossary "field options",
+recordTemplate.answers.*) must not read as the same feature. Since wave 8 (2026-12-03) they are *options* in every
+localization (*Options, Opções, Opciones, Opzioni, Optionen, Seçenekler, Opsi, विकल्प, الخيارات*; they were
+*suggested answers*): an answer is only what a client sends. Help's subtitle (help.subtitle) says *answers to common questions, or write to us* (*Respostas às
 dúvidas mais comuns*, *Sık sorulan soruların yanıtları*, *आम सवालों के जवाब* ...): support is an inbox (D79), so
 "write", not "talk". **The English master follows (copywriter, 2026-11-26):** en had "Quick answers" for both the chips
-and Help, one word from "Quick replies"; it now says *Suggested answers* and *Answers to common questions*, and id and ar
-align (they had *Jawaban cepat* / *إجابات سريعة* in both places). `LANG-08` rules fail on tr *Hazır yanıt* and
+and Help, one word from "Quick replies"; Help now says *Answers to common questions*, and id and ar align (they had *Jawaban cepat* / *إجابات سريعة* in both places). `LANG-08` rules fail on tr *Hazır yanıt* and
 hi *त्वरित उत्तर* / *झटपट जवाब*.
 
 **LANG-09 (decided 2026-11-26): hi save is *सहेजें*** (*सहेजा गया, सहेज लिया गया, अपने आप सहेज लिए जाते हैं*), the
@@ -291,8 +291,7 @@ screen said "approvals" for consents. Now *Sağlık ve onamlar, Onamlar, Uygulam
 Onam ekle, onam vermek*. A `CONTEXT_RULES` rule fails on *onay* where the English says consent(s).
 
 **LANG-02, health form (decided 2026-11-26):** a text about a form is never written with the client record's bare
-word: pt-BR, pt-PT *ficha de saúde*, es, es-MX *ficha de salud*, it *scheda sanitaria* ("Esta ficha de saúde não tem
-data", "Ficha de salud rellenada para un menor", "No se ha podido abrir una ficha de salud"); the form templates are
+word: pt-BR *formulário de saúde* (since 2026-12-03, §4.2), the others as in LANG-33 (§4.13); the form templates are
 *formulários*. A `CONTEXT_RULES` rule fails on bare *ficha* / *scheda* where the English says form and not record.
 it *schede* alone is the client records, so the visit records are *schede trattamento* in lists too.
 
@@ -433,7 +432,7 @@ placeholder). A `KEY_RULES` rule fails on a tr value of these keys that starts w
 
 **LANG-27 (decided 2026-11-30, translator w5-appt, D127): marking a booking done.** The appointment's button is never a bare *Concluir* (in iOS it only closes a screen; the prototype's words table): pt-BR *Marcar como concluído* / *Marcado como concluído* / undo *Marcar como não concluído* (D135a, owner 2026-11-30, replacing the prototype's *feito*); pt-PT *Marcar como concluída* / *Marcada como concluída* / undo *Anular conclusão* (never *feita*: *fazer uma marcação* is booking it); es and es-MX undo *Marcar como no completada*, fr *Marquer comme non terminé*. pt-BR and pt-PT never use *desmarcar* for an undo: it reads as cancelling the appointment. en *Mark as completed* / *Marked as completed* (the glossary's "Mark as"; *Done* closes screens). The status chip keeps *Concluído* / *Concluída*. **D135a:** in pt-BR (and pt-PT) the completion state of an appointment or of a plan session is always *concluído/concluída* (*Sessões já concluídas*, *3 de 6 concluídas*, chip *Concluída*), never *feito/feita*; *feito* stays only where it means done in general or booked (*O que foi feito*, *agendamentos já feitos*).
 
-**LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys, to become the glossary term (health form) and replace every other de use.
+**LANG-28 (decided 2026-11-30, translator w5-appt): de the health form is the *Anamnesebogen*** (13 letters, the word German Kosmetikstudios print on their own form and clients know from any practice), not *Gesundheitsfragebogen* (21), which broke letter by letter at accessibility3 (LANG-25) in preVisit.form.none and appointment.sendHealthForm; first applied to those two keys; since 2026-12-03 it is the glossary term and every de use (LANG-33, §4.13).
 
 **LANG-25 (decided 2026-11-29, translator w5-snap): no word wider than its line at the largest text size.** SwiftUI
 cannot hyphenate (it ignores soft hyphens), so at accessibility3 on the 375 pt iPhone SE a word wider than its column
@@ -449,7 +448,7 @@ the market's own shorter word with the same meaning, never by an abbreviation, a
 - **de the health form is *Fragebogen* (10) in a record or list line** (the record's History kind label and card title,
   its new-things line and list word, the Clients badge and the To review footnote): there *Formular* is always one of
   her own forms and *Antwort* its answers, so the bare *Fragebogen* can only be the health form, as health.answers.pick
-  already says. *Gesundheitsfragebogen* (21) stays the glossary term in titles, sheets, messages to the client and legal.
+  already says; also the form list of Send form. Everywhere else it is *Anamnesebogen* (LANG-28, LANG-33).
 - **de health history is *Anamnese*** (onb.record.intake.healthHistory, 8; translator MORE-1, 2026-11-30): what Kosmetik,
   nail and PMU studios call the health questions before a first treatment (*Anamnesebogen*); *Gesundheitsanamnese* (19)
   broke letter by letter in the bold toggle title at AX3 on the SE. The export's *Gesundheitsverlauf* is another thing
@@ -529,7 +528,7 @@ two lines (docs/plans/toasts.md), so the noun is never cut to save width.
   Erledigte Sitzungen*.
 
 **de: the booking form's key is the *Formularschlüssel*** (glossary "form" = *Formular*; *Bogen* is the health form,
-*Gesundheitsfragebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
+*Anamnesebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
 *Formularschlüssel {keyId}*, so the code she reads in the app and the one the client's page prints have one name.
 
 **E-mails are client texts (COPY-01 and every client rule).** firebase/functions/test/unit/emailLanguage.test.ts sends every
@@ -742,7 +741,8 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 ### 4.8 Form links (FORMS-B, D132, decided 2026-11-30)
 
 - **Stopping a link:** pt *desativar*, es *desactivar*, it *disattivare*, fr *désactiver*, de *deaktivieren*, id
-  *nonaktifkan*, tr *iptal et*, hi *रद्द करें*, ar *إلغاء*. English keeps *cancel* (en-GB *cancelled* by derivation).
+  *nonaktifkan*, en *turn off*, tr *kapat*, hi *बंद करें*, ar *إيقاف* (wave 8, 2026-12-03: en, tr, hi and ar said
+  *cancel*; the button, its question and the client's page now use one verb).
   The appointment *cancel* row of the glossary does not apply to a link (in pt-PT *Cancelar* is also the button that
   closes a dialog).
 - **Arabic, attached preposition before a placeholder:** written with the tatweel and a space (*بـ %@*, *لـ %@*), so a
@@ -781,9 +781,8 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 
 ### 4.10 Who sees the photos (LANG-30, D143m, translator, decided 2026-12-02)
 
-- **One sentence, five places.** "Only you see each photo until you choose to share it." is the same text in
-  `recordHistory.photos.private`, `visitForm.photos.private` and `clientRecord.documents.sharing.private`, and closes
-  `clientRecord.documents.sharing.consented` and opens `clientRecord.photos.privateNote`. hi starts with the *जब तक … न करें* clause (after the main clause it is English
+- **One sentence, two places.** "Only you see each photo until you choose to share it." is the same text in
+  `recordHistory.photos.private` and opens `clientRecord.photos.privateNote`. hi starts with the *जब तक … न करें* clause (after the main clause it is English
   order); id *yang bisa melihat*; fr *visible que par vous* and pt-PT *visível para si*, never *vous seul(e)* or *sozinho/a*.
 - **A quoted visibility label is the label itself**, letter for letter, in the app's quotation marks for that language: « »
   with spaces in fr, « » without in ar, „ “ in de, “ ” in every other. pt, es and it join it with *como / come* (*marcadas
@@ -815,13 +814,244 @@ masculine generic or a verbal noun (*يعود*, *متى موعد عودة %1$@*)
 
 `scripts/check-strings.py` checks the username words, the Settings names and *caracteres*.
 
+### 4.12 Names of the suggested services (LANG-32, D-ONB-1, translator, decided 2026-12-03)
+
+- **A country's word is another word for the same service,** never a shorter, simpler or different one. The country
+  chooses the services and the language only names them, so a word that names another service would make the language
+  change the list. Out: AU *Manicure, No Colour*, ZA *Express Manicure*, PE *Facial básico*, hi *फ़ेस क्लीनअप*, tr *Klasik
+  Cilt Bakımı* and *Saç Bakımı*. In: AU and NZ *Regrowth Colour* and *Full-Head Foils*, IN *Global Hair Colour*.
+- **A language that one country speaks has no country words.** Its own names are already that country's.
+- **No name says who the client is** (LANG-01). Barber: it *Taglio capelli* and *Taglio bambini*, fr *Coupe de cheveux*, de
+  *Haarschnitt*. When hair and barber are both chosen, the barber's is ar *حلاقة الشعر* (never *قص شعر رجالي*).
+- **No health claim.** The New Zealand facial is *Purifying Facial* in every language, never *detox*. The key
+  `esthetician.detox` stays, because keys never change.
+- **No diagnosis.** A first talk is fr *Bilan de peau* (never *diagnostic*) and *Consultation* for the rest, es and es-MX
+  *Valoración* (CO too; AR, CL and PE *Evaluación*), pt *Avaliação*, tr *Ön Görüşme*, de *Beratung*.
+- **The trade's word is the one in the profession catalog.** Fill: it *Refill*, tr *Dolgu*, AR *Service*, CL *Mantención*.
+  Removal: tr *Söküm* (*Kalıcı Oje Çıkarma* stays). Gel polish: pt-PT *verniz gel*. Full color: hi *ग्लोबल हेयर कलर*. Fade: ar *فيد*.
+  Beard: id *Jenggot*. Lips: id *Sulam Bibir*. Massage: ar *مساج*, never *تدليك*.
+- **First touch-up** is "the first one", never a copy of *initial*: pt *Primeiro retoque*, es *Primer retoque*, id *Retouch
+  Pertama*, ar *جلسة الرتوش الأولى*.
+- **Powder brows** say permanent makeup where the short name could mean a tint: pt-PT, it and fr.
+- **pt-PT countries in a sentence:** *Espanha, França, Itália* with no article; the others keep theirs.
+- **fr "Create post"** stays *Créer une publication* beside Compare (LANG-29): the two buttons stack when they do not fit.
+
+`scripts/check-professions.sh` checks the country words, *detox*, the gendered names, *diagnostic*, and the tr, id and ar words.
+No native person has reviewed the names; every file stays `needs_review`.
+
+### 4.13 Forms and Records, wave 8 (LANG-33 to LANG-39, translator, decided 2026-12-03)
+
+**LANG-33: the health form has one word per language, in the app and on the web.** *Ficha*, *scheda* and *fiche* are the
+client's record or the visit's record, so a form never uses them:
+
+| pt-BR | pt-PT | es, es-MX, es-419 | it | fr | de | ar |
+|---|---|---|---|---|---|---|
+| formulário de saúde | questionário de saúde | cuestionario de salud | questionario salute | questionnaire santé | Anamnesebogen | الاستمارة الصحية |
+
+- These are the words on the forms salons, institutes and studios hand out before a first visit. They are all masculine
+  (ar feminine), so what agrees with them is too: *recebido, llenado, inviato, rempli*.
+- it *questionario salute* is two nouns side by side, like *scheda cliente*; *scheda sanitaria* sounds medical.
+- de finishes LANG-28. *Fragebogen* stays only in the short list lines (LANG-25).
+- tr *sağlık formu*, id *formulir kesehatan*, hi *स्वास्थ्य फ़ॉर्म* do not change.
+- Published legal texts and docs/store keep the old word until their next version.
+
+**LANG-34: one word for each thing on these screens.**
+
+- **Answer (ar).** All a client sends through a form is *إجابة / الإجابات*: the whole form and each question. *رد* is only the
+  check-in (*رد بعد الزيارة*) and her own replies. This replaces the ar part of LANG-27.
+- **To see.** The chip and filter for what she has not opened: de *Ungelesen*, tr *Okunmamış*, ar *للاطلاع*. They were *Neu /
+  Yeni / جديدة*, the same word as the New-client filter beside them. ar is a verbal noun, so it has no gender or number.
+- **About.** fr *Infos*, *Infos sur %@*: *À propos* is "about this app" in iOS and needs *d'* before a vowel. hi *%@ की
+  जानकारी*, ar *معلومات %@*, de *Infos zu %@*, it *Info su %@* stay. tr quotes the label inside a sentence, so no suffix
+  follows the name: *“%@ hakkında” bölümünde*.
+- **Turn off a link.** tr *kapat*, hi *बंद करें*, ar *إيقاف* stay (§4.8). In tr *bağlantı* is the link on these screens, so the
+  connection is *internet*. A link that still works is never just "open" in a calque: de *lässt sich öffnen*, ar *يعمل*.
+- **Test.** One word per language: tr *test et*, *Yeniden test et*; id *Tes*, *Tes lagi*; hi *टेस्ट करें*; ar *تجربة*; it, es, fr, de and
+  pt keep theirs.
+- **Always remember.** The button names the action: it *Ricorda sempre*, tr *Her zaman hatırla*, ar *التذكّر دائمًا*.
+- **What to record.** fr *Que noter*, ar *ما يُدوَّن* (row and screen title).
+
+**LANG-35: nobody is ordered or given a gender.**
+
+- ar: no *لديه* and no masculine verb after a client's name; the sentence is about the link or the answer (*يوجد رابط…*,
+  *وصلت إجابة %@*).
+- "Test it as a client" is *como um cliente, como un cliente, come un cliente, comme un client*, the generic of LANG-01.
+- A state line after the lapse says what renewing gives, not what is forbidden (*Renouvelez pour envoyer à nouveau*).
+- it *Scadenza: %@* instead of *fino al %@*: *al* changes before 8 and 11. The "since" lines keep *Dal %@*, the app's older form.
+
+**LANG-36: in Spanish no article stands before a time (es, es-MX, es-419).** One o'clock is *la 1:00* and every other hour is
+*las*, and a placeholder cannot choose. Mexico and Latin America use the 12-hour clock, so lunch time showed it every day.
+
+- A limit is *límite: %@*, an end is *fin: %@*, a moment stands after a comma, a colon or a middle dot or in parentheses:
+  *Apartado (límite: 1:00 p.m.)*, *Cita: 1:00 p.m.*, *Editable hasta mañana, 1:00 p.m.*, *el {date} ({time})*. Never *a la(s)*.
+- A time never stands right before a full stop: *1:00 p.m.* would show two (*p.m..*). Parentheses solve it.
+- A day with its weekday keeps its article: *antes del %@*, *hasta el {deadline}*.
+- A fixed time in a text keeps its article (*a las 9:00*). The old defaults `quickReplies.default.*.text.v1` and `.v2` stay
+  letter for letter: they recognize a reply nobody edited.
+- pt and it keep *às / das* and *alle / delle*: their markets use the 24-hour clock, where one in the afternoon is 13:00.
+
+**LANG-37: hi version is *संस्करण*, never *वर्ज़न*.** It is iOS's word (611 uses against 28 of the loanword in the iOS 27
+simulator runtime). Eight older keys changed: `export.csv.version`, `formBuilder.saved.version`, `formReview.compare.wholeTotal`,
+`formSend.choice.version`, `formSend.error.formUnavailable`, `formTemplates.version`, `formTemplates.versionNote`,
+`forms.health.version`.
+
+**LANG-29, a changed value (decided 2026-12-03).** The boxes of a change use the photos' pair. hi After is *बाद*: *बाद में* is
+Later. tr *Öncesi / Sonrası* also in `formRemember.after` and `formReview.compare.spoken`.
+
+**Earlier (the History heading).** tr *Daha önce*: *Önceki* alone is an adjective without its noun. fr *Précédemment*: *Avant* is the
+Before photo. pt stays *Antes*.
+
+**LANG-38: the sentence that goes with a link, and the words of a closed link (D148, decided 2026-12-03).** The sentences are
+`formLink.message.*`, `shareLink.message` and `bookingRequest.suggest.shareMessage`. A client reads them, so they take the
+client address of §1 (de *Sie / Ihre*, id *Anda*, tr *siz*).
+
+- fr: a no-break space (U+00A0) stands before *: ? ! ; »* and after *«*, so no line of the chat starts with the mark. It is the
+  character the app already used where it had one. Older French strings still have a plain space; fix each one when it is next
+  changed.
+- An answer that came first closes the link (`formLink.step.closed`). That is another verb than *turned off*, with another stem:
+  de *nicht mehr gültig* (not *aktiv*, beside *Deaktiviert*), fr *fermé* (not *inactif*, beside *Désactivé*), it *chiuso* (not *non
+  più attivo*, beside *Disattivato*).
+- The source of a kept answer is de *Quelle*, id *Sumber*. *Herkunft* and *Asal* beside a client's name can read as the client's
+  origin.
+- pt-PT says *à hora*; *na hora* is pt-BR. hi *अपॉइंटमेंट बुक करें* when the sentence goes to a client who may not know the link. hi
+  "cannot be undone" follows Undo (LANG-08): *पहले जैसा नहीं किया जा सकता*.
+
+**LANG-39: a change in the History (board 7G, decided 2026-12-03).** The keys are `clientRecord.timeline.change.*`.
+
+- The title is a sentence. Where the About label cannot be its subject, the sentence says information: pt-PT *A informação sobre %@
+  mudou*, es *Cambió la información sobre %@*, id *Info tentang %@ berubah*. pt-BR *Sobre %@ mudou* is the owner's drawing.
+- Empty agrees with nothing: hi *पहले खाली, फिर*, ar *من حقل فارغ إلى* (the adjective has its own noun), fr *d’abord vide, puis*.
+- The day of an answer is "today" or a short date, so it stands after a comma, with no preposition or article (pt-BR and pt-PT
+  *resposta de %@* takes both). hi drops the article: *जवाब से*, never *एक जवाब से*.
+- fr has a no-break space inside « » here too (LANG-38).
+
+`scripts/check-strings.py` checks the hi and ar words and the fr spaces of LANG-39, the French spaces, the closed link and the source (LANG-38). It also checks the health form words (app and web), To see in de, tr and ar, About in fr, *إجابة* in the
+form screens, *internet* in tr, the Spanish article (app, web and message templates), hi *संस्करण*, and Before and After in tr and hi. No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.14 Phone, Home and registering a visit (LANG-40 to LANG-44, translator, decided 2026-12-04)
+
+**LANG-40: the country and its codes.**
+
+- **Country** is one word per language, app and web. ar is always *البلد* (code *رمز البلد*), never *الدولة*: the list also has
+  territories, and the rest of the app already said *بلدك*. Legal texts are not changed.
+- **A country's name in a sentence** stands alone, after a colon or in parentheses (*… coincide con el país: %@.*). Then it needs no
+  article (*les États-Unis*, *a Suíça*), no case (*in der Schweiz*) and no suffix (tr). In ar the app and the web isolate it.
+- **The calling code and the area code** have different names: es *prefijo* / *prefijo de zona*, pt-PT *indicativo* / *indicativo da
+  zona*, it *prefisso internazionale* / *prefisso della zona*, fr *indicatif du pays* / *indicatif régional*, de *Landesvorwahl* /
+  *Vorwahl*, hi *देश कोड* / *एरिया कोड*, ar *رمز البلد* / *رمز المنطقة*. The bare *prefisso* or *prefijo* is the calling code in a list.
+- **The import names the number** in it, fr, de, tr, id, hi and ar: there "the phone" is the device (*Telefon kontrol edilemedi*). pt and
+  es keep *telefone / teléfono*, which is also the number.
+- A control that opens a list is a verbal noun in ar (*اختيار البلد*), as in §4.1.
+
+**LANG-41: the lines of Home's To do.** A line says a state or what is left to do, and agrees with nobody.
+
+- **Left for later** uses the words of its button, Finish later: it *Da completare dopo*, fr *À finir plus tard*, id *Diselesaikan nanti*,
+  hi *बाद में पूरा करने के लिए*, ar *للإكمال لاحقًا*. de is *Für später zurückgestellt*: *aufgehoben* also means canceled, *verschoben* is
+  a moved appointment, and *abschließen* is the visit to close. Never *ditunda* or *مؤجل* (postponed).
+- **Visit to close.** es and es-MX *Visita por cerrar*: *cerrar una cita* means to arrange one. de *Termin ohne Abschluss*.
+- **Record to finish.** de *Unfertiger Eintrag*: *offen* is the opposite of locked. hi *अधूरा रिकॉर्ड*, ar *سجل جلسة غير مكتمل*.
+- **Answers to see** keeps the word of the To see chip (LANG-34): de *Ungelesene Antworten*, tr *Okunmamış yanıtlar*, id *Jawaban belum
+  dilihat*, ar *إجابات للاطلاع*. hi is *बिना देखे जवाब*, because *देखना बाकी* would have to agree.
+- **The title** in ar is *مهام للإنجاز*, the words of a to-do list.
+
+**LANG-42: one verb for registering a visit** (glossary "register (a visit)"; the words of every key are in
+`docs/plans/words-register.md`; applied 2026-12-04).
+
+- **fr *Enregistrer*.** *Noter* alone, beside a client's name, reads as rating the client. *Noter* stays for a reaction or a note.
+- **de *Erfassen*.** *Eintragen* stays for a value in a field and for a booking made by hand; *festhalten* for a reaction.
+- The verb is also Save in fr and tr, to record a sound in it, to note in id and to sign up in ar. So the form's title keeps the noun
+  there (*Enregistrer la visite, Ziyareti kaydet, Registra visita, Catat kunjungan, تسجيل الزيارة*), and in de and hi. A round button
+  or a chip has the verb alone, with the full name for VoiceOver.
+- A visit with no day of its own is *registered that day*, and the word agrees with the visit (es *Registrada*, fr *Enregistrée*).
+- A thing not finished has one adjective: de *unfertig*, hi *अधूरा*, ar *غير مكتمل*, for a record and for a draft.
+
+**LANG-43: small rules.** hi *अपॉइंटमेंट* is feminine (glossary): *नई अपॉइंटमेंट*. de writes a capital after a colon before a whole sentence.
+de *verlassen* needs its object (*Seite verlassen*). es "as you write them" is *tal como las escribes* (*como las escribas* means any way).
+
+**LANG-44: the words of the client record (D161).**
+
+- **A visit with no day of its own was registered, not written**, in every language (`clientRecord.visit.writtenOn`, `writtenThatDay`),
+  and the word agrees with the visit (LANG-42). it says *Registrata in data %@*: *il* changes before 8 and 11. hi uses *दर्ज* alone, which
+  agrees with nothing, and *इस दिन* for the date it stands beside.
+- **The health form's review.** The line names the form as the row under it does (de *Anamnesebogen*) and uses the words of the chip: fr *à
+  revoir depuis le*, id *perlu ditinjau sejak*. hi is *होनी थी*, because *देय* is an amount to pay. tr *gözden geçirme tarihi geçti (%@)* stays.
+- **A photo that did not open.** de *Ladefehler*: *lesbar* is said of handwriting and *nicht geöffnet* reads as not opened yet. ar *تعذّر
+  الفتح*, as in every other failure.
+- **Book (id).** The round button is *Booking* and a wider one *Buat janji*, never *Pesan*, the word of Message beside it.
+- **Good to remember** is a title of the Remember family: pt-PT *Para lembrar*. pt-BR *Bom lembrar* is the owner's drawing.
+- **The patch test keeps its whole name** in a sentence (*prueba de alergia, uji alergi, Allergietest*); *tes* in id is trying a form (LANG-34).
+  pt-BR *testes* is the owner's drawing.
+- ar *المستندات المحفوظة* stays: *المحفوظات* alone means archives.
+
+`scripts/check-strings.py` checks *دولة*, *नया अपॉइंटमेंट*, the import's number, Left for later, es *cita* in Visit to close and
+the verb of LANG-42 (pt, fr, de), and of LANG-44 the registered visit, *Pesan* (id) and *देय* (hi). No native person has reviewed these texts; every one stays `needs_review`.
+
+### 4.15 Register, Saved and the visit (LANG-45, translator, decided 2026-12-04)
+
+**LANG-45: the words of the new visit screens (D163).**
+
+- **pt-PT *Anotar uma reação*.** LANG-42 already said it: *registar* is for a visit only. Same verb in every key about a reaction.
+- **Needed to finalize** has the same words in `visitForm.required`, `visitForm.row.needed` and `fieldEditor.required`. It uses the verb of
+  the Finalize button: pt-PT *finalizar*, never *concluir* (glossary "mark as": *concluída* is an appointment).
+- **Next and Previous** name the field, so they agree with it: it *Successivo / Precedente*, de *Nächstes / Vorheriges* (*das Feld*). de
+  *Weiter / Zurück* would read as leaving the page.
+- **Write more** is not translated word by word: fr *Préciser*, de *Ergänzen*, tr *Ayrıntı yaz*, id *Tambah keterangan*.
+- **Repeated from a day.** it *Ripetuto dalla visita: %@* (*dal* changes before 8 and 11). id *Diulang dari kunjungan %@*: *dari* right
+  before a date reads as "since".
+- **Return booked (tr)** *Dönüş randevusu verildi*: *randevu vermek* is what the salon does, and the button says *Dönüş randevusu ver*.
+- **Units of a product** are one word. The number 1 has its own plain key (`productUnit.drops.one`, `productUnit.units.one`). de, tr, id, hi
+  and ar have the same word in both. ar stays singular after any number (*قطرة, وحدة*), as on a label.
+
+`scripts/check-strings.py` checks the pt-PT verb, the same words of Needed to finalize and the one-word units. No native person has reviewed
+these texts; every one stays `needs_review`.
+
+### 4.16 The forms, second delivery (LANG-46, copywriter, decided 2026-12-04)
+
+**LANG-46: the words of the new form screens (D163).**
+
+- **One word each.** tr *yanıt*, never *cevap*. hi points are *अंक*, never *पॉइंट*. pt-PT *link*; *ligação* is the connection. "In the record" is
+  the client record of the glossary: fr *dossier*, de *Akte*, tr *dosya*, id *berkas*.
+- **Reviewed** has the verb of its chip and, outside en, pt-BR and id, a colon before the day ("today" or a date, so no preposition
+  fits): it *controllata*, fr *relue*, de *geprüft*, hi *जाँच हो गई*.
+- **More or fewer points than on a day.** The day is always a date, never "yesterday" (LANG-47). hi *के मुकाबले*: *से* also
+  means "since". Never better or worse.
+- **Changed**, the short filter, agrees with the answers or is a noun (LANG-47). hi is
+  *बदले हुए*: *बदला* alone also means revenge.
+- **A short date can end with a dot** (pt-BR and fr *nov.*), so no full stop follows it. it *Scadenza: %@* as in LANG-35.
+- The drawing says *a cliente*; LANG-01 keeps *o cliente*.
+
+`scripts/check-strings.py` checks *yanıt*, the client record, the pt-PT link and the tr Before. No native person has reviewed these
+texts; every one stays `needs_review`.
+
+**LANG-47: native pass over LANG-46 (translator, decided 2026-12-04).**
+
+- **A noun stands before the date**, so no preposition changes with the number and the day is not read as a number of points: it
+  *rispetto al giorno %@* (*al* changes before 8 and 11), tr *%@ tarihine göre* (the ending is on *tarih*), id *dibanding tanggal %@*,
+  ar *عن يوم %@*. The same points: it *del giorno*, tr *tarihindekiyle*, id *dengan tanggal*, ar *كما في يوم*.
+- **Reviewed keeps its colon** in pt-PT, es, it, fr, de, tr, hi and ar: the day is "today" or a date, and the line is a label.
+- **Changed** is a noun in es *Cambios*, it *Cambiamenti*, fr *Changements*, ar *التغييرات*. it *Cambiate* is also an order; ar *ما تغيّر* is
+  also "did not change".
+- **Compare with** is a title over answers: tr *Karşılaştırılacak yanıt*.
+- **Read only** has one wording in `forms.row.readOnly` and `clientRecord.about.readOnly`: pt-BR *Só para ler*, because *para ver* is the
+  count of answers to see on the same row; es *Solo lectura*, tr *Salt okunur*, hi *सिर्फ़*, as in every other line.
+
+`scripts/check-strings.py` checks the one wording of Read only and the ar filter.
+
 ## 5. Profession catalog
 
-`Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
+`Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, the category of its services, suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
+
+### 5.1 Suggested services: the country chooses, the language names
+
+- **Country.** `Resources/Services/service-markets.json` lists six services for each of the 9 professions in each of the 24 business countries (1,296 rows): order, minutes and what starts chosen. The app's language never changes a list: a professional in Brazil who reads the app in English gets Brazil's services in English.
+- **Language.** `service-names-<localization>.json` holds one name per service (48 characters at most). Two more lists: `regional` (a country that says it another way) and `sharedNames` (the wording used when two of her professions offer the same name, such as a haircut).
+- **Fallbacks, in this order.** A missing word: the country's own language, then English. An unknown country: the one closest to the app's language, then the United States.
+- **Keys.** One key per technique. A key is never used for something else: an old one becomes an alias or is retired.
+- **Check.** `scripts/check-professions.sh` runs on every test run; `--differences` prints what each country offers that others do not. The rules for the words are in section 4.12. Every file stays `needs_review`: the copywriter and the translator agents went through the names, and no native person has.
 
 ## 6. Message templates
 
-`docs/strings/message-templates.json` has, per locale, the confirmation, reminder, running-late and birthday messages exactly as the prototype shows them, with placeholders `{name} {service} {professional} {date} {time} {deadline} {minutes} {link}`. **Extend it** to the nine missing localizations (derived ones by the script). You must add in all localizations, in the same voice and with the same placeholders: `followUp`, `winBack`, `aftercareLink`, `blockedDay`, `cancelledByPro`, `waitlistOffer`, `reminderConfirmRequest`, `noShowFollowUp`, `rescheduleAccepted`, `rescheduleDeclined`, `bookingApproved`, `bookingDeclined`. Rendering fills placeholders with locale-aware dates (`{date}` = "jueves 1 de octubre" without the year; `{deadline}` = date and time) and wraps values with `BidiIsolate` for `ar`. The professional can edit her own quick replies in her locale (`QuickReplies`); the built-ins are defaults. **No message ever contains clinical content** (`06` §8). Links use the configured base URL (`BELLO_WEB_BASE_URL`; the prototype's `bello.app/…` and `bellohub.app/…` strings are placeholders for it).
+`docs/strings/message-templates.json` has, per locale, the confirmation, reminder, running-late and birthday messages exactly as the prototype shows them, with placeholders `{name} {service} {professional} {date} {time} {deadline} {minutes} {link}`. **Extend it** to the nine missing localizations (derived ones by the script). You must add in all localizations, in the same voice and with the same placeholders: `followUp`, `winBack`, `aftercareLink`, `blockedDay`, `cancelledByPro`, `waitlistOffer`, `reminderConfirmRequest`, `noShowFollowUp`, `rescheduleAccepted`, `rescheduleDeclined`, `bookingApproved`, `bookingDeclined`. Rendering fills placeholders with locale-aware dates (`{date}` = "jueves 1 de octubre" without the year; `{deadline}` = date and time) and wraps values with `BidiIsolate` for `ar`. The professional can edit her own quick replies in her locale (`QuickReplies`); the built-ins are defaults. The tokens are the stored form only: on screen she reads and types each word in her interface language (`QuickReplyWords`, `QuickReplyVariable.label`: `{Nome}`, `{Serviço}`, …), from labels the app already has, so a label used there must stay different from the other seven in every localization (`QuickReplyWordsTests`). **No message ever contains clinical content** (`06` §8). Links use the configured base URL (`BELLO_WEB_BASE_URL`; the prototype's `bello.app/…` and `bellohub.app/…` strings are placeholders for it).
 
 ## 7. The web booking pages
 

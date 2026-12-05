@@ -53,6 +53,28 @@ struct HabitsCalculatorTests {
         #expect(result.returnsEveryWeeks == 6)
     }
 
+    /// C10: one rule for the visits she sees.
+    @Test("A written visit counts once, and only when no completed booking counts it already")
+    func writtenVisits() {
+        let done = makeAppointment(clientID: clientID, daysFromNow: -30)
+        let notMarked = makeAppointment(clientID: clientID, daysFromNow: -10, status: .booked)
+        func mark(_ appointmentID: UUID?, status: RecordStatus = .finalized, of client: UUID? = nil) -> RecordMark {
+            RecordMark(TreatmentRecord(
+                clientID: client ?? clientID, appointmentID: appointmentID, serviceName: "Glow",
+                createdAt: TestClock.days(-9), status: status
+            ))
+        }
+        let written = [
+            mark(done.id), mark(notMarked.id), mark(notMarked.id), mark(nil), mark(nil), mark(nil, status: .draft),
+            mark(nil, of: UUID())
+        ]
+        let result = HabitsCalculator.habits(
+            for: clientID, appointments: [done, notMarked], written: written, now: TestClock.now, calendar: calendar
+        )
+        #expect(result.visits == 4, "the booking done, the booking written up, and two walk-ins")
+        #expect(result.cancellationRate == nil, "the rate stays the bookings'")
+    }
+
     @Test("The rate appears at exactly four completed visits, not at three", arguments: [(3, false), (4, true)])
     func rateThreshold(visits: Int, shown: Bool) {
         let appointments = completed(visits) + [

@@ -6,14 +6,15 @@
 import SwiftUI
 
 /// The body of the Alerts tab: the permission strip, requests, what her clients sent, the records still owed (each one
-/// opens the visit form), and the cards about her next visit and the clients to reach. Empty, loading and error states
-/// are `ScreenStateView`'s.
+/// opens the visit form), and the rows about her next visit and the clients to reach: one card of rows per section on
+/// the drifting mist (D166). Empty, loading and error states are `ScreenStateView`'s.
 struct AlertsContentView: View {
     @State private var viewModel: AlertsViewModel
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var recordSheet: RecordSheet?
     @State private var clientChoice: ClientChoice?
+    @State private var oneByOne: SendQueueRun?
     @Environment(ProfileService.self) private var profile
     /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
@@ -49,6 +50,7 @@ struct AlertsContentView: View {
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
         .treatmentFlow(item: $visitFlow)
+        .sendOneByOne(item: $oneByOne)
         .belloSheet(item: $clientChoice) { choice in
             ClientPickerSheet { client in
                 viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
@@ -66,20 +68,22 @@ struct AlertsContentView: View {
 
     private func sections(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> some View {
         let mailbox = viewModel.mailboxAlerts
-        let count = viewModel.reachOutCount(now: now)
+        let queue = viewModel.sendQueue(now: now)
         let records = viewModel.records(now: now)
         let toClose = viewModel.toClose(now: now)
         let attention = viewModel.attentionAlerts
         let activity = viewModel.activity(now: now)
         let attempts = viewModel.attempts
-        // A request that is answered, a check-in that is handled: the card leaves where she can see it. The first
+        // A request that is answered, a check-in that is handled: the row leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
-            if !attention.isEmpty { BookingAttentionCards(alerts: attention, formatters: formatters) }
+            if !queue.isEmpty { sendQueueSection(queue, now: now) }
+            if !queue.isEmpty, hasNotices(list, inbox: inbox, now: now) { noticesHeader }
+            if !attention.isEmpty { BookingAttentionSection(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
             bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
             if !mailbox.isEmpty {
-                MailboxAlertCards(alerts: mailbox, formatters: formatters, onAction: handle)
+                MailboxAlertsSection(alerts: mailbox, formatters: formatters, onAction: handle)
             }
             if !toClose.isEmpty || !records.isEmpty {
                 // Where the "records to complete" notification lands (`AlertsFocus.recordsOwed`).
@@ -93,38 +97,33 @@ struct AlertsContentView: View {
                 )
             }
             if !records.isEmpty {
-                RecordPendingAlertCards(
+                RecordPendingSection(
                     pending: records, clientNames: viewModel.clientNames, formatters: formatters, now: now,
                     onOpen: { visitFlow = $0.flowRequest }
                 )
             }
             if let visit = list.upcomingVisit {
                 SectionHeader(title: "alerts.section.comingUp").motionRow()
-                upcomingCard(visit).motionRow()
-            }
-            if count > 0 {
-                SectionHeader(title: "alerts.section.reachOut").motionRow()
-                reachOutCard(count).motionRow()
+                AlertListCard(items: [visit], row: upcomingRow)
             }
         }
         .motionRows(ids: AlertBlockIDs.make(
-            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose,
+            list: list, inbox: inbox, mailbox: mailbox, records: records, sendQueue: queue, toClose: toClose,
             attention: attention, activity: activity, attempts: attempts,
             identities: viewModel.identityQuestions(now: now).map(\.id)
         ))
-        .rotors([needsAnswerRotor(attention: attention, inbox: inbox, mailbox: mailbox, now: now)], in: rotorSpace,
-                locale: locale)
+        .rotors([waitingRotor(AlertsRotorEntries.Input(
+            attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox,
+            activity: activity, attempts: attempts, toClose: toClose, records: records,
+            clientNames: viewModel.clientNames
+        ))], in: rotorSpace, locale: locale)
     }
 
-    /// "Waiting for you" (`AlertsRotorEntries`): card to card through what waits for her decision.
-    private func needsAnswerRotor(
-        attention: BookingAttentionAlerts, inbox: InboxAlerts, mailbox: MailboxAlerts, now: Date
-    ) -> ScreenRotor {
+    /// "Waiting for you" (`AlertsRotorEntries`): row to row through what waits for her, and what is new.
+    private func waitingRotor(_ input: AlertsRotorEntries.Input) -> ScreenRotor {
         ScreenRotor(
             title: LocalizedStringResource("rotor.needsAnswer", defaultValue: "Waiting for you"),
-            entries: AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(
-                attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox
-            ), locale: locale)
+            entries: AlertsRotorEntries.needsAnswer(input, locale: locale)
         )
     }
 
@@ -180,45 +179,42 @@ struct AlertsContentView: View {
     @ViewBuilder
     private func inboxSection(_ inbox: InboxAlerts) -> some View {
         SectionHeader(title: "alerts.section.requests").motionRow()
-        ForEach(inbox.bookingRequests) { booking in
-            BookingRequestAlertCard(booking: booking, formatters: formatters).motionRow()
+        // Always whole: they wait for her answer.
+        ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
+            ForEach(inbox.bookingRequests) { booking in
+                BookingRequestAlertRow(booking: booking, formatters: formatters).motionRow()
+            }
+            ForEach(inbox.reschedules) { request in rescheduleRow(request).motionRow() }
+            ForEach(inbox.suggestions) { suggestion in
+                SuggestionAlertRow(suggestion: suggestion, formatters: formatters).motionRow()
+            }
+            if inbox.waitingCount > 0 { waitlistRow(inbox).motionRow() }
         }
-        ForEach(inbox.reschedules) { request in rescheduleCard(request).motionRow() }
-        ForEach(inbox.suggestions) { suggestion in
-            SuggestionAlertCard(suggestion: suggestion, formatters: formatters).motionRow()
-        }
-        if inbox.waitingCount > 0 { waitlistCard(inbox).motionRow() }
+        .environment(\.isOnMist, false)
     }
 
-    private func rescheduleCard(_ request: RescheduleRequest) -> some View {
+    private func rescheduleRow(_ request: RescheduleRequest) -> some View {
         let who = BidiIsolate.wrap(request.clientName)
         let when = whenText(request.requestedStart)
-        return AlertCard(
-            icon: .repeatArrows, tone: .peach, title: Text("alerts.reschedule.title"),
+        return AlertRow(
+            icon: .repeatArrows, area: .agenda, title: Text("alerts.reschedule.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.reschedule.message", defaultValue: "\(who) asks to move a visit to \(when)."
             ), locale: locale),
-            identifier: "alerts.reschedule.\(request.id)"
-        ) {
-            NavigationLink(value: AgendaRoute.rescheduleRequest(id: request.id)) { Text("alerts.request.action") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.reschedule.\(request.id).action")
-        }
+            identifier: "alerts.reschedule.\(request.id)",
+            opening: .route(.rescheduleRequest(id: request.id), hint: Text("alerts.request.action"))
+        )
     }
 
-    private func waitlistCard(_ inbox: InboxAlerts) -> some View {
-        AlertCard(
-            icon: .clock, tone: .sage,
+    private func waitlistRow(_ inbox: InboxAlerts) -> some View {
+        AlertRow(
+            icon: .clock, area: .agenda,
             title: Text(inbox.hasOpenTime ? "alerts.waitlist.openTitle" : "alerts.waitlist.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.waitlist.message", defaultValue: "People waiting: \(inbox.waitingCount)"
             ), locale: locale),
-            identifier: "alerts.waitlist"
-        ) {
-            NavigationLink(value: AgendaRoute.waitlist) { Text("alerts.waitlist.action") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.waitlist.action")
-        }
+            identifier: "alerts.waitlist", opening: .route(.waitlist, hint: Text("alerts.waitlist.action"))
+        )
     }
 
     /// "Thursday, October 15, 10:00" in the business time zone. The time is not wrapped in a left-to-right isolate:
@@ -228,39 +224,54 @@ struct AlertsContentView: View {
         "\(formatters.weekdayDayMonth(date)), \(formatters.time(date))"
     }
 
-    private func upcomingCard(_ visit: AgendaDigest.Visit) -> some View {
+    private func upcomingRow(_ visit: AgendaDigest.Visit) -> some View {
         let who = BidiIsolate.wrap(visit.client?.name ?? "")
         let time = BidiIsolate.wrapLeftToRight(formatters.time(visit.appointment.startsAt))
-        return AlertCard(
-            icon: .clock, tone: .sage, title: Text("alerts.upcoming.title"),
+        return AlertRow(
+            icon: .clock, area: .agenda, title: Text("alerts.upcoming.title"),
             message: Text(spoken: LocalizedStringResource(
                 "alerts.upcoming.message",
                 defaultValue: "\(who) at \(time). Review what matters before you start."
             ), locale: locale),
-            identifier: "alerts.upcoming"
-        ) {
+            identifier: "alerts.upcoming",
             // The appointment screen holds what matters before she starts (D127).
-            NavigationLink(value: AgendaRoute.appointment(id: visit.appointment.id)) { Text("home.next.open") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.upcoming.open")
-        }
+            opening: .route(.appointment(id: visit.appointment.id), hint: Text("home.next.open"))
+        )
     }
 
-    /// One card for the whole follow-up queue: reminders, visits to close, check-ins, returns, clients not back and
-    /// birthdays are listed there, once.
-    private func reachOutCard(_ count: Int) -> some View {
-        let counted = BidiIsolate.wrap(profile.clientTerm.countText(count, in: locale))
-        return AlertCard(
-            icon: .repeatArrows, tone: .peach, title: Text("home.reachOut.title"),
-            message: Text(spoken: LocalizedStringResource(
-                "alerts.reachOut.message", defaultValue: "Waiting for a message or a decision: \(counted)"
-            ), locale: locale),
-            identifier: "alerts.reachOut"
-        ) {
-            NavigationLink(value: AgendaRoute.followUps(.all)) { Text("home.reachOut.open") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.reachOut.action")
-        }
+    /// D176: what she sends sits on top, what happened sits under "Updates".
+    private var noticesHeader: some View {
+        SectionHeader(
+            title: Text(LocalizedStringResource("alerts.section.notices", defaultValue: "Updates")),
+            identifier: "alerts.section.notices"
+        )
+        .motionRow()
+    }
+
+    /// Something other than the send queue is on the screen.
+    private func hasNotices(_ list: AlertsList, inbox: InboxAlerts, now: Date) -> Bool {
+        !list.isEmpty || !inbox.isEmpty || !viewModel.mailboxAlerts.isEmpty || !viewModel.records(now: now).isEmpty
+            || !viewModel.toClose(now: now).isEmpty || !viewModel.attentionAlerts.isEmpty
+            || !viewModel.activity(now: now).isEmpty || !viewModel.attempts.isEmpty
+            || !viewModel.identityQuestions(now: now).isEmpty
+    }
+
+    /// "To send" (D176): the messages due now, "Send one by one", and the way to the full list. The old "To reach
+    /// out" row went: the queue does its job, with each client's own time.
+    private func sendQueueSection(_ queue: SendQueue, now: Date) -> some View {
+        SendQueueAlertsSection(
+            queue: queue, wording: SendQueueWording(formatters: formatters, now: now),
+            channel: viewModel.channel(for:),
+            onSeeAll: { navigation?.alertsPath.append(AgendaRoute.sendQueue) },
+            onOneByOne: { oneByOne = SendQueueRun(items: queue.oneByOne) },
+            onRow: { item in
+                if item.hasPhone {
+                    oneByOne = SendQueueRun(items: SendQueueRun.starting(with: item, in: queue.oneByOne))
+                } else {
+                    navigation?.openClientEdit(item.client.id)
+                }
+            }
+        )
     }
 }
 
@@ -274,16 +285,16 @@ private extension AlertsContentView {
         activity: BookingActivity, attempts: [BookingAttemptAlert], hasWaitlist: Bool, now: Date
     ) -> some View {
         let identities = viewModel.identityQuestions(now: now)
-        if !identities.isEmpty { UnprovenBookingCards(questions: identities, formatters: formatters) }
+        if !identities.isEmpty { UnprovenBookingsCard(questions: identities, formatters: formatters) }
         if !activity.isEmpty {
-            BookingActivityCards(
+            BookingActivitySection(
                 activity: activity, formatters: formatters, hasWaitlist: hasWaitlist,
                 onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
                 onMessage: { agendaSheet = .message(appointmentID: $0) }
             )
         }
         if !attempts.isEmpty {
-            BookingAttemptCards(
+            BookingAttemptSection(
                 alerts: attempts, formatters: formatters, onSeen: viewModel.markAttemptSeen,
                 onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
             )
@@ -326,12 +337,15 @@ private extension AlertsContentView {
                 .accessibilityIdentifier("alerts.screen")
             }
         }
-        .background(Palette.bg)
+        // Before the sheets: they do not sit on the mist.
+        .environment(\.isOnMist, true)
+        .background { MistBackdrop() }
     }
 
     var permissionNotice: some View {
         NotificationPermissionNotice(
             notice: viewModel.notice, onTurnOn: viewModel.turnOnNotifications, onOpenSettings: viewModel.openSettings
         )
+        .environment(\.isOnMist, false)
     }
 }

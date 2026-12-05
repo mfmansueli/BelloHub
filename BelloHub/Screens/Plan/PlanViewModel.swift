@@ -6,9 +6,9 @@
 import Foundation
 import Observation
 
-/// State and actions of Plan (7.3) and of the paywall (the same screen opened as a sheet, ASSUMPTION-20): the period
-/// she picked, purchase, restore and manage, with the store's answers turned into a notice, and the Terms and the
-/// Privacy Policy to read before buying (App Review 3.1.2).
+/// State and actions of Plan (7.3) and of the paywall (the same screen opened as a sheet from every door, D178): the
+/// period she picked, purchase, restore and manage, with the store's answers turned into a notice, the welcome once a
+/// purchase goes through, and the Terms and the Privacy Policy to read before buying (App Review 3.1.2).
 @MainActor
 @Observable
 final class PlanViewModel {
@@ -19,15 +19,16 @@ final class PlanViewModel {
         case paywall
     }
 
+    /// A purchase is not a notice: it opens the welcome (`showsWelcome`).
     enum Notice: Equatable, Sendable {
-        case purchased
         case restored
         case nothingToRestore
         case pending
         case failed
     }
 
-    let mode: Mode
+    let door: PlanDoor
+    var mode: Mode { door.mode }
     private(set) var choice: PlanPeriod
     /// She tapped a card: the store's later answer must not move her choice.
     private var hasChosen = false
@@ -35,6 +36,12 @@ final class PlanViewModel {
     private(set) var notice: Notice?
     private(set) var openedNotice: LegalNoticeText?
     private(set) var legalErrorMessage: String?
+    /// "What Pro includes", from her member card.
+    var showsIncluded = false
+    /// The one-time welcome after a purchase went through (D178).
+    private(set) var showsWelcome = false
+    /// She saw the welcome: the sheet closes without a toast, the welcome said it.
+    private(set) var hasWelcomed = false
 
     private let subscription: SubscriptionService
     private let legal: any LegalNoticeLibrary
@@ -42,11 +49,11 @@ final class PlanViewModel {
     private let toasts: ToastService?
 
     init(
-        subscription: SubscriptionService, mode: Mode, legal: any LegalNoticeLibrary = BundleLegalNoticeLibrary(),
+        subscription: SubscriptionService, door: PlanDoor, legal: any LegalNoticeLibrary = BundleLegalNoticeLibrary(),
         localization: AppLocalization = InterfaceLocale.localization, toasts: ToastService? = nil
     ) {
         self.subscription = subscription
-        self.mode = mode
+        self.door = door
         self.legal = legal
         self.localization = localization
         self.toasts = toasts
@@ -60,6 +67,9 @@ final class PlanViewModel {
     }
 
     var state: SubscriptionState { subscription.state }
+    var memberSince: Date? { subscription.memberSince }
+    /// Her member card, while a plan runs.
+    var membership: PlanMembership? { PlanMembership(state: state, since: memberSince) }
     var offers: [PlanOffer] { subscription.offers }
     var isLoadingOffers: Bool { subscription.isLoadingOffers }
     var offersErrorMessage: String? { subscription.offersErrorMessage }
@@ -68,6 +78,9 @@ final class PlanViewModel {
     /// The notice on screen: the last answer, else a purchase still waiting for approval (it outlives the screen and a
     /// relaunch, so she is not left reading "No plan" and buying twice).
     var displayedNotice: Notice? { notice ?? (subscription.isPurchasePending ? .pending : nil) }
+    /// A plan runs and nothing is left to show here: no purchase or restore at work, no welcome on screen. A sheet
+    /// closes then (SET-07), so what she was doing goes on.
+    var isSettled: Bool { subscription.hasActivePlan && !isBusy && !showsWelcome }
 
     // MARK: - Loading
 
@@ -97,10 +110,13 @@ final class PlanViewModel {
         guard canBuy else { return }
         await run {
             switch try await subscription.purchase(choice) {
-            case .purchased: .purchased
-            case .pending: .pending
-            case .cancelled: nil
-            case .nothingToRestore: nil
+            case .purchased:
+                showsWelcome = true
+                return nil
+            case .pending:
+                return .pending
+            case .cancelled, .nothingToRestore:
+                return nil
             }
         }
     }
@@ -132,6 +148,16 @@ final class PlanViewModel {
 
     func dismissNotice() {
         notice = nil
+    }
+
+    /// Continue on the welcome: it closes and never shows again for this purchase.
+    func closeWelcome() {
+        showsWelcome = false
+        hasWelcomed = true
+    }
+
+    func showIncluded() {
+        showsIncluded = true
     }
 
     // MARK: - Legal
@@ -167,10 +193,10 @@ final class PlanViewModel {
         }
     }
 
-    /// The notice is in place; VoiceOver hears the result and the success haptic plays (toasts.md S43).
+    /// The notice is in place; VoiceOver hears the result and the success haptic plays (toasts.md S43). A purchase has
+    /// its own welcome, which VoiceOver reads and which plays the haptic.
     private func announce(_ notice: Notice?) {
         switch notice {
-        case .purchased: toasts?.announce(Self.activeText, haptic: true)
         case .restored: toasts?.announce(Self.restoredText, haptic: true)
         case .nothingToRestore, .pending, .failed, nil:
             break
@@ -178,10 +204,6 @@ final class PlanViewModel {
     }
 
     // MARK: - Texts
-
-    static var activeText: String {
-        String(interface: LocalizedStringResource("toast.plan.active", defaultValue: "Your plan is active"))
-    }
 
     static var restoredText: String {
         String(interface: LocalizedStringResource("toast.plan.restored", defaultValue: "Purchases restored"))

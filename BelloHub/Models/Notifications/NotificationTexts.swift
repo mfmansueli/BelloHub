@@ -24,13 +24,15 @@ struct NotificationTexts: Sendable {
     let recordsToWriteBody: @Sendable (Int) -> String
     /// JOURNEY-04: the evening nudge when the day still has visits to close.
     let closeDayTitle: String
-    /// "3 visits to close or record": visits still open and records owed, one count.
+    /// "3 visits to close or register": visits still open and records owed, one count.
     let closeDayBody: @Sendable (Int) -> String
     let checkInTitle: String
     let checkInBody: String
     let followUpsDueTitle: String
     /// "2 clients are due to come back".
     let followUpsDueBody: @Sendable (Int) -> String
+    /// D176: "5 messages to send", under the app's name only (no title).
+    var messagesToSendBody: @Sendable (Int) -> String = { "\($0)" }
 
     static func localized(in locale: Locale) -> NotificationTexts {
         NotificationTexts(
@@ -63,7 +65,7 @@ struct NotificationTexts: Sendable {
                 ).resolved(in: locale)
             },
             recordsToWriteTitle: LocalizedStringResource(
-                "notification.recordsToWrite.title", defaultValue: "Records to complete"
+                "notification.recordsToWrite.title", defaultValue: "Records to finish"
             ).resolved(in: locale),
             recordsToWriteBody: { count in
                 LocalizedStringResource(
@@ -74,19 +76,24 @@ struct NotificationTexts: Sendable {
             closeDayBody: { closeDayBody($0, in: locale) },
             checkInTitle: checkInTitle(in: locale),
             checkInBody: checkInBody(in: locale),
-            followUpsDueTitle: LocalizedStringResource(
-                "notification.followUpsDue.title", defaultValue: "Follow-ups due"
-            ).resolved(in: locale),
-            followUpsDueBody: { count in
-                LocalizedStringResource(
-                    "notification.followUpsDue.body", defaultValue: "\(count) clients are due to come back."
-                ).resolved(in: locale)
-            }
+            followUpsDueTitle: followUpsDueTitle(in: locale),
+            followUpsDueBody: { followUpsDueBody($0, in: locale) },
+            messagesToSendBody: { messagesToSendBody($0, in: locale) }
         )
     }
 
     // The check-in reminder she asked for ("Remind me tomorrow" after a reaction): its own helpers keep
     // `localized(in:)` within the function length limit.
+    private static func followUpsDueTitle(in locale: Locale) -> String {
+        LocalizedStringResource("notification.followUpsDue.title", defaultValue: "Follow-ups due").resolved(in: locale)
+    }
+
+    private static func followUpsDueBody(_ count: Int, in locale: Locale) -> String {
+        LocalizedStringResource(
+            "notification.followUpsDue.body", defaultValue: "\(count) clients are due to come back."
+        ).resolved(in: locale)
+    }
+
     private static func checkInTitle(in locale: Locale) -> String {
         LocalizedStringResource("notification.checkIn.title", defaultValue: "Time to check in").resolved(in: locale)
     }
@@ -98,8 +105,14 @@ struct NotificationTexts: Sendable {
 
     private static func closeDayBody(_ count: Int, in locale: Locale) -> String {
         LocalizedStringResource(
-            "notification.closeDay.body", defaultValue: "\(count) visits to close or record."
+            "notification.closeDay.body", defaultValue: "\(count) visits to close or register."
         ).resolved(in: locale)
+    }
+
+    /// D176: a count only, in the language's plural forms.
+    private static func messagesToSendBody(_ count: Int, in locale: Locale) -> String {
+        LocalizedStringResource("notification.messagesToSend.body", defaultValue: "\(count) messages to send")
+            .resolved(in: locale)
     }
 
     private static func checkInBody(in locale: Locale) -> String {

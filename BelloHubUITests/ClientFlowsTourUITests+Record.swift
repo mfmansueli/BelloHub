@@ -33,11 +33,11 @@ extension ClientFlowsTourUITests {
     func walkRecordCards() {
         let app = launchProfile()
         app.showRecordSection(2)
-        if tap(app, "clientProfile.important", timeout: 3) {
+        if tap(app, "clientProfile.summary.important", timeout: 3) {
             shot(app, "important-note")
             close(app, ["clientKnowledge.cancelButton"])
         }
-        if tap(app, "clientProfile.knowledgeEditButton", timeout: 5) {
+        if tap(app, "clientProfile.knowledge.allergies", timeout: 5) {
             shot(app, "knowledge-editor")
             scrollShots(app, "knowledge-editor", pages: 2)
             if tap(app, prefix: "clientKnowledge.addButton.", timeout: 3) { shot(app, "knowledge-add") }
@@ -47,7 +47,7 @@ extension ClientFlowsTourUITests {
             }
             close(app, ["clientKnowledge.cancelButton"])
         }
-        if tap(app, "clientProfile.habits", timeout: 3) {
+        if tap(app, "clientProfile.habits.toggle", timeout: 3) {
             shot(app, "habits")
             close(app)
         }
@@ -69,6 +69,8 @@ extension ClientFlowsTourUITests {
             app.terminate()
             return
         }
+        // A client with more than one service is asked which one it was before the form's fields show.
+        tap(app, "visitForm.service.0", timeout: 3)
         takePhoto(app)
         takePhoto(app)
         app.typeNotes("Pele calma.")
@@ -81,9 +83,13 @@ extension ClientFlowsTourUITests {
         shot(app, "history-with-photos")
         app.showRecordSection(1)
         shot(app, "photos-with-content")
-        if tap(app, "clientRecord.photos.filter.before", timeout: 3) { shot(app, "photos-filter-before") }
-        tap(app, "clientRecord.photos.filter.all", timeout: 2)
-        if tap(app, "clientRecord.photos.compare", timeout: 3) {
+        tap(app, "clientRecord.photos.filters", timeout: 3)
+        let before = app.filterChoice("clientRecord.photos.filter.before", at: 1)
+        if tapSafely(app, before, "Before") { shot(app, "photos-filter-before") }
+        tap(app, "clientRecord.photos.filters", timeout: 2)
+        _ = tapSafely(app, app.filterChoice("clientRecord.photos.filter.all", at: 0), "All")
+        tap(app, "clientRecord.photos.compare", timeout: 3)
+        if tap(app, "photoCompare.chooseOthers", timeout: 5) {
             shot(app, "photos-compare-mode")
             let tiles = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'clientRecord.photos.photo.'"))
             if tiles.count >= 2 {
@@ -143,27 +149,31 @@ extension ClientFlowsTourUITests {
         if app.element("exportRecord.ready").waitToExist(timeout: 20) { shot(app, "export-record-ready") }
     }
 
+    /// Her papers on Documents (D173: the health folder is gone), a health form's answer page and the two sheets.
     func walkHealth() {
-        let light = launch(["-uiSeed", "clientWithHealth", "-uiRoute", "health"], light: true)
-        _ = light.buttons["health.recordPatchTestButton"].waitToExist(timeout: 20)
-        shot(light, "health", light: true)
+        let arguments = ["-uiSeed", "clientWithHealth", "-uiHealthForms", "-uiRoute", "health"]
+        let light = launch(arguments, light: true)
+        _ = light.element("clientRecord.documents").waitToExist(timeout: 20)
+        shot(light, "health-documents", light: true)
         light.terminate()
 
-        let app = launch(["-uiSeed", "clientWithHealth", "-uiRoute", "health"])
-        guard wait(app, "health.recordPatchTestButton", timeout: 20) else { return }
-        shot(app, "health")
-        scrollShots(app, "health", pages: 2)
-        if tap(app, "health.answers.picker", timeout: 2) {
-            shot(app, "health-answers-picker")
-            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.06)).tap()
+        let app = launch(arguments)
+        guard wait(app, "clientRecord.documents", timeout: 20) else { return }
+        shot(app, "health-documents")
+        if tap(app, prefix: "clientRecord.documents.form.") {
+            if wait(app, "healthAnswer.header", timeout: 10) {
+                shot(app, "health-answer")
+                scrollShots(app, "health-answer", pages: 1)
+            }
+            app.navigationBars.buttons.element(boundBy: 0).tap()
         }
-        if tap(app, "health.recordPatchTestButton") {
+        if tap(app, "clientRecord.documents.add"), tap(app, "clientRecord.documents.recordPatchTest") {
             shot(app, "patch-test-sheet")
             if tap(app, prefix: "patch.result.", timeout: 2) { shot(app, "patch-test-result") }
             scrollShots(app, "patch-test-sheet", pages: 1)
             close(app, ["patch.cancelButton"])
         }
-        if tap(app, "health.addConsentButton") {
+        if tap(app, "clientRecord.documents.add"), tap(app, "clientRecord.documents.addConsent") {
             shot(app, "consent-sheet")
             if tap(app, "consent.kindPicker", timeout: 2) {
                 shot(app, "consent-kind")

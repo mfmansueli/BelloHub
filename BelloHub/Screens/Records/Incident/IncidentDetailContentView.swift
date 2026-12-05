@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// The body of a saved incident (WORK-03): when, how serious, what happened, where, what she did and the visit it
-/// belongs to; for 24 hours after saving an Edit button turns these into fields (D70), then they are read only. Then
-/// "Follow up with the client", which she switches off once she has checked in, and the next steps: message the
-/// client, book a check visit. Bello Hub never judges the reaction, it only keeps her note.
+/// The body of a saved incident (WORK-03, D163 V2): when, how serious, then on a line what happened, where, what she
+/// did and the visit it belongs to; for 24 hours after saving an Edit button turns these into fields (D70), then they
+/// are read only. Then "Follow up with the client", which she switches off once she has checked in, and the next
+/// steps: message the client, book a check visit. Bello Hub never judges the reaction, it only keeps her note.
 struct IncidentDetailContentView: View {
     @State private var viewModel: IncidentDetailViewModel
     @State private var agendaSheet: AgendaSheet?
@@ -36,7 +36,7 @@ struct IncidentDetailContentView: View {
     var body: some View {
         NavigationStack {
             content
-                .background(Palette.bg)
+                .onClientMist(viewModel.clientID)
                 .navigationTitle(Text("incidentDetail.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -53,10 +53,9 @@ struct IncidentDetailContentView: View {
                     }
                     ToolbarItem(placement: .confirmationAction) {
                         if viewModel.isEditing {
-                            Button(role: .confirm) { viewModel.saveEdit() }
+                            ToolbarConfirmButton { viewModel.saveEdit() }
                                 .disabled(!viewModel.canSaveEdit)
                                 .accessibilityIdentifier("incidentDetail.edit.saveButton")
-                                .keyboardShortcut(.defaultAction)
                         } else if viewModel.canEdit {
                             Button { viewModel.startEditing() } label: { Text("clientProfile.edit") }
                                 .accessibilityIdentifier("incidentDetail.editButton")
@@ -130,27 +129,34 @@ struct IncidentDetailContentView: View {
     }
 
     private func facts(_ incident: Incident) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            fact("incident.what", incident.symptoms, identifier: "incidentDetail.what")
-            fact("incident.area", incident.area, identifier: "incidentDetail.area")
-            fact("incident.did", incident.actionTaken, identifier: "incidentDetail.did")
-            fact("incident.visit", viewModel.visit.map(visitTitle), identifier: "incidentDetail.visit")
+        let facts = [
+            Fact(id: "incidentDetail.what", title: "incident.what", value: incident.symptoms),
+            Fact(id: "incidentDetail.area", title: "incident.area", value: incident.area),
+            Fact(id: "incidentDetail.did", title: "incident.did", value: incident.actionTaken),
+            Fact(id: "incidentDetail.visit", title: "incident.visit", value: viewModel.visit.map(visitTitle))
+        ].filter { $0.value?.isEmpty == false }
+        return VStack(alignment: .leading, spacing: 0) {
+            ForEach(facts) { fact in
+                TimelineRow(
+                    dot: fact.id == facts.first?.id ? .alert : .area(.clients), isLast: fact.id == facts.last?.id
+                ) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(fact.title).font(Typography.meta).foregroundStyle(Palette.ink2)
+                        Text(verbatim: fact.value ?? "").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier(fact.id)
+                }
+            }
         }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
     }
 
-    @ViewBuilder
-    private func fact(_ title: LocalizedStringKey, _ value: String?, identifier: String) -> some View {
-        if let value, !value.isEmpty {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(title).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Text(verbatim: value).font(Typography.body).foregroundStyle(Palette.ink)
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier(identifier)
-        }
+    private struct Fact: Identifiable {
+        let id: String
+        let title: LocalizedStringKey
+        let value: String?
     }
 
     /// D70: the fields of the note while she changes it; the visit and the follow-up are not part of the edit.
@@ -158,13 +164,18 @@ struct IncidentDetailContentView: View {
     private var editForm: some View {
         if let draft = viewModel.editDraft {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                // Three peers (D108 rule 3), as on the incident form.
-                SegmentedChoiceRow(
-                    title: "incident.severity",
-                    selection: Binding(get: { draft.severity }, set: { viewModel.editDraft?.severity = $0 }),
-                    options: IncidentSeverity.allCases, label: { $0.title.resolved(in: locale) },
-                    identifier: "incidentDetail.edit.severityPicker"
-                )
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    FieldHeader(title: Text("incident.severity")) { EmptyView() }
+                    IncidentSeverityList(
+                        severity: Binding(
+                            get: { draft.severity },
+                            set: { if let chosen = $0 { viewModel.editDraft?.severity = chosen } }
+                        ),
+                        identifierPrefix: "incidentDetail.edit.severity"
+                    )
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("incidentDetail.edit.severityPicker")
+                }
                 BelloNoteField(
                     title: Text("incident.what"), text: draftText(\.what), isSensitive: true,
                     identifier: "incidentDetail.edit.whatField"
@@ -222,6 +233,7 @@ struct IncidentDetailContentView: View {
             identifier: "incidentDetail.followUpToggle"
         )
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
     }
 
     private var actions: some View {

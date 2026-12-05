@@ -102,7 +102,9 @@ struct RecordTemplateViewModelToastTests {
     func tryAgainKeepsTheProfession() async {
         let rig = await makeRig(professions: [.esthetician, .hair])
         await rig.repository.setFailsWrites(true)
-        rig.model.setRequired("est.skin", true)
+        let wasOn = rig.model.current("est.skin")?.isOn ?? false
+        let formulaWasOn = await rig.repository.storedRecordTemplate()?.fields.first { $0.key == "hair.formula" }?.isOn
+        rig.model.setField("est.skin", on: !wasOn)
         #expect(await Wait.untilMain { rig.probe.actionTitle == .tryAgain })
         await rig.repository.setFailsWrites(false)
         rig.model.select(.hair)
@@ -111,15 +113,15 @@ struct RecordTemplateViewModelToastTests {
 
         let repository = rig.repository
         #expect(await Wait.until {
-            await repository.storedRecordTemplate()?.fields.first { $0.key == "est.skin" }?.isRequired == true
+            await repository.storedRecordTemplate()?.fields.first { $0.key == "est.skin" }?.isOn == !wasOn
         })
         let formula = await repository.storedRecordTemplate()?.fields.first { $0.key == "hair.formula" }
-        #expect(formula?.isRequired == false)
+        #expect(formula?.isOn == formulaWasOn)
     }
 
     // MARK: - Sheets that close (S52-S54)
 
-    @Test("Saving the answers says Answers saved; restoring says Suggested answers are back")
+    @Test("Saving the options says Options saved; restoring says Options are back")
     func answersToasts() async {
         let rig = await makeRig()
 
@@ -131,19 +133,67 @@ struct RecordTemplateViewModelToastTests {
         #expect(await Wait.untilMain { rig.probe.message == RecordTemplateToast.answersRestored.message })
     }
 
-    @Test("A field added or saved says Field saved; deleted says Field deleted, with no Undo")
+    @Test("A field added says Field added, an edited one Field saved; deleted says Field deleted, with no Undo")
     func fieldToasts() async throws {
         let rig = await makeRig()
 
         #expect(await rig.model.addField(RecordTemplateFixtures.draft("Mood")))
-        #expect(rig.probe.kind == .done && rig.probe.message == RecordTemplateToast.fieldSaved.message)
+        #expect(rig.probe.kind == .done && rig.probe.message == RecordTemplateToast.fieldAdded.message)
 
         let mood = try #require(rig.model.customFields(for: .esthetician).first)
         #expect(await rig.model.updateField(mood.key, with: RecordTemplateFixtures.draft("Mood today")))
         #expect(rig.probe.message == RecordTemplateToast.fieldSaved.message)
 
+        var off = RecordFieldDraft(editing: try #require(rig.model.customFields(for: .esthetician).first))
+        off.isOn = false
+        #expect(await rig.model.updateField(mood.key, with: off))
+        #expect(rig.probe.message == RecordTemplateToast.fieldOff.message, "saving with the switch off says so (8I)")
+        off.isOn = true
+        #expect(await rig.model.updateField(mood.key, with: off))
+        #expect(rig.probe.message == RecordTemplateToast.fieldOn.message)
+
         #expect(await rig.model.deleteField(mood.key))
         #expect(rig.probe.message == RecordTemplateToast.fieldDeleted.message && rig.probe.actionTitle == nil)
+    }
+
+    @Test("Switching a field off or on says so, since its row moves to the other list (8I)")
+    func switchToasts() async {
+        let rig = await makeRig()
+        rig.model.setField("est.skin", on: false)
+        #expect(await Wait.untilMain { rig.probe.message == RecordTemplateToast.fieldOff.message })
+        rig.model.setField("est.skin", on: true)
+        #expect(await Wait.untilMain { rig.probe.message == RecordTemplateToast.fieldOn.message })
+    }
+
+    @Test("A new field comes back to the door that asked for it, in the place the door fixed (8E, 7C, 10I, 14G)")
+    func createdFieldComesBack() async throws {
+        let rig = await makeRig()
+        let client = try #require(await rig.model.saveField(
+            RecordTemplateFixtures.draft("Skin type"), editing: nil, place: .client
+        ))
+        #expect(client.place == .client && client.customName == "Skin type")
+        #expect(rig.model.clientFields(for: .esthetician).map(\.key) == [client.key])
+
+        let visit = try #require(await rig.model.createField(RecordTemplateFixtures.draft("Mood"), place: .visit))
+        #expect(visit.place == .visit)
+        #expect(await rig.repository.storedRecordTemplate()?.fields.contains(visit) == true, "the vault holds it")
+
+        let edited = try #require(await rig.model.saveField(
+            RecordTemplateFixtures.draft("Mood today"), editing: visit, place: .client
+        ))
+        #expect(edited.key == visit.key && edited.place == .visit, "an existing field keeps its place")
+    }
+
+    @Test("A field that could not be written does not come back, and trying again makes one field, not two")
+    func retryMakesOneField() async {
+        let rig = await makeRig()
+        await rig.repository.setFailsWrites(true)
+        let draft = RecordTemplateFixtures.draft("Skin type")
+        #expect(await rig.model.createField(draft, place: .client) == nil)
+        #expect(rig.model.errorMessage == RecordTemplateViewModel.fieldSaveFailure)
+        await rig.repository.setFailsWrites(false)
+        #expect(await rig.model.createField(draft, place: .client) != nil)
+        #expect(rig.model.clientFields(for: .esthetician).count == 1)
     }
 
     @Test("A field the vault refuses keeps the sheet's notice and raises no toast")

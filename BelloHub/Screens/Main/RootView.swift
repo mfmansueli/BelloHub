@@ -35,6 +35,7 @@ struct RootView: View {
     @State private var language: InterfaceLanguageService
     @State private var navigation: MainNavigation
     @State private var followUpQueue: FollowUpQueueService
+    @State private var sendQueue: SendQueueService
     @State private var options: OptionCatalogService
     @State private var timeZoneNotice: TimeZoneNoticeService
     @State private var toasts: ToastService
@@ -80,9 +81,9 @@ struct RootView: View {
         #else
         _navigation = State(initialValue: MainNavigation())
         #endif
-        _followUpQueue = State(initialValue: FollowUpQueueService(
-            defaults: dependencies.defaults, vault: dependencies.vault
-        ))
+        let defaults = dependencies.defaults
+        _followUpQueue = State(initialValue: FollowUpQueueService(defaults: defaults, vault: dependencies.vault))
+        _sendQueue = State(initialValue: SendQueueService(defaults: dependencies.defaults))
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
@@ -103,6 +104,7 @@ struct RootView: View {
         // S69: a failed publish of her change says so wherever she is (toasts.md, T5). The privacy cover is a window
         // above everything the app shows, sheets, the toast and the Locked window included (SEC-2).
         content.belloScrollEdge().publishFailureToaster().toastHost()
+        .launchOpening(isReady: model.stage != .loading || !vault.isAvailable)
         .privacyCover()
         .environment(toasts)
         .environment(session)
@@ -123,7 +125,7 @@ struct RootView: View {
         .environment(push)
         .environment(clientDeletion)
         .environment(dependencies.inbox.clientLinks)
-        .environment(dependencies.inbox.formLinks)
+        .environment(dependencies.inbox.formLinks).environment(dependencies.inbox.formResponses)
         .treatmentTools(dependencies.treatmentTools)
         .environment(\.photoPostTools, .make(defaults: dependencies.defaults))
         .environment(publishing)
@@ -135,7 +137,7 @@ struct RootView: View {
         .environment(export)
         .environment(language)
         .environment(navigation)
-        .environment(followUpQueue)
+        .environment(followUpQueue).environment(sendQueue)
         .environment(options).environment(dependencies.avatarPhotos).environment(dependencies.forms)
         .environment(DiagnosticsService.shared)
         .environment(timeZoneNotice)
@@ -144,7 +146,7 @@ struct RootView: View {
         // full-screen covers inherit it, and a change re-renders what is open without losing its place.
         .environment(\.locale, language.locale)
         .environment(\.layoutDirection, language.layoutDirection)
-        .disablesAnimationsForUITests()
+        .disablesAnimationsForUITests().appAppearance(defaults: dependencies.defaults)
         .task {
             dependencies.sync.startListening() // the iPhone's iCloud account, whoever is signed in (D102)
             #if DEBUG
@@ -202,10 +204,12 @@ struct RootView: View {
                 // Her notification choices, so the server's pushes follow them (SET-02).
                 dependencies.notificationSettings.sendToServer()
                 followUpQueue.start(userID: userID)
+                sendQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
-                Task { await options.reload(); await dependencies.inbox.formLinks.load() }
+                Task { await options.reload(); await dependencies.inbox.loadForms() }
             } else if stage != .app {
                 followUpQueue.stop()
+                sendQueue.stop()
                 timeZoneNotice.stop()
                 options.clear()
                 bookingSetup.clear()
@@ -220,6 +224,7 @@ struct RootView: View {
             }
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {
+                dependencies.forms.clear()
                 navigation.reset()
                 NotificationTapService.shared.clear()
                 Task { await notifications.removeAll() }
@@ -237,6 +242,8 @@ struct RootView: View {
                 timeZoneNotice.refreshPhoneZone()
                 bookingSync.syncNow()
                 mailbox.syncNow()
+                // Links and answers her other iPhone made or reviewed, and links that ended meanwhile.
+                Task { await dependencies.inbox.loadForms() }
             }
         }
         .onChange(of: language.localization) {
@@ -337,7 +344,7 @@ extension RootView {
             .belloLocaleTypography()
             .environment(\.locale, language.locale)
             .environment(\.layoutDirection, language.layoutDirection)
-            .disablesAnimationsForUITests()
+            .disablesAnimationsForUITests().appAppearance(defaults: dependencies.defaults)
     }
 
     @ViewBuilder
@@ -374,10 +381,7 @@ extension RootView {
 
     /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).
     private var deletionDonePresented: Binding<Bool> {
-        Binding(
-            get: { account.completedDeletion != nil },
-            set: { if !$0 { account.acknowledgeDeletion() } }
-        )
+        Binding(get: { account.completedDeletion != nil }, set: { if !$0 { account.acknowledgeDeletion() } })
     }
 
     /// Her setup resumes where she left it after a relaunch (per user, in the app's defaults).

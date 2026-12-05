@@ -1,0 +1,101 @@
+// Confirmation pairs, stored values and links, and the mask while typing.
+import type { AsYouTypeCase, EqualCase, StructureCase } from '../types';
+
+type Side = readonly [text: string, country: string | null];
+const pair = (id: string, a: Side, b: Side, result: EqualCase['result']): EqualCase => ({ id, kind: 'equal', a, b, result });
+
+export const equalRows: readonly EqualCase[] = [
+  pair('confirm', ['+5511912345678', 'BR'], ['11912345678', 'BR'], 'same'),
+  pair('confirm-mask', ['(11) 91234-5678', 'BR'], ['11912345678', 'BR'], 'same'),
+  pair('confirm-fullwidth', ['(11) 91234-5678', 'BR'], ['＋55 11 91234 5678', 'BR'], 'same'),
+  pair('confirm-isolates', ['(11) 91234-5678', 'BR'], ['\u{2066}+55 11 91234-5678\u{2069}', 'BR'], 'same'),
+  pair('confirm-tel', ['06 12 34 56 78', 'FR'], ['tel:+33612345678', 'FR'], 'same'),
+  pair('confirm-own-country', ['06 12 34 56 78', 'FR'], ['+33 6 12 34 56 78', 'BR'], 'same'),
+  pair('confirm-idd', ['(11) 91234-5678', 'BR'], ['0055 11 91234-5678', 'BR'], 'same'),
+  pair('confirm-own-code', ['(11) 96123-4567', 'BR'], ['5511961234567', 'BR'], 'same'),
+  pair('confirm-arabic-indic', ['051 234 5678', 'SA'], ['٠٥١٢٣٤٥٦٧٨', 'SA'], 'same'),
+  pair('confirm-devanagari', ['081234 56789', 'IN'], ['०८१२३४५६७८९', 'IN'], 'same'),
+  pair('confirm-ar-15', ['011 15 1234-5678', 'AR'], ['+54 9 11 1234-5678', 'AR'], 'same'),
+  pair('confirm-us-1', ['1 (415) 555-2671', 'US'], ['(415) 555-2671', 'US'], 'same'),
+  pair('confirm-shared-code', ['+1 416 555 0123', 'CA'], ['416 555 0123', 'US'], 'same'),
+  pair('same-digits-two-countries', ['2122345678', 'US'], ['2122345678', 'BR'], 'different'),
+  pair('same-digits-plus', ['+12122345678', 'BR'], ['2122345678', 'BR'], 'different'),
+  pair('fixed-against-mobile', ['011 2345-6789', 'AR'], ['011 15 2345-6789', 'AR'], 'different'),
+  pair('one-digit', ['(11) 91234-5678', 'BR'], ['(11) 91234-5679', 'BR'], 'different'),
+  pair('first-unfinished', ['(11) 9', 'BR'], ['(11) 91234-5678', 'BR'], 'unreadableFirst'),
+  pair('second-unfinished', ['(11) 91234-5678', 'BR'], ['(11) 9', 'BR'], 'unreadableSecond'),
+  pair('both-unfinished', ['(11) 9', 'BR'], ['(11) 9', 'BR'], 'unreadableFirst'),
+  pair('both-empty', ['', 'BR'], ['', 'BR'], 'unreadableFirst'),
+  pair('second-extension', ['(11) 3123-4567', 'BR'], ['(11) 3123-4567 ramal 9', 'BR'], 'unreadableSecond'),
+  pair('second-no-country', ['+5511912345678', null], ['11912345678', null], 'unreadableSecond'),
+];
+
+const value = (text: string, ok: boolean): StructureCase => ({ id: 'structure:' + (text.length > 24 ? text.length.toString() + ' units' : text), kind: 'structure', value: text, ok });
+
+// P3.13, P5.1: plus, an assigned code, 7 to 15 ASCII digits. Nothing is repaired.
+export const structureRows: readonly StructureCase[] = [
+  value('+5511912345678', true),
+  value('+551131234567', true),
+  value('+390212345678', true),
+  value('+4312345', true),
+  value('+4930123', true),
+  value('+5511900000000', true),
+  value('+550000000000', true),
+  value('+80012345678', true),
+  value('+979123456789', true),
+  value('+123456789012345', true),
+  value('+1234567', true),
+  value('+431110', false),
+  value('+0123456789', false),
+  value('+99912345678', false),
+  value('+2101234567', false),
+  value('+1234567890123456', false),
+  value('', false),
+  value('+', false),
+  value('5511912345678', false),
+  value('005511912345678', false),
+  value(' +5511912345678', false),
+  value('+5511912345678 ', false),
+  value('+55 11 91234-5678', false),
+  value('+55(11)912345678', false),
+  value('+5511912345678;ext=1', false),
+  value('tel:+5511912345678', false),
+  value('++5511912345678', false),
+  value('＋5511912345678', false),
+  value('+٥٥١١٩١٢٣٤٥٦٧٨', false),
+  value('\u{2066}+5511912345678\u{2069}', false),
+  value('+5511912345678\n', false),
+  value('+55119123A5678', false),
+  value('9'.repeat(1000), false),
+];
+
+const mask = (id: string, region: string | null, ...steps: readonly (readonly [string, string])[]): AsYouTypeCase => ({ id, kind: 'asYouType', region, steps });
+
+export const maskRows: readonly AsYouTypeCase[] = [
+  mask('mask-br-mobile', 'BR', ['1', '1'], ['11', '(11)'], ['119', '(11) 9'], ['1196', '(11) 96'], ['1196123', '(11) 96123'], ['11961234', '(11) 96123-4'], ['11961234567', '(11) 96123-4567']),
+  mask('mask-br-fixed', 'BR', ['112', '(11) 2'], ['112345', '(11) 2345'], ['1123456', '(11) 2345-6'], ['1123456789', '(11) 2345-6789']),
+  mask('mask-br-too-long', 'BR', ['119612345678', '119612345678']),
+  mask('mask-us', 'US', ['2', '2'], ['201', '(201)'], ['2015', '(201) 5'], ['2015550', '(201) 555-0'], ['2015550123', '(201) 555-0123']),
+  mask('mask-us-1', 'US', ['12', '1 2'], ['12015550123', '1 (201) 555-0123']),
+  mask('mask-fr-no-zero', 'FR', ['612', '612'], ['6123', '6 12 3'], ['612345678', '6 12 34 56 78']),
+  mask('mask-fr', 'FR', ['061', '06 1'], ['0612345678', '06 12 34 56 78']),
+  mask('mask-gb', 'GB', ['07400', '07400'], ['074001', '07400 1'], ['07400123456', '07400 123456']),
+  mask('mask-gb-no-zero', 'GB', ['7400123456', '7400 123456']),
+  mask('mask-de', 'DE', ['030123', '030 123'], ['015123456789', '01512 3456789']),
+  mask('mask-ar-fixed', 'AR', ['11', '11'], ['1123', '11 23'], ['1123456789', '11 2345-6789']),
+  mask('mask-ar-mobile', 'AR', ['0111523456789', '011 15-2345-6789']),
+  mask('mask-it-fixed', 'IT', ['0212', '02 12'], ['0212345678', '02 1234 5678']),
+  mask('mask-it-mobile', 'IT', ['3123456789', '312 345 6789']),
+  mask('mask-jp', 'JP', ['0901', '090-1'], ['09012345678', '090-1234-5678']),
+  mask('mask-mx', 'MX', ['2221', '222 1'], ['2221234567', '222 123 4567']),
+  mask('mask-pt', 'PT', ['9123', '912 3'], ['912345678', '912 345 678']),
+  mask('mask-at', 'AT', ['06641', '0664 1'], ['0664123456', '0664 123456']),
+  mask('mask-sa', 'SA', ['0512', '051 2'], ['0512345678', '051 234 5678']),
+  mask('mask-ae', 'AE', ['0501', '050 1'], ['0501234567', '050 123 4567']),
+  mask('mask-in', 'IN', ['081234', '081234'], ['08123456789', '081234 56789']),
+  mask('mask-id', 'ID', ['08123', '0812-3'], ['0812345678', '0812-345-678']),
+  mask('mask-za', 'ZA', ['0711234567', '071 123 4567']),
+  mask('mask-international', 'BR', ['+', '+'], ['+3', '+3'], ['+33', '+33'], ['+336', '+33 6'], ['+33612345678', '+33 6 12 34 56 78']),
+  mask('mask-international-no-country', null, ['+5511961234567', '+55 11 96123 4567']),
+  mask('mask-no-country', null, ['11961234567', '11961234567']),
+];

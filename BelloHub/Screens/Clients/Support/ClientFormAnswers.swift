@@ -7,8 +7,8 @@ import Foundation
 
 /// What one client's record shows about her own forms (FORMS-C, D133), from the answers kept in the vault, the form
 /// versions and her links: the History and Documents lines for each answer (with her result once she reviewed it),
-/// the "Para ver" items for the answers she has not reviewed, the links still waiting, and the "What changed in your
-/// records" rows for the fields she updated from an answer. Pure.
+/// the "Para ver" items for the answers she has not reviewed, the links still waiting, and the History's changes for
+/// the fields she updated from an answer. Pure.
 enum ClientFormAnswers {
     /// One line per answer, newest first. The result (her range name, per indicator when there are several) shows
     /// only once she reviewed the answer: before that the line says "To review".
@@ -64,9 +64,8 @@ enum ClientFormAnswers {
             .sorted { ($0.at, $0.id) > ($1.at, $1.id) }
     }
 
-    /// "What changed in your records": each field she updated from an answer, what it said before → what it says
-    /// now, the latest update of a field only. Updates from an empty field read "before: empty" with the answer's
-    /// date on both sides.
+    /// The History's changes: each field she updated from an answer, what it said before and what it says now, the
+    /// latest update of a field only. An update of an empty field starts from an empty value (`RecordChangeWording`).
     static func changes(_ responses: [FormResponse]) -> [RecordChange] {
         var latest: [String: RecordChange] = [:]
         for response in responses {
@@ -77,7 +76,7 @@ enum ClientFormAnswers {
                 let change = RecordChange(
                     key: update.key, name: update.after.name,
                     from: .init(date: response.submittedAt, entry: before),
-                    to: .init(date: update.at, entry: update.after)
+                    to: .init(date: update.at, entry: update.after), isFromAnswer: true
                 )
                 if let kept = latest[update.key], kept.to.date >= update.at { continue }
                 latest[update.key] = change

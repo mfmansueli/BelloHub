@@ -13,4 +13,6 @@ struct ClientPhotosActions {
     let openPhoto: (Photo, [Photo]) -> Void
     let createPost: (PhotoPostRequest) -> Void
     let changeKind: (PhotoKind, Photo) -> Void
+    /// Gives the photos with no visit their visits.
+    let organize: () -> Void
 }

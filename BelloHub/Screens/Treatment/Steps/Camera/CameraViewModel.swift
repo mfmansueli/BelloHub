@@ -70,8 +70,8 @@ final class CameraViewModel {
 
     var isReviewing: Bool { shot != nil }
 
-    /// The last photo of this visit, beside the shutter.
-    var lastPhoto: FlowPhoto? { flow.photos.max { $0.photo.takenAt < $1.photo.takenAt } }
+    /// The last photo she added to this visit, beside the shutter: an imported one may be older than the rest.
+    var lastPhoto: FlowPhoto? { flow.photos.last }
 
     var offersZoom: Bool { zooms.contains(.close) && !matchesBefore }
 
@@ -210,7 +210,7 @@ final class CameraViewModel {
             return
         }
         flow.failure = nil
-        shot = CapturedShot(data: data)
+        shot = CapturedShot(data: data, isImported: true)
     }
 
     func retake() async {
@@ -223,7 +223,7 @@ final class CameraViewModel {
     func save() async -> Bool {
         guard let shot else { return false }
         let saved = await flow.addPhoto(
-            shot.data, kind: kind, visibility: visibility, captureSettings: shot.settings
+            shot.data, kind: kind, visibility: visibility, captureSettings: shot.settings, isImported: shot.isImported
         )
         // W41: back on the form, the tile is the result; VoiceOver hears it.
         if saved { flow.toasts.announce(TreatmentToast.photoSaved, haptic: true) }

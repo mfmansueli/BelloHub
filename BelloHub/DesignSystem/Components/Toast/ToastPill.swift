@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// The toast: one opaque pill at the top of the screen that answers what she just did, with at most one button.
+/// The toast: one opaque pill near the bottom of the screen, as wide as its words, that answers what she just did, with
+/// at most one button.
 ///
 /// A custom component because iOS 26 has no public toast, snackbar or transient banner for apps: `.alert` and
 /// `.confirmationDialog` block and need a tap, TipKit teaches instead of answering, and a local notification would
@@ -33,6 +34,8 @@ struct ToastPill: View {
     var identifierPrefix = "toast"
     var onAction: () -> Void = {}
     var onDismiss: () -> Void = {}
+    /// False for a pill that stays until what it says is fixed (a draft that did not save): no swipe moves it.
+    var canSwipeAway = true
     /// VoiceOver focus arrived on the toast (true) or left it (false).
     var onFocusChange: (Bool) -> Void = { _ in }
 
@@ -44,9 +47,8 @@ struct ToastPill: View {
     @State private var dragOffset: CGFloat = 0
 
     static let maxWidth: CGFloat = 560
-    /// The button's capsule; its touch target is still `Spacing.touchTarget`.
-    static let actionHeight: CGFloat = 32
-    /// How far up she drags before letting go dismisses it.
+    static let minHeight: CGFloat = 46
+    /// How far down she drags before letting go dismisses it.
     static let dismissDistance: CGFloat = 24
 
     private enum Element: Hashable {
@@ -58,17 +60,17 @@ struct ToastPill: View {
         layout
             .padding(.horizontal, Spacing.md)
             .padding(.vertical, Spacing.sm)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .frame(minHeight: Self.minHeight)
             .background(ToastPalette.fill, in: shape)
             .overlay { shape.strokeBorder(ToastPalette.rim, lineWidth: 1).accessibilityHidden(true) }
             .belloElevation(.e2, cornerRadius: Radius.toast)
             .frame(maxWidth: Self.maxWidth)
             .contentShape(shape)
-            // A toast with a button ignores taps on its words: a tap meant for the toolbar beneath never throws an
-            // Undo away. A swipe up dismisses any toast.
+            // A toast with a button ignores taps on its words: a tap meant for the button beneath never throws an
+            // Undo away. A swipe down dismisses any toast.
             .onTapGesture { if actionTitle == nil { onDismiss() } }
             .offset(y: dragOffset)
-            .gesture(swipeUp)
+            .gesture(swipeDown, isEnabled: canSwipeAway)
             .accessibilityElement(children: .contain)
             .onChange(of: focus) { _, element in onFocusChange(element != nil) }
     }
@@ -83,12 +85,13 @@ struct ToastPill: View {
     @ViewBuilder
     private var layout: some View {
         if actionTitle == nil {
-            beside(keeping: 0)
+            beside
         } else if typeSize.isAccessibilitySize {
             stacked
         } else {
             ViewThatFits(in: .horizontal) {
-                beside(keeping: minimumWordsWidth)
+                oneLine
+                beside
                 stacked
             }
         }
@@ -96,7 +99,7 @@ struct ToastPill: View {
 
     private var stacked: some View {
         VStack(alignment: .trailing, spacing: Spacing.sm) {
-            HStack(alignment: .top, spacing: Spacing.row) {
+            HStack(alignment: .top, spacing: Spacing.sm) {
                 ToastGlyph(glyph: glyph).id(glyph)
                 words.frame(maxWidth: .infinity, alignment: .leading)
             }
@@ -104,10 +107,26 @@ struct ToastPill: View {
         }
     }
 
-    private func beside(keeping minimum: CGFloat) -> some View {
-        HStack(spacing: Spacing.row) {
+    /// Words and button on one line, each at its own width, as drawn (14D, 14F).
+    private var oneLine: some View {
+        HStack(spacing: Spacing.sm) {
             ToastGlyph(glyph: glyph).id(glyph)
-            words.frame(minWidth: minimum, idealWidth: minimum, maxWidth: .infinity, alignment: .leading)
+            words.fixedSize(horizontal: true, vertical: false)
+            actionButton
+        }
+    }
+
+    /// The words wrap beside the button, at least as wide as the narrowest column. Both limits are the same: with only
+    /// an ideal width, short words made the row narrower than its ideal, so it fit while measured and not while placed,
+    /// and the pill, as tall as one line, cut the words of the two-line layout.
+    private var beside: some View {
+        HStack(spacing: Spacing.sm) {
+            ToastGlyph(glyph: glyph).id(glyph)
+            if actionTitle == nil {
+                words
+            } else {
+                words.frame(minWidth: minimumWordsWidth, idealWidth: minimumWordsWidth, alignment: .leading)
+            }
             actionButton
         }
     }
@@ -124,18 +143,16 @@ struct ToastPill: View {
             .accessibilityAction(.escape, onDismiss)
     }
 
-    /// A plain button with its own capsule: the 32 pt capsule inside a 44 pt target is the toast's alone, so it is
-    /// not a `BelloButtonStyle` variant. The app's primary color, so it reads as the action.
+    /// An underlined word in the words' own color, as drawn (14D, 14F), in a 44 pt target: the toast's alone, so it is
+    /// not a `BelloButtonStyle` variant.
     @ViewBuilder
     private var actionButton: some View {
         if let actionTitle {
             Button(action: onAction) {
                 Text(verbatim: actionTitle)
-                    .font(Typography.footnoteStrong)
-                    .foregroundStyle(ToastPalette.onAction)
-                    .padding(.horizontal, Spacing.row)
-                    .frame(minHeight: Self.actionHeight)
-                    .background(ToastPalette.action, in: Capsule())
+                    .font(Typography.metaStrong)
+                    .underline()
+                    .foregroundStyle(ToastPalette.ink)
                     .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                     .contentShape(Rectangle())
             }
@@ -147,11 +164,11 @@ struct ToastPill: View {
         }
     }
 
-    private var swipeUp: some Gesture {
+    private var swipeDown: some Gesture {
         DragGesture(minimumDistance: 8)
-            .onChanged { value in dragOffset = min(0, value.translation.height) }
+            .onChanged { value in dragOffset = max(0, value.translation.height) }
             .onEnded { value in
-                if value.translation.height < -Self.dismissDistance {
+                if value.translation.height > Self.dismissDistance {
                     onDismiss()
                 } else {
                     dragOffset = 0

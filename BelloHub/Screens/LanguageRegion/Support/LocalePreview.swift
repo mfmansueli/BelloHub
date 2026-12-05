@@ -15,6 +15,12 @@ struct LocalePreview: Equatable, Sendable {
         var id: String { key }
     }
 
+    /// What the samples call her: her first name, and what her messages sign with (the business name, or hers).
+    struct Names: Equatable, Sendable {
+        let first: String
+        let business: String
+    }
+
     let rows: [Row]
     /// Two quick replies (confirm, running late) filled with a sample client, in the business language.
     let messages: [String]
@@ -22,8 +28,8 @@ struct LocalePreview: Equatable, Sendable {
     let policyLines: [String]
 
     static func make(
-        draft: LanguageRegionDraft, preset: RegionPreset?, professionalName: String, timeZone: TimeZone, now: Date,
-        policy: (cancellation: CancellationPolicy, noShow: NoShowPolicy)? = nil
+        draft: LanguageRegionDraft, preset: RegionPreset?, names: Names, timeZone: TimeZone, now: Date,
+        samplePhone: String? = nil, policy: (cancellation: CancellationPolicy, noShow: NoShowPolicy)? = nil
     ) -> LocalePreview {
         let week = LanguageRegionRules.effectiveWeekConfig(draft)
         let locale = draft.localization.locale
@@ -37,17 +43,15 @@ struct LocalePreview: Equatable, Sendable {
             Row(key: "languageRegion.sets.weekStart", value: weekdayName(week.firstWeekday, locale: locale))
         ]
         if let preset {
-            let sample = "+\(preset.callingCode)" + String(repeating: "5", count: preset.nationalLengths.first ?? 9)
-            let catalog = RegionCatalog(presets: [preset])
-            let phone = PhoneFormatter(catalog: catalog).international(sample)
-            rows.append(Row(key: "languageRegion.sets.phone", value: phone))
+            rows.append(Row(key: "languageRegion.sets.phone", value: samplePhone ?? "+\(preset.callingCode)"))
             let channel = channelName(preset.messagingChannel, locale: locale)
             rows.append(Row(key: "languageRegion.sets.channel", value: channel))
             rows.append(Row(key: "languageRegion.sets.privacyLaw", value: preset.privacyFrameworkId.uppercased()))
         }
         let values = QuickReplyValues(
             name: "Ana", service: sampleService(in: draft.localization), startsAt: now.addingTimeInterval(86_400),
-            link: BookingLink(slug: BookingSlug.make(from: professionalName) ?? "maria").messageText
+            link: BookingLink(slug: BookingSlug.make(from: names.first) ?? "maria").messageText,
+            business: names.business
         )
         let messages = [BuiltInQuickReply.confirm, .late].map {
             QuickReplyRenderer.render(
@@ -56,7 +60,7 @@ struct LocalePreview: Equatable, Sendable {
             )
         }
         let policyLines = policy.map {
-            PolicyRuleText(localization: draft.localization, professionalName: professionalName)
+            PolicyRuleText(localization: draft.localization, professionalName: names.first)
                 .lines(cancellation: $0.cancellation, noShow: $0.noShow)
         } ?? []
         return LocalePreview(rows: rows, messages: messages, policyLines: policyLines)

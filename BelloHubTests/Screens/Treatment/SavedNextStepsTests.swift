@@ -10,34 +10,39 @@ import Testing
 struct SavedNextStepsTests {
     @Test("A visit with no booking offers the return only")
     func noBooking() {
-        #expect(SavedNextSteps.make(hasBooking: false, offersMarkDone: false, withReaction: false, canRemind: true)
-            == [.bookReturn])
+        #expect(SavedNextSteps.make(hasBooking: false, withReaction: false, canRemind: true) == [.bookReturn])
     }
 
-    @Test("A booked visit: aftercare first, then the return, then mark the booking done")
+    @Test("A booked visit: the return, then the aftercare")
     func booked() {
-        #expect(SavedNextSteps.make(hasBooking: true, offersMarkDone: true, withReaction: false, canRemind: true)
-            == [.sendAftercare, .bookReturn, .markDone])
+        #expect(SavedNextSteps.make(hasBooking: true, withReaction: false, canRemind: true)
+            == [.bookReturn, .sendAftercare])
     }
 
-    @Test("After a reaction: note it, a check visit, and the reminder when notifications can reach her")
+    @Test("After a reaction: note it, and the reminder when notifications can reach her; booking is offered once")
     func reaction() {
-        #expect(SavedNextSteps.make(hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: true)
-            == [.bookReturn, .logReaction, .bookCheck, .remindTomorrow])
-        #expect(SavedNextSteps.make(hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: false)
-            == [.bookReturn, .logReaction, .bookCheck])
+        #expect(SavedNextSteps.make(hasBooking: false, withReaction: true, canRemind: true)
+            == [.bookReturn, .logReaction, .remindTomorrow])
+        #expect(SavedNextSteps.make(hasBooking: false, withReaction: true, canRemind: false)
+            == [.bookReturn, .logReaction])
     }
 
-    @Test("A before and after offers the post first; after a reaction it comes last (D143j)")
+    @Test("A before and after offers the post last: what the client needs goes first (10Q)")
     func createPost() {
-        #expect(SavedNextSteps.make(
-            hasPair: true, hasBooking: true, offersMarkDone: true, withReaction: false, canRemind: true
-        ) == [.createPost, .sendAftercare, .bookReturn, .markDone])
-        #expect(SavedNextSteps.make(
-            hasPair: true, hasBooking: false, offersMarkDone: false, withReaction: true, canRemind: true
-        ) == [.bookReturn, .logReaction, .bookCheck, .remindTomorrow, .createPost])
-        #expect(!SavedNextSteps.make(
-            hasPair: false, hasBooking: true, offersMarkDone: false, withReaction: false, canRemind: true
-        ).contains(.createPost))
+        #expect(SavedNextSteps.make(hasPair: true, hasBooking: true, withReaction: false, canRemind: true)
+            == [.bookReturn, .sendAftercare, .createPost])
+        #expect(SavedNextSteps.make(hasPair: true, hasBooking: false, withReaction: true, canRemind: true)
+            == [.bookReturn, .logReaction, .remindTomorrow, .createPost])
+        #expect(!SavedNextSteps.make(hasPair: false, hasBooking: true, withReaction: false, canRemind: false)
+            .contains(.createPost))
+    }
+
+    @Test("The next step is the first that is not done, and none once all are")
+    func current() {
+        let steps = SavedNextSteps.make(hasPair: true, hasBooking: true, withReaction: false, canRemind: true)
+        #expect(SavedNextSteps.current(steps, done: []) == .bookReturn)
+        #expect(SavedNextSteps.current(steps, done: [.bookReturn]) == .sendAftercare)
+        #expect(SavedNextSteps.current(steps, done: [.sendAftercare]) == .bookReturn)
+        #expect(SavedNextSteps.current(steps, done: Set(steps)) == nil)
     }
 }

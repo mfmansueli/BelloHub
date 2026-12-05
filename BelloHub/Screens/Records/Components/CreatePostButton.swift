@@ -12,10 +12,26 @@ struct CreatePostButton: View {
     /// What VoiceOver adds after the words, so several of these on one screen are told apart ("Deep cleansing, Dec 2").
     var context: [String] = []
     let identifier: String
+    var rank = Rank.secondary
     let action: () -> Void
+
+    /// Orange beside the result it is about; a link under a grid of the record, so one orange button is enough.
+    enum Rank {
+        case primary
+        case secondary
+        case link
+    }
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
+
+    private var style: BelloButtonStyle {
+        switch rank {
+        case .primary: .belloPrimary
+        case .secondary: .belloSecondary
+        case .link: .belloLink
+        }
+    }
 
     var body: some View {
         Button(action: action) {
@@ -26,7 +42,7 @@ struct CreatePostButton: View {
                 Label { Text(title) } icon: { Image(icon: .photoStack) }
             }
         }
-        .buttonStyle(.belloSecondary)
+        .buttonStyle(style)
         .accessibilityLabel(
             Text(verbatim: SpokenLabel.join([title.resolved(in: locale)] + context, locale: locale))
         )

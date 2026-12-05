@@ -23,18 +23,26 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
         // The lazy list builds a row only once it scrolls near the screen.
         XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
-        // The correction sheet: the original stays; a new text without a reason is refused.
+        // The correction sheet: the original stays; Save waits, and the line under it says what is missing (FC-24):
+        // first a change, then, with a new text, the reason.
         app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
         XCTAssertTrue(app.element("changeConfirm.reason").exists)
+        let save = app.buttons["recordHistory.correction.saveButton"]
+        let missing = app.element("recordHistory.correction.problem")
+        XCTAssertTrue(missing.waitToExist(timeout: 5), "nothing says why Save is off")
+        XCTAssertFalse(save.isEnabled)
+        let firstLine = missing.label
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
-        app.tapButton("recordHistory.correction.saveButton")
-        XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
+        XCTAssertTrue(missing.waitToExist(timeout: 5))
+        XCTAssertNotEqual(missing.label, firstLine, "with a new text only the reason is missing")
+        XCTAssertFalse(save.isEnabled, "a locked record was savable with no reason")
 
         // A quick reason fills the reason (the prototype's chips, under the field: scrolled above the Save bar first).
         let quickReason = app.buttons["changeConfirm.reason.1"].firstMatch
         app.scrollAboveBottomBar(quickReason)
         quickReason.tap()
         XCTAssertTrue(quickReason.isSelected, "the quick reason did not fill the reason")
+        XCTAssertFalse(missing.exists, "nothing is missing any more")
         app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 
@@ -42,6 +50,33 @@ final class RecordUITests: XCTestCase {
         let corrections = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.trail.correction.'"))
         XCTAssertTrue(corrections.element(boundBy: 1).waitToExist(timeout: 10))
+    }
+
+    func testACorrectionTypedAsksBeforeAnotherFieldOrCloseDropsIt() {
+        let app = XCUIApplication.launchedOnRecordHistory()
+        let locked = XCUIApplication.lockedRecordID
+        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
+        XCTAssertTrue(app.scrollUntilExists(app.element("recordHistory.record.\(locked)")))
+        app.tapRow("recordHistory.change.\(locked)", expecting: "recordHistory.correction.form")
+        app.typeIntoNote(" Typed and not saved.", identifier: "recordHistory.correction.newValueField")
+
+        let chips = app.buttons.matching(
+            NSPredicate(format: "identifier BEGINSWITH 'recordHistory.correction.field.' AND isSelected == false")
+        )
+        // The list is above the field: it is scrolled off the top once she typed, and this one scrolls both ways.
+        app.bringIntoView(chips.firstMatch)
+        chips.firstMatch.tap()
+        let discardField = app.buttons["recordHistory.correction.discardField"].firstMatch
+        XCTAssertTrue(discardField.waitToExist(timeout: 5), "another field dropped the text without asking")
+        discardField.tap()
+        XCTAssertTrue(discardField.waitToVanish(timeout: 5))
+
+        app.typeIntoNote(" Typed again.", identifier: "recordHistory.correction.newValueField")
+        app.tapButton("changeConfirm.close")
+        let discard = app.buttons["changeConfirm.discard"].firstMatch
+        XCTAssertTrue(discard.waitToExist(timeout: 5), "Close dropped the text without asking")
+        discard.tap()
+        XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
     }
 
     func testIncidentFromTheProfileIsSaved() {
@@ -52,7 +87,7 @@ final class RecordUITests: XCTestCase {
         // Nothing is chosen for her (CLI-05): the save waits for a symptom and a severity.
         XCTAssertFalse(app.buttons["incident.saveButton"].isEnabled, "an incident with nothing chosen was savable")
         app.selectChip("incident.symptom.swelling")
-        app.selectSegment(1, in: "incident.severityPicker") // moderate
+        app.selectChip("incident.severity.moderate")
         app.tapButton("incident.saveButton")
 
         XCTAssertTrue(app.element("incident.saved").waitToExist(timeout: 10))
@@ -76,7 +111,7 @@ final class RecordUITests: XCTestCase {
         app.tapButton("incidentDetail.editButton")
         XCTAssertTrue(app.element("incidentDetail.editForm").waitToExist(timeout: 5))
         app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")
-        app.selectSegment(2, in: "incidentDetail.edit.severityPicker") // severe
+        app.selectChip("incidentDetail.edit.severity.severe")
         app.tapButton("incidentDetail.edit.saveButton")
         XCTAssertTrue(app.element("incidentDetail.what").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))

@@ -69,7 +69,7 @@ struct PauseSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) { confirmButton }
+            .safeAreaInset(edge: .bottom) { confirmButton.motionBar() }
             .onDisappear { viewModel.dismissSaveError() }
         }
         .presentationDetents([.large])

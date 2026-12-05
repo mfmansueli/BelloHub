@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "health.title",
-   "Title of screen 4.5.",
-   "Health and consents",
-   "Saúde e consentimentos",
-   "Saúde e consentimentos",
-   "Salud y consentimientos",
-   "Salud y consentimientos",
-   "Salute e consensi",
-   "Santé et consentements",
-   "Gesundheit und Einwilligungen",
-   "Sağlık ve onamlar",
-   "Kesehatan dan persetujuan",
-   "स्वास्थ्य और सहमतियाँ",
-   "الصحة والموافقات"
-  ],
-  [
    "health.private",
    "Line under the title of 4.5: only the professional sees this",
    "Private. Only you can see this.",
@@ -45,22 +29,6 @@
    "Pribadi. Hanya kamu yang dapat melihatnya.",
    "निजी। इसे सिर्फ़ आप देख सकते हैं।",
    "خاص. لا يراه سواك."
-  ],
-  [
-   "health.section.consent",
-   "Section title: the consent records the professional keeps (D55).",
-   "Consents",
-   "Consentimentos",
-   "Consentimentos",
-   "Consentimientos",
-   "Consentimientos",
-   "Consensi",
-   "Consentements",
-   "Einwilligungen",
-   "Onamlar",
-   "Persetujuan",
-   "सहमतियाँ",
-   "الموافقات"
   ],
   [
    "health.section.patchTests",
@@ -114,12 +82,12 @@
    "health.reportedBy.professional",
    "Footer of the answers: the professional filled the form, and the date",
    "Filled in by you · %@",
-   "Preenchida por você · %@",
-   "Preenchida por si · %@",
-   "Llenada por ti · %@",
-   "Rellenada por ti · %@",
-   "Compilata da te · %@",
-   "Remplie par vous · %@",
+   "Preenchido por você · %@",
+   "Preenchido por si · %@",
+   "Llenado por ti · %@",
+   "Rellenado por ti · %@",
+   "Compilato da te · %@",
+   "Rempli par vous · %@",
    "Von dir ausgefüllt · %@",
    "Sizin tarafınızdan dolduruldu · %@",
    "Diisi oleh kamu · %@",
@@ -130,12 +98,12 @@
    "health.reportedBy.professionalUndated",
    "Footer of the answers: the professional filled it, no date",
    "Filled in by you",
-   "Preenchida por você",
-   "Preenchida por si",
-   "Llenada por ti",
-   "Rellenada por ti",
-   "Compilata da te",
-   "Remplie par vous",
+   "Preenchido por você",
+   "Preenchido por si",
+   "Llenado por ti",
+   "Rellenado por ti",
+   "Compilato da te",
+   "Rempli par vous",
    "Von dir ausgefüllt",
    "Sizin tarafınızdan dolduruldu",
    "Diisi oleh kamu",
@@ -205,7 +173,7 @@
    "Em dia",
    "Al día",
    "Al día",
-   "Aggiornata",
+   "Aggiornato",
    "À jour",
    "Aktuell",
    "Güncel",
@@ -254,23 +222,23 @@
    "Venció el %@",
    "Venció el %@",
    "Scaduta il %@",
-   "Échue le %@",
+   "Depuis le %@",
    "Fällig seit %@",
    "Son tarih: %@",
-   "Jatuh tempo pada %@",
-   "%@ को देय थी",
+   "Sejak %@",
+   "%@ को होनी थी",
    "كان موعدها %@"
   ],
   [
    "health.review.undated",
    "Shown when a form has no date to count the review from",
    "This form has no date.",
-   "Esta ficha de saúde não tem data.",
-   "Esta ficha de saúde não tem data.",
-   "Esta ficha de salud no tiene fecha.",
-   "Esta ficha de salud no tiene fecha.",
-   "Questa scheda sanitaria non ha una data.",
-   "Cette fiche santé n'a pas de date.",
+   "Este formulário de saúde não tem data.",
+   "Este questionário de saúde não tem data.",
+   "Este cuestionario de salud no tiene fecha.",
+   "Este cuestionario de salud no tiene fecha.",
+   "Questo questionario salute non ha una data.",
+   "Ce questionnaire santé n’a pas de date.",
    "Dieser Fragebogen hat kein Datum.",
    "Bu formda tarih yok.",
    "Formulir ini tidak memiliki tanggal.",
@@ -345,33 +313,17 @@
    "health.minor.title",
    "Notice: the form was filled for someone under 18 (D17)",
    "Filled in for someone under 18",
-   "Preenchida para menor de 18 anos",
-   "Preenchida para menor de 18 anos",
-   "Llenada para una persona menor de 18 años",
-   "Rellenada para una persona menor de 18 años",
-   "Compilata per una persona minorenne",
-   "Remplie pour une personne de moins de 18 ans",
+   "Preenchido para menor de 18 anos",
+   "Preenchido para menor de 18 anos",
+   "Llenado para una persona menor de 18 años",
+   "Rellenado para una persona menor de 18 años",
+   "Compilato per una persona minorenne",
+   "Rempli pour une personne de moins de 18 ans",
    "Für eine Person unter 18 ausgefüllt",
    "18 yaşından küçük biri için dolduruldu",
    "Diisi untuk orang di bawah 18 tahun",
    "18 वर्ष से कम उम्र के व्यक्ति के लिए भरा गया",
    "تم ملؤها لشخص دون سن 18"
-  ],
-  [
-   "health.minor.message",
-   "Notice on 4.5 for a form filled in for a minor (D17, D55).",
-   "A parent or guardian answered. Note their consent in the Consents list.",
-   "Um responsável respondeu. Anote o consentimento dele na lista de consentimentos.",
-   "Um encarregado respondeu. Anote o consentimento dele na lista de consentimentos.",
-   "Un tutor respondió. Anota su consentimiento en la lista de consentimientos.",
-   "Un tutor respondió. Anota su consentimiento en la lista de consentimientos.",
-   "Ha risposto un genitore o tutore. Annota il suo consenso nell’elenco dei consensi.",
-   "Un parent ou tuteur a répondu. Notez son consentement dans la liste des consentements.",
-   "Ein Elternteil oder eine sorgeberechtigte Person hat geantwortet. Vermerke die Einwilligung in der Liste der Einwilligungen.",
-   "Bir ebeveyn veya veli yanıtladı. Onamını Onamlar listesine not edin.",
-   "Orang tua atau wali yang menjawab. Catat persetujuannya di daftar persetujuan.",
-   "माता-पिता या अभिभावक ने उत्तर दिया। उनकी सहमति सहमतियों की सूची में नोट करें।",
-   "أجاب أحد الوالدين أو ولي الأمر. يُرجى تدوين موافقته في قائمة الموافقات."
   ],
   [
    "health.minor.name",
@@ -452,93 +404,6 @@
    "Membuka catatan persetujuan ini.",
    "यह सहमति रिकॉर्ड खोलता है।",
    "يفتح سجل الموافقة هذا."
-  ],
-  [
-   "health.consent.empty",
-   "Empty state of the consents list.",
-   "No consent noted yet. Add what the client signed with you on paper.",
-   "Nenhum consentimento anotado ainda. Adicione o que o cliente assinou em papel com você.",
-   "Ainda sem consentimentos anotados. Adicione o que o cliente assinou em papel consigo.",
-   "Aún no hay consentimientos. Agrega lo que el cliente firmó contigo en papel.",
-   "Aún no hay consentimientos. Añade lo que el cliente firmó contigo en papel.",
-   "Nessun consenso annotato. Aggiungi ciò che il cliente ha firmato con te su carta.",
-   "Aucun consentement noté. Ajoutez ce que le client a signé avec vous sur papier.",
-   "Noch keine Einwilligung vermerkt. Halte fest, was bei dir auf Papier unterschrieben wurde.",
-   "Henüz onam yok. Müşterinin sizinle kâğıt üzerinde imzaladığı onamı ekleyin.",
-   "Belum ada persetujuan. Tambahkan apa yang ditandatangani klien bersamamu di kertas.",
-   "अभी कोई सहमति नहीं है। क्लाइंट ने आपके साथ कागज़ पर जो साइन किया, वह जोड़ें।",
-   "لا توجد موافقات بعد. يمكن إضافة ما وقّعه العميل معك على الورق."
-  ],
-  [
-   "health.patch.count",
-   "Number of patch tests in the log",
-   {
-    "one": "%lld record",
-    "other": "%lld records"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registo",
-    "other": "%lld registos"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registrazione",
-    "other": "%lld registrazioni"
-   },
-   {
-    "one": "%lld enregistrement",
-    "other": "%lld enregistrements"
-   },
-   {
-    "one": "%lld Eintrag",
-    "other": "%lld Einträge"
-   },
-   {
-    "one": "%lld kayıt",
-    "other": "%lld kayıt"
-   },
-   {
-    "other": "%lld catatan"
-   },
-   {
-    "one": "%lld रिकॉर्ड",
-    "other": "%lld रिकॉर्ड"
-   },
-   {
-    "zero": "لا سجلات",
-    "one": "سجل واحد",
-    "two": "سجلان",
-    "few": "%lld سجلات",
-    "many": "%lld سجلًا",
-    "other": "%lld سجل"
-   }
-  ],
-  [
-   "health.patch.empty",
-   "Shown when the patch test log is empty",
-   "No patch tests yet.",
-   "Nenhum teste de alergia ainda.",
-   "Ainda sem testes de alergia.",
-   "Aún no hay pruebas de alergia.",
-   "Todavía no hay pruebas de alergia.",
-   "Nessun patch test registrato.",
-   "Aucun test cutané enregistré.",
-   "Noch kein Allergietest erfasst.",
-   "Henüz alerji testi yok.",
-   "Belum ada uji alergi.",
-   "अभी कोई एलर्जी टेस्ट नहीं है।",
-   "لا توجد اختبارات حساسية بعد."
   ],
   [
    "health.patch.record",
@@ -829,22 +694,6 @@
    "ملاحظات"
   ],
   [
-   "patch.save",
-   "Primary button of the patch test sheet",
-   "Save patch test",
-   "Salvar teste de alergia",
-   "Guardar teste de alergia",
-   "Guardar prueba de alergia",
-   "Guardar prueba de alergia",
-   "Salva patch test",
-   "Enregistrer le test cutané",
-   "Allergietest speichern",
-   "Alerji testini kaydet",
-   "Simpan uji alergi",
-   "एलर्जी टेस्ट सहेजें",
-   "حفظ اختبار الحساسية"
-  ],
-  [
    "formTemplates.title",
    "Title of screen 6.14 (More > Forms, the same word as more.row.forms): the forms the professional's clients fill in. No client term in the title (C0-3), so it reads right for patients and students too.",
    "Forms",
@@ -880,13 +729,13 @@
    "formTemplates.section.questions",
    "Section title of 6.14: which health questions are on",
    "Health form questions",
-   "Perguntas da ficha de saúde",
-   "Perguntas da ficha de saúde",
-   "Preguntas de la ficha de salud",
-   "Preguntas de la ficha de salud",
-   "Domande della scheda sanitaria",
-   "Questions de la fiche santé",
-   "Fragen des Gesundheitsfragebogens",
+   "Perguntas do formulário de saúde",
+   "Perguntas do questionário de saúde",
+   "Preguntas del cuestionario de salud",
+   "Preguntas del cuestionario de salud",
+   "Domande del questionario salute",
+   "Questions du questionnaire santé",
+   "Fragen des Anamnesebogens",
    "Sağlık formu soruları",
    "Pertanyaan formulir kesehatan",
    "स्वास्थ्य फ़ॉर्म के सवाल",
@@ -976,7 +825,7 @@
    "Geänderte Fragen ergeben eine neue Version; ausgefüllte Fragebögen bleiben unverändert.",
    "Soruları değiştirmek yeni bir sürüm oluşturur; doldurulmuş formlar değişmez.",
    "Mengubah pertanyaan membuat versi baru; formulir yang sudah diisi tidak berubah.",
-   "सवाल बदलने पर नया वर्ज़न बनता है; भरे हुए फ़ॉर्म नहीं बदलते।",
+   "सवाल बदलने पर नया संस्करण बनता है; भरे हुए फ़ॉर्म नहीं बदलते।",
    "تغيير الأسئلة ينشئ إصدارًا جديدًا، ولا تتغير الاستمارات المعبأة."
   ],
   [
@@ -992,7 +841,7 @@
    "Aktuelle Version: %lld",
    "Geçerli sürüm: %lld",
    "Versi saat ini: %lld",
-   "मौजूदा वर्ज़न: %lld",
+   "मौजूदा संस्करण: %lld",
    "الإصدار الحالي: %lld"
   ],
   [
@@ -1090,61 +939,6 @@
    "Tambah persetujuan",
    "सहमति जोड़ें",
    "إضافة موافقة"
-  ],
-  [
-   "health.consent.count",
-   "Count of consent records in the section header. Plural.",
-   {
-    "one": "%lld record",
-    "other": "%lld records"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registo",
-    "other": "%lld registos"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld registro",
-    "other": "%lld registros"
-   },
-   {
-    "one": "%lld voce",
-    "other": "%lld voci"
-   },
-   {
-    "one": "%lld enregistrement",
-    "other": "%lld enregistrements"
-   },
-   {
-    "one": "%lld Eintrag",
-    "other": "%lld Einträge"
-   },
-   {
-    "one": "%lld kayıt",
-    "other": "%lld kayıt"
-   },
-   {
-    "other": "%lld catatan"
-   },
-   {
-    "one": "%lld रिकॉर्ड",
-    "other": "%lld रिकॉर्ड"
-   },
-   {
-    "zero": "لا سجلات",
-    "one": "سجل واحد",
-    "two": "سجلان",
-    "few": "%lld سجلات",
-    "many": "%lld سجلًا",
-    "other": "%lld سجل"
-   }
   ],
   [
    "health.consent.status.signed",
@@ -1257,22 +1051,6 @@
    "Catatan",
    "नोट",
    "ملاحظة"
-  ],
-  [
-   "health.consent.footnote",
-   "Footnote under the consents list (D55).",
-   "Your own log of what the client signed on paper. The app has no consent text and takes no signature.",
-   "Seu registro do que o cliente assinou em papel. O app não tem texto de consentimento nem coleta assinaturas.",
-   "O seu registo do que o cliente assinou em papel. A app não tem texto de consentimento nem recolhe assinaturas.",
-   "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas.",
-   "Tu registro de lo que el cliente firmó en papel. La app no tiene texto de consentimiento ni recoge firmas.",
-   "Il tuo registro di ciò che il cliente ha firmato su carta. L’app non ha testi di consenso e non raccoglie firme.",
-   "Votre registre de ce que le client a signé sur papier. L’app n’a aucun texte de consentement et ne recueille aucune signature.",
-   "Deine Übersicht über das, was auf Papier unterschrieben wurde. Die App hat keinen Einwilligungstext und nimmt keine Unterschrift auf.",
-   "Müşterinin kâğıt üzerinde imzaladıklarının kaydı. Uygulamada onam metni yoktur, imza da alınmaz.",
-   "Catatanmu tentang apa yang ditandatangani klien di kertas. Aplikasi tidak punya teks persetujuan dan tidak mengambil tanda tangan.",
-   "क्लाइंट ने कागज़ पर जो साइन किया, उसका आपका रिकॉर्ड। ऐप में कोई सहमति पाठ नहीं है और यह हस्ताक्षर नहीं लेता।",
-   "سجلك لما وقّعه العميل على الورق. لا يحتوي التطبيق على نص موافقة ولا يجمع توقيعات."
   ],
   [
    "consent.title.new",
@@ -1545,22 +1323,6 @@
    "Berkas ini terlalu besar (maksimal 10 MB). Foto kertasnya sudah cukup.",
    "यह फ़ाइल बहुत बड़ी है (अधिकतम 10 MB)। कागज़ की एक फ़ोटो पर्याप्त है।",
    "هذا الملف كبير جدًا (10 ميغابايت كحد أقصى). تكفي صورة للورقة."
-  ],
-  [
-   "consent.save",
-   "Primary button of the consent sheet.",
-   "Save consent",
-   "Salvar consentimento",
-   "Guardar consentimento",
-   "Guardar consentimiento",
-   "Guardar consentimiento",
-   "Salva consenso",
-   "Enregistrer le consentement",
-   "Einwilligung speichern",
-   "Onamı kaydet",
-   "Simpan persetujuan",
-   "सहमति सहेजें",
-   "حفظ الموافقة"
   ],
   [
    "consent.delete",

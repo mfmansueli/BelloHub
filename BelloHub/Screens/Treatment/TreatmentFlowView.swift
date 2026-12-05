@@ -23,13 +23,15 @@ struct TreatmentFlowView: View {
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
     @Environment(AppointmentService.self) private var appointments: AppointmentService?
     @Environment(ToastService.self) private var toasts
+    @Environment(NotificationService.self) private var notifications: NotificationService?
+    @Environment(PermissionService.self) private var permissions: PermissionService?
 
     var body: some View {
         TreatmentFlowHost(
             viewModel: TreatmentFlowViewModel(
                 request: request, repository: vault.repository, profile: profile, voice: voice,
                 structuring: structuring, photoProcessing: photoProcessing, closings: closings, options: options,
-                appointments: appointments, toasts: toasts,
+                appointments: appointments, toasts: toasts, remind: remind,
                 names: TreatmentFlowViewModel.FieldNames(
                     serviceFallback: text("treatmentFlow.serviceFallback", "Treatment"),
                     notes: text("treatmentFlow.field.notes", "Observations"),
@@ -41,6 +43,14 @@ struct TreatmentFlowView: View {
             )
         )
         .controlSize(.large)
+    }
+
+    /// The check-in reminder of a reaction, as Report a reaction sets it; nil while notifications are off.
+    private var remind: (@MainActor (UUID, UUID) async -> Void)? {
+        guard let notifications, permissions?.status(of: .notifications) == .granted else { return nil }
+        return { clientID, incidentID in
+            await notifications.remindToCheckIn(clientID: clientID, incidentID: incidentID)
+        }
     }
 
     private func text(_ key: StaticString, _ fallback: String.LocalizationValue) -> String {

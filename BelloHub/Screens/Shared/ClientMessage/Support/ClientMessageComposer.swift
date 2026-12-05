@@ -38,16 +38,16 @@ enum ClientMessageComposer {
         }
     }
 
-    /// What fills the words: the client's first name, the service (the follow-up's own, or the one of her last visit)
-    /// and her booking link when she has one.
+    /// What fills the words: the client's first name, the service (the follow-up's own, or the one of her last visit),
+    /// her booking link when she has one, and the name the message signs with.
     static func values(
         for kind: ClientMessageRequest.Kind, client: Client, lastServiceName: String?, link: String?,
-        location: BusinessLocation? = nil
+        location: BusinessLocation? = nil, business: String? = nil
     ) -> QuickReplyValues {
         let service: String? = if case .followUp(let name) = kind { name } else { lastServiceName }
         return QuickReplyValues(
             name: client.firstName, service: service, startsAt: nil, link: link,
-            address: BusinessLocationFormat.messageBlock(location)
+            address: BusinessLocationFormat.messageBlock(location), business: business
         )
     }
 

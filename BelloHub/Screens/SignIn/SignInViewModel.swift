@@ -20,7 +20,7 @@ final class SignInViewModel {
     var region: RegionPreset
     private(set) var code = ""
     private(set) var isWorking = false
-    private(set) var phoneProblem: PhoneNormalizer.Failure?
+    private(set) var phoneProblem: PhoneFailureReason?
     private(set) var authError: AuthError?
     private(set) var sentAt: Date?
     private(set) var e164: String?
@@ -37,12 +37,13 @@ final class SignInViewModel {
         session: SessionService,
         catalog: RegionCatalog,
         initialRegion: RegionPreset,
+        phones: any PhoneParsing = JSPhoneEngine.shared,
         now: @escaping @Sendable () -> Date = { Date() },
         toasts: ToastService? = nil,
         onSignedIn: @escaping @MainActor () async -> Void
     ) {
         self.session = session
-        self.normalizer = PhoneNormalizer(catalog: catalog)
+        self.normalizer = PhoneNormalizer(phones: phones)
         self.regions = catalog.presetsForPicker
         self.region = initialRegion
         self.now = now
@@ -69,7 +70,7 @@ final class SignInViewModel {
         guard !isWorking else { return }
         phoneProblem = nil
         authError = nil
-        switch normalizer.normalize(phoneInput, defaultRegion: region) {
+        switch normalizer.normalize(phoneInput, country: region.code) {
         case .failure(let failure):
             phoneProblem = failure
         case .success(let number):

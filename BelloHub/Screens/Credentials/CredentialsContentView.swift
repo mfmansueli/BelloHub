@@ -130,7 +130,7 @@ struct CredentialsContentView: View {
                 ? LocalizedStringResource("credentials.show.on") : LocalizedStringResource("credentials.show.off"))
                 .resolved(in: locale),
             isOn: Binding(get: { viewModel.showsOnPage }, set: { viewModel.setShowsOnPage($0) }),
-            identifier: "credentials.showToggle", icon: .globe, insetsContent: false
+            identifier: "credentials.showToggle", tile: IconTile(icon: .globe, area: .rest), insetsContent: false
         )
         .frame(minHeight: 64)
         .listRowBackground(Palette.surface)
@@ -154,7 +154,7 @@ struct CredentialsContentView: View {
                 Button { editor = .edit(credential) } label: {
                     CredentialRow(credential: credential, details: viewModel.details(of: credential))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(credential) }
@@ -164,9 +164,8 @@ struct CredentialsContentView: View {
                 .confirmationRow(credential.id)
                 .accessibilityHint(Text("credentials.row.hint"))
             }
-            if viewModel.hasLoaded { addRow }
         } header: {
-            SectionHeader("credentials.section.yours", placement: .inline)
+            SectionHeader("credentials.section.yours", trailing: addTrailing, placement: .inline)
         }
     }
 
@@ -177,14 +176,9 @@ struct CredentialsContentView: View {
         ) { pendingDeletion = credential }
     }
 
-    private var addRow: some View {
-        Button { editor = .add } label: {
-            AddRowLabel(title: "credentials.add")
-        }
-        .buttonStyle(.plain)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier("credentials.addButton")
+    private var addTrailing: SectionHeader.Trailing {
+        guard viewModel.hasLoaded else { return .none }
+        return .add(identifier: "credentials.addButton", hint: Text("credentials.add")) { editor = .add }
     }
 
     // MARK: - Registration

@@ -50,6 +50,21 @@ struct ClientMessageViewModelTests {
         #expect(rig.model.hasNumber && rig.model.canOpen)
     }
 
+    @Test("Her own reply signs with the name of her business, never with the raw word")
+    func signsWithBusiness() async throws {
+        let rig = try await makeRig()
+        let own = QuickReply(
+            id: BuiltInQuickReply.comeBack.id, builtInKey: "comeBack", title: "Come back soon",
+            text: "Hi {name}!\n{business}", position: 5, updatedAt: TestClock.now
+        )
+        try await rig.world.bookingSetup.saveQuickReply(own)
+
+        await rig.model.loadAsync()
+
+        let name = try #require(rig.world.profile.profile?.publicName)
+        #expect(!name.isEmpty && rig.model.draft == "Hi Ana!\n\(name)")
+    }
+
     @Test("Opening sends what she wrote, not the prepared text, and logs only the kind")
     func opensTheEditedText() async throws {
         let rig = try await makeRig()

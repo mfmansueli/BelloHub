@@ -15,6 +15,20 @@ struct FormReviewRulesTests {
         { formID, version in forms.first { $0.formID == formID && $0.version == version } }
     }
 
+    // MARK: - An answer left out
+
+    @Test func anOlderAnswerWhoseVersionIsMissingIsNotSaidWhileANewerOneIsCompared() {
+        let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
+        let newer = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-60))
+        let older = makeAnswer(earlierAnswers, version: 3, submittedAt: formsNow.addingTimeInterval(-120))
+        let version = versions([form])
+        #expect(!FormReviewRules.skipsMissingVersion(
+            of: current, compared: newer, among: [older, newer], version: version
+        ))
+        #expect(FormReviewRules.skipsMissingVersion(of: current, compared: nil, among: [older], version: version))
+        #expect(!FormReviewRules.skipsMissingVersion(of: current, compared: nil, among: [], version: version))
+    }
+
     // MARK: - Previous compatible answer
 
     @Test func comparesWithTheNewestEarlierAnswerOfTheSameClientAndForm() {
@@ -25,6 +39,26 @@ struct FormReviewRulesTests {
             of: current, form: form, among: [older, current, newer], version: versions([form])
         )
         #expect(found?.response.id == newer.id)
+    }
+
+    @Test("Compare with offers every earlier answer that can be compared, the newest first")
+    func comparableAnswers() {
+        let current = makeAnswer(reviewedAnswers, submittedAt: formsNow)
+        let older = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-200))
+        let newer = makeAnswer(earlierAnswers, submittedAt: formsNow.addingTimeInterval(-100))
+        let missing = makeAnswer(earlierAnswers, version: 7, submittedAt: formsNow.addingTimeInterval(-50))
+        let found = FormReviewRules.comparable(
+            with: current, form: makeSkinForm(), among: [older, current, missing, newer],
+            version: versions([makeSkinForm()])
+        )
+        #expect(found.map(\.response.id) == [newer.id, older.id])
+    }
+
+    @Test("The next answer is the newest that waits, never this one")
+    func nextAnswer() {
+        let first = makeAnswer(reviewedAnswers), second = makeAnswer(earlierAnswers, clientID: makeID(501))
+        #expect(FormReviewRules.next(after: first.id, among: [first, second])?.id == second.id)
+        #expect(FormReviewRules.next(after: first.id, among: [first]) == nil)
     }
 
     @Test func neverComparesWithAnotherClientAnotherFormOrALaterAnswer() {
@@ -48,6 +82,9 @@ struct FormReviewRulesTests {
             of: current, form: makeSkinFormV2(), among: [missing, kept], version: versions([form, makeSkinFormV2()])
         )
         #expect(found?.response.id == kept.id)
+        #expect(FormReviewRules.skipsMissingVersion(
+            of: current, compared: kept, among: [missing, kept], version: versions([form, makeSkinFormV2()])
+        ))
         #expect(found?.form.version == 1)
     }
 

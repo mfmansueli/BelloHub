@@ -31,11 +31,15 @@ final class TreatmentFlowUITests: XCTestCase {
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
-        XCTAssertTrue(app.element("visitForm.autosave").label.isEmpty == false)
+        // D172: the bar says who it is for; a save that worked leaves no fixed line and no Try again.
+        XCTAssertTrue(app.buttons["visitForm.navClient"].exists, "the client is not in the bar")
+        XCTAssertFalse(app.element("visitForm.autosave").exists, "a save that worked says nothing in the form")
 
         // Then the note, the next visit, and Finalize.
         app.typeNotes("Skin a little sensitive around the cheeks.")
+        app.openVisitRow("return")
         let sixWeeks = app.buttons["treatmentFlow.next.weeks.6"]
+        XCTAssertTrue(sixWeeks.waitToExist(timeout: 5), "the return did not open")
         app.scrollAboveBottomBar(sixWeeks)
         sixWeeks.tap()
         app.tapButton("treatmentFlow.form.saveButton")
@@ -43,6 +47,7 @@ final class TreatmentFlowUITests: XCTestCase {
         // Visit registered: until when it can be edited, the next steps, the summary with Open, and Done.
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         XCTAssertTrue(app.element("treatmentFlow.saved.lock").exists)
+        app.openSavedSummary()
         let summaryNotes = app.element("treatmentFlow.saved.summary.notes")
         app.scrollAboveBottomBar(summaryNotes)
         XCTAssertTrue(summaryNotes.label.contains("sensitive"))
@@ -133,6 +138,7 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
+        app.openSavedSummary()
         let summaryPhotos = app.element("treatmentFlow.saved.summary.photos")
         app.scrollAboveBottomBar(summaryPhotos)
         XCTAssertTrue(summaryPhotos.label.contains("1"), "the summary does not count the photo: \(summaryPhotos.label)")
@@ -185,23 +191,66 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "Close did not go back to the form")
     }
 
-    /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note, a check visit and
-    /// a reminder; Log a reaction opens the Incident sheet for this visit.
+    /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note and a reminder; Log
+    /// a reaction opens the Incident sheet for this visit.
     func testAReactionOffersItsNextSteps() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
         app.typeNotes("Redness on the left cheek.")
+        app.openVisitRow("result")
         let reaction = app.buttons["treatmentFlow.form.result.reaction"]
+        XCTAssertTrue(reaction.waitToExist(timeout: 5), "how it went did not open")
         app.scrollAboveBottomBar(reaction)
         reaction.tap()
+        // What happened, how strong it was and the follow up are short rows right there, each opening its own list
+        // (D163, R8; board 15).
+        let severityRow = app.element("visitForm.reaction.severityRow")
+        XCTAssertTrue(severityRow.waitToExist(timeout: 5), "no severity row")
+        app.scrollAboveBottomBar(severityRow)
+        severityRow.tap()
+        let mild = app.buttons["visitForm.reaction.severity.mild"]
+        XCTAssertTrue(mild.waitToExist(timeout: 5), "the severity list did not open")
+        app.scrollAboveBottomBar(mild)
+        mild.tap()
+        XCTAssertTrue(app.element("visitForm.reaction.followUpRow").waitToExist(timeout: 5), "no follow up row")
         app.tapButton("treatmentFlow.form.saveButton")
 
         let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
         XCTAssertTrue(logReaction.waitToExist(timeout: 15))
-        XCTAssertTrue(app.buttons["treatmentFlow.saved.bookCheck"].exists)
-        app.bringIntoView(logReaction)
-        logReaction.tap()
-        XCTAssertTrue(app.element("incident.form").waitToExist(timeout: 10), "the reaction note did not open")
+        XCTAssertTrue(app.buttons["treatmentFlow.next.bookButton"].exists, "booking is offered, once")
+        // Choosing how strong it was already logged the reaction, so its step shows as done and is not offered again.
+        XCTAssertFalse(logReaction.isEnabled, "the reaction chosen in the form was not logged")
+    }
+
+    /// D163, R1, R2 and R5: one field is open at a time, its answer shows on the line, and the count moves.
+    func testOneFieldIsOpenAndTheCountMoves() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        let next = app.buttons["visitForm.nextField"]
+        XCTAssertTrue(next.waitToExist(timeout: 10), "no Next")
+        app.openVisitRow("result")
+        let good = app.buttons["treatmentFlow.form.result.good"]
+        XCTAssertTrue(good.waitToExist(timeout: 5), "how it went did not open")
+        app.scrollAboveBottomBar(good)
+        let before = next.label
+        good.tap()
+        XCTAssertTrue(good.isSelected)
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { next.label != before }, "the count did not move")
+        app.openVisitRow("return")
+        XCTAssertTrue(app.buttons["treatmentFlow.next.weeks.6"].waitToExist(timeout: 5), "the return did not open")
+        XCTAssertTrue(good.waitToVanish(timeout: 5), "two fields are open")
+    }
+
+    /// D163, R9: with no service chosen the form asks for it first.
+    func testTheServiceIsChosenFirst() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "clientWithHealth", "-uiRoute", "treatmentFlow", "-uiTreatmentFlow", "-uiAskService"
+        ])
+        XCTAssertTrue(app.buttons["visitForm.service.0"].waitToExist(timeout: 30), "the service is not asked")
+        XCTAssertFalse(app.buttons["treatmentFlow.form.saveButton"].exists)
+        app.tapButton("visitForm.service.0")
+        XCTAssertTrue(app.buttons["treatmentFlow.form.saveButton"].waitToExist(timeout: 5), "no fields")
+        XCTAssertTrue(app.buttons["visitForm.servicePicker"].exists)
     }
 
     func testVoicePathUsesWhatSheKeepsAfterTheReview() {
@@ -230,6 +279,37 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
+    }
+
+    /// D172: editing a record already finalized has only Save changes in the bar, and the bar at the top says who it
+    /// is for with her allergy (the boards' Marina, allergic to fragrance, with a visit finalized ten minutes ago).
+    func testAFinalizedRecordHasOnlySaveChangesAndTheAllergyInTheBar() {
+        let app = XCUIApplication.launchedOnBoardClient("Marina", words: "today")
+        let visit = app.element("clientRecord.visit.\(XCUIApplication.BoardSeed.todayRecord)")
+        XCTAssertTrue(app.scrollUntilExists(visit), "no visit of today on the record")
+        app.bringIntoView(visit)
+        visit.tap()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10), "the visit did not open")
+        app.scrollToAndTap("visitDetail.completeButton")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 20), "the form did not open")
+
+        XCTAssertTrue(app.buttons["treatmentFlow.form.saveButton"].waitToExist(timeout: 10), "no Save changes")
+        XCTAssertFalse(app.buttons["visitForm.nextField"].exists, "a finalized record still has Next")
+        XCTAssertFalse(app.element("visitForm.filledCount").exists, "a finalized record still has the count")
+        let client = app.buttons["visitForm.navClient"]
+        XCTAssertTrue(client.waitToExist(timeout: 5), "the client is not in the bar")
+        XCTAssertTrue(client.label.contains("Marina"), "the bar does not name her: \(client.label)")
+        XCTAssertTrue(client.label.contains("Fragrância"), "the bar does not say her allergy: \(client.label)")
+    }
+
+    /// D172: a save that worked shows "Draft saved at …" for a moment under the bar (held here by -uiToastHold).
+    func testASaveShowsThePillUnderTheBar() {
+        let app = XCUIApplication.launchedOnTreatmentFlow(toastHold: true)
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.typeNotes("Calm skin.")
+        let pill = app.staticTexts["visitForm.savedPill.message.done"]
+        XCTAssertTrue(pill.waitToExist(timeout: 10), "no saved pill")
+        XCTAssertTrue(pill.label.contains("Draft saved"), "the pill says: \(pill.label)")
     }
 
     // MARK: - Helpers

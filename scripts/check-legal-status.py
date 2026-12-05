@@ -90,12 +90,22 @@ LEGAL_REQUIRED = {
     ("terms-dpa", "ar"): r"ولا نحتفظ بها ولا نستخدمها إلا لتقديم الخدمة",
 }
 # Phrases a style rule of scripts/check-strings.py would flag but that are correct in a legal text.
+# The published versions keep the older word for the health form; each text's next version says the LANG-33 word, and
+# then its line here goes.
 LEGAL_EXEMPT = {
-    "pt-PT": [r"\bsalvo se\b"],  # "salvo se a lei o exigir": the legal "unless", not the pt-BR "saved"
+    "pt-BR": [r"(?i)\bfichas? de saúde\b"],
+    # "salvo se a lei o exigir": the legal "unless", not the pt-BR "saved".
+    "pt-PT": [r"\bsalvo se\b", r"(?i)\bfichas? de saúde\b"],
     # Version 2026-12 is published, so its words stay; the next version says "porfolio" (LANG-30).
-    "es": [r"\bportafolio\b"],
+    "es": [r"\bportafolio\b", r"(?i)\bfichas? de salud\b"],
+    "es-MX": [r"(?i)\bfichas? de salud\b"],
+    "it": [r"(?i)\bsched[ae] sanitari[ae]\b"],
+    "fr": [r"(?i)\bfiches? santé\b"],
+    "de": [r"(?i)\bgesundheitsb[oö]gen"],
     # The accessibility statement 2026-11 was written before LANG-31; its next version says सेटिंग.
     "hi": [r"सेटिंग्स"],
+    # دولة: in law a State, not the country of a phone number (LANG-40).
+    "ar": [r"النموذج الصحي|نموذجك الصحي|النماذج الصحية", r"[وبل]?(ال|لل)?دولة"],
 }
 OPERATOR_JSON = os.path.join(ROOT, "Config", "Legal", "operator.json")
 OPERATOR_SWIFT = os.path.join(ROOT, "BelloHub", "Models", "Legal", "LegalOperator.swift")

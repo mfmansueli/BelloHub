@@ -12,6 +12,7 @@ struct QuickRepliesContentView: View {
     @State private var viewModel: QuickRepliesViewModel
     @State private var editor: QuickReplyEditorMode?
     @State private var pendingDeletion: QuickReply?
+    @Environment(\.locale) private var locale
 
     init(service: BookingSetupService, profile: ProfessionalProfile?, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: QuickRepliesViewModel(service: service, profile: profile, toasts: toasts))
@@ -37,6 +38,8 @@ struct QuickRepliesContentView: View {
     private var notices: [Notice] {
         [viewModel.saveErrorMessage.map(Notice.save), viewModel.errorMessage.map(Notice.load)].compactMap { $0 }
     }
+
+    private var noteText: String { LocalizedStringResource("quickReplies.note").resolved(in: locale) }
 
     @ViewBuilder
     private func notice(_ notice: Notice) -> some View {
@@ -71,7 +74,7 @@ struct QuickRepliesContentView: View {
                 }
                 ForEach(viewModel.replies) { reply in
                     Button { editor = .edit(reply) } label: { QuickReplyRow(reply: reply) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .listRowBackground(Palette.surface)
                         .listRowInsets(rowInsets)
                         .accessibilityHint(Text("quickReplies.row.hint"))
@@ -82,16 +85,12 @@ struct QuickRepliesContentView: View {
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(reply) }
                         .contextMenu { deleteAction(reply, place: .menu) }
                 }
-                if viewModel.hasLoaded && viewModel.errorMessage == nil {
-                    Button { editor = .add } label: { AddRowLabel(title: "quickReplies.new") }
-                        .buttonStyle(.plain)
-                        .listRowBackground(Palette.surface)
-                        .listRowInsets(rowInsets)
-                        .accessibilityIdentifier("quickReplies.newButton")
-                }
+            } header: {
+                SectionHeader("quickReplies.section.yours", trailing: addTrailing, placement: .inline)
             }
             Section {
-                FooterNote(text: "quickReplies.note", icon: .info)
+                // "Words like {name}": the same word she reads in her messages, in her language.
+                FooterNote(Text(verbatim: QuickReplyWords.shown(noteText, in: locale)), icon: .info)
                     .listRowBackground(Color.clear)
                     .listRowInsets(EdgeInsets())
             }
@@ -104,9 +103,14 @@ struct QuickRepliesContentView: View {
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .belloSheet(item: $editor) { mode in
-            QuickReplyEditorSheet(mode: mode, viewModel: viewModel)
+            QuickReplyEditorSheet(mode: mode, viewModel: viewModel, locale: locale)
         }
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row) { reply in Task { await viewModel.delete(reply) } }
+    }
+
+    private var addTrailing: SectionHeader.Trailing {
+        guard viewModel.hasLoaded, viewModel.errorMessage == nil else { return .none }
+        return .add(identifier: "quickReplies.newButton", hint: Text("quickReplies.new")) { editor = .add }
     }
 
     @ViewBuilder

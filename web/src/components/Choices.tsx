@@ -4,20 +4,27 @@ import type { ComponentChildren, JSX } from 'preact';
 
 import { Icon } from './Icon';
 
+/** The card that holds the options of one question. Inside a question's own card it draws no second one. */
+export function OptionList({ children }: { children: ComponentChildren }): JSX.Element {
+  return <div class="options">{children}</div>;
+}
+
 interface OptionProps {
   readonly type: 'radio' | 'checkbox';
   readonly name: string;
   readonly value: string;
   readonly checked: boolean;
   readonly onChange: (checked: boolean) => void;
-  readonly title: string;
+  /** A radio whose answer may be taken back: choosing the chosen one again clears it (a native radio cannot). */
+  readonly onClear?: () => void;
+  readonly title: ComponentChildren;
   readonly detail?: string;
   readonly price?: string | undefined;
   readonly testId?: string;
 }
 
-/** A card that is a radio or a checkbox: a service, an add-on, a reason. */
-export function Option({ type, name, value, checked, onChange, title, detail, price, testId }: OptionProps): JSX.Element {
+/** One row of a list with a check (D163): a radio or a checkbox that is a service, an add-on, an answer. */
+export function Option({ type, name, value, checked, onChange, onClear, title, detail, price, testId }: OptionProps): JSX.Element {
   return (
     <label class="option">
       <input
@@ -26,18 +33,22 @@ export function Option({ type, name, value, checked, onChange, title, detail, pr
         value={value}
         checked={checked}
         data-testid={testId}
+        onClick={() => {
+          // A radio becomes chosen before its click: chosen already here means she chose it again.
+          if (checked && type === 'radio') onClear?.();
+        }}
         onChange={(event) => {
           onChange(event.currentTarget.checked);
         }}
       />
-      <span class="mark" aria-hidden="true">
-        {type === 'checkbox' ? <Icon name="check" /> : null}
-      </span>
       <span class="body">
         <b>{title}</b>
         {detail === undefined ? null : <span>{detail}</span>}
       </span>
       {price === undefined || price === '' ? null : <span class="price">{price}</span>}
+      <span class="mark" aria-hidden="true">
+        <Icon name="check" />
+      </span>
     </label>
   );
 }

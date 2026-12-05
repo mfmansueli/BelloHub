@@ -13,13 +13,22 @@ enum RecoveryWordsPresentation {
     struct Cell: Equatable, Identifiable, Sendable {
         let position: Int
         let text: String
+        let isMasked: Bool
         var id: Int { position }
+
+        /// What VoiceOver reads: "Word 1, hidden" while it is masked (the dots say nothing aloud), the number and the
+        /// word once it is revealed.
+        func spokenText(in locale: Locale) -> String {
+            guard isMasked else { return SpokenLabel.join(["\(position)", text], locale: locale) }
+            return LocalizedStringResource("recoveryKey.word.hidden", defaultValue: "Word \(position), hidden")
+                .resolved(in: locale)
+        }
     }
 
     /// Twelve cells, masked when there is no phrase.
     static func cells(_ phrase: RecoveryPhrase?) -> [Cell] {
         (1...RecoveryPhrase.wordCount).map { position in
-            Cell(position: position, text: phrase.map { $0.words[position - 1] } ?? mask)
+            Cell(position: position, text: phrase.map { $0.words[position - 1] } ?? mask, isMasked: phrase == nil)
         }
     }
 

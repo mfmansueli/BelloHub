@@ -85,7 +85,7 @@ final class MotionUITests: XCTestCase {
         )
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), "the inbox did not sync")
-        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
         XCTAssertTrue(app.element("bookingRequest.client").waitToExist(timeout: 8))
         app.tapButton("bookingRequest.acceptButton")
         XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "no outcome")
@@ -107,7 +107,7 @@ final class MotionUITests: XCTestCase {
         XCTAssertTrue(app.element("home.next").waitToExist(timeout: 10), "the next visit is not on Home")
         app.scrollToAndTap(prefix: "home.reachOut.open")
         XCTAssertTrue(app.element("followUps.screen").waitToExist(timeout: 8), "the queue did not open")
-        app.tapButton("followUps.filter.birthdays")
+        app.chooseFollowUps(.birthdays)
         let reasons = app.elements(prefix: "followUps.reason.birthday:")
         XCTAssertTrue(reasons.firstMatch.waitToExist(timeout: 8), "no birthday in the queue")
         let before = reasons.count

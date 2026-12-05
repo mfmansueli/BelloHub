@@ -512,22 +512,6 @@
    "رجوع"
   ],
   [
-   "clientRecord.history.checkins",
-   "Header in the client's History (FT-10): the check-ins the client sent after visits and that were kept.",
-   "Check-ins",
-   "Check-ins",
-   "Notícias depois dos atendimentos",
-   "Check-ins",
-   "Respuestas tras las visitas",
-   "Check-in",
-   "Nouvelles après les visites",
-   "Rückmeldungen",
-   "Durum bildirimleri",
-   "Kabar setelah kunjungan",
-   "हालचाल",
-   "الردود بعد الزيارات"
-  ],
-  [
    "export.csv.endedOn",
    "Export all, treatment_plans.csv column header: the day the plan ended; empty while it runs.",
    "End date",

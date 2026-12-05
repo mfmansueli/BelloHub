@@ -18,6 +18,8 @@ struct PatchTestRow: View {
     var body: some View {
         Button(action: action) {
             ListRowContent(title: Text(verbatim: patchTest.product), accessories: [.chevron]) {
+                IconTile(icon: .drop, area: .forms)
+            } details: {
                 Text(spoken: detail, locale: locale)
             } badges: {
                 chip
@@ -26,7 +28,7 @@ struct PatchTestRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("health.patch.openHint"))
         .accessibilityIdentifier(identifier)

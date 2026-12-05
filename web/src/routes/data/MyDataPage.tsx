@@ -4,27 +4,35 @@
 // professional can find her record. The page never offers to delete the professional's records itself.
 
 import type { JSX } from 'preact';
-import { useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 
 import { api } from '../../api/client';
 import { ApiError } from '../../api/errors';
-import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
+import type { FormContext, InboxKey } from '../../api/types';
+import { useFormHistory } from '../../app/formHistory';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { SealError } from '../../crypto/envelope';
+import { KeptEnvelope } from '../../crypto/keptEnvelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
 import { ErrorNotice, Notice } from '../../components/Feedback';
-import { PhoneField, TextArea, TextField } from '../../components/Field';
+import { TextArea, TextField } from '../../components/Field';
 import { Icon, type IconName } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { LeaveSheet } from '../../components/LeaveSheet';
 import { LegalDocumentView } from '../../components/Legal';
+import { PhoneField } from '../../components/phone/PhoneField';
 import { Sheet } from '../../components/Sheet';
 import { MessagePro } from '../../components/MessagePro';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
-import { normalizePhone, phoneRegion } from '../../lib/phone';
+import { focusFirstInvalid } from '../../lib/focusInvalid';
+import { checkCurrentPhone } from '../../lib/phone/checkPhone';
+import { toPhoneCountry } from '../../lib/phone/countries';
+import { emptyPhone } from '../../lib/phone/entry';
+import { phoneErrorText } from '../../lib/phone/errorText';
 
 export function MyDataPage({ token }: { token: string }): JSX.Element {
   return (
@@ -60,11 +68,39 @@ function keepSent(sent: ReadonlySet<Request>): void {
   }
 }
 
+/** The request sheet is one step: the browser's Back leaves it. */
+const sameRequest = (): boolean => true;
+
 function MyData({ token, context }: { token: string; context: FormContext }): JSX.Element {
   const { t } = useI18n();
   const pro = context.professional;
   const [open, setOpen] = useState<Request | null>(null);
   const [sent, setSent] = useState<ReadonlySet<Request>>(sentOnThisEntry);
+  // Something is written in the request that was not sent: leaving asks first (app/formHistory.ts).
+  const [written, setWritten] = useState(false);
+  const steps = useFormHistory({
+    first: 'request',
+    same: sameRequest,
+    hasAnswers: written,
+    onLeave: () => {
+      setWritten(false);
+      setOpen(null);
+    },
+  });
+  // The trail of the sheet writes its own entries, so what was sent is written again on each one this page shows. In the
+  // same task as the trail's own layout effect, so a reload right after finds it.
+  useLayoutEffect(() => {
+    if (sent.size === 0) return;
+    const path = window.location.pathname;
+    const keep = (): void => {
+      if (window.location.pathname === path) keepSent(sent);
+    };
+    keep();
+    window.addEventListener('popstate', keep);
+    return () => {
+      window.removeEventListener('popstate', keep);
+    };
+  }, [sent, written]);
   useDocumentTitle(t('cl7.title'));
 
   const rows: readonly { icon: IconName; title: string; sub: string }[] = [
@@ -78,7 +114,14 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
     { icon: 'image', title: t('cl7.photos'), sub: t('cl7.photosSub', { name: pro.firstName }) },
   ];
 
+  const close = (): void => {
+    setOpen(null);
+    setWritten(false);
+    steps.finish();
+  };
+
   return (
+    <>
     <Screen top={<header class="topbar"><ProHeader professional={pro} /></header>}>
       <div>
         <Title>{t('cl7.title')}</Title>
@@ -136,16 +179,17 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
           kind={open}
           token={token}
           context={context}
-          onClose={() => { setOpen(null); }}
+          onWritten={setWritten}
+          onClose={close}
           onSent={() => {
-            const next = new Set([...sent, open]);
-            setSent(next);
-            keepSent(next);
-            setOpen(null);
+            setSent(new Set([...sent, open]));
+            close();
           }}
         />
       )}
     </Screen>
+    <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />
+    </>
   );
 }
 
@@ -153,46 +197,59 @@ interface SheetProps {
   readonly kind: Request;
   readonly token: string;
   readonly context: FormContext;
+  readonly onWritten: (written: boolean) => void;
   readonly onClose: () => void;
   readonly onSent: () => void;
 }
 
-function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JSX.Element {
-  const { t } = useI18n();
+function RequestSheet({ kind, token, context, onWritten, onClose, onSent }: SheetProps): JSX.Element {
+  const { t, locale } = useI18n();
   const pro = context.professional;
   const [name, setName] = useState('');
-  const [country, setCountry] = useState(pro.regionCode);
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(emptyPhone(toPhoneCountry(pro.regionCode)));
   const [note, setNote] = useState('');
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
-  const envelope = useRef<SealedEnvelope | null>(null);
+  const kept = useRef(new KeptEnvelope()).current;
+  const sending = useRef(false);
+  // What is on the screen now, read again after the number was checked.
+  const screen = useRef({ phone, name, note });
+  screen.current = { phone, name, note };
   // The key the request is sealed to: the page's, or her new one after a rotation (WEB-09).
   const inboxKey = useRef<InboxKey | null>(context.inboxKey);
 
-  const submit = async (): Promise<void> => {
+  const written = name.trim() !== '' || phone.text.trim() !== '' || note.trim() !== '';
+  useLayoutEffect(() => {
+    onWritten(written);
+  }, [written]);
+
+  const send = async (): Promise<void> => {
     const next: { name?: string; phone?: string } = {};
-    if (name.trim().length < 2) next.name = t('cl4.err.name');
-    const normalized = normalizePhone(phone, phoneRegion(country));
-    if (!normalized.ok) next.phone = t('bk5.err.phone');
+    const checked = await checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: null }));
+    const now = screen.current;
+    if (now.name.trim().length < 2) next.name = t('cl4.err.name');
+    if (!checked.ok) next.phone = phoneErrorText(t, locale, checked, now.phone.country);
     setErrors(next);
-    if (Object.keys(next).length > 0 || !normalized.ok) return;
-    setBusy(true);
+    if (Object.keys(next).length > 0) focusFirstInvalid();
+    if (Object.keys(next).length > 0 || !checked.ok) return;
     setFailure(null);
     setSealFailed(false);
     try {
-      const trimmed = note.trim();
+      const trimmed = now.note.trim();
+      const request = { request: kind, name: now.name.trim(), phone: checked.e164, ...(trimmed === '' ? {} : { note: trimmed }) };
+      // What is asked, not how it is typed: a number only written another way is the same request.
+      const content = JSON.stringify(request);
       await sealAndSend({
         token,
         kind: 'datarequest',
-        payload: () => ({ schema: 1 as const, request: kind, name: name.trim(), phone: normalized.e164, ...(trimmed === '' ? {} : { note: trimmed }), submittedAt: new Date().toISOString() }),
+        payload: () => ({ schema: 1 as const, ...request, submittedAt: new Date().toISOString() }),
         inboxKey: inboxKey.current,
-        sealed: envelope.current,
+        sealed: kept.of(content),
         freshKey: () => currentInboxKey(pro.slug),
         keep: (sealed, key) => {
-          envelope.current = sealed;
+          kept.keep(content, sealed);
           inboxKey.current = key;
         },
       });
@@ -201,9 +258,17 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
       // A seal that cannot be made, or her key changed and her page does not name the new one yet.
       if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
       else setFailure(error instanceof ApiError ? error : new ApiError('network'));
-    } finally {
-      setBusy(false);
     }
+  };
+
+  const submit = (): void => {
+    if (sending.current) return;
+    sending.current = true;
+    setBusy(true);
+    void send().finally(() => {
+      sending.current = false;
+      setBusy(false);
+    });
   };
 
   return (
@@ -213,13 +278,13 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
-          void submit();
+          submit();
         }}
       >
         <p class="lead">{kind === 'delete' ? t('cl7.form.text.delete', { name: pro.firstName }) : t('cl7.form.text.copy', { name: pro.firstName })}</p>
-        <TextField label={t('cl7.form.name')} value={name} onInput={(value) => { envelope.current = null; setName(value); }} sensitive error={errors.name} testId="request-name" />
-        <PhoneField label={t('cl7.form.phone')} countryLabel={t('bk5.phoneCountry')} country={country} input={phone} defaultCountry={pro.regionCode} error={errors.phone} testId="request-phone" onChange={(c, p) => { envelope.current = null; setCountry(c); setPhone(p); }} />
-        <TextArea label={t('cl7.form.note')} optional value={note} onInput={(value) => { envelope.current = null; setNote(value); }} sensitive maxLength={500} rows={3} testId="request-note" />
+        <TextField label={t('cl7.form.name')} value={name} onInput={setName} sensitive error={errors.name} testId="request-name" />
+        <PhoneField label={t('cl7.form.phone')} value={phone} onChange={setPhone} suggested={pro.regionCode} error={errors.phone} testId="request-phone" />
+        <TextArea label={t('cl7.form.note')} optional value={note} onInput={setNote} sensitive maxLength={500} rows={3} testId="request-note" />
         {sealFailed ? (
         <div class="stack-sm">
           <Notice kind="warning" icon="alert" live="assertive">{t('cl4.err.key', { name: pro.firstName })}</Notice>

@@ -5,31 +5,31 @@
 
 import CoreGraphics
 
-/// Plan fits on one page at the default text size (owner, 2026-11-29): between the navigation bar and the tab bar
-/// (about 675 pt on an iPhone 17, 510 pt on a 375 x 667 SE), and in the paywall sheet (about 708 pt and 577 pt, with a
-/// headline and a notice in place of the hero). The page's measured height sets its `Density`; each step tightens it
-/// without dropping anything App Review 3.1.2 asks for (the billing paragraph, Restore, Terms, Privacy) or the price
-/// and period of each tile. Larger text sizes simply scroll. Pure, so the rule is tested without a device.
+/// Plan fits on one page at the default text size (owner, 2026-11-29; canvas v4, D178): between the navigation bar
+/// and the tab bar (about 675 pt on an iPhone 17, 510 pt on a 375 x 667 SE), and in the paywall sheet (about 708 pt
+/// and 577 pt). The page's measured height sets its `Density`; each step makes the hero and the gaps smaller without
+/// dropping a benefit, a price, the purchase button or the links App Review 3.1.2 asks for (Restore, Terms, Privacy).
+/// The small billing paragraph sits last and may need a scroll. Larger text sizes simply scroll. Pure, so the rule is
+/// tested without a device.
 enum PlanLayout {
     enum Density: Equatable {
         /// The page as designed.
         case regular
-        /// The paywall on an iPhone 17: no eyebrow, a smaller title, a compact notice, closer sections.
+        /// A shorter page (the paywall sheet on an iPhone 17): a smaller hero and closer sections.
         case compact
-        /// A small iPhone (the SE): also no "Both include everything" line, no paywall message under its headline
-        /// (the headline already says it), smaller included lines and prices, and the closest sections.
+        /// A small iPhone (the SE): the smallest hero and the closest sections.
         case tight
     }
 
-    /// The visible height (between the bars, measured on the scroll view) under which a mode is compact.
+    /// The visible height (between the bars, measured on the scroll view) under which a page is compact.
     static func compactHeight(for mode: PlanViewModel.Mode) -> CGFloat {
         switch mode {
-        case .plan: 620
+        case .plan: 700
         case .paywall: 760
         }
     }
 
-    /// The visible height under which a mode is tight.
+    /// The visible height under which a page is tight.
     static func tightHeight(for mode: PlanViewModel.Mode) -> CGFloat {
         switch mode {
         case .plan: 620
@@ -45,94 +45,64 @@ enum PlanLayout {
         return .regular
     }
 
-    // MARK: - What shows
+    // MARK: - Fitting words
 
-    /// "★ Bello Hub Pro" above the hero's title: only at full size, and not when the title already is the plan's name
-    /// (an active plan).
-    static func showsEyebrow(_ density: Density, state: SubscriptionState) -> Bool {
-        if case .active = state { return false }
-        return density == .regular
-    }
-
-    /// How far a tile's price may shrink to stay on one line: a price split inside the number reads as two numbers
+    /// How far a row's price may shrink to stay on one line: a price split inside the number reads as two numbers
     /// ("₺3.499,|99" on an SE at the default size, "Rp169.|000" at xxxLarge; SNAP-1).
     static let priceMinimumScale: CGFloat = 0.7
 
-    /// How far the yearly tile's saving tab may shrink before it would be cut ("Économisez 17 %" at xxxLarge).
-    static let badgeMinimumScale: CGFloat = 0.75
-
-    /// "Both include everything" under the tiles.
-    static func showsSameFeaturesLine(_ density: Density) -> Bool {
-        density != .tight
-    }
-
-    /// The paywall's message under its headline, which already says what happened.
-    static func showsPaywallMessage(_ density: Density) -> Bool {
-        density != .tight
-    }
-
     // MARK: - Sizes
+
+    /// The hero's height: the aurora, the icon, the wordmark and the door's line.
+    static func heroHeight(_ density: Density) -> CGFloat {
+        switch density {
+        case .regular: 186
+        case .compact: 160
+        case .tight: 132
+        }
+    }
+
+    /// The brand icon in the hero.
+    static func iconSize(_ density: Density) -> CGFloat {
+        switch density {
+        case .regular: 88
+        case .compact: 72
+        case .tight: 56
+        }
+    }
 
     /// The space between the screen's sections.
     static func sectionSpacing(_ density: Density) -> CGFloat {
         switch density {
         case .regular: Spacing.md
-        case .compact: Spacing.sm
-        case .tight: Spacing.xs
+        case .compact: Spacing.row
+        case .tight: Spacing.sm
         }
     }
 
-    /// The space between the lines of what is included.
-    static func featureSpacing(_ density: Density) -> CGFloat {
-        density == .regular ? Spacing.xs : Spacing.xxs
-    }
-
-    /// The included lines' size.
-    static func featureFont(_ density: Density) -> TypographyToken {
-        switch density {
-        case .regular: Typography.callout
-        case .compact: Typography.meta
-        case .tight: Typography.footnote
-        }
-    }
-
-    /// The hero's inset; at the accessibility text sizes the tight one, so the title keeps the width.
-    static func heroPadding(_ density: Density, accessibilitySize: Bool = false) -> CGFloat {
-        if accessibilitySize { return Spacing.row }
-        return switch density {
-        case .regular: Spacing.lg
-        case .compact: Spacing.md
-        case .tight: Spacing.row
-        }
+    /// The space between the benefit lines.
+    static func benefitSpacing(_ density: Density) -> CGFloat {
+        density == .regular ? Spacing.row : Spacing.sm
     }
 
     /// Above the first section.
     static func topPadding(_ density: Density) -> CGFloat {
-        density == .regular ? Spacing.sm : Spacing.xs
+        density == .regular ? Spacing.sm : 0
     }
 
     /// Between the purchase button and the small print.
     static func actionSpacing(_ density: Density) -> CGFloat {
-        switch density {
-        case .regular: Spacing.row
-        case .compact: Spacing.sm
-        case .tight: Spacing.xs
-        }
+        density == .regular ? Spacing.sm : Spacing.xs
     }
 
-    /// Below the words of a period tile.
-    static func tileVerticalPadding(_ density: Density) -> CGFloat {
-        density == .regular ? Spacing.row : Spacing.sm
+    /// Above and below the words of a plan row.
+    static func rowVerticalPadding(_ density: Density) -> CGFloat {
+        density == .tight ? Spacing.sm : Spacing.row
     }
 
-    /// A period tile's price.
-    static func priceFont(_ density: Density) -> TypographyToken {
-        density == .tight ? Typography.bodyStrong : Typography.emphasis
-    }
-
-    /// The hero's status and the paywall's headline. At the accessibility text sizes always the smaller serif: the
-    /// larger one left French "d'abonnement" no room on an SE at accessibility3 and it broke inside the word (SNAP-1).
-    static func titleFont(_ density: Density, accessibilitySize: Bool = false) -> TypographyToken {
-        density == .regular && !accessibilitySize ? Typography.title : Typography.subtitle
+    /// The headline, the same for every door. At the accessibility text sizes always the smaller serif, so a long
+    /// word keeps the width (SNAP-1).
+    static func headlineFont(_ density: Density, accessibilitySize: Bool = false) -> TypographyToken {
+        density == .regular && !accessibilitySize ? Typography.subtitle : Typography.barName
     }
 }

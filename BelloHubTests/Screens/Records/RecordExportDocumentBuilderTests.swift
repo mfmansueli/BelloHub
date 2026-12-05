@@ -91,6 +91,29 @@ struct RecordExportDocumentBuilderTests {
         #expect(document.sections.last?.items.count == 1)
     }
 
+    @Test("Her own fields read as in the app: yes and no in words, a number with its unit, on the visit and the client")
+    func ownFields() {
+        var client = makeClient()
+        client.fieldEntries = [RecordFieldEntry(key: "s", name: "Smokes", kind: .yesNo, value: RecordFieldEntry.no)]
+        var record = makeRecord(clientID: client.id)
+        record.addOns = ["LED mask"]
+        record.fieldEntries = [
+            RecordFieldEntry(key: "p", name: "Patch done", kind: .yesNo, value: RecordFieldEntry.yes),
+            RecordFieldEntry(key: "c", name: "Curl", kind: .number, value: "2.5", unit: "mm")
+        ]
+        let source = RecordExportSource(
+            client: client, records: [record], corrections: [], incidents: [], photos: [], consents: []
+        )
+        var options = ExportOptions()
+        options.audience = .healthProfessional
+        let content = RecordExportSelector.content(
+            from: source, options: options, now: TestClock.now, calendar: calendar
+        )
+        let lines = texts(builder().document(for: content, photoData: [:]))
+        #expect(lines.contains { $0.hasSuffix(": LED mask") })
+        #expect(lines.contains("Smokes: No") && lines.contains("Patch done: Yes") && lines.contains("Curl: 2.5 mm"))
+    }
+
     @Test("A photo without image data is left out instead of leaving an empty slot")
     func photoWithoutData() {
         let photo = makePhoto(kind: .after, visibility: .shareWithClient)

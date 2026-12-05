@@ -57,7 +57,7 @@ struct TimeZoneSection: View {
             value: label(selection)
         ) {
             ForEach(options, id: \.self) { identifier in
-                Text(verbatim: label(identifier)).tag(identifier)
+                Text(spoken: label(identifier), locale: locale).tag(identifier)
             }
         }
         .padding(.horizontal, Spacing.md)

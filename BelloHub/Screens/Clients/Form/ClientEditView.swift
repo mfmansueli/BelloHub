@@ -28,6 +28,8 @@ struct ClientEditView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
+    @Environment(FormLinkService.self) private var formLinks: FormLinkService?
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     private let vault: VaultService
     private let toasts: ToastService?
     private let clientID: UUID
@@ -37,7 +39,7 @@ struct ClientEditView: View {
     ///   - outbound: the booking server's queue, so a saved online-booking switch says whether it went out.
     init(
         clientID: UUID, vault: VaultService, profile: ProfileService, registrar: any ClientRegistering,
-        regions: RegionCatalog, toasts: ToastService? = nil, outbound: OutboundQueue? = nil,
+        toasts: ToastService? = nil, outbound: OutboundQueue? = nil,
         onFinish: @escaping (ClientFormViewModel.Finish) -> Void,
         onOpenExisting: @escaping (UUID) -> Void, onMerged: @escaping () -> Void,
         onDeleted: @escaping () -> Void = {}
@@ -47,7 +49,7 @@ struct ClientEditView: View {
             networkWaits = { outbound.waitsForNetwork }
         }
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile, regions: regions,
+            mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile,
             toasts: toasts, networkWaits: networkWaits
         ))
         self.toasts = toasts
@@ -62,7 +64,7 @@ struct ClientEditView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
@@ -78,19 +80,21 @@ struct ClientEditView: View {
                         )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { viewModel.save() }
+                    ToolbarConfirmButton { viewModel.save() }
                         .disabled(!viewModel.canSave)
                         .accessibilityIdentifier("clientEdit.saveButton")
-                        .keyboardShortcut(.defaultAction)
                 }
             }
             // The success haptic of a save comes with its toast (ClientFormFeedback), so none is played here.
             .task { await viewModel.load() }
             .belloSheet(isPresented: $showsMerge) {
-                ClientMergeSheet(keptID: clientID, vault: vault, profile: profile, toasts: toasts, onMerged: {
+                ClientMergeSheet(
+                    keptID: clientID, vault: vault, profile: profile, toasts: toasts, formLinks: formLinks,
+                    formResponses: formResponses
+                ) {
                     showsMerge = false
                     onMerged()
-                })
+                }
             }
             .recordSheet(item: $recordSheet)
             .alert(Text("clientForm.error.title"), isPresented: errorShown) {
@@ -153,6 +157,7 @@ struct ClientEditView: View {
                     birthday: Binding(get: { viewModel.draft.birthday }, set: { viewModel.draft.birthday = $0 }),
                     problem: viewModel.birthdayProblem, currentYear: viewModel.currentYear
                 )
+                .revealed(as: .birthday, by: viewModel)
                 ClientTagPicker(
                     tags: viewModel.tags, selected: viewModel.draft.tagIDs, idPrefix: "clientEdit",
                     onToggle: viewModel.toggleTag, onCreate: createTag, onDeleted: viewModel.tagDeleted
@@ -164,6 +169,7 @@ struct ClientEditView: View {
             .padding(.vertical, Spacing.md)
         }
         .scrollDismissesKeyboard(.interactively)
+        .revealsFirstIssue(of: viewModel)
         .accessibilityIdentifier("clientEdit.form")
     }
 
@@ -171,15 +177,15 @@ struct ClientEditView: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if viewModel.original?.isArchived == true {
                 ActionRow(
-                    icon: .box, title: Text(restoreTitle), subtitle: Text("clientEdit.restore.subtitle"),
-                    tone: .sage, showsChevron: false, identifier: "clientEdit.restoreRow",
-                    action: { viewModel.setArchived(false) }
+                    icon: .box, area: .clients, title: Text(spoken: restoreTitle, locale: locale),
+                    subtitle: Text("clientEdit.restore.subtitle"), showsChevron: false,
+                    identifier: "clientEdit.restoreRow", action: { viewModel.setArchived(false) }
                 )
             } else {
                 ActionRow(
-                    icon: .box, title: Text(archiveRowTitle), subtitle: Text("clientEdit.archive.subtitle"),
-                    tone: .peach, showsChevron: false, identifier: "clientEdit.archiveRow",
-                    action: { confirmsArchive = true }
+                    icon: .box, area: .clients, title: Text(spoken: archiveRowTitle, locale: locale),
+                    subtitle: Text("clientEdit.archive.subtitle"), showsChevron: false,
+                    identifier: "clientEdit.archiveRow", action: { confirmsArchive = true }
                 )
                 .anchoredConfirmation(archiveTitle, isPresented: $confirmsArchive) {
                     Button { viewModel.setArchived(true) } label: { Text("clientEdit.archive.confirm") }
@@ -190,12 +196,13 @@ struct ClientEditView: View {
                 }
             }
             ActionRow(
-                icon: .clients, title: "clientEdit.merge.title", subtitle: Text("clientEdit.merge.subtitle"),
-                tone: .rose, identifier: "clientEdit.mergeRow", action: { showsMerge = true }
+                icon: .clients, area: .clients, title: "clientEdit.merge.title",
+                subtitle: Text("clientEdit.merge.subtitle"), identifier: "clientEdit.mergeRow",
+                action: { showsMerge = true }
             )
             ActionRow(
-                icon: .share, title: "clientEdit.exportData.title", subtitle: Text("clientEdit.exportData.subtitle"),
-                tone: .peach, identifier: "clientEdit.exportDataRow",
+                icon: .share, area: .clients, title: "clientEdit.exportData.title",
+                subtitle: Text("clientEdit.exportData.subtitle"), identifier: "clientEdit.exportDataRow",
                 action: { recordSheet = .exportRecord(clientID: clientID) }
             )
             ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName) { _ in onDeleted() }
@@ -209,8 +216,8 @@ struct ClientEditView: View {
     }
 
     /// "Edit client", with the word she chose for the people she serves.
-    private var title: LocalizedStringResource {
-        LocalizedStringResource("clientEdit.title", defaultValue: "Edit \(term)").localized(in: locale)
+    private var title: String {
+        LocalizedStringResource("clientEdit.title", defaultValue: "Edit \(term)").barTitle(in: locale)
     }
 
     private var archiveRowTitle: LocalizedStringResource {
@@ -259,7 +266,7 @@ struct ClientEditView: View {
         NavigationStack {
             ClientEditView(
                 clientID: world.seeded.ana, vault: world.vault, profile: world.profile, registrar: world.registration,
-                regions: world.regions, onFinish: { _ in }, onOpenExisting: { _ in }, onMerged: {}
+                onFinish: { _ in }, onOpenExisting: { _ in }, onMerged: {}
             )
         }
     }

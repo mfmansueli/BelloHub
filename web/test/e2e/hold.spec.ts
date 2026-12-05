@@ -40,7 +40,7 @@ test.describe('a slow booking loses nothing (no countdown)', () => {
     await expect(page.getByTestId('code')).toBeVisible();
     await page.clock.fastForward(ELEVEN_MINUTES);
     // Meanwhile another client books exactly that time.
-    await mock.seed({ slug, startsInMinutes: (Date.parse(chosen) - Date.now()) / 60_000, serviceId: 'brazilian', name: 'Someone Else', phone: '+5511900000123' });
+    await mock.seed({ slug, startsInMinutes: (Date.parse(chosen) - Date.now()) / 60_000, serviceId: 'brazilian', name: 'Someone Else', phone: '+555532211234' });
     await verify(page);
     await confirmFirstVisit(page);
 

@@ -169,7 +169,7 @@ struct DayTimelineView: View {
                         foreground: Palette.neutralText
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("calendar.block.\(id.uuidString)")
             }
         }

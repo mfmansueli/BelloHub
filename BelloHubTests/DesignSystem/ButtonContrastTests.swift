@@ -27,6 +27,7 @@ struct ButtonContrastTests {
         pair("destructive: coralText on glass over a card", Palette.coralText, on: Palette.surface),
         pair("destructive confirmation: onDestructive on destructiveFill", Palette.onDestructive,
              on: Palette.destructiveFill),
+        pair("attention: amberText on the amber tint", Palette.amberText, on: Palette.amberBg),
         pair("on hero: hero ink on the solid hero button", HeroPalette.ink, on: HeroPalette.raised),
         pair("on hero: hero ink on dark glass over the hero", HeroPalette.ink, on: HeroPalette.gradientStart)
     ]

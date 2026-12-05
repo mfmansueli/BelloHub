@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "forms.intro",
-   "Mais › Forms: the one line under the title (the title can't say that a form is made once and reused)",
-   "Create once, send to any client.",
-   "Crie uma vez e envie para qualquer cliente.",
-   "Crie uma vez e envie a qualquer cliente.",
-   "Créalo una vez y envíalo a cualquier cliente.",
-   "Créalo una vez y envíalo a cualquier cliente.",
-   "Crealo una volta e invialo a qualsiasi cliente.",
-   "Créez-le une fois, envoyez-le à n’importe quel client.",
-   "Einmal erstellen, beliebig oft senden.",
-   "Bir kez oluşturun, her müşteriye gönderin.",
-   "Buat sekali, kirim ke klien mana pun.",
-   "एक बार बनाएँ, किसी भी क्लाइंट को भेजें।",
-   "يُنشأ مرة واحدة ويُرسل إلى أي عميل."
-  ],
-  [
    "forms.section.yours",
    "Section header: the forms she made",
    "Your forms",
@@ -118,27 +102,11 @@
    "بالنقاط"
   ],
   [
-   "forms.row.withoutPoints",
-   "Template row subtitle part after the questions count, joined with \" · \": the form adds up no points",
-   "no points",
-   "sem pontos",
-   "sem pontos",
-   "sin puntos",
-   "sin puntos",
-   "senza punti",
-   "sans points",
-   "ohne Punkte",
-   "puansız",
-   "tanpa poin",
-   "बिना अंकों के",
-   "بلا نقاط"
-  ],
-  [
    "forms.row.responses",
    "Row subtitle part: filled-in forms received from clients for this form",
    {
-    "one": "%lld response",
-    "other": "%lld responses"
+    "one": "%lld answer",
+    "other": "%lld answers"
    },
    {
     "one": "%lld resposta",
@@ -180,29 +148,13 @@
     "other": "%lld जवाब"
    },
    {
-    "zero": "لا ردود",
-    "one": "رد واحد",
-    "two": "ردّان",
-    "few": "%lld ردود",
-    "many": "%lld ردًّا",
-    "other": "%lld رد"
+    "zero": "لا إجابات",
+    "one": "إجابة واحدة",
+    "two": "إجابتان",
+    "few": "%lld إجابات",
+    "many": "%lld إجابة",
+    "other": "%lld إجابة"
    }
-  ],
-  [
-   "forms.row.noResponses",
-   "Row subtitle part: no client has filled it in yet",
-   "No responses yet",
-   "Nenhuma resposta ainda",
-   "Ainda sem respostas",
-   "Aún no hay respuestas",
-   "Aún no hay respuestas",
-   "Ancora nessuna risposta",
-   "Aucune réponse pour l’instant",
-   "Noch keine Antworten",
-   "Henüz yanıt yok",
-   "Belum ada jawaban",
-   "अभी कोई जवाब नहीं",
-   "لا ردود بعد"
   ],
   [
    "forms.create",
@@ -219,54 +171,6 @@
    "Buat formulir",
    "फ़ॉर्म बनाएँ",
    "إنشاء نموذج"
-  ],
-  [
-   "forms.create.hint",
-   "Subtitle of the Create form row",
-   "From a template or from scratch",
-   "De um modelo ou do zero",
-   "A partir de um modelo ou do zero",
-   "Desde una plantilla o desde cero",
-   "Desde una plantilla o desde cero",
-   "Da un modello o da zero",
-   "À partir d’un modèle ou de zéro",
-   "Aus einer Vorlage oder leer",
-   "Şablondan veya sıfırdan",
-   "Dari templat atau dari awal",
-   "टेम्पलेट से या शुरू से",
-   "من قالب أو من البداية"
-  ],
-  [
-   "forms.empty.title",
-   "Your forms, empty state title (the templates are listed below, so say \"of your own\")",
-   "No forms of your own yet",
-   "Nenhum formulário seu ainda",
-   "Ainda não tem formulários seus",
-   "Aún no tienes formularios propios",
-   "Aún no tienes formularios propios",
-   "Non hai ancora moduli tuoi",
-   "Aucun formulaire personnel pour l’instant",
-   "Noch keine eigenen Formulare",
-   "Henüz kendi formunuz yok",
-   "Belum ada formulir buatanmu",
-   "अभी आपका अपना कोई फ़ॉर्म नहीं है",
-   "لا توجد نماذج خاصة بك بعد"
-  ],
-  [
-   "forms.empty.body",
-   "Your forms, empty state: one short line with the way out",
-   "Create one or use a template.",
-   "Crie um ou use um modelo.",
-   "Crie um ou use um modelo.",
-   "Crea uno o usa una plantilla.",
-   "Crea uno o usa una plantilla.",
-   "Creane uno o usa un modello.",
-   "Créez-en un ou utilisez un modèle.",
-   "Erstelle eins oder nutze eine Vorlage.",
-   "Bir tane oluşturun veya şablon kullanın.",
-   "Buat satu atau pakai templat.",
-   "नया बनाएँ या कोई टेम्पलेट इस्तेमाल करें।",
-   "يمكن إنشاء نموذج أو استخدام قالب."
   ],
   [
    "forms.section.templates",
@@ -352,13 +256,13 @@
    "forms.health.title",
    "Row: the health form (free); glossary term \"health form\", same as clientRecord.documents.healthForm",
    "Health form",
-   "Ficha de saúde",
-   "Ficha de saúde",
-   "Ficha de salud",
-   "Ficha de salud",
-   "Scheda sanitaria",
-   "Fiche santé",
-   "Gesundheitsfragebogen",
+   "Formulário de saúde",
+   "Questionário de saúde",
+   "Cuestionario de salud",
+   "Cuestionario de salud",
+   "Questionario salute",
+   "Questionnaire santé",
+   "Anamnesebogen",
    "Sağlık formu",
    "Formulir kesehatan",
    "स्वास्थ्य फ़ॉर्म",
@@ -377,24 +281,24 @@
    "Version %lld",
    "sürüm %lld",
    "versi %lld",
-   "वर्ज़न %lld",
+   "संस्करण %lld",
    "الإصدار %lld"
   ],
   [
    "forms.footer.send",
    "Footer at the end of Forms: where sending starts. \"Send form\" is the button label in the client record (FORMS-B); keep the two the same",
-   "To send a form, open a client's record and tap Send form.",
-   "Para enviar, abra a ficha do cliente e toque em Enviar formulário.",
-   "Para enviar um formulário, abra a ficha do cliente e toque em Enviar formulário.",
-   "Para enviar un formulario, abre la ficha del cliente y toca Enviar formulario.",
-   "Para enviar un formulario, abre la ficha del cliente y toca Enviar formulario.",
-   "Per inviare un modulo, apri la scheda del cliente e tocca Invia modulo.",
-   "Pour envoyer un formulaire, ouvrez le dossier du client et touchez Envoyer un formulaire.",
-   "Zum Senden öffne die Akte der Person und tippe auf Formular senden.",
-   "Form göndermek için müşteri dosyasını açın ve Form gönder düğmesine dokunun.",
-   "Untuk mengirim formulir, buka berkas klien lalu ketuk Kirim formulir.",
-   "फ़ॉर्म भेजने के लिए क्लाइंट का रिकॉर्ड खोलें और फ़ॉर्म भेजें पर टैप करें।",
-   "لإرسال نموذج، يُرجى فتح سجل العميل والنقر على إرسال نموذج."
+   "To send a form, tap Send form on its page or in a client's record.",
+   "Para enviar, toque em Enviar formulário na página dele ou na ficha do cliente.",
+   "Para enviar um formulário, toque em Enviar formulário na página dele ou na ficha do cliente.",
+   "Para enviar un formulario, toca Enviar formulario en su página o en la ficha del cliente.",
+   "Para enviar un formulario, toca Enviar formulario en su página o en la ficha del cliente.",
+   "Per inviare un modulo, tocca Invia modulo nella sua pagina o nella scheda del cliente.",
+   "Pour envoyer un formulaire, touchez Envoyer un formulaire sur sa page ou dans le dossier du client.",
+   "Zum Senden tippe auf der Seite des Formulars oder in der Akte der Person auf Formular senden.",
+   "Form göndermek için formun sayfasında veya müşteri dosyasında Form gönder düğmesine dokunun.",
+   "Untuk mengirim formulir, ketuk Kirim formulir di halamannya atau di berkas klien.",
+   "फ़ॉर्म भेजने के लिए उसके पेज पर या क्लाइंट के रिकॉर्ड में फ़ॉर्म भेजें पर टैप करें।",
+   "لإرسال نموذج، يُرجى النقر على إرسال نموذج في صفحته أو في سجل العميل."
   ],
   [
    "forms.pro.badge",
@@ -479,18 +383,18 @@
   [
    "formBuilder.title",
    "Navigation title of the form builder; keep it one word",
-   "Form",
-   "Formulário",
-   "Formulário",
-   "Formulario",
-   "Formulario",
-   "Modulo",
-   "Formulaire",
-   "Formular",
-   "Form",
-   "Formulir",
-   "फ़ॉर्म",
-   "النموذج"
+   "Build form",
+   "Montar",
+   "Montar",
+   "Armar formulario",
+   "Preparar formulario",
+   "Prepara modulo",
+   "Composer le formulaire",
+   "Formular gestalten",
+   "Form hazırla",
+   "Susun formulir",
+   "फ़ॉर्म बनाएँ",
+   "إعداد النموذج"
   ],
   [
    "formBuilder.field.title",
@@ -573,36 +477,36 @@
    "مطلوب"
   ],
   [
-   "formBuilder.question.optional",
-   "Question row subtitle part",
-   "Optional",
-   "Opcional",
-   "Opcional",
-   "Opcional",
-   "Opcional",
-   "Facoltativa",
-   "Facultative",
-   "Optional",
-   "İsteğe bağlı",
-   "Opsional",
-   "वैकल्पिक",
-   "اختياري"
+   "formBuilder.question.requiredPart",
+   "Question row subtitle part, after the type (\"One choice · required · with points\"), small letters (pt: feminine, agrees with pergunta)",
+   "required",
+   "necessária",
+   "obrigatória",
+   "obligatoria",
+   "obligatoria",
+   "obbligatoria",
+   "obligatoire",
+   "Pflicht",
+   "zorunlu",
+   "wajib",
+   "ज़रूरी",
+   "مطلوب"
   ],
   [
    "formBuilder.question.counts",
-   "Question row subtitle part: one of its answers adds points (one indicator only)",
-   "adds points",
-   "soma pontos",
-   "soma pontos",
-   "suma puntos",
-   "suma puntos",
-   "assegna punti",
-   "rapporte des points",
-   "gibt Punkte",
-   "puan ekler",
-   "menambah poin",
-   "अंक जोड़ता है",
-   "يضيف نقاطًا"
+   "Question row subtitle part: its answers add points (one indicator only). Short: after the type and \"required\" in one line",
+   "with points",
+   "com pontos",
+   "com pontos",
+   "con puntos",
+   "con puntos",
+   "con punti",
+   "avec points",
+   "mit Punkten",
+   "puanlı",
+   "dengan poin",
+   "अंकों के साथ",
+   "بالنقاط"
   ],
   [
    "formBuilder.question.countsIn",
@@ -621,22 +525,6 @@
    "يضيف إلى %@"
   ],
   [
-   "formBuilder.question.number",
-   "Question row title: number and text, e.g. \"1. How has…\"",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@",
-   "%1$lld. %2$@"
-  ],
-  [
    "formBuilder.addQuestion",
    "Last row of Questions",
    "Add question",
@@ -651,22 +539,6 @@
    "Tambah pertanyaan",
    "सवाल जोड़ें",
    "إضافة سؤال"
-  ],
-  [
-   "formBuilder.section.points",
-   "Section header: scoring (prototype word; glossary: points)",
-   "Result by points",
-   "Resultado por pontos",
-   "Resultado por pontos",
-   "Resultado por puntos",
-   "Resultado por puntos",
-   "Risultato a punti",
-   "Résultat par points",
-   "Ergebnis nach Punkten",
-   "Puana göre sonuç",
-   "Hasil berdasarkan poin",
-   "अंकों से नतीजा",
-   "النتيجة بالنقاط"
   ],
   [
    "formBuilder.points.toggle",
@@ -701,22 +573,6 @@
    "قيمة لكل إجابة ونطاقات للنتيجة. لا يراها سواك."
   ],
   [
-   "formBuilder.indicator.upTo",
-   "Indicator row subtitle part: the most the answers can add up to today; pts = points, abbreviated",
-   "up to %lld pts",
-   "até %lld pts",
-   "até %lld pts",
-   "hasta %lld pts",
-   "hasta %lld pts",
-   "fino a %lld punti",
-   "jusqu’à %lld pts",
-   "bis %lld Pkt.",
-   "en fazla %lld puan",
-   "maks. %lld poin",
-   "अधिकतम %lld अंक",
-   "النقاط: حتى %lld"
-  ],
-  [
    "formBuilder.addIndicator",
    "Last row of the indicators (glossary: indicator = indicador)",
    "Add indicator",
@@ -731,86 +587,6 @@
    "Tambah indikator",
    "इंडिकेटर जोड़ें",
    "إضافة مؤشر"
-  ],
-  [
-   "formBuilder.section.version",
-   "Section header",
-   "Version",
-   "Versão",
-   "Versão",
-   "Versión",
-   "Versión",
-   "Versione",
-   "Version",
-   "Version",
-   "Sürüm",
-   "Versi",
-   "वर्ज़न",
-   "الإصدار"
-  ],
-  [
-   "formBuilder.version.current",
-   "Version card title; same words as formTemplates.version",
-   "Current version: %lld",
-   "Versão atual: %lld",
-   "Versão atual: %lld",
-   "Versión actual: %lld",
-   "Versión actual: %lld",
-   "Versione attuale: %lld",
-   "Version actuelle : %lld",
-   "Aktuelle Version: %lld",
-   "Geçerli sürüm: %lld",
-   "Versi saat ini: %lld",
-   "मौजूदा वर्ज़न: %lld",
-   "الإصدار الحالي: %lld"
-  ],
-  [
-   "formBuilder.version.note",
-   "Version card body. A version is locked once a link was sent for it (D131); before that she edits in place",
-   "Once sent, changes make a new version. Answers already in stay as they are.",
-   "Depois de enviado, as mudanças criam uma nova versão. As respostas recebidas não mudam.",
-   "Depois de enviado, as alterações criam uma nova versão. As respostas já recebidas não mudam.",
-   "Después de enviarlo, cada cambio crea una versión nueva. Las respuestas recibidas no cambian.",
-   "Después de enviarlo, cada cambio crea una versión nueva. Las respuestas recibidas no cambian.",
-   "Dopo l’invio, ogni modifica crea una nuova versione. Le risposte già ricevute restano com’erano.",
-   "Une fois le formulaire envoyé, chaque modification crée une nouvelle version. Les réponses reçues ne changent pas.",
-   "Nach dem Senden ergibt jede Änderung eine neue Version. Erhaltene Antworten bleiben unverändert.",
-   "Gönderildikten sonra her değişiklik yeni bir sürüm oluşturur. Gelen yanıtlar değişmez.",
-   "Setelah dikirim, perubahan membuat versi baru. Jawaban yang sudah masuk tidak berubah.",
-   "भेजने के बाद हर बदलाव से नया वर्ज़न बनता है। आ चुके जवाब नहीं बदलते।",
-   "بعد الإرسال، يُنشئ أي تغيير إصدارًا جديدًا، ولا تتغير الردود الواردة."
-  ],
-  [
-   "formBuilder.version.next",
-   "Shown before saving when the save will create the next version",
-   "Saving makes version %lld. Answers already in stay as they are.",
-   "Ao salvar, vira a versão %lld. As respostas recebidas não mudam.",
-   "Ao guardar, cria a versão %lld. As respostas já recebidas não mudam.",
-   "Al guardar, se crea la versión %lld. Las respuestas recibidas no cambian.",
-   "Al guardar, se crea la versión %lld. Las respuestas recibidas no cambian.",
-   "Salvando crei la versione %lld. Le risposte già ricevute restano com’erano.",
-   "L’enregistrement crée la version %lld. Les réponses reçues ne changent pas.",
-   "Beim Speichern entsteht Version %lld. Erhaltene Antworten bleiben unverändert.",
-   "Kaydettiğinizde %lld. sürüm oluşturulur. Gelen yanıtlar değişmez.",
-   "Menyimpan akan membuat versi %lld. Jawaban yang sudah masuk tidak berubah.",
-   "सहेजने पर वर्ज़न %lld बनेगा। आ चुके जवाब नहीं बदलते।",
-   "الحفظ يُنشئ الإصدار %lld، ولا تتغير الردود الواردة."
-  ],
-  [
-   "formBuilder.preview",
-   "Secondary button: opens the preview (prototype: Ver como o cliente vê)",
-   "View as client",
-   "Ver como o cliente vê",
-   "Ver como o cliente vê",
-   "Ver como el cliente",
-   "Ver como el cliente",
-   "Vedi come il cliente",
-   "Voir comme le client",
-   "Ansicht für die Kundschaft",
-   "Müşteri gözünden gör",
-   "Lihat sebagai klien",
-   "क्लाइंट की नज़र से देखें",
-   "العرض كما يراه العميل"
   ],
   [
    "formBuilder.save",
@@ -873,8 +649,8 @@
    "Als Version %lld gespeichert. Frühere Antworten bleiben unverändert.",
    "%lld. sürüm olarak kaydedildi. Önceki yanıtlar değişmez.",
    "Tersimpan sebagai versi %lld. Jawaban sebelumnya tidak berubah.",
-   "वर्ज़न %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।",
-   "تم الحفظ كإصدار %lld، ولا تتغير الردود السابقة."
+   "संस्करण %lld के रूप में सहेजा गया। पहले के जवाब नहीं बदलते।",
+   "تم الحفظ كإصدار %lld، ولا تتغير الإجابات السابقة."
   ],
   [
    "formBuilder.issue.noTitle",
@@ -922,39 +698,7 @@
    "Yanıtlar ve sonuçlar erişilebilir kalır. Gönderilmiş bağlantılar süreleri dolana kadar çalışır.",
    "Jawaban dan hasil tetap bisa dibuka. Tautan yang sudah dikirim berlaku sampai kedaluwarsa.",
    "जवाब और नतीजे उपलब्ध रहते हैं। भेजे जा चुके लिंक अपनी अवधि खत्म होने तक काम करते हैं।",
-   "تبقى الردود والنتائج متاحة، وتعمل الروابط المُرسلة حتى انتهاء صلاحيتها."
-  ],
-  [
-   "formBuilder.section.responses",
-   "Read-only builder: section header (filled-in forms from clients)",
-   "Responses",
-   "Respostas",
-   "Respostas",
-   "Respuestas",
-   "Respuestas",
-   "Risposte",
-   "Réponses",
-   "Antworten",
-   "Yanıtlar",
-   "Jawaban",
-   "जवाब",
-   "الردود"
-  ],
-  [
-   "formBuilder.responses.where",
-   "Read-only builder: row subtitle, where the responses are read",
-   "In each client's record",
-   "Na ficha de cada cliente",
-   "Na ficha de cada cliente",
-   "En la ficha de cada cliente",
-   "En la ficha de cada cliente",
-   "Nella scheda di ogni cliente",
-   "Dans le dossier de chaque client",
-   "In der Akte der jeweiligen Person",
-   "Her müşterinin dosyasında",
-   "Di berkas tiap klien",
-   "हर क्लाइंट के रिकॉर्ड में",
-   "في سجل كل عميل"
+   "تبقى الإجابات والنتائج متاحة، وتعمل الروابط المُرسلة حتى انتهاء صلاحيتها."
   ],
   [
    "formBuilder.edit",
@@ -1183,18 +927,18 @@
   [
    "formQuestion.section.answersValues",
    "Label above the answers when the form adds up points",
-   "Answers and values",
-   "Respostas e valores",
-   "Respostas e valores",
-   "Respuestas y valores",
-   "Respuestas y valores",
-   "Risposte e valori",
-   "Réponses et valeurs",
-   "Antworten und Werte",
-   "Yanıtlar ve değerler",
-   "Jawaban dan nilai",
+   "Answers and points",
+   "Respostas e pontos",
+   "Respostas e pontos",
+   "Respuestas y puntos",
+   "Respuestas y puntos",
+   "Risposte e punti",
+   "Réponses et points",
+   "Antworten und Punkte",
+   "Yanıtlar ve puanlar",
+   "Jawaban dan poin",
    "जवाब और अंक",
-   "الإجابات والقيم"
+   "الإجابات والنقاط"
   ],
   [
    "formQuestion.answer.prompt",
@@ -1295,18 +1039,18 @@
   [
    "formQuestion.values.hint",
    "Footer when values are shown (privacy: the client never sees values)",
-   "You set each value, from 0. Clients see only the answers.",
-   "Você define cada valor, a partir de 0. O cliente vê só as respostas.",
-   "Cada valor é definido por si, a partir de 0. O cliente só vê as respostas.",
-   "Tú defines cada valor, desde 0. El cliente solo ve las respuestas.",
-   "Tú defines cada valor, desde 0. El cliente solo ve las respuestas.",
-   "Ogni valore lo decidi tu, da 0. Il cliente vede solo le risposte.",
-   "Vous fixez chaque valeur, à partir de 0. Le client ne voit que les réponses.",
-   "Du legst jeden Wert fest, ab 0. Die Kundschaft sieht nur die Antworten.",
-   "Her değeri 0’dan başlayarak siz belirlersiniz. Müşteri yalnızca yanıtları görür.",
-   "Kamu yang menentukan tiap nilai, mulai dari 0. Klien hanya melihat jawabannya.",
-   "हर अंक आप तय करते हैं, 0 से शुरू। क्लाइंट सिर्फ़ जवाब देखते हैं।",
-   "تُحدَّد كل قيمة بدءًا من 0، ولا يرى العميل سوى الإجابات."
+   "Clients see only the answers, never the points.",
+   "O cliente vê só as respostas, nunca os pontos.",
+   "O cliente só vê as respostas, nunca os pontos.",
+   "El cliente solo ve las respuestas, nunca los puntos.",
+   "El cliente solo ve las respuestas, nunca los puntos.",
+   "Il cliente vede solo le risposte, mai i punti.",
+   "Le client ne voit que les réponses, jamais les points.",
+   "Deine Kundschaft sieht nur die Antworten, nie die Punkte.",
+   "Müşteri yalnızca yanıtları görür, puanları asla.",
+   "Klien hanya melihat jawaban, bukan poinnya.",
+   "क्लाइंट सिर्फ़ जवाब देखते हैं, अंक कभी नहीं।",
+   "لا يرى العميل سوى الإجابات، ولا يرى النقاط أبدًا."
   ],
   [
    "formQuestion.values.noPoints",
@@ -1387,22 +1131,6 @@
    "Pertanyaan dihapus",
    "सवाल हटाया गया",
    "تم حذف السؤال"
-  ],
-  [
-   "formQuestion.save",
-   "Primary button",
-   "Save question",
-   "Salvar pergunta",
-   "Guardar pergunta",
-   "Guardar pregunta",
-   "Guardar pregunta",
-   "Salva domanda",
-   "Enregistrer la question",
-   "Frage speichern",
-   "Soruyu kaydet",
-   "Simpan pertanyaan",
-   "सवाल सहेजें",
-   "حفظ السؤال"
   ],
   [
    "formQuestion.issue.noText",
@@ -1552,55 +1280,55 @@
    "formIndicator.ranges.hint",
    "Help under Ranges; the number is the most the answers can add up to with today's values (the range headers already show where each starts and that the last is \"or more\")",
    {
-    "one": "The answers add up to %lld point at most.",
-    "other": "The answers add up to %lld points at most."
+    "one": "The answers add up to %lld point at most. You name each range. Only you see them.",
+    "other": "The answers add up to %lld points at most. You name each range. Only you see them."
    },
    {
-    "one": "As respostas somam no máximo %lld ponto.",
-    "other": "As respostas somam no máximo %lld pontos."
+    "one": "As respostas somam no máximo %lld ponto. Você dá o nome de cada faixa. Só você vê.",
+    "other": "As respostas somam no máximo %lld pontos. Você dá o nome de cada faixa. Só você vê."
    },
    {
-    "one": "As respostas somam, no máximo, %lld ponto.",
-    "other": "As respostas somam, no máximo, %lld pontos."
+    "one": "As respostas somam, no máximo, %lld ponto. Cada intervalo tem o nome que lhe der. Só visível para si.",
+    "other": "As respostas somam, no máximo, %lld pontos. Cada intervalo tem o nome que lhe der. Só visível para si."
    },
    {
-    "one": "Las respuestas suman como máximo %lld punto.",
-    "other": "Las respuestas suman como máximo %lld puntos."
+    "one": "Las respuestas suman como máximo %lld punto. Tú le pones nombre a cada rango. Solo tú los ves.",
+    "other": "Las respuestas suman como máximo %lld puntos. Tú le pones nombre a cada rango. Solo tú los ves."
    },
    {
-    "one": "Las respuestas suman como máximo %lld punto.",
-    "other": "Las respuestas suman como máximo %lld puntos."
+    "one": "Las respuestas suman como máximo %lld punto. Tú pones nombre a cada tramo. Solo los ves tú.",
+    "other": "Las respuestas suman como máximo %lld puntos. Tú pones nombre a cada tramo. Solo los ves tú."
    },
    {
-    "one": "Le risposte arrivano al massimo a %lld punto.",
-    "other": "Le risposte arrivano al massimo a %lld punti."
+    "one": "Le risposte arrivano al massimo a %lld punto. Il nome di ogni fascia lo scegli tu. Le vedi solo tu.",
+    "other": "Le risposte arrivano al massimo a %lld punti. Il nome di ogni fascia lo scegli tu. Le vedi solo tu."
    },
    {
-    "one": "Les réponses totalisent %lld point au maximum.",
-    "other": "Les réponses totalisent %lld points au maximum."
+    "one": "Les réponses totalisent %lld point au maximum. Vous nommez chaque tranche. Visible par vous uniquement.",
+    "other": "Les réponses totalisent %lld points au maximum. Vous nommez chaque tranche. Visible par vous uniquement."
    },
    {
-    "one": "Die Antworten ergeben höchstens %lld Punkt.",
-    "other": "Die Antworten ergeben höchstens %lld Punkte."
+    "one": "Die Antworten ergeben höchstens %lld Punkt. Du benennst jeden Bereich. Nur du siehst sie.",
+    "other": "Die Antworten ergeben höchstens %lld Punkte. Du benennst jeden Bereich. Nur du siehst sie."
    },
    {
-    "one": "Yanıtlar en fazla %lld puan eder.",
-    "other": "Yanıtlar en fazla %lld puan eder."
+    "one": "Yanıtlar en fazla %lld puan eder. Her aralığa siz ad verirsiniz. Yalnızca siz görürsünüz.",
+    "other": "Yanıtlar en fazla %lld puan eder. Her aralığa siz ad verirsiniz. Yalnızca siz görürsünüz."
    },
    {
-    "other": "Total jawaban maksimal %lld poin."
+    "other": "Total jawaban maksimal %lld poin. Kamu yang memberi nama tiap rentang. Hanya kamu yang melihatnya."
    },
    {
-    "one": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं।",
-    "other": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं।"
+    "one": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं। हर रेंज का नाम आप रखते हैं। सिर्फ़ आप देखते हैं।",
+    "other": "जवाब मिलकर ज़्यादा से ज़्यादा %lld अंक देते हैं। हर रेंज का नाम आप रखते हैं। सिर्फ़ आप देखते हैं।"
    },
    {
-    "zero": "لا تضيف الإجابات أي نقاط بعد.",
-    "one": "مجموع الإجابات نقطة واحدة كحد أقصى.",
-    "two": "مجموع الإجابات نقطتان كحد أقصى.",
-    "few": "مجموع الإجابات %lld نقاط كحد أقصى.",
-    "many": "مجموع الإجابات %lld نقطة كحد أقصى.",
-    "other": "مجموع الإجابات %lld نقطة كحد أقصى."
+    "zero": "لا تضيف الإجابات أي نقاط بعد. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "one": "مجموع الإجابات نقطة واحدة كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "two": "مجموع الإجابات نقطتان كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "few": "مجموع الإجابات %lld نقاط كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "many": "مجموع الإجابات %lld نقطة كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك.",
+    "other": "مجموع الإجابات %lld نقطة كحد أقصى. اسم كل نطاق من اختيارك، ولا يراه سواك."
    }
   ],
   [
@@ -1668,54 +1396,6 @@
    {
     "*": "النقاط: %lld أو أكثر"
    }
-  ],
-  [
-   "formIndicator.range.start",
-   "VoiceOver label of the start stepper; the value is read separately",
-   "Starts at",
-   "Começa em",
-   "Começa em",
-   "Empieza en",
-   "Empieza en",
-   "Inizia da",
-   "Commence à",
-   "Beginnt bei",
-   "Başlangıç",
-   "Mulai dari",
-   "शुरुआत",
-   "يبدأ من"
-  ],
-  [
-   "formIndicator.range.earlier",
-   "Stepper minus, VoiceOver",
-   "Start one point lower",
-   "Começar um ponto abaixo",
-   "Começar um ponto abaixo",
-   "Empezar un punto más abajo",
-   "Empezar un punto más abajo",
-   "Sposta l’inizio un punto più in basso",
-   "Commencer un point plus bas",
-   "Einen Punkt niedriger beginnen",
-   "Bir puan aşağıdan başlat",
-   "Mulai satu poin lebih rendah",
-   "एक अंक नीचे से शुरू करें",
-   "البدء بنقطة أقل"
-  ],
-  [
-   "formIndicator.range.later",
-   "Stepper plus, VoiceOver",
-   "Start one point higher",
-   "Começar um ponto acima",
-   "Começar um ponto acima",
-   "Empezar un punto más arriba",
-   "Empezar un punto más arriba",
-   "Sposta l’inizio un punto più in alto",
-   "Commencer un point plus haut",
-   "Einen Punkt höher beginnen",
-   "Bir puan yukarıdan başlat",
-   "Mulai satu poin lebih tinggi",
-   "एक अंक ऊपर से शुरू करें",
-   "البدء بنقطة أعلى"
   ],
   [
    "formIndicator.range.delete",
@@ -1878,22 +1558,6 @@
    "تم حذف المؤشر"
   ],
   [
-   "formIndicator.save",
-   "Primary button",
-   "Save indicator",
-   "Salvar indicador",
-   "Guardar indicador",
-   "Guardar indicador",
-   "Guardar indicador",
-   "Salva indicatore",
-   "Enregistrer l’indicateur",
-   "Kennzahl speichern",
-   "Göstergeyi kaydet",
-   "Simpan indikator",
-   "इंडिकेटर सहेजें",
-   "حفظ المؤشر"
-  ],
-  [
    "formIndicator.issue.noName",
    "Inline error",
    "Give the indicator a name.",
@@ -1908,38 +1572,6 @@
    "Beri nama indikator.",
    "इंडिकेटर का नाम लिखें।",
    "يُرجى إدخال اسم للمؤشر."
-  ],
-  [
-   "formPreview.title",
-   "Sheet title; same word as import.mapping.preview (glossary: preview = prévia)",
-   "Preview",
-   "Prévia",
-   "Pré-visualização",
-   "Vista previa",
-   "Vista previa",
-   "Anteprima",
-   "Aperçu",
-   "Vorschau",
-   "Önizleme",
-   "Pratinjau",
-   "पूर्वावलोकन",
-   "معاينة"
-  ],
-  [
-   "formPreview.note",
-   "Line at the top: nothing is sent",
-   "How clients see it in the browser. Nothing is sent.",
-   "É assim que o cliente vê no navegador. Nada é enviado.",
-   "É assim que o cliente o vê no navegador. Nada é enviado.",
-   "Así lo ve el cliente en el navegador. No se envía nada.",
-   "Así lo ve el cliente en el navegador. No se envía nada.",
-   "Così lo vede il cliente nel browser. Non viene inviato nulla.",
-   "Ce que le client voit dans son navigateur. Rien n’est envoyé.",
-   "So sieht die Person es im Browser. Es wird nichts gesendet.",
-   "Müşteri tarayıcıda bunu görür. Hiçbir şey gönderilmez.",
-   "Begini tampilannya di browser klien. Tidak ada yang dikirim.",
-   "क्लाइंट को ब्राउज़र में यह ऐसा दिखता है। कुछ भी भेजा नहीं जाता।",
-   "هكذا يراه العميل في المتصفح. لا يُرسَل أي شيء."
   ],
   [
    "formPreview.position",
@@ -2022,70 +1654,6 @@
    "إدخال رقم"
   ],
   [
-   "formPreview.footer",
-   "Footer (privacy: the client's page has no points or results)",
-   "Clients never see points or results.",
-   "O cliente não vê pontos nem resultados.",
-   "O cliente nunca vê pontos nem resultados.",
-   "El cliente nunca ve puntos ni resultados.",
-   "El cliente nunca ve puntos ni resultados.",
-   "Il cliente non vede mai punti né risultati.",
-   "Le client ne voit jamais les points ni les résultats.",
-   "Die Kundschaft sieht nie Punkte oder Ergebnisse.",
-   "Müşteri puanları ve sonuçları hiçbir zaman görmez.",
-   "Klien tidak pernah melihat poin atau hasil.",
-   "क्लाइंट को कभी अंक या नतीजे नहीं दिखते।",
-   "لا يرى العميل النقاط أو النتائج أبدًا."
-  ],
-  [
-   "formPreview.empty",
-   "The form has no questions yet",
-   "Add a question to see the form.",
-   "Adicione uma pergunta para ver o formulário.",
-   "Adicione uma pergunta para ver o formulário.",
-   "Agrega una pregunta para ver el formulario.",
-   "Añade una pregunta para ver el formulario.",
-   "Aggiungi una domanda per vedere il modulo.",
-   "Ajoutez une question pour voir le formulaire.",
-   "Füge eine Frage hinzu, um das Formular zu sehen.",
-   "Formu görmek için bir soru ekleyin.",
-   "Tambahkan pertanyaan untuk melihat formulirnya.",
-   "फ़ॉर्म देखने के लिए एक सवाल जोड़ें।",
-   "يُرجى إضافة سؤال لعرض النموذج."
-  ],
-  [
-   "formsPro.title",
-   "Pro sheet headline: what needs Pro (D121)",
-   "Create, edit and send your forms with Pro",
-   "Crie, edite e envie seus formulários com o Pro",
-   "Crie, edite e envie os seus formulários com o Pro",
-   "Crea, edita y envía tus formularios con Pro",
-   "Crea, edita y envía tus formularios con Pro",
-   "Crea, modifica e invia i tuoi moduli con Pro",
-   "Créez, modifiez et envoyez vos formulaires avec Pro",
-   "Formulare erstellen, bearbeiten und senden mit Pro",
-   "Pro ile formlarınızı oluşturun, düzenleyin ve gönderin",
-   "Buat, ubah, dan kirim formulirmu dengan Pro",
-   "Pro के साथ अपने फ़ॉर्म बनाएँ, बदलें और भेजें",
-   "إنشاء نماذجك وتعديلها وإرسالها مع Pro"
-  ],
-  [
-   "formsPro.body",
-   "Pro sheet body: nothing she has gets locked (D121); the health form stays free",
-   "What you already have stays open. The health form is free.",
-   "O que você já tem continua disponível. A ficha de saúde é grátis.",
-   "O que já tem continua disponível. A ficha de saúde é gratuita.",
-   "Lo que ya tienes sigue disponible. La ficha de salud es gratis.",
-   "Lo que ya tienes sigue disponible. La ficha de salud es gratuita.",
-   "Ciò che hai già resta disponibile. La scheda sanitaria è gratuita.",
-   "Ce que vous avez déjà reste accessible. La fiche santé est gratuite.",
-   "Was du schon hast, bleibt verfügbar. Der Gesundheitsfragebogen ist kostenlos.",
-   "Mevcut her şey erişilebilir kalır. Sağlık formu ücretsizdir.",
-   "Yang sudah kamu punya tetap bisa dibuka. Formulir kesehatan gratis.",
-   "जो आपके पास है, वह उपलब्ध रहता है। स्वास्थ्य फ़ॉर्म मुफ़्त है।",
-   "يبقى كل ما لديك متاحًا، والاستمارة الصحية مجانية."
-  ],
-  [
    "formsPro.seePlans",
    "Primary button: opens Plan; same words as registration.nudge.seePlans",
    "See plans",
@@ -2102,52 +1670,20 @@
    "عرض الخطط"
   ],
   [
-   "formsPro.notNow",
-   "Secondary button; same words as registration.nudge.notNow",
-   "Not now",
-   "Agora não",
-   "Agora não",
-   "Ahora no",
-   "Ahora no",
-   "Non ora",
-   "Pas maintenant",
-   "Jetzt nicht",
-   "Şimdi değil",
-   "Nanti saja",
-   "अभी नहीं",
-   "ليس الآن"
-  ],
-  [
-   "formsPro.sheetTitle",
-   "Navigation title of the Pro sheet; the plan name, never translated",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro",
-   "Bello Hub Pro"
-  ],
-  [
    "forms.moreRow.subtitle",
    "Subtitle under the More row Forms (replaces more.row.forms.subtitle): her own forms and the health form; one line on an iPhone SE, so <= 32 characters; glossary: form, health form",
-   "Your forms and the health form",
-   "Formulários e ficha de saúde",
-   "Formulários e ficha de saúde",
-   "Formularios y ficha de salud",
-   "Formularios y ficha de salud",
-   "Moduli e scheda sanitaria",
-   "Formulaires et fiche santé",
-   "Formulare, Gesundheitsfragebogen",
-   "Formlarınız ve sağlık formu",
-   "Formulirmu & formulir kesehatan",
-   "आपके फ़ॉर्म और स्वास्थ्य फ़ॉर्म",
-   "نماذجك والاستمارة الصحية"
+   "Clients answer with a link",
+   "O cliente responde por um link",
+   "O cliente responde por um link",
+   "El cliente responde por un enlace",
+   "El cliente responde por un enlace",
+   "Il cliente risponde da un link",
+   "Le client répond par un lien",
+   "Antworten kommen über einen Link",
+   "Müşteri bağlantıdan yanıtlar",
+   "Klien menjawab lewat tautan",
+   "क्लाइंट लिंक से जवाब देते हैं",
+   "يجيب العميل عبر رابط"
   ]
  ]
 }

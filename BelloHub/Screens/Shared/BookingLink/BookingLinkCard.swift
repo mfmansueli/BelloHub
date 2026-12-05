@@ -6,10 +6,11 @@
 import SwiftUI
 
 /// The dark card at the top of the booking page settings: her link, a line saying clients need nothing installed, what
-/// the link does right now (online, or only a preview until she goes online) and Copy and Share. Before she chose an
-/// address it invites her to. While her page cannot go online for lack of a service, the main button opens Services
-/// instead of failing (SET-16); once online, "View my page" opens it as clients see it (SET-04). The card is the
-/// prototype's hero, with the hero palette's text colors, which are measured on its gradient.
+/// the link does right now (online, or only a preview until she goes online), the next step as its one orange button
+/// (the approved board V2-App-Pagina) and Copy and Share. Before she chose an address the next step is to choose it.
+/// While her page cannot go online for lack of a service, it opens Services instead of failing (SET-16); once online,
+/// "View my page" opens it as clients see it (SET-04), and nothing is orange. The card is the prototype's hero, with
+/// the hero palette's text colors, which are measured on its gradient.
 struct BookingLinkCard<Destination: View>: View {
     let link: BookingLink?
     let shareMessage: String
@@ -75,7 +76,7 @@ struct BookingLinkCard<Destination: View>: View {
                 // The hero is dark in both appearances: a secondary here is the hero's own level (BTN-1).
                 .buttonStyle(.belloOnHero)
                 .accessibilityIdentifier("bookingSettings.copyButton")
-                ShareLink(item: link.url, message: Text(verbatim: shareMessage)) {
+                ClientLinkShareButton(message: ClientLinkMessage(sentence: shareMessage, url: link.url)) {
                     Label { Text("bookingSettings.link.share") } icon: { Image(icon: .share) }
                 }
                 .buttonStyle(.belloOnHero)
@@ -83,7 +84,7 @@ struct BookingLinkCard<Destination: View>: View {
             }
         } else {
             chooseAddress()
-                .buttonStyle(.belloOnHero)
+                .buttonStyle(.belloPrimary)
                 .accessibilityIdentifier("bookingSettings.chooseAddressButton")
         }
     }
@@ -107,13 +108,13 @@ struct BookingLinkCard<Destination: View>: View {
 
     private var addServiceButton: some View {
         NavigationLink(value: MoreRoute.services) { Text("bookingSettings.link.addService") }
-            .buttonStyle(.belloOnHero)
+            .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("bookingSettings.addServiceButton")
     }
 
     private var goOnlineButton: some View {
         Button(action: onGoOnline) { Text("publish.action.goOnline") }
-            .buttonStyle(.belloOnHero)
+            .buttonStyle(.belloPrimary)
             .buttonLoading(isPublishing)
             .accessibilityIdentifier("bookingSettings.goOnlineButton")
     }

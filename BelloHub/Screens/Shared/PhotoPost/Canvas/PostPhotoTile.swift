@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// One photo of the post in its place, with its word.
+/// One photo of the post in its place, with its word and, under it, the day it was taken (D143q).
 struct PostPhotoTile: View {
     let page: PostPage
     let slot: PostLayout.Slot
@@ -25,27 +25,37 @@ struct PostPhotoTile: View {
                     .clipShape(shape)
                     // An inverted photo of skin is alarming, and it is not what is published.
                     .accessibilityIgnoresInvertColors()
-                label(picture.label)
+                label(picture)
             }
             .offset(x: slot.clip.minX, y: slot.clip.minY)
         }
     }
 
-    private func label(_ text: String) -> some View {
-        Text(verbatim: text)
-            .textCase(.uppercase)
-            .font(PostTypography.text(PostTypography.labelSize, weight: .bold))
-            .tracking(tracking)
-            .foregroundStyle(PostPalette.labelInk)
-            .lineLimit(1)
-            .minimumScaleFactor(0.4)
-            .padding(.horizontal, PostMetrics.labelPadding.width)
-            .padding(.vertical, PostMetrics.labelPadding.height)
-            .background(PostPalette.label, in: Capsule())
-            .padding(PostMetrics.labelInset)
-            .frame(width: slot.clip.width, height: slot.clip.height, alignment: alignment)
-            .environment(\.layoutDirection, direction)
+    private func label(_ picture: PostPage.Picture) -> some View {
+        let padding = isSmall ? PostMetrics.smallPhotoLabelPadding : PostMetrics.labelPadding
+        return VStack(alignment: .leading, spacing: 0) {
+            Text(verbatim: picture.label)
+                .textCase(.uppercase)
+                .font(PostTypography.text(PostTypography.labelSize, weight: .bold))
+                .tracking(tracking)
+            // As her language writes a date: in capitals a month's abbreviation is no longer the word.
+            if let date = picture.date {
+                Text(verbatim: date)
+                    .font(PostTypography.text(PostTypography.dateSize))
+            }
+        }
+        .foregroundStyle(PostPalette.labelInk)
+        .lineLimit(1)
+        .minimumScaleFactor(0.4)
+        .padding(.horizontal, padding.width)
+        .padding(.vertical, padding.height)
+        .background(PostPalette.label, in: RoundedRectangle(cornerRadius: PostMetrics.labelRadius, style: .circular))
+        .padding(isSmall ? PostMetrics.smallPhotoLabelInset : PostMetrics.labelInset)
+        .frame(width: slot.clip.width, height: slot.clip.height, alignment: alignment)
+        .environment(\.layoutDirection, direction)
     }
+
+    private var isSmall: Bool { min(slot.clip.width, slot.clip.height) < PostMetrics.smallPhoto }
 
     /// Letter spacing breaks joined scripts apart (Arabic, Devanagari).
     private var tracking: CGFloat {

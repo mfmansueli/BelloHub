@@ -70,6 +70,18 @@ struct BookingRequestSuggestionTests {
         #expect(expired.suggestions.isEmpty)
     }
 
+    @Test("D179: the link goes to the number the person typed, and to her record once she is a client")
+    func requester() async throws {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        let phone = try #require(model.booking?.client.phone)
+        #expect(model.requester == ClientSendRecipient(clientID: nil, phoneE164: phone))
+        let client = Client(name: "Ana Costa", phoneE164: phone, createdAt: TestClock.now)
+        try await #require(rig.vault.repository).save(client)
+        await model.loadAsync()
+        #expect(model.requester == ClientSendRecipient(clientID: client.id, phoneE164: phone))
+    }
+
     @Test("A time that is not free asks for another one and leaves the request open")
     func slotTaken() async {
         let (model, rig) = await makeModel()

@@ -13,8 +13,8 @@ import Foundation
 /// - A draft that is saved as finalized starts its 24-hour lock at the repository's `now`, so a caller cannot
 ///   stretch the lock by passing a later time.
 /// - A finalized record never goes back to being a draft, and its finalize time and lock never move.
-/// - A locked record may only gain the booking it belongs to, once, when it had none ("Link to a booking"): the link
-///   changes no word of the record.
+/// - A locked record may only gain the booking it belongs to, once, when it had none ("Link to a booking"). With it
+///   come the booking's service and add-ons where the record said none: no word she wrote changes.
 enum TreatmentRecordSaveRule {
     static func stored(
         _ record: TreatmentRecord, existing: TreatmentRecord?, now: Date
@@ -30,6 +30,11 @@ enum TreatmentRecordSaveRule {
         guard !RecordLockPolicy.isLocked(lockedAt: existing.lockedAt, now: now) else {
             var linked = existing
             linked.appointmentID = record.appointmentID
+            if existing.serviceID == nil {
+                linked.serviceID = record.serviceID
+                linked.serviceName = record.serviceName
+            }
+            if existing.addOns == nil { linked.addOns = record.addOns }
             guard existing.appointmentID == nil, record.appointmentID != nil, linked == record else {
                 throw .recordLocked
             }

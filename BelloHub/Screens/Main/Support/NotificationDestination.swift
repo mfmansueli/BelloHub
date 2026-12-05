@@ -31,6 +31,8 @@ struct NotificationDestination: Equatable, Sendable {
         var rescheduleRequestIDs: [String: String] = [:]
         /// Her visits by the server's booking id.
         var appointmentIDs: [String: UUID] = [:]
+        /// Answers and health forms already filed and not seen yet: mailbox item id to client.
+        var filedItems: [String: UUID] = [:]
     }
 
     static func resolve(_ route: NotificationRoute, lookup: Lookup) -> NotificationDestination {
@@ -45,6 +47,12 @@ struct NotificationDestination: Equatable, Sendable {
             return alerts(.waitlist)
         case .alerts:
             return alerts(nil)
+        case .mailboxItem(let id):
+            // Filed by itself: its place is the client's record, where the news is. The rest waits on Alerts.
+            if let clientID = lookup.filedItems[id] {
+                return NotificationDestination(tab: .clients, screen: .client(clientID))
+            }
+            return onThisPhone(route)
         default:
             return onThisPhone(route)
         }

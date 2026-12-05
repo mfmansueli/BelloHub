@@ -60,7 +60,7 @@ enum TreatmentToast {
     /// Owner 2026-11-28: a choice of her own field cannot go, because a choice field keeps at least two options.
     static var optionKeepsTwo: String {
         String(interface: LocalizedStringResource(
-            "toast.visitForm.optionKeepsTwo", defaultValue: "A field with choices needs at least two"
+            "toast.visitForm.optionKeepsTwo", defaultValue: "A field with options needs at least two"
         ))
     }
 
@@ -68,6 +68,21 @@ enum TreatmentToast {
     static var reuseFailed: String {
         String(interface: LocalizedStringResource(
             "toast.visitForm.reuseFailed", defaultValue: "Couldn't save it for next time"
+        ))
+    }
+
+    /// "5 fields repeated", with Undo (D163, R7).
+    static func repeated(_ count: Int) -> String {
+        String(interface: LocalizedStringResource(
+            "toast.visitForm.repeated", defaultValue: "\(count) fields repeated"
+        ))
+    }
+
+    /// The visit is saved, but its reaction could not be written as a note of its own.
+    static var reactionFailed: String {
+        String(interface: LocalizedStringResource(
+            "toast.visitForm.reactionFailed",
+            defaultValue: "Visit saved, but not the reaction. Log it from the visit."
         ))
     }
 

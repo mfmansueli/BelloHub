@@ -5,60 +5,91 @@
 
 import SwiftUI
 
-/// "Result by points" (optional, off by default): the switch, then her indicators with their ranges and "+ Add
-/// indicator". Only she sees values, indicators and results; the switch's line says so.
+/// The result by points (optional, off by default): the switch, then one card that opens it, with Edit and the ranges
+/// on a band (D163, F5; each indicator's own card when there are several). Switching it off and "Add indicator" are in
+/// the indicator's sheet. Only she sees values, indicators and results; the switch's line says so.
 struct FormBuilderPointsSection: View {
     let viewModel: FormBuilderViewModel
     @Environment(\.locale) private var locale
 
     var body: some View {
-        SettingsSection(title: "formBuilder.section.points") {
-            ToggleRow(
-                title: LocalizedStringResource("formBuilder.points.toggle").resolved(in: locale),
-                subtitle: LocalizedStringResource("formBuilder.points.hint").resolved(in: locale),
-                isOn: Binding(get: { viewModel.draft.scoresPoints }, set: { viewModel.setScoresPoints($0) }),
-                identifier: "formBuilder.pointsToggle"
-            )
-            .belloCard()
-            .disabled(viewModel.isReadOnly)
-            if viewModel.draft.scoresPoints {
-                ListCard {
-                    ForEach(viewModel.draft.indicators) { indicator in
+        if viewModel.draft.scoresPoints {
+            VStack(spacing: Spacing.row) {
+                ForEach(viewModel.draft.indicators) { indicator in
+                    ListCard {
                         if viewModel.isReadOnly {
                             row(indicator)
                         } else {
                             Button { viewModel.edit(indicator) } label: { row(indicator) }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.belloRow)
                                 .accessibilityIdentifier("formBuilder.indicator.\(indicator.id.uuidString)")
                         }
                     }
-                    if viewModel.canAddIndicator, !viewModel.isReadOnly {
-                        Button(action: viewModel.addIndicator) {
-                            AddRowLabel(title: "formBuilder.addIndicator").padding(.horizontal, Spacing.md)
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityIdentifier("formBuilder.addIndicator")
-                    }
                 }
             }
+            .environment(\.isOnMist, false)
+        } else {
+            ToggleRow(
+                title: LocalizedStringResource("formBuilder.points.toggle").resolved(in: locale),
+                subtitle: LocalizedStringResource("formBuilder.points.hint").resolved(in: locale),
+                isOn: Binding(get: { false }, set: { viewModel.setScoresPoints($0) }),
+                identifier: "formBuilder.pointsToggle"
+            )
+            .belloCard()
+            .environment(\.isOnMist, false)
+            .disabled(viewModel.isReadOnly)
         }
     }
 
+    /// One indicator is "Add up points"; with several each card says which.
+    private func title(_ indicator: FormIndicator) -> String {
+        viewModel.draft.indicators.count > 1
+            ? indicator.name : LocalizedStringResource("formBuilder.points.toggle").resolved(in: locale)
+    }
+
     private func row(_ indicator: FormIndicator) -> some View {
-        ListRowContent(
-            title: Text(verbatim: indicator.name), accessories: viewModel.isReadOnly ? [] : [.chevron]
-        ) {
-            IconTile(icon: .sliders, tint: .neutral)
-        } details: {
-            Text(verbatim: FormsWording.indicatorSummary(indicator, in: viewModel.draft, locale: locale))
-            if viewModel.hasIssue(indicator: indicator.id) {
-                Text("formIndicator.issue.noName").foregroundStyle(Palette.coralText)
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            RowWithEnd(title: title(indicator)) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
+                    Text(verbatim: title(indicator)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    Text(verbatim: FormsWording.indicatorSummary(indicator, in: viewModel.draft, locale: locale))
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            } end: {
+                if !viewModel.isReadOnly {
+                    Text("forms.action.edit").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                }
             }
+            if !indicator.ranges.isEmpty { RangeBand(segments: segments(indicator)) }
+            problem(indicator)
+                .font(Typography.meta)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .frame(minHeight: 64)
+        .multilineTextAlignment(.leading)
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+
+    @ViewBuilder
+    private func problem(_ indicator: FormIndicator) -> some View {
+        if let problem = viewModel.problem(ofIndicator: indicator.id) {
+            Text(FormsWording.issue(problem, maxPoints: viewModel.maxPoints(for: indicator)))
+                .foregroundStyle(Palette.coralText)
+        } else if let caution = viewModel.caution(aboutIndicator: indicator.id) {
+            Text(FormsWording.caution(caution)).foregroundStyle(Palette.amberText)
+        }
+    }
+
+    private func segments(_ indicator: FormIndicator) -> [RangeBand.Segment] {
+        let ranges = FormScoring.sortedRanges(indicator.ranges)
+        return ranges.enumerated().map { index, range in
+            RangeBand.Segment(
+                name: FormsWording.rangeName(range, at: index, locale: locale),
+                span: FormsWording.rangeBounds(at: index, in: ranges)?.resolved(in: locale) ?? ""
+            )
+        }
     }
 }

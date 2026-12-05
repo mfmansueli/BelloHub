@@ -8,7 +8,12 @@ Rules: 1 destructive swipe tint (SwipePalette), 2 focus ring (.fieldBorder), 3 c
 Delete that asks (SwipeDeleteButton), 8 question next to what asked (anchoredConfirmation, anchor: .row,
 confirmationRow), 9 every sheet and full-screen cover one surface edge to edge (belloSheet, belloFullScreenCover),
 10 a label and its value or a title and its end only through the shared rows (LabeledValueRow, SectionHeader,
-FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n)."""
+FieldHeader, CardMetaLine, LineWithAction), 11 a section title only through SectionHeader (D139a), 12 a stepper row only through StepperRow (D139m), 13 a switch row only through ToggleRow (D139n),
+14 a phone number only as people write it (PhoneFormatter.shown), 15 one search (belloSearch, D151), 16 one bar (the
+soft edge and the veil are set once in the design system, D152), 17 a sheet's own header stays (pinnedHeader, D152),
+18 the four large tab titles (inlineLarge, D153), 19 an icon tile names its area, never a color (D158),
+20 a row of a list of people only through PersonRow (D160), 21 registering or continuing a visit is Icon.register,
+never the pencil (D167), 22 a symbol only through Icon (D167)."""
 import pathlib
 import re
 import sys
@@ -31,12 +36,54 @@ TOGGLE_ALLOWED = {
     "Screens/Services/AddOns/Rows/AddOnRow.swift": "two controls; stacks at the accessibility sizes",
     "Screens/Availability/Rows/WeekdayRow.swift": "two controls; stacks at the accessibility sizes",
 }
-# The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. Two
-# exceptions, each one of a kind: Home's next-visit hero puts a display-size time beside its label, and a service row's
-# price may be a word ("On request") beside the name, which no shared row draws.
+# The shared rows that may lay out a pair themselves (rule 10, D139a); everything else under Screens/ uses them. One
+# exception: a service row's price may be a word ("On request") beside the name, which no shared row draws.
 PAIR_OWNERS = ("Screens/Shared/Fields/MenuRow.swift", "Screens/Shared/Fields/LabeledFieldRow.swift",
-               "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Home/Cards/HomeNextVisitCard.swift",
-               "Screens/Services/Rows/ServiceRow.swift")
+               "Screens/Shared/Choice/ChoiceRow.swift", "Screens/Services/Rows/ServiceRow.swift")
+# The one search (rule 15), and the one screen that keeps its field open because it is empty before she types.
+SEARCH_OWNERS = ("DesignSystem/Styles/View+BelloSearch.swift", "Screens/Shared/Workplace/AddressSearchSheet.swift")
+# An icon on a wash of its own is an icon tile, which names its area (rule 19). What a screen may still draw by hand,
+# each with why.
+WASH_ICON_ALLOWED = {
+    "Screens/Locked/LockedView.swift": "the seal of a whole screen, not a row's tile",
+    "Screens/Treatment/Steps/OrganizingStepView.swift": "the seal of a whole screen, not a row's tile",
+    "Screens/Treatment/Steps/ListeningStepView.swift": "the microphone of a whole screen, not a row's tile",
+    "Screens/Calendar/Day/RememberChip.swift": "a chip that says a state (something to remember)",
+}
+WASH_ICON = (r"\bImage\(icon:[^\n]*(?:\n[ \t]*(?:\.|//)[^\n]*){0,7}?\n[ \t]*\.background\(\s*(?:\n\s*)?"
+             r"Palette\.\w*(?:Wash|Fill|Bg)\b")
+# `tone: .neutral` is also the tone of a line of words, which is not an icon tile.
+RAW_TINT = (r"\btint:\s*\.(?:rose|sage|peach|neutral|sand|coral)\b|\btone:\s*\.(?:rose|sage|peach|sand|coral)\b"
+            r"|\bAreaPalette\.")
+# A row with a person's picture is PersonRow (rule 20). The rest are not lists of people: one person's own card, or a
+# visit with its time at the end.
+PERSON_ROW_ALLOWED = (
+    "Screens/Shared/Avatar/", "Screens/Welcome/WelcomeSampleCard.swift",
+    "Screens/Shared/FormLink/FormSendContentView.swift", "Screens/Shared/Client/ClientSummaryHeader.swift",
+)
+PERSON_ROW = r"\bListRowContent\((?:[^\n]*\n){1,4}?\s*(?:Photo)?Avatar\("
+# Registering or continuing a visit drawn with the pencil (rule 21): the action's case beside the icon in a table or a
+# switch, or a register text within the same control, before or after its icon.
+REGISTER_TEXT = (r'"(?:clientRecord\.(?:register|action\.register)|visitDetail\.draft\.continue|beforeVisit\.noteThatDay'
+                 r'|appointment\.register\.now|home\.(?:records\.(?:continue|register)|quick\.registerVisit'
+                 r'|toSort\.records?|today\.unfinished)|alerts\.records\.(?:draft|unwritten)\.title)"')
+EDIT_ICON = r"\.(?:pencil|compose)\b"
+REGISTER_PENCIL = (
+    rf"\.(?:registerVisit|continueRecord|register)\s*:\s*{EDIT_ICON}",
+    rf"{REGISTER_TEXT}[^\n]*(?:\n[^\n]*){{0,2}}?{EDIT_ICON}",
+    rf"{EDIT_ICON}[^\n]*(?:\n[^\n]*){{0,2}}?{REGISTER_TEXT}",
+)
+# A symbol named by its text (rule 22); Icon.swift is the one place that may.
+ICON_OWNER = "DesignSystem/Tokens/Icon.swift"
+RAW_SYMBOL = r'(?<!var )\bsystem(?:Name|Image):(?![^\n]*\.symbolName)'
+# What only the design system may set on a bar or a scroll edge (rule 16).
+BAR_SETTING = r"\.(?:scrollEdgeEffectStyle|toolbarBackground|toolbarBackgroundVisibility)\(|\bUINavigationBar(?:Appearance)?\b"
+# The tabs with a large title (rule 18).
+LARGE_TITLE_TABS = ("Screens/Clients/ClientsView.swift", "Screens/Calendar/CalendarContentView.swift",
+                    "Screens/Alerts/AlertsContentView.swift", "Screens/More/MoreView.swift")
+# A stored phone number handed to the screen as it is kept (rule 14).
+RAW_PHONE = (r"[pP]hone(?:E164)?\)?\.map\(\s*BidiIsolate\.wrapLeftToRight\s*\)"
+             r"|BidiIsolate\.wrapLeftToRight\(\s*(?:\w+\.)*\w*[pP]hone(?:E164)?\s*\)")
 # The one owner of the sheet presentation, which gives every sheet the app's background (rule 9).
 SHEET_OWNER = "DesignSystem/Components/BelloSheet.swift"
 BARE_PRESENTATION = re.compile(r"(?<!\w)\.?(sheet|fullScreenCover)\(\s*(?:isPresented|item)\s*:")
@@ -262,6 +309,57 @@ def check(path, text):
         for match in re.finditer(r"\bToggle\(", code):
             if ".toggleStyle(.button)" not in code[match.end():match.end() + 400]:
                 yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a raw Toggle row; use ToggleRow")
+    # 14. A phone number is PhoneFormatter.shown: five screens showed the stored "+5511981234410" (CL-17).
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(RAW_PHONE, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a stored phone number on screen; use "
+                   "PhoneFormatter.shown")
+    # 15. One search in the whole app (D151): the system's, behind the glass at the top trailing corner.
+    if not any(owner in str(rel) for owner in SEARCH_OWNERS):
+        for match in re.finditer(r"\.searchable\(", code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: .searchable; use belloSearch"
+    # 16. One bar: the soft scroll edge and the veil under a title are set once (D152); a screen that sets its own
+    #     looks different from the rest.
+    if "BelloHub/DesignSystem/" not in str(rel):
+        for match in re.finditer(BAR_SETTING, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a bar or a scroll edge set by a screen; the "
+                   "design system sets it once (BarVeil, belloScrollEdge)")
+    # 17. A sheet that draws its own header keeps it in sight while the content scrolls (D152): four sheets scrolled
+    #     the title and the close button away.
+    if str(rel).startswith("BelloHub/Screens/"):
+        headers = len(re.findall(r"\bSheetHeader\(", code))
+        if headers and ".pinnedHeader" not in code:
+            yield f"{rel}:1: a SheetHeader that scrolls away; put it in .pinnedHeader"
+    # 18. The four tabs with a title have it large, on the row of the bar's buttons (D153).
+    if any(str(rel).endswith(tab) for tab in LARGE_TITLE_TABS) and ".toolbarTitleDisplayMode(.inlineLarge)" not in code:
+        yield f"{rel}:1: a tab's title is not inlineLarge (D153)"
+    # 20. One row for every list of people (D160): each screen had its own picture size and its own room.
+    if str(rel).startswith("BelloHub/Screens/") and not any(owner in str(rel) for owner in PERSON_ROW_ALLOWED):
+        for match in re.finditer(PERSON_ROW, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a person's row drawn by hand; use PersonRow")
+    # 19. An icon tile names its area and never a color (D158): each screen chose a color, so a booking request was
+    #     green on Home and orange in Alerts.
+    if str(rel).startswith("BelloHub/Screens/"):
+        for match in re.finditer(RAW_TINT, code):
+            yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: an icon's color named by a screen; name its "
+                   "area (IconTile.Area)")
+        if not any(owner in str(rel) for owner in WASH_ICON_ALLOWED):
+            for match in re.finditer(WASH_ICON, code):
+                yield (f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: an icon on a wash drawn by hand; use "
+                       "IconTile with its area")
+    # 21. One thing, one icon (D167): the pencil edits, the clipboard with the pen registers. The appointment showed
+    #     the pencil for the same action Home and the record showed with the clipboard.
+    seen = set()
+    for pattern in REGISTER_PENCIL:
+        for match in re.finditer(pattern, code):
+            line = code.count(chr(10), 0, match.start()) + 1
+            if line not in seen:
+                seen.add(line)
+                yield f"{rel}:{line}: registering a visit with the pencil; use Icon.register (the pencil only edits)"
+    # 22. A symbol named by its text is a second icon for the same thing (D167).
+    if ICON_OWNER not in str(rel):
+        for match in re.finditer(RAW_SYMBOL, code):
+            yield f"{rel}:{code.count(chr(10), 0, match.start()) + 1}: a symbol by its name; add it to Icon"
     if SWIPE_DELETE_OWNER not in str(rel) and "SwipeDeleteButton(" in code and ".confirmationRow(" not in code:
         yield (f"{rel}:1: a swipe Delete whose rows are not marked: add .confirmationRow(id) so its question opens "
                "from the row")

@@ -188,9 +188,9 @@ struct ShareLinkView: View {
                     .scaledToFit()
                     .frame(maxWidth: 260)
                     .accessibilityElement()
-                    .accessibilityLabel(Text(spoken: LocalizedStringResource(
+                    .accessibilityLabel(Text(verbatim: SpokenLabel.clean(LocalizedStringResource(
                         "shareLink.qr.label", defaultValue: "QR code for \(link.display)"
-                    ), locale: locale))
+                    ).resolved(in: locale))))
                     .accessibilityIdentifier("shareLink.qr")
             }
             Text(verbatim: link.display).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
@@ -208,7 +208,7 @@ struct ShareLinkView: View {
 
     private func actions(link: BookingLink, texts: ShareTexts) -> some View {
         VStack(spacing: Spacing.row) {
-            ShareLink(item: link.url, message: Text(verbatim: texts.shareMessage)) {
+            ClientLinkShareButton(message: ClientLinkMessage(sentence: texts.shareMessage, url: link.url)) {
                 Label { Text("shareLink.share") } icon: { Image(icon: .share) }
             }
             // Until the page is online, Go online above is the one main step; sharing a link that does not work yet
@@ -237,12 +237,13 @@ struct ShareLinkView: View {
     private func whereToPutIt(texts: ShareTexts) -> some View {
         SettingsSection(title: "shareLink.section.where") {
             CopyTextCard(
-                icon: .globe, title: "shareLink.instagram.title", text: texts.instagramBio,
+                icon: .globe, area: .agenda, title: "shareLink.instagram.title", text: texts.instagramBio,
                 isCopied: viewModel.copied == .instagram, identifier: "shareLink.instagramCopy",
                 action: viewModel.copyInstagram
             )
             CopyTextCard(
-                icon: .chat, title: "shareLink.whatsapp.title", subtitle: "shareLink.whatsapp.subtitle",
+                icon: .chat, area: .messages, title: "shareLink.whatsapp.title",
+                subtitle: "shareLink.whatsapp.subtitle",
                 text: texts.whatsAppGreeting, isCopied: viewModel.copied == .whatsApp,
                 identifier: "shareLink.whatsappCopy", action: viewModel.copyWhatsApp
             )

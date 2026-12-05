@@ -62,13 +62,15 @@ export function isToday(startsAt: number, timeZone: string, now: number): boolea
  * is working). Otherwise "New bookings" off skips a new confirmed booking, "Cancellations" off skips a client's
  * cancellation; a request, a move, a confirmation, a reschedule request and the waitlist always come. A new mailbox
  * item (D67) always wakes the app; a check-in with her "Client check-ins" off rings nothing (`silent`), while a data
- * request rings whatever that switch says (D71: it starts a legal deadline). Inside her quiet hours what comes is
- * passive. Pure: `now` is a parameter.
+ * request rings whatever that switch says (D71: it starts a legal deadline). A client's photo (`avatar`, D177) never
+ * rings: it only wakes the app. Inside her quiet hours what comes is passive. Pure: `now` is a parameter.
  */
 export function pushDelivery(prefs: NotificationPrefsDoc | undefined, message: PushMessage, now: number, context: PushContext = {}): PushDelivery {
   if (message.kind === 'bookingLate') return 'alert';
   if (message.kind === 'booking' && context.today === true) return 'alert';
   if (message.kind === 'mailbox' && context.mailboxKind === 'checkin' && prefs?.clientCheckIns === false) return 'silent';
+  // D177: a client's photo of herself is not worth a ring (D67 notice levels): it only wakes the app, at any hour.
+  if (message.kind === 'mailbox' && context.mailboxKind === 'avatar') return 'silent';
   if (!prefs) return 'alert';
   if (message.kind === 'booking') {
     const event = message.event ?? 'new';

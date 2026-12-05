@@ -54,7 +54,7 @@ final class HomeAuditUITests: XCTestCase {
         app.swipeUp()
         try audit(app, "\(tag) queue, lower half")
         app.swipeDown()
-        app.tapButton("followUps.filter.notBack")
+        app.chooseFollowUps(.notBack)
         XCTAssertTrue(app.elements(prefix: "followUps.row.").firstMatch.waitToExist(timeout: 10),
                       "\(tag) not back")
         try audit(app, "\(tag) queue, not back")

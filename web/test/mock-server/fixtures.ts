@@ -84,7 +84,7 @@ export const CUSTOM_FORM: PublicForm = {
         { id: 'F0F00000-0000-4000-8000-000000000002', text: '' },
       ],
     },
-    { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many glasses of water do you drink a day?', kind: 'number', isRequired: false, options: [] },
+    { id: '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b', text: 'How many hours a day are you in the sun?', kind: 'number', isRequired: false, options: [] },
     { id: '4f5a6b7c-8d9e-4f0a-9b2c-3d4e5f6a7b8c', text: 'Did you start a new product? Which one?', kind: 'text', isRequired: false, options: [] },
   ],
 };
@@ -122,7 +122,7 @@ function base(slug: string, inboxKey: InboxKey, overrides: Partial<WireProfile> 
     slug,
     displayName: 'Maria Beauty',
     businessName: 'Studio Maria',
-    whatsappE164: '+5511987654321',
+    whatsappE164: '+5511912345678',
     locales: [...LOCALE_IDS],
     regionCode: 'BR',
     timeZoneID: 'America/Sao_Paulo',
@@ -168,7 +168,7 @@ function withoutWhatsApp(profile: WireProfile): WireProfile {
 }
 
 export function scenarios(): Scenario[] {
-  const known = ['+5511900000099'];
+  const known = ['+551123456789'];
   return [
     { slug: 'maria', profile: (key) => base('maria', key), knownClients: known, noShow: {} },
     { slug: 'maria-place', profile: (key) => base('maria-place', key), knownClients: known, noShow: {}, place: { location: PLACE, visibility: 'confirmed' } },
@@ -217,7 +217,7 @@ export function scenarios(): Scenario[] {
       slug: 'maria-noshow',
       profile: (key) => base('maria-noshow', key),
       knownClients: known,
-      noShow: { '+5511900000001': 'approveNewBookings', '+5511900000002': 'pauseOnline', '+5511900000003': 'stopped' },
+      noShow: { '+5511961234567': 'approveNewBookings', '+551131234567': 'pauseOnline', '+5555991234567': 'stopped' },
     },
     {
       // WEB-19: a page with nothing to book online yet.

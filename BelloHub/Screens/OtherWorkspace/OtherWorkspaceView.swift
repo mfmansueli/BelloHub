@@ -43,7 +43,7 @@ struct OtherWorkspaceView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(Palette.bg)
-        .safeAreaInset(edge: .bottom) { actions }
+        .safeAreaInset(edge: .bottom) { actions.motionBar() }
     }
 
     // MARK: - Parts

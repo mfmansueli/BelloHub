@@ -12,6 +12,8 @@ enum VisitCorrectionMarks {
     struct Mark: Equatable, Sendable {
         let daysAgo: Int
         let reason: String
+        /// What it said before; nil when it was empty or is not words (a day).
+        var oldValue: String?
     }
 
     static func mark(
@@ -24,6 +26,16 @@ enum VisitCorrectionMarks {
         let days = calendar.dateComponents(
             [.day], from: calendar.startOfDay(for: latest.createdAt), to: calendar.startOfDay(for: now)
         ).day ?? 0
-        return Mark(daysAgo: max(days, 0), reason: reason)
+        let old = latest.oldValue?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Mark(daysAgo: max(days, 0), reason: reason, oldValue: old?.isEmpty == false ? old : nil)
+    }
+
+    /// Whole days since the latest correction of any field; nil without one.
+    static func daysSinceLatest(in corrections: [RecordCorrection], now: Date, calendar: Calendar) -> Int? {
+        guard let latest = corrections.map(\.createdAt).max() else { return nil }
+        let days = calendar.dateComponents(
+            [.day], from: calendar.startOfDay(for: latest), to: calendar.startOfDay(for: now)
+        ).day ?? 0
+        return max(days, 0)
     }
 }

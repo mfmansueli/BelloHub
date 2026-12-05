@@ -6,62 +6,7 @@
    "id": "esthetician",
    "name": "التجميل",
    "plural": "التجميل",
-   "services": [
-    {
-     "key": "esthetician.glow",
-     "name": "فيشال التوهج",
-     "category": "العناية بالبشرة",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.deep",
-     "name": "تنظيف عميق للبشرة",
-     "category": "العناية بالبشرة",
-     "minutes": 75,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.hydra",
-     "name": "فيشال مرطّب",
-     "category": "العناية بالبشرة",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.acne",
-     "name": "علاج حب الشباب",
-     "category": "العناية بالبشرة",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.peel",
-     "name": "تقشير كيميائي",
-     "category": "العناية بالبشرة",
-     "minutes": 45,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.needle",
-     "name": "الميكرونيدلنج",
-     "category": "العناية بالبشرة",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "العناية بالبشرة",
    "tags": [
     {
      "key": "esthetician.vip",
@@ -265,62 +210,7 @@
    "id": "hair",
    "name": "تصفيف الشعر",
    "plural": "تصفيف الشعر",
-   "services": [
-    {
-     "key": "hair.cut",
-     "name": "قص الشعر",
-     "category": "الشعر",
-     "minutes": 45,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "hair.color",
-     "name": "صبغة",
-     "category": "الشعر",
-     "minutes": 120,
-     "followUpWeeks": 8,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "hair.highlights",
-     "name": "هايلايت",
-     "category": "الشعر",
-     "minutes": 180,
-     "followUpWeeks": 10,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "hair.treatment",
-     "name": "علاج الشعر",
-     "category": "الشعر",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.blowdry",
-     "name": "سشوار",
-     "category": "الشعر",
-     "minutes": 40,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.styling",
-     "name": "تسريح",
-     "category": "الشعر",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "الشعر",
    "tags": [
     {
      "key": "hair.vip",
@@ -542,62 +432,7 @@
    "id": "lash",
    "name": "الرموش",
    "plural": "الرموش",
-   "services": [
-    {
-     "key": "lash.classic",
-     "name": "رموش كلاسيك",
-     "category": "الرموش",
-     "minutes": 120,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.hybrid",
-     "name": "رموش هجين",
-     "category": "الرموش",
-     "minutes": 135,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.volume",
-     "name": "رموش فوليوم",
-     "category": "الرموش",
-     "minutes": 150,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.lift",
-     "name": "رفع الرموش",
-     "category": "الرموش",
-     "minutes": 60,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.refill",
-     "name": "تعبئة",
-     "category": "الرموش",
-     "minutes": 75,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.removal",
-     "name": "إزالة الرموش",
-     "category": "الرموش",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "الرموش",
    "tags": [
     {
      "key": "lash.vip",
@@ -809,62 +644,7 @@
    "id": "nail",
    "name": "الأظافر",
    "plural": "الأظافر",
-   "services": [
-    {
-     "key": "nail.manicure",
-     "name": "مانيكير",
-     "category": "الأظافر",
-     "minutes": 45,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.pedicure",
-     "name": "باديكير",
-     "category": "الأظافر",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.gel",
-     "name": "طلاء جل",
-     "category": "الأظافر",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "nail.extension",
-     "name": "تركيب الأظافر",
-     "category": "الأظافر",
-     "minutes": 90,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.art",
-     "name": "فن الأظافر",
-     "category": "الأظافر",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.removal",
-     "name": "إزالة",
-     "category": "الأظافر",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "الأظافر",
    "tags": [
     {
      "key": "nail.vip",
@@ -1051,62 +831,7 @@
    "id": "makeup",
    "name": "المكياج",
    "plural": "المكياج",
-   "services": [
-    {
-     "key": "makeup.social",
-     "name": "مكياج يومي",
-     "category": "المكياج",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.bridal",
-     "name": "مكياج عروس",
-     "category": "المكياج",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.event",
-     "name": "مكياج مناسبات",
-     "category": "المكياج",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.editorial",
-     "name": "مكياج تحريري",
-     "category": "المكياج",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.trial",
-     "name": "تجربة مكياج",
-     "category": "المكياج",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.lesson",
-     "name": "دورة مكياج",
-     "category": "المكياج",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "المكياج",
    "tags": [
     {
      "key": "makeup.vip",
@@ -1290,62 +1015,7 @@
    "id": "tattoo",
    "name": "وشم / مكياج دائم",
    "plural": "فنانو الوشم والمكياج الدائم",
-   "services": [
-    {
-     "key": "tattoo.brows",
-     "name": "ميكروبليدينغ",
-     "category": "الوشم والمكياج الدائم",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.ombre",
-     "name": "حواجب أومبريه",
-     "category": "الوشم والمكياج الدائم",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.lips",
-     "name": "تلوين الشفاه",
-     "category": "الوشم والمكياج الدائم",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.eyeliner",
-     "name": "آيلاينر",
-     "category": "الوشم والمكياج الدائم",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.touchup",
-     "name": "تجديد",
-     "category": "الوشم والمكياج الدائم",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.small",
-     "name": "وشم صغير",
-     "category": "الوشم والمكياج الدائم",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "الوشم والمكياج الدائم",
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1554,62 +1224,7 @@
    "id": "barber",
    "name": "حلّاق",
    "plural": "الحلّاقون",
-   "services": [
-    {
-     "key": "barber.cut",
-     "name": "قص الشعر",
-     "category": "الحلاقة",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.beard",
-     "name": "تهذيب اللحية",
-     "category": "الحلاقة",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.combo",
-     "name": "قص الشعر واللحية",
-     "category": "الحلاقة",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.fade",
-     "name": "فيد",
-     "category": "الحلاقة",
-     "minutes": 40,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.shave",
-     "name": "حلاقة بالمنشفة الساخنة",
-     "category": "الحلاقة",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.kids",
-     "name": "قص شعر الأطفال",
-     "category": "الحلاقة",
-     "minutes": 25,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "الحلاقة",
    "tags": [
     {
      "key": "barber.vip",
@@ -1796,62 +1411,7 @@
    "id": "massage",
    "name": "مساج / عافية",
    "plural": "معالجو ومعالجات المساج والعافية",
-   "services": [
-    {
-     "key": "massage.relax",
-     "name": "مساج استرخاء",
-     "category": "المساج",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.deep",
-     "name": "مساج الأنسجة العميقة",
-     "category": "المساج",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.lymph",
-     "name": "تصريف لمفاوي",
-     "category": "المساج",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.hotstone",
-     "name": "مساج بالحجارة الساخنة",
-     "category": "المساج",
-     "minutes": 75,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.reflex",
-     "name": "علاج انعكاسي للقدم",
-     "category": "المساج",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.sports",
-     "name": "مساج رياضي",
-     "category": "المساج",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "المساج",
    "tags": [
     {
      "key": "massage.vip",
@@ -2058,35 +1618,7 @@
    "id": "other",
    "name": "أخرى",
    "plural": "مختصون",
-   "services": [
-    {
-     "key": "other.consult",
-     "name": "استشارة",
-     "category": "الخدمات",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.session",
-     "name": "جلسة",
-     "category": "الخدمات",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.followup",
-     "name": "متابعة",
-     "category": "الخدمات",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "الخدمات",
    "tags": [
     {
      "key": "other.vip",

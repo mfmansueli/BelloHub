@@ -7,11 +7,11 @@ import XCTest
 
 /// Not a check: a review tool that saves screenshots of her forms (FORMS-A): the library with a plan and without
 /// (Pro badges), the New form sheet, the builder from a template (top and Result by points), a question editor, an
-/// indicator editor, the preview and the Pro sheet; in dark and light. It only runs when a folder is given, so every
+/// indicator editor, the test and the Pro sheet; in dark and light. It only runs when a folder is given, so every
 /// plan skips it: TEST_RUNNER_SCREENSHOT_DIR=<folder> TEST_RUNNER_SCREENSHOT_LOCALES=pt-BR,en,de,ar
 /// scripts/test.sh only BelloHubUITests/FormsReviewUITests. TEST_RUNNER_SCREENSHOT_AX3=1 shoots at AX3 (named -ax3);
-/// TEST_RUNNER_SCREENSHOT_DEVICE prefixes the names. FORMS-C adds the answer review (top, result, comparison, decision
-/// and the Update field sheet) on the seeded client's new answer (`-uiFormAnswers`).
+/// TEST_RUNNER_SCREENSHOT_DEVICE prefixes the names. FORMS-C adds the answer review (top, result, comparison, answers
+/// and the Always remember sheet) on the seeded client's new answer (`-uiFormAnswers`).
 @MainActor
 final class FormsReviewUITests: XCTestCase {
     private var folder = URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
@@ -40,9 +40,9 @@ final class FormsReviewUITests: XCTestCase {
                 save(app, "library-\(mode)-\(locale)")
                 app.tapButton("forms.createButton")
                 _ = app.buttons["formsNew.blank"].waitToExist(timeout: 5)
-                save(app, "new-form-\(mode)-\(locale)")
-                app.tapButton("formsNew.close")
-                _ = app.buttons["formsNew.close"].waitToVanish(timeout: 5)
+                saveOnePage(app, "new-form-\(mode)-\(locale)")
+                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
+                _ = app.buttons["formsNew.blank"].waitToVanish(timeout: 5)
 
                 let template = app.button(withPrefix: "forms.template.")
                 if template.waitToExist(timeout: 5) {
@@ -62,8 +62,8 @@ final class FormsReviewUITests: XCTestCase {
                 let app = launch(locale, mode, plan: nil)
                 save(app, "library-free-\(mode)-\(locale)")
                 app.tapButton("forms.createButton")
-                _ = app.buttons["formsPro.seePlans"].waitToExist(timeout: 5)
-                save(app, "pro-sheet-\(mode)-\(locale)")
+                _ = app.buttons["paywall.closeButton"].waitToExist(timeout: 5)
+                saveOnePage(app, "pro-sheet-\(mode)-\(locale)")
                 app.terminate()
             }
         }
@@ -97,24 +97,22 @@ final class FormsReviewUITests: XCTestCase {
     // MARK: - Helpers
 
     private func shootReviewSections(_ app: XCUIApplication, _ suffix: String) {
-        if app.scrollUntilExists(app.element("formReview.compare.previous")) {
-            save(app, "review-compare-\(suffix)")
+        if app.scrollUntilExists(app.buttons["formReview.compareRow"]) {
+            app.tapButton("formReview.compareRow")
+            _ = app.element("formReview.compare").waitToExist(timeout: 5)
+            saveOnePage(app, "review-compare-\(suffix)")
+            app.tapButton("formReview.compare.close")
         }
         if app.scrollUntilExists(app.element("formReview.answers")) {
             save(app, "review-answers-\(suffix)")
         }
-        let update = app.element("formReview.decision.updateField")
-        if app.scrollUntilExists(update) {
-            app.scrollAboveBottomBar(update)
-            update.tap()
+        let remember = app.buttons["formReview.remember"].firstMatch
+        if app.scrollUntilExists(remember) {
+            app.scrollAboveBottomBar(remember)
             save(app, "review-decision-\(suffix)")
-            let choose = app.element("formReview.chooseField")
-            if app.scrollUntilExists(choose) {
-                app.scrollAboveBottomBar(choose)
-                choose.tap()
-                _ = app.element("changeConfirm.close").waitToExist(timeout: 5)
-                save(app, "review-update-\(suffix)")
-            }
+            remember.tap()
+            _ = app.element("formRemember.scroll").waitToExist(timeout: 5)
+            save(app, "review-update-\(suffix)")
         }
     }
 
@@ -137,12 +135,15 @@ final class FormsReviewUITests: XCTestCase {
             app.tapButton("formIndicator.close")
             _ = app.buttons["formIndicator.close"].waitToVanish(timeout: 5)
         }
-        let preview = app.buttons["formBuilder.preview"]
-        if app.scrollUntilExists(preview) {
-            app.scrollAboveBottomBar(preview)
-            preview.tap()
-            _ = app.buttons["formPreview.close"].waitToExist(timeout: 5)
-            save(app, "preview-\(mode)-\(locale)")
+        let test = app.buttons["formBuilder.test"]
+        if app.scrollUntilExists(test) {
+            app.scrollAboveBottomBar(test)
+            test.tap()
+            _ = app.buttons["formTest.close"].waitToExist(timeout: 5)
+            save(app, "test-intro-\(mode)-\(locale)")
+            app.tapButton("formTest.start")
+            _ = app.element("formTest.question").waitToExist(timeout: 5)
+            save(app, "test-\(mode)-\(locale)")
         }
     }
 
@@ -157,7 +158,13 @@ final class FormsReviewUITests: XCTestCase {
     }
 
     private func save(_ app: XCUIApplication, _ name: String) {
-        let file = "\(device)-\(name)\(isAX3 ? "-ax3" : "")"
-        app.savePages(file, in: folder)
+        app.savePages(fileName(name), in: folder)
     }
+
+    /// For a menu or a half-height sheet: the drags that turn the pages would close it.
+    private func saveOnePage(_ app: XCUIApplication, _ name: String) {
+        try? app.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(fileName(name)).png"))
+    }
+
+    private func fileName(_ name: String) -> String { "\(device)-\(name)\(isAX3 ? "-ax3" : "")" }
 }

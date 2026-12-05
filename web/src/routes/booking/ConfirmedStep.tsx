@@ -2,7 +2,8 @@
 // form when she publishes one. The words about how the link reaches her depend on the channel (D31): with
 // WhatsApp automation off the page says "save your link" (and "we emailed it" when the server did); only with
 // automation on does it promise a WhatsApp confirmation. The server answers with the times and the service name
-// (API.md 5.8); the add-ons, the guests and the price are what she chose, still in the draft.
+// (API.md 5.8); the add-ons, the guests and the price are what she chose, still in the draft. Under the booking, an
+// optional card offers to send her photo to the professional (D177, PhotoOffer).
 
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
@@ -25,6 +26,7 @@ import { Avatar, Footer, Screen, Title, useDocumentTitle } from '../../component
 import { Seal, StatusLine } from '../../components/Feedback';
 import { PersonalLink } from '../../components/PersonalLink';
 import { HomeVisitCard, PlaceCard } from '../../components/PlaceCard';
+import { PhotoOffer } from './PhotoOffer';
 import { useI18n } from '../../i18n';
 import { linkBase, pageUrl } from '../../lib/config';
 import type { PolicyValues } from '../../lib/policy';
@@ -85,7 +87,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
   const serviceNames = [result.serviceName, ...addOns.map((addOn) => addOn.name)];
 
   return (
-    <Screen>
+    <Screen mist>
       <div class="stack">
         <Seal tone="rose" />
         <Title>{t('bk8.title')}</Title>
@@ -112,7 +114,7 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
           </div>
         </div>
         <div class="row-flex mt-md">
-          <Avatar name={profile.displayName} photo={profile.photo} size="sm" />
+          <Avatar name={profile.displayName} id={profile.slug} photo={profile.photo} size="sm" />
           <div>
             <b class="strong">
               <bdi>{profile.displayName}</bdi>
@@ -130,6 +132,8 @@ export function ConfirmedStep({ profile }: { profile: PublicProfile }): JSX.Elem
       </section>
 
       {home ? <HomeVisitCard professional={profile} /> : place === undefined ? null : <PlaceCard location={place} />}
+
+      <PhotoOffer slug={profile.slug} firstName={profile.firstName} inboxKey={profile.inboxKey} manageToken={manageToken} bookingId={result.bookingId} />
 
       <div class="stack-sm">
         <LinkButton to={manageRoute(manageToken)} testId="view-appointment">

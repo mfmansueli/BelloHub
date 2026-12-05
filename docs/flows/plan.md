@@ -78,6 +78,10 @@ Wave 5 Plan card (2026-11-29, branch flow/w5-plancard, owner-approved canvas opt
   of links (Restore purchases, Terms, Privacy). `RegistrationUsage.isKnown`: a read 0 shows the full ring; More's
   plan row keeps "No plan yet" until the first registration. Tests: PlanAllowance, PlanLayout, ShineBand, CountRing,
   RegistrationUsage, Plan/Shine/Hero contrast, PlanFitsUITests.
+- w9-pro (2026-12-04, branch flow/plan-pro, D178, canvas design/prototype/plano-pro-2026-12 v4): one Pro screen,
+  three doors (More, the limit paywall, the forms); aurora hero with the floating icon and "Bello Hub PRO", one status
+  line per door, one headline, three benefits in the door's order, Annual first with the saving in money, the welcome
+  after a purchase and the member card. The ring (`CountRing`) is gone.
 - w5-waiting (2026-11-29, branch flow/w5-waiting, owner-approved): the money waiting for the plan made visible (D61).
   `HeldNewClients` (one pure rule: new phones, free registrations used, no plan, plan known; value = the requested
   services' catalog prices in her currency, "from" counts its base, a guest adds the service again, add-ons left out)

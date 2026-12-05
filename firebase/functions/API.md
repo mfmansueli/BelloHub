@@ -152,7 +152,8 @@ type LocaleId = "pt-BR" | "pt-PT" | "es-MX" | "es-419" | "es" | "en" | "en-GB" |
 type Instant   = string;  // ISO-8601, e.g. "2026-10-08T17:30:00.000Z". Responses always use UTC with milliseconds.
                           // Requests accept any ISO-8601 with "Z" or a numeric offset.
 type LocalDate = string;  // "YYYY-MM-DD" in the professional's timeZoneID
-type E164      = string;  // "+5511987654321" (digits only after "+", 8 to 15 digits)
+type E164      = string;  // "+5511987654321": "+", then 7 to 15 ASCII digits, the first not 0. The shape of a stored number
+type NewPhone  = E164;    // E164 that also starts with the calling code of a country (a number given now on a public page)
 type Token     = string;  // 22 characters of base64url = 128 random bits
 type Uuid      = string;  // lowercase UUID v4
 type Slug      = string;  // /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/, 3 to 30 chars, not in the reserved list
@@ -160,8 +161,22 @@ type Slug      = string;  // /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/, 3 to 30 chars,
 
 - Slug reserved list: `m p api admin app www help support static assets login auth bookings book status privacy terms legal about`
   (and anything with `--`).
-- Phones are normalized by the app (`PhoneNormalizer`) and the browser before they reach the server. The server
-  rejects anything that is not E.164 and never "fixes" it.
+- Phones are read by the telephone engine of the app and the browser (D154) before they reach the server. The server
+  checks plain text and never "fixes" it (D155): no spaces, no letters, no other digits, no number type in JSON.
+  - `NewPhone` (`createBooking`, `joinWaitlist`, the phone `confirmPresence` fills in) also needs the calling code of a
+    country, from `lib/callingCodes.generated.ts` (the engine's own list; `scripts/sync-phone-engine.sh --check` and
+    `contracts.test.ts` fail when it drifts). A code no country uses (+999) and the codes of no country (+800, +870, ...)
+    are refused. Emergency and short numbers are refused by their length. The server holds no number plans.
+  - `E164` (everything else: owner calls, `findBookings`, answers) is the shape only, so an old number with a code no
+    country uses can still be read, marked, stopped, published and deleted. A stored number is never rewritten.
+  - A refusal is `INVALID_ARGUMENT` with the field's path. It comes before any document is read, so it is the same
+    whether or not the number belongs to a client, and it uses no allowance.
+  - The floor of 7 digits is `PHONE_MIN_DIGITS` in `contracts/common.ts`. Its copies: `contracts/schemas.json` (generated)
+    and `BelloHubTests/Resources/ServerContract/schemas.json` (`scripts/sync-server-contract.sh`), this section,
+    `web/test/mock-server/api.ts`, `PhoneShape.digitCount` in the app and the engine. Deploy order: the server takes 7 before
+    an app or a page that sends 7.
+- A data request is sealed: the server never sees its phone, so comparing it with the one on file (D157) happens only in
+  the app. No request carries a phone to compare.
 - Email is trimmed and lower-cased by the server.
 - Strings are NFC-normalized and stripped of control characters; lengths are caps (extra is rejected, not cut).
 - Times are instants. Calendar days (`LocalDate`) are in the professional's `timeZoneID`. Slots are returned as instants;
@@ -342,7 +357,7 @@ client code path requires the phone provider. `features.smsCallingCodes` is stil
 req: {
   slug: Slug; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2;
   startsAt: Instant;
-  client: { name: string /* <= 80 */; phone: E164; email?: string; locale: LocaleId };   // nothing else about her: no first-visit answers (D45)
+  client: { name: string /* <= 80 */; phone: NewPhone; email?: string; locale: LocaleId };   // nothing else about her: no first-visit answers (D45)
   guests?: 0 | 1 | 2;                             // a COUNT; guest names are never sent or stored (D48)
   note?: string;                                  // <= 300, shown only to the professional; the only free text
   atClientHome?: boolean;                         // D116: "At your home" on a "both" page (below)
@@ -442,7 +457,7 @@ Limits: 10/hour per IP, 5/hour per phone.
 
 ### 5.10 `joinWaitlist`  (public)
 ```ts
-req: { slug: Slug; serviceId?: Uuid; name: string; phone: E164; locale: LocaleId; dayFrom: LocalDate; dayTo: LocalDate }
+req: { slug: Slug; serviceId?: Uuid; name: string; phone: NewPhone; locale: LocaleId; dayFrom: LocalDate; dayTo: LocalDate }
 res: { ok: true }
 ```
 Same person, service and range twice is one entry. Limits: 5/hour per IP, 3/day per phone, 100 waiting per professional.
@@ -488,7 +503,7 @@ Errors: `NOT_FOUND`, `TOKEN_EXPIRED`. Limits: 60/min per token, 120/min per IP.
 
 ### 5.12 `confirmPresence`, `reportLate`, `cancelBooking`, `rescheduleBooking`, `requestReschedule`  (token)
 ```ts
-confirmPresence:    req { token; client?: { email?; phone? } }       res { clientConfirmedAt: Instant; email?; phone? }
+confirmPresence:    req { token; client?: { email?; phone?: NewPhone } }   res { clientConfirmedAt: Instant; email?; phone?: E164 }
                     // D82: `client` only fills in an address or phone the booking lacks; it never replaces one
 reportLate:         req { token; minutes: 10 | 15 | 20 | 30 }         res { lateByMinutes: number; reportedAt: Instant }
 cancelBooking:      req { token; reason?: string /* <= 200 */; acceptLateWarning?: boolean }
@@ -540,12 +555,12 @@ Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
 ### 5.15 `submitSealed`  (token)  -> Cl-4, Cl-5, Cl-7
 ```ts
 req: { token: Token;
-       envelope: { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; keyId: string; kind: "intake" | "checkin" | "datarequest" | "form";
+       envelope: { v: 1; suite: "hpke-x25519-hkdf-sha256-chacha20poly1305"; keyId: string; kind: "intake" | "checkin" | "datarequest" | "form" | "avatar";
                    itemId: Uuid; enc: string /* base64url, 32 bytes */; ct: string /* base64url */ };
        link?: "booking" | "form" }   // FORMS-B: which kind of link `token` is; absent = "booking" (pages before form links)
 res: { ok: true }
 ```
-Caps on the decoded ciphertext: `intake` 256 KB + 1 KB, `checkin` 3 MB + 1 KB, `datarequest` 8 KB + 1 KB, `form` 64 KB + 1 KB. Bodies over 200 KB are stored in Cloud
+Caps on the decoded ciphertext: `intake` 256 KB + 1 KB, `checkin` 3 MB + 1 KB, `datarequest` 8 KB + 1 KB, `form` 64 KB + 1 KB, `avatar` 192 KB + 1 KB. Bodies over 200 KB are stored in Cloud
 Storage. `keyId` must be the professional's current key or one retired less than 24 hours ago and not reported compromised
 (`KEY_MISMATCH` otherwise; refetch `getFormContext`, D51). Re-sending the same `itemId` with
 the same ciphertext is a success (retry); a different ciphertext is `CONFLICT`. The booking must exist and not be
@@ -553,6 +568,12 @@ purged. The server stores ciphertext and metadata (`ownerUid`, `bookingId`, `kin
 **never** looks inside. Limits: 5/hour per booking, 20/hour per IP, and at most **20 items per booking** waiting in the
 mailbox (`RATE_LIMITED` with `details.maxItems`; the count drops when the app acknowledges them). `form` never travels
 through a booking link (`KIND_MISMATCH`).
+
+**The client's photo** (`avatar`, D177): sent from the booking confirmation (Bk-8, or Bk-10 for a request) after she
+booked. Accepted only through a booking link whose booking is `confirmed` or `pendingApproval` (`BOOKING_NOT_ACTIVE`
+otherwise) and at most **2 per booking**, ever: the booking keeps a count (`avatarItems`) that does not drop when the
+app acknowledges them (`RATE_LIMITED` with `details.maxItems: 2`; a retry of the same envelope is not counted again).
+The cap keeps it under 200 KB, so it always stays in Firestore. It only wakes the app (section 7): no alert.
 
 **Through a form link** (`link: "form"`, FORMS-B, D132): `token` is a form link's (5.20, 6.8). The envelope kind must be
 `form` for one of her own forms and `intake` for the health form (`KIND_MISMATCH` otherwise); an expired link is
@@ -1000,7 +1021,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
 | `bookingAttempt` | none | `bookingAttempts` id | `push.booking.attempt` | JOURNEY-07 (SV-03): a client she paused (no-show limit with "Pause online booking", or "Stop online booking") tried to book with a proof; the first try, then at most once per 24 hours per client (`BOOKING_ATTEMPT_PUSH_HOURS`) |
-| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
+| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | also an answer through a form link (FORMS-B: kind `form`, or `intake` from a health-form link), which rings like a health form; wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). A client's photo (`avatar`, D177) is always a plain background wake-up too: no alert, whatever her choices. The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
 that predates it still opens the booking). A booking made, moved or cancelled also wakes the app (JOURNEY-03): it syncs
@@ -1027,7 +1048,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `atClientHome?: true` (D116: a home visit; no client address is ever stored), `createdAt`, `updatedAt`, `purgeAt` |
-| `inbox/{uid}/items/{itemId}` | owner | `kind` (`intake` \| `checkin` \| `datarequest` \| `form`), `bookingId` (absent through a form link), `formLinkId?` (FORMS-B), `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
+| `inbox/{uid}/items/{itemId}` | owner | `kind` (`intake` \| `checkin` \| `datarequest` \| `form` \| `avatar`), `bookingId` (absent through a form link), `formLinkId?` (FORMS-B), `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |
 | `bookingAttempts/{id}` | owner (query `ownerUid == uid`) | JOURNEY-07 (SV-03): a client she paused tried to book. One per client (id = SHA-256 of `attempt:<uid>:<phoneHash>`): `client {name, phone}` (as typed on the page), `cause` (`noShows` \| `stopped`), `serviceName`, `startsAt` (the time wanted), `attempts`, `firstAt`, `lastAt`, `notifiedAt?`, `expiresAt`; also `phoneHash` (server key). Written only for a try with a proof (code, trusted device, personal link), never for "Confirm on WhatsApp" or a page paused for everyone. Removed by `markNoShow` `reset`, `setOnlineBookingStopped` `stopped: false`, `deleteClientServerData`, `deleteAccount` and 30 days after the last try |

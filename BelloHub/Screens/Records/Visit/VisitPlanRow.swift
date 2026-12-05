@@ -13,7 +13,7 @@ struct VisitPlanRow: View {
     var body: some View {
         NavigationLink { SessionPlanView(clientID: session.clientID, planID: session.planID) } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .repeatArrows).iconFont(17, weight: .medium).accessibilityHidden(true)
+                Image(icon: .layers).iconFont(17, weight: .medium).accessibilityHidden(true)
                 Text(spoken: text, locale: locale).font(Typography.bodyStrong).multilineTextAlignment(.leading)
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward).iconFont(13, weight: .semibold)
@@ -25,7 +25,7 @@ struct VisitPlanRow: View {
             .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("visitDetail.plan")
     }
 

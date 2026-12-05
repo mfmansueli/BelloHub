@@ -35,8 +35,6 @@ struct CatalogContrastTests {
                      background: Palette.sageWash, minimum: 4.5),
         ContrastPair(name: "add-on chip in the preview: ink on surface", foreground: Palette.ink,
                      background: Palette.surface, minimum: 4.5),
-        ContrastPair(name: "credential icon: roseDeepText on roseWash", foreground: Palette.roseDeepText,
-                     background: Palette.roseWash, minimum: 4.5),
         ContrastPair(name: "field errors: coralText on the screen", foreground: Palette.coralText,
                      background: Palette.bg, minimum: 4.5),
         ContrastPair(name: "field text: ink on the field fill", foreground: Palette.ink, background: Palette.sunken,

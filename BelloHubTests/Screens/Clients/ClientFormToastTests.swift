@@ -17,7 +17,7 @@ struct ClientFormToastTests {
     ) async -> ClientFormViewModel {
         let model = ClientFormViewModel(
             mode: .edit(clientID: client.id), registrar: ClientRegistrationService(vault: world.vault),
-            vault: world.vault, profile: world.profile, regions: world.regions, toasts: toasts.service,
+            vault: world.vault, profile: world.profile, toasts: toasts.service,
             networkWaits: networkWaits, now: { TestClock.now }
         )
         await model.load()

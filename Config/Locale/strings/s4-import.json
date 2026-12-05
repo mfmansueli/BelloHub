@@ -31,22 +31,6 @@
    "استيراد %@"
   ],
   [
-   "import.sources.title",
-   "Headline of the first import step. %@ is her word for clients, plural. No gendered possessives: the word may be feminine or masculine.",
-   "Bring your %@ with you.",
-   "Traga %@ com você.",
-   "Traga %@ consigo.",
-   "Trae a tus %@ contigo.",
-   "Trae a tus %@ contigo.",
-   "Porta con te %@.",
-   "Emmenez vos %@ avec vous.",
-   "Bring deine %@ mit.",
-   "Yanınıza alın: %@.",
-   "Bawa %@ kamu ke sini.",
-   "%@ को अपने साथ लाएँ।",
-   "إحضار %@ معك."
-  ],
-  [
    "import.source.contacts.subtitle",
    "Import source row: the phone's contacts, second line.",
    "Choose who to bring over",
@@ -63,22 +47,6 @@
    "اختيار الأشخاص المطلوب نقلهم"
   ],
   [
-   "import.sources.spreadsheetHint",
-   "Footnote on the first import step: Excel files must be exported as CSV first.",
-   "From Excel or Numbers? Export it as CSV first.",
-   "Usa Excel ou Numbers? Exporte como CSV primeiro.",
-   "Usa o Excel ou o Numbers? Exporte primeiro o ficheiro como CSV.",
-   "¿Usas Excel o Numbers? Primero expórtalo como CSV.",
-   "¿Usas Excel o Numbers? Primero expórtalo como CSV.",
-   "Usi Excel o Numbers? Prima esporta il file in CSV.",
-   "Vous utilisez Excel ou Numbers ? Exportez d’abord le fichier en CSV.",
-   "Du nutzt Excel oder Numbers? Exportiere die Datei zuerst als CSV.",
-   "Excel veya Numbers’da mı? Önce CSV olarak dışa aktarın.",
-   "Pakai Excel atau Numbers? Ekspor dulu sebagai CSV.",
-   "Excel या Numbers में है? पहले CSV के रूप में एक्सपोर्ट करें।",
-   "الملف في Excel أو Numbers؟ يلزم تصديره بصيغة CSV أولًا."
-  ],
-  [
    "import.sources.privacy",
    "Footnote on the first import step about contacts privacy.",
    "Only the contacts you choose are read. Nothing is kept except what you import.",
@@ -87,12 +55,12 @@
    "Solo leemos los contactos que elijas. No se guarda nada salvo lo que importes.",
    "Solo leemos los contactos que elijas. No se guarda nada salvo lo que importes.",
    "Leggiamo solo i contatti che scegli. Non viene conservato nulla oltre a ciò che importi.",
-   "Seuls les contacts que vous choisissez sont lus. Rien n'est conservé, sauf ce que vous importez.",
+   "Seuls les contacts que vous choisissez sont lus. Rien n’est conservé, sauf ce que vous importez.",
    "Es werden nur die Kontakte gelesen, die du auswählst. Gespeichert wird nur, was du importierst.",
    "Yalnızca seçtiğiniz kişiler okunur. İçe aktardıklarınız dışında hiçbir şey saklanmaz.",
    "Hanya kontak yang kamu pilih yang dibaca. Tidak ada yang disimpan kecuali yang kamu impor.",
    "सिर्फ़ वही कॉन्टैक्ट पढ़े जाते हैं जो आप चुनते हैं। इम्पोर्ट किए गए के अलावा कुछ भी सहेजा नहीं जाता।",
-   "نقرأ فقط جهات الاتصال التي تختارها. لا يُحفظ شيء سوى ما تستورده."
+   "لا نقرأ إلا جهات الاتصال المختارة. لا يُحفظ شيء سوى ما يتم استيراده."
   ],
   [
    "import.openSettings",
@@ -109,22 +77,6 @@
    "Buka Pengaturan",
    "सेटिंग खोलें",
    "فتح الإعدادات"
-  ],
-  [
-   "import.entry.subtitle",
-   "Second line of the import shortcut on the last setup screen.",
-   "From your phone or a spreadsheet",
-   "Do seu celular ou de uma planilha",
-   "Do seu telemóvel ou de uma folha de cálculo",
-   "Desde tu teléfono o una hoja de cálculo",
-   "Desde tu teléfono o una hoja de cálculo",
-   "Dal telefono o da un foglio di calcolo",
-   "Depuis votre téléphone ou un tableur",
-   "Vom Telefon oder aus einer Tabelle",
-   "Telefonunuzdan veya bir tablodan",
-   "Dari ponsel atau spreadsheet",
-   "फ़ोन या स्प्रेडशीट से",
-   "من هاتفك أو من جدول بيانات"
   ],
   [
    "import.problem.fileUnreadable.title",
@@ -285,22 +237,6 @@
    "Tutup aplikasi lalu buka lagi. Jika terus terjadi, hubungi dukungan.",
    "ऐप बंद करके दोबारा खोलें। अगर यह बार-बार हो, तो सहायता से संपर्क करें।",
    "يُرجى إغلاق التطبيق وفتحه من جديد. إذا استمرت المشكلة، يمكن التواصل مع الدعم."
-  ],
-  [
-   "import.mapping.title",
-   "Title of the column-mapping step of a spreadsheet import.",
-   "Match the columns",
-   "Associe as colunas",
-   "Associe as colunas",
-   "Relaciona las columnas",
-   "Relaciona las columnas",
-   "Abbina le colonne",
-   "Associez les colonnes",
-   "Spalten zuordnen",
-   "Sütunları eşleştirin",
-   "Cocokkan kolom",
-   "कॉलम मिलाएँ",
-   "طابق الأعمدة"
   ],
   [
    "import.mapping.subtitle",

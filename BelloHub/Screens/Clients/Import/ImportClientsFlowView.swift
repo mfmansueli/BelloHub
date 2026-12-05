@@ -51,13 +51,11 @@ struct ImportClientsFlowView: View {
         }
     }
 
-    /// "Import clients". Shown without the isolate marks the catalog puts around the term in Arabic: the bar draws the
-    /// title as plain text for VoiceOver too, so a spoken label would not reach it, and a one-word argument at the end
-    /// of a one-line title needs no isolate to stay in order.
+    /// "Import clients".
     private var title: Text {
-        Text(verbatim: BidiIsolate.strip(LocalizedStringResource(
+        Text(verbatim: LocalizedStringResource(
             "import.title", defaultValue: "Import \(term.pluralText(in: locale))"
-        ).resolved(in: locale)))
+        ).barTitle(in: locale))
     }
 
     // MARK: - Toolbar

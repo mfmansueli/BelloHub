@@ -58,10 +58,10 @@ export function PortalPage({ token, portal }: { token: string; portal: PortalVie
       top={
         <header class="topbar">
           <div class="brand-head grow">
-            <Avatar name={pro.displayName} photo={pro.photo} />
+            <Avatar name={pro.displayName} id={pro.slug} photo={pro.photo} />
             <bdi>{pro.displayName}</bdi>
           </div>
-          <Avatar name={portal.clientFirstName} size="sm" />
+          <Avatar name={portal.clientFirstName} id={portal.clientFirstName} size="sm" />
         </header>
       }
     >

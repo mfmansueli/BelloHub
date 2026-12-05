@@ -63,7 +63,7 @@ struct ProductEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .onAppear { isFocused = mode.product == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }

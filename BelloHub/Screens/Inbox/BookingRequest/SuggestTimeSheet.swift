@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// "Suggest another time" (2.10): she picks a day and time; the server declines the request and holds that time for
-/// the client; then she sends the link with the system share sheet (WhatsApp is one tap there). Before the server
-/// answered nothing changed; offline it says so.
+/// the client; then she sends the link straight to the client's chat (D179). Before the server answered nothing
+/// changed; offline it says so.
 struct SuggestTimeSheet: View {
     @Bindable var viewModel: BookingRequestViewModel
     let clientName: String
@@ -28,7 +28,6 @@ struct SuggestTimeSheet: View {
                 }
                 .padding(Spacing.gutter)
             }
-            .background(Palette.bg)
             .navigationTitle(Text("bookingRequest.suggest.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -38,16 +37,28 @@ struct SuggestTimeSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
             }
-            .safeAreaInset(edge: .bottom) {
-                if !viewModel.isSuggested {
-                    Button(action: viewModel.suggest) { Text("bookingRequest.suggest.send") }
-                        .buttonStyle(.belloPrimary)
-                        .buttonLoading(viewModel.isSuggesting)
-                        .accessibilityIdentifier("bookingRequest.suggest.sendButton")
-                        .padding(.horizontal, Spacing.gutter)
-                        .padding(.vertical, Spacing.md)
-                        .background(Palette.bg)
-                }
+            .safeAreaInset(edge: .bottom, spacing: 0) { bar }
+            .onClientMist(nil)
+        }
+    }
+
+    /// The next step stays in its place: the button that keeps the time, then the one that sends its link.
+    @ViewBuilder
+    private var bar: some View {
+        if !viewModel.isSuggested {
+            FloatingDock {
+                Button(action: viewModel.suggest) { Text("bookingRequest.suggest.send") }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSuggesting)
+                    .accessibilityIdentifier("bookingRequest.suggest.sendButton")
+            }
+        } else if let url = viewModel.suggestionURL {
+            FloatingDock {
+                SuggestionSendButton(
+                    url: url, clientName: clientName, recipient: viewModel.requester,
+                    title: "bookingRequest.suggest.share", screen: "bookingRequest.suggest",
+                    identifier: "bookingRequest.suggest.shareButton"
+                )
             }
         }
     }
@@ -65,6 +76,7 @@ struct SuggestTimeSheet: View {
         .environment(\.calendar, businessCalendar)
         .padding(Spacing.md)
         .belloCard(cornerRadius: Radius.tile)
+        .environment(\.isOnMist, false)
         .accessibilityIdentifier("bookingRequest.suggest.picker")
     }
 
@@ -75,19 +87,12 @@ struct SuggestTimeSheet: View {
         return calendar
     }
 
-    @ViewBuilder
+    /// D125: a confirmation whose next step is the bar's button, so a status line, not a card.
     private var sent: some View {
-        // D125: a confirmation with the share button under it, so a status line, not a card.
         StatusLine(
             title: Text("bookingRequest.suggest.held.title"), text: Text("bookingRequest.suggest.held.message"),
             icon: .check
         )
         .accessibilityIdentifier("bookingRequest.suggest.held")
-        if let url = viewModel.suggestionURL {
-            SuggestionShareButton(
-                url: url, clientName: clientName, title: "bookingRequest.suggest.share",
-                identifier: "bookingRequest.suggest.shareButton"
-            )
-        }
     }
 }

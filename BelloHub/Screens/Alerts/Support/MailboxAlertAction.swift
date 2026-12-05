@@ -5,9 +5,9 @@
 
 import Foundation
 
-/// What a "From your clients" card asks the Alerts tab to do: the sheets it presents (a reaction note, a check visit,
+/// What a "From your clients" row asks the Alerts tab to do: the sheets it presents (a reaction note, a check visit,
 /// a message, her export, the client picker) and the mailbox actions. Opening her record or her health section is a
-/// `NavigationLink` on the card itself.
+/// `NavigationLink` on the row itself.
 enum MailboxAlertAction: Equatable, Sendable {
     /// Mark a message handled, or dismiss an item that did not open or match: it leaves the list and the server.
     case resolve(MailboxAlerts.Item)

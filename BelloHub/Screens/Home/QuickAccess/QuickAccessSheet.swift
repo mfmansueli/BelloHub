@@ -37,22 +37,22 @@ struct QuickAccessSheet: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                SheetHeader(
-                    title: "quickAccess.title", closeLabel: "common.close",
-                    closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
-                )
-                VStack(alignment: .leading, spacing: Spacing.lg) {
-                    profileCard
-                    linkCard
-                    section("more.section.business", items: QuickAccessItem.business)
-                    section("more.section.preferences", items: QuickAccessItem.preferences)
-                    footer
-                }
-                .padding(.horizontal, Spacing.gutter)
-                .padding(.top, Spacing.lg)
-                .padding(.bottom, Spacing.xl)
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                profileHeader
+                linkCard
+                section("more.section.business", items: QuickAccessItem.business)
+                section("more.section.preferences", items: QuickAccessItem.preferences)
+                footer
             }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.md)
+            .padding(.bottom, Spacing.xl)
+        }
+        .pinnedHeader {
+            SheetHeader(
+                title: "quickAccess.title", closeLabel: "common.close",
+                closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
+            )
         }
         .background(Palette.bg)
         .presentationDetents([.large])
@@ -68,50 +68,12 @@ struct QuickAccessSheet: View {
 
     // MARK: - Parts
 
-    /// Her photo is the circle itself (owner, 2026-11-28): a tap opens the photo menu; the rest opens Account. While
-    /// iCloud is full, the line under her name says so and opens Privacy and security (HOME-2).
-    private var profileCard: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            profileRow
-            ICloudFullLine(identifier: "home.quickAccess.iCloudFull") { open([.privacy]) }
-        }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
-    }
-
-    private var profileRow: some View {
-        HStack(spacing: Spacing.md) {
-            avatarMenu
-            Button { open([.account]) } label: {
-                HStack(spacing: Spacing.md) {
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
-                        if !subtitles.headline.isEmpty {
-                            Text(spoken: subtitles.headline, locale: locale).font(Typography.meta)
-                                .foregroundStyle(Palette.ink2)
-                        }
-                        Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(Palette.roseText)
-                    }
-                    Spacer(minLength: 0)
-                    Image(icon: .forward)
-                        .iconFont(14, weight: .semibold)
-                        .foregroundStyle(Palette.ink2)
-                        .accessibilityHidden(true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("home.quickAccess.profile")
-        }
-    }
-
-    private var avatarMenu: some View {
-        EditablePhotoAvatar(
-            name: subtitles.name, ownerID: profile.profile?.id, size: 64, identifier: "home.quickAccess.photo",
-            prefersFrontCamera: true
+    /// The same header as on More: her photo is the circle itself (owner, 2026-11-28); the rest opens Account.
+    private var profileHeader: some View {
+        ProfileHeader(
+            subtitles: subtitles, identifierPrefix: "home.quickAccess",
+            doorIdentifier: "home.quickAccess.profile", onOpenPrivacy: { open([.privacy]) },
+            door: { label in Button { open([.account]) } label: { label } }
         )
     }
 
@@ -144,11 +106,11 @@ struct QuickAccessSheet: View {
                 ForEach(items) { item in
                     Button { open(item.path) } label: {
                         SettingsRow(
-                            icon: icon(of: item), tint: tint(of: item), title: Text(title(of: item)),
+                            icon: icon(of: item), area: area(of: item), title: Text(title(of: item)),
                             subtitle: subtitle(of: item), showsChevron: true
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier(item.identifier)
                 }
             }
@@ -161,14 +123,14 @@ struct QuickAccessSheet: View {
                 dismiss()
                 lock.lockNow()
             } label: {
-                SettingsRow(icon: .lock, tint: .neutral, title: Text("more.lockNow"))
+                SettingsRow(icon: .lock, area: .rest, title: Text("more.lockNow"))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.lockNow")
             Button { open([]) } label: {
-                SettingsRow(icon: .sliders, tint: .neutral, title: Text("quickAccess.allSettings"), showsChevron: true)
+                SettingsRow(icon: .sliders, area: .rest, title: Text("quickAccess.allSettings"), showsChevron: true)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("home.quickAccess.allSettings")
         }
     }
@@ -188,11 +150,11 @@ struct QuickAccessSheet: View {
         }
     }
 
-    private func tint(of item: QuickAccessItem) -> IconTile.Tint {
+    private func area(of item: QuickAccessItem) -> IconTile.Area {
         switch item {
-        case .services, .plan: .rose
-        case .bookingPage, .availability, .recordFields, .languageRegion: .sage
-        case .products, .notifications: .peach
+        case .bookingPage, .availability: .agenda
+        case .recordFields: .clients
+        case .services, .products, .plan, .notifications, .languageRegion: .rest
         }
     }
 
@@ -218,7 +180,7 @@ struct QuickAccessSheet: View {
         }
     }
 
-    /// "Book with Maria", in the language of her messages, as the booking page settings share it.
+    /// What goes with the link, in the language of her messages, as the booking page settings share it.
     private var shareMessage: String {
         ShareTexts(profile: profile.profile, link: link).shareMessage
     }

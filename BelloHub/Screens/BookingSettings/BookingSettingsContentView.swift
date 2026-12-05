@@ -96,9 +96,9 @@ struct BookingSettingsContentView: View {
             }
             ListCard(dividerInset: 72) {
                 NavigationLink { shareLinkScreen } label: {
-                    SettingsRow(icon: .qr, tint: .rose, title: Text("bookingSettings.link.more"), showsChevron: true)
+                    SettingsRow(icon: .qr, area: .agenda, title: Text("bookingSettings.link.more"), showsChevron: true)
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("bookingSettings.shareRow")
             }
             if publishing.state.isLive { stopButton }

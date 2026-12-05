@@ -12,7 +12,7 @@ enum OnboardingBuilder {
     static let customTagColors = ["rose", "sage", "peach", "sand"]
 
     static func build(
-        draft: OnboardingDraft, catalog: ProfessionCatalog, now: Date, makeID: () -> UUID = UUID.init
+        draft: OnboardingDraft, catalog: SetupCatalog, now: Date, makeID: () -> UUID = UUID.init
     ) -> OnboardingResult {
         let profile = ProfessionalProfile(
             displayName: OnboardingRules.cleaned(draft.displayName),
@@ -30,38 +30,25 @@ enum OnboardingBuilder {
         return OnboardingResult(
             profile: profile,
             services: services(draft: draft, catalog: catalog, makeID: makeID),
-            tags: tags(draft: draft, catalog: catalog, makeID: makeID),
-            template: template(draft: draft, catalog: catalog, now: now)
+            tags: tags(draft: draft, catalog: catalog.professions, makeID: makeID),
+            template: template(draft: draft, catalog: catalog.professions, now: now)
         )
     }
 
     // MARK: - Parts
 
-    private static func services(draft: OnboardingDraft, catalog: ProfessionCatalog, makeID: () -> UUID) -> [Service] {
-        // Her first service comes first; durations and prices she set replace the catalog's.
-        let chosen = OnboardingSuggestions.services(for: draft.professions, in: catalog)
-            .filter { draft.selectedServiceKeys.contains($0.key) }
-        let first = draft.firstServiceKey
-        let suggested = (chosen.filter { $0.key == first } + chosen.filter { $0.key != first })
-            .map { item in
-                Service(id: makeID(), name: item.name, category: item.category,
-                        durationMinutes: draft.serviceMinutes[item.key] ?? item.minutes,
-                        priceAmount: draft.servicePrices[item.key], followUpWeeks: item.followUpWeeks,
-                        remindBeforeAfterPhotos: item.photos)
-            }
-        let custom = draft.customServices.map { item in
-            Service(
-                id: item.id, name: OnboardingRules.cleaned(item.name), category: OnboardingRules.cleaned(item.category),
-                durationMinutes: item.minutes, priceAmount: item.priceAmount, followUpWeeks: item.followUpWeeks,
+    /// The chosen rows in their order. Her own service keeps the id it had in the setup; a suggestion gets its own.
+    private static func services(draft: OnboardingDraft, catalog: SetupCatalog, makeID: () -> UUID) -> [Service] {
+        catalog.list(for: draft).chosen.enumerated().map { index, row in
+            let item = row.service
+            return Service(
+                id: row.key == nil ? item.id : makeID(), name: OnboardingRules.cleaned(item.name),
+                category: OnboardingRules.cleaned(item.category), durationMinutes: item.minutes,
+                priceAmount: item.priceAmount, followUpWeeks: item.followUpWeeks,
                 remindBeforeAfterPhotos: item.remindsPhotos,
                 // An empty text means "send aftercare, the words come later" (docs/05-DATA-MODEL.md, Service).
-                aftercareTemplate: item.sharesAftercare ? "" : nil
+                aftercareTemplate: item.sharesAftercare ? "" : nil, position: index
             )
-        }
-        return (suggested + custom).enumerated().map { index, service in
-            var positioned = service
-            positioned.position = index
-            return positioned
         }
     }
 

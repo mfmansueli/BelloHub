@@ -120,9 +120,10 @@ final class AccountUITests: XCTestCase {
         // Masked until Face ID (the test biometrics succeed), then twelve words, and nothing to confirm.
         let firstWord = app.element("recoveryKey.word.1")
         XCTAssertTrue(firstWord.waitToExist(timeout: 5))
-        XCTAssertTrue(firstWord.label.contains("••••••"), firstWord.label)
+        let hidden = firstWord.label
+        XCTAssertFalse(hidden.contains("•"), "VoiceOver reads the dots: \(hidden)")
         app.tapButton("recoveryKey.revealButton")
-        XCTAssertTrue(waitUntil { !firstWord.label.contains("••••••") }, firstWord.label)
+        XCTAssertTrue(waitUntil { firstWord.label != hidden }, hidden)
         XCTAssertTrue(app.element("recoveryKey.word.12").exists)
         XCTAssertFalse(app.buttons["recoveryKey.confirmButton"].exists)
     }
@@ -163,9 +164,14 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.accountRow")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        // The fact stays visible (App Store 5.1.1(v)), then one action line with Manage subscription at its end (D125).
-        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").exists, "the billing fact is not on screen")
+        // One action line says who bills her and ends in Manage subscription (D125); what to do about it stays visible
+        // under it (App Store 5.1.1(v)). Each sentence once (EN-34 said who bills her twice).
+        let manage = app.buttons["deleteAccount.manageSubscriptionButton"]
+        XCTAssertTrue(manage.waitToExist(timeout: 5))
+        let notice = app.element("deleteAccount.subscriptionNotice")
+        XCTAssertTrue(notice.exists, "what to do about the plan is not on screen")
+        XCTAssertTrue(manage.label.contains("billed by Apple"), manage.label)
+        XCTAssertFalse(notice.label.contains("billed by Apple"), "said twice: \(notice.label)")
         app.tapButton("deleteAccount.keepButton")
 
         app.terminate()
@@ -176,68 +182,6 @@ final class AccountUITests: XCTestCase {
         free.tapButton("account.deleteButton")
         XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
         XCTAssertFalse(free.buttons["deleteAccount.manageSubscriptionButton"].exists)
-    }
-
-    /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.
-    func testWriteToSupportWithoutMailOffersTheAddress() throws {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.helpRow")
-        app.tapButton("help.contactButton")
-        let copy = app.buttons["help.noMail.copyButton"].firstMatch
-        guard copy.waitToExist(timeout: 5) else {
-            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
-        }
-        copy.tap()
-        XCTAssertTrue(app.waitUntilGone(copy))
-        XCTAssertTrue(app.buttons["help.contactButton"].exists)
-    }
-
-    /// AX-S: Accessibility feedback sits with the other ways to reach a person and opens a pre-filled e-mail; with no
-    /// mail app (the Simulator) it offers the address, like Write to support.
-    func testAccessibilityFeedbackOpensAMail() throws {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.helpRow")
-        let row = app.buttons["help.accessibilityButton"]
-        XCTAssertTrue(app.scrollUntilExists(row))
-        XCTAssertTrue(row.isHittable)
-        row.tap()
-        let copy = app.buttons["help.noMail.copyButton"].firstMatch
-        guard copy.waitToExist(timeout: 5) else {
-            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
-        }
-        copy.tap()
-        XCTAssertTrue(app.waitUntilGone(copy))
-        XCTAssertTrue(row.exists)
-    }
-
-    /// LP-04: Send problem reports shows only when the iPhone kept a report, and opens the share sheet (she chooses
-    /// where it goes; the app sends nothing itself).
-    func testProblemReportsShowOnlyWhenThereAreSome() {
-        let none = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        none.openSettingsRow("more.helpRow")
-        XCTAssertTrue(none.scrollUntilExists(none.buttons["help.feedbackButton"]))
-        XCTAssertFalse(none.element("help.diagnosticsButton").exists, "no row without a report")
-        none.terminate()
-
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDiagnostics"])
-        app.openSettingsRow("more.helpRow")
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["help.diagnosticsButton"]))
-        app.tapButton("help.diagnosticsButton")
-        XCTAssertTrue(app.otherElements["ActivityListView"].waitToExist(timeout: 10), "the share sheet opens")
-    }
-
-    /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
-    func testHelpAnswersOpenTheirScreens() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        app.openSettingsRow("more.helpRow")
-        app.tapButton("help.topic.freeRegistrations")
-        app.tapButton("help.link.freeRegistrations")
-        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 10))
-        app.navigationBars.buttons.firstMatch.tap()
-        app.tapButton("help.topic.deleteClient")
-        app.tapButton("help.link.deleteClient")
-        // The system tab bar does not carry identifiers to XCUITest, so the Clients tab is found by position.
-        XCTAssertTrue(waitUntil { app.tab(1).isSelected })
     }
 
     func testPlanScreenAndPaywall() {
@@ -255,11 +199,14 @@ final class AccountUITests: XCTestCase {
         app.type("carla@example.com", intoField: "newClient.emailField")
         app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.element("paywall.reassurance").exists)
+        XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5))
+        // One line under "Bello Hub PRO" says why it opened (D178).
+        XCTAssertTrue(app.element("plan.status").label.contains("Your 10 free registrations are used up"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["plan.choice.monthly"].exists)
-        XCTAssertTrue(app.buttons["plan.choice.yearly"].label.contains("17"), "the yearly saving is shown")
+        let yearly = app.buttons["plan.choice.yearly"].label
+        // The saving in money (12 x €14.99 - €149.99), in whichever format the launch locale writes it.
+        XCTAssertTrue(yearly.contains("29.89") || yearly.contains("29,89"), "no yearly saving in: \(yearly)")
         // App Review 3.1.2: restore, the renewal sentence and the two legal texts are on the paywall itself.
         let terms = app.buttons["plan.legal.termsButton"]
         app.bringIntoView(terms)
@@ -273,7 +220,8 @@ final class AccountUITests: XCTestCase {
         // SET-07: buying here closes the paywall by itself, so the save she was making goes on.
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")
-        XCTAssertTrue(waitUntil(timeout: 10) { !app.staticTexts["paywall.title"].exists }, "the paywall closes")
+        app.tapButton("plan.welcome.continueButton")
+        XCTAssertTrue(waitUntil(timeout: 10) { !app.staticTexts["plan.headline"].exists }, "the paywall closes")
 
         // From More, the Plan screen buys through the test store and the status changes. A fresh launch (no plan, 4
         // free registrations used): after a sheet on the Clients tab the tab bar does not take the next tap reliably.
@@ -296,7 +244,9 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")
-        XCTAssertTrue(app.element("plan.notice").waitToExist(timeout: 5))
+        // The welcome shows once, then her member card.
+        XCTAssertTrue(app.staticTexts["plan.welcome.title"].waitToExist(timeout: 5), "no welcome")
+        app.tapButton("plan.welcome.continueButton")
         XCTAssertTrue(waitUntil { app.element("plan.status").label.contains("Bello Hub Pro") })
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitUntil { planRow.label.contains("Bello Hub Pro") }, planRow.label)

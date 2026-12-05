@@ -16,6 +16,7 @@ struct LockedView: View {
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isLaunchOpening) private var isLaunchOpening
     @Environment(\.openURL) private var openURL
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
@@ -32,7 +33,7 @@ struct LockedView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
-        .background { GlowBackdrop() }
+        .background(Palette.bg)
         .belloSheet(isPresented: $showsRestore) {
             if let recoveryKey {
                 RestoreKeySheet(service: recoveryKey) {
@@ -41,19 +42,21 @@ struct LockedView: View {
                 }
             }
         }
-        .task(id: scenePhase) {
-            // One automatic prompt per appearance, only while the app is in front: the system sheet cannot show
-            // over an app that is going to the background.
-            guard scenePhase == .active, !didAutoPrompt else { return }
+        .task(id: canPrompt) {
+            guard canPrompt, !didAutoPrompt else { return }
             didAutoPrompt = true
             await lock.unlock()
         }
     }
 
+    /// One automatic prompt per appearance, only while the app is in front (the system sheet cannot show over an app
+    /// that is going to the background) and after the animated icon of a cold launch, never over it (D165).
+    private var canPrompt: Bool { scenePhase == .active && !isLaunchOpening }
+
     private var content: some View {
         VStack(spacing: Spacing.lg) {
             Spacer(minLength: Spacing.xl)
-            BrandMark(size: 64)
+            lockSeal
             VStack(spacing: Spacing.sm) {
                 Text("locked.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
@@ -62,7 +65,6 @@ struct LockedView: View {
                 ScreenIntro("locked.subtitle")
                     .multilineTextAlignment(.center)
             }
-            biometryTile
             if let failure = lock.failure { failureNotice(failure) }
             if lock.failure == .keyMissing, recoveryKey != nil {
                 // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
@@ -82,22 +84,21 @@ struct LockedView: View {
 
     // MARK: - Parts
 
-    private var biometryTile: some View {
-        Image(systemName: tileSymbol)
-            .iconFont(44, weight: .light)
-            .foregroundStyle(Palette.ink)
-            .iconFrame(96)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
-            .belloElevation(.e1, cornerRadius: Radius.hero)
+    private var lockSeal: some View {
+        Image(icon: .lock)
+            .iconFont(34)
+            .foregroundStyle(Palette.peachText)
+            .iconFrame(76)
+            .background(Palette.peachWash, in: Circle())
             .accessibilityHidden(true)
     }
 
-    private var tileSymbol: String {
+    private var biometryIcon: Icon {
         switch lock.biometryKind {
-        case .faceID: "faceid"
-        case .touchID: "touchid"
-        case .opticID: "opticid"
-        case .passcodeOnly: "lock"
+        case .faceID: .faceID
+        case .touchID: .touchID
+        case .opticID: .opticID
+        case .passcodeOnly: .lock
         }
     }
 
@@ -106,7 +107,7 @@ struct LockedView: View {
             Button { Task { await lock.unlock() } } label: {
                 HStack(spacing: Spacing.sm) {
                     if lock.biometryKind != .passcodeOnly {
-                        Image(systemName: tileSymbol).accessibilityHidden(true)
+                        Image(icon: biometryIcon).accessibilityHidden(true)
                     }
                     Text(unlockTitle)
                 }

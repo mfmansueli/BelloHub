@@ -10,6 +10,7 @@ import type { Formatter } from '../lib/format';
 import { useT } from '../i18n';
 import { Button } from './Button';
 import { SlotList } from './Calendar';
+import { useUncutSlots } from './useUncutSlots';
 
 interface SlotChoicesProps {
   readonly slots: readonly string[];
@@ -23,12 +24,13 @@ interface SlotChoicesProps {
 
 export function SlotChoices({ slots, more, selected, formatter, onSelect, label, taken }: SlotChoicesProps): JSX.Element {
   const t = useT();
+  const list = useUncutSlots(selected);
   const [open, setOpen] = useState(false);
   // A time she already picked from the hidden ones stays visible when she comes back to the step.
   const showsAll = open || (selected !== null && more.includes(selected));
   const shown = showsAll ? [...slots, ...more].sort() : slots;
   return (
-    <div class="stack-sm">
+    <div class="stack-sm" ref={list}>
       <SlotList slots={shown} selected={selected} formatter={formatter} onSelect={onSelect} label={label} taken={taken} />
       {!showsAll && more.length > 0 ? (
         <Button variant="link" class="slots-more" testId="show-all-times" onClick={() => { setOpen(true); }}>

@@ -12,6 +12,12 @@ import Testing
 @MainActor
 @Suite("ClientDataDeletionService")
 struct ClientDataDeletionServiceTests {
+    /// Whether reading her links fails, which the test changes.
+    @MainActor
+    private final class LinksReading {
+        var fails = true
+    }
+
     private static let phone = "+5511981234410"
 
     private func seed(_ rig: InboxRig, bookingIDs: [String] = ["bk-1", "bk-2"]) async throws -> UUID {
@@ -45,6 +51,68 @@ struct ClientDataDeletionServiceTests {
         let expected = "deleteClientServerData:\(Self.phone):bk-1,bk-2"
         #expect(await Wait.until { await server.writes == [expected] })
         #expect(await Wait.untilMain { rig.queue.pending.isEmpty })
+    }
+
+    @Test("Her form answers and links leave the vault and the memory, and the server ends her links")
+    func formsGoToo() async throws {
+        let rig = InboxRig(repository: FakeInboxRepository())
+        defer { rig.cleanUp() }
+        await rig.start()
+        let repository = try #require(rig.vault.repository)
+        let clientID = try await seed(rig, bookingIDs: [])
+        let link = makeFormLink(clientID: clientID, createdAt: TestClock.now)
+        try await repository.save(link)
+        _ = try await repository.importFormResponse(makeFormResponse(clientID: clientID))
+        let responses = FormResponseService(vault: rig.vault, now: { TestClock.now })
+        let links = FormLinkService(vault: rig.vault, inbox: rig.repository, queue: rig.queue, now: { TestClock.now })
+        await responses.load()
+        await links.load()
+        #expect(responses.newResponses.count == 1 && links.links.count == 1)
+        let service = ClientDataDeletionService(vault: rig.vault, queue: rig.queue)
+        service.clientDeleted = {
+            responses.reload()
+            links.reload()
+        }
+
+        try await service.deleteClientData(clientID: clientID)
+
+        #expect(try await repository.formResponses(for: clientID).isEmpty)
+        #expect(try await repository.formLinks().isEmpty)
+        #expect(await Wait.untilMain { responses.newResponses.isEmpty && links.links.isEmpty })
+        #expect(responses.counts == [:])
+        let server = rig.repository
+        #expect(await Wait.until { await server.writes.contains("cancelFormLink:\(link.wireID)") })
+    }
+
+    @Test("When her links cannot be read nothing is deleted or queued, and trying again deletes and ends them")
+    func unreadableLinks() async throws {
+        let rig = InboxRig(repository: FakeInboxRepository())
+        defer { rig.cleanUp() }
+        await rig.start()
+        let repository = try #require(rig.vault.repository)
+        let clientID = try await seed(rig)
+        let link = makeFormLink(clientID: clientID, createdAt: TestClock.now)
+        try await repository.save(link)
+        let reading = LinksReading()
+        let service = ClientDataDeletionService(vault: rig.vault, queue: rig.queue, readLinks: { repository in
+            if reading.fails { throw VaultRepositoryError.unreadable }
+            return try await repository.formLinks()
+        })
+
+        await #expect(throws: VaultRepositoryError.unreadable) {
+            try await service.deleteClientData(clientID: clientID)
+        }
+
+        #expect(try await repository.client(id: clientID) != nil && !service.isDeleting)
+        #expect(rig.queue.pending.isEmpty)
+        #expect(await rig.repository.writes.isEmpty)
+
+        reading.fails = false
+        try await service.deleteClientData(clientID: clientID)
+
+        #expect(try await repository.client(id: clientID) == nil)
+        let server = rig.repository
+        #expect(await Wait.until { await server.writes.contains("cancelFormLink:\(link.wireID)") })
     }
 
     @Test("Offline, the server deletion waits in the queue, survives a relaunch and is sent when the server answers")

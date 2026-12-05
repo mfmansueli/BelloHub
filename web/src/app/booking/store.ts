@@ -3,6 +3,8 @@
 // server's result stay in memory only.
 
 import { createStore, useStore, type Store } from '../store';
+import { toPhoneCountry } from '../../lib/phone/countries';
+import { isCanonicalPhone } from '../../lib/phone/shape';
 import { STORAGE_KEYS, readSession, removeSession, writeSession } from '../../lib/storage';
 import { reduce, initialState, emptyDraft, type BookingEvent, type BookingState, type Draft } from './machine';
 
@@ -13,11 +15,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 const str = (value: unknown, fallback = ''): string => (typeof value === 'string' ? value : fallback);
+/** A country that is not offered any more is none: the list never picks another one for her. */
+const phoneCountry = (value: unknown, fallback: string): string | null => toPhoneCountry(value === undefined ? fallback : value);
+const canonicalPhone = (value: unknown): string | null => (typeof value === 'string' && isCanonicalPhone(value) ? value : null);
 const nullableStr = (value: unknown): string | null => (typeof value === 'string' ? value : null);
 
 /** Reads a stored draft defensively: anything unexpected is dropped, never trusted. */
 export function parseDraft(text: string | null, slug: string, defaultCountry: string): Draft {
-  const fresh = emptyDraft(slug, defaultCountry);
+  const fresh = emptyDraft(slug, toPhoneCountry(defaultCountry));
   if (text === null) return fresh;
   try {
     const parsed: unknown = JSON.parse(text);
@@ -36,8 +41,10 @@ export function parseDraft(text: string | null, slug: string, defaultCountry: st
       holdKey: /^[A-Za-z0-9_-]{16,64}$/.test(str(stored['holdKey'])) ? str(stored['holdKey']) : fresh.holdKey,
       holdExpiresAt: nullableStr(stored['holdExpiresAt']),
       name: str(stored['name']),
-      phoneCountry: str(stored['phoneCountry'], defaultCountry),
+      phoneCountry: phoneCountry(stored['phoneCountry'], defaultCountry),
       phoneInput: str(stored['phoneInput']),
+      // Missing in a draft from before this field: she goes back to Bk-5 with her text (allowedStep).
+      phoneE164: canonicalPhone(stored['phoneE164']),
       email: str(stored['email']),
       idempotencyKey: str(stored['idempotencyKey'], fresh.idempotencyKey),
     };

@@ -13,11 +13,4 @@ enum FormReviewDecision: String, Codable, CaseIterable, Identifiable, Sendable {
     case updateField
 
     var id: String { rawValue }
-
-    var title: LocalizedStringResource {
-        switch self {
-        case .historyOnly: LocalizedStringResource("formReview.decision.history")
-        case .updateField: LocalizedStringResource("formReview.decision.update")
-        }
-    }
 }

@@ -11,6 +11,7 @@ struct ClientWhatsAppSection: View {
     let viewModel: BookingSettingsViewModel
     /// Her sign-in phone: the number until she chooses another.
     let signInPhone: String?
+    @Environment(\.locale) private var locale
 
     var body: some View {
         SettingsSection(title: "clientWhatsApp.section") {
@@ -22,11 +23,11 @@ struct ClientWhatsAppSection: View {
                     )
                 } label: {
                     SettingsRow(
-                        icon: .chat, tint: .sage, title: Text("clientWhatsApp.title"), subtitle: subtitle,
+                        icon: .chat, area: .messages, title: Text("clientWhatsApp.title"), subtitle: subtitle,
                         showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("bookingSettings.whatsAppRow")
             }
         }
@@ -36,7 +37,6 @@ struct ClientWhatsAppSection: View {
         guard let number = ClientWhatsApp.published(
             stored: viewModel.setup.clientWhatsAppE164, signInPhone: signInPhone
         ) else { return Text("clientWhatsApp.row.none") }
-        let shown = (try? RegionCatalog.loadBundled()).map { PhoneFormatter(catalog: $0).international(number) }
-        return Text(verbatim: shown ?? number)
+        return Text(spoken: PhoneFormatter.shown(number), locale: locale)
     }
 }

@@ -45,10 +45,11 @@ struct PhotoPostPreviewPage: View {
             .accessibilityIdentifier("photoPost.preview.\(page.number)")
     }
 
-    /// "Side by side, Before, After, Studio Marina, @studiomarina".
+    /// "Side by side, Before, Aug 12, 2026, After, Sep 30, 2026, Studio Marina, @studiomarina".
     private var value: String {
         let words = [page.template.title.resolved(in: locale)]
-            + page.pictures.filter { page.layout.slots.map(\.photo).contains(index(of: $0)) }.map(\.label)
+            + page.pictures.filter { page.layout.slots.map(\.photo).contains(index(of: $0)) }
+                .flatMap { [$0.label, $0.date].compactMap(\.self) }
             + page.signature
         return words.joined(separator: ", ")
     }

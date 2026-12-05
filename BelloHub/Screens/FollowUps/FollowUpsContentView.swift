@@ -5,15 +5,18 @@
 
 import SwiftUI
 
-/// The body of the follow-up queue (routine-a items 5, 6 and 12): booking requests kept apart with the way to Alerts,
-/// the filters, one card per client with every reason she is here, the suggestions she set aside, and a footer that
-/// says where the suggestions come from and that she decides. Every message opens as a sheet with the text ready;
-/// nothing is sent by the app (D14). Empty, loading and error states are `ScreenStateView`'s.
+/// The body of the follow-up queue (routine-a items 5, 6 and 12), on the mist: booking requests kept apart with the way
+/// to Alerts, the filter in the bar (`FilterMenu`), one row per client under the family of her most urgent reason, what
+/// she set aside, and a footer that says where the suggestions come from and that she decides. Every message opens as a
+/// sheet with the text ready; nothing is sent by the app (D14). Empty, loading and error states are
+/// `ScreenStateView`'s.
 struct FollowUpsContentView: View {
     @State private var viewModel: FollowUpsViewModel
     @State private var agendaSheet: AgendaSheet?
     @State private var treatment: TreatmentFlowRequest?
     @State private var recordSheet: RecordSheet?
+    /// The visit a reminder's "Open appointment" pushes.
+    @State private var openedVisit: UUID?
     @Environment(MessageService.self) private var messages
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
@@ -56,7 +59,14 @@ struct FollowUpsContentView: View {
                 .accessibilityIdentifier("followUps.screen")
             }
         }
-        .background(Palette.bg)
+        .toolbar {
+            if viewModel.phase(now: Date()) == .content {
+                ToolbarItem(placement: .topBarTrailing) { filters(viewModel.queue(now: Date())) }
+            }
+        }
+        // Before the sheets: they do not sit on the mist.
+        .environment(\.isOnMist, true)
+        .background { MistBackdrop() }
         .navigationTitle(Text("followUpQueue.title"))
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.refreshAsync() }
@@ -65,6 +75,7 @@ struct FollowUpsContentView: View {
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $treatment)
         .recordSheet(item: $recordSheet)
+        .navigationDestination(item: $openedVisit) { AppointmentView(appointmentID: $0) }
         // The note may have turned its follow-up off: read the queue's notes again.
         .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.chatsChanged() } }
     }
@@ -72,12 +83,12 @@ struct FollowUpsContentView: View {
     // MARK: - Sections
 
     private func sections(_ queue: FollowUpQueue) -> some View {
-        let rows = queue.rows(viewModel.filter)
+        let families = queue.sections(viewModel.filter)
+        let rows = families.flatMap(\.rows)
         let aside = queue.setAside(viewModel.filter)
-        // The cards that come and go (snoozed, dismissed, sent, a new reason) are the only things that move; changing
+        // The rows that come and go (snoozed, dismissed, sent, a new reason) are the only things that move; changing
         // the filter is a different list, so it does not animate (the filter is the context).
-        return VStack(alignment: .leading, spacing: Spacing.row) {
-            filters(queue)
+        return VStack(alignment: .leading, spacing: 0) {
             // A row may be stale and nothing is blocked: an action line with Try again (D125).
             if viewModel.refreshFailed {
                 ActionLine(
@@ -96,9 +107,12 @@ struct FollowUpsContentView: View {
                     .accessibilityIdentifier("followUps.filterEmpty")
                     .motionRow()
             }
-            ForEach(rows) { row in card(row).motionRow() }
+            ForEach(families) { family in
+                SectionHeader(title: Text(family.filter.label.resolved(in: locale))).motionRow()
+                ForEach(family.rows) { item in row(item).motionRow() }
+            }
             if !aside.isEmpty { setAside(aside).motionRow() }
-            FooterNote(text: "followUpQueue.footer", icon: .info).padding(.top, Spacing.xs)
+            FooterNote(text: "followUpQueue.footer", icon: .info).padding(.top, Spacing.row)
         }
         .motionRows(
             ids: rows.map { "row.\($0.id)" } + aside.map { "aside.\($0.id)" }, context: viewModel.filter
@@ -113,11 +127,11 @@ struct FollowUpsContentView: View {
             ListCard(dividerInset: 72) {
                 if let route {
                     NavigationLink(value: route) { requestsRow(count) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("followUps.requests")
                 } else {
                     Button { navigation?.selection = .alerts } label: { requestsRow(count) }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("followUps.requests")
                 }
             }
@@ -126,42 +140,39 @@ struct FollowUpsContentView: View {
 
     private func requestsRow(_ count: Int) -> some View {
         HomeCountRow(
-            icon: .calendar, tone: .sage, title: Text("home.today.requests"),
+            icon: .calendar, area: .agenda, title: Text("home.today.requests"),
             subtitle: Text("home.today.requests.subtitle"), count: formatters.number(count)
         )
     }
 
     private func filters(_ queue: FollowUpQueue) -> some View {
-        FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
-            ForEach(FollowUpFilter.allCases) { filter in
-                let count = queue.count(filter)
-                Button { viewModel.filter = filter } label: {
-                    HStack(spacing: Spacing.xs) {
-                        Text(filter.label)
-                        Text(verbatim: formatters.number(count)).motionNumber(count)
-                    }
-                }
-                .buttonStyle(.belloChip(selected: viewModel.filter == filter))
-                .accessibilityAddTraits(viewModel.filter == filter ? .isSelected : [])
-                .accessibilityIdentifier("followUps.filter.\(filter.rawValue)")
-            }
-        }
+        FilterMenu(
+            selection: $viewModel.filter, all: .all, options: FollowUpFilter.allCases.filter { $0 != .all },
+            label: { filter in
+                Text(verbatim: "\(filter.label.resolved(in: locale)) \(formatters.number(queue.count(filter)))")
+            },
+            identifier: "followUps.filter", optionIdentifier: { "followUps.filter.\($0.rawValue)" }
+        )
     }
 
-    private func card(_ row: FollowUpQueue.Row, isSetAside: Bool = false) -> some View {
-        FollowUpRowCard(
+    private func row(_ row: FollowUpQueue.Row, isSetAside: Bool = false) -> some View {
+        FollowUpRow(
             row: row, formatters: formatters, isSetAside: isSetAside,
             onAction: perform, onBook: { agendaSheet = FollowUpBooking.sheet(for: $0) },
             onMarkSent: viewModel.markSent, onSnooze: viewModel.snooze,
             onDismiss: viewModel.dismiss,
-            onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing
+            onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing,
+            onOpenVisit: { openedVisit = $0 }
         )
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
+        }
     }
 
     private func setAside(_ rows: [FollowUpQueue.Row]) -> some View {
         DisclosureGroup(isExpanded: $viewModel.showsSetAside) {
-            VStack(spacing: Spacing.row) {
-                ForEach(rows) { row in card(row, isSetAside: true).motionRow() }
+            VStack(spacing: 0) {
+                ForEach(rows) { item in row(item, isSetAside: true).motionRow() }
             }
             .padding(.top, Spacing.sm)
         } label: {
@@ -170,7 +181,7 @@ struct FollowUpsContentView: View {
                 Text(verbatim: formatters.number(rows.count)).font(Typography.meta).foregroundStyle(Palette.ink2)
                     .motionNumber(rows.count)
             }
-            // On the label: an identifier on the group would replace the cards' own.
+            // On the label: an identifier on the group would replace the rows' own.
             .accessibilityIdentifier("followUps.setAside")
         }
         .tint(Palette.ink)

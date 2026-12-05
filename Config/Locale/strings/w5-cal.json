@@ -110,12 +110,12 @@
     "other": "%1$lld horários livres, o primeiro às %2$@"
    },
    {
-    "one": "%1$lld horario libre, a las %2$@",
-    "other": "%1$lld horarios libres, el primero a las %2$@"
+    "one": "%1$lld horario libre: %2$@",
+    "other": "%1$lld horarios libres, el primero: %2$@"
    },
    {
-    "one": "%1$lld horario libre, a las %2$@",
-    "other": "%1$lld horarios libres, el primero a las %2$@"
+    "one": "%1$lld horario libre: %2$@",
+    "other": "%1$lld horarios libres, el primero: %2$@"
    },
    {
     "one": "%1$lld orario libero, alle %2$@",

@@ -28,13 +28,13 @@ struct NewClientView: View {
     @Environment(ProfileService.self) private var profile
 
     init(
-        vault: VaultService, profile: ProfileService, registrar: any ClientRegistering, regions: RegionCatalog,
+        vault: VaultService, profile: ProfileService, registrar: any ClientRegistering,
         toasts: ToastService? = nil,
         onFinish: @escaping (ClientFormViewModel.Finish) -> Void, onOpenExisting: @escaping (UUID) -> Void,
         onViewClients: @escaping () -> Void, onSaveAndBook: ((UUID) -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .new, registrar: registrar, vault: vault, profile: profile, regions: regions, toasts: toasts
+            mode: .new, registrar: registrar, vault: vault, profile: profile, toasts: toasts
         ))
         self.onFinish = onFinish
         self.onOpenExisting = onOpenExisting
@@ -48,8 +48,8 @@ struct NewClientView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     ActionRow(
-                        icon: .download, title: "clientForm.import.title",
-                        subtitle: Text("clientForm.import.subtitle"), tone: .peach,
+                        icon: .download, area: .clients, title: "clientForm.import.title",
+                        subtitle: Text("clientForm.import.subtitle"),
                         identifier: "newClient.importRow", action: { showsImport = true }
                     )
                     ClientFormFields(viewModel: viewModel, idPrefix: "newClient", onOpenExisting: onOpenExisting)
@@ -71,8 +71,9 @@ struct NewClientView: View {
                 .padding(.vertical, Spacing.md)
             }
             .scrollDismissesKeyboard(.interactively)
+            .revealsFirstIssue(of: viewModel)
             .background(Palette.bg)
-            .navigationTitle(Text(title))
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -85,7 +86,7 @@ struct NewClientView: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveBar }
+            .safeAreaInset(edge: .bottom) { saveBar.motionBar() }
         }
         // A tag that could not be added, or a plan still missing after the paywall, is said here while it stays open.
         .toastHost(inPresentation: true)
@@ -121,9 +122,9 @@ struct NewClientView: View {
     // MARK: - Parts
 
     /// "Add client", with the word she chose for the people she serves.
-    private var title: LocalizedStringResource {
-        let term = BidiIsolate.wrap(profile.clientTerm.singularText(in: locale))
-        return LocalizedStringResource("clientForm.new.title", defaultValue: "Add \(term)").localized(in: locale)
+    private var title: String {
+        let term = profile.clientTerm.singularText(in: locale)
+        return LocalizedStringResource("clientForm.new.title", defaultValue: "Add \(term)").barTitle(in: locale)
     }
 
     private var errorShown: Binding<Bool> {
@@ -174,7 +175,7 @@ struct NewClientView: View {
 #Preview {
     ClientsPreviewHost { world in
         NewClientView(
-            vault: world.vault, profile: world.profile, registrar: world.registration, regions: world.regions,
+            vault: world.vault, profile: world.profile, registrar: world.registration,
             onFinish: { _ in }, onOpenExisting: { _ in }, onViewClients: {}
         )
     }

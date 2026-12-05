@@ -46,6 +46,27 @@ struct AgendaDigestTests {
         #expect(!result.isDayClear)
     }
 
+    @Test("A client's first visit says so; one after a completed visit or a record written before it does not")
+    func firstVisit() throws {
+        let (ana, bia) = (UUID(), UUID())
+        let first = today("12:30", client: ana)
+        let before = makeVisit(clientID: bia, start: TestClock.date("2026-09-01 10:00"), status: .completed)
+        let result = digest([first, before, today("15:00", client: bia)])
+
+        #expect(result.nextVisit?.isFirst == true)
+        #expect(result.restOfToday.map(\.isFirst) == [false])
+
+        let walkIn = AgendaDigest.make(
+            AgendaDigest.Input(
+                appointments: [first], clients: [], services: [], blocks: [], availability: makeAvailability(),
+                prefs: .standard, now: TestClock.now,
+                recordMarks: [RecordMark(makeRecord(clientID: ana, createdAt: TestClock.days(-20)))]
+            ),
+            days: days
+        )
+        #expect(walkIn.nextVisit?.isFirst == false)
+    }
+
     @Test("A visit that has started and not ended is the next one, in progress")
     func inProgress() {
         let running = today("11:30")

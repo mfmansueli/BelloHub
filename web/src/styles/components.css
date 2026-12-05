@@ -2,7 +2,6 @@
 
 /* Icons that point somewhere mirror in right-to-left languages (docs/07 section 7). */
 .icon { inline-size: 20px; block-size: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.icon-dir { }
 [dir='rtl'] .icon-dir { transform: scaleX(-1); }
 .icon-quiet { color: var(--ink-2); }
 
@@ -12,7 +11,7 @@
 /* A disclosure and a stand-alone text link are tap targets like any button: 44 px high (a link inside a sentence is not). */
 summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cursor: pointer; }
 .center > .link-button { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--space-sm); }
-.link-button { display: inline; padding: 0; color: var(--rose-text); text-decoration: underline; text-underline-offset: 2px; font: inherit; font-weight: 600; text-align: start; }
+.link-button { display: inline; padding: 0; color: var(--link); text-decoration: underline; text-underline-offset: 2px; font: inherit; font-weight: 600; text-align: start; }
 
 /* Language chooser button */
 .lang-row { display: flex; justify-content: flex-end; margin-block-end: var(--space-sm); }
@@ -22,7 +21,7 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 /* Top bar of the booking flow */
 .topbar { display: flex; align-items: center; gap: var(--space-row); padding: var(--space-sm) var(--space-gutter) 0; padding-block-start: max(var(--space-sm), env(safe-area-inset-top)); }
 .back { display: inline-flex; align-items: center; justify-content: center; min-inline-size: var(--space-touch-target); min-block-size: var(--space-touch-target); margin-inline-start: -10px; color: var(--ink); border-radius: var(--radius-control); }
-.back-text { gap: 4px; padding-inline: 10px 12px; color: var(--rose-text); font-weight: 600; font-size: var(--fs-callout); }
+.back-text { gap: 4px; padding-inline: 10px 12px; color: var(--link); font-weight: 600; font-size: var(--fs-callout); }
 .progress { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .progress i { display: block; block-size: 4px; border-radius: 2px; background: var(--hairline); }
 .progress i.on { background: var(--action); }
@@ -32,7 +31,7 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .btn-primary { background: var(--action); color: var(--on-action); box-shadow: 0 10px 20px -10px rgba(46, 51, 41, 0.22); }
 .btn-secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--field-border); }
 /* The app's levels (D107): tertiary is text only and full width at 56 px like `belloTertiary`; inline it is 44 px. */
-.btn-tertiary { background: transparent; color: var(--rose-text); }
+.btn-tertiary { background: transparent; color: var(--link); }
 .btn-hero { background: var(--hero-ink); color: var(--hero-gradient-end); }
 /* Destructive, first step: the neutral level with the coral label (`belloDestructive`). Final confirmation only: the
    deepened red with the white label (`belloDestructiveConfirm`), never beside another primary. */
@@ -53,7 +52,6 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .chip[aria-disabled='true'] { cursor: progress; }
 .chip .spinner { inline-size: 14px; block-size: 14px; margin-inline-end: 6px; border: 2px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; }
 .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
-.pill { display: inline-flex; align-items: center; min-block-size: 30px; padding-inline: 12px; border-radius: 15px; background: var(--sunken); color: var(--neutral-text); font-size: var(--fs-footnote); font-weight: 600; }
 
 /* Status chips: always a word, never color alone */
 .status { display: inline-flex; align-items: center; gap: 6px; min-block-size: 26px; padding-inline: 12px; border-radius: 13px; font-size: var(--fs-footnote); font-weight: 600; }
@@ -67,11 +65,20 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 /* Cards and lists */
 .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); box-shadow: var(--e1); padding: 16px 18px; }
 .card-flush { padding: 0; overflow: hidden; }
-.list > li + li { border-block-start: 1px solid var(--hairline); }
-.list-row { display: flex; align-items: center; gap: var(--space-row); min-block-size: 64px; padding: 12px 16px; inline-size: 100%; text-align: start; }
+/* Lists (D160): the app's room around a row, and a separator that starts where the words start (after a picture or an
+   icon). A border, not a background: forced colors drop backgrounds. */
+.list > li, .sheet-list > li { position: relative; }
+.list > li + li::before, .sheet-list > li + li::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: var(--list-inset, 16px) 0; border-block-start: 1px solid var(--hairline); pointer-events: none; }
+.list > li:has(> .icon:first-child), .sheet-list > li:has(> * > .icon:first-child) { --list-inset: calc(16px + 20px + var(--person-gap)); }
+.list-row { display: flex; align-items: center; gap: var(--person-gap); min-block-size: 64px; padding: var(--person-vertical-padding) 16px; inline-size: 100%; text-align: start; }
+/* A person's row: her picture is 52 px, the row at least 80. */
+.list-row:has(> .avatar) { min-block-size: var(--person-min-height); }
+.list-row > .avatar { --avatar-size: var(--person-picture); }
 .list-row .grow > :first-child { font-weight: 600; }
 .list-row .grow > b, .list-row .grow > .meta, .list-row .grow > .strong { display: block; }
-.list-row .sub { display: block; color: var(--ink-2); font-size: var(--fs-meta); font-weight: 400; }
+/* A name in another script keeps its own direction but lines up with the list. */
+.list-row .grow > bdi { inline-size: fit-content; }
+.list-row .sub { display: block; margin-block-start: var(--person-line-gap); color: var(--ink-2); font-size: var(--fs-meta); font-weight: 400; }
 .list-row .end { font-weight: 600; font-size: var(--fs-callout); text-align: end; }
 .row-danger .grow > :first-child { color: var(--coral-text); }
 .well h2, .well .strong { color: var(--ink); }
@@ -97,15 +104,39 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .notice-warning { background: var(--amber-bg); color: var(--amber-text); }
 .notice-safety { background: var(--coral-bg); color: var(--coral-text); }
 
+/* The mist (D164, Mist.tsx): four clouds over the page's plain ground, behind everything, as large as the window. The
+   tokens are the app's: colors, opacities, soft edge, size, paths and speed. Still here; motion is in the one motion layer. */
+.on-mist { isolation: isolate; --link: var(--rose-deep-text); --focus: var(--rose-deep-text); }
+/* On a surface of its own the accent of every page comes back. */
+.on-mist .card, .on-mist .well, .on-mist .bar, .on-mist dialog { --link: var(--rose-text); --focus: var(--rose-text); }
+/* The mark's orange is 2.9:1 where the clouds meet in light; the accent of text reads there. */
+.on-mist .bm-front { fill: var(--rose-text); }
+.mist { position: fixed; z-index: -1; inset-block-start: 0; inset-inline: 0; block-size: calc(100 * var(--mist-line)); overflow: hidden; contain: strict; pointer-events: none; }
+.mist > i { position: absolute; inset-block-start: calc(var(--mist-diameter) * (1 - var(--mist-reach)) / 2); inset-inline-start: calc(var(--mist-diameter) * (1 - var(--mist-reach)) / 2); inline-size: calc(var(--mist-diameter) * var(--mist-reach)); block-size: calc(var(--mist-diameter) * var(--mist-reach)); background: var(--mist-cloud-1); opacity: var(--mist-opacity-1); transform: var(--mist-place-1); }
+.mist > :nth-child(2) { background: var(--mist-cloud-2); opacity: var(--mist-opacity-2); transform: var(--mist-place-2); }
+.mist > :nth-child(3) { background: var(--mist-cloud-3); opacity: var(--mist-opacity-3); transform: var(--mist-place-3); }
+.mist > :nth-child(4) { background: var(--mist-cloud-4); opacity: var(--mist-opacity-4); transform: var(--mist-place-4); }
+@media print {
+  .mist { display: none; }
+}
+
 /* Brand and avatar */
-.avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--action); color: var(--on-action); font-weight: 600; font-size: var(--fs-meta); letter-spacing: -0.02em; overflow: hidden; }
+/* Initials on one of eight gradients (D159, lib/avatarPair.ts), from the top where reading starts to the bottom where it
+   ends, with a thin light rim at the top and a soft shade at the bottom instead of a ring. The initials follow the
+   circle, not the text size: they are a picture of the name, which is always written beside it. */
+.avatar { --avatar-size: 44px; display: inline-flex; align-items: center; justify-content: center; flex: none; inline-size: var(--avatar-size); block-size: var(--avatar-size); border-radius: 50%; background: linear-gradient(135deg, var(--avatar-start), var(--avatar-end)); box-shadow: inset 0 1px 1px var(--avatar-rim), inset 0 calc(var(--avatar-size) * -0.15) calc(var(--avatar-size) * 0.26) var(--avatar-shade); color: var(--avatar-text); font-weight: 600; font-size: calc(var(--avatar-size) * 0.34); line-height: 1; letter-spacing: -0.02em; overflow: hidden; }
+[dir='rtl'] .avatar { background: linear-gradient(225deg, var(--avatar-start), var(--avatar-end)); }
 .avatar img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-.avatar-lg { inline-size: 96px; block-size: 96px; font-size: 2rem; }
-.avatar-sm { inline-size: 32px; block-size: 32px; font-size: var(--fs-footnote); }
-.avatar-rose { background: linear-gradient(145deg, var(--avatar-rose-start), var(--avatar-rose-end)); color: var(--avatar-rose-text); }
-.avatar-sage { background: linear-gradient(145deg, var(--avatar-sage-start), var(--avatar-sage-end)); color: var(--avatar-sage-text); }
-.avatar-sand { background: linear-gradient(145deg, var(--avatar-sand-start), var(--avatar-sand-end)); color: var(--avatar-sand-text); }
-.avatar-peach { background: linear-gradient(145deg, var(--avatar-peach-start), var(--avatar-peach-end)); color: var(--avatar-peach-text); }
+.avatar-lg { --avatar-size: 96px; }
+.avatar-sm { --avatar-size: 32px; }
+.avatar-violet-blue { --avatar-start: var(--avatar-violet-blue-start); --avatar-end: var(--avatar-violet-blue-end); --avatar-text: var(--avatar-violet-blue-text); }
+.avatar-red-plum { --avatar-start: var(--avatar-red-plum-start); --avatar-end: var(--avatar-red-plum-end); --avatar-text: var(--avatar-red-plum-text); }
+.avatar-teal-blue { --avatar-start: var(--avatar-teal-blue-start); --avatar-end: var(--avatar-teal-blue-end); --avatar-text: var(--avatar-teal-blue-text); }
+.avatar-amber-red { --avatar-start: var(--avatar-amber-red-start); --avatar-end: var(--avatar-amber-red-end); --avatar-text: var(--avatar-amber-red-text); }
+.avatar-plum-violet { --avatar-start: var(--avatar-plum-violet-start); --avatar-end: var(--avatar-plum-violet-end); --avatar-text: var(--avatar-plum-violet-text); }
+.avatar-green-teal { --avatar-start: var(--avatar-green-teal-start); --avatar-end: var(--avatar-green-teal-end); --avatar-text: var(--avatar-green-teal-text); }
+.avatar-slate-blue { --avatar-start: var(--avatar-slate-blue-start); --avatar-end: var(--avatar-slate-blue-end); --avatar-text: var(--avatar-slate-blue-text); }
+.avatar-mauve-amber { --avatar-start: var(--avatar-mauve-amber-start); --avatar-end: var(--avatar-mauve-amber-end); --avatar-text: var(--avatar-mauve-amber-text); }
 .brand-head { display: flex; align-items: center; gap: var(--space-row); font-weight: 600; font-size: var(--fs-callout); }
 .hero-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; }
 .hero-head .lead { max-inline-size: 310px; }
@@ -127,6 +158,9 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
    (check-contrast.ts). */
 .bm-front { fill: var(--action); }
 .bm-relief { fill: var(--sage); }
+
+/* License texts of other people (/legal/licenses): their own line breaks, and a long address may break anywhere. */
+.license-text { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* Form fields */
 .field { display: block; }
@@ -157,28 +191,48 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .input[aria-invalid='true']:focus, .textarea[aria-invalid='true']:focus { border-color: var(--coral-text); box-shadow: inset 0 0 0 0.5px var(--coral-text); }
 .input[aria-invalid='true'], .textarea[aria-invalid='true'] { border-color: var(--coral-text); }
 .input-code { font-size: var(--fs-section); letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; direction: ltr; }
-.input-phone { display: grid; grid-template-columns: minmax(96px, 36%) 1fr; gap: var(--space-sm); }
+/* The calling code beside the number; with a narrow screen or large text (rem) the number moves under it, whole. */
+.input-phone { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+/* Less padding at the sides: a whole number fits at 320 px with the text at 200 %. */
+.input-phone > .input[type='tel'] { flex: 1 1 11rem; inline-size: auto; min-inline-size: 0; padding-inline: clamp(var(--space-sm), 4vw, var(--space-md)); }
+.phone-country { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-xs); flex: none; inline-size: auto; min-inline-size: 5.5rem; }
+.phone-country-chevron { inline-size: 1em; block-size: 1em; rotate: 90deg; color: var(--ink-2); }
+/* The icon is mirrored there, so the same quarter turn would point it up. */
+[dir='rtl'] .phone-country-chevron { rotate: -90deg; }
+/* The list keeps its height while it is searched, so the search field and Done stay where they are. */
+.country-list { block-size: 46dvh; min-block-size: 168px; overflow-y: auto; overscroll-behavior: contain; }
+.country-list .sheet-row { padding-block: var(--space-sm); }
 .field-error { display: flex; gap: 6px; align-items: flex-start; margin-block-start: 6px; padding-inline: 4px; color: var(--coral-text); font-size: var(--fs-meta); }
 .field-error .icon { inline-size: 16px; block-size: 16px; margin-block-start: 3px; }
 .field-hint { margin-block-start: 6px; padding-inline: 4px; color: var(--ink-2); font-size: var(--fs-meta); }
 fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 
-/* Options: a card that is a radio or a checkbox (native input inside, so the keyboard and screen readers just work) */
-.option { position: relative; display: flex; align-items: center; gap: var(--space-row); min-block-size: 68px; padding: 14px 16px; background: var(--surface); border: 1.5px solid var(--hairline); border-radius: var(--radius-card); cursor: pointer; }
-.option + .option { margin-block-start: 10px; }
-.option:has(input:checked) { border-color: var(--selection-ink); }
-.option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Options: a list with a check (D163). Each row is a radio or a checkbox (native input inside, so the keyboard and
+   screen readers just work); the check stands at the end of the row and its place is always kept, so choosing moves
+   nothing. */
+.options { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius-card); box-shadow: var(--e1); overflow: hidden; }
+.option { position: relative; display: flex; align-items: center; gap: var(--person-gap); min-block-size: 52px; padding: var(--person-vertical-padding) 16px; cursor: pointer; }
+.option + .option::before { content: ''; position: absolute; inset-block-start: 0; inset-inline: 16px 0; border-block-start: 1px solid var(--hairline); pointer-events: none; }
+/* Inside the card, because the card cuts what stands outside its round corners. */
+.option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--radius-control); }
+.option:first-child:has(input:focus-visible), .option:last-child:has(input:focus-visible) { border-radius: var(--radius-card); }
 .option input { position: absolute; opacity: 0; inline-size: 100%; block-size: 100%; inset: 0; margin: 0; cursor: pointer; }
-.option .mark { flex: none; inline-size: 24px; block-size: 24px; border: 2px solid var(--field-border); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; }
-.option input[type='checkbox'] ~ .mark { border-radius: 7px; }
-.option input:checked ~ .mark { border-color: var(--action); background: var(--action); color: var(--on-action); }
-.option input[type='radio']:checked ~ .mark { border-color: var(--selection-ink); background: var(--surface); box-shadow: inset 0 0 0 5px var(--selection-ink); }
-.option .mark .icon { inline-size: 14px; block-size: 14px; stroke-width: 3; opacity: 0; }
-.option input[type='checkbox']:checked ~ .mark .icon { opacity: 1; }
-.option .body { flex: 1; min-inline-size: 0; }
+.option .mark { flex: none; display: inline-flex; color: var(--rose-text); opacity: 0; }
+.option .mark .icon { stroke-width: 2.4; }
+.option input:checked ~ .mark { opacity: 1; }
+.option .body { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
 .option .body b { display: block; font-weight: 600; }
-.option .body span { display: block; color: var(--ink-2); font-size: var(--fs-meta); }
+/* A short answer is plain until it is chosen. The bold is drawn as a thin outline in the text's own color: a bolder
+   weight is wider, so a long answer would break into another line and move the page under her finger. */
+.option .body b:only-child { font-weight: 400; }
+.option input:checked ~ .body b:only-child { -webkit-text-stroke: 0.025em currentColor; }
+.option .body span { display: block; margin-block-start: var(--person-line-gap); color: var(--ink-2); font-size: var(--fs-meta); }
 .option .price { font-weight: 600; font-size: var(--fs-callout); text-align: end; }
+/* In a question's own card the rows stand on the card. */
+.question .options { background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.question .option { padding-inline: 0; }
+.question .option + .option::before { inset-inline-start: 0; }
+.question .option:has(input:focus-visible) { outline-offset: 2px; border-radius: var(--radius-control); }
 
 /* Yes/No and other short choices */
 /* Segments share the row while their words fit; a long language at 320 px (German "+2 Begleitpersonen") wraps the
@@ -242,9 +296,12 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .sheet-handle { inline-size: 36px; block-size: 5px; border-radius: 3px; background: var(--field-border); margin: 0 auto 14px; }
 .sheet h2 { font-size: var(--fs-section); font-weight: 600; }
 .sheet-list { margin-block-start: 12px; border: 1px solid var(--hairline); border-radius: var(--radius-tile-small); overflow: hidden; }
-.sheet-list > li + li { border-block-start: 1px solid var(--hairline); }
-.sheet-row { display: flex; align-items: center; gap: var(--space-row); inline-size: 100%; min-block-size: 56px; padding-inline: 16px; font-weight: 600; text-align: start; }
+.sheet-row { display: flex; align-items: center; gap: var(--person-gap); inline-size: 100%; min-block-size: 56px; padding: var(--space-row) 16px; font-weight: 600; text-align: start; }
 .sheet-row .icon { color: var(--sage-text); }
+/* A list with a check (D163), one choice: the check in the action's text color, only the chosen one bold. */
+.sheet-row[aria-pressed] { font-weight: 400; }
+.sheet-row[aria-pressed='true'] { font-weight: 600; }
+.sheet-row[aria-pressed] .icon { color: var(--rose-text); }
 .legal { font-size: var(--fs-meta); line-height: 1.5; }
 .legal h1 { font-size: var(--fs-section); margin-block-end: 8px; }
 .legal h2 { font-size: var(--fs-body); font-weight: 600; margin-block-start: 18px; }
@@ -272,11 +329,21 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .state { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding-block: 48px 24px; }
 .state .title { font-size: var(--fs-title); }
 .state .lead { max-inline-size: 360px; }
-.banner { padding: 10px var(--space-gutter); background: var(--amber-bg); color: var(--amber-text); font-size: var(--fs-meta); text-align: center; }
 
 /* Photo preview */
 .photo { position: relative; inline-size: 120px; block-size: 120px; border-radius: var(--radius-tile); overflow: hidden; border: 1px solid var(--hairline); }
 .photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+/* D177: the card that offers to send her photo after booking. Centred like the canvas; the buttons fill the card. The
+   picture is a circle, as the professional will see it; when sent it shrinks to a 44 px circle beside the line. */
+.photo-offer { display: flex; flex-direction: column; align-items: center; gap: var(--space-sm); text-align: center; }
+.photo-offer > .btn { align-self: stretch; }
+.photo-offer > .notice { align-self: stretch; text-align: start; }
+.photo-offer-silhouette { display: inline-flex; align-items: center; justify-content: center; inline-size: 64px; block-size: 64px; border-radius: 50%; background: var(--sunken); color: var(--ink-2); }
+.photo-offer-silhouette .icon { inline-size: 32px; block-size: 32px; stroke-width: 1.6; }
+.photo-offer-ring { display: block; inline-size: 160px; block-size: 160px; border-radius: 50%; overflow: hidden; border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--rose); }
+.photo-offer-ring img, .photo-offer-mini img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.photo-offer-sent { flex-direction: row; align-items: center; gap: var(--space-row); text-align: start; }
+.photo-offer-mini { flex: none; inline-size: 44px; block-size: 44px; border-radius: 50%; overflow: hidden; border: 1px solid var(--hairline); }
 
 /* Motion: one layer (docs/09). Everything lives inside no-preference, so Reduce Motion shows the final state at once. */
 @media (prefers-reduced-motion: no-preference) {
@@ -286,6 +353,8 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   @keyframes pop { 0% { transform: scale(0.45); opacity: 0; } 58% { transform: scale(1.09); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
   @keyframes ring { 0% { transform: scale(0.9); opacity: 0.55; } 100% { transform: scale(1.7); opacity: 0; } }
   @keyframes draw { to { stroke-dashoffset: 0; } }
+  /* D177: her photo fades in where it appears (the preview, then the small circle once sent). */
+  .photo-offer-ring, .photo-offer-mini { animation: fade var(--dur-fade) var(--ease) backwards; }
   .rise > * { animation: rise var(--dur-rise) var(--ease) backwards; }
   .rise > *:nth-child(2) { animation-delay: calc(var(--stagger) * 1); }
   .rise > *:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
@@ -305,6 +374,13 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .seal path { stroke-dasharray: 26; stroke-dashoffset: 26; animation: draw var(--dur-draw) 0.38s var(--ease) forwards; }
   .btn:active, .chip:active, .slot:active, .day:active, .list-row:active, .option:active { transform: scale(var(--press-scale)); }
   .list-row:active, .option:active { transform: scale(var(--press-scale-row)); }
+  .option .mark { transition: opacity var(--dur-fade) ease; }
+  /* The mist moves for 60 seconds and rests where it is: each path runs only that share of its rounds and keeps its
+     last place. It starts again when the page opens again, as in the app. */
+  .mist > i { animation: mist-1 var(--mist-round-1) cubic-bezier(0.37, 0, 0.63, 1) var(--mist-rounds-1) both; }
+  .mist > :nth-child(2) { animation-name: mist-2; animation-duration: var(--mist-round-2); animation-iteration-count: var(--mist-rounds-2); }
+  .mist > :nth-child(3) { animation-name: mist-3; animation-duration: var(--mist-round-3); animation-iteration-count: var(--mist-rounds-3); }
+  .mist > :nth-child(4) { animation-name: mist-4; animation-duration: var(--mist-round-4); animation-iteration-count: var(--mist-rounds-4); }
   .btn, .chip, .slot, .day, .list-row, .option, .cal-day { transition: transform var(--dur-press) var(--ease), background-color var(--dur-press) ease, color var(--dur-press) ease, border-color var(--dur-press) ease; }
   .skeleton { animation: pulse 1.4s ease-in-out infinite alternate; }
   /* The fill breathes behind the number; the number itself keeps its contrast (ink on sunken is a measured pair). */
@@ -324,7 +400,7 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
    on the brand mark, which is a logo. */
 @media (forced-colors: active) {
   .input[type='search']::-webkit-search-cancel-button { forced-color-adjust: none; background-color: CanvasText; }
-  .option, .slot, .chip, .tab, .segmented span, .cal-day, .card, .question, .well, .notice, .status, .pill, .lang-button {
+  .option, .slot, .chip, .tab, .segmented span, .cal-day, .card, .question, .well, .notice, .status, .lang-button {
     border: 1px solid CanvasText;
   }
   .option:has(input:checked),
@@ -340,9 +416,9 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
     outline: 2px solid Highlight;
     outline-offset: 0;
   }
-  .option:has(input:checked) .body span, .option:has(input:checked) .price { color: HighlightText; }
-  .option input[type='radio']:checked ~ .mark, .option input[type='checkbox']:checked ~ .mark { forced-color-adjust: none; background: HighlightText; border-color: HighlightText; color: Highlight; }
-  .option input[type='checkbox']:checked ~ .mark .icon { color: Highlight; }
+  .option:has(input:checked) .body span, .option:has(input:checked) .price, .option:has(input:checked) .mark { color: HighlightText; }
+  .option + .option::before { content: none; }
+  .mist { display: none; }
   .slot[aria-disabled='true'], .cal-day[aria-disabled='true'], .btn:disabled, .btn[aria-disabled='true'] { color: GrayText; border-color: GrayText; opacity: 1; }
   .progress i { border: 1px solid CanvasText; }
   .progress i.on { forced-color-adjust: none; background: CanvasText; }

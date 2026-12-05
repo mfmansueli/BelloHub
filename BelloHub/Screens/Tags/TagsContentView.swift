@@ -134,7 +134,7 @@ struct TagsContentView: View {
                 Button { editor = .edit(tag) } label: {
                     TagRow(tag: tag, countText: countText(for: tag))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 // Its own Delete swipe, on the readable red (`SwipePalette.destructive`); the system one took the tab
@@ -160,15 +160,12 @@ struct TagsContentView: View {
                 // The swipe and the edit-mode minus both land here; she is asked before anything is deleted.
                 pendingDeletion = offsets.first.map { viewModel.tags[$0] }
             }
-            Button { editor = .add } label: {
-                AddRowLabel(title: "tags.new")
-            }
-            .buttonStyle(.plain)
-            .listRowBackground(Palette.surface)
-            .listRowInsets(rowInsets)
-            .accessibilityIdentifier("tags.newButton")
         } header: {
-            SectionHeader("tags.section.yours", placement: .inline)
+            SectionHeader(
+                "tags.section.yours",
+                trailing: .add(identifier: "tags.newButton", hint: Text("tags.new")) { editor = .add },
+                placement: .inline
+            )
         }
     }
 }

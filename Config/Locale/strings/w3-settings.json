@@ -15,22 +15,6 @@
  ],
  "strings": [
   [
-   "onb.about.whatsAppHint",
-   "Setup, About you: hint under the optional 'WhatsApp for clients' field (D62-1). Her booking page shows a WhatsApp button with it (wa.me link, no automation).",
-   "Optional. Shown on your booking page so clients can message you.",
-   "Opcional. Aparece na sua página de agendamento para os clientes falarem com você.",
-   "Opcional. Aparece na sua página de marcações para os clientes falarem consigo.",
-   "Opcional. Aparece en tu página de reservas para que tus clientes te escriban.",
-   "Opcional. Aparece en tu página de reservas para que tus clientes te escriban.",
-   "Facoltativo. Appare sulla tua pagina di prenotazione perché i clienti possano scriverti.",
-   "Facultatif. Affiché sur votre page de réservation pour que vos clients puissent vous écrire.",
-   "Optional. Erscheint auf deiner Buchungsseite, damit deine Kundschaft dir schreiben kann.",
-   "İsteğe bağlı. Müşterileriniz size yazabilsin diye randevu sayfanızda görünür.",
-   "Opsional. Tampil di halaman pemesananmu agar klien bisa mengirim pesan.",
-   "वैकल्पिक। आपके बुकिंग पेज पर दिखता है ताकि क्लाइंट आपको मैसेज कर सकें।",
-   "اختياري. يظهر في صفحة الحجز ليتمكن العملاء من مراسلتك."
-  ],
-  [
    "shareLink.change.title",
    "Share your link: title of the confirmation before she changes the booking address of a page that is (or was) online (SET-05).",
    "Change your booking link?",
@@ -275,38 +259,6 @@
    "Kamu akan keluar dan kembali ke awal.",
    "आप साइन आउट होकर शुरुआत पर लौट आएँगे।",
    "يتم تسجيل الخروج والعودة إلى البداية."
-  ],
-  [
-   "onb.ready.next.goOnline",
-   "Setup, Ready, booking link card: the next step after the setup (ENTRY-01). 'More, Booking page' is where it is done.",
-   "Next: choose your link and go online in More, Booking page.",
-   "Próximo passo: escolha seu link e coloque a página no ar em Mais, Página de agendamento.",
-   "Próximo passo: escolha o seu link e ponha a página online em Mais, Página de marcações.",
-   "Siguiente paso: elige tu enlace y publica tu página en Más, Página de reservas.",
-   "Siguiente paso: elige tu enlace y publica tu página en Más, Página de reservas.",
-   "Prossimo passo: scegli il tuo link e metti online la pagina in Altro, Pagina di prenotazione.",
-   "Prochaine étape : choisissez votre lien et mettez votre page en ligne dans Plus, Page de réservation.",
-   "Nächster Schritt: Wähle deinen Link und stell deine Seite unter Mehr, Buchungsseite online.",
-   "Sonraki adım: Daha fazla, Randevu sayfası bölümünden bağlantınızı seçin ve sayfanızı yayına alın.",
-   "Berikutnya: pilih tautanmu dan aktifkan halaman di Lainnya, Halaman pemesanan.",
-   "अगला कदम: और, बुकिंग पेज में अपना लिंक चुनें और पेज ऑनलाइन करें।",
-   "الخطوة التالية: اختيار الرابط ونشر الصفحة من المزيد، صفحة الحجز."
-  ],
-  [
-   "onb.ready.next.whatsApp",
-   "Setup, Ready, booking link card: shown when the setup ends with no WhatsApp number for clients (Apple sign-in, field left empty).",
-   "Add WhatsApp for clients there too, so they can message you.",
-   "Adicione também o WhatsApp para clientes, para que possam falar com você.",
-   "Adicione também o WhatsApp para clientes, para que possam falar consigo.",
-   "Agrega ahí también el WhatsApp para clientes, para que te puedan escribir.",
-   "Añade ahí también el WhatsApp para clientes, para que te puedan escribir.",
-   "Aggiungi lì anche il WhatsApp per i clienti, così ti possono scrivere.",
-   "Ajoutez-y aussi le WhatsApp pour les clients, pour qu’on puisse vous écrire.",
-   "Füge dort auch WhatsApp für Kundschaft hinzu, damit man dir schreiben kann.",
-   "Size yazabilmeleri için oraya Müşteriler için WhatsApp numarasını da ekleyin.",
-   "Tambahkan juga WhatsApp untuk klien di sana, agar mereka bisa mengirim pesan kepadamu.",
-   "वहीं क्लाइंट के लिए WhatsApp भी जोड़ें, ताकि वे आपको मैसेज कर सकें।",
-   "يمكن أيضًا إضافة واتساب للعملاء هناك ليتمكنوا من مراسلتك."
   ],
   [
    "bookingSettings.servicesLimit",

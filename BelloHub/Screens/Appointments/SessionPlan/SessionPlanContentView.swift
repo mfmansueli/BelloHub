@@ -53,7 +53,7 @@ struct SessionPlanContentView: View {
             form
         } else if viewModel.isMissing {
             EmptyState(
-                icon: .repeatArrows, title: Text("sessionPlan.missing.title"),
+                icon: .layers, title: Text("sessionPlan.missing.title"),
                 message: Text("sessionPlan.missing.message")
             )
             .accessibilityIdentifier("sessionPlan.missing")
@@ -94,7 +94,7 @@ struct SessionPlanContentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("sessionPlan.form")
-        .safeAreaInset(edge: .bottom) { bottomBar }
+        .safeAreaInset(edge: .bottom) { bottomBar.motionBar() }
     }
 
     /// Why a stored plan has nothing to book: it ended (with Resume), or every session is done (with Mark as finished).

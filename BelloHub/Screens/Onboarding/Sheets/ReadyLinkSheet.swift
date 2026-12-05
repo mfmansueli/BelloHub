@@ -20,10 +20,6 @@ struct ReadyLinkSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.md) {
-                SheetHeader(
-                    title: "onb.ready.linkSheet.title", subtitle: "onb.ready.linkSheet.subtitle",
-                    closeLabel: "common.cancel", closeIdentifier: "onboarding.linkSheet.closeButton"
-                ) { dismiss() }
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     LinkAddressField(
                         checker: checker, host: BookingLink(slug: "").host,
@@ -35,7 +31,14 @@ struct ReadyLinkSheet: View {
                 }
                 .padding(.horizontal, Spacing.gutter)
             }
+            .padding(.top, Spacing.sm)
             .padding(.bottom, Spacing.lg)
+        }
+        .pinnedHeader {
+            SheetHeader(
+                title: "onb.ready.linkSheet.title", subtitle: "onb.ready.linkSheet.subtitle",
+                closeLabel: "common.cancel", closeIdentifier: "onboarding.linkSheet.closeButton"
+            ) { dismiss() }
         }
         .scrollDismissesKeyboard(.interactively)
         .background(Palette.bg)

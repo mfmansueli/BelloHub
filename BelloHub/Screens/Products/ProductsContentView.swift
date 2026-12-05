@@ -22,15 +22,6 @@ struct ProductsContentView: View {
             .background(Palette.bg)
             .navigationTitle(Text("products.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Button { editor = .add } label: { Image(icon: .plus) }
-                        .accessibilityLabel(Text("products.new"))
-                        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
-                        .accessibilityInputLabels([Text("products.new"), Text("voiceControl.add")])
-                        .accessibilityIdentifier("products.addButton")
-                }
-            }
             .task { await viewModel.loadAsync() }
             .belloSheet(item: $editor) { mode in
                 ProductEditorSheet(mode: mode, viewModel: viewModel)
@@ -106,7 +97,12 @@ struct ProductsContentView: View {
                 // The swipe's twin in the long-press menu: no swipe needed (AX-M).
                 .contextMenu { deleteAction(product, place: .menu) }
             }
-            if viewModel.hasLoaded { newRow }
+        } header: {
+            SectionHeader(
+                "products.section.yours",
+                trailing: .add(identifier: "products.addButton", hint: Text("products.new")) { editor = .add },
+                placement: .inline
+            )
         }
     }
 
@@ -115,15 +111,5 @@ struct ProductsContentView: View {
             title: Text("products.delete.action"), place: place,
             identifier: "products.deleteAction.\(product.id.uuidString)"
         ) { pendingDeletion = product }
-    }
-
-    private var newRow: some View {
-        Button { editor = .add } label: {
-            AddRowLabel(title: "products.new")
-        }
-        .buttonStyle(.plain)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier("products.newButton")
     }
 }

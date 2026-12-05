@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test';
 
-import { expect, mainText, noHorizontalScroll, open, test } from './support';
+import { expect, mainText, noHorizontalScroll, open, test, showDayWithTwoTimes } from './support';
 
 const HOUR = 60;
 
@@ -55,13 +55,13 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await page.getByTestId('attend-confirm-email').fill('client@example.com');
 
     // Fill mismatched phones
-    await page.getByTestId('attend-phone').fill('11987654321');
-    await page.getByTestId('attend-confirm-phone').fill('11911112222');
+    await page.getByTestId('attend-phone').fill('11912345678');
+    await page.getByTestId('attend-confirm-phone').fill('11961234567');
     await page.getByTestId('attend-yes').click();
     await expect(page.getByTestId('attend-thanks')).toHaveCount(0);
 
     // Fix phone to match
-    await page.getByTestId('attend-confirm-phone').fill('11987654321');
+    await page.getByTestId('attend-confirm-phone').fill('11912345678');
     await page.getByTestId('attend-yes').click();
 
     await expect(page.getByTestId('attend-thanks')).toBeVisible();
@@ -170,7 +170,7 @@ test.describe('rescheduling (Cl-9)', () => {
     await page.getByTestId('reschedule').click();
     await expect(page.getByTestId('current-time')).toBeVisible();
     const slots = page.locator('[data-testid^="slot-"]');
-    await expect(slots.first()).toBeVisible();
+    await showDayWithTwoTimes(page);
     const target = ((await slots.nth(1).getAttribute('data-testid')) ?? '').replace('slot-', '');
     await slots.nth(1).click();
     await page.getByTestId('confirm-reschedule').click();

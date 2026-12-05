@@ -17,4 +17,25 @@ enum RecordFieldPlace: String, PersistedEnum, Identifiable {
     static let fallback = RecordFieldPlace.visit
 
     var id: String { rawValue }
+
+    /// "About the client" / "Each visit": the words for this kind of field on every screen that names it.
+    var title: LocalizedStringResource {
+        switch self {
+        case .client: LocalizedStringResource("recordField.place.client", defaultValue: "About the client")
+        case .visit: LocalizedStringResource("recordField.place.visit", defaultValue: "Each visit")
+        }
+    }
+
+    /// What the place means and where its answers are read, said before she creates a field (F4.2).
+    var meaning: LocalizedStringResource {
+        switch self {
+        case .client: LocalizedStringResource(
+            "recordField.place.client.line", defaultValue: "Always true. Shows in About, on each client's record."
+        )
+        case .visit: LocalizedStringResource(
+            "recordField.place.visit.line",
+            defaultValue: "You fill it in each time. Shows when you register a visit and in History."
+        )
+        }
+    }
 }

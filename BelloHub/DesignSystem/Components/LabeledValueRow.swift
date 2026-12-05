@@ -59,12 +59,10 @@ struct LabeledValueRow<Value: View>: View {
     /// Side by side while both fit whole (`LabelValueLayout`), except at the accessibility sizes: there every row
     /// stacks, so one card never mixes the two ("Allergies  Add" beside its stacked neighbours in record › Remember at
     /// AX3, owner 2026-11-30, D139l). Deciding by the size, not by each pair, needs no measuring of the card's rows.
-    @ViewBuilder
     private var arranged: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: Spacing.xxs) { styledLabel; styledValue }
-        } else {
-            LabelValueLayout(spacing: Spacing.md) { styledLabel; styledValue }
+        LabelValueLayout(spacing: Spacing.md, alwaysStacks: dynamicTypeSize.isAccessibilitySize) {
+            styledLabel
+            styledValue
         }
     }
 
@@ -97,9 +95,15 @@ extension LabeledValueRow {
 }
 
 extension LabeledValueRow where Value == Text {
-    /// A value shown as written (a phone number, a name, a count already formatted).
+    /// A value shown as written (a phone number, a name, a count already formatted). It is read without the bidi
+    /// isolates that keep it in order on screen (an Arabic price: "1,234.50 R$" with the symbol isolated), which
+    /// VoiceOver and a braille line would carry as characters.
     init(_ label: LocalizedStringKey, verbatim value: String, style: Style = .fact, placement: Placement = .cardRow) {
-        self.init(label: Text(label), style: style, placement: placement) { Text(verbatim: value) }
+        // The Design System depends only on itself, so not `BidiIsolate.strip`: the same four marks.
+        let spoken = value.filter { !"\u{2066}\u{2067}\u{2068}\u{2069}".contains($0) }
+        self.init(label: Text(label), style: style, placement: placement) {
+            Text(verbatim: value).accessibilityLabel(Text(verbatim: spoken))
+        }
     }
 }
 

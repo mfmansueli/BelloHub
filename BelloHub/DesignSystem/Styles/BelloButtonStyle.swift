@@ -14,9 +14,13 @@ import SwiftUI
 /// 2. **Secondary** (`.belloSecondary`; `.belloOnHero` on the dark hero): neutral glass (`.glass`), ink label, no
 ///    border.
 /// 3. **Tertiary** (`.belloTertiary`, full width under a primary; `.belloLink`, compact, inline in a row or a header):
-///    text only in `roseText`, for light actions (See all, Skip, Not now, links).
+///    text only in `roseText`, for light actions (See all, Skip, Not now, links); red with `role: .destructive`, where
+///    a drawing ends a screen with "Cancel appointment" or "Delete field" in plain red words.
 /// 4. **Destructive**: `.belloDestructive` is neutral glass with the red label for the first step (the button that
 ///    opens the confirmation); `.belloDestructiveConfirm` is the prominent red glass of the final confirmation only.
+/// 5. **Attention** (`.belloAttention`): prominent amber glass with the amber label, for the one button that takes her
+///    to what still blocks the screen's action (the visit's "2 missing", D163). It stands in for the primary while
+///    that action waits, so a screen never shows both orange and amber.
 ///
 /// Chips (`.belloChip(selected:)`) are choices, not actions, and keep their own look.
 ///
@@ -40,12 +44,19 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
         case destructive
         /// Final confirmation of a destructive action: prominent red glass, white label.
         case destructiveConfirm
+        /// What still blocks the screen's action: prominent amber glass, amber label.
+        case attention
         /// Filter chip. `selected` gives it the selection fill, label and ring; `look` the option picker's check or the
         /// dashed "+ New option" chip.
         case chip(selected: Bool, look: ChipLook = .plain)
     }
 
     var variant: Variant = .primary
+    /// A link that stands second beside another ("Not now" after "See plans"): ink instead of the accent.
+    var isQuiet = false
+    /// A glass level with smaller words and a tighter side inset, for up to three short actions side by side in one
+    /// row (a visit to close: Completed, No-show, Cancel). Same 44 pt height as the regular glass.
+    var isCompact = false
 
     /// The height of a one-line glass level at the regular size (52 pt): the primary capsule, and the Sign in with
     /// Apple capsule beside it (`AppleSignInButton`), so the two read as one hierarchy (D114). Measured by
@@ -53,7 +64,7 @@ struct BelloButtonStyle: PrimitiveButtonStyle {
     static let standardHeight: CGFloat = Spacing.touchTarget + Spacing.sm
 
     func makeBody(configuration: Configuration) -> some View {
-        StyledButton(configuration: configuration, variant: variant)
+        StyledButton(configuration: configuration, variant: variant, isQuiet: isQuiet, isCompact: isCompact)
     }
 }
 
@@ -62,11 +73,17 @@ extension PrimitiveButtonStyle where Self == BelloButtonStyle {
     static var belloSecondary: BelloButtonStyle { BelloButtonStyle(variant: .secondary) }
     static var belloTertiary: BelloButtonStyle { BelloButtonStyle(variant: .tertiary) }
     static var belloLink: BelloButtonStyle { BelloButtonStyle(variant: .link) }
+    static var belloQuietLink: BelloButtonStyle { BelloButtonStyle(variant: .link, isQuiet: true) }
     static var belloOnHero: BelloButtonStyle { BelloButtonStyle(variant: .onHero) }
     static var belloDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive) }
     static var belloDestructiveConfirm: BelloButtonStyle { BelloButtonStyle(variant: .destructiveConfirm) }
+    static var belloAttention: BelloButtonStyle { BelloButtonStyle(variant: .attention) }
+    /// The secondary glass, small, for a row of short actions (`isCompact`).
+    static var belloCompactSecondary: BelloButtonStyle { BelloButtonStyle(variant: .secondary, isCompact: true) }
+    /// The first destructive step, small, beside `belloCompactSecondary` buttons.
+    static var belloCompactDestructive: BelloButtonStyle { BelloButtonStyle(variant: .destructive, isCompact: true) }
     static func belloChip(selected: Bool) -> BelloButtonStyle { BelloButtonStyle(variant: .chip(selected: selected)) }
-    /// One of her saved answers in an option picker: a chosen one shows a check before its word, as in the prototype.
+    /// Something she keeps with one tap: a chosen one shows a check before its word (10R).
     static func belloOptionChip(selected: Bool) -> BelloButtonStyle {
         BelloButtonStyle(variant: .chip(selected: selected, look: .checked))
     }
@@ -82,6 +99,8 @@ extension BelloButtonStyle {
     struct StyledButton: View {
         let configuration: Configuration
         let variant: Variant
+        var isQuiet = false
+        var isCompact = false
 
         @State private var taps = 0
         @Environment(\.isEnabled) private var isEnabled
@@ -89,6 +108,7 @@ extension BelloButtonStyle {
         @Environment(\.reducesTransparency) private var reduceTransparency
         @Environment(\.belloButtonLoading) private var isLoading
         @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.isOnMist) private var isOnMist
 
         var body: some View {
             switch variant {
@@ -128,6 +148,8 @@ extension BelloButtonStyle {
         /// the level's measured color, and a spinner over it while the action runs (the words stay for VoiceOver).
         private var label: some View {
             configuration.label
+                // At the accessibility sizes the icon goes above the words, so the words have the whole width.
+                .labelStyle(IconAboveLabelStyle(isAbove: dynamicTypeSize.isAccessibilitySize))
                 .font(font)
                 .foregroundStyle(isLoading ? AnyShapeStyle(.clear) : AnyShapeStyle(foreground))
                 .multilineTextAlignment(.center)
@@ -169,7 +191,15 @@ extension BelloButtonStyle {
         /// corners.
         private var labelOutset: CGFloat {
             let isGlassLevel = variant != .tertiary && variant != .link
-            return isGlassLevel && !reduceTransparency && dynamicTypeSize.isAccessibilitySize ? -Spacing.md : 0
+            guard isGlassLevel, !reduceTransparency else { return 0 }
+            if dynamicTypeSize.isAccessibilitySize { return -Spacing.md }
+            // Small: half of the capsule's side inset goes back to the words, so three short ones share a row.
+            return isSmall ? -Spacing.sm : 0
+        }
+
+        /// Small only at the regular size: at the glove size (the treatment flow) every glass keeps its 56 pt words.
+        private var isSmall: Bool {
+            isCompact && controlSize < .large
         }
 
         private var isGloveGlass: Bool {
@@ -177,7 +207,7 @@ extension BelloButtonStyle {
         }
 
         private var isProminent: Bool {
-            variant == .primary || variant == .destructiveConfirm
+            variant == .primary || variant == .destructiveConfirm || variant == .attention
         }
 
         /// The tertiary text button keeps the 56 pt row it always had under a primary; the glass levels get their
@@ -187,20 +217,22 @@ extension BelloButtonStyle {
             switch variant {
             case .tertiary: Spacing.gloveTarget
             // A link in the treatment flow keeps the glove size of every control there.
-            case .link: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
+            case .link: Spacing.target(for: controlSize)
             default: nil
             }
         }
 
+        /// A short link ("إملاء", Dictate in Arabic) still answers as wide as it is tall.
         private var minLabelWidth: CGFloat? {
-            variant == .link ? Spacing.touchTarget : nil
+            variant == .link ? Spacing.target(for: controlSize) : nil
         }
 
         private var font: TypographyToken {
+            if isSmall { return Typography.metaStrong }
             switch variant {
-            case .tertiary: Typography.calloutStrong
-            case .link: Typography.metaStrong
-            default: Typography.bodyStrong
+            case .tertiary: return Typography.calloutStrong
+            case .link: return Typography.metaStrong
+            default: return Typography.bodyStrong
             }
         }
 
@@ -210,15 +242,27 @@ extension BelloButtonStyle {
             switch variant {
             case .primary: Palette.onAction
             case .secondary, .chip: Palette.ink
-            case .tertiary, .link: Palette.roseText
+            case .tertiary, .link:
+                if configuration.role == .destructive {
+                    Palette.coralText
+                } else if isQuiet {
+                    Palette.ink
+                } else {
+                    isOnMist ? Palette.roseDeepText : Palette.roseText
+                }
             case .onHero: HeroPalette.ink
             case .destructive: Palette.coralText
             case .destructiveConfirm: Palette.onDestructive
+            case .attention: Palette.amberText
             }
         }
 
         private var prominentTint: Color {
-            variant == .destructiveConfirm ? Palette.destructiveFill : Palette.action
+            switch variant {
+            case .destructiveConfirm: Palette.destructiveFill
+            case .attention: Palette.amberBg
+            default: Palette.action
+            }
         }
 
         /// Reduce Transparency: the glass levels become opaque fills, each pair measured by the contrast tests.
@@ -226,6 +270,7 @@ extension BelloButtonStyle {
             switch variant {
             case .primary: Palette.action
             case .destructiveConfirm: Palette.destructiveFill
+            case .attention: Palette.amberBg
             case .onHero: HeroPalette.raised
             default: Palette.surface
             }

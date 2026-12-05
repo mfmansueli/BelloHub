@@ -40,8 +40,9 @@ enum SnapshotLayoutCheck {
                 defects.append(mark(.outsideWidth))
             }
         }
-        for (offset, text) in drawn.enumerated() {
-            for other in drawn.dropFirst(offset + 1) where overlaps(text, other) {
+        let seen = drawn.filter { !isMeasure($0, among: drawn) }
+        for (offset, text) in seen.enumerated() {
+            for other in seen.dropFirst(offset + 1) where overlaps(text, other) {
                 defects.append(SnapshotDefect(
                     kind: .overlap(other.name), subject: text.name, indices: [text.index, other.index],
                     rects: [text.frame, other.frame]
@@ -49,6 +50,17 @@ enum SnapshotLayoutCheck {
             }
         }
         return defects
+    }
+
+    /// A hidden copy of one word, which `WordFitLayout` puts behind the label it measures and the reader counts as
+    /// drawn: one word on one line, at the top of a text before it that has that word. Only overlaps leave it out.
+    static func isMeasure(_ text: SnapshotText, among texts: [SnapshotText]) -> Bool {
+        guard let word = text.string, text.lines.count == 1, !word.contains(where: \.isWhitespace) else { return false }
+        return texts.contains { label in
+            guard label.index < text.index, let string = label.string else { return false }
+            return abs(label.frame.minY - text.frame.minY) <= tolerance
+                && string.split(whereSeparator: \.isWhitespace).contains { $0 == word }
+        }
     }
 
     /// Whether two texts' lines cross by more than the tolerance both ways. The same words in the same place are one

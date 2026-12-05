@@ -38,12 +38,12 @@ struct ImportSourcesView: View {
     private var sources: some View {
         ListCard {
             ImportSourceRow(
-                icon: .clients, tone: .sage, title: "import.source.contacts.title",
+                icon: .clients, area: .clients, title: "import.source.contacts.title",
                 subtitle: "import.source.contacts.subtitle", identifier: "importClients.source.contacts",
                 action: viewModel.chooseContacts
             )
             ImportSourceRow(
-                icon: .document, tone: .peach, title: "import.source.spreadsheet.title",
+                icon: .document, area: .clients, title: "import.source.spreadsheet.title",
                 subtitle: "import.source.spreadsheet.subtitle", identifier: "importClients.source.spreadsheet",
                 action: viewModel.chooseSpreadsheet
             )

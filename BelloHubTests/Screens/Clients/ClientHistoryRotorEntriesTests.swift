@@ -33,9 +33,17 @@ struct ClientHistoryRotorEntriesTests {
         let lines = ClientHistoryRotorEntries.lines(shown, formatters: formatters, now: TestClock.now)
         #expect(lines.map(\.id) == shown.map(\.id))
         #expect(lines.count == 3)
-        #expect(lines[0].label.hasSuffix("Peel, Record pending"))
+        #expect(lines[0].label.hasSuffix("Peel, Visit with no record"))
         #expect(lines[1].label.hasSuffix("Brows, Canceled booking"))
         #expect(lines[2].label.contains("Deep Cleansing"))
+    }
+
+    @Test("A change of About says so, with its field and its day (7G)")
+    func change() {
+        let shown = RecordTimelineBuilder.items(.init(changes: [makeChange(at: TestClock.now)], firstName: "Marina"))
+        let lines = ClientHistoryRotorEntries.lines(shown, formatters: formatters, now: TestClock.now)
+        let day = formatters.recentDate(TestClock.now, now: TestClock.now)
+        #expect(lines.map(\.label) == ["About Marina changed, Home routine, \(day)"])
     }
 
     @Test("A stop never reads the middle dot or an isolate mark; an empty history has no stop")

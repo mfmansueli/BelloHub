@@ -139,14 +139,12 @@ final class CreateAndDeleteUITests: XCTestCase {
         )).firstMatch.exists)
     }
 
-    /// The visit form shows products as chips (VISIT-1): "+ New option" saves the product to her list and chooses it.
-    /// A product chip offers no Delete (D137: a product is edited on Products), so it is deleted on Products, where
-    /// Cancel keeps it and Delete takes it off the list the form offers.
-    /// A product made with "+ New option" on the visit form is saved to her list and chosen at once. A product chip
-    /// offers no Delete from list (D137): deleting a product lives on Products, tested below.
+    /// The visit form shows products as a list with a check (D163, R3): "New option" saves the product to her list and
+    /// chooses it. By touch, a long press renames it and the visit keeps it chosen; Delete asks and takes it out.
     func testAProductIsCreatedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.openVisitRow("esthetician.products")
         let field = "treatmentFlow.form.field.esthetician.products"
         let add = app.buttons[field + ".addOption"]
         XCTAssertTrue(app.scrollUntilVisible(add), "no New option on the products")
@@ -155,8 +153,23 @@ final class CreateAndDeleteUITests: XCTestCase {
         app.type("Peptide Serum UI", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
         let chip = app.buttons[field + ".Peptide Serum UI"]
-        XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not a chip on the form")
+        XCTAssertTrue(chip.waitToExist(timeout: 5), "the new product is not on the form")
         XCTAssertTrue(chip.isSelected, "the new product is not chosen")
+
+        app.scrollAboveBottomBar(chip)
+        chip.press(forDuration: 1.0)
+        app.tapButton("optionChips.renameButton")
+        app.replaceText(inField: "productEditor.nameField", with: "Peptide Cream UI")
+        app.tapButton("productEditor.saveButton")
+        let renamed = app.buttons[field + ".Peptide Cream UI"]
+        XCTAssertTrue(renamed.waitToExist(timeout: 5), "the product did not change its name")
+        XCTAssertTrue(renamed.isSelected, "renaming took the product out of the visit")
+
+        app.scrollAboveBottomBar(renamed)
+        renamed.press(forDuration: 1.0)
+        app.tapButton("optionChips.deleteButton")
+        app.tapButton("products.deleteConfirmButton")
+        XCTAssertTrue(renamed.waitToVanish(timeout: 5), "Delete did not take the product out")
     }
 
     /// Cancel keeps a product: the row is still there (a swipe Delete with the destructive role took the row out before
@@ -165,11 +178,12 @@ final class CreateAndDeleteUITests: XCTestCase {
     func testCancelKeepsAProductAndDeleteRemovesIt() {
         let app = XCUIApplication.launchedOnHome()
         app.openBusinessScreen(row: "more.productsRow")
-        app.tapButton("products.addButton")
+        app.tapAdd(in: "products")
         app.type("Peptide Serum UI", intoField: "productEditor.nameField")
         app.tapButton("productEditor.saveButton")
         let row = app.button(prefix: "products.row.", containing: "Peptide Serum UI")
-        search("Peptide Serum UI", in: app)
+        // Products has no search: a list builds only the rows near the screen.
+        app.scrollUntilVisible(row)
         XCTAssertTrue(row.waitToExist(timeout: 5), "the product made on the form is not on Products")
         swipeDeleteProduct(row, in: app, screenshot: "product-swipe")
         app.cancelDeletion(confirm: "products.deleteConfirmButton")
@@ -179,12 +193,13 @@ final class CreateAndDeleteUITests: XCTestCase {
         XCTAssertTrue(row.waitToVanish(timeout: 5), "the product left the list")
     }
 
-    /// Skin condition's quick answers are chips on the visit form (VISIT-1): "+ New option" saves the answer to reuse
+    /// Skin condition's quick answers are a list on the visit form: "New option" saves the answer to reuse
     /// (the sheet's default) and chooses it; a long press offers Delete from list (D137), which asks the question of
-    /// the place that keeps it and takes the chip off the form.
+    /// the place that keeps it and takes it off the form.
     func testASavedFieldAnswerIsCreatedAndDeletedFromTheVisitForm() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
+        app.openVisitRow("esthetician.skinCondition")
         let prefix = "treatmentFlow.form.field.esthetician.skinCondition.option."
         let add = app.buttons["treatmentFlow.form.field.esthetician.skinCondition.addOption"]
         XCTAssertTrue(app.scrollUntilVisible(add), "no New option on Skin condition")
@@ -193,7 +208,7 @@ final class CreateAndDeleteUITests: XCTestCase {
         app.type("Glass Skin UI", intoField: "optionAdd.field")
         app.tapButton("optionAdd.confirm")
         let chip = app.buttons[prefix + "Glass Skin UI"]
-        XCTAssertTrue(chip.waitToExist(timeout: 5), "the new answer is not a chip on the form")
+        XCTAssertTrue(chip.waitToExist(timeout: 5), "the new answer is not on the form")
         XCTAssertTrue(chip.isSelected, "the new answer is not chosen")
 
         chip.press(forDuration: 1.0)
@@ -299,21 +314,6 @@ extension CreateAndDeleteUITests {
         XCTAssertTrue(delete.waitToExist(timeout: 5), "no Delete on the swipe")
         save(app, screenshot)
         delete.tap()
-    }
-
-    /// Narrows a long list with its system search, so the row is in view (a list builds only the rows near the screen,
-    /// and the floating search bar covers the top one).
-    private func search(_ text: String, in app: XCUIApplication) {
-        let field = app.searchFields.firstMatch
-        guard field.waitToExist(timeout: 2) else { return }
-        field.tap()
-        field.typeText(text)
-    }
-
-    /// Closes an active search, which hides the bar's Done and Back while it is open.
-    private func endSearch(in app: XCUIApplication) {
-        let close = app.buttons.matching(NSPredicate(format: "label IN %@", ["Cancel", "Close"])).firstMatch
-        if close.waitToExist(timeout: 2), close.isHittable { close.tap() }
     }
 
     /// Leaving a form with changes asks first; this test means to leave.

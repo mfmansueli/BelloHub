@@ -134,21 +134,23 @@ struct MailboxAlertsTests {
         )), "Tell writes to her number on file, not the typed one")
     }
 
-    @Test("Each imported form is its own card with the client's name, oldest first")
+    @Test("Each imported form is its own card with the client's name and the form it opens, oldest first")
     func importedForms() {
         let ana = UUID()
         let gone = UUID()
+        let anaForm = UUID()
+        let goneForm = UUID()
         let alerts = MailboxAlerts.make(
             messages: [], undecryptable: [],
             imports: [
-                HealthFormImport(id: "f2", clientID: gone, formID: UUID(), at: TestClock.now),
-                HealthFormImport(id: "f1", clientID: ana, formID: UUID(), at: TestClock.days(-1))
+                HealthFormImport(id: "f2", clientID: gone, formID: goneForm, at: TestClock.now),
+                HealthFormImport(id: "f1", clientID: ana, formID: anaForm, at: TestClock.days(-1))
             ],
             clientNames: [ana: "Ana Costa"]
         )
         #expect(alerts.imported == [
-            MailboxAlerts.Imported(id: "f1", clientID: ana, name: "Ana Costa"),
-            MailboxAlerts.Imported(id: "f2", clientID: gone, name: nil)
+            MailboxAlerts.Imported(id: "f1", clientID: ana, formID: anaForm, name: "Ana Costa"),
+            MailboxAlerts.Imported(id: "f2", clientID: gone, formID: goneForm, name: nil)
         ])
         #expect(alerts.importedCount == 2)
     }

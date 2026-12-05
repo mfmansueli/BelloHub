@@ -14,13 +14,22 @@ import Observation
 @Observable
 final class ClientDataDeletionService {
     private(set) var isDeleting = false
+    /// What the session still holds about the client goes too: the answers and the links in memory (wired with them).
+    @ObservationIgnored var clientDeleted: (@MainActor () -> Void)?
 
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let queue: OutboundQueue
+    @ObservationIgnored private let readLinks: @MainActor (any ClientRecordRepository) async throws -> [FormLink]
 
-    init(vault: VaultService, queue: OutboundQueue) {
+    init(
+        vault: VaultService, queue: OutboundQueue,
+        readLinks: @escaping @MainActor (any ClientRecordRepository) async throws -> [FormLink] = {
+            try await $0.formLinks()
+        }
+    ) {
         self.vault = vault
         self.queue = queue
+        self.readLinks = readLinks
     }
 
     /// Her appointments, as the vault has them, for the confirmation to name the ones still to come (CLI-12): deleting
@@ -36,7 +45,8 @@ final class ClientDataDeletionService {
 
     /// Deletes her on the phone, then queues the server deletion and returns the queued actions' ids (empty when the
     /// server never had her), so a data request can wait for the server's confirmation (D74). Throws when the vault
-    /// could not delete (nothing is queued then: the server keeps her as long as the phone does).
+    /// could not delete, or her form links could not be read (nothing is deleted or queued then: the server keeps her
+    /// as long as the phone does, and no link of hers stays open unseen).
     @discardableResult
     func deleteClientData(clientID: UUID) async throws -> [UUID] {
         guard !isDeleting else { return [] }
@@ -47,8 +57,9 @@ final class ClientDataDeletionService {
         let bookingIDs = try await repository.appointments(for: clientID).compactMap(\.bookingID)
         // D132: her form links stop working too. They hold nothing about the client on the server, but a link that
         // opens for a deleted client would file an answer nowhere.
-        let linkIDs = ((try? await repository.formLinks()) ?? []).filter { $0.clientID == clientID }.map(\.wireID)
+        let linkIDs = try await readLinks(repository).filter { $0.clientID == clientID }.map(\.wireID)
         try await repository.deleteClient(id: clientID)
+        clientDeleted?()
         for linkID in linkIDs { queue.enqueue(.cancelFormLink(linkId: linkID)) }
         return ClientServerDeletionPlan.actions(phone: client?.phoneE164, bookingIDs: bookingIDs).map { action in
             queue.enqueue(action).id

@@ -98,6 +98,7 @@ extension ClientFlowsTourUITests {
     }
 
     func walkTreatmentOptions(_ app: XCUIApplication) {
+        app.openVisitRow("esthetician.skinCondition")
         let add = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch
         if add.waitToExist(timeout: 5) {
             app.scrollAboveBottomBar(add)
@@ -138,8 +139,8 @@ extension ClientFlowsTourUITests {
     }
 
     func walkTreatmentFormControls(_ app: XCUIApplication) {
-        if tap(app, "treatmentFlow.form.sameAsLastButton", timeout: 3) { shot(app, "same-as-last") }
         if tap(app, "treatmentFlow.form.moreFields", timeout: 3) { shot(app, "more-fields") }
+        app.openVisitRow("return")
         if tap(app, "treatmentFlow.next.weeks.6", timeout: 5) { shot(app, "next-session-6-weeks") }
         if tap(app, "treatmentFlow.next.date", timeout: 3) {
             shot(app, "next-session-date")

@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The iCloud-full line inside her profile card, in Quick access and on More (D102, HOME-2): the cloud, "iCloud is
+/// The iCloud-full line under her profile, in Quick access and on More (D102, HOME-2): the cloud, "iCloud is
 /// full: new changes stay on this iPhone" and a chevron to Privacy and security, whose "In your iCloud" row says what
 /// to do.
 /// Shows only while `ICloudSyncLines.showsFullNotice` says so; nothing otherwise, and nothing without the sync

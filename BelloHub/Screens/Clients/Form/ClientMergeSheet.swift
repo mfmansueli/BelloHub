@@ -16,10 +16,12 @@ struct ClientMergeSheet: View {
 
     init(
         keptID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService? = nil,
+        formLinks: FormLinkService? = nil, formResponses: FormResponseService? = nil,
         onMerged: @escaping () -> Void
     ) {
         _viewModel = State(initialValue: ClientMergeViewModel(
-            keptID: keptID, vault: vault, profile: profile, toasts: toasts
+            keptID: keptID, vault: vault, profile: profile, toasts: toasts, formLinks: formLinks,
+            formResponses: formResponses
         ))
         self.onMerged = onMerged
     }
@@ -89,11 +91,12 @@ struct ClientMergeSheet: View {
                 ForEach(viewModel.results) { client in
                     Button { viewModel.chosen = client } label: { row(client) }
                         .listRowBackground(Palette.surface)
+                        .listRowInsets(PersonRowMetrics.listInsets)
                         .accessibilityIdentifier("clientMerge.row.\(client.id.uuidString)")
                         .confirmationRow(client.id)
                 }
             } header: {
-                Text(intro)
+                Text(spoken: intro, locale: locale)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .textCase(nil)
@@ -110,24 +113,14 @@ struct ClientMergeSheet: View {
         } message: { other in
             Text(confirmMessage(other))
         }
-        .searchable(text: $viewModel.searchText, prompt: Text("clientMerge.search"))
+        .belloSearch(text: $viewModel.searchText, prompt: Text("clientMerge.search"))
         .accessibilityIdentifier("clientMerge.list")
     }
 
     private func row(_ client: Client) -> some View {
-        HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: client.name, ownerID: client.id, size: 44).fixedAvatarText()
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: client.name)
-                    .font(Typography.bodyStrong)
-                    .foregroundStyle(Palette.ink)
-                if client.isArchived {
-                    Text("clientMerge.archived").font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-            }
-            Spacer(minLength: 0)
+        PersonRow(name: client.name, person: .client(client.id)) {
+            if client.isArchived { Text("clientMerge.archived") }
         }
-        .frame(minHeight: Spacing.touchTarget)
         .contentShape(Rectangle())
     }
 

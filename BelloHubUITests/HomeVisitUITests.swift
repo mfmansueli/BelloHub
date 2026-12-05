@@ -16,9 +16,10 @@ final class HomeVisitUITests: XCTestCase {
 
     func testAHomeVisitIsMarkedEverywhereAndAsksForTheAddress() throws {
         let app = try launchedWithBiancaNext()
-        let next = app.element("home.next")
-        XCTAssertTrue(next.descendants(matching: .any)["appointment.homeVisitChip"].waitToExist(timeout: 5),
-                      "Home's next visit has no Home visit chip")
+        // The chip is part of the card's one element.
+        let next = app.element("home.next.client")
+        XCTAssertTrue(next.waitToExist(timeout: 5) && next.label.contains("Home visit"),
+                      "Home's next visit has no Home visit chip: \(next.label)")
         keepScreenshot(app, named: "home-visit-home-dark")
 
         app.tapButton("home.next.open")
@@ -60,13 +61,11 @@ final class HomeVisitUITests: XCTestCase {
             XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
             let chip = app.staticTexts.matching(identifier: "appointment.homeVisitChip").firstMatch
             XCTAssertTrue(chip.waitToExist(timeout: 5), "\(locale): no Home visit chip")
-            // The day and time sit on their own line above the service and the chips under it (D127), so the long
-            // pt-BR and de chips never share a line with the time.
-            let when = app.staticTexts["appointment.when"]
-            let service = app.staticTexts["appointment.service"]
-            XCTAssertTrue(service.waitToExist(timeout: 5), "\(locale): no service title")
-            XCTAssertLessThanOrEqual(when.frame.maxY, service.frame.minY, "\(locale): time not above the service")
-            XCTAssertGreaterThanOrEqual(chip.frame.minY, service.frame.maxY, "\(locale): chips not under the service")
+            // The chips sit under the client, the time and the service (9C), so the long pt-BR and de chips never share
+            // a line with them.
+            let top = app.buttons["appointment.clientRecordLink"]
+            XCTAssertTrue(top.waitToExist(timeout: 5), "\(locale): no client on the visit")
+            XCTAssertGreaterThanOrEqual(chip.frame.minY, top.frame.maxY, "\(locale): chips not under the words")
             keepScreenshot(app, named: "home-visit-detail-dark-\(locale)")
             app.scrollToAndTap("appointment.messageButton")
             XCTAssertTrue(app.element("messageClient.form").waitToExist(timeout: 8))
@@ -88,7 +87,7 @@ final class HomeVisitUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: locale, arguments: ["-uiSeed", "onboarded", "-uiInbox", "homeVisit", "-uiDark"]
         )
-        let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
+        let next = app.element("home.next.client")
         XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")
         return app
     }

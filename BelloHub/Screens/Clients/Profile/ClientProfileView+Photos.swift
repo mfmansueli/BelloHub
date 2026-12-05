@@ -14,7 +14,8 @@ extension ClientProfileView {
                 viewingPhotos = PhotoViewerRequest(clientID: viewModel.clientID, photos: shown, start: photo)
             },
             createPost: { postRequest = $0 },
-            changeKind: { kind, photo in viewModel.setPhotoKind(kind, of: photo, toasts: toasts) }
+            changeKind: { kind, photo in viewModel.setPhotoKind(kind, of: photo, toasts: toasts) },
+            organize: { onRecordSheet(.organizePhotos(clientID: viewModel.clientID)) }
         )
     }
 }

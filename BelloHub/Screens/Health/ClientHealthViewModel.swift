@@ -6,11 +6,14 @@
 import Foundation
 import Observation
 
-/// Screen 4.5, a folder: the health forms and consents the professional filled in and signed with the client in
-/// person (D55, D60), and the patch tests. The app keeps a record of each paper (label, date, a photo or file of it);
-/// it asks no questions itself. Answers recorded in the app before D60 stay readable. It loads from the vault, derives
-/// what the screen shows with the pure rules, and owns the two sheets (a patch test, a form or consent record) so their
-/// lifetime is the screen's.
+/// One client's health papers and answers: the health forms and consents the professional filled in and signed with the
+/// client in person (D55, D60), the patch tests, and the health forms answered in the app or from the booking page.
+/// The app keeps a record of each paper (label, date, a photo or file of it); it asks no questions itself. It loads
+/// from the vault, derives what the screens show with the pure rules, and owns the two sheets (a patch test, a form or
+/// consent record) so their lifetime is the screen's. The record's Documents uses it for the papers, the sheets and
+/// the review rule; the health form answer page (`HealthFormAnswerView`, D173) uses it for one form's answers; the
+/// pre-visit line uses it to open a sheet (`HealthStartSheets`). It used to back the "Health and consents" folder,
+/// which D173 removed.
 @MainActor
 @Observable
 final class ClientHealthViewModel {
@@ -26,9 +29,8 @@ final class ClientHealthViewModel {
     private(set) var catalog: HealthFormCatalog?
     /// Her visits, newest first, so a document can say which visit it belongs to (optional).
     private(set) var visits: [TreatmentRecord] = []
-    /// The health form whose answers the screen shows: the one tapped on the record's Documents (CLI-08), or one
-    /// chosen among the earlier ones here; nil shows the latest.
-    var shownFormID: UUID?
+    /// The health form whose answers the answer page shows (D173); nil where no single form is shown (Documents).
+    let formID: UUID?
     /// The sheets. Setting one to nil closes it; the view reloads when a sheet goes away.
     var patchSheet: PatchTestViewModel?
     var consentSheet: ConsentRecordViewModel?
@@ -61,7 +63,7 @@ final class ClientHealthViewModel {
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
-        self.shownFormID = formID
+        self.formID = formID
         self.repository = repository
         self.records = records
         self.profile = profile
@@ -123,16 +125,11 @@ final class ClientHealthViewModel {
         return Formatters(locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD")
     }
 
-    var latestForm: HealthForm? { HealthFormTemplateRules.latestForm(in: forms) }
-
-    /// The form the answers card reads: the one asked for when it still exists, else the latest.
+    /// The form the answer page reads. Nil when it is gone (deleted with the client's data): the page says so rather
+    /// than showing another form's answers.
     var shownForm: HealthForm? {
-        forms.first { $0.id == shownFormID } ?? latestForm
-    }
-
-    /// Every form with answers, newest first, for "Earlier forms" when there is more than one.
-    var answeredForms: [HealthForm] {
-        forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }
+        guard let formID else { return nil }
+        return forms.first { $0.id == formID }
     }
 
     var currentTemplate: HealthFormTemplate? { HealthFormTemplateRules.current(of: templates) }
@@ -153,6 +150,14 @@ final class ClientHealthViewModel {
         return HealthFormTemplateRules.reviewStatus(
             signedAt: date, months: reviewMonths, now: now(), calendar: formatters.calendar
         )
+    }
+
+    /// "Health form · yesterday, 18:20" under the client's name on the answer page; only "Health form" when the form
+    /// has no date. The moment is the one the review of her own forms uses (`recentMoment`).
+    var headerLine: String {
+        let title = text("clientRecord.documents.healthForm")
+        guard let signedAt = shownForm?.signedAt else { return title }
+        return "\(title) · \(formatters.recentMoment(signedAt, now: now(), midSentence: true))"
     }
 
     /// The first name, for "Reported by Ana".
@@ -209,7 +214,13 @@ final class ClientHealthViewModel {
         startConsent(kind: .healthForm)
     }
 
-    /// Opens the sheet another screen asked for (`ClientHealthStart`), once the folder has loaded.
+    /// A health form filled in for someone under 18 (D17): the consent sheet opens on the guardian's kind, so she notes
+    /// the parent's or guardian's consent from the answer page itself (D173).
+    func startGuardianConsent() {
+        startConsent(kind: .guardian)
+    }
+
+    /// Opens the sheet another screen asked for (`ClientHealthStart`), once the papers have loaded.
     func start(_ start: ClientHealthStart) {
         switch start {
         case .consent: startConsent()

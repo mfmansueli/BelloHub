@@ -7,34 +7,12 @@
 import SwiftUI
 import Testing
 
-/// The rows VISIT-1 added to "Log visit" in every snapshot cell (`ComponentSnapshot`): the top card's service and plan
-/// rows with "Change", a field's label with "Needed", a dictation review card and the Saved step's next-step rows, with
-/// the longest words each language gives them.
+/// The rows VISIT-1 added to "Register visit" in every snapshot cell (`ComponentSnapshot`): a field's label with
+/// "Needed", a dictation review row and the Saved step's next-step rows, with the longest words each language gives
+/// them. The service and the plan are rows of the line since D172 (`VisitLineSnapshotTests`).
 @MainActor
 @Suite("Visit form rows snapshots")
 struct VisitFormRowsSnapshotTests {
-    @Test("The top card's rows keep Change whole in every language, theme, text size and width")
-    func changeRows() async {
-        await ComponentSnapshot("VisitChangeRow")
-            .state("service with its booking") { context in
-                ListCard(dividerInset: Spacing.md) {
-                    VisitChangeRow(
-                        icon: .scissors, title: "Limpeza de pele profunda com extração",
-                        subtitle: "\(context.string("calendar.today")), 16:00 · "
-                            + context.string("visitForm.when.chooseBooking"),
-                        identifier: "snapshot.service"
-                    ) {}
-                    VisitChangeRow(icon: .layers, tint: .peach, title: "Limpeza mensal", subtitle: "3 / 6",
-                                   identifier: "snapshot.plan") {}
-                }
-            }
-            .state("locked") { _ in
-                VisitChangeRow(icon: .scissors, title: "Glow facial", subtitle: nil, canChange: false,
-                               identifier: "snapshot.locked") {}
-            }
-            .sweep()
-    }
-
     @Test("A field's label keeps Needed whole, also when missing")
     func fieldLabel() async {
         await ComponentSnapshot("VisitFieldLabel")
@@ -43,16 +21,16 @@ struct VisitFormRowsSnapshotTests {
             .sweep()
     }
 
-    @Test("A review card shows Use and Don't use whole")
-    func reviewCard() async {
+    @Test("A review row shows Use and Don't use whole")
+    func reviewRow() async {
         let field = TreatmentFormField(key: "notes", name: "Observações", input: .text, role: .notes)
-        await ComponentSnapshot("ReviewCard")
+        await ComponentSnapshot("ReviewRow")
             .state("used") { _ in
-                ReviewCard(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
+                ReviewRow(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
                                                     decision: .accepted)) { _ in }
             }
             .state("not used") { _ in
-                ReviewCard(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
+                ReviewRow(proposal: ReviewProposal(field: field, proposed: "Pele sensível nas bochechas.",
                                                     decision: .dropped)) { _ in }
             }
             .sweep()
@@ -62,14 +40,22 @@ struct VisitFormRowsSnapshotTests {
     func savedRows() async {
         await ComponentSnapshot("SavedStepRow")
             .state("next steps") { context in
-                ListCard(dividerInset: Spacing.md) {
+                VStack(alignment: .leading, spacing: 0) {
                     SavedStepRow(
-                        icon: .chat, tint: .sage, title: Text(verbatim: context.string("visitForm.next.aftercare")),
-                        subtitle: Text(verbatim: context.string("visitForm.next.aftercare.detail")),
+                        title: context.string("visitForm.saved.book"), subtitle: "4 · 31",
+                        state: .current(action: context.string("followUpQueue.action.book")),
+                        identifier: "snapshot.book"
+                    ) {}
+                    SavedStepRow(
+                        title: context.string("visitForm.next.aftercare"),
+                        subtitle: context.string("visitForm.next.aftercare.detail"), state: .waiting,
                         identifier: "snapshot.aftercare"
                     ) {}
-                    SavedStepRow(icon: .bell, tint: .peach, title: Text(verbatim: "Maria Aparecida"),
-                                 identifier: "snapshot.remind", isDone: true) {}
+                    SavedStepRow(
+                        title: context.string("visitForm.saved.returnBooked"),
+                        state: .done(context.string("visitForm.next.aftercare.opened")), isLast: true,
+                        identifier: "snapshot.done"
+                    ) {}
                 }
             }
             .sweep()

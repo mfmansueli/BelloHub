@@ -48,6 +48,28 @@ struct RecordTimelineBuilderTests {
         #expect(RecordTimelineBuilder.filtered(items, by: .checkins).count == 2)
     }
 
+    @Test("A change of About sits at the day it changed, under All only, and is never new (7G)")
+    func changes() throws {
+        var input = makeInput()
+        input.firstName = "Marina"
+        input.changes = [makeChange(key: "routine", at: TestClock.days(-4)),
+                         makeChange(key: "routine", at: TestClock.days(-6), isFromAnswer: true)]
+        let items = RecordTimelineBuilder.items(input)
+        #expect(items.map(\.date) == items.map(\.date).sorted(by: >))
+        #expect(items.map(\.id).filter { $0.hasPrefix("change.") } == ["change.routine", "change.answer.routine"])
+        let change = try #require(items.first { $0.id == "change.routine" })
+        #expect(change.date == TestClock.days(-4))
+        #expect(change.content == .change(input.changes[0], firstName: "Marina"))
+        #expect(!change.isNew)
+        for filter in RecordTimelineFilter.allCases {
+            let shown = RecordTimelineBuilder.filtered(items, by: filter).contains(change)
+            #expect(shown == (filter == .all))
+        }
+        let newFirst = RecordTimelineBuilder.filtered(items, by: .all, newFirst: true)
+        #expect(newFirst.filter(\.isNew).count == 2)
+        #expect(newFirst.prefix(2).allSatisfy { $0.isNew })
+    }
+
     @Test("Coming from Para ver, the new lines lead and each group keeps its order")
     func newFirst() {
         let items = RecordTimelineBuilder.items(makeInput())

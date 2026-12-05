@@ -5,12 +5,12 @@
 
 import SwiftUI
 
-/// 4.4 ClientKnowledge, "What to remember" (the approved prototype's editor, owner 2026-11-30, IMG_7885). The private
-/// "Important to know" note on top, then each list (allergies, sensitivities, preferences, recurring requests) as one
-/// row of chips: her saved answers, the ones on this client chosen with a check, and the dashed "+ New option" chip at
-/// the end, which asks for a word and keeps it in her Saved answers (the kit's `OptionChipsPicker`, D126). One way
-/// to add: no separate text field or pushed list. A word on this client that is not among her saved answers still
-/// shows, chosen, so tapping it removes it. Nothing is saved until Done.
+/// 4.4 ClientKnowledge, the lists of About (the approved prototype's editor, owner 2026-11-30, IMG_7885): allergies,
+/// sensitivities, preferences and recurring requests, each one a list: her saved answers, the ones on this client
+/// chosen with a check, and "New option" at the end, which asks for a word and keeps it in her Saved
+/// answers (the kit's `OptionCheckList`, D126). One way to add: no separate text field or pushed list. A word on this
+/// client that is not among her saved answers still shows, chosen, so tapping it removes it. Nothing is saved until
+/// Done. The note has its own sheet, line by line (`ClientNoteSheet`).
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
 struct ClientKnowledgeView: View {
@@ -18,7 +18,7 @@ struct ClientKnowledgeView: View {
 
     @State private var viewModel: ClientKnowledgeViewModel
     @State private var confirmsDiscard = false
-    /// Her saved words' rename and delete from a long press on a chip (D137, the kit's `savedOptionEditing`).
+    /// Her saved words' rename and delete from a long press on a word (D137, the kit's `savedOptionEditing`).
     @State private var savedWords: PersonalizationViewModel?
     @State private var renaming: SavedOption?
     @State private var deleting: SavedOption?
@@ -40,7 +40,7 @@ struct ClientKnowledgeView: View {
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("clientRecord.remember.title"))
+            .navigationTitle(Text(verbatim: title))
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(true)
             // Why: a form that ends with Cancel or Save is a task of its own; the tab bar would cover its last rows.
@@ -56,10 +56,9 @@ struct ClientKnowledgeView: View {
                         )
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { viewModel.done() }
+                    ToolbarConfirmButton { viewModel.done() }
                         .disabled(viewModel.original == nil || viewModel.isSaving)
                         .accessibilityIdentifier("clientKnowledge.doneButton")
-                        .keyboardShortcut(.defaultAction)
                 }
             }
             .task { await viewModel.load() }
@@ -122,16 +121,11 @@ struct ClientKnowledgeView: View {
     // MARK: - Lists
 
     private var lists: some View {
-        @Bindable var model = viewModel
-        return ScrollView {
+        ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                BelloNoteField(
-                    title: Text("clientForm.note"), text: $model.note, prompt: "clientForm.note.prompt",
-                    isSensitive: true, identifier: "clientKnowledge.noteField"
-                )
                 ForEach(KnowledgeSection.allCases) { section in
                     VStack(alignment: .leading, spacing: Spacing.sm) {
-                        savedChips(for: section)
+                        savedWords(for: section)
                         if section == .allergies {
                             Text("clientKnowledge.allergies.footer")
                                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
@@ -139,7 +133,7 @@ struct ClientKnowledgeView: View {
                         }
                     }
                 }
-                Text(footer)
+                Text(spoken: footer, locale: locale)
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -150,14 +144,14 @@ struct ClientKnowledgeView: View {
         .accessibilityIdentifier("clientKnowledge.lists")
     }
 
-    /// Her saved words for this list as chips, the ones on this client chosen, then this client's words that are not
+    /// Her saved words for this list, the ones on this client chosen, then this client's words that are not
     /// saved (still chosen, so a tap removes them), ending in "+ New option". Her saved words are renamed or deleted in
     /// Saved answers, where every list keeps them.
-    private func savedChips(for section: KnowledgeSection) -> some View {
+    private func savedWords(for section: KnowledgeSection) -> some View {
         let saved = options?.names(in: section.optionContext) ?? []
         let entries = viewModel.entries(in: section)
         let shown = saved + entries.filter { !saved.contains($0) }
-        return OptionChipsPicker(
+        return OptionCheckList(
             title: Text(section.title), options: shown, isSelected: { entries.contains($0) },
             identifier: { "clientKnowledge.chip.\(section.rawValue).\($0)" },
             onTap: { word in
@@ -165,12 +159,12 @@ struct ClientKnowledgeView: View {
                 let next = chosen.contains(word) ? chosen.subtracting([word]) : chosen.union([word])
                 viewModel.choose(next, among: shown, in: section)
             },
-            manage: OptionChipsPicker.Manage(
+            manage: OptionCheckList.Manage(
                 canManage: { saved.contains($0) },
                 onRename: { renaming = savedOption($0, in: section) },
                 onDelete: { deleting = savedOption($0, in: section) }
             ),
-            newOption: OptionChipsPicker.NewOption(
+            newOption: OptionCheckList.NewOption(
                 sheetTitle: Text(section.title), existing: saved, canSave: options != nil,
                 identifier: "clientKnowledge.newOption.\(section.rawValue)"
             ) { name, save in
@@ -189,6 +183,12 @@ struct ClientKnowledgeView: View {
             get: { viewModel.errorMessage != nil && viewModel.original != nil },
             set: { if !$0 { viewModel.dismissError() } }
         )
+    }
+
+    private var title: String {
+        let firstName = viewModel.firstName
+        return LocalizedStringResource("clientRecord.about.title", defaultValue: "About \(firstName)")
+            .barTitle(in: locale)
     }
 
     private var footer: LocalizedStringResource {

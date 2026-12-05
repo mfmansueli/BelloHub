@@ -33,7 +33,7 @@ struct NoShowHistoryViewModelTests {
         #expect(toasts.current == nil, "the chip shows it; no pill")
 
         let noPhone = Client(name: "Carla Dias", phoneE164: nil, createdAt: store.now)
-        await store.repository.save(noPhone)
+        try await store.repository.save(noPhone)
         let other = makeModel(store, clientID: noPhone.id, toasts: toasts)
         await other.loadAsync()
         other.retryOnlineBooking()
@@ -88,7 +88,7 @@ struct NoShowHistoryViewModelTests {
         var stopped = store.client
         stopped.onlineBookingStopped = true
         stopped.stopReason = "no-shows"
-        _ = await store.repository.save(stopped)
+        _ = try await store.repository.save(stopped)
         let model = makeModel(store)
         await model.loadAsync()
         #expect(model.status?.limitReached == true)
@@ -109,11 +109,11 @@ struct NoShowHistoryViewModelTests {
     }
 
     @Test("Allow online booking again reaches the booking page through the queue and says when it waits")
-    func allowAgainIsSent() async {
+    func allowAgainIsSent() async throws {
         let store = await AppointmentTestStore()
         var stopped = store.client
         stopped.onlineBookingStopped = true
-        _ = await store.repository.save(stopped)
+        _ = try await store.repository.save(stopped)
         let onlineBooking = FakeOnlineBookingSwitching()
         onlineBooking.state = .waiting
         let model = NoShowHistoryViewModel(
@@ -132,11 +132,11 @@ struct NoShowHistoryViewModelTests {
     }
 
     @Test("Booking stopped by hand offers the reset even under the limit")
-    func stoppedByHandOffersReset() async {
+    func stoppedByHandOffersReset() async throws {
         let store = await AppointmentTestStore()
         var stopped = store.client
         stopped.onlineBookingStopped = true
-        _ = await store.repository.save(stopped)
+        _ = try await store.repository.save(stopped)
         let model = makeModel(store)
 
         await model.loadAsync()

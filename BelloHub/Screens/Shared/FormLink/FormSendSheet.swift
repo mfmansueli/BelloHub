@@ -11,36 +11,54 @@ import SwiftUI
 /// ViewModel. `newForm` is the builder that "Create new form" opens (FORMS-A); it calls back with the saved form,
 /// which comes back chosen. Without it the row is not offered.
 struct FormSendSheet<NewForm: View>: View {
-    let clientID: UUID
+    let clientID: UUID?
     var linkID: UUID?
-    let newForm: (_ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+    var formID: UUID?
+    let newForm: (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
 
     @Environment(FormLinkService.self) private var links
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile: ProfileService?
+    @Environment(MessageService.self) private var messages: MessageService?
+    @Environment(SendQueueService.self) private var memory: SendQueueService?
     @Environment(\.locale) private var locale
 
+    /// `clientID` nil asks who it is for first; `formID` opens with that form chosen; `linkID` opens on that link.
     init(
-        clientID: UUID, linkID: UUID? = nil,
-        @ViewBuilder newForm: @escaping (_ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+        clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil,
+        @ViewBuilder newForm: @escaping (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
     ) {
         self.clientID = clientID
         self.linkID = linkID
+        self.formID = formID
         self.newForm = newForm
     }
 
     var body: some View {
         FormSendContentView(
-            clientID: clientID, linkID: linkID, links: links, vault: vault, forms: links.forms,
-            professions: profile?.profile?.professions ?? [], locale: locale,
+            viewModel: FormSendViewModel(
+                clientID: clientID, linkID: linkID, formID: formID, links: links, vault: vault, forms: links.forms,
+                profile: profile?.profile, locale: locale, sender: sender
+            ),
             offersNewForm: ObjectIdentifier(NewForm.self) != ObjectIdentifier(EmptyView.self), newForm: newForm
+        )
+    }
+}
+
+extension FormSendSheet {
+    /// Her chat with the link (D179), in the app she used with this client last, else her region's.
+    private var sender: ClientSendViewModel {
+        ClientSendViewModel(
+            messages: messages, memory: memory,
+            region: AgendaBusinessContext(profile: profile?.profile).preferredChannel,
+            template: FormSendViewModel.messageTemplate
         )
     }
 }
 
 extension FormSendSheet where NewForm == EmptyView {
     /// Without a builder: "Create new form" is not offered.
-    init(clientID: UUID, linkID: UUID? = nil) {
-        self.init(clientID: clientID, linkID: linkID) { _ in EmptyView() }
+    init(clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil) {
+        self.init(clientID: clientID, linkID: linkID, formID: formID) { _, _ in EmptyView() }
     }
 }

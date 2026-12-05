@@ -23,7 +23,7 @@ struct ChoiceListView<ID: Hashable>: View {
     /// The row that clears a single choice ("No plan"); nil when a choice is required.
     var noneTitle: String?
     /// "New service": the caller opens its editor; what it creates comes back chosen.
-    var addTitle: LocalizedStringKey?
+    var addTitle: LocalizedStringResource?
     var onAdd: (() -> Void)?
     var emptyIcon = Icon.sparkle
     var emptyTitle: LocalizedStringKey = "choice.empty.title"
@@ -73,7 +73,7 @@ struct ChoiceListView<ID: Hashable>: View {
         .background(Palette.bg)
         .navigationTitle(Text(title.localized(in: locale)))
         .navigationBarTitleDisplayMode(.inline)
-        .modifier(ChoiceSearchable(isOn: ChoiceSearch.showsSearch(optionCount: options.count), query: $query))
+        .belloSearch(text: $query, isOn: ChoiceSearch.showsSearch(optionCount: options.count))
         .toolbar {
             if case .multiple = selection {
                 ToolbarItem(placement: .confirmationAction) {
@@ -105,8 +105,9 @@ struct ChoiceListView<ID: Hashable>: View {
                 }
                 ForEach(Array(shown.enumerated()), id: \.element.id) { index, option in
                     let identifier = "\(idPrefix).\(option.identifier ?? String(index))"
-                    row(RowContent(title: option.title, subtitle: option.subtitle, avatarOwnerID: option.avatarOwnerID),
-                        isSelected: isSelected(option.id), identifier: identifier) { choose(option.id) }
+                    row(RowContent(option), isSelected: isSelected(option.id), identifier: identifier) {
+                        choose(option.id)
+                    }
                         .modifier(ChoiceRowActions(
                             isOn: option.isEditable, identifier: identifier,
                             onEdit: onEdit.map { edit in { edit(option.id) } },
@@ -141,37 +142,64 @@ struct ChoiceListView<ID: Hashable>: View {
         let title: String
         var subtitle: String?
         var avatarOwnerID: UUID?
+        var emoji: String?
+
+        init(title: String) {
+            self.title = title
+        }
+
+        init(_ option: ChoiceOption<ID>) {
+            title = option.title
+            subtitle = option.subtitle
+            avatarOwnerID = option.avatarOwnerID
+            emoji = option.emoji
+        }
     }
 
     private func row(
         _ content: RowContent, isSelected: Bool, identifier: String, action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: Spacing.row) {
-                if let owner = content.avatarOwnerID { PhotoAvatar(name: content.title, ownerID: owner, size: 36) }
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(spoken: content.title, locale: locale)
-                        .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)
-                    if let subtitle = content.subtitle, !subtitle.isEmpty {
-                        Text(spoken: subtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Group {
+                if let owner = content.avatarOwnerID {
+                    PersonRow(name: content.title, person: .client(owner), accessories: isSelected ? [.check] : []) {
+                        if let subtitle = content.subtitle, !subtitle.isEmpty { Text(spoken: subtitle, locale: locale) }
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if isSelected {
-                    Image(icon: .check)
-                        .font(Typography.bodyStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .accessibilityHidden(true)
+                } else {
+                    plainRow(content, isSelected: isSelected)
                 }
             }
-            .frame(minHeight: Spacing.touchTarget)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .listRowBackground(Palette.surface)
+        .listRowInsets(content.avatarOwnerID == nil ? nil : PersonRowMetrics.listInsets)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier(identifier)
+    }
+
+    private func plainRow(_ content: RowContent, isSelected: Bool) -> some View {
+        HStack(spacing: Spacing.row) {
+            if let emoji = content.emoji {
+                Text(verbatim: emoji).font(Typography.body).accessibilityHidden(true)
+            }
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(spoken: content.title, locale: locale)
+                    .font(isSelected ? Typography.bodyStrong : Typography.body).foregroundStyle(Palette.ink)
+                if let subtitle = content.subtitle, !subtitle.isEmpty {
+                    Text(spoken: subtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if isSelected {
+                Image(icon: .check)
+                    .font(Typography.bodyStrong)
+                    .foregroundStyle(Palette.roseText)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(minHeight: Spacing.touchTarget)
     }
 
     // MARK: - Choosing
@@ -242,20 +270,6 @@ private struct ChoiceRowActions: ViewModifier {
             }
             .tint(SwipePalette.neutral)
             .accessibilityIdentifier("\(identifier).editAction")
-        }
-    }
-}
-
-/// The system search on a choice list, only once the list is long enough to need it (`ChoiceSearch.threshold`).
-private struct ChoiceSearchable: ViewModifier {
-    let isOn: Bool
-    @Binding var query: String
-
-    func body(content: Content) -> some View {
-        if isOn {
-            content.searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always))
-        } else {
-            content
         }
     }
 }

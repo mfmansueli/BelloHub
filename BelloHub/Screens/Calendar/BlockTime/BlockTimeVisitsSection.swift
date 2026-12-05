@@ -15,13 +15,12 @@ struct BlockTimeVisitsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "blockTime.section.visits")
-            VStack(spacing: 0) {
+            ListCard(dividerInset: PersonRowMetrics.dividerInset) {
                 ForEach(Array(viewModel.affectedVisits.enumerated()), id: \.element.id) { index, visit in
-                    if index > 0 { Divider().overlay(Palette.hairline) }
                     visitRow(visit, index: index)
                 }
             }
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .environment(\.isOnMist, false)
             VStack(spacing: Spacing.sm) {
                 ChoiceCard(
                     title: String(localized: LocalizedStringResource(
@@ -50,17 +49,10 @@ struct BlockTimeVisitsSection: View {
     }
 
     private func visitRow(_ visit: Appointment, index: Int) -> some View {
-        HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: viewModel.clientName(for: visit), ownerID: visit.clientID, size: 40)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: viewModel.clientName(for: visit))
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(spoken: "\(visit.serviceName) · \(formatters.dateTime(visit.startsAt))", locale: locale)
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: 0)
+        PersonRow(name: viewModel.clientName(for: visit), person: .client(visit.clientID)) {
+            Text(spoken: "\(visit.serviceName) · \(formatters.dateTime(visit.startsAt))", locale: locale)
         }
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("blockTime.visit.\(index)")
     }

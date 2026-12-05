@@ -20,11 +20,11 @@ enum RemindersReady {
 
     /// Whether a reminder makes sense for this visit and client at all, whatever the time: the visit still holds a
     /// time, the client has not confirmed, she can be reached (a phone number, reminders not stopped, not archived).
-    static func isRemindable(_ appointment: Appointment, client: Client?) -> Bool {
+    /// The send queue lists a client with no number too (`requiresPhone: false`): the row asks for it.
+    static func isRemindable(_ appointment: Appointment, client: Client?, requiresPhone: Bool = true) -> Bool {
         guard let client, appointment.status.holdsTime, appointment.clientConfirmedAt == nil,
-              !client.isArchived, client.remindersEnabled,
-              let phone = client.phoneE164, !phone.isEmpty else { return false }
-        return true
+              !client.isArchived, client.remindersEnabled else { return false }
+        return !requiresPhone || client.phoneE164?.isEmpty == false
     }
 
     /// When the reminder of a visit becomes ready: `prefs.reminderTimeMinutes` on the evening before the visit's day,

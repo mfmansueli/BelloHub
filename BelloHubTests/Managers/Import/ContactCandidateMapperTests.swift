@@ -54,6 +54,14 @@ struct ContactCandidateMapperTests {
         #expect(mobile == [false, false, true, true, false, true])
     }
 
+    @Test("A number keeps its pause and its extension as they are, for the rules to refuse")
+    func pausesAreKept() {
+        for number in ["+551131234567,9", "+551131234567;9"] {
+            let contact = makeContact(phones: [(CNLabelPhoneNumberMobile, number)])
+            #expect(ContactCandidateMapper.candidate(from: contact).phoneNumbers.map(\.raw) == [number])
+        }
+    }
+
     @Test("A contact saved only as an organization is named after it")
     func organizationOnly() {
         let contact = makeContact(given: "", family: "", organization: "Studio Bela")

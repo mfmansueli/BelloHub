@@ -117,7 +117,7 @@ final class IPadCompatibilityUITests: XCTestCase {
         app.type("carla@example.com", intoField: "newClient.emailField")
         app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "the paywall")
+        XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5), "the paywall")
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
         save("17-paywall")
         let terms = app.buttons["plan.legal.termsButton"]

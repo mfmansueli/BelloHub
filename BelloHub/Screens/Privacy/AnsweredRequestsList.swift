@@ -29,9 +29,9 @@ struct AnsweredRequestsList: View {
         return VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text(request.isDeletion ? "alerts.mailbox.delete.title" : "alerts.mailbox.copy.title")
                 .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "privacy.answeredRequests.row", defaultValue: "Received \(received) · answered \(answered)"
-            ).localized(in: locale))
+            ), locale: locale)
             .font(Typography.meta).foregroundStyle(Palette.ink2)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

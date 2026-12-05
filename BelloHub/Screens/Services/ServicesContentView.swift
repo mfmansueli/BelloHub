@@ -28,7 +28,8 @@ struct ServicesContentView: View {
 
     var body: some View {
         list
-            .background(Palette.bg)
+            // Nothing to list yet: the empty state floats on the mist, as every empty screen.
+            .background { if viewModel.showsEmptyState { MistBackdrop() } else { Palette.bg.ignoresSafeArea() } }
             .navigationTitle(Text("services.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
@@ -101,7 +102,7 @@ struct ServicesContentView: View {
             }
             ForEach(Array(viewModel.services.enumerated()), id: \.element.id) { index, service in
                 Button { editor = .edit(service) } label: { ServiceRow(service: service, formatters: formatters) }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .listRowBackground(Palette.surface)
                     .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) { swipeActions(for: service) }
@@ -119,9 +120,12 @@ struct ServicesContentView: View {
                 // The edit-mode minus lands here; she is asked before anything is deleted.
                 pendingDeletion = offsets.first.map { viewModel.services[$0] }
             }
-            if viewModel.hasLoaded { addRow }
         } header: {
-            SectionHeader("services.section.yours", placement: .inline)
+            SectionHeader(
+                "services.section.yours",
+                trailing: .add(identifier: "services.addButton", hint: Text("services.add")) { editor = .add },
+                placement: .inline
+            )
         }
     }
 
@@ -136,16 +140,6 @@ struct ServicesContentView: View {
         }
         .tint(SwipePalette.positive)
         .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
-    }
-
-    private var addRow: some View {
-        Button { editor = .add } label: {
-            AddRowLabel(title: "services.add")
-        }
-        .buttonStyle(.plain)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier("services.addRow")
     }
 
     // MARK: - The other two screens
@@ -185,7 +179,7 @@ struct ServicesContentView: View {
     /// The label of one of the two rows. The list draws the chevron of a link itself.
     private func linkRow(icon: Icon, title: Text, subtitle: Text) -> some View {
         HStack(spacing: Spacing.row) {
-            IconTile(icon: icon, tint: .sage)
+            IconTile(icon: icon, area: .rest)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 title.font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
@@ -207,13 +201,6 @@ struct ServicesContentView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 EditButton().accessibilityIdentifier("services.editButton")
             }
-        }
-        ToolbarItem(placement: .primaryAction) {
-            Button { editor = .add } label: { Image(icon: .plus) }
-                .accessibilityLabel(Text("services.add"))
-                // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
-                .accessibilityInputLabels([Text("services.add"), Text("voiceControl.add")])
-                .accessibilityIdentifier("services.addButton")
         }
     }
 

@@ -97,7 +97,7 @@ export class Mock {
     await this.post('/__test/set-status', { bookingId, status });
   }
 
-  async seedPortal(slug: string, name = 'Ana', phone = '+5511987654321', mode: 'direct' | 'approval' | 'paused' = 'direct'): Promise<string> {
+  async seedPortal(slug: string, name = 'Ana', phone = '+5511912345678', mode: 'direct' | 'approval' | 'paused' = 'direct'): Promise<string> {
     return (await this.post<{ portalToken: string }>('/__test/seed-portal', { slug, name, phone, mode })).portalToken;
   }
 
@@ -124,6 +124,11 @@ export class Mock {
   /** FORMS-B: a form link her app made for one client: her own form (`custom`) or her health form. */
   seedFormLink(slug: string, kind: 'custom' | 'health', state: { expired?: boolean; answered?: boolean } = {}): Promise<{ token: string; linkId: string }> {
     return this.post('/__test/seed-form-link', { slug, kind, ...state });
+  }
+
+  /** The form link ends while the client has it open. */
+  async endFormLink(token: string, how: 'cancelled' | 'expired'): Promise<void> {
+    await this.post('/__test/end-form-link', { token, how });
   }
 
   async seedExpired(slug: string): Promise<string> {
@@ -236,8 +241,9 @@ export const test = base.extend<Fixtures & Options>({
       const problems: string[] = [];
       const violations: CspViolation[] = [];
       let quirks = 0;
-      // The language, the booking draft (session) and a trusted-device token per page (API.md 5.8 `device`).
-      const storageAllowed: RegExp[] = [/^bh\.lang$/, /^bh\.draft\./, /^bh\.device\./];
+      // The language, the booking draft (session) and a trusted-device token per page (API.md 5.8 `device`), and per page
+      // "a photo was sent" / "her app has her photo" under a hash of the address (D177, lib/photoAsk.ts).
+      const storageAllowed: RegExp[] = [/^bh\.lang$/, /^bh\.draft\./, /^bh\.device\./, /^bh\.photo(Sent|Known)\.[0-9a-f]{12}$/];
       const origin = new URL(baseURL ?? 'http://127.0.0.1:4010').origin;
 
       // Every violation of every page and navigation reaches the test at once (a page that navigated away keeps nothing).
@@ -337,4 +343,22 @@ export async function noHorizontalScroll(page: Page): Promise<void> {
 /** The visible text of the main area, for assertions that must not depend on layout. */
 export async function mainText(page: Page): Promise<string> {
   return (await page.locator('main').innerText()).replace(/\s+/g, ' ');
+}
+
+/**
+ * Shows a day with at least two free times. Late in the evening, today may have only one time left, so a test that
+ * picks the second time moves to the next free day instead of failing at night.
+ */
+export async function showDayWithTwoTimes(page: Page): Promise<void> {
+  const slots = page.locator('[data-testid^="slot-"]');
+  await expect(slots.first()).toBeVisible();
+  if ((await slots.count()) >= 2) return;
+  const days = page.locator('[data-state="free"]');
+  const total = await days.count();
+  for (let index = 0; index < total; index += 1) {
+    await days.nth(index).click();
+    await expect(slots.first()).toBeVisible();
+    if ((await slots.count()) >= 2) return;
+  }
+  throw new Error('no day in view has two free times');
 }

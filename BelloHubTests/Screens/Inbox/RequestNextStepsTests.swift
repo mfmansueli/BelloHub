@@ -40,7 +40,9 @@ struct RequestNextStepsTests {
 
     @Test("No chat with a number WhatsApp cannot open")
     func badNumber() {
-        #expect(RequestNextSteps.make(phase: .declined, visitID: nil, clientID: nil, phone: "12").isEmpty)
+        for phone in ["12", "+0123456789", "+99912345678", "+55 11 98123-4410", "+5511981234410 x9"] {
+            #expect(RequestNextSteps.make(phase: .declined, visitID: nil, clientID: nil, phone: phone).isEmpty)
+        }
     }
 
     @Test("Still open, on its way or withdrawn: nothing yet")

@@ -9,7 +9,7 @@ import Testing
 
 @Suite("OnboardingBuilder")
 struct OnboardingBuilderTests {
-    private let catalog = makeCatalog()
+    private let catalog = makeSetupCatalog()
     private let now = TestClock.now
 
     private func build(_ draft: OnboardingDraft) -> OnboardingResult {
@@ -46,7 +46,7 @@ struct OnboardingBuilderTests {
     @Test("Only the selected services are created, in order, with the catalog's follow-up and photo reminders")
     func services() {
         var draft = makeDraft(professions: [.esthetician])
-        draft.selectedServiceKeys = ["est.glow", "shared.consult"]
+        draft.selectedServiceKeys = ["est.glow", "est.consult"]
 
         let services = build(draft).services
 
@@ -59,19 +59,46 @@ struct OnboardingBuilderTests {
         #expect(services.allSatisfy { $0.priceAmount == nil && $0.isActive })
     }
 
-    @Test("Her first service comes first, with the duration and price she set")
+    @Test("A setup started before the list still saves its first service first")
     func firstService() {
         var draft = makeDraft(professions: [.esthetician])
-        draft.selectedServiceKeys = ["est.glow", "shared.consult"]
-        draft.firstServiceKey = "shared.consult"
-        draft.serviceMinutes = ["shared.consult": 45]
-        draft.servicePrices = ["shared.consult": Decimal(string: "80.50") ?? 0]
+        draft.selectedServiceKeys = ["est.glow", "est.consult"]
+        draft.firstServiceKey = "est.consult"
+
+        #expect(build(draft).services.map(\.name) == ["Consultation", "Glow Facial"])
+    }
+
+    @Test("What she edited in a suggestion is what is saved, and the minutes are the country's otherwise")
+    func editedSuggestion() throws {
+        var draft = makeDraft(professions: [.esthetician])
+        draft.selectedServiceKeys = ["est.glow", "est.consult"]
+        let row = try #require(catalog.list(for: draft).row(.suggestion("est.consult")))
+        var edited = row.service
+        edited.name = "Skin talk"
+        edited.minutes = 45
+        edited.priceAmount = Decimal(string: "80.50")
+        edited.followUpWeeks = 8
+        draft.store(edited, for: row)
 
         let services = build(draft).services
 
-        #expect(services.map(\.name) == ["Consultation", "Glow Facial"])
-        #expect(services[0].durationMinutes == 45 && services[0].priceAmount == Decimal(string: "80.50"))
-        #expect(services[1].durationMinutes == 60 && services[1].priceAmount == nil)
+        #expect(services.map(\.name) == ["Glow Facial", "Skin talk"])
+        #expect(services[1].durationMinutes == 45 && services[1].priceAmount == Decimal(string: "80.50"))
+        #expect(services[1].followUpWeeks == 8)
+        #expect(services[0].durationMinutes == 60 && services[0].priceAmount == nil)
+        #expect(services[0].aftercareTemplate == nil, "a suggestion starts with no aftercare")
+    }
+
+    @Test("A service of hers that she switched off is not saved")
+    func switchedOff() {
+        var draft = makeDraft(professions: [.esthetician])
+        let on = DraftService(name: "On")
+        let off = DraftService(name: "Off")
+        draft.customServices = [on, off]
+        draft.switchedOffServices = [off.id]
+
+        #expect(build(draft).services.map(\.name) == ["On"])
+        #expect(build(draft).services.map(\.id) == [on.id])
     }
 
     @Test("A custom service keeps her price and turns aftercare into an empty template")

@@ -13,7 +13,6 @@ struct ClientsPreviewWorld {
     let vault: VaultService
     let profile: ProfileService
     let registration: ClientRegistrationService
-    let regions: RegionCatalog
     let seeded: ClientsFixtures.Seeded
 
     static func make() async -> ClientsPreviewWorld? {
@@ -35,7 +34,7 @@ struct ClientsPreviewWorld {
             await profile.load()
             return ClientsPreviewWorld(
                 vault: vault, profile: profile, registration: ClientRegistrationService(vault: vault),
-                regions: (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: []), seeded: seeded
+                seeded: seeded
             )
         } catch {
             return nil

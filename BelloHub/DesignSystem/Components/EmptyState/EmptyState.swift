@@ -10,7 +10,9 @@ import SwiftUI
 ///
 /// The state owns its buttons (`EmptyStateAction`): primary first, then secondary, each at the full content width with
 /// 12 pt between them, and the tertiary text actions under them, so no host stacks its own buttons beside a state and
-/// every empty state in the app lines up the same way. An optional footnote (an address she can copy) closes the block.
+/// every empty state in the app lines up the same way. Ways to start that each need a line of their own (the empty
+/// Clients list) are `.choice` actions: one card of rows above the buttons, as the canvas draws them. An optional
+/// footnote (an address she can copy, what is read from the contacts) closes the block.
 /// When the state is the whole screen, the host puts it in `CenteredScreen` (`.centeredOnScreen()`).
 struct EmptyState: View {
     /// What sits above the title.
@@ -60,20 +62,24 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: Spacing.md) {
             switch artwork {
-            case .brand: illustration
+            case .brand: EmptyStateArt(icon: icon)
             case .neutral:
-                IconTile(icon: icon, tint: .neutral, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
+                IconTile(icon: icon, isChosen: false, side: min(tileSide, Self.maxTileSide)).accessibilityHidden(true)
             }
             VStack(spacing: Spacing.md) {
                 title
                     .font(Typography.section)
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
+                // Every line it needs: on the record's Documents a host that offered less height cut the second line
+                // with "…" (FC-14).
                 message
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             // The words keep a wider margin than the buttons: a centered line reads better short, and the buttons
             // take the full content width the host gives the state.
@@ -92,6 +98,13 @@ struct EmptyState: View {
     private var actionStack: some View {
         let arranged = EmptyStateAction.arranged(actions)
         return VStack(spacing: 0) {
+            if !arranged.choices.isEmpty {
+                ListCard(dividerInset: Self.choiceDividerInset) {
+                    ForEach(arranged.choices) { choice($0) }
+                }
+                .environment(\.isOnMist, false)
+                .padding(.bottom, arranged.glass.isEmpty ? 0 : Spacing.row)
+            }
             VStack(spacing: Spacing.row) {
                 ForEach(arranged.glass) { button($0) }
             }
@@ -101,6 +114,7 @@ struct EmptyState: View {
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
                     .textSelection(.enabled)
                     .padding(.top, Spacing.xs)
             }
@@ -113,12 +127,31 @@ struct EmptyState: View {
             switch action.kind {
             case .perform(let run):
                 Button(action: run) { label(action) }
-            case .share(let url):
-                ShareLink(item: url) { label(action) }
+            case .share(let text):
+                ShareLink(item: text) { label(action) }
             }
         }
         .buttonStyle(style(action.level))
         .buttonLoading(action.isLoading)
+        .accessibilityIdentifier(action.identifier)
+    }
+
+    /// The line between choices starts under the words, past the tile, as in a settings list.
+    private static let choiceDividerInset = Spacing.md + IconTile.side + Spacing.row
+
+    @ViewBuilder
+    private func choice(_ action: EmptyStateAction) -> some View {
+        let row = SettingsRow(
+            icon: action.icon ?? .forward, area: action.area, title: action.title, subtitle: action.subtitle,
+            badge: action.badge, showsChevron: true
+        )
+        Group {
+            switch action.kind {
+            case .perform(let run): Button(action: run) { row }
+            case .share(let text): ShareLink(item: text) { row }
+            }
+        }
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier(action.identifier)
     }
 
@@ -135,23 +168,7 @@ struct EmptyState: View {
         switch level {
         case .primary: .belloPrimary
         case .secondary: .belloSecondary
-        case .tertiary: .belloTertiary
+        case .tertiary, .choice: .belloTertiary
         }
-    }
-
-    // MARK: - Illustration
-
-    private var illustration: some View {
-        ZStack {
-            Circle().fill(Palette.roseFill).frame(width: 84, height: 84).directionalOffset(x: -18, y: 6)
-            Circle().fill(Palette.sageFill).frame(width: 64, height: 64).directionalOffset(x: 22, y: -8)
-            RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
-                .fill(Palette.peachFill).frame(width: 56, height: 56).directionalOffset(x: 4, y: 20)
-            Image(icon: icon)
-                .iconFont(26, weight: .medium)
-                .foregroundStyle(Palette.roseDeepText)
-        }
-        .frame(height: 110)
-        .accessibilityHidden(true)
     }
 }

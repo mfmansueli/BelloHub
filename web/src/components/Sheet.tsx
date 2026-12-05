@@ -21,12 +21,18 @@ export function Sheet({ open, onClose, title, children, testId, closeButton = tr
   const t = useT();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  // The `close` event comes later, also for a close the page made itself: by then the sheet may be open again (a quick
+  // second Back), and reporting it would close the new one.
+  const closedByPage = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
     if (dialog === null) return;
     if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
+    if (!open && dialog.open) {
+      closedByPage.current = true;
+      dialog.close();
+    }
   }, [open]);
 
   return (
@@ -35,7 +41,10 @@ export function Sheet({ open, onClose, title, children, testId, closeButton = tr
       class="sheet"
       aria-labelledby={titleId}
       data-testid={testId}
-      onClose={onClose}
+      onClose={() => {
+        if (closedByPage.current) closedByPage.current = false;
+        else onClose();
+      }}
       onClick={(event) => {
         // A click on the dialog box itself (not on its content) is a click on the backdrop.
         if (event.target === ref.current) onClose();

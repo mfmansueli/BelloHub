@@ -8,7 +8,7 @@ import Foundation
 /// D132: her individual form links on the server (`docs/plans/forms-link-contract.md`).
 extension RemoteInboxRepository {
     func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
-        let answer: FormLinkAnswer = try await perform("createFormLink", FormLinkRequest(linkId: linkId, form: form))
+        let answer: FormLinkCreated = try await perform("createFormLink", FormLinkRequest(linkId: linkId, form: form))
         guard let url = URL(string: answer.url), url.scheme == "https" else { throw BookingRepositoryError.rejected }
         return FormLinkAddress(url: url, expiresAt: answer.expiresAt)
     }
@@ -34,7 +34,7 @@ private struct FormLinkRequest: Encodable {
 
 private struct FormLinkIDRequest: Encodable { let linkId: String }
 
-private struct FormLinkAnswer: Decodable {
+private struct FormLinkCreated: Decodable {
     let url: String
     let expiresAt: Date
 }

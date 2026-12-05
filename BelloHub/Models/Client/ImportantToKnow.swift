@@ -34,8 +34,12 @@ struct ImportantToKnow: Hashable, Sendable {
     let sensitivities: [String]
     let fields: [FieldEntry]
     let note: String?
+    /// The dated lines she remembers always, after the note, oldest first.
+    let lines: [String]
 
-    init(allergies: [String], sensitivities: [String], fields: [FieldEntry] = [], note: String?) {
+    init(
+        allergies: [String], sensitivities: [String], fields: [FieldEntry] = [], note: String?, lines: [String] = []
+    ) {
         self.allergies = Self.cleaned(allergies)
         self.sensitivities = Self.cleaned(sensitivities)
         self.fields = fields.compactMap { entry in
@@ -45,6 +49,7 @@ struct ImportantToKnow: Hashable, Sendable {
         }
         let trimmed = note?.trimmingCharacters(in: .whitespacesAndNewlines)
         self.note = trimmed?.isEmpty == false ? trimmed : nil
+        self.lines = Self.cleaned(lines)
     }
 
     /// What the client's own fields say, plus `fields`: her record fields marked to show here, when the caller has
@@ -52,20 +57,24 @@ struct ImportantToKnow: Hashable, Sendable {
     init(_ client: Client, fields: [FieldEntry] = []) {
         self.init(
             allergies: client.allergies, sensitivities: client.sensitivities, fields: fields,
-            note: client.importantNote
+            note: client.importantNote, lines: RememberedLines.dated(of: client).map(\.text)
         )
     }
+
+    /// A header that says only the name.
+    static let nothing = ImportantToKnow(allergies: [], sensitivities: [], note: nil)
 
     /// Nothing to know: the header shows the client without the line, and the record shows no card.
     var isEmpty: Bool { parts.isEmpty }
 
-    /// Everything, for the record's card: allergies, sensitivities, then the note.
+    /// Everything, for the record's card: allergies, sensitivities, her marked fields, the note, then the lines.
     var parts: [Part] {
         var parts: [Part] = []
         if !allergies.isEmpty { parts.append(.allergies(allergies)) }
         if !sensitivities.isEmpty { parts.append(.sensitivities(sensitivities)) }
         parts.append(contentsOf: fields.map(Part.field))
         if let note { parts.append(.note(note)) }
+        parts.append(contentsOf: lines.map(Part.note))
         return parts
     }
 
@@ -89,6 +98,18 @@ struct ImportantToKnow: Hashable, Sendable {
     /// Everything, on one line: what VoiceOver reads for the header.
     func fullLine(in locale: Locale) -> String? {
         let texts = parts.map { Self.text(of: $0, in: locale) }
+        return texts.isEmpty ? nil : texts.joined(separator: Self.separator)
+    }
+
+    /// Only the allergies and sensitivities, whole, in one line; nil when there are none. The coral line of a client
+    /// in the bar (`ClientBarHeader`): the register screen and the record say it alike.
+    func alert(in locale: Locale) -> String? {
+        let texts = parts.compactMap { part -> String? in
+            switch part {
+            case .allergies, .sensitivities: Self.text(of: part, in: locale)
+            case .field, .note: nil
+            }
+        }
         return texts.isEmpty ? nil : texts.joined(separator: Self.separator)
     }
 

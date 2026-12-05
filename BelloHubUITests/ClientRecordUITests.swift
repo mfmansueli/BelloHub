@@ -31,18 +31,30 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.buttons["clientRecord.pending.fill.\(pendingAppointmentID)"].exists)
     }
 
-    /// D128: Documents holds Health and consents. A patch test is recorded right on the record and lands in its list;
-    /// Information opens on "What to remember", with a way in on every empty row.
+    /// The "last time" line of the cover opens that visit (here the one finished an hour ago).
     @MainActor
-    func testDocumentsRecordAPatchTestAndInformationOpensOnWhatToRemember() {
+    func testTheLastTimeLineOpensTheVisit() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        let line = app.buttons["clientProfile.line"]
+        XCTAssertTrue(line.waitToExist(timeout: 10), "the last time is not a button")
+        XCTAssertGreaterThanOrEqual(line.frame.height, 44)
+        line.tap()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10), "the visit did not open")
+    }
+
+    /// D128: Documents holds Health and consents. A patch test is recorded right on the record and lands in its list;
+    /// About opens on what she has noted, with one Add for the rest.
+    @MainActor
+    func testDocumentsRecordAPatchTestAndAboutOffersWhatIsEmpty() {
         let app = XCUIApplication.launchedOnSeededProfile()
         XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
 
         app.showRecordSection(3)
-        let record = app.buttons["clientRecord.documents.recordPatchTest"]
-        XCTAssertTrue(app.scrollUntilExists(record))
-        app.scrollUntilHittable(record)
-        record.tap()
+        let add = app.buttons["clientRecord.documents.add"]
+        XCTAssertTrue(app.scrollUntilExists(add))
+        app.scrollUntilHittable(add)
+        add.tap()
+        app.tapButton("clientRecord.documents.recordPatchTest")
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         app.typeIntoField("Calming serum", identifier: "patch.productField")
         app.dismissKeyboard()
@@ -55,7 +67,8 @@ final class ClientRecordUITests: XCTestCase {
 
         app.showRecordSection(2)
         XCTAssertTrue(app.element("clientProfile.knowledge").waitToExist(timeout: 10))
-        XCTAssertTrue(app.buttons["clientProfile.knowledgeEditButton"].exists)
+        app.scrollToAndTap("clientRecord.about.add")
+        XCTAssertTrue(app.buttons["clientRecord.remember.newField"].waitToExist(timeout: 5))
     }
 
     @MainActor
@@ -78,6 +91,20 @@ final class ClientRecordUITests: XCTestCase {
         let corrections = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.trail.correction.'"))
         XCTAssertTrue(corrections.firstMatch.waitToExist(timeout: 10))
+    }
+
+    /// D163, V1: Care and the return are one touch away; a visit with no booking opens a message.
+    @MainActor
+    func testCareAndReturnOpenFromTheVisit() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+        let card = app.element("clientRecord.visit.\(XCUIApplication.lockedRecordID)")
+        XCTAssertTrue(app.scrollUntilExists(card))
+        app.scrollAboveBottomBar(card)
+        card.tap()
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
+        XCTAssertTrue(app.buttons["visitDetail.careButton"].exists)
+        app.tapButton("visitDetail.returnButton")
+        XCTAssertTrue(app.element("newAppointment.serviceRow").waitToExist(timeout: 10), "no new appointment")
     }
 
     @MainActor

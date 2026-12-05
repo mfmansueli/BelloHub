@@ -65,18 +65,18 @@
   [
    "plan.testing.resetOnSignOut",
    "DEBUG override lifetime footer: signs out disables test Pro; not the real App Store subscription.",
-   "Turns off when you sign out.",
-   "Desativa ao sair da conta.",
-   "Desativa ao terminar sessão.",
-   "Se desactiva al cerrar sesión.",
-   "Se desactiva al cerrar sesión.",
-   "Si disattiva quando esci dall’account.",
-   "Se désactive à la déconnexion.",
-   "Wird beim Abmelden deaktiviert.",
-   "Çıkış yaptığınızda kapanır.",
-   "Nonaktif saat kamu keluar dari akun.",
-   "साइन आउट करने पर बंद हो जाता है।",
-   "يتوقف عند تسجيل الخروج."
+   "Turns off when the app closes or you sign out.",
+   "Desativa ao fechar o app ou sair da conta.",
+   "Desativa ao fechar a app ou terminar sessão.",
+   "Se desactiva al cerrar la app o la sesión.",
+   "Se desactiva al cerrar la app o la sesión.",
+   "Si disattiva quando chiudi l’app o esci dall’account.",
+   "Se désactive à la fermeture de l’app ou à la déconnexion.",
+   "Wird beim Schließen der App oder beim Abmelden deaktiviert.",
+   "Uygulama kapanınca veya çıkış yaptığınızda kapanır.",
+   "Nonaktif saat aplikasi ditutup atau kamu keluar dari akun.",
+   "ऐप बंद करने या साइन आउट करने पर बंद हो जाता है।",
+   "يتوقف عند إغلاق التطبيق أو تسجيل الخروج."
   ]
  ]
 }

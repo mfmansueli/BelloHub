@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// What the visit is (D108): one card of rows. Service and Add-ons push their lists ("New service" and "New add-on"
-/// first, a new one comes back chosen; her own rows offer Edit and Delete, PICK-2); the visit type, three fixed
-/// options, is the native menu; the total duration closes the card.
+/// What is booked (D108): one card of rows. The plan, when the client has one; Service and Add-ons push their lists
+/// ("New service" and "New add-on" first, a new one comes back chosen; her own rows offer Edit and Delete, PICK-2); the
+/// visit type, three fixed options, is the native menu; then the total duration and the guests, who make it longer
+/// (D170).
 struct NewAppointmentServiceCard: View {
     @Bindable var viewModel: NewAppointmentViewModel
     let formatters: Formatters
@@ -22,6 +23,7 @@ struct NewAppointmentServiceCard: View {
 
     var body: some View {
         ListCard(dividerInset: Spacing.md) {
+            if !viewModel.planChoices.isEmpty { NewAppointmentPlanRow(viewModel: viewModel) }
             ChoiceLink(
                 title: LocalizedStringResource("newAppointment.section.service"),
                 value: viewModel.selectedService?.name,
@@ -49,7 +51,12 @@ struct NewAppointmentServiceCard: View {
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("newAppointment.visitTypePicker")
             durationRow
+            NewAppointmentGuestRows(
+                names: viewModel.guestNames, canAdd: viewModel.canAddGuest, onAdd: viewModel.addGuest,
+                onRename: viewModel.setGuestName, onRemove: viewModel.removeGuest
+            )
         }
+        .environment(\.isOnMist, false)
     }
 
     // MARK: - Parts

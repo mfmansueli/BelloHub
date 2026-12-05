@@ -5,70 +5,68 @@
 
 import SwiftUI
 
-/// The one plan (D33) on one page (owner, 2026-11-29: nothing to scroll at the default text size, `PlanLayout`): the
-/// hero with her status and, without a plan, the ring of free registrations left; what is included; monthly and yearly
-/// side by side; the purchase button, the screen's one shining element; then the small print App Review 3.1.2 asks
-/// next to a subscription and the row of links (Restore purchases, Terms, Privacy). Prices are the store's
-/// `displayPrice`, never typed here. In paywall form a headline explains the limit and reminds her that nothing is
-/// lost, in place of the hero.
+/// The one Pro screen (D178, canvas design/prototype/plano-pro-2026-12 v4), the same from every door. Without a plan:
+/// the hero (the brand icon on its aurora, "Bello Hub PRO" and the door's one line), one headline, three one-line
+/// benefits, Annual and Monthly, "Start Pro", one trust line, then Restore · Terms · Privacy and the billing words App
+/// Review 3.1.2 asks for. With a plan: her member card, the benefits, Manage subscription and What Pro includes. After
+/// a purchase, a one-time welcome covers the screen. Prices are the store's, never typed here.
 struct PlanContentView: View {
     @State private var viewModel: PlanViewModel
     /// The page's height between the bars, for `PlanLayout`.
     @State private var visibleHeight: CGFloat = 0
 
     @Environment(\.locale) private var locale
-    /// Her free registrations, for the hero's ring without a plan (`PlanAllowance`).
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Her free registrations, for the line under the wordmark from More (`PlanAllowance`).
     private let registrations: RegistrationUsage?
-    /// New clients who booked online and wait for the plan (D61), for the ring's caption once all are used.
+    /// New clients who booked online and wait for the plan (D61), for that line once all are used.
     private let held: HeldNewClients?
-    /// What she calls the people she serves, for the held caption.
+    /// What she calls the people she serves, for the held line.
     private let term: ClientTerm
+    /// Her business, on the member card.
+    private let businessName: String?
+    private let onSettled: ((Bool) -> Void)?
 
     init(
-        subscription: SubscriptionService, mode: PlanViewModel.Mode, registrations: RegistrationUsage? = nil,
-        held: HeldNewClients? = nil, term: ClientTerm = .client, toasts: ToastService? = nil
+        subscription: SubscriptionService, door: PlanDoor, registrations: RegistrationUsage? = nil,
+        held: HeldNewClients? = nil, term: ClientTerm = .client, businessName: String? = nil,
+        toasts: ToastService? = nil, onSettled: ((Bool) -> Void)? = nil
     ) {
-        _viewModel = State(initialValue: PlanViewModel(subscription: subscription, mode: mode, toasts: toasts))
+        _viewModel = State(initialValue: PlanViewModel(subscription: subscription, door: door, toasts: toasts))
         self.registrations = registrations
         self.held = held
         self.term = term
+        self.businessName = businessName
+        self.onSettled = onSettled
     }
 
     private var density: PlanLayout.Density { PlanLayout.density(visibleHeight: visibleHeight, mode: viewModel.mode) }
+
+    private var statusLine: PlanStatusLine? {
+        PlanStatusLine(
+            door: viewModel.door, state: viewModel.state,
+            allowance: PlanAllowance(usage: registrations, state: viewModel.state, mode: viewModel.mode, held: held)
+        )
+    }
+
+    private var benefits: [PlanBenefit] { PlanBenefit.ordered(for: viewModel.door) }
 
     // MARK: - Body
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: PlanLayout.sectionSpacing(density)) {
-                if viewModel.mode == .paywall { paywallIntro }
+            VStack(spacing: PlanLayout.sectionSpacing(density)) {
                 notices
-                if viewModel.mode == .plan {
-                    PlanHero(
-                        state: viewModel.state,
-                        allowance: PlanAllowance(
-                            usage: registrations, state: viewModel.state, mode: viewModel.mode, held: held
-                        ),
-                        density: density, term: term
+                if viewModel.presentation.showsMember, let membership = viewModel.membership {
+                    PlanMemberSection(
+                        membership: membership, businessName: businessName, benefits: benefits,
+                        onManage: viewModel.manage, onIncluded: viewModel.showIncluded
                     )
-                }
-                features
-                if viewModel.presentation.showsChoice {
-                    PlanPeriodChoice(
-                        offers: viewModel.offers, isLoading: viewModel.isLoadingOffers, choice: viewModel.choice,
-                        savingsPercent: viewModel.presentation.savingsPercent, density: density,
-                        onChoose: viewModel.choose
-                    )
-                }
-                VStack(spacing: PlanLayout.actionSpacing(density)) {
-                    primaryAction
-                    PlanLegalSection(
-                        errorMessage: viewModel.legalErrorMessage, isBusy: viewModel.isBusy,
-                        onRestore: viewModel.restore, onOpen: viewModel.open
-                    )
+                } else {
+                    offer
                 }
                 #if DEBUG
-                if viewModel.mode == .plan {
+                if viewModel.door == .plan {
                     PlanTestingAccessSection()
                     PlanTestResetSection()
                 }
@@ -77,41 +75,69 @@ struct PlanContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, PlanLayout.topPadding(density))
             .padding(.bottom, Spacing.sm)
+            .environment(\.isOnMist, true)
         }
         // The container is the page between the bars (the insets are already outside it).
         .onScrollGeometryChange(for: CGFloat.self) { geometry in geometry.containerSize.height } action: { _, height in
             visibleHeight = height
         }
-        .background(Palette.bg)
-        .navigationTitle(Text("plan.title"))
-        // The paywall is a sheet: an inline bar, and the headline that explains the limit sits in the content.
+        .background { MistBackdrop() }
+        // From More the page has its title; a sheet has only its close button, as drawn.
+        .navigationTitle(viewModel.door == .plan ? Text("plan.title") : Text(verbatim: ""))
         .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
+        // A restore, or a plan that arrived from elsewhere: the sheet closes here. After the welcome it closes when the
+        // welcome has gone (`onDismiss` below), so two screens never close at once.
+        .onChange(of: viewModel.isSettled) { _, settled in
+            if settled && !viewModel.hasWelcomed { onSettled?(false) }
+        }
+        .belloFullScreenCover(
+            isPresented: welcomeShown,
+            onDismiss: { if viewModel.isSettled { onSettled?(true) } },
+            content: { PlanWelcomeView(benefits: benefits, onContinue: viewModel.closeWelcome) }
+        )
         .belloSheet(isPresented: Binding(
             get: { viewModel.openedNotice != nil }, set: { if !$0 { viewModel.closeLegalNotice() } }
         )) {
             if let notice = viewModel.openedNotice { LegalNoticeSheet(text: notice) }
         }
+        .belloSheet(isPresented: $viewModel.showsIncluded) { PlanIncludedSheet() }
+    }
+
+    private var welcomeShown: Binding<Bool> {
+        Binding(get: { viewModel.showsWelcome }, set: { if !$0 { viewModel.closeWelcome() } })
     }
 
     // MARK: - Sections
 
-    @ViewBuilder
-    private var paywallIntro: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("paywall.title").font(PlanLayout.titleFont(density)).foregroundStyle(Palette.ink)
+    private var offer: some View {
+        VStack(spacing: PlanLayout.sectionSpacing(density)) {
+            PlanHero(line: statusLine, density: density, term: term)
+            Text("plan.headline")
+                .font(PlanLayout.headlineFont(density, accessibilitySize: dynamicTypeSize.isAccessibilitySize))
+                .foregroundStyle(Palette.ink)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("paywall.title")
-            if PlanLayout.showsPaywallMessage(density) {
-                Text("paywall.message").font(Typography.body).foregroundStyle(Palette.ink2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("paywall.message")
+                .accessibilityIdentifier("plan.headline")
+            PlanBenefitList(benefits: benefits, spacing: PlanLayout.benefitSpacing(density))
+            if viewModel.presentation.showsChoice {
+                PlanPeriodChoice(
+                    offers: viewModel.offers, isLoading: viewModel.isLoadingOffers, choice: viewModel.choice,
+                    savingsText: viewModel.presentation.savingsText,
+                    yearlyPerMonthText: viewModel.presentation.yearlyPerMonthText, density: density,
+                    onChoose: viewModel.choose
+                )
+            }
+            VStack(spacing: PlanLayout.actionSpacing(density)) {
+                primaryAction
+                PlanLegalSection(
+                    errorMessage: viewModel.legalErrorMessage, isBusy: viewModel.isBusy,
+                    onRestore: viewModel.restore, onOpen: viewModel.open
+                )
             }
         }
-        // Level 1 (D125): a reassurance is a line, not a box, so the page keeps its room for the plan.
-        StatusLine(text: Text("paywall.reassurance"), icon: .lock)
-            .accessibilityIdentifier("paywall.reassurance")
     }
 
     @ViewBuilder
@@ -132,63 +158,30 @@ struct PlanContentView: View {
         }
     }
 
-    /// What every plan includes: one short line each, with the confirmed-green check; no card and no title, so the
-    /// page fits.
-    private var features: some View {
-        VStack(alignment: .leading, spacing: PlanLayout.featureSpacing(density)) {
-            ForEach(PlanPresentation.features, id: \.self) { key in
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-                    Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
-                    Text(LocalizedStringKey(key)).font(PlanLayout.featureFont(density))
-                        .foregroundStyle(Palette.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .accessibilityElement(children: .combine)
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("plan.features")
-    }
-
     @ViewBuilder
     private var primaryAction: some View {
         if viewModel.presentation.managesSubscription {
-            // A payment issue is fixed in her Apple Account (Manage subscription), not by buying again.
-            Button(action: viewModel.manage) {
-                Text(viewModel.state == .paymentIssue ? "plan.updatePayment" : "plan.manage")
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("plan.manageButton")
+            // A payment issue is fixed in her Apple Account, not by buying again.
+            Button(action: viewModel.manage) { Text("plan.updatePayment") }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("plan.manageButton")
         } else {
-            Button(action: viewModel.buy) {
-                Text(buyTitle).motionNumber(buyTitle)
-            }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isBusy)
-            // `canBuy` is false while buying too; then the spinner says it is working, not a greyed-out button
-            // (the style ignores taps meanwhile and `buy()` checks `canBuy` again).
-            .disabled(!viewModel.canBuy && !viewModel.isBusy)
-            .accessibilityIdentifier("plan.buyButton")
-            // The screen's one shining element (owner, 2026-11-29); still while it cannot be tapped or works.
-            .shineSweep(isActive: viewModel.canBuy)
+            Button(action: viewModel.buy) { Text("plan.start") }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isBusy)
+                // `canBuy` is false while buying too; then the spinner says it is working, not a greyed-out button
+                // (the style ignores taps meanwhile and `buy()` checks `canBuy` again).
+                .disabled(!viewModel.canBuy && !viewModel.isBusy)
+                .accessibilityIdentifier("plan.buyButton")
+                // Still while it cannot be tapped or works.
+                .shineSweep(isActive: viewModel.canBuy)
         }
     }
 
     // MARK: - Texts
 
-    private var buyTitle: String {
-        guard let offer = viewModel.chosenOffer else { return String(interface: LocalizedStringResource(
-            "plan.buy.choose"
-        )) }
-        let period = String(localized: offer.period.label.localized(in: locale))
-        return String(localized: LocalizedStringResource(
-            "plan.buy", defaultValue: "Continue with \(period)"
-        ).localized(in: locale))
-    }
-
     private func noticeTitle(_ notice: PlanViewModel.Notice) -> LocalizedStringKey {
         switch notice {
-        case .purchased: "plan.notice.purchased"
         case .restored: "plan.notice.restored"
         case .nothingToRestore: "plan.notice.nothingToRestore"
         case .pending: "plan.notice.pending"

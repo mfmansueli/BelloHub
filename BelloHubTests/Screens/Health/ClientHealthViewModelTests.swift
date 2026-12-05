@@ -18,7 +18,8 @@ struct ClientHealthViewModelTests {
     }
 
     private func makeRig(
-        professions: [ProfessionID] = [.esthetician], now: Date = TestClock.now, vaultAvailable: Bool = true
+        professions: [ProfessionID] = [.esthetician], now: Date = TestClock.now, vaultAvailable: Bool = true,
+        formID: UUID? = nil
     ) async throws -> Rig {
         let repository = FlakyHealthRepository()
         let client = Client(name: "Ana Costa", createdAt: TestClock.days(-100))
@@ -28,7 +29,7 @@ struct ClientHealthViewModelTests {
         let profile = ProfileService(vault: VaultService(repository: profileRepository))
         await profile.load()
         let model = ClientHealthViewModel(
-            clientID: client.id, repository: vaultAvailable ? repository : nil, profile: profile,
+            clientID: client.id, formID: formID, repository: vaultAvailable ? repository : nil, profile: profile,
             catalogProvider: FakeHealthFormCatalogProvider(), photos: FakePhotoProcessing(),
             files: FakeConsentDocumentReader(), locale: Locale(identifier: "en"), now: { now }, makeID: { UUID() }
         )
@@ -67,10 +68,16 @@ struct ClientHealthViewModelTests {
 
     @Test("The answers are read against the questions of the version the form was signed on")
     func answerRows() async throws {
-        let rig = try await makeRig()
+        let form = makeHealthForm(
+            version: 1, answers: ["allergies": .choices(["fragrance"]), "medication": .no, "pregnancy": .no],
+            filledBy: .client
+        )
+        let rig = try await makeRig(formID: form.id)
         try await rig.repository.save(makeHealthTemplate(version: 1, keys: ["allergies", "medication", "pregnancy"]))
         try await rig.repository.save(makeHealthTemplate(version: 2, keys: ["allergies"]))
-        try await rig.repository.save(signedForm(for: rig.client, version: 1))
+        var mine = form
+        mine.clientID = rig.client.id
+        try await rig.repository.save(mine)
 
         await rig.model.load()
 
@@ -80,25 +87,53 @@ struct ClientHealthViewModelTests {
         #expect(rig.model.currentTemplate?.version == 2)
     }
 
-    @Test("The record can open an earlier form: its answers show, and a form that is gone falls back to the latest")
+    @Test("The answer page shows the form it opened, an earlier one too, never another form's answers (D173)")
     func shownForm() async throws {
-        let rig = try await makeRig()
-        let older = makeHealthForm(
-            clientID: rig.client.id, version: 1, answers: ["medication": .yes], signedAt: TestClock.days(-90),
-            filledBy: .client
-        )
-        let latest = signedForm(for: rig.client)
-        try await rig.repository.save(older)
-        try await rig.repository.save(latest)
-        rig.model.shownFormID = older.id
+        let older = makeHealthForm(version: 1, answers: ["medication": .yes], signedAt: TestClock.days(-90))
+        let rig = try await makeRig(formID: older.id)
+        var mine = older
+        mine.clientID = rig.client.id
+        try await rig.repository.save(mine)
+        try await rig.repository.save(signedForm(for: rig.client))
 
         await rig.model.load()
 
         #expect(rig.model.shownForm?.id == older.id)
-        #expect(rig.model.answeredForms.map(\.id) == [latest.id, older.id])
-        #expect(rig.model.answerRows.contains { $0.key == "medication" && $0.isAnswered })
-        rig.model.shownFormID = UUID()
-        #expect(rig.model.shownForm?.id == latest.id)
+        #expect(rig.model.answerRows.map(\.key) == ["medication"])
+        #expect(rig.model.answerRows.first?.isAnswered == true)
+    }
+
+    @Test("A form that is gone shows nothing, so the page can say it is gone; Documents asks for no form")
+    func goneForm() async throws {
+        let gone = try await makeRig(formID: UUID())
+        try await gone.repository.save(signedForm(for: gone.client))
+        await gone.model.load()
+        #expect(gone.model.hasLoaded && gone.model.shownForm == nil && gone.model.answerRows.isEmpty)
+
+        let documents = try await makeRig()
+        try await documents.repository.save(signedForm(for: documents.client))
+        await documents.model.load()
+        #expect(documents.model.shownForm == nil, "Documents shows no single form's answers")
+    }
+
+    @Test("The top line names the form and when it came, in the business time zone; an undated form only its name")
+    func headerLine() async throws {
+        let dated = makeHealthForm(signedAt: TestClock.days(-1))
+        let rig = try await makeRig(formID: dated.id)
+        var mine = dated
+        mine.clientID = rig.client.id
+        try await rig.repository.save(mine)
+        await rig.model.load()
+        let moment = rig.model.formatters.recentMoment(TestClock.days(-1), now: TestClock.now, midSentence: true)
+        #expect(rig.model.headerLine == "Health form · \(moment)")
+
+        let undated = makeHealthForm(signedAt: nil)
+        let other = try await makeRig(formID: undated.id)
+        var theirs = undated
+        theirs.clientID = other.client.id
+        try await other.repository.save(theirs)
+        await other.model.load()
+        #expect(other.model.headerLine == "Health form")
     }
 
     @Test("With no form there are no rows and no review status, and the review period is the default 12 months")
@@ -107,7 +142,7 @@ struct ClientHealthViewModelTests {
 
         await rig.model.load()
 
-        #expect(rig.model.latestForm == nil && rig.model.answerRows.isEmpty && rig.model.reviewStatus == nil)
+        #expect(rig.model.forms.isEmpty && rig.model.answerRows.isEmpty && rig.model.reviewStatus == nil)
         #expect(rig.model.reviewMonths == 12)
     }
 
@@ -256,6 +291,19 @@ struct ClientHealthViewModelTests {
         await rig.model.load()
         #expect(rig.model.consents.count == 1 && rig.model.consents.first?.isSigned == false)
         #expect(rig.model.consents.first?.id == record.id, "editing updates the same record")
+    }
+
+    @Test("For a form filled in for someone under 18, the consent sheet opens on the guardian's kind, once (D173)")
+    func guardianConsent() async throws {
+        let rig = try await makeRig()
+        await rig.model.load()
+
+        rig.model.startGuardianConsent()
+
+        let sheet = try #require(rig.model.consentSheet)
+        #expect(sheet.draft.kind == .guardian && !sheet.isEditing && sheet.draft.isSigned)
+        rig.model.startGuardianConsent()
+        #expect(rig.model.consentSheet?.id == sheet.id)
     }
 
     @Test("Without a vault no consent sheet opens")

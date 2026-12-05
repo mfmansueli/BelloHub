@@ -24,6 +24,8 @@ export type Route =
   | { readonly kind: 'help' }
   | { readonly kind: 'accessibility' }
   | { readonly kind: 'impressum' }
+  /** The license texts of the page's libraries, under the reserved word 'legal' so it takes no professional's address. */
+  | { readonly kind: 'licenses' }
   | { readonly kind: 'notFound' }
   | { readonly kind: 'slug'; readonly slug: string; readonly step: SlugStep }
   | { readonly kind: 'manage'; readonly token: string; readonly step: TokenStep }
@@ -96,6 +98,7 @@ export function parseRoute(pathname: string): Route {
   if (info !== undefined) return segments.length === 1 ? { kind: info } : { kind: 'notFound' };
   // The first store drafts linked /legal/terms and /legal/privacy; those addresses keep working ('legal' is reserved).
   if (first === 'legal') {
+    if (second === 'licenses' && segments.length === 2) return { kind: 'licenses' };
     const page = second === 'terms' || second === 'privacy' ? second : undefined;
     return page !== undefined && segments.length === 2 ? { kind: page } : { kind: 'notFound' };
   }
@@ -130,6 +133,8 @@ export function routePath(route: Route): string {
     case 'accessibility':
     case 'impressum':
       return `/${route.kind}`;
+    case 'licenses':
+      return '/legal/licenses';
     case 'notFound':
       return '/';
     case 'slug': {
@@ -166,9 +171,25 @@ export function useRoute(): Route {
  */
 export const focusAfterNavigation = { pending: false };
 
+/** True when the page keeps the person here and asks first; it calls `go` if she leaves anyway. */
+type LeaveGuard = (go: () => void) => boolean;
+let leaveGuard: LeaveGuard | null = null;
+
+/** A page with unsent answers asks before one of its own links leaves it (app/formHistory.ts). Returns the release. */
+export function guardLeaving(guard: LeaveGuard): () => void {
+  leaveGuard = guard;
+  return () => {
+    if (leaveGuard === guard) leaveGuard = null;
+  };
+}
+
 export function navigate(target: Route | string, replace = false): void {
   const path = typeof target === 'string' ? target : routePath(target);
   if (path === window.location.pathname) return;
+  const go = (): void => {
+    navigate(target, replace);
+  };
+  if (leaveGuard?.(go) === true) return;
   focusAfterNavigation.pending = true;
   if (replace) window.history.replaceState(null, '', path);
   else window.history.pushState(null, '', path);

@@ -110,6 +110,11 @@ export const TRUSTED_DEVICE_DAYS = 90;
 export const MAX_TRUSTED_DEVICES = 5;
 /** Sealed items one booking may leave in the mailbox before the app acknowledges them (a cap on what one link can cost). */
 export const MAX_SEALED_PER_BOOKING = 20;
+/**
+ * D177: sealed photos of herself (kind `avatar`) one booking may ever send. Two leaves room for "send another" after
+ * a first try, and no more: a photo is only a face for her calendar.
+ */
+export const MAX_AVATARS_PER_BOOKING = 2;
 export const MAX_RANGE_DAYS = 42;
 export const MAX_ALTERNATIVES = 5;
 export const ALTERNATIVES_SEARCH_DAYS = 14;
@@ -122,6 +127,11 @@ export const SIZE = {
   formBytes: 64 * 1024,
   checkinBytes: 3 * 1024 * 1024,
   dataRequestBytes: 8 * 1024,
+  /**
+   * D177: the client's photo of herself, a 400 px JPEG of at most 120 KB as base64, padded to 16 KiB blocks. With the
+   * slack it stays under `inlineBytes`, so an avatar always stays in Firestore (never in Storage).
+   */
+  avatarBytes: 192 * 1024,
   /** Envelope overhead allowed on top of the plaintext cap: padding, the 16 byte tag. */
   envelopeSlackBytes: 1024,
   /** Above this an envelope goes to Cloud Storage instead of Firestore (docs/11 section 2). */

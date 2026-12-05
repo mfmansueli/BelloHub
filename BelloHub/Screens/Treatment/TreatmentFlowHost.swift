@@ -29,7 +29,7 @@ struct TreatmentFlowHost: View {
                     destination(for: step)
                 }
         }
-        .tint(Palette.accent)
+        .tint(Palette.selectionInk)
         .background(Palette.bg)
         .task {
             viewModel.locale = locale
@@ -42,6 +42,9 @@ struct TreatmentFlowHost: View {
         .belloFullScreenCover(item: $viewModel.cameraKind) { kind in CameraStepView(viewModel: viewModel, kind: kind) }
         .agendaSheet(item: $agendaSheet)
         .recordSheet(item: $recordSheet)
+        // A booking, a message or a reaction written from the Saved step checks its step when she comes back.
+        .onChange(of: agendaSheet) { _, sheet in if sheet == nil { refreshSaved() } }
+        .onChange(of: recordSheet) { _, sheet in if sheet == nil { refreshSaved() } }
     }
 
     // MARK: - Destinations
@@ -121,6 +124,10 @@ struct TreatmentFlowHost: View {
         }
     }
 
+    private func refreshSaved() {
+        Task { await viewModel.refreshSaved() }
+    }
+
     private func close() {
         viewModel.markClosingDone()
         viewModel.tearDown()
@@ -149,6 +156,11 @@ extension TreatmentFlowHost {
         let onDiscard: () -> Void
         let onRetry: () -> Void
         let onClose: () -> Void
+
+        /// Delete from the form's menu: the same last question as from the close question.
+        func askToDelete() {
+            deleteRequest = .delete(DraftToDelete(id: draftID))
+        }
 
         func body(content: Content) -> some View {
             content

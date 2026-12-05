@@ -51,6 +51,48 @@ struct TreatmentFlowBookingLinkTests {
         #expect(world.model.savedRecord?.appointmentID == bookings[1].id)
     }
 
+    private let mine = makeService(name: "Peel")
+    private let booked = makeService(name: "Glow Facial")
+
+    /// A visit opened on a service of hers, with a booking of now for another one.
+    private func otherServiceWorld() async throws -> TreatmentFlowWorld {
+        try await TreatmentFlowWorld.make(
+            request: { TreatmentFlowRequest(clientID: $0, serviceID: mine.id) },
+            seed: { repository, client in
+                try await repository.save(mine)
+                try await repository.save(booked)
+                var booking = makeAppointment(
+                    clientID: client.id, daysFromNow: 0, status: .booked, serviceID: booked.id, serviceName: booked.name
+                )
+                booking.addOns = [AppointmentAddOn(addOnID: UUID(), name: "LED mask", minutes: 10)]
+                try await repository.save(booking)
+            }
+        )
+    }
+
+    @Test("The booking brings its own service and add-ons, and the line says which one it took the place of")
+    func bookingsServiceWins() async throws {
+        let world = try await otherServiceWorld()
+        #expect(world.model.service?.id == booked.id && world.model.replacedService?.id == mine.id)
+        #expect(world.model.serviceSubtitle.contains("Peel") && world.model.canPickService)
+        world.model.set("Calm session.", for: TreatmentFormField.notesKey)
+        await world.model.finalize()
+        let saved = try #require(world.model.savedRecord)
+        #expect(saved.serviceID == booked.id && saved.serviceName == "Glow Facial" && saved.addOns == ["LED mask"])
+    }
+
+    @Test("Without the booking her own service is back, and nothing of the booking is kept")
+    func herServiceComesBack() async throws {
+        let world = try await otherServiceWorld()
+        world.model.chooseBooking(nil)
+        #expect(world.model.service?.id == mine.id && world.model.replacedService == nil)
+        #expect(!world.model.serviceSubtitle.contains("Peel"))
+        world.model.set("Walk-in.", for: TreatmentFormField.notesKey)
+        await world.model.finalize()
+        let saved = try #require(world.model.savedRecord)
+        #expect(saved.serviceID == mine.id && saved.addOns == nil)
+    }
+
     @Test("No booking around now: nothing is linked or asked")
     func nothingAround() async throws {
         let (world, _) = try await world(bookings: [18])

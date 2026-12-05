@@ -35,7 +35,7 @@ struct AppointmentTestStore {
         inbox = FakeInboxRepository()
         links = ClientLinkService(repository: inbox, now: { now })
         client = Client(name: "Beatriz Lima", phoneE164: "+5511970001111", createdAt: now.addingTimeInterval(-86_400))
-        await repository.save(client)
+        _ = try? await repository.save(client)
     }
 
     /// Saves a one-hour visit of Beatriz that starts `hoursFromNow` hours from `now` (negative: already started).

@@ -30,6 +30,17 @@ struct AppointmentDetailRulesTests {
         TreatmentRecord(clientID: UUID(), serviceName: "Facial", createdAt: TestClock.now, status: status)
     }
 
+    @Test("No photo yet shows for a client with no photo on a visit ahead or done, never cancelled or missed")
+    func photoLine() {
+        for status in [AppointmentStatus.booked, .confirmed, .completed] {
+            #expect(AppointmentDetailRules.showsPhotoLine(clientHasPhoto: false, appointment: makeVisit(status)))
+            #expect(!AppointmentDetailRules.showsPhotoLine(clientHasPhoto: true, appointment: makeVisit(status)))
+        }
+        for status in [AppointmentStatus.cancelled, .noShow] {
+            #expect(!AppointmentDetailRules.showsPhotoLine(clientHasPhoto: false, appointment: makeVisit(status)))
+        }
+    }
+
     @Test("Before you start shows while the visit holds its time, never on a closed one")
     func beforeYouStartWhileHeld() {
         #expect(AppointmentDetailRules.showsBeforeYouStart(makeVisit(.booked)))

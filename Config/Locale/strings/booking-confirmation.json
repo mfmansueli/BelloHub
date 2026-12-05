@@ -95,22 +95,6 @@
    "إضافة خدمة نشطة واحدة على الأقل"
   ],
   [
-   "bookingSettings.requirements.pendingTitle",
-   "Booking page checklist: notice title while the link, an active service or both are missing (only these keep the page offline). \"Required\" is the same word as the Required chip (checklist.required); the verb is the publish button's (publish.action.goOnline).",
-   "Add the required items to go online",
-   "Preencha os itens obrigatórios para entrar no ar",
-   "Preencha os itens obrigatórios para ficar online",
-   "Completa los datos obligatorios para ponerte en línea",
-   "Completa los datos obligatorios para ponerte en línea",
-   "Completa gli elementi obbligatori per andare online",
-   "Complétez les éléments obligatoires pour passer en ligne",
-   "Ergänze die Pflichtangaben, um online zu gehen",
-   "Çevrimiçi olmak için zorunlu adımları tamamlayın",
-   "Lengkapi yang wajib untuk mulai online",
-   "ऑनलाइन करने के लिए ज़रूरी जानकारी पूरी करें",
-   "يلزم إكمال العناصر المطلوبة لتفعيل الصفحة"
-  ],
-  [
    "bookingSettings.requirements.readyTitle",
    "Booking page checklist: notice title when the link and an active service are set. Shows even while Hours still has its Check chip (a hint, not a block). Same verb as the publish button (publish.action.goOnline). Nothing agrees in gender with her. Max ~35 chars.",
    "Ready to go online",

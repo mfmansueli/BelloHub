@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "photoPost.dates",
+   "Post editor (D143q), addressed to the professional. Switch in the card under the post: the day each photo was taken, under its word on the post (Before, After, Session 3). One short noun.",
+   "Dates",
+   "Datas",
+   "Datas",
+   "Fechas",
+   "Fechas",
+   "Date",
+   "Dates",
+   "Datum",
+   "Tarihler",
+   "Tanggal",
+   "तारीख़ें",
+   "التواريخ"
+  ]
+ ]
+}

@@ -39,6 +39,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var healthFormTemplatesByVersion: [Int: HealthFormTemplate] = [:]
     var patchTestsByID: [UUID: PatchTest] = [:]
     var customFormsByID: [UUID: CustomForm] = [:]
+    var customFormDraftsByID: [UUID: CustomFormDraft] = [:]
     let clock: @Sendable () -> Date
     var bookingSetupMemory = BookingSetupMemory()
     var timeBlocksByID: [UUID: TimeBlock] = [:]
@@ -46,6 +47,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     let changes = VaultChangeBroadcaster()
     /// A test of the error paths: every photo write throws (`InMemoryClientRecordRepository+Photos`).
     var failsPhotoWrites = false
+    /// The same for a client's writes.
+    var failsClientWrites = false
 
     init(clock: @escaping @Sendable () -> Date = { Date() }) {
         self.clock = clock
@@ -57,6 +60,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.stream { [self] in await allClients() }
     }
 
+    func setFailsClientWrites(_ fails: Bool) {
+        failsClientWrites = fails
+    }
+
     func allClients() -> [Client] {
         clientsByID.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
@@ -66,7 +73,11 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     @discardableResult
-    func save(_ client: Client) -> Bool {
+    func save(_ client: Client) throws -> Bool {
+        if failsClientWrites { throw VaultRepositoryError.unavailable }
+        #if DEBUG
+        try VaultWriteTestHook.beforeSavingClient()
+        #endif
         var stored = client
         stored.updatedAt = clock()
         clientsByID[client.id] = stored
@@ -207,6 +218,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func save(_ record: TreatmentRecord) throws {
+        #if DEBUG
+        try VaultWriteTestHook.beforeSavingRecord()
+        #endif
         recordsByID[record.id] = try TreatmentRecordSaveRule.stored(record, existing: recordsByID[record.id],
                                                                     now: clock())
         changes.notify()
@@ -358,6 +372,10 @@ extension InMemoryClientRecordRepository {
         healthFormsByID = reassigned(healthFormsByID, from: mergedID, to: keptID, owner: \.clientID)
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)
         plansByID = reassigned(plansByID, from: mergedID, to: keptID, owner: \.clientID)
+        patchTestsByID = reassigned(patchTestsByID, from: mergedID, to: keptID, owner: \.clientID)
+        bookingSetupMemory.messageLogsByID = reassigned(
+            bookingSetupMemory.messageLogsByID, from: mergedID, to: keptID, owner: \.clientID
+        )
         mergeAvatarPhotos(keeping: keptID, merging: mergedID)
         formLinkMemory.moveClient(from: mergedID, to: keptID)
         clientsByID[keptID] = combined

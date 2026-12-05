@@ -116,21 +116,18 @@ struct DeleteAccountSheet: View {
 
     /// App Store guideline 5.1.1(v), ENTRY-03: deleting the account does not stop Apple's billing, so with a plan the
     /// sheet says so and opens her App Store subscriptions. Something to do that does not block: an action line (D125),
-    /// with the fact itself left visible above it as a status line, because the guideline asks that she reads it, not
-    /// only VoiceOver.
+    /// with what to do about it visible under it as a status line, because the guideline asks that she reads it, not
+    /// only VoiceOver. "Billed by Apple" is said once, by the action line (EN-34 said it twice).
     private var subscriptionLine: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            StatusLine(
-                title: Text("account.delete.subscription.title"), text: Text("account.delete.subscription.message"),
-                icon: .info
-            )
-            .accessibilityIdentifier("deleteAccount.subscriptionNotice")
             ActionLine(
                 text: Text("account.delete.subscription.title"), actionTitle: Text("plan.manage"),
                 identifier: "deleteAccount.manageSubscriptionButton"
             ) {
                 Task { await manageSubscription() }
             }
+            StatusLine(text: Text("account.delete.subscription.message"), icon: .info)
+                .accessibilityIdentifier("deleteAccount.subscriptionNotice")
         }
     }
 

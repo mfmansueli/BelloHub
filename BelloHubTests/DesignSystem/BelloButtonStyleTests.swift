@@ -14,8 +14,9 @@ import Testing
 @Suite("BelloButtonStyle")
 struct BelloButtonStyleTests {
     private static let levels: [BelloButtonStyle] = [
-        .belloPrimary, .belloSecondary, .belloTertiary, .belloLink, .belloOnHero, .belloDestructive,
-        .belloDestructiveConfirm
+        .belloPrimary, .belloSecondary, .belloTertiary, .belloLink, .belloOnHero,
+        .belloDestructive, .belloDestructiveConfirm, .belloAttention, .belloCompactSecondary,
+        .belloCompactDestructive
     ]
 
     private func makeButton(
@@ -44,6 +45,12 @@ struct BelloButtonStyleTests {
         }
     }
 
+    @Test("A short link in a section's header is at least 44 pt wide (D-01)", arguments: ["Ver", "2"])
+    func shortLinkIsWideEnough(title: String) {
+        let width = size(of: makeButton(.belloLink, title: title)).width
+        #expect(width >= Spacing.touchTarget, "\(title) is \(width) pt wide")
+    }
+
     @Test("Every level is at least 56 pt high at the glove size", arguments: [false, true])
     func gloveTarget(reduceTransparency: Bool) {
         for style in Self.levels {
@@ -61,6 +68,13 @@ struct BelloButtonStyleTests {
             #expect(long.width <= 320, "\(style.variant) grew to \(long.width) pt")
             #expect(long.height > short.height, "\(style.variant) did not wrap (\(long.height) pt)")
         }
+    }
+
+    @Test("The small glass takes less width than the regular one for the same words, so three fit in a row")
+    func compactIsNarrower() {
+        let regular = size(of: makeButton(.belloSecondary, title: "Completed").fixedSize()).width
+        let compact = size(of: makeButton(.belloCompactSecondary, title: "Completed").fixedSize()).width
+        #expect(compact < regular, "small is \(compact) pt, regular \(regular) pt")
     }
 
     @Test("A chip keeps 44 pt, and 56 pt at the glove size")

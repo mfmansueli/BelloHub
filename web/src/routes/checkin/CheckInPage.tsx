@@ -1,27 +1,33 @@
 // Cl-5: the skin check-in after a visit (docs/10 section 5). One tap says how it feels; a note and a photo are
 // optional. The answer, the note and the photo are sealed in her browser like the health form: nothing she says
-// here is readable by the server. The photo is re-encoded in a canvas (JPEG, at most 1.5 MB), which drops EXIF.
+// here is readable by the server. Leaving the page with any of them unsent asks first (app/formHistory.ts). The photo is re-encoded in a canvas (JPEG, at most 1.5 MB), which drops EXIF.
 
 import type { JSX } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 
-import { ApiError } from '../../api/errors';
 import { api } from '../../api/client';
 import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
+import { useFormHistory } from '../../app/formHistory';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
-import { SealError, type Feeling } from '../../crypto/envelope';
+import type { Feeling } from '../../crypto/envelope';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
+import { Option, OptionList } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
 import { whatsAppUrl } from '../../lib/whatsapp';
-import { useI18n } from '../../i18n';
+import { useI18n, type Translate } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { reencodePhoto, type EncodedPhoto } from '../../lib/image';
+import type { AnswerLine } from '../form/answerLines';
+import { LinkEnded } from '../form/LinkEnded';
+import { sendOutcome, type LinkEnd } from '../form/sendOutcome';
+import { useStepFocus } from '../form/useStepFocus';
 
 const FEELINGS: readonly { value: Feeling; key: string; tone: 'good' | 'okay' | 'irritated' | 'reaction' }[] = [
   { value: 'good', key: 'cl5.good', tone: 'good' },
@@ -30,12 +36,25 @@ const FEELINGS: readonly { value: Feeling; key: string; tone: 'good' | 'okay' | 
   { value: 'reaction', key: 'cl5.reaction', tone: 'reaction' },
 ];
 
+/** The check-in is one step: the browser's Back leaves it. */
+const sameCheckIn = (): boolean => true;
+
 export function CheckInPage({ token }: { token: string }): JSX.Element {
   return (
     <TokenLayout load={() => api.getFormContext(token)} deps={[token]} professionalOf={(context) => context.professional}>
       {(context) => <CheckIn token={token} context={context} />}
     </TokenLayout>
   );
+}
+
+/** What she wrote, as words, for the end of a link that closed meanwhile. */
+function checkInLines(t: Translate, feeling: Feeling | null, note: string): AnswerLine[] {
+  const chosen = FEELINGS.find((option) => option.value === feeling);
+  const written = note.trim();
+  return [
+    ...(chosen === undefined ? [] : [{ key: 'feeling', question: t('cl5.title'), answer: t(chosen.key) }]),
+    ...(written === '' ? [] : [{ key: 'note', question: t('cl5.anything'), answer: written }]),
+  ];
 }
 
 function CheckIn({ token, context }: { token: string; context: FormContext }): JSX.Element {
@@ -50,11 +69,33 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
   const [done, setDone] = useState<Feeling | null>(null);
+  const [ended, setEnded] = useState<LinkEnd | null>(null);
   const envelope = useRef<SealedEnvelope | null>(null);
   // The key the answer is sealed to: the page's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
   const fileInput = useRef<HTMLInputElement>(null);
-  useDocumentTitle(done === null ? t('cl5.title') : t('cl5.thanks', { name: context.client.firstName }));
+  const steps = useFormHistory({
+    first: 'checkin',
+    same: sameCheckIn,
+    hasAnswers: feeling !== null || note.trim() !== '' || photo !== null,
+    onLeave: () => {
+      setFeeling(null);
+      setNote('');
+      setPhoto(null);
+      envelope.current = null;
+    },
+  });
+  useStepFocus(ended === null ? 'checkin' : 'ended');
+  useDocumentTitle(ended !== null ? null : done === null ? t('cl5.title') : t('cl5.thanks', { name: context.client.firstName }));
+
+  if (ended !== null) {
+    return (
+      <>
+        <LinkEnded professional={pro} link="booking" end={ended} answers={checkInLines(t, feeling, note)} />
+        <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />
+      </>
+    );
+  }
 
   if (!context.checkIn.available) {
     return (
@@ -71,7 +112,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
   if (done !== null) {
     const care = done === 'irritated' || done === 'reaction';
     return (
-      <Screen top={<header class="topbar"><ProHeader professional={pro} /></header>}>
+      <Screen mist top={<header class="topbar"><ProHeader professional={pro} /></header>}>
         <div class="stack">
           <Seal />
           <Title>{t('cl5.thanks', { name: context.client.firstName })}</Title>
@@ -125,13 +166,19 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
           setInboxKey(key);
         },
       });
+      setFeeling(null);
       setNote('');
       setPhoto(null);
       setDone(feeling);
+      steps.finish();
     } catch (error) {
-      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
-      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
-      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      const outcome = sendOutcome(error, 'booking');
+      if (outcome.kind === 'key') setSealFailed(true);
+      else if (outcome.kind === 'ended') {
+        // Trying again cannot work: what happened, and what she wrote kept on the screen.
+        setEnded(outcome.end);
+        steps.end();
+      } else setFailure(outcome.kind === 'retry' ? outcome.error : error);
     } finally {
       setBusy(false);
     }
@@ -139,6 +186,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
 
   const worried = feeling === 'irritated' || feeling === 'reaction';
   return (
+    <>
     <Screen
       top={<header class="topbar"><ProHeader professional={pro} /></header>}
       bar={<Button busy={busy} onClick={() => { void send(); }} testId="send-checkin">{t('cl5.send', { name: pro.firstName })}</Button>}
@@ -150,14 +198,21 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
 
       <fieldset>
         <legend class="sr-only">{t('cl5.title')}</legend>
-        <div class="stack-sm" role="radiogroup" aria-label={t('cl5.title')}>
-          {FEELINGS.map((option) => (
-            <label key={option.value} class="option">
-              <input type="radio" name="feeling" value={option.value} checked={feeling === option.value} data-testid={`feeling-${option.value}`} onChange={() => { setFeeling(option.value); setMissing(false); envelope.current = null; }} />
-              <span class="mark" aria-hidden="true" />
-              <span class="body"><b>{t(option.key)}</b></span>
-            </label>
-          ))}
+        <div role="radiogroup" aria-label={t('cl5.title')}>
+          <OptionList>
+            {FEELINGS.map((option) => (
+              <Option
+                key={option.value}
+                type="radio"
+                name="feeling"
+                value={option.value}
+                checked={feeling === option.value}
+                onChange={() => { setFeeling(option.value); setMissing(false); envelope.current = null; }}
+                title={t(option.key)}
+                testId={`feeling-${option.value}`}
+              />
+            ))}
+          </OptionList>
         </div>
       </fieldset>
       {missing ? <Notice kind="warning" icon="alert" live="assertive" testId="feeling-missing">{t('cl5.err.pick')}</Notice> : null}
@@ -220,5 +275,7 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
         </span>
       </p>
     </Screen>
+    <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />
+    </>
   );
 }

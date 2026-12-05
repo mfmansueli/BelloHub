@@ -17,12 +17,10 @@ enum MessageLinks {
         charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~"
     )
 
-    /// The digits of a number in international form (`+5511981234410`), or nil when it is not one (8 to 15 digits
-    /// after a plus sign). A malformed value read from the vault never reaches the system.
+    /// The digits of a stored number (`+5511981234410`), or nil when it is not exactly one (`PhoneShape`). A malformed
+    /// value read from the vault never reaches the system.
     static func digits(ofE164 phone: String?) -> String? {
-        guard let phone, phone.hasPrefix("+") else { return nil }
-        let digits = DigitNormalizer.digitsOnly(DigitNormalizer.ascii(phone))
-        return (8...15).contains(digits.count) ? digits : nil
+        PhoneShape.linkDigits(of: phone)
     }
 
     /// `https://wa.me/5511981234410?text=Hi%20Ana`. Without a valid number there is no link.

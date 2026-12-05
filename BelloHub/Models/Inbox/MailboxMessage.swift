@@ -35,6 +35,22 @@ struct MailboxMessage: Identifiable, Equatable, Sendable {
         numberMismatch = finding.numberMismatch
     }
 
+    /// The most a phone field takes (the engine's own limit): more is no number.
+    static let phoneLimit = 64
+
+    /// The phone as it is shown and compared. The compare reads past hidden marks, so the card must not draw other
+    /// digits than the ones that were compared. A cut text ends in "…", which no number has.
+    private static func phone(_ typed: String) -> String {
+        let text = BidiIsolate.withoutDirectionMarks(typed)
+        guard text.utf16.count > phoneLimit else { return text }
+        var shown = ""
+        for character in text {
+            guard shown.utf16.count + String(character).utf16.count <= phoneLimit else { break }
+            shown.append(character)
+        }
+        return shown + "…"
+    }
+
     /// Reads a `checkin` or `datarequest` plaintext. Nil when the JSON is not one of them.
     static func decode(
         _ data: Data, kind: MailboxKind, id: String, bookingId: String, receivedAt: Date
@@ -55,12 +71,12 @@ struct MailboxMessage: Identifiable, Equatable, Sendable {
             return MailboxMessage(
                 id: id, bookingId: bookingId,
                 content: .dataRequest(
-                    request: request, name: object["name"] as? String ?? "", phone: object["phone"] as? String ?? "",
-                    note: object["note"] as? String
+                    request: request, name: BidiIsolate.withoutDirectionMarks(object["name"] as? String ?? ""),
+                    phone: phone(object["phone"] as? String ?? ""), note: object["note"] as? String
                 ),
                 receivedAt: receivedAt, submittedAt: submitted
             )
-        case .intake, .form:
+        case .intake, .form, .avatar:
             return nil
         }
     }

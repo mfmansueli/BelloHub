@@ -22,7 +22,7 @@ final class BookingStatusUITests: XCTestCase {
         leaveAndComeBack(app)
 
         let gone = NSPredicate { _, _ in
-            let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
+            let next = app.element("home.next.client")
             return !next.exists || !next.label.contains("Bianca")
         }
         expectation(for: gone, evaluatedWith: nil)
@@ -73,8 +73,10 @@ final class BookingStatusUITests: XCTestCase {
 
         leaveAndComeBack(app)
 
+        // Her first visit, confirmed again: the line says New, and the status pill is back only if it is canceled.
+        XCTAssertTrue(app.staticTexts["appointment.firstVisitChip"].waitToExist(timeout: 20),
+                      "the visit screen did not come back")
         let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch
-        XCTAssertTrue(chip.waitToExist(timeout: 20), "the visit screen did not come back")
         let cancelled = NSPredicate { _, _ in chip.exists && chip.label == "Canceled" }
         let reverted = expectation(for: cancelled, evaluatedWith: nil)
         reverted.isInverted = true
@@ -115,7 +117,7 @@ final class BookingStatusUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiInbox", scenario]
         )
-        let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
+        let next = app.element("home.next.client")
         XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")
         XCTAssertTrue(next.label.contains("Bianca"), "the next visit is \(next.label)")
         return app

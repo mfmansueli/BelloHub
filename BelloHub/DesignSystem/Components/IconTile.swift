@@ -6,53 +6,43 @@
 import SwiftUI
 
 /// The tinted square behind a symbol that leads a row or a card (More rows, the readiness checklist, choice cards,
-/// Home's cards): a `Palette` wash with its matching deep text color, rounded like a control. One component, so every
-/// tile in the app has the same size, radius, wash and symbol weight (D115). Decorative: the row's words say what it
+/// Home's cards), rounded like a control. One component, so every tile in the app has the same size, radius and symbol
+/// weight (D115). Its color says the area of the app (`IconTile.Area`, D158); the exceptions are a row that deletes
+/// something (coral, a state) and a choice card's tile (orange while chosen). Decorative: the row's words say what it
 /// is.
 struct IconTile: View {
-    /// The tile's color pair, always a wash with the text color measured against it (3:1 or more for the symbol,
-    /// `PaletteContrastTests`).
-    enum Tint: Sendable {
-        case rose
-        case sage
-        case peach
-        case neutral
-
-        var foreground: Color {
-            switch self {
-            case .rose: Palette.roseDeepText
-            case .sage: Palette.sageText
-            case .peach: Palette.peachText
-            case .neutral: Palette.neutralText
-            }
-        }
-
-        var background: Color {
-            switch self {
-            case .rose: Palette.roseWash
-            case .sage: Palette.sageWash
-            case .peach: Palette.peachWash
-            case .neutral: Palette.neutralWash
-            }
-        }
-    }
-
     /// The tile of a list row.
     static let side = Spacing.touchTarget
     /// The tile of a card in a grid of choices (professions), where five rows of cards must fit one iPhone screen at
     /// the default text size: same radius ratio, wash and weight, a smaller square.
     static let compactSide: CGFloat = 28
 
-    let icon: Icon
-    var tint = Tint.rose
-    var side = IconTile.side
+    private let icon: Icon
+    private let side: CGFloat
+    private let foreground: Color
+    private let wash: Color
+
+    init(icon: Icon, area: Area, isDestructive: Bool = false, side: CGFloat = IconTile.side) {
+        self.icon = icon
+        self.side = side
+        foreground = isDestructive ? Palette.coralText : area.icon
+        wash = isDestructive ? Palette.coralBg : area.wash
+    }
+
+    /// The tile of a choice card: the choice is what she can tap, so it is orange while chosen and neutral otherwise.
+    init(icon: Icon, isChosen: Bool, side: CGFloat = IconTile.side) {
+        self.icon = icon
+        self.side = side
+        foreground = isChosen ? Palette.roseDeepText : Palette.neutralText
+        wash = isChosen ? Palette.roseWash : Palette.neutralWash
+    }
 
     var body: some View {
         Image(icon: icon)
             .iconFont(side >= Self.side ? 17 : 15)
-            .foregroundStyle(tint.foreground)
+            .foregroundStyle(foreground)
             .frame(width: side, height: side)
-            .background(tint.background, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .background(wash, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
             .accessibilityHidden(true)
     }
 
@@ -64,9 +54,9 @@ struct IconTile: View {
 
 #Preview {
     HStack {
-        IconTile(icon: .link)
-        IconTile(icon: .studio, tint: .neutral)
-        IconTile(icon: .lash, tint: .rose, side: IconTile.compactSide)
+        ForEach(IconTile.Area.allCases, id: \.self) { IconTile(icon: .document, area: $0) }
+        IconTile(icon: .trash, area: .clients, isDestructive: true)
+        IconTile(icon: .lash, isChosen: true, side: IconTile.compactSide)
     }
     .padding()
     .background(Palette.bg)

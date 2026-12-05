@@ -8,7 +8,7 @@ import Foundation
 /// The sealed-mailbox part of the Alerts tab (docs/06 section 3.5): what her clients sent through their links and the
 /// phone opened (check-ins, copy and deletion requests), items that could not be opened or not matched yet, and the
 /// health forms imported since she last looked. Each message names its client when the phone (or she) worked it out
-/// (`MailboxClientMatch`), so its card can lead to the record and the next step; every card still ends with an
+/// (`MailboxClientMatch`), so its row can lead to the record and the next step; every row still ends with an
 /// action that acknowledges the item, so a client's request is never left unanswered on the server. Oldest first.
 /// Pure.
 struct MailboxAlerts: Equatable, Sendable {
@@ -30,7 +30,7 @@ struct MailboxAlerts: Equatable, Sendable {
         /// `likely` (D82): nobody for sure, but it looks like this client; she confirms before anything is kept.
         case checkin(id: String, feeling: Feeling, note: String?, photo: Data?, who: Who?, likely: Who? = nil)
         /// `phone` is the number the client typed, shown as typed; `numberMismatch` (SEC-04): it is neither the
-        /// client's number nor the booking's, so the card offers no answer.
+        /// client's number nor the booking's, so the row offers no answer.
         case dataRequest(
             id: String, isDeletion: Bool, name: String, phone: String, note: String?, who: Who?, likely: Who? = nil,
             numberMismatch: Bool = false
@@ -65,6 +65,8 @@ struct MailboxAlerts: Equatable, Sendable {
         /// The mailbox item id.
         let id: String
         let clientID: UUID
+        /// The health form it added, which its Open shows (D173).
+        let formID: UUID
         /// Nil when the client is no longer in her lists.
         let name: String?
     }
@@ -99,7 +101,7 @@ struct MailboxAlerts: Equatable, Sendable {
             return .unmatched(id: entry.id, isForm: isForm, likely: likely)
         }
         let forms = imports.sorted { ($0.at, $0.id) < ($1.at, $1.id) }.map {
-            Imported(id: $0.id, clientID: $0.clientID, name: clientNames[$0.clientID])
+            Imported(id: $0.id, clientID: $0.clientID, formID: $0.formID, name: clientNames[$0.clientID])
         }
         return MailboxAlerts(items: opened + failed, imported: forms)
     }

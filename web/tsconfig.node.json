@@ -10,6 +10,7 @@
   },
   "include": [
     "src",
+    "phone-engine",
     "env.d.ts",
     "test",
     "scripts/*.ts",

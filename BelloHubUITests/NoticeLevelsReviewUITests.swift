@@ -76,7 +76,7 @@ final class NoticeLevelsReviewUITests: XCTestCase {
                 let app = launch(locale, mode, ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
                 app.openAlertsTab()
                 _ = app.element("alerts.request.req-ana").waitToExist(timeout: 15)
-                app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+                app.scrollToAndTap(prefix: "alerts.request.req-ana")
                 _ = app.element("bookingRequest.notices").waitToExist(timeout: 10)
                 save(app, "booking-request-\(mode)-\(locale)")
                 app.terminate()

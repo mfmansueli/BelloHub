@@ -44,9 +44,9 @@ struct SharedRowsSnapshotTests {
         await ComponentSnapshot("SharedHeaders")
             .state("section header with an action") { context in
                 SectionHeader(
-                    title: Text(verbatim: context.string("clientRecord.remember.title")),
+                    title: Text(verbatim: context.string("clientRecord.info.details")),
                     trailing: .action(
-                        Text(verbatim: context.string("clientProfile.knowledge.edit")), identifier: nil
+                        Text(verbatim: context.string("clientProfile.edit")), identifier: nil
                     ) {}
                 )
             }
@@ -74,6 +74,25 @@ struct SharedRowsSnapshotTests {
                     Text(verbatim: context.string("visitForm.autosave.failed"))
                         .font(Typography.meta)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .sweep()
+    }
+
+    @Test("An answer under its question wraps between whole words, with its lock and its correction")
+    func labelOverValue() async {
+        await ComponentSnapshot("LabelOverValueRow")
+            .state("plain and private") { context in
+                ListCard(dividerInset: Spacing.md) {
+                    LabelOverValueRow(label: Text(verbatim: context.string("record.field.products"))) {
+                        Text(verbatim: "Mandelic acid, Niacinamide, Hyaluronic acid")
+                    }
+                    LabelOverValueRow(
+                        label: Text(verbatim: context.string("record.field.notes")),
+                        lockLabel: Text(verbatim: context.string("visitDetail.privateField")),
+                        value: { Text(verbatim: "Skin a little sensitive today") },
+                        detail: { Text(verbatim: context.string("clientRecord.about.fieldOff")) }
+                    )
                 }
             }
             .sweep()

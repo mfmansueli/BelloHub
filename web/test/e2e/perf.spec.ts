@@ -2,7 +2,7 @@
 // CPU four times and the network to 1.6 Mbit/s with 150 ms latency, and these budgets must hold there. They are
 // looser than a desktop's on purpose and tighter than what a person tolerates before leaving.
 
-import { expect, open, test } from './support';
+import { expect, open, test, showDayWithTwoTimes } from './support';
 
 interface Metrics {
   readonly lcp: number;
@@ -88,7 +88,7 @@ test.describe('performance on a low-end phone @perf', () => {
     const { token } = await mock.seed({ slug, startsInMinutes: 50 * 60 });
     await open(page, `/m/${token}/reschedule`);
     const slots = page.locator('[data-testid^="slot-"]');
-    await expect(slots.first()).toBeVisible();
+    await showDayWithTwoTimes(page);
     await slots.nth(1).click();
     await page.getByTestId('confirm-reschedule').click();
     await expect(page.getByTestId('done-text')).toBeVisible();

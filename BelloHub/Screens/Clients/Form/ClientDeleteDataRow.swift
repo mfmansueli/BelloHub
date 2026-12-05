@@ -29,8 +29,9 @@ struct ClientDeleteDataRow: View {
 
     var body: some View {
         ActionRow(
-            icon: .trash, title: "clientEdit.deleteData.title", subtitle: Text("clientEdit.deleteData.subtitle"),
-            tone: .coral, showsChevron: false, identifier: identifier, action: ask
+            icon: .trash, area: .clients, title: "clientEdit.deleteData.title",
+            subtitle: Text("clientEdit.deleteData.subtitle"), isDestructive: true,
+            showsChevron: false, identifier: identifier, action: ask
         )
         // Everything of hers leaves the vault (photos included) before the toast: the row works until then.
         .buttonLoading(deletion.isDeleting)
@@ -42,6 +43,8 @@ struct ClientDeleteDataRow: View {
             Text(dialogMessage)
         }
         .alert(Text("clientEdit.deleteData.error"), isPresented: $failed) {
+            Button(action: delete) { Text("clientProfile.error.retry") }
+                .accessibilityIdentifier("clientEdit.deleteDataRetryButton")
             Button(role: .cancel) {} label: { Text("common.close") }
         } message: {
             Text("clientEdit.deleteData.errorMessage")

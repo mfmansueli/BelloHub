@@ -35,6 +35,7 @@ struct PaletteContrastTests {
         text("roseText on roseWash", Palette.roseText, on: Palette.roseWash),
         text("roseText on bg", Palette.roseText, on: Palette.bg),
         text("roseText on surface", Palette.roseText, on: Palette.surface),
+        text("roseText on sunken (an unchosen card that is hers)", Palette.roseText, on: Palette.sunken),
         text("accent on bg", Palette.accent, on: Palette.bg),
         text("accent on surface", Palette.accent, on: Palette.surface),
         text("roseDeepText on roseWash", Palette.roseDeepText, on: Palette.roseWash),
@@ -44,7 +45,16 @@ struct PaletteContrastTests {
         text("sageText on sageWash", Palette.sageText, on: Palette.sageWash),
         text("sageText on sageDeepWash", Palette.sageText, on: Palette.sageDeepWash),
         text("peachText on peachWash", Palette.peachText, on: Palette.peachWash),
+        // What a field's place means (`FieldPlaceNotice`).
+        text("ink on peachWash", Palette.ink, on: Palette.peachWash),
+        text("ink2 on peachWash", Palette.ink2, on: Palette.peachWash),
+        // A field she just made or filled in, marked on screen (10J, 14H, 14M).
+        text("ink on roseWash", Palette.ink, on: Palette.roseWash),
+        text("ink2 on roseWash", Palette.ink2, on: Palette.roseWash),
+        text("coralText on roseWash", Palette.coralText, on: Palette.roseWash),
         text("amberText on amberBg", Palette.amberText, on: Palette.amberBg),
+        text("amberText on bg", Palette.amberText, on: Palette.bg),
+        text("amberText on surface", Palette.amberText, on: Palette.surface),
         text("coralText on bg", Palette.coralText, on: Palette.bg),
         text("coralText on surface", Palette.coralText, on: Palette.surface),
         text("coralText on coralBg", Palette.coralText, on: Palette.coralBg),
@@ -54,6 +64,9 @@ struct PaletteContrastTests {
         text("StatusPalette.nextUp", StatusPalette.nextUp.foreground, on: StatusPalette.nextUp.background),
         text("StatusPalette.info", StatusPalette.info.foreground, on: StatusPalette.info.background),
         text("StatusPalette.completed", StatusPalette.completed.foreground, on: StatusPalette.completed.background),
+        text("StatusPalette.finalized", StatusPalette.finalized.foreground, on: StatusPalette.finalized.background),
+        text("StatusPalette.editable", StatusPalette.editable.foreground, on: StatusPalette.editable.background),
+        text("StatusPalette.locked", StatusPalette.locked.foreground, on: StatusPalette.locked.background),
         text("StatusPalette.attention", StatusPalette.attention.foreground, on: StatusPalette.attention.background),
         text("StatusPalette.place", StatusPalette.place.foreground, on: StatusPalette.place.background)
     ]
@@ -71,10 +84,7 @@ struct PaletteContrastTests {
         // `selectionInk`, never the action fill.
         text("action (filled progress) on bg", Palette.action, on: Palette.bg, minimum: 3),
         text("selectionInk ring on bg", Palette.selectionInk, on: Palette.bg, minimum: 3),
-        text("selectionInk ring on surface", Palette.selectionInk, on: Palette.surface, minimum: 3),
-        text("sage icon on sageBadge", Palette.sageText, on: Palette.sageBadge, minimum: 3),
-        text("peach icon on peachBadge", Palette.peachText, on: Palette.peachBadge, minimum: 3),
-        text("rose icon on roseBadge", Palette.roseText, on: Palette.roseBadge, minimum: 3)
+        text("selectionInk ring on surface", Palette.selectionInk, on: Palette.surface, minimum: 3)
     ]
 
     @Test("Every text pair reaches 4.5:1 in every appearance", arguments: Appearance.all)

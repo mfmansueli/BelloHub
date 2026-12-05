@@ -12,6 +12,8 @@ import SwiftUI
 /// Clients tab does: before, it only went back to the record being edited.
 struct ClientRecordScreen: View {
     let clientID: UUID
+    /// The part it opens on.
+    var section = ClientRecordSection.history
 
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
@@ -24,11 +26,10 @@ struct ClientRecordScreen: View {
     @State private var recordSheet: RecordSheet?
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
-    @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     var body: some View {
         ClientProfileView(
-            clientID: clientID, vault: vault, profile: profile, onOpen: { clientRoute = $0 },
+            clientID: clientID, section: section, vault: vault, profile: profile, onOpen: { clientRoute = $0 },
             onRecord: { recordRoute = $0 }, onRecordSheet: { recordSheet = $0 },
             onVisitFlow: { visitFlow = $0 }, onAgendaSheet: { agendaSheet = $0 }
         )
@@ -46,7 +47,7 @@ struct ClientRecordScreen: View {
             ClientRecordScreen(clientID: id)
         case .edit(let id):
             ClientEditView(
-                clientID: id, vault: vault, profile: profile, registrar: registration, regions: regions,
+                clientID: id, vault: vault, profile: profile, registrar: registration,
                 toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing,
                 onOpenExisting: { clientRoute = .profile(clientID: $0) },
                 onMerged: { clientRoute = nil }, onDeleted: { clientRoute = nil; dismiss() }
@@ -55,8 +56,8 @@ struct ClientRecordScreen: View {
             ClientKnowledgeView(
                 clientID: id, vault: vault, registrar: registration, toasts: toasts, onFinish: { clientRoute = nil }
             )
-        case .health(let id, let formID):
-            ClientHealthView(clientID: id, formID: formID)
+        case .healthAnswer(let id, let formID):
+            HealthFormAnswerView(clientID: id, formID: formID)
         case .sessionPlan(let id, let planID):
             SessionPlanView(clientID: id, planID: planID)
         }

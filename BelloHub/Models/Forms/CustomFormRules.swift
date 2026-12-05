@@ -25,41 +25,6 @@ enum CustomFormRules {
     static let rangeNameLimit = 60
     static let rangeNoteLimit = 400
 
-    // MARK: - New forms
-
-    /// A blank form: version 1, no questions, no points.
-    static func blank(formID: UUID = UUID(), now: Date) -> CustomForm {
-        CustomForm(formID: formID, title: "", createdAt: now)
-    }
-
-    /// Her own copy of a template: new ids for the form and everything in it, version 1, unused. The template stays
-    /// as it was ("Use makes a copy of yours to adjust").
-    static func copy(of template: CustomForm, templateKey: String?, formID: UUID = UUID(), now: Date) -> CustomForm {
-        var indicatorIDs: [UUID: UUID] = [:]
-        let indicators = template.indicators.map { indicator in
-            let newID = UUID()
-            indicatorIDs[indicator.id] = newID
-            return FormIndicator(id: newID, name: indicator.name, ranges: indicator.ranges.map {
-                FormRange(start: $0.start, name: $0.name, note: $0.note)
-            })
-        }
-        let questions = template.questions.map { question in
-            CustomFormQuestion(
-                text: question.text, kind: question.kind, isRequired: question.isRequired,
-                options: question.options.map { option in
-                    let values = option.values.compactMap { value in
-                        indicatorIDs[value.indicatorID].map { FormOptionValue(indicatorID: $0, points: value.points) }
-                    }
-                    return FormOption(id: option.isYesNo ? option.id : UUID(), text: option.text, values: values)
-                }
-            )
-        }
-        return CustomForm(
-            formID: formID, title: template.title, details: template.details, questions: questions,
-            scoresPoints: template.scoresPoints, indicators: indicators, templateKey: templateKey, createdAt: now
-        )
-    }
-
     // MARK: - Points
 
     /// "Result by points" on. A form that never had an indicator gets one named `firstIndicatorName` ("Total")
@@ -172,18 +137,45 @@ enum CustomFormRules {
         return nil
     }
 
-    static func issue(of indicator: FormIndicator) -> FormIssue.IndicatorProblem? {
+    static func issue(of indicator: FormIndicator, maxPoints: Int) -> FormIssue.IndicatorProblem? {
         if trimmed(indicator.name).isEmpty { return .noName }
         if !rangesAreValid(indicator.ranges) { return .invalidRanges }
+        if !unreachableRangeIDs(indicator.ranges, maxPoints: maxPoints).isEmpty { return .unreachableRange }
         return nil
+    }
+
+    /// The ranges nobody can land in: they start above the most the answers add up to. While no answer adds points
+    /// yet there is nothing to say (she may name the ranges first).
+    static func unreachableRangeIDs(_ ranges: [FormRange], maxPoints: Int) -> Set<UUID> {
+        guard maxPoints > 0 else { return [] }
+        return Set(ranges.filter { $0.start > maxPoints }.map(\.id))
+    }
+
+    /// The ranges no answers add up to exactly, though they start within reach: between two totals, or below the least
+    /// the required questions give. Said, never a reason not to save.
+    static func emptyRangeIDs(_ ranges: [FormRange], possiblePoints: Set<Int>?) -> Set<UUID> {
+        guard let possiblePoints, let most = possiblePoints.max(), most > 0 else { return [] }
+        let sorted = FormScoring.sortedRanges(ranges)
+        let landed = Set(possiblePoints.compactMap { FormScoring.rangeIndex(for: $0, in: sorted) })
+        return Set(sorted.enumerated().filter { !landed.contains($0.offset) && $0.element.start <= most }
+            .map(\.element.id))
+    }
+
+    /// What to tell her about an indicator before she sends, without stopping the save.
+    static func caution(about indicator: FormIndicator, in questions: [CustomFormQuestion]) -> FormIssue.Caution? {
+        if FormScoring.maxPoints(for: indicator.id, in: questions) == 0 { return .noPoints }
+        let possible = FormScoring.possiblePoints(for: indicator.id, in: questions)
+        return emptyRangeIDs(indicator.ranges, possiblePoints: possible).isEmpty ? nil : .emptyRange
     }
 
     // MARK: - Save and send
 
-    /// What stops a save, in the order the builder shows them. A form may be saved with no questions yet.
+    /// What stops a save, in the order the builder shows them. A saved form can always be sent; one with no question
+    /// yet stays a draft.
     static func saveIssues(_ form: CustomForm) -> [FormIssue] {
         var issues: [FormIssue] = []
         if trimmed(form.title).isEmpty { issues.append(.noTitle) }
+        if form.questions.isEmpty { issues.append(.noQuestions) }
         if form.questions.count > maxQuestions { issues.append(.tooManyQuestions) }
         for question in form.questions {
             if let problem = issue(of: question) { issues.append(.question(question.id, problem)) }
@@ -191,15 +183,13 @@ enum CustomFormRules {
         if form.scoresPoints {
             if form.indicators.isEmpty { issues.append(.noIndicator) }
             for indicator in form.indicators {
-                if let problem = issue(of: indicator) { issues.append(.indicator(indicator.id, problem)) }
+                let most = FormScoring.maxPoints(for: indicator.id, in: form.questions)
+                if let problem = issue(of: indicator, maxPoints: most) {
+                    issues.append(.indicator(indicator.id, problem))
+                }
             }
         }
         return issues
-    }
-
-    /// What stops sending: everything that stops a save, plus a form with no question.
-    static func sendIssues(_ form: CustomForm) -> [FormIssue] {
-        saveIssues(form) + (form.questions.isEmpty ? [.noQuestions] : [])
     }
 
     /// The form as it is saved: title, description, questions, indicator and range words trimmed, ranges sorted.
@@ -227,13 +217,16 @@ enum CustomFormRules {
     /// The version to store after an edit. The same content (questions, values, ranges) updates the current
     /// version, even a used one (a new title or description). Changed content on a **used** version saves the next
     /// version, unused and dated `now`; the old one stays for the answers given on it. An unused version is edited in
-    /// place. Nothing changed returns `current`.
-    static func edited(_ current: CustomForm, to draft: CustomForm, now: Date) -> CustomForm {
+    /// place. Nothing changed returns `current`. A draft begun on an older version (`baseVersion`; another iPhone saved
+    /// one meanwhile) never replaces what it has not seen: it is the next version.
+    static func edited(
+        _ current: CustomForm, to draft: CustomForm, basedOn baseVersion: Int? = nil, now: Date
+    ) -> CustomForm {
         let cleanedDraft = cleaned(draft)
         let sameContent = cleanedDraft.content == current.content
         let sameWords = cleanedDraft.title == current.title && cleanedDraft.details == current.details
         if sameContent && sameWords { return current }
-        if sameContent || !current.isUsed {
+        if !isBehind(current, baseVersion), sameContent || !current.isUsed {
             var updated = current
             updated.title = cleanedDraft.title
             updated.details = cleanedDraft.details
@@ -247,24 +240,40 @@ enum CustomFormRules {
             formID: current.formID, version: current.version + 1, title: cleanedDraft.title,
             details: cleanedDraft.details, questions: cleanedDraft.questions, scoresPoints: cleanedDraft.scoresPoints,
             indicators: cleanedDraft.indicators, templateKey: current.templateKey,
-            firstCreatedAt: current.firstCreatedAt, createdAt: now
+            firstCreatedAt: current.firstCreatedAt, createdAt: now, archivedAt: current.archivedAt,
+            archiveChangedAt: current.archiveChangedAt
         )
     }
 
+    /// Whether the draft, as it would be saved, differs from `base` in its words or its content.
+    static func differs(_ draft: CustomForm, from base: CustomForm) -> Bool {
+        let lhs = cleaned(draft)
+        let rhs = cleaned(base)
+        return lhs.title != rhs.title || lhs.details != rhs.details || lhs.content != rhs.content
+    }
+
     /// Whether this edit will save the next version (the builder says so before she saves).
-    static func editCreatesVersion(_ current: CustomForm, to draft: CustomForm) -> Bool {
-        current.isUsed && cleaned(draft).content != current.content
+    static func editCreatesVersion(
+        _ current: CustomForm, to draft: CustomForm, basedOn baseVersion: Int? = nil
+    ) -> Bool {
+        if isBehind(current, baseVersion) { return differs(draft, from: current) }
+        return current.isUsed && cleaned(draft).content != current.content
+    }
+
+    private static func isBehind(_ current: CustomForm, _ baseVersion: Int?) -> Bool {
+        baseVersion.map { $0 < current.version } ?? false
     }
 
     /// The version a repository stores when `incoming` arrives over `existing` (the same form and version), or nil
     /// when it must refuse: a used version keeps its content for good. `usedAt` is never cleared, so an old copy
-    /// saved from another phone cannot unlock it. Both repository implementations ask this: one owner.
+    /// saved from another phone cannot unlock it, and the archive state is the one that changed last. Both repository
+    /// implementations ask this: one owner.
     static func merged(_ incoming: CustomForm, over existing: CustomForm?) -> CustomForm? {
         guard let existing else { return incoming }
         if existing.isUsed && existing.content != incoming.content { return nil }
         var merged = incoming
         merged.usedAt = [existing.usedAt, incoming.usedAt].compactMap(\.self).min()
-        return merged
+        return takingArchive(of: existing, into: merged)
     }
 
     /// The version marked used (the first link for it was made). Already used keeps its first date.
@@ -275,10 +284,14 @@ enum CustomFormRules {
         return updated
     }
 
-    /// The latest version of each form, in the order the forms were first made.
+    /// The latest version of each form, in the order the forms were first made, archived as she last left the form:
+    /// a version saved by an iPhone that did not know it was archived does not bring it back.
     static func currentVersions(of versions: [CustomForm]) -> [CustomForm] {
         Dictionary(grouping: versions, by: \.formID).values
-            .compactMap { $0.max { $0.version < $1.version } }
+            .compactMap { versions in
+                let current = versions.max { $0.version < $1.version }
+                return current.map { versions.reduce($0) { takingArchive(of: $1, into: $0) } }
+            }
             .sorted { ($0.firstCreatedAt, $0.formID.uuidString) < ($1.firstCreatedAt, $1.formID.uuidString) }
     }
 
@@ -287,9 +300,17 @@ enum CustomFormRules {
         versions.first { $0.formID == formID && $0.version == version }
     }
 
-    // MARK: - Private
+    // MARK: - Deleting
 
-    private static func trimmed(_ text: String) -> String {
+    /// Whether a form may be deleted: no version of it was ever sent, and no link and no answer points at it. What
+    /// could not be read (nil) is never taken as none, so a form that may have been sent is only archived.
+    static func canDelete(versions: [CustomForm], links: Int?, answers: Int?) -> Bool {
+        !versions.isEmpty && versions.allSatisfy { !$0.isUsed } && links == 0 && answers == 0
+    }
+
+    // MARK: - Words
+
+    static func trimmed(_ text: String) -> String {
         text.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

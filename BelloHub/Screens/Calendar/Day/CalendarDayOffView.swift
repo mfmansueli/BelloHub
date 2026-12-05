@@ -50,7 +50,7 @@ struct CalendarDayOffView: View {
 
     private var compact: some View {
         HStack(alignment: .top, spacing: Spacing.row) {
-            IconTile(icon: .moon, tint: .neutral)
+            IconTile(icon: .moon, area: .agenda)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)

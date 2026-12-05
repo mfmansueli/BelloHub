@@ -46,14 +46,19 @@ extension XCUIApplication {
 
     /// Types into a multi-line note field (a vertical `TextField`), replacing nothing: the cursor goes to the end.
     @MainActor
-    func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        // The field's frame and its text view can share the identifier; typing goes to the one that takes focus.
+    /// The note field with this identifier. The field's frame and its text view can share the identifier, and only the
+    /// text view takes the typing and holds the words (the frame's value is empty).
+    func noteField(_ identifier: String) -> XCUIElement {
         let matches = descendants(matching: .any).matching(identifier: identifier)
         let editable = matches.matching(NSPredicate(
             format: "elementType IN %@",
             [XCUIElement.ElementType.textView.rawValue, XCUIElement.ElementType.textField.rawValue]
         )).firstMatch
-        let field = editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
+        return editable.waitToExist(timeout: 10) ? editable : matches.firstMatch
+    }
+
+    func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
+        let field = noteField(identifier)
         XCTAssertTrue(field.waitToExist(timeout: 2), "no note field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
         // A tap at the center put the cursor before the text ("on the left cheekSwelling"); a tap in the empty space
@@ -85,5 +90,47 @@ extension XCUIApplication {
     @MainActor
     func showRecordSection(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
         chooseSegment("clientRecord.sections", index: index, file: file, line: line)
+    }
+
+    /// Edit client is in the record's menu (D161).
+    @MainActor
+    func openClientEdit(file: StaticString = #filePath, line: UInt = #line) {
+        tapButton("clientRecord.menu", file: file, line: line)
+        tapButton("clientRecord.menu.edit", file: file, line: line)
+    }
+
+    /// Chooses an option of a filter menu, which sits at the end of a section's title.
+    @MainActor
+    func chooseFilter(
+        _ option: String, at index: Int, in menu: String, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        scrollUntilHittable(buttons[menu].firstMatch)
+        tapButton(menu, file: file, line: line)
+        let choice = filterChoice(option, at: index)
+        XCTAssertTrue(choice.waitToBeHittable(timeout: 5), "no \(option) in the filter", file: file, line: line)
+        choice.tap()
+    }
+
+    /// A choice of an open `FilterMenu`. The system may draw a picker's choices without their identifiers: then by
+    /// place, 0 being "All".
+    @MainActor
+    func filterChoice(_ option: String, at index: Int) -> XCUIElement {
+        let named = buttons[option]
+        return named.waitToExist(timeout: 2) ? named : collectionViews.buttons.element(boundBy: index)
+    }
+
+    /// The lists of what she remembers (allergies and the rest): from the row on About, or from Add while it is empty.
+    @MainActor
+    func openKnowledgeLists(file: StaticString = #filePath, line: UInt = #line) {
+        let row = buttons["clientProfile.knowledge.allergies"]
+        if row.waitToExist(timeout: 2) {
+            scrollUntilHittable(row)
+            row.tap()
+        } else {
+            scrollUntilHittable(buttons["clientRecord.about.add"].firstMatch)
+            tapButton("clientRecord.about.add", file: file, line: line)
+            tapButton("clientRecord.about.add.allergies", file: file, line: line)
+        }
+        XCTAssertTrue(element("clientKnowledge.lists").waitToExist(timeout: 10), "no lists", file: file, line: line)
     }
 }

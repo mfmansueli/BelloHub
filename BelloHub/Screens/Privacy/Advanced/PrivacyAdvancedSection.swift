@@ -28,11 +28,11 @@ struct PrivacyAdvancedSection: View {
                 ListCard(dividerInset: 72) {
                     NavigationLink(value: MoreRoute.recoveryKey) {
                         SettingsRow(
-                            icon: .key, tint: .neutral, title: Text("privacy.recoveryKey"),
+                            icon: .key, area: .rest, title: Text("privacy.recoveryKey"),
                             subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("privacy.recoveryKeyRow")
                     if showsReplace, let inboxKey {
                         replaceRow(inboxKey)
@@ -51,7 +51,7 @@ struct PrivacyAdvancedSection: View {
         Button { confirmsReplace = true } label: {
             HStack(spacing: Spacing.row) {
                 SettingsRow(
-                    icon: .repeatArrows, tint: .neutral, title: Text("privacy.inboxKey.replace"),
+                    icon: .repeatArrows, area: .rest, title: Text("privacy.inboxKey.replace"),
                     subtitle: Text("privacy.inboxKey.replace.subtitle")
                 )
                 if model.isReplacing {
@@ -61,7 +61,7 @@ struct PrivacyAdvancedSection: View {
                 }
             }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .disabled(model.isReplacing)
         .accessibilityIdentifier("privacy.replaceInboxKeyRow")
         .anchoredConfirmation(Text("privacy.inboxKey.replace.confirm.title"), isPresented: $confirmsReplace) {
@@ -78,7 +78,7 @@ struct PrivacyAdvancedSection: View {
         if let message = model.errorMessage {
             ErrorNotice(message: message).accessibilityIdentifier("privacy.replaceInboxKeyError")
         } else if let keyID = model.replacedKeyID {
-            Text(replacedLine(keyID))
+            Text(spoken: replacedLine(keyID), locale: locale)
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("privacy.replaceInboxKeyDone")

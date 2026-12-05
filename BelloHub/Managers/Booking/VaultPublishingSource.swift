@@ -5,9 +5,10 @@
 
 import Foundation
 
-/// Reads her profile, services, hours, policies, agenda, blocks and her own avatar photo from the vault, and her inbox
-/// key from the key manager. The agenda is read from a day back to the end of the booking window (the server drops the
-/// past itself). The photo is hers only (`PagePhotoReader` takes her profile's id), and only while she shows it.
+/// Reads her profile, services, hours, policies, agenda, blocks and her own avatar photo from the vault, her inbox
+/// key from the key manager, and her reminder hour from her notification prefs. The agenda is read from a day back to
+/// the end of the booking window (the server drops the past itself). The photo is hers only (`PagePhotoReader` takes
+/// her profile's id), and only while she shows it.
 @MainActor
 struct VaultPublishingSource: PublishingSource {
     private let vault: VaultService
@@ -16,6 +17,7 @@ struct VaultPublishingSource: PublishingSource {
     private let windowDays: Int
     private let signInPhone: @MainActor () -> String?
     private let pagePhotos: PagePhotoReader
+    private let prefs: any NotificationPrefsStoring
 
     /// `signInPhone` reads her sign-in phone from the session, the stand-in for her clients' WhatsApp (D62-1).
     init(
@@ -24,7 +26,8 @@ struct VaultPublishingSource: PublishingSource {
         catalogs: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         windowDays: Int = 400,
         signInPhone: @escaping @MainActor () -> String? = { nil },
-        pagePhotos: PagePhotoReader = PagePhotoReader()
+        pagePhotos: PagePhotoReader = PagePhotoReader(),
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore()
     ) {
         self.vault = vault
         self.keys = keys
@@ -32,6 +35,7 @@ struct VaultPublishingSource: PublishingSource {
         self.windowDays = windowDays
         self.signInPhone = signInPhone
         self.pagePhotos = pagePhotos
+        self.prefs = prefs
     }
 
     func inputs(now: Date) async throws -> PublishInputs {
@@ -59,7 +63,8 @@ struct VaultPublishingSource: PublishingSource {
             healthForm: try await healthForm(profile: profile, repository: repository, now: now),
             signInPhoneE164: signInPhone(),
             ownPhotoJPEG: setup.page.showsPhoto
-                ? try await pagePhotos.photo(profileID: profile.id, in: repository) : nil
+                ? try await pagePhotos.photo(profileID: profile.id, in: repository) : nil,
+            reminderTimeMinutes: prefs.load().reminderTimeMinutes
         )
     }
 
@@ -91,6 +96,7 @@ struct VaultPublishingSource: PublishingSource {
         pagePhotos.forget()
     }
 
+    /// Her reminder hour lives outside the vault: `NotificationSettingsService` tells the publisher when it changes.
     func changes() -> AsyncStream<Void> {
         guard let repository = vault.repository else { return AsyncStream { $0.finish() } }
         // Any vault write re-emits the appointments stream, which makes it a change signal for everything.

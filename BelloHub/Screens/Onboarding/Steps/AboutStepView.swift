@@ -11,6 +11,7 @@ import SwiftUI
 /// Her country moved to the next step, "Where do you see clients?".
 struct AboutStepView: View {
     @Bindable var viewModel: OnboardingViewModel
+    @Environment(\.locale) private var locale
 
     var body: some View {
         OnboardingStepLayout(
@@ -45,23 +46,20 @@ struct AboutStepView: View {
         return viewModel.looksForRecordsInICloud ? .looking : nil
     }
 
-    /// The same field and checks as More, Booking page, WhatsApp for clients (`PhoneNumberField`); checked in the
-    /// country of its code menu when she continues.
-    @ViewBuilder
+    /// The same field and checks as More, Booking page, WhatsApp for clients; checked when she continues.
     private var whatsAppField: some View {
-        if let region = viewModel.whatsAppRegion {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                PhoneNumberField(
-                    title: "onb.about.whatsApp",
-                    region: Binding(get: { region }, set: viewModel.setWhatsAppRegion),
-                    regions: viewModel.regions.presetsForPicker,
-                    number: Binding(get: { viewModel.clientWhatsAppText }, set: viewModel.setClientWhatsApp),
-                    prompt: "clientForm.phone.prompt",
-                    errorMessage: PhoneFailureText.key(viewModel.clientWhatsAppFailure),
-                    identifier: "onboarding.about.whatsAppField"
-                )
-                Text("onb.about.whatsAppNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            PhoneNumberField(
+                title: "onb.about.whatsApp",
+                value: Binding(get: { viewModel.clientWhatsApp }, set: viewModel.setClientWhatsApp),
+                editor: viewModel.phoneEditor,
+                error: PhoneFailureText.resource(
+                    viewModel.clientWhatsAppFailure, country: viewModel.clientWhatsApp.country, locale: locale
+                ),
+                identifier: "onboarding.about.whatsAppField"
+            )
+            .environment(\.fieldFocusRequest, viewModel.clientWhatsAppFocusRequest)
+            Text("onb.about.whatsAppNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
     }
 

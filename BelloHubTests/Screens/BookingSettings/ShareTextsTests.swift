@@ -24,7 +24,8 @@ struct ShareTextsTests {
         // The chat greeting carries the full address on its own line (ClientLinkText); the bio keeps the short one.
         #expect(english.whatsAppGreeting
             == "Hi! Thanks for your message. You can book with Maria here:\nhttps://bellohub.app/maria")
-        #expect(english.shareMessage == "Book with Maria")
+        #expect(english.shareMessage
+            == "Book online with Maria. Choose a service and a time in your browser, with nothing to install:")
         #expect(english.qrCaption == "Scan to book with Maria")
         #expect(english.cardTitle == "Book with Maria")
         #expect(english.cardSubtitle == "Point your camera at the code")

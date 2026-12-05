@@ -52,17 +52,19 @@ struct PhotoPostViewModelTests {
         return Setup(model: model, renderer: renderer, detector: detector, permission: store, photos: photos)
     }
 
-    @Test("It opens on Side by side, Feed, nothing hidden, the mark on")
+    @Test("It opens on Side by side, Square, nothing hidden, the mark and the dates on")
     func start() async throws {
         let setup = try await makeSetup()
         #expect(setup.model.phase == .loading)
         await setup.model.loadAsync()
         let page = setup.model.page(0, in: locale)
         #expect(setup.model.phase == .content)
-        #expect(page.template == .sideBySide && page.layout.size == PostFormat.feed.size)
+        #expect(page.template == .sideBySide && page.layout.size == PostFormat.square.size)
+        #expect(setup.model.format == PostFormat.allCases.first, "the first of the list is the one chosen")
         #expect(page.title == "Deep cleansing facial")
         #expect(page.name == "Maria Silva" && page.handle == nil && page.showsMark)
         #expect(page.pictures.map(\.label) == ["Before", "After"] && page.subtitle == nil)
+        #expect(setup.model.showsDates && page.pictures.allSatisfy { $0.date != nil })
         #expect(setup.model.hiding == .none && setup.model.templates.count == 5)
     }
 
@@ -105,11 +107,15 @@ struct PhotoPostViewModelTests {
     func storyFormat() async throws {
         let model = try await makeSetup().model
         await model.loadAsync()
-        model.format = .square
         model.choose(PostTemplate.story)
         #expect(model.format == .story)
         model.choose(PostTemplate.dark)
-        #expect(model.format == .square)
+        #expect(model.format == .square, "back to the shape it opened with")
+        model.format = .feed
+        model.choose(PostTemplate.story)
+        model.choose(PostTemplate.dark)
+        #expect(model.format == .feed)
+        model.format = .square
         model.choose(PostTemplate.story)
         model.format = .feed
         model.choose(PostTemplate.split)
@@ -146,7 +152,7 @@ struct PhotoPostViewModelTests {
         let items = setup.model.shareItems(in: locale)
         #expect(items.count == 2)
         for item in items { _ = try await item.render(item.id) }
-        #expect(setup.renderer.sizes == [PostFormat.feed.size, PostFormat.feed.size])
+        #expect(setup.renderer.sizes == [PostFormat.square.size, PostFormat.square.size])
     }
 
     @Test("The tick is remembered and never blocks sharing")
@@ -228,24 +234,35 @@ struct PhotoPostViewModelTests {
         }
     }
 
-    @Test("The real picture: every template and format comes out whole, in its size", arguments: PostTemplate.allCases)
+    @Test("The real picture: every template and format comes out whole, in its size, with one to four photos",
+          arguments: PostTemplate.allCases)
     func realPicture(template: PostTemplate) async throws {
         FontRegistry.registerAll()
-        let setup = try await makeSetup(photoCount: 4)
-        await setup.model.loadAsync()
-        setup.model.choose(template)
-        for format in PostFormat.allCases {
-            setup.model.format = format
-            let page = setup.model.page(0, in: locale)
-            let data = try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
-            let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
-            let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
-            #expect(CGSize(width: image.width, height: image.height) == format.size)
-            if ProcessInfo.processInfo.environment["BELLO_SNAPSHOT_SHEETS"] == "1" {
-                let folder = SnapshotImages.directory("PostPictures")
-                try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-                try data.write(to: folder.appending(path: "\(template.rawValue)-\(format.rawValue).jpg"))
+        for photoCount in template.minimumPhotos...4 {
+            let setup = try await makeSetup(photoCount: photoCount)
+            await setup.model.loadAsync()
+            setup.model.choose(template)
+            for format in PostFormat.allCases {
+                setup.model.format = format
+                let page = setup.model.page(0, in: locale)
+                let data = try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+                let source = try #require(CGImageSourceCreateWithData(data as CFData, nil))
+                let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+                #expect(CGSize(width: image.width, height: image.height) == format.size)
+                if SnapshotSweep.writesSheets { try writePictures(of: setup.model, photoCount: photoCount) }
             }
+        }
+    }
+
+    /// The post as a file per language, for a person to look at.
+    private func writePictures(of model: PhotoPostViewModel, photoCount: Int) throws {
+        let folder = SnapshotImages.directory("PostPictures")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        for localization in [AppLocalization.en, .ptBR, .de, .hi, .ar] {
+            let page = model.page(0, in: localization.locale)
+            let name = [model.template.rawValue, model.format.rawValue, "\(photoCount)", localization.rawValue]
+            try PostRenderer().jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+                .write(to: folder.appending(path: name.joined(separator: "-") + ".jpg"))
         }
     }
 }

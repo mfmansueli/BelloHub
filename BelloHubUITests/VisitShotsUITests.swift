@@ -52,6 +52,7 @@ final class VisitShotsUITests: XCTestCase {
             guard app.element("treatmentFlow.form").waitToExist(timeout: 30) else { app.terminate(); continue }
             shot("1-form-top", combo)
             app.typeNotes("Pele um pouco sensível nas bochechas.")
+            app.openVisitRow("return")
             let sixWeeks = app.buttons["treatmentFlow.next.weeks.6"]
             app.scrollAboveBottomBar(sixWeeks)
             shot("2-form-mid", combo)

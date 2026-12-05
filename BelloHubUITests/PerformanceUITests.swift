@@ -70,10 +70,7 @@ final class PerformanceUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPerfClients", "2000"])
         app.openClientsTab()
         XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 60), "no client row")
-        app.swipeDown()
-        let field = app.searchFields.firstMatch
-        XCTAssertTrue(field.waitToExist(timeout: 10), "no search field")
-        field.tap()
+        guard let field = app.openSearch() else { return XCTFail("no search") }
         let search = XCTOSSignpostMetric(subsystem: "app.bellohub", category: "performance", name: "clientSearch")
         let options = XCTMeasureOptions()
         options.iterationCount = 5

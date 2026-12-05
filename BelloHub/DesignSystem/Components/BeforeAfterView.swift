@@ -5,23 +5,39 @@
 
 import SwiftUI
 
-/// What a change does, shown before she confirms it (D126): the field's name, the old value struck through with an
-/// arrow, and the new value under it in bold. One component for every change that rewrites something she already
-/// has: a field updated from a client's answer, a correction after 24 h, a saved answer renamed while in use.
+/// What a change does, shown before she confirms it (D126): the old value in a gray box, an arrow, and the new value in
+/// a green one. One component for every change that rewrites something she already has (a field updated from a
+/// client's answer, a correction after 24 h, a saved answer renamed while in use) and for two moments of one thing (the
+/// points of two answers, `look: .outlined`, since neither is better than the other).
 ///
-/// The old value is `ink2` (AA on the sunken block, `PaletteContrastTests`) and its strike is not the only cue: the
-/// arrow and the order say "before → after", and VoiceOver reads "Before: … After: …", since it does not read the
-/// strike. An empty old value says "Empty" rather than striking nothing. Every text wraps between whole words.
+/// The titles say which is which, so the arrow is decorative. An empty value, old or new, says "Empty" rather than
+/// nothing. Every text wraps between whole words: the boxes go one above the other when a word would not fit.
 struct BeforeAfterView: View {
+    /// How the second box draws.
+    enum AfterLook: Sendable {
+        /// The new value, read: on green (8L).
+        case change
+        /// A field she can type in, or two moments of one thing side by side: gray in an outline (12H, 6D).
+        case outlined
+    }
+
     /// The field's name ("Products and actives"); nil when the sheet already names it.
     var label: String?
     let before: String?
     let after: String
+    /// What the boxes are called; nil says "Before" and "After".
+    var beforeTitle: String?
+    var afterTitle: String?
+    var look = AfterLook.change
 
     @Environment(\.locale) private var locale
 
-    private var beforeText: String {
-        let trimmed = before?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+    private var beforeText: String { shown(before) }
+
+    private var afterText: String { shown(after) }
+
+    private func shown(_ value: String?) -> String {
+        let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         return trimmed.isEmpty ? LocalizedStringResource("beforeAfter.empty").resolved(in: locale) : trimmed
     }
 
@@ -33,30 +49,21 @@ struct BeforeAfterView: View {
                     .foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(alignment: .firstTextBaseline, spacing: Spacing.xs) {
-                Text(verbatim: beforeText)
-                    .font(Typography.meta)
-                    .strikethrough(true, color: Palette.ink2)
-                    .foregroundStyle(Palette.ink2)
+            BeforeAfterBoxes(
+                beforeTitle: beforeTitle ?? LocalizedStringResource("beforeAfter.before").resolved(in: locale),
+                before: beforeText,
+                afterTitle: afterTitle ?? LocalizedStringResource("beforeAfter.after").resolved(in: locale),
+                afterText: afterText,
+                look: look
+            ) {
+                Text(verbatim: afterText)
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(look == .change ? Palette.sageText : Palette.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityIdentifier("beforeAfter.before")
-                // An arrow that follows the reading direction (it points left in Arabic).
-                Image(icon: .arrowForward)
-                    .iconFont(12, weight: .semibold)
-                    .foregroundStyle(Palette.ink2)
-                    .accessibilityHidden(true)
             }
-            Text(verbatim: after)
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("beforeAfter.after")
         }
-        .padding(Spacing.row)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: spoken))
         .accessibilityIdentifier("beforeAfter")
@@ -66,12 +73,19 @@ struct BeforeAfterView: View {
     /// the interpolation adds around her text: they order the words on screen, and VoiceOver would carry them as
     /// characters (the Arabic audit's label.isolateMarks).
     private var spoken: String {
-        let change = LocalizedStringResource(
-            "beforeAfter.spoken", defaultValue: "Before: \(beforeText). After: \(after)."
-        ).resolved(in: locale)
-        let full = label.map { "\($0). \(change)" } ?? change
+        let full = [label, change].compactMap(\.self).joined(separator: ". ")
         // The Design System depends only on itself, so not `BidiIsolate.strip`: the same four marks.
         return full.filter { !"\u{2066}\u{2067}\u{2068}\u{2069}".contains($0) }
+    }
+
+    private var change: String {
+        guard let beforeTitle, let afterTitle else {
+            return LocalizedStringResource(
+                "beforeAfter.spoken", defaultValue: "Before: \(beforeText). After: \(afterText)."
+            ).resolved(in: locale)
+        }
+        let parts = ["\(beforeTitle): \(beforeText)", "\(afterTitle): \(afterText)"]
+        return parts.joined(separator: ". ").replacing("\n", with: ", ")
     }
 }
 

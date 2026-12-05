@@ -5,11 +5,11 @@
 
 import SwiftUI
 
-/// 4.1 Client record: the center of following a client. The hero (name, contact, since when, chips and three small
-/// actions); "Important to know" when there is anything; one "Para ver" line when something new arrived (D128); one
-/// primary action that follows the day (`ClientRecordNextStep`, CLI-20: register today's visit, book the next one, or
-/// message about the one ahead), with "Register visit" always beside it; then History (one timeline, open by default),
-/// Photos, Information and Documents. Export, reactions, plans and editing sit in the actions menu.
+/// 4.1 Client record: the center of following a client (D161). The cover (her photo or her initials on the mist, the
+/// one line that matters now, her labels); the round actions Book, Register, Message and Call with the day's next step
+/// in orange (`ClientRecordNextStep`, CLI-20); at most two notices; then History (one timeline, open by default),
+/// Photos, About and Documents. A tap on a tab folds the top away and parks the tabs under the bar, the same place for
+/// every tab (D175). Message, Call, export, reactions, plans and editing sit in the actions menu.
 struct ClientProfileView: View {
     let onOpen: (ClientsRoute) -> Void
     /// Pushes a record screen (the visit details) on the tab's stack. Defaults to nothing so a preview needs none.
@@ -23,33 +23,59 @@ struct ClientProfileView: View {
 
     @State var viewModel: ClientProfileViewModel
     @State var comparing: ComparedPhotos?
+    /// She is picking two photos to compare.
+    @State private var isPickingPhotos = false
     @State var viewingPhotos: PhotoViewerRequest?
     @State var postRequest: PhotoPostRequest?
-    @State private var fillingField: ClientFieldRows.Row?
+    @State var about = ClientAboutSheets()
     private let vault: VaultService
-    @Environment(ProfileService.self) private var profile
+    @Environment(ProfileService.self) var profile
     /// Check-ins and health forms that arrived and she has not looked at ("Para ver"); nil in previews.
-    @Environment(MailboxService.self) private var mailbox: MailboxService?
-    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(MailboxService.self) var mailbox: MailboxService?
+    @Environment(MainNavigation.self) var navigation: MainNavigation?
     @Environment(ToastService.self) var toasts: ToastService?
     @Environment(\.photoProcessing) private var photoProcessing
     /// Whether she has a booking link, for "Send your booking link"; nil in previews.
-    @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
+    @Environment(BookingSetupService.self) var bookingSetup: BookingSetupService?
     /// Her form links and the answers not reviewed yet (FORMS-B/C); nil in previews.
     @Environment(FormLinkService.self) var formLinkService: FormLinkService?
+    @Environment(FormResponseService.self) var formResponseService: FormResponseService?
     /// Her forms' versions, to read each answer against its own (FORMS-C); nil in previews.
     @Environment(FormsService.self) var formsService: FormsService?
     @Environment(\.locale) var locale
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.motionPolicy) private var motionPolicy
+    /// Who has a photo, for the cover; nil in previews.
+    @Environment(AvatarPhotoService.self) var photos: AvatarPhotoService?
+    /// The bar takes her small photo, her name, her allergy and Register once the cover has left the screen (C8, D175).
+    @State var isCoverVisible = true
+    /// The section on screen has nothing in it, so it sits on the mist (E1).
+    @State var isPartEmpty = false
+    /// The bar's height plus how far she pulls the page down: the cover's photo reaches the top edge behind both.
+    @State var coverReach: CGFloat = 0
+    /// The page between the bars and the tab picker's own height: every tab is at least the page under the parked
+    /// picker, so a tap on any tab parks it at the same place (D175, `RecordTabFold`).
+    @State private var visibleHeight: CGFloat = 0
+    @State private var pickerHeight: CGFloat = 0
+    private static let sectionsID = "clientProfile.sections"
+    /// The parked picker stays this far under the bar, clear of its soft edge.
+    private static let pickerGap = Spacing.sm
+    private static let sectionSpacing = Spacing.md
+    private static let pageBottom = Spacing.xl
+    /// How much of the cover still on screen counts as showing the name.
+    private static let coverShare = 0.35
 
     init(
-        clientID: UUID, vault: VaultService, profile: ProfileService, onOpen: @escaping (ClientsRoute) -> Void,
+        clientID: UUID, section: ClientRecordSection = .history, vault: VaultService, profile: ProfileService,
+        onOpen: @escaping (ClientsRoute) -> Void,
         onRecord: @escaping (RecordRoute) -> Void = { _ in },
         onRecordSheet: @escaping (RecordSheet) -> Void = { _ in },
         onVisitFlow: @escaping (TreatmentFlowRequest) -> Void = { _ in },
         onAgendaSheet: @escaping (AgendaSheet) -> Void = { _ in }
     ) {
-        _viewModel = State(initialValue: ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile))
+        let viewModel = ClientProfileViewModel(clientID: clientID, vault: vault, profile: profile)
+        viewModel.section = section
+        _viewModel = State(initialValue: viewModel)
         self.vault = vault
         self.onOpen = onOpen
         self.onRecord = onRecord
@@ -60,31 +86,42 @@ struct ClientProfileView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
+            .onPreferenceChange(RecordEmptyPart.self) { isPartEmpty = $0 }
+            .background { page }
+            .environment(\.isOnMist, viewModel.snapshot.map(showsMist) ?? true)
+            .navigationTitle(Text(verbatim: isCoverVisible ? "" : viewModel.snapshot?.client.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
+            // The status bar is light over a photo, whose top is shaded in both appearances.
+            .toolbarColorScheme(isOverPhoto ? .dark : nil, for: .navigationBar)
             .toolbar {
-                if viewModel.snapshot != nil {
+                if let snapshot = viewModel.snapshot {
+                    coverBar(snapshot)
                     ToolbarItem(placement: .topBarTrailing) { actionsMenu }
                 }
             }
             .task { viewModel.startListening() }
-            .onChange(of: newResponseIDs) { viewModel.refresh() }
+            .onAppear {
+                guard let asked = navigation?.takeClientsSection() else { return }
+                viewModel.section = asked.section
+                viewModel.highlightedField = asked.fieldKey
+            }
+            .onChange(of: answersRevision) { viewModel.refresh() }
             .belloSheet(item: $comparing) { pair in
-                PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
-                                  load: viewModel.fullPhoto(for:))
+                PhotoCompareSheet(
+                    first: pair.first, second: pair.second, formatters: formatters, load: viewModel.fullPhoto(for:),
+                    onChooseOthers: viewModel.timeline.photos.count > 2 ? { isPickingPhotos = true } : nil
+                )
             }
             .belloFullScreenCover(item: $viewingPhotos) { request in PhotoViewerView(request: request) }
             .belloFullScreenCover(item: $postRequest) { request in PhotoPostView(request: request) }
-            .belloSheet(item: $fillingField) { row in ClientFieldFillSheet(row: row, onSave: viewModel.saveField) }
+            .modifier(ClientAboutPresenter(
+                sheets: $about, viewModel: viewModel, vault: vault, toasts: toasts, formatters: formatters,
+                actions: aboutActions(clientID: viewModel.clientID)
+            ))
             .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
                 Button(role: .cancel) {} label: { Text("common.close") }
             } message: {
                 Text("clientProfile.call.failedMessage")
-            }
-            .alert(Text("clientRecord.fillField.failedTitle"), isPresented: fieldSaveFailed) {
-                Button(role: .cancel) {} label: { Text("common.close") }
-            } message: {
-                Text("clientRecord.fillField.failedMessage")
             }
     }
 
@@ -116,52 +153,87 @@ struct ClientProfileView: View {
             .accessibilityIdentifier("clientProfile.error")
             .centeredOnScreen()
         } else {
-            VStack(spacing: Spacing.md) {
-                Skeleton(height: 180, cornerRadius: Radius.hero)
-                Skeleton(height: 56, cornerRadius: Radius.button)
-                Skeleton(height: 140, cornerRadius: Radius.card)
-                Spacer(minLength: 0)
-            }
-            .padding(Spacing.gutter)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Text("clientProfile.loading"))
-            .accessibilityIdentifier("clientProfile.loading")
+            ClientCoverSkeleton()
         }
+    }
+
+    @ViewBuilder
+    private var page: some View {
+        if let snapshot = viewModel.snapshot {
+            if showsMist(snapshot) {
+                MistBackdrop(pair: pageMist(snapshot))
+            } else {
+                Palette.bg.ignoresSafeArea()
+            }
+        } else {
+            MistBackdrop()
+        }
+    }
+
+    private var isOverPhoto: Bool {
+        isCoverVisible && viewModel.snapshot.map { photos?.hasPhoto($0.client.id) == true } == true
     }
 
     // MARK: - Overview
 
     private func overview(_ snapshot: ClientProfileSnapshot) -> some View {
         let now = Date()
-        let client = snapshot.client
-        return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                ClientProfileHero(
-                    client: client, chips: viewModel.chips, canCall: viewModel.canCall,
-                    canMessage: viewModel.canMessage, onCall: viewModel.call,
-                    onMessage: { onAgendaSheet(.clientMessage(.init(clientID: client.id, kind: .general))) },
-                    onEdit: { onOpen(.edit(clientID: client.id)) },
-                    visits: snapshot.habits.visits, formatters: formatters, link: formLinks.first,
-                    onOpenLink: formLinks.first.map { link in { openLink(link.id) } }
-                )
-                let important = ImportantToKnow(client, fields: importantFields)
-                if !important.isEmpty {
-                    ImportantNoteCard(important: important)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                // Outside the stagger: a rising cover would show the page above its photo.
+                cover(snapshot, now: now)
+                    .onScrollVisibilityChange(threshold: Self.coverShare) { isCoverVisible = $0 }
+                StaggeredStack(spacing: Self.sectionSpacing) {
+                    coverActions(snapshot)
+                    coverNotices(snapshot, now: now)
+                    photoOfferLine(snapshot)
+                    // Parked a little below the bar, clear of the soft edge; the padding is taken back outside.
+                    ClientRecordSectionPicker(selection: $viewModel.section)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { pickerHeight = $0 }
+                        .padding(.top, Self.pickerGap)
+                        .id(Self.sectionsID)
+                        .padding(.top, -Self.pickerGap)
+                    section(snapshot, now: now)
+                        .motionSwap(viewModel.section)
+                        .frame(minHeight: tabMinHeight, alignment: .top)
                 }
-                if let line = ClientNews.line(news) {
-                    ClientNewsLine(line: line, formatters: formatters, now: now) { openNews(line) }
-                }
-                nextStep(snapshot)
-                ClientRecordSectionPicker(selection: $viewModel.section)
-                    .padding(.top, Spacing.sm)
-                section(snapshot, now: now)
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.top, Spacing.sm)
+                .padding(.bottom, Self.pageBottom)
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.sm)
-            .padding(.bottom, Spacing.xl)
+            .refreshable { await viewModel.refreshAsync() }
+            .accessibilityIdentifier("clientProfile.overview")
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                max(geometry.contentInsets.top, -geometry.contentOffset.y)
+            } action: { _, reach in
+                coverReach = reach
+            }
+            .onScrollGeometryChange(for: CGFloat.self) { geometry in
+                RecordTabFold.visibleHeight(
+                    scrollHeight: geometry.visibleRect.height, topInset: geometry.contentInsets.top,
+                    bottomInset: geometry.contentInsets.bottom
+                )
+            } action: { _, height in
+                visibleHeight = height
+            }
+            .onChange(of: viewModel.newFirstRequests) { showSections(proxy) }
+            // A tab she picks folds the top away: the picker parks under the bar, the same place for every tab (D175).
+            .onChange(of: viewModel.section) { showSections(proxy) }
         }
-        .refreshable { await viewModel.refreshAsync() }
-        .accessibilityIdentifier("clientProfile.overview")
+    }
+
+    private var tabMinHeight: CGFloat {
+        RecordTabFold.tabMinHeight(
+            visibleHeight: visibleHeight, pickerHeight: pickerHeight, spacing: Self.sectionSpacing,
+            bottomPadding: Self.pageBottom
+        )
+    }
+
+    /// Folds the top away. A block that changes place: with Reduce Motion it is simply there.
+    private func showSections(_ proxy: ScrollViewProxy) {
+        withAnimation(MotionChange.animation(.settle, policy: motionPolicy)) {
+            proxy.scrollTo(Self.sectionsID, anchor: .top)
+        }
     }
 
     @ViewBuilder
@@ -174,7 +246,7 @@ struct ClientProfileView: View {
                     messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [], answers: formAnswers,
                     links: formLinks
                 ),
-                changes: viewModel.changes, unlinkedPhotos: viewModel.timeline.unlinkedPhotos,
+                next: snapshot.nextAppointment, unlinkedPhotos: viewModel.timeline.unlinkedPhotos,
                 filter: Binding(get: { viewModel.timelineFilter }, set: { viewModel.chooseFilter($0) }),
                 newFirst: viewModel.showsNewFirst, formatters: formatters, now: now,
                 actions: timelineActions(clientID: clientID), loadThumbnail: viewModel.thumbnail(for:)
@@ -182,28 +254,25 @@ struct ClientProfileView: View {
         case .photos:
             ClientPhotosSection(
                 timeline: viewModel.timeline, sessions: viewModel.photoSessions, formatters: formatters, now: now,
-                loadThumbnail: viewModel.thumbnail(for:), actions: photosActions
+                hasConsent: PhotoConsentRules.latestPhotoConsent(snapshot.consents) != nil,
+                loadThumbnail: viewModel.thumbnail(for:), actions: photosActions, isPicking: $isPickingPhotos
             )
         case .info:
             ClientInfoSection(
-                snapshot: snapshot, formatters: formatters, now: now,
-                onEditKnowledge: { onOpen(.knowledge(clientID: clientID)) },
-                onEditDetails: { onOpen(.edit(clientID: clientID)) },
-                onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
-                fields: viewModel.fieldRows, onFillField: { fillingField = $0 },
+                snapshot: snapshot, aboutRows: viewModel.aboutRows(formatters: formatters, locale: locale),
+                highlightedField: viewModel.highlightedField, formatters: formatters,
+                aboutActions: aboutActions(clientID: clientID), onEditDetails: { onOpen(.edit(clientID: clientID)) },
                 onOpenPlan: { onOpen(.sessionPlan(clientID: clientID, planID: $0.id)) }
             )
         case .documents:
             ClientDocumentsSection(
-                snapshot: snapshot, timeline: viewModel.timeline, formatters: formatters,
+                forms: snapshot.forms, formatters: formatters,
                 health: ClientHealthViewModel(
                     clientID: clientID, repository: vault.repository, records: vault.repository, profile: profile,
                     photos: photoProcessing, locale: locale, toasts: toasts
                 ),
                 newFormIDs: newFormIDs, links: formLinks, answers: formAnswers,
-                onOpenForm: { openHealthForm($0) }, onSendForm: sendForm,
-                onExport: { onRecordSheet(.exportRecord(clientID: clientID)) }, onOpenLink: openLink,
-                onOpenAnswer: openAnswer, onChange: viewModel.refresh
+                actions: documentActions(clientID: clientID)
             )
         }
     }
@@ -214,156 +283,13 @@ struct ClientProfileView: View {
         onRecord(.visit(recordID: visit.id))
     }
 
-    private var fieldSaveFailed: Binding<Bool> {
-        Binding(get: { viewModel.fieldSaveFailed }, set: { if !$0 { viewModel.dismissFieldSaveFailure() } })
-    }
-
     private var callFailed: Binding<Bool> {
         Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
     }
 
-    private var formatters: Formatters {
+    var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
-    }
-}
-
-// MARK: - News and History (D128)
-
-extension ClientProfileView {
-    /// Her client fields marked for "Important to know", as text (D128, MORE-1's showsInImportant).
-    var importantFields: [ImportantToKnow.FieldEntry] {
-        viewModel.importantFields.map { field in
-            ImportantToKnow.FieldEntry(
-                label: field.label, value: RecordEntryText.text(field.entry, formatters: formatters, locale: locale)
-            )
-        }
-    }
-
-    var news: [ClientNewsItem] {
-        viewModel.news(messages: mailbox?.messages ?? [], imports: mailbox?.imports ?? [])
-    }
-
-    var newFormIDs: Set<UUID> {
-        Set((mailbox?.imports ?? []).filter { $0.clientID == viewModel.clientID }.map(\.formID))
-    }
-
-    /// One new thing opens it; several open History with the new ones first.
-    func openNews(_ line: ClientNews.Line) {
-        switch line {
-        case .one(let item): open(item.target)
-        case .several: viewModel.showNewFirst()
-        }
-    }
-
-    func open(_ target: ClientNewsItem.Target) {
-        switch target {
-        case .mailboxItem(let id): openMailboxItem(id)
-        case .healthForm(_, let formID): openHealthForm(formID)
-        case .formAnswer(let id): openAnswer(id)
-        }
-    }
-
-    /// A check-in still in Alerts: its card there, where she keeps or deletes it.
-    func openMailboxItem(_ id: String) {
-        navigation?.open(NotificationDestination(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: id))))
-    }
-
-    /// A health form's answers; opening one that just arrived is looking at it, so it leaves "Para ver".
-    func openHealthForm(_ formID: UUID) {
-        for item in (mailbox?.imports ?? []) where item.formID == formID { mailbox?.markImportSeen(id: item.id) }
-        onOpen(.health(clientID: viewModel.clientID, formID: formID))
-    }
-
-    /// "Send form": the form picker (health form and her own forms, D132), from the ⋯ menu and Documents.
-    func sendForm() {
-        onRecordSheet(.sendForm(clientID: viewModel.clientID))
-    }
-
-    func timelineActions(clientID: UUID) -> RecordTimelineActions {
-        RecordTimelineActions(
-            openVisit: openVisit, openRecord: { onRecord(.visit(recordID: $0)) },
-            fillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
-            openIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
-            openMailboxItem: openMailboxItem, openHealthForm: openHealthForm, openAnswer: openAnswer,
-            openLink: openLink, organizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
-        )
-    }
-}
-
-// MARK: - Next step
-
-private extension ClientProfileView {
-    private func step(_ snapshot: ClientProfileSnapshot) -> ClientRecordNextStep {
-        ClientRecordNextStep.make(
-            snapshot: snapshot, hasRecordedVisits: !viewModel.timeline.visits.isEmpty,
-            hasBookingLink: bookingSetup?.setup.slug != nil
-        )
-    }
-
-    /// The canvas's pair (D142c): the main action as text alone, "+ Register visit" under it, then, with nothing
-    /// booked, the day her return is due.
-    private func nextStep(_ snapshot: ClientProfileSnapshot) -> some View {
-        let step = step(snapshot)
-        return VStack(spacing: Spacing.sm) {
-            actionButton(step.primary, isPrimary: true)
-            ForEach(Array(step.secondary.enumerated()), id: \.offset) { _, action in
-                actionButton(action, isPrimary: false)
-            }
-            if step.primary == .book, let date = viewModel.suggestedReturn {
-                Text(LocalizedStringResource(
-                    "clientRecord.next.suggestedReturn",
-                    defaultValue: "Suggested return by \(formatters.shortDate(date))"
-                ))
-                .font(Typography.meta)
-                .foregroundStyle(Palette.ink2)
-                .frame(maxWidth: .infinity)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityIdentifier("clientRecord.next.suggestedReturn")
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("clientRecord.nextStep")
-    }
-
-    @ViewBuilder
-    private func actionButton(_ action: ClientRecordNextStep.Action, isPrimary: Bool) -> some View {
-        let button = Button { perform(action) } label: {
-            switch action {
-            case .registerVisit where isPrimary:
-                Text("clientRecord.register")
-            case .registerVisit:
-                Label { Text("clientRecord.register") } icon: { Image(icon: .plus) }
-            case .book:
-                Text("clientRecord.next.book")
-            case .messageAbout:
-                Text("clientRecord.next.message")
-            }
-        }
-        .accessibilityIdentifier(identifier(action))
-        if isPrimary {
-            button.buttonStyle(.belloPrimary)
-        } else {
-            button.buttonStyle(.belloSecondary)
-        }
-    }
-
-    private func identifier(_ action: ClientRecordNextStep.Action) -> String {
-        switch action {
-        case .registerVisit: "clientRecord.registerButton"
-        case .book: "clientRecord.next.bookButton"
-        case .messageAbout: "clientRecord.next.messageButton"
-        }
-    }
-
-    private func perform(_ action: ClientRecordNextStep.Action) {
-        let clientID = viewModel.clientID
-        switch action {
-        case .registerVisit: onVisitFlow(viewModel.newVisitRequest)
-        case .book: onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil))
-        case .messageAbout(let appointmentID): onAgendaSheet(.message(appointmentID: appointmentID))
-        }
     }
 }
 
@@ -376,6 +302,8 @@ private extension ClientProfileView {
             onEdit: { onOpen(.edit(clientID: clientID)) },
             onBook: { onAgendaSheet(.newAppointment(clientID: clientID, startsAt: nil)) },
             onNewPlan: { onOpen(.sessionPlan(clientID: clientID, planID: nil)) },
+            onMessage: { onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .general))) },
+            onCall: viewModel.canCall ? { viewModel.call() } : nil,
             onSendForm: sendForm,
             onSendBookingLink: viewModel.snapshot.flatMap { step($0).offersBookingLink ? {
                 onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .bookingLink)))

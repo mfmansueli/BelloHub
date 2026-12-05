@@ -6,12 +6,14 @@
 import SwiftUI
 
 /// "Add correction" (and, while a record is still open, "Edit"), on the kit's change sheet (D126, the approved
-/// prototype's "Correct"): the field as chips, what it should say, the before → after block with "Nothing changes until
-/// you confirm", and for a locked record the reason, with three quick reasons as chips under it. Once a record is
-/// locked the original never changes: the new text is saved as a correction with the reason, logged with date and
-/// time. While it is open the text is replaced.
+/// prototype's "Correct"): the field as a list with a check, what it should say, the before → after block with
+/// "Nothing changes until you confirm", and for a locked record the reason, with three quick reasons as a list under
+/// it. Once a record is locked the original never changes: the new text is saved as a correction with the reason,
+/// logged with date and time. While it is open the text is replaced.
 struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
     let viewModel: Model
+    /// The field she tapped while the text of another was typed and not saved.
+    @State private var pendingField: RecordEditableField?
     @Environment(\.locale) private var locale
 
     /// The prototype's reasons, one tap each; she can still write her own.
@@ -27,7 +29,6 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             if let draft = viewModel.draft { sheet(draft) } else { Color.clear }
         }
         .presentationDetents([.large])
-        .interactiveDismissDisabled(viewModel.isWorking)
     }
 
     private var isCorrection: Bool { viewModel.draftPath == .addCorrection }
@@ -41,6 +42,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             reasonChoices: Self.quickReasons.map { $0.resolved(in: locale) },
             confirmTitle: Text(isCorrection ? "recordHistory.correction.save" : "recordHistory.edit.save"),
             confirmIdentifier: "recordHistory.correction.saveButton", isSaving: viewModel.isWorking,
+            canConfirm: viewModel.draftProblem == nil, note: note, allowsEmpty: true,
             onConfirm: { viewModel.saveCorrection() }, onClose: { viewModel.cancelCorrection() },
             content: { content(draft) }
         )
@@ -57,19 +59,18 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
             )
             .accessibilityIdentifier("recordHistory.correction.saveError")
         }
-        fieldChips(draft)
+        fieldList(draft)
         BelloNoteField(
             title: Text("recordHistory.correction.newValue"),
             text: Binding(get: { draft.newValue }, set: { viewModel.draft?.newValue = $0 }),
             isSensitive: true, identifier: "recordHistory.correction.newValueField"
         )
-        problem
     }
 
-    /// Which field, as chips (the prototype): every field the record can correct, one tap each.
-    private func fieldChips(_ draft: RecordCorrectionDraft) -> some View {
+    /// Which field, as a list with a check (D163, V3): every field the record can correct, one tap each.
+    private func fieldList(_ draft: RecordCorrectionDraft) -> some View {
         let fields = viewModel.editableFields
-        return OptionChipsPicker(
+        return OptionCheckList(
             title: Text("recordHistory.correction.field"),
             options: fields.map { $0.title(in: locale) },
             isSelected: { $0 == draft.field.title(in: locale) },
@@ -78,23 +79,32 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
                 return "recordHistory.correction.field.\(index)"
             },
             onTap: { title in
-                if let field = fields.first(where: { $0.title(in: locale) == title }) { viewModel.selectField(field) }
+                if let field = fields.first(where: { $0.title(in: locale) == title }) { choose(field, from: draft) }
             }
         )
+        .discardChangesDialog(
+            isPresented: Binding(get: { pendingField != nil }, set: { if !$0 { pendingField = nil } }),
+            identifier: "recordHistory.correction.discardField",
+            onDiscard: { pendingField.map(viewModel.selectField) }
+        )
+        // Contain, then name: without it the chips lose their own identifiers.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("recordHistory.correction.fieldPicker")
     }
 
-    @ViewBuilder
-    private var problem: some View {
-        switch viewModel.draftProblem {
-        case .unchanged:
-            Text("recordHistory.correction.unchanged").font(Typography.meta).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("recordHistory.correction.problem")
-        case .reasonMissing:
-            Text("recordHistory.correction.reasonMissing").font(Typography.meta).foregroundStyle(Palette.coralText)
-                .accessibilityIdentifier("recordHistory.correction.problem")
-        case nil:
-            EmptyView()
+    /// Another field starts from what it says now: the text typed for this one goes, so it asks first.
+    private func choose(_ field: RecordEditableField, from draft: RecordCorrectionDraft) {
+        guard field != draft.field else { return }
+        if viewModel.hasTypedValue { pendingField = field } else { viewModel.selectField(field) }
+    }
+
+    /// What is missing, under the Save that waits for it: it used to wait for a tap on a Save that was off (FC-24).
+    private var note: SheetPrimaryBar.Note? {
+        let text: Text? = switch viewModel.draftProblem {
+        case .unchanged: Text("recordHistory.correction.unchanged")
+        case .reasonMissing: Text("recordHistory.correction.reasonMissing")
+        case nil: nil
         }
+        return text.map { SheetPrimaryBar.Note(text: $0, identifier: "recordHistory.correction.problem") }
     }
 }

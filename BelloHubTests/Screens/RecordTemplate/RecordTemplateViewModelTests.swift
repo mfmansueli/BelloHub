@@ -233,7 +233,7 @@ struct RecordTemplateViewModelTests {
         for name in ["A", "B", "C"] { #expect(await rig.model.addField(draft(name))) }
         #expect(names(rig) == ["A", "B", "C"])
 
-        rig.model.moveFields(from: [0], to: 3)
+        rig.model.moveFields(rig.model.customFields(for: .esthetician), from: [0], to: 3)
 
         #expect(names(rig) == ["B", "C", "A"])
         #expect(await Wait.until {
@@ -295,6 +295,23 @@ struct RecordTemplateViewModelTests {
         #expect(!saved && rig.model.errorMessage != nil)
         #expect(rig.model.customFields(for: .esthetician).isEmpty)
         #expect(await storedKeys(rig) == ["est.skin", "est.technique"])
+    }
+
+    @Test("A field added from a door keeps what another iPhone changed since the app read her fields")
+    func doorKeepsOtherChanges() async throws {
+        let rig = await makeRig()
+        #expect(await rig.model.addField(draft("Mood")))
+        var elsewhere = try #require(await rig.repository.storedRecordTemplate())
+        let index = try #require(elsewhere.fields.firstIndex { $0.customName == "Mood" })
+        elsewhere.fields[index].customName = "Mood today"
+        await rig.repository.seedTemplate(elsewhere)
+        let door = RecordTemplateViewModel.door(profile: rig.profile, services: nil, toasts: nil)
+
+        await door.loadAsync()
+        #expect(await door.createField(draft("Curl"), place: .client) != nil)
+
+        let stored = try #require(await rig.repository.storedRecordTemplate())
+        #expect(stored.fields.compactMap(\.customName) == ["Mood today", "Curl"])
     }
 
     @Test("Once the vault says yes again the next change goes through and clears the error")

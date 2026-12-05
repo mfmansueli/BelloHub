@@ -28,12 +28,12 @@ struct FormTemplatesContentView: View {
             .padding(.top, Spacing.sm)
             .padding(.bottom, Spacing.xl)
         }
-        .background(Palette.bg)
         .navigationTitle(Text("forms.health.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             if viewModel.hasLoaded { saveBar }
         }
+        .onClientMist(nil)
         .task { await viewModel.load() }
     }
 
@@ -89,6 +89,7 @@ struct FormTemplatesContentView: View {
                     )
                 }
             }
+            .environment(\.isOnMist, false)
             if viewModel.hasNoQuestionsOn {
                 Text("formTemplates.needOne")
                     .font(Typography.footnote)
@@ -111,7 +112,8 @@ struct FormTemplatesContentView: View {
                 }
             }
             .padding(.horizontal, Spacing.md)
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .belloCard(cornerRadius: Radius.tile)
+            .environment(\.isOnMist, false)
             .accessibilityIdentifier("formTemplates.monthsMenu")
         }
     }
@@ -143,23 +145,22 @@ struct FormTemplatesContentView: View {
     }
 
     private var saveBar: some View {
-        VStack(spacing: Spacing.sm) {
-            if let message = viewModel.errorMessage {
-                Text(verbatim: message)
-                    .font(Typography.footnote)
-                    .foregroundStyle(Palette.coralText)
-                    .accessibilityAddTraits(.updatesFrequently)
-                    .accessibilityIdentifier("formTemplates.error")
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if let message = viewModel.errorMessage {
+                    Text(verbatim: message)
+                        .font(Typography.footnote)
+                        .foregroundStyle(Palette.coralText)
+                        .accessibilityAddTraits(.updatesFrequently)
+                        .accessibilityIdentifier("formTemplates.error")
+                }
+                Button { viewModel.save() } label: { Text(saveTitle) }
+                    .buttonStyle(.belloPrimary)
+                    .buttonLoading(viewModel.isSaving)
+                    // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
+                    .disabled(!viewModel.canSave && !viewModel.isSaving)
+                    .accessibilityIdentifier("formTemplates.saveButton")
             }
-            Button { viewModel.save() } label: { Text(saveTitle) }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // `canSave` is false while saving too: the spinner says it works, not a greyed-out button.
-            .disabled(!viewModel.canSave && !viewModel.isSaving)
-            .accessibilityIdentifier("formTemplates.saveButton")
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
     }
 }

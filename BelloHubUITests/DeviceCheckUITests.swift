@@ -48,8 +48,7 @@ final class DeviceCheckUITests: XCTestCase {
             TabCheck(name: "Home", anchors: ["home.greeting"]),
             TabCheck(name: "Clients", anchors: ["clients.addButton", "clients.empty", "clients.list"]),
             TabCheck(name: "Calendar", anchors: ["calendar.toolbar.new", "calendar.newButton", "calendar.modePicker"]),
-            TabCheck(name: "Alerts", anchors: ["alerts.empty", "alerts.section.attention", "alerts.section.requests",
-                                               "alerts.section.comingUp", "alerts.section.activity"]),
+            TabCheck(name: "Alerts", anchors: ["alerts.empty", "alerts.screen"]),
             TabCheck(name: "More", anchors: ["more.accountRow", "more.profileCard"])
         ]
         for (position, check) in tabs.enumerated() {
@@ -125,7 +124,7 @@ final class DeviceCheckUITests: XCTestCase {
         keep(app, "05.4 New appointment")
         // Client and service are rows that push their lists (D108); the client list's search finds her.
         app.tapButton("newAppointment.clientRow")
-        app.searchList(name)
+        app.searchList(name, isExpected: false)
         app.tapButton("newAppointment.client.0")
         app.tapButton("newAppointment.serviceRow")
         if app.buttons["newAppointment.service.0"].waitToExist(timeout: 5) {

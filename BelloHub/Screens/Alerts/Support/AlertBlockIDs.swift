@@ -5,15 +5,18 @@
 
 import Foundation
 
-/// The identities of the cards of Alerts, in order, for `motionRows`: a request she answers or a check-in she handles
+/// The identities of the rows of Alerts, in order, for `motionRows`: a request she answers or a check-in she handles
 /// leaves where she can see it, and a new one enters from above (docs/09-MOTION.md section 3.10). Pure.
 enum AlertBlockIDs {
     static func make(
-        list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty, reachOut: Int,
-        toClose: [Appointment] = [], attention: BookingAttentionAlerts = .empty, activity: BookingActivity = .empty,
+        list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty,
+        sendQueue: SendQueue = .empty, toClose: [Appointment] = [], attention: BookingAttentionAlerts = .empty,
+        activity: BookingActivity = .empty,
         attempts: [BookingAttemptAlert] = [], identities: [String] = []
     ) -> [String] {
-        var ids: [String] = attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
+        // D176: the send queue sits on top; its rows enter and leave as she sends.
+        var ids: [String] = sendQueue.now.prefix(SendQueueAlertsSection.rowLimit).map { "sendQueue.\($0.id)" }
+        ids += attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
         ids += attention.overlaps.map { "overlap.\($0.id)" }
         ids += inbox.bookingRequests.map { "request.\($0.id)" }
         ids += inbox.reschedules.map { "reschedule.\($0.id)" }
@@ -27,7 +30,6 @@ enum AlertBlockIDs {
         ids += toClose.map { "toClose.\($0.id.uuidString)" }
         ids += records.items.map { "records.\($0.id)" }
         if let visit = list.upcomingVisit { ids.append("upcoming.\(visit.id.uuidString)") }
-        if reachOut > 0 { ids.append("reachOut") }
         return ids
     }
 }

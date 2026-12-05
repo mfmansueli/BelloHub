@@ -70,7 +70,7 @@ struct SlotPreviewSection: View {
     /// "Tuesday, October 13 · Haircut, 45 min. Already booked: Fringe trim at 10:00."
     private func caption(_ preview: SlotPreview) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: "\(formatters.weekdayDayMonth(preview.day)) · \(serviceText(preview))")
+            Text(spoken: "\(formatters.weekdayDayMonth(preview.day)) · \(serviceText(preview))", locale: locale)
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink)
             if let visit = preview.sampleVisit {
                 let time = formatters.time(visit.start)

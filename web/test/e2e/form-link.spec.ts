@@ -247,7 +247,7 @@ test.describe('her own form through a form link (Cl-10)', () => {
     });
     await answerEverything(page);
     await page.getByTestId('cl10-send').click();
-    await expect(page.getByTestId('retry-hint')).toBeVisible();
+    await expect(page.getByTestId('retry-hint')).toBeInViewport();
     await expect(page.getByRole('alert')).toBeVisible();
     await expect(page.getByTestId('cl10-review-answer-4')).toHaveText(SECRET);
     await page.getByTestId('cl10-send').click();
@@ -321,11 +321,11 @@ test.describe('Arabic, right to left', () => {
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await noHorizontalScroll(page);
     await page.getByTestId('cl10-start').click();
-    // An option's mark sits at the start edge: the right in Arabic.
+    // An option's check sits at the end edge: the left in Arabic.
     const card = page.locator('label.option').first();
     const cardBox = await card.boundingBox();
     const markBox = await card.locator('.mark').boundingBox();
-    expect((markBox?.x ?? 0) + (markBox?.width ?? 0) / 2).toBeGreaterThan((cardBox?.x ?? 0) + (cardBox?.width ?? 0) / 2);
+    expect((markBox?.x ?? 0) + (markBox?.width ?? 0) / 2).toBeLessThan((cardBox?.x ?? 0) + (cardBox?.width ?? 0) / 2);
     const ar = catalog('ar');
     await tap(page, `cl10-option-${optionId(SINGLE, 2)}`);
     await next(page);

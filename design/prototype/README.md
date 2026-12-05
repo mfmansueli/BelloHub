@@ -10,4 +10,62 @@ Every canvas shown to the owner is kept here, so that one complete prototype, fa
 | `welcome-agenda-plan-2026-11/` | Welcome and sign-up, Agenda, empty Clients, Your plan (`project/canvas.json` lists the boards and pages) | https://claude.ai/artifact/Bx7297aE73oAoYDZuTQx4i | 2026-11-28/29 | Approved, built (WELCOME-1, ONB-1, CAL-1, EMPTY-1, PLAN-1) |
 | `clientes-2026-11/` | Clients, record, visit, forms | https://claude.ai/artifact/DA3Pcuk6yLE8tmpbXB4oWA | 2026-11-29 | Approved, built |
 | `camera-2026-12/` | Camera, before/after photos, posts | https://claude.ai/artifact/6VWPKPKCJcHREze5cKhipr | 2026-12-01 | Approved; built in docs/plans/camera-photos-posts-2026-12.md |
-| `forms-2026-12/` | Records and forms: the names, a map of 13 paths, 123 screens with a code each, every item of the brief and where it is | https://claude.ai/artifact/US96HuHajRDpxE7EVpLSsZ | 2026-12-02 | Waiting for the owner; nothing built |
+| `forms-2026-12/` | Records and forms, first canvas: the names, a map of 13 paths, 123 screens with a code each, every item of the brief and where it is | https://claude.ai/artifact/US96HuHajRDpxE7EVpLSsZ | 2026-12-02 | Replaced by the proposals of `app/proposals/forms-2026-12/` (Antes / Depois / Quase nunca, 186 drawn screens), built in wave 8 (2026-12) |
+| `app/` | **The standard prototype, clickable** (ordered by the owner, 2026-12-02): one phone that answers to taps, with every screen of the app and of the client's web pages (644 screens in the catalog, 466 of them with a real picture until the final capture below; every tap area opens a screen or says what it does; the older codes of a lower part open the same screen at that part). A screen that scrolls in the app scrolls here, to its end (91 so far; the other 112 wait for the final capture below), the app's motion (docs/09-MOTION.md), the iPhone's own screens (SY-01 to SY-22) and the proposals that wait for the owner in the place of the screen they change (switch "App de hoje / Com propostas", hidden when none waits, as now). One command captures and rebuilds it: `scripts/prototype.sh`; `scripts/prototype.sh test` taps everything, scrolls every screen to its end | https://claude.ai/artifact/2Jdm6pvEaSGNKZFTRDGZ57 | 2026-12-02 | Living page; improvements of the app start from it. The canvases above stay as history |
+| `app/proposals/onboarding-2026-12/` | **Onboarding: your services** (path 15, codes 15A to 15N, 15BR1 to 15BR9, 15US1 to 15US9), a working flow inside `app/`: where, what she does, her services (six suggestions for each profession), ready; Portuguese · Brazil and English · United States. Texts and lists are in its `data.json`; `flow.py`, `flow.js` and `flow.css` draw it and `check.cjs` walks it | With `app/` until wave 8 | 2026-12-02 | Built in wave 8 (2026-12); the real screens are EN-08 to EN-14 and EN-49 to EN-73 |
+| `cores-2026-12/` | Icon colors by area | https://claude.ai/artifact/MEKHPuyQ4PUVCYQXF9Ra3i | 2026-12-03 | Approved, built (D158) |
+| `ideias-2026-12/` | Improvement ideas | https://claude.ai/artifact/K7bab1vC1LWcPmT1RJhsj1 | 2026-12-03 | Approved, built (D159, D160) |
+| `ficha-2026-12/` | Client record: cover, four tabs, every situation | https://claude.ai/artifact/5XHipG5fNvT9bDvHUBWCPi | 2026-12-03 | Approved, being built (D161) |
+| `formularios-2026-12/` | Register, forms and answers, round 1 | https://claude.ai/artifact/QfXbFSipc5gXfS8pSLEuE7 | 2026-12-03 | Replaced by round 2 |
+| `inicio-2026-12/` | Home: option C in every situation | https://claude.ai/artifact/AnBqvBT8UrJCEcdZ3U7KyJ | 2026-12-03 | Approved, being built (D162) |
+| `formularios-r2-2026-12/` | Register, saved, visit, answers, forms, mist | https://claude.ai/artifact/3xRa64so5vZZo9m8RfeTvk | 2026-12-03 | Approved, planned (D163, D164) |
+| `../brand/icon-animation/` | The animated icon and name | https://claude.ai/artifact/EQf1bpcGia1hM9uEcsQGwq | 2026-12-03 | Approved, square letters, same size (D165) |
+
+## The final capture of `app/`
+
+Run it once, when the new app is ready. It holds the Mac-wide xcodebuild lock all the time.
+
+```
+scripts/prototype.sh all     # web pages (about 1 min), then every area of the app, then the page
+scripts/prototype.sh test    # about 3 min: every tap, every scroll
+```
+
+One area at a time: `scripts/prototype.sh app testHome`. Only the screens of that run are replaced. The whole run takes
+about 4 h.
+
+| Test | Screens | Minutes |
+|---|---|---|
+| `testAboutClient` | FC (about the client, remembered lines) | 14, guess |
+| `testAccount` | EN (account) | 4, measured |
+| `testAlerts` | AL | 8, measured |
+| `testAppointments` | AD | 16, measured |
+| `testBeforeTheVisit` | IN, AG, AD (what to remember before a visit) | 8, guess |
+| `testCalendar` | AG | 9, measured |
+| `testCameraAndPosts` | FT | 10, guess |
+| `testClientRecord` | FC | 25, guess |
+| `testClients` | CL | 12, guess |
+| `testEntry` | EN (entry) | 6, guess |
+| `testFormAnswers` | FO (answers, remembering), CL | 14, guess |
+| `testFormPages` | FO (drafts, page, links, points, test) | 18, guess |
+| `testFormSending` | FO (sending, without the plan) | 8, guess |
+| `testForms` | FO (library, builder, send) | 6, guess |
+| `testHome` | IN | 8, guess |
+| `testMoreBookingPage` | MA (booking page) | 10, guess |
+| `testMoreBusiness` | MA (business) | 20, guess |
+| `testMoreClients` | MA (clients, fields) | 13, guess |
+| `testMoreSettings` | MA (settings) | 16, guess |
+| `testOtherClients` | CL, FC (other clients) | 3, guess |
+| `testSetupServices` | EN (services, the nine lists of two countries) | 14, guess |
+| `testVisitForm` | RA | 24, guess |
+| `servicos-2026-12/` | Services by category, options per area or length, and packages, in the app and on the booking page | https://claude.ai/artifact/CdkmyXcCFXv9Qa9TZZ8fy9 | 2026-12-05 | Waiting for the owner |
+
+A guess is the time before the scrolling, times 2 to 3 (what the four measured ones took).
+
+After it: read the warnings of the import and look at every `captures/*.long.jpg` (a warning about pixels on a list with
+a hard top bar is not a fault by itself). A screen whose app has more below and that does not scroll here makes the test
+fail: capture it again, or write why in `app/still.json` (`{"CODE": "reason"}`). A part that answers nothing is an error
+of `build.py`: give it a target under `links` in `app/catalog.json`.
+
+A proposal that was built has the state `no app` in `app/catalog.json` and a `became.json` in its folder: the real screen
+of each drawing, or why it has none. Its drawings stay in the repository; the page shows only the iPhone's own screens
+(SY-01 to SY-22, 12F) and, while a screen has no picture, its drawing ("desenho, falta a foto").

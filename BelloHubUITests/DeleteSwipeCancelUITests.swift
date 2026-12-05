@@ -52,7 +52,7 @@ final class DeleteSwipeCancelUITests: XCTestCase {
     /// Delete, Cancel: the row is still there and the app runs. Delete, confirm: the row is gone and the app runs (with
     /// the old swipe this second delete is the list update that stopped the app).
     private func cancelThenDelete(_ row: XCUIElement, action prefix: String, confirm: String, in app: XCUIApplication) {
-        XCTAssertTrue(row.waitToExist(timeout: 5), "no row")
+        XCTAssertTrue(app.scrollUntilExists(row), "no row")
         app.bringIntoView(row)
         let name = row.label
         openDelete(row, action: prefix, confirm: confirm, in: app)

@@ -28,7 +28,7 @@ struct ChoiceLink<Leading: View, Destination: View>: View {
             if isListRow {
                 link
             } else {
-                link.buttonStyle(.plain)
+                link.buttonStyle(.belloRow)
             }
         }
         .accessibilityLabel(Text(verbatim: SpokenLabel.join(

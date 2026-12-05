@@ -3,7 +3,7 @@
 // unless this browser is a trusted device for this page and this address (API.md 5.8): then it goes straight on.
 
 import type { JSX } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
@@ -14,18 +14,31 @@ import { selectedAddOns, totals } from '../../app/booking/summary';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { StatusLine } from '../../components/Feedback';
-import { PhoneField, TextField } from '../../components/Field';
+import { TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { LegalDocumentView } from '../../components/Legal';
+import { PhoneConfirmField } from '../../components/phone/PhoneConfirmField';
+import { PhoneField } from '../../components/phone/PhoneField';
 import { Sheet } from '../../components/Sheet';
 import { useI18n } from '../../i18n';
 import { isEmail } from '../../lib/email';
-import { digitsOnly } from '../../lib/digits';
 import { ltr } from '../../lib/bidi';
-import { normalizePhone, phoneRegion } from '../../lib/phone';
+import { focusFirstInvalid } from '../../lib/focusInvalid';
+import { checkCurrentPhone, type PhoneRefused } from '../../lib/phone/checkPhone';
+import { toPhoneCountry } from '../../lib/phone/countries';
+import { keptPhone, type PhoneEntry } from '../../lib/phone/entry';
+import { phoneErrorText } from '../../lib/phone/errorText';
 import { trustedDeviceFor } from '../../lib/trustedDevice';
 import { useRules } from '../../components/RuleList';
 import { sendFirstCode } from './useVerification';
+
+interface Details {
+  readonly name: string;
+  readonly phoneCountry: string | null;
+  readonly phoneInput: string;
+  readonly phoneE164: string;
+  readonly email: string;
+}
 
 interface Errors {
   name?: string;
@@ -49,44 +62,75 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   }, [redirect, profile.slug]);
 
   const [name, setName] = useState(draft.name);
-  const [country, setCountry] = useState(draft.phoneCountry);
-  const [phone, setPhone] = useState(draft.phoneInput);
-  const [confirmPhone, setConfirmPhone] = useState(draft.phoneInput);
+  // With a checked number the country came with it: a typed code does not replace it.
+  const [phone, setPhone] = useState<PhoneEntry>(() =>
+    keptPhone({ text: draft.phoneInput, country: draft.phoneCountry, chosen: draft.phoneE164 !== null }, toPhoneCountry(profile.regionCode)),
+  );
+  // Only a number that was confirmed before is not asked for twice again.
+  const [confirmPhone, setConfirmPhone] = useState(draft.phoneE164 === null ? '' : draft.phoneInput);
   const [email, setEmail] = useState(draft.email);
   const [confirmEmail, setConfirmEmail] = useState(draft.email);
   const [errors, setErrors] = useState<Errors>({});
   const [noticeOpen, setNoticeOpen] = useState(false);
   // From the tap until Bk-6 opens with the code's answer (WEB-2): the button stays busy and a second tap does nothing.
   const [sending, setSending] = useState(false);
+  const busy = useRef(false);
+  // What is on the screen now, read again after the number was checked.
+  const screen = useRef({ phone, confirmPhone, name, email, confirmEmail });
+  screen.current = { phone, confirmPhone, name, email, confirmEmail };
+
+  const editPhone = (next: PhoneEntry): void => {
+    setPhone(next);
+    // Only a draft that already holds a phone: there is no checked number before the first send.
+    if (draft.phoneInput !== '') dispatch({ type: 'editPhone', phoneCountry: next.country, phoneInput: next.text.trim() });
+  };
+
+  const phoneErrors = (refused: PhoneRefused): Errors => {
+    const text = phoneErrorText(t, locale, refused, screen.current.phone.country);
+    return refused.field === 'phone' ? { phone: text } : { confirmPhone: text };
+  };
+
+  // A draft whose number was never checked (an older one, or a country that is not offered any more) opens with what is
+  // wrong, instead of a screen that silently sends her back.
+  useEffect(() => {
+    if (draft.phoneE164 !== null || draft.phoneInput.trim() === '') return;
+    const opened = screen.current.phone;
+    const digits = (entry: PhoneEntry): string => entry.text.replace(/\D/g, '');
+    void checkCurrentPhone(() => ({ entry: opened, confirm: null })).then((check) => {
+      // Never about a text she is already writing. The engine may have grouped it meanwhile.
+      if (!check.ok && digits(opened) === digits(screen.current.phone)) setErrors((shown) => ({ ...shown, ...phoneErrors(check) }));
+    });
+  }, []);
 
   if (redirect || draft.startsAt === null) return null;
 
   const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
   const summary = service === undefined ? null : totals(service, selectedAddOns(profile.addOns, draft.addOnIds), draft.guests);
 
-  const submit = (): void => {
-    if (sending) return;
+  /** The details when everything on the screen is right; null after showing what is not. */
+  const check = async (): Promise<Details | null> => {
+    const checked = await checkCurrentPhone(() => ({ entry: screen.current.phone, confirm: screen.current.confirmPhone }));
+    // Read after the wait: what is on the screen now is what is judged and sent.
+    const now = screen.current;
     const next: Errors = {};
-    if (name.trim().length < 2) next.name = t('bk5.err.name');
-    if (!normalizePhone(phone, phoneRegion(country)).ok) next.phone = t('bk5.err.phone');
-    const phoneDigits = digitsOnly(phone);
-    const confirmDigits = digitsOnly(confirmPhone);
-    if (!confirmDigits || phoneDigits !== confirmDigits) {
-      next.confirmPhone = t('bk5.err.phoneMismatch');
-    }
-    if (!isEmail(email)) next.email = t('bk5.err.email');
-    if (!confirmEmail.trim() || email.trim().toLowerCase() !== confirmEmail.trim().toLowerCase()) {
+    if (now.name.trim().length < 2) next.name = t('bk5.err.name');
+    if (!isEmail(now.email)) next.email = t('bk5.err.email');
+    if (!now.confirmEmail.trim() || now.email.trim().toLowerCase() !== now.confirmEmail.trim().toLowerCase()) {
       next.confirmEmail = t('bk5.err.emailMismatch');
     }
+    if (!checked.ok) Object.assign(next, phoneErrors(checked));
     setErrors(next);
-    if (Object.keys(next).length > 0) {
-      // Focus the first field with a problem so the keyboard and a screen reader land on it.
-      window.setTimeout(() => {
-        document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-      }, 0);
-      return;
+    if (!checked.ok || Object.keys(next).length > 0) {
+      focusFirstInvalid();
+      return null;
     }
-    const details = { name: name.trim(), phoneCountry: country, phoneInput: phone.trim(), email: email.trim() };
+    const { text, country } = now.phone;
+    return { name: now.name.trim(), phoneCountry: country, phoneInput: text.trim(), phoneE164: checked.e164, email: now.email.trim() };
+  };
+
+  const send = async (): Promise<void> => {
+    const details = await check();
+    if (details === null) return;
     dispatch({ type: 'setDetails', ...details });
     const device = trustedDeviceFor(profile.slug, details.email);
     if (device !== null) {
@@ -98,9 +142,17 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
     }
     // The code goes out from here, so the button that says "Send verification code" is the one that waits; Bk-6 then
     // opens with the answer (sent, or the error and its way out) instead of sending a second e-mail.
+    await sendFirstCode({ email: details.email, slug: profile.slug, locale, purpose: 'booking', holdKey: draft.holdKey });
+    navigate(slugRoute(profile.slug, 'verify'));
+  };
+
+  const submit = (): void => {
+    if (busy.current) return;
+    busy.current = true;
     setSending(true);
-    void sendFirstCode({ email: details.email, slug: profile.slug, locale, purpose: 'booking', holdKey: draft.holdKey }).then(() => {
-      navigate(slugRoute(profile.slug, 'verify'));
+    void send().finally(() => {
+      busy.current = false;
+      setSending(false);
     });
   };
 
@@ -127,17 +179,8 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
         }}
       >
         <TextField label={t('bk5.name')} value={name} onInput={setName} autoComplete="name" error={errors.name} testId="name" />
-        <PhoneField label={t('bk5.phone')} countryLabel={t('bk5.phoneCountry')} country={country} input={phone} defaultCountry={profile.regionCode} error={errors.phone} onChange={(c, p) => { setCountry(c); setPhone(p); }} />
-        <TextField
-          label={t('bk5.confirmPhone')}
-          type="tel"
-          inputMode="tel"
-          value={confirmPhone}
-          error={errors.confirmPhone}
-          testId="confirm-phone"
-          dir="ltr"
-          onInput={setConfirmPhone}
-        />
+        <PhoneField label={t('bk5.phone')} value={phone} onChange={editPhone} suggested={profile.regionCode} error={errors.phone} />
+        <PhoneConfirmField label={t('bk5.confirmPhone')} value={confirmPhone} onChange={setConfirmPhone} country={phone.country} error={errors.confirmPhone} testId="confirm-phone" />
         <TextField label={t('bk5.email')} value={email} onInput={setEmail} type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" error={errors.email} testId="email" dir="ltr" />
         <TextField
           label={t('bk5.confirmEmail')}

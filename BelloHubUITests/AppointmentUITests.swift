@@ -30,33 +30,42 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitToExist(timeout: 8))
     }
 
-    /// D127: what Before you start showed sits on the appointment: Important to know as its own card under the client
-    /// header (RECORD-3, `ImportantNoteCard`), then the "Before you start" part with the checks, which ends in the way
-    /// into Health and consents.
-    func testBeforeYouStartIsPartOfTheAppointment() {
+    /// D127, 9C: what Before you start showed sits on the appointment: Important to know under the round actions
+    /// (`BeforeVisitCard`), and the row into the client's Documents (D173), which says a consent is missing.
+    func testWhatMattersBeforeTheVisitIsOnTheAppointment() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         let header = app.buttons["appointment.clientRecordLink"]
         XCTAssertTrue(header.waitToExist(timeout: 20))
-        let important = app.element("appointment.clientRecordLink.important")
+        let important = app.element("appointment.beforeVisit.important")
         XCTAssertTrue(important.waitToExist(timeout: 5), "no Important to know card under the header")
         XCTAssertTrue(important.label.contains("Fragrance"), "the card leaves out the allergy: \(important.label)")
         XCTAssertFalse(app.element("appointment.allergyNotice").exists, "the allergy shows twice")
-        let section = app.element("appointment.beforeYouStart")
-        for _ in 0 ..< 4 where !section.exists { app.swipeUp() }
-        XCTAssertTrue(section.waitToExist(timeout: 8), "no Before you start part")
+        XCTAssertTrue(header.label.contains("Ana Costa"), "the visit's top leaves out the client: \(header.label)")
+        // D166: a confirmed visit is the normal one, so no chip says it; the round actions come before the summary.
+        XCTAssertFalse(app.staticTexts["appointment.statusChip"].exists, "a chip says the visit is confirmed")
+        let message = app.buttons["appointment.messageButton"]
+        XCTAssertTrue(message.exists, "no round actions")
+        XCTAssertLessThan(message.frame.maxY, important.frame.minY, "the round actions are not above the summary")
+        let health = app.buttons["appointment.healthLink"]
+        for _ in 0 ..< 4 where !health.exists { app.swipeUp() }
+        XCTAssertTrue(health.waitToExist(timeout: 8), "no way into her Documents")
+        XCTAssertTrue(health.label.contains("consent on record"), "a missing consent is not said: \(health.label)")
         XCTAssertFalse(app.element("preVisit.line.patchTest").exists, "a patch-test line with nothing to do")
         app.scrollToAndTap("appointment.healthLink")
-        XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "Health and consents did not open")
+        XCTAssertTrue(app.element("appointment.detail").waitToVanish(timeout: 8), "her record did not open")
+        XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
     }
 
-    /// WORK-15: "No consent on record yet" leads straight to the consent form of Health and consents.
-    func testNoConsentLineOpensTheConsentForm() {
+    /// WORK-15: a missing consent is added from the visit's row into her Documents (D173).
+    func testAMissingConsentIsAddedFromTheVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
         XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
 
-        app.scrollToAndTap("preVisit.action.consent")
+        app.scrollToAndTap("appointment.healthLink")
+        XCTAssertTrue(app.element("clientRecord.documents").waitToExist(timeout: 10), "the record is not on Documents")
+        app.addDocument("clientRecord.documents.addConsent")
         XCTAssertTrue(app.buttons["consent.closeButton"].waitToExist(timeout: 10), "the consent form did not open")
     }
 
@@ -223,5 +232,46 @@ final class AppointmentUITests: XCTestCase {
         app.scrollToAndTap("appointment.undoCompleteButton")
         XCTAssertTrue(app.buttons["appointment.completeButton"].waitToExist(timeout: 8),
                       "Mark completed is not offered again after the undo")
+    }
+
+    /// D127, D169: the main step is pinned with its words, and it is nowhere else; with the top off the screen the bar
+    /// holds the client and no second step.
+    func testTheMainStepStaysPinnedAndTheBarHoldsTheClient() {
+        let app = XCUIApplication.launchedOnAppointments(largestText: true)
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        XCTAssertFalse(app.element("appointment.bar.name").exists, "the bar repeats the client")
+        let steps = app.buttons.matching(identifier: "appointment.completeButton")
+        XCTAssertEqual(steps.count, 1, "the main step is not once on the screen")
+        XCTAssertTrue(steps.firstMatch.isHittable, "the main step is not in sight at the top")
+        XCTAssertEqual(steps.firstMatch.label, "Mark as completed")
+
+        app.swipeUp()
+        app.swipeUp()
+
+        XCTAssertTrue(app.element("appointment.bar.name").waitToExist(timeout: 5), "no client in the bar")
+        XCTAssertTrue(steps.firstMatch.isHittable, "the main step left the screen")
+        XCTAssertFalse(app.buttons["appointment.bar.actionButton"].exists, "the bar repeats the main step")
+    }
+
+    /// "Register the visit now?" is asked once: Later leaves it closed, with Register visit still pinned.
+    func testRegisterNowIsAskedOnce() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.buttons["appointment.clientRecordLink"].waitToExist(timeout: 20))
+        app.tapButton("appointment.completeButton")
+        let now = app.buttons["appointment.registerNowButton"]
+        XCTAssertTrue(now.waitToExist(timeout: 8), "it does not ask to register")
+        // The system's popover reports each of its buttons twice, in the same place (seen: two at one frame); one
+        // question means Register now in one place.
+        let places = Set(app.buttons.matching(identifier: "appointment.registerNowButton").allElementsBoundByIndex
+            .map { "\($0.frame)" })
+        XCTAssertEqual(places.count, 1, "it asks more than once: \(places)")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)).tap()
+
+        XCTAssertTrue(now.waitToVanish(timeout: 5), "the question stayed")
+        app.swipeUp()
+        XCTAssertFalse(now.waitToExist(timeout: 2), "it asks again")
+        XCTAssertTrue(app.buttons["appointment.registerVisitButton"].isHittable, "Register visit is not pinned")
     }
 }

@@ -7,7 +7,7 @@ import XCTest
 
 /// The client import (4.6), opened from the Clients tab right after setup. The system's contact picker and file
 /// importer cannot be driven by a UI test, so DEBUG launch arguments swap them for fixtures: `-uiContacts four` answers
-/// with four contacts and `-uiSpreadsheet clients` with a CSV of six rows. `-uiRegisteredClients 8` registers eight
+/// with four contacts and `-uiSpreadsheet clients` with a CSV of seven rows. `-uiRegisteredClients 8` registers eight
 /// clients first, so only two free registrations are left.
 @MainActor
 final class ImportClientsUITests: XCTestCase {
@@ -16,15 +16,14 @@ final class ImportClientsUITests: XCTestCase {
     }
 
     /// Account, setup and the Ready screen, then the import sheet. Ready no longer offers Import (ONB-1): she reaches
-    /// it from the Clients tab, in the body while the list is empty and in the bar once it has clients.
+    /// it from the Clients tab: the empty list offers it, and Add client once there are clients.
     private func openImport(_ app: XCUIApplication) {
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.continueButton")
         app.openClientsTab()
-        let empty = app.buttons["clients.empty.importButton"]
-        app.tapButton(empty.waitToExist(timeout: 3) ? "clients.empty.importButton" : "clients.importButton")
+        app.openImportFromClients(emptyTimeout: 3)
         XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 5))
     }
 
@@ -49,7 +48,7 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(app.element("importClients.result.blocked").label.contains("2"), "two are waiting for a plan")
 
         app.tapButton("importClients.result.seePlansButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5))
+        XCTAssertTrue(app.staticTexts["plan.headline"].waitToExist(timeout: 5))
         app.tapButton("paywall.closeButton")
 
         app.tapButton("importClients.result.viewClientsButton")
@@ -92,6 +91,7 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["importClients.row.row-2"].exists, "Ana Beatriz Costa")
         XCTAssertTrue(app.buttons["importClients.row.row-4"].exists, "the quoted name with a comma is one name")
         XCTAssertFalse(app.buttons["importClients.row.row-5"].exists, "a phone that is not valid is not offered")
+        XCTAssertFalse(app.buttons["importClients.row.row-8"].exists, "a phone with an extension is not offered")
 
         // The new people start selected; the repeated phone is marked and unticked, so the first tap selects all,
         // the second clears and the button says why it is off.
@@ -101,16 +101,17 @@ final class ImportClientsUITests: XCTestCase {
         XCTAssertFalse(app.buttons["importClients.importButton"].isEnabled)
         app.tapButton("importClients.selectAllButton")
         XCTAssertTrue(app.buttons["importClients.importButton"].isEnabled)
+        XCTAssertTrue(app.scrollUntilExists(app.element("importClients.skipped.row-8")), "its row stays, with why")
         app.tapButton("importClients.importButton")
 
         let title = app.staticTexts["importClients.result.title"]
         XCTAssertTrue(title.waitToExist(timeout: 5))
         XCTAssertTrue(app.element("importClients.result.duplicates").exists, "the repeated phone is skipped")
-        XCTAssertTrue(app.element("importClients.result.malformed").exists, "two rows could not be read")
+        XCTAssertTrue(app.element("importClients.result.malformed").exists, "three rows could not be read")
         XCTAssertFalse(app.element("importClients.result.blocked").exists, "nothing needed a plan")
 
         app.tapButton("importClients.result.viewClientsButton")
         XCTAssertTrue(title.waitToVanish(timeout: 5), "the sheet closed")
-        XCTAssertTrue(app.buttons["clients.importButton"].waitToExist(timeout: 5), "the list has the clients in")
+        XCTAssertTrue(app.element("clients.list").waitToExist(timeout: 5), "the list has the clients in")
     }
 }

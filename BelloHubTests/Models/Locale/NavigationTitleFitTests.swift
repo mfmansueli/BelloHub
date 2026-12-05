@@ -18,44 +18,53 @@ import UIKit
 struct NavigationTitleFitTests {
     static let largeTitleWidth: CGFloat = 343
     static let inlineTitleWidth: CGFloat = 250
+    /// What + and the magnifying glass leave of the row a tab's large title shares with them (Clients).
+    static let besideTwoButtonsWidth: CGFloat = 343 - 92 - 12
+    /// What the menu and + leave of it on Calendar; Today's own width (its word and 24 pt around it) comes off too.
+    static let besideCalendarButtonsWidth: CGFloat = 343 - 88 - 8 - 8 - 24
 
     /// Screens whose title is large (explicitly, or by default in their navigation stack).
     static let largeTitleKeys = [
-        "home.title", "main.tab.alerts", "main.tab.calendar", "main.tab.more"
+        "home.title", "main.tab.calendar", "main.tab.alerts", "main.tab.more", "sendQueue.title"
     ]
 
     /// Screens and sheets with an inline title.
     static let inlineTitleKeys = [
         "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
-        "photoPost.title", "photoPost.handle.add",
+        "photoPost.title", "photoPost.handle.add", "appearance.title", "more.row.sendQueue",
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "forms.health.title", "formReview.title",
+        "forms.page.links", "forms.page.title", "formAnswers.title", "forms.archived.title", "formTest.title",
+        "formRemember.title", "formRemember.about", "formReview.points.title", "formReview.compare.sheetTitle",
+        "formSend.client.title", "plan.included.title",
         "visitForm.service", "visitForm.plan.title", "visitForm.dictate", "visitForm.navTitle",
         "appointment.title", "availability.breakSheet.addTitle", "availability.breakSheet.editTitle",
         "availability.dayOffSheet.addTitle", "availability.dayOffSheet.editTitle",
         "blockTime.title", "blockTime.edit.title", "blockList.title", "bookingRequest.suggest.title",
         "bookingRequest.title", "bookingSettings.pauseSheet.title", "bookingSettings.title",
-        "cancelAppointment.title", "cancelPolicy.title", "workplace.title", "workplace.where.title",
+        "cancelAppointment.title", "cancelPolicy.title", "workplace.where.title",
         "workplace.address.searchTitle", "account.field.profession", "clientWhatsApp.title",
-        "clientRecord.remember.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
+        "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
         "credentials.title", "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle",
-        "fieldEditor.title.newVisit", "fieldEditor.title.visit", "fieldEditor.title.newClient",
-        "fieldEditor.title.client", "savedAnswers.title", "savedAnswers.edit.title", "formSend.title",
-        "formTemplates.title", "health.title", "help.title", "incident.title", "incidentDetail.title",
+        "savedOptions.title", "savedAnswers.edit.title", "formSend.title",
+        "formTemplates.title", "help.title", "incident.title", "incidentDetail.title",
+        "help.licenses.title",
         "newAppointment.title", "noShowHistory.title", "noShowMark.title", "noShowPolicy.title", "onb.service.title",
         "onb.terminology.addTitle", "privacy.title", "products.editor.addTitle", "products.editor.editTitle",
         "quickReplies.editor.addTitle", "quickReplies.editor.editTitle", "recordHistory.correction.title",
         "recordHistory.edit.title", "recordHistory.photo.title", "recordHistory.title", "recoveryKey.title",
         "reschedule.title", "rescheduleRequest.title", "restoreKey.title", "runningLate.title",
         "services.contra.title", "services.editor.addTitle", "services.editor.editTitle", "sessionPlan.title",
-        "sessionPlan.newTitle", "tags.editor.addTitle", "tags.editor.editTitle", "treatmentFlow.form.title",
-        "treatmentFlow.register.title", "visitDetail.title", "reuseVisit.title", "visitDay.title",
+        "sessionPlan.newTitle", "tags.editor.addTitle", "tags.editor.editTitle", "visitDetail.title",
+        "reuseVisit.title", "visitDay.title",
         "organizePhotos.title", "photoCompare.title", "clientPicker.title",
+        "recordField.options.title",
         "recordTemplate.services.title", "recordTemplate.answers.title", "availability.review.title",
         "optionAdd.chip", "waitlist.chooseTime.title", "weekGlance.title", "products.title", "waitlist.title",
         "followUpQueue.title", "quickReplies.title", "aiSettings.title", "plan.title", "notificationSettings.title",
         "tags.title", "integrations.title", "team.title", "availability.title", "shareLink.title", "account.title",
-        "languageRegion.title", "services.title", "addOns.title", "recordTemplate.title", "home.today.title",
-        "serviceCategories.title", "clientRecord.fillField.title"
+        "languageRegion.title", "services.title", "addOns.title", "recordField.screen.title", "home.toSort.title",
+        "serviceCategories.title", "clientRecord.fillField.title", "clientRecord.remember.note",
+        "clientRecord.about.readOnly", "rememberAlways.sheet.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)
@@ -68,8 +77,17 @@ struct NavigationTitleFitTests {
         // The Clients tab and screen are titled with the word she chose for the people she serves.
         for term in ClientTerm.allCases {
             let text = term.titlePlural(in: localization.locale)
-            #expect(Self.width(text, font) <= Self.largeTitleWidth, "\(term) in \(localization.rawValue): \(text)")
+            #expect(
+                Self.width(text, font) <= Self.besideTwoButtonsWidth, "\(term) in \(localization.rawValue): \(text)"
+            )
         }
+    }
+
+    @Test("Calendar's title fits beside Today, the menu and +", arguments: AppLocalization.allCases)
+    func calendarTitle(localization: AppLocalization) {
+        let title = Self.width(Self.text("main.tab.calendar", in: localization), .systemFont(ofSize: 34, weight: .bold))
+        let today = Self.width(Self.text("calendar.today", in: localization), .systemFont(ofSize: 17, weight: .medium))
+        #expect(title + today <= Self.besideCalendarButtonsWidth, "\(localization.rawValue): \(title) and \(today)")
     }
 
     @Test("Inline titles fit at 17 pt in every localization", arguments: AppLocalization.allCases)

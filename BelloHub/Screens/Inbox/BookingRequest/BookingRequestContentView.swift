@@ -77,7 +77,7 @@ struct BookingRequestContentView: View {
                 ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
-                    clientName: booking.client.name,
+                    clientName: booking.client.name, clientID: viewModel.historyClientID,
                     serviceLine: "\(booking.serviceName) · \(formatters.minutes(booking.totalMinutes))",
                     note: booking.note, identifier: "bookingRequest"
                 ) {
@@ -100,7 +100,7 @@ struct BookingRequestContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
         }
-        .safeAreaInset(edge: .bottom) { answerBar }
+        .safeAreaInset(edge: .bottom) { answerBar.motionBar() }
     }
 
     /// Approve and Decline while the request can be answered. The question goes on the bar's Decline button, so it
@@ -127,7 +127,8 @@ struct BookingRequestContentView: View {
     // MARK: - Suggested time in flight (HOME-05)
 
     /// The time she suggested is still held: what and until when, and the link to send again. A status line with the
-    /// share button under it: the button is a `ShareLink`, which an `ActionLine` (a plain button) cannot open.
+    /// send button under it: the button opens the client's chat and has "Another way" (D179), which an `ActionLine`
+    /// (one plain button) cannot hold.
     @ViewBuilder
     private func heldSuggestion(clientName: String) -> some View {
         if viewModel.phase == .declined, let held = viewModel.heldSuggestion, let url = viewModel.suggestionURL {
@@ -151,8 +152,9 @@ struct BookingRequestContentView: View {
                 icon: .clock
             )
             .accessibilityIdentifier("bookingRequest.suggest.inFlight")
-            SuggestionShareButton(
-                url: url, clientName: clientName, title: "bookingRequest.suggest.sendAgain",
+            SuggestionSendButton(
+                url: url, clientName: clientName, recipient: viewModel.requester,
+                title: "bookingRequest.suggest.sendAgain", screen: "bookingRequest.held",
                 identifier: "bookingRequest.suggest.sendAgainButton"
             )
         }
@@ -238,7 +240,7 @@ struct BookingRequestContentView: View {
 
     /// Coral like a safety notice: she should look at the WhatsApp message before saying yes.
     private func unverified(_ badge: UnverifiedRequestBadge) -> some View {
-        let phone = BidiIsolate.wrapLeftToRight(badge.phone)
+        let phone = PhoneFormatter.shown(badge.phone)
         let message: Text = if let reference = badge.reference.map(BidiIsolate.wrapLeftToRight) {
             Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.message",

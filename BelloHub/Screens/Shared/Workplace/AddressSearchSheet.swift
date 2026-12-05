@@ -26,12 +26,12 @@ struct AddressSearchSheet: View {
                 ForEach(Array(viewModel.suggestions.enumerated()), id: \.element.id) { index, suggestion in
                     Button { pick(suggestion) } label: {
                         ListRowContent(title: Text(verbatim: suggestion.title)) {
-                            IconTile(icon: .mapPin, tint: .neutral)
+                            IconTile(icon: .mapPin, area: .agenda)
                         } details: {
                             if !suggestion.subtitle.isEmpty { Text(verbatim: suggestion.subtitle) }
                         }
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("addressSearch.result.\(index)")
                     .listRowBackground(Palette.surface)

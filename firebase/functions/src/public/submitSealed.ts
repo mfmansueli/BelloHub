@@ -2,13 +2,14 @@ import type { Transaction } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
 import { defineUseCase } from '../app/UseCase.js';
-import { MAX_SEALED_PER_BOOKING, RATE, SIZE } from '../config/limits.js';
+import { MAX_AVATARS_PER_BOOKING, MAX_SEALED_PER_BOOKING, RATE, SIZE } from '../config/limits.js';
 import type { Envelope } from '../contracts/common.js';
 import * as contract from '../contracts/public.js';
 import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
 import { writeContact } from '../lib/contacts.js';
 import { base64urlByteLength, sha256Hex } from '../lib/crypto.js';
-import type { AccountDoc, ContactDoc, FormLinkDoc, InboxItemDoc } from '../lib/docs.js';
+import type { AccountDoc, BookingDoc, ContactDoc, FormLinkDoc, InboxItemDoc } from '../lib/docs.js';
+import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { envelopeKindFor, findFormLinkByToken, formLinkTokenHash } from '../lib/formLinks.js';
 import { acceptsKey } from '../lib/keyring.js';
@@ -22,7 +23,8 @@ const PLAINTEXT_CAP = {
   intake: SIZE.intakeBytes,
   checkin: SIZE.checkinBytes,
   datarequest: SIZE.dataRequestBytes,
-  form: SIZE.formBytes
+  form: SIZE.formBytes,
+  avatar: SIZE.avatarBytes
 } as const;
 
 /**
@@ -47,6 +49,14 @@ async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now:
   if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.data.status)) {
     throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
   }
+  // D177: her photo goes only with a visit that is still ahead of her (a request or a confirmed booking), and at most
+  // twice per booking. The count is on the booking, so it does not reset when the app collects the photo.
+  const avatar = envelope.kind === 'avatar';
+  const checkAvatar = (data: BookingDoc): void => {
+    if (!ACTIVE_BOOKING_STATUSES.includes(data.status)) throw new AppError('BOOKING_NOT_ACTIVE', { status: data.status });
+    if ((data.avatarItems ?? 0) >= MAX_AVATARS_PER_BOOKING) throw new AppError('RATE_LIMITED', { maxItems: MAX_AVATARS_PER_BOOKING });
+  };
+  if (avatar) checkAvatar(booking.data);
   const ownerUid = booking.data.ownerUid;
   // One link cannot fill her mailbox: past the cap the client waits for the app to collect (checked again in the
   // transaction, before the Storage object is paid for here).
@@ -63,7 +73,17 @@ async function bookingTarget(deps: Deps, token: string, envelope: Envelope, now:
         throw new AppError('RATE_LIMITED', { maxItems: MAX_SEALED_PER_BOOKING });
       }
       const contact = dataOf<ContactDoc>(await reader.doc(r.contact(ownerUid, booking.data.phoneHash)));
+      // Read again inside the transaction: two photos sent at the same moment cannot both pass the cap.
+      const current = avatar ? dataOf<BookingDoc>(await reader.doc(booking.ref)) : undefined;
+      if (avatar) {
+        if (!current) throw new AppError('NOT_FOUND');
+        checkAvatar(current);
+      }
       return (tx) => {
+        if (avatar) {
+          tx.update(booking.ref, { avatarItems: (current?.avatarItems ?? 0) + 1 });
+          return;
+        }
         if (envelope.kind !== 'intake') return;
         tx.update(booking.ref, { intakeSubmittedAt: ts(now), updatedAt: ts(now) });
         writeContact(tx, r, ownerUid, booking.data.phoneHash, contact, { lastIntakeAt: ts(now) }, now);

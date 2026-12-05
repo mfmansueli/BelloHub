@@ -32,19 +32,20 @@ final class LayoutRoundChecksUITests: XCTestCase {
     /// when the photo arrives (no spill); inside it the photo replaces the initials; the white inner ring the
     /// initials have is gone. The ring test is checked on the initials first, so it is known to see a ring.
     func testAPhotoStaysInsideItsCircleWithNoInnerRing() throws {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clientWithHealth"])
-        app.openClientsTab()
-        let client = app.clientRows.firstMatch
-        XCTAssertTrue(client.waitToExist(timeout: 15), "no client")
-        client.tap()
-        let circle = app.buttons["clientProfile.photoMenu"]
-        XCTAssertTrue(circle.waitToExist(timeout: 10), "no photo circle on the client record")
+        // Her own circle, on Account: on the client record a photo becomes the cover (D161).
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "no Home")
+        app.tab(4).tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.accountRow"]), "no Account row")
+        app.tapButton("more.accountRow")
+        let circle = app.buttons["account.photo"]
+        XCTAssertTrue(circle.waitToExist(timeout: 10), "no photo circle on Account")
         waitUntilStill(circle)
         let labelBefore = circle.label
         let frameBefore = circle.frame
         let before = keepScreenshot(app, named: "avatar-initials")
         circle.tap()
-        app.tapButton("clientProfile.photoMenu.library")
+        app.tapButton("account.photo.library")
         guard app.pickFirstLibraryPhoto() else {
             keepScreenshot(app, named: "avatar-picker")
             keepNote(app.debugDescription, named: "avatar-picker-tree")
@@ -65,7 +66,7 @@ final class LayoutRoundChecksUITests: XCTestCase {
         }
         let reading = AvatarReading(before: initials, after: photoShot, circle: frameBefore)
         keepNote(reading.description, named: "avatar-measures")
-        XCTAssertGreaterThan(reading.ringBefore, 0.6, "the ring test does not see the initials' ring: \(reading)")
+        // The initials have no ring since D159 (a gradient with a soft rim): only the photo is measured.
         XCTAssertGreaterThan(reading.changedInside, 0.5, "the photo does not show in the circle: \(reading)")
         XCTAssertLessThan(reading.changedOutside, 0.05, "the photo spills past the circle: \(reading)")
         XCTAssertLessThan(reading.ringAfter, 0.2, "a white inner ring sits on the photo: \(reading)")
@@ -91,7 +92,7 @@ final class LayoutRoundChecksUITests: XCTestCase {
         let client = app.clientRows.firstMatch
         XCTAssertTrue(client.waitToExist(timeout: 15), "no client")
         client.tap()
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         checkOneTap(on: app.textFields["clientEdit.nameField"], in: app, named: "clientEdit.nameField")
     }
 

@@ -21,23 +21,15 @@ struct ImportEntryRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: Spacing.row) {
-                Avatar(name: entry.displayName, id: entry.id, size: 36)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(spoken: BidiIsolate.wrap(entry.displayName), locale: locale)
-                        .font(Typography.calloutStrong)
-                        .foregroundStyle(Palette.ink)
-                    secondaryLine
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: Spacing.sm)
-                check
+            PersonRow(
+                name: BidiIsolate.wrap(entry.displayName), person: .unknown(id: entry.id),
+                accessories: [.mark(isOn: isSelected)]
+            ) {
+                secondaryLine
             }
-            .padding(.vertical, Spacing.sm)
-            .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityIdentifier("importClients.row.\(entry.id)")
@@ -45,27 +37,11 @@ struct ImportEntryRow: View {
 
     @ViewBuilder
     private var secondaryLine: some View {
-        if isAlreadyInList {
-            Text("import.row.alreadyInList").font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
-        }
+        if isAlreadyInList { Text("import.row.alreadyInList") }
         if let phoneText {
-            Text(spoken: phoneText, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
+            Text(spoken: phoneText, locale: locale)
         } else {
-            Text("import.noPhone").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            Text("import.noPhone")
         }
-    }
-
-    private var check: some View {
-        ZStack {
-            Circle().fill(isSelected ? Palette.action : Color.clear)
-            Circle().strokeBorder(isSelected ? Palette.action : Palette.fieldBorder, lineWidth: 1.5)
-            if isSelected {
-                Image(icon: .check)
-                    .iconFont(12, weight: .bold)
-                    .foregroundStyle(Palette.onAction)
-            }
-        }
-        .frame(width: 24, height: 24)
-        .accessibilityHidden(true)
     }
 }

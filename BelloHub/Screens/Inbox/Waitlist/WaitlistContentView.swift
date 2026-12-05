@@ -116,7 +116,7 @@ struct WaitlistContentView: View {
                     Image(icon: .clock)
                 }
                 .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
-                Text(verbatim: BidiIsolate.wrapLeftToRight(formatters.time(open.startsAt)))
+                Text(spoken: BidiIsolate.wrapLeftToRight(formatters.time(open.startsAt)), locale: locale)
                     .font(Typography.numeral).foregroundStyle(HeroPalette.ink)
                 Text(spoken: "\(formatters.weekdayDayMonth(open.startsAt)) · \(open.serviceName)", locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(HeroPalette.ink)
@@ -135,7 +135,7 @@ struct WaitlistContentView: View {
     }
 
     private func people(_ entries: [WaitlistRequest], now: Date) -> some View {
-        ListCard {
+        ListCard(dividerInset: PersonRowMetrics.dividerInset) {
             ForEach(entries) { entry in
                 let match = viewModel.match(for: entry, now: now)
                 WaitlistPersonRow(

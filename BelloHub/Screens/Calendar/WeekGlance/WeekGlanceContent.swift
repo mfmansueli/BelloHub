@@ -15,6 +15,7 @@ struct WeekGlanceContent: View {
 
     @State private var agendaSheet: AgendaSheet?
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
 
@@ -117,34 +118,36 @@ struct WeekGlanceContent: View {
                 // "Left today" is about today, so it shows on this week only.
                 if viewModel.isThisWeek {
                     Button { navigation?.openCalendar(on: viewModel.today) } label: {
-                        InsightTile(icon: .clock, value: formatters.number(summary.leftToday),
-                                    label: "weekGlance.tile.leftToday", tone: .sage)
+                        InsightTile(icon: .clock, area: .agenda,
+                                    value: formatters.number(summary.leftToday), label: "weekGlance.tile.leftToday")
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("weekGlance.tile.leftToday")
                 }
                 Button {
-                    withAnimation { proxy.scrollTo(Self.openSlotsAnchor, anchor: .top) }
+                    withAnimation(MotionChange.animation(.settle, policy: policy)) {
+                        proxy.scrollTo(Self.openSlotsAnchor, anchor: .top)
+                    }
                 } label: {
-                    InsightTile(icon: .calendar, value: formatters.number(summary.openSlotCount),
-                                label: "weekGlance.tile.openSlots", tone: .peach)
+                    InsightTile(icon: .calendar, area: .agenda,
+                                value: formatters.number(summary.openSlotCount), label: "weekGlance.tile.openSlots")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("weekGlance.tile.openSlots")
             }
             if waitingCount > 0 {
                 NavigationLink(value: AgendaRoute.waitlist) {
-                    InsightTile(icon: .bell, value: formatters.number(waitingCount),
-                                label: "weekGlance.tile.waitlist", tone: .peach)
+                    InsightTile(icon: .clock, area: .agenda,
+                                value: formatters.number(waitingCount), label: "weekGlance.tile.waitlist")
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("weekGlance.tile.waitlist")
             }
             NavigationLink(value: AgendaRoute.winBack) {
-                InsightTile(icon: .clients, value: formatters.number(viewModel.notReturnedCount),
-                            label: "weekGlance.tile.notReturned", tone: .rose)
+                InsightTile(icon: .clients, area: .clients,
+                            value: formatters.number(viewModel.notReturnedCount), label: "weekGlance.tile.notReturned")
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("weekGlance.tile.notReturned")
         }
         .padding(.top, Spacing.md)
@@ -182,7 +185,7 @@ struct WeekGlanceContent: View {
             .padding(Spacing.md)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("weekGlance.day.hint"))
         .accessibilityIdentifier("weekGlance.day.\(Int(row.day.timeIntervalSince1970))")
@@ -211,7 +214,7 @@ struct WeekGlanceContent: View {
                             .frame(minHeight: 56)
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityIdentifier("weekGlance.slot.\(index)")
                     }
                 }

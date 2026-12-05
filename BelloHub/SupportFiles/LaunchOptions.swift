@@ -35,6 +35,9 @@ struct LaunchOptions: Equatable {
     /// UI test never races an animation.
     var keepsAnimations = false
 
+    /// `-uiOpening` (with `-uiTesting`) plays the animated icon of a cold launch (D165), which UI tests skip.
+    var showsOpening = false
+
     /// Whether the motion kit stands still: every UI test launch, unless it asked to animate, and `-uiReduceMotion`.
     var isMotionOff: Bool {
         (isUITesting && !keepsAnimations) || uiReduceMotion
@@ -144,8 +147,35 @@ struct LaunchOptions: Equatable {
     /// (`ScriptedPhotoLibrary`).
     var uiPhotoLibrary: String?
 
+    /// `-uiPhoneEngineMeasure`: writes the times and the memory of the telephone engine to the log, for the limits of
+    /// D154 (`PhoneEngineMeasure`).
+    var measuresPhoneEngine = false
+
     /// `-devProTesting`: opens the owner's development session with test Pro access, never a store entitlement.
     var enablesProTesting = false
+
+    /// The Appearance hooks (D174).
+    var appearance = AppearanceHooks()
+
+    struct AppearanceHooks: Equatable {
+        /// `-uiBackground plain` (or `mist`): the page Appearance starts with (`BackgroundChoice`), written to the
+        /// test defaults at launch. Only a value the app knows.
+        var background: String?
+        /// `-uiLightDark dark` (or `light`, `system`): the light or dark Appearance starts with (`LightDarkChoice`).
+        var lightDark: String?
+        /// `-uiMarkMist`: every `MistBackdrop` that draws its clouds adds an element a UI test can find.
+        var marksMist = false
+
+        init() {}
+
+        init(arguments: [String]) {
+            background = LaunchOptions.value(after: "-uiBackground", in: arguments)
+                .flatMap { BackgroundChoice(rawValue: $0)?.rawValue }
+            lightDark = LaunchOptions.value(after: "-uiLightDark", in: arguments)
+                .flatMap { LightDarkChoice(rawValue: $0)?.rawValue }
+            marksMist = arguments.contains("-uiMarkMist")
+        }
+    }
 
     init() {}
 
@@ -160,6 +190,7 @@ struct LaunchOptions: Equatable {
         uiIncreaseContrast = arguments.contains("-uiIncreaseContrast")
         uiReduceMotion = arguments.contains("-uiReduceMotion")
         keepsAnimations = arguments.contains("-uiAnimate")
+        showsOpening = arguments.contains("-uiOpening")
         keepsState = arguments.contains("-uiKeepState")
         seed = Self.value(after: "-uiSeed", in: arguments)
         biometricsMode = Self.value(after: "-uiBiometrics", in: arguments)
@@ -196,7 +227,9 @@ struct LaunchOptions: Equatable {
         uiPostProcedure = Self.value(after: "-uiPostProcedure", in: arguments)
         uiFaces = Self.value(after: "-uiFaces", in: arguments)
         uiPhotoLibrary = Self.value(after: "-uiPhotoLibrary", in: arguments)
+        measuresPhoneEngine = arguments.contains("-uiPhoneEngineMeasure")
         enablesProTesting = arguments.contains("-devProTesting")
+        appearance = AppearanceHooks(arguments: arguments)
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

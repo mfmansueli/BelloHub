@@ -43,7 +43,11 @@ enum TreatmentOptionEdits {
     /// written field. What she typed around it stays.
     static func removing(_ name: String, from value: String, input: TreatmentFormField.Input) -> String {
         switch input {
-        case .products, .multiChoice:
+        case .products:
+            TreatmentAnswerFormat.join(TreatmentAnswerFormat.items(value).filter { item in
+                OptionNameRules.match(ProductDose.parse(item, known: [name]).name, in: [name]) == nil
+            })
+        case .multiChoice:
             TreatmentAnswerFormat.join(removing(name, from: TreatmentAnswerFormat.items(value)))
         case .choice:
             OptionNameRules.match(name, in: [value]) == nil ? value : ""
@@ -55,7 +59,9 @@ enum TreatmentOptionEdits {
     /// `value` with `old` written as `new` where it stands.
     static func renaming(_ old: String, to new: String, in value: String, input: TreatmentFormField.Input) -> String {
         switch input {
-        case .products, .multiChoice:
+        case .products:
+            TreatmentAnswerFormat.join(renamingProduct(old, to: new, in: TreatmentAnswerFormat.items(value)))
+        case .multiChoice:
             TreatmentAnswerFormat.join(renaming(old, to: new, in: TreatmentAnswerFormat.items(value)))
         case .choice:
             OptionNameRules.match(old, in: [value]) == nil ? value : new
@@ -81,6 +87,19 @@ enum TreatmentOptionEdits {
     }
 
     // MARK: - Lists
+
+    /// `renaming` that keeps how much was used ("Serum, 2 ml" to "Night serum, 2 ml").
+    private static func renamingProduct(_ old: String, to new: String, in items: [String]) -> [String] {
+        let doses = items.map { ProductDose.parse($0, known: [old, new]) }
+        let hasNew = OptionNameRules.key(old) != OptionNameRules.key(new)
+            && OptionNameRules.match(new, in: doses.map(\.name)) != nil
+        return zip(items, doses).compactMap { item, dose in
+            guard OptionNameRules.match(old, in: [dose.name]) != nil else { return item }
+            if hasNew { return nil }
+            guard dose.amount != nil, let end = item.range(of: ", ", options: .backwards) else { return new }
+            return new + item[end.lowerBound...]
+        }
+    }
 
     /// `items` without `name`, the others in their order.
     static func removing(_ name: String, from items: [String]) -> [String] {

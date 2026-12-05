@@ -30,10 +30,12 @@ struct StoreEntitlement: Equatable, Sendable {
     /// The signed end of the grace period (`RenewalInfo.gracePeriodExpirationDate`), when there is one.
     let graceExpiresAt: Date?
     let willAutoRenew: Bool
+    /// When she first subscribed (`Transaction.originalPurchaseDate`), for "Member since" on her member card.
+    let startedAt: Date?
 
     init(
         productID: String, renewal: Renewal, expiresAt: Date?, revokedAt: Date? = nil, graceExpiresAt: Date? = nil,
-        willAutoRenew: Bool = true
+        willAutoRenew: Bool = true, startedAt: Date? = nil
     ) {
         self.productID = productID
         self.renewal = renewal
@@ -41,5 +43,6 @@ struct StoreEntitlement: Equatable, Sendable {
         self.revokedAt = revokedAt
         self.graceExpiresAt = graceExpiresAt
         self.willAutoRenew = willAutoRenew
+        self.startedAt = startedAt
     }
 }

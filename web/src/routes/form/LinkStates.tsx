@@ -22,7 +22,7 @@ export function LinkDone({ professional }: { professional: ProfessionalLite }): 
   const { t } = useI18n();
   useDocumentTitle(t('cl10.done.title'));
   return (
-    <Screen top={<Top professional={professional} />} footer>
+    <Screen mist top={<Top professional={professional} />} footer>
       <div class="stack" data-testid="form-link-done">
         <Seal />
         <Title>{t('cl10.done.title')}</Title>

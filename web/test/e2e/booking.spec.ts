@@ -24,7 +24,7 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
       // 60 minutes of facial plus 15 of eyebrow tint, for two people one after the other.
       // Each person gets the service; the add-on is booked once for the visit (server rules.ts).
       durationMinutes: 135,
-      client: { name: DEFAULTS.name, phone: '+5511987654321' },
+      client: { name: DEFAULTS.name, phone: '+5511912345678' },
     });
     expect(new Date(booking?.startsAt ?? '').toISOString()).toBe(startsAt);
   });
@@ -79,8 +79,8 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
     await chooseSlot(page);
     await expect(page.getByTestId('name')).toBeVisible();
     await page.getByTestId('name').fill('Helena Duarte');
-    await page.getByTestId('phone').fill('11 98765 4321');
-    await page.getByTestId('confirm-phone').fill('11 99999 9999');
+    await page.getByTestId('phone').fill('11 91234 5678');
+    await page.getByTestId('confirm-phone').fill('11 96123 4567');
     await page.getByTestId('email').fill('helena@example.com');
     await page.getByTestId('confirm-email').fill('wrong@example.com');
     await page.getByTestId('send-code').click();
@@ -90,7 +90,7 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
     expect(await alerts.count()).toBeGreaterThanOrEqual(2);
 
     // Fix mismatches
-    await page.getByTestId('confirm-phone').fill('11 98765 4321');
+    await page.getByTestId('confirm-phone').fill('11 91234 5678');
     await page.getByTestId('confirm-email').fill('helena@example.com');
     await page.getByTestId('send-code').click();
 
@@ -132,7 +132,7 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
     const chosen = ((await slots.first().getAttribute('data-testid')) ?? '').replace('slot-', '');
     await slots.first().click();
     // Another client books exactly that time while this one is still on the page.
-    await mock.seed({ slug, startsInMinutes: (Date.parse(chosen) - Date.now()) / 60_000, serviceId: 'brazilian', name: 'Someone Else', phone: '+5511900000123' });
+    await mock.seed({ slug, startsInMinutes: (Date.parse(chosen) - Date.now()) / 60_000, serviceId: 'brazilian', name: 'Someone Else', phone: '+555532211234' });
     await page.getByTestId('continue').click();
     await expect(page.getByTestId('slot-taken')).toBeVisible();
     // The page is still on the time step and the taken time is gone from the list.
@@ -145,11 +145,11 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
     await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
     await page.getByTestId('waitlist-open').click();
     await page.getByTestId('wait-name').fill('Helena Duarte');
-    await page.getByTestId('wait-phone').fill('11 98765 4321');
+    await page.getByTestId('wait-phone').fill('11 91234 5678');
     await page.getByTestId('wait-submit').click();
     await expect(page.getByTestId('waitlist-done')).toBeVisible();
     const [entry] = await mock.waitlist(slug);
-    expect(entry).toMatchObject({ slug, name: 'Helena Duarte', phone: '+5511987654321', serviceId: 'brazilian' });
+    expect(entry).toMatchObject({ slug, name: 'Helena Duarte', phone: '+5511912345678', serviceId: 'brazilian' });
     expect(entry?.['dayFrom']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(entry?.['dayTo']).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
@@ -243,7 +243,7 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
   });
 
   test('a client past the no-show limit with "approve new bookings" waits for approval, without being called new or told a count', async ({ page, slugFor }) => {
-    await bookUntilResult(page, slugFor('maria-noshow'), { phone: '11 90000 0001' });
+    await bookUntilResult(page, slugFor('maria-noshow'), { phone: '11 96123 4567' });
     // JOURNEY-06: API.md 5.8 `approval: "personal"`: she is a returning client, so not "every new client ... book freely".
     const reason = page.getByTestId('review-reason');
     await expect(reason).toHaveText('Maria confirms this booking personally. It usually takes a few hours.');
@@ -254,7 +254,7 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     const slug = slugFor('maria-noshow');
     await chooseService(page, slug);
     await chooseSlot(page);
-    await fillYou(page, { phone: '11 90000 0002' });
+    await fillYou(page, { phone: '11 3123 4567' });
     await verify(page);
     await confirmFirstVisit(page);
     await expect(page.getByTestId('blocked-text')).toBeVisible();
@@ -268,7 +268,7 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     const slug = slugFor('maria-noshow');
     await chooseService(page, slug);
     await chooseSlot(page);
-    await fillYou(page, { phone: '11 90000 0003' });
+    await fillYou(page, { phone: '55 99123 4567' });
     await verify(page);
     await confirmFirstVisit(page);
     await expect(page.getByTestId('blocked-text')).toBeVisible();
@@ -282,7 +282,7 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page.getByTestId('paused')).toBeVisible();
     await expect(page.getByTestId('book')).toHaveCount(0);
     await expect(page.getByTestId('message-pro')).toBeVisible();
-    await expect(page.getByTestId('message-pro')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511987654321\?text=/);
+    await expect(page.getByTestId('message-pro')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511912345678\?text=/);
     await expect(page.getByTestId('no-number')).toHaveCount(0);
   });
 

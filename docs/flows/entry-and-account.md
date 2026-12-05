@@ -75,11 +75,11 @@ Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she
 | Where do you see clients?: Country, My place / Home visits / Both, address search, area | draft → booking setup on Go to Home | yes | 🔧 ONB-1 | All optional; Continue always works (D115) |
 | Back on About | asks "Use another Apple ID?" / "Use another phone number?", then signs out | yes | 🔧 178b8f0 | ENTRY-07 |
 | Profession | draft; tags, words and record fields follow it | yes | ✅ | 🔧 w5-ts6: turning one off that drops its service picks says so, with Undo (E07) |
-| Services: first service, duration, price (optional), extras, Add your own | draft | yes | ✅ | No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) · 🔧 w5-ts6: removing her own service (one tap) is a toast with Undo (E10); a refused service keeps the sheet open with a problem toast (E09) |
+| Services: six suggestions per profession for her country, the pencil (name, time, price), Add your own | draft | yes | ✅ | 🔧 w8: another country changes only untouched suggestions; says so once, or names the picks it does not offer. No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) · 🔧 w5-ts6: removing her own service (inside its sheet since w8) is a toast with Undo (E10); a refused service keeps the sheet open with a problem toast (E09) |
 | Ready: readiness checklist (link checked live, where, services, suggested hours, WhatsApp) | each row back to its step; link → Change sheet | yes | 🔧 ONB-1, w5-left | Same list as Booking page (D115); Required / Optional / Check chips until a row is done |
 | Ready: Import clients | removed (owner: no import before she knows the app, D42) | - | 🔧 ONB-1 | Import stays in Clients |
 | Ready: Go to Home | saves the workspace → App (Home) | yes | ✅ | Error inline: "We could not save your workspace..." with the button still there · 🔧 w5-ts6: also a problem toast with Try again (E11); a WhatsApp number or address that did not reach Booking page is a toast on Home with Open (it was swallowed); Ready announces its title to VoiceOver |
-| Ready: Back | Your first service | yes | 🔧 178b8f0 | ENTRY-07 |
+| Ready: Back | Your services | yes | 🔧 178b8f0 | ENTRY-07 |
 States: saving (button busy), save error inline (`onb.ready.saveError`); catalog missing → Storage unavailable.
 Friction: none in the steps. The setup never asks for the WhatsApp for clients (D62-1 wants it in Business setup;
 w3-settings slice) nor offers notifications (ENTRY-02).
@@ -149,7 +149,7 @@ The paywall as a flow (D42, D61): every way a client is created meets the same g
 | Import (4.6) | the first rows up to 10 are imported; "Import the other N" behind the paywall | yes: a plan closes the paywall and the rest is imported by itself (d939ba0) | ✅ | |
 | Online booking from a new phone | the server holds it "waiting for approval" (flag `holdNewClients`); Approve opens the paywall | yes: approved by itself once a plan is active | 🔧 42b0ed0 | Known limit (D61): bookings before her iPhone synced the 10th are confirmed |
 | Known client (same phone) | never held, never counted | n/a | ✅ | D42 (3) |
-| Plan screen | Continue with <period>, Restore, Manage, legal | yes | ✅ | "x of 10 free registrations used" under No plan yet and on the More row (SET-07, d939ba0) |
+| Plan screen | Get Pro, Restore, Manage, legal; the welcome after a purchase | yes | ✅ 🔧 D178 | Her count as the status line ("9 of 10 free registrations left") and on the More row (SET-07, d939ba0) |
 States: checking / none / active (renews or ends on) / grace ("Payment problem") / payment failed (billing retry: Update payment, no purchase) / refunded (the plans again); pending (Ask to Buy) kept across the screen and a relaunch for a day, and failed notices (🔧 9461b028).
 Refund while the paywall is open, billing retry with and without grace, and Ask to Buy approved and declined are
 traced against Xcode's local store (`StoreKitSubscriptionProviderTests`, QA-01, w5-qa1): the plan state follows the
@@ -193,7 +193,7 @@ Purpose: everything in her account in one file, made on the iPhone.
 Next step shown: Prepare my export → Save or share - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Clients / Appointments / Treatment records (fixed) | clients.csv, appointments.csv, records.csv, summary.pdf, plus health_forms, consents, patch_tests, reactions, services, products, credentials, messages | yes | 🔧 e5f0d567 | PRIV-04 |
+| Clients / Appointments / Treatment records (fixed) | clients.csv, appointments.csv, records.csv, summary.pdf, plus record_fields, remembered, client_fields, client_field_changes, health_forms, consents, patch_tests, reactions, services, products, credentials, messages | yes | 🔧 e5f0d567 | PRIV-04 |
 | Photos switch | photos in folders per client | yes | ✅ | |
 | Prepare my export | ZIP in a protected temp file | yes | ✅ | |
 | Save or share / Start over | share sheet / discard | yes | ✅ | Deleted when the screen leaves |

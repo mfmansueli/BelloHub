@@ -5,34 +5,32 @@
 
 import SwiftUI
 
-/// An appointment as a row of a list: its time, the client and the service on the wash of its status. Used where the
-/// timeline cannot hold readable text (the day and the week at accessibility text sizes). One link, one VoiceOver
-/// element, with the same menu as a block on the timeline, and the same "Remember" mark.
+/// An appointment as a moment of a line (D166), as Home's rest of today: its time, the dot of the agenda, the client,
+/// the service, and a chip only when something is not normal (not confirmed, at the client's, something to remember).
+/// Used where the timeline cannot hold readable text (the day and the week at accessibility text sizes). One link, one
+/// VoiceOver element, with the same menu as a block on the timeline.
 struct VisitListRow: View {
     let appointment: Appointment
     let clientName: String
     let text: CalendarVisitText
     /// What she wrote to remember for this visit (`VisitRemindersReader`).
     var reminder: String?
+    /// The last of its day: the line ends.
+    var isLast = false
     let onReschedule: () -> Void
     let onCancel: () -> Void
 
     var body: some View {
-        let style = CalendarVisitStyle.style(for: appointment.status)
         NavigationLink(value: AgendaRoute.appointment(id: appointment.id)) {
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: text.span(appointment)).font(Typography.footnoteStrong)
-                Text(verbatim: clientName).font(Typography.bodyStrong)
-                Text(verbatim: appointment.serviceName).font(Typography.meta)
-                if appointment.isHomeVisit { HomeVisitChip().padding(.top, Spacing.xxs) }
-                if reminder != nil { RememberChip().padding(.top, Spacing.xxs) }
+            AgendaMoment(
+                start: appointment.startsAt, span: text.span(appointment),
+                dot: appointment.status.holdsTime ? .area(.agenda) : .quiet, isLast: isLast,
+                formatters: text.formatters
+            ) {
+                words
             }
-            .foregroundStyle(style.foreground)
-            .padding(Spacing.md)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-            .background(style.background, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityLabel(Text(verbatim: text.accessibilityLabel(
             withAttentionFor: appointment, clientName: clientName, reminder: reminder
         )))
@@ -47,5 +45,22 @@ struct VisitListRow: View {
                     .accessibilityIdentifier("calendar.visit.menu.cancel")
             }
         }
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: Spacing.xxs) {
+            Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+            Text(verbatim: appointment.serviceName).font(Typography.meta).foregroundStyle(Palette.ink2)
+            if appointment.status != .confirmed || appointment.isHomeVisit || reminder != nil {
+                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.xs, wrapsLongChildren: true) {
+                    if appointment.status != .confirmed { AppointmentStatusChip(status: appointment.status) }
+                    if appointment.isHomeVisit { HomeVisitChip() }
+                    if reminder != nil { RememberChip() }
+                }
+                .padding(.top, Spacing.xxs)
+            }
+        }
+        .multilineTextAlignment(.leading)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

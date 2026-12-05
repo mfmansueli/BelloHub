@@ -93,9 +93,12 @@ enum LabelSweep {
     /// and isolate marks aside). WCAG 2.5.3 asks for "contains"; "starts with" is only its advice, and the composed
     /// labels say the client's name first on purpose (a visit block: "Julia Mendes, Deep Cleansing, 10:30"). Texts
     /// under four characters are left out: initials on an avatar ("MS") and day numbers are spelled out on purpose.
+    /// So are texts with no letter: a count drawn in digits ("0/13") is read in words ("0 of 13 filled").
     static func containsVisibleText(_ element: AuditedElement) -> Bool {
         guard [.button, .link].contains(element.type) else { return true }
-        guard let visible = element.childTexts.map(normalized).first(where: { $0.count >= 4 }) else { return true }
+        guard let visible = element.childTexts.map(normalized).first(where: { text in
+            text.count >= 4 && text.contains(where: \.isLetter)
+        }) else { return true }
         return normalized(element.label).contains(visible)
     }
 

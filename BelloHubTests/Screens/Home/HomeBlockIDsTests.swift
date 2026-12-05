@@ -22,41 +22,36 @@ struct HomeBlockIDsTests {
         )
     }
 
-    private let noPending = HomePending(items: [])
-    private let noReachOut = HomeReachOut(count: 0, preview: [])
+    private let nothing = HomeToSort(lines: [])
 
     @Test("A clear day is one block")
     func clearDay() {
-        let ids = HomeBlockIDs.make(digest: digest([], clients: []), pending: noPending, reachOut: noReachOut)
-
-        #expect(ids == ["empty"])
+        #expect(HomeBlockIDs.make(digest: digest([], clients: []), toSort: nothing) == ["empty"])
     }
 
-    @Test("The next visit leads, then the lines of Today, the rest of today and the people to reach out to")
+    @Test("The next visit leads, then the rest of today, the lines to sort out and the offer")
     func order() {
         let ana = makeClient(name: "Ana Costa")
         let first = makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 13:00"))
         let second = makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 15:00"))
-        let pending = HomePending(items: [.reminders(count: 2)])
-        let reach = HomeReachOut(count: 1, preview: [FollowUpQueue.Row(client: ana, items: [])])
 
         let ids = HomeBlockIDs.make(
-            digest: digest([second, first], clients: [ana]), pending: pending, reachOut: reach
+            digest: digest([second, first], clients: [ana]),
+            toSort: HomeToSort(lines: [.reminders(count: 2), .followUps(count: 1)]), offer: .notifications
         )
 
         #expect(ids == [
-            "next.\(first.id.uuidString)", "today.reminders", "rest.\(second.id.uuidString)",
-            "reachOut.\(ana.id.uuidString)"
+            "next.\(first.id.uuidString)", "rest.\(second.id.uuidString)", "toSort.reminders", "toSort.followUps",
+            "notifications"
         ])
     }
 
-    @Test("The card that puts her page online comes first while it shows")
-    func pageOfferLeads() {
-        let ids = HomeBlockIDs.make(
-            digest: digest([], clients: []), pending: noPending, reachOut: noReachOut, showsPageOffer: true
-        )
-
-        #expect(ids == ["pageOffline", "empty"])
+    @Test("The offer of her page is a notice above the day, so it is not one of the day's blocks (IN-10)")
+    func pageOfferIsANotice() {
+        for step in [HomePageOffer.Step.goOnline, .working, .failed] {
+            let ids = HomeBlockIDs.make(digest: digest([], clients: []), toSort: nothing, offer: .page(step))
+            #expect(ids == ["empty"])
+        }
     }
 
     @Test("A cancelled visit leaves the list, so exactly that identity is removed")
@@ -64,14 +59,10 @@ struct HomeBlockIDsTests {
         let ana = makeClient(name: "Ana Costa")
         let first = makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 13:00"))
         let second = makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 15:00"))
-        let before = HomeBlockIDs.make(
-            digest: digest([first, second], clients: [ana]), pending: noPending, reachOut: noReachOut
-        )
+        let before = HomeBlockIDs.make(digest: digest([first, second], clients: [ana]), toSort: nothing)
         var cancelled = second
         cancelled.status = .cancelled
-        let after = HomeBlockIDs.make(
-            digest: digest([first, cancelled], clients: [ana]), pending: noPending, reachOut: noReachOut
-        )
+        let after = HomeBlockIDs.make(digest: digest([first, cancelled], clients: [ana]), toSort: nothing)
 
         let change = MotionChange.rowChange(from: before, to: after)
 
@@ -80,24 +71,24 @@ struct HomeBlockIDsTests {
 
     // MARK: - Caps (D110)
 
-    @Test("A capped card shows its first rows and adds See all only when rows are left out")
+    @Test("A capped list shows its first rows and adds See all only when rows are left out")
     func capping() {
         #expect(HomeBlockIDs.shown([1, 2, 3, 4, 5], limit: 3) == [1, 2, 3])
         #expect(HomeBlockIDs.shown([1, 2], limit: 3) == [1, 2])
         #expect(!HomeBlockIDs.showsSeeAll(count: 3, limit: 3))
         #expect(HomeBlockIDs.showsSeeAll(count: 4, limit: 3))
-        #expect(HomeBlockIDs.pendingShown == 3 && HomeBlockIDs.restShown == 3)
+        #expect(HomeToSort.shown == 3 && HomeBlockIDs.restShown == 3)
     }
 
-    @Test("Today lists three pending lines, then See all")
-    func pendingCapped() {
-        let pending = HomePending(items: [
-            .bookingRequests(count: 1), .waitlist(count: 2), .reminders(count: 3), .unfinishedVisits(count: 1)
+    @Test("Three lines to sort out are on Home")
+    func linesCapped() {
+        let toSort = HomeToSort(lines: [
+            .requests(count: 1), .waitlist(count: 2), .reminders(count: 3), .followUps(count: 1)
         ])
 
-        let ids = HomeBlockIDs.make(digest: digest([], clients: []), pending: pending, reachOut: noReachOut)
+        let ids = HomeBlockIDs.make(digest: digest([], clients: []), toSort: toSort)
 
-        #expect(ids == ["empty", "today.bookingRequests", "today.waitlist", "today.reminders", "today.seeAll"])
+        #expect(ids == ["empty", "toSort.requests", "toSort.waitlist", "toSort.reminders"])
     }
 
     @Test("The rest of today lists three visits, then See all")
@@ -106,7 +97,7 @@ struct HomeBlockIDsTests {
         let hours = ["13:00", "14:00", "15:00", "16:00", "17:00"]
         let visits = hours.map { makeVisit(clientID: ana.id, start: TestClock.date("2026-10-01 \($0)")) }
 
-        let ids = HomeBlockIDs.make(digest: digest(visits, clients: [ana]), pending: noPending, reachOut: noReachOut)
+        let ids = HomeBlockIDs.make(digest: digest(visits, clients: [ana]), toSort: nothing)
 
         let rest = ids.filter { $0.hasPrefix("rest.") }
         #expect(rest.count == HomeBlockIDs.restShown + 1)

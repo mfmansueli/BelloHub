@@ -5,25 +5,33 @@
 
 import SwiftUI
 
-/// One of her forms in the library: its name, "5 questions · with points" and, once clients answered it, the count
-/// of responses as a badge under the title (ListRowContent keeps every word whole).
+/// One of her forms in the library: its questions, the answers received when they were counted, and what waits for
+/// her.
 struct FormLibraryRow: View {
     let form: CustomForm
-    let responses: Int
+    /// Nil when unknown: the row then says nothing about answers.
+    let responses: Int?
+    var toSee = 0
+    /// Her plan ended: the row says she can only read it.
+    var isReadOnly = false
     @Environment(\.locale) private var locale
 
     var body: some View {
         ListRowContent(title: Text(verbatim: form.title), accessories: [.chevron]) {
-            IconTile(icon: .document, tint: .peach)
+            IconTile(icon: .document, area: .forms)
         } details: {
-            Text(verbatim: FormsWording.formSummary(form, locale: locale))
+            Text(verbatim: FormsWording.librarySummary(form, responses: responses, locale: locale))
         } badges: {
-            if responses > 0 {
-                LabelBadge(text: Text(FormsWording.responses(responses)), tint: .neutral)
+            if toSee > 0 {
+                StatusChip(text: Text(FormsWording.toSee(toSee)), style: StatusPalette.pending)
+            }
+            if isReadOnly {
+                LabelBadge(text: Text("forms.pro.badge"), isQuiet: true, icon: .lock)
+                LabelBadge(text: Text("forms.row.readOnly"), isQuiet: true)
             }
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
+        .padding(.vertical, Spacing.row)
         .frame(minHeight: 64)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)

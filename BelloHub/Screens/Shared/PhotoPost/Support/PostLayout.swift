@@ -87,7 +87,9 @@ struct PostLayout: Equatable {
         case .sideBySide, .dark:
             return grid(area, rows: [2]).prefix(photoCount).enumerated().map { Slot(photo: $0, frame: $1, clip: $1) }
         case .story:
-            return grid(area, rows: [1, 1]).enumerated().map { Slot(photo: $0, frame: $1, clip: $1) }
+            // Stacked only where the picture is tall: in Square and Feed two wide strips cut most of each photo.
+            return grid(area, rows: format == .story ? [1, 1] : [2])
+                .enumerated().map { Slot(photo: $0, frame: $1, clip: $1) }
         case .carousel:
             return [Slot(photo: page, frame: area, clip: area)]
         case .split:
@@ -102,11 +104,15 @@ struct PostLayout: Equatable {
         }
     }
 
-    /// Two by two; three photos stack in a story and end with a wide last one elsewhere, so none becomes a sliver.
+    /// Two by two. Three photos stack in a story, stand side by side in a square (a wide last one showed a quarter of
+    /// its photo there, D143p) and end with a wide last one in the feed.
     private static func progressRows(_ count: Int, format: PostFormat) -> [Int] {
-        switch count {
-        case 2: format == .story ? [1, 1] : [2]
-        case 3: format == .story ? [1, 1, 1] : [2, 1]
+        switch (count, format) {
+        case (2, .story): [1, 1]
+        case (2, _): [2]
+        case (3, .story): [1, 1, 1]
+        case (3, .square): [3]
+        case (3, .feed): [2, 1]
         default: [2, 2]
         }
     }

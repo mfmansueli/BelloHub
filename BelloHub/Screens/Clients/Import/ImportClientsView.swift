@@ -68,7 +68,7 @@ struct ImportClientsView: View {
         }
         let services = ImportDependencies.make()
         viewModel = ImportClientsViewModel(
-            registrar: registration, region: region, regions: regions,
+            registrar: registration, region: region,
             contacts: services.contacts, files: services.files, settings: services.settings
         )
     }

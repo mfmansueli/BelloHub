@@ -6,62 +6,7 @@
    "id": "esthetician",
    "name": "एस्थेटीशियन",
    "plural": "एस्थेटीशियन",
-   "services": [
-    {
-     "key": "esthetician.glow",
-     "name": "ग्लो फ़ेशियल",
-     "category": "फ़ेशियल",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.deep",
-     "name": "डीप क्लींज़िंग",
-     "category": "फ़ेशियल",
-     "minutes": 75,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "esthetician.hydra",
-     "name": "हाइड्रेटिंग फ़ेशियल",
-     "category": "फ़ेशियल",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.acne",
-     "name": "एक्ने ट्रीटमेंट",
-     "category": "फ़ेशियल",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.peel",
-     "name": "केमिकल पील",
-     "category": "फ़ेशियल",
-     "minutes": 45,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "esthetician.needle",
-     "name": "माइक्रोनीडलिंग",
-     "category": "फ़ेशियल",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "फ़ेशियल",
    "tags": [
     {
      "key": "esthetician.vip",
@@ -265,62 +210,7 @@
    "id": "hair",
    "name": "हेयर स्टाइलिस्ट",
    "plural": "हेयर स्टाइलिस्ट",
-   "services": [
-    {
-     "key": "hair.cut",
-     "name": "हेयरकट",
-     "category": "बाल",
-     "minutes": 45,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "hair.color",
-     "name": "हेयर कलर",
-     "category": "बाल",
-     "minutes": 120,
-     "followUpWeeks": 8,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "hair.highlights",
-     "name": "हाइलाइट्स",
-     "category": "बाल",
-     "minutes": 180,
-     "followUpWeeks": 10,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "hair.treatment",
-     "name": "हेयर ट्रीटमेंट",
-     "category": "बाल",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.blowdry",
-     "name": "ब्लो-ड्राई",
-     "category": "बाल",
-     "minutes": 40,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "hair.styling",
-     "name": "हेयर स्टाइलिंग",
-     "category": "बाल",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "बाल",
    "tags": [
     {
      "key": "hair.vip",
@@ -542,62 +432,7 @@
    "id": "lash",
    "name": "लैश आर्टिस्ट",
    "plural": "लैश आर्टिस्ट",
-   "services": [
-    {
-     "key": "lash.classic",
-     "name": "क्लासिक लैश एक्सटेंशन",
-     "category": "पलकें",
-     "minutes": 120,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.hybrid",
-     "name": "हाइब्रिड लैश एक्सटेंशन",
-     "category": "पलकें",
-     "minutes": 135,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.volume",
-     "name": "वॉल्यूम लैश एक्सटेंशन",
-     "category": "पलकें",
-     "minutes": 150,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.lift",
-     "name": "लैश लिफ़्ट",
-     "category": "पलकें",
-     "minutes": 60,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "lash.refill",
-     "name": "रिफ़िल",
-     "category": "पलकें",
-     "minutes": 75,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "lash.removal",
-     "name": "लैश हटवाना",
-     "category": "पलकें",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "पलकें",
    "tags": [
     {
      "key": "lash.vip",
@@ -809,62 +644,7 @@
    "id": "nail",
    "name": "नेल आर्टिस्ट",
    "plural": "नेल आर्टिस्ट",
-   "services": [
-    {
-     "key": "nail.manicure",
-     "name": "मैनीक्योर",
-     "category": "नाखून",
-     "minutes": 45,
-     "followUpWeeks": 2,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.pedicure",
-     "name": "पेडिक्योर",
-     "category": "नाखून",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "nail.gel",
-     "name": "जेल पॉलिश",
-     "category": "नाखून",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "nail.extension",
-     "name": "नेल एक्सटेंशन",
-     "category": "नाखून",
-     "minutes": 90,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.art",
-     "name": "नेल आर्ट",
-     "category": "नाखून",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "nail.removal",
-     "name": "पॉलिश हटवाना",
-     "category": "नाखून",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "नाखून",
    "tags": [
     {
      "key": "nail.vip",
@@ -1051,62 +831,7 @@
    "id": "makeup",
    "name": "मेकअप आर्टिस्ट",
    "plural": "मेकअप आर्टिस्ट",
-   "services": [
-    {
-     "key": "makeup.social",
-     "name": "सोशल मेकअप",
-     "category": "मेकअप",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.bridal",
-     "name": "ब्राइडल मेकअप",
-     "category": "मेकअप",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "makeup.event",
-     "name": "इवेंट मेकअप",
-     "category": "मेकअप",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.editorial",
-     "name": "एडिटोरियल मेकअप",
-     "category": "मेकअप",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.trial",
-     "name": "ट्रायल मेकअप",
-     "category": "मेकअप",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "makeup.lesson",
-     "name": "मेकअप क्लास",
-     "category": "मेकअप",
-     "minutes": 90,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "मेकअप",
    "tags": [
     {
      "key": "makeup.vip",
@@ -1290,62 +1015,7 @@
    "id": "tattoo",
    "name": "टैटू / PMU",
    "plural": "टैटू और PMU आर्टिस्ट",
-   "services": [
-    {
-     "key": "tattoo.brows",
-     "name": "माइक्रोब्लेडिंग",
-     "category": "टैटू और PMU",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.ombre",
-     "name": "ओम्ब्रे आइब्रो",
-     "category": "टैटू और PMU",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.lips",
-     "name": "लिप ब्लश",
-     "category": "टैटू और PMU",
-     "minutes": 120,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.eyeliner",
-     "name": "आईलाइनर",
-     "category": "टैटू और PMU",
-     "minutes": 90,
-     "followUpWeeks": 6,
-     "selected": false,
-     "photos": true
-    },
-    {
-     "key": "tattoo.touchup",
-     "name": "टच-अप",
-     "category": "टैटू और PMU",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": true
-    },
-    {
-     "key": "tattoo.small",
-     "name": "छोटा टैटू",
-     "category": "टैटू और PMU",
-     "minutes": 120,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": true
-    }
-   ],
+   "serviceCategory": "टैटू और PMU",
    "tags": [
     {
      "key": "tattoo.vip",
@@ -1554,62 +1224,7 @@
    "id": "barber",
    "name": "बार्बर",
    "plural": "बार्बर",
-   "services": [
-    {
-     "key": "barber.cut",
-     "name": "हेयरकट",
-     "category": "बार्बर",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.beard",
-     "name": "दाढ़ी ट्रिम",
-     "category": "बार्बर",
-     "minutes": 30,
-     "followUpWeeks": 3,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "barber.combo",
-     "name": "हेयरकट और दाढ़ी",
-     "category": "बार्बर",
-     "minutes": 60,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.fade",
-     "name": "फ़ेड",
-     "category": "बार्बर",
-     "minutes": 40,
-     "followUpWeeks": 3,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.shave",
-     "name": "गर्म तौलिये से शेव",
-     "category": "बार्बर",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "barber.kids",
-     "name": "बच्चों का हेयरकट",
-     "category": "बार्बर",
-     "minutes": 25,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "बार्बर",
    "tags": [
     {
      "key": "barber.vip",
@@ -1796,62 +1411,7 @@
    "id": "massage",
    "name": "मसाज / वेलनेस",
    "plural": "मसाज और वेलनेस थेरेपिस्ट",
-   "services": [
-    {
-     "key": "massage.relax",
-     "name": "रिलैक्सिंग मसाज",
-     "category": "मसाज",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.deep",
-     "name": "डीप टिशू मसाज",
-     "category": "मसाज",
-     "minutes": 60,
-     "followUpWeeks": 4,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "massage.lymph",
-     "name": "लिम्फैटिक ड्रेनेज",
-     "category": "मसाज",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.hotstone",
-     "name": "हॉट स्टोन मसाज",
-     "category": "मसाज",
-     "minutes": 75,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.reflex",
-     "name": "फ़ुट रिफ़्लेक्सोलॉजी",
-     "category": "मसाज",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    },
-    {
-     "key": "massage.sports",
-     "name": "स्पोर्ट्स मसाज",
-     "category": "मसाज",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "मसाज",
    "tags": [
     {
      "key": "massage.vip",
@@ -2058,35 +1618,7 @@
    "id": "other",
    "name": "अन्य",
    "plural": "प्रोफ़ेशनल",
-   "services": [
-    {
-     "key": "other.consult",
-     "name": "परामर्श",
-     "category": "सेवाएँ",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.session",
-     "name": "सेशन",
-     "category": "सेवाएँ",
-     "minutes": 60,
-     "followUpWeeks": null,
-     "selected": true,
-     "photos": false
-    },
-    {
-     "key": "other.followup",
-     "name": "फ़ॉलो-अप",
-     "category": "सेवाएँ",
-     "minutes": 30,
-     "followUpWeeks": null,
-     "selected": false,
-     "photos": false
-    }
-   ],
+   "serviceCategory": "सेवाएँ",
    "tags": [
     {
      "key": "other.vip",

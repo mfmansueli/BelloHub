@@ -18,14 +18,19 @@ struct QuickReplyValues: Equatable, Sendable {
     /// `BusinessLocationFormat.messageBlock`: a few lines ending with a map link; nil or empty when she has no address,
     /// and then `{address}` disappears instead of staying as written.
     var address: String?
-    /// The business name (or professional display name) for the farewell sign-off.
+    /// `ProfessionalProfile.publicName`: the business name, or hers, for the farewell sign-off. Every message and every
+    /// preview fills it; nil or empty and `{business}` disappears with its line instead of staying as written.
     var business: String?
     /// The service's standard aftercare text; nil or empty and `{aftercare}` disappears with its line.
     var aftercare: String?
+    /// `{date}` said relative to the day the message goes ("today", "tomorrow, Friday"), written at send time by the
+    /// send queue so it is always right; nil writes the visit's own date.
+    var dateText: String?
 
     init(
         name: String? = nil, service: String? = nil, startsAt: Date? = nil, link: String? = nil,
-        address: String? = nil, business: String? = nil, aftercare: String? = nil
+        address: String? = nil, business: String? = nil, aftercare: String? = nil,
+        dateText: String? = nil
     ) {
         self.name = name
         self.service = service
@@ -34,5 +39,6 @@ struct QuickReplyValues: Equatable, Sendable {
         self.address = address
         self.business = business
         self.aftercare = aftercare
+        self.dateText = dateText
     }
 }

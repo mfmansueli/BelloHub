@@ -81,7 +81,7 @@ struct RootViewModelTests {
     func resumedSetupWithDataNeedsRestore() async throws {
         let rig = makeRig(seed: nil)
         defer { rig.cleanUp() }
-        _ = await rig.repository.save(makeClient())
+        _ = try await rig.repository.save(makeClient())
 
         await rig.model.start()
 
@@ -131,7 +131,7 @@ struct RootViewModelTests {
         let rig = makeRig(userID: "fake-apple-user")
         defer { rig.cleanUp() }
         rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
-        _ = await rig.repository.save(makeClient())
+        _ = try await rig.repository.save(makeClient())
         await rig.model.start()
         #expect(rig.model.stage == .locked)
 

@@ -47,6 +47,17 @@ struct ClientFieldRowsTests {
         #expect(rows.first?.setting == nil)
     }
 
+    @Test("An answer whose field is switched off stays readable, knows its field and is not important any more (8P)")
+    func switchedOffAnswerStays() {
+        let template = makeTemplate([makeSetting("skin", name: "Skin type", isOn: false, important: true)])
+        let client = Client(name: "Ana", createdAt: TestClock.now, fieldEntries: [makeEntry("skin", "Mixed")])
+        let rows = ClientFieldRows.rows(client: client, template: template, professions: [profession])
+        #expect(rows.map(\.name) == ["Skin type"])
+        #expect(rows.first?.entry?.value == "Mixed")
+        #expect(rows.first?.setting == nil && rows.first?.switchedOff?.key == "skin")
+        #expect(ImportantClientFields.entries(client: client, template: template, professions: [profession]).isEmpty)
+    }
+
     @Test("Importante saber has only her marked fields with an answer")
     func important() {
         let template = makeTemplate([
@@ -55,7 +66,7 @@ struct ClientFieldRowsTests {
         ])
         let client = Client(name: "Ana", createdAt: TestClock.now,
                             fieldEntries: [makeEntry("a", "Yes"), makeEntry("b", " "), makeEntry("c", "x")])
-        let important = ClientFieldRows.important(client: client, template: template, professions: [profession])
+        let important = ImportantClientFields.entries(client: client, template: template, professions: [profession])
         #expect(important.map(\.label) == ["Marked"])
     }
 

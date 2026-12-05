@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// A row with a title, an optional line under it and the system switch. The switch is the native one, tinted sage,
-/// so VoiceOver, Switch Control and Dynamic Type all behave as in Settings.
+/// A row with a title, an optional line under it and the system switch. One native `Toggle` whose label is the words,
+/// tinted sage, so VoiceOver, Switch Control and the audits meet one switch for the whole row, named by what it shows.
 struct ToggleRow: View {
     let title: String
     var subtitle: String?
@@ -17,9 +17,9 @@ struct ToggleRow: View {
     var spokenTitle: String?
     /// The same for the line under it (the patch-test hours on the service form, AUD-2).
     var spokenSubtitle: String?
-    /// A sage tile before the words, as in a settings list (the booking page switch, the Apple Calendar switch). Hidden
-    /// at the accessibility sizes, where the words need the width more than a decoration does.
-    var icon: Icon?
+    /// The tile before the words, in its area's color, as in a settings list (the Apple Calendar switch). Hidden at the
+    /// accessibility sizes, where the words need the width more than a decoration does.
+    var tile: IconTile?
     /// False when the row sits in a card or a stack that already pads its content, so the words line up with what is
     /// above and under them instead of starting a second inset in.
     var insetsContent = true
@@ -27,39 +27,19 @@ struct ToggleRow: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        arranged
+        Toggle(isOn: $isOn) { label }
+            .toggleStyle(Arrangement(stacked: dynamicTypeSize.isAccessibilitySize))
             .tint(Palette.sage)
-        .padding(.horizontal, insetsContent ? Spacing.md : 0)
-        .padding(.vertical, Spacing.sm)
-        .frame(minHeight: 52)
-        .accessibilityIdentifier(identifier ?? "")
+            .padding(.horizontal, insetsContent ? Spacing.md : 0)
+            .padding(.vertical, Spacing.sm)
+            .frame(minHeight: 52)
+            .accessibilityIdentifier(identifier ?? "")
     }
 
-    /// At the accessibility sizes the switch goes under the words, so a long title never breaks inside a word beside
-    /// it (D139m). VoiceOver, Switch Control and the audits meet one switch for the whole row, named by the words: with
-    /// the words as hidden texts beside an unlabeled switch, the audit measured them as clipped at AX5 although they
-    /// show whole (Audit 2026-12-01, the credentials switch).
-    @ViewBuilder
-    private var arranged: some View {
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                words
-                Toggle(isOn: $isOn) { EmptyView() }.labelsHidden()
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityRepresentation {
-                Toggle(isOn: $isOn) {
-                    Text(verbatim: [spokenTitle ?? title, spokenSubtitle ?? subtitle].compactMap { $0 }
-                        .joined(separator: ", "))
-                }
-            }
-        } else {
-            Toggle(isOn: $isOn) {
-                HStack(spacing: Spacing.row) {
-                    if let icon { IconTile(icon: icon, tint: .sage).accessibilityHidden(true) }
-                    words
-                }
-            }
+    private var label: some View {
+        HStack(spacing: Spacing.row) {
+            if let tile, !dynamicTypeSize.isAccessibilitySize { tile }
+            words
         }
     }
 
@@ -68,7 +48,7 @@ struct ToggleRow: View {
     private var words: some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             titleText
-                .font(isOn ? Typography.bodyStrong : Typography.body)
+                .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             if let subtitle {
@@ -86,5 +66,36 @@ struct ToggleRow: View {
     private func subtitleText(_ subtitle: String) -> Text {
         guard let spokenSubtitle else { return Text(verbatim: subtitle) }
         return Text(verbatim: subtitle).accessibilityLabel(Text(verbatim: spokenSubtitle))
+    }
+}
+
+extension ToggleRow {
+    /// Beside the switch at the standard sizes; at the accessibility sizes the switch goes under the words, so a long
+    /// title never breaks inside a word beside it (D139m). Only the arrangement changes with the text size, never the
+    /// views: the same words and the same switch grow in place.
+    ///
+    /// What did not work, each caught by an audit: swapping the switch with its words inside for a stack of the two
+    /// showed a new copy of the words when the text grew, read as text that does not scale (MoreAudit 2026-12-03, the
+    /// field sheet); words hidden beside a switch named by them had the words measured against the switch's own frame,
+    /// read as clipped (Audit 2026-12-01, credentials); an `accessibilityRepresentation` switch over the row reported a
+    /// frame that is not the row's, so every row read as clipped and taps at AX5 missed the switch (Audit 2026-12-04).
+    /// Here the element is the `Toggle` itself, framed by what it draws.
+    private struct Arrangement: ToggleStyle {
+        let stacked: Bool
+
+        func makeBody(configuration: Configuration) -> some View {
+            let layout = stacked
+                ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+                : AnyLayout(HStackLayout(spacing: Spacing.row))
+            layout {
+                configuration.label
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                // The system switch itself, not this style again.
+                Toggle(isOn: configuration.$isOn) { EmptyView() }
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+            }
+            .accessibilityElement(children: .combine)
+        }
     }
 }

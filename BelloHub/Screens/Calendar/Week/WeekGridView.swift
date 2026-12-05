@@ -90,7 +90,7 @@ struct WeekGridView: View {
                     .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityLabel(Text(verbatim: headingLabel(layout.day)))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHint(Text("calendar.week.dayHint"))

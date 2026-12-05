@@ -5,27 +5,35 @@
 
 import SwiftUI
 
-/// A link's status (D132, prototype `linkCreated`, `linkShared`): the form, the version and the client, the state,
-/// the address with Copy, its honest history (made, shared, waiting or answered), and Share / Share again. Cancel
-/// stops the link. Nothing says delivered or read: Bello Hub cannot know.
+/// A link's status (D132; D163, F4): who and which form, its honest history as a line (made, shared, waiting or
+/// answered), the message with its address, and the send button: the client's chat with the link, "Another way" for
+/// the other chat app or the share sheet (D179). Copying and turning it off are in the menu.
+/// Nothing says delivered or read: Bello Hub cannot know.
 struct FormLinkStatusView: View {
     @Bindable var viewModel: FormSendViewModel
-    let onCancelled: () -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(ProfileService.self) private var profile: ProfileService?
-    @State private var confirmsCancel = false
 
     var body: some View {
         if let link = viewModel.link {
             ScrollView {
-                VStack(alignment: .leading, spacing: Spacing.lg) {
+                StaggeredStack(spacing: Spacing.lg) {
                     header(link)
-                    if viewModel.linkState?.isOpen == true { addressCard }
-                    steps
-                    Text(footnote)
-                        .font(Typography.footnote).foregroundStyle(Palette.ink2)
-                        .accessibilityIdentifier("formLink.footnote")
+                    notice(link)
+                    // Not sent yet: the message is the next step. Sent: the line says what is waited for.
+                    if viewModel.linkState == .created { FormLinkMessageCard(viewModel: viewModel) }
+                    if viewModel.linkState == .expired { expired(link) }
+                    FormLinkStepsList(viewModel: viewModel, firstName: firstName)
+                    if viewModel.linkState?.isOpen == true, viewModel.linkState != .created {
+                        FormLinkMessageCard(viewModel: viewModel)
+                    }
+                    if let footnote {
+                        Text(footnote)
+                            .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                            .accessibilityIdentifier("formLink.footnote")
+                    }
                     if let message = viewModel.errorMessage {
                         StatusLine(text: Text(verbatim: message), icon: .alert, tone: .attention)
                             .accessibilityIdentifier("formLink.error")
@@ -35,7 +43,7 @@ struct FormLinkStatusView: View {
                 .padding(.vertical, Spacing.md)
             }
             .accessibilityIdentifier("formLink.status")
-            .safeAreaInset(edge: .bottom) { actions }
+            .safeAreaInset(edge: .bottom) { if viewModel.linkState != .expired { actions } }
         } else {
             // The link was cancelled on another iPhone, or the client's data deleted.
             EmptyState(icon: .link, title: "formLink.gone.title", message: "formLink.gone.message")
@@ -47,126 +55,114 @@ struct FormLinkStatusView: View {
     // MARK: - Sections
 
     private func header(_ link: FormLink) -> some View {
-        VStack(spacing: Spacing.sm) {
-            IconTile(icon: viewModel.linkState == .answered ? .checkCircle : .link, tint: .sage)
-            Text(viewModel.linkState?.label ?? "")
-                .font(Typography.title).foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("formLink.title")
-            Text(summary(link))
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-                .multilineTextAlignment(.center)
-                .accessibilityIdentifier("formLink.summary")
-            stateChip
-        }
-        .frame(maxWidth: .infinity)
-    }
-
-    @ViewBuilder
-    private var stateChip: some View {
-        switch viewModel.linkState {
-        case .answered?:
-            StatusChip(label: "formLink.chip.answered", style: StatusPalette.completed)
-                .accessibilityIdentifier("formLink.chip")
-        case .expired?:
-            StatusChip(label: "formLink.chip.expired", style: StatusPalette.attention)
-                .accessibilityIdentifier("formLink.chip")
-        case .created?, .shared?:
-            StatusChip(label: "formLink.chip.waiting", style: StatusPalette.pending)
-                .accessibilityIdentifier("formLink.chip")
-        case nil:
-            EmptyView()
-        }
-    }
-
-    /// The address in full (it is what she sends) and Copy. While the server answers, a quiet placeholder.
-    private var addressCard: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            HStack(spacing: Spacing.row) {
-                Group {
-                    if let address = viewModel.address {
-                        Text(verbatim: address.url.absoluteString)
-                            .font(Typography.callout)
-                            .monospaced()
-                            .foregroundStyle(Palette.ink)
-                            .textSelection(.enabled)
-                            .environment(\.layoutDirection, .leftToRight)
-                    } else if viewModel.isLoadingAddress {
-                        ProgressView().accessibilityLabel(Text("formLink.address.loading"))
-                    } else {
-                        Button { viewModel.loadAddress() } label: { Text("formLink.address.retry") }
-                            .buttonStyle(.belloLink)
-                            .accessibilityIdentifier("formLink.address.retry")
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Button { viewModel.copy() } label: { Text("formLink.copy") }
-                    .buttonStyle(.belloLink)
-                    .disabled(viewModel.address == nil)
-                    .accessibilityIdentifier("formLink.copyButton")
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.sm))
+            : AnyLayout(HStackLayout(spacing: Spacing.md))
+        return layout {
+            PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: link.clientID, size: 56)
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                if let name = viewModel.client?.name { WordFitTitle(text: name) }
+                Text(verbatim: FormLinkWords.title(of: link, locale: locale))
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("formLink.summary")
+                Text(headerTitle(link))
+                    .font(Typography.metaStrong).foregroundStyle(Palette.ink)
+                    .accessibilityIdentifier("formLink.title")
             }
-            .padding(Spacing.md)
-            .belloCard()
-            // .contain keeps Copy its own identifier: on a plain container the card's id would replace it.
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("formLink.address")
-            Text(individualNote)
-                .font(Typography.footnote).foregroundStyle(Palette.ink2)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
-    private var steps: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            ForEach(viewModel.steps) { step in
-                HStack(spacing: Spacing.row) {
-                    IconTile(icon: icon(of: step), tint: step.kind == .waiting ? .neutral : .sage)
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(title(of: step)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Text(detail(of: step)).font(Typography.meta).foregroundStyle(Palette.ink2)
-                    }
-                    Spacer(minLength: 0)
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier("formLink.step.\(step.id)")
-            }
-        }
+    /// The link ran out with no answer: what happened, and the one thing left to do.
+    private func expired(_ link: FormLink) -> some View {
+        let day = formatters.recentDate(link.expiresAt, now: viewModel.currentDate)
+        let name = firstName
+        return EmptyState(
+            icon: .link, title: Text("formLink.expired.title"),
+            message: Text(LocalizedStringResource(
+                "formLink.expired.message", defaultValue: "\(name) didn't answer by \(day)."
+            ).localized(in: locale)),
+            actions: [.secondary(
+                Text("formLink.expired.another"), id: "formLink.sendAnotherButton", action: viewModel.chooseAnother
+            )]
+        )
+        .accessibilityIdentifier("formLink.expired")
     }
 
+    /// What she could not guess from the steps: an open link used again, one that still opens, an answer that won.
     @ViewBuilder
+    private func notice(_ link: FormLink) -> some View {
+        if viewModel.linkState == .ending {
+            endingNotice
+                .accessibilityIdentifier("formLink.endingNotice")
+        } else if viewModel.linkState == .answered, link.cancelRequestedAt != nil {
+            InlineNotice(
+                style: .info, title: "formLink.raced.title", message: "formLink.raced.message", icon: .chat
+            )
+                .accessibilityIdentifier("formLink.racedNotice")
+        } else if viewModel.reusedOpenLink, viewModel.linkState?.isOpen == true {
+            InlineNotice(
+                style: .info, title: "formLink.reused.title", message: "formLink.reused.message", icon: .clock
+            )
+                .accessibilityIdentifier("formLink.reusedNotice")
+        }
+    }
+
+    /// Offline says both that there is no internet and that the link still opens; online, only what is waited for.
+    /// Refused by the server, that it still opens, with Try again.
+    @ViewBuilder
+    private var endingNotice: some View {
+        if viewModel.cancellationWasRefused {
+            InlineNotice(
+                style: .warning, title: Text("formLink.ending.refused.title"),
+                message: Text("formLink.ending.refused.message"), icon: .alert,
+                action: InlineNotice.Action(
+                    title: Text("formSend.tryAgain"), identifier: "formLink.ending.retry",
+                    perform: viewModel.retryCancel
+                )
+            )
+        } else if viewModel.isOffline {
+            InlineNotice(
+                style: .warning, title: Text("formLink.ending.title"), message: Text("formLink.ending.offline"),
+                icon: .wifiSlash
+            )
+        } else {
+            InlineNotice(style: .warning, title: Text("formLink.ending.message"), icon: .clock)
+        }
+    }
+
     private var actions: some View {
-        VStack(spacing: Spacing.sm) {
-            if viewModel.linkState?.isOpen == true {
-                Button { viewModel.share() } label: {
-                    Label {
-                        Text(viewModel.linkState == .shared ? "formLink.shareAgain" : "formLink.share")
-                    } icon: { Image(icon: .share) }
-                }
-                .buttonStyle(.belloPrimary)
-                .disabled(viewModel.address == nil)
-                .accessibilityIdentifier("formLink.shareButton")
-                Button(role: .destructive) { confirmsCancel = true } label: { Text("formLink.cancel") }
-                    .buttonStyle(.belloDestructive)
-                    .buttonLoading(viewModel.isWorking)
-                    .accessibilityIdentifier("formLink.cancelButton")
-                    .anchoredConfirmation(Text("formLink.cancel.confirmTitle"), isPresented: $confirmsCancel) {
-                        Button(role: .destructive) {
-                            Task { if await viewModel.cancelLinkAsync() { onCancelled() } }
-                        } label: { Text("formLink.cancel.confirm") }
-                            .accessibilityIdentifier("formLink.cancelConfirmButton")
-                        Button(role: .cancel) {} label: { Text("formLink.cancel.keep") }
-                    } message: {
-                        Text(cancelMessage)
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if viewModel.linkState?.isOpen == true {
+                    ClientSendControls(
+                        sender: viewModel.sender, recipient: viewModel.recipient,
+                        text: viewModel.isWorking ? nil : viewModel.message?.text,
+                        shareTitle: viewModel.linkState == .shared ? "formLink.shareAgain" : "formLink.share",
+                        screen: "formLink", identifier: "formLink.shareButton"
+                    )
+                } else {
+                    if viewModel.link?.answerID != nil {
+                        Button { viewModel.openAnswer() } label: { Text("formLink.openAnswer") }
+                            .buttonStyle(.belloPrimary)
+                            .accessibilityIdentifier("formLink.openAnswerButton")
                     }
-            } else {
-                Button { viewModel.chooseAnother() } label: { Text("formLink.sendAnother") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("formLink.sendAnotherButton")
+                    // An answer that came first is the one thing to see (3I); another form starts from the record.
+                    if !answerCameFirst {
+                        Button { viewModel.chooseAnother() } label: { Text("formLink.sendAnother") }
+                            .buttonStyle(sendAnotherStyle)
+                            .accessibilityIdentifier("formLink.sendAnotherButton")
+                    }
+                }
             }
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
+    }
+
+    /// The one thing left to do on an ended link is the main button; beside "See answer", or while the link still
+    /// opens, it is the second one.
+    private var sendAnotherStyle: BelloButtonStyle {
+        viewModel.linkState == .ending || viewModel.link?.answerID != nil ? .belloSecondary : .belloPrimary
     }
 
     // MARK: - Words
@@ -175,77 +171,29 @@ struct FormLinkStatusView: View {
         BidiIsolate.wrap(viewModel.client?.firstName ?? "")
     }
 
-    private func summary(_ link: FormLink) -> String {
-        let name = BidiIsolate.wrap(viewModel.client?.name ?? "")
-        let form = FormLinkWords.title(of: link, locale: locale)
-        let version = FormLinkWords.version(link.target.version, locale: locale)
-        return String(localized: LocalizedStringResource(
-            "formLink.summary", defaultValue: "\(form) · \(version) · for \(name)"
-        ).localized(in: locale))
+    private var answerCameFirst: Bool {
+        viewModel.linkState == .answered && viewModel.link?.cancelRequestedAt != nil
     }
 
-    private var individualNote: String {
-        String(localized: LocalizedStringResource(
-            "formLink.individual", defaultValue: "Just for \(firstName): one answer, saved to their record."
-        ).localized(in: locale))
-    }
-
-    private var footnote: String {
-        String(localized: LocalizedStringResource(
-            "formLink.footnote",
-            defaultValue: """
-            Creating the link sends nothing: \(firstName) gets it only when you share it. \
-            Bello Hub doesn't know if the message was delivered or read.
-            """
-        ).localized(in: locale))
-    }
-
-    private var cancelMessage: String {
-        String(localized: LocalizedStringResource(
-            "formLink.cancel.confirmMessage", defaultValue: "\(firstName) can no longer answer with it."
-        ).localized(in: locale))
-    }
-
-    private func icon(of step: FormLinkStep) -> Icon {
-        switch step.kind {
-        case .created: .link
-        case .shared: .share
-        case .waiting: .clock
-        case .answered: .checkCircle
-        case .expired: .alert
-        }
-    }
-
-    private func title(of step: FormLinkStep) -> LocalizedStringResource {
-        switch step.kind {
-        case .created: "formLink.step.created"
-        case .shared(.whatsApp): "formLink.step.shared.whatsApp"
-        case .shared(.copy): "formLink.step.shared.copy"
-        case .shared(.shareSheet): "formLink.step.shared"
-        case .waiting: "formLink.step.waiting"
-        case .answered: "formLink.step.answered"
-        case .expired: "formLink.step.expired"
-        }
-    }
-
-    private func detail(of step: FormLinkStep) -> String {
-        switch step.kind {
-        case .waiting:
-            return String(localized: LocalizedStringResource("formLink.step.waiting.detail").localized(in: locale))
-        case .answered:
-            return String(localized: LocalizedStringResource("formLink.step.answered.detail").localized(in: locale))
+    /// Before she sends it: how long it lasts. After: what Bello Hub does not know. Closed: nothing to add.
+    private var footnote: String? {
+        switch viewModel.linkState {
+        case .created?:
+            String(localized: LocalizedStringResource("formLink.footnote.lifetime").localized(in: locale))
+        case .copied?, .shared?:
+            String(localized: LocalizedStringResource("formLink.footnote.delivery").localized(in: locale))
         default:
-            guard let date = step.date else { return "" }
-            return formatters.dayAndTime(
-                date, now: viewModel.currentDate,
-                today: String(localized: LocalizedStringResource("formLink.today").localized(in: locale)),
-                tomorrow: String(localized: LocalizedStringResource("formLink.tomorrow").localized(in: locale))
-            )
+            nil
         }
     }
 
-    private var formatters: Formatters {
-        let timeZone = profile?.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile?.profile?.currencyCode ?? "USD")
+    /// An answer that came while she was turning the link off says so; the rest is the state's own name.
+    private func headerTitle(_ link: FormLink) -> String {
+        guard answerCameFirst else {
+            return viewModel.linkState?.label ?? ""
+        }
+        return String(localized: LocalizedStringResource("formLink.step.answered").localized(in: locale))
     }
+
+    private var formatters: Formatters { .forms(profile: profile, locale: locale) }
 }

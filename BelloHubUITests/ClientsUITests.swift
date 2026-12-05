@@ -46,7 +46,7 @@ final class ClientsUITests: XCTestCase {
         app.clientRows.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
-        app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
+        app.openKnowledgeLists()
         // One way to add (the prototype's editor): the dashed "+ New option" chip asks for the word.
         app.tapButton("clientKnowledge.newOption.allergies")
         app.type("Latex", intoField: "optionAdd.field")
@@ -61,7 +61,7 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(chip.waitToExist(timeout: 5), "the allergy is not a chosen chip again")
         app.tapButton("clientKnowledge.doneButton")
         app.showRecordSection(0)
-        let important = app.element("clientProfile.important")
+        let important = app.element("clientProfile.summary.important")
         XCTAssertTrue(important.waitToExist(timeout: 5), "no allergy warning on the profile")
         XCTAssertTrue(important.label.contains("Latex"))
     }
@@ -74,7 +74,7 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(ana.waitToExist(timeout: 5), "no Ana Costa")
         ana.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         XCTAssertTrue(app.textFields["clientEdit.nameField"].waitToExist(timeout: 5))
         app.swipeUp()
         app.tapButton("clientEdit.mergeRow")
@@ -89,6 +89,8 @@ final class ClientsUITests: XCTestCase {
                       "the two phones were not asked")
         let otherPhone = app.buttons["clientMerge.conflict.phone.merged"]
         XCTAssertTrue(otherPhone.waitToExist(timeout: 5), "Beatriz's phone is not offered")
+        // CL-17: the number as people write it, never the stored digits in one run.
+        XCTAssertNil(otherPhone.label.range(of: "[0-9]{6,}", options: .regularExpression), otherPhone.label)
         otherPhone.tap()
         app.tapButton("clientMerge.conflicts.mergeButton")
 
@@ -112,11 +114,11 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
 
         // Stop first (the phone keyboard has no key to put it away), then clear her phone.
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         let stop = app.switches["clientEdit.stopBookingToggle"]
         XCTAssertTrue(stop.waitToExist(timeout: 5))
         for _ in 0 ..< 8 where !stop.isHittable { app.swipeUp() }
-        stop.tap()
+        app.flipSwitch("clientEdit.stopBookingToggle", opens: app.element("clientEdit.stopReasonField"))
         XCTAssertTrue(app.element("clientEdit.stopReasonField").waitToExist(timeout: 5), "the switch is off")
         let phone = app.textFields["clientEdit.phoneField"]
         for _ in 0 ..< 6 where !phone.isHittable { app.swipeDown() }
@@ -214,7 +216,7 @@ final class ClientsUITests: XCTestCase {
         // Open her profile from the list and edit her name.
         row.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
-        app.tapButton("clientProfile.editAction")
+        app.openClientEdit()
         app.replaceText(inField: "clientEdit.nameField", with: "Ana Maria Costa")
         app.tapButton("clientEdit.saveButton")
 

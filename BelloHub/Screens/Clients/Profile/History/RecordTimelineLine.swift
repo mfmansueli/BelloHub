@@ -5,95 +5,142 @@
 
 import SwiftUI
 
-/// One line of the record's single History (D128): the kind's tile in its own column, then the line's card. Visits,
-/// pending records, bookings that did not happen and reactions keep the cards they always had (photos, "Fill in",
-/// reactions logged); check-ins, health forms, answers and links are `RecordEventCard`s. At the accessibility sizes
-/// the column goes and the card takes the width.
+/// One line of the record's single History (D128, H2). Every kind reads the same way (`RecordTimelineRow`): its day,
+/// the dot of its area, what it is, then what it says; a visit has its photos, a booking with no record its "Register".
 struct RecordTimelineLine: View {
     let item: RecordTimelineItem
     let formatters: Formatters
     let now: Date
+    var isLast = false
     let actions: RecordTimelineActions
     let loadThumbnail: (Photo) async -> Data?
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(alignment: .top, spacing: Spacing.row) {
-            if !dynamicTypeSize.isAccessibilitySize {
-                IconTile(icon: tile.icon, tint: tile.tint, side: IconTile.compactSide)
-                    .padding(.top, Spacing.sm)
-            }
-            card
-        }
-    }
-
-    // MARK: - Cards
-
-    @ViewBuilder
-    private var card: some View {
         switch item.content {
         case .visit(let visit):
-            VisitTimelineCard(visit: visit, formatters: formatters, now: now, loadThumbnail: loadThumbnail,
-                              onOpen: { actions.openVisit(visit) })
+            VisitTimelineRow(visit: visit, formatters: formatters, now: now, isLast: isLast,
+                             loadThumbnail: loadThumbnail, onOpen: { actions.openVisit(visit) })
         case .pendingRecord(let appointment):
-            TimelineBookingRow(appointment: appointment, formatters: formatters, now: now,
-                               onRecord: { actions.fillPending(appointment) }, showsIcon: false)
+            TimelineBookingRow(appointment: appointment, formatters: formatters, now: now, isLast: isLast,
+                               onRecord: { actions.fillPending(appointment) })
         case .notHeld(let appointment):
-            TimelineBookingRow(appointment: appointment, formatters: formatters, now: now, showsIcon: false)
+            TimelineBookingRow(appointment: appointment, formatters: formatters, now: now, isLast: isLast)
         case .incident(let incident):
-            IncidentRow(incident: incident, formatters: formatters, onOpen: { actions.openIncident(incident) })
-                .belloCard(cornerRadius: Radius.tile)
-        case .checkin(let checkin):
-            RecordEventCard(
-                kindAndDay: kindAndDay("clientRecord.timeline.kind.checkin", checkin.sentAt),
-                title: Text(checkin.feeling.title), detail: quoted(checkin.note) ?? noComment, chip: nil,
-                identifier: "clientRecord.timeline.checkin.\(checkin.id.uuidString)",
-                hint: checkin.recordID == nil ? nil : "clientRecord.visit.openHint",
-                onOpen: checkin.recordID.map { recordID in { actions.openRecord(recordID) } }
-            )
-        case .waitingCheckin(let id, let feeling, let note, let sentAt):
-            RecordEventCard(
-                kindAndDay: kindAndDay("clientRecord.timeline.kind.checkin", sentAt),
-                title: Text(feeling.title), detail: quoted(note) ?? noComment, chip: .toSee,
-                identifier: "clientRecord.timeline.waitingCheckin.\(id)",
-                hint: "clientRecord.timeline.waitingCheckin.hint", onOpen: { actions.openMailboxItem(id) }
-            )
+            incidentRow(incident)
+        case .checkin, .waitingCheckin:
+            checkinRow
         case .healthForm(let form):
-            RecordEventCard(
-                kindAndDay: kindAndDay("clientRecord.timeline.kind.healthForm", item.date == .distantPast ? nil
-                                       : item.date),
-                title: Text("clientRecord.timeline.healthForm.title"), detail: formDetail(form),
+            event(
+                date: item.date == .distantPast ? nil : item.date,
+                title: words("clientRecord.timeline.healthForm.title"), detail: formDetail(form),
                 chip: item.isNew ? .toSee : nil,
                 identifier: "clientRecord.timeline.healthForm.\(form.id.uuidString)",
                 hint: "clientRecord.documents.healthForm.openHint", onOpen: { actions.openHealthForm(form.id) }
             )
         case .formAnswer(let answer):
-            RecordEventCard(
-                kindAndDay: kindAndDay("clientRecord.timeline.kind.answer", answer.at),
-                title: Text(verbatim: answer.formTitle), detail: answerDetail(answer),
+            event(
+                date: answer.at, title: answer.formTitle, detail: answerDetail(answer),
                 chip: item.isNew ? .toReview : (answer.isReviewed ? .reviewed : nil),
                 identifier: "clientRecord.timeline.answer.\(answer.id.uuidString)",
                 onOpen: actions.openAnswer.map { open in { open(answer.id) } }
             )
         case .formLink(let link):
-            RecordEventCard(
-                kindAndDay: kindAndDay("clientRecord.timeline.kind.form", link.at),
-                title: Text(verbatim: link.formTitle), detail: linkDetail(link), chip: nil,
+            event(
+                date: link.at, title: link.formTitle, detail: linkDetail(link),
                 identifier: "clientRecord.timeline.link.\(link.id)",
                 onOpen: actions.openLink.map { open in { open(link.id) } }
             )
+        case .change(let change, let firstName):
+            changeRow(change, firstName: firstName)
         }
+    }
+
+    // MARK: - Rows
+
+    private func event(
+        date: Date?, area: IconTile.Area = .forms, title: String, detail: String?, chip: RecordEventRow.Chip? = nil,
+        identifier: String, hint: LocalizedStringKey? = nil, onOpen: (() -> Void)?
+    ) -> some View {
+        RecordEventRow(
+            date: date, area: area, title: title, detail: detail, chip: chip, formatters: formatters, now: now,
+            isLast: isLast, identifier: identifier, hint: hint, onOpen: onOpen
+        )
+    }
+
+    @ViewBuilder
+    private var checkinRow: some View {
+        switch item.content {
+        case .checkin(let checkin):
+            event(
+                date: checkin.sentAt, area: .messages,
+                title: checkinTitle(checkin.feeling), detail: quoted(checkin.note) ?? noComment,
+                identifier: "clientRecord.timeline.checkin.\(checkin.id.uuidString)",
+                hint: checkin.recordID == nil ? nil : "clientRecord.visit.openHint",
+                onOpen: checkin.recordID.map { recordID in { actions.openRecord(recordID) } }
+            )
+        case .waitingCheckin(let id, let feeling, let note, let sentAt):
+            event(
+                date: sentAt, area: .messages,
+                title: checkinTitle(feeling), detail: quoted(note) ?? noComment, chip: .toSee,
+                identifier: "clientRecord.timeline.waitingCheckin.\(id)",
+                hint: "clientRecord.timeline.waitingCheckin.hint", onOpen: { actions.openMailboxItem(id) }
+            )
+        default:
+            EmptyView()
+        }
+    }
+
+    private func incidentRow(_ incident: Incident) -> some View {
+        RecordTimelineRow(
+            date: incident.occurredAt, dot: .alert, title: words("clientRecord.timeline.kind.reaction"),
+            formatters: formatters, now: now, isLast: isLast,
+            identifier: "recordHistory.incident.\(incident.id.uuidString)", hint: "incident.row.openHint",
+            onOpen: { actions.openIncident(incident) }, details: {
+                if let symptoms = incident.symptoms { Text(verbatim: symptoms).foregroundStyle(Palette.ink) }
+                let more = [incident.area, incident.actionTaken].compactMap { $0 }
+                if !more.isEmpty { Text(spoken: more.joined(separator: " · "), locale: locale) }
+            }, badges: {
+                IncidentSeverityChip(severity: incident.severity)
+                if incident.needsFollowUp {
+                    StatusChip(label: "incident.followUp.pending", style: StatusPalette.pending)
+                }
+            }
+        )
+    }
+
+    /// The sentence is the row's, not a name (board 7G). Opens what changed: About, or the
+    /// later visit.
+    private func changeRow(_ change: RecordChange, firstName: String) -> some View {
+        RecordTimelineRow(
+            date: change.to.date, dot: .quiet,
+            title: RecordChangeWording.title(change, firstName: firstName, locale: locale),
+            formatters: formatters, now: now, isLast: isLast,
+            identifier: "clientRecord.timeline.change.\(change.key)",
+            label: Text(verbatim: RecordChangeWording.spoken(
+                change, firstName: firstName, formatters: formatters, now: now
+            )),
+            onOpen: {
+                if let visitID = change.visitID { actions.openRecord(visitID) } else { actions.openAbout(change.key) }
+            }, details: {
+                Text(spoken: RecordChangeWording.detail(change, formatters: formatters, now: now), locale: locale)
+            }, badges: {}
+        )
     }
 
     // MARK: - Words
 
-    /// "Check-in · yesterday": the kind, then the day in the record's short form.
-    private func kindAndDay(_ kind: LocalizedStringResource, _ date: Date?) -> String {
-        let name = kind.resolved(in: locale)
-        guard let date else { return name }
-        return "\(name) · \(formatters.recentDate(date, now: now))"
+    private func words(_ resource: LocalizedStringResource) -> String {
+        resource.resolved(in: locale)
+    }
+
+    /// "Check-in: all good".
+    private func checkinTitle(_ feeling: CheckinFeeling) -> String {
+        let kind = words("clientRecord.timeline.kind.checkin")
+        let said = feeling.title.resolved(in: locale)
+        return LocalizedStringResource("clientRecord.timeline.checkin.title", defaultValue: "\(kind): \(said)")
+            .resolved(in: locale)
     }
 
     private func quoted(_ note: String?) -> String? {
@@ -107,16 +154,15 @@ struct RecordTimelineLine: View {
     private func formDetail(_ form: HealthForm) -> String {
         let who: LocalizedStringResource = form.filledBy == .client
             ? "clientRecord.documents.healthForm.byClient" : "clientRecord.documents.healthForm.byYou"
-        let version = form.formVersion
-        let versionText = LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
-            .resolved(in: locale)
-        return "\(who.resolved(in: locale)) · \(versionText)"
+        return "\(who.resolved(in: locale)) · \(FormLinkWords.version(form.formVersion, locale: locale))"
     }
 
     private func answerDetail(_ answer: ClientFormAnswerLine) -> String {
         let version = answer.version
-        let versionText = LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
+        let number = LocalizedStringResource("clientRecord.timeline.version", defaultValue: "Version \(version)")
             .resolved(in: locale)
+        // The dot alone would say it is an answer, so the words do too.
+        let versionText = "\(words("clientRecord.timeline.kind.answer")) · \(number)"
         guard let result = answer.result else { return versionText }
         return "\(versionText) · \(BidiIsolate.wrap(result))"
     }
@@ -126,20 +172,5 @@ struct RecordTimelineLine: View {
             ? "clientRecord.link.shared" : "clientRecord.link.created"
         let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
         return "\(state.resolved(in: locale)) · \(waiting)"
-    }
-
-    // MARK: - Tile
-
-    private var tile: (icon: Icon, tint: IconTile.Tint) {
-        switch item.content {
-        case .visit: (.calendar, .sage)
-        case .pendingRecord: (.compose, .peach)
-        case .notHeld: (.close, .neutral)
-        case .incident: (.alert, .rose)
-        case .checkin, .waitingCheckin: (.chat, .peach)
-        case .healthForm: (.shield, .sage)
-        case .formAnswer: (.document, .rose)
-        case .formLink: (.link, .neutral)
-        }
     }
 }

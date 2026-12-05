@@ -41,6 +41,8 @@ final class TreatmentFlowViewModel {
     /// The form's fields plus the recommendation, which only the voice path proposes.
     var reviewFields: [TreatmentFormField] = []
     var draft = TreatmentDraft()
+    /// What the form holds only while it is open (`TreatmentFlowViewModel+Line`).
+    var extras = VisitFormExtras()
     var locale = Locale.current
     /// The day and time the treatment happened; the appointment's start or now, and she can change it.
     var performedAt = Date()
@@ -88,6 +90,10 @@ final class TreatmentFlowViewModel {
     var lastVisit: TreatmentRecord?
     /// The client's last finalized visit of any service, for "Use as base" when this service has none.
     var latestVisit: TreatmentRecord?
+    /// The visits before this one, for what to read at the top of the form (`TreatmentFlowViewModel+BeforeVisit`).
+    var visitsBefore = BeforeVisitSummary.Visits()
+    /// The field she just made from the form, marked on screen (`TreatmentFlowViewModel+NewField`).
+    var newFieldKey: String?
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
     /// The client's treatment plans this visit can count for, and the one it does (D62-9,
@@ -114,10 +120,16 @@ final class TreatmentFlowViewModel {
     /// The app's toasts: what the form does that its screen does not show (docs/plans/toasts.md rows W41 to W49).
     let toasts: ToastService
     var bookingCompletion = BookingCompletion.idle
+    /// What was done since the visit was saved (`TreatmentFlowViewModel+Saved`).
+    var savedProgress = SavedProgress()
     /// The booking this visit was linked to by itself, or the ones she is asked to choose from
     /// (`TreatmentFlowViewModel+BookingLink`).
     var bookingAutoLinked = false
+    /// The service she had chosen before the booking brought its own; nil when the booking replaced none.
+    var replacedService: Service?
     var bookingChoices: [Appointment] = []
+    /// The check-in reminder of a reaction to follow up; nil when notifications are off.
+    let remind: (@MainActor (UUID, UUID) async -> Void)?
     let now: @Sendable () -> Date
     /// The iPhone's own time zone, for the moments that happen on it (`phoneClock`).
     let phoneZone: @Sendable () -> TimeZone
@@ -144,6 +156,7 @@ final class TreatmentFlowViewModel {
         options: OptionCatalogService? = nil,
         appointments: AppointmentService? = nil,
         toasts: ToastService = ToastService(),
+        remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
@@ -160,6 +173,7 @@ final class TreatmentFlowViewModel {
         self.options = options
         self.appointments = appointments
         self.toasts = toasts
+        self.remind = remind
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now
@@ -227,10 +241,11 @@ final class TreatmentFlowViewModel {
             }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
             if let serviceID { service = allServices.first { $0.id == serviceID } }
+            takeServiceOfAutoLink()
             hasPhotoConsent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id)) != nil
             products = (try? await repository.products()) ?? []
             productNames = products.map(\.name)
-            rememberPastVisits(records, serviceID: serviceID)
+            rememberPastVisits(records, serviceID: service?.id ?? serviceID)
             if profile.template == nil { await profile.load() }
             await options?.loadIfNeeded()
             buildFields()
@@ -243,6 +258,7 @@ final class TreatmentFlowViewModel {
                 applyBase(source, parts: base.parts)
             }
             await loadPlans(records: records)
+            await loadVisitsBefore()
             await refreshVoiceAvailability()
             loadState = .ready
             resumeClosingIfRequested()
@@ -335,9 +351,11 @@ final class TreatmentFlowViewModel {
         usedTranscript = true
         draftChanged()
     }
+}
 
-    // MARK: - Closing
+// MARK: - Closing
 
+extension TreatmentFlowViewModel {
     /// Stops everything that is running. Called when the flow closes.
     func tearDown() {
         listenTask?.cancel()
@@ -359,26 +377,5 @@ extension TreatmentFlowViewModel {
         services = all.filter(\.isActive)
         knownServiceIDs = Set(all.map(\.id))
         return all
-    }
-}
-
-// MARK: - Form layout
-
-extension TreatmentFlowViewModel {
-    /// Where each field goes on the form.
-    var sections: VisitFormSections { VisitFormSections.split(fields, draft: draft) }
-}
-
-// In an extension so the class body stays within SwiftLint's length.
-extension TreatmentFlowViewModel {
-    /// What went wrong, for the screen to say in her language.
-    enum Failure: Equatable {
-        case save
-        case photo
-        case organize
-        case delete
-        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
-        /// written in this visit.
-        case reuse(String)
     }
 }

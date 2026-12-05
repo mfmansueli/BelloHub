@@ -36,13 +36,39 @@ struct AlertsRotorEntriesTests {
         #expect(entries[3].label.hasSuffix("Bia"))
     }
 
-    @Test("The waitlist, a mailbox item that did not open and news she only reads are not in it")
+    @Test("The waitlist and a mailbox item that did not open are not in it")
     func onlyDecisions() {
         let inbox = InboxAlerts(bookingRequests: [], reschedules: [], waitingCount: 4, hasOpenTime: true)
         let mailbox = MailboxAlerts(items: [.unopened(id: "m0")], imported: [])
         let input = AlertsRotorEntries.Input(inbox: inbox, mailbox: mailbox)
         #expect(AlertsRotorEntries.needsAnswer(input, locale: english).isEmpty)
         #expect(AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(), locale: english).isEmpty)
+    }
+
+    @Test("The lists that show three rows are in it whole, by their row ids")
+    func cappedSections() {
+        let client = UUID()
+        let activity = BookingActivity(
+            items: (0..<5).map {
+                .init(id: "a\($0)", kind: .moved, clientName: "Ana", startsAt: TestClock.now, visitID: nil)
+            },
+            moreCount: 0
+        )
+        let visit = Appointment(
+            clientID: client, serviceName: "Glow", startsAt: TestClock.now,
+            endsAt: TestClock.now.addingTimeInterval(60), createdAt: TestClock.now
+        )
+        let record = RecordPending.Item(
+            kind: .draft, clientID: client, appointmentID: visit.id, recordID: nil, serviceID: nil,
+            serviceName: "Glow", date: TestClock.now
+        )
+        let entries = AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(
+            activity: activity, toClose: [visit], records: RecordPending(items: [record]), clientNames: [client: "Bia"]
+        ), locale: english)
+        #expect(entries.map(\.id) == (0..<5).map { "alerts.activity.a\($0)" }
+            + ["toClose.visit.\(visit.id.uuidString)", "alerts.records.\(record.id)"])
+        #expect(entries[0].label == "Ana rescheduled")
+        #expect(entries[5].label.hasSuffix("Bia") && entries[6].label.hasSuffix("Bia"))
     }
 
     @Test("A stop never reads the isolate marks around a name")

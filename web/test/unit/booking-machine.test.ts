@@ -4,6 +4,7 @@ import type { BookingResult, PublicAddOn, PublicService } from '../../src/api/ty
 import {
   allowedStep,
   emptyDraft,
+  type Draft,
   initialState,
   proofTarget,
   reduce,
@@ -26,7 +27,7 @@ function run(events: BookingEvent[], from: BookingState = start()): BookingState
 }
 
 const slot: BookingEvent = { type: 'chooseSlot', startsAt: '2026-10-01T18:00:00Z', holdExpiresAt: '2026-10-01T10:05:00Z' };
-const details: BookingEvent = { type: 'setDetails', name: 'Helena Duarte', phoneCountry: 'BR', phoneInput: '11 98765 4321', email: 'helena@example.com' };
+const details = { type: 'setDetails', name: 'Helena Duarte', phoneCountry: 'BR', phoneInput: '11 91234 5678', phoneE164: '+5511912345678', email: 'helena@example.com' } as const;
 const proof = { method: 'email', proof: 'email:helena@example.com' } as const;
 const booked = { bookingId: 'bk1', manageToken: 'abc', startsAt: '2026-10-01T18:00:00Z', endsAt: '2026-10-01T19:30:00Z', timeZoneID: 'America/Sao_Paulo', serviceName: 'Brazilian Glow', emailSent: false } as const;
 
@@ -83,10 +84,57 @@ describe('booking state machine (docs/10 section 3)', () => {
     state = run([{ type: 'verified', proof, target: proofTarget(state.draft) }], state);
     const renamed = run([{ ...details, name: 'Helena D.' }], state);
     expect(renamed.proof).not.toBeNull();
-    const rephoned = run([{ ...details, phoneInput: '11 91111 2222' }], state);
+    const rephoned = run([{ ...details, phoneInput: '11 96123 4567', phoneE164: '+5511961234567' }], state);
     expect(rephoned.proof).toBeNull();
+    // The same digits in another country are another number.
+    const abroad = run([{ ...details, phoneCountry: 'US', phoneE164: '+14155552671' }], state);
+    expect(abroad.proof).toBeNull();
     const withEmail = run([{ ...details, email: 'h@example.com' }], state);
     expect(withEmail.proof).toBeNull();
+  });
+
+  it('the same number written another way keeps the proof, and the device proof too', () => {
+    const before = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot, details]);
+    for (const kept of [proof, { method: 'device', token: 'device-token' } as const]) {
+      const state = run([{ type: 'verified', proof: kept, target: proofTarget(before.draft) }], before);
+      for (const text of ['(11) 91234-5678', '+55 11 91234-5678', '0 11 91234 5678']) {
+        expect(run([{ ...details, phoneInput: text }], state).proof, text).toEqual(kept);
+      }
+    }
+  });
+
+  it('an edited number that was not sent never reaches the later steps, also with the browser Forward (P7.10)', () => {
+    const checked = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot, details]);
+    const proven = run([{ type: 'verified', proof, target: proofTarget(checked.draft) }], checked);
+    expect(run([{ type: 'editPhone', phoneCountry: 'BR', phoneInput: details.phoneInput }], proven)).toBe(proven);
+    for (const edit of [
+      { type: 'editPhone', phoneCountry: 'BR', phoneInput: '11 96123 4567' },
+      { type: 'editPhone', phoneCountry: 'US', phoneInput: details.phoneInput },
+      { type: 'editPhone', phoneCountry: 'BR', phoneInput: '' },
+    ] as const) {
+      const edited = run([edit], proven);
+      expect(edited.draft.phoneE164).toBeNull();
+      expect(edited.draft.phoneInput).toBe(edit.phoneInput);
+      expect(allowedStep('verify', edited)).toBe('you');
+      expect(allowedStep('questions', edited)).toBe('you');
+      expect(allowedStep('you', edited)).toBe('you');
+    }
+    // Put back and sent again, it is the number the proof was for.
+    const back = run([{ type: 'editPhone', phoneCountry: 'BR', phoneInput: '1' }, details], proven);
+    expect(allowedStep('questions', back)).toBe('questions');
+    const other = run([{ type: 'editPhone', phoneCountry: 'BR', phoneInput: '1' }, { ...details, phoneE164: '+5511961234567' }], proven);
+    expect(other.proof).toBeNull();
+  });
+
+  it('a proof is never kept without a checked number', () => {
+    const state = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot]);
+    expect(proofTarget(state.draft)).toBeNull();
+    expect(run([{ type: 'verified', proof, target: proofTarget(state.draft) }], state).proof).toBeNull();
+  });
+
+  it('a number that was not checked goes back to the details, never to an empty code step', () => {
+    const state = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot, details]);
+    expect(allowedStep('verify', { ...state, draft: { ...state.draft, phoneE164: null } })).toBe('you');
   });
 
   it('does not reach the verify step without an e-mail (D46: the e-mail is the only thing verified)', () => {
@@ -168,6 +216,23 @@ describe('the stored draft', () => {
     const text = serializeDraft(draft);
     expect(parseDraft(text, 'maria', 'BR')).toEqual(draft);
     for (const forbidden of ['proof', 'token', 'code', 'goals', 'note', 'answer']) expect(text).not.toContain(forbidden);
+  });
+
+  it('a draft from before the checked number keeps her text, and she confirms it again', () => {
+    const { draft } = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot, details]);
+    const read = parseDraft(JSON.stringify({ v: 1, draft: { ...draft, phoneE164: undefined } }), 'maria', 'BR');
+    expect(read).toMatchObject({ serviceId: 'a', phoneInput: '11 91234 5678', phoneCountry: 'BR', phoneE164: null });
+  });
+
+  it('a number that is not canonical or a country that is not offered is dropped, never replaced', () => {
+    const draft = run([{ type: 'chooseService', serviceId: 'a', addOnIds: [] }, slot, details]).draft;
+    const read = (over: object): Draft => parseDraft(JSON.stringify({ v: 1, draft: { ...draft, ...over } }), 'maria', 'BR');
+    for (const phoneE164 of ['5511912345678', '+0111', '+55 11 91234-5678', 7, null]) expect(read({ phoneE164 }).phoneE164).toBeNull();
+    expect(read({ phoneCountry: 'ZZ' })).toMatchObject({ phoneCountry: null, phoneInput: draft.phoneInput });
+    expect(read({ phoneCountry: null }).phoneCountry).toBeNull();
+    expect(read({ phoneCountry: 'FR' }).phoneCountry).toBe('FR');
+    expect(read({ phoneCountry: undefined }).phoneCountry).toBe('BR');
+    expect(parseDraft(null, 'maria', 'ZZ').phoneCountry).toBeNull();
   });
 
   it('ignores garbage, another page, another version and wrong types', () => {

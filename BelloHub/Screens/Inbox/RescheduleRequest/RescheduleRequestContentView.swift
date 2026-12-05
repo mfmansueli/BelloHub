@@ -62,7 +62,7 @@ struct RescheduleRequestContentView: View {
                 ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
-                    clientName: request.clientName,
+                    clientName: request.clientName, clientID: viewModel.clientID,
                     serviceLine: "\(request.serviceName) · \(formatters.minutes(max(minutes, 0)))",
                     note: request.note, identifier: "rescheduleRequest"
                 ) {

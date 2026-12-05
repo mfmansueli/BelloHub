@@ -70,7 +70,7 @@ struct ServiceEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
             .task { viewModel.loadContraindicationOptions() }
             .onDisappear { viewModel.dismissSaveError() }
         }

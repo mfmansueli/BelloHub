@@ -13,41 +13,41 @@ import SwiftUI
 struct HelpView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
     /// Optional so the preview without the shell still builds; the app always provides it (the Clients link).
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     /// Her word for clients names the Clients tab; optional for the same reason.
     @Environment(ProfileService.self) private var profile: ProfileService?
     /// The problem reports MetricKit left on this iPhone; optional so the preview builds without it.
     @Environment(DiagnosticsService.self) private var diagnostics: DiagnosticsService?
-    /// Says "Address copied" once the no-mail alert closes; optional so the preview builds without the root.
+    /// Says "Address copied" once the no-mail notice goes; optional so the preview builds without the root.
     @Environment(ToastService.self) private var toasts: ToastService?
     @State private var expanded: Set<String> = []
-    /// No mail app took the address (Mail removed or no account): the alert gives her the address to copy (SET-20).
+    /// No mail app took the address (Mail removed or no account): the notice gives her the address to copy (SET-20).
     @State private var showsNoMail = false
+    /// Counts the times no mail app opened, so a second try brings the notice on screen again.
+    @State private var noMailCount = 0
+    @AccessibilityFocusState private var isNoMailFocused: Bool
     private let clipboard: any ClipboardWriting = SystemClipboard()
+    private static let noMailID = "help.noMail"
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                questions
-                contact
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Spacing.lg) {
+                    questions
+                    contact
+                    licenses
+                }
+                .padding(.horizontal, Spacing.gutter)
+                .padding(.top, Spacing.md)
+                .padding(.bottom, Spacing.xl)
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.md)
-            .padding(.bottom, Spacing.xl)
+            .onChange(of: noMailCount) { _, _ in showNoMail(with: proxy) }
         }
         .background(Palette.bg)
         .navigationTitle(Text("help.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .alert(Text("help.noMail.title"), isPresented: $showsNoMail) {
-            Button(action: copyAddress) { Text("help.noMail.copy") }
-                .accessibilityIdentifier("help.noMail.copyButton")
-            Button(role: .cancel) {} label: { Text("common.done") }
-        } message: {
-            Text(LocalizedStringResource(
-                "help.noMail.message", defaultValue: "Write to \(SupportContact.email) from any email app."
-            ).localized(in: locale))
-        }
     }
 
     // MARK: - Sections
@@ -61,7 +61,7 @@ struct HelpView: View {
                     let isOpen = expanded.contains(topic.id)
                     VStack(alignment: .leading, spacing: 0) {
                         Button {
-                            withAnimation(Motion.ease(Motion.Duration.fade)) {
+                            withAnimation(MotionChange.animation(.fade, policy: policy)) {
                                 if isOpen { expanded.remove(topic.id) } else { expanded.insert(topic.id) }
                             }
                         } label: {
@@ -77,7 +77,7 @@ struct HelpView: View {
                             .frame(minHeight: Spacing.touchTarget)
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(.belloRow)
                         .accessibilityAddTraits(isOpen ? [.isSelected] : [])
                         .accessibilityIdentifier("help.topic.\(topic.id)")
                         if isOpen {
@@ -98,24 +98,41 @@ struct HelpView: View {
 
     private var contact: some View {
         SettingsSection(title: "help.section.person") {
+            if showsNoMail {
+                HelpNoMailNotice(onCopy: copyAddress)
+                    .accessibilityFocused($isNoMailFocused)
+                    .id(Self.noMailID)
+            }
             ListCard(dividerInset: 72) {
                 Button { mail(subject: String(interface: LocalizedStringResource(
                     "help.mail.supportSubject"
                 ))) } label: {
-                    SettingsRow(icon: .mail, tint: .rose, title: Text("help.contact"),
+                    SettingsRow(icon: .mail, area: .rest, title: Text("help.contact"),
                             subtitle: Text(verbatim: SupportContact.email), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.contactButton")
                 Button { mail(subject: String(interface: LocalizedStringResource(
                     "help.mail.feedbackSubject"
                 ))) } label: {
-                    SettingsRow(icon: .chat, tint: .sage, title: Text("help.feedback"),
+                    SettingsRow(icon: .chat, area: .rest, title: Text("help.feedback"),
                             subtitle: Text("help.feedback.subtitle"), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.feedbackButton")
                 AccessibilityFeedbackRow { subject, body in mail(subject: subject, body: body) }
                 problemReports
             }
+        }
+    }
+
+    private var licenses: some View {
+        ListCard(dividerInset: 72) {
+            NavigationLink { SoftwareLicensesView() } label: {
+                SettingsRow(
+                    icon: .document, area: .rest, title: Text("help.licenses.title"), showsChevron: true
+                )
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityIdentifier("help.licensesButton")
         }
     }
 
@@ -128,10 +145,10 @@ struct HelpView: View {
                 item: DiagnosticsArchive(data: data),
                 preview: SharePreview(Text("help.diagnostics.preview"))
             ) {
-                SettingsRow(icon: .share, tint: .neutral, title: Text("help.diagnostics"),
+                SettingsRow(icon: .share, area: .rest, title: Text("help.diagnostics"),
                         subtitle: Text("help.diagnostics.subtitle"), showsChevron: true)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(.belloRow)
             .accessibilityIdentifier("help.diagnosticsButton")
         }
     }
@@ -169,8 +186,18 @@ struct HelpView: View {
         }
     }
 
-    /// The alert closes as she taps, so nothing on screen shows the copy: a toast says it (toasts.md S34).
+    /// Above the rows she tapped, brought on screen each time no mail app opens; VoiceOver goes to it.
+    private func showNoMail(with proxy: ScrollViewProxy) {
+        Task {
+            // The notice is in the list by the next turn; a jump, so nothing moves under Reduce Motion.
+            proxy.scrollTo(Self.noMailID)
+            isNoMailFocused = true
+        }
+    }
+
+    /// The notice goes as she taps, so nothing on screen shows the copy: a toast says it (toasts.md S34).
     private func copyAddress() {
+        showsNoMail = false
         clipboard.write(SupportContact.email)
         toasts?.show(String(interface: LocalizedStringResource(
             "toast.help.addressCopied", defaultValue: "Address copied"
@@ -180,7 +207,9 @@ struct HelpView: View {
     private func mail(subject: String, body: String? = nil) {
         guard let url = SupportContact.mailURL(subject: subject, body: body) else { return }
         openURL(url) { accepted in
-            if !accepted { showsNoMail = true }
+            guard !accepted else { return }
+            showsNoMail = true
+            noMailCount += 1
         }
     }
 }

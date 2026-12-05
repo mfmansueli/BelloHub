@@ -22,11 +22,10 @@ struct ClientEditBookingSection: View {
                 .accessibilityAddTraits(.isHeader)
             ListCard(dividerInset: Spacing.md) {
                 ToggleRow(
-                    title: text(LocalizedStringResource(
-                        "clientEdit.stop.title", defaultValue: "Stop online booking for \(clientName)"
-                    )),
+                    title: stopTitle,
                     subtitle: text(LocalizedStringResource("clientEdit.stop.subtitle")),
-                    isOn: $viewModel.draft.onlineBookingStopped, identifier: "clientEdit.stopBookingToggle"
+                    isOn: $viewModel.draft.onlineBookingStopped, identifier: "clientEdit.stopBookingToggle",
+                    spokenTitle: SpokenLabel.clean(stopTitle)
                 )
             }
             if viewModel.draft.onlineBookingStopped {
@@ -55,13 +54,17 @@ struct ClientEditBookingSection: View {
         }
     }
 
+    private var stopTitle: String {
+        text(LocalizedStringResource("clientEdit.stop.title", defaultValue: "Stop online booking for \(clientName)"))
+    }
+
     /// The booking page's side of the switch: for the saved client (waiting or failed), or that a client with no
     /// phone cannot be stopped there. Nil when there is nothing to say or no booking server.
     private var onlineBookingState: OnlineBookingSendState? {
         guard let inbox else { return nil }
         let saved = viewModel.original.map { inbox.onlineBookingState(phone: $0.phoneE164) }
         return OnlineBookingSendState.shownOnEdit(
-            draftStopped: viewModel.draft.onlineBookingStopped, draftPhone: viewModel.draft.phone, saved: saved
+            draftStopped: viewModel.draft.onlineBookingStopped, draftPhone: viewModel.draft.phone.text, saved: saved
         )
     }
 

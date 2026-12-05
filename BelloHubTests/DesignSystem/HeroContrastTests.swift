@@ -48,11 +48,34 @@ struct HeroContrastTests {
         ("gradient end", UIColor(HeroPalette.gradientEnd))
     ]
 
+    @Test("What to be careful about reads on the hero's raised block")
+    func heroAlertMeetsAA() {
+        for text in [HeroPalette.alert, HeroPalette.ink, HeroPalette.ink2] {
+            #expect(ContrastRatio.between(UIColor(text), UIColor(HeroPalette.raised)) >= 4.5)
+        }
+    }
+
     @Test("Primary hero text reaches 4.5:1 at every point of the surface")
     func heroInkMeetsAA() {
         for point in Self.worstPoints {
             let ratio = ContrastRatio.between(UIColor(HeroPalette.ink), point.color)
             #expect(ratio >= 4.5, "hero ink on \(point.name) is \(ratio):1")
+        }
+    }
+
+    @Test("An allergy reads on the hero itself at every point of the surface (Home's card, D162)")
+    func heroAlertOnTheSurface() {
+        for point in Self.worstPoints {
+            let ratio = ContrastRatio.between(UIColor(HeroPalette.alert), point.color)
+            #expect(ratio >= 4.5, "hero alert on \(point.name) is \(ratio):1")
+        }
+    }
+
+    @Test("\"Last time\" reads in the clients' color at every point of the surface (Home's card, D162)")
+    func heroClientsOnTheSurface() {
+        for point in Self.worstPoints {
+            let ratio = ContrastRatio.between(UIColor(HeroPalette.clients), point.color)
+            #expect(ratio >= 4.5, "hero clients on \(point.name) is \(ratio):1")
         }
     }
 
@@ -72,26 +95,11 @@ struct HeroContrastTests {
         }
     }
 
-    @Test("A count ring's arc keeps 3:1 at every point of the surface, at both ends of its gradient")
-    func countRingArcIsVisible() {
-        for stop in [HeroPalette.ringStart, HeroPalette.ringEnd] {
-            for point in Self.worstPoints {
-                let ratio = ContrastRatio.between(UIColor(stop), point.color)
-                #expect(ratio >= 3, "ring arc on \(point.name) is \(ratio):1")
-            }
-        }
-    }
-
-    /// The hero is dark in both appearances and its colors have no Increase Contrast variant, so one measurement
-    /// covers both; the ring's count is hero ink (dimmed to ink2 at 0) and its word is ink2, which the two tests above
-    /// measure at every point. Named here so the count ring's texts have their own line in the report.
-    @Test("A count ring's number and word read at 4.5:1 on the glow and the mist at their peaks")
-    func countRingTexts() {
-        for color in [HeroPalette.ink, HeroPalette.ink2] {
-            for point in Self.worstPoints {
-                let ratio = ContrastRatio.between(UIColor(color), point.color)
-                #expect(ratio >= 4.5, "ring text on \(point.name) is \(ratio):1")
-            }
+    @Test("The edge of a chip or a row on the hero keeps 3:1 at every point of the surface")
+    func raisedEdgeIsVisible() {
+        for point in Self.worstPoints {
+            let ratio = ContrastRatio.between(UIColor(HeroPalette.raisedEdge), point.color)
+            #expect(ratio >= 3, "raised edge on \(point.name) is \(ratio):1")
         }
     }
 

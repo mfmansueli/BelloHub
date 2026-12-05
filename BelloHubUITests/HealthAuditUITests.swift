@@ -5,8 +5,9 @@
 
 import XCTest
 
-/// Accessibility audit of the health screen (4.5 and its sheets: a health form or consent record, and the patch
-/// test) and the form settings (6.14), in several localizations, at the default size and at AX5. Slow, so it
+/// Accessibility audit of the client's papers (Documents and its sheets: a health form or consent record, and the patch
+/// test), the health form answer page (D173) and the form settings (6.14), in several localizations, at the default
+/// size and at AX5. Slow, so it
 /// runs in the Audit plan and
 /// is skipped by UISmoke. Every audit type but pixel contrast, which unit tests measure (CLAUDE.md section 5).
 @MainActor
@@ -14,6 +15,8 @@ final class HealthAuditUITests: XCTestCase {
     /// `AUDIT_LOCALES=en,ar` narrows the run to some localizations while iterating.
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
     private static let locales = AuditRun.locales
+    /// `HealthFormUITestSeeding.minorFormID`.
+    private static let minorFormID = "C0FFEE00-0000-4000-8000-00000000B002"
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -39,27 +42,35 @@ final class HealthAuditUITests: XCTestCase {
 
     private func auditHealth(largestText: Bool) throws {
         for locale in Self.locales {
-            let app = XCUIApplication.launchedOnHealth(locale: locale, largestText: largestText)
+            let app = XCUIApplication.launchedOnHealth(
+                locale: locale, largestText: largestText, extraArguments: ["-uiHealthForms"]
+            )
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.buttons["health.addFormButton"].waitToExist(timeout: 20), "\(tag) empty")
-            try audit(app, "\(tag) empty")
+            let minor = app.buttons["clientRecord.documents.form.\(Self.minorFormID)"]
+            XCTAssertTrue(minor.waitToExist(timeout: 20), "\(tag) documents")
+            try audit(app, "\(tag) documents")
 
-            app.tapButton("health.addFormButton")
-            XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15), "\(tag) form sheet")
-            try audit(app, "\(tag) health form sheet")
-            app.tapButton("consent.saveButton")
-            XCTAssertTrue(app.button(withPrefix: "health.forms.").waitToExist(timeout: 20), "\(tag) form row")
-            try audit(app, "\(tag) health forms")
+            // The answer page of a form for someone under 18, and the guardian's consent it opens (D173).
+            app.scrollUntilHittable(minor)
+            minor.tap()
+            XCTAssertTrue(app.element("healthAnswer.minor").waitToExist(timeout: 15), "\(tag) answer page")
+            try audit(app, "\(tag) answer page")
+            app.tapButton("healthAnswer.minor.recordConsent")
+            XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15), "\(tag) guardian sheet")
+            try audit(app, "\(tag) guardian consent sheet")
+            app.tapButton("consent.closeButton")
+            XCTAssertTrue(app.buttons["consent.saveButton"].waitToVanish(timeout: 10), "\(tag) guardian sheet closed")
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            XCTAssertTrue(minor.waitToExist(timeout: 15), "\(tag) back on documents")
 
-            app.tapButton("health.addConsentButton")
+            app.addDocument("clientRecord.documents.addConsent")
             XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15), "\(tag) consent sheet")
             try audit(app, "\(tag) consent sheet")
             app.setSwitch("consent.signedToggle", on: false)
             try audit(app, "\(tag) consent sheet, not signed")
             app.tapButton("consent.saveButton")
-            let consent = app.button(withPrefix: "health.consent.")
-            // At AX5 in Arabic the new health form row pushes the consents below the fold, and the list only has
-            // the rows near the screen in its tree.
+            let consent = app.button(withPrefix: "clientRecord.documents.consent.")
+            // At AX5 the list only has the rows near the screen in its tree.
             XCTAssertTrue(consent.waitToExist(timeout: 20) || app.scrollUntilExists(consent), "\(tag) consent row")
             app.bringIntoView(consent)
             try audit(app, "\(tag) consents")
@@ -68,16 +79,15 @@ final class HealthAuditUITests: XCTestCase {
             try audit(app, "\(tag) consent edit")
             app.tapButton("consent.closeButton")
 
-            // At the largest size the consents push the patch-test button below the screen, where it has no frame.
-            app.scrollUntilHittable(app.buttons["health.recordPatchTestButton"])
-            app.tapButton("health.recordPatchTestButton")
+            app.addDocument("clientRecord.documents.recordPatchTest")
             XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15), "\(tag) patch sheet")
             try audit(app, "\(tag) patch test")
             app.typeIntoField("Calming serum", identifier: "patch.productField")
             app.dismissKeyboard()
             app.chooseSegment("patch.resultPicker", index: 0) // no reaction
             app.tapButton("patch.saveButton")
-            XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitToExist(timeout: 20))
+            let patch = app.element(withPrefix: "clientRecord.documents.patchTest.")
+            XCTAssertTrue(patch.waitToExist(timeout: 20) || app.scrollUntilExists(patch), "\(tag) patch row")
             try audit(app, "\(tag) patch log")
             app.terminate()
         }
@@ -97,7 +107,7 @@ final class HealthAuditUITests: XCTestCase {
 
     /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`). Also left: the
     /// title of a sheet, which wraps in the space left by the close button and grows with the text size; a long single
-    /// word ("Gesundheitsfragebogen") is reported at the default size although it fits on one line.
+    /// word ("Anamnesebogen") is reported at the default size although it fits on one line.
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         var options = AuditOptions()
         options.exceptions.clipped = ["sheetHeader."]

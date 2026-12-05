@@ -13,9 +13,12 @@ import SwiftUI
 struct TemplateFieldRow: View {
     let name: String
     let details: [FieldDetail]
-    var isMine = false
+    /// In a list she can put in order: the handle says so, except at the accessibility sizes, where it would stand
+    /// alone above the name (13I); the row's menu and actions move it there too.
+    var isMovable = false
 
     @Environment(\.locale) private var locale
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var summary: String {
         details.filter { !$0.isServices }.map { $0.text(in: locale) }.joined(separator: " · ")
@@ -26,8 +29,17 @@ struct TemplateFieldRow: View {
     }
 
     var body: some View {
-        ListRowContent(title: Text(verbatim: name), accessories: [.chevron]) {
-            IconTile(icon: isMine ? .pencil : .list, tint: isMine ? .peach : .sage)
+        // At the accessibility sizes the chevron would stand alone on a line above the name (13I).
+        ListRowContent(
+            title: Text(verbatim: name), accessories: dynamicTypeSize.isAccessibilitySize ? [] : [.chevron],
+            leadingIsGlyph: true
+        ) {
+            if isMovable, !dynamicTypeSize.isAccessibilitySize {
+                Image(icon: .grip)
+                    .font(Typography.body)
+                    .foregroundStyle(Palette.ink3)
+                    .accessibilityHidden(true)
+            }
         } details: {
             if !summary.isEmpty { Text(verbatim: summary) }
             if let services { Text(verbatim: services) }
@@ -45,7 +57,7 @@ extension FieldDetail {
         switch self {
         case .kind(let kind): kind.title.resolved(in: locale)
         case .answers(let count):
-            LocalizedStringResource("recordTemplate.detail.answers", defaultValue: "\(count) answers")
+            LocalizedStringResource("savedAnswers.count", defaultValue: "\(count) options")
                 .resolved(in: locale)
         case .required: LocalizedStringResource("recordTemplate.detail.required").resolved(in: locale)
         case .mine: LocalizedStringResource("recordTemplate.detail.mine").resolved(in: locale)
@@ -59,7 +71,8 @@ extension FieldDetail {
 
 #Preview {
     List {
-        TemplateFieldRow(name: "Produtos e ativos", details: [.kind(.multiChoice), .answers(4), .required])
-        TemplateFieldRow(name: "Sensação relatada", details: [.kind(.choice), .answers(3), .mine], isMine: true)
+        TemplateFieldRow(name: "Produtos e ativos", details: [.kind(.multiChoice), .answers(4), .required],
+                         isMovable: true)
+        TemplateFieldRow(name: "Sensação relatada", details: [.kind(.choice), .answers(3), .mine])
     }
 }

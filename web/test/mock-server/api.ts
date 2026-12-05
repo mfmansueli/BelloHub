@@ -28,6 +28,8 @@ import { totals } from '../../src/app/booking/summary';
 import { addDays, compareDateKeys, dayBounds, instantFromZoned, zonedDateKey } from '../../src/lib/datetime';
 import { cancelMode, freeUntil, rescheduleMode, type PolicyValues } from '../../src/lib/policy';
 import { decodeBase64Url } from '../../src/lib/base64url';
+import { GEOGRAPHIC_CALLING_CODES } from '../../phone-engine/generated/callingCodes.generated';
+import { callingCodeOf } from '../../phone-engine/src/canonical';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
 import { CUSTOM_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
@@ -228,7 +230,17 @@ function idsOf(value: unknown, field: string): string[] {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-const E164 = /^\+[1-9]\d{7,14}$/;
+/** The server's floor (PHONE_MIN_DIGITS, firebase/functions/src/contracts/common.ts): the two change together. */
+const PHONE_MIN_DIGITS = 7;
+const E164 = new RegExp(`^\\+[1-9]\\d{${PHONE_MIN_DIGITS - 1},14}$`);
+
+/** A number someone gives now (the server's NewPhone): E.164 with a calling code that a country uses. */
+function newPhone(value: unknown, field: string): string {
+  const phone = str(value, field);
+  const isOfCountry = callingCodeOf(phone.slice(1), (code) => GEOGRAPHIC_CALLING_CODES.has(code)) !== null;
+  if (!E164.test(phone) || !isOfCountry) throw new MockError('INVALID_ARGUMENT', { fields: [field] });
+  return phone;
+}
 
 export class MockApi {
   private readonly scenarioBySlug = new Map<string, Scenario>();
@@ -641,6 +653,9 @@ export class MockApi {
     this.maybeFail('createBooking');
     const idempotencyKey = str(input['idempotencyKey'], 'idempotencyKey');
     if (!UUID.test(idempotencyKey)) throw new MockError('INVALID_ARGUMENT', { fields: ['idempotencyKey'] });
+    // As on the server, the text is checked before the key is looked up.
+    const client = (typeof input['client'] === 'object' && input['client'] !== null ? input['client'] : {}) as Partial<CreateBookingRequest['client']>;
+    const phone = newPhone(client.phone, 'client.phone');
     const fingerprint = JSON.stringify({ ...input, idempotencyKey: undefined });
     const previous = this.idempotent.get(idempotencyKey);
     if (previous !== undefined) {
@@ -650,10 +665,7 @@ export class MockApi {
     const slug = str(input['slug'], 'slug');
     const scenario = this.scenario(slug);
     const profile = this.profile(slug);
-    const client = (typeof input['client'] === 'object' && input['client'] !== null ? input['client'] : {}) as Partial<CreateBookingRequest['client']>;
     const name = str(client.name, 'client.name');
-    const phone = str(client.phone, 'client.phone');
-    if (!E164.test(phone)) throw new MockError('INVALID_ARGUMENT', { fields: ['client.phone'] });
     const locale = str(client.locale, 'client.locale');
     const email = typeof client.email === 'string' ? client.email.trim().toLowerCase() : undefined;
     const note = input['note'];
@@ -746,12 +758,11 @@ export class MockApi {
       slug,
       ...(typeof input['serviceId'] === 'string' ? { serviceId: input['serviceId'] } : {}),
       name: str(input['name'], 'name'),
-      phone: str(input['phone'], 'phone'),
+      phone: newPhone(input['phone'], 'phone'),
       locale: str(input['locale'], 'locale'),
       dayFrom: localDate(input['dayFrom'], 'dayFrom'),
       dayTo: localDate(input['dayTo'], 'dayTo'),
     };
-    if (!E164.test(entry.phone)) throw new MockError('INVALID_ARGUMENT', { fields: ['phone'] });
     for (const forbidden of ['dateFrom', 'dateTo', 'email', 'note']) if (forbidden in input) throw new MockError('INVALID_ARGUMENT', { fields: [forbidden] });
     const same = this.waitlist.some((item) => item['slug'] === slug && item['phone'] === entry.phone && item['serviceId'] === entry.serviceId && item['dayFrom'] === entry.dayFrom && item['dayTo'] === entry.dayTo);
     if (!same) this.waitlist.push(entry);
@@ -791,11 +802,14 @@ export class MockApi {
 
   confirmPresence(input: Json, now = Date.now()): Json {
     this.maybeFail('confirmPresence');
+    // As on the server, the text is checked before the link is looked up.
+    const client = input['client'] as { email?: string; phone?: unknown } | undefined;
+    const phone = client?.phone === undefined ? undefined : newPhone(client.phone, 'client.phone');
     const booking = this.active(this.bookingByToken(input['token'], now), now);
     booking.clientConfirmedAt = iso(now);
-    const client = input['client'] as { email?: string; phone?: string } | undefined;
-    if (client?.email) booking.client.email = client.email;
-    if (client?.phone) booking.client.phone = client.phone;
+    // D82: a link fills in a contact the booking lacks, it never replaces one.
+    if (client?.email && !booking.client.email) booking.client.email = client.email;
+    if (phone !== undefined && !booking.client.phone) booking.client.phone = phone;
     return {
       clientConfirmedAt: booking.clientConfirmedAt,
       ...(booking.client.email ? { email: booking.client.email } : {}),
@@ -1001,8 +1015,12 @@ export class MockApi {
     const booking = this.bookingByToken(input['token'], now);
     const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
-    if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
+    if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest' && envelope.kind !== 'avatar') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
+    // As the server does: a form for a visit that was cancelled or declined is refused, a data request is not.
+    if (envelope.kind !== 'datarequest' && ['cancelledByClient', 'cancelledByPro', 'declined'].includes(booking.status)) throw new MockError('BOOKING_NOT_ACTIVE');
+    // D177: her photo only for a request or a confirmed booking, at most two per booking (the server's count).
+    if (envelope.kind === 'avatar' && booking.status !== 'confirmed' && booking.status !== 'pendingApproval') throw new MockError('BOOKING_NOT_ACTIVE');
     const inbox = this.keyOf(booking.slug);
     if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
     const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
@@ -1013,6 +1031,9 @@ export class MockApi {
       // The same bytes again is a retry; different bytes under the same id is a conflict.
       if (seen !== envelope.ct) throw new MockError('CONFLICT');
       return { ok: true };
+    }
+    if (envelope.kind === 'avatar' && this.inbox.filter((item) => item.bookingId === booking.id && item.kind === 'avatar').length >= 2) {
+      throw new MockError('RATE_LIMITED', { maxItems: 2 });
     }
     // The server never sees the answers. This stand-in opens the envelope only so a test can compare it to what was typed.
     let text: string;
@@ -1095,6 +1116,14 @@ export class MockApi {
     return { token: value, linkId };
   }
 
+  /** The link ends while the client has it open: she turns it off, or its 30 days pass. */
+  endFormLink(token: string, how: 'cancelled' | 'expired', now = Date.now()): void {
+    const link = this.formLinks.get(token);
+    if (link === undefined) throw new MockError('NOT_FOUND');
+    if (how === 'cancelled') this.formLinks.delete(token);
+    else link.expiresAt = now - DAY;
+  }
+
   // MARK: Test controls
 
   seedBooking(
@@ -1117,7 +1146,7 @@ export class MockApi {
       startsAt: start,
       endsAt: start + minutes * MINUTE,
       durationMinutes: minutes,
-      client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511987654321', email: input.email ?? 'helena@example.com', locale: 'en' },
+      client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511912345678', email: input.email ?? 'helena@example.com', locale: 'en' },
       policy: { ...profile.policy, ...input.policy },
       ...(input.noShow === undefined ? {} : { noShow: input.noShow }),
       ...(input.atClientHome === true ? { atClientHome: true as const } : {}),

@@ -7,7 +7,8 @@ import SwiftUI
 
 /// What the Block time sheet shows once the time is closed: a seal, the clients whose visits were cancelled (one
 /// list, one tap per chat, each row saying when its chat was opened: WORK-14), and the notices for visits that could
-/// not be cancelled or were kept, one place in one stack (D125, `BlockTimeDoneNotices`).
+/// not be cancelled or were kept, one place in one stack (D125, `BlockTimeDoneNotices`). The way back is in the
+/// floating bar.
 struct BlockTimeDoneView: View {
     let outcome: BlockTimeViewModel.Outcome
     let formatters: Formatters
@@ -30,12 +31,16 @@ struct BlockTimeDoneView: View {
                     noticeRow(notice)
                 }
                 if !outcome.cancelled.isEmpty { cancelledList }
+            }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.bottom, Spacing.lg)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            FloatingDock {
                 Button(action: onBack) { Text("blockTime.done.back") }
                     .buttonStyle(.belloPrimary)
                     .accessibilityIdentifier("blockTime.done.backButton")
             }
-            .padding(.horizontal, Spacing.gutter)
-            .padding(.bottom, Spacing.lg)
         }
     }
 
@@ -70,22 +75,19 @@ struct BlockTimeDoneView: View {
             SectionHeader(title: "blockTime.done.section")
             Text("blockTime.done.note")
                 .font(Typography.meta).foregroundStyle(Palette.ink2).padding(.bottom, Spacing.sm)
-            VStack(spacing: 0) {
+            ListCard(dividerInset: PersonRowMetrics.dividerInset) {
                 ForEach(Array(outcome.cancelled.enumerated()), id: \.element.id) { index, visit in
-                    if index > 0 { Divider().overlay(Palette.hairline) }
                     row(visit, index: index)
                 }
             }
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .environment(\.isOnMist, false)
         }
     }
 
     private func row(_ visit: Appointment, index: Int) -> some View {
         Button { onMessage(visit) } label: {
             // "Tell" or "Opened" under the name, never beside it (ROW-1).
-            ListRowContent(title: Text(verbatim: clientName(visit))) {
-                PhotoAvatar(name: clientName(visit), ownerID: visit.clientID, size: 40)
-            } details: {
+            PersonRow(name: clientName(visit), person: .client(visit.clientID)) {
                 Text(verbatim: formatters.dateTime(visit.startsAt))
             } badges: {
                 if opened.contains(visit.id) {
@@ -96,10 +98,10 @@ struct BlockTimeDoneView: View {
                         .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
                 }
             }
-            .padding(Spacing.md)
+            .padding(.horizontal, Spacing.md)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("blockTime.done.messageButton.\(index)")
     }
 }

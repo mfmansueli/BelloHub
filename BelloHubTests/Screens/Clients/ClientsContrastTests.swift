@@ -9,8 +9,8 @@ import Testing
 
 /// The text pairs the Clients screens draw that the shared palette tests do not already measure. The others (ink and
 /// ink2 on surface and on bg, roseText on surface for "New", coralText on surface for "Cancels often", roseDeepText on
-/// roseWash for the important note and the sensitivity chips, sageText on sageWash for the plan, peachText on peachWash
-/// for the strip, amberText on amberBg for the pending chip) are in `PaletteContrastTests`.
+/// roseWash for the important note and the sensitivity chips, sageText on sageWash for the plan, amberText on amberBg
+/// for the pending chip) are in `PaletteContrastTests`; the words on the list's mist are in `MistContrastTests`.
 @Suite("Clients contrast")
 struct ClientsContrastTests {
     private static let pairs: [ContrastPair] = [

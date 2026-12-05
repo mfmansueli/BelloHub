@@ -8,6 +8,8 @@ import { useI18n, useT } from '../i18n';
 import { hasLegal } from '../legal';
 import { BrandMark, Icon } from './Icon';
 import { Link } from './Button';
+import { Mist } from './Mist';
+import { avatarPair } from '../lib/avatarPair';
 import { focusAfterNavigation, type Route } from '../app/router';
 
 export function initialsOf(name: string): string {
@@ -23,14 +25,17 @@ export function safePhoto(photo: string | undefined): string | undefined {
 
 interface AvatarProps {
   readonly name: string;
+  /** What never changes about the person (her page's slug): it chooses the colors behind the initials. */
+  readonly id: string;
   readonly photo?: string | undefined;
   readonly size?: 'sm' | 'md' | 'lg';
 }
 
-export function Avatar({ name, photo, size = 'md' }: AvatarProps): JSX.Element {
+export function Avatar({ name, id, photo, size = 'md' }: AvatarProps): JSX.Element {
   const safe = safePhoto(photo);
+  const sized = size === 'lg' ? ' avatar-lg' : size === 'sm' ? ' avatar-sm' : '';
   return (
-    <span class={`avatar${size === 'lg' ? ' avatar-lg' : size === 'sm' ? ' avatar-sm' : ''}`} aria-hidden="true">
+    <span class={`avatar avatar-${avatarPair(id)}${sized}`} aria-hidden="true">
       {safe === undefined ? initialsOf(name) : <img src={safe} alt="" width="96" height="96" />}
     </span>
   );
@@ -40,7 +45,7 @@ export function Avatar({ name, photo, size = 'md' }: AvatarProps): JSX.Element {
 export function ProHeader({ professional }: { professional: ProfessionalLite }): JSX.Element {
   return (
     <div class="brand-head">
-      <Avatar name={professional.displayName} photo={professional.photo} />
+      <Avatar name={professional.displayName} id={professional.slug} photo={professional.photo} />
       <bdi>{professional.displayName}</bdi>
     </div>
   );
@@ -80,6 +85,11 @@ export function TopBar({ back, backLabel, step, children }: TopBarProps): JSX.El
 interface ScreenProps {
   readonly top?: ComponentChildren;
   readonly bar?: ComponentChildren;
+  /**
+   * The bar's action cannot be done yet (no time chosen): the bar stays at the end of the page instead of lying over
+   * it, so it never hides the choices it waits for. It sticks once there is something to confirm.
+   */
+  readonly barWaits?: boolean;
   readonly children: ComponentChildren;
   /**
    * The one help slot (WCAG 3.2.6 Consistent Help): the way to reach the professional when it is not the page's own
@@ -89,6 +99,8 @@ interface ScreenProps {
   readonly help?: ComponentChildren;
   /** The brand line at the very end; pages with a help slot pass it here so it stays after the slot. */
   readonly footer?: boolean;
+  /** The page stands on the mist (D164): the first page and the pages that end something, no other. */
+  readonly mist?: boolean;
   /** Stagger the blocks in (docs/09 section 3.1). */
   readonly rise?: boolean;
 }
@@ -119,11 +131,11 @@ function useBarSize(barRef: RefObject<HTMLDivElement>, present: boolean): void {
   }, [barRef, present]);
 }
 
-export function Screen({ top, bar, children, help, footer = false, rise = true }: ScreenProps): JSX.Element {
+export function Screen({ top, bar, barWaits = false, children, help, footer = false, mist = false, rise = true }: ScreenProps): JSX.Element {
   const t = useT();
   const barRef = useRef<HTMLDivElement>(null);
   const hasBar = bar !== undefined && bar !== null;
-  useBarSize(barRef, hasBar);
+  useBarSize(barRef, hasBar && !barWaits);
   // A new step announces itself: focus goes to its heading. In a layout effect, so it lands in the same task as the
   // render and never after she (or an autofill) is already in a field: as a plain effect it ran after paint, which on
   // a slow or busy device could be after the first keystroke, moving focus out of the field and losing what she typed
@@ -137,7 +149,8 @@ export function Screen({ top, bar, children, help, footer = false, rise = true }
     (document.getElementById('page-title') ?? document.getElementById('main'))?.focus({ preventScroll: true });
   }, []);
   return (
-    <div class="page route">
+    <div class={`page route${mist ? ' on-mist' : ''}`}>
+      {mist ? <Mist /> : null}
       {top}
       <main id="main" class={`content${rise ? ' rise' : ''}`} tabIndex={-1}>
         {children}
@@ -150,7 +163,7 @@ export function Screen({ top, bar, children, help, footer = false, rise = true }
       </main>
       {hasBar ? (
         // A named region, so the action bar is a landmark like the header and the main area (axe "region").
-        <div ref={barRef} class="bar bar-rise" role="region" aria-label={t('common.actions')}>
+        <div ref={barRef} class={`bar bar-rise${barWaits ? ' bar-waiting' : ''}`} role="region" aria-label={t('common.actions')}>
           {bar}
         </div>
       ) : null}

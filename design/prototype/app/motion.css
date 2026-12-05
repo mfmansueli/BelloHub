@@ -1,0 +1,76 @@
+/* The app's motion (motion.js). Everything here is a short-lived copy over the picture: taps go through it. */
+.mo,.mo-fx,.mo-fix,.mo-view,.mo-sheet,.mo-dim,.mo-press,.mo-seg,.mo-thumb,.mo-ring,.mo-veil,.mo-skel,.mo-bone,.mo-seal,.mo-disc,.mo-hero,.mo-glow,.mo-sheen,.mo-shine,.mo-band,.mo-dot,.mo-toast,.mo-pill,.mo-switch,.mo-track,.mo-knob,.mo-focus,.mo-caret,.mo-flash,.mo-tabbar,.mo-wheel,.mo-ringface{position:absolute;pointer-events:none}
+.mo-dock{position:absolute;pointer-events:none}
+.mo-dim,.mo-flash{inset:0;background:#000;opacity:0}
+.mo-dim.mo-web{background:rgba(46,51,41,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.mo-flash{background:#fff}
+.pl-layer{-webkit-user-select:none;user-select:none}
+.mo-wait{opacity:0}
+.mo-edge{box-shadow:0 0 calc(22px*var(--s)) rgba(0,0,0,.16)}
+.mo,.mo-fx,.mo-view,.mo-sheet>canvas,.mo-hero,.mo-shine,.mo-toast,.mo-pill,.mo-switch{overflow:hidden}
+.mo-view,.mo-toast,.mo-pill,.mo-seg{overflow:hidden}
+.mo-tabbar{overflow:hidden;border-radius:calc(31px*var(--s))}
+.mo canvas,.mo-view canvas,.mo-x,.mo-fix canvas{will-change:transform,opacity}
+.mo-x{position:absolute;pointer-events:none}
+.mo-seg{border-radius:999px}
+.mo-thumb{border-radius:999px;box-shadow:0 calc(1px*var(--s)) calc(4px*var(--s)) rgba(0,0,0,.1)}
+.mo-ring{border-radius:50%;border:calc(1.5px*var(--s)) solid #141414;box-sizing:border-box}
+.mo-veil{inset:auto;background:rgba(243,243,243,.6);display:grid;place-items:center}
+.mo-card{position:relative;background:#fff;border-radius:calc(24px*var(--s));padding:calc(24px*var(--s))}
+.mo-wheel{color:#8b8b8b}
+.mo-card .mo-wheel{position:relative}
+.mo-wheel svg{display:block;width:100%;height:100%;fill:currentColor}
+.mo-wheel svg{animation:mo-wheel 1s steps(8) infinite}
+.mo-wheel.mo-still svg{animation:none}
+.mo-view>.mo-wheel{left:50%;top:calc(18px*var(--s));transform:translateX(-50%);opacity:0}
+@keyframes mo-wheel{to{transform:rotate(1turn)}}
+.mo-skel{background:#f3f3f3}
+.mo-bone{background:#e4e4e2;border-radius:calc(24px*var(--s));animation:mo-bone .9s ease-in-out infinite alternate}
+@keyframes mo-bone{to{opacity:.55}}
+.mo-disc{box-sizing:border-box;border-radius:50%;border:calc(2px*var(--s)) solid;display:grid;place-items:center}
+.mo-disc.mo-line{background:none;opacity:0}
+.mo-tick{display:grid;place-items:center;position:absolute;inset:0}
+.mo-tick svg{display:block}
+.mo-ringface{inset:0}
+.mo-ringface svg{position:absolute;inset:0;width:100%;height:100%}
+.mo-ringface b,.mo-ringface small{position:absolute;left:0;right:0;text-align:center;color:#fff;line-height:1}
+.mo-ringface b{top:calc(21px*var(--s));font:600 calc(27px*var(--s))/1 'Fraunces',Georgia,serif;font-variant-numeric:tabular-nums}
+.mo-ringface small{top:calc(50px*var(--s));color:#D6D6D3;font:500 calc(12px*var(--s))/1.1 'DM Sans',system-ui,sans-serif}
+.mo-hero{border-radius:calc(30px*var(--s));mix-blend-mode:screen}
+.mo-heroed{position:relative;isolation:isolate}
+.mo-heroed>.mo-hero{inset:0;border-radius:inherit;z-index:-1}
+.mo-glow{border-radius:50%;will-change:transform}
+.mo-sheen{top:-40%;bottom:-40%;left:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.11),transparent);will-change:transform}
+.mo-shine{border-radius:999px;mix-blend-mode:overlay}
+.mo-band{top:-60%;bottom:-60%;left:0;width:calc(70px*var(--s));background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);will-change:transform}
+.mo-dot{box-sizing:border-box;border-radius:50%;border:calc(2px*var(--s)) solid #FF5A1F}
+.mo-press canvas{will-change:transform}
+.mo-track{background:#bcbcbe;border-radius:999px;overflow:hidden;transition:background .3s cubic-bezier(.22,1,.36,1)}
+.mo-knob{background:#fff;border-radius:999px;transition:transform .3s cubic-bezier(.22,1,.36,1);box-shadow:0 calc(1px*var(--s)) calc(3px*var(--s)) rgba(0,0,0,.14)}
+.mo-switch{overflow:visible}
+.mo-switch.mo-on .mo-track{background:#2E8F58}
+.mo-switch.mo-on .mo-knob{transform:translateX(calc(21px*var(--s)))}
+.mo-focus{box-sizing:border-box}
+.mo-focus.mo-box{box-shadow:inset 0 0 0 calc(1.5px*var(--s)) #B8400F}
+.mo-focus.mo-box.mo-web{box-shadow:inset 0 0 0 calc(2px*var(--s)) #B8400F}
+.mo-caret{background:#B8400F;border-radius:1px;animation:mo-blink 1.06s infinite}
+@keyframes mo-blink{0%,45%{opacity:1}55%,95%{opacity:0}100%{opacity:1}}
+.pl-layer .mo-down{scale:.97;filter:brightness(.975)}
+.pl-layer [data-to],.pl-layer [data-toggle]{transition:scale .24s cubic-bezier(.22,1,.36,1),filter .24s cubic-bezier(.22,1,.36,1)}
+.pl-layer .phn.mo-see{background:transparent!important}
+.pl-layer:has(>.phn.mo-see){background:transparent}
+.mo-segon .on{background:transparent!important;box-shadow:none!important}
+.mo-segon{position:relative;isolation:isolate}
+.mo-bthumb{position:absolute;background:#fff;border-radius:999px;z-index:-1;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.mo-okc{position:relative}
+.mo-okring{position:absolute;inset:0;border-radius:50%;border:2px solid #2E8F5A;pointer-events:none}
+.pl-layer .tg::after,.pl-layer .tg>*{transition:left .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1),margin .3s cubic-bezier(.22,1,.36,1)}
+.pl-layer .tg{transition:background-color .3s cubic-bezier(.22,1,.36,1)}
+.mo-compare{position:absolute;overflow:hidden;pointer-events:none}
+.mo-line2{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.4)}
+.mo-grip{position:absolute;touch-action:none;cursor:ew-resize;z-index:2}
+@media (prefers-reduced-motion:reduce){.mo-wheel svg,.mo-bone,.mo-caret{animation:none}.pl-layer [data-to],.pl-layer [data-toggle],.pl-layer .tg,.pl-layer .tg::after,.pl-layer .tg>*{transition:none}.pl-layer .mo-down{scale:none;filter:none}}
+.mo-ctrack{background:#f3f3f3}
+.mo-cbar{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:3px;background:#dcdcdc;overflow:hidden}
+.mo-cfill{position:absolute;left:0;top:0;bottom:0;background:#2f9161}
+.mo-cknob{position:absolute;top:50%;width:38px;height:24px;margin:-12px 0 0 -19px;border-radius:12px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.22)}

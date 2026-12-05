@@ -37,7 +37,7 @@ struct ImportSkippedRow: View {
     @ViewBuilder
     private var title: some View {
         if !entry.displayName.isEmpty {
-            Text(verbatim: BidiIsolate.wrap(entry.displayName)).font(Typography.calloutStrong)
+            Text(spoken: BidiIsolate.wrap(entry.displayName), locale: locale).font(Typography.calloutStrong)
                 .foregroundStyle(Palette.ink)
         } else if let row = entry.rowNumber {
             Text(spoken: LocalizedStringResource("import.skipped.row", defaultValue: "Row \(row)"), locale: locale)

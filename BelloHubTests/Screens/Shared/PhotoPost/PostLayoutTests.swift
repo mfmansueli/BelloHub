@@ -69,6 +69,15 @@ struct PostLayoutTests {
         #expect(bare.title == .zero && bare.slots[0].clip.height > second.slots[0].clip.height)
     }
 
+    @Test("The Story template stacks its photos only where the picture is tall, so none becomes a wide strip",
+          arguments: PostFormat.allCases)
+    func storyTemplate(format: PostFormat) {
+        let slots = PostLayout.make(.story, format: format, photoCount: 2).slots
+        #expect((slots[0].clip.minY < slots[1].clip.minY) == (format == .story))
+        #expect((slots[0].clip.minX < slots[1].clip.minX) == (format != .story))
+        for slot in slots { #expect(slot.clip.width < slot.clip.height * 1.6) }
+    }
+
     @Test("A story keeps its first 250 px free, with a name and without one", arguments: PostTemplate.allCases)
     func storyTop(template: PostTemplate) {
         for hasTitle in [true, false] {
@@ -78,6 +87,13 @@ struct PostLayoutTests {
             #expect(layout.slots.allSatisfy { $0.clip.minY >= 250 })
             #expect(!hasTitle || layout.title.minY >= 250)
         }
+    }
+
+    @Test("Three sessions in a square stand side by side, the same size and taller than wide")
+    func progressSquare() {
+        let layout = PostLayout.make(.progress, format: .square, photoCount: 3)
+        #expect(Set(layout.slots.map(\.clip.size.width)).count == 1 && Set(layout.slots.map(\.clip.minY)).count == 1)
+        #expect(layout.slots.allSatisfy { $0.clip.height > $0.clip.width })
     }
 
     @Test("Three sessions: two and a wide one, stacked in a story; four: two by two")

@@ -8,12 +8,11 @@ import Testing
 
 @Suite("TreatmentChoiceLayout")
 struct TreatmentChoiceLayoutTests {
-    @Test("Up to six options stay chips, a seventh turns them into a pushed list")
-    func threshold() {
-        #expect(TreatmentChoiceLayout.make(optionCount: 0) == .chips)
-        #expect(TreatmentChoiceLayout.make(optionCount: 6) == .chips)
-        #expect(TreatmentChoiceLayout.make(optionCount: 7) == .list)
-        #expect(TreatmentChoiceLayout.make(optionCount: 40) == .list)
+    @Test("Up to eight options open in place; after that the first eight and every chosen one")
+    func inPlace() {
+        let options = (1...12).map { "\($0)" }
+        #expect(TreatmentChoiceLayout.inPlace(Array(options.prefix(8))) { _ in false } == Array(options.prefix(8)))
+        #expect(TreatmentChoiceLayout.inPlace(options) { $0 == "11" } == Array(options.prefix(8)) + ["11"])
     }
 
     @Test("The list shows her options first, then a chosen one that is not among them, each once")

@@ -109,10 +109,32 @@ struct QuickReplyRendererTests {
         #expect(QuickReplyRenderer.unknownWords(in: "Hi {name} {service} {date} {time} {link}").isEmpty)
     }
 
+    @Test("A word it does not know is reported in any alphabet; signs in braces are not words")
+    func unknownInAnyAlphabet() {
+        #expect(QuickReplyRenderer.unknownWords(in: "{apelido da cliente} {الاسم} {1} { :) } {} {name}")
+            == ["apelido da cliente", "الاسم"])
+    }
+
     @Test("The variables are the ones the prototype lists, written in braces")
     func variables() {
         #expect(QuickReplyVariable.allCases.map(\.token)
             == ["{name}", "{service}", "{date}", "{time}", "{link}", "{address}", "{business}", "{aftercare}"])
+    }
+
+    // MARK: - {business}
+
+    @Test("Her messages sign with her business, and with no name known the sign-off goes with its line")
+    func business() {
+        var signed = values
+        signed.business = "Maria Beauty"
+        let template = "Hi {name}!\n\nThank you,\n{business}"
+        #expect(QuickReplyRenderer.render(template, values: signed, formatters: formatters())
+            == "Hi Ana!\n\nThank you,\nMaria Beauty")
+        for none in [nil, "", "  "] {
+            signed.business = none
+            #expect(QuickReplyRenderer.render(template, values: signed, formatters: formatters())
+                == "Hi Ana!\n\nThank you,")
+        }
     }
 
     // MARK: - {address}

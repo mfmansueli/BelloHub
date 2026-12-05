@@ -12,6 +12,7 @@ extension ClientFlowsTourUITests {
         let app = launchFlow()
         guard wait(app, "treatmentFlow.form", timeout: 30) else { return }
         app.typeNotes("Pele um pouco sensível nas bochechas.")
+        app.openVisitRow("return")
         tap(app, "treatmentFlow.next.weeks.6")
         tap(app, "treatmentFlow.form.saveButton", scroll: false)
         guard wait(app, "treatmentFlow.saved", timeout: 15) else {
@@ -39,9 +40,10 @@ extension ClientFlowsTourUITests {
         let app = launchFlow()
         guard wait(app, "treatmentFlow.form", timeout: 30) else { return }
         app.typeNotes("Vermelhidão na bochecha esquerda.")
+        app.openVisitRow("result")
         if tap(app, "treatmentFlow.form.result.reaction") { shot(app, "form-result-reaction") }
         tap(app, "treatmentFlow.form.saveButton", scroll: false)
-        if wait(app, "treatmentFlow.saved.reactionNotice", timeout: 15) {
+        if wait(app, "treatmentFlow.saved.logReaction", timeout: 15) {
             shot(app, "saved-reaction")
             app.swipeUp()
             shot(app, "saved-reaction-lower")

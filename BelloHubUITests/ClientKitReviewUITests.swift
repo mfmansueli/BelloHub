@@ -41,14 +41,14 @@ final class ClientKitReviewUITests: XCTestCase {
                     "-uiCamera", "scripted"
                 ])
                 _ = app.element("treatmentFlow.form").waitToExist(timeout: 30)
-                _ = app.buttons["visitForm.client"].waitToExist(timeout: 10)
+                _ = app.buttons["visitForm.navClient"].waitToExist(timeout: 10)
                 save(app, "visit-header-\(mode)-\(locale)")
 
-                app.buttons["visitForm.client"].tap()
-                _ = app.element("clientProfile.overview").waitToExist(timeout: 10)
+                app.buttons["visitForm.navClient"].tap()
+                _ = app.element("aboutClient.sheet").waitToExist(timeout: 10)
                 save(app, "visit-record-\(mode)-\(locale)")
-                if app.buttons["visitForm.client.close"].waitToExist(timeout: 3) {
-                    app.buttons["visitForm.client.close"].tap()
+                if app.buttons["aboutClient.close"].waitToExist(timeout: 3) {
+                    app.buttons["aboutClient.close"].tap()
                 }
 
                 let add = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.addOption'")).firstMatch

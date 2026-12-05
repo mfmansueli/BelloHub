@@ -10,9 +10,9 @@ import Testing
 @Suite("Repository contract: records, lock, photos", .serialized)
 struct RepositoryRecordContractTests {
     private let fixture = ContractFixture()
-    private var clock: MutableClock { fixture.clock }
+    var clock: MutableClock { fixture.clock }
 
-    private func seeded(_ flavor: RepositoryFlavor) throws -> (any ClientRecordRepository, Client) {
+    func seeded(_ flavor: RepositoryFlavor) throws -> (any ClientRecordRepository, Client) {
         try fixture.seeded(flavor)
     }
 

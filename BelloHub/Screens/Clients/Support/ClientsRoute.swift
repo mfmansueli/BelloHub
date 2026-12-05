@@ -14,8 +14,8 @@ enum ClientsRoute: Hashable, Sendable {
     case edit(clientID: UUID)
     /// 4.4 ClientKnowledge.
     case knowledge(clientID: UUID)
-    /// 4.5 ClientHealth, on the answers of one health form when the record's Documents opened one (CLI-08).
-    case health(clientID: UUID, formID: UUID? = nil)
+    /// 4.5 HealthFormAnswer: the answers of one health form, opened from the record's Documents or History (D173).
+    case healthAnswer(clientID: UUID, formID: UUID)
     /// 4.8 One of her treatment plans; a new plan when `planID` is nil (D62-9).
     case sessionPlan(clientID: UUID, planID: UUID?)
 }

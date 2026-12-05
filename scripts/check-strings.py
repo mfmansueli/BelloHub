@@ -36,7 +36,8 @@ HARD_CODED_TEXT = re.compile(r'\bText\(\s*"([^"\\]*)"\s*\)')
 # the polite address (de Sie, id Anda, tr siz) while the app speaks to the professional informally.
 CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\.v[12])?$|appointment\.message\.|"
                            r"clientMessage\.(birthday|general|healthForm|bookingLink)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
-                           r"waitlist\.offerMessage$|clientText\.)")
+                           r"waitlist\.offerMessage$|formLink\.message\.|bookingRequest\.suggest\.shareMessage$|clientText\.|"
+                           r"sendQueue\.message\.(noShow|cancelled|birthdayBelated)$)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
 COPY_PENDING: set[str] = set()
@@ -52,7 +53,7 @@ MIXED_ADDRESS: set[str] = set()
 CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
 ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
 H = "[ً-ْ]*"  # any harakat (shadda included) between two letters
-COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
+COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احذفي?(?![{ARABIC}])|احتفظ(?=\s+ب(هذ|ال)))"
                     rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])"
                     # w5-left (docs/07 §4.7): "Before you start" is قبل البدء; the client "if you are late" is عند التأخر.
                     rf"|قبل\s+أن\s+تبدأ(?![{ARABIC}])|إذا\s+تأخرت(?![{ARABIC}])"
@@ -80,6 +81,14 @@ PT_FEMININE_CLIENT = (
     r"|\bclientes? (não )?(encontrad|excluíd|eliminad|apagad|removid|cadastrad|registad|registrad|arquivad|importad|"
     r"selecionad|vinculad|associad|atendid|unid|nov|antig|primeir|últim)as?\b"
 )
+# LANG-36: a Spanish article right before a time. An old default is kept letter for letter, because a reply nobody
+# edited is recognized by it (QuickReplyUpgrade), so the rule skips it.
+ES_HOUR = r"(?i)\blas? (%(\d+\$)?@|\{(time|end)\})"
+OLD_DEFAULT = re.compile(r"^quickReplies\.default\.\w+\.text\.v\d$")
+VISIT_VERB_KEYS = (r"^(clientRecord\.(register|action\.register|pending\.fill)|home\.(quick\.registerVisit|records\.register)"
+                   r"|visitForm\.navTitle|beforeVisit\.noteThatDay|appointment\.register\.now)$")
+BEFORE_AFTER_KEYS = (r"^(beforeAfter\.(before|after|spoken|title)|formRemember\.after|formReview\.(before|compare\.spoken)"
+                     r"|treatmentFlow\.photos\.(before|after|title))$")
 STYLE_RULES = [
     ("pt-PT", "all", r"\b(você|vocês|celular|agendamentos?|tela|usuári[oa]s?|contatos?|equipe|aplicativo|câmera|"
                      r"registros?|salvar|salvo|excluir|excluíd[oa]s?|Oi)\b", "pt-BR word in pt-PT (glossary)"),
@@ -139,6 +148,15 @@ STYLE_RULES = [
     ("es-MX", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es-MX: ficha (client) / registro (visit), never expediente"),
     ("pt-PT", "all", r"\b[Cc]ampos da ficha\b|\bficha de marcação\b", "LANG-02 pt-PT: ficha (client) / registo (visit)"),
     ("pt-BR", "all", r"\bficha de agendamento\b", "LANG-02 pt-BR: a form is formulário"),
+    ("pt-BR", "all", r"(?i)\bfichas? de saúde\b", "LANG-02 pt-BR: the health form is formulário de saúde (glossary)"),
+    # LANG-33 (docs/07 §4.13, glossary "health form"): one word in the app and on the client's page.
+    ("pt-PT", "all", r"(?i)\bfichas? de saúde\b", "LANG-33 pt-PT: the health form is questionário de saúde"),
+    ("es", "all", r"(?i)\bfichas? de salud\b", "LANG-33 es: the health form is cuestionario de salud"),
+    ("es-MX", "all", r"(?i)\bfichas? de salud\b", "LANG-33 es-MX: the health form is cuestionario de salud"),
+    ("it", "all", r"(?i)\bsched[ae] sanitari[ae]\b", "LANG-33 it: the health form is questionario salute"),
+    ("fr", "all", r"(?i)\bfiches? (de )?santé\b|\bquestionnaires? de santé\b", "LANG-33 fr: the health form is questionnaire santé"),
+    ("de", "all", r"(?i)\bgesundheits(frage)?b[oö]gen", "LANG-33 de: the health form is Anamnesebogen"),
+    ("ar", "all", r"النموذج الصحي|نموذجك الصحي|النماذج الصحية", "LANG-33 ar: the health form is الاستمارة الصحية"),
     ("it", "all", r"\bscheda del trattamento\b|\b[Cc]ampi della scheda\b(?! trattamento)|\bscheda di prenotazione\b",
      "LANG-02 it: scheda cliente (client) / scheda trattamento (visit)"),
     ("fr", "all", r"(?i)\bfiches? (gratuites?|clients?)\b|\b(nouvelle|modifier la|archiver la|restaurer la) fiche\b(?! santé| de soin)|\bclé de (la )?fiche\b",
@@ -250,6 +268,15 @@ STYLE_RULES = [
     ("hi", "all", r"सेटिंग्", "LANG-31 hi: settings are सेटिंग (iOS), never सेटिंग्स or सेटिंग्ज़"),
     ("fr", "all", r"Ouvrir les Réglages", "LANG-31 fr: Ouvrir Réglages, as iOS writes it"),
     ("pt-PT", "all", r"(?i)\bcarateres\b", "LANG-31 pt-PT: caracteres"),
+    # LANG-36 (docs/07 §4.13): one o'clock is "la 1:00", so in Spanish no article stands before a time.
+    ("es", "all", ES_HOUR, "LANG-36 es: no article before a time (la 1:00, las 2:00): (%@), límite: %@, fin: %@"),
+    ("es-MX", "all", ES_HOUR, "LANG-36 es-MX: no article before a time (la 1:00, las 2:00): (%@), límite: %@, fin: %@"),
+    # LANG-37 (docs/07 §4.13, glossary "version"): iOS's word.
+    ("hi", "all", r"वर्ज़?न|वर्शन", "LANG-37 hi: version is संस्करण (glossary)"),
+    # LANG-40 (docs/07 §4.14, glossary "country"): one word for country.
+    ("ar", "all", r"(?<![ء-ي])[وبل]?(ال|لل)?دولة(?![ء-ي])", "LANG-40 ar: country is البلد (glossary), code رمز البلد"),
+    # LANG-43 (docs/07 §4.14, glossary "appointment"): hi अपॉइंटमेंट is feminine.
+    ("hi", "all", r"नया अपॉइंटमेंट", "LANG-43 hi: अपॉइंटमेंट is feminine: नई अपॉइंटमेंट"),
 ]
 
 
@@ -257,12 +284,14 @@ STYLE_RULES = [
 # not match or None, the localization must not match, why). Same exemptions as STYLE_RULES.
 CONTEXT_RULES = [
     # LANG-02 (§4.4): a text about a form, and not about a record, never calls it by the client record's word.
-    (("pt-BR", "pt-PT"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de saúde)",
-     "LANG-02 pt: the health form is ficha de saúde; bare ficha is the client record"),
-    (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de salud)",
-     "LANG-02 es: the health form is ficha de salud; bare ficha is the client record"),
-    (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! sanitari[ae]| client[ei]| trattamento)",
-     "LANG-02 it: the health form is scheda sanitaria; bare scheda is the client record"),
+    (("pt-BR",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 pt-BR: a form is formulário, the health form formulário de saúde; ficha is the client record"),
+    (("pt-PT",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 pt-PT: a form is formulário, the health form questionário de saúde; ficha is the client record"),
+    (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b",
+     "LANG-02 es: a form is formulario, the health form cuestionario de salud; ficha is the client record"),
+    (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! client[ei]| trattamento)",
+     "LANG-02 it: a form is modulo, the health form questionario salute; bare scheda is the client record"),
     # LANG-11: a check-in is not a follow-up.
     (("es", "es-MX"), r"(?i)\bcheck-?ins?\b", r"(?i)follow-?ups?|returns? due", r"(?i)\bseguimientos?\b",
      "LANG-11 es: a check-in is not a seguimiento (the follow-up, glossary)"),
@@ -321,7 +350,82 @@ KEY_RULES = [
     # LANG-31 (docs/07 §4.11): these languages do not use the bare @ as a noun; they say username.
     (r"^(photoPost\.handle\.add|socialHandle\.title)$", ("tr", "id", "hi", "ar"), r"@", False,
      "LANG-31: tr, id, hi and ar say username (kullanıcı adı, nama pengguna, यूज़रनेम, اسم المستخدم)"),
+    # LANG-34 (docs/07 §4.13): "To see" never uses the word of the New-client filter beside it.
+    (r"^(formAnswers\.toSee(\.count)?|clients\.filter\.toReview|clientRecord\.timeline\.(toSee|toReview)|forms\.row\.toSee)$",
+     ("de", "tr", "ar"), r"(?i)\bneu|\byeni|جديد", False, "LANG-34: To see is Ungelesen / Okunmamış / للاطلاع, not new"),
+    # LANG-34: the About place of a client is Infos in fr (À propos reads as "about this app").
+    (r"^(clientRecord\.(section\.about|about\.title)|formRemember\.about|toast\.clientRecord\.savedInAbout)$", ("fr",),
+     r"À propos", False, "LANG-34 fr: the About place is Infos / Infos sur %@"),
+    # LANG-34: in ar everything a client sends through a form is إجابة; رد is the check-in or her own reply.
+    (r"^forms?(Answers|Builder|Indicator|Links?|Question|Remember|Review|Send|Test)?\.", ("ar",),
+     r"(?<![ء-ي])(ال|لل)?(رد|ردّ|ردود|ردّان|ردًّا)(?![ء-ي])", False, "LANG-34 ar: a client's answer is إجابة"),
+    # LANG-34: in tr bağlantı is the link on these screens, so the connection is internet.
+    (r"^form(Link|Send)\.", ("tr",), r"(?i)bağlantı (yok|bekleniyor)", False,
+     "LANG-34 tr: the connection is internet where bağlantı is the link"),
+    # LANG-29 (docs/07 §4.9, glossary "before and after"): the pair of words, photos and changed values alike.
+    (BEFORE_AFTER_KEYS, ("tr",), r"\b(Önce|Sonra)\b", False, "LANG-29 tr: Öncesi / Sonrası, never Önce / Sonra"),
+    (BEFORE_AFTER_KEYS, ("hi",), r"बाद में", False, "LANG-29 hi: After is बाद; बाद में is Later"),
+    # LANG-38 (docs/07 §4.13): the sentence that goes with a link never starts a line with a mark; a closed link and the
+    # source of an answer have their own words.
+    (r"^(formLink\.message\.|shareLink\.message$|bookingRequest\.suggest\.shareMessage$)", ("fr",), r" [:?!;»]|« ", False,
+     "LANG-38 fr: a no-break space (U+00A0) before : ? ! ; » and after «"),
+    (r"^formLink\.step\.closed$", ("de", "fr", "it"), r"(?i)aktiv|acti[fv]|attiv", False,
+     "LANG-38: a closed link is not the word of a link she turned off"),
+    (r"^formRemember\.source$", ("de", "id"), r"Herkunft|Asal", False, "LANG-38: Quelle / Sumber, not the client's origin"),
+    # LANG-39 (docs/07 §4.13): a change in the History.
+    (r"^clientRecord\.timeline\.change\.", ("fr",), r" [:?!;»]|« ", False,
+     "LANG-39 fr: a no-break space (U+00A0) before : ? ! ; » and after «"),
+    (r"^clientRecord\.timeline\.change\.", ("hi",), r"खाली से|एक जवाब", False, "LANG-39 hi: पहले खाली, फिर and जवाब से"),
+    (r"^clientRecord\.timeline\.change\.", ("ar",), r"من فارغ", False, "LANG-39 ar: من حقل فارغ إلى"),
+    # LANG-40 (docs/07 §4.14): in these languages "the phone" is the device, so the import names the number.
+    (r"^import\.issue\.phone(ExtraText|Spreadsheet|NotChecked)$", ("it", "fr", "de", "tr", "id", "hi", "ar"),
+     r"(?i)num|nomor|नंबर|رقم", True, "LANG-40: the import names the phone number, not the phone"),
+    # LANG-41 (docs/07 §4.14): what she left with Finish later is not a moved or canceled appointment.
+    (r"^home\.today\.unfinished$", ("de", "id", "ar"), r"(?i)aufgehoben|verschoben|ditunda|مؤج", False,
+     "LANG-41: left for later is not a moved or canceled appointment"),
+    # LANG-41 es: "cerrar una cita" is to arrange one.
+    (r"^(toClose\.title|home\.toSort\.visitToClose)$", ("es", "es-MX"), r"(?i)\bcitas?\b", False,
+     "LANG-41 es: Visita por cerrar (cerrar una cita means to arrange it)"),
+    # LANG-42 (docs/07 §4.14, glossary "register (a visit)"): one verb for registering a visit.
+    (VISIT_VERB_KEYS, ("fr",), r"(?i)\b(not(er|ez|ée?)|remplir|complét)", False,
+     "LANG-42 fr: a visit is enregistrée; noter beside a client reads as rating"),
+    (VISIT_VERB_KEYS, ("de",), r"(?i)ein(zu|ge)?trag(en|t)|ausfüll|notier", False,
+     "LANG-42 de: a visit is erfasst; eintragen is for a value or a booking made by hand"),
+    (VISIT_VERB_KEYS, ("pt-BR", "pt-PT"), r"(?i)anot|preench|complet", False,
+     "LANG-42 pt: registrar / registar a visit; preencher is for a field, anotar for a note"),
+    (r"^clientRecord\.visit\.writtenThatDay$", ("pt-BR", "pt-PT"), r"(?i)anot", False,
+     "LANG-42 pt: registrado / registado, never anotado, for a visit"),
+    # LANG-44: a visit with no day of its own was registered, not written, in every language.
+    (r"^clientRecord\.visit\.written(On|ThatDay)$", tuple(lib.LOCALIZATIONS),
+     r"(?i)\bwritten|\bescrit|\bscritt|\bécrit|\bgeschrieben|yazıldı|\bditulis|लिखा गया|كُتب", False,
+     "LANG-44: a visit is registered (LANG-42), not written"),
+    # LANG-44 id: "Pesan" is the word of Message beside it.
+    (r"^(clientRecord|followUpQueue)\.action\.book$", ("id",), r"^Pesan$", False,
+     "LANG-44 id: Booking or Buat janji (Pesan is Message)"),
+    # LANG-44 hi: देय is an amount to pay.
+    (r"^(health\.review\.wasDueOn|clientRecord\.documents\.reviewDue)$", ("hi",), r"देय", False,
+     "LANG-44 hi: a review होनी थी; देय is an amount to pay"),
+    # LANG-45 (docs/07 §4.15): in pt-PT a reaction is anotada; registar is for a visit only.
+    (r"^(alerts\.mailbox\.checkin\.logReaction|clientProfile\.record\.incident|incident\.(title|saved\.title)"
+     r"|visitDetail\.incidents\.add|clientRecord\.visit\.incidents|toast\.visitForm\.reactionFailed"
+     r"|treatmentFlow\.saved\.reaction\.message|preVisit\.patch\.reaction|scheduling\.warning\.patchReaction\.title)$",
+     ("pt-PT",), r"(?i)regist", False, "LANG-45 pt-PT: a reaction is anotada; registar is for a visit"),
+    # LANG-45: the form reads a product's amount back by its last word, so a unit is one word.
+    (r"^productUnit\.", tuple(lib.LOCALIZATIONS), r"\s", False, "LANG-45: a product's unit is one word"),
+    # LANG-46 (docs/07 §4.16): the answer, the client record and the link have one word on the form screens.
+    (r"^forms?(Answers|Builder|Indicator|Links?|Question|Remember|Review|Send|Test)?\.", ("tr",), r"(?i)cevap", False,
+     "LANG-46 tr: a client's answer is yanıt (glossary)"),
+    (r"^formReview\.inRecord$", ("fr", "de", "tr", "id"), r"(?i)fiche|kartei|kayıt|catatan", False,
+     "LANG-46: the client record is dossier / Akte / dosya / berkas (glossary)"),
+    (r"^formLink\.(menu|expired\.)", ("pt-PT",), r"(?i)ligaç", False,
+     "LANG-46 pt-PT: the link is link; ligação is the connection"),
+    # LANG-47 (docs/07 §4.16): ما تغيّر alone also says "did not change".
+    (r"^formReview\.filter\.changed", ("ar",), r"(^|\s)ما\s", False, "LANG-47 ar: the filter is التغييرات, never ما تغيّر"),
 ]
+
+# LANG-45, LANG-47: keys that say the same thing, so every localization has the same words in both.
+SAME_WORDS = [("visitForm.required", "visitForm.row.needed"), ("visitForm.required", "fieldEditor.required"),
+              ("clientRecord.about.readOnly", "forms.row.readOnly")]
 
 
 def swift_files(*roots):
@@ -392,7 +496,7 @@ def check_code(catalog, errors):
 
 
 # A catalog key next to its English draft in Swift: LocalizedStringResource("key", defaultValue: "…"), String(localized:
-# "key", defaultValue: "…"), or a helper that takes both positionally (PreVisitChecksCard's text("key", "…")).
+# "key", defaultValue: "…"), or a helper that takes both positionally (PreVisitLines' text("key", "…")).
 DEFAULT_VALUE_PAIR = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"\s*,\s*(defaultValue:\s*)?(?=")')
 CATALOG_PLACEHOLDER = re.compile(r"%%|%(\d+\$)?(?:l{0,2}[dDuUxX]|@|[fFeEgG]|\.\d+f)")
 
@@ -542,6 +646,8 @@ def check_style(catalog, errors):
                 continue
             if (key in LANG_PENDING or key in LANG_EXAMPLES) and why.startswith("LANG-"):
                 continue
+            if pattern == ES_HOUR and OLD_DEFAULT.match(key):
+                continue
             languages = lib.LOCALIZATIONS if language == "*" else [language]
             for code in languages:
                 for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
@@ -568,16 +674,20 @@ def check_style(catalog, errors):
                     if bool(match) != must:
                         found = match.group(0) if match else text
                         errors.append(f"style: {key} [{code}] \"{found}\": {why}")
+    for first, second in SAME_WORDS:
+        for code in lib.LOCALIZATIONS:
+            words = [lib.entry_values(catalog["strings"].get(key, {}).get("localizations", {}).get(code))
+                     for key in (first, second)]
+            if words[0] != words[1]:
+                errors.append(f"style: {second} [{code}] must have the words of {first} (LANG-45)")
 
 
 # LANG-30 (docs/07 §4.10): a text that quotes a label quotes it letter for letter, in that language's quotation marks,
-# and the sentence about who sees the photos is the same in its five places (it opens the last one).
+# and the sentence about who sees the photos is the same in its two places (it opens the second one).
 QUOTE_MARKS = {"de": "„{}“", "fr": "« {} »", "ar": "«{}»"}
 QUOTED_LABELS = {"exportRecord.photos.detail": [f"treatmentFlow.photos.visibility.{name}"
                                                for name in ("client", "portfolio", "private")]}
 PHOTO_SENTENCE = "recordHistory.photos.private"
-PHOTO_SENTENCE_COPIES = ("visitForm.photos.private", "clientRecord.documents.sharing.private",
-                         "clientRecord.documents.sharing.consented")
 PHOTO_SENTENCE_OPENS = ("clientRecord.photos.privateNote",)
 
 
@@ -592,9 +702,6 @@ def check_quoted_labels(catalog, errors):
                 quoted = QUOTE_MARKS.get(code, "“{}”").format(text(label, code))
                 if quoted not in text(key, code):
                     errors.append(f"quoted label: {key} [{code}] does not say {quoted} ({label})")
-        for key in PHOTO_SENTENCE_COPIES:
-            if not text(key, code).endswith(text(PHOTO_SENTENCE, code)):
-                errors.append(f"same sentence: {key} [{code}] differs from {PHOTO_SENTENCE}")
         for key in PHOTO_SENTENCE_OPENS:
             if not text(key, code).startswith(text(PHOTO_SENTENCE, code) + " "):
                 errors.append(f"same sentence: {key} [{code}] does not open with {PHOTO_SENTENCE}")
@@ -703,6 +810,8 @@ def check_docs_strings(errors):
                 errors.append(f"message-templates: {language} has no '{kind}'")
             elif sorted(set(re.findall(r"\{\w+\}", messages[kind]))) != sorted(set(re.findall(r"\{\w+\}", text))):
                 errors.append(f"message-templates: {language} '{kind}' placeholders differ from English")
+            elif language.startswith("es") and re.search(ES_HOUR, messages[kind]):
+                errors.append(f"message-templates: {language} '{kind}' has an article before a time (LANG-36)")
 
 
 def check_navigation_titles(errors):

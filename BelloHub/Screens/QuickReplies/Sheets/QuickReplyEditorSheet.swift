@@ -7,32 +7,42 @@ import SwiftUI
 
 /// One quick reply: its name, its message, buttons that add the words in curly braces, a preview filled in for an
 /// example client and the actions that fit it (save, back to the original for a built-in message, delete for one of
-/// her own). A new reply becomes an edited one after its first save, so the same sheet carries on.
+/// her own). A new reply becomes an edited one after its first save, so the same sheet carries on. She reads and types
+/// the words in her language; `storedText` is the message as it is kept, which is what every rule and Save get.
 struct QuickReplyEditorSheet: View {
     let viewModel: QuickRepliesViewModel
 
     @State private var current: QuickReply?
     @State private var title: String
+    /// What she reads and types, with the words in her language (`QuickReplyWords`).
     @State private var text: String
     @State private var justSaved = false
     @State private var isWorking = false
     @State private var pendingDeletion: QuickReply?
     @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
+    private let locale: Locale
 
-    init(mode: QuickReplyEditorMode, viewModel: QuickRepliesViewModel) {
+    /// `locale` is her interface language, from the screen that opens the sheet: the field's first text needs it.
+    init(mode: QuickReplyEditorMode, viewModel: QuickRepliesViewModel, locale: Locale) {
         self.viewModel = viewModel
+        self.locale = locale
         _current = State(initialValue: mode.reply)
         _title = State(initialValue: mode.reply?.title ?? "")
-        _text = State(initialValue: mode.reply?.text ?? "")
+        _text = State(initialValue: QuickReplyWords.shown(mode.reply?.text ?? "", in: locale))
     }
 
-    private var issue: QuickReplyIssue? { viewModel.issue(title: title, text: text) }
+    /// The message as it is kept, its words as tokens.
+    private var storedText: String { QuickReplyWords.stored(text, in: locale) }
+
+    private var issue: QuickReplyIssue? { viewModel.issue(title: title, text: storedText) }
 
     /// Words she typed since the sheet opened or since the last save, so Close asks before dropping them (SET-14).
-    private var hasChanges: Bool { title != (current?.title ?? "") || text != (current?.text ?? "") }
+    private var hasChanges: Bool {
+        title != (current?.title ?? "") || text != QuickReplyWords.shown(current?.text ?? "", in: locale)
+    }
 
-    private var unknownWords: [String] { viewModel.unknownWords(in: text) }
+    private var unknownWords: [String] { viewModel.unknownWords(in: storedText) }
 
     /// The unfilled words as she wrote them: `{foo} {bar}`.
     private var unknownList: String { unknownWords.map { "{\($0)}" }.joined(separator: " ") }
@@ -69,9 +79,10 @@ struct QuickReplyEditorSheet: View {
                         )
                 }
             }
-            .safeAreaInset(edge: .bottom) { saveButton }
-            .onChange(of: text) { _, _ in justSaved = false }
-            .onChange(of: title) { _, _ in justSaved = false }
+            .safeAreaInset(edge: .bottom) { saveButton.motionBar() }
+            // Saving writes the cleaned reply back in the fields: that is not a change of hers.
+            .onChange(of: text) { _, _ in if hasChanges { justSaved = false } }
+            .onChange(of: title) { _, _ in if hasChanges { justSaved = false } }
             .onDisappear { viewModel.dismissSaveError() }
         }
         .presentationDetents([.large])
@@ -96,18 +107,7 @@ struct QuickReplyEditorSheet: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("quickReplies.editor.insert").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
-            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                ForEach(QuickReplyVariable.allCases) { variable in
-                    Button { text = QuickReplyRules.appending(variable, to: text) } label: {
-                        Text(verbatim: variable.token)
-                    }
-                    .buttonStyle(.belloChip(selected: false))
-                    .accessibilityHint(Text(LocalizedStringResource(
-                        "quickReplies.editor.insertHint", defaultValue: "Adds \(variable.token) to the message."
-                    )))
-                    .accessibilityIdentifier("quickReplyEditor.word.\(variable.rawValue)")
-                }
-            }
+            QuickReplyWordChips(onAdd: add)
             if !unknownWords.isEmpty {
                 Text(LocalizedStringResource(
                     "quickReplies.editor.unknown",
@@ -123,14 +123,14 @@ struct QuickReplyEditorSheet: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("quickReplies.editor.preview").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
-            Text(verbatim: viewModel.preview(of: text))
+            Text(verbatim: viewModel.preview(of: storedText))
                 .font(Typography.body).foregroundStyle(Palette.sageText)
                 .padding(Spacing.md)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                 .accessibilityIdentifier("quickReplyEditor.preview")
             Text("quickReplies.editor.previewNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
-            if viewModel.dropsLink(in: text) {
+            if viewModel.dropsLink(in: storedText) {
                 // SET-08: never a made-up link in the preview; the messages go without it until her page is online.
                 Text("messageClient.link.none").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("quickReplyEditor.noLinkNote")
@@ -176,23 +176,30 @@ struct QuickReplyEditorSheet: View {
 
     // MARK: - Actions
 
+    private func add(_ variable: QuickReplyVariable) {
+        text = QuickReplyWords.shown(QuickReplyRules.appending(variable, to: storedText), in: locale)
+    }
+
+    /// The reply as it was just saved or put back.
+    private func show(_ reply: QuickReply) {
+        current = reply
+        title = reply.title
+        text = QuickReplyWords.shown(reply.text, in: locale)
+        justSaved = true
+    }
+
     private func save() {
         guard issue == nil, !isWorking else { return }
         isWorking = true
         Task {
             let saved: QuickReply?
             if let current {
-                saved = await viewModel.save(current, title: title, text: text)
+                saved = await viewModel.save(current, title: title, text: storedText)
             } else {
-                saved = await viewModel.add(title: title, text: text)
+                saved = await viewModel.add(title: title, text: storedText)
             }
             isWorking = false
-            if let saved {
-                current = saved
-                title = saved.title
-                text = saved.text
-                justSaved = true
-            }
+            if let saved { show(saved) }
         }
     }
 
@@ -200,12 +207,7 @@ struct QuickReplyEditorSheet: View {
         guard !isWorking else { return }
         isWorking = true
         Task {
-            if let original = await viewModel.resetToOriginal(reply) {
-                current = original
-                title = original.title
-                text = original.text
-                justSaved = true
-            }
+            if let original = await viewModel.resetToOriginal(reply) { show(original) }
             isWorking = false
         }
     }

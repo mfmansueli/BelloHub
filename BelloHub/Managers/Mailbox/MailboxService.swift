@@ -19,8 +19,10 @@ import Observation
 /// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`), and since D67 they are only the
 ///   fallback: once the server is known to ring for new items (its push carried `alerted`), or its alert for the item
 ///   is still shown, the app does not ring a second time (`MailboxLocalAlert`);
+/// - a client's photo (D177) becomes her photo when she has none, or waits on her record as an offer, with no alert at
+///   all (+ClientPhotos);
 /// - anything that does not open or does not read is remembered by id and time (`UndecryptableItem`), left on the
-///   server until its TTL, and the inbox asks her to have the client send it again.
+///   server until its TTL, and the inbox asks her to have the client send it again (a photo is dropped quietly).
 @MainActor
 @Observable
 final class MailboxService {
@@ -35,6 +37,12 @@ final class MailboxService {
     var dataRequests: [String: DataRequestProgress] = [:]
     /// JOURNEY-01: the data requests she marked handled, newest last (+DataRequests).
     var answeredRequests: [AnsweredDataRequest] = []
+    /// D177: photos sent by clients who already have one, waiting for "Use the new photo?". In memory only.
+    /// Set only here and by +ClientPhotos.
+    var photoOffers: [ClientPhotoOffer] = []
+    /// D177: the photo items already applied or answered, so a lost acknowledgement never applies one twice.
+    /// Ids only; set only here and by +ClientPhotos.
+    @ObservationIgnored var handledPhotoItems: [String] = []
     /// Check-ins and data requests already announced on the lock screen, so a relaunch (the item is opened again) does
     /// not ring twice.
     @ObservationIgnored private var announced: [String] = []
@@ -70,6 +78,9 @@ final class MailboxService {
     /// Her own forms (`FormsService`), for the version an answer was given to; set by `AppDependencies`. Without it
     /// an answer waits, unmatched, and is tried again on the next sync.
     @ObservationIgnored weak var forms: (any FormVersionProviding)?
+    /// The avatar circles' service, which prepares and saves a photo (PHOTO-1); set by `AppDependencies`. Without it a
+    /// client's photo waits on the server and is tried again on the next sync.
+    @ObservationIgnored weak var avatarPhotos: AvatarPhotoService?
 
     init(
         repository: any InboxRepository,
@@ -110,6 +121,7 @@ final class MailboxService {
         serverAlerts = stored.serverAlerts ?? false
         dataRequests = stored.dataRequests ?? [:]
         answeredRequests = stored.answeredRequests ?? []
+        handledPhotoItems = stored.photoItems ?? []
         queueToken = queue.observe { [weak self] action, outcome in self?.didFinish(action, outcome) }
         syncNow()
     }
@@ -128,6 +140,8 @@ final class MailboxService {
         serverAlerts = false
         dataRequests = [:]
         answeredRequests = []
+        photoOffers = []
+        handledPhotoItems = []
         deliveredAlerts = []
         errorMessage = nil
         isSyncing = false
@@ -166,6 +180,7 @@ final class MailboxService {
         for item in items where self.userID == userID {
             if let known = undecryptable.first(where: { $0.id == item.id }), known.reason != .unmatched { continue }
             if messages.contains(where: { $0.id == item.id }) { continue }
+            if isWaitingOrHandledPhoto(item.id) { continue }
             await process(item)
         }
         await matchMessages()
@@ -191,6 +206,8 @@ final class MailboxService {
             guard let data = try opener.plaintext(of: opened) else { return }
             plaintext = data
         } catch {
+            // A photo is never worth asking the client again (D177): it just leaves.
+            if item.kind == .avatar { return closePhotoItem(item.id) }
             return record(item, error.reason)
         }
         guard let kind = opened.envelope?.mailboxKind else { return record(item, .unsupported) }
@@ -199,15 +216,22 @@ final class MailboxService {
             await processIntake(plaintext, item: item)
         case .form:
             await processFormAnswer(plaintext, item: item)
+        case .avatar:
+            await processClientPhoto(plaintext, item: item)
         case .checkin, .datarequest:
-            guard var message = MailboxMessage.decode(
-                plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
-            ) else { return record(item, .badPayload) }
-            if let finding = try? await resolver.find(for: message) { message.apply(finding) }
-            messages.append(message)
-            forget(item.id)
-            await announce(message)
+            await processMessage(plaintext, kind: kind, item: item)
         }
+    }
+
+    /// A check-in or a data request: it waits in the inbox for her, named when the phone knows whose it is.
+    private func processMessage(_ plaintext: Data, kind: MailboxKind, item: MailboxItem) async {
+        guard var message = MailboxMessage.decode(
+            plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
+        ) else { return record(item, .badPayload) }
+        if let finding = try? await resolver.find(for: message) { message.apply(finding) }
+        messages.append(message)
+        forget(item.id)
+        await announce(message)
     }
 
     /// The item with its envelope: a large one is fetched with `getMailboxItem`. Nil when the server did not answer.
@@ -297,7 +321,8 @@ final class MailboxService {
         let stored = Stored(
             undecryptable: undecryptable, imports: imports, announced: Array(announced.suffix(50)),
             serverAlerts: serverAlerts ? true : nil, dataRequests: dataRequests.isEmpty ? nil : dataRequests,
-            answeredRequests: answeredRequests.isEmpty ? nil : Array(answeredRequests.suffix(20))
+            answeredRequests: answeredRequests.isEmpty ? nil : Array(answeredRequests.suffix(20)),
+            photoItems: handledPhotoItems.isEmpty ? nil : Array(handledPhotoItems.suffix(50))
         )
         defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
     }
@@ -323,6 +348,14 @@ extension MailboxService {
     /// She opened (or set aside) one imported form: only that one leaves the inbox.
     func markImportSeen(id: String) {
         imports.removeAll { $0.id == id }
+        persist()
+    }
+
+    /// She opened a health form's answers, from wherever (D173): the import that brought it leaves the inbox, so the
+    /// record no longer says "To see". Nothing changes for a form that came in some other way.
+    func markFormSeen(formID: UUID) {
+        guard imports.contains(where: { $0.formID == formID }) else { return }
+        imports.removeAll { $0.formID == formID }
         persist()
     }
 

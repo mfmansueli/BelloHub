@@ -20,14 +20,32 @@ struct MoreClientRowsSnapshotTests {
                 TemplateFieldRow(
                     name: "Products and actives used during the session",
                     details: [.kind(.multiChoice), .answers(12), .required, .mine, .onlyFor("Peel, Lash lift")],
-                    isMine: true
+                    isMovable: true
                 )
             }
             .state("catalog, client record") { _ in
                 TemplateFieldRow(name: "Skin type", details: [.kind(.choice), .answers(4), .important])
             }
-            .knownIssue("من إضافتك” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
-            .knownIssue("«مهم معرفته»” reaches past the edge", because: SnapshotKnownCause.wrappedRightToLeft)
+            .sweep()
+    }
+
+    @Test("What a field's place means fits in every language, theme, text size and width (8E, 8F)")
+    func fieldPlace() async {
+        await ComponentSnapshot("FieldPlaceNotice")
+            .state("about the client") { _ in FieldPlaceNotice(place: .client) }
+            .state("each visit") { _ in FieldPlaceNotice(place: .visit) }
+            .sweep()
+    }
+
+    @Test("The kind of answer fits, as a list with a check and, once the field exists, as a field that only reads (8G)")
+    func fieldKind() async {
+        await ComponentSnapshot("FieldKindChoice")
+            .state("new field") { _ in
+                FieldKindChoice(draft: .constant(RecordFieldDraft(newIn: .visit)), isNew: true)
+            }
+            .state("existing field") { _ in
+                FieldKindChoice(draft: .constant(RecordFieldDraft(newIn: .visit)), isNew: false)
+            }
             .sweep()
     }
 

@@ -12,14 +12,21 @@ private struct MotionArrivalModifier: ViewModifier {
     let index: Int
     @Environment(\.motionPolicy) private var policy
     @State private var shown = false
+    /// Kept from its first appearance, so a block already rising is not cut short when the arrival ends.
+    @State private var startsShown: Bool
+
+    init(index: Int, isArriving: Bool) {
+        self.index = index
+        _startsShown = State(initialValue: !isArriving)
+    }
 
     func body(content: Content) -> some View {
-        let frame = MotionArrival.frame(shown: shown, policy: policy)
+        let frame = MotionArrival.frame(shown: shown || startsShown, policy: policy)
         content
             .opacity(frame.opacity)
             .offset(y: frame.offsetY)
             .onAppear {
-                guard !shown else { return }
+                guard !shown, !startsShown else { return }
                 if let animation = MotionArrival.animation(index: index, policy: policy) {
                     withAnimation(animation) { shown = true }
                 } else {
@@ -31,8 +38,8 @@ private struct MotionArrivalModifier: ViewModifier {
 
 extension View {
     /// Arrival animation for the block at `index` among a screen's top-level blocks. Prefer
-    /// `StaggeredStack`, which assigns the indices.
-    func motionArrival(index: Int) -> some View {
-        modifier(MotionArrivalModifier(index: index))
+    /// `StaggeredStack`, which assigns the indices and says when the arrival is over (`isArriving`).
+    func motionArrival(index: Int, isArriving: Bool = true) -> some View {
+        modifier(MotionArrivalModifier(index: index, isArriving: isArriving))
     }
 }

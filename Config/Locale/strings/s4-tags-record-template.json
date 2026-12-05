@@ -15,61 +15,6 @@
  ],
  "strings": [
   [
-   "more.row.recordFields.count",
-   "More row subtitle: how many record fields are switched on, across her professions. %lld is the number on.",
-   {
-    "one": "%lld field on",
-    "other": "%lld fields on"
-   },
-   {
-    "one": "%lld campo ativo",
-    "other": "%lld campos ativos"
-   },
-   {
-    "one": "%lld campo ativo",
-    "other": "%lld campos ativos"
-   },
-   {
-    "one": "%lld campo activo",
-    "other": "%lld campos activos"
-   },
-   {
-    "one": "%lld campo activo",
-    "other": "%lld campos activos"
-   },
-   {
-    "one": "%lld campo attivo",
-    "other": "%lld campi attivi"
-   },
-   {
-    "one": "%lld champ activé",
-    "other": "%lld champs activés"
-   },
-   {
-    "one": "%lld Feld an",
-    "other": "%lld Felder an"
-   },
-   {
-    "one": "%lld alan açık",
-    "other": "%lld alan açık"
-   },
-   {
-    "other": "%lld kolom aktif"
-   },
-   {
-    "one": "%lld फ़ील्ड चालू",
-    "other": "%lld फ़ील्ड चालू"
-   },
-   {
-    "zero": "لا حقول مفعّلة",
-    "one": "حقل واحد مفعّل",
-    "two": "حقلان مفعّلان",
-    "few": "%lld حقول مفعّلة",
-    "many": "%lld حقلًا مفعّلًا",
-    "other": "%lld حقل مفعّل"
-   }
-  ],
-  [
    "more.row.forms",
    "More row: opens Forms (formTemplates.title, the same word): the health form questions her clients fill in.",
    "Forms",
@@ -86,22 +31,6 @@
    "النماذج"
   ],
   [
-   "more.row.forms.subtitle",
-   "More row subtitle under Forms.",
-   "Health form questions",
-   "Perguntas da ficha de saúde",
-   "Perguntas da ficha de saúde",
-   "Preguntas de la ficha de salud",
-   "Preguntas de la ficha de salud",
-   "Domande della scheda sanitaria",
-   "Questions de la fiche santé",
-   "Fragen des Gesundheitsfragebogens",
-   "Sağlık formu soruları",
-   "Pertanyaan formulir kesehatan",
-   "स्वास्थ्य फ़ॉर्म के सवाल",
-   "أسئلة الاستمارة الصحية"
-  ],
-  [
    "more.row.tags",
    "More row: opens the client tags.",
    "Tags",
@@ -116,61 +45,6 @@
    "Label",
    "टैग",
    "التصنيفات"
-  ],
-  [
-   "more.row.tags.count",
-   "More row subtitle: how many tags she has. %lld is the number of tags.",
-   {
-    "one": "%lld tag",
-    "other": "%lld tags"
-   },
-   {
-    "one": "%lld etiqueta",
-    "other": "%lld etiquetas"
-   },
-   {
-    "one": "%lld etiqueta",
-    "other": "%lld etiquetas"
-   },
-   {
-    "one": "%lld etiqueta",
-    "other": "%lld etiquetas"
-   },
-   {
-    "one": "%lld etiqueta",
-    "other": "%lld etiquetas"
-   },
-   {
-    "one": "%lld etichetta",
-    "other": "%lld etichette"
-   },
-   {
-    "one": "%lld étiquette",
-    "other": "%lld étiquettes"
-   },
-   {
-    "one": "%lld Markierung",
-    "other": "%lld Markierungen"
-   },
-   {
-    "one": "%lld etiket",
-    "other": "%lld etiket"
-   },
-   {
-    "other": "%lld label"
-   },
-   {
-    "one": "%lld टैग",
-    "other": "%lld टैग"
-   },
-   {
-    "zero": "لا تصنيفات",
-    "one": "تصنيف واحد",
-    "two": "تصنيفان",
-    "few": "%lld تصنيفات",
-    "many": "%lld تصنيفًا",
-    "other": "%lld تصنيف"
-   }
   ],
   [
    "tags.title",
@@ -683,22 +557,6 @@
    "رملي"
   ],
   [
-   "recordTemplate.subtitle",
-   "Record fields screen: line under the title. %@ is what she calls the people she serves, singular (\"client\"). The German sentence uses pro %@, which works with every term.",
-   "What you want to remember about each %@.",
-   "O que você quer lembrar sobre cada %@.",
-   "O que quer lembrar sobre cada %@.",
-   "Lo que quieres recordar de cada %@.",
-   "Lo que quieres recordar de cada %@.",
-   "Cosa vuoi ricordare di ogni %@.",
-   "Ce que vous voulez retenir pour chaque %@.",
-   "Was du pro %@ festhalten möchtest.",
-   "Her %@ hakkında hatırlamak istedikleriniz.",
-   "Hal yang ingin kamu ingat tentang setiap %@.",
-   "हर %@ के बारे में आप क्या याद रखना चाहते हैं।",
-   "ما يستحق التذكّر عن كل %@."
-  ],
-  [
    "recordTemplate.section.yours",
    "Record fields: section of the fields she added herself.",
    "Yours",
@@ -729,38 +587,6 @@
    "Kamu sudah mencapai batas kolom sendiri untuk profesi ini.",
    "आप इस पेशे के लिए अपने फ़ील्ड की सीमा तक पहुँच गए हैं।",
    "وصلت إلى الحد الأقصى للحقول الخاصة بهذه المهنة."
-  ],
-  [
-   "recordTemplate.forms.title",
-   "Record fields: row that opens the client forms editor.",
-   "Edit forms",
-   "Editar formulários",
-   "Editar formulários",
-   "Editar formularios",
-   "Editar formularios",
-   "Modifica i moduli",
-   "Modifier les formulaires",
-   "Formulare bearbeiten",
-   "Formları düzenle",
-   "Ubah formulir",
-   "फ़ॉर्म संपादित करें",
-   "تعديل النماذج"
-  ],
-  [
-   "recordTemplate.forms.subtitle",
-   "Record fields: line under the edit forms row.",
-   "Health form questions",
-   "Perguntas da ficha de saúde",
-   "Perguntas da ficha de saúde",
-   "Preguntas de la ficha de salud",
-   "Preguntas de la ficha de salud",
-   "Domande della scheda sanitaria",
-   "Questions de la fiche santé",
-   "Fragen des Gesundheitsfragebogens",
-   "Sağlık formu soruları",
-   "Pertanyaan formulir kesehatan",
-   "स्वास्थ्य फ़ॉर्म के सवाल",
-   "أسئلة الاستمارة الصحية"
   ],
   [
    "recordTemplate.empty.title",
@@ -813,18 +639,18 @@
   [
    "recordTemplate.error.load",
    "Record fields: the template could not be read.",
-   "Couldn't open your record fields. Unlock your iPhone and try again.",
-   "Não foi possível abrir os campos do registro. Desbloqueie o iPhone e tente de novo.",
-   "Não foi possível abrir os campos do registo. Desbloqueie o iPhone e tente de novo.",
-   "No se pudieron abrir los campos del registro. Desbloquea tu iPhone e inténtalo de nuevo.",
-   "No se han podido abrir los campos del registro. Desbloquea tu iPhone e inténtalo de nuevo.",
-   "Impossibile aprire i campi della scheda trattamento. Sblocca l’iPhone e riprova.",
-   "Impossible d’ouvrir les champs de vos fiches de soin. Déverrouillez votre iPhone et réessayez.",
-   "Deine Eintragsfelder konnten nicht geöffnet werden. Entsperre dein iPhone und versuche es erneut.",
-   "Kayıt alanlarınız açılamadı. iPhone’unuzun kilidini açıp tekrar deneyin.",
-   "Kolom catatanmu tidak bisa dibuka. Buka kunci iPhone kamu, lalu coba lagi.",
-   "आपके रिकॉर्ड फ़ील्ड नहीं खुल सके। iPhone अनलॉक करें और फिर कोशिश करें।",
-   "تعذّر فتح حقول السجل. يُرجى فتح قفل iPhone والمحاولة مرة أخرى."
+   "Couldn't open your fields. Unlock your iPhone and try again.",
+   "Não foi possível abrir seus campos. Desbloqueie o iPhone e tente de novo.",
+   "Não foi possível abrir os seus campos. Desbloqueie o iPhone e tente de novo.",
+   "No se pudieron abrir tus campos. Desbloquea tu iPhone e inténtalo de nuevo.",
+   "No se han podido abrir tus campos. Desbloquea tu iPhone e inténtalo de nuevo.",
+   "Impossibile aprire i tuoi campi. Sblocca l’iPhone e riprova.",
+   "Impossible d’ouvrir vos champs. Déverrouillez votre iPhone et réessayez.",
+   "Deine Felder konnten nicht geöffnet werden. Entsperre dein iPhone und versuche es erneut.",
+   "Alanlarınız açılamadı. iPhone’unuzun kilidini açıp tekrar deneyin.",
+   "Kolommu tidak bisa dibuka. Buka kunci iPhone kamu, lalu coba lagi.",
+   "आपके फ़ील्ड नहीं खुल सके। iPhone अनलॉक करें और फिर कोशिश करें।",
+   "تعذّر فتح الحقول. يُرجى فتح قفل iPhone والمحاولة مرة أخرى."
   ],
   [
    "recordTemplate.error.save",
@@ -923,54 +749,6 @@
    "تعديل الحقل"
   ],
   [
-   "fieldEditor.options",
-   "Label of the options input of a pick-from-options field.",
-   "Options",
-   "Opções",
-   "Opções",
-   "Opciones",
-   "Opciones",
-   "Opzioni",
-   "Options",
-   "Optionen",
-   "Seçenekler",
-   "Opsi",
-   "विकल्प",
-   "الخيارات"
-  ],
-  [
-   "fieldEditor.optionsPrompt",
-   "Placeholder of the options input.",
-   "Type one option per line",
-   "Digite uma opção por linha",
-   "Escreva uma opção por linha",
-   "Escribe una opción por línea",
-   "Escribe una opción por línea",
-   "Scrivi un'opzione per riga",
-   "Saisissez une option par ligne",
-   "Eine Option pro Zeile eingeben",
-   "Her satıra bir seçenek yazın",
-   "Ketik satu opsi per baris",
-   "हर पंक्ति में एक विकल्प लिखें",
-   "خيار واحد في كل سطر"
-  ],
-  [
-   "fieldEditor.optionsHint",
-   "Note under the options input.",
-   "One option per line. Add at least two.",
-   "Uma opção por linha. Adicione pelo menos duas.",
-   "Uma opção por linha. Adicione pelo menos duas.",
-   "Una opción por línea. Añade al menos dos.",
-   "Una opción por línea. Añade al menos dos.",
-   "Un'opzione per riga. Aggiungine almeno due.",
-   "Une option par ligne. Ajoutez-en au moins deux.",
-   "Eine Option pro Zeile. Mindestens zwei.",
-   "Her satıra bir seçenek. En az iki tane ekleyin.",
-   "Satu opsi per baris. Tambahkan minimal dua.",
-   "हर पंक्ति में एक विकल्प। कम से कम दो जोड़ें।",
-   "خيار واحد في كل سطر. يلزم خياران على الأقل."
-  ],
-  [
    "fieldEditor.unit",
    "Label of the optional unit input of a number field.",
    "Unit (optional)",
@@ -1053,8 +831,8 @@
   [
    "fieldEditor.delete.message",
    "Confirmation message before deleting a field of her own. Saved records keep what they hold; switching the field off is the way to pause it.",
-   "Saved records keep what you wrote. To pause it instead, switch it off.",
-   "Os registros salvos mantêm o que você escreveu. Para só pausar, desative o campo.",
+   "Saved records keep what you wrote. To pause it instead, turn it off.",
+   "Os registros salvos mantêm o que você escreveu. Para só pausar, desligue o campo.",
    "Os registos guardados mantêm o que escreveu. Para apenas o pausar, desative-o.",
    "Los registros guardados conservan lo que escribiste. Para pausarlo, desactívalo.",
    "Los registros guardados conservan lo que has escrito. Para pausarlo, desactívalo.",

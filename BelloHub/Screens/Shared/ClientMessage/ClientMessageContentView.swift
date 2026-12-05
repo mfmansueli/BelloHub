@@ -54,9 +54,8 @@ struct ClientMessageContentView: View {
     private var title: Text {
         guard let client = viewModel.client else { return Text("messageClient.title.plain") }
         let name = client.firstName
-        return Text(
-            spoken: LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)"), locale: locale
-        )
+        let title = LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)")
+        return Text(verbatim: title.barTitle(in: locale))
     }
 
     // MARK: - States
@@ -123,7 +122,7 @@ struct ClientMessageContentView: View {
         .accessibilityIdentifier("clientMessage.form")
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom) {
-            if !viewModel.hasNoFormLink { openButton }
+            if !viewModel.hasNoFormLink { openButton.motionBar() }
         }
     }
 
@@ -172,7 +171,7 @@ struct ClientMessageContentView: View {
     }
 
     /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
-    /// paper form at the visit, kept in Health and consents (D60).
+    /// paper form at the visit, kept on the record's Documents (D60, D173).
     private var noFormLink: some View {
         // D125: it explains a missing option, so a status line, not a card.
         StatusLine(

@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// 2.4 Alerts, the fourth tab's root: booking and reschedule requests and the waitlist from the server (S8), then what
-/// the phone knows by itself: the visit that starts soon and one card for everyone to reach out to (the follow-up
+/// the phone knows by itself: the visit that starts soon and one row for everyone to reach out to (the follow-up
 /// queue, routine-a item 5). It reads the Services from the environment and
 /// hands them to `AlertsContentView`, which owns the ViewModel. The tab's stack adds `.agendaDestinations()`.
 struct AlertsView: View {
@@ -18,6 +18,7 @@ struct AlertsView: View {
     @Environment(BookingSyncService.self) private var inbox
     @Environment(MailboxService.self) private var mailbox
     @Environment(FollowUpQueueService.self) private var queue
+    @Environment(SendQueueService.self) private var sendQueue: SendQueueService?
     @Environment(VaultService.self) private var vault
     @Environment(\.photoProcessing) private var photos
     @Environment(ToastService.self) private var toasts: ToastService?
@@ -31,7 +32,8 @@ struct AlertsView: View {
                 settings: settings, digest: digest, bookingSetup: bookingSetup, permissions: permissions,
                 notifications: notifications,
                 prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(),
-                inbox: inbox, mailbox: mailbox, queue: queue,
+                inbox: inbox, mailbox: mailbox, queue: queue, sendQueue: sendQueue,
+                regionChannel: AgendaBusinessContext(profile: profile.profile).preferredChannel,
                 vault: vault, photos: photos, toasts: toasts
             )
         )

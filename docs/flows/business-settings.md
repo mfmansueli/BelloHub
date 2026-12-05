@@ -26,7 +26,7 @@ Next step shown: none by design (a settings index). Booking page row shows the p
 Taps from Home / appointment / client: 1 (tab).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Profile card (More/MoreView.swift:46) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
+| Profile card (`ProfileHeader` on the dark card, "Open account" written) | 7.1 Account | yes | ✅ | Same screen as the Account row (192): two doors, no harm |
 | Services (MoreView.swift:114) | 6.1 Services | yes | ✅ | |
 | Products (117) | 6.4 Products | yes | ✅ | Also reachable from Services and Personalization |
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
@@ -34,11 +34,12 @@ Taps from Home / appointment / client: 1 (tab).
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
 | Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Ficha e atendimento (160) | 6.13 Record template | yes | 🔧 MORE-1 | Renamed, second in the clients section after Formulários; subtitle "N on the record · N at visits" (D130) |
-| Forms (166) | 6.14 Forms library (her forms, templates, health form; FORMS-A) | yes | ✅ | Create / Use / Edit open the Pro sheet without a plan (D121) |
+| Forms (166) | 6.14 Forms library: answers to see, her forms (health form first) and drafts, templates, + menu; a form's own page (Send, Test, Edit, one line of answers and links with a filter, Duplicate, Archive with Undo); Share makes the link and opens the share sheet | yes | 🔧 wave 8, D163 | Create / Use / Edit / Send open the Pro sheet without a plan and come back to the same place (D121) |
 | Respostas salvas (172) | Saved answers, one list per field | yes | 🔧 MORE-1 | Renamed from Personalization (D130) |
 | Tags (178) | 6.12 Tags | yes | ✅ | Then "Importar clientes" (4.6), last in the section (MORE-1) |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
+| Appearance | Appearance (D174): Mist or Plain, Same as iPhone / Light / Dark | yes | new | After Plan; its line says what is chosen; applies at once, everywhere |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
 | AI assistant (84) | 7.5 | n/a | 🔧 69271df9 | Row hidden before App Review (LP-03, D83): it only said "Not available yet"; the screen stays for wave 6 (D69). Earlier: the switches nothing read are hidden (SET-09, D62-11) |
 | Integrations (92) | 7.6 | yes | ✅ | Also the only path to Import contacts from More |
@@ -60,7 +61,7 @@ Taps from Home / appointment / client: 2.
 | Social media @ (optional, `SocialHandleField`) | saved with Save; shows on posts | yes | 🔧 D143o | vault only, not on the booking page |
 | Photo (avatar) | none | no | 💡 | "Your initials stand in for a photo for now." Honest; no photo on the page either |
 | Phone, labelled "WhatsApp number" (105-186) | read-only fact | no | 🔧 1a7e010, 6d35eef | Labelled "Sign-in phone" now; the number clients reach is "WhatsApp for clients" in Booking page (D62-1). Hidden for an Apple account with no phone (6d35eef) |
-| Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
+| Profession (`account.professionRow`) | `ProfessionEditView`, saved with Save | yes | 🔧 w8 | Changes the record suggestions; her services stay as they are, and the line on the screen says so |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
 | Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`). 🔧 w5-busy: Welcome at once; the push unregister and the provider's sign-out finish after (it used to wait seconds with nothing moving) |
@@ -76,11 +77,11 @@ Copy issues: none (the "WhatsApp number" label is gone, 🔧 1a7e010).
 ### 6.1 Services  (Services/)
 Reached from: More, Services; PublishBlockedNotice "Services" (BookingSettings/Cards/PublishBlockedNotice.swift:20). Also from New appointment "No active services" (WORK-05, 🔧 dadc9ba, Open Services) and the readiness services row (SET-03, 🔧 1a7e010).
 Purpose: the list of what she sells, with price and duration, on and off.
-Next step shown: + in the toolbar (Services/ServicesContentView.swift:220); empty state CTA (95) - ✅
+Next step shown: Add in the header of the list (D167); empty state CTA (95) - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| + toolbar (220), empty CTA (95), add row (147) | 6.2 editor (add) | yes | ✅ | Three doors to the same sheet |
+| Add in the header of "Your services" (D167), empty CTA | 6.2 editor (add) | yes | ✅ | One door; the toolbar + and the add row are gone, here and in Add-ons and Products |
 | Row (113) | 6.2 editor (edit) | yes | ✅ | Badges for photos, aftercare, patch test (Services/Rows/ServiceRow.swift:72-74) |
 | Swipe: Delete (137) | confirm, delete | yes | 🔧 5a9f92b | The dialog starts with how many upcoming appointments use it and stay booked (SET-14), then how many people on the waitlist asked for it (🔧 f4e29450) |
 | Swipe: Switch off / on (139) | toggles Offer | yes | ✅ | |
@@ -151,7 +152,7 @@ Copy issues: `products.editor.shareHint` "Shows in their journey after a visit" 
 ### 6.7 Booking settings  (BookingSettings/)
 Reached from: More, Booking page; Integrations "Instagram bio link" (Integrations/IntegrationsContentView.swift:99).
 Purpose: put her page online, keep it right, and set how clients book.
-Next step shown: "Go online" on the link card while not live (Shared/BookingLink/BookingLinkCard.swift:59, 87-98); when live the card says "Online. Clients can book you with this link." - ✅
+Next step shown: "Go online" on the link card while not live (Shared/BookingLink/BookingLinkCard.swift, the one orange button); when live the line says "Online. Clients can book you with this link." - ✅
 Taps from Home / appointment / client: 2.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -159,7 +160,7 @@ Taps from Home / appointment / client: 2.
 | Save error + Dismiss (83) | dismiss | yes | ✅ | |
 | PublishFailureNotice + Try again (87; Cards/PublishFailureNotice.swift:18-22) | retry publish | yes | ✅ | Says whether the page already online keeps working |
 | PublishBlockedNotice (91; Cards/PublishBlockedNotice.swift:18-23) + Services button | 6.1 | yes | 🔧 308dfd9 | |
-| Link card: Copy (BookingLinkCard.swift:61) | clipboard | yes | ✅ | |
+| Link card: Copy (BookingLinkCard.swift) | clipboard | yes | ✅ | |
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
 | Link card: Go online (87) | publish | yes | 🔧 1a7e010 | While no service is active, "Add a service" (to Services) takes its place (SET-16) |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |
@@ -298,22 +299,35 @@ Copy issues: none found.
 
 ## Clients and messages setup
 
-### 6.13 Ficha e atendimento  (RecordTemplate/, D130)
+### 6.13 What to record / O que anotar  (RecordTemplate/, D130, W8)
 Reached from: More, Ficha e atendimento (second in the clients section); Respostas salvas has no link to it any more; AI settings "Record fields".
 Purpose: what the client record holds about the person (client fields, before the first visit) and what a visit record asks, per profession.
-Next step shown: "+ Adicionar campo" ends each list; changes save at once - ✅
+Next step shown: Add in each list's header (D167); changes save at once - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Tabs Ficha do cliente / Atendimento (`recordTemplate.tabs`) | the half shown | yes | 🔧 MORE-1 | SegmentedChoiceRow (FIX-1 makes it wrap) |
-| Profession chips | switches template | yes | ✅ | only with two or more professions |
-| Client tab: Campos da ficha rows, "+ Adicionar campo" (`recordTemplate.addClientFieldButton`) | field editor (client) | yes | 🔧 MORE-1 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
+| Tabs About the client / Each visit (`recordTemplate.tabs`) | the half shown, with one line of what it means | yes | 🔧 W8 | SegmentedChoiceRow (FIX-1 makes it wrap) |
+| Profession row (native menu, D166) | switches template | yes | ✅ | only with two or more professions |
+| Client tab: Campos da ficha rows, Add in the header (`recordTemplate.addClientFieldButton`, D167) | the one new-field sheet, place fixed; a field opens its editor (client), where it can be switched off | yes | 🔧 W8 | "Mostrar em Importante saber" under Mais opções; values belong to RECORD-1 |
 | Client tab: Antes do primeiro atendimento switches | intake | yes | ✅ | |
 | Visit tab: Em uso / Desligados rows (`recordTemplate.field.<key>`) | field editor (visit) | yes | 🔧 MORE-1 | leading swipe Desligar / Ligar, trailing Delete for hers, Edit reorders |
-| Field editor: name (catalog name read-only), type chips locked after creation, Respostas list, Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
+| Field editor: name (catalog name read-only), type as a list with a check, locked after creation (D167), the options as list rows written in place (W8, swipe deletes), Necessário, Mais opções (Em uso, Aparece em, unit, restore the profession's answers, delete) | saved | yes | 🔧 MORE-1 | replaces the Required section, the answers and services swipes and the forms row; Cancel with changes asks (SET-14) |
 States: empty "Nothing to set up yet" with Try again · loading · errors one at a time (NoticeStack: save, then services) · offline local.
 Friction: none known.
-### 6.14 Client forms  (Health/FormTemplates/)
-Reached from: More, Forms; Record fields "Edit forms".
+### 6.14 Forms library and a form's page  (Forms/, D163)
+Reached from: More, Forms.
+Purpose: her forms in one place; make one, send one, see who answered.
+Next step shown: the faces of who answered, under "To see" - ✅
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| To see: faces (`Components/FormsToSeeSection.swift`) | that answer's review | yes | 🔧 D163 | |
+| Your forms: health form first, hers, drafts (`FormsLibraryList.swift`) | the health form below, or the form's page | yes | 🔧 D163 | |
+| Templates of her profession (`FormTemplateStrip.swift`) and + | the builder, full screen | yes | 🔧 D163 | Pro (D121) |
+| Archived row | the archive; Archive is done at once, with Undo | yes | 🔧 D163 | |
+| A form's page: Send, Test, Edit, one line of answers and links with Filter (`Page/FormPageLine.swift`) | send sheet, test, builder, answer, link status | yes | 🔧 D163 | D144-15 changed |
+States: loading, error, empty ✅ (`FormsLibraryContentView.swift`, `FormPageContentView.swift`).
+
+### 6.14a The health form's questions  (Health/FormTemplates/)
+Reached from: More, Forms, Health form; Record fields "Edit forms".
 Purpose: the health form questions asked before a first visit and how often to ask again.
 Next step shown: Save changes (Health/FormTemplates/FormTemplatesContentView.swift:152) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -356,7 +370,7 @@ Copy issues: none found.
 
 ### 6.9 Quick replies  (QuickReplies/)
 Reached from: More, Quick replies; No-show policy "Ready-made messages".
-Purpose: her ready texts with words like {name} and {link}.
+Purpose: her ready texts with words like {name} and {link}, read and typed in her language ({Nome}, {Seu link}).
 Next step shown: New (QuickReplies/QuickRepliesContentView.swift:59) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -416,19 +430,21 @@ Friction: Save in the toolbar on a long screen 🟡. 🔧 747c004: with changes 
 Copy issues: none found.
 
 ### 7.3 Plan and paywall  (Plan/, Shared/Registration/)
-Reached from: More, Plan; the paywall sheet from New client (Clients/Form/NewClientView.swift:74), Import (Clients/Import/ImportClientsFlowView.swift:38) and Booking request approval (Inbox/BookingRequest/BookingRequestContentView.swift:31).
-Purpose: choose, buy, restore or manage the one plan; at the 11th registration, unlock it.
-Next step shown: "Continue with <period>" (Plan/PlanContentView.swift:150) - ✅
+Reached from three doors (D178, `PlanDoor`): More, Plan; the paywall sheet from New client (Clients/Form/NewClientView.swift), Import (Clients/Import/ImportClientsFlowView.swift) and Booking request approval (Inbox/BookingRequest/BookingRequestContentView.swift); the forms (Forms/Sheets/FormsProSheet.swift).
+Purpose: choose, buy, restore or manage the one plan; at the 11th registration or a Pro form, unlock it.
+Next step shown: "Get Pro" (Plan/PlanContentView.swift) - ✅ 🔧 flow/plan-pro (D178)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Period choice (101) | selection | yes | ✅ | |
-| Continue with (150) | StoreKit purchase | yes | ✅ | |
-| Restore (161) | restore | yes | ✅ | Notices: restored / nothing to restore (224-225) |
-| Manage (146) | App Store subscriptions | yes | ✅ | |
-| Legal section (PlanLegalSection) | legal sheet | yes | ✅ | |
-| Paywall Close (Shared/Registration/PaywallSheet.swift) | back to the form | yes | 🔧 d939ba0, 0b3c3a1 | The sheet closes itself once a plan is active, so the save, import or approval goes on (ENTRY-ACCOUNT-06, SET-07) |
-| "x of 10 used" | New client, Import, Plan screen and More Plan row (Shared/Registration/RegistrationLimitNote.swift) | yes | 🔧 d939ba0 | Also on the Plan screen and the More Plan row while she has no plan (SET-07) |
-States: loading (107) ✅ · error + retry (74) ✅ · pending, failed notices (226-227) ✅.
+| Status line under "Bello Hub PRO" | none | yes | 🔧 D178 | One line per door: forms, limit used up, or her real count from More |
+| Annual / Monthly rows | selection | yes | 🔧 D178 | Annual first with "Save €29.89" from the store's own prices |
+| Get Pro | StoreKit purchase, then the welcome | yes | 🔧 D178 | The welcome shows once; Continue closes it (and the sheet) |
+| Restore | restore | yes | ✅ | Notices: restored / nothing to restore |
+| Manage subscription (member) | App Store subscriptions | yes | ✅ | In the member section under the card; Update payment in grace |
+| What Pro includes (member) | `PlanIncludedSheet` | yes | 🔧 D178 | |
+| Legal section (PlanLegalSection) | legal sheet | yes | ✅ | Trust line, links, then the billing paragraph |
+| Paywall Close (Shared/Registration/PaywallSheet.swift) | back to the form | yes | 🔧 d939ba0, 0b3c3a1 | The sheet closes itself once a plan is active (after the welcome when bought there), so the save, import or approval goes on (ENTRY-ACCOUNT-06, SET-07). No "Not now" (D178) |
+| "x of 10 used" | New client, Import, Plan status line and More Plan row (Shared/Registration/RegistrationLimitNote.swift) | yes | 🔧 d939ba0 | On the Plan screen it is the status line ("9 of 10 free registrations left", D178) |
+States: loading (skeleton rows) ✅ · error + retry ✅ · pending, failed notices ✅ · member card ✅ · welcome ✅.
 Copy issues: none found.
 
 ### 7.4 Notifications  (NotificationSettings/)
@@ -438,7 +454,7 @@ Next step shown: Allow (when not asked yet, NotificationSettings/NotificationSet
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | server pushes (bookings, cancellations: `setNotificationPrefs`); local alerts (check-ins, follow-ups) | yes | 🔧 b07b872 + 782fa3b | The app sends the choices with `setNotificationPrefs` and the server's pushes follow them (`pushDelivery` in `firebase/functions/src/lib/notificationPrefs.ts`; Client check-ins off makes a check-in push silent, D67) (SET-02, 782fa3bf) |
-| Birthdays (87), Daily summary (89), Records to complete (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
+| Birthdays (87), Daily summary (89), Records to finish (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
 | Quiet hours + from / until (100-115) | local notifications; server pushes arrive passive (no sound) | yes | 🔧 b07b872 + 782fa3b | The server knows them too: a push inside quiet hours arrives passive, a visit today still rings (`inQuietHours`, SET-02, 782fa3bf) |
 | Reminders sent to clients + time (123-127) | "Reminders ready" list | yes | 🟡 | The app never sends by itself (Models/Agenda/RemindersReady.swift:8-10): she opens each chat |
 | Open Privacy and security (136) | 7.7 | out of scope | | |
@@ -483,7 +499,7 @@ Next step shown: questions, then "Write to support" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Question rows (Help/HelpView.swift) | answer expands, with a link to the screen it names | yes | 🔧 2adf1fb | An answer that names a screen opens it (SET-20) |
-| Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app an alert gives the address to copy (SET-20) |
+| Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app a notice on the page gives the address to copy (SET-20; it was an alert that cut the sentence, MA-76) |
 | Send problem reports (only when MetricKit left a report) | share sheet with `BelloHub-problem-reports.json` | yes | 🔧 a41bae41 | LP-04: crash and hang reports kept on the iPhone, sanitized; she picks where they go |
 | Report an accessibility problem | Mail, pre-filled with the app version, iPhone, iOS, language and the accessibility settings in use | yes | 🔧 6c65353b | Wave 5 AX-S (D95); she edits the draft before sending; no mail app: the copy-address alert |
 States: n/a.

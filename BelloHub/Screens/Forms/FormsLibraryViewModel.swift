@@ -12,26 +12,28 @@ import Observation
 @MainActor
 @Observable
 final class FormsLibraryViewModel {
-    /// A form open in the builder: one of hers, or a draft from Blank or a template (not stored until she saves).
-    struct BuilderRoute: Identifiable, Hashable {
-        let draft: CustomForm
-        var id: UUID { draft.formID }
-    }
-
     private(set) var errorMessage: String?
     /// The version of the health form she asks today; nil until it is read.
     private(set) var healthVersion: Int?
-    var builder: BuilderRoute?
-    var showsNewForm = false
-    var showsPro = false
-    var showsHealth = false
-    /// What she picked in the New form sheet: the builder opens once the sheet has gone, so the push is not lost.
-    private var picked: BuilderRoute?
+    /// The newest answers that wait for her, with who answered and the points ("To see").
+    private(set) var waiting: [FormAnswerRow] = []
+    /// The draft she asked to discard, and the form (never sent) she asked to delete.
+    var discarding: RemovalRequest<CustomFormDraft>?
+    var deleting: RemovalRequest<CustomForm>?
+    /// What she is looking for among her forms.
+    var query = ""
+    let host: FormsHost
 
     private let forms: FormsService
+    private let links: FormLinkService?
+    private let toasts: ToastService?
     private let professions: @MainActor () -> [ProfessionID]
     private let localization: AppLocalization
     private let health: (any HealthRepository)?
+    private let responses: FormResponseService?
+    private let clients: (any ClientRepository)?
+    private let deletion: FormDeletion
+    private let archiving: FormArchiving
     private let catalogProvider: any HealthFormCatalogProviding
     private let now: @Sendable () -> Date
 
@@ -40,6 +42,10 @@ final class FormsLibraryViewModel {
         professions: @escaping @MainActor () -> [ProfessionID],
         localization: AppLocalization,
         health: (any HealthRepository)? = nil,
+        responses: FormResponseService? = nil,
+        clients: (any ClientRepository)? = nil,
+        links: FormLinkService? = nil,
+        toasts: ToastService? = nil,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -47,22 +53,54 @@ final class FormsLibraryViewModel {
         self.professions = professions
         self.localization = localization
         self.health = health
+        self.responses = responses
+        self.links = links
+        self.toasts = toasts
+        self.clients = clients
+        archiving = FormArchiving(forms: forms, links: links, toasts: toasts)
+        deletion = FormDeletion(forms: forms, links: links, responses: responses, toasts: toasts)
+        host = FormsHost(forms: forms)
         self.catalogProvider = catalogProvider
         self.now = now
     }
 
     // MARK: - State
 
-    var yours: [CustomForm] { forms.forms }
+    var yours: [CustomForm] { forms.active }
+    /// Forms she is building and has never saved.
+    var drafts: [CustomFormDraft] { forms.newFormDrafts }
+    /// Only a long list has a search (D151).
+    var showsSearch: Bool { ChoiceSearch.showsSearch(optionCount: yours.count + drafts.count) }
+    var shownForms: [CustomForm] { isSearching ? yours.filter { matches($0.title) } : yours }
+    var shownDrafts: [CustomFormDraft] { isSearching ? drafts.filter { matches($0.form.title) } : drafts }
+    var hasNoMatch: Bool { isSearching && shownForms.isEmpty && shownDrafts.isEmpty }
+    var archivedCount: Int { forms.archived.count }
+    /// She has no form: known only once they were read.
+    var isEmpty: Bool { hasLoaded && yours.isEmpty && drafts.isEmpty }
+    /// She has forms and her plan ended: everything reads, nothing is made.
+    var planEnded: Bool { access.hasEnded(ownsForms: !forms.forms.isEmpty) }
+    /// The answers could not be counted: said once, over the list, never as zero.
+    var countsFailed: Bool { responses?.countsFailed ?? false }
     var templates: [FormTemplate] { forms.templates(for: professions(), localization: localization) }
     var access: FormsAccess { forms.currentAccess }
     var hasLoaded: Bool { forms.hasLoaded }
-    /// The first read, with nothing on screen yet; a refresh keeps the list.
-    var isLoading: Bool { forms.isLoading && !forms.hasLoaded }
+    /// Not read yet, with nothing on screen; a refresh keeps the list, and a failure says so instead.
+    var isLoading: Bool { !hasLoaded && errorMessage == nil }
 
-    func responses(for form: CustomForm) -> Int {
-        forms.responseCount(for: form.formID)
+    /// Answers received, nil when they could not be counted.
+    func responses(for form: CustomForm) -> Int? {
+        responses?.count(for: form.formID)
     }
+
+    /// Answers she has not reviewed; none while they could not be counted (the notice says so).
+    func newResponses(for form: CustomForm) -> Int {
+        countsFailed ? 0 : responses?.newCount(for: form.formID) ?? 0
+    }
+
+    /// Changes when an answer is kept or reviewed anywhere, so "To see" reads again.
+    var revision: Int { responses?.revision ?? 0 }
+    /// Without Pro her own forms only read: their rows say so.
+    var isReadOnly: Bool { planEnded }
 
     // MARK: - Loading
 
@@ -77,43 +115,90 @@ final class FormsLibraryViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("forms.error.load"))
         }
+        await responses?.load()
+        await links?.load()
+        await loadWaiting()
         await loadHealthVersion()
+    }
+
+    /// "Try again" on the counts.
+    func recount() {
+        Task { await responses?.load() }
     }
 
     // MARK: - Actions
 
-    /// "Create form": the New form sheet with Pro, the Pro sheet without.
-    func create() {
-        if access.canCreate { showsNewForm = true } else { showsPro = true }
-    }
-
-    /// "Use" on a template: her own copy in the builder (D122), or the Pro sheet.
-    func use(_ template: FormTemplate) {
-        guard access.canCreate else {
-            showsPro = true
-            return
-        }
-        builder = BuilderRoute(draft: forms.draft(from: template))
-    }
-
-    /// One of her forms: the builder, read-only when Pro ended (D121).
+    /// One of her forms: its page.
     func open(_ form: CustomForm) {
-        builder = BuilderRoute(draft: form)
+        host.route = .page(formID: form.formID)
     }
 
-    /// Blank (nil) or a template, picked in the New form sheet.
-    func pick(_ template: FormTemplate?) {
-        picked = BuilderRoute(draft: template.map(forms.draft(from:)) ?? forms.blankDraft())
-        showsNewForm = false
+    func actions(for form: CustomForm) -> FormActions {
+        FormActions(
+            test: { [host] in host.test(form) }, edit: { [host] in host.edit(form) },
+            duplicate: { [host] in host.duplicate(form) }, archive: { [weak self] in self?.archive(form) },
+            delete: deletion.canDelete(form) ? { [weak self] in self?.deleting = .delete(form) } : nil
+        )
     }
 
-    func newFormSheetDismissed() {
-        guard let picked else { return }
-        builder = picked
-        self.picked = nil
+    func delete(_ form: CustomForm) {
+        Task { await deleteNow(form) }
+    }
+
+    func deleteNow(_ form: CustomForm) async {
+        errorMessage = await deletion.delete(form)
+    }
+
+    func archive(_ form: CustomForm) {
+        Task { await archiveNow(form) }
+    }
+
+    func archiveNow(_ form: CustomForm) async {
+        do {
+            try await archiving.archive(formID: form.formID)
+        } catch {
+            errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
+        }
+    }
+
+    func discard(_ draft: CustomFormDraft) {
+        Task { await discardNow(draft) }
+    }
+
+    func discardNow(_ draft: CustomFormDraft) async {
+        do {
+            try await forms.forgetDraft(of: draft.id)
+            toasts?.show(String(interface: LocalizedStringResource("forms.draft.discarded")))
+        } catch {
+            errorMessage = String(interface: LocalizedStringResource("forms.error.save"))
+        }
+    }
+
+    /// Faces only for the first ones: the rest are in Clients, on To see.
+    static let waitingLimit = 12
+
+    func loadWaiting() async {
+        guard let responses, let clients else { return waiting = [] }
+        var rows: [FormAnswerRow] = []
+        for response in responses.newResponses.prefix(Self.waitingLimit) {
+            // A client who could not be read has no face to show; the answer still counts on its form's row.
+            guard let name = try? await clients.client(id: response.clientID)?.name else { continue }
+            rows.append(FormAnswerRow.make(
+                response, clientName: name, form: forms.version(response.version, of: response.formID)
+            ))
+        }
+        waiting = rows
     }
 
     // MARK: - Private
+
+    private var isSearching: Bool {
+        showsSearch && !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func matches(_ title: String) -> Bool {
+        ChoiceSearch.matches([title], query: query.trimmingCharacters(in: .whitespacesAndNewlines))
+    }
 
     /// The health form's version for its row. A failure leaves the row without it: the health screen says why.
     private func loadHealthVersion() async {

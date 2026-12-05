@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: scripts/test-web.sh [quick|full]   (default: full)
-#   quick = install if needed, lint, typecheck, i18n, contrast, privacy, readability (report), unit tests, build with the size budget
+#   quick = install if needed, the telephone engine copies, lint, typecheck, i18n, contrast, privacy, readability (report), unit tests, build with the size budget
 #   full  = quick, then the Playwright suite (Chromium, WebKit and the throttled low-end project)
 #
 # The client web app (web/) has its own toolchain (npm); this wrapper gives it the rules of the other scripts:
@@ -85,6 +85,7 @@ if [[ ! -d "$WEB/.venv" ]] && command -v python3 > /dev/null 2>&1; then
     (cd "$WEB" && python3 -m venv .venv && .venv/bin/pip install -q -r test/vectors/generate/requirements.txt) >> "$LOG" 2>&1 || echo "note: the Python venv for the vectors could not be created (optional; see web/test/vectors/generate/README.md)"
 fi
 
+step "telephone engine copies" "$ROOT/scripts/sync-phone-engine.sh" --check || status=1
 step "lint" npm run lint || status=1
 step "typecheck" npm run typecheck || status=1
 step "i18n" npm run i18n || status=1

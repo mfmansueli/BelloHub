@@ -40,6 +40,7 @@ final class AppointmentViewModel {
     private let setup: BookingSetupService
     private let catalogProvider: any HealthFormCatalogProviding
     private let toasts: ToastService
+    private let phone: any PhoneLaunching
     let now: @Sendable () -> Date
     private let listener = TaskBag()
     private var isReloading = false
@@ -48,8 +49,10 @@ final class AppointmentViewModel {
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
         setup: BookingSetupService, catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        toasts: ToastService = ToastService(), now: @escaping @Sendable () -> Date = { Date() }
+        toasts: ToastService = ToastService(), phone: any PhoneLaunching = PhoneLauncher(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.phone = phone
         self.appointmentID = appointmentID
         self.appointments = appointments
         self.vault = vault
@@ -86,13 +89,22 @@ final class AppointmentViewModel {
         return data
     }
 
-    /// "Remember today": the note she left for this visit on the client's last one.
-    var rememberToday: String? {
-        AppointmentRecords(record: record, previousVisit: previousVisit).rememberToday
+    /// The visits before this one, for what to read before it (`BeforeVisitSummary`).
+    var visitsBefore: BeforeVisitSummary.Visits {
+        BeforeVisitSummary.Visits(previousVisit: previousVisit, lastBooking: checklist?.lastVisit)
+    }
+
+    /// The visit form for an earlier visit with nothing written.
+    func recordRequest(for appointment: Appointment) -> TreatmentFlowRequest {
+        TreatmentFlowRequest(
+            clientID: appointment.clientID, appointmentID: appointment.id, serviceID: appointment.serviceID
+        )
     }
 
     var reminder: AppointmentReminder {
-        visit.map { AppointmentReminder.make(for: $0.appointment) } ?? .notSent
+        visit.map {
+            AppointmentReminder.make(for: $0.appointment, client: $0.client, now: now(), calendar: business.calendar)
+        } ?? .notSent
     }
 
     /// The history row is worth showing: she missed this one, or the client has something counting.
@@ -313,5 +325,15 @@ final class AppointmentViewModel {
         )
         record = found.record
         previousVisit = found.previousVisit
+    }
+}
+
+// MARK: - Calling
+
+extension AppointmentViewModel {
+    /// D176: the reminder was not sent in time; Call is the quickest way left before the visit.
+    func callClient() {
+        guard let number = visit?.client.phoneE164 else { return }
+        Task { _ = await phone.call(number) }
     }
 }

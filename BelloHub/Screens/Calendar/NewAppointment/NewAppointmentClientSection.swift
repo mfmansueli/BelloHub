@@ -30,6 +30,7 @@ struct NewAppointmentClientSection: View {
                 clientList
             }
             .belloCard(cornerRadius: Radius.tile)
+            .environment(\.isOnMist, false)
         }
         .padding(.top, Spacing.md)
     }

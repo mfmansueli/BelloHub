@@ -49,14 +49,14 @@ struct WorkplaceAddressRow: View {
             .fieldBorder(focused: false, in: fieldShape)
             .contentShape(fieldShape)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityIdentifier("\(identifierPrefix).addressSearchButton")
     }
 
     private func chosen(_ location: BusinessLocation) -> some View {
         HStack(spacing: Spacing.row) {
             ListRowContent(title: Text(verbatim: location.street)) {
-                IconTile(icon: .mapPin, tint: .neutral)
+                IconTile(icon: .mapPin, area: .agenda)
             } details: {
                 if !location.city.isEmpty { Text(verbatim: location.city) }
             }

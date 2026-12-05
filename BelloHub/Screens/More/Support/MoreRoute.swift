@@ -23,6 +23,8 @@ enum MoreRoute: Hashable, Sendable {
     case team
     /// 6.9 QuickReplies.
     case quickReplies
+    /// "Messages to send" (D176): the send queue's kinds, times and notice.
+    case sendQueueSettings
     /// 6.12 Tags.
     case tags
     /// 6.13 RecordTemplate.
@@ -41,6 +43,8 @@ enum MoreRoute: Hashable, Sendable {
     case profession
     /// 7.3 Plan.
     case plan
+    /// Appearance (D174): the mist or the plain page, light or dark.
+    case appearance
     /// 7.4 NotificationSettings.
     case notifications
     /// 7.5 AISettings.
@@ -68,8 +72,9 @@ enum MoreRoute: Hashable, Sendable {
         switch self {
         case .services, .products, .bookingPage, .shareLink, .availability, .credentials, .team: .business
         case .tags, .recordTemplate, .formTemplates, .personalization, .savedAnswerList: .clients
-        case .quickReplies: .messages
-        case .plan, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help: .preferences
+        case .quickReplies, .sendQueueSettings: .messages
+        case .plan, .appearance, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help:
+            .preferences
         case .account, .languageRegion, .profession: .account
         }
     }

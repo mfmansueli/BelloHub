@@ -124,6 +124,36 @@ struct PostRendererTests {
         #expect(last - first > 300, "the whole name, not its beginning")
     }
 
+    @Test("The day is drawn on its photo, and nowhere else", arguments: ["en", "ar"])
+    func date(language: String) throws {
+        FontRegistry.registerAll()
+        let locale = Locale(identifier: language)
+        let image = try PostFixtures.image()
+        let layout = PostLayout.make(.sideBySide, format: .square, photoCount: 2, isRightToLeft: language == "ar")
+        func post(date: String?) throws -> CGImage {
+            let page = PostPage(
+                template: .sideBySide, layout: layout, title: "", subtitle: nil, name: "", showsMark: true,
+                pictures: (0..<2).map {
+                    PostPage.Picture(photoID: UUID(), image: image, label: "\($0)", date: $0 == 0 ? date : nil)
+                },
+                number: 1, count: 1, locale: locale
+            )
+            let data = try renderer.jpeg(of: PostCanvasView(page: page), size: page.layout.size)
+            return try #require(UIImage(data: data)?.cgImage)
+        }
+        let without = try post(date: nil)
+        let with = try post(date: "Aug 12, 2026")
+        var changed: [CGPoint] = []
+        for row in stride(from: 6, to: with.height - 6, by: 20) {
+            for column in stride(from: 6, to: with.width - 6, by: 20)
+            where try difference(without, with, column: column, row: row) > 40 {
+                changed.append(CGPoint(x: column, y: row))
+            }
+        }
+        #expect(changed.count > 20, "a label that grew with the date")
+        #expect(changed.allSatisfy { layout.slots[0].clip.contains($0) })
+    }
+
     @Test("Bytes that are not a picture are refused")
     func unreadable() async {
         await #expect(throws: PhotoProcessingError.unreadable) { try await renderer.photo(from: Data([1, 2, 3])) }

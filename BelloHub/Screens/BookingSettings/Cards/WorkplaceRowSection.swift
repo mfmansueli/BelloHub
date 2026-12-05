@@ -21,11 +21,11 @@ struct WorkplaceRowSection: View {
                     )
                 } label: {
                     SettingsRow(
-                        icon: .mapPin, tint: .rose, title: Text("workplace.where.title"),
+                        icon: .mapPin, area: .agenda, title: Text("workplace.where.title"),
                         subtitle: subtitle, showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("bookingSettings.workplaceRow")
             }
         }
@@ -38,6 +38,6 @@ struct WorkplaceRowSection: View {
             return Text(verbatim: summary)
         }
         let who = String(localized: location.visibility.title.localized(in: locale))
-        return Text(verbatim: "\(summary) · \(who)")
+        return Text(spoken: "\(summary) · \(who)", locale: locale)
     }
 }

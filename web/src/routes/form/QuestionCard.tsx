@@ -6,7 +6,7 @@ import type { JSX } from 'preact';
 
 import type { FormQuestion } from '../../api/types';
 import type { AnswerValue } from '../../crypto/envelope';
-import { Chip, Segmented } from '../../components/Choices';
+import { Option, OptionList, Segmented } from '../../components/Choices';
 import { TextArea } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
@@ -35,13 +35,14 @@ export function QuestionCard({ question, value, onChange, pageDefault, showError
 
   return (
     <fieldset class="question" data-field={labelId} tabIndex={-1} id={labelId} data-testid={`question-${question.key}`}>
-      <legend class="label" lang={langAttribute(label, locale)}>
-        {label?.text ?? question.key}
+      <legend class="label">
+        {/* Only her words carry their language and direction: "optional" is the page's. */}
+        <bdi dir="auto" lang={langAttribute(label, locale)}>{label?.text ?? question.key}</bdi>
         {question.required === true ? null : <span class="optional"> · {t('common.optional')}</span>}
       </legend>
       {hint === null ? null : (
-        <span class="hint" lang={langAttribute(hint, locale)}>
-          {hint.text}
+        <span class="hint">
+          <bdi dir="auto" lang={langAttribute(hint, locale)}>{hint.text}</bdi>
         </span>
       )}
 
@@ -60,33 +61,44 @@ export function QuestionCard({ question, value, onChange, pageDefault, showError
       ) : null}
 
       {question.kind === 'choice' ? (
-        <div class="chips" role="group" aria-label={label?.text ?? question.key}>
-          {(question.options ?? []).map((option) => (
-            <Chip key={option.value} pressed={value === option.value} testId={`answer-${question.key}-${option.value}`} onToggle={() => { onChange(value === option.value ? undefined : option.value); }}>
-              <span lang={optionLabel(option).lang}>{optionLabel(option).text}</span>
-            </Chip>
-          ))}
+        <div role="radiogroup" aria-label={label?.text ?? question.key}>
+          <OptionList>
+            {(question.options ?? []).map((option) => (
+              <Option
+                key={option.value}
+                type="radio"
+                name={labelId}
+                value={option.value}
+                checked={value === option.value}
+                onChange={() => { onChange(option.value); }}
+                onClear={() => { onChange(undefined); }}
+                title={<bdi dir="auto" lang={optionLabel(option).lang}>{optionLabel(option).text}</bdi>}
+                testId={`answer-${question.key}-${option.value}`}
+              />
+            ))}
+          </OptionList>
         </div>
       ) : null}
 
       {question.kind === 'multiChoice' ? (
-        <div class="chips" role="group" aria-label={label?.text ?? question.key}>
-          {(question.options ?? []).map((option) => {
-            const chosen = Array.isArray(value) && (value as readonly string[]).includes(option.value);
-            return (
-              <Chip
+        <div role="group" aria-label={label?.text ?? question.key}>
+          <OptionList>
+            {(question.options ?? []).map((option) => (
+              <Option
                 key={option.value}
-                pressed={chosen}
-                testId={`answer-${question.key}-${option.value}`}
-                onToggle={() => {
+                type="checkbox"
+                name={labelId}
+                value={option.value}
+                checked={Array.isArray(value) && (value as readonly string[]).includes(option.value)}
+                onChange={() => {
                   const next = toggleChoice(Array.isArray(value) ? (value as readonly string[]) : [], option.value);
                   onChange(next.length === 0 ? undefined : next);
                 }}
-              >
-                <span lang={optionLabel(option).lang}>{optionLabel(option).text}</span>
-              </Chip>
-            );
-          })}
+                title={<bdi dir="auto" lang={optionLabel(option).lang}>{optionLabel(option).text}</bdi>}
+                testId={`answer-${question.key}-${option.value}`}
+              />
+            ))}
+          </OptionList>
         </div>
       ) : null}
 

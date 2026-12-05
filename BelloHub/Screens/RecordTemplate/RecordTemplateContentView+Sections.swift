@@ -8,28 +8,35 @@ import SwiftUI
 // MARK: - Ficha do cliente
 
 extension RecordTemplateContentView {
-    /// "Campos da ficha": what she keeps about each person, kept up to date on the client's record (D130).
+    /// "Seus campos": what she keeps about each person, once, on the record (D130).
     func clientFieldsSection(for profession: ProfessionID) -> some View {
-        let fields = viewModel.clientFields(for: profession)
+        let fields = viewModel.clientFieldsInUse(for: profession)
         return Section {
-            ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
-                fieldRow(field)
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
-                    .reorderActions(
-                        index: index, count: fields.count, move: { viewModel.moveFields(fields, from: $0, to: $1) },
-                        rowActions: { deleteAction(field, place: .menu) }
-                    )
-            }
-            .onMove { viewModel.moveFields(fields, from: $0, to: $1) }
-            .onDelete { offsets in pendingDeletion = offsets.first.map { fields[$0] } }
-            if viewModel.canAddField(for: profession, place: .client) { addFieldRow(place: .client) }
+            movableRows(fields)
         } header: {
-            sectionTitle("recordTemplate.section.clientFields")
+            sectionTitle("recordTemplate.section.yours", trailing: addField(place: .client, for: profession))
         } footer: {
-            if !viewModel.canAddField(for: profession, place: .client) {
-                Text("recordTemplate.limit").font(Typography.footnote).foregroundStyle(Palette.ink2)
-            }
+            let isFull = !viewModel.canAddField(for: profession, place: .client)
+            sectionNote(isFull ? "recordTemplate.limit" : "recordField.yours.builtIn")
+                .accessibilityIdentifier("recordTemplate.builtIn")
         }
+    }
+
+    /// Fields she can put in order, by dragging or from the menu, switch off or delete (8B, 8C, 8H).
+    private func movableRows(_ fields: [RecordFieldSetting]) -> some View {
+        ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
+            fieldRow(field, isMovable: fields.count > 1)
+                .swipeActions(edge: .leading) { switchAction(field) }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
+                .reorderActions(
+                    index: index, count: fields.count, move: { viewModel.moveFields(fields, from: $0, to: $1) },
+                    rowActions: {
+                        switchAction(field)
+                        deleteAction(field, place: .menu)
+                    }
+                )
+        }
+        .onMove { viewModel.moveFields(fields, from: $0, to: $1) }
     }
 
     /// "Antes do primeiro atendimento": what a new client is asked for before her first visit.
@@ -38,13 +45,13 @@ extension RecordTemplateContentView {
             ForEach(IntakeItem.allCases) { item in
                 ToggleRow(
                     title: String(localized: item.title.localized(in: locale)),
-                    subtitle: String(localized: item.hint.localized(in: locale)),
                     isOn: Binding(
                         get: { viewModel.isIntakeOn(item, for: profession) },
                         set: { viewModel.setIntake(item, on: $0) }
                     ),
                     identifier: "recordTemplate.intake.\(item.rawValue)"
                 )
+                .accessibilityHint(Text(item.hint.localized(in: locale)))
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
             }
@@ -61,33 +68,19 @@ extension RecordTemplateContentView {
     func inUseSection(for profession: ProfessionID) -> some View {
         let fields = viewModel.fieldsInUse(for: profession)
         return Section {
-            ForEach(Array(fields.enumerated()), id: \.element.id) { index, field in
-                fieldRow(field)
-                    .swipeActions(edge: .leading) { switchAction(field) }
-                    .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(field) }
-                    .reorderActions(
-                        index: index, count: fields.count, move: { viewModel.moveFields(fields, from: $0, to: $1) },
-                        rowActions: {
-                            switchAction(field)
-                            deleteAction(field, place: .menu)
-                        }
-                    )
-            }
-            .onMove { viewModel.moveFields(fields, from: $0, to: $1) }
-            if viewModel.canAddField(for: profession) { addFieldRow(place: .visit) }
+            movableRows(fields)
         } header: {
-            sectionTitle("recordTemplate.section.inUse")
+            sectionTitle("recordTemplate.section.inUse", trailing: addField(place: .visit, for: profession))
         } footer: {
             if !viewModel.canAddField(for: profession) {
-                Text("recordTemplate.limit").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                sectionNote("recordTemplate.limit")
             }
         }
     }
 
-    /// "Desligados": fields no visit asks now; switching one off keeps what records hold.
+    /// "Desligados": fields the app does not ask now; switching one off keeps what was written (`note` says so).
     @ViewBuilder
-    func switchedOffSection(for profession: ProfessionID) -> some View {
-        let fields = viewModel.switchedOffFields(for: profession)
+    func switchedOffSection(_ fields: [RecordFieldSetting], note: LocalizedStringKey) -> some View {
         if !fields.isEmpty {
             Section {
                 ForEach(fields) { field in
@@ -102,7 +95,7 @@ extension RecordTemplateContentView {
             } header: {
                 sectionTitle("recordTemplate.section.off")
             } footer: {
-                Text("recordTemplate.offNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                sectionNote(note)
             }
         }
     }
@@ -113,7 +106,7 @@ extension RecordTemplateContentView {
             Label {
                 Text(field.isOn ? "recordTemplate.switchOff" : "recordTemplate.switchOn")
             } icon: {
-                Image(icon: field.isOn ? .moon : .bolt)
+                Image(icon: .power)
             }
         }
         .tint(SwipePalette.neutral)

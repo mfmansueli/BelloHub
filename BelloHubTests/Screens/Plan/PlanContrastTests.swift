@@ -7,9 +7,9 @@
 import SwiftUI
 import Testing
 
-/// Every text and part of the Plan screen on what is really behind it (2026-11-29 redesign), in light and dark, with
-/// and without Increase Contrast. The hero's texts and ring are measured on the hero's worst points in
-/// `HeroContrastTests`; the purchase button's label under its shine in `ShineContrastTests`.
+/// Every text and part of the Plan screen on what is really behind it (canvas v4, D178), in light and dark, with and
+/// without Increase Contrast. The hero's words on the aurora are measured at its worst point in `ProContrastTests`;
+/// the purchase button's label under its shine in `ShineContrastTests`.
 @Suite("Plan contrast")
 struct PlanContrastTests {
     private static func text(_ name: String, _ foreground: Color, on background: Color) -> ContrastPair {
@@ -21,26 +21,22 @@ struct PlanContrastTests {
     }
 
     static let texts: [ContrastPair] = [
-        text("paywall title: ink on the page", Palette.ink, on: Palette.bg),
-        text("paywall message: ink2 on the page", Palette.ink2, on: Palette.bg),
-        text("included line: ink on the page", Palette.ink, on: Palette.bg),
-        text("chosen tile name and price: ink on surface", Palette.ink, on: Palette.surface),
-        text("other tile name and price: ink on sunken", Palette.ink, on: Palette.sunken),
-        text("chosen tile 'a month': ink2 on surface", Palette.ink2, on: Palette.surface),
-        text("other tile 'a year': ink2 on sunken", Palette.ink2, on: Palette.sunken),
-        text("saving tab: onAction on action", Palette.onAction, on: Palette.action),
-        text("'Both include everything': ink2 on the page", Palette.ink2, on: Palette.bg),
+        text("headline: ink on the page", Palette.ink, on: Palette.bg),
+        text("benefit line: ink on the page", Palette.ink, on: Palette.bg),
+        text("welcome's line under a benefit: ink2 on the page", Palette.ink2, on: Palette.bg),
+        text("plan row name and price: ink on surface", Palette.ink, on: Palette.surface),
+        text("plan row's second line and 'a year': ink2 on surface", Palette.ink2, on: Palette.surface),
+        text("saving pill: roseDeepText on roseWash", Palette.roseDeepText, on: Palette.roseWash),
+        text("trust line: ink2 on the page", Palette.ink2, on: Palette.bg),
         text("billing paragraph: ink2 on the page", Palette.ink2, on: Palette.bg),
-        text("links: roseText on the page", Palette.roseText, on: Palette.bg)
+        text("links: roseText on the page", Palette.roseText, on: Palette.bg),
+        text("welcome title: ink on the page", Palette.ink, on: Palette.bg),
+        text("welcome line: ink2 on the page", Palette.ink2, on: Palette.bg)
     ]
 
     static let parts: [ContrastPair] = [
-        part("included check: sageText on the page", Palette.sageText, on: Palette.bg),
-        part("chosen tile outline against the page", Palette.action, on: Palette.bg),
-        part("chosen tile outline against its surface", Palette.action, on: Palette.surface),
-        part("filled check: onAction on action", Palette.onAction, on: Palette.action),
-        part("empty check circle: fieldBorder on sunken", Palette.fieldBorder, on: Palette.sunken),
-        part("saving tab against the page", Palette.action, on: Palette.bg)
+        part("chosen row's round mark: selectionInk on surface", Palette.selectionInk, on: Palette.surface),
+        part("empty round mark: fieldBorder on surface", Palette.fieldBorder, on: Palette.surface)
     ]
 
     @Test("Texts reach 4.5:1 and parts 3:1", arguments: Appearance.all)

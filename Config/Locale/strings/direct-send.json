@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "clientSend.otherWay",
+   "Under the main send button for one client (D179): a menu with the other chat app (WhatsApp or SMS) and the share sheet. Short.",
+   "Another way",
+   "Outro jeito",
+   "Outra forma",
+   "Otra forma",
+   "Otra forma",
+   "Altro modo",
+   "Autre moyen",
+   "Anders senden",
+   "Başka yol",
+   "Cara lain",
+   "दूसरा तरीका",
+   "طريقة أخرى"
+  ],
+  [
+   "formLink.step.shared.sms",
+   "Link history line: she shared the link by opening the Messages app on the client's number (SMS or iMessage). Not 'sent' or 'delivered': Bello Hub cannot know.",
+   "Shared by SMS",
+   "Compartilhado por SMS",
+   "Partilhado por SMS",
+   "Compartido por SMS",
+   "Compartido por SMS",
+   "Condiviso via SMS",
+   "Partagé par SMS",
+   "Per SMS geteilt",
+   "SMS ile paylaşıldı",
+   "Dibagikan lewat SMS",
+   "SMS से शेयर किया गया",
+   "تمت المشاركة عبر رسالة SMS"
+  ]
+ ]
+}

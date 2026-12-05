@@ -18,6 +18,8 @@ extension MailboxService {
         /// Optional: stores written before JOURNEY-01 have none.
         var dataRequests: [String: DataRequestProgress]?
         var answeredRequests: [AnsweredDataRequest]?
+        /// Optional: stores written before D177 have none.
+        var photoItems: [String]?
     }
 
     static func load(_ defaults: UserDefaults, key: String) -> Stored? {

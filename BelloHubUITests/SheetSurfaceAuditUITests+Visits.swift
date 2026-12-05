@@ -57,7 +57,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(
             name: "import-paywall", kind: .sheet,
             arguments: ["-uiSeed", "onboarded", "-uiContacts", "four", "-uiRegisteredClients", "8"],
-            ready: "paywall.title"
+            reachesEdges: true, ready: "plan.headline"
         ) { app in
             app.openSettingsRow("more.importRow")
             app.tapButton("importClients.source.contacts")
@@ -79,7 +79,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "new-appointment", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiHome"],
-            ready: "newAppointment.cancelButton"
+            reachesEdges: true, ready: "newAppointment.cancelButton"
         ) { app in
             app.tapButton("home.quick.newAppointment")
         },
@@ -91,7 +91,8 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "plan-paywall", kind: .sheet,
-            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"], ready: "plan.status"
+            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"],
+            reachesEdges: true, ready: "plan.status"
         ) { app in
             app.tapButton("home.registrationCard.plansButton")
         },
@@ -107,18 +108,18 @@ extension SheetSurfaceAuditUITests {
             arguments: [
                 "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
             ],
-            ready: "paywall.title"
+            reachesEdges: true, ready: "plan.headline"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-lara")
             app.tapButton("bookingRequest.acceptButton")
         },
         SheetSurfaceVisit(
             name: "suggest-time", kind: .sheet, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"],
-            isPartial: true, ready: "bookingRequest.suggest.picker"
+            reachesEdges: true, isPartial: true, ready: "bookingRequest.suggest.picker"
         ) { app in
             app.openAlertsTab()
-            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-ana")
             let suggest = app.buttons["bookingRequest.suggestButton"]
             _ = suggest.waitToExist(timeout: 5)
             app.bringIntoView(suggest)
@@ -138,11 +139,11 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(name: "add-on-editor", kind: .sheet, ready: "addOnEditor.nameField") { app in
             app.openSettingsRow("more.servicesRow")
             app.tapButton("services.addOnsLink")
-            app.tapButton("addOns.addButton")
+            app.tapAdd(in: "addOns")
         },
         SheetSurfaceVisit(name: "product-editor", kind: .sheet, ready: "productEditor.nameField") { app in
             app.openSettingsRow("more.productsRow")
-            app.tapButton("products.addButton")
+            app.tapAdd(in: "products")
         },
         SheetSurfaceVisit(name: "tag-editor", kind: .sheet, ready: "tagEditor.nameField") { app in
             app.openSettingsRow("more.tagsRow")
@@ -170,7 +171,7 @@ extension SheetSurfaceAuditUITests {
             app.openSettingsRow("more.personalizationRow")
             _ = app.scrollUntilExists(app.buttons["savedAnswers.list.saved.technique"])
             app.tapButton("savedAnswers.list.saved.technique")
-            // An empty list offers "New option" in its empty state; a list with answers, as its last row.
+            // An empty list offers "New option" in its empty state; a list with answers, "Add" in its header.
             let add = app.buttons.matching(NSPredicate(
                 format: "identifier IN %@", ["personalization.addButton", "savedAnswers.empty.addButton"]
             )).firstMatch
@@ -181,7 +182,10 @@ extension SheetSurfaceAuditUITests {
             app.openSettingsRow("more.privacyRow")
             app.tapButton("privacy.legal.privacy-policy")
         },
-        SheetSurfaceVisit(name: "privacy-client-picker", kind: .sheet, ready: "clientPicker.cancelButton") { app in
+        // With no clients the picker's empty state sits on the drifting mist (D166), which reaches every edge.
+        SheetSurfaceVisit(
+            name: "privacy-client-picker", kind: .sheet, reachesEdges: true, ready: "clientPicker.cancelButton"
+        ) { app in
             app.openSettingsRow("more.privacyRow")
             app.tapButton("privacy.perClientRow")
         },
@@ -217,15 +221,15 @@ extension SheetSurfaceAuditUITests {
     static let recordSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(
             name: "patch-test", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
-            ready: "patch.saveButton"
+            reachesEdges: true, ready: "patch.saveButton"
         ) { app in
-            app.tapButton("health.recordPatchTestButton")
+            app.addDocument("clientRecord.documents.recordPatchTest")
         },
         SheetSurfaceVisit(
             name: "consent", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"],
-            ready: "consent.saveButton"
+            reachesEdges: true, ready: "consent.saveButton"
         ) { app in
-            app.tapButton("health.addConsentButton")
+            app.addDocument("clientRecord.documents.addConsent")
         },
         SheetSurfaceVisit(
             name: "incident", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
@@ -261,7 +265,7 @@ extension SheetSurfaceAuditUITests {
         ) { app in
             app.openClientsTab()
             app.clientRows.firstMatch.tap()
-            app.tapButton("clientProfile.editAction")
+            app.openClientEdit()
             app.swipeUp()
             app.tapButton("clientEdit.mergeRow")
         }
@@ -270,7 +274,7 @@ extension SheetSurfaceAuditUITests {
     static let agendaSheets: [SheetSurfaceVisit] = [
         SheetSurfaceVisit(
             name: "edit-appointment", kind: .sheet, arguments: ["-uiSeed", "appointments", "-uiRoute", "appointments"],
-            ready: "appointmentEdit.form"
+            reachesEdges: true, ready: "appointmentEdit.form"
         ) { app in
             app.tapButton("debugAppointments.upcoming")
             app.tapButton("appointment.editButton")
@@ -298,7 +302,7 @@ extension SheetSurfaceAuditUITests {
         },
         SheetSurfaceVisit(
             name: "block-time", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"],
-            ready: "blockTime.saveButton"
+            reachesEdges: true, ready: "blockTime.saveButton"
         ) { app in
             app.openCalendarTab()
             app.chooseMenuItem(
@@ -307,7 +311,8 @@ extension SheetSurfaceAuditUITests {
             )
         },
         SheetSurfaceVisit(
-            name: "block-list", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"], ready: "blockList.empty"
+            name: "block-list", kind: .sheet, arguments: ["-uiSeed", "clients", "-uiCalendar"],
+            reachesEdges: true, ready: "blockList.empty"
         ) { app in
             app.openCalendarTab()
             app.chooseMenuItem(
@@ -335,7 +340,9 @@ extension SheetSurfaceAuditUITests {
             ],
             ready: "treatmentFlow.form"
         ) { _ in },
-        SheetSurfaceVisit(name: "setup-preview", kind: .cover, ready: "onboarding.about.nameField") { app in
+        SheetSurfaceVisit(
+            name: "setup-preview", kind: .cover, reachesEdges: true, ready: "onboarding.about.nameField"
+        ) { app in
             app.openSettingsRow("more.accountRow")
             _ = app.scrollUntilExists(app.buttons["account.previewSetupButton"])
             app.tapButton("account.previewSetupButton")

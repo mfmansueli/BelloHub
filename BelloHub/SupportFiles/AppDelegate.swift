@@ -15,6 +15,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
         UNUserNotificationCenter.current().delegate = self
+        BarVeil.install()
         return true
     }
 
@@ -61,6 +62,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         if let event = PushEvent(userInfo: content.userInfo, wasOpened: false) {
             await MainActor.run { event.post() }
         }
+        // D176: "Messages to send" never shows while she is in the app; Alerts already lists them.
+        let local = (content.userInfo[NotificationRoute.localKindKey] as? String).flatMap(LocalNotificationKind.init)
+        if local?.showsInApp == false { return [] }
         return PushPresentation.options(forBody: content.body)
     }
 

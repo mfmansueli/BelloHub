@@ -14,6 +14,8 @@ struct FormSendChoice: Identifiable, Hashable, Sendable {
     let questionCount: Int
     /// Sending it needs Bello Hub Pro on her plan now.
     let needsPro: Bool
+    /// She made it from the sheet a moment ago.
+    var isNew = false
 
     var id: String {
         target.formID?.uuidString ?? "health"

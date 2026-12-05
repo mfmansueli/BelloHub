@@ -102,49 +102,6 @@ struct CustomFormRulesTests {
 
     // MARK: - Ranges
 
-    @Test("Ranges are valid from 0, each after the one before, within the limit")
-    func rangeValidity() {
-        #expect(CustomFormRules.rangesAreValid(makeRanges([0])))
-        #expect(CustomFormRules.rangesAreValid(makeRanges([0, 4, 8])))
-        #expect(!CustomFormRules.rangesAreValid([]))
-        #expect(!CustomFormRules.rangesAreValid(makeRanges([1, 4])))
-        #expect(!CustomFormRules.rangesAreValid(makeRanges([0, 4, 4])))
-        #expect(!CustomFormRules.rangesAreValid(makeRanges([0, 6, 4])))
-        #expect(!CustomFormRules.rangesAreValid(makeRanges(Array(0...CustomFormRules.maxRanges))))
-    }
-
-    @Test("A new range starts halfway to the most the answers reach, at least one point after the last")
-    func addRange() {
-        #expect(CustomFormRules.addingRange(to: makeRanges([0]), maxPoints: 8).map(\.start) == [0, 4])
-        #expect(CustomFormRules.addingRange(to: makeRanges([0, 4]), maxPoints: 8).map(\.start) == [0, 4, 6])
-        #expect(CustomFormRules.addingRange(to: makeRanges([0, 8]), maxPoints: 8).map(\.start) == [0, 8, 9])
-        #expect(CustomFormRules.addingRange(to: [], maxPoints: 3).map(\.start) == [0])
-        let full = makeRanges(Array(0..<CustomFormRules.maxRanges))
-        #expect(CustomFormRules.addingRange(to: full, maxPoints: 99) == full)
-    }
-
-    @Test("A start moves only between its neighbours, and the first always starts at 0")
-    func moveStart() {
-        let ranges = makeRanges([0, 4, 8])
-        #expect(CustomFormRules.movingStart(ofRangeAt: 1, by: 1, in: ranges).map(\.start) == [0, 5, 8])
-        #expect(CustomFormRules.movingStart(ofRangeAt: 1, by: -3, in: ranges).map(\.start) == [0, 1, 8])
-        #expect(CustomFormRules.movingStart(ofRangeAt: 1, by: -4, in: ranges) == ranges)
-        #expect(CustomFormRules.movingStart(ofRangeAt: 1, by: 4, in: ranges) == ranges)
-        #expect(CustomFormRules.movingStart(ofRangeAt: 2, by: 50, in: ranges).map(\.start) == [0, 4, 58])
-        #expect(CustomFormRules.movingStart(ofRangeAt: 0, by: 1, in: ranges) == ranges)
-        #expect(!CustomFormRules.canMoveStart(ofRangeAt: 1, by: -4, in: ranges))
-        #expect(CustomFormRules.canMoveStart(ofRangeAt: 2, by: -3, in: ranges))
-    }
-
-    @Test("Deleting a range gives its points to its neighbour; the last range stays")
-    func removeRange() {
-        let ranges = makeRanges([0, 4, 8])
-        #expect(CustomFormRules.removingRange(at: 0, from: ranges).map(\.start) == [0, 8])
-        #expect(CustomFormRules.removingRange(at: 0, from: ranges).map(\.name) == ["R2", "R3"])
-        #expect(CustomFormRules.removingRange(at: 2, from: ranges).map(\.start) == [0, 4])
-        #expect(CustomFormRules.removingRange(at: 0, from: makeRanges([0])) == makeRanges([0]))
-    }
-
     // MARK: - Questions
 
     @Test("Changing the answer type keeps what still fits")
@@ -194,14 +151,6 @@ struct CustomFormRulesTests {
         ])
         form.scoresPoints = false
         #expect(CustomFormRules.saveIssues(form) == [.noTitle, .question(makeID(9), .noText)])
-    }
-
-    @Test("A form may be saved without questions but not sent")
-    func sendIssues() {
-        var form = CustomFormRules.blank(now: formsNow)
-        form.title = "New"
-        #expect(CustomFormRules.saveIssues(form).isEmpty)
-        #expect(CustomFormRules.sendIssues(form) == [.noQuestions])
     }
 
     // MARK: - Versions
@@ -259,6 +208,17 @@ struct CustomFormRulesTests {
         #expect(!CustomFormRules.editCreatesVersion(form, to: draft))
     }
 
+    @Test("A draft begun on an older version is the next one, even when the current one was never sent")
+    func editedBehind() {
+        let current = makeSkinForm(version: 2)
+        var draft = makeSkinForm(version: 1)
+        draft.title = "Mine"
+        #expect(CustomFormRules.editCreatesVersion(current, to: draft, basedOn: 1))
+        #expect(CustomFormRules.edited(current, to: draft, basedOn: 1, now: later).version == 3)
+        #expect(CustomFormRules.edited(current, to: draft, basedOn: 2, now: later).version == 2)
+        #expect(CustomFormRules.edited(current, to: current, basedOn: 1, now: later) == current, "nothing changed")
+    }
+
     @Test("A repository refuses new content over a used version and never clears its use")
     func merged() {
         let used = makeSkinForm(usedAt: formsNow)
@@ -272,6 +232,20 @@ struct CustomFormRulesTests {
         #expect(CustomFormRules.merged(changed, over: nil) == changed)
         let laterUse = makeSkinForm(usedAt: later)
         #expect(CustomFormRules.merged(laterUse, over: used)?.usedAt == formsNow)
+    }
+
+    @Test("Only a form known to have no use, no link and no answer can be deleted; unknown is never none")
+    func canDelete() {
+        let unsent = [makeSkinForm(version: 1), makeSkinForm(version: 2)]
+        #expect(CustomFormRules.canDelete(versions: unsent, links: 0, answers: 0))
+        #expect(!CustomFormRules.canDelete(
+            versions: [makeSkinForm(version: 1, usedAt: formsNow), makeSkinForm(version: 2)], links: 0, answers: 0
+        ))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: 1, answers: 0))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: 0, answers: 1))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: nil, answers: 0))
+        #expect(!CustomFormRules.canDelete(versions: unsent, links: 0, answers: nil))
+        #expect(!CustomFormRules.canDelete(versions: [], links: 0, answers: 0))
     }
 
     @Test("Marking a version used keeps the first date")

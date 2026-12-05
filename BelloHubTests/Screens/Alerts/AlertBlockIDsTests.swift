@@ -16,12 +16,13 @@ struct AlertBlockIDsTests {
             waitingCount: 2, hasOpenTime: false
         )
         let mailbox = MailboxAlerts(
-            items: [.unopened(id: "m1")], imported: [MailboxAlerts.Imported(id: "f1", clientID: UUID(), name: "Ana")]
+            items: [.unopened(id: "m1")],
+            imported: [MailboxAlerts.Imported(id: "f1", clientID: UUID(), formID: UUID(), name: "Ana")]
         )
 
-        let ids = AlertBlockIDs.make(list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: mailbox, reachOut: 3)
+        let ids = AlertBlockIDs.make(list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: mailbox)
 
-        #expect(ids == ["request.b1", "reschedule.r1", "waitlist", "imported", "mailbox.m1", "reachOut"])
+        #expect(ids == ["request.b1", "reschedule.r1", "waitlist", "imported", "mailbox.m1"])
     }
 
     @Test("Attention cards come first and booking activity follows the requests")
@@ -39,7 +40,7 @@ struct AlertBlockIDsTests {
         )
 
         let ids = AlertBlockIDs.make(
-            list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: .empty, reachOut: 0, attention: attention,
+            list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: .empty, attention: attention,
             activity: activity
         )
 
@@ -57,8 +58,8 @@ struct AlertBlockIDsTests {
         )
         let list = AlertsList(upcomingVisit: nil)
 
-        let before = AlertBlockIDs.make(list: list, inbox: both, mailbox: .empty, reachOut: 0)
-        let after = AlertBlockIDs.make(list: list, inbox: one, mailbox: .empty, reachOut: 0)
+        let before = AlertBlockIDs.make(list: list, inbox: both, mailbox: .empty)
+        let after = AlertBlockIDs.make(list: list, inbox: one, mailbox: .empty)
 
         #expect(MotionChange.rowChange(from: before, to: after) == .init(inserted: 0, removed: 1, isReorder: false))
     }
@@ -66,7 +67,7 @@ struct AlertBlockIDsTests {
     @Test("Nothing to say is no identity at all")
     func empty() {
         #expect(AlertBlockIDs.make(
-            list: AlertsList(upcomingVisit: nil), inbox: .empty, mailbox: .empty, reachOut: 0
+            list: AlertsList(upcomingVisit: nil), inbox: .empty, mailbox: .empty
         ).isEmpty)
     }
 }

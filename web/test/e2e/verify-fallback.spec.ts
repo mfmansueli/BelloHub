@@ -40,7 +40,7 @@ test.describe('"I didn\'t get the code" (Bk-6)', () => {
     expect(reference).toMatch(REFERENCE);
     await expect(page.getByTestId('request-expires')).toBeVisible();
     const href = (await page.getByTestId('send-whatsapp').getAttribute('href')) ?? '';
-    expect(href).toMatch(/^https:\/\/wa\.me\/5511987654321\?text=/);
+    expect(href).toMatch(/^https:\/\/wa\.me\/5511912345678\?text=/);
     const message = decodeURIComponent(href.split('?text=')[1] ?? '');
     expect(message).toContain(reference);
     expect(message).toContain('Helena');

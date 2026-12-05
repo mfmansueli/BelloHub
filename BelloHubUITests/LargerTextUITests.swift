@@ -93,7 +93,7 @@ final class LargerTextUITests: XCTestCase {
             )
             app.openAlertsTab()
             XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), "\(locale) request")
-            app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+            app.scrollToAndTap(prefix: "alerts.request.req-ana")
             XCTAssertTrue(
                 app.element("bookingRequest.reason").waitToExist(timeout: 8), "\(locale) request open"
             )

@@ -50,9 +50,8 @@ final class RecordAuditUITests: XCTestCase {
         app.swipeDown()
         app.tapRow("recordHistory.change.\(XCUIApplication.lockedRecordID)", expecting: "recordHistory.correction.form")
         try audit(app, "\(tag) correction")
-        // Save waits for a change (VISIT-2); with one and no reason, the locked record refuses it.
+        // Save waits for a change (VISIT-2); with one and no reason it still waits, and says so under it (FC-24).
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
-        app.tapButton("recordHistory.correction.saveButton")
         XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
         try audit(app, "\(tag) correction refused")
         app.terminate()
@@ -65,7 +64,7 @@ final class RecordAuditUITests: XCTestCase {
         try audit(app, "\(tag) incident")
         // Nothing is chosen for her (CLI-05): a symptom and the severity before saving.
         app.selectChip("incident.symptom.redness")
-        app.selectSegment(0, in: "incident.severityPicker") // mild
+        app.selectChip("incident.severity.mild")
         app.swipeUp()
         try audit(app, "\(tag) incident, lower half")
         app.tapButton("incident.saveButton")

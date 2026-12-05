@@ -19,4 +19,10 @@ struct VisitSummary: Identifiable, Equatable, Sendable {
     let summary: String?
 
     var id: UUID { record.id }
+
+    /// "Remember next time": the note she left on this visit for the next one, exactly as written.
+    var rememberNextTime: String? {
+        let text = record.nextVisitReminder?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return text?.isEmpty == false ? text : nil
+    }
 }

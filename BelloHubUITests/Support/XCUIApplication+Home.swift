@@ -38,11 +38,18 @@ extension XCUIApplication {
         let target = elements(prefix: prefix).firstMatch
         XCTAssertTrue(target.waitToExist(timeout: 8), "nothing starts with \(prefix)", file: file, line: line)
         var swipes = 0
-        while !target.isHittable, swipes < 8 {
+        while !target.isHittable, !windows.firstMatch.frame.contains(target.frame), swipes < 8 {
             swipeUp()
             swipes += 1
         }
-        target.tap()
+        scrollAboveBottomBar(target)
+        if target.isHittable {
+            target.tap()
+        } else {
+            // In Arabic at AX5 a row's button read as not hittable while fully on screen, and eight more swipes did not
+            // change that. The tap lands on its point either way, and the caller proves it took (the screen it opens).
+            target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        }
     }
 
     /// Scrolls back to the top of a scrolling screen.

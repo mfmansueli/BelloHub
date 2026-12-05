@@ -144,6 +144,7 @@ extension TreatmentFlowViewModel {
         autosaveTask?.cancel()
         guard await persist(status: .finalized) else { return }
         autosave = .saved(now())
+        await saveReactionIncident()
         markClosingDone()
         path = [.saved]
     }
@@ -189,6 +190,15 @@ extension TreatmentFlowViewModel {
         return saved
     }
 
+    /// With a booking, its service (none when it names none); without one, what the flow was asked for.
+    private var bookedServiceID: UUID? { appointment.map(\.serviceID) ?? request.serviceID }
+
+    /// What was booked besides the service. A finalized visit keeps what it was finalized with.
+    private var bookedAddOns: [String]? {
+        if isFinalized, let kept = savedRecord?.addOns { return kept }
+        return appointment.map { $0.addOns.map(\.name) } ?? savedRecord?.addOns
+    }
+
     private func write(status asked: RecordStatus) async -> Bool {
         guard let repository, let client else { return false }
         // A draft save that waited behind her finalize never turns the record back into a draft.
@@ -200,7 +210,8 @@ extension TreatmentFlowViewModel {
         defer { isSaving = false }
         let context = TreatmentRecordBuilder.Context(
             clientID: client.id, appointmentID: savedRecord?.appointmentID ?? request.appointmentID ?? appointment?.id,
-            serviceID: service?.id ?? savedRecord?.serviceID ?? request.serviceID, serviceName: serviceName,
+            serviceID: service?.id ?? savedRecord?.serviceID ?? bookedServiceID, serviceName: serviceName,
+            addOns: bookedAddOns,
             id: recordID, createdAt: savedRecord?.createdAt ?? now(), source: usedTranscript ? .voice : .manual,
             aiAssisted: aiAssisted, performedAt: performedAt, status: status,
             carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks, sessionPlanID: sessionPlanID

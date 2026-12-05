@@ -20,11 +20,11 @@ struct NewFormSheet: View {
                 ListCard {
                     Button { onPick(nil) } label: {
                         SettingsRow(
-                            icon: .plus, tint: .neutral, title: Text("formsNew.blank"),
+                            icon: .plus, area: .forms, title: Text("formsNew.blank"),
                             subtitle: Text("formsNew.blank.hint"), showsChevron: true
                         )
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(.belloRow)
                     .accessibilityIdentifier("formsNew.blank")
                 }
                 if !templates.isEmpty {
@@ -33,12 +33,12 @@ struct NewFormSheet: View {
                             ForEach(templates) { template in
                                 Button { onPick(template) } label: {
                                     SettingsRow(
-                                        icon: .document, tint: .neutral, title: Text(verbatim: template.form.title),
+                                        icon: .document, area: .forms, title: Text(verbatim: template.form.title),
                                         subtitle: Text(verbatim: summary(template)),
                                         showsChevron: true
                                     )
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(.belloRow)
                                 .accessibilityHint(Text("forms.template.use.hint"))
                                 .accessibilityIdentifier("formsNew.template.\(template.key)")
                             }
@@ -53,12 +53,10 @@ struct NewFormSheet: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .safeAreaInset(edge: .top, spacing: 0) {
+        .pinnedHeader {
             SheetHeader(title: "formsNew.title", closeLabel: "common.close", closeIdentifier: "formsNew.close") {
                 dismiss()
             }
-            .padding(.bottom, Spacing.sm)
-            .background(Palette.bg)
         }
         .background(Palette.bg)
         .presentationDetents([.large])

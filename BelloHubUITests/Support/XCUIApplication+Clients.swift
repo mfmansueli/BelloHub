@@ -14,6 +14,19 @@ extension XCUIApplication {
         tab.tap()
     }
 
+    /// Opens Import from the Clients tab: the empty list offers it, and with clients it is the first row of Add client.
+    @MainActor
+    func openImportFromClients(emptyTimeout: TimeInterval = 5) {
+        let empty = buttons["clients.empty.importButton"]
+        if empty.waitToExist(timeout: emptyTimeout) {
+            bringIntoView(empty)
+            tapButton("clients.empty.importButton")
+        } else {
+            tapButton("clients.addButton")
+            tapButton("newClient.importRow")
+        }
+    }
+
     /// Client rows are identified by `clients.row.<id>`; a test does not know the id, so it asks for the prefix.
     @MainActor
     var clientRows: XCUIElementQuery {

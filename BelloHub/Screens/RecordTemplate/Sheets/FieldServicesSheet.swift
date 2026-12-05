@@ -5,42 +5,45 @@
 
 import SwiftUI
 
-/// "Ask this field for…": every service, or only the ones she picks, so a brow field is not asked at a facial. The
-/// field and what records already hold for it stay as they are; only the form of the next visits changes.
+/// "Aparece em" (board 8Q): which services ask a visit field, one switch each, with every service on top.
 struct FieldServicesSheet: View {
-    let fieldName: String
     let services: [Service]
     let onSave: ([UUID]) -> Void
-    @State private var selected: Set<UUID>
+    @State private var choice: FieldServicesChoice
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
-    init(fieldName: String, services: [Service], selected: [UUID], onSave: @escaping ([UUID]) -> Void) {
-        self.fieldName = fieldName
+    init(services: [Service], selected: [UUID], onSave: @escaping ([UUID]) -> Void) {
         self.services = services
         self.onSave = onSave
-        _selected = State(initialValue: Set(selected))
+        _choice = State(initialValue: FieldServicesChoice(services: services.map(\.id), selected: selected))
     }
 
     var body: some View {
         NavigationStack {
             List {
                 Section {
-                    row(title: Text("recordTemplate.services.all"), isChecked: selected.isEmpty,
-                        identifier: "recordTemplate.services.all") { selected = [] }
+                    row(
+                        LocalizedStringResource("recordTemplate.services.all").resolved(in: locale),
+                        identifier: "recordTemplate.services.all",
+                        isOn: Binding(get: { choice.isEvery }, set: { choice.setEvery($0) })
+                    )
                     ForEach(services) { service in
-                        row(title: Text(verbatim: service.name), isChecked: selected.contains(service.id),
-                            isOff: !service.isActive,
-                            identifier: "recordTemplate.services.\(service.id.uuidString)") { toggle(service.id) }
+                        row(
+                            service.name, subtitle: service.isActive ? nil : "services.badge.inactive",
+                            identifier: "recordTemplate.services.\(service.id.uuidString)",
+                            isOn: Binding(get: { choice.isOn(service.id) }, set: { choice.set(service.id, on: $0) })
+                        )
                     }
-                } header: {
-                    SectionHeader(title: Text(verbatim: fieldName), placement: .inline)
                 } footer: {
-                    Text("recordTemplate.services.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    Text(choice.isValid ? "recordField.services.footer" : "recordField.services.none")
+                        .font(Typography.footnote)
+                        .foregroundStyle(choice.isValid ? Palette.ink2 : Palette.coralText)
+                        .accessibilityIdentifier("recordTemplate.services.footer")
                 }
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .fitsSheetToContent()
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.services.title"))
             .navigationBarTitleDisplayMode(.inline)
@@ -51,47 +54,26 @@ struct FieldServicesSheet: View {
                         .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .confirm) { save() }
-                        .accessibilityIdentifier("recordTemplate.services.save")
-                        .keyboardShortcut(.defaultAction)
+                    SheetConfirmButton(
+                        title: Text("common.done"), busyTitle: Text("common.done"), isEnabled: choice.isValid,
+                        identifier: "recordTemplate.services.save", action: save
+                    )
                 }
             }
         }
     }
 
-    /// `isOff`: a switched-off service the field is set for (FT-03), said under its name so she knows why it is here.
+    /// `subtitle`: a switched-off service the field is set for (FT-03) says so, so she knows why it is here.
     private func row(
-        title: Text, isChecked: Bool, isOff: Bool = false, identifier: String, action: @escaping () -> Void
+        _ title: String, subtitle: LocalizedStringResource? = nil, identifier: String, isOn: Binding<Bool>
     ) -> some View {
-        Button(action: action) {
-            HStack(spacing: Spacing.row) {
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    title.font(Typography.body).foregroundStyle(Palette.ink)
-                    if isOff {
-                        Text("services.badge.inactive").font(Typography.meta).foregroundStyle(Palette.ink2)
-                    }
-                }
-                Spacer(minLength: Spacing.sm)
-                if isChecked {
-                    Image(icon: .check).foregroundStyle(Palette.roseText).accessibilityHidden(true)
-                }
-            }
-            .frame(minHeight: Spacing.touchTarget)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .listRowBackground(Palette.surface)
-        .accessibilityAddTraits(isChecked ? .isSelected : [])
-        .accessibilityIdentifier(identifier)
+        ToggleRow(title: title, subtitle: subtitle?.resolved(in: locale), isOn: isOn, identifier: identifier)
+            .listRowBackground(Palette.surface)
+            .listRowInsets(EdgeInsets())
     }
 
-    private func toggle(_ id: UUID) {
-        if selected.contains(id) { selected.remove(id) } else { selected.insert(id) }
-    }
-
-    /// Kept in the order of her services, so the summary reads like her list.
     private func save() {
-        onSave(services.map(\.id).filter(selected.contains))
+        onSave(choice.stored)
         dismiss()
     }
 }

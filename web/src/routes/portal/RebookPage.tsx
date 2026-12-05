@@ -177,7 +177,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
 
   if (result !== null && result.status === 'confirmed') {
     return (
-      <Screen>
+      <Screen mist>
         <div class="stack">
           <Seal />
           <Title>{info.firstName === undefined ? t('cl3.doneTitleAnon') : t('cl3.doneTitle', { name: info.firstName })}</Title>
@@ -199,6 +199,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
     const sent = result.status === 'pendingApproval';
     return (
       <Screen
+        mist={sent}
         bar={sent || message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}
         help={sent || message !== null ? undefined : <NoMessageNumber name={pro.firstName} />}
         footer
@@ -222,6 +223,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
           {pick === null ? t('cl3.pickFirst') : t('cl3.rebook', { when })}
         </Button>
       }
+      barWaits={pick === null}
       help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>
@@ -230,7 +232,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
       </div>
 
       <section class="card row-flex">
-        <Avatar name={pro.displayName} photo={pro.photo} />
+        <Avatar name={pro.displayName} id={pro.slug} photo={pro.photo} />
         <div>
           <b class="strong"><bdi>{info.service.name}</bdi></b>
           <br />

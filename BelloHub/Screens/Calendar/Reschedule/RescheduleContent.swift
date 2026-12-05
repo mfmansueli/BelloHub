@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// The body of the Reschedule sheet: the visit, the day and time to move it to and the confirmation. Moving the visit
-/// keeps its length; once the move is stored the done screen offers the client's message (`AgendaSheet.message`)
-/// first, then Done (WORK-22: no switch that only revealed a later button, and no "WhatsApp" promise without a number).
-/// A time that is taken scrolls her back to the times instead of a dead button.
+/// The body of the Reschedule sheet, on the client's mist (D170): the visit, the day and time to move it to and the
+/// confirmation. Moving the visit keeps its length; once the move is stored the done screen offers the client's message
+/// (`AgendaSheet.message`) first, then Done (WORK-22: no switch that only revealed a later button, and no "WhatsApp"
+/// promise without a number). A time that is taken scrolls her back to the times instead of a dead button.
 struct RescheduleContent: View {
     @State private var viewModel: RescheduleViewModel
     private let settings: CalendarSettings
@@ -16,6 +16,7 @@ struct RescheduleContent: View {
     @State private var agendaSheet: AgendaSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
 
     init(viewModel: RescheduleViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -35,7 +36,7 @@ struct RescheduleContent: View {
                 case .moved(let moved): movedView(moved)
                 }
             }
-            .background(Palette.bg)
+            .onClientMist(viewModel.appointment?.clientID)
             .navigationTitle(Text("reschedule.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -95,13 +96,18 @@ struct RescheduleContent: View {
             ScrollView {
                 choosingContent
             }
-            .safeAreaInset(edge: .bottom) { confirmBar(proxy) }
+            .safeAreaInset(edge: .bottom, spacing: 0) { confirmBar(proxy) }
         }
     }
 
     private var choosingContent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if let appointment = viewModel.appointment { visitCard(appointment) }
+            if let appointment = viewModel.appointment {
+                RescheduleVisitHeader(
+                    clientName: viewModel.client?.name ?? "", appointment: appointment, formatters: formatters
+                )
+                .padding(.top, Spacing.sm)
+            }
             SectionHeader(title: "reschedule.section.day").id(Self.timeAnchor)
             SchedulingTimeSection(
                 idPrefix: "reschedule", formatters: formatters, day: viewModel.day, start: viewModel.start,
@@ -116,64 +122,45 @@ struct RescheduleContent: View {
     }
 
     private func movedView(_ moved: Appointment) -> some View {
-        VStack(spacing: Spacing.md) {
-            Spacer(minLength: Spacing.lg)
-            SuccessSeal(size: 72).announcesScreen("reschedule.done.title")
-            Text("reschedule.done.title")
-                .font(Typography.title).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("reschedule.done")
-            Text(verbatim: formatters.dateTime(moved.startsAt))
-                .font(Typography.body).foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("reschedule.done.time")
-            Button { agendaSheet = .message(appointmentID: moved.id) } label: {
-                Text(spoken: LocalizedStringResource(
-                    "messageClient.title", defaultValue: "Message \(firstName)"
-                ), locale: locale)
+        ScrollView {
+            VStack(spacing: Spacing.md) {
+                SuccessSeal(size: 72).announcesScreen("reschedule.done.title")
+                Text("reschedule.done.title")
+                    .font(Typography.title).foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("reschedule.done")
+                Text(verbatim: formatters.dateTime(moved.startsAt))
+                    .font(Typography.body).foregroundStyle(Palette.ink2)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("reschedule.done.time")
             }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("reschedule.done.messageButton")
-            Button { dismiss() } label: { Text("appointment.done") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("reschedule.done.backButton")
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.top, Spacing.xl * 2)
+            .padding(.bottom, Spacing.lg)
         }
-        .padding(.horizontal, Spacing.gutter)
-        .frame(maxHeight: .infinity)
+        .safeAreaInset(edge: .bottom, spacing: 0) { movedBar(moved) }
+    }
+
+    private func movedBar(_ moved: Appointment) -> some View {
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                Button { agendaSheet = .message(appointmentID: moved.id) } label: {
+                    Text(spoken: LocalizedStringResource(
+                        "messageClient.title", defaultValue: "Message \(firstName)"
+                    ), locale: locale)
+                }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("reschedule.done.messageButton")
+                Button { dismiss() } label: { Text("appointment.done") }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("reschedule.done.backButton")
+            }
+        }
     }
 
     // MARK: - Parts
-
-    private func visitCard(_ appointment: Appointment) -> some View {
-        HStack(spacing: Spacing.row) {
-            PhotoAvatar(name: viewModel.client?.name ?? "", ownerID: appointment.clientID, size: 48)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: viewModel.client?.name ?? "")
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(
-                    verbatim: "\(appointment.serviceName) · " + formatters.duration(minutes: appointment.totalMinutes),
-                    spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
-                    locale: locale
-                )
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("reschedule.service")
-                Text(
-                    spoken: LocalizedStringResource(
-                        "reschedule.now", defaultValue: "Now: \(formatters.dateTime(appointment.startsAt))"
-                    ), locale: locale
-                )
-                .font(Typography.footnoteStrong).foregroundStyle(Palette.neutralText)
-                .padding(.horizontal, Spacing.row).padding(.vertical, Spacing.xs)
-                .background(Palette.neutralWash, in: Capsule())
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(Spacing.md)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
-        .padding(.top, Spacing.md)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("reschedule.visit")
-    }
 
     @ViewBuilder
     private var warningsSection: some View {
@@ -193,34 +180,36 @@ struct RescheduleContent: View {
     }
 
     private func confirmBar(_ proxy: ScrollViewProxy) -> some View {
-        VStack(spacing: Spacing.sm) {
-            if let message = viewModel.saveErrorMessage {
-                ErrorNotice(message: message).accessibilityIdentifier("reschedule.saveError")
-            }
-            Button {
-                if viewModel.hasOccupiedTime {
-                    // Taken: back to the times, as New appointment does, instead of a button that does nothing.
-                    withAnimation { proxy.scrollTo(Self.timeAnchor, anchor: .top) }
-                } else {
-                    Task { await viewModel.confirmAsync() }
+        FloatingDock {
+            VStack(spacing: Spacing.sm) {
+                if let message = viewModel.saveErrorMessage {
+                    ErrorNotice(message: message).accessibilityIdentifier("reschedule.saveError")
                 }
-            } label: {
-                if viewModel.hasOccupiedTime {
-                    Text("newAppointment.chooseAnother")
-                } else {
-                    Text(viewModel.hasScheduleConflict ? "reschedule.confirmAnyway" : "reschedule.confirm")
+                Button {
+                    if viewModel.hasOccupiedTime {
+                        // Taken: back to the times, as New appointment does, instead of a button that does nothing.
+                        withAnimation(MotionChange.animation(.settle, policy: policy)) {
+                            proxy.scrollTo(Self.timeAnchor, anchor: .top)
+                        }
+                    } else {
+                        Task { await viewModel.confirmAsync() }
+                    }
+                } label: {
+                    if viewModel.hasOccupiedTime {
+                        Text("newAppointment.chooseAnother")
+                    } else {
+                        Text(viewModel.hasScheduleConflict ? "reschedule.confirmAnyway" : "reschedule.confirm")
+                    }
                 }
+                .buttonStyle(.belloPrimary)
+                .buttonLoading(viewModel.isSaving)
+                // canConfirm is false while saving; the loading button already ignores taps, so it is not greyed out.
+                .disabled(
+                    !viewModel.isSaving && !viewModel.hasOccupiedTime
+                        && (!viewModel.canConfirm || !viewModel.changesTime)
+                )
+                .accessibilityIdentifier("reschedule.confirmButton")
             }
-            .buttonStyle(.belloPrimary)
-            .buttonLoading(viewModel.isSaving)
-            // canConfirm is false while saving; the loading button already ignores taps, so it is not greyed out too.
-            .disabled(
-                !viewModel.isSaving && !viewModel.hasOccupiedTime && (!viewModel.canConfirm || !viewModel.changesTime)
-            )
-            .accessibilityIdentifier("reschedule.confirmButton")
         }
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
     }
 }

@@ -38,7 +38,8 @@ struct ExportBundleBuilderTests {
             makeAppointment(clientID: bia.id, daysFromNow: 2, status: .confirmed)
         ]
         snapshot.records = [TreatmentRecord(
-            clientID: ana.id, serviceName: "Glow Facial", createdAt: TestClock.days(-3), notes: "Line one\nLine two",
+            clientID: ana.id, serviceName: "Glow Facial", createdAt: TestClock.days(-3),
+            addOns: ["LED mask", "Brow tint"], notes: "Line one\nLine two",
             technique: "Peel", productsUsed: ["Serum A", "Mask B"]
         )]
         return snapshot
@@ -55,13 +56,25 @@ struct ExportBundleBuilderTests {
         #expect(ana[4] == "VIP")
         #expect(ana[5] == "1", "only the completed visit counts")
         #expect(ana[8] == "fragrance; latex")
-        #expect(ana[11] == "No")
+        #expect(ana[12] == "No")
         let text = table.text
         #expect(text.contains("\"Ana, Costa\""))
         #expect(text.contains("\"Says \"\"hi\"\"\""))
         #expect(text.hasSuffix("\r\n"))
         #expect(table.data.prefix(3) == Data([0xEF, 0xBB, 0xBF]), "a BOM so Excel reads UTF-8")
         #expect(CSVTable.escaped("a\nb") == "\"a\nb\"")
+    }
+
+    @Test("Her client's phone is written as it is stored, byte for byte, also one the rules refuse now", arguments: [
+        "+5511987654321", "+8109012345678", "+0123456789", "11 98765", "+55 11 98765-4321"
+    ])
+    func phoneAsStored(phone: String) throws {
+        var snapshot = ExportSnapshot()
+        snapshot.clients = [Client(name: "Ana", phoneE164: phone, createdAt: TestClock.now)]
+        let table = builder.clientsTable(snapshot)
+        #expect(table.rows.map { $0[1] } == [phone])
+        let line = try #require(table.text.components(separatedBy: "\r\n").dropFirst().first)
+        #expect(line.hasPrefix("Ana,\(phone),"))
     }
 
     @Test("Appointments and records carry the client's name, never her id")
@@ -76,6 +89,7 @@ struct ExportBundleBuilderTests {
         #expect(records.rows.count == 1)
         #expect(records.rows[0][0] == "Ana, Costa")
         #expect(records.rows[0].contains("Serum A; Mask B"))
+        #expect(records.rows[0][3] == "LED mask; Brow tint" && records.rows[0].count == records.header.count)
         #expect(!records.text.contains(snapshot.clients[1].id.uuidString))
     }
 
@@ -88,9 +102,11 @@ struct ExportBundleBuilderTests {
 
         // PRIV-04: the account's tables follow the summary, each with its header even when empty.
         #expect(entries.map(\.name) == [
-            "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "health_forms.csv", "consents.csv",
-            "patch_tests.csv", "reactions.csv", "treatment_plans.csv", "services.csv", "products.csv",
-            "credentials.csv", "messages.csv"
+            "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "record_fields.csv", "remembered.csv",
+            "client_fields.csv", "client_field_changes.csv", "health_forms.csv", "consents.csv", "patch_tests.csv",
+            "reactions.csv", "treatment_plans.csv", "services.csv", "products.csv", "credentials.csv", "messages.csv",
+            "forms.csv", "form_questions.csv", "form_ranges.csv", "form_links.csv", "form_answers.csv",
+            "form_results.csv"
         ])
         #expect(entries[3].data == pdf)
         #expect(builder.archiveName().hasPrefix("bellohub-export-20"))

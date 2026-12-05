@@ -29,7 +29,8 @@ struct FormReviewContent: Equatable, Sendable {
     }
 
     struct CountedRow: Identifiable, Equatable, Sendable {
-        let id: String
+        /// The question's.
+        let id: UUID
         let question: String
         let answer: String
         let points: Int
@@ -54,6 +55,16 @@ struct FormReviewContent: Equatable, Sendable {
         let rangeNote: String?
         let ranges: [RangeLine]
         let counted: [CountedRow]
+        /// The questions that can add points and did not: answered with a zero, or left empty.
+        let uncounted: [UncountedRow]
+    }
+
+    struct UncountedRow: Identifiable, Equatable, Sendable {
+        /// The question's.
+        let id: UUID
+        let question: String
+        /// Nil: not answered, which is not the same as an answer worth zero.
+        let answer: String?
     }
 
     struct ComparedIndicator: Identifiable, Equatable, Sendable {
@@ -65,18 +76,27 @@ struct FormReviewContent: Equatable, Sendable {
         let range: String?
         /// Today's total on every question, when it differs from the shared-questions count (a question was added).
         let wholeTotal: Int?
+        /// Her ranges were others when the answer before came; both answers read on today's.
+        let rangesChanged: Bool
     }
 
     struct ComparedRow: Identifiable, Equatable, Sendable {
         let id: UUID
         let question: String
+        /// The question as the answer before read it, when she has rewritten it since.
+        let earlierQuestion: String?
         let before: String?
         let after: String?
-
-        var isSame: Bool { before == after }
+        /// The same answer read other words the time before (`before` has them).
+        let answerReworded: Bool
+        /// The same answer, even when she corrected its words between the two versions or it was picked in another
+        /// order (`FormScoring.compare`).
+        let isSame: Bool
     }
 
     struct Comparison: Equatable, Sendable {
+        /// When this answer came, beside the one before.
+        let date: Date
         let previousID: UUID
         let previousDate: Date
         let previousVersion: Int
@@ -84,9 +104,18 @@ struct FormReviewContent: Equatable, Sendable {
         let version: Int
         let sharedCount: Int
         let questionCount: Int
+        /// The questions of the answer before that this version no longer asks.
+        let removedCount: Int
+        /// This version asks questions the answer before did not have.
+        let hasNewQuestions: Bool
         let coversWholeForm: Bool
+        /// A more recent answer is not compared: its version is not on this iPhone.
+        let skipsMissingVersion: Bool
         let indicators: [ComparedIndicator]
         let rows: [ComparedRow]
+
+        var changedRows: [ComparedRow] { rows.filter { !$0.isSame } }
+        var sameRows: [ComparedRow] { rows.filter(\.isSame) }
     }
 
     let answers: [AnswerRow]
@@ -97,7 +126,8 @@ struct FormReviewContent: Equatable, Sendable {
     var showsIndicatorNames: Bool { results.count > 1 }
 
     static func make(
-        response: FormResponse, form: CustomForm, previous: (response: FormResponse, form: CustomForm)?, words: Words
+        response: FormResponse, form: CustomForm, previous: (response: FormResponse, form: CustomForm)?,
+        skipsMissingVersion: Bool = false, words: Words
     ) -> FormReviewContent {
         let byQuestion = values(response.answers)
         let answers = form.questions.enumerated().map { index, question in
@@ -108,29 +138,20 @@ struct FormReviewContent: Equatable, Sendable {
             )
         }
         return FormReviewContent(
-            answers: answers, results: results(response: response, form: form, words: words),
-            comparison: previous.flatMap { comparison(response: response, form: form, previous: $0, words: words) }
+            answers: answers, results: results(answers: response.answers, form: form, words: words),
+            comparison: previous.flatMap {
+                comparison(
+                    response: response, form: form, previous: $0, skipsMissingVersion: skipsMissingVersion,
+                    words: words
+                )
+            }
         )
     }
 
     /// What the client answered, in words: her answers' own words (Yes/No in the reader's language), a typed number,
     /// the text as written. Nil when there is no answer (or only spaces).
     static func answerText(_ value: FormAnswerValue?, question: CustomFormQuestion, words: Words) -> String? {
-        switch value {
-        case .text(let text):
-            let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-            return trimmed.isEmpty ? nil : trimmed
-        case .number(let number):
-            return words.number(number)
-        case .choices(let ids):
-            var seen = Set<UUID>()
-            let names = ids.filter { seen.insert($0).inserted }.compactMap { id in
-                question.option(id).map { words.option($0.id, $0.text) }
-            }
-            return names.isEmpty ? nil : names.joined(separator: ", ")
-        case nil:
-            return nil
-        }
+        FormsWording.answer(value, to: question, option: words.option, number: words.number)
     }
 
     // MARK: - Private
@@ -139,8 +160,10 @@ struct FormReviewContent: Equatable, Sendable {
         Dictionary(answers.map { ($0.questionID, $0.value) }) { first, _ in first }
     }
 
-    private static func results(response: FormResponse, form: CustomForm, words: Words) -> [Result] {
-        let score = FormScoring.score(form, answers: response.answers)
+    /// Each indicator's result for these answers, with the range and the answers that added points. Also the test's.
+    static func results(answers: [FormAnswer], form: CustomForm, words: Words) -> [Result] {
+        let score = FormScoring.score(form, answers: answers)
+        let byQuestion = values(answers)
         return score.indicators.compactMap { scored in
             guard let indicator = form.indicator(scored.indicatorID) else { return nil }
             let sorted = FormScoring.sortedRanges(indicator.ranges)
@@ -155,20 +178,48 @@ struct FormReviewContent: Equatable, Sendable {
                 id: indicator.id, name: indicator.name, points: scored.points, maxPoints: scored.maxPoints,
                 rangeName: scored.range.flatMap { range in scored.rangeIndex.map { words.rangeName(range, $0) } },
                 rangeNote: note.isEmpty ? nil : note, ranges: ranges,
-                counted: scored.counted.compactMap { counted in
-                    guard let question = form.question(counted.questionID),
-                          let option = question.option(counted.optionID) else { return nil }
-                    return CountedRow(
-                        id: "\(counted.questionID.uuidString).\(counted.optionID.uuidString)",
-                        question: question.text, answer: words.option(option.id, option.text), points: counted.points
-                    )
-                }
+                counted: countedRows(scored.counted, form: form, words: words),
+                uncounted: uncountedRows(
+                    scored.counted, answers: byQuestion, indicatorID: indicator.id, form: form, words: words
+                )
+            )
+        }
+    }
+
+    /// One row per question that added points: its answers together, with what they add up to.
+    private static func countedRows(_ counted: [FormScore.Counted], form: CustomForm, words: Words) -> [CountedRow] {
+        let byQuestion = Dictionary(grouping: counted, by: \.questionID)
+        return form.questions.compactMap { question in
+            guard let picked = byQuestion[question.id] else { return nil }
+            let names = picked.compactMap { item in
+                question.option(item.optionID).map { words.option($0.id, $0.text) }
+            }
+            return CountedRow(
+                id: question.id, question: question.text, answer: names.joined(separator: ", "),
+                points: picked.reduce(0) { $0 + $1.points }
+            )
+        }
+    }
+
+    /// What an answer added nothing with: only the questions that could have added to this indicator.
+    private static func uncountedRows(
+        _ counted: [FormScore.Counted], answers: [UUID: FormAnswerValue], indicatorID: UUID, form: CustomForm,
+        words: Words
+    ) -> [UncountedRow] {
+        let added = Set(counted.map(\.questionID))
+        return form.questions.compactMap { question in
+            guard !added.contains(question.id),
+                  FormScoring.maxPoints(for: indicatorID, in: [question]) > 0 else { return nil }
+            return UncountedRow(
+                id: question.id, question: question.text,
+                answer: answerText(answers[question.id], question: question, words: words)
             )
         }
     }
 
     private static func comparison(
-        response: FormResponse, form: CustomForm, previous: (response: FormResponse, form: CustomForm), words: Words
+        response: FormResponse, form: CustomForm, previous: (response: FormResponse, form: CustomForm),
+        skipsMissingVersion: Bool, words: Words
     ) -> Comparison? {
         guard let compared = FormScoring.compare(
             current: form, answers: response.answers, previous: previous.form,
@@ -182,27 +233,53 @@ struct FormReviewContent: Equatable, Sendable {
                 id: item.indicatorID, name: indicator.name, previousPoints: item.previousPoints, points: item.points,
                 previousRange: rangeName(item.previousPoints, indicator: indicator, words: words),
                 range: rangeName(item.points, indicator: indicator, words: words),
-                wholeTotal: total == item.points ? nil : total
+                wholeTotal: total == item.points ? nil : total,
+                rangesChanged: rangesChanged(indicator, from: previous.form.indicator(item.indicatorID))
             )
         }
-        let now = values(response.answers)
-        let before = values(previous.response.answers)
-        let rows = compared.sharedQuestionIDs.compactMap { id -> ComparedRow? in
-            guard let question = form.question(id) else { return nil }
-            let oldQuestion = previous.form.question(id) ?? question
-            return ComparedRow(
-                id: id, question: question.text,
-                before: answerText(before[id], question: oldQuestion, words: words),
-                after: answerText(now[id], question: question, words: words)
-            )
-        }
+        let rows = comparedRows(compared, response: response, form: form, previous: previous, words: words)
+        let previousIDs = Set(previous.form.questions.map(\.id))
+        let currentIDs = Set(form.questions.map(\.id))
         return Comparison(
-            previousID: previous.response.id, previousDate: previous.response.submittedAt,
+            date: response.submittedAt, previousID: previous.response.id, previousDate: previous.response.submittedAt,
             previousVersion: previous.response.version, previousIsReviewed: !previous.response.isNew,
             version: response.version, sharedCount: compared.sharedQuestionIDs.count,
-            questionCount: form.questions.count, coversWholeForm: compared.coversWholeForm,
-            indicators: indicators, rows: rows
+            questionCount: form.questions.count, removedCount: previousIDs.subtracting(currentIDs).count,
+            hasNewQuestions: !currentIDs.isSubset(of: previousIDs), coversWholeForm: compared.coversWholeForm,
+            skipsMissingVersion: skipsMissingVersion, indicators: indicators, rows: rows
         )
+    }
+
+    private static func comparedRows(
+        _ compared: FormComparison, response: FormResponse, form: CustomForm,
+        previous: (response: FormResponse, form: CustomForm), words: Words
+    ) -> [ComparedRow] {
+        let changed = Set(compared.changedQuestionIDs)
+        let now = values(response.answers)
+        let before = values(previous.response.answers)
+        return compared.sharedQuestionIDs.compactMap { id in
+            guard let question = form.question(id) else { return nil }
+            let oldQuestion = previous.form.question(id) ?? question
+            let isSame = !changed.contains(id)
+            // The answer before, in today's words: what differs then is only her rewriting, never the order picked.
+            let reworded = isSame && answerText(before[id], question: oldQuestion, words: words)
+                != answerText(before[id], question: question, words: words)
+            return ComparedRow(
+                id: id, question: question.text,
+                earlierQuestion: CustomFormRules.trimmed(oldQuestion.text) == CustomFormRules.trimmed(question.text)
+                    ? nil : oldQuestion.text,
+                before: answerText(before[id], question: oldQuestion, words: words),
+                after: answerText(now[id], question: question, words: words), answerReworded: reworded, isSame: isSame
+            )
+        }
+    }
+
+    /// Another start or another name: the answer before read another result then.
+    private static func rangesChanged(_ now: FormIndicator, from before: FormIndicator?) -> Bool {
+        func scale(_ indicator: FormIndicator) -> [String] {
+            FormScoring.sortedRanges(indicator.ranges).map { "\($0.start) \(CustomFormRules.trimmed($0.name))" }
+        }
+        return before.map { scale($0) != scale(now) } ?? false
     }
 
     /// The range of `points` on her current ranges, so both sides of a comparison read on the same scale.

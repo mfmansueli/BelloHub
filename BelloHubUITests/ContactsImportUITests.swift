@@ -22,7 +22,9 @@ final class ContactsImportUITests: XCTestCase {
         #if !targetEnvironment(simulator)
         throw XCTSkip("Simulator only: it creates a new account. On a real iPhone the device test below runs instead.")
         #else
-        let app = XCUIApplication.launchedForUITests()
+        // A US workspace (en_US), because the sample contacts this test ticks have US numbers; in the Mac's own region
+        // they would be skipped as not valid there, which is right for her, not for this test.
+        let app = XCUIApplication.launchedForUITests(locale: "en")
         app.createAccount()
         app.completeSetup()
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
@@ -40,7 +42,7 @@ final class ContactsImportUITests: XCTestCase {
         )
 
         try openPicker(app)
-        try tickContacts(app, count: 2)
+        try tickContacts(app, named: Self.contactsWithClientNumbers)
         tapDone(app)
         XCTAssertTrue(app.staticTexts["importClients.choose.title"].waitToExist(timeout: 10),
                       "Done in the picker must lead to the choice step, not close the import")
@@ -62,10 +64,7 @@ final class ContactsImportUITests: XCTestCase {
         #else
         let app = try launchSignedIn()
         app.openClientsTab()
-        let importButton = ["clients.importButton", "clients.empty.importButton"]
-            .map { app.buttons[$0] }.first { $0.waitToExist(timeout: 5) }
-        guard let importButton else { return XCTFail("no Import on Clients") }
-        importButton.tap()
+        app.openImportFromClients()
         XCTAssertTrue(app.staticTexts["importClients.sources.intro"].waitToExist(timeout: 10))
         keep(app, "01 Import sources")
 
@@ -94,6 +93,11 @@ final class ContactsImportUITests: XCTestCase {
 
     // MARK: - Helpers
 
+    /// Sample contacts of the simulator (by last name) whose numbers a US workspace takes as a client's phone: Kate
+    /// Bell's (415) and Daniel Higgins's (408). Not the first two of the list: John Appleseed's numbers are both
+    /// toll-free (888), which no country takes as a client's phone (`notAContactType`), so he is rightly skipped.
+    private static let contactsWithClientNumbers = ["Bell", "Higgins"]
+
     /// Taps Phone contacts and waits for the system picker's list. Skips when the phone has no contacts to choose.
     private func openPicker(_ app: XCUIApplication) throws {
         app.tapButton("importClients.source.contacts")
@@ -114,6 +118,17 @@ final class ContactsImportUITests: XCTestCase {
         guard contactCells(app).count >= count else { throw XCTSkip("Fewer than \(count) contacts on this phone.") }
         for _ in 0..<count { contactCells(app).element(boundBy: 0).tap() }
         note("contacts ticked: \(count)")
+    }
+
+    /// Ticks the simulator's sample contacts whose name holds each of `names`. Skips when one is not there (a
+    /// simulator whose contacts were changed).
+    private func tickContacts(_ app: XCUIApplication, named names: [String]) throws {
+        for name in names {
+            let cell = contactCells(app).containing(NSPredicate(format: "label CONTAINS %@", name)).firstMatch
+            guard cell.exists else { throw XCTSkip("The sample contact \(name) is not on this simulator.") }
+            cell.tap()
+        }
+        note("contacts ticked: \(names.count)")
     }
 
     /// The picker's own navigation bar: the one whose leading button is the system `BackButton` (its Cancel). Its

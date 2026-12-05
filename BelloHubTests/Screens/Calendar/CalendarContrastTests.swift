@@ -49,6 +49,13 @@ struct CalendarContrastTests {
                      minimum: 4.5),
         ContrastPair(name: "the day's count and the strip's weekdays: ink2 on the screen", foreground: Palette.ink2,
                      background: Palette.bg, minimum: 4.5),
+        // D166, the lists of the accessibility sizes: the hours in the dot's color, and the words.
+        ContrastPair(name: "hours of a visit: the agenda's color on the screen", foreground: IconTile.Area.agenda.icon,
+                     background: Palette.bg, minimum: 4.5),
+        ContrastPair(name: "free time: roseText on the screen", foreground: Palette.roseText, background: Palette.bg,
+                     minimum: 4.5),
+        ContrastPair(name: "to confirm: the chip's words on its wash", foreground: StatusPalette.pending.foreground,
+                     background: StatusPalette.pending.background, minimum: 4.5),
         ContrastPair(name: "free block: ink2 on the screen", foreground: Palette.ink2, background: Palette.bg,
                      minimum: 4.5),
         ContrastPair(name: "Remember: roseDeepText on roseDeepWash", foreground: Palette.roseDeepText,
@@ -69,8 +76,6 @@ struct CalendarContrastTests {
         // D118: the dashed outline of free time is the only thing that draws it, so it is a UI part (3:1).
         ContrastPair(name: "free block's dashed outline: ink3 on the screen", foreground: Palette.ink3,
                      background: Palette.bg, minimum: 3),
-        ContrastPair(name: "free row's dashed outline at large sizes: ink3 on the screen", foreground: Palette.ink3,
-                     background: Palette.surface, minimum: 3),
         ContrastPair(name: "occupancy dots: accent on the screen", foreground: Palette.accent, background: Palette.bg,
                      minimum: 3),
         ContrastPair(name: "occupancy dots of a past day: ink3 on the screen", foreground: Palette.ink3,

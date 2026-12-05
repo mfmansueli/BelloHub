@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The reminder line of 3.2 Appointment: nothing before a reminder, "Confirmed" once the client said yes, and while
-/// no answer came a quiet status line (level 1, D125: it informs, nothing is blocked) with "Mark as confirmed" (D62-8),
+/// The reminder on the line of 3.2 Appointment: nothing before a reminder, "Confirmed" once the client said yes, and
+/// while no answer came quiet words (level 1, D125: they inform, nothing is blocked) with "Mark as confirmed" (D62-8),
 /// "I sent it" (only the chat was opened) and "Remind again" under it. Opening WhatsApp proves no sending (routine-a
 /// item 6): the line says what is known.
 struct AppointmentReminderRow: View {
@@ -15,6 +15,8 @@ struct AppointmentReminderRow: View {
     let onConfirmed: () -> Void
     let onMarkSent: () -> Void
     let onRemind: () -> Void
+    /// D176: Call, beside "Reminder not sent".
+    var onCall: () -> Void = {}
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -22,16 +24,18 @@ struct AppointmentReminderRow: View {
         case .notSent:
             EmptyView()
         case .confirmed:
-            StatusLine(text: Text("appointment.reminder.confirmed"), icon: .check, tone: .info)
+            words(Text("appointment.reminder.confirmed"))
                 .accessibilityIdentifier("appointment.reminderConfirmed")
         case .waiting(let state):
             waiting(state)
+        case .missed:
+            missed
         }
     }
 
     private func waiting(_ state: MessageDeliveryState) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
-            StatusLine(text: Text(spoken: waitingLine(state), locale: locale), icon: .clock)
+            words(Text(spoken: waitingLine(state), locale: locale))
             // The client answered on WhatsApp or in person: one tap ends "No answer yet". The links wrap whole
             // (ROW-1).
             FlowLayout(spacing: Spacing.md, lineSpacing: 0, wrapsLongChildren: true) {
@@ -45,6 +49,24 @@ struct AppointmentReminderRow: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("appointment.reminderWaiting")
+    }
+
+    /// "Reminder not sent" and Call: a quiet line (level 1), the time to send has passed.
+    private var missed: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            words(Text(LocalizedStringResource("appointment.reminder.missed", defaultValue: "Reminder not sent")))
+            link("sendQueue.oneByOne.call", identifier: "appointment.reminderMissedCall", action: onCall)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("appointment.reminderMissed")
+    }
+
+    private func words(_ text: Text) -> some View {
+        text
+            .font(Typography.meta)
+            .foregroundStyle(Palette.ink)
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     /// "Chat opened on Saturday, 28 November, 20:05. This does not confirm it was sent. No answer from the client yet."

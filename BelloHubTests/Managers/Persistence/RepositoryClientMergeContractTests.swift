@@ -68,6 +68,13 @@ struct RepositoryClientMergeContractTests {
             id: UUID(), clientID: client.id, name: "Plan", totalSessions: 6, intervalWeeks: 4, startDate: start,
             remindToRebook: true
         ))
+        try await repository.save(PatchTest(
+            id: UUID(), clientID: client.id, testedAt: start, observedHours: 48, product: "Glue", area: nil,
+            result: .noReaction, notes: nil
+        ))
+        try await repository.save(MessageLog(
+            id: UUID(), clientID: client.id, channel: .share, template: "reminder", openedAt: start
+        ))
     }
 
     // MARK: - What moves
@@ -88,7 +95,11 @@ struct RepositoryClientMergeContractTests {
         #expect(try await repository.healthForms(for: kept.id).count == 2)
         #expect(try await repository.consents(for: kept.id).count == 2)
         #expect(try await repository.sessionPlans(for: kept.id).count == 2)
+        #expect(try await repository.patchTests(for: kept.id).count == 2)
+        #expect(try await repository.messageLogs(for: kept.id).count == 2)
         #expect(try await repository.appointments(for: merged.id).isEmpty)
+        #expect(try await repository.patchTests(for: merged.id).isEmpty)
+        #expect(try await repository.messageLogs(for: merged.id).isEmpty)
         #expect(try await repository.records(for: merged.id).isEmpty)
         #expect(try await repository.photos(for: merged.id).isEmpty)
         #expect(try await repository.allClients().map(\.id) == [kept.id])
@@ -108,6 +119,8 @@ struct RepositoryClientMergeContractTests {
         #expect(try await repository.appointments(for: bystander.id).count == 1)
         #expect(try await repository.records(for: bystander.id).count == 1)
         #expect(try await repository.photos(for: bystander.id).count == 1)
+        #expect(try await repository.patchTests(for: bystander.id).count == 1)
+        #expect(try await repository.messageLogs(for: bystander.id).count == 1)
     }
 
     @Test("A locked record moves with its lock and its corrections, and its photo bytes still open",

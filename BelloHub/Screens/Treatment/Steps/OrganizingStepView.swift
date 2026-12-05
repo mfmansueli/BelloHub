@@ -38,7 +38,7 @@ struct OrganizingStepView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .background(Palette.bg)
+        .onClientMist(viewModel.clientID)
         .navigationBarBackButtonHidden()
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -54,20 +54,19 @@ struct OrganizingStepView: View {
 
     // MARK: - Parts
 
+    /// What is done and what is being done, as a line.
     private var progress: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .check).foregroundStyle(Palette.sageText).accessibilityHidden(true)
-                Text("treatmentFlow.organizing.transcribed").font(Typography.body).foregroundStyle(Palette.ink)
+        VStack(alignment: .leading, spacing: 0) {
+            TimelineRow(dot: .area(.clients)) {
+                Text("treatmentFlow.organizing.transcribed").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
             }
-            HStack(spacing: Spacing.row) {
-                ProgressView().accessibilityHidden(true)
-                Text("treatmentFlow.organizing.working").font(Typography.body).foregroundStyle(Palette.ink)
+            TimelineRow(dot: .open, isLast: true) {
+                HStack(spacing: Spacing.row) {
+                    Text("treatmentFlow.organizing.working").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    ProgressView().accessibilityHidden(true)
+                }
             }
         }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.updatesFrequently)
         .accessibilityIdentifier("treatmentFlow.organizing.progress")
@@ -76,16 +75,18 @@ struct OrganizingStepView: View {
     @ViewBuilder
     private var actions: some View {
         if viewModel.failure != nil {
-            FlowBottomBar {
-                Button { viewModel.cancelOrganizing() } label: { Text("treatmentFlow.register.manual") }
-                    .buttonStyle(.belloPrimary)
-                    .accessibilityIdentifier("treatmentFlow.organizing.manualButton")
-                Button { viewModel.organize() } label: { Text("treatmentFlow.retry") }
-                    .buttonStyle(.belloTertiary)
-                    .accessibilityIdentifier("treatmentFlow.organizing.retryButton")
+            FloatingDock {
+                VStack(spacing: Spacing.xs) {
+                    Button { viewModel.cancelOrganizing() } label: { Text("treatmentFlow.register.manual") }
+                        .buttonStyle(.belloPrimary)
+                        .accessibilityIdentifier("treatmentFlow.organizing.manualButton")
+                    Button { viewModel.organize() } label: { Text("treatmentFlow.retry") }
+                        .buttonStyle(.belloTertiary)
+                        .accessibilityIdentifier("treatmentFlow.organizing.retryButton")
+                }
             }
         } else {
-            FlowBottomBar {
+            FloatingDock {
                 Button { viewModel.cancelOrganizing() } label: { Text("treatmentFlow.organizing.keepAsNotes") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("treatmentFlow.organizing.keepButton")

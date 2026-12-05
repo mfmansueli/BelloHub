@@ -15,16 +15,16 @@ Export: `scripts/export-strings.sh pt-BR` writes `build/strings-pt-BR.csv`; the 
 
 | Order | Area | Batch files (`Config/Locale/strings/`) | Strings | What it covers |
 |---|---|---|---|---|
-| 1 | Welcome, sign in and permissions | `s3-entry.json` | 63 | Screens 1.1 to 1.4; the first thing she reads. |
-| 2 | Setup | `s3-setup.json` | 68 | Onboarding steps: name and region, professions, services, terms for the people she serves, tags, record fields, ready. |
-| 3 | The shell and Home | `s3-shell.json`, `s3-region.json`, `s6-home.json`, `s1-design-system.json` | 134 | Tabs, Home, the lock screen, empty states. |
-| 4 | Clients | `s4-clients-ui.json`, `s4-import.json`, `s4-tags-record-template.json`, `s4-contract.json` | 290 | Clients list, a client's profile, edit, merge, import, tags, record fields. |
-| 5 | Health and consents | `s4-health-forms.json` | 103 | The health form she fills in at the visit, consent status records (no consent text exists, D55). |
-| 6 | Calendar and appointments | `s6-calendar.json`, `s6-appointment.json`, `s6-policy-note.json`, `d56-smart-slots.json` | 345 | Calendar, new appointment, reschedule, cancel, running late, no-show, before you start, smart slots. |
-| 7 | Booking page and services | `s5-booking.json`, `s5-services.json`, `s5-contract.json` | 442 | Booking settings, cancellation and no-show rules (the rule text clients read), quick replies, services, add-ons, products, credentials. |
-| 8 | Treatment and records | `s7-flow.json`, `s7-record.json` | 341 | Voice and form records, photos, record history, incidents, export of a record. |
-| 9 | Requests and publishing | `s8-inbox.json`, `s8-publish.json` | 94 | Booking and reschedule requests, waiting list, going online. |
-| 10 | Account and settings | `s10-account.json`, `s10-account-apple.json`, `s2-registration-limit.json`, `s11-localization.json` | 349 | Account, language and region, plan and paywall, notifications, integrations, privacy, export all, recovery key, help, AI settings; counted nouns. |
+| 1 | Welcome, sign in and permissions | `s3-entry.json` | 40 | Screens 1.1 to 1.4; the first thing she reads. |
+| 2 | Setup | `s3-setup.json` | 38 | Onboarding steps: name and region, professions, services, terms for the people she serves, tags, record fields, ready. |
+| 3 | The shell and Home | `s3-shell.json`, `s6-home.json`, `s1-design-system.json` | 96 | Tabs, Home, the lock screen, empty states. |
+| 4 | Clients | `s4-clients-ui.json`, `s4-import.json`, `s4-tags-record-template.json`, `s4-contract.json` | 237 | Clients list, a client's profile, edit, merge, import, tags, record fields. |
+| 5 | Health and consents | `s4-health-forms.json` | 87 | The health form she fills in at the visit, consent status records (no consent text exists, D55). |
+| 6 | Calendar and appointments | `s6-calendar.json`, `s6-appointment.json`, `s6-policy-note.json`, `d56-smart-slots.json` | 307 | Calendar, new appointment, reschedule, cancel, running late, no-show, before you start, smart slots. |
+| 7 | Booking page and services | `s5-booking.json`, `s5-services.json`, `s5-contract.json` | 422 | Booking settings, cancellation and no-show rules (the rule text clients read), quick replies, services, add-ons, products, credentials. |
+| 8 | Treatment and records | `s7-flow.json`, `s7-record.json` | 245 | Voice and form records, photos, record history, incidents, export of a record. |
+| 9 | Requests and publishing | `s8-inbox.json`, `s8-publish.json` | 88 | Booking and reschedule requests, waiting list, going online. |
+| 10 | Account and settings | `s10-account.json`, `s10-account-apple.json`, `s2-registration-limit.json`, `s11-localization.json` | 301 | Account, language and region, plan and paywall, notifications, integrations, privacy, export all, recovery key, help, AI settings; counted nouns. |
 | 11 | Messages to clients | keys `quickReplies.default.*.text`, `appointment.message.*`, `clientMessage.birthday`, `policy.rule.*`, `shareLink.*.text` | | What her clients receive; polite register where the language has one. |
 | 12 | Permission texts | `Config/Locale/infoplist/infoplist.json` | 5 | The system dialogs for camera, contacts, Face ID and microphone. |
 

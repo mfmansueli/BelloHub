@@ -36,6 +36,11 @@ final class ClientFormViewModel {
     private(set) var isMissing = false
     /// Turns on after the first tap on Save, so a field she has not reached yet is not scolded.
     private(set) var showsValidation = false
+    /// The phones of the last tap on Save: their problem shows until she changes one of them.
+    private(set) var judgedPhones: [PhoneFieldValue] = []
+    /// The first field with a problem when she tried to save, and how many times: the form brings it on screen and
+    /// opens its keyboard.
+    private(set) var reveal: (field: ClientFormField, count: Int)?
     private(set) var isSaving = false
     private(set) var errorMessage: String?
     private(set) var finish: Finish?
@@ -49,7 +54,8 @@ final class ClientFormViewModel {
     private let registrar: any ClientRegistering
     private let vault: VaultService
     private let profile: ProfileService
-    private let rules: ClientFormRules
+    /// The phone fields draw with the form's own rules.
+    let rules: ClientFormRules
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private let toasts: ToastService?
@@ -57,14 +63,16 @@ final class ClientFormViewModel {
     private let networkWaits: (@MainActor () -> Bool)?
     private let newClientID: UUID
     private var initial = ClientFormDraft()
-    private var duplicatePhone = ""
+    /// The number that was refused, in its stored form.
+    private var duplicatePhone: String?
+    @ObservationIgnored private var lastChecked: (draft: ClientFormDraft, issues: [ClientFormRules.Issue])?
 
     init(
         mode: Mode,
         registrar: any ClientRegistering,
         vault: VaultService,
         profile: ProfileService,
-        regions: RegionCatalog = RegionCatalog(presets: []),
+        phones: any PhoneParsing = JSPhoneEngine.shared,
         toasts: ToastService? = nil,
         networkWaits: (@MainActor () -> Bool)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
@@ -76,11 +84,13 @@ final class ClientFormViewModel {
         self.registrar = registrar
         self.vault = vault
         self.profile = profile
-        self.rules = ClientFormRules(catalog: regions, regionCode: profile.profile?.regionCode)
+        self.rules = ClientFormRules(phones: phones, regionCode: profile.profile?.regionCode)
         self.now = now
         self.makeID = makeID
         self.newClientID = makeID()
         self.isLoading = mode != .new
+        initial = rules.newDraft()
+        draft = initial
     }
 
     // MARK: - Derived
@@ -92,32 +102,23 @@ final class ClientFormViewModel {
 
     var tags: [Tag] { profile.tags.sorted { ($0.position, $0.name) < ($1.position, $1.name) } }
 
-    var isDirty: Bool { ClientFormRules.isDirty(draft, comparedTo: initial) }
+    var isDirty: Bool { rules.isDirty(draft, comparedTo: initial) }
 
     /// New clients can always be saved (the form says what is missing); an edit only once something changed.
     var canSave: Bool { !isSaving && !isLoading && (isNew || isDirty) }
 
+    /// Kept for the draft it was asked of: every field asks for its own problem, and each answer reads the number.
     var issues: [ClientFormRules.Issue] {
-        rules.issues(in: draft, original: original, now: now(), calendar: calendar)
-    }
-
-    /// What to say next to each field. Empty until she first tries to save.
-    var nameIssue: ClientFormRules.Issue? { shown.first { $0 == .nameMissing } }
-    var phoneMissing: Bool { shown.contains(.phoneMissing) }
-    var phoneFailure: PhoneNormalizer.Failure? {
-        shown.lazy.compactMap { if case .phone(let failure) = $0 { failure } else { nil } }.first
-    }
-    var phoneMismatch: Bool { shown.contains(.phoneMismatch) }
-    var emailIssue: ClientFormRules.Issue? { shown.first { $0 == .emailInvalid } }
-    var emailMismatch: Bool { shown.contains(.emailMismatch) }
-    var birthdayProblem: BirthdayInput.Problem? {
-        shown.lazy.compactMap { if case .birthday(let problem) = $0 { problem } else { nil } }.first
+        let draft = draft
+        if let lastChecked, lastChecked.draft == draft { return lastChecked.issues }
+        let issues = rules.issues(in: draft, original: original, now: now(), calendar: calendar)
+        lastChecked = (draft, issues)
+        return issues
     }
 
     /// The "this number already belongs to someone" notice, while the number is still the one that was refused.
     var duplicateNotice: UUID? {
-        guard let duplicateClientID,
-              draft.phone.trimmingCharacters(in: .whitespacesAndNewlines) == duplicatePhone else { return nil }
+        guard let duplicateClientID, let duplicatePhone, rules.phone(in: draft) == duplicatePhone else { return nil }
         return duplicateClientID
     }
 
@@ -144,6 +145,7 @@ final class ClientFormViewModel {
                 return
             }
             original = client
+            lastChecked = nil
             initial = rules.draft(for: client)
             draft = initial
             isLoading = false
@@ -155,6 +157,13 @@ final class ClientFormViewModel {
     /// The counter of the limit note, read from the ledger.
     func refreshUsage() async {
         await registrar.refreshUsage()
+    }
+
+    // MARK: - Phone
+
+    /// The confirmation is read in the same country, so it follows a change of it.
+    func setPhone(_ value: PhoneFieldValue) {
+        draft = rules.setting(phone: value, in: draft)
     }
 
     // MARK: - Tags
@@ -245,15 +254,18 @@ final class ClientFormViewModel {
 
     // MARK: - Private
 
-    private var shown: [ClientFormRules.Issue] { showsValidation ? issues : [] }
-
     private func persist(archiving archived: Bool?, opensPaywall: Bool = true) async {
         guard !isSaving else { return }
         showsValidation = true
+        // "Try again" asks again: what was kept can be an answer of when the engine could not be loaded.
+        lastChecked = nil
+        draft = rules.refreshed(draft)
+        judgedPhones = [draft.phone, draft.confirmPhone]
         guard let client = clientToSave(archiving: archived) else {
             // Archive and Restore close their dialog before saving: without a word, a field with a problem higher up
             // made them do nothing at all (CLI-11). Save needs none, the fields say what is wrong.
             reportInvalidFields(archiving: archived)
+            revealFirstIssue()
             return
         }
         isSaving = true
@@ -261,10 +273,12 @@ final class ClientFormViewModel {
         defer { isSaving = false }
         do {
             // The gate reads a client with her own id as an edit, so it never notices that she was given another
-            // client's number: that clash is caught here, before anything is saved.
-            if !isNew, let owner = try await otherOwner(ofPhoneIn: client) {
+            // client's number: that clash is caught here, before anything is saved. Only a number she changed: two
+            // clients can share one already, and both can still be edited.
+            if !isNew, client.phoneE164 != original?.phoneE164,
+               let owner = try await otherOwner(ofPhoneIn: client) {
                 duplicateClientID = owner
-                duplicatePhone = draft.phone.trimmingCharacters(in: .whitespacesAndNewlines)
+                duplicatePhone = client.phoneE164
                 return
             }
             switch try await registrar.register(client) {
@@ -276,7 +290,7 @@ final class ClientFormViewModel {
                 finish = ending
             case .duplicate(let existingID):
                 duplicateClientID = existingID
-                duplicatePhone = draft.phone.trimmingCharacters(in: .whitespacesAndNewlines)
+                duplicatePhone = client.phoneE164
             case .needsSubscription:
                 guard opensPaywall else { return }
                 savesAfterPaywall = true
@@ -285,6 +299,11 @@ final class ClientFormViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource("clientForm.error.save"))
         }
+    }
+
+    private func revealFirstIssue() {
+        guard let first = issues.first else { return }
+        reveal = (ClientFormField(first), (reveal?.count ?? 0) + 1)
     }
 
     /// The other client who already has this client's number, by `ClientDuplicateRules`.

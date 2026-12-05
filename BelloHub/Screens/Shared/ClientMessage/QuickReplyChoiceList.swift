@@ -32,13 +32,15 @@ struct QuickReplyChoiceList: View {
     @Environment(BookingSetupService.self) private var setup
     @Environment(ProfileService.self) private var profile
     @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ChoiceListView(
             title: LocalizedStringResource("messageClient.replies"),
             options: replies.map { reply in
                 ChoiceOption(
-                    id: reply.id, title: reply.title, subtitle: QuickReplyChoice.preview(reply.text),
+                    id: reply.id, title: reply.title,
+                    subtitle: QuickReplyChoice.preview(QuickReplyWords.shown(reply.text, in: locale)),
                     // Built-in ones and the visit's own "Ask for the address" (D116) are not hers to edit or delete.
                     isEditable: reply.builtInKey == nil
                 )
@@ -52,7 +54,7 @@ struct QuickReplyChoiceList: View {
             onDelete: { id in pendingDeletion = reply(id) }
         )
         .belloSheet(item: $editorMode, onDismiss: closedEditor) { mode in
-            if let editor { QuickReplyEditorSheet(mode: mode, viewModel: editor) }
+            if let editor { QuickReplyEditorSheet(mode: mode, viewModel: editor, locale: locale) }
         }
         .quickReplyDeletionDialog($pendingDeletion, anchor: .row, onConfirm: delete)
     }

@@ -18,4 +18,6 @@ struct ChoiceOption<ID: Hashable>: Identifiable {
     /// A name for the row's identifier that does not move with the list's order (a region's or a currency's code):
     /// `<idPrefix>.<identifier>`. Nil numbers the row by its position.
     var identifier: String?
+    /// Drawn before the title and not read by VoiceOver: a country's flag, whose name is the title.
+    var emoji: String?
 }

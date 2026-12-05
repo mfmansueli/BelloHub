@@ -33,15 +33,14 @@ struct WaitlistPersonRow: View {
 
     var body: some View {
         // The row's layout (ROW-1): the action under the text, never a column that squeezed the name.
-        HStack(alignment: .top, spacing: Spacing.row) {
-            Avatar(name: entry.name, id: entry.id)
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                texts
-                action
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+        PersonRow(
+            name: entry.name, person: .unknown(id: entry.id), wordsIdentifier: "waitlist.person.\(entry.id)"
+        ) {
+            lines
+        } badges: {
+            action
         }
-        .padding(Spacing.md)
+        .padding(.horizontal, Spacing.md)
         .contextMenu {
             Button(role: .destructive, action: onRemove) {
                 Label("waitlist.remove", systemImage: Icon.trash.symbolName)
@@ -50,23 +49,17 @@ struct WaitlistPersonRow: View {
         .accessibilityAction(named: Text("waitlist.remove"), onRemove)
     }
 
-    private var texts: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(verbatim: entry.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-            Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-            if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
-            if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
-                Text(spoken: LocalizedStringResource(
-                    "waitlist.fitsAt",
-                    defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
-                ), locale: locale)
-                .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            if let status { Text(status).font(Typography.metaStrong).foregroundStyle(Palette.sageText) }
+    @ViewBuilder
+    private var lines: some View {
+        Text(spoken: detail, locale: locale)
+        if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
+        if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
+            Text(spoken: LocalizedStringResource(
+                "waitlist.fitsAt",
+                defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
+            ), locale: locale)
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("waitlist.person.\(entry.id)")
+        if let status { Text(status).font(Typography.metaStrong).foregroundStyle(Palette.sageText) }
     }
 
     @ViewBuilder

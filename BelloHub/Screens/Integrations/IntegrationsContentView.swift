@@ -61,7 +61,7 @@ struct IntegrationsContentView: View {
         case .deniedInSettings:
             Button(action: viewModel.openSettings) {
                 SettingsRow(
-                    icon: .calendar, tint: .sage, title: Text("integrations.apple"),
+                    icon: .calendar, area: .agenda, title: Text("integrations.apple"),
                     subtitle: Text("integrations.apple.denied"), showsChevron: true
                 )
             }
@@ -73,7 +73,7 @@ struct IntegrationsContentView: View {
                     ? LocalizedStringResource("integrations.apple.on")
                     : LocalizedStringResource("integrations.apple.subtitle")).resolved(in: locale),
                 isOn: Binding(get: { viewModel.appleCalendarOn }, set: { viewModel.setAppleCalendar(on: $0) }),
-                identifier: "integrations.appleSwitch", icon: .calendar
+                identifier: "integrations.appleSwitch", tile: IconTile(icon: .calendar, area: .agenda)
             )
             .frame(minHeight: 64)
             .disabled(viewModel.isConnecting)
@@ -84,7 +84,7 @@ struct IntegrationsContentView: View {
         SettingsSection(title: "integrations.section.messaging") {
             ListCard(dividerInset: 72) {
                 SettingsRow(
-                    icon: .chat, tint: .sage, title: Text("integrations.whatsapp"),
+                    icon: .chat, area: .messages, title: Text("integrations.whatsapp"),
                     subtitle: Text(viewModel.summary.whatsApp == .connected
                                    ? "integrations.whatsapp.subtitle" : "integrations.whatsapp.messages")
                 )
@@ -92,11 +92,11 @@ struct IntegrationsContentView: View {
                 // Straight to the Instagram bio text and its Copy button (SET-19), not the booking page above it.
                 NavigationLink(value: MoreRoute.shareLink) {
                     SettingsRow(
-                        icon: .link, tint: .rose, title: Text("integrations.instagram"),
+                        icon: .link, area: .agenda, title: Text("integrations.instagram"),
                         subtitle: Text("integrations.instagram.subtitle"), showsChevron: true
                     )
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .accessibilityIdentifier("integrations.instagramRow")
             }
         }
@@ -107,7 +107,7 @@ struct IntegrationsContentView: View {
             ListCard(dividerInset: 72) {
                 Button { viewModel.presentImport(true) } label: {
                     SettingsRow(
-                        icon: .userPlus, tint: .peach, title: Text("integrations.import"),
+                        icon: .download, area: .clients, title: Text("integrations.import"),
                         subtitle: Text("integrations.import.subtitle"), showsChevron: true
                     )
                 }

@@ -31,6 +31,11 @@ final class CalendarUITests: XCTestCase {
         // Choose the first client and the first service, then book. A time that already passed only warns.
         app.choose("newAppointment.client.0", from: "newAppointment.clientRow")
         app.choose("newAppointment.service.0", from: "newAppointment.serviceRow")
+        // D170: a guest is a row of the card of what is booked, added and taken away in place.
+        app.scrollToAndTap("newAppointment.guests.addButton")
+        XCTAssertTrue(app.element("newAppointment.guests.nameField.0").waitToExist(timeout: 5), "no guest row")
+        app.tapButton("newAppointment.guests.removeButton.0")
+        XCTAssertTrue(app.element("newAppointment.guests.nameField.0").waitToVanish(timeout: 5), "the guest stayed")
         let confirm = app.buttons["newAppointment.confirmButton"]
         confirm.tap()
 

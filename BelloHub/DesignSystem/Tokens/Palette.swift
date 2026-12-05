@@ -18,7 +18,7 @@ import SwiftUI
 /// and success, `peach…` is the cool slate of the third family. DESIGN.md has the table.
 ///
 /// Roles are kept apart on purpose: brand identity (`rose`, `sage`, `ivory`, `brandMark`), neutral surfaces and
-/// foregrounds, the primary action, selection, the brand families (card fill, badge, accent) and the semantic
+/// foregrounds, the primary action, selection, the brand families (card fill, accent) and the semantic
 /// statuses (amber, coral), which never borrow a decorative family color.
 ///
 /// Ink-on-surface rules the tests encode: `ink3` is for icons only (never text); `sage` and `rose` fills never sit
@@ -30,6 +30,10 @@ enum Palette {
     static let surface = Color(light: 0xFFFFFF, dark: 0x1A1A1A)
     /// The elevated neutral surface: input fill, wells, quiet round buttons.
     static let sunken = Color(light: 0xEDEDEB, dark: 0x262626)
+    /// A round action on a cover or a mist (`RoundActionRow`): lighter than the page in both appearances, and its edge.
+    /// The edge is decorative: the icon (3:1) and the word carry the button.
+    static let roundFill = Color(light: 0xFFFFFF, dark: 0x303030)
+    static let roundEdge = Color(light: 0xDCDCD9, dark: 0x4A4A4A, lightIncreased: 0x5A5A57, darkIncreased: 0xB0B0AD)
     /// Card borders and dividers. Decorative, so it may stay below 3:1.
     static let hairline = Color(light: 0xDCDCD9, dark: 0x3A3A3A, lightIncreased: 0xA3A3A0, darkIncreased: 0x6E6E6B)
     static let ink = Color(light: 0x141414, dark: 0xF5F5F4)
@@ -58,7 +62,7 @@ enum Palette {
     /// always pairs it with a `selectionInk` ring or a check: the fill alone never carries the state.
     static let selectionFill = Color(light: 0xFFDCC9, dark: 0x4A2414)
     /// Label of a selected element and its ring; also the tab bar tint (the native bar draws its own selection
-    /// pill).
+    /// pill) and the app's accent color (`AccentColor` in the asset catalog holds the same four values).
     static let selectionInk = Color(light: 0x141414, dark: 0xF5F5F4, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
 
     // MARK: Brand identity
@@ -71,20 +75,17 @@ enum Palette {
     /// The mark's tile: the app icon's own (`BrandPalette.tile`), the icon's sage until the icon is redrawn.
     static let brandMark = BrandPalette.tile
 
-    // MARK: Brand families: card fills, text on them, badges
+    // MARK: Brand families: card fills, text on them
 
-    /// Solid fills of insight tiles and empty-state shapes (green, slate, orange). Decorative against the page (they
+    /// Solid fills of empty-state shapes (green, slate, orange). Decorative against the page (they
     /// need no 3:1 there); text on them is `onBrandCard`.
     static let sageFill = Color(light: 0xC9E8D3, dark: 0x1F4A30)
     static let peachFill = Color(light: 0xD3D8E6, dark: 0x2A3045)
     static let roseFill = Color(light: 0xFFC4A8, dark: 0x6A2E14)
+    /// The quiet grey of the `sand` tag's dot.
+    static let sandFill = Color(light: 0xD3D3D0, dark: 0x3A3A3A)
     /// Text on a brand card fill.
     static let onBrandCard = Color(light: 0x141414, dark: 0xF5F5F4, lightIncreased: 0x000000, darkIncreased: 0xFFFFFF)
-    /// Icon discs on a brand card: white with the dark family accent in light, a deeper family surface with the light
-    /// family accent in dark (never a generic black circle). The icon is the family's `…Text` token.
-    static let sageBadge = Color(light: 0xFFFFFF, dark: 0x163322)
-    static let peachBadge = Color(light: 0xFFFFFF, dark: 0x222638)
-    static let roseBadge = Color(light: 0xFFFFFF, dark: 0x4A2414)
 
     // MARK: Orange family (named rose)
 
@@ -113,6 +114,10 @@ enum Palette {
     // MARK: Amber and coral (status, never decorative)
 
     static let amberText = Color(light: 0x7A5C16, dark: 0xE8CD85, lightIncreased: 0x5C450F, darkIncreased: 0xF3DCA0)
+    /// Amber words on the drifting mist, where `amberText` stops at 4.4:1 in light (measured by `MistContrastTests`).
+    /// With Increase Contrast one step darker than `amberText`: 7.02:1 on the worst mist (plum and violet), where
+    /// `amberText`'s own color stops at 6.99:1.
+    static let amberDeepText = Color(light: 0x6B500F, dark: 0xE8CD85, lightIncreased: 0x5B450F, darkIncreased: 0xF3DCA0)
     static let amberBg = Color(light: 0xF6ECD6, dark: 0x3B3118)
     /// Needs attention: allergies, reactions, safety notices, destructive actions. A clear red, so it never reads as
     /// the brand orange.

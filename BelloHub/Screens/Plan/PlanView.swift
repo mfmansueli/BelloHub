@@ -5,10 +5,14 @@
 
 import SwiftUI
 
-/// 7.3 Plan, from More, and the paywall (D42) when `mode` is `.paywall`. Reads the subscription Service from the
-/// environment and hands it to `PlanContentView`, which owns the ViewModel.
+/// 7.3 Plan: the one Pro screen for every door (D178): More › Your plan, and the sheet the registration limit, an
+/// import, a booking to approve and her own forms open (`PaywallSheet`). Reads the Services from the environment and
+/// hands them to `PlanContentView`, which owns the ViewModel.
 struct PlanView: View {
-    let mode: PlanViewModel.Mode
+    let door: PlanDoor
+    /// Called once a plan runs and nothing is left to show (`PlanViewModel.isSettled`); `welcomed` is true when she
+    /// has just seen the welcome. A sheet closes here.
+    var onSettled: ((_ welcomed: Bool) -> Void)?
 
     @Environment(SubscriptionService.self) private var subscription
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
@@ -20,8 +24,9 @@ struct PlanView: View {
 
     var body: some View {
         PlanContentView(
-            subscription: subscription, mode: mode, registrations: registration?.usage, held: held,
-            term: profile?.clientTerm ?? .client, toasts: toasts
+            subscription: subscription, door: door, registrations: registration?.usage, held: held,
+            term: profile?.clientTerm ?? .client, businessName: profile?.profile?.businessName, toasts: toasts,
+            onSettled: onSettled
         )
         .task { await registration?.refreshUsage() }
     }
@@ -34,14 +39,20 @@ struct PlanView: View {
 
 #if DEBUG
 #Preview("Plan") {
-    NavigationStack { PlanView(mode: .plan) }
+    NavigationStack { PlanView(door: .plan) }
         .environment(SubscriptionService.preview())
         .environment(ToastService())
 }
 
-#Preview("Paywall") {
-    NavigationStack { PlanView(mode: .paywall) }
+#Preview("Forms") {
+    NavigationStack { PlanView(door: .forms) }
         .environment(SubscriptionService.preview())
+        .environment(ToastService())
+}
+
+#Preview("Member") {
+    NavigationStack { PlanView(door: .plan) }
+        .environment(SubscriptionService.preview(hasPlan: true))
         .environment(ToastService())
 }
 #endif

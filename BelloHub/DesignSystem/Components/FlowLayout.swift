@@ -14,9 +14,10 @@ struct FlowLayout: Layout {
     var lineSpacing: CGFloat = Spacing.sm
     /// Centers each row, for a short sentence with a link at the end that may wrap.
     var isCentered = false
-    /// Measures every child with the row's full width, so a label longer than the row wraps onto more lines instead
-    /// of running past the edge. Off by default: children keep their natural single-line width.
-    var wrapsLongChildren = false
+    /// Measures a child longer than the row with the row's full width, so its label wraps onto more lines instead of
+    /// running past the edge of its card (a long form title on the client's hero did, 2026-12). Off only where a child
+    /// must keep its natural single-line width.
+    var wrapsLongChildren = true
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let rows = arrange(width: proposal.width ?? .infinity, subviews: subviews)

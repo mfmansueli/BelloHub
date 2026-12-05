@@ -5,8 +5,9 @@
 
 import Foundation
 
-/// The professions and their suggested services, tags and record fields in one language
-/// (`Resources/Professions/<localization>.json`, docs/07-LOCALIZATION.md section 5). Data, not code.
+/// The professions and their suggested tags and record fields in one language
+/// (`Resources/Professions/<localization>.json`, docs/07-LOCALIZATION.md section 5). Data, not code. The suggested
+/// services follow the business country instead, so they are in `ServiceCatalog`.
 /// Pure: the bundle loader that finds the file is in `Managers/Locale/`.
 struct ProfessionCatalog: Sendable, Equatable {
     enum LoadError: Error, Equatable {
@@ -39,7 +40,7 @@ struct ProfessionCatalog: Sendable, Equatable {
             let id: String
             let name: String
             let plural: String
-            let services: [SuggestedService]
+            let serviceCategory: String?
             let tags: [SuggestedTag]
             let fields: [SuggestedField]
             let intake: [String]
@@ -55,8 +56,8 @@ struct ProfessionCatalog: Sendable, Equatable {
         let entries: [ProfessionEntry] = file.professions.compactMap { raw in
             guard let id = ProfessionID(rawValue: raw.id) else { return nil }
             return ProfessionEntry(
-                id: id, name: raw.name, plural: raw.plural, services: raw.services, tags: raw.tags,
-                fields: raw.fields, intake: raw.intake.compactMap(IntakeItem.init(rawValue:)),
+                id: id, name: raw.name, plural: raw.plural, serviceCategory: raw.serviceCategory ?? "",
+                tags: raw.tags, fields: raw.fields, intake: raw.intake.compactMap(IntakeItem.init(rawValue:)),
                 reactionTags: raw.reactionTags ?? [], aftercareTags: raw.aftercareTags ?? []
             )
         }

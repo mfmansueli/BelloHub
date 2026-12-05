@@ -12,6 +12,16 @@ struct FormFieldUpdate: Hashable, Codable, Sendable {
     var before: RecordFieldEntry?
     var after: RecordFieldEntry
     var at: Date
+    /// The same for every attempt of one update she confirmed, so a retry after a lost answer never writes it twice.
+    /// Nil for an update made before this was kept.
+    var operationID: UUID?
+
+    init(before: RecordFieldEntry?, after: RecordFieldEntry, at: Date, operationID: UUID? = nil) {
+        self.before = before
+        self.after = after
+        self.at = at
+        self.operationID = operationID
+    }
 
     var key: String { after.key }
 }

@@ -296,7 +296,7 @@
             },
             "phone": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             }
           },
           "additionalProperties": false
@@ -318,7 +318,7 @@
         "email": {},
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         }
       },
       "required": [
@@ -378,7 +378,7 @@
             },
             "phone": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             },
             "email": {
               "type": "string",
@@ -825,7 +825,7 @@
       "properties": {
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         },
         "bookingIds": {
           "maxItems": 200,
@@ -1015,7 +1015,7 @@
         },
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         },
         "email": {
           "type": "string",
@@ -1219,7 +1219,7 @@
             },
             "whatsappE164": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             }
           },
           "required": [
@@ -1720,7 +1720,7 @@
             },
             "whatsappE164": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             },
             "locales": {
               "type": "array",
@@ -2018,7 +2018,8 @@
             "intake",
             "checkin",
             "datarequest",
-            "form"
+            "form",
+            "avatar"
           ]
         },
         "bookingId": {
@@ -2050,7 +2051,8 @@
                 "intake",
                 "checkin",
                 "datarequest",
-                "form"
+                "form",
+                "avatar"
               ]
             },
             "itemId": {},
@@ -2120,7 +2122,7 @@
             },
             "whatsappE164": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             }
           },
           "required": [
@@ -2373,7 +2375,7 @@
             },
             "whatsappE164": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             },
             "credentials": {
               "maxItems": 20,
@@ -3089,7 +3091,7 @@
         },
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         },
         "locale": {
           "type": "string",
@@ -3181,7 +3183,7 @@
       "properties": {
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         },
         "action": {
           "type": "string",
@@ -3871,7 +3873,7 @@
                     },
                     "phone": {
                       "type": "string",
-                      "pattern": "^\\+[1-9]\\d{7,14}$"
+                      "pattern": "^\\+[1-9]\\d{6,14}$"
                     },
                     "email": {
                       "type": "string",
@@ -4030,7 +4032,7 @@
             },
             "whatsappE164": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             },
             "credentials": {
               "maxItems": 20,
@@ -4783,7 +4785,7 @@
             },
             "phone": {
               "type": "string",
-              "pattern": "^\\+[1-9]\\d{7,14}$"
+              "pattern": "^\\+[1-9]\\d{6,14}$"
             },
             "email": {
               "type": "string",
@@ -5099,7 +5101,7 @@
         },
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         }
       },
       "required": [
@@ -5160,7 +5162,7 @@
               },
               "phone": {
                 "type": "string",
-                "pattern": "^\\+[1-9]\\d{7,14}$"
+                "pattern": "^\\+[1-9]\\d{6,14}$"
               }
             },
             "required": [
@@ -5515,7 +5517,7 @@
       "properties": {
         "phone": {
           "type": "string",
-          "pattern": "^\\+[1-9]\\d{7,14}$"
+          "pattern": "^\\+[1-9]\\d{6,14}$"
         },
         "stopped": {
           "type": "boolean"
@@ -5573,7 +5575,8 @@
                 "intake",
                 "checkin",
                 "datarequest",
-                "form"
+                "form",
+                "avatar"
               ]
             },
             "itemId": {

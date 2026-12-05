@@ -24,6 +24,6 @@ final class ProTestingUITests: XCTestCase {
         app.tapButton("forms.createButton")
         app.tapButton("formsNew.blank")
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10))
-        XCTAssertFalse(app.buttons["formsPro.seePlans"].exists)
+        XCTAssertFalse(app.staticTexts["plan.headline"].exists, "the Pro sheet opened")
     }
 }

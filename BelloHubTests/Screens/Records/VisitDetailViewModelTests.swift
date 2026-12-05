@@ -17,7 +17,9 @@ struct VisitDetailViewModelTests {
         let clock: MutableClock
     }
 
-    private func makeWorld(_ record: (UUID) -> TreatmentRecord) async throws -> World {
+    private func makeWorld(
+        toasts: SettingsToastProbe? = nil, _ record: (UUID) -> TreatmentRecord
+    ) async throws -> World {
         let clock = MutableClock()
         let repository: any ClientRecordRepository = InMemoryClientRecordRepository(clock: { clock.now })
         let vault = VaultService(repository: repository)
@@ -26,7 +28,10 @@ struct VisitDetailViewModelTests {
         try await repository.save(client)
         let stored = record(client.id)
         try await repository.save(stored)
-        let model = VisitDetailViewModel(recordID: stored.id, vault: vault, profile: profile, now: { clock.now })
+        let model = VisitDetailViewModel(
+            recordID: stored.id, vault: vault, profile: profile, toasts: toasts?.service ?? ToastService(),
+            now: { clock.now }
+        )
         await model.loadAsync()
         return World(repository: repository, model: model, client: client, clock: clock)
     }
@@ -58,6 +63,77 @@ struct VisitDetailViewModelTests {
         #expect(world.model.values?.value(.aftercare) == "New")
         #expect(world.model.record?.aftercare == "Old")
         #expect(world.model.trail.contains { if case .correction = $0.kind { true } else { false } })
+    }
+
+    @Test("Linking a booking brings its service and add-ons; a service she chose on a locked record stays")
+    func linkBrings() async throws {
+        func booking(_ client: Client) -> Appointment {
+            var booking = makeAppointment(clientID: client.id, daysFromNow: -3, serviceID: UUID(), serviceName: "Peel")
+            booking.addOns = [AppointmentAddOn(addOnID: UUID(), name: "LED mask", minutes: 10)]
+            return booking
+        }
+        let open = try await makeWorld {
+            TreatmentRecord(clientID: $0, serviceID: UUID(), serviceName: "Glow", createdAt: TestClock.now)
+        }
+        #expect(await open.model.linkBooking(booking(open.client)))
+        #expect(open.model.record?.serviceName == "Peel" && open.model.record?.addOns == ["LED mask"])
+
+        let mine = UUID()
+        let locked = try await makeWorld {
+            TreatmentRecord(clientID: $0, serviceID: mine, serviceName: "Glow", createdAt: TestClock.days(-3))
+        }
+        #expect(await locked.model.linkBooking(booking(locked.client)))
+        #expect(locked.model.record?.serviceID == mine && locked.model.record?.serviceName == "Glow")
+        #expect(locked.model.record?.addOns == ["LED mask"])
+    }
+
+    @Test("A line kept from the details is said once, without a name, and Undo takes it out of About only")
+    func rememberedLater() async throws {
+        let probe = SettingsToastProbe()
+        let world = try await makeWorld(toasts: probe) {
+            TreatmentRecord(clientID: $0, serviceName: "Glow", createdAt: TestClock.days(-40), reaction: "Stinging")
+        }
+        let record = try #require(world.model.record)
+        let noted = RememberedLines.adding(
+            "Stinging", since: record.createdAt, recordID: record.id, id: UUID(), to: world.client
+        )
+        _ = try await world.repository.save(noted)
+        world.model.remembered(nil)
+        #expect(probe.current == nil)
+
+        world.model.remembered(noted.rememberedLines?.first)
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.remembered.message })
+        #expect(probe.actionTitle == .undo)
+        probe.tapAction()
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.forgotten.message })
+        #expect(try await world.repository.client(id: world.client.id)?.rememberedLines == nil)
+        #expect(try await world.repository.record(id: record.id) == record)
+    }
+
+    @Test("Undo still takes the line out after she left the visit's details")
+    func undoAfterLeaving() async throws {
+        let probe = SettingsToastProbe()
+        let repository: any ClientRecordRepository = InMemoryClientRecordRepository(clock: { TestClock.now })
+        let vault = VaultService(repository: repository)
+        let record = TreatmentRecord(clientID: UUID(), serviceName: "Glow", createdAt: TestClock.days(-40))
+        let client = Client(id: record.clientID, name: "Ana Costa", createdAt: TestClock.now)
+        let noted = RememberedLines.adding(
+            "Stinging", since: record.createdAt, recordID: record.id, id: UUID(), to: client
+        )
+        try await repository.save(noted)
+        try await repository.save(record)
+        var model: VisitDetailViewModel? = VisitDetailViewModel(
+            recordID: record.id, vault: vault, profile: ProfileService(vault: vault), toasts: probe.service,
+            now: { TestClock.now }
+        )
+        await model?.loadAsync()
+        model?.remembered(noted.rememberedLines?.first)
+        // The page is gone, with the only owner of its model.
+        model = nil
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.remembered.message })
+        probe.tapAction()
+        #expect(await Wait.untilMain { probe.message == ClientRecordToast.forgotten.message })
+        #expect(try await repository.client(id: client.id)?.rememberedLines == nil)
     }
 
     @Test("An old record gets a visit day by a logged correction, never by guessing")

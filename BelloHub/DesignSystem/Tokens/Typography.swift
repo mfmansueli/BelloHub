@@ -17,18 +17,22 @@ import SwiftUI
 enum Typography {
     // MARK: Fraunces (headings, hero times, numerals)
 
+    /// Her initials on a cover with no photo.
+    static let monogram = serif(64, relativeTo: .largeTitle)
     static let moment = serif(40, relativeTo: .largeTitle)
     static let screenTitle = serif(34, relativeTo: .largeTitle)
     static let title = serif(28, relativeTo: .title)
     static let subtitle = serif(24, relativeTo: .title2)
     static let numeral = serif(24, relativeTo: .title2)
+    /// A person's name in a navigation bar, once her cover has left the screen.
+    static let barName = serif(20, relativeTo: .headline)
     /// The big numeral of an insight tile.
     static let tileNumeral = serif(30, relativeTo: .title)
 
     // MARK: DM Sans (interface)
 
     /// A section's title: only `SectionHeader` uses it (D139a; `check-ui-patterns.py` rule 11).
-    static let section = sans(20, relativeTo: .title3, weight: .semibold)
+    static let section = sans(18, relativeTo: .title3, weight: .semibold)
     /// The one line of a card or a sheet that stands out at the section's size without being a header: a price in a
     /// plan tile, the highlighted visit's service, a read-only name at the top of a sheet (D139a).
     static let emphasis = sans(20, relativeTo: .title3, weight: .semibold)

@@ -114,7 +114,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
 
   if (done !== null) {
     return (
-      <Screen>
+      <Screen mist>
         <div class="stack">
           <Seal tone={done.kind === 'asked' ? 'amber' : 'sage'} />
           <Title>{done.kind === 'asked' ? t('cl9.doneAsked') : t('cl9.doneMoved')}</Title>
@@ -164,6 +164,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           {pick === null ? t('cl9.pickFirst') : cta.trim()}
         </Button>
       }
+      barWaits={pick === null}
       help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>

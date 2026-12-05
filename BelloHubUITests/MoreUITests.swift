@@ -6,7 +6,7 @@
 import XCTest
 
 /// The More tab: her client tags (add, rename, delete) and Ficha e atendimento (switch fields off, add one of her own,
-/// trim a field's answers in the one editor), with the live numbers under the rows of More following her changes.
+/// trim a field's answers in the one editor), each change saved as she makes it.
 /// Stage S4, screens 2.5, 6.12 and 6.13; D130.
 @MainActor
 final class MoreUITests: XCTestCase {
@@ -44,19 +44,15 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         app.tab(4).tap()
 
-        // The rows show where she stands: the setup left two tags and all eight esthetician fields on.
         XCTAssertTrue(app.buttons["more.tagsRow"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["more.tagsRow"].label.contains("2 tags"), app.buttons["more.tagsRow"].label)
-        XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("8 at visits"), app.buttons["more.recordFieldsRow"].label
-        )
+        XCTAssertTrue(app.buttons["more.recordFieldsRow"].exists)
 
         // Tags: add one, rename it, delete it.
         app.tapButton("more.tagsRow")
         app.tapButton("tags.newButton")
         app.type("Bridal", intoField: "tagEditor.nameField")
         app.tapButton("tagEditor.saveButton")
-        XCTAssertTrue(tagRow(named: "Bridal", in: app).waitToExist(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(tagRow(named: "Bridal", in: app)))
 
         tagRow(named: "Bridal", in: app).tap()
         replaceText(in: "tagEditor.nameField", with: "Bride", app: app)
@@ -73,10 +69,8 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(waitForNonExistence(tagRow(named: "Bride", in: app)))
         XCTAssertTrue(tagRow(named: "Sensitive Skin", in: app).exists, "the other tags are untouched")
 
-        // Back on More the count is what it was before.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["more.tagsRow"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["more.tagsRow"].label.contains("2 tags"), app.buttons["more.tagsRow"].label)
 
         // Ficha e atendimento (D130): on the Visit tab, switch two fields off with a leading swipe, add one of hers.
         app.tapButton("more.recordFieldsRow")
@@ -87,19 +81,20 @@ final class MoreUITests: XCTestCase {
             row.swipeRight()
             app.tapButton("recordTemplate.switchAction.esthetician.\(key)")
         }
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))
+        // Add is in the header of the list, above what was scrolled to.
+        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addFieldButton"]))
         app.tapButton("recordTemplate.addFieldButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.kind.text")
         app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(app.scrollUntilExists(customField(named: "Mood", in: app)))
 
-        // Everything was saved as she went: More now counts seven visit fields in use (six of the catalog and hers).
+        // Everything was saved as she went: opened again, her field is there.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["more.recordFieldsRow"].waitToExist(timeout: 5))
-        XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("7 at visits"), app.buttons["more.recordFieldsRow"].label
-        )
+        app.tapButton("more.recordFieldsRow")
+        openVisitTab(app)
+        XCTAssertTrue(app.scrollUntilExists(customField(named: "Mood", in: app)), "her new field was not saved")
     }
 
     /// SET-23 and SET-14 in the one field editor (D130): a catalog field's answers are trimmed in its list, and an
@@ -116,26 +111,30 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(field))
         field.tap()
         XCTAssertTrue(app.element("fieldEditor.catalogName").waitToExist(timeout: 5), "a catalog field's name")
-        let first = app.textFields["fieldEditor.answer.0"]
+        app.scrollToAndTap("fieldEditor.optionsRow")
+        let first = app.element("fieldEditor.answer.0")
         XCTAssertTrue(first.waitToExist(timeout: 5), "the profession's answers are listed")
+        app.scrollAboveBottomBar(first)
         let removed = (first.value as? String) ?? ""
+        first.swipeLeft()
         app.tapButton("fieldEditor.answer.0.delete")
+        app.goBack()
         app.tapButton("fieldEditor.saveButton")
-        XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToVanish(timeout: 5))
+        XCTAssertTrue(app.element("fieldEditor.optionsRow").waitToVanish(timeout: 5))
 
         // Opened again, the removed answer stays removed and the profession's answers can come back.
         field.tap()
-        XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToExist(timeout: 5))
-        XCTAssertNotEqual(app.textFields["fieldEditor.answer.0"].value as? String, removed)
-        XCTAssertTrue(app.element("fieldEditor.moreButton").waitToExist(timeout: 5), "More options")
-        app.element("fieldEditor.moreButton").tap()
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "under More options")
+        app.scrollToAndTap("fieldEditor.optionsRow")
+        XCTAssertTrue(app.element("fieldEditor.answer.0").waitToExist(timeout: 5))
+        XCTAssertNotEqual(app.element("fieldEditor.answer.0").value as? String, removed)
+        app.goBack()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "in the same sheet")
         // Restoring saves at once and closes the editor.
         app.tapButton("recordTemplate.answers.restore")
-        XCTAssertTrue(app.textFields["fieldEditor.answer.0"].waitToVanish(timeout: 5))
+        XCTAssertTrue(app.element("fieldEditor.optionsRow").waitToVanish(timeout: 5))
 
         // A new field with a name typed asks before Cancel drops it.
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.addFieldButton"]))
+        XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["recordTemplate.addFieldButton"]))
         app.tapButton("recordTemplate.addFieldButton")
         app.type("Mood", intoField: "fieldEditor.nameField")
         app.tapButton("fieldEditor.cancelButton")

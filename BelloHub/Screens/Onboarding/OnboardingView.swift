@@ -33,7 +33,8 @@ struct OnboardingView: View {
                 .id(viewModel.step)
                 .transition(transition)
         }
-        .background(Palette.bg)
+        // One mist behind every step: it stays where it is while the steps slide over it.
+        .background { MistBackdrop() }
         .animation(policy.allowsFade ? Motion.ease(Motion.Duration.fade) : nil, value: viewModel.step)
     }
 

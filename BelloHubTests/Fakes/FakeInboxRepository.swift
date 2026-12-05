@@ -41,6 +41,8 @@ actor FakeInboxRepository: InboxRepository {
     /// Holds `bookings(uid:since:)` after it took its list and before it answers, so a test can act while a sync's
     /// read is in flight: the answer is the server as it was when the read began.
     private var bookingsGate: Gate?
+    /// Holds every `createFormLink` answer, so a test can act while the server is being asked.
+    private var formLinkGate: Gate?
 
     init(
         bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []
@@ -74,10 +76,6 @@ actor FakeInboxRepository: InboxRepository {
 
     func setReadFailure(_ error: BookingRepositoryError?) {
         readFailure = error
-    }
-
-    func holdBookingsRead(at gate: Gate?) {
-        bookingsGate = gate
     }
 
     /// The server changed a booking by itself (the client acted on her manage page): replaces it, or adds it.
@@ -369,6 +367,7 @@ extension FakeInboxRepository {
     func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
         let target = form.map { "\($0.formID.uuidString.lowercased())v\($0.version)" } ?? "health"
         try write("createFormLink:\(linkId):\(target)")
+        await formLinkGate?.wait()
         publishedForms[linkId] = form
         let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
             .prefix(22))
@@ -378,5 +377,17 @@ extension FakeInboxRepository {
 
     func cancelFormLink(linkId: String) async throws {
         try write("cancelFormLink:\(linkId)")
+    }
+}
+
+// MARK: - Holding an answer
+
+extension FakeInboxRepository {
+    func holdBookingsRead(at gate: Gate?) {
+        bookingsGate = gate
+    }
+
+    func holdFormLinks(at gate: Gate?) {
+        formLinkGate = gate
     }
 }

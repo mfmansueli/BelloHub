@@ -43,7 +43,12 @@ extension MailboxService {
                 importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
             )
             let imported = try await repository.importHealthForm(form)
-            if let link { try await answer(link, with: form.id, at: payload.submittedAt ?? item.createdAt) }
+            if let link {
+                // Filed by an earlier try that stopped before it reached the link: the link gets the stored one.
+                let earlier = imported ? nil : try await repository.healthForms(for: clientID)
+                    .first { $0.importedFromItemID == item.id }
+                try await answer(link, with: earlier?.id ?? form.id, at: payload.submittedAt ?? item.createdAt)
+            }
             forget(item.id)
             queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
             guard imported else { return true }
@@ -102,7 +107,10 @@ extension MailboxService {
                 sourceItemID: item.id, localeID: payload.localeID, submittedAt: submittedAt, receivedAt: currentDate()
             )
             let imported = try await repository.importFormResponse(response)
-            try await answer(link, with: response.id, at: submittedAt)
+            // Filed by an earlier try that stopped before it reached the link: the link gets the stored one.
+            let earlier = imported ? nil : try await repository.formResponses(for: link.clientID)
+                .first { $0.sourceItemID == item.id }
+            try await answer(link, with: earlier?.id ?? response.id, at: submittedAt)
             forget(item.id)
             queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
             formLinkAnswered?()

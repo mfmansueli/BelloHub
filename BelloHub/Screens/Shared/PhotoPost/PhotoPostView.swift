@@ -10,6 +10,8 @@ import SwiftUI
 /// `PhotoPostContentView`, which owns the ViewModel.
 struct PhotoPostView: View {
     let request: PhotoPostRequest
+    /// The post was put in Photos.
+    var onSaved: () -> Void = {}
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(ToastService.self) private var toasts
@@ -17,7 +19,8 @@ struct PhotoPostView: View {
 
     var body: some View {
         PhotoPostContentView(
-            request: request, vault: vault, profile: profile, tools: tools ?? .make(defaults: .standard), toasts: toasts
+            request: request, vault: vault, profile: profile, tools: tools ?? .make(defaults: .standard),
+            toasts: toasts, onSaved: onSaved
         )
         // A full-screen cover draws its own toasts: the screens beneath are hidden.
         .toastHost(inPresentation: true)

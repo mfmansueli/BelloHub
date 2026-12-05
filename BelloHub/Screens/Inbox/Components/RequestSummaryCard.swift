@@ -10,6 +10,9 @@ import SwiftUI
 /// element each for VoiceOver.
 struct RequestSummaryCard<Times: View>: View {
     let clientName: String
+    /// Her client, when the phone or the visit tells who it is: the face and colors every other screen shows. Nil for
+    /// someone new to her.
+    let clientID: UUID?
     let serviceLine: String
     let note: String?
     let identifier: String
@@ -19,7 +22,7 @@ struct RequestSummaryCard<Times: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             HStack(spacing: Spacing.row) {
-                Avatar(name: clientName, id: clientName, size: 52)
+                PhotoAvatar(name: clientName, ownerID: clientID, size: 52)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     Text(spoken: serviceLine, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)

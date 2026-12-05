@@ -7,7 +7,7 @@ import SwiftUI
 
 /// One list of "Respostas salvas" (D130): the answers offered, each with how many records use it, then the archived
 /// ones to restore. Tap an answer to rename it (records keep the old words, said before saving); swipe to archive or
-/// delete (asked first); Edit reorders; "Nova opção" ends the list. Empty, it says how answers get here.
+/// delete (asked first); Edit reorders; Add is in the list's header. Empty, it says how answers get here.
 struct SavedAnswerListView: View {
     let list: SavedAnswerList
     let viewModel: SavedAnswersViewModel
@@ -37,15 +37,22 @@ struct SavedAnswerListView: View {
                 OptionAddSheet(
                     title: Text(verbatim: viewModel.name(of: list)),
                     existing: viewModel.active(in: list) + viewModel.archived(in: list), canSave: false
-                ) { name, _ in Task { await viewModel.add(name, to: list) } }
+                ) { name, _ in
+                    Task {
+                        // The counts were read when the list opened; a new word may already be in her records.
+                        if await viewModel.add(name, to: list) { await viewModel.loadUsage(of: list) }
+                    }
+                }
             }
             .belloSheet(item: $editing) { item in
                 SavedAnswerEditSheet(
                     listName: viewModel.name(of: list), answer: item.name, uses: viewModel.uses(of: item.name),
-                    countsClients: list.countsClients, canRemove: viewModel.canRemove(from: list),
-                    onSave: { await viewModel.rename(item.name, to: $0, in: list) },
-                    onArchive: { await viewModel.archive(item.name, in: list) },
-                    onDelete: { await viewModel.delete(item.name, in: list) }
+                    countsClients: list.countsClients,
+                    onSave: { name in
+                        guard await viewModel.rename(item.name, to: name, in: list) else { return false }
+                        Task { await viewModel.loadUsage(of: list) }
+                        return true
+                    }
                 )
             }
             .removalDialog(
@@ -97,7 +104,7 @@ struct SavedAnswerListView: View {
                 Button { editing = SavedAnswerItem(name: answer) } label: {
                     SavedAnswerRow(name: answer, detail: usageText(answer))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.belloRow)
                 .listRowBackground(Palette.surface)
                 .confirmationRow(answer)
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {
@@ -115,12 +122,14 @@ struct SavedAnswerListView: View {
                 .accessibilityIdentifier("personalization.option.\(answer)")
             }
             .onMove { viewModel.move(in: list, from: $0, to: $1) }
-            Button { isAdding = true } label: { AddRowLabel(title: "savedAnswers.new") }
-                .buttonStyle(.plain)
-                .listRowBackground(Palette.surface)
-                .accessibilityIdentifier("personalization.addButton")
         } header: {
-            sectionTitle("savedAnswers.section.active")
+            SectionHeader(
+                "savedAnswers.section.active",
+                trailing: .add(identifier: "personalization.addButton", hint: Text("savedAnswers.new")) {
+                    isAdding = true
+                },
+                placement: .inline
+            )
         }
     }
 

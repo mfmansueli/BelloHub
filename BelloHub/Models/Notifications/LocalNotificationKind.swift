@@ -15,6 +15,8 @@ enum LocalNotificationKind: String, CaseIterable, Sendable {
     /// "Remind me tomorrow" to check in on a client after a reaction.
     case checkInReminder
     case followUpsDue
+    /// "5 messages to send" (D176): the send queue has messages due.
+    case messagesToSend
 
     /// What quiet hours decide on (`QuietHours`).
     var alertKind: AlertKind {
@@ -28,8 +30,13 @@ enum LocalNotificationKind: String, CaseIterable, Sendable {
         // She asked for it, but it is not urgent: quiet hours hold it.
         case .checkInReminder: .remindersReady
         case .followUpsDue: .followUpsDue
+        // Like "reminders ready", which it replaces while it is on: quiet hours hold it.
+        case .messagesToSend: .remindersReady
         }
     }
+
+    /// Shown while she is in the app. "Messages to send" is not: Alerts already shows them (D176).
+    var showsInApp: Bool { self != .messagesToSend }
 
     /// Groups the kind on the lock screen.
     var threadID: String { "bello.\(rawValue)" }

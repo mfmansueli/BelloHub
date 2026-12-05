@@ -5,20 +5,22 @@
 
 import SwiftUI
 
-/// 2.1 Home, the first tab's root (routine-a item 4): the greeting, "New appointment" in the navigation bar, the next
-/// visit, today's pending items, the rest of today, one card for everyone to reach out to and the week. It reads the
-/// Services the screen needs from the environment and hands them to `HomeContentView`, which owns the ViewModel (a
-/// View cannot read the environment in its `init`). The tab's stack adds `.agendaDestinations()`.
+/// 2.1 Home, the first tab's root (D162): the greeting, the next visit with its round actions, the rest of today, the
+/// list to sort out and the week. It reads the Services the screen needs from the environment and hands them to
+/// `HomeContentView`, which owns the ViewModel (a View cannot read the environment in its `init`). The tab's stack adds
+/// `.agendaDestinations()`.
 struct HomeView: View {
     @Environment(AgendaDigestService.self) private var digest
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(ProfileService.self) private var profile
+    @Environment(VaultService.self) private var vault: VaultService?
     @Environment(FollowUpQueueService.self) private var queue
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(PermissionService.self) private var permissions: PermissionService?
     @Environment(NotificationService.self) private var notifications: NotificationService?
     @Environment(PublishingService.self) private var publishing: PublishingService?
     @Environment(MailboxService.self) private var mailbox: MailboxService?
+    @Environment(FormResponseService.self) private var formResponses: FormResponseService?
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(ToastService.self) private var toasts: ToastService?
@@ -31,8 +33,10 @@ struct HomeView: View {
             viewModel: HomeViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, queue: queue, inbox: inbox,
                 permissions: permissions, notifications: notifications, publishing: publishing,
-                mailbox: mailbox, registration: registration, subscription: subscription,
-                prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(), toasts: toasts
+                mailbox: mailbox, formResponses: formResponses, registration: registration,
+                subscription: subscription,
+                prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(),
+                toasts: toasts, vault: vault
             ),
             settings: settings
         )

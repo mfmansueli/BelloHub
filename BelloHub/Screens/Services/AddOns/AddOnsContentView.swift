@@ -32,13 +32,6 @@ struct AddOnsContentView: View {
                         EditButton().accessibilityIdentifier("addOns.editButton")
                     }
                 }
-                ToolbarItem(placement: .primaryAction) {
-                    Button { editor = .add } label: { Image(icon: .plus) }
-                        .accessibilityLabel(Text("addOns.new"))
-                        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
-                        .accessibilityInputLabels([Text("addOns.new"), Text("voiceControl.add")])
-                        .accessibilityIdentifier("addOns.addButton")
-                }
             }
             .task { await viewModel.loadAsync() }
             .belloSheet(item: $editor) { mode in
@@ -161,7 +154,12 @@ struct AddOnsContentView: View {
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
             .onDelete { offsets in pendingDeletion = offsets.first.map { viewModel.addOns[$0] } }
-            if viewModel.hasLoaded { newRow }
+        } header: {
+            SectionHeader(
+                "addOns.section.yours",
+                trailing: .add(identifier: "addOns.addButton", hint: Text("addOns.new")) { editor = .add },
+                placement: .inline
+            )
         }
     }
 
@@ -169,16 +167,6 @@ struct AddOnsContentView: View {
         SwipeDeleteButton(
             title: Text("addOns.delete.action"), place: place, identifier: "addOns.deleteAction.\(addOn.id.uuidString)"
         ) { pendingDeletion = addOn }
-    }
-
-    private var newRow: some View {
-        Button { editor = .add } label: {
-            AddRowLabel(title: "addOns.new")
-        }
-        .buttonStyle(.plain)
-        .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-        .accessibilityIdentifier("addOns.newButton")
     }
 
     private var formatters: Formatters {

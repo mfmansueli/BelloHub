@@ -27,11 +27,13 @@ enum OnboardingRules {
         return cleaned.count >= minimumNameLength && cleaned.count <= maximumNameLength
     }
 
-    /// Whether the Continue button of `step` is enabled.
-    static func canContinue(from step: OnboardingStep, draft: OnboardingDraft) -> Bool {
+    /// Whether the Continue button of `step` is enabled. `chosenServices` is how many rows of the services list are
+    /// chosen (`OnboardingServiceList`).
+    static func canContinue(from step: OnboardingStep, draft: OnboardingDraft, chosenServices: Int) -> Bool {
         switch step {
         case .about: isValidPersonName(draft.displayName)
         case .profession: !draft.professions.isEmpty
+        case .services: chosenServices > 0
         default: true
         }
     }
@@ -46,9 +48,16 @@ enum OnboardingRules {
         return name
     }
 
-    static func issues(in service: DraftService) -> [ServiceDraftIssue] {
+    /// What is wrong with a service in the sheet; `names` are the other services of the list. The name rule is the one
+    /// of Services (`CatalogNameRules`).
+    static func issues(in service: DraftService, among names: [String] = []) -> [ServiceDraftIssue] {
         var found: [ServiceDraftIssue] = []
-        if cleaned(service.name).isEmpty { found.append(.nameMissing) }
+        switch CatalogNameRules.check(service.name, among: names) {
+        case .accepted: break
+        case .empty: found.append(.nameMissing)
+        case .tooLong: found.append(.nameTooLong)
+        case .duplicate: found.append(.nameTaken)
+        }
         if let price = service.priceAmount, price < 0 { found.append(.priceNegative) }
         return found
     }

@@ -19,13 +19,24 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// In the order she chose them; the first one names the workspace.
     var professions: [ProfessionID] = []
     var selectedServiceKeys: Set<String> = []
-    /// The service she starts with (a suggestion's key, always selected); nil only when her professions suggest none.
+    /// The service a setup started before the list of services began with; it is still saved first. Never set any more.
     var firstServiceKey: String?
-    /// Durations she set for suggested services, by key (the catalog's duration otherwise).
+    /// Durations and prices of a setup started before the list, by key; read once (`OnboardingServiceMigration`).
     var serviceMinutes: [String: Int] = [:]
-    /// Prices she typed for suggested services, by key (none otherwise: prices are optional).
     var servicePrices: [String: Decimal] = [:]
+    /// The services she created, newest first.
     var customServices: [DraftService] = []
+    /// What she changed in suggested services, by key. Nil only in progress saved before the list of services. This and
+    /// the two fields after it are optional, so that progress still reads.
+    var serviceEdits: [String: SuggestionEdit]?
+    /// Her own services she switched off without removing them.
+    var switchedOffOwnServices: Set<UUID>?
+    /// The country of the list she last saw, so the Services step says when it changed.
+    var servicesRegionCode: String?
+    /// The picks her new country does not suggest; nil when there is none.
+    var droppedPicks: [DroppedPick]?
+    /// A price she typed went with the old country's currency, and she was not told yet.
+    var clearedPrices: Bool?
     var clientTerm: ClientTerm = .client
     var vocabulary: [VocabularyTerm] = []
     var selectedTagKeys: Set<String> = []
@@ -39,8 +50,11 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// "WhatsApp for clients" as she typed it on About you; nil while she has not touched the field (it then shows her
     /// sign-in phone). Optional, so progress saved before the field existed still reads.
     var clientWhatsApp: String?
-    /// The country of the WhatsApp number (its calling code); nil: her sign-in phone's, else her business region.
+    /// The country of the WhatsApp number, set with its first character: changing the business country later must not
+    /// read the same text as another number. Nil until then: her sign-in phone's, else her business country.
     var clientWhatsAppRegionCode: String?
+    /// She picked that country, or it came with the number. Nil in progress saved before the field had it.
+    var clientWhatsAppCountryChosen: Bool?
     /// Where she sees clients (D115); nil until she chose (read as her place). Every field below is optional, so
     /// progress saved before D115 still reads.
     var workplaceMode: WorkplaceMode?
@@ -57,6 +71,7 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
         self.currencyCode = preset.defaultCurrency
         self.localization = localization
         self.bookingLocaleIDs = preset.localizations
+        self.serviceEdits = [:]
     }
 
     /// Moves the business to another region: its currency, its time zone (the phone's when the region uses it) and the

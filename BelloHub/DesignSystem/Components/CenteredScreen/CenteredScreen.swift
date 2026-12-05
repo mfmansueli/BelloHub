@@ -56,10 +56,3 @@ struct CenteredScreen<Content: View>: View {
 
     private var bottomPadding: CGFloat { centers ? Self.verticalPadding : Spacing.lg }
 }
-
-extension View {
-    /// This view as the one block of a full-screen `CenteredScreen`.
-    func centeredOnScreen() -> some View {
-        CenteredScreen { self }
-    }
-}

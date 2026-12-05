@@ -30,7 +30,7 @@ import stringslib as lib  # noqa: E402
 
 # Approvals recorded by scripts/import-strings.sh --reviewed, read once per language.
 REVIEWED = {}
-IDENTIFIER = re.compile(r'accessibilityIdentifier\(\s*"[^"]*"')
+IDENTIFIER = re.compile(r'(?:accessibilityIdentifier\(|\bidentifier:)\s*"[^"]*"')
 
 
 def merge(batch_path, catalog):

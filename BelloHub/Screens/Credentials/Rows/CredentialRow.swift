@@ -14,11 +14,7 @@ struct CredentialRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.row) {
-            Image(icon: .star)
-                .foregroundStyle(Palette.roseDeepText)
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
-                .background(Palette.roseWash, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-                .accessibilityHidden(true)
+            IconTile(icon: .star, area: .rest)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: credential.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 if !details.isEmpty {

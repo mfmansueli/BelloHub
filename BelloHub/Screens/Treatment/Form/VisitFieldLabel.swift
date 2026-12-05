@@ -5,32 +5,37 @@
 
 import SwiftUI
 
-/// The name above a field of the visit form, with "Required" beside it when her template needs the field to finalize,
-/// the way the record's own fields are labeled (the approved prototype). The mark is a word in a capsule, never a
-/// color or an asterisk alone; it wraps under the name when both do not fit whole (the shared `FieldHeader`, D139a).
+/// The name above a field of the visit form, with "· needed" after it when her template needs the field to finalize
+/// (10K). The mark is a word of the same line, never a color or an asterisk alone (the shared `FieldHeader`, D139a).
 struct VisitFieldLabel: View {
     let name: String
     var isRequired = false
-    /// She tried to finalize and it is still empty: the mark turns to the warning color and says so to VoiceOver; the
-    /// notice above names every such field.
+    /// She tried to finalize and it is still empty: the mark turns amber and says so to VoiceOver; the line above names
+    /// every such field.
     var isMissing = false
     var identifier: String?
+    @Environment(\.locale) private var locale
+
+    /// "needed", small: it follows the field's name on the same line.
+    private var mark: String? {
+        isRequired ? LocalizedStringResource("visitForm.required.badge").resolved(in: locale).lowercased(with: locale)
+            : nil
+    }
+
+    private var title: Text {
+        guard let mark else { return Text(verbatim: name) }
+        var word = AttributedString(mark)
+        if isMissing { word.foregroundColor = Palette.amberText }
+        return Text(AttributedString("\(BidiIsolate.wrap(name)) · ") + word)
+    }
 
     var body: some View {
-        FieldHeader(title: Text(verbatim: name)) {
-            if isRequired {
-                Text("visitForm.required.badge")
-                    .font(Typography.caption)
-                    .foregroundStyle(isMissing ? Palette.coralText : Palette.roseDeepText)
-                    .padding(.horizontal, Spacing.sm)
-                    .frame(minHeight: 22)
-                    .background(isMissing ? Palette.coralBg : Palette.roseWash, in: Capsule())
-                    .fixedSize()
-            }
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(isMissing ? Text("visitForm.required.missing") : Text(verbatim: ""))
-        .accessibilityIdentifier(identifier ?? "")
+        FieldHeader(title: title) { EmptyView() }
+            .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityLabel(Text(verbatim: SpokenLabel.join([name, mark], locale: locale)))
+            .accessibilityValue(isMissing ? Text("visitForm.required.missing") : Text(verbatim: ""))
+            .accessibilityIdentifier(identifier ?? "")
     }
 }
 

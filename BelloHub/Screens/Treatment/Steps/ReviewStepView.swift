@@ -5,10 +5,10 @@
 
 import SwiftUI
 
-/// 5.4 Tx-4-Review, "Check what I understood" (the approved prototype): what the dictation filled, one row per field
-/// in one card, each with "Use" or "Don't use". "Add to the record" puts what she uses into the visit form as a draft;
-/// she edits there, and finalizing and the lock happen there (docs/12 section 4, D129d). The fields that were not
-/// mentioned are listed as empty: they are not guessed.
+/// 5.4 Tx-4-Review, "Check what I understood" (the approved prototype): what the dictation filled, one dot per field
+/// on a line (D163, R10), each with "Use" or "Don't use". "Add to the record" puts what she uses into the visit form
+/// as a draft; she edits there, and finalizing and the lock happen there (docs/12 section 4, D129d). The fields that
+/// were not mentioned are listed as empty: they are not guessed.
 struct ReviewStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     /// What closing asks, put on Cancel so the question opens from it.
@@ -26,9 +26,11 @@ struct ReviewStepView: View {
                         .accessibilityIdentifier("treatmentFlow.review.rejected")
                 }
                 if !viewModel.proposals.isEmpty {
-                    ListCard(dividerInset: Spacing.md) {
+                    VStack(alignment: .leading, spacing: 0) {
                         ForEach(viewModel.proposals) { proposal in
-                            ReviewCard(proposal: proposal) { viewModel.setUse(proposal.field.key, $0) }
+                            ReviewRow(proposal: proposal, isLast: proposal.id == viewModel.proposals.last?.id) {
+                                viewModel.setUse(proposal.field.key, $0)
+                            }
                         }
                     }
                 }
@@ -45,7 +47,7 @@ struct ReviewStepView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .background(Palette.bg)
+        .onClientMist(viewModel.clientID)
         .navigationBarBackButtonHidden()
         .navigationTitle(Text("visitForm.dictate"))
         .navigationBarTitleDisplayMode(.inline)
@@ -91,7 +93,7 @@ struct ReviewStepView: View {
     }
 
     private var saveBar: some View {
-        FlowBottomBar {
+        FloatingDock {
             Button { viewModel.saveReviewTapped() } label: {
                 Text("treatmentFlow.review.toRecord")
             }

@@ -7,7 +7,7 @@
 import SwiftUI
 import Testing
 
-/// `InlineNotice` in every snapshot cell (`ComponentSnapshot`), in its three styles (one size since D125), with the
+/// `InlineNotice` in every snapshot cell (`ComponentSnapshot`), in its styles (one size since D125), with the
 /// longest title and message the app gives it.
 @MainActor
 @Suite("InlineNotice snapshots")
@@ -24,11 +24,21 @@ struct InlineNoticeSnapshotTests {
             .state("safety") { context in
                 InlineNotice(
                     style: .safety, title: Text(verbatim: context.string("health.minor.title")),
-                    message: Text(verbatim: context.string("health.minor.message"))
+                    message: Text(verbatim: context.string("visitDetail.missing.message"))
                 )
             }
             .state("warning, title only") { context in
                 InlineNotice(style: .warning, title: Text(verbatim: context.string("appointmentEdit.overlap")))
+            }
+            .state("done, with a link") { context in
+                InlineNotice(
+                    style: .done, title: Text(verbatim: context.string("clientMessage.healthForm.noLink.title")),
+                    message: Text(verbatim: context.string("clientMessage.healthForm.noLink.message")),
+                    action: .init(
+                        title: Text(verbatim: context.string("clientRecord.remember.newField")),
+                        identifier: "snapshot.link", perform: {}
+                    )
+                )
             }
             .sweep()
     }

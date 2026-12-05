@@ -11,11 +11,11 @@ import Testing
 @Suite("PlanViewModel")
 struct PlanViewModelTests {
     private func makeViewModel(
-        provider: FakeSubscriptionProvider = FakeSubscriptionProvider(), mode: PlanViewModel.Mode = .plan
+        provider: FakeSubscriptionProvider = FakeSubscriptionProvider(), door: PlanDoor = .plan
     ) async -> (PlanViewModel, SubscriptionService) {
         let service = makeSubscriptionService(provider: provider)
         await service.refreshState()
-        let viewModel = PlanViewModel(subscription: service, mode: mode)
+        let viewModel = PlanViewModel(subscription: service, door: door)
         await viewModel.load()
         return (viewModel, service)
     }
@@ -26,12 +26,12 @@ struct PlanViewModelTests {
 
         #expect(viewModel.offers.count == 2)
         #expect(viewModel.choice == .yearly)
-        #expect(viewModel.presentation.savingsPercent == 17)
+        #expect(viewModel.presentation.savingsText == "€29.89")
         #expect(viewModel.chosenOffer?.displayPrice == "€149.99")
         #expect(viewModel.canBuy)
     }
 
-    @Test("Buying the chosen period activates the plan and shows the notice")
+    @Test("Buying the chosen period activates the plan and opens the welcome, with no notice beside it")
     func buy() async {
         let provider = FakeSubscriptionProvider()
         let (viewModel, service) = await makeViewModel(provider: provider)
@@ -41,8 +41,52 @@ struct PlanViewModelTests {
 
         #expect(provider.purchases == [.monthly])
         #expect(service.hasActivePlan)
-        #expect(viewModel.notice == .purchased)
+        #expect(viewModel.showsWelcome)
+        #expect(viewModel.notice == nil, "the welcome says it; no second message")
+        #expect(!viewModel.isSettled, "a sheet stays while the welcome shows")
         #expect(!viewModel.canBuy, "an active plan is not bought twice")
+    }
+
+    @Test("Continue closes the welcome for good; then the screen is settled and a sheet may close")
+    func welcomeOnce() async {
+        let (viewModel, _) = await makeViewModel(door: .registrationLimit)
+        await viewModel.buyAsync()
+
+        viewModel.closeWelcome()
+
+        #expect(!viewModel.showsWelcome)
+        #expect(viewModel.hasWelcomed)
+        #expect(viewModel.isSettled)
+        await viewModel.buyAsync()
+        #expect(!viewModel.showsWelcome, "nothing is bought twice, so the welcome does not come back")
+    }
+
+    @Test("A restore or a cancelled sheet never opens the welcome")
+    func noWelcomeWithoutPurchase() async {
+        let (restored, _) = await makeViewModel(provider: FakeSubscriptionProvider(restoreOutcome: .purchased))
+        await restored.restoreAsync()
+        #expect(!restored.showsWelcome)
+        #expect(restored.isSettled, "a restored plan closes a sheet at once")
+        #expect(!restored.hasWelcomed)
+
+        let (cancelled, _) = await makeViewModel(provider: FakeSubscriptionProvider(purchaseOutcome: .cancelled))
+        await cancelled.buyAsync()
+        #expect(!cancelled.showsWelcome)
+        #expect(!cancelled.isSettled)
+    }
+
+    @Test("A member sees her card: the plan's period and since when she is a member")
+    func membership() async {
+        let provider = FakeSubscriptionProvider()
+        provider.entitlementsNow = [StoreEntitlement(
+            productID: FakeSubscriptionProvider.products.yearly, renewal: .subscribed, expiresAt: TestClock.days(300),
+            startedAt: TestClock.days(-65)
+        )]
+        let (viewModel, _) = await makeViewModel(provider: provider)
+
+        #expect(viewModel.presentation.showsMember)
+        #expect(viewModel.membership?.period == .yearly)
+        #expect(viewModel.membership?.since == TestClock.days(-65))
     }
 
     @Test("A cancelled sheet shows nothing; a pending purchase and a store failure explain themselves")
@@ -73,11 +117,11 @@ struct PlanViewModelTests {
         #expect(nothing.notice == .nothingToRestore)
     }
 
-    @Test("The paywall mode is the same screen with the gate's headline; a failing store gives a retry message")
+    @Test("Another door is the same screen as a sheet; a failing store gives a retry message")
     func paywallAndErrors() async {
         let failing = FakeSubscriptionProvider()
         failing.offersError = FakeStoreError()
-        let (viewModel, _) = await makeViewModel(provider: failing, mode: .paywall)
+        let (viewModel, _) = await makeViewModel(provider: failing, door: .registrationLimit)
 
         #expect(viewModel.mode == .paywall)
         #expect(viewModel.offers.isEmpty)
@@ -96,7 +140,7 @@ struct PlanViewModelTests {
         let (first, service) = await makeViewModel(provider: provider)
         await first.buyAsync()
 
-        let reopened = PlanViewModel(subscription: service, mode: .paywall)
+        let reopened = PlanViewModel(subscription: service, door: .registrationLimit)
         #expect(reopened.notice == nil)
         #expect(reopened.displayedNotice == .pending)
 
@@ -114,6 +158,7 @@ struct PlanViewModelTests {
         #expect(viewModel.state == .paymentIssue)
         #expect(!viewModel.canBuy)
         #expect(viewModel.presentation.managesSubscription)
+        #expect(!viewModel.presentation.showsMember)
     }
 
     @Test("Manage opens the store's sheet")

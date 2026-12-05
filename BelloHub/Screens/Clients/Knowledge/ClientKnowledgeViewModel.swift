@@ -6,10 +6,10 @@
 import Foundation
 import Observation
 
-/// State and actions of "client knowledge" (4.4): the private note and the lists she keeps about a client (allergies,
+/// State and actions of "client knowledge" (4.4): the lists she keeps about a client (allergies,
 /// sensitivities, preferences, recurring requests).
 /// Nothing is saved until Done, which goes through the registration gate like every client write (it returns
-/// `updated` and never counts). A half-typed entry is added by Done rather than lost.
+/// `updated` and never counts). An entry handed over and not added yet (`pending`) is added by Done rather than lost.
 @MainActor
 @Observable
 final class ClientKnowledgeViewModel {
@@ -20,10 +20,8 @@ final class ClientKnowledgeViewModel {
     private(set) var isSaving = false
     private(set) var errorMessage: String?
     private(set) var isFinished = false
-    /// "Important to know": her private note, as typed.
-    var note = ""
     private(set) var lists: [KnowledgeSection: [String]] = [:]
-    /// What is typed in each "add" field and not added yet.
+    /// What is given for a list and not added yet. The screen has no typed field: its words come from the pushed list.
     var pending: [KnowledgeSection: String] = [:]
     /// The last "add" that was refused because the list already says it, for the screen to point at.
     private(set) var duplicateIn: KnowledgeSection?
@@ -48,10 +46,10 @@ final class ClientKnowledgeViewModel {
         original?.name.split(separator: " ").first.map(String.init) ?? ""
     }
 
-    /// Something changed, including a half-typed entry or a fixed one: the "discard changes?" question.
+    /// Something changed, including an entry not added yet or a fixed one: the "discard changes?" question.
     var isDirty: Bool {
         guard let original else { return false }
-        return !pendingEntries.isEmpty || noteValue != original.importantNote
+        return !pendingEntries.isEmpty
             || KnowledgeSection.allCases.contains {
                 KnowledgeListRules.normalized(entries(in: $0)) != $0.entries(of: original)
             }
@@ -68,7 +66,6 @@ final class ClientKnowledgeViewModel {
                 return
             }
             original = client
-            note = client.importantNote ?? ""
             lists = Dictionary(uniqueKeysWithValues: KnowledgeSection.allCases.map { ($0, $0.entries(of: client)) })
             isLoading = false
         } catch {
@@ -85,7 +82,7 @@ final class ClientKnowledgeViewModel {
 
     // MARK: - Editing
 
-    /// Adds what is typed in `section`'s field, if it says something new.
+    /// Adds what `pending` holds for `section`, if it says something new.
     func add(to section: KnowledgeSection) {
         switch KnowledgeListRules.adding(pending[section] ?? "", to: entries(in: section)) {
         case .added(let updated):
@@ -152,16 +149,21 @@ final class ClientKnowledgeViewModel {
     }
 
     func doneAsync() async {
-        guard !isSaving, var client = original else { return }
+        guard !isSaving, original != nil else { return }
+        isSaving = true
+        errorMessage = nil
+        defer { isSaving = false }
+        // Read again first: only the lists are this screen's, the note and her fields may have changed meanwhile. A
+        // failed read never saves the older copy over them.
+        guard var client = try? await vault.repository?.client(id: clientID) else {
+            errorMessage = String(interface: LocalizedStringResource("clientKnowledge.error.save"))
+            return
+        }
         for section in KnowledgeSection.allCases where !(pending[section] ?? "").isEmpty { add(to: section) }
         for section in KnowledgeSection.allCases {
             lists[section] = KnowledgeListRules.normalized(entries(in: section))
             section.setEntries(entries(in: section), on: &client)
         }
-        client.importantNote = noteValue
-        isSaving = true
-        errorMessage = nil
-        defer { isSaving = false }
         do {
             switch try await registrar.register(client) {
             case .updated, .registered:
@@ -204,11 +206,6 @@ final class ClientKnowledgeViewModel {
     }
 
     // MARK: - Private
-
-    private var noteValue: String? {
-        let trimmed = note.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
-    }
 
     private var pendingEntries: [String] {
         pending.values.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }

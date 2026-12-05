@@ -5,26 +5,26 @@
 
 import SwiftUI
 
-/// The photos of this visit, each named by its kind, with "Add photo" and, when there is a "before" and an "after",
-/// a one-tap comparison and "Create post" (D143j). A tap on a photo opens the photo viewer (WORK-11), where she can
-/// zoom, change who can see it and share it; a long press changes its kind (D143d). Photos are private unless she
-/// shared one.
+/// The photos of this visit as a grid on the page (D163, V1), each named by its kind, with "+ Add" beside the title. A
+/// tap on a photo opens the photo viewer (WORK-11), where she can zoom, change who can see it and share it; a long
+/// press changes its kind (D143d). Photos are private unless she shared one, and a shared one says so under it.
+/// Compare and Post are round actions under the title.
 struct VisitPhotosCard: View {
     let photos: [Photo]
     let formatters: Formatters
     let loadThumbnail: (Photo) async -> Data?
     let onAdd: () -> Void
-    let onCompare: (Photo, Photo) -> Void
-    /// Nil without a before and after.
-    let onCreatePost: (() -> Void)?
     let onChangeKind: (PhotoKind, Photo) -> Void
     let onOpen: (Photo) -> Void
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.md) {
-            SectionHeader("visitDetail.photos", placement: .inline)
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            SectionHeader(
+                "visitDetail.photos", trailing: .add(identifier: "visitDetail.addPhoto", perform: onAdd),
+                placement: .inline
+            )
             if photos.isEmpty {
                 Text("visitDetail.photos.empty")
                     .font(Typography.meta)
@@ -32,28 +32,9 @@ struct VisitPhotosCard: View {
             } else {
                 PhotoTileGrid { ForEach(photos) { photo in tile(photo) } }
             }
-            FittingRow {
-                Button(action: onAdd) {
-                    Label { Text("visitDetail.photos.add") } icon: { Image(icon: .camera) }
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("visitDetail.addPhoto")
-                if let pair = PhotoComparisonRules.pairs(photos).first {
-                    Button { onCompare(pair.before, pair.after) } label: {
-                        Label { Text("visitDetail.photos.compare") } icon: { Image(icon: .compare) }
-                    }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("visitDetail.comparePhotos")
-                }
-                if let onCreatePost {
-                    CreatePostButton(identifier: "visitDetail.createPost", action: onCreatePost)
-                }
-            }
-            FooterNote(text: "recordHistory.photos.private", icon: .lock)
+            FooterNote(text: "recordHistory.photos.private", icon: nil)
         }
-        .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .belloCard()
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitDetail.photosCard")
     }
@@ -66,11 +47,13 @@ struct VisitPhotosCard: View {
                 onChangeKind: { onChangeKind($0, photo) }, onTap: { onOpen(photo) }
             )
             // Part of the tile's own label; the words under it are for the eyes.
-            Text(photo.visibility.title)
-                .font(Typography.footnote)
-                .foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityHidden(true)
+            if photo.visibility != .professionalOnly {
+                Text(photo.visibility.title)
+                    .font(Typography.footnote)
+                    .foregroundStyle(Palette.ink2)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityHidden(true)
+            }
         }
     }
 

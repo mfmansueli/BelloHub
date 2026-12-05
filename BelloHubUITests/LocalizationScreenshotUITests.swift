@@ -87,7 +87,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
                 app.bringIntoView(app.buttons["home.heldClientsCard.dismissButton"])
                 try check(app, locale, "home-held-\(look)")
                 app.openSettingsRow("more.planRow")
-                XCTAssertTrue(app.element("plan.registrations").waitToExist(timeout: 8), "\(locale) \(look) caption")
+                XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 8), "\(locale) \(look) caption")
                 XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "\(locale) offers")
                 try check(app, locale, "plan-held-\(look)")
                 app.terminate()
@@ -155,7 +155,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         app.openAlertsTab()
         XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "\(locale) inbox synced")
         try check(app, locale, "alerts")
-        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        app.scrollToAndTap(prefix: "alerts.request.req-ana")
         XCTAssertTrue(
             app.element("bookingRequest.reason").waitToExist(timeout: 10), "\(locale) booking request"
         )
@@ -235,7 +235,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         }
     }
 
-    private static let spokenLongerThanShown: Set<String> = ["home.next.when"]
+    private static let spokenLongerThanShown: Set<String> = ["home.next.client"]
 
     /// The Calendar's title shares its bar with the "This week" button, so the system draws it small at the leading
     /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it

@@ -23,7 +23,7 @@ struct BlockListContent: View {
     var body: some View {
         NavigationStack {
             content
-                .background(Palette.bg)
+                .onClientMist(nil)
                 .navigationTitle(Text("blockList.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -69,11 +69,12 @@ struct BlockListContent: View {
             .centeredOnScreen()
         } else {
             ScrollView {
-                ListCard(dividerInset: Spacing.md) {
+                ListCard(dividerInset: Spacing.md + IconTile.side + Spacing.row) {
                     ForEach(Array(viewModel.blocks.enumerated()), id: \.element.id) { index, block in
                         row(block, index: index)
                     }
                 }
+                .environment(\.isOnMist, false)
                 .padding(.horizontal, Spacing.gutter)
                 .padding(.vertical, Spacing.md)
             }
@@ -83,23 +84,18 @@ struct BlockListContent: View {
 
     private func row(_ block: TimeBlock, index: Int) -> some View {
         Button { agendaSheet = .editBlock(block) } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .lock).foregroundStyle(Palette.neutralText).accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: formatters.weekdayDayMonth(block.startsAt))
-                        .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(spoken: detail(block), locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
-                }
-                Spacer(minLength: Spacing.sm)
-                Image(icon: .forward).iconFont(13, weight: .semibold)
-                    .foregroundStyle(Palette.ink3).flipsForRightToLeftLayoutDirection(true)
-                    .accessibilityHidden(true)
+            ListRowContent(
+                title: Text(verbatim: formatters.weekdayDayMonth(block.startsAt)), accessories: [.chevron]
+            ) {
+                IconTile(icon: .lock, area: .agenda)
+            } details: {
+                Text(spoken: detail(block), locale: locale)
             }
-            .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 56)
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("blockList.row.\(index)")
     }

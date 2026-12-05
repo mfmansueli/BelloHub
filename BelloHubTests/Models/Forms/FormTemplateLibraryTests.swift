@@ -12,7 +12,7 @@ struct FormTemplateLibraryTests {
     private let structure = Data("""
     {"templates": [
       {"key": "skin", "professions": ["esthetician"], "scoresPoints": true,
-       "indicators": [{"key": "total", "starts": [0, 4, 8]}],
+       "indicators": [{"key": "total", "starts": [0, 2, 3]}],
        "questions": [
          {"key": "feel", "kind": "single", "required": true,
           "options": [{"key": "fine"}, {"key": "tight", "values": {"total": 2}}]},
@@ -48,7 +48,7 @@ struct FormTemplateLibraryTests {
         #expect(skin.form.scoresPoints)
         let indicator = try #require(skin.form.indicators.first)
         #expect(indicator.name == "Total")
-        #expect(indicator.ranges.map(\.start) == [0, 4, 8])
+        #expect(indicator.ranges.map(\.start) == [0, 2, 3])
         #expect(indicator.ranges.map(\.name) == ["Low score", "Medium score", "High score"])
         #expect(indicator.ranges.allSatisfy { $0.note.isEmpty })
         #expect(skin.form.questions.map(\.kind) == [.singleChoice, .yesNo, .text])

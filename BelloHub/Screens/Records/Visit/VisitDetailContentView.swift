@@ -5,10 +5,9 @@
 
 import SwiftUI
 
-/// Everything about one visit: the day, the service and the record's state; its photos; every field she filled
-/// (technique, products, her own fields, result and reaction, aftercare and what comes next); incidents and documents
-/// tied to it; and, folded away at the end, the record's change history. From here she adds a photo, completes or
-/// corrects the record, or uses it as the base of a new visit.
+/// Everything about one visit (D163, V1): the service, who and when, over its before and after; the round actions; what
+/// was done on the line she filled in, read only, with the step that corrects it; its photos; incidents and documents
+/// tied to it; and, folded away at the end, the record's change history. A draft ends in the button that goes on.
 struct VisitDetailContentView: View {
     @State private var viewModel: VisitDetailViewModel
     @State private var visitFlow: TreatmentFlowRequest?
@@ -17,11 +16,14 @@ struct VisitDetailContentView: View {
     /// The new visit chosen in the reuse sheet, opened once that sheet is gone (one presentation at a time).
     @State private var pendingReuse: TreatmentFlowRequest?
     @State private var isSettingDay = false
-    @State private var isLinkingBooking = false
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
     @State private var postRequest: PhotoPostRequest?
-    @State private var showsHistory = false
+    @State private var isRemembering = false
+    @State private var agendaSheet: AgendaSheet?
+    @State private var isTopVisible = true
+    /// How far the cover's photos go up behind the bar.
+    @State private var coverReach: CGFloat = 0
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
 
@@ -33,13 +35,21 @@ struct VisitDetailContentView: View {
 
     var body: some View {
         content
-            .background(Palette.bg)
-            .navigationTitle(Text("visitDetail.title"))
-            .navigationSubtitle(Text(verbatim: viewModel.client?.name ?? ""))
+            .background { page }
+            .environment(\.isOnMist, pair == nil)
+            .navigationTitle(isTopVisible ? Text(verbatim: "") : title)
+            .navigationSubtitle(Text(verbatim: isTopVisible ? "" : viewModel.client?.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
+            // The status bar is light over the photos, whose top is shaded in both appearances.
+            .toolbarColorScheme(isTopVisible && pair != nil ? .dark : nil, for: .navigationBar)
             .toolbar {
                 if viewModel.record != nil {
-                    ToolbarItem(placement: .topBarTrailing) { menu }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        VisitDetailMenu(
+                            viewModel: viewModel, formatters: formatters, onRemember: { isRemembering = true },
+                            onReportIncident: reportIncident, onSetDay: { isSettingDay = true }
+                        )
+                    }
                 }
             }
             .task { viewModel.startListening() }
@@ -64,8 +74,18 @@ struct VisitDetailContentView: View {
             }
             .belloFullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
             .belloFullScreenCover(item: $postRequest) { PhotoPostView(request: $0) }
+            .belloSheet(isPresented: $isRemembering) { rememberSheet }
+            .agendaSheet(item: $agendaSheet)
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
+    }
+
+    /// "Visit · 2 Dec": which one, when several are open one after the other.
+    private var title: Text {
+        guard let date = viewModel.visitDate?.date else { return Text("visitDetail.title") }
+        let day = formatters.recentDate(date, now: Date())
+        let title = LocalizedStringResource("visitDetail.title.on", defaultValue: "Visit · \(day)")
+        return Text(title.localized(in: locale))
     }
 
     // MARK: - States
@@ -105,57 +125,122 @@ struct VisitDetailContentView: View {
         -> some View {
         let now = Date()
         return ScrollView {
-            VStack(alignment: .leading, spacing: Spacing.lg) {
-                VisitDetailHeader(record: values.record, visitDate: visitDate, state: state, formatters: formatters,
-                                  now: now, onSetDay: { isSettingDay = true })
+            // Outside the stagger: a rising cover would show the page above its photos.
+            top(values: values, state: state, visitDate: visitDate, now: now)
+                .onScrollVisibilityChange(threshold: 0.3) { isTopVisible = $0 }
+            StaggeredStack(spacing: Spacing.lg) {
                 if let message = viewModel.actionErrorMessage {
                     ErrorNotice(message: message, actionTitle: "recordHistory.error.dismiss",
                                 action: viewModel.dismissActionError)
                 }
-                if state == .draft { draftNotice }
+                if !visitDate.isVisitDay { VisitSetDayRow { isSettingDay = true } }
+                if state != .draft { actions }
+                answers(values, state: state)
                 if let session = viewModel.planSession { VisitPlanRow(session: session) }
                 VisitPhotosCard(
                     photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
-                    onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
-                    onCreatePost: viewModel.postRequest.map { request in { postRequest = request } },
-                    onChangeKind: { viewModel.setPhotoKind($0, of: $1) }, onOpen: openPhoto
-                )
-                VisitFieldsCard(
-                    values: values, entries: viewModel.entries, corrections: viewModel.corrections,
-                    now: viewModel.now()
+                    onAdd: openFlow, onChangeKind: { viewModel.setPhotoKind($0, of: $1) }, onOpen: openPhoto
                 )
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
                                onReportIncident: reportIncident, onOpenIncident: openIncident)
-                actions(state: state)
-                changeHistory
+                reuseAction(state: state)
+                VisitChangeHistoryCard(
+                    trail: viewModel.trail, formatters: formatters, professionalName: viewModel.professionalName
+                )
+                .environment(\.isOnMist, false)
             }
             .padding(.horizontal, Spacing.gutter)
-            .padding(.top, Spacing.sm)
+            .padding(.top, Spacing.md)
             .padding(.bottom, Spacing.xl)
         }
         .refreshable { await viewModel.loadAsync() }
         .accessibilityIdentifier("visitDetail.overview")
+        .onScrollGeometryChange(for: CGFloat.self) { geometry in
+            max(geometry.contentInsets.top, -geometry.contentOffset.y)
+        } action: { _, reach in
+            coverReach = reach
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { if state == .draft { continueBar } }
     }
 
     // MARK: - Sections
 
-    /// Level 2 (D125): continuing the draft is an action, not urgent; the header's chip already says draft.
-    private var draftNotice: some View {
-        ActionLine(
-            text: Text("visitDetail.draft.title"), actionTitle: Text("visitDetail.draft.continue"),
-            identifier: "visitDetail.continueButton", hint: Text("visitDetail.draft.message"), action: openFlow
+    @ViewBuilder
+    private var page: some View {
+        if pair != nil {
+            Palette.bg.ignoresSafeArea()
+        } else {
+            MistBackdrop(pair: viewModel.record.map { .pair(for: $0.clientID.uuidString) })
+        }
+    }
+
+    /// The visit's before and after, its cover; nil without both.
+    private var pair: BeforeAfterPair? { PhotoComparisonRules.pairs(viewModel.photos).first }
+
+    @ViewBuilder
+    private func top(values: RecordCurrentValues, state: VisitRecordState, visitDate: RecordVisitDate, now: Date)
+        -> some View {
+        let header = VisitDetailHeader(
+            record: values.record, clientName: viewModel.client?.name ?? "", visitDate: visitDate, state: state,
+            correctedDaysAgo: VisitCorrectionMarks.daysSinceLatest(
+                in: viewModel.corrections, now: now, calendar: formatters.calendar
+            ),
+            formatters: formatters, now: now, onPhoto: pair != nil
+        )
+        if let pair {
+            PhotoCover(topInset: coverReach) {
+                VisitCoverPhotos(
+                    pair: pair, loadThumbnail: viewModel.thumbnail(for:), loadFull: viewModel.fullPhoto(for:)
+                )
+            } words: {
+                header
+            }
+        } else {
+            header.padding(.top, Spacing.sm)
+        }
+    }
+
+    private var actions: some View {
+        VisitDetailActions(
+            onCompare: pair.map { pair in { comparing = ComparedPhotos(first: pair.before, second: pair.after) } },
+            onPost: viewModel.postRequest.map { request in { postRequest = request } },
+            onCare: sendCare, onReturn: bookReturn
         )
     }
 
-    private func actions(state: VisitRecordState) -> some View {
-        VStack(spacing: Spacing.sm) {
-            if state != .draft {
-                Button(action: complete) {
-                    Label { Text("visitDetail.complete") } icon: { Image(icon: .pencil) }
-                }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("visitDetail.completeButton")
+    /// What was done, how it went and what comes next, and the step that corrects it.
+    private func answers(_ values: RecordCurrentValues, state: VisitRecordState) -> some View {
+        let rows = VisitDetailRows(values, entries: viewModel.entries, formatters: formatters)
+        return VStack(alignment: .leading, spacing: Spacing.md) {
+            SectionHeader(
+                "visitDetail.group.done",
+                trailing: state == .draft ? .none : .action(
+                    Text("visitDetail.correct"), identifier: "visitDetail.completeButton", perform: complete
+                ),
+                placement: .inline
+            )
+            if rows.isEmpty {
+                Text("visitDetail.fields.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
             }
+            VisitAnswersLine(
+                rows: rows, empty: state == .draft ? viewModel.emptyFields : [], corrections: viewModel.corrections,
+                formatters: formatters, now: viewModel.now()
+            )
+        }
+    }
+
+    /// Continuing is the next step of a draft.
+    private var continueBar: some View {
+        FloatingDock {
+            Button(action: openFlow) { Text("visitDetail.draft.continue") }
+                .buttonStyle(.belloPrimary)
+                .accessibilityHint(Text("visitDetail.draft.message"))
+                .accessibilityIdentifier("visitDetail.continueButton")
+        }
+    }
+
+    private func reuseAction(state: VisitRecordState) -> some View {
+        VStack(spacing: Spacing.sm) {
             Button { isReusing = true } label: {
                 Label { Text("visitDetail.reuse") } icon: { Image(icon: .copy) }
             }
@@ -170,80 +255,22 @@ struct VisitDetailContentView: View {
         }
     }
 
-    /// The record's own story (created, finalized, locked, every correction), folded away: it is about the record,
-    /// not about the client.
-    private var changeHistory: some View {
-        DisclosureGroup(isExpanded: $showsHistory) {
-            VStack(alignment: .leading, spacing: 0) {
-                let trail = viewModel.trail
-                ForEach(Array(trail.enumerated()), id: \.element.id) { index, entry in
-                    RecordTrailRow(entry: entry, formatters: formatters, professionalName: viewModel.professionalName,
-                                   isLast: index == trail.count - 1)
-                }
-            }
-            .padding(.top, Spacing.md)
-        } label: {
-            Label { Text("visitDetail.history") } icon: { Image(icon: .history) }
-                .font(Typography.bodyStrong)
-                .foregroundStyle(Palette.ink)
-        }
-        .tint(Palette.ink2)
-        .padding(Spacing.md)
-        .belloCard()
-        // A container, so the identifier names the card and leaves each trail row its own ("recordHistory.trail.…").
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("visitDetail.history")
-    }
-
-    private var menu: some View {
-        Menu {
-            Button { isSettingDay = true } label: {
-                Label { Text("visitDetail.setDay") } icon: { Image(icon: .calendar) }
-            }
-            Button(action: reportIncident) {
-                Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
-            }
-            if !viewModel.bookingCandidates.isEmpty {
-                Button { isLinkingBooking = true } label: {
-                    Label { Text("visitDetail.linkBooking") } icon: { Image(icon: .calendar) }
-                }
-                .accessibilityIdentifier("visitDetail.menu.linkBooking")
-            }
-            if viewModel.state == .locked {
-                Button { viewModel.beginCorrection() } label: {
-                    Label { Text("recordHistory.addCorrection") } icon: { Image(icon: .plus) }
-                }
-            }
-        } label: {
-            Image(icon: .ellipsis)
-        }
-        .accessibilityLabel(Text("clientRecord.menu.label"))
-        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
-        .accessibilityInputLabels([Text("clientRecord.menu.label"), Text("voiceControl.more")])
-        .accessibilityIdentifier("visitDetail.menu")
-        // On the menu, not its item: the item is gone once the menu closes, so the question opens from the button
-        // she opened the menu with.
-        .anchoredConfirmation(Text("visitDetail.linkBooking.title"), isPresented: $isLinkingBooking) {
-            ForEach(viewModel.bookingCandidates) { booking in
-                Button(bookingLabel(booking)) { Task { await viewModel.linkBooking(booking) } }
-                    .accessibilityIdentifier("visitDetail.linkBooking.\(booking.id.uuidString)")
-            }
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        }
-    }
-
-    // MARK: - Actions
-
-    /// "15:00 · Glow facial", in the business time zone.
-    private func bookingLabel(_ booking: Appointment) -> String {
-        let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        let formatters = Formatters(
-            locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD"
+    /// What she keeps here shows before every visit; this visit, locked or not, is never touched.
+    private var rememberSheet: some View {
+        RememberAlwaysSheet(
+            viewModel: RememberAlwaysViewModel(
+                recordID: viewModel.recordID, repository: viewModel.vault.repository, formatters: formatters,
+                locale: locale, toasts: viewModel.toasts
+            ),
+            firstName: viewModel.client?.firstName ?? "", onClose: viewModel.remembered
         )
-        let time = BidiIsolate.wrapLeftToRight(formatters.time(booking.startsAt))
-        return "\(time) · \(BidiIsolate.wrap(booking.serviceName))"
+        .toastHost(inPresentation: true)
     }
+}
 
+// MARK: - Actions
+
+extension VisitDetailContentView {
     /// Continues a draft, or opens the visit flow to add photos or complete a record still open.
     private func openFlow() {
         visitFlow = viewModel.continueRequest
@@ -267,6 +294,20 @@ struct VisitDetailContentView: View {
         } else {
             openFlow()
         }
+    }
+
+    /// The aftercare of its booking; a visit with none opens a message to her.
+    private func sendCare() {
+        guard let record = viewModel.record else { return }
+        agendaSheet = record.appointmentID.map { .message(appointmentID: $0, suggested: .aftercare) }
+            ?? .clientMessage(ClientMessageRequest(clientID: record.clientID, kind: .general))
+    }
+
+    private func bookReturn() {
+        guard let record = viewModel.record else { return }
+        agendaSheet = .newAppointment(
+            clientID: record.clientID, startsAt: nil, prefill: NewAppointmentPrefill(serviceID: record.serviceID)
+        )
     }
 
     private func reportIncident() {

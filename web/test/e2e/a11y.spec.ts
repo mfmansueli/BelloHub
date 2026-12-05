@@ -24,8 +24,8 @@ async function scan(page: Page, label: string): Promise<void> {
 
 async function seedAll(mock: Mock, slug: string): Promise<{ token: string; lateToken: string; doneToken: string; portalToken: string }> {
   const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
-  const { token: lateToken } = await mock.seed({ slug, startsInMinutes: 1 * HOUR, phone: '+5511900000555' });
-  const done = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true, phone: '+5511900000666' });
+  const { token: lateToken } = await mock.seed({ slug, startsInMinutes: 1 * HOUR, phone: '+555532211234' });
+  const done = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true, phone: '+5511961234567' });
   return { token, lateToken, doneToken: done.token, portalToken: done.portalToken };
 }
 
@@ -35,6 +35,19 @@ for (const locale of ['en-US', 'ar'] as const) {
     test.use({ locale, reducedMotion: 'reduce' });
     test.skip(({ browserName }) => browserName !== 'chromium', 'axe runs on Chromium');
     test.skip(({ lowEnd }) => lowEnd, 'not a performance test');
+
+    test('the phone field: its errors and the list of countries', async ({ page, slugFor }) => {
+      test.slow();
+      await chooseService(page, slugFor('maria'));
+      await chooseSlot(page);
+      await page.getByTestId('phone').fill('11 9123');
+      await page.getByTestId('send-code').click();
+      await expect(page.getByTestId('phone')).toHaveAttribute('aria-invalid', 'true');
+      await scan(page, 'Bk-5 with a phone error');
+      await page.getByTestId('phone-country').click();
+      await expect(page.getByTestId('phone-countries-list')).toBeVisible();
+      await scan(page, 'the list of countries');
+    });
 
     test('the public pages and their sheets', async ({ page, slugFor }) => {
       test.slow();
@@ -107,7 +120,7 @@ for (const locale of ['en-US', 'ar'] as const) {
       const blocked = slugFor('maria-noshow');
       await chooseService(page, blocked);
       await chooseSlot(page);
-      await fillYou(page, { phone: '11 90000 0002' });
+      await fillYou(page, { phone: '11 3123 4567' });
       await verify(page);
       await confirmFirstVisit(page);
       await expect(page.getByTestId('blocked-text')).toBeVisible();
@@ -133,6 +146,8 @@ for (const locale of ['en-US', 'ar'] as const) {
       await page.locator('[data-testid^="slot-"]').first().click();
       await scan(page, 'Cl-9 reschedule, time chosen');
       await open(page, `/m/${token}/cancel`);
+      // The page, not its loading skeleton, which has no heading yet.
+      await expect(page.locator('#page-title')).toBeVisible();
       await scan(page, 'Cl-6 cancel');
       await open(page, `/m/${lateToken}/cancel`);
       await expect(page.getByTestId('confirm-cancel')).toBeVisible();

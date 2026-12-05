@@ -9,20 +9,40 @@ import Foundation
 /// booking, the plan row, "Use as base" from the client's last visit, and the names of what is still missing to
 /// finalize.
 extension TreatmentFlowViewModel {
-    /// The service can be picked: a visit with no booking, on a record still open.
-    var canPickService: Bool { appointment == nil && !services.isEmpty && !isLocked }
+    /// The service can be picked, or made when she has none yet: a visit with no booking, on a record still open. Also
+    /// when the booking took the place of one she had chosen, so she can put hers back.
+    var canPickService: Bool { (appointment == nil || replacedService != nil) && !isLocked }
+
+    /// The service she had chosen, while the booking's is there in its place.
+    private var replacedName: String? {
+        guard let replacedService, let booked = appointment?.serviceName, serviceName == booked else { return nil }
+        return BidiIsolate.wrap(replacedService.name)
+    }
 
     /// The service row opens its sheet when anything in it can change: the service, the booking or the day.
     var canChangeServiceRow: Bool { !isLocked }
 
-    /// "Today · 16:00 · booked for 16:00".
+    /// Nothing says which service this was: the row asks, and "Choose" opens the same sheet.
+    var asksService: Bool {
+        VisitServiceLine.asksService(
+            hasBooking: appointment != nil, chosen: service?.name, saved: savedRecord?.serviceName,
+            fallback: names.serviceFallback, isLocked: isLocked
+        )
+    }
+
+    /// The row's title: the service, or the question.
+    var serviceRowTitle: String {
+        asksService ? LocalizedStringResource("visitForm.service.ask").resolved(in: locale) : serviceName
+    }
+
+    /// "Today · booked for 16:00".
     var serviceSubtitle: String {
-        let today = LocalizedStringResource("calendar.today").resolved(in: locale)
-        let when = formatters.dayAndTime(performedAt, now: now(), today: today, tomorrow: today)
         let bookingTime = appointment.map { BidiIsolate.wrapLeftToRight(formatters.time($0.startsAt)) }
         let locale = locale
         return VisitServiceLine.make(
-            when: when, bookingTime: bookingTime, asksBooking: canChangeBooking && !bookingChoices.isEmpty,
+            day: formatters.recentDay(performedAt, now: now()),
+            time: BidiIsolate.wrapLeftToRight(formatters.time(performedAt)), bookingTime: bookingTime,
+            replaced: replacedName, asksBooking: canChangeBooking && !bookingChoices.isEmpty,
             words: VisitServiceLine.Words(
                 bookedFor: { time in
                     LocalizedStringResource("visitForm.when.booking", defaultValue: "booked for \(time)")
@@ -30,7 +50,11 @@ extension TreatmentFlowViewModel {
                 },
                 chooseBooking: LocalizedStringResource(
                     "visitForm.when.chooseBooking", defaultValue: "choose the appointment"
-                ).resolved(in: locale)
+                ).resolved(in: locale),
+                insteadOf: { service in
+                    LocalizedStringResource("visitForm.when.insteadOf", defaultValue: "instead of \(service)")
+                        .resolved(in: locale)
+                }
             )
         )
     }
@@ -73,10 +97,7 @@ extension TreatmentFlowViewModel {
 
     /// The names of the fields her template needs to finalize that are still empty, in form order.
     var missingFieldNames: [String] {
-        let missing = Set(issues.compactMap { issue -> String? in
-            if case .missingRequired(let key) = issue { return key }
-            return nil
-        })
+        let missing = missingKeys
         return fields.filter { missing.contains($0.key) }.map(\.name)
     }
 }

@@ -49,6 +49,41 @@ struct RepositoryCustomFormsContractTests {
         #expect(stored.first?.questions == used.questions)
     }
 
+    @Test("A form never sent is deleted with its versions and its draft; other forms stay",
+          arguments: RepositoryFlavor.allCases)
+    func deletes(flavor: RepositoryFlavor) async throws {
+        let (repository, _) = try fixture.seeded(flavor)
+        try await repository.save(makeSkinForm(version: 1))
+        try await repository.save(makeSkinForm(version: 2))
+        let other = CustomForm(formID: makeID(2), title: "Other", createdAt: formsNow)
+        try await repository.save(other)
+        for form in [makeSkinForm(), other] {
+            try await repository.save(CustomFormDraft(
+                form: form, baseVersion: 1, openQuestion: nil, openIndicator: nil, updatedAt: formsNow
+            ))
+        }
+        try await repository.deleteCustomForm(formID: makeID(1))
+        try await repository.deleteCustomForm(formID: makeID(1))
+        #expect(try await repository.customForms() == [other])
+        #expect(try await repository.customFormDrafts().map(\.id) == [makeID(2)])
+    }
+
+    @Test("A form that was used, has a link or an answer is never deleted", arguments: RepositoryFlavor.allCases)
+    func keepsWhatWasSent(flavor: RepositoryFlavor) async throws {
+        let (repository, _) = try fixture.seeded(flavor)
+        try await repository.save(makeSkinForm(usedAt: formsNow))
+        let linked = CustomForm(formID: makeID(2), title: "Linked", createdAt: formsNow)
+        let answered = CustomForm(formID: makeID(3), title: "Answered", createdAt: formsNow)
+        try await repository.save(linked)
+        try await repository.save(answered)
+        try await repository.save(makeFormLink(target: .custom(formID: makeID(2), version: 1)))
+        _ = try await repository.importFormResponse(makeFormResponse(formID: makeID(3)))
+        for formID in [makeID(1), makeID(2), makeID(3)] {
+            await #expect(throws: FormTemplateError.inUse) { try await repository.deleteCustomForm(formID: formID) }
+        }
+        #expect(try await repository.customForms().count == 3)
+    }
+
     @Test("Wiping the vault removes her forms", arguments: RepositoryFlavor.allCases)
     func wipe(flavor: RepositoryFlavor) async throws {
         let (repository, _) = try fixture.seeded(flavor)

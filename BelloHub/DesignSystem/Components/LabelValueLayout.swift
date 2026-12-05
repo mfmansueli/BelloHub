@@ -24,6 +24,10 @@ struct LabelValueLayout: Layout {
     /// A fixed label column for a form row whose value is a field (`LabeledFieldRow`): side by side while the label
     /// fits it on one line, and the field takes the rest. Nil: both keep their natural width.
     var labelColumn: CGFloat?
+    /// The value under the label even where both fit: a row that stacks at every accessibility size (D139l) keeps the
+    /// same two texts when the text grows. Swapped for a stack of copies, the Dynamic Type audit read them as text that
+    /// does not scale (F2-11).
+    var alwaysStacks = false
 
     /// Whether a label and a value of these one-line widths sit side by side in `width` (nil or infinite: unlimited).
     /// Pure, so the rule is tested without a view. Widths round up: a label of 120.3 pt never gets 120.
@@ -75,7 +79,7 @@ struct LabelValueLayout: Layout {
     // MARK: - Side by side
 
     private func fits(_ naturals: [CGSize], width: CGFloat?) -> Bool {
-        Self.fitsSideBySide(
+        !alwaysStacks && Self.fitsSideBySide(
             label: naturals[0].width, value: naturals[1].width, spacing: spacing, width: width,
             labelColumn: labelColumn
         )

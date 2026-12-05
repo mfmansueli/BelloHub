@@ -9,7 +9,7 @@ You cannot play the prototype outside the design tool, so this file is the full 
 1. **One easing for nearly everything:** ease-out quint, `cubic-bezier(0.22, 1, 0.36, 1)`. Fast start, long soft landing.
 2. **One soft overshoot** `cubic-bezier(0.30, 1.25, 0.50, 1)` only for the success circle (and the switch knob, which is the system's own).
 3. **Durations 180–560 ms.** Longer only for ambient loops.
-4. Motion answers an **action** (press, open, confirm) or the **arrival** of a screen. Ambient motion is limited to the Home "next up" hero glow and the unread dot.
+4. Motion answers an **action** (press, open, confirm) or the **arrival** of a screen. Ambient motion is limited to the mist behind Home and the client's record (D164), the Home "next up" hero glow and the unread dot.
 5. **Reduce Motion** removes movement, loops and overshoot (§6). Reduce Transparency removes blur.
 6. Never animate layout-heavy lists (use opacity/offset/scale on fixed-size views). 60 fps on an iPhone 12-class device is the bar.
 
@@ -31,10 +31,10 @@ All helpers read `@Environment(\.accessibilityReduceMotion)` and the DEBUG `-uiT
 ## 3. The kit and where the prototype uses it
 
 ### 3.1 Arrival: staggered rise (`.motionArrival(index:)`, prototype `.noscroll>*`)
-Each top-level block of a screen (title, hero, cards, sections) enters with opacity 0→1 and `offsetY` 14→0 over 0.56 s, delayed `0.04 s × index` for the first nine blocks and 0.36 s for the rest. It runs **once per screen presentation** (on first appear of that navigation instance; **not** again when popping back or switching tabs). Apply via a container helper: `StaggeredStack { block block block }` that assigns indices, rather than editing every block by hand. Tab roots animate only the first time the tab is shown in a session.
+Each top-level block of a screen (title, hero, cards, sections) enters with opacity 0→1 and `offsetY` 14→0 over 0.56 s, delayed `0.04 s × index` for the first nine blocks and 0.36 s for the rest. It runs **once per screen presentation** (on first appear of that navigation instance; **not** again when popping back or switching tabs). A block that shows up after the arrival (`Motion.arrivalWindow`) is simply there. Apply via a container helper: `StaggeredStack { block block block }` that assigns indices, rather than editing every block by hand. Tab roots animate only the first time the tab is shown in a session.
 
 ### 3.2 Press response (`BelloButtonStyle`, prototype `button:active`)
-Scale to **0.97** on press (0.985 for full-width rows and list rows), animated `ease(0.24)`, released with the same curve. Also dims 2–3 %. Pair with haptics: `.sensoryFeedback(.impact(weight: .light), trigger:)` on primary actions, `.selection` on chips and segmented changes, `.success` on `SuccessSeal`, `.warning` on destructive confirms. Haptics respect the system setting automatically.
+Scale to **0.97** on press (0.985 for full-width rows and list rows), animated `ease(0.24)`, released with the same curve. Also dims 2–3 %. Rows and cards that open something use `.buttonStyle(.belloRow)` (`RowPressStyle`), never `.plain`; with Reduce Motion they dim more instead of shrinking. Pair with haptics: `.sensoryFeedback(.impact(weight: .light), trigger:)` on primary actions, `.selection` on chips and segmented changes, `.success` on `SuccessSeal`, `.warning` on destructive confirms. Haptics respect the system setting automatically.
 
 ### 3.3 Bottom action bar (`m-bar`)
 The sticky bottom action area rises last: opacity and offset 14 pt, 0.5 s, delay 0.18 s. Screens: `Account, BeforeYouStart, Camera, FormTemplates, LanguageRegion, MessageClient, NewAppointment, Permissions, RecordHistory, RecordTemplate, RecoveryKey, RunningLate, SessionPlan, SignIn, Waitlist` and the cancel/reschedule/request/export flows. Implement as `.motionBar()` on the `safeAreaInset(edge: .bottom)` content.
@@ -43,7 +43,7 @@ The sticky bottom action area rises last: opacity and offset 14 pt, 0.5 s, delay
 Use **system sheets** (they slide up with the system spring, with their own dim). Where a custom overlay is unavoidable (the in-flow confirmation sheets shown over a full-screen flow), use `fullScreenCover`/`.sheet` with `presentationBackground` and, if a manual dim is drawn, fade it 0.28 s with `.background(.regularMaterial)` instead of a 3 px blur. Prototype screens that use sheets: `Account, AddOns, Appointment, Bk-1-Page (language), Cl-7-MyData, ClientEdit, ClientProfile, Credentials, FollowUps, Help, Home, Onb-4-CustomService, Permissions, Privacy, Products, QuickReplies, RecordHistory, RecordTemplate, Tags, Team, WinBack`.
 
 ### 3.5 Switch and chips
-The system `Toggle` already animates its knob; set the track tint to `sageStrong` and animate colour changes with `ease(0.3)`. Chips transition fill and text colour with `ease(0.24)`; the selection never changes instantly. Use `.contentTransition(.interpolate)` for numerals that change (counts, durations).
+The system `Toggle` already animates its knob; set the track tint to `sageStrong` and animate colour changes with `ease(0.3)`. Chips transition fill and text colour with `ease(0.24)`; the selection never changes instantly. A segmented choice slides its thumb with `ease(0.3)` (the system's does; `SegmentGrid` matches it) and the content it swaps crossfades in place (`.motionSwap(_:)`, the record's parts). Use `.contentTransition(.interpolate)` for numerals that change (counts, durations).
 
 ### 3.6 Success seal (`m-pop` + `m-check` + ring)
 `SuccessSeal(size: 64 or 72)`: a filled circle (sage wash with sage ring, or graphite on Home-like contexts) containing a check.
@@ -57,8 +57,20 @@ Screens that show it: `Bk-10-Review, Bk-8-Confirmed, BlockTime, BookingRequest, 
 The graphite hero card carries two slow-moving glows and one sheen.
 - Glow drift: two radial gradients (rose top right, sage bottom left) that translate between (−6 %, −4 %) and (+6 %, +5 %) while scaling 1 → 1.12 over **14 s**, `easeInOut`, autoreverse, repeating.
 - Mist (added 2026-10-11 at the owner's request): on the Home "next up" card a third, fainter orange radial cloud (16 % peak) wanders on its own path (19 s across, 13 s up and down, 9 s breathing, ±28 % and ±22 % of the card). Same limits as the drift; it freezes in place when the 60 s end. The text on the card is measured where the mist and the orange glow overlap.
-- Sheen: a 34 %-wide diagonal highlight (−18° skew, white at 11 % opacity in the middle) that crosses the card **once**, 1.5 s, delay 0.55 s, when the screen first appears.
-- Limits (deliberate refinements for battery and calm): run the glow only while the card is on screen and the scene is active; stop the drift after 60 s on screen; at most one hero animates at a time; no glow with Low Power Mode or Reduce Motion (static gradient instead).
+- Sheen: a 34 %-wide diagonal highlight (−18° skew, white at 11 % opacity in the middle) that crosses the card **once**, 1.5 s, delay 0.55 s, with the same strength from edge to edge, when the screen first appears and each time Home is chosen again in the tab bar (`HeroSheen`, `tabVisits`; not when coming back from a screen of the same tab).
+- Limits (deliberate refinements for battery and calm): run the glow only while the card is on screen and the scene is active; stop the drift, where it is, after 60 s on screen (each time the screen shows again it moves for another 60 s, from where it stopped: `AmbientClock`); at most one hero animates at a time; no glow with Low Power Mode or Reduce Motion (static gradient instead).
+- On Home the hero stands on the mist of the whole screen (`MistBackdrop`, D162). The mist stands still with Reduce Motion, in Low Power Mode, in pictures and while the app is not active.
+
+### 3.7b Mist of a page (`MistBackdrop`, D164): the client record with no photo and its empty parts, Home, forms, and (D166) More, Plan, welcome, sign-in, the setup and every whole-screen empty state
+Four soft round clouds (orange, the client's two colors, teal) drift over `Palette.bg`, each on its own closed path
+(`MistDrift`): 40 s for the orange one, and 48, 56 and 52 s for the others. It rests where it is after 60 s on screen
+(`Motion.ambientLimit`), and it is still with Reduce Motion, Low Power, the app inactive, UI tests and snapshots
+(`AmbientTimeline`). In Arabic the paths are mirrored. The booking site draws the same paths in CSS (first page and done
+pages): `gen-tokens.ts` writes the keyframes, each path runs 60 s and keeps its last place; still with Reduce Motion.
+
+### 3.7c Empty state art (`EmptyArtDrift`, D161 E1): every `EmptyState`
+The shapes float there and back: the large circle in 7 s each way, the small one in 9 s, the tile in 8 s and the symbol in
+5 s, at most 10 pt and 8 degrees. The same limits as the mist.
 
 ### 3.8 Unread dot (`m-dot`)
 A 8 pt rose dot with an expanding ring (box-shadow 0 → 8 pt, opacity 0.6 → 0) every 2.5 s. Used on `Home` ("Next up" label), `Onb-1-Welcome` and the Alerts tab indicator (the system tab badge is static; the in-screen dot pulses). **Pulse budget (decided 2026-11-26, WCAG 2.2.2):** the dot carries information, so it pulses at most twice (5 s) after it appears, then rests; never with Reduce Motion, Low Power Mode or in UI tests (`UnreadPulse`, `UnreadDot`, `AccessibilityMotionTests`). The hero glow is a decorative background, not information, and keeps its 60 s limit.
@@ -121,9 +133,9 @@ still used only by the success circle.
 `.motionNumber(value, countsDown:)`: `.contentTransition(.numericText(countsDown:))` plus `.animation(ease(0.3), value:)`.
 It animates only when the value changes: the first text a view shows is never animated from zero (the arrival handles
 that) and an unchanged value stays still. Reduce Motion: `.contentTransition(.opacity)` with `easeOut(0.2)`. Used on the
-Home counters (`HomeCountRow`), the "in 1 h 20 min" countdown (counts down) and the time of the next-visit card, "x left"
+counts of Home's "To sort out" (`HomeCountRow`), the "in 1 h 20 min" countdown (counts down) and the time of the next-visit card, "x left"
 of the rest of today, the week-glance tiles (`InsightTile`) and day counts (the bar glides with `motionSettle`), the Clients
-count and the "not back" strip, the follow-up filter counts and "set aside" count, the registration counter, the import
+count and the "not back" strip, the follow-up "set aside" count, the registration counter, the import
 plan figures, the session-plan steppers, the duration of New appointment and the Continue button of the Plan screen
 (monthly to yearly). Not in the treatment flow's steps.
 
@@ -134,10 +146,12 @@ and leaves with a fade and a slide (`.opacity` combined with `.move(edge: .top)`
 never for the first list a view sees, never when the `context` changes (another day, another filter: it is another
 list), never when more than 12 identities change at once (a sync or an import), and a reorder alone only in a list of at
 most 60. Reduce Motion: a 0.2 s crossfade; UI tests: instant. VoiceOver: when rows left, a `LayoutChanged` notification
-is posted so the focus never stays on a row that is gone. Where: Home (hero, Today, rest of today, reach-out), Alerts and
+is posted so the focus never stays on a row that is gone. Where: Home (hero, the line of today, To sort out, the offer), Alerts and
 inbox cards, the follow-up queue (snooze, dismiss, mark as sent, restore), the waitlist, the calendar day (timeline and
 agenda list), the week (grid and list), and the Clients `List` (add and delete, with the list's own row animation under
 the same curve; search, filters and loads are other contexts).
+
+A line that opens in place (Home's visit to close, the notices behind "+2") grows with `motionSettle` and its new part fades in.
 
 ### 8.3 Confirmations you can feel
 `SuccessSeal` (unchanged: pop 0.62 s with the soft overshoot after 0.1 s, check drawn in 0.5 s after 0.38 s, one ring,
@@ -177,3 +191,28 @@ nothing travels across days she did not ask to see. The week strip is a pager of
 slot and a visit whose neighbour left widens (`motionSettle`). The skeleton to content swap crossfades. `DaySlide`
 and `MotionChange.Kind.slide` are gone. There is no drag-to-move gesture (moving is the Reschedule sheet). Time-of-day
 rules and business-zone logic are untouched (`docs/agent-notes/fix-reschedule-day.md`).
+
+## Added 2026-12-03 (owner, D165): the animated icon
+
+The one animation that plays by itself when the app opens: `BrandOpening` (DESIGN.md) over a cold launch, 1.95 s, once per launch, skipped by a touch, never after a return from the background. Reduce Motion: the still icon and its name for 0.5 s, then a fade. UI tests skip it (`-uiOpening` turns it on). It never waits on the network: it leaves when it ended and the saved session was read.
+
+## Added 2026-12-04 (D163): registering a visit, the saved screen, the visit
+
+Nothing new in the kit: every change is a `MotionChange` read through `MotionPolicy`.
+
+| Where | Motion | Reduce Motion |
+|---|---|---|
+| A row of the line opens and closes; More fields; the folded recap | `.rows`, `MotionChange.rowTransition` | It is simply open |
+| The page goes to the open field, or to what is missing | `.settle` | It jumps there |
+| Previous and Next on the writing page | `.motionSwap` | At once |
+| The floating bar (`FloatingDock`) | `.motionBar()` | It is simply there |
+| The mist of the form, dictation, saved, visit and reaction | `MistBackdrop`, the limits of 3.7 | Stands still |
+
+## Added 2026-12-04 (D163, delivery 2): the forms
+
+| Where | Motion | Reduce Motion |
+|---|---|---|
+| A question is added, moved or deleted in the builder | `.motionRows`, `.motionRow()` | Fades |
+| A check in the test, the score ring | `.fade`, `.number` | At once |
+| The seal at the end of the test | `SuccessSeal`, as on Saved | Stands still |
+| The floating bars and the mist of every forms page | `.motionBar()`, the limits of 3.7 | Stand still |

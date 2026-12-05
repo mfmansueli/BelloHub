@@ -5,14 +5,16 @@
 
 import SwiftUI
 
-/// The three fields the new-client sheet and the edit screen share: name, WhatsApp number and email. A problem shows
-/// next to its field after the first tap on Save, and the number's problem is the normalizer's own (too short, not a
-/// number of this country). When another client already has the number, the form says so and offers to open her.
+/// The fields the new-client sheet and the edit screen share: name, WhatsApp number and email, the last two with their
+/// confirmation. A problem shows next to its field after the first tap on Save, and the first one takes the focus
+/// (`revealsFirstIssue`). When another client already has the number, the form says so and offers to open her.
 struct ClientFormFields: View {
     @Bindable var viewModel: ClientFormViewModel
     /// `newClient` or `clientEdit`: the first part of every identifier.
     let idPrefix: String
     let onOpenExisting: (UUID) -> Void
+
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -23,19 +25,20 @@ struct ClientFormFields: View {
             )
             .textContentType(.name)
             .textInputAutocapitalization(.words)
-            BelloTextField(
-                title: "clientForm.phone", text: $viewModel.draft.phone, prompt: "clientForm.phone.prompt",
-                errorMessage: phoneErrorMessage, identifier: "\(idPrefix).phoneField"
+            .revealed(as: .name, by: viewModel)
+            PhoneNumberField(
+                title: "clientForm.phone",
+                value: Binding(get: { viewModel.draft.phone }, set: viewModel.setPhone),
+                editor: viewModel.rules.editor, error: phoneError, identifier: "\(idPrefix).phoneField"
             )
-            .keyboardType(.phonePad)
-            .textContentType(.telephoneNumber)
-            BelloTextField(
-                title: "clientForm.confirmPhone", text: $viewModel.draft.confirmPhone,
-                prompt: "clientForm.confirmPhone.prompt",
-                errorMessage: confirmPhoneErrorMessage, identifier: "\(idPrefix).confirmPhoneField"
+            .revealed(as: .phone, by: viewModel)
+            PhoneConfirmationField(
+                title: "clientForm.confirmPhone", phone: viewModel.draft.phone,
+                value: $viewModel.draft.confirmPhone, editor: viewModel.rules.editor,
+                prompt: "clientForm.confirmPhone.prompt", error: confirmPhoneError,
+                identifier: "\(idPrefix).confirmPhoneField"
             )
-            .keyboardType(.phonePad)
-            .textContentType(.telephoneNumber)
+            .revealed(as: .confirmPhone, by: viewModel)
             if let existing = viewModel.duplicateNotice {
                 duplicateNotice(existing)
             }
@@ -48,6 +51,7 @@ struct ClientFormFields: View {
             .textContentType(.emailAddress)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
+            .revealed(as: .email, by: viewModel)
             BelloTextField(
                 title: "clientForm.confirmEmail", text: $viewModel.draft.confirmEmail,
                 prompt: "clientForm.confirmEmail.prompt",
@@ -58,18 +62,19 @@ struct ClientFormFields: View {
             .textContentType(.emailAddress)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
+            .revealed(as: .confirmEmail, by: viewModel)
         }
     }
 
-    private var phoneErrorMessage: LocalizedStringKey? {
+    private var phoneError: LocalizedStringResource? {
         if viewModel.phoneMissing { return "clientForm.phone.missing" }
-        if let failure = viewModel.phoneFailure { return Self.message(for: failure) }
-        return nil
+        return PhoneFailureText.resource(
+            viewModel.phoneFailure, country: viewModel.draft.phone.country, locale: locale
+        )
     }
 
-    private var confirmPhoneErrorMessage: LocalizedStringKey? {
-        if viewModel.phoneMismatch { return "clientForm.phone.mismatch" }
-        return nil
+    private var confirmPhoneError: LocalizedStringResource? {
+        viewModel.phoneMismatch ? "clientForm.phone.mismatch" : nil
     }
 
     private var emailErrorMessage: LocalizedStringKey? {
@@ -90,13 +95,5 @@ struct ClientFormFields: View {
                 .accessibilityIdentifier("\(idPrefix).openExistingButton")
         }
         .accessibilityIdentifier("\(idPrefix).duplicateNotice")
-    }
-
-    /// The same two sentences the sign-in screen uses for a phone number that cannot be right.
-    private static func message(for failure: PhoneNormalizer.Failure) -> LocalizedStringKey {
-        switch failure {
-        case .empty, .tooShort: "onb.signIn.error.phoneShort"
-        case .tooLong, .implausibleLength: "onb.signIn.error.phone"
-        }
     }
 }

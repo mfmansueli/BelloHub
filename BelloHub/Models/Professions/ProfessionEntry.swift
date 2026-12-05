@@ -10,7 +10,8 @@ struct ProfessionEntry: Identifiable, Hashable, Codable, Sendable {
     let name: String
     /// "estheticians", lowercase, for sentences such as "Suggested for estheticians".
     let plural: String
-    let services: [SuggestedService]
+    /// The category a suggested service of this profession starts with ("Facial").
+    let serviceCategory: String
     let tags: [SuggestedTag]
     let fields: [SuggestedField]
     /// Intake items that start switched on for this profession.

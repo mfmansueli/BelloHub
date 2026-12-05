@@ -37,6 +37,24 @@ struct SnapshotLayoutCheckTests {
         #expect(SnapshotLayoutCheck.defects(texts: texts, contentSize: box.size, width: 335).isEmpty)
     }
 
+    @Test("The hidden words that measure a label are no overlap; another text over the label still is")
+    func measuredWords() {
+        let label = SnapshotText(
+            index: 0, string: "Maximiliane Schwarz",
+            lines: [CGRect(x: 0, y: 0, width: 90, height: 20), CGRect(x: 0, y: 20, width: 60, height: 20)],
+            isTruncated: false, brokenWords: []
+        )
+        let texts = [
+            label, makeText(1, "Maximiliane", CGRect(x: 0, y: 0, width: 90, height: 20)),
+            makeText(2, "Schwarz", CGRect(x: 0, y: 0, width: 60, height: 20))
+        ]
+        let size = CGSize(width: 100, height: 40)
+        #expect(SnapshotLayoutCheck.defects(texts: texts, contentSize: size, width: 335).isEmpty)
+        let badge = makeText(3, "New", CGRect(x: 0, y: 25, width: 40, height: 16))
+        let defects = SnapshotLayoutCheck.defects(texts: texts + [badge], contentSize: size, width: 335)
+        #expect(defects.map(\.kind) == [.overlap("“New”")])
+    }
+
     @Test("Cut texts, split words and texts past an edge are each a defect")
     func perText() {
         let broken = [
@@ -53,6 +71,42 @@ struct SnapshotLayoutCheckTests {
         let tags = SnapshotLayoutCheck.defects(texts: texts, contentSize: CGSize(width: 335, height: 50), width: 335)
             .map(\.kind.tag)
         #expect(tags == ["truncated", "brokenWord", "wordTooLong", "outsideWidth"])
+    }
+
+    /// The numbers of a drawn Arabic line of 250 pt that wraps after a space of 6 pt.
+    @Test("A wrapped right-to-left line is as wide as its words, without the space at its break")
+    func wrappedRightToLeft() {
+        let line = CGRect(x: 56.7, y: 0, width: 199.4, height: 33)
+        let runs = [CGRect(x: 50.6, y: 0, width: 6.1, height: 33), CGRect(x: 56.7, y: 0, width: 193.3, height: 30)]
+        let box = SnapshotText.wordsBox(line: line, runs: runs)
+        #expect(abs(box.minX - 56.7) < 0.01 && abs(box.maxX - 250) < 0.01)
+        #expect(box.height == 33, "a lower run never makes the line lower")
+        #expect(tags(box, width: 250).isEmpty)
+        #expect(tags(line, width: 250) == ["outsideWidth"], "the box as SwiftUI measures it")
+    }
+
+    @Test("Words that hang out of a right-to-left line are still a defect, on either side")
+    func realOverhang() {
+        let line = CGRect(x: 60, y: 0, width: 206, height: 33)
+        let past = SnapshotText.wordsBox(line: line, runs: [CGRect(x: 54, y: 0, width: 206, height: 33)])
+        #expect(past.maxX == 260)
+        #expect(tags(past, width: 250) == ["outsideWidth"])
+        let before = SnapshotText.wordsBox(
+            line: CGRect(x: -10, y: 0, width: 266, height: 33), runs: [CGRect(x: -16, y: 0, width: 266, height: 33)]
+        )
+        #expect(tags(before, width: 250) == ["outsideWidth"])
+    }
+
+    @Test("A line with no run keeps its own box")
+    func noRuns() {
+        let line = CGRect(x: 0, y: 4, width: 40, height: 20)
+        #expect(SnapshotText.wordsBox(line: line, runs: []) == line)
+    }
+
+    private func tags(_ box: CGRect, width: CGFloat) -> [String] {
+        SnapshotLayoutCheck.defects(
+            texts: [makeText(0, "Text", box)], contentSize: CGSize(width: width, height: 33), width: width
+        ).map(\.kind.tag)
     }
 
     @Test("A component wider than its width is a defect; an empty text is not checked")

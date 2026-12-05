@@ -6,8 +6,8 @@
 import XCTest
 
 extension XCUIApplication {
-    /// Launches on the Health and consents screen of the seeded client Ana Costa (`-uiSeed clientWithHealth`,
-    /// `-uiRoute health`), who has no health form yet.
+    /// Launches on the Documents of the seeded client Ana Costa (`-uiSeed clientWithHealth`, `-uiRoute health`), where
+    /// her papers live since the "Health and consents" folder went (D173). She has no paper yet.
     @MainActor
     static func launchedOnHealth(
         locale: String? = nil, largestText: Bool = false, extraArguments: [String] = []
@@ -16,6 +16,18 @@ extension XCUIApplication {
             locale: locale, largestText: largestText,
             arguments: ["-uiSeed", "clientWithHealth", "-uiRoute", "health"] + extraArguments
         )
+    }
+
+    /// Taps Add on Documents and then one of its choices (`clientRecord.documents.addConsent`, `.recordPatchTest`,
+    /// `.sendForm`). Add is the empty state's button while nothing is kept, then the one in the Kept title.
+    @MainActor
+    func addDocument(_ choice: String, file: StaticString = #filePath, line: UInt = #line) {
+        let add = buttons["clientRecord.documents.add"].firstMatch
+        let found = add.waitToExist(timeout: 15) || scrollUntilExists(add)
+        XCTAssertTrue(found, "no Add on Documents", file: file, line: line)
+        scrollUntilHittable(add)
+        add.tap()
+        tapButton(choice, file: file, line: line)
     }
 
     /// Launches on the form settings (6.14) of the seeded professional.
@@ -166,9 +178,10 @@ extension XCUIApplication {
         guard screen.height > 0 else { return }
         let bar = [
             "healthForm.saveButton", "patch.saveButton", "consent.saveButton", "formTemplates.saveButton",
-            "treatmentFlow.form.saveButton",
+            "visitForm.nextField", "treatmentFlow.form.saveButton",
             "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton",
-            "photoPost.shareButton"
+            "photoPost.shareButton", "treatmentFlow.saved.doneButton", "visitDetail.continueButton",
+            "formReview.finish"
         ].map { buttons[$0] }
             .first { $0.exists }
         // The floating tab bar covers the page too: a grid cell under it was a tap on Alerts (hi at AX5).
@@ -177,11 +190,22 @@ extension XCUIApplication {
         let limit = min(bar?.frame.minY ?? screen.height, tabTop) - screen.height * 0.06
         // The drag starts above the bar (a drag that starts on it scrolls nothing), whatever the bar's height: at AX5
         // in German the incident's bar, with its hint, rises above the middle of the screen.
-        let startY = max(0.25, min(0.55, limit / screen.height))
+        var startY = max(0.25, min(0.55, limit / screen.height))
+        var aim = screen.height * 0.35
+        var last: CGRect?
         for _ in 0..<16 {
             let frame = part(element.frame)
             if frame.maxY <= limit && frame.minY >= screen.height * 0.1 { return }
-            let move = max(-screen.height * 0.35, min(screen.height * 0.35, frame.midY - screen.height * 0.35))
+            // A sheet's pinned header grows with the text: at AX5 in Portuguese and German the consent sheet's title
+            // and subtitle reach below the middle of the screen, and a drag that starts on them scrolls nothing. When a
+            // drag moved nothing, the next ones start just above the bar, in the strip of content left between the two,
+            // and bring the element down to that strip too: higher up, the header would cover it and take the tap.
+            if frame == last {
+                startY = max(startY, limit / screen.height)
+                aim = max(aim, limit - frame.height / 2 - screen.height * 0.02)
+            }
+            last = frame
+            let move = max(-screen.height * 0.35, min(screen.height * 0.35, frame.midY - aim))
             let fraction = min(move / screen.height, startY - 0.1)
             // A drag that starts on a multi-line text field scrolls the field, not the sheet (the consent sheet at AX5
             // in German), so then it starts in the margin beside the fields.

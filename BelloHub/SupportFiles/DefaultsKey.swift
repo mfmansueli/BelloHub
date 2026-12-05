@@ -53,6 +53,12 @@ enum DefaultsKey {
     /// The `AppleLanguages` value the app itself last wrote, so a change made later in iOS Settings is recognized
     /// (`InterfaceLanguage.reconciled`).
     static let interfaceAppleLanguagesWritten = "interface.appleLanguagesWritten"
+    /// The page behind the screens she chose in Appearance (`BackgroundChoice` raw value, D174). A device setting, read
+    /// before the vault opens (welcome, lock), so it stays when the account goes. Absent means the mist.
+    static let appearanceBackground = "appearance.background"
+    /// Light, dark or the iPhone's own setting, as she chose in Appearance (`LightDarkChoice` raw value, D174). A
+    /// device setting, like the background. Absent means the iPhone's.
+    static let appearanceLightDark = "appearance.lightDark"
 
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
@@ -65,7 +71,7 @@ enum DefaultsKey {
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).
     static let prefixesClearedOnAccountDeletion = [
-        onboardingProgress, followUpDecisions, visitClosings, timeZoneNoticeKept
+        onboardingProgress, followUpDecisions, visitClosings, timeZoneNoticeKept, sendQueueState
     ]
     /// The server already deleted this account (`"<userID>|<outcome>"`, `AccountService`): a retry after a wipe that
     /// failed or an app killed mid-way goes straight to the wipe instead of asking a server that no longer knows her.
@@ -92,6 +98,10 @@ enum DefaultsKey {
     static let followUpDecisions = "followUps.decisions"
     /// Prefix of the per-user visits being closed in steps (`VisitClosing`, JSON): `<prefix>.<userID>`.
     static let visitClosings = "followUps.visitClosings"
+    /// Prefix of the per-user state of the send queue (`SendQueueService.Stored`, JSON: decisions by occurrence, the
+    /// channel she used last per client, the kinds she never sends a client; ids, dates and flags only, D176):
+    /// `<prefix>.<userID>`.
+    static let sendQueueState = "sendQueue.state"
     /// Prefix of the per-user FCM token the server knows (`PushService`): `<prefix>.<userID>`.
     static let pushRegisteredToken = "push.registeredToken"
     /// Prefix of the per-user pair of zones (business and iPhone) she chose to keep when the time-zone notice asked

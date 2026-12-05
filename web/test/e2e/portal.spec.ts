@@ -84,8 +84,8 @@ test.describe('the client portal (Cl-2) and rebooking (Cl-3)', () => {
   // API.md 5.13: the portal does not say beforehand whether a pause or an approval applies; the server's answer does.
   test('when the professional confirms new bookings, the answer is a request and the page says so kindly', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
-    await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', phone: '+5511987654321' });
-    const portalToken = await mock.seedPortal(slug, 'Ana', '+5511987654321', 'approval');
+    await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', phone: '+5511912345678' });
+    const portalToken = await mock.seedPortal(slug, 'Ana', '+5511912345678', 'approval');
     await open(page, `/p/${portalToken}/rebook`);
     const slots = page.locator('[data-testid^="slot-"]');
     await expect(slots.first()).toBeVisible();
@@ -96,7 +96,7 @@ test.describe('the client portal (Cl-2) and rebooking (Cl-3)', () => {
   });
 
   test('when online booking is paused for this client, the answer is a pause and a way to message', async ({ page, mock, slugFor }) => {
-    const portalToken = await mock.seedPortal(slugFor('maria'), 'Ana', '+5511987654321', 'paused');
+    const portalToken = await mock.seedPortal(slugFor('maria'), 'Ana', '+5511912345678', 'paused');
     await open(page, `/p/${portalToken}/rebook`);
     const slots = page.locator('[data-testid^="slot-"]');
     await expect(slots.first()).toBeVisible();

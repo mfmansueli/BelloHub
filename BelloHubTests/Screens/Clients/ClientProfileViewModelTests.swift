@@ -52,8 +52,18 @@ struct ClientProfileViewModelTests {
 
         model.showNewFirst()
         #expect(model.section == .history && model.timelineFilter == .all && model.showsNewFirst)
+        #expect(model.newFirstRequests == 1)
         model.chooseFilter(.checkins)
         #expect(model.timelineFilter == .checkins && !model.showsNewFirst)
+        model.showNewFirst()
+        #expect(model.newFirstRequests == 2, "asking again scrolls again")
+    }
+
+    @Test("A change in History opens About with its field marked (7G)")
+    func opensAboutFromAChange() async throws {
+        let model = makeModel(try await ClientsWorld.make(), client: makeListedClient(name: "Ana Costa"))
+        model.showAbout(fieldKey: "routine")
+        #expect(model.section == .info && model.highlightedField == "routine")
     }
 
     @Test("A client field answer is kept on the client, and an emptied one is removed (D128)")
@@ -67,15 +77,53 @@ struct ClientProfileViewModelTests {
         #expect(await loaded(model))
 
         let entry = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Oily")
-        await model.saveFieldAsync(entry)
+        #expect(await model.saveField(entry))
         #expect(await Wait.untilMain { model.snapshot?.client.fieldEntries?.first?.value == "Oily" })
         #expect(try await world.repository.client(id: ana.id)?.fieldEntries?.map(\.key) == ["skin"])
 
         var emptied = entry
         emptied.value = " "
-        await model.saveFieldAsync(emptied)
+        #expect(await model.saveField(emptied))
         #expect(await Wait.untilMain { model.snapshot?.client.fieldEntries?.isEmpty == true })
-        #expect(!model.fieldSaveFailed)
+    }
+
+    @Test("An answer the vault cannot keep says so to the sheet, which stays open, and shows no toast (14K)")
+    func unsavedAnswerIsToldToTheSheet() async {
+        let world = ClientsWorld.unavailable()
+        let model = ClientProfileViewModel(clientID: UUID(), vault: world.vault, profile: world.profile)
+        let probe = SettingsToastProbe()
+        let entry = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Oily")
+        #expect(await !model.saveField(entry, toasts: probe.service))
+        #expect(probe.current == nil)
+    }
+
+    @Test("A kept answer is said without the client's name, and an emptied one says it was removed")
+    func savedAnswerToasts() async throws {
+        let world = try await ClientsWorld.make()
+        let ana = makeListedClient(name: "Ana Costa")
+        try await world.repository.save(ana)
+        let model = makeModel(world, client: ana)
+        let probe = SettingsToastProbe()
+        var entry = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Oily")
+        #expect(await model.saveField(entry, toasts: probe.service))
+        #expect(probe.message == ClientRecordToast.saved.message)
+        #expect(!ClientRecordToast.allCases.contains { $0.message.contains("Ana") })
+        entry.value = ""
+        #expect(await model.saveField(entry, toasts: probe.service))
+        #expect(probe.message == ClientRecordToast.removed.message)
+    }
+
+    @Test("An answer never writes back an older copy of the client another screen changed meanwhile")
+    func answerKeepsOtherChanges() async throws {
+        let world = try await ClientsWorld.make()
+        var ana = makeListedClient(name: "Ana Costa")
+        try await world.repository.save(ana)
+        let model = makeModel(world, client: ana)
+        ana.allergies = ["Latex"]
+        try await world.repository.save(ana)
+        let entry = RecordFieldEntry(key: "skin", name: "Skin type", kind: .text, value: "Oily")
+        #expect(await model.saveField(entry))
+        #expect(try await world.repository.client(id: ana.id)?.allergies == ["Latex"])
     }
 
     @Test("An edit shows at once: the profile follows the client record")

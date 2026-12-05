@@ -18,30 +18,30 @@ struct FormsWordingTests {
         ])
     }
 
-    @Test("A form's summary counts its questions and says whether it adds up points")
+    @Test("A form's summary counts its questions and says when it adds up points")
     func formSummary() {
         #expect(FormsWording.formSummary(makeSkinForm(), locale: english) == "5 questions · with points")
         var plain = makeSkinForm()
         plain.scoresPoints = false
         plain.questions = Array(plain.questions.prefix(1))
-        #expect(FormsWording.formSummary(plain, locale: english) == "1 question · no points")
+        #expect(FormsWording.formSummary(plain, locale: english) == "1 question")
     }
 
-    @Test("A question's line names its type, whether it is required and what it adds to")
+    @Test("A question's line names its type, that it is required and what it adds to")
     func questionSummary() throws {
         let form = makeSkinForm()
         let first = try #require(form.questions.first)
-        #expect(FormsWording.questionSummary(first, in: form, locale: english) == "One choice · Required · adds points")
+        #expect(FormsWording.questionSummary(first, in: form, locale: english) == "One choice · required · with points")
         let text = try #require(form.question(makeID(40)))
-        #expect(FormsWording.questionSummary(text, in: form, locale: english) == "Free text · Optional")
+        #expect(FormsWording.questionSummary(text, in: form, locale: english) == "Free text")
         let both = twoIndicators()
         #expect(
             FormsWording.questionSummary(first, in: both, locale: english)
-                == "One choice · Required · adds to Total and Hydration"
+                == "One choice · required · adds to Total and Hydration"
         )
         var off = form
         off.scoresPoints = false
-        #expect(FormsWording.questionSummary(first, in: off, locale: english) == "One choice · Required")
+        #expect(FormsWording.questionSummary(first, in: off, locale: english) == "One choice · required")
     }
 
     @Test("Range headers show where each range starts and ends; the last is or more")
@@ -52,11 +52,25 @@ struct FormsWordingTests {
         #expect(FormsWording.rangeBounds(at: 3, in: ranges) == nil)
     }
 
-    @Test("An indicator's line lists its ranges and the most the answers can reach")
+    @Test("The comparison row says when only part of the questions is compared")
+    func partialComparison() throws {
+        func summary(_ form: CustomForm, version: Int) throws -> String {
+            let comparison = try #require(FormReviewContent.make(
+                response: makeAnswer(reviewedAnswers, version: version), form: form,
+                previous: (makeAnswer(earlierAnswers), makeSkinForm()), words: reviewWords
+            ).comparison)
+            return FormsWording.comparisonSummary(comparison, locale: english)
+        }
+        let words = LocalizedStringResource("formReview.compare.partialRow").resolved(in: english)
+        #expect(try summary(makeSkinFormV2(), version: 2).hasSuffix(" · \(words)"))
+        #expect(try !summary(makeSkinForm(), version: 1).contains(words))
+    }
+
+    @Test("An indicator's line says what the answers can reach and how many ranges it has")
     func indicatorSummary() throws {
         let form = makeSkinForm()
         let total = try #require(form.indicators.first)
-        #expect(FormsWording.indicatorSummary(total, in: form, locale: english) == "R1 · R2 · R3 · up to 8 pts")
+        #expect(FormsWording.indicatorSummary(total, in: form, locale: english) == "From 0 to 8 · 3 ranges")
         #expect(FormsWording.rangeName(FormRange(start: 4), at: 1, locale: english) == "Range 2")
     }
 

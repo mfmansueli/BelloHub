@@ -17,7 +17,7 @@ import { forgetPublicPage, loadPublicPage } from '../../app/pageData';
 import { navigate, slugRoute } from '../../app/router';
 import type { BookingEvent, BookingState } from '../../app/booking/machine';
 import type { LocaleId } from '../../lib/locales';
-import { normalizePhone, phoneRegion } from '../../lib/phone';
+import { isCanonicalPhone } from '../../lib/phone/shape';
 import { forgetDeviceLocally, rememberDevice } from '../../lib/trustedDevice';
 import { EMPTY_FIRST_VISIT } from '../../app/booking/machine';
 import { keepResult } from '../../app/booking/recall';
@@ -36,8 +36,8 @@ export function buildCreateRequest(
 ): CreateBookingRequest | null {
   const { draft } = state;
   if (draft.serviceId === null || draft.startsAt === null || proof === null) return null;
-  const phone = normalizePhone(draft.phoneInput, phoneRegion(draft.phoneCountry));
-  if (!phone.ok) return null;
+  // Bk-5 checked it; the text is not read again here, so what is sent is what she confirmed.
+  if (draft.phoneE164 === null || !isCanonicalPhone(draft.phoneE164)) return null;
   const email = draft.email.trim();
   const note = answers.note.trim().slice(0, NOTE_MAX_LENGTH);
   return {
@@ -47,7 +47,7 @@ export function buildCreateRequest(
     // Guests are a count: the server stores no guest names (API.md 5.8). The page never asks for names (D48).
     guests: draft.guests,
     startsAt: draft.startsAt,
-    client: { name: draft.name.trim(), phone: phone.e164, ...(email === '' ? {} : { email }), locale },
+    client: { name: draft.name.trim(), phone: draft.phoneE164, ...(email === '' ? {} : { email }), locale },
     ...(note === '' ? {} : { note }),
     // D116: only "At your home" on a `both` page travels; no address ever does.
     ...atClientHomeField(profile, draft.atClientHome),

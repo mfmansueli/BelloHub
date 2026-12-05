@@ -50,7 +50,7 @@ struct VisitBlock: View {
             ))
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.belloRow)
         .accessibilityLabel(
             Text(verbatim: text.accessibilityLabel(
                 withAttentionFor: appointment, clientName: clientName, reminder: reminder
@@ -71,7 +71,7 @@ struct VisitBlock: View {
 
     /// The amber mark of a visit that needs her: the appointment says what and offers the step.
     private var badge: some View {
-        Image(systemName: "exclamationmark.circle.fill")
+        Image(icon: .attention)
             .iconFont(density == .full ? 15 : 10, weight: .semibold)
             .foregroundStyle(Palette.amberText)
             .padding(density == .full ? Spacing.xs : 1)

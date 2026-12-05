@@ -22,7 +22,7 @@ struct OnboardingToastTests {
     ) -> OnboardingViewModel {
         let vault = VaultService(repository: vaultAvailable ? InMemoryClientRecordRepository() : nil)
         return OnboardingViewModel(
-            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(),
+            draft: makeDraft(professions: [], name: "Maria"), catalog: makeSetupCatalog(),
             profile: ProfileService(vault: vault),
             now: { TestClock.now }, toasts: toasts.service,
             onBookingSetupNotSaved: { calls.bookingSetupNotSaved += 1 }, onFinished: { calls.finished += 1 }
@@ -42,7 +42,6 @@ struct OnboardingToastTests {
         let model = makeModel(toasts: toasts)
         model.toggle(.esthetician)
         model.toggle(.hair)
-        model.toggleService("hair.cut")
         #expect(toasts.current == nil, "turning a profession on is shown by the card itself")
         let before = model.draft
         #expect(before.selectedServiceKeys.contains("hair.cut"))
@@ -58,12 +57,12 @@ struct OnboardingToastTests {
     }
 
     @Test("E07: a profession with no service picked says nothing when turned off")
-    func professionOffWithoutDroppedPicks() {
+    func professionOffWithoutDroppedPicks() throws {
         let toasts = ToastRig()
         let model = makeModel(toasts: toasts)
         model.toggle(.esthetician)
         model.toggle(.hair)
-        // Nothing of hair's is picked: the first service stays esthetician's.
+        model.toggleService(try #require(model.serviceList.row(.suggestion("hair.cut"))))
         #expect(!model.draft.selectedServiceKeys.contains("hair.cut"))
 
         model.toggle(.hair)
@@ -76,13 +75,33 @@ struct OnboardingToastTests {
         let model = makeModel(toasts: toasts)
         model.toggle(.esthetician)
         model.toggle(.hair)
-        model.toggleService("hair.cut")
         model.toggle(.hair)
         model.setBusinessName("Studio M")
 
         toasts.service.performAction()
         #expect(model.draft.professions.contains(.hair))
         #expect(model.draft.selectedServiceKeys.contains("hair.cut"))
+        #expect(model.draft.businessName == "Studio M")
+    }
+
+    @Test("E07: an edit she had switched off goes with its profession, so it is said too, and Undo brings it back")
+    func professionOffTakesAnEdit() throws {
+        let toasts = ToastRig()
+        let model = makeModel(toasts: toasts)
+        model.toggle(.esthetician)
+        model.toggle(.hair)
+        let row = try #require(model.serviceList.row(.suggestion("hair.cut")))
+        var edited = row.service
+        edited.priceAmount = 90
+        #expect(model.saveService(edited, for: row))
+        model.toggleService(try #require(model.serviceList.row(.suggestion("hair.cut"))))
+
+        model.toggle(.hair)
+        #expect(model.draft.edits.isEmpty && toasts.action == .undo)
+        model.setBusinessName("Studio M")
+        toasts.service.performAction()
+        let back = try #require(model.serviceList.row(.suggestion("hair.cut")))
+        #expect(back.service.priceAmount == 90 && !back.isChosen, "as she left it, not as it starts")
         #expect(model.draft.businessName == "Studio M")
     }
 
@@ -95,12 +114,71 @@ struct OnboardingToastTests {
         #expect(model.addCustomService(first))
         #expect(model.addCustomService(second))
 
-        model.removeCustomService(id: first.id)
+        let row = try #require(model.serviceList.row(.own(first.id)))
+        model.removeService(row)
         #expect(model.draft.customServices.map(\.id) == [second.id])
         #expect(toasts.message == OnboardingFeedback.serviceRemoved.text && toasts.action == .undo)
 
         toasts.service.performAction()
-        #expect(model.draft.customServices.map(\.id) == [first.id, second.id])
+        #expect(model.draft.customServices.map(\.id) == [second.id, first.id])
+        #expect(toasts.announcer.lines.last == OnboardingFeedback.putBack.text)
+    }
+
+    @Test("Another country's list is said once, on the Services step, and only when she had seen a list before")
+    func countryChanged() throws {
+        let toasts = ToastRig()
+        let model = makeModel(toasts: toasts)
+        let regions = try RegionCatalog.loadBundled()
+        model.toggle(.esthetician)
+        model.setRegion(try #require(regions.preset(for: "PT")))
+        model.servicesShown()
+        #expect(toasts.current == nil, "the first list is nothing new")
+
+        model.setRegion(try #require(regions.preset(for: "ES")))
+        #expect(toasts.current == nil, "the step says it, where the list is")
+        model.servicesShown()
+        #expect(toasts.message == OnboardingFeedback.suggestionsUpdated.text)
+        #expect(toasts.kind == .done)
+
+        toasts.service.dismiss()
+        model.servicesShown()
+        #expect(toasts.current == nil)
+    }
+
+    @Test("When some of her picks do not exist in the new country, the line on the step says it and no toast does")
+    func countryChangedWithDroppedPicks() throws {
+        let toasts = ToastRig()
+        let model = makeModel(toasts: toasts)
+        let regions = try RegionCatalog.loadBundled()
+        model.toggle(.esthetician)
+        model.toggleService(try #require(model.serviceList.row(.suggestion("est.peel"))))
+        model.servicesShown()
+
+        model.setRegion(try #require(regions.preset(for: "ES")))
+        model.servicesShown()
+        #expect(model.draft.droppedServiceNames == ["Chemical Peel", "Consultation"])
+        #expect(toasts.current == nil)
+    }
+
+    @Test("Prices lost to another currency are said once, on the Services step")
+    func countryChangedWithoutPrices() throws {
+        let toasts = ToastRig()
+        let model = makeModel(toasts: toasts)
+        let regions = try RegionCatalog.loadBundled()
+        model.toggle(.esthetician)
+        model.setRegion(try #require(regions.preset(for: "PT")))
+        model.servicesShown()
+        var priced = makeService()
+        priced.priceAmount = 100
+        #expect(model.addCustomService(priced))
+
+        model.setRegion(try #require(regions.preset(for: "BR")))
+        model.servicesShown()
+        #expect(toasts.message == OnboardingFeedback.suggestionsUpdatedWithoutPrices.text)
+        #expect(model.draft.clearedPrices == nil)
+        toasts.service.dismiss()
+        model.servicesShown()
+        #expect(toasts.current == nil)
     }
 
     @Test("E09: a service the rules refuse is not added and the toast says so")

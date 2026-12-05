@@ -79,7 +79,7 @@ struct RunningLateContentView: View {
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("runningLate.form")
-        .safeAreaInset(edge: .bottom) { doneButton }
+        .safeAreaInset(edge: .bottom) { doneButton.motionBar() }
     }
 
     private var delay: some View {
@@ -102,7 +102,7 @@ struct RunningLateContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("runningLate.who").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 .accessibilityAddTraits(.isHeader)
-            ListCard(dividerInset: Spacing.md) {
+            ListCard(dividerInset: PersonRowMetrics.dividerInset) {
                 ForEach(viewModel.recipients) { recipient in row(recipient) }
             }
         }
@@ -112,9 +112,7 @@ struct RunningLateContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let isOpened = viewModel.opened.contains(recipient.id)
         // Tell and Reschedule under the name, never in a column beside it (ROW-1).
-        return ListRowContent(title: Text(verbatim: recipient.client.name)) {
-            PhotoAvatar(name: recipient.client.name, ownerID: recipient.client.id, size: 44)
-        } details: {
+        return PersonRow(name: recipient.client.name, person: .client(recipient.client.id)) {
             Text(
                 spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
                 locale: locale
@@ -124,7 +122,6 @@ struct RunningLateContentView: View {
             if viewModel.showsLongWaitHint { rescheduleButton(recipient) }
         }
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("runningLate.row.\(recipient.id.uuidString)")
     }

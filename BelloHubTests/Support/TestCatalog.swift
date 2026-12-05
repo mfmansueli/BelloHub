@@ -6,19 +6,12 @@
 @testable import BelloHub
 import Foundation
 
-/// A small profession catalog written inline, so tests do not depend on the shipped files. The "shared" service
-/// appears under two professions with the same key, to test that choosing both lists it once.
+/// A small profession catalog written inline, so tests do not depend on the shipped files. Its services are in
+/// `makeServiceCatalog`.
 func makeCatalog() -> ProfessionCatalog {
     let json = """
     {"localization": "en", "status": "needs_review", "professions": [
-      {"id": "esthetician", "name": "Esthetician", "plural": "estheticians",
-       "services": [
-         {"key": "est.glow", "name": "Glow Facial", "category": "Facial", "minutes": 60, "followUpWeeks": 4,
-          "selected": true, "photos": true},
-         {"key": "est.peel", "name": "Chemical Peel", "category": "Facial", "minutes": 45, "followUpWeeks": null,
-          "selected": false, "photos": false},
-         {"key": "shared.consult", "name": "Consultation", "category": "General", "minutes": 30,
-          "followUpWeeks": null, "selected": true, "photos": false}],
+      {"id": "esthetician", "name": "Esthetician", "plural": "estheticians", "serviceCategory": "Facial",
        "tags": [
          {"key": "est.vip", "name": "VIP", "color": "rose", "selected": false},
          {"key": "est.sensitive", "name": "Sensitive Skin", "color": "sage", "selected": true}],
@@ -26,18 +19,11 @@ func makeCatalog() -> ProfessionCatalog {
          {"key": "est.skin", "name": "Skin condition", "on": true},
          {"key": "est.technique", "name": "Technique", "on": false}],
        "intake": ["healthHistory", "consentForm"]},
-      {"id": "hair", "name": "Hair stylist", "plural": "hair stylists",
-       "services": [
-         {"key": "hair.cut", "name": "Haircut", "category": "Hair", "minutes": 45, "followUpWeeks": 6,
-          "selected": true, "photos": false},
-         {"key": "shared.consult", "name": "Consultation", "category": "General", "minutes": 30,
-          "followUpWeeks": null, "selected": true, "photos": false}],
+      {"id": "hair", "name": "Hair stylist", "plural": "hair stylists", "serviceCategory": "Hair",
        "tags": [{"key": "hair.blonde", "name": "Blonde", "color": "sand", "selected": true}],
        "fields": [{"key": "hair.formula", "name": "Formula", "on": true}],
        "intake": ["patchTestLog"]},
-      {"id": "other", "name": "Other", "plural": "professionals",
-       "services": [{"key": "other.session", "name": "Session", "category": "Services", "minutes": 60,
-                     "followUpWeeks": null, "selected": true, "photos": false}],
+      {"id": "other", "name": "Other", "plural": "professionals", "serviceCategory": "Services",
        "tags": [{"key": "other.vip", "name": "VIP", "color": "rose", "selected": false}],
        "fields": [{"key": "other.notes", "name": "Notes", "on": true}],
        "intake": []}
