@@ -7,6 +7,9 @@
 /// concept in every language, and never the same one as acrylic nails.
 struct ServiceConcept: Equatable, Codable, Sendable {
     let profession: ProfessionID
+    /// The key of its ready-made category among the profession's (`ProfessionEntry.categories`): "body" for a
+    /// lymphatic drainage. Nil reads as the profession's first category.
+    let category: String?
     /// Weeks until a client is due again. Only services that existed before the catalog by country carry one; nothing
     /// is guessed for a new one.
     let followUpWeeks: Int?

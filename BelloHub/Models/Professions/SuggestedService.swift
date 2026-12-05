@@ -8,6 +8,9 @@
 struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     let key: String
     let name: String
+    /// The key of its ready-made category ("body"), which groups the setup's list; the same in every language.
+    let categoryKey: String
+    /// That category's name in the app's language ("Body"), the category the saved service gets.
     let category: String
     let minutes: Int
     /// Weeks until a client is due for a follow-up. Nil for services that are one-off.
@@ -22,8 +25,8 @@ struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     /// The same service under another wording.
     func named(_ name: String) -> SuggestedService {
         SuggestedService(
-            key: key, name: name, category: category, minutes: minutes, followUpWeeks: followUpWeeks,
-            selected: selected, photos: photos
+            key: key, name: name, categoryKey: categoryKey, category: category, minutes: minutes,
+            followUpWeeks: followUpWeeks, selected: selected, photos: photos
         )
     }
 }

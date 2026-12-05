@@ -141,6 +141,11 @@ enum Icon: String, CaseIterable {
     case tattoo = "pencil.tip"
     case barber = "mustache"
     case massage = "leaf"
+    /// Warm wax, a braider's comb, an injector's syringe and a shoe for foot care (D181).
+    case waxing = "drop.degreesign"
+    case braids = "comb"
+    case injectables = "syringe"
+    case footcare = "shoe"
     // The visit flow's rows (VISIT-1, 2026-11-30): a plan's sessions, a booking marked done, a check-in.
     case layers = "square.stack.3d.up"
     case calendarCheck = "calendar.badge.checkmark"

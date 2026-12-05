@@ -15,6 +15,11 @@ enum ProfessionID: String, PersistedEnum, Identifiable {
     case tattoo
     case barber
     case massage
+    /// Added with the services plan (D181): waxing specialist, braider, aesthetic injector, foot care specialist.
+    case waxing
+    case braids
+    case injectables
+    case footcare
     case other
 
     var id: String { rawValue }

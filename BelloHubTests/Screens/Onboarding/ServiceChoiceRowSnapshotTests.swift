@@ -42,8 +42,8 @@ struct ServiceChoiceRowSnapshotTests {
 
     private static func suggestion(_ key: String, _ context: SnapshotContext) -> SuggestedService {
         SuggestedService(
-            key: key, name: catalog(context)?.name(of: key, region: nil) ?? key, category: "", minutes: 90,
-            followUpWeeks: nil, selected: true, photos: false
+            key: key, name: catalog(context)?.name(of: key, region: nil) ?? key, categoryKey: "", category: "",
+            minutes: 90, followUpWeeks: nil, selected: true, photos: false
         )
     }
 

@@ -16,7 +16,7 @@ struct ServiceCatalogTests {
         let english = makeServiceCatalog()
         let portuguese = makeServiceCatalog(localization: .ptBR)
         func list(_ catalog: ServiceCatalog, _ region: String) -> [SuggestedService] {
-            catalog.services(for: .esthetician, region: region, category: "Facial")
+            catalog.services(for: .esthetician, region: region, categories: makeCatalog().entries[0].categories)
         }
         #expect(list(english, "BR").map(\.key) == list(portuguese, "BR").map(\.key))
         #expect(list(english, "BR").map(\.minutes) == [60, 45, 30])
@@ -30,8 +30,8 @@ struct ServiceCatalogTests {
         #expect(makeServiceCatalog().region(for: "NL") == "US")
         #expect(makeServiceCatalog(localization: .ptBR).region(for: "AO") == "BR")
         #expect(makeServiceCatalog(localization: .hi).region(for: nil) == "US")
-        #expect(makeServiceCatalog().services(for: .hair, region: "NL", category: "Hair").map(\.minutes) == [60])
-        #expect(makeServiceCatalog().services(for: .lash, region: "BR", category: "Lashes").isEmpty)
+        #expect(makeServiceCatalog().services(for: .hair, region: "NL", categories: []).map(\.minutes) == [60])
+        #expect(makeServiceCatalog().services(for: .lash, region: "BR", categories: []).isEmpty)
     }
 
     @Test("A word a language misses reads the country's own language, then English; a country can have its own word")
@@ -47,16 +47,31 @@ struct ServiceCatalogTests {
         #expect(makeServiceCatalog(localization: .hi).sharedName(of: "other.cut") == "Barber Cut")
     }
 
+    @Test("A service lands in its category; one that names none, or one the profession lacks, lands in the first")
+    func categories() throws {
+        let facial = makeCatalog().entries[0].categories
+        let services = makeServiceCatalog().services(for: .esthetician, region: "US", categories: facial)
+        #expect(services.map(\.categoryKey) == ["face", "body", "face"])
+        #expect(services.map(\.category) == ["Facial", "Body", "Facial"])
+        let hair = makeServiceCatalog().services(for: .esthetician, region: "US", categories: [
+            ServiceCategorySuggestion(key: "cut", name: "Hair")
+        ])
+        #expect(hair.map(\.category) == ["Hair", "Hair", "Hair"])
+        #expect(makeServiceCatalog().services(for: .esthetician, region: "US", categories: []).map(\.category)
+            == ["", "", ""])
+    }
+
     @Test("Earlier keys: an alias is today's key, a retired one keeps its words, an invented one is nothing")
     func earlierKeys() {
         let catalog = makeServiceCatalog()
+        let facial = makeCatalog().entries[0].categories
         #expect(catalog.currentKey("est.old") == "est.glow" && catalog.currentKey("est.peel") == "est.peel")
         #expect(catalog.profession(of: "est.gone") == .esthetician && catalog.profession(of: "x") == nil)
         #expect(catalog.profession(of: "est.old") == .esthetician)
-        #expect(catalog.earlierService("est.gone", region: "BR", category: "Facial")?.minutes == 50)
-        #expect(catalog.earlierService("est.consult", region: "US", category: "Facial")?.minutes == 30)
-        #expect(catalog.earlierService("est.mask", region: "BR", category: "Facial") == nil, "never suggested before")
-        let alias = catalog.earlierService("est.talk", region: "US", category: "Facial")
+        #expect(catalog.earlierService("est.gone", region: "BR", categories: facial)?.minutes == 50)
+        #expect(catalog.earlierService("est.consult", region: "US", categories: facial)?.minutes == 30)
+        #expect(catalog.earlierService("est.mask", region: "BR", categories: facial) == nil, "never suggested before")
+        let alias = catalog.earlierService("est.talk", region: "US", categories: facial)
         #expect(alias?.name == "First Talk" && alias?.minutes == 20, "its own words and time, not today's")
         #expect(catalog.earlierMinutes(of: "est.mask") == nil && catalog.earlierMinutes(of: "est.gone") == 50)
     }
@@ -67,7 +82,7 @@ struct ServiceCatalogTests {
         try ServiceCatalog.loadBundled(localization: localization)
     }
 
-    @Test("Twenty-four countries, nine professions, six services: 1,296 suggestions, each once per list")
+    @Test("Twenty-four countries, thirteen professions, six to twelve services each, each once per list")
     func exactMembership() throws {
         let catalog = try Self.shipped()
         let regions = try RegionCatalog.loadBundled()
@@ -78,14 +93,14 @@ struct ServiceCatalogTests {
             for profession in ProfessionID.allCases {
                 let offer = try #require(market.offer(for: profession))
                 let keys = offer.services.map(\.key)
-                #expect(keys.count == 6 && Set(keys).count == 6, "\(region) \(profession)")
+                #expect((6...12).contains(keys.count) && Set(keys).count == keys.count, "\(region) \(profession)")
                 #expect(Set(offer.selected).isSubset(of: keys) && (1...2).contains(offer.selected.count))
                 #expect(keys.allSatisfy { catalog.markets.concepts[$0]?.profession == profession })
                 #expect(offer.services.allSatisfy { (5...480).contains($0.minutes) })
                 total += keys.count
             }
         }
-        #expect(total == 1296)
+        #expect(total >= 24 * 13 * 6)
         let other = catalog.markets.markets.values.flatMap { $0.offer(for: .other)?.services ?? [] }
         #expect(other.count == 144)
     }
@@ -97,8 +112,8 @@ struct ServiceCatalogTests {
         let other = try Self.shipped(localization)
         for region in english.markets.markets.keys {
             for profession in ProfessionID.allCases {
-                let left = english.services(for: profession, region: region, category: "")
-                let right = other.services(for: profession, region: region, category: "")
+                let left = english.services(for: profession, region: region, categories: [])
+                let right = other.services(for: profession, region: region, categories: [])
                 #expect(left.map { $0.named("") } == right.map { $0.named("") }, "\(region) \(profession)")
             }
         }
@@ -132,10 +147,13 @@ struct ServiceCatalogTests {
         }
     }
 
+    /// The boards were approved with six rows per list; the services of the services plan (body and hair removal for
+    /// estheticians, brows for lash artists, D181) come after them.
     @Test("The approved boards: names, minutes, order and what starts chosen", arguments: ServiceBoards.all)
     func boards(board: ServiceBoards.Board) throws {
         let services = try Self.shipped(board.localization)
-            .services(for: board.profession, region: board.region, category: "")
+            .services(for: board.profession, region: board.region, categories: [])
+            .prefix(board.rows.count)
         #expect(services.map(\.name) == board.rows.map(\.name))
         #expect(services.map(\.minutes) == board.rows.map(\.minutes))
         #expect(Set(services.filter(\.selected).map(\.key)) == board.chosen)
@@ -155,7 +173,7 @@ struct ServiceCatalogTests {
         let portuguese = try Self.shipped(.ptPT)
         #expect(portuguese.name(of: "lash.classic", region: "PT")?.contains("pestanas") == true)
         func keys(_ region: String) -> [String] {
-            portuguese.services(for: .nail, region: region, category: "").map(\.key)
+            portuguese.services(for: .nail, region: region, categories: []).map(\.key)
         }
         #expect(keys("PT") != keys("BR"), "Portugal has its own list")
     }
@@ -166,7 +184,7 @@ struct ServiceCatalogTests {
         let catalog = try Self.shipped(localization)
         for region in ["BR", "US", "IN", "SA", "AE"] {
             for profession in ProfessionID.allCases {
-                for service in catalog.services(for: profession, region: region, category: "") {
+                for service in catalog.services(for: profession, region: region, categories: []) {
                     #expect(
                         service.name.unicodeScalars.contains { block.contains(Int($0.value)) },
                         "\(region) \(service.key): \(service.name)"
@@ -223,13 +241,6 @@ struct ServiceCatalogTests {
                 #expect(!text.contains(word), "\(name) holds \(word)")
             }
         }
-    }
-
-    @Test("Brows are not a profession, and lash lists offer lash services only")
-    func noBrowProfession() throws {
-        #expect(!ProfessionID.allCases.map(\.rawValue).contains { $0.contains("brow") })
-        let lash = try Self.shipped().markets.concepts.filter { $0.value.profession == .lash }
-        #expect(lash.keys.allSatisfy { $0.hasPrefix("lash.") })
     }
 
     @Test("A key is a service of today, an alias or retired, never two of them")

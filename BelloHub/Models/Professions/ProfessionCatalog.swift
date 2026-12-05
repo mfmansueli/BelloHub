@@ -40,7 +40,7 @@ struct ProfessionCatalog: Sendable, Equatable {
             let id: String
             let name: String
             let plural: String
-            let serviceCategory: String?
+            let categories: [ServiceCategorySuggestion]?
             let tags: [SuggestedTag]
             let fields: [SuggestedField]
             let intake: [String]
@@ -56,8 +56,8 @@ struct ProfessionCatalog: Sendable, Equatable {
         let entries: [ProfessionEntry] = file.professions.compactMap { raw in
             guard let id = ProfessionID(rawValue: raw.id) else { return nil }
             return ProfessionEntry(
-                id: id, name: raw.name, plural: raw.plural, serviceCategory: raw.serviceCategory ?? "",
-                tags: raw.tags, fields: raw.fields, intake: raw.intake.compactMap(IntakeItem.init(rawValue:)),
+                id: id, name: raw.name, plural: raw.plural, categories: raw.categories ?? [], tags: raw.tags,
+                fields: raw.fields, intake: raw.intake.compactMap(IntakeItem.init(rawValue:)),
                 reactionTags: raw.reactionTags ?? [], aftercareTags: raw.aftercareTags ?? []
             )
         }

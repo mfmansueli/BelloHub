@@ -15,6 +15,10 @@ extension ProfessionID {
         case .tattoo: .tattoo
         case .barber: .barber
         case .massage: .massage
+        case .waxing: .waxing
+        case .braids: .braids
+        case .injectables: .injectables
+        case .footcare: .footcare
         case .other: .ellipsis
         }
     }

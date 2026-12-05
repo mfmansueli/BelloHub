@@ -3,8 +3,9 @@
 //  BelloHub
 //
 
-/// What the Services step lists: her own services and the edited suggestions that left her lists on top, then the six
-/// suggestions of each profession. One owner, so the screen, Ready's count and the saved services always agree.
+/// What the Services step lists: her own services and the edited suggestions that left her lists on top, then the
+/// suggestions of each profession in its ready-made categories (`OnboardingCategoryBlocks`). One owner, so the screen,
+/// Ready's count and the saved services always agree.
 struct OnboardingServiceList: Equatable, Sendable {
     let groups: [OnboardingServiceGroup]
     private let firstKey: String?
@@ -28,18 +29,22 @@ struct OnboardingServiceList: Equatable, Sendable {
         }
         let showsTitles = menu.sections.count > 1
         let suggested = menu.sections.map { section in
-            OnboardingServiceGroup(
+            let rows = section.services.map { suggestion in
+                OnboardingServiceRow(
+                    source: .suggestion(suggestion.key), service: draft.values(of: suggestion),
+                    suggestion: suggestion, isChosen: draft.selectedServiceKeys.contains(suggestion.key)
+                )
+            }
+            return OnboardingServiceGroup(
                 profession: section.profession, title: showsTitles ? section.title : nil,
-                rows: section.services.map { suggestion in
-                    OnboardingServiceRow(
-                        source: .suggestion(suggestion.key), service: draft.values(of: suggestion),
-                        suggestion: suggestion, isChosen: draft.selectedServiceKeys.contains(suggestion.key)
-                    )
-                }
+                categories: OnboardingCategoryBlocks.blocks(rows, categories: section.categories)
             )
         }
         let hers = own + kept
-        groups = (hers.isEmpty ? [] : [OnboardingServiceGroup(profession: nil, title: nil, rows: hers)]) + suggested
+        let hersGroup = OnboardingServiceGroup(
+            profession: nil, title: nil, categories: [OnboardingServiceCategory(key: "", title: nil, rows: hers)]
+        )
+        groups = (hers.isEmpty ? [] : [hersGroup]) + suggested
     }
 
     var rows: [OnboardingServiceRow] { groups.flatMap(\.rows) }

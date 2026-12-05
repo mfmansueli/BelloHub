@@ -30,16 +30,20 @@ struct ServiceCatalog: Equatable, Sendable {
         return markets.fallbackRegions[localization] ?? Self.lastRegion
     }
 
-    /// What `profession` is suggested in the country, in its order.
-    func services(for profession: ProfessionID, region code: String?, category: String) -> [SuggestedService] {
+    /// What `profession` is suggested in the country, in its order, each in its category among `categories` (the
+    /// profession's, in the app's language).
+    func services(
+        for profession: ProfessionID, region code: String?, categories: [ServiceCategorySuggestion]
+    ) -> [SuggestedService] {
         let region = region(for: code)
         guard let offer = markets.markets[region]?.offer(for: profession) else { return [] }
         return offer.services.compactMap { item in
             guard let concept = markets.concepts[item.key], let name = name(of: item.key, region: region) else {
                 return nil
             }
+            let category = ServiceCategorySuggestion.resolve(concept.category, in: categories)
             return SuggestedService(
-                key: item.key, name: name, category: category, minutes: item.minutes,
+                key: item.key, name: name, categoryKey: category.key, category: category.name, minutes: item.minutes,
                 followUpWeeks: concept.followUpWeeks, selected: offer.selected.contains(item.key),
                 photos: concept.photos
             )
@@ -78,13 +82,18 @@ struct ServiceCatalog: Equatable, Sendable {
 
     /// The service an earlier version suggested under `key`, with the words and minutes it had: retired, an alias, or a
     /// concept the country does not offer. Nil for a key the catalog never had.
-    func earlierService(_ key: String, region code: String?, category: String) -> SuggestedService? {
+    func earlierService(
+        _ key: String, region code: String?, categories: [ServiceCategorySuggestion]
+    ) -> SuggestedService? {
         guard let minutes = earlierMinutes(of: key) else { return nil }
         let concept = markets.concepts[currentKey(key)]
+        let category = ServiceCategorySuggestion.resolve(
+            concept?.category ?? markets.retired[key]?.category, in: categories
+        )
         let words = names[localization]?.retired[key] ?? names[Self.lastLocalization]?.retired[key]
         guard let name = words ?? name(of: key, region: code) else { return nil }
         return SuggestedService(
-            key: key, name: name, category: category, minutes: minutes,
+            key: key, name: name, categoryKey: category.key, category: category.name, minutes: minutes,
             followUpWeeks: concept.map(\.followUpWeeks) ?? markets.retired[key]?.followUpWeeks, selected: false,
             photos: concept?.photos ?? markets.retired[key]?.photos ?? false
         )

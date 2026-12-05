@@ -7,7 +7,7 @@ import SwiftUI
 
 /// 1.3 Onb-2-Profession. She can choose more than one; the choice shapes the suggested services, tags and record
 /// fields on the next steps. The cards are the shared profession grid (D115, also Account, Profession): an icon tile
-/// per profession, two columns while every word fits, so the nine fit one screen at the default text size.
+/// per profession, two columns while every word fits; the thirteen (D181) scroll above Continue when they do not fit.
 struct ProfessionStepView: View {
     @Bindable var viewModel: OnboardingViewModel
 
