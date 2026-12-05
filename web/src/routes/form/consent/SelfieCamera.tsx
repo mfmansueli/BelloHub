@@ -37,6 +37,8 @@ export function SelfieCamera({ photo, onPhoto, name, forMinor, error }: Props): 
   const stream = useRef<MediaStream | null>(null);
   const [stage, setStage] = useState<Stage>({ kind: 'ready' });
   const [computer] = useState(() => looksLikeComputer(pointerSignals()));
+  // "Take" waits for the first frame: a tap before it would take nothing (a slow camera, a busy phone).
+  const [framed, setFramed] = useState(false);
 
   // The camera never outlives the step.
   useEffect(
@@ -48,6 +50,7 @@ export function SelfieCamera({ photo, onPhoto, name, forMinor, error }: Props): 
   );
 
   const start = async (): Promise<void> => {
+    setFramed(false);
     setStage({ kind: 'starting' });
     const media = typeof navigator === 'undefined' ? undefined : navigator.mediaDevices;
     if (media === undefined || typeof media.getUserMedia !== 'function') {
@@ -118,7 +121,17 @@ export function SelfieCamera({ photo, onPhoto, name, forMinor, error }: Props): 
         {photo !== null ? (
           <img class="selfie-image" src={`data:image/jpeg;base64,${photo}`} alt={t('cl11.selfie.alt')} data-testid="cl11-selfie-image" />
         ) : stage.kind === 'live' ? (
-          <video ref={video} class="selfie-video" autoPlay playsInline muted aria-hidden="true" data-testid="cl11-selfie-video" />
+          <video
+            ref={video}
+            class="selfie-video"
+            autoPlay
+            playsInline
+            muted
+            aria-hidden="true"
+            onLoadedData={() => { setFramed(true); }}
+            onPlaying={() => { setFramed(true); }}
+            data-testid="cl11-selfie-video"
+          />
         ) : (
           <span class="selfie-placeholder" aria-hidden="true">
             <Icon name="user" />
@@ -145,7 +158,7 @@ export function SelfieCamera({ photo, onPhoto, name, forMinor, error }: Props): 
           {t('cl11.selfie.retake')}
         </Button>
       ) : stage.kind === 'live' ? (
-        <Button variant="secondary" onClick={take} testId="cl11-selfie-take">
+        <Button variant="secondary" busy={!framed} onClick={take} testId="cl11-selfie-take">
           <Icon name="camera" />
           {t('cl11.selfie.take')}
         </Button>

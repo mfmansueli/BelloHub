@@ -238,8 +238,11 @@ test.describe('photo and file requests', () => {
     await expect(page.locator('.req-thumb img')).toHaveCount(1);
     await expect(page.getByTestId('req-photo-add')).toBeFocused();
     await expect(page.getByTestId('req-photo-remove-0')).toHaveAttribute('aria-label', 'Remove photo 1');
+    // Colors are measured on the settled page, as in a11y.spec: no entrance fade half-way.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined))));
     const results = await new AxeBuilder({ page }).include('main').analyze();
-    expect(results.violations.map((violation) => violation.id)).toEqual([]);
+    expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`)).toEqual([]);
   });
 
   test('without a WhatsApp number there is no way back to a chat', async ({ page }) => {
@@ -357,6 +360,8 @@ test.describe('the consent page', () => {
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await expect(page.getByTestId('cl11-signature-typed')).toContainText('Ana Souza');
     await tap(page, 'cl11-agree');
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished.catch(() => undefined))));
     const results = await new AxeBuilder({ page }).include('main').analyze();
     expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`)).toEqual([]);
     await page.getByTestId('cl11-sign').click();
@@ -386,6 +391,8 @@ test.describe('the consent page', () => {
     await expect(page.getByTestId('cl11-selfie-video')).toBeVisible();
     const asks = await page.evaluate(() => (window as unknown as { __cameraAsks: MediaStreamConstraints[] }).__cameraAsks);
     expect(asks).toEqual([{ audio: false, video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } } }]);
+    // "Take" waits for the camera's first frame.
+    await expect(page.getByTestId('cl11-selfie-take')).not.toHaveAttribute('aria-busy', 'true');
     await page.getByTestId('cl11-selfie-take').click();
     await expect(page.getByTestId('cl11-selfie-image')).toBeVisible();
     await expect(page.getByTestId('cl11-selfie-video')).toHaveCount(0);
