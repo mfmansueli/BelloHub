@@ -95,9 +95,15 @@ extension LabeledValueRow {
 }
 
 extension LabeledValueRow where Value == Text {
-    /// A value shown as written (a phone number, a name, a count already formatted).
+    /// A value shown as written (a phone number, a name, a count already formatted). It is read without the bidi
+    /// isolates that keep it in order on screen (an Arabic price: "1,234.50 R$" with the symbol isolated), which
+    /// VoiceOver and a braille line would carry as characters.
     init(_ label: LocalizedStringKey, verbatim value: String, style: Style = .fact, placement: Placement = .cardRow) {
-        self.init(label: Text(label), style: style, placement: placement) { Text(verbatim: value) }
+        // The Design System depends only on itself, so not `BidiIsolate.strip`: the same four marks.
+        let spoken = value.filter { !"\u{2066}\u{2067}\u{2068}\u{2069}".contains($0) }
+        self.init(label: Text(label), style: style, placement: placement) {
+            Text(verbatim: value).accessibilityLabel(Text(verbatim: spoken))
+        }
     }
 }
 

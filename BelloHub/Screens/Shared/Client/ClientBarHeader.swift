@@ -48,7 +48,8 @@ struct ClientBarHeader: View {
     private func alertLine(_ alert: String) -> some View {
         HStack(spacing: Spacing.xxs) {
             Image(icon: .alert).iconFont(11, weight: .semibold)
-            Text(verbatim: alert).lineLimit(1).truncationMode(.tail)
+            // Spoken too: the system still exposes this text inside the combined button, isolates and " · " included.
+            Text(spoken: alert, locale: locale).lineLimit(1).truncationMode(.tail)
         }
         .font(Typography.footnoteStrong)
         .foregroundStyle(Palette.coralText)

@@ -23,10 +23,13 @@ struct PersonRow<Details: View, Badges: View>: View {
     @ViewBuilder var details: Details
     @ViewBuilder var badges: Badges
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         Content(
-            title: Text(verbatim: name), titleIsHeader: titleIsHeader, accessories: accessories, isPerson: true,
-            wordsIdentifier: wordsIdentifier
+            // A name may come isolated (an imported contact in Arabic): shown so, read without the marks.
+            title: Text(spoken: name, locale: locale), titleIsHeader: titleIsHeader, accessories: accessories,
+            isPerson: true, wordsIdentifier: wordsIdentifier
         ) {
             PersonPicture(name: name, person: person)
         } details: {

@@ -36,7 +36,7 @@ struct HealthAnswersLine: View {
     // MARK: - Footer
 
     private var footer: some View {
-        Text(verbatim: reportedByLine)
+        Text(spoken: reportedByLine, locale: locale)
             .font(Typography.footnote)
             .foregroundStyle(Palette.ink2)
             .padding(.top, Spacing.md)

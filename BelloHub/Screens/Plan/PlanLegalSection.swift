@@ -17,11 +17,14 @@ struct PlanLegalSection: View {
     let onRestore: () -> Void
     let onOpen: (LegalNotice) -> Void
 
+    @Environment(\.locale) private var locale
+
     private static let dotSide: CGFloat = 3
 
     var body: some View {
         VStack(spacing: Spacing.xs) {
-            Text("plan.trust")
+            // Shown with its " · ", read with the language's own pause instead ("Cancel anytime, Billed by Apple").
+            Text(spoken: LocalizedStringResource("plan.trust"), locale: locale)
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .multilineTextAlignment(.center)

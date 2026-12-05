@@ -14,8 +14,25 @@ extension XCUIApplication {
     func type(_ text: String, intoField identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = textFields[identifier]
         XCTAssertTrue(field.waitToExist(timeout: 5), "no field \(identifier)", file: file, line: line)
-        field.tap()
+        focus(field)
         field.typeText(text)
+    }
+
+    /// Taps a field until it has the keyboard. At the largest text size the floating bar of a page can cover a field
+    /// low on it (the sign-in phone field under its dock at AX5, D166): the tap lands on the bar, and typing failed
+    /// with "Neither element nor any descendant has keyboard focus". So it drags the page up, as she would, and taps
+    /// again.
+    /// A field that took the tap costs nothing more.
+    @MainActor
+    private func focus(_ field: XCUIElement) {
+        field.tap()
+        for _ in 0..<4 {
+            if XCUIElement.poll(timeout: 1, { field.value(forKey: "hasKeyboardFocus") as? Bool == true }) { return }
+            // From the upper middle of the page, above any bar, to near its top.
+            let from = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
+            from.press(forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2)))
+            field.tap()
+        }
     }
 
     /// Taps a button by its identifier once it exists and can be hit. A button that exists behind a sheet still
