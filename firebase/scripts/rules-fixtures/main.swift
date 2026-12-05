@@ -472,6 +472,72 @@ for ledger in [0, 5, 9, 10, 11, 40] {
     }
 }
 
+// MARK: - Options inside a service and the visit's length (D183)
+
+func fixedID(_ number: Int) -> UUID {
+    guard let id = UUID(uuidString: String(format: "00000000-0000-4000-8000-%012d", number)) else { fatalError() }
+    return id
+}
+
+let underarm = ServiceOption(id: fixedID(1), name: "Underarm", minutes: 10, priceAmount: 40, position: 0)
+let upperLip = ServiceOption(id: fixedID(2), name: "Upper lip", minutes: 15, priceAmount: 60, position: 1)
+let legs = ServiceOption(id: fixedID(3), name: "Legs", minutes: 40, priceAmount: nil, position: 2)
+let facial = Service(id: fixedID(10), name: "Facial", durationMinutes: 60, priceAmount: 120)
+let laserOne = Service(id: fixedID(11), name: "Laser hair removal", durationMinutes: 60, options: [legs, upperLip, underarm])
+let laserMany = Service(id: fixedID(12), name: "Laser hair removal", durationMinutes: 60,
+                        options: [legs, upperLip, underarm], optionChoice: .oneOrMore)
+
+func optionServiceJSON(_ service: Service) -> [String: Any] {
+    var entry: [String: Any] = ["id": service.id.uuidString.lowercased(), "name": service.name,
+                                "durationMinutes": service.durationMinutes]
+    if let choice = service.optionChoice { entry["optionChoice"] = choice.rawValue }
+    // As the app publishes them: in her order, without positions.
+    if ServiceOptionRules.hasOptions(service) {
+        entry["options"] = ServiceOptionRules.options(of: service).map { option -> [String: Any] in
+            var json: [String: Any] = ["id": option.id.uuidString.lowercased(), "name": option.name,
+                                       "minutes": option.minutes]
+            if let price = option.priceAmount { json["price"] = NSDecimalNumber(decimal: price) }
+            return json
+        }
+    }
+    return entry
+}
+
+var optionCases: [[String: Any]] = []
+let optionInputs: [(String, Service, [UUID], [Int], Int)] = [
+    ("plain service", facial, [], [], 0),
+    ("plain service with add-ons and a guest", facial, [], [15, 10], 1),
+    ("plain service given an option", facial, [underarm.id], [], 0),
+    ("one option of a one-choice service", laserOne, [upperLip.id], [], 0),
+    ("two options of a one-choice service", laserOne, [upperLip.id, underarm.id], [], 0),
+    ("no option of a one-choice service", laserOne, [], [], 0),
+    ("two options picked in reverse order", laserMany, [upperLip.id, underarm.id], [], 0),
+    ("every option with add-ons and two guests", laserMany, [legs.id, underarm.id, upperLip.id], [20], 2),
+    ("an option with no price", laserMany, [legs.id], [], 0),
+    ("no option of a one-or-more service", laserMany, [], [], 0),
+    ("an unknown option", laserMany, [underarm.id, fixedID(99)], [], 0),
+    ("the same option twice", laserMany, [underarm.id, underarm.id], [], 0)
+]
+for (name, service, ids, addOns, guests) in optionInputs {
+    var expected: [String: Any] = ["valid": ServiceOptionRules.isValidChoice(ids, for: service),
+                                   "shortestMinutes": ServiceOptionRules.shortestMinutes(service)]
+    if ServiceOptionRules.isValidChoice(ids, for: service) {
+        let chosen = ServiceOptionRules.chosen(ids, of: service)
+        expected["serviceName"] = ServiceOptionRules.composedName(service, chosen: chosen)
+        expected["serviceMinutes"] = ServiceOptionRules.minutes(service, chosen: chosen)
+        expected["totalMinutes"] = VisitDuration.totalMinutes(
+            serviceMinutes: service.durationMinutes, optionMinutes: chosen.map(\.minutes), addOnMinutes: addOns,
+            guests: guests
+        )
+        expected["price"] = ServiceOptionRules.price(service, chosen: chosen).map { NSDecimalNumber(decimal: $0) }
+            ?? NSNull()
+    }
+    optionCases.append([
+        "name": name, "service": optionServiceJSON(service), "optionIds": ids.map { $0.uuidString.lowercased() },
+        "addOnMinutes": addOns, "guests": guests, "expected": expected
+    ])
+}
+
 // MARK: - Output
 
 let output: [String: Any] = [
@@ -480,7 +546,8 @@ let output: [String: Any] = [
     "freeSlots": slotCases.map(slotJSON),
     "cancellation": cancellationCases,
     "lateCancellation": lateCases,
-    "registrationQuota": quotaCases
+    "registrationQuota": quotaCases,
+    "serviceOptions": optionCases
 ]
 let data = try JSONSerialization.data(withJSONObject: output, options: [.prettyPrinted, .sortedKeys])
 FileHandle.standardOutput.write(data)
