@@ -105,16 +105,24 @@ struct ServiceCatalogTests {
         #expect(other.count == 144)
     }
 
-    @Test("One market says the same in every language: keys, order, minutes, follow-up, photos and what starts chosen",
+    @Test("One market says the same in every language: keys, order, minutes, follow-up, photos, options, chosen",
           arguments: AppLocalization.allCases)
     func languageNeverChangesTheMarket(localization: AppLocalization) throws {
         let english = try Self.shipped()
         let other = try Self.shipped(localization)
+        // Only the words may change: the names of the services and of their options.
+        func wordless(_ services: [SuggestedService]) -> [SuggestedService] {
+            services.map { service in
+                var plain = service.named("")
+                plain.options = service.options.map { SuggestedOption(key: $0.key, name: "", minutes: $0.minutes) }
+                return plain
+            }
+        }
         for region in english.markets.markets.keys {
             for profession in ProfessionID.allCases {
                 let left = english.services(for: profession, region: region, categories: [])
                 let right = other.services(for: profession, region: region, categories: [])
-                #expect(left.map { $0.named("") } == right.map { $0.named("") }, "\(region) \(profession)")
+                #expect(wordless(left) == wordless(right), "\(region) \(profession)")
             }
         }
     }
