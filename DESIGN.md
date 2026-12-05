@@ -2474,7 +2474,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   ready-made categories (catalog `categories`; Esthetician: Face, Body, Hair removal). Its suggestions show under them,
   in the profession's order of categories and the country's order inside each. A category with no suggestion is not
   shown, so it is never created. One category alone has no heading (Other). With two professions or more, the
-  profession's name (`Typography.section`, `ink`) comes first and the category headings (`metaStrong`, `ink2`)
+  profession's name (`SectionHeader`, inline) comes first and the category headings (`metaStrong`, `ink2`)
   under it. The rule is `OnboardingCategoryBlocks`. A chosen suggestion is saved in its category's name.
 - **New suggestions:** body (lymphatic drainage, body-shaping massage, body scrub or radiofrequency) and hair removal
   (waxing, laser) for estheticians; brows (shaping, henna, lamination, tint, lash and brow combo) for lash artists;

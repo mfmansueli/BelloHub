@@ -19,6 +19,10 @@ struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     let selected: Bool
     /// Whether the service reminds the professional to take before and after photos.
     let photos: Bool
+    /// The options it starts with, in the app's language; empty for a plain service (D183).
+    var options: [SuggestedOption] = []
+    /// One option or one or more; nil reads as one.
+    var optionChoice: OptionChoice?
 
     var id: String { key }
 
@@ -26,7 +30,8 @@ struct SuggestedService: Identifiable, Hashable, Codable, Sendable {
     func named(_ name: String) -> SuggestedService {
         SuggestedService(
             key: key, name: name, categoryKey: categoryKey, category: category, minutes: minutes,
-            followUpWeeks: followUpWeeks, selected: selected, photos: photos
+            followUpWeeks: followUpWeeks, selected: selected, photos: photos, options: options,
+            optionChoice: optionChoice
         )
     }
 }

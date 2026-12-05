@@ -45,8 +45,18 @@ struct ServiceCatalog: Equatable, Sendable {
             return SuggestedService(
                 key: item.key, name: name, categoryKey: category.key, category: category.name, minutes: item.minutes,
                 followUpWeeks: concept.followUpWeeks, selected: offer.selected.contains(item.key),
-                photos: concept.photos
+                photos: concept.photos, options: options(of: concept, region: region),
+                optionChoice: concept.options == nil ? nil : concept.optionChoice
             )
+        }
+    }
+
+    /// A concept's options in the app's language. An option no language names is left out, never shown as a key.
+    func options(of concept: ServiceConcept, region: String) -> [SuggestedOption] {
+        let order = [localization, markets.markets[region]?.localization, Self.lastLocalization].compactMap(\.self)
+        return (concept.options ?? []).compactMap { option in
+            let name = order.lazy.compactMap { self.names[$0]?.options?[option.key] }.first
+            return name.map { SuggestedOption(key: option.key, name: $0, minutes: option.minutes) }
         }
     }
 

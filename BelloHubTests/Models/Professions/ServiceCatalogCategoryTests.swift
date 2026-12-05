@@ -23,7 +23,7 @@ struct ServiceCatalogCategoryTests {
         #expect(lash.keys.allSatisfy { $0.hasPrefix("lash.") })
         let brows = Set(lash.filter { $0.value.category == "brows" }.keys)
         #expect(brows == [
-            "lash.browDesign", "lash.browHenna", "lash.browLamination", "lash.browTint", "lash.lashBrowCombo"
+            "lash.browDesign", "lash.browLamination", "lash.browTint", "lash.lashBrowCombo"
         ])
         let lists = try Self.shipped().markets.markets.values.compactMap { $0.offer(for: .lash) }
         #expect(lists.allSatisfy { list in list.services.contains { brows.contains($0.key) } }, "every country")

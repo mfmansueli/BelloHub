@@ -14,7 +14,8 @@ Two checks.
    professions, 6 to 12 services each, each a known concept of that profession, once per list, with its minutes;
    the preselected ones are one or two of the list; every concept (and every retired one) is in one of its profession's
    categories, every category has a concept, and every concept is offered somewhere and has a name in all fourteen
-   localizations; regional wordings belong to a country and an offered concept, in a language several countries speak
+   localizations; a suggestion with options (D183) has 1 to 20 of them, each with its minutes and a name in all
+   fourteen localizations, and says whether the client picks one or more; regional wordings belong to a country and an offered concept, in a language several countries speak
    (LANG-32); the words LANG-32 refuses are in no name; no two services a professional can see
    together read the same, even with two professions chosen; follow-up weeks and photo reminders exist only where they
    came from a service that existed before. `--differences` prints what each country has that the others do not.
@@ -170,6 +171,29 @@ def category_keys():
     return {p["id"]: [c["key"] for c in p.get("categories", [])] for p in reference["professions"]}
 
 
+def check_options(key, concept, errors):
+    """The options a suggestion starts with (D183): 1 to 20, each once, with its minutes, and how many the client
+    picks; a plain service has neither."""
+    options = concept.get("options")
+    if options is None:
+        if "optionChoice" in concept:
+            errors.append(f"{key}: a client choice with no options")
+        return
+    keys = [o["key"] for o in options]
+    if not 1 <= len(keys) <= 20 or len(set(keys)) != len(keys):
+        errors.append(f"{key}: options must be 1 to 20 different ones")
+    if concept.get("optionChoice") not in ("one", "oneOrMore"):
+        errors.append(f"{key}: optionChoice is {concept.get('optionChoice')}")
+    for option in options:
+        minutes = option["minutes"]
+        if not isinstance(minutes, int) or not 5 <= minutes <= 480 or minutes % 5:
+            errors.append(f"{key}/{option['key']}: {minutes} minutes")
+
+
+def option_keys(data):
+    return {o["key"] for c in data["concepts"].values() for o in c.get("options", [])}
+
+
 def check_structure(data, errors):
     concepts, retired, aliases = data["concepts"], data["retired"], data["aliases"]
     categories = category_keys()
@@ -183,6 +207,7 @@ def check_structure(data, errors):
     for key, concept in concepts.items():
         if concept["profession"] not in PROFESSIONS or key.split(".")[0] != concept["profession"]:
             errors.append(f"{key}: profession is {concept['profession']}")
+        check_options(key, concept, errors)
         if concept["followUpWeeks"] is not None and key not in CARRIED:
             errors.append(f"{key}: follow-up weeks nobody checked")
         if concept["photos"] and key not in CARRIED:
@@ -245,6 +270,11 @@ def check_names(data, errors):
         names[code] = entry
         if entry.get("localization") != code:
             errors.append(f"service-names-{code}: 'localization' says {entry.get('localization')}")
+        if set(entry.get("options", {})) != option_keys(data):
+            errors.append(f"{code}: option names are not exactly the options the services use")
+        for key, name in entry.get("options", {}).items():
+            if not name.strip() or name != " ".join(name.split()) or len(name) > 32 or LONG_DASH in name:
+                errors.append(f"{code}/{key}: option name empty, stray spaces, long dash or over 32 characters")
         if list(entry["names"]) != list(data["concepts"]):
             errors.append(f"{code}: service names are not the {len(data['concepts'])} services, in their order")
         if set(entry["retired"]) != set(data["retired"]) | set(data["aliases"]):

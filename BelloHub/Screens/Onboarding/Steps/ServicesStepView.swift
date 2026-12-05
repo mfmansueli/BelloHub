@@ -45,9 +45,10 @@ struct ServicesStepView: View {
     private func section(_ group: OnboardingServiceGroup) -> some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if let title = group.title {
-                Text(verbatim: title).font(Typography.section).foregroundStyle(Palette.ink)
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityIdentifier("onboarding.services.section.\(group.id)")
+                SectionHeader(
+                    title: Text(verbatim: title), placement: .inline,
+                    identifier: "onboarding.services.section.\(group.id)"
+                )
             }
             ForEach(group.categories) { category in
                 categoryBlock(category, in: group)

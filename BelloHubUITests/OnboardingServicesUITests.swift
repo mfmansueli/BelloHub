@@ -49,6 +49,11 @@ final class OnboardingServicesUITests: XCTestCase {
         XCTAssertTrue(deep.waitToExist(timeout: 5))
         XCTAssertTrue(deep.label.contains("150"), deep.label)
 
+        // Waxing starts with its six areas, shown as options instead of minutes (D183).
+        let waxing = app.buttons["onboarding.services.choice.esthetician.waxing"]
+        XCTAssertTrue(app.scrollUntilExists(waxing))
+        XCTAssertTrue(waxing.label.contains("6 opções"), waxing.label)
+
         // A Body suggestion goes to her services in its category.
         let lymph = app.buttons["onboarding.services.choice.esthetician.lymph"]
         XCTAssertTrue(app.scrollUntilExists(lymph))
