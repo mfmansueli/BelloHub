@@ -139,6 +139,12 @@ extension PrototypeShotsUITests {
         }
         walk(Self.more) { screen in
             screen.settings("more.servicesRow")
+            screen.tap("services.addButton")
+            screen.tap("services.add.package")
+            screen.shot("MA-25", "packageEditor.serviceRow")
+        }
+        walk(Self.more) { screen in
+            screen.settings("more.servicesRow")
             screen.tap("services.addOnsLink")
             screen.shot("MA-28", "addOns.empty")
             screen.tap(screen.app.addButton(of: "addOns"), named: "addOns.addButton")

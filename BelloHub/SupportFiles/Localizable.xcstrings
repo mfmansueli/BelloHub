@@ -4424,91 +4424,91 @@
       }
     },
     "addOns.editor.add" : {
-      "comment" : "Primary button of the new-add-on form.",
+      "comment" : "Primary button of the new-add-on form. Same words as addOns.editor.save, as the service and package editors save with one button.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إضافة الإضافة"
+            "value" : "حفظ الإضافة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zusatzleistung hinzufügen"
+            "value" : "Zusatzleistung speichern"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add add-on"
+            "value" : "Save add-on"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add add-on"
+            "value" : "Save add-on"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añadir complemento"
+            "value" : "Guardar complemento"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agregar adicional"
+            "value" : "Guardar adicional"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agregar adicional"
+            "value" : "Guardar adicional"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajouter le supplément"
+            "value" : "Enregistrer le supplément"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अतिरिक्त सेवा जोड़ें"
+            "value" : "अतिरिक्त सेवा सहेजें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambah tambahan"
+            "value" : "Simpan tambahan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi extra"
+            "value" : "Salva extra"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar adicional"
+            "value" : "Salvar adicional"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicionar extra"
+            "value" : "Guardar extra"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ek hizmeti ekle"
+            "value" : "Ek hizmeti kaydet"
           }
         }
       }
@@ -4784,91 +4784,91 @@
       }
     },
     "addOns.editor.extraTime" : {
-      "comment" : "Label of the menu that picks how much time an add-on adds.",
+      "comment" : "Label of the add-on form row (beside Name and Price) that picks how much time the add-on adds; the values read +15 min, so the plus already says it is extra. Keep it one short word: it must fit the 96 pt label column. id Durasi and hi अवधि, the app's length word (newAppointment.duration, onb.service.duration): Waktu and समय label a time of day there (scheduling.time.time).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وقت إضافي"
+            "value" : "المدة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zusätzliche Zeit"
+            "value" : "Dauer"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Extra time"
+            "value" : "Time"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Extra time"
+            "value" : "Time"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiempo extra"
+            "value" : "Tiempo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiempo extra"
+            "value" : "Tiempo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiempo extra"
+            "value" : "Tiempo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Temps en plus"
+            "value" : "Durée"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अतिरिक्त समय"
+            "value" : "अवधि"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Waktu tambahan"
+            "value" : "Durasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tempo extra"
+            "value" : "Tempo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tempo extra"
+            "value" : "Tempo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tempo extra"
+            "value" : "Tempo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ek süre"
+            "value" : "Süre"
           }
         }
       }

@@ -1120,6 +1120,14 @@ No native person has reviewed these texts; every one stays `needs_review`.
 `scripts/check-professions.sh` checks German slashes, the French bracket order, the protected titles, *reductivo*,
 *See a doctor* and the client forms above. No native person has reviewed these words; every file stays `needs_review`.
 
+### 4.19 How long, not what time (LANG-50, translator, decided 2026-12-05)
+
+- **A row that says how long something lasts uses the language's word for duration, never its word for a time of day.** This covers duration rows and the add-on's time row (`addOns.editor.extraTime`, en "Time").
+  - id: *Durasi*, never *Waktu*.
+  - hi: *अवधि*, never *समय*.
+  - fr, de, tr, ar: *Durée*, *Dauer*, *Süre*, *المدة*.
+  - pt, es, it: *Tempo* or *Tiempo* is fine, because a time of day there is *Hora* or *Horário* (*Ora* or *Orario* in Italian).
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

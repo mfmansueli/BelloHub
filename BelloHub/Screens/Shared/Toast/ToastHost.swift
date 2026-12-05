@@ -19,6 +19,8 @@ struct ToastHost: ViewModifier {
     @State private var id = UUID()
     @State private var landedCue: ToastService.HapticCue?
     @State private var bottomSafeArea: CGFloat = 0
+    /// The floating dock under the toast, if any (`FloatingDockHeight`): the pill floats above it.
+    @State private var dockHeight: CGFloat = 0
 
     private var isTop: Bool {
         toasts.topHost == id
@@ -31,13 +33,14 @@ struct ToastHost: ViewModifier {
     func body(content: Content) -> some View {
         content
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomSafeArea = $0 }
+            .onPreferenceChange(FloatingDockHeight.self) { dockHeight = $0 }
             .overlay(alignment: .bottom) {
                 ZStack {
                     if isTop, let toast = toasts.current {
                         pill(for: toast)
                             .padding(.horizontal, Spacing.gutter)
                             .padding(.bottom, ToastPlacement.padding(
-                                safeArea: bottomSafeArea, inPresentation: inPresentation
+                                safeArea: bottomSafeArea, inPresentation: inPresentation, dock: dockHeight
                             ))
                             .id(toast.id)
                             .transition(ToastMotion.transition(for: entrance))
