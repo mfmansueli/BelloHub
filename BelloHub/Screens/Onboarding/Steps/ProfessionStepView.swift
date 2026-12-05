@@ -52,7 +52,6 @@ struct ProfessionStepView: View {
                     .accessibilityIdentifier("onboarding.profession.clientTermNote")
             }
         }
-        .accessibilityIdentifier("onboarding.profession.clientTerm")
     }
 
     /// Says where the word came from while it is the suggested one, and always where she changes it later.
