@@ -109,13 +109,19 @@ struct PackageEditorSheet: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("packageEditor.intervalMenu")
-            LabeledFieldRow(label: "services.package.price") {
+            // Like the rows around it (bold label, value at the end): the form-field row's 96 pt label column broke
+            // "Package price" onto its own line, with the field under it.
+            LabelValueLayout(spacing: Spacing.sm) {
+                Text("services.package.price").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                    .accessibilityHidden(true)
                 PriceField(
                     text: $draft.priceText, label: "services.package.price", prompt: "onb.service.pricePrompt",
                     isInvalid: issues.contains(.priceInvalid)
                 )
                 .accessibilityIdentifier("packageEditor.priceField")
             }
+            .padding(.horizontal, Spacing.md)
+            .frame(minHeight: 56)
             MenuRow(
                 title: "services.package.onPage", selection: $draft.priceDisplay,
                 value: draft.priceDisplay.label.resolved(in: locale)
