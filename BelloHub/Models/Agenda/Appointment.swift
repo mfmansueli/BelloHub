@@ -39,6 +39,8 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
     /// The visit this one checks after a reaction.
     var linkedAppointmentID: UUID?
     var addOns: [AppointmentAddOn]
+    /// The service's options chosen for this visit (D183). Nil for a service without options and for older visits.
+    var serviceOptions: [AppointmentServiceOption]?
     /// Names of guests, booked back to back with the same service.
     var guests: [String]
     /// Web bookings know the number of guests but not their names; nil for older local visits.
@@ -93,6 +95,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         visitType: VisitType = .treatment,
         linkedAppointmentID: UUID? = nil,
         addOns: [AppointmentAddOn] = [],
+        serviceOptions: [AppointmentServiceOption]? = nil,
         guests: [String] = [],
         guestCount: Int? = nil,
         serviceTiming: VisitTiming? = nil,
@@ -127,6 +130,7 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
         self.visitType = visitType
         self.linkedAppointmentID = linkedAppointmentID
         self.addOns = addOns
+        self.serviceOptions = serviceOptions
         self.guests = guests
         self.guestCount = guestCount
         self.serviceTiming = serviceTiming

@@ -35,6 +35,21 @@ struct AppointmentBuilderTests {
         #expect(made.createdAt == TestClock.now)
     }
 
+    @Test("With options, the visit takes the composed name, their time and a copy of each (D183)")
+    func options() {
+        let underarm = ServiceOption(name: "Underarm", minutes: 10, priceAmount: 30, position: 0)
+        let lip = ServiceOption(name: "Upper lip", minutes: 15, priceAmount: 40, position: 1)
+        var picked = choice(guests: ["Bia"])
+        picked.service = Service(name: "Laser", durationMinutes: 60, options: [underarm, lip], optionChoice: .oneOrMore)
+        picked.options = [lip, underarm]
+        let made = AppointmentBuilder.appointment(from: picked, now: TestClock.now)
+        #expect(made.serviceName == "Laser: Underarm + Upper lip")
+        #expect(made.totalMinutes == 25 * 2)
+        #expect(made.serviceMinutes == 25)
+        #expect(made.serviceOptions?.map(\.name) == ["Underarm", "Upper lip"])
+        #expect(AppointmentBuilder.appointment(from: choice(), now: TestClock.now).serviceOptions == nil)
+    }
+
     @Test("Only a reaction check keeps its link to the earlier visit")
     func link() {
         let earlier = UUID()
