@@ -79,7 +79,7 @@ visit happens, D116, in the slate `peach` family with the house symbol so it nev
 background and dot), `AvatarPalette` (D159: eight two-color gradient pairs chosen by a stable FNV-1a hash of the id, a thin light rim at the
 top, a soft shade at the bottom, no ring; a photo has neither; initials 6.7:1 or more on both ends, 7.5:1 or more with
 Increase Contrast; values in `docs/plans/area-colors.md`), `HeroPalette` (the hero surface: blue `#1F4FA3` to purple `#4A2A8C` with
-orange and pink glows in light, graphite `#262626` to `#141414` with an orange glow in dark; see "Hero colors", D190), `Elevation.tint` (`#1A1A1A`, a plain neutral shadow).
+orange and pink glows in light, graphite `#262626` to `#141414` with an orange glow in dark; see "Hero colors", D192), `Elevation.tint` (`#1A1A1A`, a plain neutral shadow).
 
 **Status tones** (D140b, VISIT-2 item 48): one table for every status chip of the app (visit, appointment, form
 answer, booking request, document), so the same kind of state always has the same color.
@@ -116,7 +116,7 @@ Decisions, with the reason:
   never reads as the brand orange. Amber is unchanged.
 - **`fieldBorder` is darker than the separator** (3.9:1 / 5.2:1 on `bg`, 3.7:1 / 4.1:1 on the input fill): the
   separator `#DCDCD9` is decorative, a field boundary needs 3:1 (WCAG 1.4.11).
-- **The hero is blue to purple in light, graphite in dark (D190, 2026-12-05)**: see "Hero colors" below.
+- **The hero is blue to purple in light, graphite in dark (D192, 2026-12-05)**: see "Hero colors" below.
 - **The mark is the app icon, always on orange**: `BelloHub.icon` declares a dark appearance with the same orange
   fill, because without one iOS draws its own near-black tile in dark (owner, 2026-11-25). The mark in the app follows
   it (`BrandPalette.tile`, one color). Tinted and Clear home screens are the iPhone's own styles and stay the system's.
@@ -235,13 +235,13 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 `input` 14, `toast` 24 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
 
-### Hero colors (`HeroPalette`, D190)
+### Hero colors (`HeroPalette`, D192)
 
 The hero card (`HeroCard` on `HeroSurface`) is one dark card per key screen, with two colorings. Every user of the card
 changes at once: Home's next visit, More's header, the waitlist, the booking link card, the Design Catalog and the
 hero tone of `SuccessSeal`.
 
-| Token | Light ("Anoitecer", D190) | Dark (graphite, unchanged) |
+| Token | Light ("Anoitecer", D192) | Dark (graphite, unchanged) |
 |---|---|---|
 | `gradientStart` → `gradientEnd` (160°) | `#1F4FA3` agenda blue → `#4A2A8C` deep purple | `#262626` → `#141414` |
 | `glowRose` (top trailing), peak | `#FF5A1F` at 32 % | `#FF5A1F` at 34 % |
@@ -378,7 +378,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `CardMetaLine` (D139a) | A card's first line (when, what kind) in `footnoteStrong` `ink2` with a status chip at its end, the chip under the words when both don't fit; an optional leading mark and a color for the hero surface |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the card's text edge (16 pt) |
 | `InsightTile` | Its area's wash (D158), the area's badge with its icon, `onBrandCard` numeral and label, Fraunces numeral (capped before AX3), one accessibility element; put tiles in a `FittingRow` with `fillsWidth`: side by side only while every label fits its share on one line (a third of the width left 75 pt and "Appointments" broke inside the word), heights matched, one under the other otherwise (ROW-1) |
-| `HeroCard` + `HeroSurface` | Blue to purple with orange and pink glows in light, graphite with an orange glow in dark (D190), radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
+| `HeroCard` + `HeroSurface` | Blue to purple with orange and pink glows in light, graphite with an orange glow in dark (D192), radius 30, `e2`; one per key screen; `showsSheen` and `padding` for a one-page screen |
 | `FloatingBrandMark` (D178) | The brand icon floating, with a gloss crossing it and an orange glow under it; static with Reduce Motion. Plan's hero, the member card, the welcome |
 | `ProWordmark` (D178) | "Bello Hub" with PRO in heavy tracking and a metallic shine; read as "Bello Hub Pro" |
 | `AuroraBackdrop` (D178) | Three soft clouds of orange, pink and lilac behind a hero, fading out at the bottom |

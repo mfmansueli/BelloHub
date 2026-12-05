@@ -7,7 +7,7 @@ import SwiftUI
 
 /// Words, chips and marks drawn over a photo, on the dark shade of `CoverPalette`. Fixed in both appearances: a photo
 /// does not change with the theme, so neither does what sits on it. Kept apart from `HeroPalette`, whose light coloring
-/// is blue and purple (D190), so a change to the hero never reaches a photo (`CoverContrastTests`).
+/// is blue and purple (D192), so a change to the hero never reaches a photo (`CoverContrastTests`).
 enum PhotoOverlayPalette {
     /// Words and marks on the shade.
     static let ink = Color(hex: 0xFFFFFF)

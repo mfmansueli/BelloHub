@@ -31,7 +31,7 @@ struct ToastContrastTests {
                      minimum: 3)
     ]
 
-    /// The rim on the graphite hero of dark mode. The light hero is blue and purple (D190), and the rim there is under
+    /// The rim on the graphite hero of dark mode. The light hero is blue and purple (D192), and the rim there is under
     /// 3:1; nothing on the hero changed for it, because the toast says what it is with its own words (12:1 on its fill)
     /// and sits near the bottom of the screen, where no hero is. If the toast ever needs a 3:1 edge over the light
     /// hero, the rim has to change for every page (no single gray clears both the ivory page and the blue).

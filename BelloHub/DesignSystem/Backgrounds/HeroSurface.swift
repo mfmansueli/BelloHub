@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The hero surface: a 160 degree gradient with two radial glows, orange from the top trailing corner and a second one
-/// from the bottom leading corner (`HeroPalette`: blue to purple with a pink glow in light, graphite in dark, D190).
+/// from the bottom leading corner (`HeroPalette`: blue to purple with a pink glow in light, graphite in dark, D192).
 /// With `isAnimated` the glows drift slowly and a sheen crosses the card once (docs/09-MOTION.md section 3.7). The
 /// drift runs only while the view is on screen and the scene is active, stops after 60 s, and never runs with Reduce
 /// Motion or Low Power Mode. Each time the screen shows again it moves for another 60 s, from where it stopped
