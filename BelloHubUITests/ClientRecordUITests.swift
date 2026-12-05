@@ -31,6 +31,33 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.buttons["clientRecord.pending.fill.\(pendingAppointmentID)"].exists)
     }
 
+    /// A short History keeps its lines together (owner, 2026-12-05): the tab's minimum height stays as space below the
+    /// last line. It used to stretch the timeline's rail, and a long empty line stood between the next booking and the
+    /// line under it.
+    @MainActor
+    func testAShortHistoryKeepsItsLinesTogether() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clientWithHealth"])
+        app.openClientsTab()
+        let row = app.clientRows.firstMatch
+        XCTAssertTrue(row.waitToExist(timeout: 15), "no client row")
+        row.tap()
+        XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
+        let lines = app.descendants(matching: .any).matching(NSPredicate(format: """
+            (identifier BEGINSWITH 'clientRecord.timeline.' OR identifier BEGINSWITH 'clientRecord.visit.' \
+            OR identifier BEGINSWITH 'clientRecord.booking.' OR identifier == 'clientProfile.next') \
+            AND NOT (identifier CONTAINS 'filter') AND NOT (identifier CONTAINS 'noneOfKind')
+            """))
+        XCTAssertTrue(lines.firstMatch.waitToExist(timeout: 10), "a short History still has a line")
+        let frames = lines.allElementsBoundByIndex.map(\.frame).filter { !$0.isEmpty }.sorted { $0.minY < $1.minY }
+        for frame in frames {
+            XCTAssertLessThan(frame.height, 300, "a History line stretched to \(frame.height) pt")
+        }
+        for (upper, lower) in zip(frames, frames.dropFirst()) where lower.minY >= upper.maxY {
+            let gap = lower.minY - upper.maxY
+            XCTAssertLessThan(gap, 60, "\(gap) pt of empty line between two lines")
+        }
+    }
+
     /// The "last time" line of the cover opens that visit (here the one finished an hour ago).
     @MainActor
     func testTheLastTimeLineOpensTheVisit() {

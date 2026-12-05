@@ -195,6 +195,10 @@ struct ClientProfileView: View {
                         .padding(.top, -Self.pickerGap)
                     section(snapshot, now: now)
                         .motionSwap(viewModel.section)
+                        // The tab keeps its own height and the space stays below it. Without this the tab's minimum
+                        // height went to the timeline's rails, and a short History showed a long empty line between
+                        // the next booking and the visit under it.
+                        .fixedSize(horizontal: false, vertical: true)
                         .frame(minHeight: tabMinHeight, alignment: .top)
                 }
                 .padding(.horizontal, Spacing.gutter)
