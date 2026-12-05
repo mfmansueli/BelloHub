@@ -19,6 +19,7 @@ Every canvas shown to the owner is kept here, so that one complete prototype, fa
 | `formularios-2026-12/` | Register, forms and answers, round 1 | https://claude.ai/artifact/QfXbFSipc5gXfS8pSLEuE7 | 2026-12-03 | Replaced by round 2 |
 | `inicio-2026-12/` | Home: option C in every situation | https://claude.ai/artifact/AnBqvBT8UrJCEcdZ3U7KyJ | 2026-12-03 | Approved, being built (D162) |
 | `formularios-r2-2026-12/` | Register, saved, visit, answers, forms, mist | https://claude.ai/artifact/3xRa64so5vZZo9m8RfeTvk | 2026-12-03 | Approved, planned (D163, D164) |
+| `boas-vindas-2026-12/` | Welcome that shows the app in use: the owner's 12 s loop (booking, record, before and after, WhatsApp follow-up; 15 s with the consent), two options (1 stories, 2 the record that builds itself), dark and light, pause, Reduce Motion still | Not yet | 2026-12-06 | Waiting for the owner |
 | `../brand/icon-animation/` | The animated icon and name | https://claude.ai/artifact/EQf1bpcGia1hM9uEcsQGwq | 2026-12-03 | Approved, square letters, same size (D165) |
 
 ## The final capture of `app/`

@@ -249,6 +249,8 @@ body.five .live .photo{height:96px}
 .lock{left:auto;inset-inline-start:10px}
 [dir=rtl] .photo .dv{left:calc(100% - var(--x))}
 [dir=rtl] .ill.af{clip-path:inset(0 calc(var(--x) + 4%) 0 0)}
+
+.ph.paused .cl{animation-play-state:paused}
 </style>
 </head>
 <body>
@@ -499,6 +501,7 @@ body.five .live .photo{height:96px}
     r.bar.setAttribute('aria-valuenow', tt.toFixed(1));
     const isNew = i !== r.last; const restarted = cycle !== r.cycle && i === 0;
     for (const ph of r.phones) {
+      if (ph.classList.contains('paused') === r.playing) ph.classList.toggle('paused', !r.playing);
       ph.querySelectorAll('.bl .ln[data-b]').forEach(el => setOn(el, el.dataset.b === k));
       const pz = ph.querySelector('.pz'); const want = r.playing ? 'Pausar animação' : 'Continuar animação';
       if (pz.getAttribute('aria-label') !== want) { pz.setAttribute('aria-label', want); pz.innerHTML = r.playing ? I.pause : I.play; }
