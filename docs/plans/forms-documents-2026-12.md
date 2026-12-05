@@ -176,6 +176,36 @@ the message the client will get. The end of the test shows the points, and where
    that already exists.
 7. **About** does not change.
 
+### H2. The Add sheet in Documents and the screens it opens (canvas `documentos-adicionar-2026-12`)
+
+1. **The sheet has two parts:**
+   - "The client does it on her phone": Send form, and Ask for a signature (new, only if Q2 says yes).
+   - "You keep it here": Signed paper (a consent or a paper health form; the health form used to be hidden inside
+     "Add consent"), File (new), Patch test.
+2. **Send form:**
+   - Her recently used forms come first, the rest under "See all".
+   - When the client has a booking, the link goes to that visit, so the client's photos land in it. She can change the
+     visit.
+   - "Create a new form" opens the three doors.
+   - The main button opens the client's WhatsApp (D179).
+3. **Ask for a signature:** the same sheet, listing her consents. When she has none, one button: bring the consent she
+   already uses (photo, PDF or Word; the text is copied as it is, no AI).
+4. **Signed paper:**
+   - The paper comes first, as three tiles: Scan, Photo, File.
+   - After a scan, the name is read from the sheet's title, on the iPhone with no AI.
+   - Signed and today's date come already set.
+   - The note moves under "More".
+5. **File (new):**
+   - An exam, a report or a prescription the client brought, or sent on WhatsApp.
+   - The "What is it" chips change with the profession (`fileSuggestions`).
+   - It goes to Kept → Files.
+6. **Patch test:**
+   - Product and place are one tap each: her products, and the places of her profession.
+   - She can save with "See later". The test then waits in "Waiting", and the app reminds her when the watch time ends.
+     The push text is generic, with no name.
+   - "Waiting for reply" becomes "Waiting".
+7. **One word:** "consent" everywhere in buttons and titles. "Termo de …" is only the name she gives her document.
+
 ### I. Done already
 
 The squarer segmented control in the whole app (D187, commit 6b442f75). Its tests are running.
@@ -275,7 +305,7 @@ The order keeps at most 3 building at once.
 | F1 | Contracts: form items, consent kind, mailbox kinds, server functions, web types, emulator tests | Q1 | 1 day |
 | F2 | App, Forms screen and builder (A, B, E), the send picker | Q1 | 1 day |
 | F3 | Web: request steps, authorization box, consent page, appointment line, back to the chat (C, D, G) | F1 | 1 day |
-| F4 | App, record: Documents list and filter, icons, client files, photos with the mark, History lines (C5, H) | F1 | ½ day |
+| F4 | App, record: Documents list and filter, icons, client files, photos with the mark, History lines, the Add sheet and its screens (C5, H, H2) | F1 | 1 day |
 | F5 | Import: scan, photo, PDF, Word; rule; Apple Intelligence layer if Q3; health-form match and "Add my own question" (F) | F2 | 1 day |
 | F6 | Consents by link: versions, signing, guardian, booking intake, Terms version (G) | F1, Q2 | 1 day |
 | F7 | Profession content: 6 new templates, photo and file suggestions, 14 localizations, copywriter and translator (section 4) | Q1 | ½ day (writers in parallel) |
