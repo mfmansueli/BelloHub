@@ -197,10 +197,13 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         var withGrid = geometry
         withGrid.segmentGrids = [CGRect(x: 22, y: 440, width: 358, height: 64)]
         let segment = makeElement(label: "Histórico", frame: CGRect(x: 22, y: 451, width: 89, height: 44))
-        XCTAssertNotNil(dismissal(.dynamicType, segment, geometry: withGrid))
+        let held = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
+        let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
+        XCTAssertNotNil(dismissal(.dynamicType, segment, detail: held, geometry: withGrid))
+        XCTAssertNil(dismissal(.dynamicType, segment, detail: fixed, geometry: withGrid), "the last resort still fails")
         XCTAssertNil(dismissal(.clipped, segment, geometry: withGrid), "a word cut in its segment still fails")
         let below = makeElement(label: "Glow Facial", frame: CGRect(x: 90, y: 560, width: 92, height: 22))
-        XCTAssertNil(dismissal(.dynamicType, below, geometry: withGrid))
+        XCTAssertNil(dismissal(.dynamicType, below, detail: held, geometry: withGrid))
     }
 
     func testARowOfANativeListPushedOffWhileTheTextGrowsIsTheAuditsButAFixedSizeIsNot() {

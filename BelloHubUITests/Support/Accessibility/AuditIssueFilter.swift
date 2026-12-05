@@ -67,8 +67,9 @@ enum AuditIssueFilter {
         }
         // D136: a one-row choice's words grow until the longest no longer fits its segment whole, then hold that
         // size, and a long press shows the option large (Large Content Viewer), as the system tab bar and segmented
-        // control do. The audit reads the hold as "partially unsupported" (pt-BR record tabs, "Histórico").
-        if kind == .dynamicType, geometry.isInsideSegmentGrid(element.frame) {
+        // control do. The audit reads the hold as "partially unsupported" (pt-BR record tabs, "Histórico"). Words held
+        // at the last resort, smaller than the default size, read "unsupported" and still fail.
+        if kind == .dynamicType, detail.contains("partially unsupported"), geometry.isInsideSegmentGrid(element.frame) {
             return "a segment of a one-row choice, held where every option fits whole (SegmentGrid, D136)"
         }
         if kind == .dynamicType, let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
