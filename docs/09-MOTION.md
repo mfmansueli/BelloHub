@@ -54,7 +54,7 @@ The system `Toggle` already animates its knob; set the track tint to `sageStrong
 Screens that show it: `Bk-10-Review, Bk-8-Confirmed, BlockTime, BookingRequest, CancelAppointment, Cl-3-Rebook, Cl-4-Intake, Cl-5-CheckIn, Cl-6-Cancel, Cl-9-Reschedule, ExportAll, ExportRecord, ImportClients, Incident, NoShowMark, Onb-7-Ready, Permissions, RecoveryKey, Reschedule, RescheduleRequest` (the `Bk-*` and `Cl-*` ones are the web equivalents, see `10-WEB-BOOKING.md` §7). Check-only (no circle) on `FollowUps`.
 
 ### 3.7 Hero ambient (`m-hero`): Home "next up", `Plan`, `Waitlist`
-The hero card (blue to purple in light, graphite in dark, D186) carries two slow-moving glows and one sheen.
+The hero card (blue to purple in light, graphite in dark, D190) carries two slow-moving glows and one sheen.
 - Glow drift: two radial gradients (orange top right; pink in light, a faint warm one in dark, bottom left) that translate between (−6 %, −4 %) and (+6 %, +5 %) while scaling 1 → 1.12 over **14 s**, `easeInOut`, autoreverse, repeating.
 - Mist (added 2026-10-11 at the owner's request): on the Home "next up" card a third, fainter orange radial cloud (12 % peak in light, 16 % in dark) wanders on its own path (19 s across, 13 s up and down, 9 s breathing, ±28 % and ±22 % of the card). Same limits as the drift; it freezes in place when the 60 s end. The text on the card is measured where the mist and the orange glow overlap.
 - Sheen: a 34 %-wide diagonal highlight (−18° skew, white at 11 % opacity in the middle) that crosses the card **once**, 1.5 s, delay 0.55 s, with the same strength from edge to edge, when the screen first appears and each time Home is chosen again in the tab bar (`HeroSheen`, `tabVisits`; not when coming back from a screen of the same tab).

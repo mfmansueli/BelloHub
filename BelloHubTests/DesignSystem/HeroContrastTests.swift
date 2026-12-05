@@ -9,7 +9,7 @@ import Testing
 import UIKit
 
 /// Words and parts on the hero, measured at every worst point of its surface (`HeroSurfacePoints`: the glows and the
-/// mist at their peaks over both ends of the gradient), in light ("Anoitecer", blue to purple, D186) and in dark
+/// mist at their peaks over both ends of the gradient), in light ("Anoitecer", blue to purple, D190) and in dark
 /// (graphite), each with and without Increase Contrast.
 @MainActor
 @Suite("Hero contrast")
@@ -83,7 +83,7 @@ struct HeroContrastTests {
         }
     }
 
-    @Test("Dark keeps the graphite hero exactly as it was (D186 changes light only)")
+    @Test("Dark keeps the graphite hero exactly as it was (D190 changes light only)")
     func darkIsUnchanged() {
         let dark = Appearance(isDark: true, isIncreasedContrast: false)
         let expected: [(Color, UInt32)] = [
