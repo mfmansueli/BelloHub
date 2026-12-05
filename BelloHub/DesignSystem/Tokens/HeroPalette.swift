@@ -7,8 +7,8 @@ import SwiftUI
 
 /// The hero surface, a dark card in both appearances, in two colorings (D186):
 /// - Light, "Anoitecer" (owner, 2026-12-05): the agenda blue `#1F4FA3` to a deep purple `#4A2A8C`, with an orange
-///   glow in one corner and a pink one in the other. The graphite was too heavy on the light Home; these are the app's own
-///   colors (agenda blue, clients purple, forms pink, brand orange).
+///   glow in one corner and a pink one in the other. The graphite was too heavy on the light Home; these are the app's
+///   own colors (agenda blue, clients purple, forms pink, brand orange).
 /// - Dark: the 2026-10-10 graphite with an orange glow and a faint warm one, unchanged.
 ///
 /// Text on it is measured where the glow and the mist peak over the lighter end of the gradient, not on the average
