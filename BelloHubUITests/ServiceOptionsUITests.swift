@@ -49,8 +49,15 @@ final class ServiceOptionsUITests: XCTestCase {
         app.openBusinessScreen(row: "more.servicesRow")
         app.scrollToAndTap("services.categoriesLink")
         app.tapButton("serviceCategories.newButton")
-        app.type("Body", intoField: "serviceCategories.nameField")
-        app.tapButton("serviceCategories.addButton")
+        // The system alert's field and Add button, by identifier or by the alert's own controls.
+        let field = app.textFields["serviceCategories.nameField"]
+        let alertField = app.alerts.textFields.firstMatch
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { field.exists || alertField.exists }, "no New category alert")
+        let target = field.exists ? field : alertField
+        target.tap()
+        target.typeText("Body")
+        let add = app.buttons["serviceCategories.addButton"].firstMatch
+        (add.exists ? add : app.alerts.buttons["Add"]).tap()
 
         let list = app.descendants(matching: .any)["serviceCategories.list"]
         XCTAssertTrue(list.waitToExist(timeout: 5))

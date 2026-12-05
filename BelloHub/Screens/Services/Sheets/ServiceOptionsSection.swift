@@ -28,6 +28,8 @@ struct ServiceOptionsSection: View {
                 optionRows
                 if ServiceOptionFormRules.canAdd(to: draft.options) { addRow }
             }
+            // `.contain` keeps each row's own identifier: on a plain container this one would replace them.
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("serviceEditor.options")
             if let hint { Text(verbatim: hint).font(Typography.footnote).foregroundStyle(Palette.ink2) }
             if draft.options.count > 1 { choice }
