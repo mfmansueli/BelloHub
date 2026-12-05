@@ -2351,8 +2351,8 @@
             },
             "ct": {
               "type": "string",
-              "maxLength": 19574788,
-              "pattern": "^[A-Za-z0-9_-]{22,}$"
+              "minLength": 22,
+              "maxLength": 19574788
             }
           },
           "required": [
@@ -6150,8 +6150,8 @@
             },
             "ct": {
               "type": "string",
-              "maxLength": 19574788,
-              "pattern": "^[A-Za-z0-9_-]{22,}$"
+              "minLength": 22,
+              "maxLength": 19574788
             }
           },
           "required": [

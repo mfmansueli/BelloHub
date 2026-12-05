@@ -89,8 +89,8 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         case source, consentFormID, textVersion, textHash, signedName, guardian, signature
     }
 
-    /// Reads the D188 shape, the D55 shape (no source: paper) and the shape before it. A record from before D55 has a `signedAt` and no `isSigned`: it
-    /// was signed when it was written. Its `createdAt` is that date.
+    /// Reads the D188 shape, the D55 shape (no source: paper) and the shape before it. A record from before D55 has a
+    /// `signedAt` and no `isSigned`: it was signed when it was written. Its `createdAt` is that date.
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)

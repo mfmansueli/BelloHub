@@ -17,7 +17,9 @@ struct FormRequestRulesTests {
     }
 
     private func file(_ id: Int, count: Int = 1) -> CustomFormQuestion {
-        CustomFormQuestion(id: makeID(id), text: "Recent exams", kind: .fileRequest, file: FormFileRequest(count: count))
+        CustomFormQuestion(
+            id: makeID(id), text: "Recent exams", kind: .fileRequest, file: FormFileRequest(count: count)
+        )
     }
 
     @Test("The new kinds are stored and published as photo and file, after the five that exist")
@@ -72,8 +74,8 @@ struct FormRequestRulesTests {
     @Test("The published question carries its request, and nothing else is added to the page's JSON")
     func published() throws {
         let form = CustomForm(
-            title: "Facial assessment", questions: [makeQuestion(1, .text), photo(2, count: 2, purpose: .progress), file(3)],
-            createdAt: formsNow
+            title: "Facial assessment",
+            questions: [makeQuestion(1, .text), photo(2, count: 2, purpose: .progress), file(3)], createdAt: formsNow
         )
         let projection = PublicForm(form)
         #expect(projection.questions[1].photo == FormPhotoRequest(purpose: .progress, count: 2, showsTips: true))

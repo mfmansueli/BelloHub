@@ -5,11 +5,11 @@
 
 import Foundation
 
-/// The plaintext of a `consentSignature` envelope (D188 G4, D191; forms-link-contract.md section 5): the client read her
-/// consent (`version`, `textHash`: the words the page showed), ticked "I have read and agree", typed her full name (for
-/// a minor, the guardian's name and relation) and drew her signature; a selfie when the consent asked for one. Only the
-/// shape and the sizes are checked here; whether the hash is the one of a version she has is the consent package's
-/// rule (F6).
+/// The plaintext of a `consentSignature` envelope (D188 G4, D191; forms-link-contract.md section 7.3): the client
+/// read her consent (`version`, `textHash`: the words the page showed), ticked "I have read and agree", typed her
+/// full name (for a minor, the guardian's name and relation) and drew her signature; a selfie when the consent asked
+/// for one. Only the shape and the sizes are checked here; whether the hash is the one of a version she has is the
+/// consent package's rule (F6).
 struct ConsentSignaturePayload: Equatable, Sendable {
     let linkID: UUID
     let consentID: UUID

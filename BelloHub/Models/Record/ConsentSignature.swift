@@ -5,9 +5,9 @@
 
 import Foundation
 
-/// What proves who signed a consent by link (D191): the signature drawn with the finger, always, and the selfie taken at
-/// that moment, when the consent asked for one. Kept inside the consent record's sealed part, so it is never stored or
-/// shown apart from the consent, and it goes when the consent or the client goes. Decrypted only in memory.
+/// What proves who signed a consent by link (D191): the signature drawn with the finger, always, and the selfie
+/// taken at that moment, when the consent asked for one. Kept inside the consent record's sealed part, so it is never
+/// stored or shown apart from the consent, and it goes when the consent or the client goes. Decrypted only in memory.
 struct ConsentSignature: Hashable, Codable, Sendable {
     /// A drawing of a few strokes, as a PNG, is far below this; the page refuses more.
     static let maxDrawingBytes = 64 * 1_024

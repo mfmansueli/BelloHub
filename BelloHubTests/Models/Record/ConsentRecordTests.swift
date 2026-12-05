@@ -64,7 +64,8 @@ struct ConsentRecordTests {
         #expect(record.signedName == nil && record.guardian == nil && record.signature == nil)
         #expect(record.textVersion == nil && record.textHash == nil && record.consentFormID == nil)
 
-        let beforeD55 = #"{"id":"6E1F0000-0000-4000-8000-000000000001","clientID":"6E1F0000-0000-4000-8000-000000000002","# +
+        let beforeD55 = #"{"id":"6E1F0000-0000-4000-8000-000000000001","# +
+            #""clientID":"6E1F0000-0000-4000-8000-000000000002","# +
             #""kind":"photos","signedAt":1000,"textVersion":"2026-10","typedSignature":"Ana"}"#
         let older = try decode(beforeD55)
         #expect(older.source == .paper && older.textVersion == nil, "the old text version was words, not hers")

@@ -177,12 +177,8 @@ enum CustomFormRules {
     static func saveIssues(_ form: CustomForm) -> [FormIssue] {
         var issues: [FormIssue] = []
         if trimmed(form.title).isEmpty { issues.append(.noTitle) }
-        if form.kind == .consent {
-            // A consent is its words: no questions, no points (D188, G).
-            if form.consent?.isEmpty ?? true { issues.append(.noConsentText) }
-            if (form.consent?.text.count ?? 0) > FormConsentText.maxCharacters { issues.append(.consentTooLong) }
-            return issues
-        }
+        // A consent is its words: no questions, no points (D188, G).
+        if form.kind == .consent { return issues + consentIssues(form.consent) }
         if form.questions.isEmpty { issues.append(.noQuestions) }
         if form.questions.count > maxQuestions { issues.append(.tooManyQuestions) }
         if FormRequestRules.itemCount(of: form.questions) > FormRequestRules.maxItemsPerForm {
@@ -191,13 +187,21 @@ enum CustomFormRules {
         for question in form.questions {
             if let problem = issue(of: question) { issues.append(.question(question.id, problem)) }
         }
-        if form.scoresPoints {
-            if form.indicators.isEmpty { issues.append(.noIndicator) }
-            for indicator in form.indicators {
-                let most = FormScoring.maxPoints(for: indicator.id, in: form.questions)
-                if let problem = issue(of: indicator, maxPoints: most) {
-                    issues.append(.indicator(indicator.id, problem))
-                }
+        if form.scoresPoints { issues += pointsIssues(form) }
+        return issues
+    }
+
+    private static func consentIssues(_ consent: FormConsentText?) -> [FormIssue] {
+        guard let consent, !consent.isEmpty else { return [.noConsentText] }
+        return consent.text.count > FormConsentText.maxCharacters ? [.consentTooLong] : []
+    }
+
+    private static func pointsIssues(_ form: CustomForm) -> [FormIssue] {
+        var issues: [FormIssue] = form.indicators.isEmpty ? [.noIndicator] : []
+        for indicator in form.indicators {
+            let most = FormScoring.maxPoints(for: indicator.id, in: form.questions)
+            if let problem = issue(of: indicator, maxPoints: most) {
+                issues.append(.indicator(indicator.id, problem))
             }
         }
         return issues

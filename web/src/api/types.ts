@@ -442,8 +442,47 @@ export interface WirePortal {
   readonly expiresAt: string;
 }
 
-/** The question kinds of her own form (FORMS-A, forms-link-contract.md section 4). */
-export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo';
+/**
+ * The question kinds of her own form (FORMS-A, forms-link-contract.md section 4). D188: `photo` and `file` ask the
+ * client to send photos or files, each sealed in its own envelope (`customForm.ts`).
+ */
+export type PublicFormQuestionKind = 'text' | 'single' | 'multiple' | 'number' | 'yesNo' | 'photo' | 'file';
+
+/** The app's three photo purposes (D189): the photo lands in the visit with it. */
+export type PhotoPurpose = 'before' | 'progress' | 'after';
+
+/** Swift `FormPhotoRequest`: what a photo question asks for besides its words. */
+export interface PhotoRequest {
+  readonly purpose: PhotoPurpose;
+  /** 1 to 4. */
+  readonly count: number;
+  /** Show how to take a good photo before the camera. */
+  readonly showsTips: boolean;
+}
+
+/** Swift `FormFileRequest`: 1 to 3 files, each a PDF or a photo of at most 10 MB. */
+export interface FileRequest {
+  readonly count: number;
+}
+
+/**
+ * D188 (G): one of her consents, as the app's `PublicConsent`: her words exactly as she wrote them (never reflowed),
+ * their version and SHA-256 (`textHash`, echoed in the sealed signature), and whether a selfie is asked (D191).
+ */
+export interface PublicConsent {
+  readonly consentID: string;
+  readonly version: number;
+  readonly title: string;
+  readonly text: string;
+  readonly textHash: string;
+  readonly asksSelfie: boolean;
+}
+
+/** D188 (D): the visit a link was sent for, so the page says which appointment it is about. */
+export interface LinkVisit {
+  readonly startsAt: string;
+  readonly timeZone: string;
+}
 
 /**
  * Her own form as published for one link (`PublicFormWire`, the Swift `PublicForm` JSON). The server validates it
@@ -459,8 +498,12 @@ export interface PublicForm {
     readonly text: string;
     readonly kind: PublicFormQuestionKind;
     readonly isRequired: boolean;
-    /** Empty for text and number; yes/no carries the two fixed ids with empty text. */
+    /** Empty for text, number, photo and file; yes/no carries the two fixed ids with empty text. */
     readonly options: readonly { readonly id: string; readonly text: string }[];
+    /** Only on a `photo` question. */
+    readonly photo?: PhotoRequest;
+    /** Only on a `file` question. */
+    readonly file?: FileRequest;
   }[];
 }
 
@@ -477,9 +520,11 @@ export interface WireFormLinkContext {
   readonly inboxKey: InboxKey;
   readonly expiresAt: string;
   readonly answered: boolean;
+  readonly visit?: LinkVisit;
   readonly content:
     | { readonly kind: 'custom'; readonly form: PublicForm }
-    | { readonly kind: 'health'; readonly formVersion: number; readonly template: Readonly<Record<string, unknown>> };
+    | { readonly kind: 'health'; readonly formVersion: number; readonly template: Readonly<Record<string, unknown>> }
+    | { readonly kind: 'consent'; readonly consent: PublicConsent };
 }
 
 /** The envelope the server stores (docs/06 section 3.3, API.md 5.15). */
@@ -487,7 +532,7 @@ export interface SealedEnvelope {
   readonly v: 1;
   readonly suite: 'hpke-x25519-hkdf-sha256-chacha20poly1305';
   readonly keyId: string;
-  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar';
+  readonly kind: 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
   readonly itemId: string;
   readonly enc: string;
   readonly ct: string;
@@ -634,9 +679,12 @@ export interface FormLinkContext {
   readonly expiresAt: string;
   /** The server holds an answer for this link already (one answer per link). */
   readonly answered: boolean;
+  /** D188: the appointment the link was sent for, when it was sent for one. */
+  readonly visit?: LinkVisit;
   readonly content:
     | { readonly kind: 'custom'; readonly form: PublicForm }
-    | { readonly kind: 'health'; readonly formVersion: string; readonly questions: readonly FormQuestion[] };
+    | { readonly kind: 'health'; readonly formVersion: string; readonly questions: readonly FormQuestion[] }
+    | { readonly kind: 'consent'; readonly consent: PublicConsent };
 }
 
 // MARK: - Errors

@@ -75,7 +75,9 @@ struct ConsentTextTests {
 
     @Test("A consent needs words and has no questions; the page gets only title, words, version, hash and selfie")
     func publishing() throws {
-        let empty = CustomForm(title: "Consent", createdAt: formsNow, kind: .consent, consent: FormConsentText(text: " "))
+        let empty = CustomForm(
+            title: "Consent", createdAt: formsNow, kind: .consent, consent: FormConsentText(text: " ")
+        )
         #expect(CustomFormRules.saveIssues(empty) == [.noConsentText])
         #expect(PublicConsent(empty) == nil)
         let long = CustomForm(

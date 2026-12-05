@@ -54,8 +54,11 @@ export const RATE = {
   manageLinkOwner: perHour(60),
   /** FORMS-B: her app makes (or asks again for) a form link per client; "share again" calls it once more. */
   formLinkOwner: perHour(120),
-  /** FORMS-B: one answer per form link, so a handful covers the page's retries. */
-  sealedFormLink: perHour(5),
+  /**
+   * FORMS-B: one answer per form link. SEC-09 (D188): a link may also carry up to 10 photos and files, each in its own
+   * envelope and retried on its own, so 30 covers a full form with retries; the link's slots cap what is kept.
+   */
+  sealedFormLink: perHour(30),
   deleteOwnerDay: perDay(20)
 } as const;
 

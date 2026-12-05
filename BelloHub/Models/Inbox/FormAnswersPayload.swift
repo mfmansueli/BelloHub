@@ -35,18 +35,18 @@ struct FormAnswersPayload: Equatable, Sendable {
     var items: [Item] = []
     var authorization: Authorization?
 
+    private struct WireItem: Decodable {
+        let itemId: String
+        let questionID: String
+        let kind: String
+    }
+
+    private struct WireAuthorization: Decodable {
+        let textVersion: String
+        let agreedAt: String
+    }
+
     private struct Wire: Decodable {
-        struct WireItem: Decodable {
-            let itemId: String
-            let questionID: String
-            let kind: String
-        }
-
-        struct WireAuthorization: Decodable {
-            let textVersion: String
-            let agreedAt: String
-        }
-
         let schema: Int
         let linkId: String
         let formID: String
