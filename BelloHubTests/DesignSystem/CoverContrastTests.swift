@@ -30,8 +30,9 @@ struct CoverContrastTests {
 
     @Test("A chip's words and edge read on its own fill")
     func chips() {
-        #expect(ContrastRatio.between(UIColor(PhotoOverlayPalette.ink), UIColor(PhotoOverlayPalette.raised)) >= 7)
-        #expect(ContrastRatio.between(UIColor(PhotoOverlayPalette.raisedEdge), UIColor(PhotoOverlayPalette.raised)) >= 3)
+        let fill = UIColor(PhotoOverlayPalette.raised)
+        #expect(ContrastRatio.between(UIColor(PhotoOverlayPalette.ink), fill) >= 7)
+        #expect(ContrastRatio.between(UIColor(PhotoOverlayPalette.raisedEdge), fill) >= 3)
     }
 
     @Test("Chips on the mist read on their own fill", arguments: Appearance.all)
