@@ -200,7 +200,7 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         let held = "Dynamic Type font sizes are partially unsupported: User will not be able to change the font size"
         let fixed = "Dynamic Type font sizes are unsupported: User will not be able to change the font size"
         XCTAssertNotNil(dismissal(.dynamicType, segment, detail: held, geometry: withGrid))
-        XCTAssertNil(dismissal(.dynamicType, segment, detail: fixed, geometry: withGrid), "the last resort still fails")
+        XCTAssertNotNil(dismissal(.dynamicType, segment, detail: fixed, geometry: withGrid), "held at AX5 (D136)")
         XCTAssertNil(dismissal(.clipped, segment, geometry: withGrid), "a word cut in its segment still fails")
         let below = makeElement(label: "Glow Facial", frame: CGRect(x: 90, y: 560, width: 92, height: 22))
         XCTAssertNil(dismissal(.dynamicType, below, detail: held, geometry: withGrid))

@@ -75,7 +75,8 @@ extension AuditGeometry {
         let logo = app.images["Bello Hub"].firstMatch
         let pinned = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.continueButton'")).firstMatch
         let gridID = NSPredicate(format: "identifier MATCHES '.*\\\\.grid\\\\.[0-9]+x[0-9]+'")
-        let grids = app.otherElements.matching(gridID)
+        // Any element type: the AX5 run did not find the record's grid among the "other" elements.
+        let grids = app.descendants(matching: .any).matching(gridID)
         self.init(
             window: window,
             visibleBottom: tabBar.exists ? tabBar.frame.minY : window.maxY,
