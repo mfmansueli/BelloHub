@@ -153,7 +153,7 @@ struct PackageEditorSheet: View {
             )
         }
         ToolbarItem(placement: .confirmationAction) {
-            Button(action: save) { Text("services.editor.save") }
+            Button(action: save) { Text("services.package.save") }
                 .disabled(!issues.isEmpty || isSaving)
                 .accessibilityIdentifier("packageEditor.saveButton")
         }
