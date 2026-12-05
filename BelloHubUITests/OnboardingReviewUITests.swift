@@ -16,8 +16,6 @@ final class OnboardingReviewUITests: XCTestCase {
     private var folder: URL?
     /// The band above Continue that its bar's background covers.
     private static let barClearance: CGFloat = 24
-    /// The screen height the Profession step must fit without scrolling (the canvas iPhone).
-    private static let fitHeight: CGFloat = 844
 
     private static let locales: [String] = {
         ProcessInfo.processInfo.environment["SCREENSHOT_LOCALES"]?.split(separator: ",").map(String.init) ?? ["en"]
@@ -72,11 +70,11 @@ final class OnboardingReviewUITests: XCTestCase {
             app.tapButton("onboarding.profession.choice.lash")
             let other = app.buttons["onboarding.profession.choice.other"]
             let next = app.buttons["onboarding.profession.continueButton"]
-            // The canvas size (390 × 844) and larger; an iPhone SE scrolls the last row.
-            if app.frame.height >= Self.fitHeight {
-                XCTAssertTrue(other.isHittable && other.frame.maxY <= next.frame.minY,
-                              "\(locale): every profession fits above Continue without scrolling")
-            }
+            // Thirteen tiles (D181) scroll on every iPhone: Other, the last, comes up above Continue.
+            XCTAssertTrue(app.scrollUntilExists(other), "\(locale): Other is never reached")
+            app.scrollAboveBottomBar(other)
+            XCTAssertTrue(other.isHittable && other.frame.maxY <= next.frame.minY,
+                          "\(locale): Other stays under Continue")
             save(app, locale, "3-profession")
             app.tapButton("onboarding.profession.continueButton")
 

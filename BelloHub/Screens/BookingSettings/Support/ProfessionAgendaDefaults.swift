@@ -8,8 +8,8 @@ import Foundation
 /// The agenda settings that suit a profession's routine (routine item 10): time between clients, the slot interval
 /// and "Keep my day compact". Offered on Booking page as "Suggested for <profession>" with a "Use these" button; it
 /// never changes anything by itself. Values are judgement from how each trade books (short barber visits on a 15-minute
-/// grid with little reset time; lash, massage and braiding rooms need a fuller reset and book on the half hour; a tattoo
-/// station needs the longest clean-up), not data from the catalogs, which only know services and their minutes.
+/// grid with little reset time; lash, massage and braiding rooms need a fuller reset and book on the half hour; a
+/// tattoo station needs the longest clean-up), not data from the catalogs, which only know services and their minutes.
 struct ProfessionAgendaDefaults: Equatable, Sendable {
     let bufferMinutes: Int
     let slotStepMinutes: Int

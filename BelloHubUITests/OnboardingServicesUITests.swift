@@ -49,17 +49,17 @@ final class OnboardingServicesUITests: XCTestCase {
         XCTAssertTrue(deep.waitToExist(timeout: 5))
         XCTAssertTrue(deep.label.contains("150"), deep.label)
 
-        // Waxing starts with its six areas, shown as options instead of minutes (D183).
-        let waxing = app.buttons["onboarding.services.choice.esthetician.waxing"]
-        XCTAssertTrue(app.scrollUntilExists(waxing))
-        XCTAssertTrue(waxing.label.contains("6 opções"), waxing.label)
-
         // A Body suggestion goes to her services in its category.
         let lymph = app.buttons["onboarding.services.choice.esthetician.lymph"]
         XCTAssertTrue(app.scrollUntilExists(lymph))
-        if !lymph.isHittable { app.scrollAboveBottomBar(lymph) }
+        app.scrollAboveBottomBar(lymph)
         lymph.tap()
-        XCTAssertTrue(lymph.isSelected)
+        XCTAssertTrue(XCUIElement.poll(timeout: 5) { lymph.isSelected }, "lymph was not chosen")
+
+        // Waxing, under Hair removal, starts with its six areas, shown as options instead of minutes (D183).
+        let waxing = app.buttons["onboarding.services.choice.esthetician.waxing"]
+        XCTAssertTrue(app.scrollUntilExists(waxing))
+        XCTAssertTrue(waxing.label.contains("6 opções"), waxing.label)
         app.scrollToTop(limit: 6)
 
         app.addOwnService("Design de sobrancelhas")

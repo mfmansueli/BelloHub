@@ -181,7 +181,7 @@ extension XCUIApplication {
             "visitForm.nextField", "treatmentFlow.form.saveButton",
             "recordHistory.correction.saveButton", "incident.saveButton", "exportRecord.exportButton",
             "photoPost.shareButton", "treatmentFlow.saved.doneButton", "visitDetail.continueButton",
-            "formReview.finish"
+            "formReview.finish", "onboarding.profession.continueButton", "onboarding.services.continueButton"
         ].map { buttons[$0] }
             .first { $0.exists }
         // The floating tab bar covers the page too: a grid cell under it was a tap on Alerts (hi at AX5).
