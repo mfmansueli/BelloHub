@@ -114,7 +114,7 @@ Each suggestion gets a category key. Each profession gets its ready-made categor
 |---|---|---|---|
 | Esthetician | Face · Body · Hair removal | Lymphatic drainage, body-shaping massage, body scrub, body radiofrequency, waxing and laser hair removal | Areas (waxing, laser, body radiofrequency); drainage 60 or 90 min |
 | Hair | Cut · Color · Treatment · Blow-dry and styling | Escova progressiva (BR), reconstruction (BR) | Cut and blow-dry by length |
-| Lash artist | Extensions · Fills and removal · Lift | none | Extension technique; fill by technique and days; lift with or without tint |
+| Lash and brow artist (id `lash` kept) | Lashes · Brows | Brow design, brow design with henna, brow lamination, brow tint, lash and brow combo | Extension technique; fill by technique and days; lift with or without tint; brow design with or without henna |
 | Nails | Hands and feet · Extensions | none | Extension material; fill material; removal type |
 | Makeup | Makeup · Brides and parties · Lessons | none | none |
 | Tattoo and PMU | PMU · Tattoo | none | Tattoo session 1, 2 or 4 h |
@@ -123,24 +123,23 @@ Each suggestion gets a category key. Each profession gets its ready-made categor
 | Other | Services | none | Session 30, 60 or 90 min |
 
 - **Market lists.** Each country keeps its own list in `service-markets.json`, and `scripts/check-professions.sh` stays green.
-- **Brows are urgent for Brazil.** There are no brow suggestions at all today. They become their own profession (section 7a) rather than a part of lashes, because many brow artists do no lashes. She can pick both.
+- **Brows join lashes (owner, 2026-12-05).** There are no brow suggestions at all today. Most lash artists also do brows, and booking apps group them together. So the lash profession becomes "Lash and brow artist" with two categories, Lashes and Brows (two or fewer, so both lists always show open). A brow-only artist picks the same tile and keeps only the brow suggestions. The id stays `lash`, so the profession already saved on an account keeps working.
 
-### 7a. Four new professions (proposed 2026-12-05, waiting for the owner's yes)
+### 7a. Four new professions (proposed 2026-12-05; brows moved into lashes by the owner, foot care took the free place)
 
 The owner asked whether 4 more professions could join the onboarding list, built from market research. Today the list has 9 tiles: Esthetician, Hair stylist, Lash artist, Nail artist, Makeup artist, Tattoo / PMU, Barber, Massage / Wellness, Other.
 
 | New profession (en / pt-BR) | Why | Categories | Becomes options |
 |---|---|---|---|
-| Brow artist / Designer de sobrancelhas | A business of its own in Brazil (Sebrae has a MEI guide for it); booking apps group it as "Brows & Lashes". No brow suggestion exists today. | Design · Coloring · Lamination | Henna color; brow and lash combo |
 | Waxing and hair removal / Depilação | "Depilador(a)" is its own MEI occupation; Fresha lists hair removal (waxing, laser) as its own field. | Waxing · Laser · Packages | Body areas |
 | Braids and locs / Tranças | Booksy has its own category for braiders and locticians in the US (English first); "trancista" is common in Brazil. | Braids · Locs · Maintenance | Length and thickness |
 | Injectables / Harmonização facial | Booksy and Fresha list aesthetic medicine and med spas; it fits "aesthetic health" and uses what the app does best (records, consents, before and after photos). | Toxin · Fillers · Skin boosters · Review | Areas (forehead, lips, …) |
+| Foot care / Podologia | Very common solo work in Brazil (a technical course of its own); the UK has self-employed foot health practitioners. The English name avoids "podiatrist", a doctor's title in the US and UK. | Foot care · Nails | Number of nails; session length |
 
 - **What a profession is in the app (`ProfessionEntry`):** name and plural; ready-made categories; suggested services per country, with options; record fields; tags; health-form items; quick answers for reactions and aftercare. Every entry needs all 14 localizations.
 - **The grid becomes 13 tiles**, with "Other" last.
-- **Every tile names the person (D180, owner, 2026-12-05).** In languages that give the title a gender, both forms show, feminine first as the owner's example: pt-BR Esteticista, Cabeleireira(o), Lash designer, Designer de sobrancelhas, Manicure e pedicure, Maquiadora(o), Tatuadora(o) e micropigmentadora(o), Barbeiro(a) (masculine first: most barbers are men, the translator's call), Massoterapeuta, Depiladora(o), Trancista, Harmonizadora(o) facial (the translator may choose a better trade word), Outra. English names the person: Esthetician, Hair stylist, Lash artist, Brow artist, Nail artist, Makeup artist, Tattoo and PMU artist, Barber, Massage therapist, Waxing specialist, Braider, Injector, Other. Every other language: the translator sets the form. Only `name` changes; `plural` (used in "Suggested for …") follows the same rule.
+- **Every tile names the person (D180, owner, 2026-12-05).** In languages that give the title a gender, both forms show, feminine first as the owner's example: pt-BR Esteticista, Cabeleireira(o), Designer de cílios e sobrancelhas, Manicure e pedicure, Maquiadora(o), Tatuadora(o) e micropigmentadora(o), Barbeiro(a) (masculine first: most barbers are men, the translator's call), Massoterapeuta, Depiladora(o), Trancista, Harmonizadora(o) facial (the translator may choose a better trade word), Podóloga(o), Outra. English names the person: Esthetician, Hair stylist, Lash and brow artist, Nail artist, Makeup artist, Tattoo and PMU artist, Barber, Massage therapist, Waxing specialist, Braider, Aesthetic injector, Foot care specialist, Other. The owner's reason: seeing the person's name helps her identify with her profession. Every other language: the translator sets the form. Only `name` changes; `plural` (used in "Suggested for …") follows the same rule.
 - **Injectables are regulated** (who may inject changes by country). The app only organizes her own records and never advises, as for every profession ([[positioning-organizer-not-clinical]]).
-- **Alternative to injectables:** podiatry ("Podologia"). It is very common in Brazil, but a regulated medical profession in the US and UK (English first).
 - **Copy.** Every new name goes through `bellohub-copywriter`, then `bellohub-translator` (CLAUDE.md section 5).
 
 ## 8. Related areas checked
