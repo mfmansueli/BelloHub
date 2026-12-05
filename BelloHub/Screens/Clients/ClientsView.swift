@@ -92,9 +92,10 @@ struct ClientsView: View {
     private var emptyState: some View {
         EmptyState(
             icon: .clients,
-            title: Text(LocalizedStringResource(
+            // Spoken without the isolate marks around her word for clients ("No ⁨clients⁩ yet").
+            title: Text(spoken: LocalizedStringResource(
                 "clients.empty.title", defaultValue: "No \(termPlural) yet"
-            ).localized(in: locale)),
+            ), locale: locale),
             message: Text("clients.empty.choose"),
             actions: emptyActions,
             footnote: Text("clients.empty.footnote")

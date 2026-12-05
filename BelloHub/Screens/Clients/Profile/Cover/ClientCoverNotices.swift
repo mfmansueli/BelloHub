@@ -41,7 +41,8 @@ struct ClientCoverNotices: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.belloRow)
-        .accessibilityLabel(Text(verbatim: SpokenLabel.clean(important.fullLine(in: locale) ?? line)))
+        // Joined like the visible line's own spoken text, so the words shown are in the name (Arabic joins with "و").
+        .accessibilityLabel(Text(verbatim: SpokenLabel.join([important.fullLine(in: locale) ?? line], locale: locale)))
         .accessibilityIdentifier("clientProfile.summary.important")
     }
 }

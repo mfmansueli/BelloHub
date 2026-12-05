@@ -38,7 +38,10 @@ struct ServiceChoiceRow: View {
         }
         .buttonStyle(.belloRow)
         .padding(.trailing, Spacing.xs)
-        .accessibilityLabel(Text(LocalizedStringResource("onb.services.editLabel \(row.service.name)")))
+        // Clean: in Arabic the system wraps the service's name in isolate marks, which VoiceOver and braille read.
+        .accessibilityLabel(Text(verbatim: SpokenLabel.clean(
+            LocalizedStringResource("onb.services.editLabel \(row.service.name)").resolved(in: locale)
+        )))
         .accessibilityIdentifier("onboarding.services.edit.\(row.id)")
     }
 

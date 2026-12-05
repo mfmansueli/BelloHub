@@ -69,7 +69,8 @@ struct ServicesStepView: View {
 
     private var subtitle: Text {
         let country = RegionPhrase.text(for: viewModel.draft.regionCode, locale: locale)
-        return Text(verbatim: LocalizedStringResource("onb.services.subtitle \(country)").resolved(in: locale))
+        // Spoken without the isolate marks the system puts around the country in Arabic ("السعودية").
+        return Text(spoken: LocalizedStringResource("onb.services.subtitle \(country)"), locale: locale)
     }
 
     private func status(count: Int) -> Text {
