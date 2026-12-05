@@ -67,8 +67,11 @@ struct PublishServiceOptionsPayloadTests {
         #expect(sent.last?.durationMinutes == 60 && sent.last?.cleanupMinutes == 10)
         var off = drainage
         off.isActive = false
-        let alone = PublishPayloads.profile(makePublishInputs(services: [off, makePackage(of: drainage)]), now: now)
-        #expect(alone.profile.services.allSatisfy { $0.kind == nil })
+        // Another active service keeps the page from falling back to the whole catalog (a page needs one service).
+        let alone = PublishPayloads.profile(
+            makePublishInputs(services: [off, makeLaser(), makePackage(of: drainage)]), now: now
+        ).profile.services
+        #expect(alone.count == 1 && alone.allSatisfy { $0.kind == nil })
     }
 
     @Test("The category order goes only once she ordered them, with every category of her services")
