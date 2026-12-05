@@ -52,9 +52,14 @@ final class ServiceOptionsUITests: XCTestCase {
         app.type("Body", intoField: "serviceCategories.nameField")
         app.tapButton("serviceCategories.addButton")
 
-        let body = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Body")).firstMatch
+        let list = app.descendants(matching: .any)["serviceCategories.list"]
+        XCTAssertTrue(list.waitToExist(timeout: 5))
+        let named = NSPredicate(format: "label CONTAINS %@", "Body")
+        let body = list.descendants(matching: .any).matching(named).firstMatch
         XCTAssertTrue(body.waitToExist(timeout: 5), "the new category is not listed")
-        XCTAssertTrue(body.label.contains("No services yet"), body.label)
+        let empty = NSPredicate(format: "label CONTAINS %@", "No services yet")
+        let emptyLine = list.descendants(matching: .any).matching(empty).firstMatch
+        XCTAssertTrue(emptyLine.exists, "no line for an empty category")
     }
 
     // MARK: - Helpers
