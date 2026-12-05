@@ -65,16 +65,6 @@ final class ServicesViewModel {
         categoryOrder = categoryStore?.categoryOrder
     }
 
-    /// The visits still to come that use `service`: they stay booked, with its name, if she deletes it.
-    func upcomingVisitCount(for service: Service) -> Int {
-        upcomingVisits[service.id] ?? 0
-    }
-
-    /// The people on her waitlist who asked for `service`: they stay on the list if she deletes it.
-    func waitingCount(for service: Service) -> Int {
-        waitingPeople[service.id] ?? 0
-    }
-
     // MARK: - Reading
 
     /// Whether the list is empty and nothing is wrong: the screen shows its empty state with the next action.
