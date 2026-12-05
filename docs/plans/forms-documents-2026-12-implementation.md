@@ -145,17 +145,17 @@ point.
 
 ## 4. When
 
-Agents start each package as soon as what it needs is done. These dates assume the current batch ships on
-2026-12-07; I will move them as packages land.
+Agents start each package as soon as what it needs is done. The current batch finished early (PR on
+2026-12-05), so every date moved two days earlier on 2026-12-05. I will move them again as packages land.
 
 | Step | Days | Estimated end |
 |---|---|---|
-| Current batch (services, hero, segmented, PR) | about 2 | 2026-12-07 |
-| 1. Before it starts: the 5 small screens (me, during the batch) | 0 | 2026-12-07 |
-| Step 1: contracts | 1 | 2026-12-08 |
-| Step 2: screens and content | 1 | 2026-12-09 |
-| Step 3 and 4: import, consents by link, words | 1 | 2026-12-10 |
-| Step 5: ship | 1 | 2026-12-11 |
+| Current batch (services, hero, segmented, PR) | done early | 2026-12-05 (PR that night; audit overnight) |
+| 1. Before it starts: the 5 small screens (me, during the batch) | 0 | 2026-12-06 |
+| Step 1: contracts | 1 | 2026-12-06 |
+| Step 2: screens and content | 1 | 2026-12-07 |
+| Step 3 and 4: import, consents by link, words | 1 | 2026-12-08 |
+| Step 5: ship | 1 | 2026-12-09 |
 
 ## 5. Risks and how we handle them
 
