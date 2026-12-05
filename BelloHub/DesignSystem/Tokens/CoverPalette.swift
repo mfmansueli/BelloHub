@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The shade that keeps words readable on a photo cover, dark in both appearances. Measured over a white photo, the
-/// worst one, with the words in `HeroPalette.ink` (`CoverContrastTests`).
+/// worst one, with the words in `PhotoOverlayPalette.ink` (`CoverContrastTests`).
 enum CoverPalette {
     static let shade = Color(hex: 0x0E0E0E)
     /// Behind the words.

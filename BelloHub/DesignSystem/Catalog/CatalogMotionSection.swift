@@ -17,7 +17,7 @@ struct CatalogMotionSection: View {
                 .accessibilityIdentifier("catalog.motion.replay")
             HStack(spacing: Spacing.lg) {
                 SuccessSeal(size: 72, tone: .sage).id(replay)
-                SuccessSeal(size: 64, tone: .graphite).id(replay)
+                SuccessSeal(size: 64, tone: .hero).id(replay)
             }
             StaggeredStack(spacing: Spacing.sm) {
                 ForEach(0..<4, id: \.self) { index in

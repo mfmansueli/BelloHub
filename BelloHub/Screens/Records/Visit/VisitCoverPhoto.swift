@@ -19,7 +19,7 @@ struct VisitCoverPhoto: View {
             if let data {
                 DataImage(data: data)
             } else {
-                Image(icon: .image).iconFont(28).foregroundStyle(HeroPalette.ink)
+                Image(icon: .image).iconFont(28).foregroundStyle(PhotoOverlayPalette.ink)
             }
         }
         .task(id: photo.id) {

@@ -26,7 +26,7 @@ extension Color {
         })
     }
 
-    /// One color for both appearances (the hero surface is always dark, for example).
+    /// One color for both appearances (words on a photo, for example).
     init(hex: UInt32) {
         self.init(uiColor: UIColor(hex: hex))
     }

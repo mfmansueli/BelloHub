@@ -70,7 +70,7 @@ struct RecordPhotoTile: View {
         case nil: EmptyView()
         case .open:
             Circle().fill(CoverPalette.shade.opacity(CoverPalette.wordsOpacity))
-                .overlay { Circle().strokeBorder(HeroPalette.ink, lineWidth: 2) }
+                .overlay { Circle().strokeBorder(PhotoOverlayPalette.ink, lineWidth: 2) }
                 .frame(width: Self.markSide, height: Self.markSide)
                 .accessibilityHidden(true)
         case .number(let number):
