@@ -52,8 +52,7 @@ final class ServicesShotsUITests: XCTestCase {
         save(app, "1-services")
 
         // New appointment: the chooser with the laser's options open.
-        app.openCalendarTab()
-        app.firstTappableSlot()?.tap()
+        app.openNewAppointmentFromHome()
         app.tapButton("newAppointment.serviceRow")
         let laser = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label BEGINSWITH %@", "newAppointment.service.", "Laser"

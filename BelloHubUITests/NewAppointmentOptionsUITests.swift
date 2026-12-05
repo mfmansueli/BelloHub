@@ -29,11 +29,7 @@ final class NewAppointmentOptionsUITests: XCTestCase {
         app.tapButton("serviceEditor.saveButton")
         XCTAssertTrue(app.button(prefix: "services.row.", containing: "Laser").waitToExist(timeout: 5))
 
-        app.openCalendarTab()
-        let slot = app.firstTappableSlot()
-        XCTAssertNotNil(slot, "no free hour could be tapped")
-        slot?.tap()
-        XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5))
+        app.openNewAppointmentFromHome()
         app.tapButton("newAppointment.serviceRow")
         let laser = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label BEGINSWITH %@", "newAppointment.service.", "Laser"
