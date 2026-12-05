@@ -58,6 +58,22 @@ enum AuditIssueFilter {
         if kind == .dynamicType, isAvatarInitials(element) {
             return "an avatar's initials, capped on purpose so they fit the circle"
         }
+        // A native list drops the rows that leave the screen. The audit makes the text larger in place, which pushes
+        // the lower rows off the screen; the list drops them, and the audit then reports them as text that does not
+        // grow. Proved on 2026-12-05: the same rows passed in a plain stack and failed in a lazy one, and the record's
+        // History passed once its short list was a plain stack. A fixed size reads "unsupported" and still fails.
+        if kind == .dynamicType, detail.contains("partially unsupported"), geometry.isInsideList(element.frame) {
+            return "a row of a native list, pushed off the screen while the audit enlarges the text in place"
+        }
+        // D136: a one-row choice's words grow until the longest no longer fits its segment whole, then hold that
+        // size, and a long press shows the option large (Large Content Viewer), as the system tab bar and segmented
+        // control do. The audit reads the hold as "partially unsupported" (pt-BR record tabs, "Histórico"), and at AX5,
+        // where the words already hold well below the chosen size, as "unsupported" ("Histórico", "Fotos", "Sobre",
+        // "Documentos"). Both are the owner's choice (D136: one row, every word whole). A word cut in its segment
+        // ("Text clipped") still fails.
+        if kind == .dynamicType, geometry.isInsideSegmentGrid(element.frame) {
+            return "a segment of a one-row choice, held where every option fits whole (SegmentGrid, D136)"
+        }
         if kind == .dynamicType, let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
             return "under the pinned Continue bar while the audit enlarges the text"
         }

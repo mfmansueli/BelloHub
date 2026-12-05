@@ -71,8 +71,8 @@ struct RecordTimelineSection: View {
                 .padding(.vertical, Spacing.lg)
                 .accessibilityIdentifier("clientRecord.timeline.noneOfKind")
         } else {
-            // Lazy: a client of years has hundreds of lines, with photos. No spacing, so the timeline is unbroken.
-            LazyVStack(alignment: .leading, spacing: 0) {
+            // No spacing, so the timeline is unbroken.
+            stack(isLong: RecordTimelineGroup.isLong(groups)) {
                 ForEach(groups) { group in
                     header(group, isFirst: group.id == groups.first?.id)
                     if let next = group.next {
@@ -85,6 +85,17 @@ struct RecordTimelineSection: View {
                     }
                 }
             }
+        }
+    }
+
+    /// Lazy only for a long History (`RecordTimelineGroup.isLong`): a client of years has hundreds of lines, with
+    /// photos.
+    @ViewBuilder
+    private func stack<Content: View>(isLong: Bool, @ViewBuilder _ content: () -> Content) -> some View {
+        if isLong {
+            LazyVStack(alignment: .leading, spacing: 0, content: content)
+        } else {
+            VStack(alignment: .leading, spacing: 0, content: content)
         }
     }
 

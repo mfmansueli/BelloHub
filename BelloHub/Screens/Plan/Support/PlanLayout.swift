@@ -51,9 +51,6 @@ enum PlanLayout {
     /// ("₺3.499,|99" on an SE at the default size, "Rp169.|000" at xxxLarge; SNAP-1).
     static let priceMinimumScale: CGFloat = 0.7
 
-    /// How far the saving's pill may shrink before it would be cut.
-    static let badgeMinimumScale: CGFloat = 0.75
-
     // MARK: - Sizes
 
     /// The hero's height: the aurora, the icon, the wordmark and the door's line.

@@ -1059,7 +1059,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   - **Fitting:** `PlanLayout.Density` tightens the page from its measured height (compact: Plan under 700 pt, the
     sheet under 760; tight: under 620 / 640): smaller hero and icon, closer sections; the footer always stays above the
     tab bar (`PlanFitsUITests`). From the largest standard text size (xxxLarge) up, a row's price goes under its words,
-    so the saving pill keeps its whole amount; at the largest sizes the member card's header stacks.
+    so the saving pill keeps its whole amount; at the largest sizes the member card's header stacks. The pill never
+    shrinks its words: it sits beside "Annual" while both fit on the line and wraps under it otherwise (`FlowLayout`,
+    not a `ViewThatFits`, whose text the Dynamic Type audit reads as text that does not scale).
   - **Motion:** every effect is a cheap `Canvas` or transform on `AmbientTimeline` (stops after 60 s); Reduce
     Motion, Low Power Mode and UI tests make it all still (confetti and rays are not drawn).
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
@@ -1896,7 +1898,8 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   the section.
 - **Cover** (`ClientCover`): with a photo, the photo as wide as the screen up to its top edge, shaded at the bar and
   behind the words (`CoverPalette`, `CoverContrastTests`); dark melts it into the page, light ends it in rounded
-  corners. With none, her initials on `MistBackdrop`. A tap opens the photo menu. Under the name, one line
+  corners. With none, her initials on `MistBackdrop`, growing with the text size like every other word on the
+  page (a fixed size was read by the Dynamic Type audit as text that does not scale). A tap opens the photo menu. Under the name, one line
   (`ClientCoverLine`): today, else the next booking, else "Last time · Nov 12", which opens that visit (or the form when
   nothing is written), else "First time with you"; "Suggested return by …" on its own line; then the labels.
 - **Actions** (`RoundActionRow`): Book, Register, Message, Call. Orange is the next step. With a visit booked, Message is
@@ -2020,7 +2023,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   When she tries to finalize with required fields empty, the left side turns amber (`.belloAttention`) with the ring,
   "2 missing" and the field's name, and Finalize stays gray until they are filled (board 16). Side by side the colored
   one is the wider; the field's name may take more lines, and the two stack before a word would break. An option's check
-  (`OptionCheckRow`) goes under its words when their longest one would break beside it. A save that worked shows "Draft
+  (`OptionCheckRow`) goes under its words when their longest one would break beside it (one layout,
+  `OptionCheckRowLayout`, so the words stay the same view and grow in place). A save that worked shows "Draft
   saved at 11:04" for two seconds in a pill under the bar (`ToastPill`, `VisitSavedPill`; Reduce Motion: a fade only);
   a draft that was not saved shows a toast pill with Try again just above the bar (`VisitNotSavedLine` on
   `ToastPill`, board 19), so it stays in view while she scrolls. Closing with a draft asks Keep draft / Delete draft /
@@ -2623,8 +2627,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   the week says each stop's day). Alerts: **Waiting for you** (refused moves, overlaps, booking and reschedule
   requests, "Is this {client}?", booking activity, tried to book, mailbox copy, deletion and unmatched items, visits to close,
   records to finish). Clients: **Allergies** and **Cancels
-  often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
-  so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
+  often**; a client's record: **History** (the last visit, then every line newest first; lazy once it has more than 40
+  lines, `RecordTimelineGroup.isLong`, built at once below that); these two are lazy lists, so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
   not offered.
 - **Calendar reading order (§3 item 2)**: the day timeline reads hour rows, breaks and blocks, and visits in time order
   (`CalendarReadingOrder`, `accessibilitySortPriority` inside a `.contain` container; at the same minute the visit,

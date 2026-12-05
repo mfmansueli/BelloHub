@@ -82,4 +82,17 @@ struct RecordTimelineGroupTests {
     func empty() {
         #expect(make([]).isEmpty)
     }
+
+    @Test("A short History is built at once; past the limit, lazily (headers and lines count)")
+    func longHistory() {
+        let short = [RecordTimelineGroup(title: .toSee, items: (0..<38).map { item(-$0) })]
+        #expect(!RecordTimelineGroup.isLong(short), "1 header + 38 lines = 39")
+        let atLimit = [RecordTimelineGroup(title: .toSee, items: (0..<39).map { item(-$0) })]
+        #expect(!RecordTimelineGroup.isLong(atLimit), "1 header + 39 lines = 40")
+        let long = [
+            RecordTimelineGroup(title: .toSee, items: (0..<39).map { item(-$0) }),
+            RecordTimelineGroup(title: .before)
+        ]
+        #expect(RecordTimelineGroup.isLong(long), "two headers + 39 lines = 41")
+    }
 }

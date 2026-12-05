@@ -47,6 +47,19 @@ struct RecordTimelineGroup: Identifiable, Equatable, Sendable {
         return groups
     }
 
+    /// Up to this many lines (headers, bookings and items), the History is built all at once; past it, lazily.
+    static let eagerLineLimit = 40
+
+    /// Whether the History is long enough to be built only as it scrolls into view. A short one is built at once: a
+    /// lazy stack drops the rows that leave the screen, and Xcode's Dynamic Type audit, which enlarges the text in
+    /// place, pushes the lower rows off the screen and then reports them as text that does not scale (lab run,
+    /// 2026-12-05: the same rows passed in a plain stack). A long one stays lazy, so years of visits with photos
+    /// never load all at once.
+    static func isLong(_ groups: [RecordTimelineGroup]) -> Bool {
+        let lines = groups.reduce(0) { $0 + 1 + ($1.next == nil ? 0 : 1) + $1.items.count }
+        return lines > eagerLineLimit
+    }
+
     private static func month(of date: Date, _ calendar: Calendar) -> Date {
         calendar.dateInterval(of: .month, for: date)?.start ?? date
     }

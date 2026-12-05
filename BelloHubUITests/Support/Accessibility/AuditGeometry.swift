@@ -16,6 +16,10 @@ struct AuditGeometry: Equatable {
     /// The logo (`BrandLockup`, one image read as "Bello Hub"): a logo keeps its size.
     var logo: CGRect = .zero
     var datePickers: [CGRect] = []
+    /// Native lists (`List`, a collection view): they drop the rows that leave the screen.
+    var lists: [CGRect] = []
+    /// The one-row choices drawn as a grid of segments (`SegmentGrid`, container `<id>.grid.<columns>x<rows>`).
+    var segmentGrids: [CGRect] = []
     /// The top of a Continue bar pinned over a setup step (`.continueButton`), when one is up.
     var pinnedBarTop: CGFloat?
 
@@ -50,6 +54,14 @@ struct AuditGeometry: Equatable {
     func isInsideDatePicker(_ frame: CGRect) -> Bool {
         datePickers.contains { $0.contains(CGPoint(x: frame.midX, y: frame.midY)) }
     }
+
+    func isInsideList(_ frame: CGRect) -> Bool {
+        lists.contains { $0.contains(CGPoint(x: frame.midX, y: frame.midY)) }
+    }
+
+    func isInsideSegmentGrid(_ frame: CGRect) -> Bool {
+        segmentGrids.contains { $0.contains(CGPoint(x: frame.midX, y: frame.midY)) }
+    }
 }
 
 extension AuditGeometry {
@@ -62,6 +74,9 @@ extension AuditGeometry {
         let keyboard = app.keyboards.firstMatch
         let logo = app.images["Bello Hub"].firstMatch
         let pinned = app.buttons.matching(NSPredicate(format: "identifier ENDSWITH '.continueButton'")).firstMatch
+        let gridID = NSPredicate(format: "identifier MATCHES '.*\\\\.grid\\\\.[0-9]+x[0-9]+'")
+        // Any element type: the AX5 run did not find the record's grid among the "other" elements.
+        let grids = app.descendants(matching: .any).matching(gridID)
         self.init(
             window: window,
             visibleBottom: tabBar.exists ? tabBar.frame.minY : window.maxY,
@@ -69,6 +84,8 @@ extension AuditGeometry {
             keyboard: keyboard.exists ? keyboard.frame : .zero,
             logo: logo.exists ? logo.frame.insetBy(dx: -2, dy: -2) : .zero,
             datePickers: app.datePickers.allElementsBoundByIndex.map(\.frame),
+            lists: (app.collectionViews.allElementsBoundByIndex + app.tables.allElementsBoundByIndex).map(\.frame),
+            segmentGrids: grids.allElementsBoundByIndex.map(\.frame),
             pinnedBarTop: pinned.exists ? pinned.frame.minY : nil
         )
     }

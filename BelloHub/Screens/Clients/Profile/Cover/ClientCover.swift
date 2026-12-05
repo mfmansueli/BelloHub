@@ -54,7 +54,6 @@ struct ClientCover: View {
             EditablePhoto(name: client.name, ownerID: client.id, identifier: "clientProfile.photoMenu") { isSaving in
                 Text(verbatim: Initials.make(from: client.name, locale: locale))
                     .font(Typography.monogram)
-                    .dynamicTypeSize(.large)
                     .foregroundStyle(Palette.ink)
                     .padding(.horizontal, Spacing.lg)
                     .padding(.vertical, Spacing.md)

@@ -22,21 +22,11 @@ struct OptionCheckRow: View {
 
     var body: some View {
         Button(action: action) {
-            // The check is beside the words while their longest word fits whole there, and under them otherwise:
-            // beside it German "Übernehmen" broke at a large text size.
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.row) {
-                    mark
-                    words.frame(idealWidth: widestWord, maxWidth: .infinity, alignment: .leading)
-                    check.opacity(isOn ? 1 : 0)
-                }
-                VStack(alignment: .leading, spacing: Spacing.xs) {
-                    HStack(spacing: Spacing.row) {
-                        mark
-                        words.frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    if isOn { check.frame(maxWidth: .infinity, alignment: .trailing) }
-                }
+            // The check is beside the words while their longest word fits whole there, and under them otherwise.
+            OptionCheckRowLayout(widestWord: widestWord, hasDot: dot != nil, showsCheckUnder: isOn) {
+                mark
+                words
+                check.opacity(isOn ? 1 : 0)
             }
             .padding(.vertical, Spacing.sm)
             .frame(maxWidth: .infinity, minHeight: Self.minHeight(controlSize), alignment: .leading)
