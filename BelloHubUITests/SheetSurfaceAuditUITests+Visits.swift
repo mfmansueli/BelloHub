@@ -182,7 +182,10 @@ extension SheetSurfaceAuditUITests {
             app.openSettingsRow("more.privacyRow")
             app.tapButton("privacy.legal.privacy-policy")
         },
-        SheetSurfaceVisit(name: "privacy-client-picker", kind: .sheet, ready: "clientPicker.cancelButton") { app in
+        // With no clients the picker's empty state sits on the drifting mist (D166), which reaches every edge.
+        SheetSurfaceVisit(
+            name: "privacy-client-picker", kind: .sheet, reachesEdges: true, ready: "clientPicker.cancelButton"
+        ) { app in
             app.openSettingsRow("more.privacyRow")
             app.tapButton("privacy.perClientRow")
         },
