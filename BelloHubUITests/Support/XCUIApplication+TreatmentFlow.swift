@@ -25,7 +25,18 @@ extension XCUIApplication {
     @MainActor
     func openVisitRow(_ key: String, file: StaticString = #filePath, line: UInt = #line) {
         let row = buttons["visitForm.row.\(key)"].firstMatch
-        XCTAssertTrue(row.waitToExist(timeout: 10), "no \(key) on the line", file: file, line: line)
+        if !row.waitToExist(timeout: 10) {
+            // A field folded for this service waits under "More fields" (D163); at AX5 the line is long, so it may
+            // also sit below the screen.
+            let more = buttons["treatmentFlow.form.moreFields"]
+            if more.exists || scrollUntilExists(more) {
+                scrollAboveBottomBar(more)
+                more.tap()
+            }
+        }
+        XCTAssertTrue(
+            row.waitToExist(timeout: 10) || scrollUntilExists(row), "no \(key) on the line", file: file, line: line
+        )
         scrollAboveBottomBar(row)
         row.tap()
     }

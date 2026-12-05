@@ -115,7 +115,8 @@ struct VisitBottomBar: View {
     private func ringLabel(top: String, name: String, showsArrow: Bool) -> some View {
         HStack(spacing: Spacing.sm) {
             if dynamicTypeSize.isAccessibilitySize {
-                label(top: "\(line.filled)/\(line.total) · \(top)", name: name)
+                // Shown "0/13 · Next", read like the button's own name: "0 of 13 filled, Next".
+                label(top: "\(line.filled)/\(line.total) · \(top)", spokenTop: [countWords, top], name: name)
             } else {
                 FillRing(filled: line.filled, total: line.total)
                 label(top: top, name: name, idealWidth: leftLeads ? widestWord(of: name, top: top) : nil)
@@ -126,9 +127,11 @@ struct VisitBottomBar: View {
         }
     }
 
-    private func label(top: String, name: String, idealWidth: CGFloat? = nil) -> some View {
+    private func label(
+        top: String, spokenTop: [String?]? = nil, name: String, idealWidth: CGFloat? = nil
+    ) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(verbatim: top).font(Typography.footnote)
+            Text(verbatim: top, spokenAs: spokenTop ?? [top], locale: locale).font(Typography.footnote)
             Text(verbatim: name).font(Typography.metaStrong)
         }
         .multilineTextAlignment(.leading)

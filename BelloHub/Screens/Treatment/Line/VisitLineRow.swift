@@ -34,6 +34,7 @@ struct VisitLineRow<Panel: View>: View {
     @Environment(\.motionPolicy) private var policy
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
+    @Environment(\.controlSize) private var controlSize
 
     private var isFilled: Bool { value?.isEmpty == false }
 
@@ -84,9 +85,12 @@ struct VisitLineRow<Panel: View>: View {
         }
         .multilineTextAlignment(.leading)
         .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .topLeading)
+        .frame(maxWidth: .infinity, minHeight: target, alignment: .topLeading)
         .contentShape(Rectangle())
     }
+
+    /// 56 pt in the treatment flow, used with gloves on (`.controlSize(.large)`, ReachSize.glove); 44 elsewhere.
+    private var target: CGFloat { controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget }
 
     /// A long note stays short on the line; opening it shows all of it.
     private static var maxLines: Int { 6 }
@@ -145,7 +149,7 @@ struct VisitLineRow<Panel: View>: View {
                 .iconFont(13, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
                 .rotationEffect(.degrees(180))
-                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget, alignment: .trailing)
+                .frame(width: target, height: target, alignment: .trailing)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

@@ -23,6 +23,7 @@ struct VisitFieldsLine: View {
     @Environment(\.calendar) private var calendar
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.controlSize) private var controlSize
 
     private var foldedCount: Int { showsMore ? 0 : viewModel.sections.moreProfession.count }
 
@@ -166,7 +167,7 @@ struct VisitFieldsLine: View {
                 }
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: rowTarget, alignment: .topLeading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.belloRow)
@@ -174,6 +175,9 @@ struct VisitFieldsLine: View {
             .accessibilityIdentifier("visitForm.newField")
         }
     }
+
+    /// 56 pt in the treatment flow, used with gloves on (`.controlSize(.large)`); 44 elsewhere, as `VisitLineRow`.
+    private var rowTarget: CGFloat { controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget }
 
     /// The rest of her template, folded for this service: few questions at once, all of them reachable.
     private var moreRow: some View {
@@ -186,7 +190,7 @@ struct VisitFieldsLine: View {
                 ), locale: locale)
                 .font(Typography.bodyStrong)
                 .foregroundStyle(Palette.roseDeepText)
-                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .topLeading)
+                .frame(maxWidth: .infinity, minHeight: rowTarget, alignment: .topLeading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.belloRow)
