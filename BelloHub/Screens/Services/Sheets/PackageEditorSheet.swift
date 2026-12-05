@@ -92,9 +92,8 @@ struct PackageEditorSheet: View {
             StepperRow(
                 value: $draft.sessions, range: PackageTerms.sessionsRange, identifier: "packageEditor.sessionsStepper"
             ) {
-                LabelValueLayout(spacing: Spacing.sm) {
-                    Text("services.package.sessions").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(draft.sessions, format: .number).font(Typography.body).foregroundStyle(Palette.ink2)
+                LabeledValueRow(label: Text("services.package.sessions"), style: .setting, placement: .inset) {
+                    Text(draft.sessions, format: .number).foregroundStyle(Palette.ink2)
                 }
             }
             .padding(.horizontal, Spacing.md)
@@ -109,18 +108,15 @@ struct PackageEditorSheet: View {
             }
             .padding(.horizontal, Spacing.md)
             .accessibilityIdentifier("packageEditor.intervalMenu")
-            // Like the rows around it (bold label, value at the end): the form-field row's 96 pt label column broke
-            // "Package price" onto its own line, with the field under it.
-            LabelValueLayout(spacing: Spacing.sm) {
-                Text("services.package.price").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    .accessibilityHidden(true)
+            // Like the rows around it (bold title, value at the end): the form-field row's 96 pt label column broke
+            // "Package price" onto its own line, with the field under it. The field stays its own element.
+            LabeledValueRow(label: Text("services.package.price"), style: .setting, combines: false) {
                 PriceField(
                     text: $draft.priceText, label: "services.package.price", prompt: "onb.service.pricePrompt",
                     isInvalid: issues.contains(.priceInvalid)
                 )
                 .accessibilityIdentifier("packageEditor.priceField")
             }
-            .padding(.horizontal, Spacing.md)
             .frame(minHeight: 56)
             MenuRow(
                 title: "services.package.onPage", selection: $draft.priceDisplay,

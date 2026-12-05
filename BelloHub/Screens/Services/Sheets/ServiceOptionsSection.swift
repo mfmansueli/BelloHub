@@ -68,16 +68,13 @@ struct ServiceOptionsSection: View {
     }
 
     private func optionLabel(_ option: ServiceOption) -> some View {
-        LabelValueLayout(spacing: Spacing.sm) {
-            Text(verbatim: option.name).font(Typography.body).foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.leading)
-            Text(verbatim: details(of: option)).font(Typography.body).foregroundStyle(Palette.ink2)
+        // The shared pair (check-ui-patterns rule 10). The option's name leads in ink and its time and price follow in
+        // ink2, as drawn (canvas I), so each text sets its own color.
+        LabeledValueRow(label: Text(verbatim: option.name).foregroundStyle(Palette.ink)) {
+            Text(verbatim: details(of: option)).foregroundStyle(Palette.ink2)
         }
-        .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         .contentShape(Rectangle())
-        .accessibilityElement(children: .combine)
     }
 
     private var addRow: some View {

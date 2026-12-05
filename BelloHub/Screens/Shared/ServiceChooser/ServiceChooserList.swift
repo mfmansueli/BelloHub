@@ -39,6 +39,8 @@ struct ServiceChooserList: View {
     /// The service with options she tapped, and the options checked so far.
     @State private var expanded: UUID?
     @State private var pending: [UUID] = []
+    /// A choice made by a tap here, which closes the list itself; any other change of `chosenID` came from outside.
+    @State private var choseHere = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -69,6 +71,18 @@ struct ServiceChooserList: View {
                 if let chosen, ServiceOptionRules.hasOptions(chosen) {
                     expanded = chosen.id
                     pending = chosenOptions
+                }
+            }
+            // The service "New service" just created is chosen from outside: back to the form at once, as after a
+            // tap (the list it replaced did the same); one with options opens them here first. A choice that goes
+            // back to none (the chosen service was deleted here) keeps the list open.
+            .onChange(of: chosenID) { _, chosen in
+                guard let chosen, !choseHere else { return }
+                if let service = offered.first(where: { $0.id == chosen }), ServiceOptionRules.hasOptions(service) {
+                    expanded = service.id
+                    pending = []
+                } else {
+                    dismiss()
                 }
             }
     }
@@ -169,6 +183,8 @@ struct ServiceChooserList: View {
         .listRowBackground(Palette.surface)
         .swipeActions(edge: .trailing, allowsFullSwipe: false) { rowActions(service.id) }
         .contextMenu { rowActions(service.id) }
+        // The Delete question opens from this row (`anchor: .row` keyed by the service's id), as in every list.
+        .confirmationRow(service.id)
         // Numbered in the order shown, as every choice list (`ChoiceListView`), so the UI tests read both the same.
         .accessibilityIdentifier("\(idPrefix).\(blocks.flatMap(\.services).firstIndex { $0.id == service.id } ?? 0)")
         if expanded == service.id {
@@ -260,6 +276,7 @@ struct ServiceChooserList: View {
     }
 
     private func choose(_ service: Service, options: [UUID]) {
+        choseHere = true
         onChoose(service.id, options)
         dismiss()
     }
