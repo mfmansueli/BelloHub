@@ -912,6 +912,17 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Changes from the prototype (S5)
 
 - **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
+- **Services by category (D182-D190, canvas servicos-2026-12)**: the list is a native inset list of blocks, one per category, in
+  her order (`ServiceCategoryBlocks`): up to 2 blocks all open (a title only with 2), more start closed with 3 rows and
+  "See all N" in `roseText`; packages are the last block. Rows are lean (`ServiceRow`): name, then "60 min · $150",
+  "8 options · From $40" or "10 sessions · $1,200"; only "Off" stays as a badge. One "+" menu (New service, New package,
+  New category). The system search shows from 8 services and matches option names. The service form has an
+  "Options" card (name · time · price rows, the first 4 then "N more options", "Add option") and "Client picks"
+  (Just one / One or more) from 2 options; price and duration rows hide while there are options. New option and New
+  package are short sheets (package: service, sessions stepper, how often, package price, "On your page" Price / From /
+  On request). Categories: drag (Edit) or Move up / down; a category with no service says "No services yet".
+  The one service chooser (`ServiceChooserList`, New appointment and Edit visit) shows the same blocks; a service with
+  options opens them under it (check marks; "Just one" chooses and closes, "One or more" closes with Done).
 - **Products and credentials**: products stay in her records only (the Shared/Private chip and the form's share switch are hidden in v1, D62-5, until a client view shows products); the professional registration number is a credential of kind `registration`; no certificate photo until S7.
 - **Team** is static: it lists what she will be able to decide once teams exist.
 - **Availability**: a starting week (Monday to Friday, 09:00 to 18:00) shown with a notice until she saves; a day can have several stretches (hours sheet); days off from here do not touch booked visits (the cancel-or-invite choice is 6.6, S6).

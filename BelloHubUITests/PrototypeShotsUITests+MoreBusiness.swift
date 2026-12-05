@@ -120,6 +120,7 @@ extension PrototypeShotsUITests {
             screen.shot("MA-98", prefix: "services.row.")
             screen.tap("services.editButton")
             screen.tap("services.addButton")
+            screen.tap("services.add.service")
             screen.shot("MA-23", "serviceEditor.nameField")
             screen.tap("serviceEditor.contraindicationsButton")
             screen.shot("MA-26", prefix: "contraindications.option.")

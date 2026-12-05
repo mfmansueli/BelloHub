@@ -135,6 +135,7 @@ extension SheetSurfaceAuditUITests {
         SheetSurfaceVisit(name: "service-editor", kind: .sheet, ready: "serviceEditor.nameField") { app in
             app.openSettingsRow("more.servicesRow")
             app.tapButton("services.addButton")
+            app.tapButton("services.add.service")
         },
         SheetSurfaceVisit(name: "add-on-editor", kind: .sheet, ready: "addOnEditor.nameField") { app in
             app.openSettingsRow("more.servicesRow")
