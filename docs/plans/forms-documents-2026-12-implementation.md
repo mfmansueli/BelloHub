@@ -29,17 +29,31 @@ The owner approved the three canvases on 2026-12-05 (D188):
 The forms work then gets its own branch, `flow/forms`, made from the tip of `flow/services`. That way it does not wait
 for the owner's merge.
 
-## 1. Before it starts (me, while the current batch finishes)
+## 1. Screens added after the first approval
 
-The canvases cover almost everything. Five small screens are only described in words. I draw them in section 12 of
-`formularios-refino-2026-12` and show the owner before step 2 starts:
+**Drawn and approved (owner, 2026-12-05).** These are section 12 of `formularios-refino-2026-12`. Each goes to a package:
 
-1. The import with "Health form" chosen. Lines that match a catalog question switch it on, and the other lines become
-   her own questions.
-2. "Add my own question" in the health form settings.
-3. The client's consent page for a client under 18, where the guardian signs (D17).
-4. The PDF copy of a consent signed by link.
-5. The "patient" suggestion in onboarding, for injectors and foot care.
+| Screen | Package |
+|---|---|
+| 12.1 Import as "Health form" (lines that match a question switch it on; the rest become her own questions; name, date and signature are left out) | F5 |
+| 12.2 "Add my own question" in the health form settings (a "Your questions" part; saving makes a new version) | F5 |
+| 12.3 The consent page for a client under 18 (who will be seen; guardian's name; "You are": mother, father, other guardian) | F3 (page), F6 (app) |
+| 12.4 The PDF copy of a signed consent (text, name, date and time, text code) | F6 |
+| 12.5 "Patients" suggested in onboarding for injectors and foot care | F7 (a `clientTerm` suggestion in the profession catalog, and the onboarding line) |
+
+**Proposal waiting for the owner.** This is section 13 of the same canvas:
+- **A signature with the finger,** always, on every consent by link.
+- **A selfie taken at that moment,** switched on per consent. It is suggested on for injectables, tattoo and PMU. Only
+  the front camera inside the page (`getUserMedia`); there is no gallery button. For a minor, the guardian who signs
+  takes it.
+
+If the owner says yes, the work goes to these packages:
+- **F1:** the signature payload carries the signature drawing and the selfie, sealed, with size limits.
+- **F3:** the signature pad, and the live camera. The site's headers allow the camera for our own pages only
+  (`Permissions-Policy: camera=(self)`).
+- **F6:** the switch on each consent, and both items in the PDF copy.
+- **Legal:** the privacy policy gets a paragraph. A face photo used to show who signed is sensitive data (biometric
+  under LGPD and GDPR), so the paragraph names its purpose. It is kept with the consent and deleted with the client.
 
 ## 2. The steps
 
