@@ -51,19 +51,34 @@ enum AuditIssueFilter {
         if geometry.isInNavigationBar(element.frame) { return "system bar text (Liquid Glass bars size their own)" }
         let fields: Set<XCUIElement.ElementType> = [.textField, .secureTextField, .searchField, .textView, .datePicker]
         if fields.contains(element.type) { return "a field scrolls or grows with its text" }
-        if kind == .dynamicType, element.type == .staticText, !element.label.isEmpty,
-           element.label.allSatisfy(\.isNumber) {
+        return kind == .dynamicType
+            ? heldSizeDismissal(element: element, detail: detail, geometry: geometry)
+            : clippedDismissal(element: element, detail: detail)
+    }
+
+    /// Text that stops growing on purpose, or that the audit cannot see grow.
+    private static func heldSizeDismissal(
+        element: AuditedElement, detail: String, geometry: AuditGeometry
+    ) -> String? {
+        let held = detail.contains("partially unsupported")
+        if element.type == .staticText, !element.label.isEmpty, element.label.allSatisfy(\.isNumber) {
             return "an insight tile's figure, capped at AX2 on purpose (InsightTile)"
         }
-        if kind == .dynamicType, isAvatarInitials(element) {
+        if isAvatarInitials(element) {
             return "an avatar's initials, capped on purpose so they fit the circle"
         }
         // A native list drops the rows that leave the screen. The audit makes the text larger in place, which pushes
         // the lower rows off the screen; the list drops them, and the audit then reports them as text that does not
         // grow. Proved on 2026-12-05: the same rows passed in a plain stack and failed in a lazy one, and the record's
         // History passed once its short list was a plain stack. A fixed size reads "unsupported" and still fails.
-        if kind == .dynamicType, detail.contains("partially unsupported"), geometry.isInsideList(element.frame) {
+        if held, geometry.isInsideList(element.frame) {
             return "a row of a native list, pushed off the screen while the audit enlarges the text in place"
+        }
+        // A row's title of her own words (ListRowContent's `titleWords`, a WordFitTitle) grows until its longest word
+        // no longer fits the line, then holds that size so no word breaks in the middle (pt-BR "Consentimento de
+        // tratamento", de "Behandlungseinwilligung"). A fixed size reads "unsupported" and still fails.
+        if held, element.identifier == "listRow.titleWords" {
+            return "a row title that holds a smaller size so no word breaks (WordFitTitle)"
         }
         // D136: a one-row choice's words grow until the longest no longer fits its segment whole, then hold that
         // size, and a long press shows the option large (Large Content Viewer), as the system tab bar and segmented
@@ -71,22 +86,26 @@ enum AuditIssueFilter {
         // where the words already hold well below the chosen size, as "unsupported" ("Histórico", "Fotos", "Sobre",
         // "Documentos"). Both are the owner's choice (D136: one row, every word whole). A word cut in its segment
         // ("Text clipped") still fails.
-        // A row's title of her own words (ListRowContent's `titleWords`, a WordFitTitle) grows until its longest word
-        // no longer fits the line, then holds that size so no word breaks in the middle (pt-BR "Consentimento de
-        // tratamento", de "Behandlungseinwilligung"). A fixed size reads "unsupported" and still fails.
-        if kind == .dynamicType, detail.contains("partially unsupported"), element.identifier == "listRow.titleWords" {
-            return "a row title that holds a smaller size so no word breaks (WordFitTitle)"
-        }
-        if kind == .dynamicType, geometry.isInsideSegmentGrid(element.frame) {
+        if geometry.isInsideSegmentGrid(element.frame) {
             return "a segment of a one-row choice, held where every option fits whole (SegmentGrid, D136)"
         }
-        if kind == .dynamicType, let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
+        if let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
             return "under the pinned Continue bar while the audit enlarges the text"
         }
-        if kind == .clipped, spokenLongerThanShown.contains(element.identifier) {
+        return nil
+    }
+
+    /// Text the audit forecasts as cut that is whole.
+    private static func clippedDismissal(element: AuditedElement, detail: String) -> String? {
+        // Words that end with an ellipsis the app wrote: a preview of more options ("Oily, Dry, Combination…",
+        // VisitFieldText), not a cut. A cut text keeps its whole words in its label, so its label never ends so.
+        if element.label.hasSuffix("…") {
+            return "words that end with the app's own ellipsis, a preview of more options"
+        }
+        if spokenLongerThanShown.contains(element.identifier) {
             return "a duration spoken in full and shown short (spokenLongerThanShown)"
         }
-        if kind == .clipped, TallScript.contains(element.label), TallScript.isForecast(detail) {
+        if TallScript.contains(element.label), TallScript.isForecast(detail) {
             return "a forecast for Arabic or Devanagari text measured with Latin metrics (TallScript)"
         }
         return nil

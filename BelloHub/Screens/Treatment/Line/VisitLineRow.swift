@@ -33,6 +33,7 @@ struct VisitLineRow<Panel: View>: View {
 
     @Environment(\.motionPolicy) private var policy
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.locale) private var locale
 
     private var isFilled: Bool { value?.isEmpty == false }
 
@@ -67,15 +68,18 @@ struct VisitLineRow<Panel: View>: View {
                 .font(isFilled ? Typography.meta : Typography.bodyStrong)
                 .foregroundStyle(isFilled ? Palette.ink2 : Palette.ink)
             if let value, isFilled {
-                Text(verbatim: value)
+                // Spoken without " · " and the isolate marks ("Today · 2:45 PM", a plan and its session).
+                Text(spoken: value, locale: locale)
                     .font(Typography.bodyStrong)
                     .foregroundStyle(Palette.ink)
                     .lineLimit(Self.maxLines)
-                if let note { Text(verbatim: note).font(Typography.footnote).foregroundStyle(Palette.ink2) }
+                if let note {
+                    Text(spoken: note, locale: locale).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                }
             } else if isMissing {
                 Text("visitForm.row.needed").font(Typography.metaStrong).foregroundStyle(Palette.amberDeepText)
             } else if let hint, !hint.isEmpty {
-                Text(verbatim: hint).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(spoken: hint, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
         }
         .multilineTextAlignment(.leading)

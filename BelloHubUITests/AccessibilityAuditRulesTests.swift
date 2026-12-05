@@ -301,6 +301,14 @@ extension AccessibilityAuditRulesTests {
         XCTAssertNil(dismissal(.clipped, title, detail: held), "a cut title still fails")
     }
 
+    func testWordsEndingWithTheAppsOwnEllipsisAreNotCut() {
+        let preview = makeElement(
+            label: "Oily, Dry, Combination…", frame: CGRect(x: 54, y: 518, width: 161, height: 20)
+        )
+        XCTAssertNotNil(dismissal(.clipped, preview))
+        XCTAssertNil(dismissal(.clipped, makeElement(label: "Oily, Dry, Combination")), "a cut keeps its words")
+    }
+
     func testARowOfANativeListPushedOffWhileTheTextGrowsIsTheAuditsButAFixedSizeIsNot() {
         var withList = geometry
         withList.lists = [CGRect(x: 0, y: 108, width: 402, height: 682)]
