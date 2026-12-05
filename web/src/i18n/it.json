@@ -577,5 +577,41 @@
   "photo.sent.title": "Foto inviata a {name}",
   "photo.sent.text": "È stata sigillata su questo dispositivo. Solo {name} può aprirla.",
   "photo.err.unreadable": "Non siamo riusciti a usare quella foto. Provane un'altra.",
-  "photo.err.tooBig": "Quella foto è troppo grande. Provane un'altra."
+  "photo.err.tooBig": "Quella foto è troppo grande. Provane un'altra.",
+  "bk1.serviceCount": {
+    "one": "{count} servizio",
+    "other": "{count} servizi"
+  },
+  "bk1.packageCount": {
+    "one": "{count} pacchetto",
+    "other": "{count} pacchetti"
+  },
+  "bk2.packages": "Pacchetti",
+  "bk2.other": "Altri servizi",
+  "bk2.seeMore": {
+    "one": "Vedi altri {count} in {name}",
+    "other": "Vedi altri {count} in {name}"
+  },
+  "bk2.options.two": "{first} o {second}",
+  "bk2.options.count": {
+    "one": "{count} opzione",
+    "other": "{count} opzioni"
+  },
+  "bk2.options.one": "Scegline una",
+  "bk2.options.some": "Scegline una o più",
+  "bk2.optionError": "Prima scegli un'opzione.",
+  "bk2.package.sessions": {
+    "one": "{count} seduta",
+    "other": "{count} sedute"
+  },
+  "bk2.package.every": {
+    "one": "1 a settimana",
+    "other": "ogni {count} settimane"
+  },
+  "bk2.package.each": "{minutes} ciascuna",
+  "bk2.package.first": "Ora prenoti la 1ª seduta. Le altre le fissi con {name}, una alla volta.",
+  "bk2.package.firstOf": {
+    "one": "Seduta 1 di {count}",
+    "other": "Seduta 1 di {count}"
+  }
 }

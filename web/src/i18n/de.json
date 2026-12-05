@@ -577,5 +577,41 @@
   "photo.sent.title": "Foto an {name} gesendet",
   "photo.sent.text": "Es wurde auf diesem Gerät versiegelt. Nur {name} kann es öffnen.",
   "photo.err.unreadable": "Dieses Foto ließ sich nicht verwenden. Versuchen Sie ein anderes.",
-  "photo.err.tooBig": "Dieses Foto ist zu groß. Versuchen Sie ein anderes."
+  "photo.err.tooBig": "Dieses Foto ist zu groß. Versuchen Sie ein anderes.",
+  "bk1.serviceCount": {
+    "one": "{count} Leistung",
+    "other": "{count} Leistungen"
+  },
+  "bk1.packageCount": {
+    "one": "{count} Paket",
+    "other": "{count} Pakete"
+  },
+  "bk2.packages": "Pakete",
+  "bk2.other": "Weitere Leistungen",
+  "bk2.seeMore": {
+    "one": "{count} weitere in {name}",
+    "other": "{count} weitere in {name}"
+  },
+  "bk2.options.two": "{first} oder {second}",
+  "bk2.options.count": {
+    "one": "{count} Option",
+    "other": "{count} Optionen"
+  },
+  "bk2.options.one": "Wählen Sie eine",
+  "bk2.options.some": "Wählen Sie eine oder mehrere",
+  "bk2.optionError": "Wählen Sie zuerst eine Option.",
+  "bk2.package.sessions": {
+    "one": "{count} Sitzung",
+    "other": "{count} Sitzungen"
+  },
+  "bk2.package.every": {
+    "one": "1 pro Woche",
+    "other": "alle {count} Wochen"
+  },
+  "bk2.package.each": "je {minutes}",
+  "bk2.package.first": "Sie buchen jetzt die 1. Sitzung. Die weiteren vereinbaren Sie mit {name}, eine nach der anderen.",
+  "bk2.package.firstOf": {
+    "one": "Sitzung 1 von {count}",
+    "other": "Sitzung 1 von {count}"
+  }
 }

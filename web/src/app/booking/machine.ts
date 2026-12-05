@@ -3,7 +3,8 @@
 // The screens only dispatch events and render the state; the server's answer (confirmed, pendingApproval, paused,
 // slotTaken) decides the last step, because the page must never learn whether a phone number is already a client.
 
-import type { BookingProof, BookingResult, FirstVisitAnswers, OfferedHold } from '../../api/types';
+import type { BookingProof, BookingResult, FirstVisitAnswers, OfferedHold, PublicService } from '../../api/types';
+import { optionsReady } from './serviceOptions';
 
 export type BookingPhase =
   | 'service'
@@ -19,6 +20,8 @@ export type BookingPhase =
 export interface Draft {
   readonly slug: string;
   readonly serviceId: string | null;
+  /** D183: the chosen options of a service that has them; empty otherwise. */
+  readonly optionIds: readonly string[];
   readonly addOnIds: readonly string[];
   readonly guests: number;
   /** D116, a `both` page only: "At your home" chosen on Bk-2 (false: at her place, the default). */
@@ -53,8 +56,16 @@ export interface BookingState {
 export type BookingEvent =
   /** Tapping a service on the public page: it is selected on the next screen, but she has not continued yet. */
   | { readonly type: 'preselect'; readonly serviceId: string }
+  /** D183: the options picked under the chosen service. */
+  | { readonly type: 'setOptions'; readonly optionIds: readonly string[] }
   | { readonly type: 'setAddOns'; readonly addOnIds: readonly string[] }
-  | { readonly type: 'chooseService'; readonly serviceId: string; readonly addOnIds: readonly string[] }
+  | {
+      readonly type: 'chooseService';
+      readonly serviceId: string;
+      /** D183: absent for a service without options. */
+      readonly optionIds?: readonly string[];
+      readonly addOnIds: readonly string[];
+    }
   | { readonly type: 'setGuests'; readonly guests: number }
   /** D116: "Where?" on Bk-2. The time stays: the place does not change how long the visit takes. */
   | { readonly type: 'setWhere'; readonly atClientHome: boolean }
@@ -89,6 +100,8 @@ export type BookingEvent =
 export interface RecalledResult {
   readonly result: BookingResult;
   readonly serviceId: string | null;
+  /** D183: absent in an entry kept before options existed. */
+  readonly optionIds?: readonly string[];
   readonly addOnIds: readonly string[];
   readonly guests: number;
   readonly startsAt: string | null;
@@ -119,6 +132,7 @@ export function emptyDraft(slug: string, defaultCountry: string | null, idempote
   return {
     slug,
     serviceId: null,
+    optionIds: [],
     addOnIds: [],
     guests: 0,
     atClientHome: false,
@@ -156,18 +170,33 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
       return {
         ...state,
         phase: 'service',
-        draft: { ...draft, serviceId: event.serviceId, addOnIds: [], startsAt: null, holdExpiresAt: null },
+        draft: { ...draft, serviceId: event.serviceId, optionIds: [], addOnIds: [], startsAt: null, holdExpiresAt: null },
       };
+    }
+    case 'setOptions': {
+      // Other options mean another length: the chosen time and its hold no longer fit.
+      if (sameSet(draft.optionIds, event.optionIds)) return state;
+      return { ...state, draft: { ...draft, optionIds: [...event.optionIds], startsAt: null, holdExpiresAt: null } };
     }
     case 'setAddOns': {
       if (sameSet(draft.addOnIds, event.addOnIds)) return state;
       return { ...state, draft: { ...draft, addOnIds: [...event.addOnIds], startsAt: null, holdExpiresAt: null } };
     }
     case 'chooseService': {
-      const changed = draft.serviceId !== event.serviceId || !sameSet(draft.addOnIds, event.addOnIds);
-      // A different service or add-ons means a different total duration: the chosen time and its hold no longer fit.
+      const optionIds = event.optionIds ?? [];
+      const changed = draft.serviceId !== event.serviceId || !sameSet(draft.optionIds, optionIds) ||
+        !sameSet(draft.addOnIds, event.addOnIds);
+      // A different service, options or add-ons means a different total duration: the chosen time and its hold no
+      // longer fit.
       const next: Draft = changed
-        ? { ...draft, serviceId: event.serviceId, addOnIds: [...event.addOnIds], startsAt: null, holdExpiresAt: null }
+        ? {
+            ...draft,
+            serviceId: event.serviceId,
+            optionIds: [...optionIds],
+            addOnIds: [...event.addOnIds],
+            startsAt: null,
+            holdExpiresAt: null,
+          }
         : draft;
       return { ...state, phase: 'time', draft: next, slotTaken: null };
     }
@@ -201,6 +230,7 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
         draft: {
           ...draft,
           serviceId: event.hold.serviceId,
+          optionIds: [...(event.hold.optionIds ?? [])],
           addOnIds: [...event.hold.addOnIds],
           guests: event.hold.guests,
           startsAt: event.hold.startsAt,
@@ -256,9 +286,9 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
       return state;
     }
     case 'recall': {
-      const { result, serviceId, addOnIds, guests, startsAt, firstName } = event.recalled;
+      const { result, serviceId, optionIds, addOnIds, guests, startsAt, firstName } = event.recalled;
       if (result.status === 'slotTaken') return state;
-      const recalledDraft = { ...draft, serviceId, addOnIds, guests, startsAt, name: firstName };
+      const recalledDraft = { ...draft, serviceId, optionIds: optionIds ?? [], addOnIds, guests, startsAt, name: firstName };
       return reduce({ ...state, draft: recalledDraft }, { type: 'result', result });
     }
     case 'back':
@@ -304,9 +334,14 @@ export function stepNumber(phase: BookingPhase): number {
 export type FlowStep = 'service' | 'time' | 'you' | 'verify' | 'questions' | 'booked' | 'review';
 
 /** The step a person may be on, given what she has already chosen. Returns where to send her when she is too early. */
-export function allowedStep(step: FlowStep, state: BookingState): FlowStep {
+/**
+ * The furthest step the draft allows. With `services` (her page), a service that has options counts only once a valid
+ * choice of them is made (D183): a saved draft whose option was removed goes back to the service step.
+ */
+export function allowedStep(step: FlowStep, state: BookingState, services?: readonly PublicService[]): FlowStep {
   const { draft } = state;
-  const hasService = draft.serviceId !== null;
+  const chosen = services?.find((service) => service.id === draft.serviceId);
+  const hasService = draft.serviceId !== null && (services === undefined || (chosen !== undefined && optionsReady(chosen, draft.optionIds)));
   const hasSlot = draft.startsAt !== null;
   // D46: the e-mail is required, because it is the only thing the page verifies.
   const hasDetails = draft.name.trim() !== '' && draft.phoneE164 !== null && draft.email.trim() !== '';

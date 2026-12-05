@@ -34,7 +34,7 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
   const { draft } = state;
   useDocumentTitle(t('bk6.title'));
 
-  const redirect = allowedStep('verify', state) !== 'verify';
+  const redirect = allowedStep('verify', state, profile.services) !== 'verify';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug, 'you'), true);
   }, [redirect, profile.slug]);

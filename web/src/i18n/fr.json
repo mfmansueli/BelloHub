@@ -577,5 +577,41 @@
   "photo.sent.title": "Photo envoyée à {name}",
   "photo.sent.text": "Elle a été scellée sur cet appareil. Elle ne peut être ouverte que par {name}.",
   "photo.err.unreadable": "Impossible d'utiliser cette photo. Essayez-en une autre.",
-  "photo.err.tooBig": "Cette photo est trop lourde. Essayez-en une autre."
+  "photo.err.tooBig": "Cette photo est trop lourde. Essayez-en une autre.",
+  "bk1.serviceCount": {
+    "one": "{count} prestation",
+    "other": "{count} prestations"
+  },
+  "bk1.packageCount": {
+    "one": "{count} forfait",
+    "other": "{count} forfaits"
+  },
+  "bk2.packages": "Forfaits",
+  "bk2.other": "Autres prestations",
+  "bk2.seeMore": {
+    "one": "Voir {count} de plus dans {name}",
+    "other": "Voir {count} de plus dans {name}"
+  },
+  "bk2.options.two": "{first} ou {second}",
+  "bk2.options.count": {
+    "one": "{count} option",
+    "other": "{count} options"
+  },
+  "bk2.options.one": "Choisissez-en une",
+  "bk2.options.some": "Choisissez-en une ou plusieurs",
+  "bk2.optionError": "Choisissez d'abord une option.",
+  "bk2.package.sessions": {
+    "one": "{count} séance",
+    "other": "{count} séances"
+  },
+  "bk2.package.every": {
+    "one": "1 par semaine",
+    "other": "toutes les {count} semaines"
+  },
+  "bk2.package.each": "{minutes} chacune",
+  "bk2.package.first": "Vous réservez la 1re séance maintenant. Les autres, vous les fixez avec {name}, une à la fois.",
+  "bk2.package.firstOf": {
+    "one": "Séance 1 sur {count}",
+    "other": "Séance 1 sur {count}"
+  }
 }

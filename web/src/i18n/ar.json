@@ -613,5 +613,69 @@
   "photo.sent.title": "تم إرسال الصورة إلى {name}",
   "photo.sent.text": "خُتمت الصورة على هذا الجهاز. لا يستطيع فتحها سوى {name}.",
   "photo.err.unreadable": "تعذّر استخدام هذه الصورة. يرجى تجربة صورة أخرى.",
-  "photo.err.tooBig": "هذه الصورة كبيرة جدًا. يرجى تجربة صورة أخرى."
+  "photo.err.tooBig": "هذه الصورة كبيرة جدًا. يرجى تجربة صورة أخرى.",
+  "bk1.serviceCount": {
+    "zero": "لا خدمات",
+    "one": "خدمة واحدة",
+    "two": "خدمتان",
+    "few": "{count} خدمات",
+    "many": "{count} خدمة",
+    "other": "{count} خدمة"
+  },
+  "bk1.packageCount": {
+    "zero": "لا باقات",
+    "one": "باقة واحدة",
+    "two": "باقتان",
+    "few": "{count} باقات",
+    "many": "{count} باقة",
+    "other": "{count} باقة"
+  },
+  "bk2.packages": "الباقات",
+  "bk2.other": "خدمات أخرى",
+  "bk2.seeMore": {
+    "zero": "عرض المزيد في {name}",
+    "one": "عرض خدمة أخرى في {name}",
+    "two": "عرض خدمتين أخريين في {name}",
+    "few": "عرض {count} خدمات أخرى في {name}",
+    "many": "عرض {count} خدمة أخرى في {name}",
+    "other": "عرض {count} خدمة أخرى في {name}"
+  },
+  "bk2.options.two": "{first} أو {second}",
+  "bk2.options.count": {
+    "zero": "لا خيارات",
+    "one": "خيار واحد",
+    "two": "خياران",
+    "few": "{count} خيارات",
+    "many": "{count} خيارًا",
+    "other": "{count} خيار"
+  },
+  "bk2.options.one": "يرجى اختيار واحد",
+  "bk2.options.some": "يرجى اختيار واحد أو أكثر",
+  "bk2.optionError": "يرجى اختيار خيار أولًا.",
+  "bk2.package.sessions": {
+    "zero": "لا جلسات",
+    "one": "جلسة واحدة",
+    "two": "جلستان",
+    "few": "{count} جلسات",
+    "many": "{count} جلسة",
+    "other": "{count} جلسة"
+  },
+  "bk2.package.every": {
+    "zero": "كل أسبوع",
+    "one": "مرة في الأسبوع",
+    "two": "كل أسبوعين",
+    "few": "كل {count} أسابيع",
+    "many": "كل {count} أسبوعًا",
+    "other": "كل {count} أسبوع"
+  },
+  "bk2.package.each": "{minutes} لكل جلسة",
+  "bk2.package.first": "تُحجز الجلسة الأولى الآن. ويُتفق على الجلسات الأخرى مع {name}، جلسة بعد جلسة.",
+  "bk2.package.firstOf": {
+    "zero": "الجلسة 1 من {count}",
+    "one": "الجلسة 1 من {count}",
+    "two": "الجلسة 1 من {count}",
+    "few": "الجلسة 1 من {count}",
+    "many": "الجلسة 1 من {count}",
+    "other": "الجلسة 1 من {count}"
+  }
 }

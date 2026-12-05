@@ -43,6 +43,8 @@ export function buildCreateRequest(
   return {
     slug: profile.slug,
     serviceId: draft.serviceId,
+    // D183: only for a service with options; the server works out the name, length and price from them.
+    ...(draft.optionIds.length === 0 ? {} : { optionIds: draft.optionIds }),
     addOnIds: draft.addOnIds,
     // Guests are a count: the server stores no guest names (API.md 5.8). The page never asks for names (D48).
     guests: draft.guests,
@@ -128,6 +130,7 @@ async function send(
     keepResult(profile.slug, {
       result: shown,
       serviceId: request.serviceId,
+      optionIds: request.optionIds ?? [],
       addOnIds: request.addOnIds ?? [],
       guests: request.guests ?? 0,
       startsAt: request.startsAt,

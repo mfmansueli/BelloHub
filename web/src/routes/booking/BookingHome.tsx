@@ -7,11 +7,9 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
-import { navigate, slugRoute } from '../../app/router';
-import { bookingStore, dispatchBooking } from '../../app/booking/store';
+import { slugRoute } from '../../app/router';
+import { bookingStore } from '../../app/booking/store';
 import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
-import { priceText } from '../../app/booking/priceText';
-import { servicePrice } from '../../app/booking/summary';
 import { heroPlace } from '../../app/booking/where';
 import { pageIdentity } from '../../app/booking/identity';
 import { Button, Link, LinkButton } from '../../components/Button';
@@ -30,6 +28,7 @@ import { useFitTitle } from '../../components/useFitTitle';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 import { useBookingGate } from './bookingGate';
+import { HomeServices } from './HomeServices';
 
 export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
@@ -159,28 +158,7 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         {profile.services.length === 0 ? (
           <p class="well mt-sm" data-testid="no-services">{t('bk1.noServices', { name: profile.firstName })}</p>
         ) : null}
-        <ul class="card card-flush list mt-sm" data-testid="services" hidden={profile.services.length === 0}>
-          {profile.services.map((service) => (
-            <li key={service.id}>
-              <button
-                type="button"
-                class="list-row"
-                data-testid={`service-${service.id}`}
-                disabled={!accepting}
-                onClick={() => {
-                  dispatchBooking(profile.slug, profile.regionCode, { type: 'preselect', serviceId: service.id });
-                  navigate(slugRoute(profile.slug, 'service'));
-                }}
-              >
-                <span class="grow">
-                  <bdi class="strong">{service.name}</bdi>
-                  <span class="sub">{format.minutes(service.durationMinutes)}</span>
-                </span>
-                <span class="end">{priceText(servicePrice(service), format, t)}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+        {profile.services.length === 0 ? null : <HomeServices profile={profile} accepting={accepting} />}
       </section>
 
       {rules.lines.length === 0 ? null : (

@@ -38,7 +38,7 @@ describe('add-ons that show only with some services (D190)', () => {
     const profile = {
       services: [facial, laser], addOns: all, booking: { maxGuests: 2 },
     } as unknown as Parameters<typeof rebookOfferState>[0];
-    expect(rebookOfferState(profile, facial.id, ['b'], 0)).toBe('ready');
-    expect(rebookOfferState(profile, laser.id, ['b'], 0)).toBe('offer');
+    expect(rebookOfferState(profile, { serviceId: facial.id, optionIds: [], addOnIds: ['b'] }, 0)).toBe('ready');
+    expect(rebookOfferState(profile, { serviceId: laser.id, optionIds: [], addOnIds: ['b'] }, 0)).toBe('offer');
   });
 });

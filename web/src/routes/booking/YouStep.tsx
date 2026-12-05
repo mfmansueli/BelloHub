@@ -10,7 +10,7 @@ import { useFormatter } from '../../app/context';
 import { navigate, slugRoute } from '../../app/router';
 import { allowedStep, FLOW_STEPS, proofTarget } from '../../app/booking/machine';
 import { useBooking } from '../../app/booking/store';
-import { selectedAddOns, totals } from '../../app/booking/summary';
+import { draftChoice } from '../../app/booking/choice';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { StatusLine } from '../../components/Feedback';
@@ -56,7 +56,7 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
   const rules = useRules(profile.rules, profile);
   useDocumentTitle(t('bk5.title'));
 
-  const redirect = allowedStep('you', state) !== 'you';
+  const redirect = allowedStep('you', state, profile.services) !== 'you';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug, 'time'), true);
   }, [redirect, profile.slug]);
@@ -104,8 +104,8 @@ export function YouStep({ profile }: { profile: PublicProfile }): JSX.Element | 
 
   if (redirect || draft.startsAt === null) return null;
 
-  const service = profile.services.find((candidate) => candidate.id === draft.serviceId);
-  const summary = service === undefined ? null : totals(service, selectedAddOns(profile.addOns, draft.addOnIds), draft.guests);
+  const chosen = draftChoice(profile, draft);
+  const summary = chosen?.totals ?? null;
 
   /** The details when everything on the screen is right; null after showing what is not. */
   const check = async (): Promise<Details | null> => {
