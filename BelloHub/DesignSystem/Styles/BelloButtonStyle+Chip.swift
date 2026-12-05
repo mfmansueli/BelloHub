@@ -68,9 +68,7 @@ extension BelloButtonStyle {
 
         private var isSmall: Bool { controlSize <= .small }
 
-        private var target: CGFloat {
-            controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
-        }
+        private var target: CGFloat { Spacing.target(for: controlSize) }
 
         private var ink: Color {
             if look == .add { return Palette.roseText }

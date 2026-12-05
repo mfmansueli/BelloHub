@@ -117,6 +117,9 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         var avatar = makeElement(type: .button, label: "Quick access")
         avatar.childTexts = ["MS"]
         XCTAssertTrue(LabelSweep.problems(of: avatar).isEmpty, "initials are not what she says")
+        var next = makeElement(type: .button, label: "0 de 13 preenchidos, Próximo, Anamnese do dia")
+        next.childTexts = ["0/13", "Próximo", "Anamnese do dia"]
+        XCTAssertTrue(LabelSweep.problems(of: next).isEmpty, "a count drawn in digits is read in words")
     }
 
     func testThePartsOfANamedControlNeedNoNameOfTheirOwn() {

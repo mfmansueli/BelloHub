@@ -177,7 +177,7 @@ struct VisitFieldsLine: View {
     }
 
     /// 56 pt in the treatment flow, used with gloves on (`.controlSize(.large)`); 44 elsewhere, as `VisitLineRow`.
-    private var rowTarget: CGFloat { controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget }
+    private var rowTarget: CGFloat { Spacing.target(for: controlSize) }
 
     /// The rest of her template, folded for this service: few questions at once, all of them reachable.
     private var moreRow: some View {

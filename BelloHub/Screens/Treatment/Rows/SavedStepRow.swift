@@ -27,6 +27,7 @@ struct SavedStepRow: View {
     let action: () -> Void
 
     @Environment(\.locale) private var locale
+    @Environment(\.controlSize) private var controlSize
 
     private var dot: TimelineDot {
         switch state {
@@ -55,7 +56,7 @@ struct SavedStepRow: View {
                 } end: {
                     end
                 }
-                .frame(minHeight: Spacing.touchTarget, alignment: .topLeading)
+                .frame(minHeight: Spacing.target(for: controlSize), alignment: .topLeading)
             }
             .contentShape(Rectangle())
         }

@@ -69,6 +69,8 @@ extension ClientFlowsTourUITests {
             app.terminate()
             return
         }
+        // A client with more than one service is asked which one it was before the form's fields show.
+        tap(app, "visitForm.service.0", timeout: 3)
         takePhoto(app)
         takePhoto(app)
         app.typeNotes("Pele calma.")

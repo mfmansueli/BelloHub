@@ -217,13 +217,14 @@ extension BelloButtonStyle {
             switch variant {
             case .tertiary: Spacing.gloveTarget
             // A link in the treatment flow keeps the glove size of every control there.
-            case .link: controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
+            case .link: Spacing.target(for: controlSize)
             default: nil
             }
         }
 
+        /// A short link ("إملاء", Dictate in Arabic) still answers as wide as it is tall.
         private var minLabelWidth: CGFloat? {
-            variant == .link ? Spacing.touchTarget : nil
+            variant == .link ? Spacing.target(for: controlSize) : nil
         }
 
         private var font: TypographyToken {

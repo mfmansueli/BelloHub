@@ -90,7 +90,7 @@ struct VisitLineRow<Panel: View>: View {
     }
 
     /// 56 pt in the treatment flow, used with gloves on (`.controlSize(.large)`, ReachSize.glove); 44 elsewhere.
-    private var target: CGFloat { controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget }
+    private var target: CGFloat { Spacing.target(for: controlSize) }
 
     /// A long note stays short on the line; opening it shows all of it.
     private static var maxLines: Int { 6 }

@@ -28,9 +28,10 @@ extension XCUIApplication {
         let choices = collectionViews.buttons
         _ = choices.firstMatch.waitToExist(timeout: 3)
         var place = index
-        // At AX5 the menu shows only its first choices (four of six): it scrolls to its end, and the place is counted
-        // from there. Asking for a place the menu does not show stops the test instead of answering "no".
-        if choices.count <= index {
+        // At AX5 the menu shows only its first choices (four of six). A choice it does not show whole is scrolled to
+        // before the tap, and the menu then drops the rows above it, so the place no longer points at it. So the menu
+        // scrolls to its end first, and the place is counted from there.
+        if index >= choices.count || !choices.element(boundBy: index).isHittable {
             collectionViews.firstMatch.swipeUp()
             let fromEnd = FollowUpKindFilter.allCases.count - 1 - index
             place = max(0, choices.count - 1 - fromEnd)

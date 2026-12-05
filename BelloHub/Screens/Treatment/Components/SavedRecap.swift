@@ -12,6 +12,7 @@ struct SavedRecap: View {
 
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.controlSize) private var controlSize
     @State private var isOpen = false
 
     var body: some View {
@@ -21,7 +22,7 @@ struct SavedRecap: View {
                 list(rows).padding(.top, Spacing.sm)
             } label: {
                 Text("visitForm.saved.summary").font(Typography.emphasis).foregroundStyle(Palette.ink)
-                    .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+                    .frame(minHeight: Spacing.target(for: controlSize), alignment: .leading)
                     .accessibilityIdentifier("treatmentFlow.saved.summaryToggle")
             }
             .tint(Palette.ink2)

@@ -66,7 +66,7 @@ struct OptionCheckRow: View {
     }
 
     static func minHeight(_ size: ControlSize) -> CGFloat {
-        size >= .large ? Spacing.gloveTarget : Spacing.touchTarget
+        Spacing.target(for: size)
     }
 }
 

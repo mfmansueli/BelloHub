@@ -3,7 +3,7 @@
 //  BelloHub
 //
 
-import CoreGraphics
+import SwiftUI
 
 enum Spacing {
     static let xxs: CGFloat = 2
@@ -23,4 +23,10 @@ enum Spacing {
     /// The glove size: every control of the treatment flow and the camera answers in at least this (used with gloves
     /// on; accessibility-excellence.md 2.5.5, `ReachSize.glove` in the audits).
     static let gloveTarget: CGFloat = 56
+
+    /// The smallest a control answers at this control size: the glove size under `.controlSize(.large)` (the treatment
+    /// flow and the camera), the touch target everywhere else. Every control that grows with gloves asks here.
+    static func target(for controlSize: ControlSize) -> CGFloat {
+        controlSize >= .large ? gloveTarget : touchTarget
+    }
 }

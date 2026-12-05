@@ -42,7 +42,7 @@ struct SegmentGrid<Value: Hashable>: View {
     /// Above and below the track, so each cell answers in 44 pt (56 pt at the glove size of the treatment flow,
     /// `.controlSize(.large)`) while the track keeps the system's 32.
     private var reach: CGFloat {
-        ((controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget) - Self.trackHeight) / 2
+        (Spacing.target(for: controlSize) - Self.trackHeight) / 2
     }
     /// How far a word may shrink at the smallest text size before it would be cut.
     private static var lastResortScale: CGFloat { 0.75 }
