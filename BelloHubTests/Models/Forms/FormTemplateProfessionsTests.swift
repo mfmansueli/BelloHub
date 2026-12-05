@@ -51,7 +51,7 @@ struct FormTemplateProfessionsTests {
             let offered = library.templates(for: [profession])
             #expect(offered.first?.professions.contains(profession) == true, "\(profession) in \(localization)")
         }
-        #expect(library.templates(for: [.other]).allSatisfy(\.professions.isEmpty))
+        #expect(library.templates(for: [.other]).allSatisfy { $0.professions.isEmpty })
     }
 
     @Test("Injectors get both of theirs, in the plan's order")
