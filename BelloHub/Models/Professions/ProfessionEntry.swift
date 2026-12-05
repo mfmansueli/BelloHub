@@ -21,6 +21,15 @@ struct ProfessionEntry: Identifiable, Hashable, Codable, Sendable {
     var reactionTags: [String] = []
     /// Quick answers for the aftercare she gives, in this profession's words.
     var aftercareTags: [String] = []
+    /// Whether a consent by link asks for a selfie taken at that moment (D191). Off when the catalog does not say.
+    var consentSelfie: ConsentSelfieRule = .off
+    /// The word the setup suggests for the people she sees ("patients" for injectors and foot care, forms plan 12.5);
+    /// nil keeps "clients".
+    var clientTerm: ClientTerm?
+    /// "What to photograph" chips for a photo request; none for waxing.
+    var photoPresets: [ProfessionPhotoPreset] = []
+    /// Files this profession asks for or keeps ("Medical clearance").
+    var fileSuggestions: [ProfessionFileSuggestion] = []
 
     /// The category a suggested service of this profession lands in.
     func category(_ key: String?) -> ServiceCategorySuggestion {

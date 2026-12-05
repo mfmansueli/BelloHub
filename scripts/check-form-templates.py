@@ -4,7 +4,7 @@
 Checks the profession templates of her own forms (D122, docs/plans/forms-contract.md) in
 BelloHub/Resources/FormTemplates: the structure file formtemplates.json is well formed (unique keys, known answer
 types and professions, at least two answers per choice, yes/no only with "yes"/"no" values, whole values from 0,
-range starts from 0 and rising), and each of the fourteen localizations has a words file with exactly the same
+range starts from 0 and rising, no photo request in a waxing template), and each of the fourteen localizations has a words file with exactly the same
 templates, questions, answers and indicators, every text filled and not absurdly long, and three neutral range
 names. Only the wording may differ between languages; a translation can never change behavior.
 """
@@ -54,6 +54,10 @@ def check_structure(data):
         for profession in template.get("professions", []):
             if profession not in PROFESSIONS:
                 fail(f"{where}: unknown profession {profession}")
+        # Forms plan section 10 item 4: the waxing areas are intimate, so no waxing template ever asks for photos.
+        if "waxing" in template.get("professions", []) and any(
+                question.get("kind") == "photoRequest" for question in template.get("questions", [])):
+            fail(f"{where}: a waxing template never asks for photos")
         indicators = {item["key"] for item in template.get("indicators", [])}
         if template.get("scoresPoints") and not indicators:
             fail(f"{where}: scores points with no indicator")

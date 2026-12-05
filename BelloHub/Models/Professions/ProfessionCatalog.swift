@@ -28,6 +28,11 @@ struct ProfessionCatalog: Sendable, Equatable {
     /// Entries in the order the onboarding grid shows them.
     var professions: [ProfessionID] { entries.map(\.id) }
 
+    /// The selfie rule of a consent by link for her professions (D191): the strictest of them.
+    func consentSelfie(for professions: [ProfessionID]) -> ConsentSelfieRule {
+        .strictest(professions.compactMap { entry(for: $0)?.consentSelfie })
+    }
+
     /// Decodes one catalog file. An entry whose id this version does not know is dropped rather than turned into
     /// `other`, so an old app never shows a newer profession twice.
     static func decode(_ data: Data) throws -> ProfessionCatalog {
@@ -46,6 +51,10 @@ struct ProfessionCatalog: Sendable, Equatable {
             let intake: [String]
             let reactionTags: [String]?
             let aftercareTags: [String]?
+            let consentSelfie: String?
+            let clientTerm: String?
+            let photoPresets: [ProfessionPhotoPreset]?
+            let fileSuggestions: [ProfessionFileSuggestion]?
         }
         let file: File
         do {
@@ -58,7 +67,11 @@ struct ProfessionCatalog: Sendable, Equatable {
             return ProfessionEntry(
                 id: id, name: raw.name, plural: raw.plural, categories: raw.categories ?? [], tags: raw.tags,
                 fields: raw.fields, intake: raw.intake.compactMap(IntakeItem.init(rawValue:)),
-                reactionTags: raw.reactionTags ?? [], aftercareTags: raw.aftercareTags ?? []
+                reactionTags: raw.reactionTags ?? [], aftercareTags: raw.aftercareTags ?? [],
+                // A catalog written before D191 or 12.5 reads as no selfie and "clients"; an unknown value the same.
+                consentSelfie: raw.consentSelfie.flatMap(ConsentSelfieRule.init(rawValue:)) ?? .off,
+                clientTerm: raw.clientTerm.flatMap(ClientTerm.init(rawValue:)),
+                photoPresets: raw.photoPresets ?? [], fileSuggestions: raw.fileSuggestions ?? []
             )
         }
         guard !entries.isEmpty else { throw LoadError.empty }
