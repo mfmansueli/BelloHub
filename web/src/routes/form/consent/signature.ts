@@ -44,9 +44,3 @@ export function strokesPath(strokes: readonly Stroke[], width: number, height: n
     })
     .join('');
 }
-
-/** The strokes rounded to three decimals: what travels, small and still exact enough to redraw. */
-export function compactStrokes(strokes: readonly Stroke[]): Stroke[] {
-  const round = (value: number): number => Math.round(value * 1000) / 1000;
-  return strokes.map((stroke) => ({ points: stroke.points.map((point) => ({ x: round(point.x), y: round(point.y) })) }));
-}

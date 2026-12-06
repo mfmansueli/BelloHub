@@ -20,18 +20,20 @@ interface Props {
   readonly onChange: (photos: readonly PickedPhoto[]) => void;
   /** "Continue" or "Send" was pressed with this request not done. */
   readonly showError: boolean;
+  /** Photos already sent sealed: they are with her now, so they cannot be removed here. */
+  readonly sent?: ReadonlySet<string> | undefined;
 }
 
 type Notice = 'unreadable' | 'tooBig' | 'full';
 
-export function PhotoStep({ request, photos, onChange, showError }: Props): JSX.Element {
+export function PhotoStep({ request, photos, onChange, showError, sent }: Props): JSX.Element {
   const t = useT();
   const input = useRef<HTMLInputElement>(null);
   const [working, setWorking] = useState(false);
   const [notice, setNotice] = useState<{ kind: Notice; count: number } | null>(null);
   const wanted = clampCount(request.count, PHOTO_COUNT);
   const room = photoRoom(request, photos);
-  const missing = showError && photoProblem(request, photos) !== null ? wanted - photos.length : 0;
+  const missing = showError && photoProblem(request, photos) !== null ? 1 : 0;
 
   const add = async (files: readonly File[]): Promise<void> => {
     if (files.length === 0) return;
@@ -83,6 +85,7 @@ export function PhotoStep({ request, photos, onChange, showError }: Props): JSX.
         {photos.map((photo, index) => (
           <li key={photo.id} class="req-thumb">
             <img src={photo.dataUrl} alt={t('cl10.req.photo.alt', { number: index + 1 })} data-testid={`req-photo-image-${String(index)}`} />
+            {sent?.has(photo.id) === true ? null : (
             <button
               type="button"
               class="icon-btn req-remove"
@@ -94,6 +97,7 @@ export function PhotoStep({ request, photos, onChange, showError }: Props): JSX.
             >
               <Icon name="trash" />
             </button>
+            )}
           </li>
         ))}
         {room > 0 ? (

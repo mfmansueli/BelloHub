@@ -27,12 +27,16 @@ export interface ItemSender {
   readonly outcomeOf: (id: string) => SendOutcome | null;
   /** An item she removed: its envelope is dropped. */
   readonly forget: (id: string) => void;
+  /** The envelope's item id of a sent item, which the answer lists (F1's `FormItemRef`); null until it went. */
+  readonly itemIdOf: (id: string) => string | null;
 }
 
 export function makeItemSender(input: ItemSenderInput, deps?: SealDeps): ItemSender {
   const envelopes = new Map<string, SealedEnvelope | null>();
   const outcomes = new Map<string, SendOutcome>();
+  const sentAs = new Map<string, string>();
   let key: InboxKey | null = input.inboxKey;
+  const sent = new Set<string>();
   return {
     send: async (id) => {
       outcomes.delete(id);
@@ -48,12 +52,15 @@ export function makeItemSender(input: ItemSenderInput, deps?: SealDeps): ItemSen
             sealed: envelopes.get(id) ?? null,
             freshKey: input.freshKey,
             keep: (sealed, nextKey) => {
+              // The last envelope sealed is the one that went: `keep(null, key)` follows its success.
+              if (sealed !== null) sentAs.set(id, sealed.itemId);
               envelopes.set(id, sealed);
               key = nextKey;
             },
           },
           deps,
         );
+        sent.add(id);
       } catch (error) {
         outcomes.set(id, sendOutcome(error, input.link));
         throw error;
@@ -64,6 +71,9 @@ export function makeItemSender(input: ItemSenderInput, deps?: SealDeps): ItemSen
     forget: (id) => {
       envelopes.delete(id);
       outcomes.delete(id);
+      sentAs.delete(id);
+      sent.delete(id);
     },
+    itemIdOf: (id) => (sent.has(id) ? (sentAs.get(id) ?? null) : null),
   };
 }

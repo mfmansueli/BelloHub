@@ -16,38 +16,42 @@ import { useFormHistory } from '../../app/formHistory';
 import type { FormLinkContext, InboxKey, PublicForm, PublicFormQuestion, SealedEnvelope } from '../../api/types';
 import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button } from '../../components/Button';
-import { Option, OptionList } from '../../components/Choices';
 import { ErrorNotice, Notice, StatusLine } from '../../components/Feedback';
-import { TextArea, TextField } from '../../components/Field';
-import { Icon } from '../../components/Icon';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { LeaveSheet } from '../../components/LeaveSheet';
 import { MessagePro } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
+import { focusFirstInvalid } from '../../lib/focusInvalid';
 import { useBringIntoView } from '../../lib/useBringIntoView';
 import { whatsAppUrl } from '../../lib/whatsapp';
-import { answerText, customLines, optionLabel } from './answerLines';
+import { answerText, customLines } from './answerLines';
+import { Answer } from './CustomAnswer';
 import {
   INTRO,
   buildFormPayload,
   firstProblem,
-  fixedAnswer,
   hasDrafts,
-  isChoice,
+  isRequest,
   minutesFor,
   nextStep,
   previousStep,
   problemOf,
+  requestProblem,
   sameStep,
   textLimit,
-  toggleOption,
   type Drafts,
-  type Problem,
   type Step,
 } from './customForm';
+import { AuthorizationBox } from './requests/AuthorizationBox';
+import { FileStep } from './requests/FileStep';
+import { fileRequestOf, firstRequestProblem, photoRequestOf, pickedCount } from './requests/formRequests';
+import { PhotoStep } from './requests/PhotoStep';
+import { UploadList } from './requests/UploadList';
+import { useFormItems } from './requests/useFormItems';
+import { VisitLine } from './VisitLine';
 import { LinkEnded } from './LinkEnded';
 import { LinkAnswered, LinkDone } from './LinkStates';
-import { sendOutcome, type LinkEnd } from './sendOutcome';
+import { sendOutcome, type LinkEnd, type SendOutcome } from './sendOutcome';
 import { useStepFocus } from './useStepFocus';
 
 interface Props {
@@ -74,14 +78,23 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   const [answered, setAnswered] = useState(false);
   const [ended, setEnded] = useState<LinkEnd | null>(null);
   const envelope = useRef<SealedEnvelope | null>(null);
+  // D188: her photos and files, each sealed on its own before the answer; a change makes a sealed answer stale.
+  const items = useFormItems(token, link, form, () => {
+    envelope.current = null;
+  });
+  // C3: when she ticked the authorization box (null: not ticked); "Send" was pressed with it empty.
+  const [authorizedAt, setAuthorizedAt] = useState<Date | null>(null);
+  const [authTried, setAuthTried] = useState(false);
+  const hasItems = items.entries.length > 0;
   // The key the answers are sealed to: the link's, or her new one after a rotation (WEB-09).
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(link.inboxKey);
   const steps = useFormHistory<Step>({
     first: INTRO,
     same: sameStep,
-    hasAnswers: hasDrafts(drafts),
+    hasAnswers: hasDrafts(drafts) || hasItems,
     onLeave: () => {
       setDrafts({});
+      items.clear();
       envelope.current = null;
     },
   });
@@ -94,7 +107,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   useDocumentTitle(done || answered || ended !== null ? null : step.kind === 'review' ? t('cl10.review.title') : form.title);
 
   if (answered) return <LinkAnswered professional={pro} />;
-  if (done) return <LinkDone professional={pro} />;
+  if (done) return <LinkDone professional={pro} kind="form" />;
 
   const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
   if (ended !== null) {
@@ -126,7 +139,8 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
   const proceed = (): void => {
     if (step.kind === 'question') {
       const question = form.questions[step.index];
-      if (question !== undefined && problemOf(question, drafts[question.id], locale) !== null) {
+      const stopped = question === undefined ? false : isRequest(question) ? requestProblem(question, pickedCount(question, items.picked)) !== null : problemOf(question, drafts[question.id], locale) !== null;
+      if (question !== undefined && stopped) {
         setProblemAt(step.index);
         return;
       }
@@ -147,12 +161,42 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
     go({ kind: 'question', index });
   };
 
-  const send = async (): Promise<void> => {
-    const blocked = firstProblem(form, drafts, locale);
+  /** What a failed send means for her: try again, the key, a refusal, already answered, or the link ended. */
+  const settle = (outcome: SendOutcome): void => {
+    switch (outcome.kind) {
+      case 'retry':
+        setFailure(outcome.error);
+        break;
+      case 'key':
+        setSealFailed(true);
+        break;
+      case 'refused':
+        setRefused(true);
+        break;
+      case 'answered':
+        setDrafts({});
+        setAnswered(true);
+        steps.finish();
+        break;
+      case 'ended':
+        setEnded(outcome.end);
+        steps.end();
+        break;
+    }
+  };
+
+  /** "Send", or "Try again" on one photo or file (`only`): the items not sent yet go first, one by one, then the answer. */
+  const send = async (only?: readonly string[]): Promise<void> => {
+    const blocked = firstProblem(form, drafts, locale) ?? firstRequestProblem(form, items.picked);
     if (blocked !== null) {
       setReturning(true);
       go({ kind: 'question', index: blocked });
       setProblemAt(blocked);
+      return;
+    }
+    if (hasItems && authorizedAt === null) {
+      setAuthTried(true);
+      window.requestAnimationFrame(focusFirstInvalid);
       return;
     }
     setBusy(true);
@@ -160,11 +204,19 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
     setSealFailed(false);
     setRefused(false);
     try {
+      if (hasItems) {
+        const round = await items.upload(only);
+        if (!round.done) {
+          if (round.outcome !== null) settle(round.outcome);
+          return;
+        }
+      }
+      const refs = items.refs() ?? [];
       await sealAndSend({
         token,
         link: 'form',
         kind: 'form',
-        payload: () => buildFormPayload(form, drafts, { linkId: link.linkId, localeId: locale, now: new Date() }),
+        payload: () => buildFormPayload(form, drafts, { linkId: link.linkId, localeId: locale, now: new Date(), items: refs, ...(authorizedAt === null || refs.length === 0 ? {} : { authorizedAt }) }),
         inboxKey,
         sealed: envelope.current,
         freshKey: () => currentInboxKey(pro.slug),
@@ -173,35 +225,24 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
           setInboxKey(key);
         },
       });
-      // Done: nothing she typed stays in memory.
+      // Done: nothing she typed or picked stays in memory.
       setDrafts({});
+      items.clear();
       setDone(true);
       steps.finish();
     } catch (error) {
-      const outcome = sendOutcome(error, 'form');
-      switch (outcome.kind) {
-        case 'retry':
-          setFailure(outcome.error);
-          break;
-        case 'key':
-          setSealFailed(true);
-          break;
-        case 'refused':
-          setRefused(true);
-          break;
-        case 'answered':
-          setDrafts({});
-          setAnswered(true);
-          steps.finish();
-          break;
-        case 'ended':
-          setEnded(outcome.end);
-          steps.end();
-          break;
-      }
+      settle(sendOutcome(error, 'form'));
     } finally {
       setBusy(false);
     }
+  };
+
+  // A request reads as how many photos or files she added; the others as her answer.
+  const reviewText = (question: PublicFormQuestion): string => {
+    if (!isRequest(question)) return answerText(t, locale, question, drafts[question.id]) ?? t('cl10.notAnswered');
+    const count = pickedCount(question, items.picked);
+    if (count === 0) return t('cl10.notAnswered');
+    return t(question.kind === 'photo' ? 'cl10.req.review.photos' : 'cl10.req.review.files', { count });
   };
 
   const sealedNote = (
@@ -221,6 +262,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
             {t('cl10.questions', { count: total })} · {t('cl10.minutes', { count: minutesFor(form) })}
           </p>
         </div>
+        <VisitLine startsAt={link.visit?.startsAt} />
         {sealedNote}
         <p class="meta">{t('cl10.justYou')}</p>
       </Screen>
@@ -249,7 +291,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
               <div class="grow">
                 <span class="review-question"><bdi dir="auto">{question.text}</bdi></span>
                 {/* Her answer may be in another script than the page (Portuguese typed on an Arabic page): auto keeps its punctuation where she typed it. */}
-                <b class="review-answer" dir="auto" data-testid={`cl10-review-answer-${String(index)}`}>{answerText(t, locale, question, drafts[question.id]) ?? t('cl10.notAnswered')}</b>
+                <b class="review-answer" dir="auto" data-testid={`cl10-review-answer-${String(index)}`}>{reviewText(question)}</b>
               </div>
               <Button variant="link" disabled={busy} onClick={() => { change(index); }} testId={`cl10-change-${String(index)}`}>
                 {t('cl10.change')}
@@ -258,6 +300,28 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
             </li>
           ))}
         </ul>
+        {hasItems && Object.keys(items.uploads).length === 0 ? (
+          <AuthorizationBox
+            name={pro.firstName}
+            checked={authorizedAt !== null}
+            onChange={(checked) => {
+              envelope.current = null;
+              setAuthorizedAt(checked ? new Date() : null);
+            }}
+            showError={authTried}
+          />
+        ) : null}
+        {Object.keys(items.uploads).length === 0 ? null : (
+          <UploadList
+            rows={items.entries.map((entry) => ({ id: entry.id, label: entry.kind === 'photo' ? t('cl10.req.photo.alt', { number: entry.index + 1 }) : entry.file.name, thumb: entry.kind === 'photo' ? entry.photo.dataUrl : entry.file.dataUrl }))}
+            uploads={items.uploads}
+            onRetry={(id) => {
+              void send([id]);
+            }}
+            name={pro.firstName}
+            busy={busy}
+          />
+        )}
         {sealedNote}
         {sealFailed ? (
           <div class="stack-sm" ref={problemRef}>
@@ -309,80 +373,24 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
         </p>
         <Title><bdi dir="auto">{question.text}</bdi></Title>
       </div>
-      <Answer
-        key={question.id}
-        question={question}
-        draft={draft}
-        problem={problem}
-        maxLength={textLimit(form)}
-        onChange={(value) => {
-          setDraft(question.id, value);
-        }}
-      />
+      {question.kind === 'photo' ? (
+        <PhotoStep key={question.id} request={photoRequestOf(question)} photos={items.picked.photos[question.id] ?? []} onChange={(photos) => { items.setPhotos(question.id, photos); }} showError={problemAt === step.index} sent={items.sent} />
+      ) : question.kind === 'file' ? (
+        <FileStep key={question.id} request={fileRequestOf(question)} files={items.picked.files[question.id] ?? []} onChange={(files) => { items.setFiles(question.id, files); }} showError={problemAt === step.index} sent={items.sent} />
+      ) : (
+        <Answer
+          key={question.id}
+          question={question}
+          draft={draft}
+          problem={problem}
+          maxLength={textLimit(form)}
+          onChange={(value) => {
+            setDraft(question.id, value);
+          }}
+        />
+      )}
     </Screen>
     {leaving}
     </>
-  );
-}
-
-interface AnswerProps {
-  readonly question: PublicFormQuestion;
-  readonly draft: string | readonly string[] | undefined;
-  readonly problem: Problem | null;
-  readonly onChange: (value: string | readonly string[]) => void;
-  readonly maxLength: number;
-}
-
-/** The control for one question: a text box, a number field, or a list with a check (radios, or checkboxes for multiple). */
-function Answer({ question, draft, problem, onChange, maxLength }: AnswerProps): JSX.Element {
-  const { t, locale } = useI18n();
-  const error =
-    problem === 'number'
-      ? t('cl10.err.number', { example: new Intl.NumberFormat(locale).format(1.5) })
-      : problem === 'required'
-        ? t('cl10.err.required')
-        : undefined;
-  const text = typeof draft === 'string' ? draft : '';
-
-  if (question.kind === 'text') {
-    return (
-      <TextArea label={question.text} labelHidden value={text} onInput={onChange} placeholder={t('cl4.writeHere')} sensitive rows={4} maxLength={maxLength} error={error} testId="cl10-answer-text" />
-    );
-  }
-  if (question.kind === 'number') {
-    return (
-      <TextField label={question.text} labelHidden value={text} onInput={onChange} inputMode="decimal" sensitive maxLength={24} dir="ltr" error={error} testId="cl10-answer-number" />
-    );
-  }
-
-  const picked = Array.isArray(draft) ? (draft as readonly string[]) : [];
-  const multiple = question.kind === 'multiple';
-  return (
-    <fieldset role={multiple ? 'group' : 'radiogroup'} aria-labelledby="page-title" aria-describedby={error === undefined ? undefined : 'cl10-error'}>
-      {isChoice(question) ? (
-        <OptionList>
-          {question.options.map((option) => (
-            <Option
-              key={option.id}
-              type={multiple ? 'checkbox' : 'radio'}
-              name={`q-${question.id}`}
-              value={option.id}
-              checked={picked.includes(option.id)}
-              onChange={() => {
-                onChange(toggleOption(question, draft, option.id));
-              }}
-              title={<bdi dir="auto">{optionLabel(t, option.id, option.text)}</bdi>}
-              testId={`cl10-option-${fixedAnswer(option.id) ?? option.id}`}
-            />
-          ))}
-        </OptionList>
-      ) : null}
-      {error === undefined ? null : (
-        <p class="field-error" id="cl10-error" role="alert">
-          <Icon name="alert" />
-          <span>{error}</span>
-        </p>
-      )}
-    </fieldset>
   );
 }

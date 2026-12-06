@@ -19,11 +19,13 @@ interface Props {
   readonly files: readonly PickedFile[];
   readonly onChange: (files: readonly PickedFile[]) => void;
   readonly showError: boolean;
+  /** Files already sent sealed: they are with her now, so they cannot be removed here. */
+  readonly sent?: ReadonlySet<string> | undefined;
 }
 
 type Notice = { readonly kind: 'type' | 'size' | 'unreadable'; readonly name: string } | { readonly kind: 'full'; readonly count: number };
 
-export function FileStep({ request, files, onChange, showError }: Props): JSX.Element {
+export function FileStep({ request, files, onChange, showError, sent }: Props): JSX.Element {
   const t = useT();
   const format = useFormatter();
   const input = useRef<HTMLInputElement>(null);
@@ -106,6 +108,7 @@ export function FileStep({ request, files, onChange, showError }: Props): JSX.El
                 <bdi dir="auto" class="upload-name">{item.name}</bdi>
                 <span class="meta">{sizeText(item.bytes, format.tag)}</span>
               </div>
+              {sent?.has(item.id) === true ? null : (
               <button
                 type="button"
                 class="icon-btn"
@@ -117,6 +120,7 @@ export function FileStep({ request, files, onChange, showError }: Props): JSX.El
               >
                 <Icon name="trash" />
               </button>
+              )}
             </li>
           ))}
         </ul>

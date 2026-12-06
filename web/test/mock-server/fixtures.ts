@@ -89,6 +89,30 @@ export const CUSTOM_FORM: PublicForm = {
   ],
 };
 
+/**
+ * D188: her own form with requests: a photo request (two, required, with tips), a file request (up to two, optional)
+ * and a question in words, as the page gets it.
+ */
+export const REQUEST_FORM: PublicForm = {
+  formID: '7a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
+  version: 1,
+  title: 'Before your peel',
+  details: 'Photos help prepare your visit.',
+  questions: [
+    { id: '8b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e', text: 'Photos of your face', kind: 'photo', isRequired: true, options: [], photo: { purpose: 'before', count: 2, showsTips: true } },
+    { id: '9c4d5e6f-7a8b-4c9d-8e1f-2a3b4c5d6e7f', text: 'Recent exams', kind: 'file', isRequired: false, options: [], file: { count: 2 } },
+    { id: 'ad5e6f7a-8b9c-4d0e-9f2a-3b4c5d6e7f80', text: 'Anything we should know?', kind: 'text', isRequired: false, options: [] },
+  ],
+};
+
+/** D188 (G): one of her consents, her words as she wrote them; the mock adds the hash and whether a selfie is asked. */
+export const CONSENT = {
+  consentID: 'be6f7a8b-9c0d-4e1f-8a3b-4c5d6e7f8091',
+  version: 2,
+  title: 'Microneedling consent',
+  text: 'I understand that microneedling can leave the skin red for two days.\n\nI will tell Maria about any medicine I take.',
+} as const;
+
 export interface Scenario {
   readonly slug: string;
   readonly profile: (inboxKey: InboxKey) => WireProfile;
