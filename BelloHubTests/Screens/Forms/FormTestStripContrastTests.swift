@@ -8,6 +8,7 @@ import Testing
 
 /// The words of the test's lilac strip (D188, E): ink on the clients' wash, measured with and without Increase
 /// Contrast.
+@MainActor
 @Suite("FormTestStrip contrast")
 struct FormTestStripContrastTests {
     @Test("The strip's words reach 4.5:1, 7:1 with Increase Contrast", arguments: Appearance.all)
