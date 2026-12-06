@@ -7,7 +7,7 @@
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 
-import type { ProfessionalLite, PublicConsent } from '../../../api/types';
+import type { LinkVisit, ProfessionalLite, PublicConsent } from '../../../api/types';
 import { Button, ExternalLink } from '../../../components/Button';
 import { Segmented } from '../../../components/Choices';
 import { StatusLine } from '../../../components/Feedback';
@@ -31,7 +31,10 @@ interface Props {
   /** Her original file (a PDF), when she shared it with the consent. */
   readonly originalUrl?: string | undefined;
   /** The visit the link was sent for (plan D1). */
-  readonly visitStartsAt?: string | null | undefined;
+  readonly visit?: LinkVisit | undefined;
+  /** The step shown (the selfie is step 2) and the way to another: the browser's history holds them (formHistory). */
+  readonly step: 1 | 2;
+  readonly onStep: (step: 1 | 2) => void;
   /** The page is sealing and sending what she signed. */
   readonly busy: boolean;
   /** The sending page's own notice when the send failed (try again, the key, the link ended). */
@@ -56,10 +59,9 @@ const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
   selfie: 'cl11.err.selfie',
 };
 
-export function ConsentPage({ professional, consent, originalUrl, visitStartsAt, busy, problem, onSign, onDraft }: Props): JSX.Element {
+export function ConsentPage({ professional, consent, originalUrl, visit, step, onStep, busy, problem, onSign, onDraft }: Props): JSX.Element {
   const { t } = useI18n();
   const [draft, setDraft] = useState<ConsentDraft>(EMPTY_CONSENT);
-  const [step, setStep] = useState<1 | 2>(1);
   const [tried, setTried] = useState<1 | 2 | null>(null);
   const total = stepsOf(consent);
   const name = professional.firstName;
@@ -94,7 +96,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
       return;
     }
     setTried(null);
-    setStep(2);
+    onStep(2);
   };
 
   const top = (
@@ -115,7 +117,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
         bar={
           <>
             {signButton}
-            <Button variant="tertiary" disabled={busy} onClick={() => { setStep(1); }} testId="cl11-back">
+            <Button variant="tertiary" disabled={busy} onClick={() => { onStep(1); }} testId="cl11-back">
               {t('common.back')}
             </Button>
           </>
@@ -150,7 +152,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
           <bdi dir="auto">{consent.title}</bdi>
         </Title>
       </div>
-      <VisitLine startsAt={visitStartsAt} />
+      <VisitLine startsAt={visit?.startsAt} timeZone={visit?.timeZone} />
       <section class="card consent-text" aria-label={t('cl11.text.label', { name })} data-testid="cl11-text">
         {/* Her words, exactly as she wrote them: line breaks kept, her language's direction. */}
         <p dir="auto">{consent.text}</p>

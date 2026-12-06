@@ -481,6 +481,41 @@ test.describe('a consent by link', () => {
     await expect(page.getByTestId('cl11-selfie-start')).toHaveText('Try again');
   });
 
+  test('leaving with something written or drawn asks first, as her own form does; Back goes to the step before', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seedFormLink(slugFor('maria'), 'consent', { selfie: true });
+    await open(page, '/help');
+    await open(page, `/f/${token}`);
+    await page.getByTestId('cl11-signer-name').fill('Marina Costa');
+    await tap(page, 'cl11-agree');
+    await drawSignature(page);
+    await page.getByTestId('cl11-continue').click();
+    await expect(page.getByTestId('cl11-step')).toHaveText('Step 2 of 2');
+    // Back: the step before, with everything still there.
+    await page.goBack();
+    await expect(page.getByTestId('cl11-step')).toHaveText('Step 1 of 2');
+    await expect(page.getByTestId('cl11-signer-name')).toHaveValue('Marina Costa');
+    await page.goBack();
+    const sheet = page.getByTestId('form-leave');
+    await expect(sheet).toBeVisible();
+    await page.getByTestId('form-leave-stay').click();
+    await expect(sheet).toBeHidden();
+    await expect(page.getByTestId('cl11-signer-name')).toHaveValue('Marina Costa');
+    await expect(page.getByTestId('cl11-signature-pad')).toHaveAttribute('data-signed', 'true');
+    await page.goBack();
+    await expect(sheet).toBeVisible();
+    await page.getByTestId('form-leave-go').click();
+    await page.waitForURL('**/help');
+  });
+
+  test('with nothing written, Back leaves without asking', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seedFormLink(slugFor('maria'), 'consent');
+    await open(page, '/help');
+    await open(page, `/f/${token}`);
+    await expect(page.getByTestId('cl11-text')).toBeVisible();
+    await page.goBack();
+    await page.waitForURL('**/help');
+  });
+
   test.describe('on a computer', () => {
     test.use({ hasTouch: false, isMobile: false, viewport: { width: 1280, height: 800 } });
 
