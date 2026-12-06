@@ -57,7 +57,14 @@ final class SendQueueUITests: XCTestCase {
 
     func testOneByOneMovesOnWithLaterAndDontSend() throws {
         let app = launch(["-uiSendQueue"])
-        app.tapButton("sendQueue.sendOneByOne")
+        // The run takes the messages as they are at the tap (SendQueueRun). Overnight 2026-12-06 the tap came while
+        // the queue still had two (the follow-ups read after the day), so the run ended a message early: the button
+        // says how many first.
+        let sendOneByOne = app.buttons["sendQueue.sendOneByOne"]
+        XCTAssertTrue(sendOneByOne.waitToExist(timeout: 10), "no Send one by one")
+        let three = XCUIElement.poll(timeout: 10) { sendOneByOne.label.hasSuffix("3") }
+        XCTAssertTrue(three, "not 3 to send: \(sendOneByOne.label)")
+        sendOneByOne.tap()
         let message = app.element("sendQueue.oneByOne.message")
         XCTAssertTrue(message.waitToExist(timeout: 5), "the sheet did not open on a message")
         XCTAssertTrue(app.buttons["sendQueue.oneByOne.open"].exists, "no Open in WhatsApp")
