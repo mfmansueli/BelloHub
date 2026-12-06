@@ -3,22 +3,20 @@
 //  BelloHub
 //
 
-import PhotosUI
 import SwiftUI
 
-/// The sheet that records a paper signed in person, a consent (D55) or her own health form (D60): what it is about,
-/// her own label, signed or not and when, a note, and an optional photo or file of the real signed paper. Editing an
-/// existing record also offers to delete it. The paper can be scanned with the document camera (CLI-15), one page as a
-/// photo, several as a PDF. Close asks before throwing changes away. Sealed in the vault when she saves; the paper
-/// itself stays with her. The sheet has its own stack with the bar hidden (the header is `SheetHeader`), so the Visit
-/// row can push the client's visits (D108); the pushed list shows its own bar with Back.
+/// "Signed paper" (D188 H2.4): a paper signed in person, a consent (D55) or her own health form (D60). The paper comes
+/// first, as three tiles (Scan, Photo, File), because it is what she has in her hand; after a scan the name is read
+/// from the sheet's title, on the iPhone with no AI, and she only checks it. Then what it is, the name, signed (on,
+/// with today's date, as it starts) and the visit; the note waits under "More". Editing an existing record also offers
+/// to delete it, under "More" too. A scan of one page is kept as a photo, several as a PDF (CLI-15). Close asks before
+/// throwing changes away. Sealed in the vault when she saves; the paper itself stays with her. The sheet has its own
+/// stack with the bar hidden (the header is `SheetHeader`), so the Visit row can push the client's visits (D108); the
+/// pushed list shows its own bar with Back.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
-    @State private var pickedPhoto: PhotosPickerItem?
-    @State private var isImportingFile = false
-    @State private var isScanning = false
     @State private var confirmsDiscard = false
-    private let scanner: any DocumentScanning = VisionDocumentScanning.make()
+    @State private var showsMore = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -37,19 +35,21 @@ struct ConsentRecordSheet: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                kindRow
-                BelloTextField(
-                    title: "consent.label", text: $viewModel.draft.label, prompt: "consent.label.prompt",
-                    isSensitive: true, identifier: "consent.labelField"
-                )
-                signedSection
-                BelloNoteField(
-                    title: Text("consent.note"), text: $viewModel.draft.note, prompt: "healthForm.optional",
-                    isSensitive: true, identifier: "consent.noteField"
-                )
                 documentSection
+                kindRow
+                labelField
+                signedSection
                 if !viewModel.visits.isEmpty { visitPicker }
-                if viewModel.isEditing { deleteButton }
+                MoreOptionsDisclosure(isExpanded: $showsMore, identifier: "consent.more") {
+                    VStack(alignment: .leading, spacing: Spacing.lg) {
+                        BelloNoteField(
+                            title: Text("consent.note"), text: $viewModel.draft.note, prompt: "healthForm.optional",
+                            isSensitive: true, identifier: "consent.noteField"
+                        )
+                        if viewModel.isEditing { deleteButton }
+                    }
+                    .padding(.top, Spacing.sm)
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.top, Spacing.md)
@@ -70,23 +70,10 @@ struct ConsentRecordSheet: View {
         .scrollDismissesKeyboard(.interactively)
         .safeAreaInset(edge: .bottom, spacing: 0) { saveBar }
         .onClientMist(viewModel.clientID)
-        .systemFullScreenCover(isPresented: $isScanning) {
-            DocumentScannerSheet { pages in
-                isScanning = false
-                if let pages { Task { await viewModel.attachScan(pages) } }
-            }
-            .ignoresSafeArea()
-        }
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }
-        .onChange(of: pickedPhoto) { _, item in
-            guard let item else { return }
-            Task { await load(item) }
-        }
-        .fileImporter(isPresented: $isImportingFile, allowedContentTypes: viewModel.allowedFileTypes) { outcome in
-            Task { await viewModel.attachFile(outcome) }
-        }
+        .onAppear { showsMore = !viewModel.draft.note.isEmpty }
     }
 
     // MARK: - Parts
@@ -99,9 +86,8 @@ struct ConsentRecordSheet: View {
     /// Follows the kind she has chosen, so a health form never reads "New consent".
     private var title: LocalizedStringKey {
         switch (viewModel.draft.kind == .healthForm, viewModel.isEditing) {
-        case (true, false): "consent.title.newForm"
+        case (_, false): "consent.title.paper"
         case (true, true): "consent.title.editForm"
-        case (false, false): "consent.title.new"
         case (false, true): "consent.title.edit"
         }
     }
@@ -141,9 +127,25 @@ struct ConsentRecordSheet: View {
         }
     }
 
+    /// The name, and under it, while it is the one read from the scanned sheet, a line that says so.
+    private var labelField: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            BelloTextField(
+                title: "consent.label", text: $viewModel.draft.label, prompt: "consent.label.prompt",
+                isSensitive: true, identifier: "consent.labelField"
+            )
+            if viewModel.showsReadTitle {
+                Text("consent.label.readFromPaper")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("consent.label.readFromPaper")
+            }
+        }
+    }
+
+    /// The paper first: the tiles, then the picture or file she gave, which she can remove.
     private var documentSection: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("consent.document").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+            FieldHeader(viewModel.draft.document == nil ? "paper.first" : "consent.document")
             if let document = viewModel.draft.document {
                 ConsentDocumentPreview(document: document)
                 Button { viewModel.removeDocument() } label: {
@@ -159,26 +161,13 @@ struct ConsentRecordSheet: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("consent.preparingDocument")
             } else {
-                Text("consent.document.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
-                    if scanner.isAvailable {
-                        Button(action: scan) {
-                            Label { Text("consent.document.scan") } icon: { Image(icon: .scan) }
-                        }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("consent.scanButton")
-                    }
-                    PhotosPicker(selection: $pickedPhoto, matching: .images) {
-                        Label { Text("consent.document.addPhoto") } icon: { Image(icon: .image) }
-                    }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("consent.addPhotoButton")
-                    Button { isImportingFile = true } label: {
-                        Label { Text("consent.document.addFile") } icon: { Image(icon: .document) }
-                    }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("consent.addFileButton")
-                }
+                PaperSourcePicker(
+                    identifierPrefix: "consent", allowedFileTypes: viewModel.allowedFileTypes,
+                    onScan: { pages in Task { await viewModel.attachScan(pages) } },
+                    onPhoto: { data in Task { await viewModel.attachPhoto(data) } },
+                    onFile: { outcome in Task { await viewModel.attachFile(outcome) } },
+                    onUnavailable: viewModel.documentUnavailable
+                )
             }
         }
     }
@@ -245,24 +234,6 @@ struct ConsentRecordSheet: View {
 
     private func close() {
         if viewModel.hasChanges { confirmsDiscard = true } else { dismiss() }
-    }
-
-    private func scan() {
-        if scanner.answersAtOnce {
-            let pages = scanner.scriptedPages()
-            Task { await viewModel.attachScan(pages) }
-        } else {
-            isScanning = true
-        }
-    }
-
-    private func load(_ item: PhotosPickerItem) async {
-        defer { pickedPhoto = nil }
-        guard let data = try? await item.loadTransferable(type: Data.self) else {
-            viewModel.documentUnavailable()
-            return
-        }
-        await viewModel.attachPhoto(data)
     }
 }
 

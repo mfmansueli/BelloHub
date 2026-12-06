@@ -18,6 +18,7 @@ enum ClientProfileBuilder {
         var forms: [HealthForm] = []
         var consents: [ConsentRecord] = []
         var checkins: [ClientCheckin] = []
+        var files: [ClientFile] = []
     }
 
     static func make(_ input: Input, now: Date, calendar: Calendar) -> ClientProfileSnapshot {
@@ -38,7 +39,8 @@ enum ClientProfileBuilder {
             plans: plans(input.plans, appointments: own, marks: input.marks, calendar: calendar),
             consents: input.consents.sorted { $0.effectiveDate > $1.effectiveDate },
             forms: input.forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) },
-            checkins: input.checkins.sorted { ($0.sentAt, $0.id.uuidString) > ($1.sentAt, $1.id.uuidString) }
+            checkins: input.checkins.sorted { ($0.sentAt, $0.id.uuidString) > ($1.sentAt, $1.id.uuidString) },
+            files: input.files.sorted { ($0.createdAt, $0.id.uuidString) > ($1.createdAt, $1.id.uuidString) }
         )
     }
 

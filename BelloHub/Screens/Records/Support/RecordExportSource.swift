@@ -20,4 +20,6 @@ struct RecordExportSource: Sendable {
     /// Her treatment plans, with the visits that count in them (D62-9).
     var plans: [SessionPlan] = []
     var appointments: [Appointment] = []
+    /// The files she keeps for the client and the ones the client sent (D188 H2.5).
+    var files: [ClientFile] = []
 }

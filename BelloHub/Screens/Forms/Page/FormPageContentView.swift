@@ -92,14 +92,19 @@ struct FormPageContentView: View {
         var actions: [RoundAction] = []
         if !form.isArchived {
             actions.append(RoundAction(
-                id: "formPage.send", icon: viewModel.isLocked ? .lock : .send, title: Text("forms.page.sendShort"),
-                isMain: !viewModel.isLocked, hint: Text("forms.page.send")
+                id: "formPage.send", icon: viewModel.isLocked ? .lock : .send,
+                title: Text(form.kind == .consent ? "consentSend.short" : "forms.page.sendShort"),
+                isMain: !viewModel.isLocked,
+                hint: Text(form.kind == .consent ? "consentSend.row.send" : "forms.page.send")
             ) { viewModel.host.send(form) })
         }
-        actions.append(RoundAction(
-            id: "formPage.test", icon: .play, title: Text("forms.action.test"),
-            hint: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
-        ) { viewModel.host.test(form) })
+        // A consent has no questions to try: its editor shows its words (D188 G).
+        if form.kind == .questions {
+            actions.append(RoundAction(
+                id: "formPage.test", icon: .play, title: Text("forms.action.test"),
+                hint: Text(viewModel.isLocked ? "forms.page.test.open" : "forms.page.test.hint")
+            ) { viewModel.host.test(form) })
+        }
         if !form.isArchived, !viewModel.isLocked {
             actions.append(RoundAction(
                 id: "formPage.edit", icon: .pencil, title: Text("forms.action.edit"),

@@ -1,0 +1,66 @@
+{
+  "languages": [
+    "en",
+    "pt-BR",
+    "pt-PT",
+    "es-MX",
+    "es",
+    "it",
+    "fr",
+    "de",
+    "tr",
+    "id",
+    "hi",
+    "ar"
+  ],
+  "strings": [
+    [
+      "health.patch.result.notNoted",
+      "The result column of a patch test with no result yet, in the record PDF and the CSV export (a document, not a reminder: 'Check later' fits the app, not a printed copy). 'Check' is the trade verb for a patch test.",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted"
+    ],
+    [
+      "formTemplates.own.required",
+      "Switch on her own health question (12.2): the booking page asks for an answer before the form can be sent. Same word as the form builder's switch (formBuilder.question.required); pt: feminine, agrees with pergunta.",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required"
+    ],
+    [
+      "formTemplates.own.required.hint",
+      "Footer under the Required switch of her own health question: what the switch does on the booking page. The builder's twin is formQuestion.required.hint ('Clients must answer to go on.').",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form."
+    ]
+  ]
+}

@@ -9,6 +9,8 @@ import SwiftUI
 /// One primary action, Save changes, sits at the bottom.
 struct FormTemplatesContentView: View {
     @State private var viewModel: FormTemplatesViewModel
+    /// The question open in "Your question": a new one has a key the list does not have yet.
+    @State private var editingOwn: HealthOwnQuestion?
     @Environment(\.locale) private var locale
 
     init(repository: (any HealthRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil) {
@@ -35,6 +37,14 @@ struct FormTemplatesContentView: View {
         }
         .onClientMist(nil)
         .task { await viewModel.load() }
+        .belloSheet(item: $editingOwn) { question in
+            HealthOwnQuestionSheet(
+                question: question,
+                isNew: !viewModel.ownQuestions.contains { $0.key == question.key },
+                onSave: viewModel.saveOwn,
+                onDelete: { viewModel.deleteOwn(question.key) }
+            )
+        }
     }
 
     // MARK: - States
@@ -45,6 +55,11 @@ struct FormTemplatesContentView: View {
             if viewModel.errorMessage != nil { errorState } else { loadingState }
         } else {
             questionsSection
+            HealthOwnQuestionsSection(
+                questions: viewModel.ownQuestions,
+                onEdit: { editingOwn = $0 },
+                onAdd: { editingOwn = HealthOwnQuestion(prompt: "", kind: .yesNo) }
+            )
             reviewSection
             versionNote
         }

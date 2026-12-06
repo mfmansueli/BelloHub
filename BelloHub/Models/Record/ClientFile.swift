@@ -19,6 +19,9 @@ struct ClientFile: Identifiable, Hashable, Codable, Sendable {
     var fromClient: Bool
     /// The answer it came with (`FormResponse.id`), so the answer page shows it with the questions.
     var formResponseID: UUID?
+    /// When she first opened a file the client sent (F4): until then it waits in Documents → To see. Nil for a file
+    /// she added herself, which is kept at once.
+    var seenAt: Date?
 
     // Encrypted at rest.
     /// What it is, in her words or the client's ("Blood test, November"). Empty shows the file's name.
@@ -26,9 +29,12 @@ struct ClientFile: Identifiable, Hashable, Codable, Sendable {
     /// The bytes, the file name and the type, as they were sent.
     var document: ConsentDocument
 
+    /// The client sent it and she has not opened it yet: Documents shows it under To see.
+    var isNew: Bool { fromClient && seenAt == nil }
+
     init(
         id: UUID = UUID(), clientID: UUID, recordID: UUID? = nil, createdAt: Date, fromClient: Bool = false,
-        formResponseID: UUID? = nil, label: String? = nil, document: ConsentDocument
+        formResponseID: UUID? = nil, seenAt: Date? = nil, label: String? = nil, document: ConsentDocument
     ) {
         self.id = id
         self.clientID = clientID
@@ -36,6 +42,7 @@ struct ClientFile: Identifiable, Hashable, Codable, Sendable {
         self.createdAt = createdAt
         self.fromClient = fromClient
         self.formResponseID = formResponseID
+        self.seenAt = seenAt
         self.label = label
         self.document = document
     }

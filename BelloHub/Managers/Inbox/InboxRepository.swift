@@ -60,9 +60,10 @@ protocol InboxRepository: Sendable {
     /// Registers an appointment created by hand in the app, creating or updating an active `BookingDoc` on the server
     /// and returning the client's exclusive manage link (`/m/<token>`).
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink
-    /// D132: makes the individual form link `linkId` (`createFormLink`): one version of her own form (`form`, only
-    /// questions and answers' words) or the health form (nil). Asking again with the same id gives the same address.
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress
+    /// D132: makes the individual form link `linkId` (`createFormLink`): one version of her own form (only questions
+    /// and answers' words), one version of her consent (D188 G) or the health form. `visit` names the appointment it
+    /// is for (its start and her time zone only). Asking again with the same id gives the same address.
+    func createFormLink(linkId: String, content: FormLinkContent, visit: FormLinkVisit?) async throws -> FormLinkAddress
     /// D132: she cancelled the link (`cancelFormLink`); the page then says it no longer works. Idempotent.
     func cancelFormLink(linkId: String) async throws
     func removeWaitlistEntry(id: String) async throws
@@ -86,9 +87,17 @@ protocol InboxRepository: Sendable {
     func acknowledgeMailboxItem(id: String) async throws
 
     /// `deleteClientServerData` (D30): the server forgets a client she deleted on the phone: her bookings, sealed
-    /// items, requests, waitlist rows, portal and contact row. At most 200 booking ids per call; idempotent.
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws
+    /// items, requests, waitlist rows, portal and contact row, and (D188) the form links her app made for the client
+    /// with everything they brought. At most 200 booking ids and 200 link ids per call; idempotent.
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws
 
     func registerDevice(fcmToken: String, locale: String?) async throws
     func unregisterDevice(fcmToken: String) async throws
+}
+
+extension InboxRepository {
+    /// A client's phone and bookings only, no form links.
+    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
+        try await deleteClientServerData(phone: phone, bookingIds: bookingIds, formLinkIds: [])
+    }
 }

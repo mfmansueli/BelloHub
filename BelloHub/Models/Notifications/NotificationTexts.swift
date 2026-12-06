@@ -33,9 +33,12 @@ struct NotificationTexts: Sendable {
     let followUpsDueBody: @Sendable (Int) -> String
     /// D176: "5 messages to send", under the app's name only (no title).
     var messagesToSendBody: @Sendable (Int) -> String = { "\($0)" }
+    /// D188 H2.6: a patch test saved with "See later" is ready to read. No name, no product.
+    var patchTestTitle = ""
+    var patchTestBody = ""
 
     static func localized(in locale: Locale) -> NotificationTexts {
-        NotificationTexts(
+        var texts = NotificationTexts(
             nextVisitTitle: LocalizedStringResource(
                 "notification.nextVisit.title", defaultValue: "Your next visit is about to start"
             ).resolved(in: locale),
@@ -80,6 +83,20 @@ struct NotificationTexts: Sendable {
             followUpsDueBody: { followUpsDueBody($0, in: locale) },
             messagesToSendBody: { messagesToSendBody($0, in: locale) }
         )
+        texts.patchTestTitle = patchTestTitle(in: locale)
+        texts.patchTestBody = patchTestBody(in: locale)
+        return texts
+    }
+
+    private static func patchTestTitle(in locale: Locale) -> String {
+        LocalizedStringResource("notification.patchTest.title", defaultValue: "Patch test ready to check")
+            .resolved(in: locale)
+    }
+
+    private static func patchTestBody(in locale: Locale) -> String {
+        LocalizedStringResource(
+            "notification.patchTest.body", defaultValue: "Open Bello Hub to note what you saw."
+        ).resolved(in: locale)
     }
 
     // The check-in reminder she asked for ("Remind me tomorrow" after a reaction): its own helpers keep

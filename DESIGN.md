@@ -845,9 +845,9 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, Bring your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, From your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
-| 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
+| 6.14b Health form (FormTemplates, title "Health form", pushed from the library); "Your questions" (12.2) open `HealthOwnQuestionSheet`: the question, how it is answered, its choices, a native Required switch (`formTemplates.own.required`, the booking page waits for an answer) and the preview | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; on the client's mist: the face, "Today, 16:00 · service" and what is not normal (`AppointmentHeader`), the main step pinned in the `FloatingDock` (`AppointmentPrimaryBar`, D127), the other actions round (`AppointmentRoundActions`, D169), the summary (`BeforeVisitCard`), "No photo yet · Take photo" while the client has no photo (`AppointmentPhotoLine`, D177), "Before you start" as a line of dots only with something to say, one card with the history, the client's Documents (D173) and the other actions, No-show and Cancel as red words; D127 deleted the 3.3 BeforeYouStart sheet), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `SendQueueAlertsSection`, `RecordPendingSection`, `NotificationPermissionNotice`; `Screens/Shared/Alerts`: `AlertListCard`, `AlertRow`), on the brand mist (D166) | `AlertsViewModel` (`AlertsList`, `InboxAlerts`, `RecordPending` and `SendQueuePlanner` are pure) | `alerts.*`, `alerts.sendQueue[.seeAll|.more|.calm]`, `alerts.section.notices`, `alerts.request.<bookingId>`, `alerts.reschedule.<requestId>`, `alerts.waitlist`, `alerts.records.<kind>:<id>` (the row is the button) |
@@ -1246,9 +1246,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   Without Pro the rows say Read only.
 - **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
   Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
-  "From your own form" full width under them with the sparkle (`forms.new.ownForm`; until F5 it opens
-  `FormImportPlaceholderSheet`, "coming soon",
-  any plan). With no form yet the card says what a form is for. Each question form's row has its own Send
+  "From your own form" full width under them with the sparkle (`forms.new.ownForm`, "Apple Intelligence" in text
+  only where the iPhone has it, D189). It opens "Your own form" (`FormImportView`): Scan, Photo, File ("PDF or Word,
+  from Files", the Add sheet's words), "Read on your iPhone. The photo or file never leaves it."; then "What is it?"
+  (Health form, free; Other questions; Consent), "Check the questions" with "Left out (N)", and for the health form
+  "Already in your health form" (turned on) and "Your new questions". With no form yet the card says what a form is for. Each question form's row has its own Send
   (`forms.send.<id>`): it asks who, then opens the send sheet with that form chosen. Consent forms show a Consent
   badge and no Send on the row.
 - **Template preview** (`FormTemplatePreviewSheet`, D188, A3): a sheet with the templates (`formTemplate.row.<key>`)
@@ -1985,8 +1987,33 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **About:** "Good to remember" with only what is filled in: allergies in coral, lists as chips, the note's dated lines,
   her fields, a field she switched off with its chip, "since … from an answer". Add lists what is empty and "New field".
   Then plans (`SegmentedProgress`), past plans folded, Details with Edit, Habits folded.
-- **Documents:** one list: waiting for an answer, to see, kept. One Add (form, consent, patch test). Health review due is
+- **Documents:** one list: Waiting (links not answered, patch tests seen later), To see (answers, health forms, files the
+  client sent, until opened), Kept. Every row leads with its kind's icon (health form `list.clipboard`, form
+  `doc.text`, consent `signature`, file `paperclip`, patch test `drop`; `ClientDocumentKind`). Kept's title carries
+  the History `FilterMenu` (`clientRecord.documents.filter[.<kind>, .all]`) only above five documents of at least two
+  kinds, with only the kinds she has (`KeptFilterRules`). One Add (D188 H2.1) in two parts with a `SectionHeader`
+  each (`AddChoiceGroup`, `clientRecord.documents.add.part.<phone, here>`): "On the client's phone", Send a form and
+  Ask for a signature (`askSignature`, the send sheet with her consents only; one sent waits under Waiting, F6); "On your iPhone", Signed paper (`addConsent`), File (`addFile`), Patch test. Health review due is
   an amber line at the top; otherwise it follows the list. Export ends it.
+- **Signed paper** (`ConsentRecordSheet`, D188 H2.4): the paper first as three tiles under "The paper or file"
+  (`PaperSourcePicker`: Scan, Photo, File, `<prefix>.<scanButton, addPhotoButton, addFileButton>`); after a scan the name is read from the sheet's
+  title on the iPhone (Vision, `PaperTitleRules`, no AI) with "Taken from the scan. Check that it's right." under it; then kind,
+  name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`).
+- **File** (`ClientFileSheet`, `clientFile.*`): the same three tiles, "What it is" chips (Test results, Doctor's
+  report, Prescription, her professions' `fileSuggestions`, Other; the same words show once), name, date. Kept at once; a file the client sent waits in
+  To see until opened.
+- **Patch test** (D188 H2.6): product chips from her catalog and place chips from her professions
+  (`patch.<product, place>.N`), "Check later" first in the result control; a test checked later waits and a generic
+  local reminder rings when the watch ends ("Patch test ready to check"; `patch.reminder` says "Ready to check on"
+  the end of the watch, never the reminder's time, which quiet hours can move).
+- **From the client** (D188 C5): a photo the client sent carries the `PhotoKindBadge` "From the client" at its bottom
+  corner (`<tile>.fromClient`); History has one "Sent by the client" line a day and "Signed by link" under
+  Answers. Before you start reads the consent as signed, waiting ("Waiting for signature", `preVisit.line.consentWaiting`)
+  or none (`ConsentStatus`).
+- **Consents by link** (D188 G, D191, F6): Forms ends "Your forms" with New consent (`forms.newConsent`; under the
+  health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "From your own form"
+  offers a read paper as a consent too (`FormImportView(onConsent:)`), and the editor opens with its title and words.
+  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All
   while anyone has news (footnote under the list when on); the row's word

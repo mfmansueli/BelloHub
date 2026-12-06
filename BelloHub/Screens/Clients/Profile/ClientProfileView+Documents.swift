@@ -10,7 +10,9 @@ extension ClientProfileView {
         ClientDocumentActions(
             openForm: { openHealthForm($0) }, sendForm: sendForm,
             export: { onRecordSheet(.exportRecord(clientID: clientID)) }, openLink: openLink, openAnswer: openAnswer,
-            changed: viewModel.refresh
+            changed: viewModel.refresh,
+            askSignature: { onRecordSheet(.askSignature(clientID: clientID)) },
+            openConsentCopy: { onRecordSheet(.consentCopy(clientID: clientID, consentID: $0)) }
         )
     }
 }

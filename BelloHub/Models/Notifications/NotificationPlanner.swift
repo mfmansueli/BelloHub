@@ -41,6 +41,8 @@ enum NotificationPlanner {
         /// The send queue was worked out for this plan: its notice then replaces "Reminders ready", which only
         /// counted the reminders the queue already holds.
         var plansSendQueue = false
+        /// D188 H2.6: patch tests saved with "See later", each reminded when its watch time ends.
+        var waitingPatchTests: [PatchTest] = []
     }
 
     /// Minutes before a visit that the professional is told.
@@ -68,6 +70,7 @@ enum NotificationPlanner {
         if input.prefs.recordsToWrite { planned += recordsToWrite(input, texts: texts) }
         // She asked for each one herself, so no switch turns them off.
         planned += checkIns(input, texts: texts)
+        planned += patchTestChecks(input, texts: texts)
         if input.prefs.followUpsDue { planned += followUpsDue(input, texts: texts) }
         return Array(planned.sorted { ($0.fireDate, $0.id) < ($1.fireDate, $1.id) }.prefix(maximumCount))
     }
@@ -212,6 +215,22 @@ enum NotificationPlanner {
                 id: "\(PlannedNotification.identifierPrefix)checkIn.\(reminder.clientID.uuidString)",
                 kind: .checkInReminder, fireDate: delivery, title: texts.checkInTitle, body: texts.checkInBody,
                 targetID: reminder.clientID.uuidString, noteID: reminder.incidentID?.uuidString
+            )
+        }
+    }
+
+    /// D188 H2.6: each patch test saved with "See later", when its watch time ends; a tap opens the client's record.
+    private static func patchTestChecks(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
+        input.waitingPatchTests.compactMap { test in
+            guard test.isWaiting, test.checkAt > input.now,
+                  let delivery = deliveryDate(
+                    kind: LocalNotificationKind.patchTestCheck.alertKind, fireAt: test.checkAt, visitStartsAt: nil,
+                    window: input.prefs.quietHours, calendar: input.calendar
+                  ) else { return nil }
+            return PlannedNotification(
+                id: "\(PlannedNotification.identifierPrefix)patchTest.\(test.id.uuidString)",
+                kind: .patchTestCheck, fireDate: delivery, title: texts.patchTestTitle, body: texts.patchTestBody,
+                targetID: test.clientID.uuidString, noteID: nil
             )
         }
     }

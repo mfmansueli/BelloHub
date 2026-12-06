@@ -136,8 +136,11 @@ struct MailboxClientPhotoTests {
 
         await rig.start()
 
+        // Under load the sync can outlast the rig's own wait: the first photo is saved and the second not read yet
+        // (overnight run 2026-12-06). So the test waits for what it proves, not for a fixed time.
+        let mailbox = rig.mailbox
+        #expect(await Wait.untilMain { mailbox.photoOffers.map(\.id) == [Self.secondID] })
         #expect(try await photoID(rig) != nil)
-        #expect(rig.mailbox.photoOffers.map(\.id) == [Self.secondID])
     }
 
     @Test("Bytes that are not a usable JPEG, or a booking other than the item's, leave quietly")

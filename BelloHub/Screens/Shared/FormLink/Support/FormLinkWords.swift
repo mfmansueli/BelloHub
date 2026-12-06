@@ -23,6 +23,12 @@ enum FormLinkWords {
     /// "Free · version 1" for the health form, "6 questions · version 3" for hers: two strings, so the count's plural
     /// never depends on the version.
     static func details(of choice: FormSendChoice, locale: Locale) -> String {
+        if choice.isConsent {
+            // "Version 2 · with a selfie": a consent has no questions to count.
+            let selfie = LocalizedStringResource("forms.consent.withSelfie").resolved(in: locale)
+            let version = version(choice.target.version, locale: locale)
+            return choice.asksSelfie ? version + " · " + selfie : version
+        }
         let first = choice.target.isHealth
             ? LocalizedStringResource("formSend.choice.free").resolved(in: locale)
             : questions(choice.questionCount, locale: locale)

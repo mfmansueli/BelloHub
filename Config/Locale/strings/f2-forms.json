@@ -175,38 +175,6 @@
    "معاينة"
   ],
   [
-   "formImport.soon.title",
-   "Sheet behind 'From your own form' until the import ships: title.",
-   "Bring the form you already use",
-   "Traga o formulário que você já usa",
-   "Traga o formulário que já usa",
-   "Trae el formulario que ya usas",
-   "Trae el formulario que ya usas",
-   "Porta il modulo che usi già",
-   "Apportez le formulaire que vous utilisez déjà",
-   "Bring dein bisheriges Formular mit",
-   "Kullandığınız formu getirin",
-   "Bawa formulir yang sudah kamu pakai",
-   "जो फ़ॉर्म आप पहले से इस्तेमाल करते हैं, उसे लाएँ",
-   "إحضار النموذج المستخدم حاليًا"
-  ],
-  [
-   "formImport.soon.message",
-   "Sheet behind 'From your own form' until the import ships: message.",
-   "Not available yet. For now, start blank or from a template.",
-   "Ainda não está disponível. Por enquanto, comece em branco ou de um modelo.",
-   "Ainda não está disponível. Por agora, comece em branco ou a partir de um modelo.",
-   "Aún no está disponible. Por ahora, empieza en blanco o desde una plantilla.",
-   "Aún no está disponible. Por ahora, empieza en blanco o desde una plantilla.",
-   "Non è ancora disponibile. Per ora inizia da un modulo vuoto o da un modello.",
-   "Pas encore disponible. Pour l’instant, partez d’un formulaire vierge ou d’un modèle.",
-   "Noch nicht verfügbar. Starte vorerst leer oder mit einer Vorlage.",
-   "Henüz kullanılamıyor. Şimdilik boş bir formla veya bir şablonla başlayın.",
-   "Belum tersedia. Untuk sekarang, mulai dari formulir kosong atau dari templat.",
-   "यह अभी उपलब्ध नहीं है। फ़िलहाल खाली फ़ॉर्म या टेम्पलेट से शुरू करें।",
-   "غير متاح بعد. يمكن البدء حاليًا بنموذج فارغ أو من قالب."
-  ],
-  [
    "formTemplate.list.title",
    "Title of the sheet that lists the templates of her profession.",
    "Templates",

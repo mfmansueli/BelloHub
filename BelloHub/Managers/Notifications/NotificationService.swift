@@ -188,6 +188,8 @@ final class NotificationService {
             )
             input.sendQueueNotices = queueNotices ?? []
             input.plansSendQueue = queueNotices != nil
+            // A test she will read later is worth a reminder; one that cannot be read never stops the rest.
+            input.waitingPatchTests = (try? await repository.waitingPatchTests()) ?? []
             let plan = NotificationPlanner.plan(input, texts: NotificationTexts.localized(in: locale))
             await scheduler.replaceScheduled(with: plan)
             scheduledCount = plan.count

@@ -72,6 +72,8 @@ struct LaunchOptions: Equatable {
     var uiVoice: String?
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
+    /// The hooks of her own form's import (`-uiNoAI`, `-uiFormModel`, `-uiFormImport`).
+    var formImport = FormImportHooks()
     /// What the scripted camera pretends, comma-separated (`ScriptedCameraState`): `tilted`, `lowLight`, `shaky`,
     /// `zoom`, `tip`.
     var uiCameraState: String?
@@ -229,7 +231,7 @@ struct LaunchOptions: Equatable {
         uiPhotoLibrary = Self.value(after: "-uiPhotoLibrary", in: arguments)
         measuresPhoneEngine = arguments.contains("-uiPhoneEngineMeasure")
         enablesProTesting = arguments.contains("-devProTesting")
-        appearance = AppearanceHooks(arguments: arguments)
+        (appearance, formImport) = (AppearanceHooks(arguments: arguments), FormImportHooks(arguments: arguments))
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

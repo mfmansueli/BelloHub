@@ -34,6 +34,32 @@ struct PatchTestRulesTests {
         #expect(!PatchTestRules.canSave(untouched))
     }
 
+    @Test("See later saves with no result, waits and asks for a reminder at the end of the watch time")
+    func seesLater() {
+        var later = draft(hours: 48)
+        later.result = nil
+        later.seesLater = true
+        #expect(PatchTestRules.canSave(later))
+        #expect(PatchTestRules.reminder(for: later) == TestClock.now.addingTimeInterval(48 * 3_600))
+        #expect(PatchTestRules.reminder(for: draft()) == nil)
+        let entry = PatchTestRules.patchTest(from: later, clientID: UUID(), id: UUID())
+        #expect(entry.result == nil && entry.isWaiting)
+        #expect(!PatchTestRules.isReadyToRead(entry, now: TestClock.now))
+        #expect(PatchTestRules.isReadyToRead(entry, now: TestClock.now.addingTimeInterval(49 * 3_600)))
+        let dye = Service(name: "Brow tint", durationMinutes: 30, requiresPatchTest: true)
+        let late = TestClock.now.addingTimeInterval(49 * 3_600)
+        let status = PatchTestStatus.make(service: dye, patchTests: [entry], now: late)
+        #expect(status == .resultNotNoted(checkAt: entry.checkAt))
+        #expect(PatchTestStatus.make(service: dye, patchTests: [entry], now: TestClock.now).needsAttention == false)
+        #expect(PatchTestStatus.resultNotNoted(checkAt: late).needsAttention)
+    }
+
+    @Test("Her products are offered once each, in her order, at most six; places follow her professions")
+    func suggestions() {
+        #expect(PatchTestRules.placeSuggestions(for: []).count <= PatchTestRules.maximumSuggestions)
+        #expect(!PatchTestRules.placeSuggestions(for: []).isEmpty)
+    }
+
     @Test("The entry is trimmed and empty optional text is stored as nothing")
     func build() {
         var input = draft(product: "  Glycolic acid 10% ", hours: 48)

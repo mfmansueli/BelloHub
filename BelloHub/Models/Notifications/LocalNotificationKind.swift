@@ -17,6 +17,8 @@ enum LocalNotificationKind: String, CaseIterable, Sendable {
     case followUpsDue
     /// "5 messages to send" (D176): the send queue has messages due.
     case messagesToSend
+    /// A patch test saved with "See later" is ready to read (D188 H2.6). Generic: no client name.
+    case patchTestCheck
 
     /// What quiet hours decide on (`QuietHours`).
     var alertKind: AlertKind {
@@ -32,6 +34,8 @@ enum LocalNotificationKind: String, CaseIterable, Sendable {
         case .followUpsDue: .followUpsDue
         // Like "reminders ready", which it replaces while it is on: quiet hours hold it.
         case .messagesToSend: .remindersReady
+        // She chose "See later": not urgent, quiet hours hold it.
+        case .patchTestCheck: .remindersReady
         }
     }
 

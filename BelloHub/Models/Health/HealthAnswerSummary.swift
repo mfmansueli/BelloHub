@@ -36,7 +36,8 @@ enum HealthAnswerSummary {
         labels: Labels,
         list: ([String]) -> String
     ) -> [Row] {
-        var keys = template?.questionKeys ?? []
+        let catalog = catalog.including(template?.ownQuestions ?? [])
+        var keys = template?.allQuestionKeys ?? []
         let extra = form.answers.keys.filter { !keys.contains($0) }
         let known = catalog.questions.map(\.key)
         func position(_ key: String) -> Int { known.firstIndex(of: key) ?? Int.max }

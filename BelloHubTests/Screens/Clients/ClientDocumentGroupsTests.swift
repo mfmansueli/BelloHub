@@ -40,4 +40,27 @@ struct ClientDocumentGroupsTests {
         let all = found.waiting + found.toSee + found.kept
         #expect(Set(all.map(\.id)).count == all.count)
     }
+
+    @Test("A patch test seen later waits; a file the client sent is to see until opened; hers is kept")
+    func filesAndPatchTests() {
+        let document = ConsentDocument(kind: .file, fileName: "a.pdf", contentType: "com.adobe.pdf", data: Data([1]))
+        let sent = ClientFile(clientID: UUID(), createdAt: TestClock.days(-1), fromClient: true, document: document)
+        let opened = ClientFile(
+            clientID: UUID(), createdAt: TestClock.days(-4), fromClient: true, seenAt: TestClock.now, document: document
+        )
+        let hers = ClientFile(clientID: UUID(), createdAt: TestClock.days(-2), document: document)
+        let waiting = PatchTest(
+            id: UUID(), clientID: UUID(), testedAt: TestClock.days(-1), observedHours: 48, product: "Dye", area: nil,
+            result: nil, notes: nil
+        )
+        var read = waiting
+        read.result = .noReaction
+        let found = ClientDocumentGroups(
+            links: [], forms: [], newFormIDs: [], answers: [], papers: [.patchTest(waiting), .patchTest(read)],
+            files: [sent, opened, hers]
+        )
+        #expect(found.waiting == [.patchTest(waiting)])
+        #expect(found.toSee == [.file(sent)])
+        #expect(found.kept == [.patchTest(read), .file(hers), .file(opened)])
+    }
 }

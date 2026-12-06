@@ -18,6 +18,10 @@ struct FormSendChoice: Identifiable, Hashable, Sendable {
     var isNew = false
     /// When she last sent it to anyone (its newest link), for "Recently sent".
     var lastSentAt: Date?
+    /// One of her consents (D188 G): signed, not answered.
+    var isConsent = false
+    /// The consent asks for a selfie at signing (D191).
+    var asksSelfie = false
 
     var id: String { Self.id(of: target) }
 

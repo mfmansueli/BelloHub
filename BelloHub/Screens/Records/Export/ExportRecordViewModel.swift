@@ -123,7 +123,8 @@ final class ExportRecordViewModel {
                 healthForms: try await repository.healthForms(for: clientID),
                 patchTests: try await repository.patchTests(for: clientID),
                 plans: try await repository.sessionPlans(for: clientID),
-                appointments: try await repository.appointments(for: clientID)
+                appointments: try await repository.appointments(for: clientID),
+                files: try await repository.clientFiles(for: clientID)
             )
             let content = RecordExportSelector.content(
                 from: source, options: options, now: now(), calendar: business.calendar

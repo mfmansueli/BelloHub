@@ -44,7 +44,7 @@ extension FormSendViewModel {
         return FormLinkMessage.message(
             FormLinkMessage.Input(
                 clientName: client.name, professionalName: professionalName, formTitle: link.title,
-                isHealth: link.target.isHealth, link: address.url
+                isHealth: link.target.isHealth, link: address.url, isConsent: link.isConsent
             ), localization: messageLocalization
         )
     }
@@ -54,7 +54,7 @@ extension FormSendViewModel {
         guard let client, let selected else { return nil }
         return FormLinkMessage.sentence(
             clientName: client.name, professionalName: professionalName, formTitle: selected.title ?? "",
-            isHealth: selected.target.isHealth, localization: messageLocalization
+            isHealth: selected.target.isHealth, isConsent: selected.isConsent, localization: messageLocalization
         )
     }
 
@@ -109,6 +109,8 @@ extension FormSendViewModel {
     /// The answer the link brought, opened over the sheet's own stack.
     func openAnswer() {
         guard let link, let answerID = link.answerID else { return }
-        answer = FormLinkAnswer(clientID: link.clientID, answerID: answerID, isHealth: link.target.isHealth)
+        answer = FormLinkAnswer(
+            clientID: link.clientID, answerID: answerID, isHealth: link.target.isHealth, isConsent: link.isConsent
+        )
     }
 }

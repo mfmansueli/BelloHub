@@ -22,6 +22,14 @@ struct PatchTest: Identifiable, Hashable, Codable, Sendable {
     // Encrypted at rest.
     var product: String
     var area: String?
-    var result: PatchTestResult
+    /// Nil while she has not read it yet ("See later", D188 H2.6): the test waits in Documents → Waiting and the app
+    /// reminds her when the watch time ends (`checkAt`).
+    var result: PatchTestResult?
     var notes: String?
+
+    /// When the watch time ends: the moment to read the result.
+    var checkAt: Date { testedAt.addingTimeInterval(TimeInterval(observedHours * 3_600)) }
+
+    /// Saved with "See later": no result noted yet.
+    var isWaiting: Bool { result == nil }
 }

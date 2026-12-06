@@ -18,6 +18,10 @@ final class PatchTestViewModel: Identifiable {
     private(set) var didSave = false
 
     let clientID: UUID
+    /// Her products, one tap each (D188 H2.6).
+    let productSuggestions: [String]
+    /// The places her professions test on, one tap each.
+    let placeSuggestions: [PatchTestPlace]
     private let toasts: ToastService?
     /// The draft as the sheet opened, so Close asks before dropping what she typed (C40).
     private let initialDraft: PatchTestDraft
@@ -32,12 +36,16 @@ final class PatchTestViewModel: Identifiable {
         clientID: UUID,
         existing: PatchTest? = nil,
         repository: any HealthRepository,
+        productSuggestions: [String] = [],
+        placeSuggestions: [PatchTestPlace] = [],
         toasts: ToastService? = nil,
         now: @Sendable () -> Date = { Date() },
         makeID: @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
         self.repository = repository
+        self.productSuggestions = productSuggestions
+        self.placeSuggestions = placeSuggestions
         self.toasts = toasts
         self.stored = existing
         let draft = existing.map(PatchTestDraft.init(editing:)) ?? PatchTestDraft(testedAt: now())
@@ -51,6 +59,9 @@ final class PatchTestViewModel: Identifiable {
 
     /// She opened a saved test.
     var isEditing: Bool { stored != nil }
+
+    /// "See later" is on: when the app will remind her to read it.
+    var reminderAt: Date? { PatchTestRules.reminder(for: draft) }
 
     var canSave: Bool {
         guard !isSaving, PatchTestRules.canSave(draft) else { return false }

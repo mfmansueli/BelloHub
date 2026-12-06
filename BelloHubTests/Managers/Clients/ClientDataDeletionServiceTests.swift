@@ -82,6 +82,8 @@ struct ClientDataDeletionServiceTests {
         #expect(responses.counts == [:])
         let server = rig.repository
         #expect(await Wait.until { await server.writes.contains("cancelFormLink:\(link.wireID)") })
+        // D188: the server also deletes the link with everything it brought.
+        #expect(await Wait.until { await server.writes.contains("deleteClientServerData:-::links:\(link.wireID)") })
     }
 
     @Test("When her links cannot be read nothing is deleted or queued, and trying again deletes and ends them")

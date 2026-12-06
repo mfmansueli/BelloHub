@@ -30,6 +30,20 @@ extension XCUIApplication {
         tapButton(choice, file: file, line: line)
     }
 
+    /// In the paper sheet of an existing record: opens "More" (D130, F4), where Delete sits, and brings Delete into
+    /// view. True when Delete is there.
+    @MainActor
+    func openConsentMore(timeout: TimeInterval = 15) -> Bool {
+        let delete = buttons["consent.deleteButton"]
+        let more = element("consent.more")
+        guard more.waitToExist(timeout: timeout) else { return false }
+        if !delete.exists {
+            scrollAboveBottomBar(more)
+            more.tap()
+        }
+        return delete.waitToExist(timeout: 5) || scrollUntilExists(delete)
+    }
+
     /// Launches on the form settings (6.14) of the seeded professional.
     @MainActor
     static func launchedOnFormTemplates(locale: String? = nil, largestText: Bool = false) -> XCUIApplication {

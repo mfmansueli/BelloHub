@@ -78,6 +78,8 @@ final class MailboxService {
     /// Her own forms (`FormsService`), for the version an answer was given to; set by `AppDependencies`. Without it
     /// an answer waits, unmatched, and is tried again on the next sync.
     @ObservationIgnored weak var forms: (any FormVersionProviding)?
+    /// D188 C5: how a photo the client sent with a form is prepared before it is sealed (+FormItems). Tests replace it.
+    @ObservationIgnored var formItemPhotos: any PhotoProcessing = ImageIOPhotoProcessing()
     /// The avatar circles' service, which prepares and saves a photo (PHOTO-1); set by `AppDependencies`. Without it a
     /// client's photo waits on the server and is tried again on the next sync.
     @ObservationIgnored weak var avatarPhotos: AvatarPhotoService?
@@ -221,10 +223,7 @@ final class MailboxService {
         case .checkin, .datarequest:
             await processMessage(plaintext, kind: kind, item: item)
         case .formPhoto, .formFile, .consentSignature:
-            // D188: filing these (photos into the visit, files into Documents, the signed consent) belongs to the
-            // record and consent packages (F4, F6). Until they land the item stays on the server, unacknowledged, and
-            // is read again at the next sync: nothing is lost (its 30 days still run).
-            return
+            await processRequestItem(plaintext, kind: kind, item: item)
         }
     }
 

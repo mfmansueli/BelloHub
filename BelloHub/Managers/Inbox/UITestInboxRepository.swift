@@ -312,7 +312,7 @@ actor UITestInboxRepository: InboxRepository {
         bookings[index].updatedAt = Date()
     }
 
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws {
         if scenario == .mailboxRefusesDeletion, !refusedDeletion {
             refusedDeletion = true
             throw BookingRepositoryError.rejected

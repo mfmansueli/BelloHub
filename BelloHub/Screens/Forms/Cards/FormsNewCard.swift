@@ -9,7 +9,7 @@ import SwiftUI
 /// instead of a small + in the corner. Two doors side by side, Blank and From a template, and under them, full width,
 /// her own form (a photo, a PDF or a Word file she already uses). The first time, the same card invites her: what a
 /// form is for and where its answers land. Without Pro the doors say so and open the Pro sheet (D121), never a dead
-/// button. The own-form door is the place of the import (F5), which brings its own button.
+/// button. The own-form door is the import's own button (F5, `IntelligenceButton`).
 struct FormsNewCard: View {
     /// She has no form yet: the card is the invitation.
     let isFirst: Bool
@@ -17,6 +17,8 @@ struct FormsNewCard: View {
     let onBlank: () -> Void
     let onTemplate: () -> Void
     let onOwnForm: () -> Void
+    /// The own-form door names Apple Intelligence where this iPhone can use it for the import (D189).
+    var showsIntelligence = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -32,8 +34,9 @@ struct FormsNewCard: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             doors
-            door(
-                "formsStart.ownForm", icon: .sparkle, identifier: "forms.new.ownForm", action: onOwnForm
+            IntelligenceButton(
+                title: Text("formsStart.ownForm"), showsIntelligence: showsIntelligence,
+                identifier: "forms.new.ownForm", action: onOwnForm
             )
         }
         .padding(Spacing.md)

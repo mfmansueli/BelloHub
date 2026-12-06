@@ -18,7 +18,8 @@ struct ConsentRecordRow: View {
     var body: some View {
         Button(action: action) {
             ListRowContent(title: Text(verbatim: title), titleWords: title, accessories: [.chevron]) {
-                IconTile(icon: .checkCircle, area: .forms)
+                // D188 H3: a paper health form is a health form (the clipboard); every other paper is a consent.
+                IconTile(icon: record.kind == .healthForm ? .clipboard : .signature, area: .forms)
             } details: {
                 Text(spoken: detail, locale: locale)
                 if !extras.isEmpty {
@@ -53,8 +54,12 @@ struct ConsentRecordRow: View {
     /// "Signed · Sep 12" or "Not signed · noted Sep 12".
     private var detail: String {
         let date = BidiIsolate.wrap(formatters.shortDate(record.effectiveDate))
+        // D188 G5: one signed on her phone says so ("Signed by link · Dec 5").
+        let signed: LocalizedStringResource = record.source == .link
+            ? LocalizedStringResource("health.consent.signedByLinkOn", defaultValue: "Signed by link · \(date)")
+            : LocalizedStringResource("health.consent.signedOn", defaultValue: "Signed · \(date)")
         let resource: LocalizedStringResource = record.isSigned
-            ? LocalizedStringResource("health.consent.signedOn", defaultValue: "Signed · \(date)")
+            ? signed
             : LocalizedStringResource("health.consent.notedOn", defaultValue: "Not signed · noted \(date)")
         return text(resource)
     }
@@ -62,6 +67,10 @@ struct ConsentRecordRow: View {
     /// "Photo kept · Note", what travels with the record.
     private var extras: String {
         var parts: [String] = []
+        // 12.3: a minor's consent names the guardian who signed.
+        if record.guardian != nil, let signer = ConsentGuardianRules.signerLine(record, locale: locale) {
+            parts.append(signer)
+        }
         switch record.document?.kind {
         case .photo?: parts.append(text("health.consent.hasPhoto"))
         case .file?: parts.append(text("health.consent.hasFile"))
