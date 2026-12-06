@@ -46,8 +46,8 @@ extension View {
         case .exportRecord(let clientID): ExportRecordView(clientID: clientID)
         case .organizePhotos(let clientID): OrganizePhotosView(clientID: clientID)
         case .sendForm(let clientID, let linkID):
-            FormSendSheet(clientID: clientID, linkID: linkID) { name, onSaved in
-                FormSendNewFormView(clientName: name, onSaved: onSaved)
+            FormSendSheet(clientID: clientID, linkID: linkID) { name, start, onSaved in
+                FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
             }
         }
     }

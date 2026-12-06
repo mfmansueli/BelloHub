@@ -66,6 +66,8 @@ extension XCUIApplication {
     /// In the builder, adds one question with two answers.
     @MainActor
     func addFormQuestion(file: StaticString = #filePath, line: UInt = #line) {
+        // With questions already there, "Add" is a menu with the same three choices as the empty form's tiles.
+        if buttons["formBuilder.add"].exists { tapButton("formBuilder.add", file: file, line: line) }
         tapButton("formBuilder.addQuestion", file: file, line: line)
         XCTAssertTrue(
             element("formQuestion.textField").waitToExist(timeout: 5), "no question editor", file: file, line: line

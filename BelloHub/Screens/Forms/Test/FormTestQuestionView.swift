@@ -81,9 +81,7 @@ struct FormTestQuestionView: View {
                 .controlSize(.large)
             }
         case .photoRequest, .fileRequest:
-            // The request card of the test (where the photos and files would land) is drawn by the builder package
-            // (F2, D188 E); until then the question's words above say what is asked.
-            EmptyView()
+            FormTestRequestCard(question: question)
         }
     }
 

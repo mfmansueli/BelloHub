@@ -26,13 +26,25 @@ final class FormsHost {
         var id: UUID { linkID ?? formID }
     }
 
+    /// "From a template" (the list) or one template's card (that template), before she uses it.
+    struct TemplatesRoute: Identifiable, Hashable {
+        let templates: [FormTemplate]
+        var start: FormTemplate?
+        var id: String { start?.key ?? "all" }
+    }
+
     var route: FormsRoute?
     var builder: BuilderRoute?
+    var templates: TemplatesRoute?
+    /// "From your own form": the import's door (F5).
+    var importsOwnForm = false
     var sending: SendRoute?
     var tested: CustomForm?
     var proReason: FormsProReason?
     /// What she chose on "Form saved": it opens once the builder has gone, so it is not lost.
     private var next: FormBuilderNext?
+    /// The template she chose to use: its copy opens once the preview has gone.
+    private var chosenTemplate: FormTemplate?
     private let forms: FormsService
 
     init(forms: FormsService) {
@@ -50,6 +62,26 @@ final class FormsHost {
             return
         }
         builder = BuilderRoute(draft: template.map(forms.draft(from:)) ?? forms.blankDraft(), isCopy: false)
+    }
+
+    /// "From a template", or one template's card: the preview first, free on every plan.
+    func preview(_ templates: [FormTemplate], start: FormTemplate? = nil) {
+        guard !templates.isEmpty || start != nil else { return }
+        self.templates = TemplatesRoute(templates: templates, start: start)
+    }
+
+    /// "Use this template": remembered while the preview closes, then the builder opens on her copy.
+    func use(_ template: FormTemplate) {
+        chosenTemplate = template
+    }
+
+    func templatesDismissed() {
+        defer { chosenTemplate = nil }
+        if let chosenTemplate { create(chosenTemplate) }
+    }
+
+    func importOwnForm() {
+        importsOwnForm = true
     }
 
     /// What she left half-done. Opening it never needs the plan: what she wrote is hers.

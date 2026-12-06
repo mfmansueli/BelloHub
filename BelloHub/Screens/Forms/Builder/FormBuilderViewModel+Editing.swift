@@ -15,6 +15,44 @@ extension FormBuilderViewModel {
         editedQuestion = QuestionEdit(question: blank, original: blank, number: nil)
     }
 
+    /// A tile or the Add menu: a question opens on one choice, photos and files open their request.
+    func add(_ item: FormItemKind) {
+        guard let kind = item.requestKind else {
+            addQuestion()
+            return
+        }
+        guard !isReadOnly, let request = FormRequestLimits.newRequest(kind, in: draft.questions) else { return }
+        editedQuestion = QuestionEdit(question: request, original: request, number: nil)
+    }
+
+    /// Duplicate, only while the copy still fits: a request's copy counts its photos or files again.
+    func canDuplicate(_ question: CustomFormQuestion) -> Bool {
+        canAddQuestion && FormRequestRules.canAdd(FormRequestRules.itemCount(of: question), to: draft.questions)
+    }
+
+    /// Whether the tile or menu item of this kind still adds something.
+    func canAdd(_ item: FormItemKind) -> Bool {
+        guard let kind = item.requestKind else { return canAddQuestion }
+        return FormRequestLimits.canAdd(kind, to: draft.questions)
+    }
+
+    /// The counts a request's stepper offers, the rest of the form counted.
+    func requestCounts(for edit: QuestionEdit) -> ClosedRange<Int> {
+        FormRequestLimits.counts(for: edit.question.kind, in: draft.questions, editing: edit.question.id)
+            ?? 1...1
+    }
+
+    /// "Next question" is offered while the form has room for the one being written and one more.
+    func offersNextQuestion(for edit: QuestionEdit) -> Bool {
+        !isReadOnly && FormBuilderRules.offersNextQuestion(savedCount: draft.questions.count, isNew: edit.number == nil)
+    }
+
+    /// "Next question": keeps this one and opens a new blank one in its place (D188, B4).
+    func saveAndNext(_ question: CustomFormQuestion) {
+        save(question)
+        addQuestion()
+    }
+
     func edit(_ question: CustomFormQuestion) {
         guard let index = draft.questions.firstIndex(where: { $0.id == question.id }) else { return }
         editedQuestion = QuestionEdit(question: question, original: question, number: index + 1)

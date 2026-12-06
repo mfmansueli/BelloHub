@@ -6,8 +6,10 @@
 import SwiftUI
 
 /// Test: she answers her own form as the client, from the introduction to "Check your answers", and then sees what she
-/// would get, with the points and where they came from; Back goes to any answer again, even from there. Nothing is sent
-/// or kept: closing, locking or signing out forgets it.
+/// would get, with the points and where they came from, and where its photos and files would land; Back goes to any
+/// answer again, even from there. The screens look like the client's page (D188, E): her name on top, the message the
+/// client gets first, and a lilac strip that says it is a test. Nothing is sent or kept: closing, locking or signing
+/// out forgets it.
 struct FormTestView: View {
     @State private var run: FormTestRun
     /// "Go back and save", only from the builder of a form she may save.
@@ -15,6 +17,7 @@ struct FormTestView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(AppLockService.self) private var lock: AppLockService?
+    @Environment(ProfileService.self) private var profile: ProfileService?
 
     init(form: CustomForm, onBack: (() -> Void)? = nil) {
         _run = State(initialValue: FormTestRun(form: form))
@@ -24,6 +27,7 @@ struct FormTestView: View {
     var body: some View {
         NavigationStack {
             content
+                .safeAreaInset(edge: .top, spacing: 0) { FormTestStrip() }
                 .onClientMist(nil)
                 .navigationTitle(Text("formTest.title"))
                 .navigationBarTitleDisplayMode(.inline)
@@ -50,7 +54,7 @@ struct FormTestView: View {
     private var content: some View {
         switch run.step {
         case .intro:
-            FormTestIntroView(page: run.page) { run.goOn(locale: locale) }
+            FormTestIntroView(page: run.page, professionalName: professionalName) { run.goOn(locale: locale) }
         case .question:
             if let question = run.question {
                 FormTestQuestionView(run: $run, question: question)
@@ -65,6 +69,8 @@ struct FormTestView: View {
             )
         }
     }
+
+    private var professionalName: String { profile?.profile?.displayName ?? "" }
 
     private var back: (() -> Void)? {
         onBack.map { save in

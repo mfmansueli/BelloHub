@@ -217,12 +217,12 @@ struct FormBuilderDraftTests {
         #expect(await repository.customFormDrafts() == kept)
     }
 
-    @Test("A form with no question cannot be saved or tested, and a template fills it without losing her title")
+    @Test("A form with no question has no Test, Save says what is missing, and a template keeps her title")
     func readiness() throws {
         let forms = makeService()
         let builder = makeBuilder(blank, forms: forms)
         builder.draft.title = "Mine"
-        #expect(builder.needsFirstQuestion && !builder.canSave && !builder.canTest)
+        #expect(builder.needsFirstQuestion && !builder.showsEmptyWarning && builder.canSave && !builder.canTest)
         let template = try #require(forms.templates(for: [.esthetician], localization: .en).first)
         builder.use(template)
         #expect(builder.draft.title == "Mine" && !builder.draft.questions.isEmpty && builder.canSave)

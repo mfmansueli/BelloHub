@@ -51,4 +51,38 @@ struct FormSendChoicesTests {
         let recents = FormSendRecents.entries(visits, now: TestClock.now)
         #expect(recents.map(\.clientID) == Array(ids.prefix(5)))
     }
+
+    @Test("Used last: the forms sent most recently first, at most three, the health form included; the rest in order")
+    func recent() {
+        let forms = (1...5).map { form($0, title: "F\($0)") }
+        let day: TimeInterval = 86_400
+        let links = [
+            makeFormLink(target: .custom(formID: makeID(2), version: 1), createdAt: formsNow - 3 * day),
+            makeFormLink(target: .custom(formID: makeID(2), version: 1), createdAt: formsNow - day),
+            makeFormLink(target: .custom(formID: makeID(4), version: 1), createdAt: formsNow - 2 * day),
+            makeFormLink(target: .health(version: 1), createdAt: formsNow - 4 * day),
+            makeFormLink(target: .custom(formID: makeID(5), version: 1), createdAt: formsNow - 5 * day)
+        ]
+        let lastSent = FormSendChoices.lastSent(links)
+        #expect(lastSent[makeID(2).uuidString] == formsNow - day)
+        let choices = FormSendChoices.make(
+            health: nil, forms: forms, access: FormsAccess(hasPro: true), lastSent: lastSent
+        )
+        #expect(FormSendChoices.recent(choices).map(\.title) == ["F2", "F4", "F5"])
+        #expect(FormSendChoices.others(choices).map(\.title) == ["F1", "F3"])
+    }
+
+    @Test("Nothing sent yet, or a link never confirmed, leaves Used last empty; the form just made stays first")
+    func noRecent() {
+        var pending = makeFormLink(target: .custom(formID: makeID(1), version: 1))
+        pending.pendingSince = formsNow
+        #expect(FormSendChoices.lastSent([pending]).isEmpty)
+        let forms = [form(1, title: "A"), form(2, title: "New")]
+        let choices = FormSendChoices.make(
+            health: nil, forms: forms, access: FormsAccess(hasPro: true), newFormID: makeID(2),
+            lastSent: [makeID(2).uuidString: formsNow]
+        )
+        #expect(FormSendChoices.recent(choices).isEmpty)
+        #expect(FormSendChoices.others(choices).map(\.title) == ["New", "A"])
+    }
 }
