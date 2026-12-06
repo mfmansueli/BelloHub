@@ -71,7 +71,7 @@ struct FormImportViewModelTests {
             return
         }
         #expect(form.questions.count == 2 && form.title == "Anamnesis form")
-        #expect(try await repository.customForms().count == 1)
+        #expect(await repository.customForms().count == 1)
     }
 
     @Test("Without Pro, saving her form says Pro is needed and saves nothing")
@@ -82,7 +82,7 @@ struct FormImportViewModelTests {
         await viewModel.proceedAsync()
         await viewModel.saveQuestionsAsync()
         #expect(viewModel.saved == nil && viewModel.errorMessage != nil)
-        #expect(try await repository.customForms().isEmpty)
+        #expect(await repository.customForms().isEmpty)
     }
 
     @Test("Health form: matches switch on, the rest become hers, and saving is the next version (free)")
@@ -98,7 +98,7 @@ struct FormImportViewModelTests {
 
         await viewModel.saveHealthAsync()
         #expect(viewModel.saved == .health(version: 2))
-        let templates = try await repository.healthFormTemplates()
+        let templates = await repository.healthFormTemplates()
         let current = try #require(HealthFormTemplateRules.current(of: templates))
         #expect(current.version == 2 && current.asks("allergies"))
         #expect(current.ownQuestions.map(\.kind) == [.yesNo, .choices])
