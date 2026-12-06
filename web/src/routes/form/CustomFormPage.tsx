@@ -262,7 +262,7 @@ export function CustomFormPage({ token, link, form }: Props): JSX.Element {
             {t('cl10.questions', { count: total })} · {t('cl10.minutes', { count: minutesFor(form) })}
           </p>
         </div>
-        <VisitLine startsAt={link.visit?.startsAt} />
+        <VisitLine startsAt={link.visit?.startsAt} timeZone={link.visit?.timeZone} />
         {sealedNote}
         <p class="meta">{t('cl10.justYou')}</p>
       </Screen>

@@ -8,7 +8,9 @@ import { useRef, useState } from 'preact/hooks';
 
 import type { ApiError } from '../../../api/errors';
 import type { FormLinkContext, InboxKey, PublicConsent, SealedEnvelope } from '../../../api/types';
+import { useFormHistory } from '../../../app/formHistory';
 import { ErrorNotice, Notice } from '../../../components/Feedback';
+import { LeaveSheet } from '../../../components/LeaveSheet';
 import { MessagePro } from '../../../components/MessagePro';
 import { currentInboxKey, sealAndSend } from '../../../crypto/submit';
 import { useI18n } from '../../../i18n';
@@ -40,10 +42,32 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
   // The envelope of the last try, with what it sealed: the same signature again sends the same bytes.
   const sealed = useRef<{ readonly of: string; envelope: SealedEnvelope | null } | null>(null);
   const [inboxKey, setInboxKey] = useState<InboxKey | null>(link.inboxKey);
+  // Leaving with something written, drawn or taken asks first, as her own form does (app/formHistory.ts); leaving
+  // anyway starts the page again, empty (a new key remounts the consent page and drops its draft).
+  const [drafted, setDrafted] = useState(false);
+  const [round, setRound] = useState(0);
+  const steps = useFormHistory<1 | 2>({
+    first: 1,
+    same: (a, b) => a === b,
+    hasAnswers: drafted,
+    onLeave: () => {
+      setDrafted(false);
+      sealed.current = null;
+      setRound((value) => value + 1);
+    },
+  });
+  const leaving = <LeaveSheet asking={steps.asking} stay={steps.stay} leave={steps.leave} />;
 
   if (answered) return <LinkAnswered professional={pro} />;
   if (done) return <LinkDone professional={pro} kind="consent" />;
-  if (ended !== null) return <LinkEnded professional={pro} link="form" end={ended} answers={[]} />;
+  if (ended !== null) {
+    return (
+      <>
+        <LinkEnded professional={pro} link="form" end={ended} answers={[]} />
+        {leaving}
+      </>
+    );
+  }
 
   const sign = async (state: ConsentState): Promise<void> => {
     const of = JSON.stringify(state);
@@ -69,7 +93,9 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
         },
       });
       sealed.current = null;
+      setDrafted(false);
       setDone(true);
+      steps.finish();
     } catch (error) {
       const outcome = sendOutcome(error, 'form');
       switch (outcome.kind) {
@@ -83,10 +109,13 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
           setRefused(true);
           break;
         case 'answered':
+          setDrafted(false);
           setAnswered(true);
+          steps.finish();
           break;
         case 'ended':
           setEnded(outcome.end);
+          steps.end();
           break;
       }
     } finally {
@@ -113,15 +142,22 @@ export function ConsentLinkPage({ token, link, consent }: Props): JSX.Element {
     );
 
   return (
-    <ConsentPage
-      professional={pro}
-      consent={consent}
-      visitStartsAt={link.visit?.startsAt}
-      busy={busy}
-      problem={problem}
-      onSign={(state) => {
-        void sign(state);
-      }}
-    />
+    <>
+      <ConsentPage
+        key={round}
+        professional={pro}
+        consent={consent}
+        visit={link.visit}
+        step={steps.step}
+        onStep={steps.move}
+        busy={busy}
+        problem={problem}
+        onSign={(state) => {
+          void sign(state);
+        }}
+        onDraft={setDrafted}
+      />
+      {leaving}
+    </>
   );
 }
