@@ -805,7 +805,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 1.2 SignIn | `Screens/SignIn/SignInView` | `SignInViewModel` | `signIn.title`, `signIn.phoneField`, `signIn.countryMenu`, `signIn.sendButton`, `signIn.codeField`, `signIn.verifyButton`, `signIn.resendButton`, `signIn.differentNumberButton`, `signIn.switchModeButton`, `signIn.backButton`, `signIn.error`, `signIn.phoneError` |
 | Setup (1.3 to 1.10) | `Screens/Onboarding/OnboardingView` (+ `SetupView`) | `OnboardingViewModel` | `onboarding.<step>.title`, `onboarding.<step>.continueButton`, `onboarding.backButton` |
 | About you (new, S3) | `Steps/AboutStepView` | shared | `onboarding.about.nameField`, `onboarding.about.businessField` |
-| 1.3 Profession | `Steps/ProfessionStepView` (under the grid, for injectors and foot care: "What you call the people you see", a `ListCard` with the `MenuRow` of `ClientTerm` already on Patients and a footnote that says where it came from and that Language and region changes it later; forms plan 12.5, `ClientTermSuggestion`) | shared | `onboarding.profession.choice.<id>`, `onboarding.profession.clientTermMenu`, `onboarding.profession.clientTermNote` |
+| 1.3 Profession | `Steps/ProfessionStepView` (under the grid, for injectors and foot care: "What you call your clients", a `ListCard` with the `MenuRow` of `ClientTerm` already on Patients and a footnote that says where it came from and that Language and region changes it later; forms plan 12.5, `ClientTermSuggestion`) | shared | `onboarding.profession.choice.<id>`, `onboarding.profession.clientTermMenu`, `onboarding.profession.clientTermNote` |
 | 1.4 Your services | `Steps/ServicesStepView`, `Rows/ServiceChoiceRow` | shared (`OnboardingProgressStore` keeps it across a relaunch) | `onboarding.services.choice.<id>`, `onboarding.services.edit.<id>` (the pencil, on chosen rows), `onboarding.services.section.<profession>`, `onboarding.services.category.<profession>.<category>` (a category heading, when the profession's suggestions fall in two or more), `onboarding.services.status`, `onboarding.services.droppedLine`, `onboarding.services.addCustomButton` |
 | 1.5 CustomService (sheet): add hers, or edit a row | `Onboarding/CustomServiceSheet` | local `@State` | `customService.nameField`, `nameError`, `categoryField`, `priceField`, `durationMenu`, `followUpMenu`, `photosToggle`, `aftercareToggle`, `addButton`, `saveButton`, `restoreButton` (an edited suggestion), `removeButton` (one of hers), `cancelButton` |
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
@@ -1242,7 +1242,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Library** (6.14; D163, F2): on the mist. "To see" is a row of faces with the points of each new answer and See all,
   which opens Clients on To see. Then "Your forms": the health form first, her forms with the count of answers to see,
   her drafts with Continue, and Archived last. The templates of her profession are cards side by side, each with its
-  first two questions and "See and use". A count that could not be read is never a zero: a notice with Try again says so.
+  first two questions and "Preview". A count that could not be read is never a zero: a notice with Try again says so.
   Without Pro the rows say Read only.
 - **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
   Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
@@ -2553,7 +2553,7 @@ One screen, native skeleton, the brand on top. From top to bottom:
   link in History (`FormLinkService.status(for:)`, D161).
 - **Choosing** (D163, F4): on the client's mist, one card with "To" and "Form", each with Change
   (`FormSendTargetCard`). From the record the form is a list instead (`FormSendRow`, `ChoiceMark`; a "Pro" pill with a
-  lock). D188 A4: "Used last" (`formSend.recent`, up to three, by the last link made for her clients) above "All"; the form just made stays first in All. Last, "Or create one now" with Blank and From a template
+  lock). D188 A4: "Recently sent" (`formSend.recent`, up to three, by the last link made for her clients) above "Other forms" (`formSend.all`); the form just made stays first there. Last, "Or create one now" with Blank and From a template
   (`formSend.create.blank`, `formSend.create.template`): the builder opens over the sheet and the saved form comes back
   chosen. The send binds no visit yet (the link has no visit in the contract). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
   with no address until there is one), how long the link lasts, and the line that says who can read the answers. The

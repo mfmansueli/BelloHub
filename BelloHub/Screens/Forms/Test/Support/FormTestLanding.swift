@@ -44,14 +44,14 @@ enum FormTestLanding {
         }
     }
 
-    /// "3 photos would go into Before" or "Up to 2 files would go into Documents".
+    /// "3 Before photos would go into the record" or "Up to 2 files would go into Documents".
     static func words(_ line: Line, locale: Locale) -> String {
         let count = line.count
         switch line.place {
         case .photos(let purpose):
             let kind = purpose.title.resolved(in: locale)
             return LocalizedStringResource(
-                "formTest.landing.photos", defaultValue: "\(count) photos would go into \(kind)"
+                "formTest.landing.photos", defaultValue: "\(count) \(kind) photos would go into the record"
             ).resolved(in: locale)
         case .documents:
             return LocalizedStringResource(

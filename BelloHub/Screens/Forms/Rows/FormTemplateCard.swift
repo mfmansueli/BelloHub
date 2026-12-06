@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// A template of her profession as a card of the strip (D163, F2; D188, A3): the form's icon, its name, "4 questions ·
-/// adds up points", its first two questions so she knows what is inside, and "See and use". The whole card is the
+/// adds up points", its first two questions so she knows what is inside, and "Preview". The whole card is the
 /// button, which opens the template whole before she uses it.
 struct FormTemplateCard: View {
     let template: FormTemplate

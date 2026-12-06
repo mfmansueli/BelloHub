@@ -15,12 +15,12 @@ extension FormsWording {
         form.questions.prefix(templatePeekCount).map(\.text)
     }
 
-    /// "4 questions · about 2 minutes for the client".
+    /// "4 questions · about 2 minutes to answer".
     static func templateLength(_ form: CustomForm, locale: Locale) -> String {
         let minutes = FormPageRules.minutes(for: PublicForm(form))
         return [
             questions(form.questions.count).resolved(in: locale),
-            LocalizedStringResource("formTemplate.minutes", defaultValue: "about \(minutes) minutes for the client")
+            LocalizedStringResource("formTemplate.minutes", defaultValue: "about \(minutes) minutes to answer")
                 .resolved(in: locale)
         ].joined(separator: " · ")
     }

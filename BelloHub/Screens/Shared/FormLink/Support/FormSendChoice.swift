@@ -16,7 +16,7 @@ struct FormSendChoice: Identifiable, Hashable, Sendable {
     let needsPro: Bool
     /// She made it from the sheet a moment ago.
     var isNew = false
-    /// When she last sent it to anyone (its newest link), for "Used last".
+    /// When she last sent it to anyone (its newest link), for "Recently sent".
     var lastSentAt: Date?
 
     var id: String { Self.id(of: target) }
