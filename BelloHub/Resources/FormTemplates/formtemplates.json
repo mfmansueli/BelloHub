@@ -169,6 +169,13 @@
           ]
         },
         {
+          "key": "facePhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 3
+        },
+        {
           "key": "pastProcedure",
           "kind": "yesNo",
           "required": true
@@ -266,6 +273,13 @@
               "key": "weekly"
             }
           ]
+        },
+        {
+          "key": "hairToday",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 4
         },
         {
           "key": "wish",
@@ -394,6 +408,13 @@
           ]
         },
         {
+          "key": "handsToday",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 2
+        },
+        {
           "key": "notes",
           "kind": "text",
           "required": false
@@ -452,6 +473,20 @@
               "key": "lips"
             }
           ]
+        },
+        {
+          "key": "lookPhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 3
+        },
+        {
+          "key": "outfitPhoto",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 1
         },
         {
           "key": "people",
@@ -535,6 +570,13 @@
           ]
         },
         {
+          "key": "healingPhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "progress",
+          "count": 2
+        },
+        {
           "key": "notes",
           "kind": "text",
           "required": false
@@ -582,6 +624,13 @@
               "key": "none"
             }
           ]
+        },
+        {
+          "key": "hairToday",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 4
         },
         {
           "key": "keep",
@@ -706,6 +755,13 @@
           "required": false
         },
         {
+          "key": "browsToday",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 1
+        },
+        {
           "key": "notes",
           "kind": "text",
           "required": false
@@ -769,6 +825,13 @@
           "key": "design",
           "kind": "text",
           "required": false
+        },
+        {
+          "key": "areaPhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 2
         },
         {
           "key": "first",
@@ -961,6 +1024,13 @@
           ]
         },
         {
+          "key": "hairToday",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 2
+        },
+        {
           "key": "notes",
           "kind": "text",
           "required": false
@@ -998,6 +1068,19 @@
           "key": "eventDetails",
           "kind": "text",
           "required": false
+        },
+        {
+          "key": "facePhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 4
+        },
+        {
+          "key": "recentExams",
+          "kind": "file",
+          "required": false,
+          "count": 2
         }
       ]
     },
@@ -1039,6 +1122,13 @@
               "key": "lot"
             }
           ]
+        },
+        {
+          "key": "progressPhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "progress",
+          "count": 4
         },
         {
           "key": "notes",
@@ -1113,6 +1203,19 @@
               "key": "either"
             }
           ]
+        },
+        {
+          "key": "feetPhotos",
+          "kind": "photo",
+          "required": false,
+          "purpose": "before",
+          "count": 2
+        },
+        {
+          "key": "exams",
+          "kind": "file",
+          "required": false,
+          "count": 2
         },
         {
           "key": "notes",
