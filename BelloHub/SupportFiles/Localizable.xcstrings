@@ -137162,7 +137162,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is this form؟"
           }
         },
         "de" : {
@@ -138332,6 +138332,18 @@
         "ar" : {
           "variations" : {
             "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lines read"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lines read"
+                }
+              },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
@@ -138339,6 +138351,18 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lines read"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld lines read"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld lines read"
@@ -138596,6 +138620,18 @@
         "ar" : {
           "variations" : {
             "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pages"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pages"
+                }
+              },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
@@ -138603,6 +138639,18 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pages"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld pages"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld pages"
@@ -139220,6 +139268,18 @@
         "ar" : {
           "variations" : {
             "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "We read %lld questions from your form. Change anything before saving."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "We read %lld questions from your form. Change anything before saving."
+                }
+              },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
@@ -139227,6 +139287,18 @@
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "We read %lld questions from your form. Change anything before saving."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "We read %lld questions from your form. Change anything before saving."
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "We read %lld questions from your form. Change anything before saving."
@@ -140744,7 +140816,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Where is it from?"
+            "value" : "Where is it from؟"
           }
         },
         "de" : {

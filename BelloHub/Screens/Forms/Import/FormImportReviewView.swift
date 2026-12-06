@@ -70,7 +70,10 @@ struct FormImportReviewView: View {
     /// "We read 4 questions from your form…" (its full words live in the string catalog, with its plural forms).
     private var intro: LocalizedStringResource {
         let count = viewModel.questions.count
-        return LocalizedStringResource("formImport.review.intro", defaultValue: "We read \(count) questions.")
+        return LocalizedStringResource(
+            "formImport.review.intro",
+            defaultValue: "We read \(count) questions from your form. Change anything before saving."
+        )
     }
 
     private var saveBar: some View {
