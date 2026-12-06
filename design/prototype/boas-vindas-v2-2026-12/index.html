@@ -135,8 +135,6 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
 /* illustration + compare */
 .ill{position:absolute;inset:0}
 .ill svg{width:100%;height:100%}
-.band{position:absolute;left:0;right:0;overflow:hidden}
-.band svg{position:absolute;left:0;width:100%;filter:blur(7px)}
 .clipA{position:absolute;inset:0;overflow:hidden}
 .clipA>.inner{position:absolute;inset:0}
 .dv{position:absolute;top:0;bottom:0;left:0;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.3)}
@@ -146,10 +144,7 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
 [dir=rtl] .mir{transform:scaleX(-1)}
 .lab{position:absolute;bottom:8px;padding:5px 9px;border-radius:11px;background:var(--ps);color:var(--i1);font:600 12px/1 "DM Sans",system-ui,sans-serif}
 .lab.s{inset-inline-start:8px}.lab.e{inset-inline-end:8px}
-.eyechip{position:absolute;top:8px;inset-inline-start:8px;display:inline-flex;gap:5px;align-items:center;padding:5px 9px;border-radius:11px;background:var(--ps);color:var(--i1);font:600 12px/1 "DM Sans",system-ui,sans-serif}
-.eyechip svg{width:14px;height:14px}
 .illtag{position:absolute;top:8px;inset-inline-end:8px;padding:4px 8px;border-radius:10px;background:rgba(0,0,0,.55);color:#fff;font:600 11px/1 "DM Sans",system-ui,sans-serif}
-.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 10px #fff}
 .cmp{left:20px;width:350px;border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
 .cam{left:20px;width:350px;border-radius:22px;overflow:hidden;background:#000;box-shadow:var(--sh)}
 .ctop{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;background:rgba(0,0,0,.72)}
@@ -218,7 +213,7 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
 .gh{left:0;top:0}
 .gh .in{will-change:transform,opacity}
 /* text block */
-.txt{position:absolute;left:20px;right:20px;top:520px;z-index:3}
+.txt{position:absolute;left:20px;right:20px;top:516px;z-index:3}
 .lk{display:flex;align-items:center;gap:12px;direction:ltr}
 [dir=rtl] .lk{justify-content:flex-end}
 .mk{width:40px;height:40px;border-radius:9px;background:#E84A10;position:relative;overflow:hidden;flex:none}
@@ -226,7 +221,7 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
 .wm{display:flex;flex-direction:column;line-height:1;font:600 19px/1 "DM Sans",system-ui,sans-serif;color:var(--i1);letter-spacing:-.3px}.wm em{font-style:normal;color:#E84A10}
 .ph.lt .wm em{color:#BF3E0A}
 .hl{display:block;font:500 32px/1.1 Fraunces,Georgia,serif;margin:12px 0 0;letter-spacing:-.4px;color:var(--i1);text-wrap:balance}
-.bl{position:relative;height:58px;margin-top:10px;padding-inline-end:54px}
+.bl{position:relative;height:58px;margin:0 0 12px;padding-inline-end:54px}
 .cap{position:absolute;top:0;inset-inline-start:0;inset-inline-end:54px;display:flex;gap:10px;align-items:flex-start}
 .cap .tile{margin-top:1px}
 .cap .w{font:600 22px/1.2 "DM Sans",system-ui,sans-serif;color:var(--i1);letter-spacing:-.3px}
@@ -248,11 +243,14 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
 /* RTL check with Latin words: the layout mirrors, each sentence keeps its own reading order */
 .ph[dir=rtl] :is(.hl,.cap .w,.tx b,.tx span,.nm,.sb,.inb,.outb,.fbig,.f1,.wq,.wsub,.wday,.flab,.fld,.lb){direction:ltr;text-align:right}
 .ph[dir=rtl][lang=ar] :is(.hl,.cap .w,.tx b,.tx span,.nm,.sb,.inb,.outb,.fbig,.f1,.wq,.wsub,.wday,.flab,.fld,.lb){direction:rtl}
-.ph[dir=rtl] :is(.chip,.eyechip,.illtag,.cline,.agree,.wh,.lab,.day,.ok){unicode-bidi:isolate}</style>
+.ph[dir=rtl] :is(.chip,.illtag,.cline,.agree,.wh,.lab,.day,.ok){unicode-bidi:isolate}</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<linearGradient id="skG" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#E6B898"/><stop offset="1" stop-color="#D19C7C"/></linearGradient>
-<filter id="blB" x="-10%" y="-30%" width="120%" height="160%"><feGaussianBlur stdDeviation="7"/></filter>
-<clipPath id="bandClip"><rect x="54" y="124" width="242" height="58" rx="29"/></clipPath>
+<linearGradient id="skG" x1="0" y1="0" x2=".55" y2="1"><stop offset="0" stop-color="#ECC6A8"/><stop offset=".6" stop-color="#E0AE8E"/><stop offset="1" stop-color="#D39E7E"/></linearGradient>
+<radialGradient id="shR" cx="1.08" cy=".62" r=".62"><stop offset="0" stop-color="#A9735A" stop-opacity=".5"/><stop offset="1" stop-color="#A9735A" stop-opacity="0"/></radialGradient>
+<radialGradient id="hiG"><stop offset="0" stop-color="#FFF4EA" stop-opacity=".55"/><stop offset="1" stop-color="#FFF4EA" stop-opacity="0"/></radialGradient>
+<pattern id="poreP" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".55" fill="#9A6A4E" opacity=".10"/><circle cx="5.5" cy="6" r=".4" fill="#9A6A4E" opacity=".08"/></pattern>
+<filter id="spB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".8"/></filter>
+<filter id="spL" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 </defs></svg>
 <div class="pg">
 <header>
@@ -274,7 +272,7 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
   <h3>Direção</h3>
   <div class="bar"><button class="tg" id="tg-rtl" aria-pressed="false">Direita para esquerda</button></div>
   <h3>Velocidade</h3>
-  <div class="bar"><span class="seg"><button class="tg" id="sp-05" aria-pressed="false">0,5x</button><button class="tg" id="sp-1" aria-pressed="true">1x</button></span></div>
+  <div class="bar"><span class="seg"><button class="tg" id="sp-05" aria-pressed="false">0,5x</button><button class="tg" id="sp-07" aria-pressed="true">0,7x</button><button class="tg" id="sp-1" aria-pressed="false">1x</button></span></div>
  </div>
 </div>
 <div class="transport">
@@ -290,23 +288,23 @@ th{color:var(--fg2);font-weight:600}td.pass{color:#1D6638;font-weight:700}:root[
  <button class="beat" type="button"><span class="t">0–2,5 s</span><div><b>Ela agenda sozinha.</b> <span>Na página dela, a cliente toca 10:00; o horário voa para a agenda e vira a linha da Ana, com o ícone do link; na ficha ele aparece como "pelo seu link". <b>Por quê:</b> a agenda enche enquanto ela atende, sem ligação nem conversa. <code>WB-09 · AG-01</code></span></div></button>
  <button class="beat" type="button"><span class="t">2,5–5 s</span><div><b>A ficha se preenche.</b> <span>A linha da agenda vira a ficha da Ana; no celular dela, a cliente marca "Látex" e a resposta pousa na ficha como alerta "Alergia a látex". <b>Por quê:</b> o que importa chega antes do atendimento, escrito pela própria cliente. <code>WB-35 · WB-27 · FC-01</code></span></div></button>
  <button class="beat" type="button"><span class="t">5–7,5 s</span><div><b>Assinado, guardado.</b> <span>A cliente assina o termo com o dedo (D191); a assinatura encolhe e pousa em Documentos como "Assinado · hoje". <b>Por quê:</b> sem papel, sem pasta: o termo fica junto da cliente, selado. <code>D191 · FC-14</code></span></div></button>
- <button class="beat" type="button"><span class="t">7,5–10,5 s</span><div><b>Antes e depois, em segundos.</b> <span>O celular vira a câmera, que alinha o depois com a foto de antes; um toque, e a divisória varre o antes e depois enquanto o app esconde os olhos sozinho. <b>Por quê:</b> a prova do trabalho dela, pronta, alinhada e privada. <code>FT-06 · FC-13 · FT-18</code></span></div></button>
+ <button class="beat" type="button"><span class="t">7,5–10,5 s</span><div><b>Antes e depois, em segundos.</b> <span>O celular vira a câmera, que alinha o depois com a foto de antes (a sombra das sardas aparece por cima até alinhar); um toque, e a divisória varre a pele: antes com sardas e manchinhas de sol, depois lisa e uniforme. <b>Por quê:</b> a prova do trabalho dela, pronta, alinhada e privada. <code>FT-06 · FC-13</code></span></div></button>
  <button class="beat" type="button"><span class="t">10,5–13 s</span><div><b>Ela volta.</b> <span>Na hora do retorno, o botão abre o WhatsApp da cliente com a mensagem pronta; ela só toca Enviar. <b>Por quê:</b> trazer a cliente de volta é o que enche a agenda do mês que vem. <code>FC-67</code></span></div></button>
  <button class="beat" type="button"><span class="t">13–15 s</span><div><b>Tudo numa ficha só.</b> <span>A ficha completa recebe a marca Bello Hub e se recolhe na agenda do primeiro quadro: o retorno vira o próximo agendamento e o loop fecha sem corte. <b>Por quê:</b> é a promessa do título, a agenda e a ficha de cada cliente.</span></div></button>
 </div>
 
 <div class="box dec">
- <p><b>Por que o antes e depois é assim.</b> Trabalho de beleza, não clínico (design de sobrancelha), desenhado como ilustração: não é uma pessoa real nem um resultado real, e nada promete resultado. O próprio app esconde os olhos (a opção "Olhos" de Esconder rosto, FT-18), então nenhum rosto aparece. As regras para anunciar resultados estéticos mudam de país para país, e em vários lugares o antes e depois de procedimentos de saúde é limitado ou proibido em publicidade; por isso a vitrine fica num serviço de beleza, ilustrado e sem rosto, igual nos 14 idiomas.</p>
+ <p><b>Por que o antes e depois é assim.</b> Um close da bochecha, desenhado como ilustração (a etiqueta "Ilustração" fica na foto): antes com sardas e manchinhas de sol claras, depois a mesma pele lisa e uniforme. Não é uma pessoa real nem um resultado real, não mostra rosto (por isso saiu o aviso de olhos escondidos) e nada nele parece ferida, acne ou inflamação; nenhuma promessa de resultado. As regras para anunciar resultados estéticos mudam de país para país, e em vários lugares o antes e depois de procedimentos de saúde é limitado ou proibido em publicidade; por isso a vitrine é uma pele ilustrada, sem rosto, igual nos 14 idiomas.</p>
 </div>
 
 <h2>Como foi feito</h2>
-<p><b>Um relógio só.</b> Cada peça tem uma trilha da Web Animations API de 15 s; tocar, pausar, arrastar a linha do tempo e mudar a velocidade mexem no mesmo relógio. Só <code>transform</code> e <code>opacity</code> se movem: o fundo da ficha cresce em três pedaços (topo, meio esticado, base), a assinatura e a divisória se revelam por translação, e o desfoque dos olhos é uma camada pronta que só aparece.</p>
+<p><b>Um relógio só.</b> Cada peça tem uma trilha da Web Animations API de 15 s; tocar, pausar, arrastar a linha do tempo e mudar a velocidade mexem no mesmo relógio. Só <code>transform</code> e <code>opacity</code> se movem: o fundo da ficha cresce em três pedaços (topo, meio esticado, base), e a assinatura e a divisória se revelam por translação.</p>
 <p><b>Peças que viajam (FLIP).</b> Cada voo mede onde a peça está e onde vai pousar, e anima a diferença: por isso funciona em PT, EN e da direita para a esquerda sem números à mão. Curvas do app (docs/09-MOTION.md): <code>ease</code> (0,22; 1; 0,36; 1) para quase tudo e o <code>soft</code> com leve sobra só no alerta, no visto e na marca.</p>
 <p><b>Reduzir movimento.</b> Seis quadros parados (o momento principal de cada batida) que trocam por dissolvência de 0,3 s; nada se move, a legenda só aparece. <b>Pausa</b> no botão redondo da tela, como no app (WCAG 2.2.2). <b>Legendas</b> são rascunhos curtos: o copywriter decide a palavra final, primeiro em inglês; "Ela" fala da cliente no feminino e a regra LANG-01 pede "o cliente" em pt-BR.</p>
 <p><b>Links para conferir um quadro:</b> <code>?t=3.8&amp;paused=1</code>, mais <code>&amp;theme=dark</code>, <code>&amp;lang=en</code>, <code>&amp;rtl=1</code>, <code>&amp;rm=1</code>, <code>&amp;ic=1</code>.</p>
 
 <h2>Contraste, medido no pior ponto</h2>
-<p>As legendas ficam sobre a névoa, como no app; o pior ponto é onde duas nuvens se sobrepõem no máximo. Nenhum texto fica direto sobre a foto: Antes, Depois e Olhos escondidos são etiquetas opacas.</p>
+<p>As legendas ficam sobre a névoa, como no app; o pior ponto é onde duas nuvens se sobrepõem no máximo. Nenhum texto fica direto sobre a foto: Antes, Depois e Ilustração são etiquetas opacas.</p>
 <div class="tbl" id="ctab"></div>
 
 <h2>Telas reais usadas como base</h2>
@@ -341,46 +339,47 @@ const MARK='<img src="img/mark-relief.png" alt=""><img src="img/mark-front.png" 
 const SIG='M6 34 C 12 14, 22 8, 24 24 S 20 44, 32 34 S 44 12, 52 22 S 54 40, 64 32 C 72 26, 76 18, 84 26 S 92 40, 102 30 C 110 22, 118 20, 126 28 S 138 38, 150 26 C 160 16, 172 22, 188 14';
 const sigSVG=(w=2.6)=>'<svg viewBox="0 0 194 46" preserveAspectRatio="none" aria-hidden="true"><path d="'+SIG+'" stroke-width="'+w+'"/></svg>';
 
-// Brow close-up, drawn (no real person). kind: before (sparse) or after (shaped); band: only the blurred eye band.
-function brow(kind, band){
-  const sideB = kind==='before'
-    ? '<path d="M78 120 Q124 96 166 106" fill="none" stroke="#A3846D" stroke-width="3.4" stroke-dasharray="7 5" stroke-linecap="round"/><path d="M92 114l3-5M108 108l3-6M128 102l2-6M146 102l3-5" stroke="#A3846D" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>'
-    : '<path d="M72 124 Q116 86 172 100 L171 106 Q122 98 78 130 Z" fill="#4A2E22"/><path d="M80 124l4-9M90 118l4-9M100 112l4-9M112 106l4-9M124 101l4-8M136 99l4-7M148 99l4-6M160 100l4-5" stroke="#3A2218" stroke-width="1.5" stroke-linecap="round"/>';
-  const eye='<path d="M86 154 Q120 132 154 154 Q120 170 86 154 Z" fill="#F6EEE8"/><circle cx="120" cy="152.5" r="9.5" fill="#5A3A28"/><circle cx="120" cy="152.5" r="4.2" fill="#1A110C"/><circle cx="123" cy="149.5" r="1.8" fill="#fff"/><path d="M84 154 Q120 130 156 153" fill="none" stroke="#2A1A12" stroke-width="2.8" stroke-linecap="round"/><path d="M90 157 Q120 168 150 156" fill="none" stroke="#9A6A54" stroke-width="1" opacity=".6"/>';
-  const half=sideB+eye;
-  const face='<rect width="350" height="232" fill="url(#skG)"/><path d="M0 0H350V16Q175 44 0 16Z" fill="#2E1D15"/><ellipse cx="175" cy="232" rx="34" ry="70" fill="#B9805F" opacity=".22"/>'+half+'<g transform="translate(350 0) scale(-1 1)">'+half+'</g>';
-  if (band) return '<svg viewBox="0 0 350 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g clip-path="url(#bandClip)"><g filter="url(#blB)">'+face+'</g><rect x="0" y="0" width="350" height="232" fill="#F2D6C6" opacity=".18"/></g></svg>';
-  return '<svg viewBox="0 0 350 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+face+'</svg>';
+// Cheek close-up, drawn (no real person, no face). before: freckles and light sun spots; after: the same skin, even.
+function rnd(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646;};}
+const SPOTS=(()=>{const r=rnd(7),s=[];for(let i=0;i<64;i++){const a=r()*Math.PI*2,d=Math.pow(r(),.7);s.push([175+Math.cos(a)*d*125+(r()-.5)*20,112+Math.sin(a)*d*62,1.2+r()*2.2,.26+r()*.3]);}return s;})();
+const SUN=[[118,96,9,.22],[214,74,7,.2],[252,138,10,.18],[150,150,6.5,.2],[86,138,7.5,.17]];
+function skin(kind){
+  const base='<rect width="350" height="232" fill="url(#skG)"/><rect width="350" height="232" fill="url(#poreP)"/><rect width="350" height="232" fill="url(#shR)"/><path d="M-12 30C34 86 36 158 2 240" fill="none" stroke="#A56E50" stroke-width="26" opacity=".16" filter="url(#spL)"/>';
+  const glow='<ellipse cx="160" cy="86" rx="150" ry="62" fill="url(#hiG)" opacity="'+(kind==='before'?.7:1)+'"/>';
+  const spots=kind==='before'
+    ? '<g filter="url(#spL)">'+SUN.map(([x,y,r,o])=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#A8704E" opacity="'+o+'"/>').join('')+'</g><g filter="url(#spB)">'+SPOTS.map(([x,y,r,o])=>'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(2)+'" fill="#A86C48" opacity="'+(o*.85).toFixed(2)+'"/>').join('')+'</g>'
+    : '<rect width="350" height="232" fill="#F4D3BC" opacity=".10"/>';
+  return '<svg viewBox="0 0 350 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+base+spots+glow+'</svg>';
 }
-const compareHTML=(L,size)=>'<div class="mir"><div class="ill">'+brow('before')+'</div><div class="ill bandL">'+brow('before',1)+'</div>'
- +'<div class="clipA"><div class="inner"><div class="ill">'+brow('after')+'</div><div class="ill bandL">'+brow('after',1)+'</div></div></div>'
- +'<div class="dv"><i>'+I.lr+'</i></div>'+(size==='big'?'<div class="scan A"></div>':'')+'</div>'
+const compareHTML=(L,size)=>'<div class="mir"><div class="ill">'+skin('before')+'</div>'
+ +'<div class="clipA"><div class="inner"><div class="ill">'+skin('after')+'</div></div></div>'
+ +'<div class="dv"><i>'+I.lr+'</i></div></div>'
  +'<span class="lab s">'+L.before+'</span><span class="lab e">'+L.after+'</span>'
- +'<span class="eyechip">'+I.eyeoff+(size==='big'?L.eyesAuto:L.eyes)+'</span>'+(size==='big'?'<span class="illtag">'+L.illus+'</span>':'');
+ +'<span class="illtag">'+L.illus+'</span>';
 
 const STR={
  pt:{caps:['Ela agenda sozinha','A ficha se preenche','Assinado, guardado','Antes e depois, em segundos','Ela volta','Tudo numa ficha só'],
   head:'Sua agenda e a ficha de cada cliente.',apple:'Continuar com a Apple',pause:'Pausar a animação',play:'Continuar a animação',
-  today:'Hoje',date:'sáb., 9 de jan.',free:'Livre',freeSub:'45 min',svc:'Design de sobrancelha',svc2:'Manicure',svc3:'Limpeza de pele',
-  viaLink:'pelo seu link',pro:'Maria Beauty',chooseT:'Escolha o horário',chooseSub:'Design de sobrancelha · 45 min',dayLong:'sábado, 9 de janeiro',
+  today:'Hoje',date:'sáb., 9 de jan.',free:'Livre',freeSub:'45 min',svc:'Tratamento facial',svc2:'Manicure',svc3:'Design de sobrancelha',
+  viaLink:'pelo seu link',pro:'Maria Beauty',chooseT:'Escolha o horário',chooseSub:'Tratamento facial · 45 min',dayLong:'sábado, 9 de janeiro',
   q:'Pergunta 1 de 3',qAll:'Alguma alergia?',o1:'Fragrância',o2:'Látex',o3:'Nenhuma',
-  cTitle:'Termo de consentimento',cSub:'Design de sobrancelha · Maria Beauty',name:'Nome completo',agree:'Li e concordo',signHint:'Assine com o dedo',
-  recSub:'sáb., 10:00 · Design de sobrancelha',remember:'Para lembrar',allergy:'Alergia a látex',docT:'Termo de consentimento',signed:'Assinado · hoje',
-  before:'Antes',after:'Depois',eyes:'Olhos escondidos',eyesAuto:'Olhos escondidos sozinhos',illus:'Ilustração',
+  cTitle:'Termo de consentimento',cSub:'Tratamento facial · Maria Beauty',name:'Nome completo',agree:'Li e concordo',signHint:'Assine com o dedo',
+  recSub:'sáb., 10:00 · Tratamento facial',remember:'Para lembrar',allergy:'Alergia a látex',docT:'Termo de consentimento',signed:'Assinado · hoje',
+  before:'Antes',after:'Depois',illus:'Ilustração',
   fuT:'Retorno em 4 semanas',fuReady:'Mensagem pronta',fuSent:'Mensagem enviada',
   camPill:'Depois',camLine:'Alinhado com a foto de antes',
-  chatSub:'WhatsApp',chatDay:'Hoje',inMsg:'Amei as sobrancelhas, obrigada!',outMsg:'Oi, Ana! Já faz 4 semanas do seu design de sobrancelha. Quer marcar o retorno?',sentBy:'Enviada por você',msgPh:'Mensagem'},
+  chatSub:'WhatsApp',chatDay:'Hoje',inMsg:'Amei o facial, obrigada!',outMsg:'Oi, Ana! Já faz 4 semanas do seu tratamento facial. Quer marcar o retorno?',sentBy:'Enviada por você',msgPh:'Mensagem'},
  en:{caps:['They book themselves','The record fills itself','Signed, kept','Before and after, in seconds','They come back','All in one record'],
   head:'Your calendar, with each client’s record.',apple:'Continue with Apple',pause:'Pause the animation',play:'Play the animation',
-  today:'Today',date:'Sat, Jan 9',free:'Free',freeSub:'45 min',svc:'Brow design',svc2:'Manicure',svc3:'Facial cleansing',
-  viaLink:'via your link',pro:'Maria Beauty',chooseT:'Choose a time',chooseSub:'Brow design · 45 min',dayLong:'Saturday, January 9',
+  today:'Today',date:'Sat, Jan 9',free:'Free',freeSub:'45 min',svc:'Facial treatment',svc2:'Manicure',svc3:'Brow design',
+  viaLink:'via your link',pro:'Maria Beauty',chooseT:'Choose a time',chooseSub:'Facial treatment · 45 min',dayLong:'Saturday, January 9',
   q:'Question 1 of 3',qAll:'Any allergies?',o1:'Fragrance',o2:'Latex',o3:'None',
-  cTitle:'Consent form',cSub:'Brow design · Maria Beauty',name:'Full name',agree:'I have read and agree',signHint:'Sign with your finger',
-  recSub:'Sat, 10:00 · Brow design',remember:'To remember',allergy:'Latex allergy',docT:'Consent form',signed:'Signed · today',
-  before:'Before',after:'After',eyes:'Eyes hidden',eyesAuto:'Eyes hidden for you',illus:'Illustration',
+  cTitle:'Consent form',cSub:'Facial treatment · Maria Beauty',name:'Full name',agree:'I have read and agree',signHint:'Sign with your finger',
+  recSub:'Sat, 10:00 · Facial treatment',remember:'To remember',allergy:'Latex allergy',docT:'Consent form',signed:'Signed · today',
+  before:'Before',after:'After',illus:'Illustration',
   fuT:'Follow-up in 4 weeks',fuReady:'Message ready',fuSent:'Message sent',
   camPill:'After',camLine:'Lined up with the before photo',
-  chatSub:'WhatsApp',chatDay:'Today',inMsg:'Loved my brows, thank you!',outMsg:'Hi Ana! It’s been 4 weeks since your brow design. Shall we book your touch-up?',sentBy:'Sent by you',msgPh:'Message'}
+  chatSub:'WhatsApp',chatDay:'Today',inMsg:'Loved the facial, thank you!',outMsg:'Hi Ana! It’s been 4 weeks since your facial treatment. Shall we book your next one?',sentBy:'Sent by you',msgPh:'Message'}
 };
 const CAPICON=[['t-ag',I.link],['t-fm',I.form],['t-fm',I.pen],['t-cl',I.photos],['t-ms',I.chat],['brand','']];
 
@@ -419,10 +418,10 @@ function phoneHTML(L){
  +'<div class="pad"><i class="line"></i><span class="hint">'+L.signHint+'</span><div class="sigbox"><div class="sigrev A"><div class="A">'+sigSVG(2.6)+'</div></div></div></div></div>'
  +'</div></div>'
  // camera
- +'<div class="cam A"><div class="ill live A">'+brow('after')+'</div><div class="ill ghostB A">'+brow('before')+'</div><div class="grid"></div>'
+ +'<div class="cam A"><div class="ill live A">'+skin('after')+'</div><div class="ill ghostB A">'+skin('before')+'</div><div class="grid"></div>'
  +'<div class="ctop A"><span class="cbtn">'+I.x+'</span><span class="cpill">'+L.camPill+I.chev+'</span><span class="cbtn">'+I.bolt+'</span></div>'
  +'<span class="cline A">'+I.lock+L.camLine+'</span>'
- +'<div class="cbot A"><span class="cthumb">'+brow('before')+'</span><span class="shut A"><i></i></span></div><div class="flash A"></div></div>'
+ +'<div class="cbot A"><span class="cthumb">'+skin('before')+'</span><span class="shut A"><i></i></span></div><div class="flash A"></div></div>'
  // compare (big)
  +'<div class="cmp A">'+compareHTML(L,'big')+'</div>'
  // chat
@@ -435,8 +434,9 @@ function phoneHTML(L){
  +'<div class="gh g-sig A"><div class="in A gsig" style="width:194px;height:46px">'+sigSVG(2.6)+'</div></div>'
  +'<div class="finger A"></div>'
  +'</div><div class="stills"></div></div>'
- +'<div class="txt"><div class="lk"><span class="mk">'+MARK+'</span><span class="wm">bello<em>hub</em></span></div>'
- +'<div class="hl" role="heading" aria-level="1">'+L.head+'</div><div class="bl" aria-live="off"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+L.caps.join('. ')+'</span>'+caps+'<button class="pz" type="button" aria-label="'+L.pause+'">'+I.pause+'</button></div></div>'
+ +'<div class="txt"><div class="bl" aria-live="off"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">'+L.caps.join('. ')+'</span>'+caps+'<button class="pz" type="button" aria-label="'+L.pause+'">'+I.pause+'</button></div>'
+ +'<div class="lk"><span class="mk">'+MARK+'</span><span class="wm">bello<em>hub</em></span></div>'
+ +'<div class="hl" role="heading" aria-level="1">'+L.head+'</div></div>'
  +'<div class="dock"><div class="apple">'+I.apple+L.apple+'</div></div><div class="hind"></div>';
 }
 
@@ -598,16 +598,11 @@ function build(){
  const fromC={x:cmpR.x-rphR.x,y:(cmpR.y+cmpR.h/2)-(rphR.y+rphR.h/s2/2),s:1/s2};
  T(cmp,[[0,{o:0,x:0,y:0,s:1}],[8.35,{o:0}],[8.6,{o:1}],[10.2,{o:1,x:0,y:0,s:1}],[10.6,{...toR}],[10.42,{o:1}],[10.6,{o:0}],[10.61,{x:0,y:0,s:1}]]);
  const P=p=>p*cw;
- const ps=[[0,.5],[9.0,.5],[9.45,.14],[9.9,.86],[10.15,.5]];
+ const ps=[[0,.5],[9.5,.5],[9.75,.14],[10.0,.86],[10.2,.5]];
  T(q('.cmp .clipA'),ps.map(([t,p],i)=>[t,{x:P(p)},i?IO:EASE]));
  T(q('.cmp .clipA .inner'),ps.map(([t,p],i)=>[t,{x:-P(p)},i?IO:EASE]));
  T(q('.cmp .dv'),[[0,{x:P(.5),sy:0}],[8.4,{x:P(.5),sy:0}],[8.75,{sy:1}],...ps.slice(1).map(([t,p])=>[t,{x:P(p)},IO]),[10.6,{x:P(.5),sy:1}],[10.61,{sy:0}]]);
- // the eye band in the drawing: viewBox y 126..180, sliced to the panel
- const scl=Math.max(cmpR.w/350,cmpR.h/232),off=(232*scl-cmpR.h)/2,b0=126*scl-off,b1=180*scl-off;
- T(q('.cmp .scan'),[[0,{y:b0,o:0}],[8.7,{y:b0,o:0}],[8.75,{o:1}],[9.0,{y:b1},LIN],[9.08,{o:0}],[9.1,{y:b0}]]);
- cmp.querySelectorAll('.bandL').forEach(e=>T(e,[[0,{o:0}],[8.8,{o:0}],[9.05,{o:1},LIN],[10.6,{o:1}],[10.61,{o:0}]]));
- T(q('.cmp .eyechip'),[[0,{o:0,s:.6}],[8.9,{o:0,s:.6}],[9.0,{o:1}],[9.4,{s:1},SOFT],[10.6,{o:1,s:1}],[10.61,{o:0,s:.6}]]);
- cmp.querySelectorAll('.lab,.illtag').forEach(e=>T(e,[[0,{o:0}],[8.6,{o:0}],[8.8,{o:1}]]));
+  cmp.querySelectorAll('.lab,.illtag').forEach(e=>T(e,[[0,{o:0}],[8.6,{o:0}],[8.8,{o:1}],[10.6,{o:1}],[10.61,{o:0}]]));
  T(q('.rph'),[[0,{o:0,...fromC}],[10.35,{o:0,...fromC}],[10.5,{o:1}],[10.6,{x:0,y:0,s:1}],[14.5,{o:1,x:0,y:0,s:1}],[14.7,{o:0}],[14.71,{...fromC}]]);
  // ---------- B5: the follow-up opens her WhatsApp with the text ready ----------
  T(q('.rfu'),[[0,{o:0,y:10}],[10.55,{o:0,y:10}],[10.85,{o:1,y:0}],[14.5,{o:1,y:0}],[14.7,{o:0}],[14.71,{y:10}]]);
@@ -646,7 +641,7 @@ function build(){
 function buildStills(L){
  // build the moving scene once, freeze it at each key moment, then drop it
  const keepRM=rm;rm=false;build();rm=keepRM;
- const keys=[1.8,4.4,7.2,9.3,12.5,14.1],B=[0,2.5,5,7.5,10.5,13,15];
+ const keys=[1.8,4.4,7.2,9.0,12.5,14.1],B=[0,2.5,5,7.5,10.5,13,15];
  const holder=ph.querySelector('.stills'),sc=ph.querySelector('.scene');
  const clones=keys.map(t=>{anims.forEach(a=>a.currentTime=t*1000);
   const src=[sc,...sc.querySelectorAll('*')],c=sc.cloneNode(true),dst=[c,...c.querySelectorAll('*')];
@@ -667,8 +662,8 @@ function buildStills(L){
 
 // ---------- page controller ----------
 const qs=new URLSearchParams(location.search);
-const BEATS=[[0,2.5,1.6],[2.5,5,4.3],[5,7.5,6.9],[7.5,10.5,9.3],[10.5,13,12.3],[13,15,13.9]];
-let playing=!qs.has('paused'),rate=1,theme=qs.get('theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'),ic=qs.has('ic');
+const BEATS=[[0,2.5,1.6],[2.5,5,4.3],[5,7.5,6.9],[7.5,10.5,9.0],[10.5,13,12.3],[13,15,13.9]];
+let playing=!qs.has('paused'),rate=.7,theme=qs.get('theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'),ic=qs.has('ic');
 rtl=qs.has('rtl');rm=qs.has('rm')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);lang=qs.get('lang')==='en'?'en':'pt';
 ph=document.getElementById('ph');
 const fit=document.querySelector('.fit');
@@ -686,7 +681,7 @@ function pressed(id,on){$(id).setAttribute('aria-pressed',on?'true':'false');}
 function ui(){
  $('play').innerHTML=playing?I.pause:I.play;$('play').setAttribute('aria-label',playing?'Pausar':'Tocar');
  const pz=ph.querySelector('.pz');if(pz){pz.innerHTML=playing?I.pause:I.play;pz.setAttribute('aria-label',playing?STR[lang].pause:STR[lang].play);}
- pressed('tg-rm',rm);pressed('tg-ic',ic);pressed('tg-rtl',rtl);pressed('th-l',theme!=='dark');pressed('th-d',theme==='dark');pressed('sp-05',rate===.5);pressed('sp-1',rate===1);pressed('lg-pt',lang==='pt');pressed('lg-en',lang==='en');
+ pressed('tg-rm',rm);pressed('tg-ic',ic);pressed('tg-rtl',rtl);pressed('th-l',theme!=='dark');pressed('th-d',theme==='dark');pressed('sp-05',rate===.5);pressed('sp-07',rate===.7);pressed('sp-1',rate===1);pressed('lg-pt',lang==='pt');pressed('lg-en',lang==='en');
 }
 let dragging=false;
 function tick(){const t=cur();
@@ -706,8 +701,8 @@ $('tg-ic').onclick=()=>{ic=!ic;applyLook();contrast();ui();};
 $('tg-rtl').onclick=()=>{rtl=!rtl;rebuild();ui();};
 $('th-l').onclick=()=>{theme='light';applyLook();contrast();ui();};
 $('th-d').onclick=()=>{theme='dark';applyLook();contrast();ui();};
-$('sp-05').onclick=()=>{rate=.5;anims.forEach(a=>a.updatePlaybackRate?a.updatePlaybackRate(.5):(a.playbackRate=.5));ui();};
-$('sp-1').onclick=()=>{rate=1;anims.forEach(a=>a.updatePlaybackRate?a.updatePlaybackRate(1):(a.playbackRate=1));ui();};
+const speed=r=>{rate=r;anims.forEach(a=>a.updatePlaybackRate?a.updatePlaybackRate(r):(a.playbackRate=r));ui();};
+$('sp-05').onclick=()=>speed(.5);$('sp-07').onclick=()=>speed(.7);$('sp-1').onclick=()=>speed(1);
 $('lg-pt').onclick=()=>{lang='pt';rebuild();ui();};
 $('lg-en').onclick=()=>{lang='en';rebuild();ui();};
 document.querySelectorAll('.beat').forEach((b,i)=>b.onclick=()=>{pause();setT(BEATS[i][2]);});
@@ -736,7 +731,7 @@ function contrast(){
   ['"pelo seu link" (azul da agenda)',t=>cr(hx(t.agI),hx(t.agW)),4.5],
   ['"Assinado · hoje" (verde no cartão)',t=>cr(hx(t.sgT),hx(t.ps)),4.5],
   ['Mensagem pronta (tinta no verde-azulado)',t=>cr(hx(t.ink),hx(t.msW)),4.5],
-  ['Antes, Depois, Olhos escondidos (etiquetas opacas)',t=>cr(hx(t.ink),hx(t.ps)),4.5],
+  ['Antes, Depois (etiquetas opacas)',t=>cr(hx(t.ink),hx(t.ps)),4.5],
   ['Texto da câmera (branco no preto 62% sobre a pele mais clara)',t=>cr([255,255,255],mix(hx('F6EEE8'),[0,0,0],.62)),4.5],
   ['"Ilustração" (branco no preto 55% sobre a pele mais clara)',t=>cr([255,255,255],mix(hx('F6EEE8'),[0,0,0],.55)),4.5]];
  const combos=[['Claro','lt',false],['Escuro','dk',false],['Claro + contraste','lt',true],['Escuro + contraste','dk',true]];
