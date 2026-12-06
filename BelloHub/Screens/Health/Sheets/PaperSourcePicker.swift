@@ -21,6 +21,7 @@ struct PaperSourcePicker: View {
 
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var isImportingFile = false
+    @State private var isPickingPhoto = false
     @State private var isScanning = false
     private let scanner: any DocumentScanning = VisionDocumentScanning.make()
 
@@ -40,6 +41,7 @@ struct PaperSourcePicker: View {
             guard let item else { return }
             Task { await load(item) }
         }
+        .photosPicker(isPresented: $isPickingPhoto, selection: $pickedPhoto, matching: .images)
         .fileImporter(isPresented: $isImportingFile, allowedContentTypes: allowedFileTypes) { onFile($0) }
     }
 
@@ -52,7 +54,7 @@ struct PaperSourcePicker: View {
             .buttonStyle(.belloRow)
             .accessibilityIdentifier("\(identifierPrefix).scanButton")
         }
-        PhotosPicker(selection: $pickedPhoto, matching: .images) {
+        Button { isPickingPhoto = true } label: {
             Tile(icon: .image, title: "paper.photo", detail: "paper.photo.detail")
         }
         .buttonStyle(.belloRow)
@@ -64,18 +66,11 @@ struct PaperSourcePicker: View {
         .accessibilityIdentifier("\(identifierPrefix).addFileButton")
     }
 
-    /// One tile: its icon, what it does and where from. Its own view, so the photo picker's label can build it.
+    /// One tile: its icon, what it does and where from.
     struct Tile: View {
         let icon: Icon
         let title: LocalizedStringKey
         let detail: LocalizedStringKey
-
-        /// The photo picker builds its label outside the main actor; the tile only keeps three values.
-        nonisolated init(icon: Icon, title: LocalizedStringKey, detail: LocalizedStringKey) {
-            self.icon = icon
-            self.title = title
-            self.detail = detail
-        }
 
         var body: some View {
             VStack(alignment: .leading, spacing: Spacing.xs) {

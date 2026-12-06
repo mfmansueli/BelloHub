@@ -204,7 +204,7 @@
    "First, the paper",
    "First, the paper",
    "First, the paper",
-   "First, the paper"
+   "First، the paper"
   ],
   [
    "paper.scan",
@@ -380,7 +380,7 @@
    "An exam, a report or a prescription the client brought or sent on WhatsApp.",
    "An exam, a report or a prescription the client brought or sent on WhatsApp.",
    "An exam, a report or a prescription the client brought or sent on WhatsApp.",
-   "An exam, a report or a prescription the client brought or sent on WhatsApp."
+   "An exam، a report or a prescription the client brought or sent on WhatsApp."
   ],
   [
    "clientFile.document",
@@ -508,7 +508,7 @@
    "Blood test, November",
    "Blood test, November",
    "Blood test, November",
-   "Blood test, November"
+   "Blood test، November"
   ],
   [
    "clientFile.date",
@@ -556,7 +556,7 @@
    "Delete this file? It leaves the client's record.",
    "Delete this file? It leaves the client's record.",
    "Delete this file? It leaves the client's record.",
-   "Delete this file? It leaves the client's record."
+   "Delete this file؟ It leaves the client's record."
   ],
   [
    "clientRecord.documents.waitingAll",
@@ -721,18 +721,18 @@
   [
    "clientRecord.documents.add.part.phone",
    "Add document sheet: heading of the choices the client does on her phone.",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone",
-   "The client does it on her phone"
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone",
+   "The client does it on their phone"
   ],
   [
    "clientRecord.documents.add.part.here",
@@ -764,7 +764,7 @@
    "Questions, photos and files by link",
    "Questions, photos and files by link",
    "Questions, photos and files by link",
-   "Questions, photos and files by link"
+   "Questions، photos and files by link"
   ],
   [
    "clientRecord.documents.askSignature",
@@ -796,7 +796,7 @@
    "One of your consents, signed by link",
    "One of your consents, signed by link",
    "One of your consents, signed by link",
-   "One of your consents, signed by link"
+   "One of your consents، signed by link"
   ],
   [
    "clientRecord.documents.signedPaper",
@@ -833,18 +833,18 @@
   [
    "clientRecord.documents.add.file.detail",
    "Add document sheet: line under File.",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought",
-   "An exam, a report or a prescription she brought"
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam, a report or a prescription the client brought",
+   "An exam، a report or a prescription the client brought"
   ],
   [
    "clientRecord.documents.patchTest",
@@ -876,7 +876,7 @@
    "Product, where and the result",
    "Product, where and the result",
    "Product, where and the result",
-   "Product, where and the result"
+   "Product، where and the result"
   ],
   [
    "exportRecord.doc.signedBy",
@@ -1038,8 +1038,7 @@
     "other": "%lld photos"
    },
    {
-    "one": "%lld photo",
-    "other": "%lld photos"
+    "*": "%lld photos"
    }
   ],
   [
@@ -1090,8 +1089,7 @@
     "other": "%lld files"
    },
    {
-    "one": "%lld file",
-    "other": "%lld files"
+    "*": "%lld files"
    }
   ]
  ]

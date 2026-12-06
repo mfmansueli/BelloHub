@@ -30,12 +30,6 @@ struct RecordPhotoTile: View {
         case number(Int)
     }
 
-    /// The kind and what tells it apart, then "From the client" when she sent it.
-    private var spokenLabel: Text {
-        guard photo.fromClient else { return label }
-        return label + Text(verbatim: ", ") + Text("clientRecord.documents.fromClient")
-    }
-
     private var isPicked: Bool {
         if case .number = pick { true } else { false }
     }
@@ -70,7 +64,8 @@ struct RecordPhotoTile: View {
         .buttonStyle(.belloRow)
         .contentShape(.contextMenuPreview, shape)
         .photoKindMenu(photo, onChange: onChangeKind)
-        .accessibilityLabel(spokenLabel)
+        .accessibilityLabel(label)
+        .accessibilityValue(photo.fromClient ? Text("clientRecord.documents.fromClient") : Text(verbatim: ""))
         .accessibilityAddTraits(isPicked ? .isSelected : [])
         .accessibilityHint(hint ?? Text(verbatim: ""))
         .accessibilityIdentifier(identifier)

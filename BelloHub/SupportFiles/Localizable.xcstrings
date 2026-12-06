@@ -71624,7 +71624,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file؟ It leaves the client's record."
           }
         },
         "de" : {
@@ -72344,7 +72344,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Blood test, November"
+            "value" : "Blood test، November"
           }
         },
         "de" : {
@@ -72434,7 +72434,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "An exam، a report or a prescription the client brought or sent on WhatsApp."
           }
         },
         "de" : {
@@ -87500,7 +87500,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "One of your consents, signed by link"
+            "value" : "One of your consents، signed by link"
           }
         },
         "de" : {
@@ -87680,85 +87680,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam، a report or a prescription the client brought"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription she brought"
+            "value" : "An exam, a report or a prescription the client brought"
           }
         }
       }
@@ -87860,7 +87860,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions, photos and files by link"
+            "value" : "Questions، photos and files by link"
           }
         },
         "de" : {
@@ -88040,85 +88040,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on her phone"
+            "value" : "The client does it on their phone"
           }
         }
       }
@@ -88220,7 +88220,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product، where and the result"
           }
         },
         "de" : {
@@ -98030,13 +98030,37 @@
         "ar" : {
           "variations" : {
             "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld files"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld files"
+                }
+              },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld file"
+                  "value" : "%lld files"
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld files"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld files"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld files"
@@ -98294,13 +98318,37 @@
         "ar" : {
           "variations" : {
             "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld photos"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld photos"
+                }
+              },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld photo"
+                  "value" : "%lld photos"
                 }
               },
               "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld photos"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld photos"
+                }
+              },
+              "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
                   "value" : "%lld photos"
@@ -249758,7 +249806,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "First، the paper"
           }
         },
         "de" : {

@@ -10,8 +10,9 @@ import SwiftUI
 /// from the sheet's title, on the iPhone with no AI, and she only checks it. Then what it is, the name, signed (on,
 /// with today's date, as it starts) and the visit; the note waits under "More". Editing an existing record also offers
 /// to delete it, under "More" too. A scan of one page is kept as a photo, several as a PDF (CLI-15). Close asks before
-/// throwing changes away. Sealed in the vault when she saves; the paper itself stays with her. The sheet has its own stack with the bar hidden (the header is `SheetHeader`), so the Visit
-/// row can push the client's visits (D108); the pushed list shows its own bar with Back.
+/// throwing changes away. Sealed in the vault when she saves; the paper itself stays with her. The sheet has its own
+/// stack with the bar hidden (the header is `SheetHeader`), so the Visit row can push the client's visits (D108); the
+/// pushed list shows its own bar with Back.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
     @State private var confirmsDiscard = false
