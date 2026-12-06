@@ -34,9 +34,16 @@ final class FormImportUITests: XCTestCase {
         XCTAssertEqual(saved.label, "health v2")
     }
 
+    /// Through the Forms screen's own door, so the hook F2 left is proven too.
     @MainActor
     func testFormOfQuestionsWithAppleIntelligence() {
-        let app = launch(fixture: "sample", extra: ["-uiFormModel", "scripted", "-uiPlan", "active"])
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "onboarded", "-uiHome", "-uiPlan", "active",
+            "-uiFormModel", "scripted", "-uiFormImport", "sample"
+        ])
+        app.openSettingsRow("more.formsRow")
+        XCTAssertTrue(app.element("forms.scroll").waitToExist(timeout: 10), "Forms did not open")
+        app.tapButton("forms.new.ownForm")
         app.tapButton("formImport.source.scan")
         app.tapButton("formImport.kind.questions")
         app.tapButton("formImport.continueButton")
@@ -52,9 +59,7 @@ final class FormImportUITests: XCTestCase {
         app.tapButton("formImport.question.save")
 
         app.tapButton("formImport.review.saveButton")
-        let saved = app.staticTexts["formImportRoute.saved"]
-        XCTAssertTrue(saved.waitToExist(timeout: 10), "the sheet did not close after saving")
-        XCTAssertTrue(saved.label.hasPrefix("form "), "saved \(saved.label)")
+        XCTAssertTrue(app.element("formPage.scroll").waitToExist(timeout: 10), "the new form's page did not open")
     }
 
     @MainActor

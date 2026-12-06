@@ -17,18 +17,18 @@ struct IntelligenceButtonSnapshotTests {
         await ComponentSnapshot("IntelligenceButton")
             .state("with Apple Intelligence") { context in
                 IntelligenceButton(
-                    title: Text(verbatim: context.string("formImport.door.title")), showsIntelligence: true,
+                    title: Text(verbatim: context.string("formsStart.ownForm")), showsIntelligence: true,
                     identifier: "snapshot.intelligence"
                 ) {}
             }
             .state("without Apple Intelligence") { context in
                 IntelligenceButton(
-                    title: Text(verbatim: context.string("formImport.door.title")), showsIntelligence: false
+                    title: Text(verbatim: context.string("formsStart.ownForm")), showsIntelligence: false
                 ) {}
             }
             .state("with Apple Intelligence, Reduce Motion") { context in
                 IntelligenceButton(
-                    title: Text(verbatim: context.string("formImport.door.title")), showsIntelligence: true
+                    title: Text(verbatim: context.string("formsStart.ownForm")), showsIntelligence: true
                 ) {}
                 .environment(\.isMotionDisabled, true)
             }

@@ -103,7 +103,8 @@ struct FormsLibraryContentView: View {
             isFirst: isFirst, needsPro: !viewModel.access.canCreate,
             onBlank: { viewModel.host.create() },
             onTemplate: { viewModel.host.preview(viewModel.templates) },
-            onOwnForm: viewModel.host.importOwnForm
+            onOwnForm: viewModel.host.importOwnForm,
+            showsIntelligence: AppleIntelligenceFormDraftModel.make().availability(for: locale).showsIntelligence
         )
     }
 
