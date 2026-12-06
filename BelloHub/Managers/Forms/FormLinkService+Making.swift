@@ -28,7 +28,7 @@ extension FormLinkService {
             guard let current = HealthFormTemplateRules.current(of: templates) else { throw .noHealthForm }
             return Draft(
                 target: .health(version: current.version), title: "", details: nil,
-                questionCount: current.questionKeys.count
+                questionCount: current.allQuestionKeys.count
             )
         case .custom(let formID, let version):
             guard let forms else { throw .formUnavailable }

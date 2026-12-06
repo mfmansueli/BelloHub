@@ -15,7 +15,7 @@ enum FormSendChoices {
         var choices: [FormSendChoice] = []
         if let health {
             choices.append(FormSendChoice(
-                target: .health(version: health.version), title: nil, questionCount: health.questionKeys.count,
+                target: .health(version: health.version), title: nil, questionCount: health.allQuestionKeys.count,
                 needsPro: false
             ))
         }

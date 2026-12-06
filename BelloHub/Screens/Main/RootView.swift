@@ -351,7 +351,7 @@ extension RootView {
     private var app: some View {
         #if DEBUG
         if let route = LaunchOptions.current.route {
-            if route == "appointments" { AppointmentDebugRoute() } else { HealthDebugRoute(route: route) }
+            DebugRouteView(route: route)
         } else {
             mainView
         }
