@@ -47,6 +47,7 @@ struct ConsentTextTests {
 
         let old = makeSkinForm()
         var object = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(old)) as? [String: Any])
+        #expect(object["kind"] == nil && object["consent"] == nil, "a form of questions is stored as before D188")
         object.removeValue(forKey: "kind")
         object.removeValue(forKey: "consent")
         let oldData = try JSONSerialization.data(withJSONObject: object)
