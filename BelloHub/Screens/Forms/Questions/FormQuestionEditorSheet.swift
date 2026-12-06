@@ -17,6 +17,8 @@ struct FormQuestionEditorSheet: View {
     let onSave: (CustomFormQuestion) -> Void
     /// Nil for a new question.
     let onDelete: (() -> Void)?
+    /// "Next question" (D188, B4): keeps this one and opens a new blank one; nil when the form has no room.
+    let onNext: ((CustomFormQuestion) -> Void)?
 
     @State private var question: CustomFormQuestion
     @State private var showsIssue = false
@@ -29,9 +31,10 @@ struct FormQuestionEditorSheet: View {
     init(
         edit: FormBuilderViewModel.QuestionEdit, scoresPoints: Bool, indicators: [FormIndicator],
         onChange: @escaping (CustomFormQuestion) -> Void, onSave: @escaping (CustomFormQuestion) -> Void,
-        onDelete: (() -> Void)?
+        onDelete: (() -> Void)?, onNext: ((CustomFormQuestion) -> Void)? = nil
     ) {
         number = edit.number
+        self.onNext = onNext
         self.scoresPoints = scoresPoints
         self.indicators = indicators
         self.onChange = onChange
@@ -61,6 +64,22 @@ struct FormQuestionEditorSheet: View {
                     required
                 }
                 answers
+                Section {
+                    FormQuestionClientPreview(question: question)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                } header: {
+                    FieldHeader("formQuestion.preview.title")
+                        .textCase(nil)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: Spacing.sm, trailing: 0))
+                }
+                if onNext != nil {
+                    Section {
+                        nextButton
+                            .listRowBackground(Color.clear)
+                            .listRowInsets(EdgeInsets())
+                    }
+                }
                 if onDelete != nil {
                     Section {
                         deleteButton
@@ -278,5 +297,27 @@ struct FormQuestionEditorSheet: View {
         }
         onSave(CustomFormRules.cleaned(question))
         dismiss()
+    }
+}
+
+// MARK: - Next question
+
+extension FormQuestionEditorSheet {
+    /// Keeps this question and opens the next one blank, so she writes them all in a row.
+    var nextButton: some View {
+        Button(action: next) {
+            Label { Text("formQuestion.next") } icon: { Image(icon: .arrowForward) }
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("formQuestion.next")
+    }
+
+    /// The same check as Save; the builder then opens the next question in this sheet's place.
+    func next() {
+        guard CustomFormRules.issue(of: question) == nil else {
+            showsIssue = true
+            return
+        }
+        onNext?(CustomFormRules.cleaned(question))
     }
 }

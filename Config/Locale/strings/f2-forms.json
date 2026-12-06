@@ -1,0 +1,1176 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "forms.new.title",
+   "Forms screen: title of the card at the top that starts a new form (D188).",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form",
+   "New form"
+  ],
+  [
+   "forms.new.message",
+   "Forms screen: line under 'New form'.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client.",
+   "Build it once and send it to any client."
+  ],
+  [
+   "forms.new.first.title",
+   "Forms screen with no form yet: title of the invitation card.",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form",
+   "Your first form"
+  ],
+  [
+   "forms.new.first.message",
+   "Forms screen with no form yet: what a form is for, under the title.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record.",
+   "Your client answers on her phone before the visit. The answers land in her record."
+  ],
+  [
+   "forms.new.blank",
+   "Forms screen and Send form: button that starts an empty form.",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank",
+   "Blank"
+  ],
+  [
+   "forms.new.template",
+   "Forms screen and Send form: button that opens the ready-made templates.",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template",
+   "From a template"
+  ],
+  [
+   "forms.new.ownForm",
+   "Forms screen: full-width button to bring the form she already uses (photo, PDF or Word). The copywriter decides the word: in pt-BR 'ficha' already means the client record.",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form",
+   "From your own form"
+  ],
+  [
+   "forms.row.consent",
+   "Forms screen: small tag on a form that is a consent signed by link.",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent",
+   "Consent"
+  ],
+  [
+   "forms.row.send",
+   "Forms screen: VoiceOver label of the send icon on each form's row.",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send",
+   "Send"
+  ],
+  [
+   "forms.template.seeAndUse",
+   "Forms screen: tag at the end of a template card; opens the whole template.",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use",
+   "See and use"
+  ],
+  [
+   "formImport.soon.title",
+   "Sheet behind 'From your own form' until the import ships: title.",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use",
+   "Bring the form you already use"
+  ],
+  [
+   "formImport.soon.message",
+   "Sheet behind 'From your own form' until the import ships: message.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
+   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+  ],
+  [
+   "formTemplate.list.title",
+   "Title of the sheet that lists the templates of her profession.",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates",
+   "Templates"
+  ],
+  [
+   "formTemplate.title",
+   "Title of the sheet that shows one template before she uses it.",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template",
+   "Template"
+  ],
+  [
+   "formTemplate.minutes",
+   "Template sheet: how long the client takes. %lld is minutes.",
+   {
+    "one": "about %lld minute for the client",
+    "other": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   },
+   {
+    "*": "about %lld minutes for the client"
+   }
+  ],
+  [
+   "formTemplate.copyNote",
+   "Template sheet: line under the questions.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change.",
+   "You edit a copy. The template doesn't change."
+  ],
+  [
+   "formTemplate.use",
+   "Template sheet: main button that copies the template into the builder.",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template",
+   "Use this template"
+  ],
+  [
+   "formBuilder.add.title",
+   "Builder of an empty form: heading over the three things she can ask for.",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?",
+   "What do you want to ask?"
+  ],
+  [
+   "formBuilder.add.footer",
+   "Builder of an empty form: line under the three tiles.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later.",
+   "Start with the first one. You can change the order later."
+  ],
+  [
+   "formBuilder.add.question",
+   "Builder: tile and Add menu item for a question.",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question",
+   "Question"
+  ],
+  [
+   "formBuilder.add.question.detail",
+   "Builder: line under the Question tile.",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number",
+   "Text, choice, yes or no, number"
+  ],
+  [
+   "formBuilder.add.photos",
+   "Builder: tile and Add menu item for a photo request; also the title of the photo request sheet.",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos",
+   "Photos"
+  ],
+  [
+   "formBuilder.add.photos.detail",
+   "Builder: line under the Photos tile.",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them",
+   "Your client takes or picks them"
+  ],
+  [
+   "formBuilder.add.files",
+   "Builder: tile and Add menu item for a file request; also the title of the file request sheet.",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files"
+  ],
+  [
+   "formBuilder.add.files.detail",
+   "Builder: line under the Files tile.",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions",
+   "Exams, reports, prescriptions"
+  ],
+  [
+   "formBuilder.add",
+   "Builder: button under the list that opens Question, Photos, Files.",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add",
+   "Add"
+  ],
+  [
+   "formBuilder.items.count",
+   "Builder: section title over the list of questions, photo and file requests. %lld is how many.",
+   {
+    "one": "%lld item",
+    "other": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   },
+   {
+    "*": "%lld items"
+   }
+  ],
+  [
+   "formQuestion.preview.title",
+   "Question editor: heading over the small preview of the question as the client sees it.",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it",
+   "How your client sees it"
+  ],
+  [
+   "formQuestion.next",
+   "Question editor: button that keeps this question and opens the next one blank.",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question",
+   "Next question"
+  ],
+  [
+   "formRequest.photos.field",
+   "Photo request sheet: VoiceOver name of the title field (what to photograph).",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph"
+  ],
+  [
+   "formRequest.photos.prompt",
+   "Photo request sheet: placeholder of the title field.",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph",
+   "What to photograph"
+  ],
+  [
+   "formRequest.files.field",
+   "File request sheet: VoiceOver name of the title field.",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for"
+  ],
+  [
+   "formRequest.files.prompt",
+   "File request sheet: placeholder of the title field.",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for",
+   "What file to ask for"
+  ],
+  [
+   "formRequest.suggestions",
+   "Photo or file request sheet: heading over the suggestion chips of her profession.",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions",
+   "Suggestions"
+  ],
+  [
+   "formRequest.purpose",
+   "Photo request sheet: heading over Before / Progress / After.",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for",
+   "What they're for"
+  ],
+  [
+   "formRequest.photos.count",
+   "Photo request sheet: stepper row title.",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos",
+   "How many photos"
+  ],
+  [
+   "formRequest.files.count",
+   "File request sheet: stepper row title.",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files",
+   "How many files"
+  ],
+  [
+   "formRequest.tips",
+   "Photo request sheet: switch that shows photo tips to the client.",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips",
+   "Show photo tips"
+  ],
+  [
+   "formRequest.tips.detail",
+   "Photo request sheet: line under 'Show photo tips'.",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area",
+   "Daylight, no filter, the whole area"
+  ],
+  [
+   "formRequest.delete",
+   "Photo or file request sheet: button that deletes the request.",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request",
+   "Delete request"
+  ],
+  [
+   "formRequest.delete.confirm",
+   "Photo or file request sheet: confirmation of the delete.",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?",
+   "Delete this request?"
+  ],
+  [
+   "formRequest.done",
+   "Photo or file request sheet: confirm button in the bar.",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done",
+   "Done"
+  ],
+  [
+   "formRequest.photos.landing.before",
+   "Photo request sheet, footer: where Before photos land.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+  ],
+  [
+   "formRequest.photos.landing.progress",
+   "Photo request sheet, footer: where Progress photos land.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+  ],
+  [
+   "formRequest.photos.landing.after",
+   "Photo request sheet, footer: where After photos land.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
+   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+  ],
+  [
+   "formRequest.files.landing",
+   "File request sheet, footer: what the page takes and where files land.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
+   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+  ],
+  [
+   "formRequest.photoCount",
+   "Line under a photo request. %lld is how many photos.",
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   },
+   {
+    "*": "%lld photos"
+   }
+  ],
+  [
+   "formRequest.fileCount",
+   "Line under a file request. %lld is the most files the client can send.",
+   {
+    "one": "up to %lld file",
+    "other": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   },
+   {
+    "*": "up to %lld files"
+   }
+  ],
+  [
+   "formSend.recent",
+   "Send form: heading over the forms she sent most recently.",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last",
+   "Used last"
+  ],
+  [
+   "formSend.all",
+   "Send form: heading over the rest of her forms.",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All",
+   "All"
+  ],
+  [
+   "formSend.createNow",
+   "Send form: heading over Blank and From a template at the end.",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now",
+   "Or create one now"
+  ],
+  [
+   "formTest.strip",
+   "Test of a form: lilac strip on top of every step.",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved",
+   "Test · nothing is sent or saved"
+  ],
+  [
+   "formTest.message.title",
+   "Test of a form: heading over the message the client receives with the link.",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets",
+   "The message your client gets"
+  ],
+  [
+   "formTest.message.client",
+   "Test of a form: sample first name of a client in the preview message. A common woman's first name in the market.",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana",
+   "Ana"
+  ],
+  [
+   "formTest.intro.sealed",
+   "Test of a form, start page: %@ is the professional's first name.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them.",
+   "Your answers are sealed on this device before they leave. Only %@ can read them."
+  ],
+  [
+   "formTest.request.tips",
+   "Test of a form, photo step: tip shown when 'Show photo tips' is on.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area.",
+   "Tip: near a window, no filter, showing the whole area."
+  ],
+  [
+   "formTest.request.take",
+   "Test of a form, photo step: the place to take or pick one photo.",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose",
+   "Take or choose"
+  ],
+  [
+   "formTest.request.addFile",
+   "Test of a form, file step: button to add a file (does nothing in the test).",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file",
+   "Add file"
+  ],
+  [
+   "formTest.request.fileTypes",
+   "Test of a form, file step: what the page accepts.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each.",
+   "PDF or photo, up to 10 MB each."
+  ],
+  [
+   "formTest.request.nothingSent",
+   "Test of a form, photo or file step: line saying the test takes and sends nothing.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent.",
+   "In a test, nothing is taken or sent."
+  ],
+  [
+   "formTest.landing.title",
+   "End of a form's test: heading over where the photos and files would land.",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go",
+   "Where photos and files would go"
+  ],
+  [
+   "formTest.landing.photos",
+   "End of a form's test: %1$lld is how many photos, %2$@ is Before, Progress or After.",
+   {
+    "one": "%1$lld photo would go into %2$@",
+    "other": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   },
+   {
+    "*": "%1$lld photos would go into %2$@"
+   }
+  ],
+  [
+   "formTest.landing.files",
+   "End of a form's test: %lld is the most files.",
+   {
+    "one": "Up to %lld file would go into Documents",
+    "other": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   },
+   {
+    "*": "Up to %lld files would go into Documents"
+   }
+  ]
+ ]
+}

@@ -1,0 +1,78 @@
+//
+//  FormsNewCard.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// "New form" at the top of Forms (D188, A1; canvas formularios-refino item 1): the easiest way in, always in sight
+/// instead of a small + in the corner. Two doors side by side, Blank and From a template, and under them, full width,
+/// her own form (a photo, a PDF or a Word file she already uses). The first time, the same card invites her: what a
+/// form is for and where its answers land. Without Pro the doors say so and open the Pro sheet (D121), never a dead
+/// button. The own-form door is the place of the import (F5), which brings its own button.
+struct FormsNewCard: View {
+    /// She has no form yet: the card is the invitation.
+    let isFirst: Bool
+    let needsPro: Bool
+    let onBlank: () -> Void
+    let onTemplate: () -> Void
+    let onOwnForm: () -> Void
+
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.md) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(isFirst ? LocalizedStringKey("forms.new.first.title") : "forms.new.title")
+                    .font(Typography.title)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                Text(isFirst ? LocalizedStringKey("forms.new.first.message") : "forms.new.message")
+                    .font(Typography.meta)
+                    .foregroundStyle(Palette.ink2)
+                if needsPro { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true, icon: .lock) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            doors
+            door(
+                "forms.new.ownForm", icon: .sparkle, identifier: "forms.new.ownForm", action: onOwnForm
+            )
+        }
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard(cornerRadius: Radius.card)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("forms.new")
+    }
+
+    /// Side by side; one under the other at the accessibility sizes, where two would cut their words.
+    @ViewBuilder
+    private var doors: some View {
+        let blank = door("forms.new.blank", icon: .plus, identifier: "forms.new.blank", action: onBlank)
+        let template = door(
+            "forms.new.template", icon: .document, identifier: "forms.new.template", action: onTemplate
+        )
+        if dynamicTypeSize.isAccessibilitySize {
+            VStack(spacing: Spacing.sm) {
+                blank
+                template
+            }
+        } else {
+            HStack(spacing: Spacing.sm) {
+                blank
+                template
+            }
+        }
+    }
+
+    private func door(
+        _ title: LocalizedStringKey, icon: Icon, identifier: String, action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            Label { Text(title) } icon: { Image(icon: icon) }
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier(identifier)
+    }
+}

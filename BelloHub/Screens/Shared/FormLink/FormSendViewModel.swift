@@ -66,8 +66,9 @@ final class FormSendViewModel {
     private(set) var showsOnlySelected: Bool
     /// Her own form needs Pro to send (D121): the Pro sheet.
     var showsPro = false
-    /// "Create new form" (Pro): the builder, which comes back with the new form chosen.
-    var showsCreate = false
+    /// "Or create one now" (Pro): Blank or From a template, then the builder, which comes back with the new form
+    /// chosen.
+    var creating: FormSendCreateStart?
     /// The answer she opened from the status.
     var answer: FormLinkAnswer?
     /// "Link copied", for the toast and VoiceOver.
@@ -338,7 +339,8 @@ final class FormSendViewModel {
         let health = await links.currentHealthTemplate(professions: professions, localization: localization)
         choices = FormSendChoices.make(
             health: health, forms: forms?.forms ?? [],
-            access: forms?.currentAccess ?? FormsAccess(hasPro: false), newFormID: newFormID
+            access: forms?.currentAccess ?? FormsAccess(hasPro: false), newFormID: newFormID,
+            lastSent: FormSendChoices.lastSent(links.links)
         )
         let wanted = preferredID ?? unofferedID
         selectedID = FormSendChoices.preselected(in: choices, preferredID: wanted)?.id

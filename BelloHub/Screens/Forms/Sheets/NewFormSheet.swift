@@ -5,10 +5,12 @@
 
 import SwiftUI
 
-/// "Create form" (FORMS-A): Blank first, then the templates of her professions. Picking one closes the sheet and the
+/// "Create form" (FORMS-A): Blank first (unless the door she used was "From a template"), then the templates of her
+/// professions. Picking one closes the sheet and the
 /// builder opens with the draft; nothing is stored until she saves there.
 struct NewFormSheet: View {
     let templates: [FormTemplate]
+    var offersBlank = true
     /// Nil is Blank.
     let onPick: (FormTemplate?) -> Void
     @Environment(\.dismiss) private var dismiss
@@ -17,16 +19,7 @@ struct NewFormSheet: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
-                ListCard {
-                    Button { onPick(nil) } label: {
-                        SettingsRow(
-                            icon: .plus, area: .forms, title: Text("formsNew.blank"),
-                            subtitle: Text("formsNew.blank.hint"), showsChevron: true
-                        )
-                    }
-                    .buttonStyle(.belloRow)
-                    .accessibilityIdentifier("formsNew.blank")
-                }
+                if offersBlank { blank }
                 if !templates.isEmpty {
                     SettingsSection(title: "forms.section.templates") {
                         ListCard {
@@ -61,6 +54,19 @@ struct NewFormSheet: View {
         .background(Palette.bg)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+    }
+
+    private var blank: some View {
+        ListCard {
+            Button { onPick(nil) } label: {
+                SettingsRow(
+                    icon: .plus, area: .forms, title: Text("formsNew.blank"),
+                    subtitle: Text("formsNew.blank.hint"), showsChevron: true
+                )
+            }
+            .buttonStyle(.belloRow)
+            .accessibilityIdentifier("formsNew.blank")
+        }
     }
 
     private func summary(_ template: FormTemplate) -> String {

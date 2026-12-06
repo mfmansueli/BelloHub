@@ -9,24 +9,57 @@ import Foundation
 enum FormSendChoices {
     /// The form she just made first, then the health form (when she has one published), then her own forms in the
     /// library's order. A form with no questions cannot be sent and an archived one is not offered.
+    /// `lastSent` (`lastSent(_:)`) marks when each was last sent, for "Used last".
     static func make(
-        health: HealthFormTemplate?, forms: [CustomForm], access: FormsAccess, newFormID: UUID? = nil
+        health: HealthFormTemplate?, forms: [CustomForm], access: FormsAccess, newFormID: UUID? = nil,
+        lastSent: [String: Date] = [:]
     ) -> [FormSendChoice] {
         var choices: [FormSendChoice] = []
         if let health {
+            let target = FormLinkTarget.health(version: health.version)
             choices.append(FormSendChoice(
-                target: .health(version: health.version), title: nil, questionCount: health.questionKeys.count,
-                needsPro: false
+                target: target, title: nil, questionCount: health.questionKeys.count, needsPro: false,
+                lastSentAt: lastSent[FormSendChoice.id(of: target)]
             ))
         }
         for form in forms where !form.questions.isEmpty && !form.isArchived {
             let target = FormLinkTarget(form)
             choices.append(FormSendChoice(
                 target: target, title: form.title, questionCount: form.questions.count,
-                needsPro: FormLinkRules.needsPro(target, access: access), isNew: form.formID == newFormID
+                needsPro: FormLinkRules.needsPro(target, access: access), isNew: form.formID == newFormID,
+                lastSentAt: lastSent[FormSendChoice.id(of: target)]
             ))
         }
         return choices.filter(\.isNew) + choices.filter { !$0.isNew }
+    }
+
+    // MARK: - Used last (D188, A4)
+
+    /// How many forms "Used last" shows at most.
+    static let recentLimit = 3
+
+    /// When she last sent each form to anyone: its newest link that the server confirmed, keyed by choice id.
+    static func lastSent(_ links: [FormLink]) -> [String: Date] {
+        var latest: [String: Date] = [:]
+        for link in links where !link.isPending {
+            let id = FormSendChoice.id(of: link.target)
+            latest[id] = max(latest[id] ?? .distantPast, link.createdAt)
+        }
+        return latest
+    }
+
+    /// "Used last": the forms she sent most recently, the latest first, at most three. The one she just made is not
+    /// among them: it is already first with "New".
+    static func recent(_ choices: [FormSendChoice]) -> [FormSendChoice] {
+        let sent = choices.filter { !$0.isNew && $0.lastSentAt != nil }
+        let ordered = sent.sorted { ($0.lastSentAt ?? .distantPast, $1.id) > ($1.lastSentAt ?? .distantPast, $0.id) }
+        return Array(ordered.prefix(recentLimit))
+    }
+
+    /// "All": every other form, in the list's own order.
+    static func others(_ choices: [FormSendChoice]) -> [FormSendChoice] {
+        let recentIDs = Set(recent(choices).map(\.id))
+        return choices.filter { !recentIDs.contains($0.id) }
     }
 
     /// The form she just made ("Create new form" comes back with it chosen) or the one she had chosen: nil when it is

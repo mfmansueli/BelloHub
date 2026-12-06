@@ -18,11 +18,15 @@ struct FormSendContentView<NewForm: View>: View {
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
 
     private let offersNewForm: Bool
-    private let newForm: (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+    private let newForm: (
+        _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+    ) -> NewForm
 
     init(
         viewModel: FormSendViewModel, offersNewForm: Bool,
-        newForm: @escaping (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+        newForm: @escaping (
+            _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+        ) -> NewForm
     ) {
         _viewModel = State(initialValue: viewModel)
         self.offersNewForm = offersNewForm
@@ -56,9 +60,9 @@ struct FormSendContentView<NewForm: View>: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .belloSheet(isPresented: $viewModel.showsPro) { FormsProSheet() }
-        .belloSheet(isPresented: $viewModel.showsCreate) {
-            newForm(viewModel.client?.name) { saved in
-                viewModel.showsCreate = false
+        .belloSheet(item: $viewModel.creating) { start in
+            newForm(viewModel.client?.name, start) { saved in
+                viewModel.creating = nil
                 viewModel.formCreated(saved)
             }
         }
@@ -130,7 +134,9 @@ struct FormSendContentView<NewForm: View>: View {
             StaggeredStack(spacing: 0) {
                 FormSendTargetCard(viewModel: viewModel)
                     .padding(.top, Spacing.sm)
-                if !viewModel.showsOnlySelected || viewModel.selected == nil { SectionHeader(title: "formSend.form") }
+                if (!viewModel.showsOnlySelected || viewModel.selected == nil) && viewModel.recentChoices.isEmpty {
+                    SectionHeader(title: "formSend.form")
+                }
                 formsNotice
                 FormSendFormList(viewModel: viewModel, offersNewForm: offersNewForm && viewModel.canCreateForms)
                     .disabled(viewModel.isWorking)

@@ -14,7 +14,9 @@ struct FormSendSheet<NewForm: View>: View {
     let clientID: UUID?
     var linkID: UUID?
     var formID: UUID?
-    let newForm: (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+    let newForm: (
+        _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+    ) -> NewForm
 
     @Environment(FormLinkService.self) private var links
     @Environment(VaultService.self) private var vault
@@ -26,7 +28,9 @@ struct FormSendSheet<NewForm: View>: View {
     /// `clientID` nil asks who it is for first; `formID` opens with that form chosen; `linkID` opens on that link.
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil,
-        @ViewBuilder newForm: @escaping (_ clientName: String?, _ onSaved: @escaping (CustomForm) -> Void) -> NewForm
+        @ViewBuilder newForm: @escaping (
+            _ clientName: String?, _ start: FormSendCreateStart, _ onSaved: @escaping (CustomForm) -> Void
+        ) -> NewForm
     ) {
         self.clientID = clientID
         self.linkID = linkID
@@ -59,6 +63,6 @@ extension FormSendSheet {
 extension FormSendSheet where NewForm == EmptyView {
     /// Without a builder: "Create new form" is not offered.
     init(clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil) {
-        self.init(clientID: clientID, linkID: linkID, formID: formID) { _, _ in EmptyView() }
+        self.init(clientID: clientID, linkID: linkID, formID: formID) { _, _, _ in EmptyView() }
     }
 }

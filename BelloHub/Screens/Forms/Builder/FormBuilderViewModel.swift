@@ -56,6 +56,8 @@ final class FormBuilderViewModel {
     var showsOrder = false
     var showsTest = false
     var showsPro = false
+    /// The suggestions of her professions for photo and file requests, read by the screen once it opens.
+    var requestSuggestions = FormRequestSuggestions()
 
     /// What is open in an editor right now, so a relaunch opens it again as she left it.
     @ObservationIgnored var openQuestion: CustomFormDraft.OpenQuestion?
@@ -132,10 +134,15 @@ final class FormBuilderViewModel {
     var canReorder: Bool { draft.questions.count > 1 && !isReadOnly }
     /// The form as a client would get it, for Test.
     var testedForm: CustomForm { CustomFormRules.cleaned(draft) }
-    /// A form with no question is not ready: the builder says what is missing and offers it.
+    /// A form with no question yet: the builder offers the three things she can ask for, with no warning (D188, B1).
     var needsFirstQuestion: Bool { draft.questions.isEmpty && !isReadOnly }
+    /// "At least one question", only after she tried to save a form with none (D188, B5).
+    var showsEmptyWarning: Bool {
+        FormBuilderRules.showsEmptyWarning(questionCount: draft.questions.count, triedToFinish: showsIssues)
+    }
     var canTest: Bool { !draft.questions.isEmpty }
-    var canSave: Bool { !draft.questions.isEmpty }
+    /// Save is always at hand: on an empty form it says what is missing instead of being a dead button.
+    var canSave: Bool { true }
 
     /// The unreachable ranges always show (they come from points she changes elsewhere); the rest only after Save.
     var issues: [FormIssue] {

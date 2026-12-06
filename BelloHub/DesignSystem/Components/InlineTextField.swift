@@ -29,13 +29,18 @@ struct InlineTextField: View {
     var onSubmit: (() -> Void)?
     /// For a surface around the field that draws the focus border itself.
     var onFocus: (Bool) -> Void = { _ in }
+    /// The keyboard opens in it as soon as it shows (a new form's name, D188 B1).
+    var startsFocused = false
     @FocusState private var isFocused: Bool
 
     var body: some View {
-        switch style {
-        case .boxed: boxed
-        case .plain: plain
+        Group {
+            switch style {
+            case .boxed: boxed
+            case .plain: plain
+            }
         }
+        .onAppear { if startsFocused { isFocused = true } }
     }
 
     private var plain: some View {

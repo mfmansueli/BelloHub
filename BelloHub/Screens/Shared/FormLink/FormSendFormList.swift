@@ -5,8 +5,10 @@
 
 import SwiftUI
 
-/// The forms to choose from: one card with a row and its circle for each (the one she just made first) and "Create new
-/// form" last.
+/// The forms to choose from (D188, A4; canvas formularios-refino item 5): "Used last" first, the forms she sent most
+/// recently, then "All", each a card with a row and its circle (the one she just made first, with "New"); at the end
+/// "Or create one now", Blank or From a template, without another sheet in between. With nothing sent yet it is one
+/// card.
 struct FormSendFormList: View {
     @Bindable var viewModel: FormSendViewModel
     let offersNewForm: Bool
@@ -27,13 +29,26 @@ struct FormSendFormList: View {
         }
         // One form chosen is a row of the card above (FormSendTargetCard).
         if !viewModel.showsOnlySelected || viewModel.selected == nil {
+            let recent = viewModel.recentChoices
+            if !recent.isEmpty {
+                SectionHeader(title: "formSend.recent")
+                card(recent)
+                SectionHeader(title: "formSend.all")
+            }
             ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
                 if viewModel.hasNoMatch { noMatch }
-                ForEach(viewModel.visibleChoices) { choiceRow($0) }
-                if offersNewForm { createRow }
+                ForEach(viewModel.otherChoices) { choiceRow($0) }
             }
             .environment(\.isOnMist, false)
+            if offersNewForm { createDoors }
         }
+    }
+
+    private func card(_ choices: [FormSendChoice]) -> some View {
+        ListCard(dividerInset: FormSendRowMetrics.dividerInset) {
+            ForEach(choices) { choiceRow($0) }
+        }
+        .environment(\.isOnMist, false)
     }
 
     private func choiceRow(_ choice: FormSendChoice) -> some View {
@@ -67,26 +82,34 @@ struct FormSendFormList: View {
             .accessibilityIdentifier("formSend.noMatch")
     }
 
-    /// "Create new form": the last row (Pro). It opens the builder, which comes back with the new form chosen.
-    private var createRow: some View {
-        Button {
-            if viewModel.canCreateForms { viewModel.showsCreate = true } else { viewModel.showsPro = true }
-        } label: {
-            FormSendRow(
-                title: Text("formSend.create.title"), titleColor: Palette.roseText,
-                details: Text("formSend.create.detail")
-            ) {
-                Image(icon: .plus)
-                    .iconFont(17, weight: .semibold)
-                    .foregroundStyle(Palette.roseText)
-                    .frame(width: FormSendRowMetrics.mark)
-                    .accessibilityHidden(true)
-            } word: {
-                if !viewModel.canCreateForms { proBadge }
+    /// "Or create one now" (Pro): Blank or From a template. Each opens the builder, which comes back with the new form
+    /// chosen; without Pro they open the Pro sheet.
+    private var createDoors: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SectionHeader(title: "formSend.createNow")
+            HStack(spacing: Spacing.sm) {
+                createDoor("forms.new.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
+                createDoor(
+                    "forms.new.template", icon: .document, start: .template, identifier: "formSend.create.template"
+                )
+            }
+            if !viewModel.canCreateForms {
+                proBadge.padding(.top, Spacing.sm)
             }
         }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("formSend.createForm")
+    }
+
+    private func createDoor(
+        _ title: LocalizedStringKey, icon: Icon, start: FormSendCreateStart, identifier: String
+    ) -> some View {
+        Button {
+            if viewModel.canCreateForms { viewModel.creating = start } else { viewModel.showsPro = true }
+        } label: {
+            Label { Text(title) } icon: { Image(icon: icon) }
+                .frame(maxWidth: .infinity)
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier(identifier)
     }
 
     // MARK: - Words

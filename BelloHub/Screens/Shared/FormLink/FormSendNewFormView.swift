@@ -5,12 +5,14 @@
 
 import SwiftUI
 
-/// "Create new form" from the send sheet (D132): FORMS-A's own New form list (Blank, then the templates of her
-/// professions), then its builder. Saving calls `onSaved`, and the send sheet comes back with that form chosen.
-/// The same screens as Mais › Forms, so a form made here is the same as one made there.
+/// "Or create one now" from the send sheet (D132; D188, A4): Blank opens the builder at once; From a template opens the
+/// list of her profession's templates first, then the builder on her copy. Saving calls `onSaved`, and the send sheet
+/// comes back with that form chosen. The same screens as Mais › Forms, so a form made here is the same as one made
+/// there.
 struct FormSendNewFormView: View {
     /// Who the send is for, so the builder says where she comes back to.
     var clientName: String?
+    var start = FormSendCreateStart.blank
     let onSaved: (CustomForm) -> Void
 
     @State private var draft: CustomForm?
@@ -29,10 +31,13 @@ struct FormSendNewFormView: View {
             NavigationStack {
                 FormBuilderView(draft: draft, returnsTo: clientName, onSaved: onSaved)
             }
-        } else {
-            NewFormSheet(templates: templates) { template in
+        } else if start == .template, !templates.isEmpty {
+            NewFormSheet(templates: templates, offersBlank: false) { template in
                 draft = template.map(forms.draft(from:)) ?? forms.blankDraft()
             }
+        } else {
+            // Blank goes straight to the builder; the draft is made once, so the builder keeps one form.
+            Color.clear.onAppear { draft = forms.blankDraft() }
         }
     }
 }
