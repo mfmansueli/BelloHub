@@ -120,6 +120,52 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
     legal text uses the language's client address, which is also its contract register (de *Sie*, id *Anda*; the other
     languages match the app); `scripts/check-legal-status.sh` checks it. Notes: docs/agent-notes/w3-lang.md.
 
+20. **The consent selfie (D191, forms wave).** Our rule, not a legal requirement: a live front-camera photo of the person
+    who signs, to show who signed; required for aesthetic injectables, suggested for tattoo and PMU, off elsewhere. Check
+    first: (a) whether a plain face photo with no recognition is "biometric" data (GDPR art. 4(14) and recital 51 say only
+    when processed by specific technical means; LGPD art. 5 II lists *dado biométrico* without that test; POPIA, KVKK,
+    UU PDP, Saudi PDPL); (b) the basis the drafts give: GDPR/UK GDPR legitimate interest (6(1)(f)) and, if special category,
+    legal claims (9(2)(f)) or explicit consent; LGPD art. 11 II "d" (and "g"); LFPDPPP express written consent given by
+    signing; KVKK art. 6(3) "establishment, exercise or protection of a right" or explicit consent; DPDP consent; UU PDP
+    explicit consent. Where the selfie is required (injectables), consent may not be "freely given" (GDPR art. 7(4)),
+    which is why the drafts lead with legal claims / legitimate interest; (c) whether the selfie needs its own tick box
+    or highlighted notice (LGPD "específico e destacado"); today the page says why it is asked ("So {name} knows it was
+    you who signed") and has no separate box; (d) US biometric laws (Illinois BIPA, Texas CUBI, Washington RCW 19.375):
+    the en text says no scan of face geometry is made, true to the code (legal/README.md facts sheet item 18).
+21. **Consents by link and e-signature law.** The drafts say the words and their validity are the professional's, and
+    that Bello Hub does not check who signed. Check whether a finger signature plus typed name (or a typed name drawn as
+    the signature) and a SHA-256 of the words is enough evidence in each market (eIDAS simple electronic signature; MP
+    2.200-2/Lei 14.063 in Brazil; Mexico's Código de Comercio), and the guardian's signature for a minor (one parent vs
+    both).
+22. **PDF metadata.** Photos and pictures lose their location and camera data in the browser; a PDF goes as it is (its
+    author or creation data stay). The texts say only photos and pictures are cleaned. Engineering may strip PDF metadata
+    later; then a new version can say so.
+23. **Mailbox kinds in the clear.** The server sees what kind of item arrived (a photo, a file, a signed consent) and its
+    size and time, not its content; the new versions say "what kind of item". Confirm this is acceptable for a consent
+    (it reveals that a client of a given professional signed something, not what).
+
+**Forms wave (2026-12-06): version `2026-12-2` of the four documents in use, in all fourteen localizations (D188, D189,
+D191).** The `2026-12` files were published (they are in every `deploy/prod/*` tag since 20261128-125001, served on
+/privacy and /terms and bundled in the app), so they stay as they are and the new text is a new file; the client notice,
+whose newest file was `2026-11` in thirteen localizations, gets `2026-12` there (`2026-12-2` in en). English first, then
+each localization natively. Privacy policy: a new section 4/A4 "Photos, files and consents sent by link" (sealed one by
+one in the browser; the tick box before photos and files; photos and pictures made smaller and stripped of location and
+camera data, a PDF sent as it is; large items wait sealed in our file storage; the consent's words are the professional's;
+name, "I have read and agree", finger or typed signature; a parent or guardian signs for a minor; the selfie: front
+camera, live, its only purpose to show who signed, at most 720 px, sealed, no face analysed, compared or recognised, no
+face scan or template; where it ends up and deletion with the client), so every later section moved by one; what a form
+or consent link holds; the per-market basis for the signature and the selfie (point 20); retention of links (30 days +
+7) and their deletion with the client; the camera allowed to our own pages; "a signed consent" among the notifications;
+the AI section with the on-device form import (D189); children. Terms: "beauty and aesthetics" (D101); her
+responsibilities for her own consents, the selfie choice (always on for injectables) and the photos and files she asks
+for; Bello Hub collects the signature and the selfie sealed and does not check who signed; the DPA's subject, data and
+people (the guardian who signs, a face photo) and deletion. Client notice: forms and consents on her links replace "any
+consent is agreed with the professional directly". Data requests: files and signed consents in her records; what passes
+sealed through a link and when it is deleted. The new versions also use the LANG-33 word for the health form. The facts
+are in [README.md](README.md) (items 2, 4, 5, 9, 11, 12, 16 to 19), each with the code checked; two depend on branches not
+yet merged on 2026-12-06 (client deletion sends the link ids: F4; the on-device import: F5) and the consent filing into the
+record is F6: publish these versions only with them.
+
 **Wave 5 LG-01 (2026-11-27): version `2026-12` where a text in use changed (D100).** Twenty files, English first:
 the privacy policy in all fourteen localizations (the backups window as a number, 7 days; O14 ages; es-MX names the
 Secretaría Anticorrupción y Buen Gobierno; tr the KVKK standard contract; en the US notice at collection and "do not
@@ -151,48 +197,48 @@ language and register); the web shows it, the app does not bundle it. The terms 
 <!-- table:start -->
 | Document | Localization | Region set | Version | Status | Framework |
 |---|---|---|---|---|---|
-| terms-dpa | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
-| terms-dpa | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
-| terms-dpa | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
-| terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| terms-dpa | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
-| terms-dpa | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| terms-dpa | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
-| terms-dpa | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
-| terms-dpa | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| terms-dpa | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
-| terms-dpa | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
-| terms-dpa | hi | India | 2026-12 | draft | DPDP Act 2023 |
-| terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| privacy-policy | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
-| privacy-policy | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
-| privacy-policy | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
-| privacy-policy | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| privacy-policy | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
-| privacy-policy | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| privacy-policy | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| privacy-policy | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
-| privacy-policy | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
-| privacy-policy | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| privacy-policy | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
-| privacy-policy | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
-| privacy-policy | hi | India | 2026-12 | draft | DPDP Act 2023 |
-| privacy-policy | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| client-notice | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
-| client-notice | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
-| client-notice | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
-| client-notice | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| client-notice | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
-| client-notice | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| client-notice | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| client-notice | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
-| client-notice | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
-| client-notice | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| client-notice | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
-| client-notice | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
-| client-notice | hi | India | 2026-11 | draft | DPDP Act 2023 |
-| client-notice | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| terms-dpa | pt-BR | Brazil | 2026-12-2 | draft | LGPD (Lei 13.709/2018) |
+| terms-dpa | pt-PT | Portugal | 2026-12-2 | draft | RGPD + Lei 58/2019 |
+| terms-dpa | es-MX | Mexico | 2026-12-2 | draft | LFPDPPP |
+| terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| terms-dpa | es | Spain | 2026-12-2 | draft | RGPD + LOPDGDD |
+| terms-dpa | en | United States | 2026-12-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| terms-dpa | it | Italy | 2026-12-2 | draft | GDPR + Codice Privacy |
+| terms-dpa | fr | France | 2026-12-2 | draft | RGPD + Loi Informatique et Libertés |
+| terms-dpa | de | Germany, Austria, Switzerland | 2026-12-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| terms-dpa | tr | Turkey | 2026-12-2 | draft | KVKK (Law 6698) |
+| terms-dpa | id | Indonesia | 2026-12-2 | draft | PDP Law (Law 27/2022) |
+| terms-dpa | hi | India | 2026-12-2 | draft | DPDP Act 2023 |
+| terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-12-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| privacy-policy | pt-BR | Brazil | 2026-12-2 | draft | LGPD (Lei 13.709/2018) |
+| privacy-policy | pt-PT | Portugal | 2026-12-2 | draft | RGPD + Lei 58/2019 |
+| privacy-policy | es-MX | Mexico | 2026-12-2 | draft | LFPDPPP |
+| privacy-policy | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| privacy-policy | es | Spain | 2026-12-2 | draft | RGPD + LOPDGDD |
+| privacy-policy | en | United States | 2026-12-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| privacy-policy | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| privacy-policy | it | Italy | 2026-12-2 | draft | GDPR + Codice Privacy |
+| privacy-policy | fr | France | 2026-12-2 | draft | RGPD + Loi Informatique et Libertés |
+| privacy-policy | de | Germany, Austria, Switzerland | 2026-12-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| privacy-policy | tr | Turkey | 2026-12-2 | draft | KVKK (Law 6698) |
+| privacy-policy | id | Indonesia | 2026-12-2 | draft | PDP Law (Law 27/2022) |
+| privacy-policy | hi | India | 2026-12-2 | draft | DPDP Act 2023 |
+| privacy-policy | ar | Saudi Arabia, United Arab Emirates | 2026-12-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| client-notice | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
+| client-notice | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
+| client-notice | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
+| client-notice | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| client-notice | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
+| client-notice | en | United States | 2026-12-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| client-notice | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| client-notice | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
+| client-notice | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
+| client-notice | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| client-notice | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
+| client-notice | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
+| client-notice | hi | India | 2026-12 | draft | DPDP Act 2023 |
+| client-notice | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | consent-health | pt-BR | Brazil | 2026-10 | draft | LGPD (Lei 13.709/2018) |
 | consent-health | pt-PT | Portugal | 2026-10 | draft | RGPD + Lei 58/2019 |
 | consent-health | es-MX | Mexico | 2026-10 | draft | LFPDPPP |
@@ -235,20 +281,20 @@ language and register); the web shows it, the app does not bundle it. The terms 
 | consent-guardian | id | Indonesia | 2026-10 | draft | PDP Law (Law 27/2022) |
 | consent-guardian | hi | India | 2026-10 | draft | DPDP Act 2023 |
 | consent-guardian | ar | Saudi Arabia, United Arab Emirates | 2026-10 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| data-requests | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
-| data-requests | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
-| data-requests | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
-| data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| data-requests | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
-| data-requests | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| data-requests | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| data-requests | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
-| data-requests | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
-| data-requests | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| data-requests | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
-| data-requests | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
-| data-requests | hi | India | 2026-12 | draft | DPDP Act 2023 |
-| data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| data-requests | pt-BR | Brazil | 2026-12-2 | draft | LGPD (Lei 13.709/2018) |
+| data-requests | pt-PT | Portugal | 2026-12-2 | draft | RGPD + Lei 58/2019 |
+| data-requests | es-MX | Mexico | 2026-12-2 | draft | LFPDPPP |
+| data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| data-requests | es | Spain | 2026-12-2 | draft | RGPD + LOPDGDD |
+| data-requests | en | United States | 2026-12-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| data-requests | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| data-requests | it | Italy | 2026-12-2 | draft | GDPR + Codice Privacy |
+| data-requests | fr | France | 2026-12-2 | draft | RGPD + Loi Informatique et Libertés |
+| data-requests | de | Germany, Austria, Switzerland | 2026-12-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| data-requests | tr | Turkey | 2026-12-2 | draft | KVKK (Law 6698) |
+| data-requests | id | Indonesia | 2026-12-2 | draft | PDP Law (Law 27/2022) |
+| data-requests | hi | India | 2026-12-2 | draft | DPDP Act 2023 |
+| data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-12-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | accessibility-statement | pt-BR | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 | accessibility-statement | pt-PT | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 | accessibility-statement | es-MX | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
