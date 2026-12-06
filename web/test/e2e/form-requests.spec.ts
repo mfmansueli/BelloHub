@@ -8,10 +8,26 @@
 
 import AxeBuilder from '@axe-core/playwright';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 
+import { AUTHORIZATION_TEXT_VERSION } from '../../src/routes/form/customForm';
 import { CONSENT } from '../mock-server/fixtures';
 import { expect, noHorizontalScroll, open, tap, test, type Guard, type InboxItem, type Mock } from './support';
+
+/**
+ * The page's English words, read from the catalog with their placeholders filled, so a copy pass that changes the
+ * words (LANG-51) never breaks what the test proves. A plural takes `count`.
+ */
+const EN = JSON.parse(readFileSync(new URL('../../src/i18n/en.json', import.meta.url), 'utf8')) as Record<string, unknown>;
+
+function words(key: string, params: Record<string, string | number> = {}): string {
+  const message = EN[key];
+  const plural = message as Record<string, string> | undefined;
+  const form = typeof message === 'string' ? message : params['count'] === 1 ? plural?.['one'] : plural?.['other'];
+  if (form === undefined) throw new Error(`no English string ${key}`);
+  return form.replace(/\{(\w+)\}/g, (placeholder, name: string) => String(params[name] ?? placeholder));
+}
 
 // A camera writes its metadata (place, device) into the file. This marker stands in for it: it must never leave.
 const SECRET_PLACE = 'GPS-SECRET-PLACE-91c2';
@@ -147,18 +163,18 @@ test.describe('photo and file requests on a form link', () => {
     await expect(page.getByTestId('req-photo-tip')).toBeVisible();
     // Required: one photo at least before "Continue".
     await page.getByTestId('cl10-continue').click();
-    await expect(page.getByTestId('req-photo-error')).toContainText('more photo');
+    await expect(page.getByTestId('req-photo-error')).toContainText(words('cl10.req.photo.missing', { count: 1 }));
     await addPhotos(page, 2);
-    await expect(page.getByTestId('req-photo-count')).toHaveText('Photos: 2 of 2');
+    await expect(page.getByTestId('req-photo-count')).toHaveText(words('cl10.req.photo.count', { current: 2, count: 2 }));
     // Two asked for: the tile to add more is gone.
     await expect(page.getByTestId('req-photo-add')).toHaveCount(0);
     await page.getByTestId('cl10-continue').click();
 
     const input = page.getByTestId('req-file-input');
     await input.setInputFiles({ name: 'notes.docx', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', buffer: Buffer.from('PK') });
-    await expect(page.getByTestId('req-file-notice')).toHaveText('notes.docx cannot be sent. Choose a PDF or a photo.');
+    await expect(page.getByTestId('req-file-notice')).toHaveText(words('cl10.req.file.type', { file: 'notes.docx' }));
     await input.setInputFiles({ name: 'big.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(10 * 1024 * 1024 + 1) });
-    await expect(page.getByTestId('req-file-notice')).toHaveText('big.pdf is larger than 10 MB.');
+    await expect(page.getByTestId('req-file-notice')).toHaveText(words('cl10.req.file.size', { file: 'big.pdf' }));
     await input.setInputFiles([
       { name: 'blood-test.pdf', mimeType: 'application/pdf', buffer: PDF },
       { name: 'report.jpg', mimeType: 'image/jpeg', buffer: await cameraPhoto(page, 1200, 1600) },
@@ -169,13 +185,14 @@ test.describe('photo and file requests on a form link', () => {
     await page.getByTestId('cl10-answer-text').fill(NOTE);
     await page.getByTestId('cl10-continue').click();
 
-    await expect(page.getByTestId('cl10-review-answer-0')).toHaveText('2 photos');
-    await expect(page.getByTestId('cl10-review-answer-1')).toHaveText('2 files');
+    await expect(page.getByTestId('cl10-review-answer-0')).toHaveText(words('cl10.req.review.photos', { count: 2 }));
+    await expect(page.getByTestId('cl10-review-answer-1')).toHaveText(words('cl10.req.review.files', { count: 2 }));
     // Unticked at the start; without it, nothing leaves.
-    await expect(page.getByTestId('req-auth')).toContainText('Bello Hub does not open, see or keep');
+    // The last sentence, which names no one: Bello Hub cannot open them.
+    await expect(page.getByTestId('req-auth')).toContainText(words('cl10.req.auth.text').split('. ').at(-1) ?? '');
     await expect(page.getByTestId('req-auth-box')).not.toBeChecked();
     await page.getByTestId('cl10-send').click();
-    await expect(page.getByTestId('req-auth')).toContainText('Tick the box to send your photos and files.');
+    await expect(page.getByTestId('req-auth')).toContainText(words('cl10.req.auth.err'));
     expect(posted(guard)).toHaveLength(0);
 
     await tap(page, 'req-auth-box');
@@ -208,7 +225,7 @@ test.describe('photo and file requests on a form link', () => {
     expect(metadataSegments(bytesOf(files[1]))).toEqual([]);
     const answer = ofKind(inbox, 'form')[0];
     expect(answer?.payload['items']).toEqual([...photos, ...files].map((item) => ({ itemId: item.itemId, questionID: item.payload['questionID'], kind: item.kind === 'formPhoto' ? 'photo' : 'file' })));
-    expect(answer?.payload['authorization']).toMatchObject({ textVersion: '2026-12' });
+    expect(answer?.payload['authorization']).toMatchObject({ textVersion: AUTHORIZATION_TEXT_VERSION });
     expect(JSON.stringify(answer?.payload['answers'])).toContain(NOTE);
     for (const request of guard.requests) expect(request.body ?? '').not.toContain(SECRET_PLACE);
   });
@@ -357,9 +374,9 @@ test.describe('a consent by link', () => {
 
     await page.getByTestId('cl11-sign').click();
     await expect(page.getByTestId('cl11-signer-name')).toBeFocused();
-    await expect(page.locator('main')).toContainText('Write your full name.');
-    await expect(page.locator('main')).toContainText('Tick the box to sign.');
-    await expect(page.locator('main')).toContainText('Sign in the box with your finger.');
+    await expect(page.locator('main')).toContainText(words('cl11.err.name'));
+    await expect(page.locator('main')).toContainText(words('cl11.err.agree'));
+    await expect(page.locator('main')).toContainText(words('cl11.err.signature'));
 
     // One word is not a full name.
     await page.getByTestId('cl11-signer-name').fill('Ana');
@@ -369,15 +386,15 @@ test.describe('a consent by link', () => {
     const box = await page.getByTestId('cl11-signature-pad').boundingBox();
     await page.mouse.click((box?.x ?? 0) + 20, (box?.y ?? 0) + 20);
     await page.getByTestId('cl11-sign').click();
-    await expect(page.locator('main')).toContainText('Write your full name.');
-    await expect(page.locator('main')).toContainText('Sign in the box with your finger.');
+    await expect(page.locator('main')).toContainText(words('cl11.err.name'));
+    await expect(page.locator('main')).toContainText(words('cl11.err.signature'));
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await page.getByTestId('cl11-signature-clear').click();
     await drawSignature(page);
     await expect(page.getByTestId('cl11-signature-pad')).toHaveAttribute('data-signed', 'true');
     await page.getByTestId('cl11-sign').click();
 
-    await expect(page.getByTestId('form-link-done')).toContainText('Consent signed');
+    await expect(page.getByTestId('form-link-done')).toContainText(words('cl11.done.title'));
     await expect(page.getByTestId('cl10-back-to-chat')).toBeVisible();
     const signed = await signature(mock, slug);
     expect(signed).toMatchObject({ schema: 1, consentID: CONSENT.consentID, version: 2, textHash: HASH, signedName: 'Ana Souza', localeId: 'en' });
@@ -393,10 +410,10 @@ test.describe('a consent by link', () => {
     await tap(page, 'cl11-who-minor');
     await page.getByTestId('cl11-signer-name').fill('Ana Souza');
     await tap(page, 'cl11-agree');
-    await expect(page.getByTestId('cl11-agree').locator('xpath=..')).toContainText('as their parent or guardian');
+    await expect(page.getByTestId('cl11-agree').locator('xpath=..')).toContainText(words('cl11.agreeGuardian'));
     await drawSignature(page);
     await page.getByTestId('cl11-sign').click();
-    await expect(page.locator('main')).toContainText('Choose who you are.');
+    await expect(page.locator('main')).toContainText(words('cl11.err.relation'));
     await tap(page, 'cl11-relation-mother');
     await page.getByTestId('cl11-sign').click();
     await expect(page.getByTestId('form-link-done')).toBeVisible();
