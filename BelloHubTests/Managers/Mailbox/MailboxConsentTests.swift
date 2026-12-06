@@ -63,7 +63,7 @@ struct MailboxConsentTests {
         await rig.start()
 
         let mailbox = rig.mailbox
-        #expect(await Wait.until { mailbox.undecryptable.contains { $0.id == MailboxRig.itemID } })
+        #expect(await Wait.untilMain { mailbox.undecryptable.contains { $0.id == MailboxRig.itemID } })
         #expect(try await rig.vaultRepository().consents(for: rig.clientID).isEmpty)
         #expect(await !rig.repository.writes.contains("acknowledgeMailboxItem:\(MailboxRig.itemID)"))
     }
