@@ -120,6 +120,52 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
     legal text uses the language's client address, which is also its contract register (de *Sie*, id *Anda*; the other
     languages match the app); `scripts/check-legal-status.sh` checks it. Notes: docs/agent-notes/w3-lang.md.
 
+20. **The consent selfie (D191, forms wave).** Our rule, not a legal requirement: a live front-camera photo of the person
+    who signs, to show who signed; required for aesthetic injectables, suggested for tattoo and PMU, off elsewhere. Check
+    first: (a) whether a plain face photo with no recognition is "biometric" data (GDPR art. 4(14) and recital 51 say only
+    when processed by specific technical means; LGPD art. 5 II lists *dado biométrico* without that test; POPIA, KVKK,
+    UU PDP, Saudi PDPL); (b) the basis the drafts give: GDPR/UK GDPR legitimate interest (6(1)(f)) and, if special category,
+    legal claims (9(2)(f)) or explicit consent; LGPD art. 11 II "d" (and "g"); LFPDPPP express written consent given by
+    signing; KVKK art. 6(3) "establishment, exercise or protection of a right" or explicit consent; DPDP consent; UU PDP
+    explicit consent. Where the selfie is required (injectables), consent may not be "freely given" (GDPR art. 7(4)),
+    which is why the drafts lead with legal claims / legitimate interest; (c) whether the selfie needs its own tick box
+    or highlighted notice (LGPD "específico e destacado"); today the page says why it is asked ("So {name} knows it was
+    you who signed") and has no separate box; (d) US biometric laws (Illinois BIPA, Texas CUBI, Washington RCW 19.375):
+    the en text says no scan of face geometry is made, true to the code (legal/README.md facts sheet item 18).
+21. **Consents by link and e-signature law.** The drafts say the words and their validity are the professional's, and
+    that Bello Hub does not check who signed. Check whether a finger signature plus typed name (or a typed name drawn as
+    the signature) and a SHA-256 of the words is enough evidence in each market (eIDAS simple electronic signature; MP
+    2.200-2/Lei 14.063 in Brazil; Mexico's Código de Comercio), and the guardian's signature for a minor (one parent vs
+    both).
+22. **PDF metadata.** Photos and pictures lose their location and camera data in the browser; a PDF goes as it is (its
+    author or creation data stay). The texts say only photos and pictures are cleaned. Engineering may strip PDF metadata
+    later; then a new version can say so.
+23. **Mailbox kinds in the clear.** The server sees what kind of item arrived (a photo, a file, a signed consent) and its
+    size and time, not its content; the new versions say "what kind of item". Confirm this is acceptable for a consent
+    (it reveals that a client of a given professional signed something, not what).
+
+**Forms wave (2026-12-06): version `2026-12-2` of the four documents in use, in all fourteen localizations (D188, D189,
+D191).** The `2026-12` files were published (they are in every `deploy/prod/*` tag since 20261128-125001, served on
+/privacy and /terms and bundled in the app), so they stay as they are and the new text is a new file; the client notice,
+whose newest file was `2026-11` in thirteen localizations, gets `2026-12` there (`2026-12-2` in en). English first, then
+each localization natively. Privacy policy: a new section 4/A4 "Photos, files and consents sent by link" (sealed one by
+one in the browser; the tick box before photos and files; photos and pictures made smaller and stripped of location and
+camera data, a PDF sent as it is; large items wait sealed in our file storage; the consent's words are the professional's;
+name, "I have read and agree", finger or typed signature; a parent or guardian signs for a minor; the selfie: front
+camera, live, its only purpose to show who signed, at most 720 px, sealed, no face analysed, compared or recognised, no
+face scan or template; where it ends up and deletion with the client), so every later section moved by one; what a form
+or consent link holds; the per-market basis for the signature and the selfie (point 20); retention of links (30 days +
+7) and their deletion with the client; the camera allowed to our own pages; "a signed consent" among the notifications;
+the AI section with the on-device form import (D189); children. Terms: "beauty and aesthetics" (D101); her
+responsibilities for her own consents, the selfie choice (always on for injectables) and the photos and files she asks
+for; Bello Hub collects the signature and the selfie sealed and does not check who signed; the DPA's subject, data and
+people (the guardian who signs, a face photo) and deletion. Client notice: forms and consents on her links replace "any
+consent is agreed with the professional directly". Data requests: files and signed consents in her records; what passes
+sealed through a link and when it is deleted. The new versions also use the LANG-33 word for the health form. The facts
+are in [README.md](README.md) (items 2, 4, 5, 9, 11, 12, 16 to 19), each with the code checked; two depend on branches not
+yet merged on 2026-12-06 (client deletion sends the link ids: F4; the on-device import: F5) and the consent filing into the
+record is F6: publish these versions only with them.
+
 **Wave 5 LG-01 (2026-11-27): version `2026-12` where a text in use changed (D100).** Twenty files, English first:
 the privacy policy in all fourteen localizations (the backups window as a number, 7 days; O14 ages; es-MX names the
 Secretaría Anticorrupción y Buen Gobierno; tr the KVKK standard contract; en the US notice at collection and "do not
