@@ -105,6 +105,28 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
         consent = try container.decodeIfPresent(FormConsentText.self, forKey: .consent)
     }
 
+    /// A form of questions is stored exactly as before D188 (no `kind`, no `consent` key), so every copy of it, old
+    /// app or new, reads the same record; only a consent carries the two.
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(formID, forKey: .formID)
+        try container.encode(version, forKey: .version)
+        try container.encode(title, forKey: .title)
+        try container.encode(details, forKey: .details)
+        try container.encode(questions, forKey: .questions)
+        try container.encode(scoresPoints, forKey: .scoresPoints)
+        try container.encode(indicators, forKey: .indicators)
+        try container.encodeIfPresent(templateKey, forKey: .templateKey)
+        try container.encode(firstCreatedAt, forKey: .firstCreatedAt)
+        try container.encode(createdAt, forKey: .createdAt)
+        try container.encode(updatedAt, forKey: .updatedAt)
+        try container.encodeIfPresent(usedAt, forKey: .usedAt)
+        try container.encodeIfPresent(archivedAt, forKey: .archivedAt)
+        try container.encodeIfPresent(archiveChangedAt, forKey: .archiveChangedAt)
+        if kind != .questions { try container.encode(kind, forKey: .kind) }
+        try container.encodeIfPresent(consent, forKey: .consent)
+    }
+
     /// The form's id with the version folded into its last four bytes: stable, and distinct per version.
     static func id(formID: UUID, version: Int) -> UUID {
         var bytes = formID.uuid

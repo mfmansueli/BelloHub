@@ -4,7 +4,8 @@
 Checks the profession templates of her own forms (D122, docs/plans/forms-contract.md) in
 BelloHub/Resources/FormTemplates: the structure file formtemplates.json is well formed (unique keys, known answer
 types and professions, at least two answers per choice, yes/no only with "yes"/"no" values, whole values from 0,
-range starts from 0 and rising, no photo request in a waxing template), and each of the fourteen localizations has a words file with exactly the same
+range starts from 0 and rising; photo requests with a purpose (before, progress, after) and 1 to 4 photos, file
+requests with 1 to 3 files, at most 10 items per template, no photo request in a waxing template), and each of the fourteen localizations has a words file with exactly the same
 templates, questions, answers and indicators, every text filled and not absurdly long, and three neutral range
 names. Only the wording may differ between languages; a translation can never change behavior.
 """
@@ -18,7 +19,12 @@ DIR = os.path.join(ROOT, "BelloHub", "Resources", "FormTemplates")
 LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it", "fr", "de", "tr", "id", "hi", "ar"]
 PROFESSIONS = {"esthetician", "hair", "lash", "nail", "makeup", "tattoo", "barber", "massage", "waxing", "braids",
                "injectables", "footcare", "other"}
-KINDS = {"text", "single", "multiple", "number", "yesNo"}
+KINDS = {"text", "single", "multiple", "number", "yesNo", "photo", "file"}
+# Photo and file requests (D188, FormRequestRules): the purposes a photo lands with, how many each asks for, and the
+# items one form may ask for in all. The app, the server and the page hold the same numbers.
+PURPOSES = {"before", "progress", "after"}
+COUNTS = {"photo": range(1, 5), "file": range(1, 4)}
+MAX_ITEMS = 10
 KEY = re.compile(r"^[a-z][A-Za-z0-9]*$")
 LIMITS = {"title": 80, "details": 400, "question": 240, "option": 120, "indicator": 40, "range": 60}
 errors = []
@@ -56,8 +62,12 @@ def check_structure(data):
                 fail(f"{where}: unknown profession {profession}")
         # Forms plan section 10 item 4: the waxing areas are intimate, so no waxing template ever asks for photos.
         if "waxing" in template.get("professions", []) and any(
-                question.get("kind") == "photoRequest" for question in template.get("questions", [])):
+                question.get("kind") == "photo" for question in template.get("questions", [])):
             fail(f"{where}: a waxing template never asks for photos")
+        items = sum(question.get("count", 1) for question in template.get("questions", [])
+                    if question.get("kind") in COUNTS)
+        if items > MAX_ITEMS:
+            fail(f"{where}: asks for {items} photos and files; a form asks for at most {MAX_ITEMS}")
         indicators = {item["key"] for item in template.get("indicators", [])}
         if template.get("scoresPoints") and not indicators:
             fail(f"{where}: scores points with no indicator")
@@ -80,8 +90,17 @@ def check_structure(data):
                 fail(f"{where}.{qkey}: repeated answer key")
             if kind in ("single", "multiple") and len(options) < 2:
                 fail(f"{where}.{qkey}: a choice needs at least two answers")
-            if kind in ("text", "number") and options:
+            if kind in ("text", "number", "photo", "file") and options:
                 fail(f"{where}.{qkey}: {kind} has no answers")
+            if kind in COUNTS:
+                if question.get("count", 1) not in COUNTS[kind]:
+                    fail(f"{where}.{qkey}: a {kind} request asks for {COUNTS[kind].start} to {COUNTS[kind].stop - 1}")
+                if kind == "photo" and question.get("purpose", "before") not in PURPOSES:
+                    fail(f"{where}.{qkey}: purpose is one of {sorted(PURPOSES)}")
+                if kind == "file" and ("purpose" in question or "showsTips" in question):
+                    fail(f"{where}.{qkey}: a file request has no purpose or tips")
+            elif any(field in question for field in ("purpose", "count", "showsTips")):
+                fail(f"{where}.{qkey}: purpose, count and tips belong to photo and file requests")
             if kind == "yesNo" and not set(option_keys) <= {"yes", "no"}:
                 fail(f"{where}.{qkey}: yes/no answers are only yes and no")
             for option in options:

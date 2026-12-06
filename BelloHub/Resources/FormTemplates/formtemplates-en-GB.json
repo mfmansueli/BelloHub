@@ -75,6 +75,9 @@
             "unsure": "Not sure"
           }
         },
+        "facePhotos": {
+          "text": "Photos of your face: from the front and from each side, in daylight, without makeup."
+        },
         "pastProcedure": {
           "text": "Have you had a cosmetic treatment on your face before?"
         },
@@ -129,6 +132,9 @@
             "fewDays": "Every 2 or 3 days",
             "weekly": "Once a week or less"
           }
+        },
+        "hairToday": {
+          "text": "Photos of your hair today: from the front, the back and each side."
         },
         "wish": {
           "text": "What would you like this time?"
@@ -185,6 +191,9 @@
             "any": "No preference"
           }
         },
+        "handsToday": {
+          "text": "Photos of your hands and nails today, in daylight."
+        },
         "notes": {
           "text": "Anything else you'd like to tell me?"
         }
@@ -215,6 +224,12 @@
             "eyes": "Bold eyes",
             "lips": "Bold lips"
           }
+        },
+        "lookPhotos": {
+          "text": "Photos of looks you love."
+        },
+        "outfitPhoto": {
+          "text": "A photo of your outfit, or its colors."
         },
         "people": {
           "text": "How many other people need make-up?"
@@ -247,6 +262,9 @@
         "sun": {
           "text": "Has it been in the sun, the sea or a pool?"
         },
+        "healingPhotos": {
+          "text": "Photos of how it looks now: one up close and one from farther away."
+        },
         "notes": {
           "text": "Anything else you'd like to tell me?"
         }
@@ -272,6 +290,9 @@
             "clean": "Clean-shaven",
             "none": "No beard"
           }
+        },
+        "hairToday": {
+          "text": "Photos of your hair today: from the front, each side and the back."
         },
         "keep": {
           "text": "Anything you want to keep or change?"
@@ -398,6 +419,9 @@
         "pastDetails": {
           "text": "If so, what and when?"
         },
+        "browsToday": {
+          "text": "A photo of your brows today, from the front, without brow makeup."
+        },
         "notes": {
           "text": "Anything else you'd like to tell me?"
         }
@@ -431,6 +455,9 @@
         },
         "design": {
           "text": "Tell me about the design or your idea."
+        },
+        "areaPhotos": {
+          "text": "Photos of the area: one up close and one from farther away."
         },
         "first": {
           "text": "Is this your first tattoo or permanent makeup?"
@@ -528,6 +555,9 @@
             "none": "No added hair"
           }
         },
+        "hairToday": {
+          "text": "Photos of your hair today, from the front and the back."
+        },
         "notes": {
           "text": "Anything else you'd like to tell me?"
         }
@@ -551,6 +581,12 @@
         },
         "eventDetails": {
           "text": "If so, what and when?"
+        },
+        "facePhotos": {
+          "text": "Photos of your face: from the front, from each side and one smiling, in daylight, without makeup."
+        },
+        "recentExams": {
+          "text": "Recent exams, if you have them."
         }
       }
     },
@@ -573,6 +609,9 @@
             "little": "Still a little swollen or bruised",
             "lot": "Still very swollen or bruised"
           }
+        },
+        "progressPhotos": {
+          "text": "Photos of your face now, like the first ones: from the front, from each side and one smiling."
         },
         "notes": {
           "text": "Anything else you'd like to tell me?"
@@ -610,6 +649,12 @@
             "myHome": "At my home",
             "either": "Either is fine"
           }
+        },
+        "feetPhotos": {
+          "text": "Photos of your feet: one from above and one of the soles."
+        },
+        "exams": {
+          "text": "Recent exams or a report from your doctor, if you have them."
         },
         "notes": {
           "text": "Anything else you'd like to tell me?"
