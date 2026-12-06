@@ -1,0 +1,51 @@
+//
+//  HealthOwnQuestion.swift
+//  BelloHub
+//
+
+import Foundation
+
+/// A question she wrote herself for her health form (D188, canvas 12.2 "Add my own question"), asked after the catalog
+/// questions. Her words are the same in every booking language: she wrote them once, in hers. Stored with the template
+/// in the clear, like which catalog questions she asks: her questions are not a client's data (forms-contract.md); the
+/// client's answers are sealed like every other health answer, under `key`.
+struct HealthOwnQuestion: Identifiable, Hashable, Codable, Sendable {
+    /// Every own question's key starts with this, so it can never meet a catalog key.
+    static let keyPrefix = "own."
+
+    /// "own." and a UUID: stable across versions, so an answer still finds its question after she rewords it.
+    let key: String
+    /// The sentence the client reads, in her words.
+    var prompt: String
+    /// Yes or no, choices or text: the three ways the catalog questions are answered too.
+    var kind: HealthQuestionKind
+    /// Her choices of a `choices` question, in her order. Empty for the other kinds.
+    var options: [HealthOption]
+
+    var id: String { key }
+
+    init(key: String = HealthOwnQuestion.makeKey(), prompt: String, kind: HealthQuestionKind,
+         options: [HealthOption] = []) {
+        self.key = key
+        self.prompt = prompt
+        self.kind = kind
+        self.options = kind == .choices ? options : []
+    }
+
+    static func makeKey(_ id: UUID = UUID()) -> String {
+        keyPrefix + id.uuidString.lowercased()
+    }
+
+    static func isOwnKey(_ key: String) -> Bool {
+        key.hasPrefix(keyPrefix)
+    }
+
+    /// The question as the catalog shapes one, so the answer list, the booking page and the review read it like any
+    /// other: her sentence is both its name and its prompt, it is for every profession and it is on.
+    var asQuestion: HealthQuestion {
+        HealthQuestion(
+            key: key, name: prompt, prompt: prompt, kind: kind, options: options, allowsNone: false,
+            professions: [], isOnByDefault: true
+        )
+    }
+}

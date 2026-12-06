@@ -18,7 +18,7 @@ enum FormSendChoices {
         if let health {
             let target = FormLinkTarget.health(version: health.version)
             choices.append(FormSendChoice(
-                target: target, title: nil, questionCount: health.questionKeys.count, needsPro: false,
+                target: target, title: nil, questionCount: health.allQuestionKeys.count, needsPro: false,
                 lastSentAt: lastSent[FormSendChoice.id(of: target)]
             ))
         }

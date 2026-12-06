@@ -84,6 +84,12 @@ final class FormsHost {
         importsOwnForm = true
     }
 
+    /// Her imported form is a form like the others: its page opens (link, test, answers). Her health form stays here.
+    func imported(_ saved: FormImportSaved) {
+        guard case .form(let form) = saved else { return }
+        route = .page(formID: form.formID)
+    }
+
     /// What she left half-done. Opening it never needs the plan: what she wrote is hers.
     func resume(_ draft: CustomFormDraft) {
         builder = BuilderRoute(draft: draft.form, isCopy: false)
