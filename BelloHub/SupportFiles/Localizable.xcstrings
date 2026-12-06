@@ -71618,91 +71618,91 @@
       }
     },
     "clientFile.delete.confirm" : {
-      "comment" : "Confirmation message before deleting a kept file.",
+      "comment" : "Confirmation question before deleting a kept file.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file؟ It leaves the client's record."
+            "value" : "Delete this file from the client's record؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this file? It leaves the client's record."
+            "value" : "Delete this file from the client's record?"
           }
         }
       }
@@ -71798,181 +71798,181 @@
       }
     },
     "clientFile.kind" : {
-      "comment" : "Field heading over the 'What is it' chips in the file sheet.",
+      "comment" : "Field heading over the kind chips in the File sheet (like consent.kind, 'What it is about').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is it"
+            "value" : "What it is"
           }
         }
       }
     },
     "clientFile.kind.exam" : {
-      "comment" : "Chip in the file sheet.",
+      "comment" : "Chip in the File sheet: lab or imaging results (pt-BR exame). LANG-51: US English 'test results', never 'exam'.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exam"
+            "value" : "Test results"
           }
         }
       }
@@ -72158,91 +72158,91 @@
       }
     },
     "clientFile.kind.report" : {
-      "comment" : "Chip in the file sheet: a medical report.",
+      "comment" : "Chip in the File sheet: a written report from a doctor (pt-BR laudo). LANG-51.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Report"
+            "value" : "Doctor's report"
           }
         }
       }
@@ -72428,91 +72428,91 @@
       }
     },
     "clientFile.subtitle" : {
-      "comment" : "Subtitle of the file sheet.",
+      "comment" : "Subtitle of the File sheet (one line). The Add choice already lists the kinds, so this says where the file comes from.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam، a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought or sent on WhatsApp."
+            "value" : "A paper the client brought or a file they sent you."
           }
         }
       }
@@ -87674,91 +87674,91 @@
       }
     },
     "clientRecord.documents.add.file.detail" : {
-      "comment" : "Add document sheet: line under File.",
+      "comment" : "Add document sheet: line under File. Same kinds as the first chips of the File sheet.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam، a report or a prescription the client brought"
+            "value" : "Test results، a doctor's report or a prescription"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An exam, a report or a prescription the client brought"
+            "value" : "Test results, a doctor's report or a prescription"
           }
         }
       }
@@ -87944,181 +87944,181 @@
       }
     },
     "clientRecord.documents.add.part.here" : {
-      "comment" : "Add document sheet: heading of the choices she keeps in the app.",
+      "comment" : "Add document sheet: heading of the choices she adds herself, now (Signed paper, File, Patch test).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You keep it here"
+            "value" : "On your iPhone"
           }
         }
       }
     },
     "clientRecord.documents.add.part.phone" : {
-      "comment" : "Add document sheet: heading of the choices the client does on her phone.",
+      "comment" : "Add document sheet: heading of the choices the client completes on their own phone, by link (Send form, Ask for a signature).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client does it on their phone"
+            "value" : "On the client's phone"
           }
         }
       }
@@ -88220,85 +88220,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product، where and the result"
+            "value" : "Product، place and result"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Product, where and the result"
+            "value" : "Product, place and result"
           }
         }
       }
@@ -88310,85 +88310,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A consent or a health form on paper"
+            "value" : "A consent or health form on paper"
           }
         }
       }
@@ -97934,91 +97934,91 @@
       }
     },
     "clientRecord.timeline.clientSent" : {
-      "comment" : "History line: the client sent photos or files through a form link.",
+      "comment" : "History line title: what the client sent through a form link that day; the detail counts the photos and files. Same words as clientRecord.documents.healthForm.byClient.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent photos and files"
+            "value" : "Sent by the client"
           }
         }
       }
@@ -108986,91 +108986,91 @@
       }
     },
     "consent.label.readFromPaper" : {
-      "comment" : "Line under the name field when the name was read from the scanned sheet.",
+      "comment" : "Line under the name field when the name was read from the scanned sheet's title (on the iPhone, no AI).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read from the paper. Check it."
+            "value" : "Taken from the scan. Check that it's right."
           }
         }
       }
@@ -185234,91 +185234,91 @@
       }
     },
     "health.patch.detailWaiting" : {
-      "comment" : "Line under a patch test saved with 'See later'. %@ is the date and time to read it.",
+      "comment" : "Line under a patch test saved with 'Check later'. %@ is the date and time the watch ends (\"Sun, Dec 7, 10:00 AM\"). Same words as patch.reminder.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the result %@"
+            "value" : "Ready to check on %@"
           }
         }
       }
@@ -185504,91 +185504,91 @@
       }
     },
     "health.patch.result.later" : {
-      "comment" : "Patch test result control and chip: saved without a result, to read later.",
+      "comment" : "Patch test result control (first segment) and the amber chip of a test saved without a result, to check later. Also the result in the record export. 'Check' is the trade verb for a patch test (never 'read').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See later"
+            "value" : "Check later"
           }
         }
       }
@@ -238844,181 +238844,181 @@
       }
     },
     "notification.patchTest.body" : {
-      "comment" : "Lock-screen notification body: a patch test is ready to read. Generic, no names.",
+      "comment" : "Lock-screen notification body under \"Patch test ready to check\". Generic: no client name, product or time.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A patch test is ready to read. Note what you saw."
+            "value" : "Open Bello Hub to note what you saw."
           }
         }
       }
     },
     "notification.patchTest.title" : {
-      "comment" : "Lock-screen notification title: a patch test is ready to read. Generic, no names.",
+      "comment" : "Lock-screen notification title: a patch test saved with Check later is ready. Generic: no client name, product or time.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test ready"
+            "value" : "Patch test ready to check"
           }
         }
       }
@@ -256892,181 +256892,181 @@
       }
     },
     "paper.file.detail" : {
-      "comment" : "Tile detail under File.",
+      "comment" : "Tile detail under File: it opens the iPhone's Files app (a PDF or an image). Files is the app's name as iOS writes it.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From Files or WhatsApp"
+            "value" : "From Files"
           }
         }
       }
     },
     "paper.first" : {
-      "comment" : "Field heading over the three tiles to add the paper (Signed paper, File sheets).",
+      "comment" : "Field heading over the three tiles (Scan, Photo, File) in the Signed paper and File sheets, before anything is added.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First، the paper"
+            "value" : "The paper or file"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "First, the paper"
+            "value" : "The paper or file"
           }
         }
       }
@@ -257342,91 +257342,91 @@
       }
     },
     "paper.scan.detail" : {
-      "comment" : "Tile detail under Scan.",
+      "comment" : "Tile detail under Scan (the document camera).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the sheet"
+            "value" : "With the camera"
           }
         }
       }
@@ -258242,91 +258242,91 @@
       }
     },
     "patch.place.nearArea" : {
-      "comment" : "Patch test place chip: close to the area that will be treated.",
+      "comment" : "Patch test place chip: close to the area that will be treated. Tapping it fills the Where field, so it is kept as written.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Near the area"
+            "value" : "Near the treatment area"
           }
         }
       }
@@ -258602,91 +258602,91 @@
       }
     },
     "patch.reminder" : {
-      "comment" : "Patch test sheet, under the result when 'See later' is chosen. %@ is when the reminder rings.",
+      "comment" : "Patch test sheet, beside a bell, under the result when 'Check later' is chosen. %@ is when the watch ends (\"Sun, Dec 7, 10:00 AM\"). It names the time the test is ready, not a promise of a reminder: the reminder needs notifications on and quiet hours can move it.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We'll remind you to look %@"
+            "value" : "Ready to check on %@"
           }
         }
       }
@@ -276218,91 +276218,91 @@
       }
     },
     "preVisit.patch.notNoted" : {
-      "comment" : "Before you start: the patch test was watched to the end but no result is noted. %@ is the date and time.",
+      "comment" : "Before you start: the patch test was watched to the end but no result is noted. %@ is the date and time (\"Sun, Dec 7, 10:00 AM\").",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The patch test was ready to read on %@. Note what you saw."
+            "value" : "The patch test was ready to check on %@. Note what you saw."
           }
         }
       }

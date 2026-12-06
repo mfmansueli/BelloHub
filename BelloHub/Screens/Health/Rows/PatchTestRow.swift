@@ -45,12 +45,12 @@ struct PatchTestRow: View {
     }
 
     /// "Jul 20 · Inner arm, 24 hr": the date, the area when there is one, and how long it was watched. A test saved
-    /// with "See later" says when to read it instead.
+    /// with "Check later" says when it is ready to check instead.
     private var detail: String {
         if patchTest.isWaiting {
             let when = formatters.dateTime(patchTest.checkAt)
             return String(localized: LocalizedStringResource(
-                "health.patch.detailWaiting", defaultValue: "Read the result \(when)"
+                "health.patch.detailWaiting", defaultValue: "Ready to check on \(when)"
             ).localized(in: locale))
         }
         let date = formatters.shortDate(patchTest.testedAt)

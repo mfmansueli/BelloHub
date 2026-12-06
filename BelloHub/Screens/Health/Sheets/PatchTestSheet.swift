@@ -87,8 +87,9 @@ struct PatchTestSheet: View {
         )
     }
 
-    /// "See later" and three results, none chosen for her (CLI-05): a segmented control with no segment on until she
-    /// picks one. "See later" says when the app will remind her.
+    /// "Check later" and three results, none chosen for her (CLI-05): a segmented control with no segment on until she
+    /// picks one. "Check later" says when the test is ready: that time, not the reminder's, which quiet hours can move
+    /// and which needs notifications on.
     private var resultPicker: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             SegmentedChoiceRow(
@@ -99,7 +100,7 @@ struct PatchTestSheet: View {
             if let remindAt = viewModel.reminderAt {
                 Label {
                     Text(spoken: LocalizedStringResource(
-                        "patch.reminder", defaultValue: "We'll remind you to look \(formatters.dateTime(remindAt))"
+                        "patch.reminder", defaultValue: "Ready to check on \(formatters.dateTime(remindAt))"
                     ), locale: locale)
                 } icon: {
                     Image(icon: .bell)

@@ -89,12 +89,13 @@ struct NotificationTexts: Sendable {
     }
 
     private static func patchTestTitle(in locale: Locale) -> String {
-        LocalizedStringResource("notification.patchTest.title", defaultValue: "Patch test ready").resolved(in: locale)
+        LocalizedStringResource("notification.patchTest.title", defaultValue: "Patch test ready to check")
+            .resolved(in: locale)
     }
 
     private static func patchTestBody(in locale: Locale) -> String {
         LocalizedStringResource(
-            "notification.patchTest.body", defaultValue: "A patch test is ready to read. Note what you saw."
+            "notification.patchTest.body", defaultValue: "Open Bello Hub to note what you saw."
         ).resolved(in: locale)
     }
 
