@@ -33,7 +33,7 @@ import { GEOGRAPHIC_CALLING_CODES } from '../../phone-engine/generated/callingCo
 import { callingCodeOf } from '../../phone-engine/src/canonical';
 import { PAYLOAD_LIMITS, keyIdOf } from '../../src/crypto/envelope';
 import { inboxKeyFromSeed, openEnvelope } from '../support/open';
-import { CUSTOM_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
+import { CONSENT, CUSTOM_FORM, REQUEST_FORM, SEED_INBOX_LABEL, scenarios, type Scenario } from './fixtures';
 import { DEFAULT_RULES, freeSlots, isFree, type Busy, type SlotRules } from './slots';
 
 const MINUTE = 60_000;
@@ -148,8 +148,15 @@ interface Portal {
 interface FormLink {
   slug: string;
   linkId: string;
-  kind: 'custom' | 'health';
+  /** D188: `requests` is her own form with a photo and a file request; `consent` one of her consents to sign. */
+  kind: 'custom' | 'health' | 'requests' | 'consent';
   expiresAt: number;
+  /** D191: the consent asks for a selfie. */
+  selfie?: boolean;
+  /** D188 (D): the visit the link was sent for. */
+  visit?: { startsAt: string; timeZone: string };
+  /** D188: each photo or file envelope that arrived, by item id, so the same envelope again is a retry. */
+  items?: Map<string, { kind: string; ct: string }>;
   /** The one answer: its item id and bytes, so the same envelope again is a retry and another one is refused. */
   answer?: { itemId: string; ct: string };
 }
@@ -1092,7 +1099,15 @@ export class MockApi {
       inboxKey: this.keyOf(link.slug).key,
       expiresAt: iso(link.expiresAt),
       answered: link.answer !== undefined,
-      content: link.kind === 'custom' ? { kind: 'custom', form: CUSTOM_FORM } : { kind: 'health', formVersion: 1, template: TEMPLATE },
+      ...(link.visit === undefined ? {} : { visit: link.visit }),
+      content:
+        link.kind === 'custom'
+          ? { kind: 'custom', form: CUSTOM_FORM }
+          : link.kind === 'requests'
+            ? { kind: 'custom', form: REQUEST_FORM }
+            : link.kind === 'consent'
+              ? { kind: 'consent', consent: { ...CONSENT, textHash: createHash('sha256').update(CONSENT.text, 'utf8').digest('hex'), asksSelfie: link.selfie === true } }
+              : { kind: 'health', formVersion: 1, template: TEMPLATE },
     };
   }
 
@@ -1101,8 +1116,10 @@ export class MockApi {
     const envelope = input['envelope'] as Partial<SealedEnvelope> | undefined;
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
-    // Her own form seals kind 'form', the health form kind 'intake' (contract section 3).
-    if (envelope.kind !== (link.kind === 'custom' ? 'form' : 'intake')) throw new MockError('KIND_MISMATCH');
+    if (envelope.kind === 'formPhoto' || envelope.kind === 'formFile') return this.submitFormItem(link, envelope as SealedEnvelope);
+    // Her own form seals kind 'form', the health form kind 'intake' (contract section 3), a consent 'consentSignature'.
+    const expected = link.kind === 'custom' || link.kind === 'requests' ? 'form' : link.kind === 'consent' ? 'consentSignature' : 'intake';
+    if (envelope.kind !== expected) throw new MockError('KIND_MISMATCH');
     const inbox = this.keyOf(link.slug);
     if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
     const ctBytes = decodeBase64Url(envelope.ct).length;
@@ -1124,8 +1141,47 @@ export class MockApi {
     return { ok: true };
   }
 
+  /**
+   * D188 (SEC-09): one photo or file of the form, before the answer. As many of each kind as the form asks for, never
+   * after the answer; the same envelope again is a success.
+   */
+  private async submitFormItem(link: FormLink, envelope: SealedEnvelope): Promise<Json> {
+    if (link.kind !== 'requests') throw new MockError('KIND_MISMATCH');
+    const inbox = this.keyOf(link.slug);
+    if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
+    const items = (link.items ??= new Map<string, { kind: string; ct: string }>());
+    const seen = items.get(envelope.itemId);
+    if (seen !== undefined) {
+      if (seen.ct === envelope.ct) return { ok: true };
+      throw new MockError('CONFLICT');
+    }
+    if (link.answer !== undefined) throw new MockError('ALREADY_ANSWERED');
+    const ctBytes = decodeBase64Url(envelope.ct).length;
+    const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
+    if (ctBytes > maxBytes) throw new MockError('PAYLOAD_TOO_LARGE', { maxBytes });
+    const slots = { formPhoto: 0, formFile: 0 };
+    for (const question of REQUEST_FORM.questions) {
+      if (question.kind === 'photo') slots.formPhoto += question.photo?.count ?? 0;
+      if (question.kind === 'file') slots.formFile += question.file?.count ?? 0;
+    }
+    const kind = envelope.kind === 'formPhoto' ? 'formPhoto' : 'formFile';
+    if ([...items.values()].filter((item) => item.kind === kind).length >= slots[kind]) throw new MockError('RATE_LIMITED', { maxItems: slots[kind] });
+    let text: string;
+    try {
+      text = await openEnvelope(envelope, inbox.seed);
+    } catch {
+      throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
+    }
+    items.set(envelope.itemId, { kind, ct: envelope.ct });
+    this.inbox.push({ slug: link.slug, bookingId: '', formLinkId: link.linkId, kind, itemId: envelope.itemId, payload: JSON.parse(text) as Json, sizeBytes: ctBytes });
+    return { ok: true };
+  }
+
   /** Her app made a form link (`createFormLink`); `answered` as if an answer already arrived, `expired` past its 30 days. */
-  seedFormLink(input: { slug: string; kind: 'custom' | 'health'; expired?: boolean; answered?: boolean }, now = Date.now()): { token: string; linkId: string } {
+  seedFormLink(
+    input: { slug: string; kind: FormLink['kind']; expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean },
+    now = Date.now(),
+  ): { token: string; linkId: string } {
     this.scenario(input.slug);
     const value = token().slice(0, 22);
     const linkId = randomUUID();
@@ -1134,6 +1190,8 @@ export class MockApi {
       linkId,
       kind: input.kind,
       expiresAt: input.expired === true ? now - DAY : now + 30 * DAY,
+      ...(input.selfie === true ? { selfie: true } : {}),
+      ...(input.visit === true ? { visit: { startsAt: '2026-12-10T17:00:00.000Z', timeZone: 'America/Sao_Paulo' } } : {}),
       ...(input.answered === true ? { answer: { itemId: randomUUID(), ct: 'answered-earlier' } } : {}),
     });
     return { token: value, linkId };

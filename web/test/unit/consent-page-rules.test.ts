@@ -4,32 +4,37 @@
 
 import { describe, expect, it } from 'vitest';
 
+import type { PublicConsent } from '../../src/api/types';
 import { EMPTY_CONSENT, MIN_INK, consentProblems, hasConsentDraft, hasSignature, inkLength, signedConsent, stepsOf } from '../../src/routes/form/consent/consentRules';
 import { cameraProblem, looksLikeComputer, selfieCrop } from '../../src/routes/form/consent/device';
-import { MAX_POINTS, addPoint, compactStrokes, padPoint, strokesPath } from '../../src/routes/form/consent/signature';
-import type { ConsentDraft, ConsentToSign, Stroke } from '../../src/routes/form/consent/types';
+import { MAX_POINTS, addPoint, padPoint, strokesPath } from '../../src/routes/form/consent/signature';
+import type { ConsentDraft, Stroke } from '../../src/routes/form/consent/types';
+import { buildConsentSignaturePayload } from '../../src/routes/form/payload';
 
-function makeConsent(change: Partial<ConsentToSign> = {}): ConsentToSign {
-  return { title: 'Microneedling consent', text: 'Line one.\nLine two.', version: 2, textHash: '3f9a21c7', asksSelfie: false, ...change };
+const HASH = 'a'.repeat(64);
+function makeConsent(change: Partial<PublicConsent> = {}): PublicConsent {
+  return { consentID: 'c1', title: 'Microneedling consent', text: 'Line one.\nLine two.', version: 2, textHash: HASH, asksSelfie: false, ...change };
 }
 
 /** A line across half the pad: well over the least ink a signature needs. */
 const LINE: Stroke[] = [{ points: [{ x: 0.1, y: 0.5 }, { x: 0.6, y: 0.5 }] }];
 
 function makeDraft(change: Partial<ConsentDraft> = {}): ConsentDraft {
-  return { ...EMPTY_CONSENT, signerName: 'Ana Souza', agreed: true, strokes: LINE, ...change };
+  return { ...EMPTY_CONSENT, signerName: 'Ana Souza', agreed: true, agreedAt: '2026-12-10T14:01:00.000Z', strokes: LINE, ...change };
 }
 
 describe('the consent page', () => {
   it('asks, in the order of the page, for the name, the agreement and the signature', () => {
     expect(consentProblems(EMPTY_CONSENT, makeConsent(), false)).toEqual(['signerName', 'agree', 'signature']);
+    // A full name, as on paper: two words at least (F1's rule).
+    expect(consentProblems(makeDraft({ signerName: 'Ana' }), makeConsent(), false)).toEqual(['signerName']);
     expect(consentProblems(makeDraft(), makeConsent(), false)).toEqual([]);
   });
 
-  it('for someone under 18 also asks for their name and who the guardian is (D17)', () => {
+  it('for someone under 18 also asks who the guardian is (D17)', () => {
     const draft = makeDraft({ forMinor: true });
-    expect(consentProblems(draft, makeConsent(), false)).toEqual(['minorName', 'relation']);
-    expect(consentProblems({ ...draft, minorName: 'Laura Souza', relation: 'mother' }, makeConsent(), false)).toEqual([]);
+    expect(consentProblems(draft, makeConsent(), false)).toEqual(['relation']);
+    expect(consentProblems({ ...draft, relation: 'mother' }, makeConsent(), false)).toEqual([]);
   });
 
   it('a tap is not a signature; a line is; the typed name is the accessible way to sign', () => {
@@ -55,32 +60,40 @@ describe('the consent page', () => {
     expect(consentProblems(makeDraft({ selfie: 'JPEG' }), consent, true)).toEqual([]);
   });
 
-  it('hands over the signed consent with the text version and hash, nothing more', () => {
+  it('hands over F1\'s state, which seals with the text version and hash and nothing more', () => {
     const now = new Date('2026-12-10T14:02:00Z');
-    const signed = signedConsent(makeDraft({ signerName: '  Ana Souza ' }), makeConsent(), { png: 'PNG', localeId: 'pt-BR', now });
-    expect(signed).toEqual({
+    const signed = signedConsent(makeDraft({ signerName: '  Ana Souza ' }), makeConsent(), 'PNG');
+    expect(signed).not.toBeNull();
+    if (signed === null) return;
+    expect(buildConsentSignaturePayload(signed, makeConsent(), { linkId: 'L', localeId: 'pt-BR', now })).toEqual({
+      schema: 1,
+      linkId: 'L',
+      consentID: 'c1',
       version: 2,
-      textHash: '3f9a21c7',
-      signedName: 'Ana Souza',
-      minor: null,
-      agreedAt: '2026-12-10T14:02:00.000Z',
-      signature: { method: 'drawn', png: 'PNG', strokes: LINE },
-      selfieJpeg: null,
+      textHash: HASH,
       localeId: 'pt-BR',
+      signedName: 'Ana Souza',
+      signaturePng: 'PNG',
+      agreedAt: '2026-12-10T14:01:00.000Z',
+      submittedAt: '2026-12-10T14:02:00.000Z',
     });
   });
 
-  it('a guardian signs for the minor; a selfie that the consent did not ask for never goes', () => {
-    const draft = makeDraft({ forMinor: true, minorName: ' Laura ', relation: 'father', typedSignature: true, selfie: 'JPEG' });
-    const signed = signedConsent(draft, makeConsent(), { png: 'NAME-PNG', localeId: 'en', now: new Date(0) });
-    expect(signed?.minor).toEqual({ name: 'Laura', relation: 'father' });
-    expect(signed?.signature).toEqual({ method: 'typed', png: 'NAME-PNG' });
-    expect(signed?.selfieJpeg).toBeNull();
+  it('a guardian signs as such; a selfie that the consent did not ask for never goes', () => {
+    const draft = makeDraft({ forMinor: true, relation: 'father', typedSignature: true, selfie: 'JPEG' });
+    const signed = signedConsent(draft, makeConsent(), 'NAME-PNG');
+    expect(signed?.isForMinor).toBe(true);
+    expect(signed?.relation).toBe('father');
+    expect(signed?.signaturePng).toBe('NAME-PNG');
+    expect(signed?.selfieJpeg).toBeUndefined();
+    const withSelfie = signedConsent(draft, makeConsent({ asksSelfie: true }), 'NAME-PNG');
+    expect(withSelfie?.selfieJpeg).toBe('JPEG');
   });
 
   it('gives nothing while something is missing', () => {
-    expect(signedConsent(makeDraft({ agreed: false }), makeConsent(), { png: 'PNG', localeId: 'en', now: new Date(0) })).toBeNull();
-    expect(signedConsent(makeDraft(), makeConsent(), { png: null, localeId: 'en', now: new Date(0) })).toBeNull();
+    expect(signedConsent(makeDraft({ agreed: false }), makeConsent(), 'PNG')).toBeNull();
+    expect(signedConsent(makeDraft(), makeConsent(), null)).toBeNull();
+    expect(signedConsent(makeDraft(), makeConsent({ asksSelfie: true }), 'PNG')).toBeNull();
   });
 
   it('knows when leaving would lose something', () => {
@@ -114,9 +127,6 @@ describe('the finger signature', () => {
     expect(strokesPath([{ points: [{ x: 0, y: 0 }, { x: 1, y: 1 }] }, { points: [{ x: 0.5, y: 0.5 }] }], 300, 100)).toBe('M0 0L300 100M150 50h0.1');
   });
 
-  it('rounds what travels to three decimals', () => {
-    expect(compactStrokes([{ points: [{ x: 0.123456, y: 0.98765 }] }])).toEqual([{ points: [{ x: 0.123, y: 0.988 }] }]);
-  });
 });
 
 describe('the selfie camera', () => {

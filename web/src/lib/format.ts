@@ -61,6 +61,11 @@ export class Formatter {
     return this.context.timeZone;
   }
 
+  /** The same reader and business, in another time zone (a visit's own, F3 `visitWhen`). */
+  withTimeZone(timeZone: string): Formatter {
+    return new Formatter({ ...this.context, timeZone });
+  }
+
   private dateFormat(key: string, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
     let format = this.cache.get(key);
     if (format === undefined) {

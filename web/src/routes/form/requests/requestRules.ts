@@ -2,16 +2,17 @@
 // limits"). How many a request takes, what still stops her, which files are accepted, and when the authorization box
 // shows. Nothing here reads a file or sends anything.
 
+import { REQUEST_LIMITS, requestProblem } from '../customForm';
 import type { FileRequest, PhotoRequest, PickedFile, PickedPhoto } from './types';
 
 /** A photo is made smaller in the browser before it is sealed: at most this many pixels on its longest side. */
-export const PHOTO_LONGEST_SIDE = 2048;
-/** Photos per request and files per request (the builder holds the same limits). */
-export const PHOTO_COUNT = { min: 1, max: 4 } as const;
-export const FILE_COUNT = { min: 1, max: 3 } as const;
+export const PHOTO_LONGEST_SIDE = REQUEST_LIMITS.photoSide;
+/** Photos per request and files per request (F1's `REQUEST_LIMITS`, the app's and the server's numbers). */
+export const PHOTO_COUNT = { min: 1, max: REQUEST_LIMITS.photoCount } as const;
+export const FILE_COUNT = { min: 1, max: REQUEST_LIMITS.fileCount } as const;
 /** Each file at most 10 MB, and at most 10 photos and files in one form. */
-export const MAX_FILE_BYTES = 10 * 1024 * 1024;
-export const MAX_ITEMS_PER_FORM = 10;
+export const MAX_FILE_BYTES = REQUEST_LIMITS.fileBytes;
+export const MAX_ITEMS_PER_FORM = REQUEST_LIMITS.itemsPerForm;
 
 export function clampCount(count: number, limits: { readonly min: number; readonly max: number }): number {
   if (!Number.isFinite(count)) return limits.min;
@@ -22,16 +23,15 @@ export function clampCount(count: number, limits: { readonly min: number; readon
 export type RequestProblem = 'photos' | 'files';
 
 /**
- * A required photo request takes every photo she asked for (she asks for "front and both profiles" on purpose); an
- * optional one takes none or up to that many. A file request's count is a ceiling ("up to 2"): required means one.
+ * A request's count is a ceiling ("up to 3"): a required one needs one photo or file, an optional one none. The rule is
+ * F1's `requestProblem` (the app's `FormRequestRules` says the same); these only read it for the steps' shapes.
  */
 export function photoProblem(request: PhotoRequest, photos: readonly PickedPhoto[]): RequestProblem | null {
-  const wanted = clampCount(request.count, PHOTO_COUNT);
-  return request.isRequired && photos.length < wanted ? 'photos' : null;
+  return requestProblem({ id: request.id, text: request.text, kind: 'photo', isRequired: request.isRequired, options: [] }, photos.length) === null ? null : 'photos';
 }
 
 export function fileProblem(request: FileRequest, files: readonly PickedFile[]): RequestProblem | null {
-  return request.isRequired && files.length === 0 ? 'files' : null;
+  return requestProblem({ id: request.id, text: request.text, kind: 'file', isRequired: request.isRequired, options: [] }, files.length) === null ? null : 'files';
 }
 
 /** How many more she may add to this request. */

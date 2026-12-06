@@ -7,7 +7,7 @@
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 
-import type { ProfessionalLite } from '../../../api/types';
+import type { LinkVisit, ProfessionalLite, PublicConsent } from '../../../api/types';
 import { Button, ExternalLink } from '../../../components/Button';
 import { Segmented } from '../../../components/Choices';
 import { StatusLine } from '../../../components/Feedback';
@@ -15,28 +15,32 @@ import { TextField } from '../../../components/Field';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../../components/Layout';
 import { TickBox } from '../../../components/TickBox';
 import { useI18n } from '../../../i18n';
+import type { ConsentState } from '../payload';
 import { focusFirstInvalid } from '../../../lib/focusInvalid';
 import { VisitLine } from '../VisitLine';
 import { useStepFocus } from '../useStepFocus';
 import { EMPTY_CONSENT, MAX_NAME, consentProblems, hasConsentDraft, signedConsent, stepsOf, type ConsentProblem } from './consentRules';
 import { SelfieCamera } from './SelfieCamera';
-import { compactStrokes } from './signature';
 import { signaturePng, typedSignaturePng } from './signatureImage';
 import { SignaturePad } from './SignaturePad';
-import type { ConsentDraft, ConsentSigned, ConsentToSign, GuardianRelation } from './types';
+import type { ConsentDraft, GuardianRelation } from './types';
 
 interface Props {
   readonly professional: ProfessionalLite;
-  readonly consent: ConsentToSign;
+  readonly consent: PublicConsent;
   /** Her original file (a PDF), when she shared it with the consent. */
   readonly originalUrl?: string | undefined;
   /** The visit the link was sent for (plan D1). */
-  readonly visitStartsAt?: string | null | undefined;
+  readonly visit?: LinkVisit | undefined;
+  /** The step shown (the selfie is step 2) and the way to another: the browser's history holds them (formHistory). */
+  readonly step: 1 | 2;
+  readonly onStep: (step: 1 | 2) => void;
   /** The page is sealing and sending what she signed. */
   readonly busy: boolean;
   /** The sending page's own notice when the send failed (try again, the key, the link ended). */
   readonly problem?: ComponentChildren;
-  readonly onSign: (signed: ConsentSigned) => void;
+  /** She signed: F1's state, complete, ready to be sealed. */
+  readonly onSign: (signed: ConsentState) => void;
   /** Tells the page whether leaving would lose something she wrote, drew or took. */
   readonly onDraft?: (hasDraft: boolean) => void;
 }
@@ -48,7 +52,6 @@ const RELATION_KEYS: Readonly<Record<GuardianRelation, string>> = {
   otherGuardian: 'cl11.relation.guardian',
 };
 const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
-  minorName: 'cl11.err.minorName',
   relation: 'cl11.err.relation',
   signerName: 'cl11.err.name',
   agree: 'cl11.err.agree',
@@ -56,10 +59,9 @@ const PROBLEM_KEYS: Readonly<Record<ConsentProblem, string>> = {
   selfie: 'cl11.err.selfie',
 };
 
-export function ConsentPage({ professional, consent, originalUrl, visitStartsAt, busy, problem, onSign, onDraft }: Props): JSX.Element {
-  const { t, locale } = useI18n();
+export function ConsentPage({ professional, consent, originalUrl, visit, step, onStep, busy, problem, onSign, onDraft }: Props): JSX.Element {
+  const { t } = useI18n();
   const [draft, setDraft] = useState<ConsentDraft>(EMPTY_CONSENT);
-  const [step, setStep] = useState<1 | 2>(1);
   const [tried, setTried] = useState<1 | 2 | null>(null);
   const total = stepsOf(consent);
   const name = professional.firstName;
@@ -83,7 +85,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
       return;
     }
     const png = draft.typedSignature ? typedSignaturePng(draft.signerName) : signaturePng(draft.strokes);
-    const signed = signedConsent({ ...draft, strokes: compactStrokes(draft.strokes) }, consent, { png, localeId: locale, now: new Date() });
+    const signed = signedConsent(draft, consent, png);
     if (signed !== null) onSign(signed);
   };
 
@@ -94,7 +96,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
       return;
     }
     setTried(null);
-    setStep(2);
+    onStep(2);
   };
 
   const top = (
@@ -115,7 +117,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
         bar={
           <>
             {signButton}
-            <Button variant="tertiary" disabled={busy} onClick={() => { setStep(1); }} testId="cl11-back">
+            <Button variant="tertiary" disabled={busy} onClick={() => { onStep(1); }} testId="cl11-back">
               {t('common.back')}
             </Button>
           </>
@@ -150,7 +152,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
           <bdi dir="auto">{consent.title}</bdi>
         </Title>
       </div>
-      <VisitLine startsAt={visitStartsAt} />
+      <VisitLine startsAt={visit?.startsAt} timeZone={visit?.timeZone} />
       <section class="card consent-text" aria-label={t('cl11.text.label', { name })} data-testid="cl11-text">
         {/* Her words, exactly as she wrote them: line breaks kept, her language's direction. */}
         <p dir="auto">{consent.text}</p>
@@ -180,7 +182,6 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
         />
         {draft.forMinor ? (
           <>
-            <TextField label={t('cl11.minorName')} id="cl11-minor-name" value={draft.minorName} onInput={(minorName) => { set({ minorName }); }} maxLength={MAX_NAME} sensitive error={shown('minorName')} testId="cl11-minor-name" />
             <TextField label={t('cl11.guardianName')} id="cl11-signer-name" autoComplete="name" value={draft.signerName} onInput={(signerName) => { set({ signerName }); }} maxLength={MAX_NAME} sensitive error={shown('signerName')} testId="cl11-signer-name" />
             <div role="group" aria-labelledby="cl11-relation-label" aria-invalid={shown('relation') === undefined ? undefined : 'true'} tabIndex={-1} class="stack-sm">
               <p class="legend" id="cl11-relation-label">
@@ -208,7 +209,7 @@ export function ConsentPage({ professional, consent, originalUrl, visitStartsAt,
         ) : (
           <TextField label={t('cl11.signerName')} id="cl11-signer-name" autoComplete="name" value={draft.signerName} onInput={(signerName) => { set({ signerName }); }} maxLength={MAX_NAME} sensitive error={shown('signerName')} testId="cl11-signer-name" />
         )}
-        <TickBox checked={draft.agreed} onChange={(agreed) => { set({ agreed }); }} id="cl11-agree" testId="cl11-agree" error={shown('agree')}>
+        <TickBox checked={draft.agreed} onChange={(agreed) => { set({ agreed, agreedAt: agreed ? new Date().toISOString() : null }); }} id="cl11-agree" testId="cl11-agree" error={shown('agree')}>
           {draft.forMinor ? t('cl11.agreeGuardian') : t('cl11.agree')}
         </TickBox>
         <SignaturePad

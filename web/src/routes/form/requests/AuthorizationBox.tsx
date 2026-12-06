@@ -9,18 +9,8 @@ import { ExternalLink } from '../../../components/Button';
 import { TickBox } from '../../../components/TickBox';
 import { useT } from '../../../i18n';
 
-/** The version of the authorization words. Changing the words (in any language) makes the next version. */
-export const AUTHORIZATION_TEXT_VERSION = 1;
-
-/** The proof kept with the answer: when she ticked the box, and which words she read. */
-export interface Authorization {
-  readonly at: string;
-  readonly textVersion: number;
-}
-
-export function authorizationOf(now: Date): Authorization {
-  return { at: now.toISOString(), textVersion: AUTHORIZATION_TEXT_VERSION };
-}
+// The version of these words is F1's `AUTHORIZATION_TEXT_VERSION` (customForm.ts): the answer names it with the time
+// she ticked the box. Changing the words (in any language) makes the next version there, in the same change.
 
 interface Props {
   /** Her professional's first name, who keeps the photos and files. */

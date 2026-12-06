@@ -8,6 +8,8 @@ import type { ProfessionalLite } from '../../api/types';
 import { FullState, Seal } from '../../components/Feedback';
 import { ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { useI18n } from '../../i18n';
+import { whatsAppUrl } from '../../lib/whatsapp';
+import { BackToChat } from './BackToChat';
 
 function Top({ professional }: { professional: ProfessionalLite }): JSX.Element {
   return (
@@ -17,17 +19,21 @@ function Top({ professional }: { professional: ProfessionalLite }): JSX.Element 
   );
 }
 
-/** Sent: the answers left this device sealed, and only she can open them. */
-export function LinkDone({ professional }: { professional: ProfessionalLite }): JSX.Element {
+/**
+ * Sent: the answers (or the signed consent) left this device sealed, and only she can open them. The way back to the
+ * chat she came from is the next step when she has WhatsApp (refino canvas item 6).
+ */
+export function LinkDone({ professional, kind = 'form' }: { professional: ProfessionalLite; kind?: 'form' | 'consent' }): JSX.Element {
   const { t } = useI18n();
-  useDocumentTitle(t('cl10.done.title'));
+  const title = kind === 'consent' ? t('cl11.done.title') : t('cl10.done.title');
+  useDocumentTitle(title);
   return (
-    <Screen mist top={<Top professional={professional} />} footer>
+    <Screen mist top={<Top professional={professional} />} bar={whatsAppUrl(professional.whatsappE164, '') === null ? undefined : <BackToChat professional={professional} />} footer>
       <div class="stack" data-testid="form-link-done">
         <Seal />
-        <Title>{t('cl10.done.title')}</Title>
+        <Title>{title}</Title>
         <p class="lead" data-testid="sealed-message">
-          {t('cl10.done.text', { name: professional.firstName })}
+          {kind === 'consent' ? t('cl11.done.text', { name: professional.firstName }) : t('cl10.done.text', { name: professional.firstName })}
         </p>
         <p class="meta">{t('cl10.close')}</p>
       </div>
