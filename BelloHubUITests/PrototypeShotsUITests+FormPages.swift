@@ -11,8 +11,7 @@ extension PrototypeShotsUITests {
         walkForms { screen in
             guard openForms(screen) else { return }
             screen.shot("FO-32", "forms.scroll")
-            screen.tap("forms.createButton")
-            screen.tap("formsNew.blank")
+            screen.tap("forms.new.blank")
             screen.type("Retorno de 30 dias", "formBuilder.titleField")
             screen.app.dismissKeyboard()
             screen.tap("formBuilder.close")
@@ -24,14 +23,15 @@ extension PrototypeShotsUITests {
         }
         walkForms { screen in
             guard openForms(screen) else { return }
-            screen.tap("forms.createButton")
-            // The form of the same name is in the list, under the menu.
+            screen.tap("forms.new.template")
+            // The template of the same name is in the list.
             let named = screen.app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele'"))
-            guard screen.app.buttons["formsNew.blank"].waitToExist(timeout: 5),
+            guard screen.app.element("formTemplate.list").waitToExist(timeout: 5),
                   let template = named.allElementsBoundByIndex.last(where: \.isHittable) else {
-                return screen.miss("no template in the menu")
+                return screen.miss("no template in the list")
             }
             screen.tap(template, named: "the template")
+            screen.tap("formTemplate.use")
             screen.waits("formBuilder.titleField")
             guard screen.hold(screen.app.buttons["formBuilder.question.1"], named: "question 1") else { return }
             screen.shot("FO-51", "formBuilder.deleteQuestion")

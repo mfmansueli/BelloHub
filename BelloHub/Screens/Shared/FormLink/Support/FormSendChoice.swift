@@ -16,8 +16,13 @@ struct FormSendChoice: Identifiable, Hashable, Sendable {
     let needsPro: Bool
     /// She made it from the sheet a moment ago.
     var isNew = false
+    /// When she last sent it to anyone (its newest link), for "Used last".
+    var lastSentAt: Date?
 
-    var id: String {
+    var id: String { Self.id(of: target) }
+
+    /// One id per form across its versions: a link of version 2 and the form now on version 3 are the same choice.
+    static func id(of target: FormLinkTarget) -> String {
         target.formID?.uuidString ?? "health"
     }
 }

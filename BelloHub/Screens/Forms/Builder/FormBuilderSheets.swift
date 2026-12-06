@@ -12,12 +12,23 @@ struct FormBuilderSheets: ViewModifier {
     func body(content: Content) -> some View {
         content
             .belloSheet(item: $viewModel.editedQuestion) { edit in
-                FormQuestionEditorSheet(
-                    edit: edit, scoresPoints: viewModel.draft.scoresPoints, indicators: viewModel.draft.indicators,
-                    onChange: { viewModel.questionDraftChanged($0, number: edit.number) },
-                    onSave: { viewModel.save($0) },
-                    onDelete: edit.number == nil ? nil : { viewModel.deleteQuestion(edit.question.id) }
-                )
+                if edit.question.kind.isRequest {
+                    FormRequestEditorSheet(
+                        edit: edit, counts: viewModel.requestCounts(for: edit),
+                        suggestions: viewModel.requestSuggestions,
+                        onChange: { viewModel.questionDraftChanged($0, number: edit.number) },
+                        onSave: { viewModel.save($0) },
+                        onDelete: edit.number == nil ? nil : { viewModel.deleteQuestion(edit.question.id) }
+                    )
+                } else {
+                    FormQuestionEditorSheet(
+                        edit: edit, scoresPoints: viewModel.draft.scoresPoints, indicators: viewModel.draft.indicators,
+                        onChange: { viewModel.questionDraftChanged($0, number: edit.number) },
+                        onSave: { viewModel.save($0) },
+                        onDelete: edit.number == nil ? nil : { viewModel.deleteQuestion(edit.question.id) },
+                        onNext: viewModel.offersNextQuestion(for: edit) ? { viewModel.saveAndNext($0) } : nil
+                    )
+                }
             }
             .belloSheet(item: $viewModel.editedIndicator) { edit in
                 FormIndicatorEditorSheet(

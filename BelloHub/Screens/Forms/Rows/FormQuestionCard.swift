@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// One question of the builder (D163, F5): its number, what it asks, how it is answered and, without opening it, its
-/// answers with the points each adds. Points show beside the answers only with a single score.
+/// One item of the builder (D163, F5; D188): its kind's icon and color (a question in pink, photos in violet, files in
+/// blue), what it asks, how it is answered and, without opening it, its answers with the points each adds. Points show
+/// beside the answers only with a single score.
 struct FormQuestionCard: View {
     let question: CustomFormQuestion
     let form: CustomForm
@@ -18,11 +19,11 @@ struct FormQuestionCard: View {
 
     var body: some View {
         ListRowContent(
-            title: Text(verbatim: question.text), accessories: isReadOnly ? [] : [.chevron], leadingIsGlyph: true
+            title: Text(verbatim: question.text), accessories: isReadOnly ? [] : [.chevron]
         ) {
-            NumberBadge(number: number)
+            IconTile(icon: kind.icon, area: kind.area)
         } details: {
-            Text(verbatim: FormsWording.questionSummary(question, in: form, locale: locale))
+            Text(verbatim: summary)
             if showsIssue, let problem = CustomFormRules.issue(of: question) {
                 Text(FormsWording.issue(problem)).foregroundStyle(Palette.coralText)
             }
@@ -43,6 +44,14 @@ struct FormQuestionCard: View {
         .frame(minHeight: Spacing.gloveTarget)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
+    }
+
+    private var kind: FormItemKind { FormItemKind(question.kind) }
+
+    private var summary: String {
+        question.kind.isRequest
+            ? FormsWording.requestSummary(question, locale: locale)
+            : FormsWording.questionSummary(question, in: form, locale: locale)
     }
 
     private struct Answer {

@@ -12,6 +12,7 @@ struct FormBuilderContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(ProfileService.self) private var profile: ProfileService?
     private let startsAtPoints: Bool
     private let onNext: ((FormBuilderNext) -> Void)?
     private static let pointsID = "points"
@@ -41,6 +42,7 @@ struct FormBuilderContentView: View {
         .toolbar { toolbar }
         .interactiveDismissDisabled(viewModel.autosave == .failed)
         .onAppear(perform: viewModel.resume)
+        .task { loadSuggestions() }
         .onDisappear(perform: viewModel.disappeared)
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
@@ -92,7 +94,7 @@ struct FormBuilderContentView: View {
                 text: $viewModel.draft.title, label: Text("formBuilder.field.title"),
                 prompt: Text("formBuilder.field.title"), font: Typography.screenTitle, showsRule: false,
                 errorMessage: viewModel.hasTitleIssue ? Text("formBuilder.issue.noTitle") : nil,
-                identifier: "formBuilder.titleField"
+                identifier: "formBuilder.titleField", startsFocused: startsInTitle
             )
             if viewModel.isCopy {
                 InlineNotice(
@@ -162,6 +164,20 @@ struct FormBuilderContentView: View {
         case .saved: words(viewModel.isCopy ? "formBuilder.draft.copy" : "formBuilder.draft.saved")
         case .failed: words("formBuilder.draft.failed")
         }
+    }
+
+    /// A new form opens with the keyboard in its name (D188, B1).
+    private var startsInTitle: Bool {
+        viewModel.isNew && !viewModel.isCopy && viewModel.draft.title.isEmpty && viewModel.draft.questions.isEmpty
+    }
+
+    /// Her professions' photo and file suggestions, read once the builder shows.
+    private func loadSuggestions() {
+        let localization = AppLocalization(locale: locale)
+        viewModel.requestSuggestions = FormRequestSuggestions(
+            professions: profile?.profile?.professions ?? [],
+            catalog: try? ProfessionCatalog.loadBundled(localization: localization)
+        )
     }
 
     private func words(_ key: LocalizedStringResource) -> String {

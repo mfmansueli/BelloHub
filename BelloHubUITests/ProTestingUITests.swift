@@ -21,8 +21,7 @@ final class ProTestingUITests: XCTestCase {
         app.setSwitch("plan.testing.proToggle", on: true)
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("more.formsRow")
-        app.tapButton("forms.createButton")
-        app.tapButton("formsNew.blank")
+        app.tapButton("forms.new.blank")
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10))
         XCTAssertFalse(app.staticTexts["plan.headline"].exists, "the Pro sheet opened")
     }

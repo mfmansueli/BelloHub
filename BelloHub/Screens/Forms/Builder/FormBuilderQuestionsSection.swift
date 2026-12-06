@@ -5,38 +5,35 @@
 
 import SwiftUI
 
-/// Her questions in the order the client answers them. A tap edits one; holding it moves, duplicates or deletes it;
-/// "Reorder" opens the list to drag.
+/// Her questions, photo requests and file requests in the order the client meets them, each with its kind's icon and
+/// color (D188; canvas formularios-refino item 3). A tap edits one; holding it moves, duplicates or deletes it;
+/// "Reorder" opens the list to drag; "Add" opens the same three choices as the empty form's tiles. An empty form shows
+/// those tiles with no warning; "At least one question" shows only after she tried to save it (B5).
 struct FormBuilderQuestionsSection: View {
     let viewModel: FormBuilderViewModel
     @State private var removal: RemovalRequest<CustomFormQuestion>?
-    @Environment(\.locale) private var locale
-    @Environment(ProfileService.self) private var profile: ProfileService?
-    @Environment(FormsService.self) private var forms: FormsService?
+
+    private static let dash = StrokeStyle(lineWidth: 1, dash: [5, 4])
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
-            SectionHeader(title: title, trailing: reorder, placement: .inline, identifier: "formBuilder.questions")
             if viewModel.needsFirstQuestion {
-                empty
+                if viewModel.showsEmptyWarning { emptyWarning }
+                FormBuilderAddTiles(viewModel: viewModel)
             } else {
+                SectionHeader(title: title, trailing: reorder, placement: .inline, identifier: "formBuilder.questions")
                 list
-                if viewModel.canAddQuestion, !viewModel.isReadOnly {
-                    AddLinkButton(
-                        title: "formBuilder.addQuestion", identifier: "formBuilder.addQuestion", isDashed: true,
-                        action: viewModel.addQuestion
-                    )
-                }
+                if !viewModel.isReadOnly, FormItemKind.allCases.contains(where: viewModel.canAdd) { addMenu }
             }
         }
     }
 
     // MARK: - Parts
 
+    /// "4 items": questions, photos and files together.
     private var title: Text {
         let count = viewModel.draft.questions.count
-        guard count > 0 else { return Text("formBuilder.section.questions") }
-        return Text(LocalizedStringResource("formBuilder.questions.count", defaultValue: "Questions (\(count))"))
+        return Text(LocalizedStringResource("formBuilder.items.count", defaultValue: "\(count) items"))
     }
 
     private var reorder: SectionHeader.Trailing {
@@ -72,7 +69,7 @@ struct FormBuilderQuestionsSection: View {
             .reorderActions(
                 index: index, count: viewModel.draft.questions.count, move: viewModel.moveQuestions,
                 rowActions: {
-                    if viewModel.canAddQuestion {
+                    if viewModel.canDuplicate(question) {
                         Button { viewModel.duplicateQuestion(question.id) } label: {
                             Label { Text("formQuestion.duplicate") } icon: { Image(icon: .copy) }
                         }
@@ -88,37 +85,37 @@ struct FormBuilderQuestionsSection: View {
             .accessibilityIdentifier("formBuilder.question.\(index + 1)")
     }
 
-    /// No question yet: what that stops, and the two ways on.
-    private var empty: some View {
-        VStack(alignment: .leading, spacing: Spacing.row) {
-            InlineNotice(
-                style: .warning, title: "formBuilder.noQuestions.title", message: "formBuilder.noQuestions.message"
-            )
-                .accessibilityIdentifier("formBuilder.noQuestions")
-            Button(action: viewModel.addQuestion) {
-                Label { Text("formBuilder.addQuestion") } icon: { Image(icon: .plus) }
-            }
-            .buttonStyle(.belloPrimary)
-            .accessibilityIdentifier("formBuilder.addQuestion")
-            if !templates.isEmpty {
-                Menu {
-                    FormTemplateMenuItems(templates: templates, onPick: viewModel.use)
-                } label: {
-                    // A menu's label does not take the link style: its font and color are set here.
-                    Text("formBuilder.useTemplate")
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
-                }
-                .accessibilityIdentifier("formBuilder.useTemplate")
-            }
-        }
+    /// Said only after she tried to save a form with no question.
+    private var emptyWarning: some View {
+        InlineNotice(
+            style: .warning, title: "formBuilder.noQuestions.title", message: "formBuilder.noQuestions.message"
+        )
+        .accessibilityIdentifier("formBuilder.noQuestions")
     }
 
-    private var templates: [FormTemplate] {
-        forms?.templates(
-            for: profile?.profile?.professions ?? [], localization: AppLocalization(locale: locale)
-        ) ?? []
+    /// "Add": a native menu with the same three choices as the tiles; one that no longer fits is off.
+    private var addMenu: some View {
+        Menu {
+            ForEach(FormItemKind.allCases, id: \.self) { item in
+                Button { viewModel.add(item) } label: {
+                    Label { Text(item.title) } icon: { Image(icon: item.icon) }
+                }
+                .disabled(!viewModel.canAdd(item))
+                .accessibilityIdentifier(item.identifier)
+            }
+        } label: {
+            // A menu's label does not take the link style: its font and color are set here, as AddLinkButton draws.
+            Label { Text("formBuilder.add") } icon: { Image(icon: .plus) }
+                .font(Typography.metaStrong)
+                .foregroundStyle(Palette.roseText)
+                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
+                .overlay {
+                    RoundedRectangle(cornerRadius: Radius.card, style: .continuous)
+                        .strokeBorder(Palette.roseDeepText, style: Self.dash)
+                        .allowsHitTesting(false)
+                }
+        }
+        .accessibilityIdentifier("formBuilder.add")
     }
 
     private func row(_ question: CustomFormQuestion, number: Int) -> some View {

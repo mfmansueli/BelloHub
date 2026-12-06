@@ -73,8 +73,7 @@ final class FormSendUITests: XCTestCase {
 
     func testANewFormMadeFromTheSheetComesBackChosen() {
         let app = launchedOnChoice(arguments: ["-uiPlan", "active"])
-        app.tapButton("formSend.createForm")
-        app.tapButton("formsNew.blank")
+        app.tapButton("formSend.create.blank")
         XCTAssertTrue(app.element("formBuilder.titleField").waitToExist(timeout: 10), "no builder")
         app.type("UI Aftercare check", intoField: "formBuilder.titleField")
         app.addFormQuestion()

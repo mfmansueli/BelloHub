@@ -14,6 +14,7 @@ struct FormBuilderNotices: View {
     /// Nothing to say takes no place in the page.
     private var isShown: Bool {
         viewModel.isReadOnly || viewModel.autosave == .failed || viewModel.returnsTo != nil || viewModel.createsVersion
+            || !viewModel.formIssues.isEmpty
     }
 
     var body: some View {
@@ -47,6 +48,12 @@ struct FormBuilderNotices: View {
             .accessibilityIdentifier("formBuilder.returns")
         }
         if viewModel.createsVersion { nextVersion }
+        ForEach(viewModel.formIssues, id: \.self) { issue in
+            if let words = FormsWording.formIssue(issue) {
+                InlineNotice(style: .warning, title: Text(words), icon: .alert)
+                    .accessibilityIdentifier("formBuilder.formIssue")
+            }
+        }
     }
 
     private var nextVersion: some View {

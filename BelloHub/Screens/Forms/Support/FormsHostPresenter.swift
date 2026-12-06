@@ -26,9 +26,17 @@ struct FormsHostPresenter: ViewModifier {
                 }
                 .presentationDetents([.large])
             }
+            .belloSheet(item: $host.templates, onDismiss: host.templatesDismissed) { route in
+                FormTemplatePreviewSheet(
+                    templates: route.templates, start: route.start, needsPro: !host.access.canCreate, onUse: host.use
+                )
+            }
+            .belloSheet(isPresented: $host.importsOwnForm) { FormImportPlaceholderSheet() }
             .belloSheet(item: $host.sending) { route in
-                FormSendSheet(clientID: route.clientID, linkID: route.linkID, formID: route.formID) { name, onSaved in
-                    FormSendNewFormView(clientName: name, onSaved: onSaved)
+                FormSendSheet(
+                    clientID: route.clientID, linkID: route.linkID, formID: route.formID
+                ) { name, start, onSaved in
+                    FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
                 }
             }
             .belloSheet(item: $host.tested) { form in FormTestView(form: form) }

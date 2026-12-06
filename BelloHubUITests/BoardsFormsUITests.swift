@@ -24,12 +24,11 @@ final class BoardsFormsUITests: XCTestCase {
         shot(app, "1B", "more.formsRow")
         app.tapButton("more.formsRow")
         shot(app, "1E", "forms.scroll")
-        app.tapButton("forms.createButton")
-        shot(app, "1F", "formsNew.blank")
-        app.tapButton("formsNew.blank")
+        shot(app, "1F", "forms.new.blank")
+        app.tapButton("forms.new.blank")
         app.type("Retorno de 30 dias", intoField: "formBuilder.titleField")
         app.dismissKeyboard()
-        shot(app, "1W", "formBuilder.noQuestions")
+        shot(app, "1W", "formBuilder.addQuestion")
         app.tapButton("formBuilder.close")
         shot(app, "1U", "forms.scroll")
         let draft = app.button(withPrefix: "forms.draft.")
@@ -40,7 +39,7 @@ final class BoardsFormsUITests: XCTestCase {
     func testEmptyLibrary() {
         let app = launch(seed: [], plan: "active")
         openForms(app)
-        shot(app, "1C", "forms.empty.create")
+        shot(app, "1C", "forms.new.blank")
     }
 
     func testPage() {
@@ -111,11 +110,12 @@ final class BoardsFormsUITests: XCTestCase {
     func testBuilder() {
         let app = launch()
         openForms(app)
-        app.tapButton("forms.createButton")
-        XCTAssertTrue(app.buttons["formsNew.blank"].waitToExist(timeout: 5), "no menu")
-        // The form of the same name is in the list, under the menu.
+        app.tapButton("forms.new.template")
+        XCTAssertTrue(app.element("formTemplate.list").waitToExist(timeout: 5), "no templates")
+        // The template of the same name is in the list.
         let named = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Acompanhamento da pele'"))
         named.allElementsBoundByIndex.last(where: \.isHittable)?.tap()
+        app.tapButton("formTemplate.use")
         shot(app, "1H", "formBuilder.titleField")
         app.buttons["formBuilder.question.1"].press(forDuration: 1)
         shot(app, "1J", "formBuilder.deleteQuestion")
@@ -145,7 +145,7 @@ final class BoardsFormsUITests: XCTestCase {
         app.tapButton("formIndicator.close")
         if app.buttons["formIndicator.discard"].waitToExist(timeout: 2) { app.tapButton("formIndicator.discard") }
         // A new title alone keeps the version: a question makes the next one.
-        app.scrollUntilHittable(app.buttons["formBuilder.addQuestion"])
+        app.scrollUntilHittable(app.buttons["formBuilder.add"])
         app.addFormQuestion()
         // A long swipe at the top would close the sheet, so it stops as soon as the notice shows.
         let notice = app.element("formBuilder.newVersion")

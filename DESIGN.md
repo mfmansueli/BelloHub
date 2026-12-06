@@ -845,7 +845,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8): + menu (Blank, a template), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, Bring your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library) | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
@@ -1241,9 +1241,20 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 
 - **Library** (6.14; D163, F2): on the mist. "To see" is a row of faces with the points of each new answer and See all,
   which opens Clients on To see. Then "Your forms": the health form first, her forms with the count of answers to see,
-  her drafts with Continue, and Archived last. The templates of her profession are cards side by side with Use. The +
-  in the bar is the same native menu. A count that could not be read is never a zero: a notice with Try again says so.
-  Without Pro the rows say Read only. A draft is discarded from its long press or a VoiceOver action, and that asks.
+  her drafts with Continue, and Archived last. The templates of her profession are cards side by side, each with its
+  first two questions and "See and use". A count that could not be read is never a zero: a notice with Try again says so.
+  Without Pro the rows say Read only.
+- **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
+  Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
+  "From your own form" full width under them with the sparkle (`forms.new.ownForm`; until F5 it opens
+  `FormImportPlaceholderSheet`, "coming soon",
+  any plan). With no form yet the card says what a form is for. Each question form's row has its own Send
+  (`forms.send.<id>`): it asks who, then opens the send sheet with that form chosen. Consent forms show a Consent
+  badge and no Send on the row.
+- **Template preview** (`FormTemplatePreviewSheet`, D188, A3): a sheet with the templates (`formTemplate.row.<key>`)
+  or one template already open: its questions as the client sees them, how long it takes, and "You edit a copy. The
+  template doesn't change." Looking is free; "Use this template" (`formTemplate.use`, dock) closes the sheet and then
+  opens the builder on the copy, or the Pro sheet without Pro. A draft is discarded from its long press or a VoiceOver action, and that asks.
 - **A form's page** (D163, F3): serif name, "5 questions · adds points · version 2", then Send (orange), Test and Edit as
   round actions; under them one line by month (`FormPageLine`, `FormPageItem`): answers with a filled dot, the person
   and a small score ring; links with a hollow dot and their state, dim when over. The filter at the first header shows
@@ -1262,7 +1273,25 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   in the same write (`CustomFormRules.canDelete`). Only the versions and the draft go.
 - **Without Pro** (D121, 12A to 12E): create, edit and send open `FormsProSheet`: the plan screen from its forms door
   ("Your forms are part of Pro", the forms benefit first, D178); its close button comes back to the same place;
-  reading, reviewing, notes and testing stay. "Your Pro ended" is one notice with See plans.
+  reading, reviewing, notes and testing stay. Looking at templates is free; using one asks. "Your Pro ended" is one
+  notice with See plans.
+- **Builder start and items** (D188, B; canvas formularios-fotos-2026-12): a new blank form opens on its title, with the
+  keyboard up, and no warning. The empty form shows three tiles (`FormBuilderAddTiles`): Question (pink, forms area),
+  Photos (purple, clients area), Files (blue, agenda area). With items, the list header counts them and "Add" is a
+  native menu with the same three (`formBuilder.add`). Each item's row starts with its kind's `IconTile`; a request's
+  detail line reads "Photos · Before · 3 photos · required". "At least one question" (`formBuilder.noQuestions`) shows
+  only after she saves or tests an empty form. Form-level limits are warning notices (`formBuilder.formIssue`): more
+  than 10 photos and files, a consent without its text or too long. Duplicate hides when the copy would pass the limit.
+- **Question editor** adds "How the client sees it" (`formQuestion.preview`) and, while the form has room, "Next
+  question" (`formQuestion.next`): it keeps this question and opens a blank one.
+- **Photo and file request sheet** (`FormRequestEditorSheet`, `formRequest.*`): the words (with her profession's photo
+  presets or file suggestions as chips, which fill the words and the count), for photos the purpose (Before, Progress,
+  After, `SegmentedChoiceRow`), the count (1 to 4 photos, 1 to 3 files, never past 10 in the form), Required, and for
+  photos "Show tips". The footer says where they land: the visit's photos by purpose, or Documents. Delete asks.
+- **Test** (D188, E): a lilac strip on top ("Test · nothing is sent or saved", `formTest.strip`); the start is the client's page:
+  her message as a bubble with her name and avatar and the sealed line. Photo and file steps show the client's request
+  card (`FormTestRequestCard`: purpose, count, tips, empty photo tiles, a disabled Add file; nothing is taken or sent).
+  The end says where each request would land (`formTest.landing`).
 - **Builder** (1H to 1L, 1U to 1W, 11B to 11D): a full-screen cover with close, "Draft saved" and Save at the top. What
   she writes is kept by itself as a draft in the vault (0.8 s after the last change, on close and in the background):
   closing never asks and loses nothing. On the mist (D163, F5; canvas FO-06): the title as the big serif heading
@@ -2524,7 +2553,9 @@ One screen, native skeleton, the brand on top. From top to bottom:
   link in History (`FormLinkService.status(for:)`, D161).
 - **Choosing** (D163, F4): on the client's mist, one card with "To" and "Form", each with Change
   (`FormSendTargetCard`). From the record the form is a list instead (`FormSendRow`, `ChoiceMark`; a "Pro" pill with a
-  lock; "Create new form" last). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
+  lock). D188 A4: "Used last" (`formSend.recent`, up to three, by the last link made for her clients) above "All"; the form just made stays first in All. Last, "Or create one now" with Blank and From a template
+  (`formSend.create.blank`, `formSend.create.template`): the builder opens over the sheet and the saved form comes back
+  chosen. The send binds no visit yet (the link has no visit in the contract). What stops a link is said under it. Then the message the client gets (`MessageBubble`,
   with no address until there is one), how long the link lasts, and the line that says who can read the answers. The
   send button in the floating bar ("Open in WhatsApp" / "Send by SMS", D179; "Share link" when she has no number)
   makes the link and opens the client's chat with it in one touch; a link that was already open is only
