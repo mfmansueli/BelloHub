@@ -16,7 +16,7 @@
  "strings": [
   [
    "health.patch.result.later",
-   "Patch test result control (first segment) and the amber chip of a test saved without a result, to check later. Also the result in the record export. 'Check' is the trade verb for a patch test (never 'read').",
+   "Patch test result control (first segment) and the amber chip of a test saved without a result, to check later. The exports say health.patch.result.notNoted instead. 'Check' is the trade verb for a patch test (never 'read').",
    "Check later",
    "Check later",
    "Check later",

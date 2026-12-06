@@ -192488,7 +192488,7 @@
       }
     },
     "health.patch.result.later" : {
-      "comment" : "Patch test result control (first segment) and the amber chip of a test saved without a result, to check later. Also the result in the record export. 'Check' is the trade verb for a patch test (never 'read').",
+      "comment" : "Patch test result control (first segment) and the amber chip of a test saved without a result, to check later. The exports say health.patch.result.notNoted instead. 'Check' is the trade verb for a patch test (never 'read').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -192753,6 +192753,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Reaksiyon yok"
+          }
+        }
+      }
+    },
+    "health.patch.result.notNoted" : {
+      "comment" : "The result column of a patch test with no result yet, in the record PDF and the CSV export (a document, not a reminder: 'Check later' fits the app, not a printed copy). 'Check' is the trade verb for a patch test.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No result noted"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No result noted"
           }
         }
       }

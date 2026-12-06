@@ -127,7 +127,8 @@ final class HealthUITests: XCTestCase {
         // The record reopens for editing and can be marked not signed; the date goes away with it.
         row.tap()
         XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
-        XCTAssertTrue(app.buttons["consent.deleteButton"].exists, "an existing record can be deleted")
+        // Delete sits under "More" (D130, F4), so the sheet opens on what she edits.
+        XCTAssertTrue(app.openConsentMore(), "an existing record can be deleted")
         app.setSwitch("consent.signedToggle", on: false)
         XCTAssertFalse(app.element("consent.datePicker").exists)
         app.tapButton("consent.saveButton")

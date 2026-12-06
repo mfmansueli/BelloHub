@@ -1,0 +1,34 @@
+{
+  "languages": [
+    "en",
+    "pt-BR",
+    "pt-PT",
+    "es-MX",
+    "es",
+    "it",
+    "fr",
+    "de",
+    "tr",
+    "id",
+    "hi",
+    "ar"
+  ],
+  "strings": [
+    [
+      "health.patch.result.notNoted",
+      "The result column of a patch test with no result yet, in the record PDF and the CSV export (a document, not a reminder: 'Check later' fits the app, not a printed copy). 'Check' is the trade verb for a patch test.",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted",
+      "No result noted"
+    ]
+  ]
+}

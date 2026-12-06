@@ -53,7 +53,8 @@ extension ExportBundleBuilder {
             case .noReaction: "health.patch.result.none"
             case .mildReaction: "health.patch.result.mild"
             case .reaction: "health.patch.result.reaction"
-            case nil: "health.patch.result.later"
+            // A document says what is there: no result yet (the app's "Check later" is a reminder, not a result).
+            case nil: "health.patch.result.notNoted"
             }
             return [
                 names[test.clientID] ?? "", formatters.shortDate(test.testedAt), test.product, test.area ?? "",

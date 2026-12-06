@@ -75,7 +75,8 @@ final class HealthAuditUITests: XCTestCase {
             app.bringIntoView(consent)
             try audit(app, "\(tag) consents")
             consent.tap()
-            XCTAssertTrue(app.buttons["consent.deleteButton"].waitToExist(timeout: 15), "\(tag) consent edit")
+            // Delete sits under "More" (D130, F4): opened, so the audit covers it too.
+            XCTAssertTrue(app.openConsentMore(), "\(tag) consent edit")
             try audit(app, "\(tag) consent edit")
             app.tapButton("consent.closeButton")
 

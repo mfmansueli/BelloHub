@@ -233,8 +233,10 @@ extension SheetSurfaceAuditUITests {
             app.addDocument("clientRecord.documents.addConsent")
         },
         SheetSurfaceVisit(
+            // On the client's mist (D164) like the paper and patch test sheets: its colors drift to the edges, so on
+            // some frames the edge columns read as a strip (dark, overnight 2026-12-06).
             name: "incident", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
-            ready: "incident.form"
+            reachesEdges: true, ready: "incident.form"
         ) { app in
             openAna(app)
             app.chooseRecordMenuItem("clientRecord.menu.incident", expecting: "incident.form")

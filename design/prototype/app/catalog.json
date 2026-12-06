@@ -323,6 +323,7 @@
     "Seletor de Data": {"does":"Abre o calendário para escolher o dia."},
     "signIn.backButton": "EN-01",
     "signIn.countryMenu": "EN-39",
+    "newClient.phoneField.countryMenu": {"does":"Abre a lista de países do celular, como no login (EN-39)."},
     "signIn.switchModeButton": "EN-40",
     "signIn.differentNumberButton": "EN-02",
     "onboarding.about.whatsAppField.countryMenu": "EN-41",

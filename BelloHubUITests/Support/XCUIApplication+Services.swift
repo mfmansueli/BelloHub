@@ -96,6 +96,8 @@ extension XCUIApplication {
         tab(0).tap()
         let newAppointment = buttons["home.quick.newAppointment"]
         XCTAssertTrue(newAppointment.waitToExist(timeout: 10), "no New appointment on Home", file: file, line: line)
+        // A button with no frame yet cannot be asked whether it is hittable (CreateAndDeleteUITests, 2026-12-06).
+        _ = XCUIElement.poll(timeout: 10) { !newAppointment.frame.isEmpty }
         if !newAppointment.isHittable { swipeUp() }
         newAppointment.tap()
         let serviceRow = buttons["newAppointment.serviceRow"]

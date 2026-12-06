@@ -93,7 +93,8 @@ struct RecordExportDocumentBuilder {
             case .noReaction: "health.patch.result.none"
             case .mildReaction: "health.patch.result.mild"
             case .reaction: "health.patch.result.reaction"
-            case nil: "health.patch.result.later"
+            // A printed copy says what is there: no result yet ("Check later" is the app's reminder).
+            case nil: "health.patch.result.notNoted"
             }
             let parts = [resolve(result), test.area, formatters.duration(minutes: test.observedHours * 60), test.notes]
                 .compactMap { $0 }.filter { !$0.isEmpty }
