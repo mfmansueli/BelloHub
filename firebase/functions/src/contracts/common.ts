@@ -4,6 +4,7 @@
 
 import { z } from 'zod';
 
+import { SIZE } from '../config/limits.js';
 import { hasCountryCallingCode } from '../lib/callingCode.js';
 import { cleanText } from '../lib/sanitize.js';
 import { isLocalDate, isValidTimeZone } from '../lib/time.js';
@@ -106,14 +107,38 @@ export const InboxKeySchema = z.strictObject({
   pub: z.string().regex(/^[A-Za-z0-9_-]{43}$/)
 });
 
+/**
+ * Every kind of sealed item (docs/06 section 3.4). D188: `formPhoto` and `formFile` (one photo or file of a form link,
+ * each in its own envelope) and `consentSignature` (a consent signed by link, D191).
+ */
+export const MAILBOX_KINDS = ['intake', 'checkin', 'datarequest', 'form', 'avatar', 'formPhoto', 'formFile', 'consentSignature'] as const;
+
+/** The longest ciphertext any kind may carry, in base64url characters: the largest cap (a file) plus the slack. */
+const MAX_CT_CHARS = Math.ceil(((SIZE.formFileBytes + SIZE.envelopeSlackBytes) * 4) / 3) + 4;
+
+/**
+ * Only base64url characters. A loop instead of a regular expression: a file envelope is ~19 million characters, and
+ * V8's regular expressions run out of stack on strings that long (D188).
+ */
+export function isBase64UrlText(value: string): boolean {
+  for (let index = 0; index < value.length; index += 1) {
+    const code = value.charCodeAt(index);
+    const ok =
+      (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || (code >= 48 && code <= 57) || code === 45 || code === 95;
+    if (!ok) return false;
+  }
+  return true;
+}
+
 export const EnvelopeSchema = z.strictObject({
   v: z.literal(1),
   suite: z.literal('hpke-x25519-hkdf-sha256-chacha20poly1305'),
   keyId: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
-  kind: z.enum(['intake', 'checkin', 'datarequest', 'form', 'avatar']),
+  kind: z.enum(MAILBOX_KINDS),
   itemId: Uuid,
   enc: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-  ct: z.string().regex(/^[A-Za-z0-9_-]{22,}$/).max(4 * 1024 * 1024 + 4096)
+  // The per-kind cap is checked on the decoded size (submitSealed); this only bounds the string before the regex runs.
+  ct: z.string().min(22).max(MAX_CT_CHARS).refine(isBase64UrlText, 'not base64url')
 });
 
 export type Envelope = z.infer<typeof EnvelopeSchema>;

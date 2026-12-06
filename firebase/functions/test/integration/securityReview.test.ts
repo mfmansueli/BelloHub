@@ -255,7 +255,9 @@ describe('input validation: the edges', () => {
     await expect(env.call(publishAvailability, mariaAvailability({ minNoticeHours: 1e12 }), who)).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
     await expect(env.call(holdSlot, { slug: pro.slug, serviceId: SERVICE.glowFacial, startsAt: FRIDAY_10, holdKey: 'k'.repeat(20), guests: -1 })).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
     await expect(env.call(reportLate, { token: 'k'.repeat(22), minutes: 1e9 })).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
-    await expect(submit('k'.repeat(22), envelope({ ct: 'A'.repeat(4 * 1024 * 1024 + 4100) }))).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    // D188: the string bound is the largest kind's (a 10 MiB file); each kind's own cap is checked on the decoded size.
+    await expect(submit('k'.repeat(22), envelope({ ct: 'A'.repeat(20 * 1024 * 1024) }))).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(submit('k'.repeat(22), envelope({ ct: 'A'.repeat(4 * 1024 * 1024 + 4100) }))).rejects.toMatchObject({ code: 'PAYLOAD_TOO_LARGE' });
     await expect(env.call(createBooking, { slug: pro.slug, extra: 1 })).rejects.toMatchObject({ code: 'INVALID_ARGUMENT', details: { fields: expect.arrayContaining(['extra']) as string[] } });
   });
 

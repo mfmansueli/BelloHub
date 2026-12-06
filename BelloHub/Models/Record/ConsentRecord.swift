@@ -5,10 +5,12 @@
 
 import Foundation
 
-/// The professional's own note that a client signed (or has not yet signed) a consent, for her control only (D55).
-/// The app writes no consent text and collects no signature: the real paper is handled in person, outside the app.
-/// What she keeps is a kind, a label in her own words, whether it is signed, the date, a note and, if she wants, a
-/// photo or a file of the real signed document. The label, the note and the document are encrypted at rest.
+/// A client's consent, for her control. Two sources (D188): **paper** (D55), her own note that a client signed (or has
+/// not yet signed) a paper handled in person, with, if she wants, a photo or a file of the signed sheet; and **link**,
+/// the client read her consent text on her phone, agreed, wrote her full name (a guardian's for a minor) and drew her
+/// signature (D191), sealed back to the app. The app writes no consent text either way: the text and its validity are
+/// hers. A link record keeps the version and the hash of the exact words signed. Names, label, note, document and
+/// signature are encrypted at rest.
 ///
 /// The vault kind stays `consent`, so a record written before D55 (which carried a text version, a language and a
 /// typed signature) is still read: it was signed, on its date, and the fields that no longer exist are ignored.
@@ -24,12 +26,25 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
     /// The visit the paper belongs to, when she tied it to one. Optional: most documents are about the client, not one
     /// visit. Tying a document to a visit changes nothing about who can see the record.
     var recordID: UUID?
+    /// Paper or link. Every record from before D188 reads as paper.
+    var source: ConsentSource
+    /// Link only: the consent form (`CustomForm.formID` of kind consent), and the version and hash of its text that
+    /// the client saw and signed (`ConsentTextHash`).
+    var consentFormID: UUID?
+    var textVersion: Int?
+    var textHash: String?
 
     // Encrypted at rest.
     /// Her own words ("Microblading consent, paper form"). Empty or nil shows the kind's title.
     var label: String?
     var note: String?
     var document: ConsentDocument?
+    /// Link only: the full name the client (or, for a minor, the guardian) typed.
+    var signedName: String?
+    /// Link only: who signed for a client under 18, and how they are related to her.
+    var guardian: ConsentGuardian?
+    /// Link only: the drawn signature and the optional selfie (D191).
+    var signature: ConsentSignature?
 
     init(
         id: UUID,
@@ -41,7 +56,14 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         recordID: UUID? = nil,
         label: String? = nil,
         note: String? = nil,
-        document: ConsentDocument? = nil
+        document: ConsentDocument? = nil,
+        source: ConsentSource = .paper,
+        consentFormID: UUID? = nil,
+        textVersion: Int? = nil,
+        textHash: String? = nil,
+        signedName: String? = nil,
+        guardian: ConsentGuardian? = nil,
+        signature: ConsentSignature? = nil
     ) {
         self.id = id
         self.clientID = clientID
@@ -53,14 +75,22 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         self.label = label
         self.note = note
         self.document = document
+        self.source = source
+        self.consentFormID = consentFormID
+        self.textVersion = textVersion
+        self.textHash = textHash
+        self.signedName = signedName
+        self.guardian = guardian
+        self.signature = signature
     }
 
     private enum CodingKeys: String, CodingKey {
         case id, clientID, kind, isSigned, signedAt, createdAt, recordID, label, note, document
+        case source, consentFormID, textVersion, textHash, signedName, guardian, signature
     }
 
-    /// Reads the D55 shape and the shape before it. A record from before D55 has a `signedAt` and no `isSigned`: it
-    /// was signed when it was written. Its `createdAt` is that date.
+    /// Reads the D188 shape, the D55 shape (no source: paper) and the shape before it. A record from before D55 has a
+    /// `signedAt` and no `isSigned`: it was signed when it was written. Its `createdAt` is that date.
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         id = try container.decode(UUID.self, forKey: .id)
@@ -74,6 +104,14 @@ struct ConsentRecord: Identifiable, Hashable, Codable, Sendable {
         label = try container.decodeIfPresent(String.self, forKey: .label)
         note = try container.decodeIfPresent(String.self, forKey: .note)
         document = try container.decodeIfPresent(ConsentDocument.self, forKey: .document)
+        source = try container.decodeIfPresent(ConsentSource.self, forKey: .source) ?? .paper
+        consentFormID = try container.decodeIfPresent(UUID.self, forKey: .consentFormID)
+        // A record from before D55 carried a text version as words ("2026-10"): it is not a version of hers, so nil.
+        textVersion = (try? container.decodeIfPresent(Int.self, forKey: .textVersion)) ?? nil
+        textHash = try container.decodeIfPresent(String.self, forKey: .textHash)
+        signedName = try container.decodeIfPresent(String.self, forKey: .signedName)
+        guardian = try container.decodeIfPresent(ConsentGuardian.self, forKey: .guardian)
+        signature = try container.decodeIfPresent(ConsentSignature.self, forKey: .signature)
     }
 
     /// The moment the record stands for: the day it was signed, or the day she made the note.

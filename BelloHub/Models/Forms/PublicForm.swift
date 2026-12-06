@@ -25,6 +25,10 @@ struct PublicForm: Hashable, Codable, Sendable {
         let kind: FormQuestionKind
         let isRequired: Bool
         let options: [Option]
+        /// Only on a photo request (D188): purpose, how many, tips. Absent from the JSON otherwise.
+        let photo: FormPhotoRequest?
+        /// Only on a file request: how many.
+        let file: FormFileRequest?
     }
 
     let formID: UUID
@@ -38,10 +42,12 @@ struct PublicForm: Hashable, Codable, Sendable {
         version = form.version
         title = form.title
         details = form.details
-        questions = form.questions.map { question in
-            Question(
+        questions = form.questions.map { original in
+            let question = FormRequestRules.normalized(original)
+            return Question(
                 id: question.id, text: question.text, kind: question.kind, isRequired: question.isRequired,
-                options: question.kind.hasOptions ? question.options.map { Option(id: $0.id, text: $0.text) } : []
+                options: question.kind.hasOptions ? question.options.map { Option(id: $0.id, text: $0.text) } : [],
+                photo: question.photo, file: question.file
             )
         }
     }

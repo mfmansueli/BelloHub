@@ -33,6 +33,8 @@ export interface ClientDataTarget {
   phoneHash?: string | undefined;
   bookingIds?: readonly string[] | undefined;
   portalClientRef?: string | undefined;
+  /** D188: the form and consent links her app made for this client (the server never knows whose a link is). */
+  formLinkIds?: readonly string[] | undefined;
 }
 
 export interface ClientDataCounts {
@@ -42,16 +44,19 @@ export interface ClientDataCounts {
   waitlist: number;
   portals: number;
   contacts: number;
+  formLinks: number;
 }
 
 /**
  * Removes what the server holds about one client of one professional: her bookings, the sealed items tied to them,
- * reschedule requests, waitlist entries, portal, a note of a paused try and the contact row. A visit still to come is
+ * reschedule requests, waitlist entries, portal, a note of a paused try and the contact row; D188: the form and consent
+ * links she made for the client, with every sealed item they brought (answers, photos, files, signatures) and their
+ * Storage objects. A visit still to come is
  * e-mailed to the client first (`deletionNotice`, J4 step 6). Owner-scoped: ids that are not hers are ignored.
  */
 export async function deleteClientData(deps: Deps, ownerUid: string, target: ClientDataTarget): Promise<ClientDataCounts> {
   const r = refs(deps.db);
-  const counts: ClientDataCounts = { bookings: 0, mailboxItems: 0, requests: 0, waitlist: 0, portals: 0, contacts: 0 };
+  const counts: ClientDataCounts = { bookings: 0, mailboxItems: 0, requests: 0, waitlist: 0, portals: 0, contacts: 0, formLinks: 0 };
 
   const bookings = new Map<string, BookingDoc>();
   // Her trusted devices (verify-fallback) go too: by the e-mail of any booking removed here, and by her phone.
@@ -111,6 +116,21 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
       counts.contacts = 1;
     }
   }
+  for (const linkId of new Set(target.formLinkIds ?? [])) {
+    // Owner-scoped: an id that is not hers (or no longer exists) only clears items of hers that name it.
+    const items = await r.inboxItems(ownerUid).where('formLinkId', '==', linkId).get();
+    for (const item of items.docs) {
+      const data = item.data() as InboxItemDoc;
+      if (data.storagePath) await deps.blobs.delete(data.storagePath);
+      await item.ref.delete();
+      counts.mailboxItems += 1;
+    }
+    const link = await r.formLink(linkId).get();
+    if (link.exists && (link.data() as { ownerUid?: string }).ownerUid === ownerUid) {
+      await link.ref.delete();
+      counts.formLinks += 1;
+    }
+  }
   if (target.portalClientRef) {
     counts.portals = await deleteRefs(
       deps,
@@ -118,7 +138,7 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
     );
   }
   await recordAudit(deps, { kind: 'clientDataDeleted', uid: ownerUid });
-  deps.log.info('client.deleted', { ownerUid, bookings: counts.bookings, envelopes: counts.mailboxItems });
+  deps.log.info('client.deleted', { ownerUid, bookings: counts.bookings, envelopes: counts.mailboxItems, formLinks: counts.formLinks });
   return counts;
 }
 
