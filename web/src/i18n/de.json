@@ -617,7 +617,7 @@
   "cl10.backToChat": "Back to the chat with {name}",
   "cl10.visit": "For your appointment on {date}, at {time}",
   "cl10.req.auth.label": "Permission to send",
-  "cl10.req.auth.text": "I allow sending these photos and files to {name}, to follow my care. They go sealed: Bello Hub does not open, see or keep what is in them, and is not responsible for them. {name} keeps them on her iPhone and looks after them.",
+  "cl10.req.auth.text": "I allow sending these photos and files to {name}, to follow my care. They go sealed: Bello Hub does not open, see or keep what is in them, and is not responsible for them. {name} keeps them on their iPhone and looks after them.",
   "cl10.req.auth.err": "Tick the box to send your photos and files.",
   "cl10.req.auth.how": "How your files are protected",
   "cl10.req.photo.add": "Take or choose a photo",
@@ -658,12 +658,19 @@
   "cl10.req.upload.sent": "Sent",
   "cl10.req.upload.failed": "Not sent",
   "cl10.req.upload.final": "This one cannot be sent from this page. Please message {name}.",
+  "cl10.req.review.photos": {
+    "one": "{count} photo",
+    "other": "{count} photos"
+  },
+  "cl10.req.review.files": {
+    "one": "{count} file",
+    "other": "{count} files"
+  },
   "cl11.text.label": "Consent text from {name}",
   "cl11.original": "See the original (PDF)",
   "cl11.who.legend": "Who will be seen?",
   "cl11.who.me": "Me",
   "cl11.who.minor": "Someone under 18",
-  "cl11.minorName": "Full name of the person who will be seen",
   "cl11.signerName": "Your full name",
   "cl11.guardianName": "Your full name (parent or guardian)",
   "cl11.relation.legend": "You are",
@@ -682,7 +689,6 @@
   "cl11.sign.typedEmpty": "Your name goes here",
   "cl11.sealed": "Your signature is sealed on this device before it leaves. Only {name} can read it.",
   "cl11.sign": "Sign",
-  "cl11.err.minorName": "Write the full name of the person who will be seen.",
   "cl11.err.relation": "Choose who you are.",
   "cl11.err.name": "Write your full name.",
   "cl11.err.agree": "Tick the box to sign.",
@@ -704,5 +710,7 @@
   "cl11.selfie.failed": "The camera did not start. Try again.",
   "cl11.phone.title": "Sign on your phone",
   "cl11.phone.text": "Scan this code with your phone's camera to open this page there. Signing with a finger and the selfie are easier on a phone.",
-  "cl11.phone.alt": "QR code that opens this page on a phone"
+  "cl11.phone.alt": "QR code that opens this page on a phone",
+  "cl11.done.title": "Consent signed",
+  "cl11.done.text": "Your signature was sealed and sent. Only {name} can read it."
 }

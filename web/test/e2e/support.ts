@@ -123,8 +123,15 @@ export class Mock {
     return (await this.post<{ keyId: string }>('/__test/rotate-key', { slug })).keyId;
   }
 
-  /** FORMS-B: a form link her app made for one client: her own form (`custom`) or her health form. */
-  seedFormLink(slug: string, kind: 'custom' | 'health', state: { expired?: boolean; answered?: boolean } = {}): Promise<{ token: string; linkId: string }> {
+  /**
+   * FORMS-B: a form link her app made for one client: her own form (`custom`), her form with a photo and a file request
+   * (`requests`, D188), one of her consents (`consent`, with `selfie` when it asks for one) or her health form.
+   */
+  seedFormLink(
+    slug: string,
+    kind: 'custom' | 'health' | 'requests' | 'consent',
+    state: { expired?: boolean; answered?: boolean; selfie?: boolean; visit?: boolean } = {},
+  ): Promise<{ token: string; linkId: string }> {
     return this.post('/__test/seed-form-link', { slug, kind, ...state });
   }
 

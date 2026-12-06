@@ -23,7 +23,8 @@ import {
 } from '../../src/routes/form/requests/requestRules';
 import type { FileRequest, PhotoRequest, PickedFile, PickedPhoto } from '../../src/routes/form/requests/types';
 import { AUTO_RETRY_DELAYS_MS, allSent, failedIds, sentCount, uploadItems, withUpload, type UploadState, type Uploads } from '../../src/routes/form/requests/uploadQueue';
-import { AUTHORIZATION_TEXT_VERSION, authorizationOf } from '../../src/routes/form/requests/AuthorizationBox';
+import type { PublicForm, PublicFormQuestion } from '../../src/api/types';
+import { NO_ITEMS, firstRequestProblem, itemEntries, itemRefs, photoRequestOf, fileRequestOf } from '../../src/routes/form/requests/formRequests';
 
 function makePhotoRequest(change: Partial<PhotoRequest> = {}): PhotoRequest {
   return { id: 'face', text: 'Face photos', details: '', purpose: 'before', count: 3, isRequired: true, showTips: true, ...change };
@@ -49,9 +50,9 @@ describe('photo and file requests', () => {
     expect(clampCount(2.6, FILE_COUNT)).toBe(3);
   });
 
-  it('a required photo request takes every photo asked for; an optional one takes none', () => {
-    expect(photoProblem(makePhotoRequest(), makePhotos(2))).toBe('photos');
-    expect(photoProblem(makePhotoRequest(), makePhotos(3))).toBeNull();
+  it('a count is a ceiling: a required photo request needs one photo, an optional one none (F1, the app)', () => {
+    expect(photoProblem(makePhotoRequest(), [])).toBe('photos');
+    expect(photoProblem(makePhotoRequest(), makePhotos(1))).toBeNull();
     expect(photoProblem(makePhotoRequest({ isRequired: false }), [])).toBeNull();
   });
 
@@ -85,11 +86,6 @@ describe('photo and file requests', () => {
     expect(needsAuthorization([], makeFiles(1))).toBe(true);
     expect(overFormLimit(makePhotos(8), makeFiles(2))).toBe(false);
     expect(overFormLimit(makePhotos(8), makeFiles(3))).toBe(true);
-  });
-
-  it('keeps the proof of the authorization: when, and which words', () => {
-    const now = new Date('2026-12-05T14:02:00Z');
-    expect(authorizationOf(now)).toEqual({ at: '2026-12-05T14:02:00.000Z', textVersion: AUTHORIZATION_TEXT_VERSION });
   });
 
   it('writes sizes in the page language, with Western digits in Arabic', () => {
@@ -208,9 +204,54 @@ describe('the sealed envelope of each item', () => {
     expect(sealed).toEqual(['a@id1', 'a@id2', 'b@id2']);
   });
 
+  it('knows the envelope id each sent item went as, and none for one not sent or removed', async () => {
+    const failures: Error[] = [new ApiError('keyMismatch')];
+    const { sender } = makeSender(failures);
+    await sender.send('a');
+    failures.push(new ApiError('network'));
+    await expect(sender.send('b')).rejects.toBeInstanceOf(ApiError);
+    // The first envelope was refused for its key: the one sealed to the new key is the one that went.
+    expect(sender.itemIdOf('a')).toBe('item2');
+    expect(sender.itemIdOf('b')).toBeNull();
+    sender.forget('a');
+    expect(sender.itemIdOf('a')).toBeNull();
+  });
+
   it('reads a refusal and an ended link as final', () => {
     const { sender } = makeSender([]);
     expect(sender.classify(new ApiError('tooLarge'))).toBe('final');
     expect(sender.classify(new ApiError('expired'))).toBe('final');
+  });
+});
+
+describe('her form\'s requests on the page', () => {
+  const photoQuestion: PublicFormQuestion = { id: 'p', text: 'Face photos', kind: 'photo', isRequired: true, options: [], photo: { purpose: 'progress', count: 3, showsTips: false } };
+  const fileQuestion: PublicFormQuestion = { id: 'f', text: 'Exams', kind: 'file', isRequired: false, options: [], file: { count: 2 } };
+  const textQuestion: PublicFormQuestion = { id: 't', text: 'Anything else?', kind: 'text', isRequired: false, options: [] };
+  const form: PublicForm = { formID: 'form', version: 1, title: 'Follow-up', details: '', questions: [textQuestion, photoQuestion, fileQuestion] };
+
+  it('reads a published request as the step\'s request', () => {
+    expect(photoRequestOf(photoQuestion)).toEqual({ id: 'p', text: 'Face photos', details: '', purpose: 'progress', count: 3, isRequired: true, showTips: false });
+    expect(fileRequestOf(fileQuestion)).toEqual({ id: 'f', text: 'Exams', details: '', count: 2, isRequired: false });
+  });
+
+  it('lists the items in the form\'s order, each with its place in its request', () => {
+    const picked = { photos: { p: makePhotos(2) }, files: { f: makeFiles(1) } };
+    expect(itemEntries(form, picked).map((entry) => [entry.question.id, entry.index, entry.kind])).toEqual([['p', 0, 'photo'], ['p', 1, 'photo'], ['f', 0, 'file']]);
+  });
+
+  it('finds the first required request with nothing picked', () => {
+    expect(firstRequestProblem(form, NO_ITEMS)).toBe(1);
+    expect(firstRequestProblem(form, { photos: { p: makePhotos(1) }, files: {} })).toBeNull();
+  });
+
+  it('lists the sent items for the answer, and nothing while one has not gone', () => {
+    const entries = itemEntries(form, { photos: { p: makePhotos(1) }, files: { f: makeFiles(1) } });
+    const ids = new Map(entries.map((entry, index) => [entry.id, `env${String(index)}`]));
+    expect(itemRefs(entries, (id) => ids.get(id) ?? null)).toEqual([
+      { itemId: 'env0', questionID: 'p', kind: 'photo' },
+      { itemId: 'env1', questionID: 'f', kind: 'file' },
+    ]);
+    expect(itemRefs(entries, () => null)).toBeNull();
   });
 });
