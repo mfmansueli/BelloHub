@@ -54,7 +54,6 @@ struct ClientFileSheet: View {
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }
-        .accessibilityIdentifier("clientFile.sheet")
     }
 
     // MARK: - Parts

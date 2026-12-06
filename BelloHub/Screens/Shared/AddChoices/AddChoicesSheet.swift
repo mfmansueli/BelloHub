@@ -43,8 +43,9 @@ struct AddChoicesSheet: View {
                 ForEach(groups) { group in
                     VStack(alignment: .leading, spacing: Spacing.sm) {
                         if let title = group.title {
-                            SectionHeader(title: title, placement: .inline)
-                                .accessibilityIdentifier("\(identifier).part.\(group.id)")
+                            SectionHeader(
+                                title: title, placement: .inline, identifier: "\(identifier).part.\(group.id)"
+                            )
                         }
                         ListCard(dividerInset: Spacing.md) {
                             ForEach(group.choices) { choice in row(choice) }

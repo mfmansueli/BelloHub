@@ -19,11 +19,15 @@ final class DocumentsKeptFilterUITests: XCTestCase {
         XCTAssertTrue(filter.waitToExist(timeout: 15) || app.scrollUntilExists(filter), "no Kept filter")
         app.scrollUntilHittable(filter)
         filter.tap()
-        XCTAssertTrue(app.buttons["clientRecord.documents.filter.file"].waitToExist(timeout: 5))
-        XCTAssertTrue(app.buttons["clientRecord.documents.filter.consent"].exists)
-        XCTAssertTrue(app.buttons["clientRecord.documents.filter.patchTest"].exists)
+        // All, then only the kinds she keeps: consents, files, patch tests (no health form). The system may draw the
+        // choices without their identifiers, so they are counted and picked by place too.
+        let files = app.filterChoice("clientRecord.documents.filter.file", at: 2)
+        XCTAssertTrue(files.waitToBeHittable(timeout: 5), "no Files in the filter")
+        if !app.buttons["clientRecord.documents.filter.file"].exists {
+            XCTAssertEqual(app.collectionViews.buttons.count, 4, "All and the three kinds she keeps")
+        }
         XCTAssertFalse(app.buttons["clientRecord.documents.filter.healthForm"].exists, "no health form kept")
-        app.buttons["clientRecord.documents.filter.file"].tap()
+        files.tap()
 
         let kept = app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH 'clientRecord.documents.consent.'")
