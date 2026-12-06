@@ -15,9 +15,9 @@ import Vision
 @MainActor
 final class FormTextReader: FormTextReading {
     /// A form is a few pages; a bigger file is refused before it is read.
-    static let maximumBytes = 25 * 1024 * 1024
+    nonisolated static let maximumBytes = 25 * 1024 * 1024
     /// More pages than this are not read.
-    static let maximumPages = 10
+    nonisolated static let maximumPages = 10
 
     private let wordRenderer: WordDocumentRenderer
 
@@ -30,7 +30,7 @@ final class FormTextReader: FormTextReading {
     }
 
     /// .docx, .doc and .rtf: what Word and Pages export and what WhatsApp passes on.
-    static let wordTypes: [UTType] = [
+    nonisolated static let wordTypes: [UTType] = [
         UTType("org.openxmlformats.wordprocessingml.document"), UTType("com.microsoft.word.doc"), .rtf
     ].compactMap(\.self)
 

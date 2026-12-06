@@ -30,7 +30,7 @@ struct IntelligenceButtonSnapshotTests {
                 IntelligenceButton(
                     title: Text(verbatim: context.string("formImport.door.title")), showsIntelligence: true
                 ) {}
-                .environment(\.motionPolicy, MotionPolicy(reduceMotion: true))
+                .environment(\.isMotionDisabled, true)
             }
             .sweep()
     }

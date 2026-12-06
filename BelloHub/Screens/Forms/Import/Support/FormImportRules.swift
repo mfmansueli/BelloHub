@@ -63,9 +63,9 @@ enum FormImportRules {
         if let yesNo = yesNoQuestion(line) {
             return CustomFormQuestion(text: yesNo, kind: .yesNo, options: [.yes, .no])
         }
-        if let (text, options) = choices(in: line) {
+        if let listed = choices(in: line) {
             return CustomFormQuestion(
-                text: text, kind: .singleChoice, options: options.map { FormOption(text: $0) }
+                text: listed.question, kind: .singleChoice, options: listed.options.map { FormOption(text: $0) }
             )
         }
         let asks = line.hasSuffix("?") || line.hasSuffix("？") || line.hasSuffix("؟") || line.hasSuffix(":")
@@ -255,9 +255,9 @@ enum FormImportRules {
 
     /// The question and its choices, from boxes ("Skin: ( ) dry ( ) oily") or a list after the question ("Skin type:
     /// dry, oily, combination"). Nil when the line holds fewer than two short choices.
-    private static func choices(in line: String) -> (String, [String])? {
-        if let (question, options) = boxedChoices(in: line), containsLetters(question) {
-            return (question, options)
+    private static func choices(in line: String) -> (question: String, options: [String])? {
+        if let boxed = boxedChoices(in: line), containsLetters(boxed.question) {
+            return boxed
         }
         guard let colon = line.firstIndex(where: { $0 == ":" || isQuestionMark($0) }) else { return nil }
         let question = String(line[...colon]).trimmingCharacters(in: .whitespaces)
@@ -268,7 +268,7 @@ enum FormImportRules {
 
     /// Splits a line on its boxes. Boxes after the words ("Dry ( ) Oily ( )") make every part a choice; boxes before
     /// them ("Skin: ( ) dry ( ) oily") leave the first part as the question. Nil with fewer than two short choices.
-    private static func boxedChoices(in line: String) -> (String, [String])? {
+    private static func boxedChoices(in line: String) -> (question: String, options: [String])? {
         let marker = "\u{1F}"
         let marked = line.replacingOccurrences(of: box, with: marker, options: .regularExpression)
         let parts = marked.components(separatedBy: marker)
@@ -304,9 +304,9 @@ enum FormImportRules {
             question.options = [.yes, .no]
             return true
         }
-        if let (text, options) = boxedChoices(in: line), !containsLetters(text) {
+        if let boxed = boxedChoices(in: line), !containsLetters(boxed.question) {
             question.kind = .singleChoice
-            question.options = options.map { FormOption(text: $0) }
+            question.options = boxed.options.map { FormOption(text: $0) }
             return true
         }
         return false
