@@ -9,7 +9,7 @@ import UIKit
 
 /// What `-uiDocuments` adds to the vault for Documents' UI tests (D188, F4): for the seeded client Ana Costa, four
 /// signed papers, a patch test read and one seen later (Waiting), a file she keeps, and a file and a photo the client
-/// sent through a form (To see, and History's "Sent photos and files"). Kept then holds six documents of three kinds,
+/// sent through a form (To see, and History's "Sent by the client"). Kept then holds six documents of three kinds,
 /// so its filter shows. The ids are fixed so a test can address each row. Run it with `-uiSeed clientWithHealth`.
 /// Fictional data. DEBUG only.
 enum DocumentsUITestSeeding {

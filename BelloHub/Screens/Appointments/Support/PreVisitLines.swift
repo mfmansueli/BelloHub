@@ -87,7 +87,7 @@ struct PreVisitLines {
         case .resultNotNoted(let checkAt):
             let when = formatters.dateTime(checkAt)
             return PreVisitLine(id: "patchTest", tone: .warning, text: text(
-                "preVisit.patch.notNoted", "The patch test was ready to read on \(when). Note what you saw."
+                "preVisit.patch.notNoted", "The patch test was ready to check on \(when). Note what you saw."
             ))
         case .reaction(let testedAt, _):
             let date = formatters.recentDate(testedAt, now: now)
