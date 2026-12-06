@@ -65,18 +65,18 @@
   [
    "forms.new.first.message",
    "Forms screen with no form yet: what a form is for, under the title.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record.",
-   "Your client answers on her phone before the visit. The answers land in her record."
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record.",
+   "Your client answers on their phone before the visit. The answers land in their record."
   ],
   [
    "forms.new.blank",
@@ -325,7 +325,7 @@
    "What do you want to ask?",
    "What do you want to ask?",
    "What do you want to ask?",
-   "What do you want to ask?"
+   "What do you want to ask؟"
   ],
   [
    "formBuilder.add.footer",
@@ -718,7 +718,7 @@
    "Delete this request?",
    "Delete this request?",
    "Delete this request?",
-   "Delete this request?"
+   "Delete this request؟"
   ],
   [
    "formRequest.done",

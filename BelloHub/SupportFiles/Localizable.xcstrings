@@ -131276,7 +131276,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What do you want to ask?"
+            "value" : "What do you want to ask؟"
           }
         },
         "de" : {
@@ -151508,7 +151508,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Delete this request?"
+            "value" : "Delete this request؟"
           }
         },
         "de" : {
@@ -174368,85 +174368,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on her phone before the visit. The answers land in her record."
+            "value" : "Your client answers on their phone before the visit. The answers land in their record."
           }
         }
       }
