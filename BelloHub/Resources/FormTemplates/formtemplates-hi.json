@@ -368,6 +368,253 @@
           "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
+    },
+    "browDesign": {
+      "title": "Brow design",
+      "details": "Before your brow appointment, so I can plan a shape you'll love.",
+      "questions": {
+        "shape": {
+          "text": "Which brow shape would you like?",
+          "options": {
+            "natural": "Natural, just tidier",
+            "defined": "Defined",
+            "arched": "Arched",
+            "straight": "Straight",
+            "unsure": "Not sure, I'd like your advice"
+          }
+        },
+        "routine": {
+          "text": "How do you do your brows day to day?",
+          "options": {
+            "nothing": "I leave them as they are",
+            "pencil": "Pencil or powder",
+            "gel": "Brow gel",
+            "tint": "Tint or henna"
+          }
+        },
+        "pastWork": {
+          "text": "Have you had microblading, permanent makeup or henna on your brows before?"
+        },
+        "pastDetails": {
+          "text": "If so, what and when?"
+        },
+        "notes": {
+          "text": "Anything else you'd like to tell me?"
+        }
+      }
+    },
+    "beforeSession": {
+      "title": "Before your session",
+      "details": "So I can prepare your design and plan the time we need.",
+      "questions": {
+        "work": {
+          "text": "What would you like?",
+          "options": {
+            "tattoo": "A tattoo",
+            "brows": "Brows",
+            "lips": "Lips",
+            "eyeliner": "Eyeliner",
+            "touchUp": "A touch-up of earlier work"
+          }
+        },
+        "placement": {
+          "text": "Where will it go?"
+        },
+        "size": {
+          "text": "About how big?",
+          "options": {
+            "small": "Small, like a coin",
+            "medium": "Medium, like a palm",
+            "large": "Large, bigger than a hand",
+            "unsure": "Not sure yet"
+          }
+        },
+        "design": {
+          "text": "Tell me about the design or your idea."
+        },
+        "first": {
+          "text": "Is this your first tattoo or permanent makeup?"
+        },
+        "existing": {
+          "text": "Is there a tattoo or earlier pigment in that area now?"
+        },
+        "notes": {
+          "text": "Anything else you'd like to tell me?"
+        }
+      }
+    },
+    "firstWaxing": {
+      "title": "Before your first waxing",
+      "details": "A few questions so your first waxing is comfortable for your skin.",
+      "questions": {
+        "areas": {
+          "text": "Which areas would you like?",
+          "options": {
+            "face": "Face",
+            "underarms": "Underarms",
+            "arms": "Arms",
+            "legs": "Legs",
+            "bikini": "Bikini area",
+            "backChest": "Back or chest",
+            "other": "Somewhere else"
+          }
+        },
+        "sensitive": {
+          "text": "Is your skin sensitive or easily irritated?"
+        },
+        "recentSun": {
+          "text": "In the last 7 days, have you had sunburn, a fresh tan or a peel on those areas?"
+        },
+        "ingrown": {
+          "text": "Do you get ingrown hairs?",
+          "options": {
+            "never": "Never",
+            "sometimes": "Sometimes",
+            "often": "Often"
+          }
+        },
+        "phototype": {
+          "text": "For laser hair removal: what does your skin do in the sun?",
+          "options": {
+            "alwaysBurns": "Always burns, never tans",
+            "burnsEasily": "Burns easily, tans a little",
+            "sometimesBurns": "Sometimes burns, tans slowly",
+            "rarelyBurns": "Rarely burns, tans easily",
+            "hardlyBurns": "Hardly ever burns, tans deeply",
+            "neverBurns": "Never burns"
+          }
+        },
+        "notes": {
+          "text": "Anything else you'd like to tell me?"
+        }
+      }
+    },
+    "yourBraids": {
+      "title": "Your braids",
+      "details": "So I can plan the time and the hair. If the braids are for a child, a parent or guardian answers.",
+      "questions": {
+        "style": {
+          "text": "Which style would you like?",
+          "options": {
+            "boxBraids": "Box braids",
+            "knotless": "Knotless braids",
+            "cornrows": "Cornrows",
+            "twists": "Twists",
+            "other": "Something else"
+          }
+        },
+        "size": {
+          "text": "What size?",
+          "options": {
+            "small": "Small",
+            "medium": "Medium",
+            "large": "Large"
+          }
+        },
+        "length": {
+          "text": "How long?",
+          "options": {
+            "shoulders": "To the shoulders",
+            "midBack": "To the middle of the back",
+            "waist": "To the waist",
+            "longer": "Longer"
+          }
+        },
+        "hairUsed": {
+          "text": "Braiding hair: who brings it?",
+          "options": {
+            "iBring": "I'll bring it",
+            "youBring": "I'd like you to bring it",
+            "none": "No added hair"
+          }
+        },
+        "notes": {
+          "text": "Anything else you'd like to tell me?"
+        }
+      }
+    },
+    "beforeProcedure": {
+      "title": "Before your procedure",
+      "details": "So I understand what you'd like and can plan your appointment.",
+      "questions": {
+        "goal": {
+          "text": "What would you like to change or improve?"
+        },
+        "pastProcedure": {
+          "text": "Have you had injectables or other aesthetic procedures before?"
+        },
+        "pastDetails": {
+          "text": "If so, which ones, and when (month and year)?"
+        },
+        "event": {
+          "text": "Do you have an event, a trip or photos coming up in the next 3 weeks?"
+        },
+        "eventDetails": {
+          "text": "If so, what and when?"
+        }
+      }
+    },
+    "reviewTwoWeeks": {
+      "title": "Review after 2 weeks",
+      "details": "Two weeks after your procedure, so I can see how it has settled.",
+      "questions": {
+        "result": {
+          "text": "How do you feel about the result?",
+          "options": {
+            "love": "I love it",
+            "adjust": "I'd like a small adjustment",
+            "worried": "Something worries me"
+          }
+        },
+        "area": {
+          "text": "How does the area look now?",
+          "options": {
+            "normal": "Back to normal",
+            "little": "Still a little swollen or bruised",
+            "lot": "Still very swollen or bruised"
+          }
+        },
+        "notes": {
+          "text": "Anything else you'd like to tell me?"
+        }
+      }
+    },
+    "yourFeet": {
+      "title": "Your feet",
+      "details": "Before your visit, so I know what to look at first.",
+      "questions": {
+        "footwear": {
+          "text": "What do you wear on most days?",
+          "options": {
+            "sneakers": "Sneakers",
+            "flats": "Flat shoes",
+            "heels": "Heels",
+            "boots": "Work or safety boots",
+            "sandals": "Sandals or flip-flops"
+          }
+        },
+        "discomfort": {
+          "text": "Where do you feel discomfort?",
+          "options": {
+            "toes": "Toes",
+            "nails": "Nails",
+            "heel": "Heel",
+            "sole": "Sole",
+            "nowhere": "Nowhere"
+          }
+        },
+        "visitPlace": {
+          "text": "Where would you like your visit?",
+          "options": {
+            "yourPlace": "At your place",
+            "myHome": "At my home",
+            "either": "Either is fine"
+          }
+        },
+        "notes": {
+          "text": "Anything else you'd like to tell me?"
+        }
+      }
     }
   }
 }

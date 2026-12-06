@@ -186,6 +186,7 @@ final class OnboardingViewModel {
         if let current = changed.recordProfession, !changed.professions.contains(current) {
             changed.recordProfession = nil
         }
+        changed = ClientTermSuggestion.following(changed, in: catalog.professions)
         draft = changed
         // E07: turning a profession off used to drop its service picks (and an edit she had switched off) in silence.
         guard changed.professions.count < before.professions.count,
