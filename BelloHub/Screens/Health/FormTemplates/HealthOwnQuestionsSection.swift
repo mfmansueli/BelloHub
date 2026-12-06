@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// "Your questions" on the health form settings (canvas 12.2): the questions she wrote, under the catalog's, each
-/// with how it is answered, and "+ Add my own question" last. The health form stays free.
+/// with how it is answered, and "+ Add a question" last. The health form stays free.
 struct HealthOwnQuestionsSection: View {
     let questions: [HealthOwnQuestion]
     let onEdit: (HealthOwnQuestion) -> Void

@@ -1178,6 +1178,31 @@ other localizations.
 - **The Add sheet's two parts** say where each is done: *On the client's phone* / *On your iPhone*.
 - **History** says *Sent by the client* (the words of a health form the client sent), with the count of photos and files.
 
+**LANG-51, F5 and F6 (copywriter, 2026-12-06): her own form, Your questions and consents by link.** English master; the
+translator sets the other localizations.
+
+- **Her own form.** The door *From your own form* opens a sheet titled ***Your own form*** (*Bring the form you already
+  use.*). Its three sources have the Add sheet's words (*Scan / With the camera*, *Photo / From your library*, *File /
+  PDF or Word, from Files*). The privacy line promises only what is true: *Read on your iPhone. The photo or file never
+  leaves it.* The questions she saves go to her forms like any other, so no screen says *nothing leaves your iPhone*.
+  The next header is *What is it?* (not *this form*: it can be a consent).
+- **Apple Intelligence** (D189) is Apple's name, as Apple writes it, never translated, in text only and never with
+  Apple's logo: *Questions suggested by Apple Intelligence, on your iPhone.*, the claim of the privacy policy. It never
+  says the app or the model checked, understood or approved anything.
+- **The health form import** turns on what the health form already asks and makes the rest her own questions (*Already
+  in your health form*, *Your new questions*). Lines left out say why: *Already covered by Bello Hub* (name, date,
+  signature, contact) or *Text, not a question*.
+- **Her own health questions** use the builder's words: *Answer type*, *Free text*, *Required*, *How your client sees
+  it*; the row is *Add a question* under *Your questions*. Required says what the page does: *Clients must answer it to
+  send the form.*
+- **The consent editor.** *Full name and signature* (never *finger signature*: the page also takes a typed name),
+  *Ask for a selfie* (*Taken live as they sign, never from their photos.*). Locked on for injectables, it says it is
+  Bello Hub's rule (*For injectables, Bello Hub always asks for the selfie.*), never a law. The text box footer keeps
+  *the text and its legal validity are yours* (Terms, plan G8).
+- **The signed copy** is a document: no contractions (*does not*, *cannot*); *Signed text*, *Selfie taken when signing*,
+  *Text code*.
+- **The send sheet** labels its rows like *To* and *Form*: *Appointment*, with *None*.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

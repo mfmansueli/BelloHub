@@ -845,7 +845,7 @@ Text on the mist is measured by `MistContrastTests`, on the hero by `HeroContras
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
-| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, Bring your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
+| 6.14 Forms library (Mais › Forms, FORMS-A, wave 8; D188): New form card (Blank, From a template, From your own form), her forms and drafts, the health form row, See archived; a form's own page with its answers and links | `Screens/Forms/FormsLibraryView` (`FormsLibraryList`, `Rows/`, `Page/`, `Components/`, `Sheets/FormsProSheet`), `FormsHost` (opens the builder, the test, the send sheet and Pro over any of them) | `FormsLibraryViewModel`, `FormPageViewModel`, `FormAnswersViewModel`, `FormLinksViewModel`; `FormActions`, `FormsWording` (pure) | `forms.*`, `formsNew.*`, `formsPro.*`, `formPage.*`, `formAnswers.*`, `formLinks.*` |
 | 6.14a Form builder (full-screen cover; read-only when Pro ended) + question editor, indicator editor and Reorder sheets; Form saved; the form's test | `Screens/Forms/Builder/`, `Questions/`, `Indicators/`, `Test/` | `FormBuilderViewModel` (+ draft), `FormBuilderRules`, `FormTestRun` (pure, memory only); rules in `Models/Forms/CustomFormRules`, `CustomFormDraftRules` | `formBuilder.*`, `formQuestion.*`, `formIndicator.*`, `formOrder.*`, `formSaved.*`, `formTest.*` |
 | 6.14b Health form (FormTemplates, title "Health form", pushed from the library); "Your questions" (12.2) open `HealthOwnQuestionSheet`: the question, how it is answered, its choices, a native Required switch (`formTemplates.own.required`, the booking page waits for an answer) and the preview | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (header with month, strip and day line, day and week pages: day timeline + list, week grid + agenda; D118), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (`Header/`, `Day/`, `Week/`; rules in `Calendar/Support/`: `CalendarPaging`, `DayBrief`, `DayOccupancy`, `FreeWindows`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
@@ -1246,9 +1246,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   Without Pro the rows say Read only.
 - **New form card** (D188, A; canvas formularios-refino-2026-12): first on the page, no + in the bar. Three doors:
   Blank and From a template side by side (`forms.new.blank`, `forms.new.template`), then
-  "From your own form" full width under them with the sparkle (`forms.new.ownForm`; until F5 it opens
-  `FormImportPlaceholderSheet`, "coming soon",
-  any plan). With no form yet the card says what a form is for. Each question form's row has its own Send
+  "From your own form" full width under them with the sparkle (`forms.new.ownForm`, "Apple Intelligence" in text
+  only where the iPhone has it, D189). It opens "Your own form" (`FormImportView`): Scan, Photo, File ("PDF or Word,
+  from Files", the Add sheet's words), "Read on your iPhone. The photo or file never leaves it."; then "What is it?"
+  (Health form, free; Other questions; Consent), "Check the questions" with "Left out (N)", and for the health form
+  "Already in your health form" (turned on) and "Your new questions". With no form yet the card says what a form is for. Each question form's row has its own Send
   (`forms.send.<id>`): it asks who, then opens the send sheet with that form chosen. Consent forms show a Consent
   badge and no Send on the row.
 - **Template preview** (`FormTemplatePreviewSheet`, D188, A3): a sheet with the templates (`formTemplate.row.<key>`)
@@ -2009,7 +2011,7 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   Answers. Before you start reads the consent as signed, waiting ("Waiting for signature", `preVisit.line.consentWaiting`)
   or none (`ConsentStatus`).
 - **Consents by link** (D188 G, D191, F6): Forms ends "Your forms" with New consent (`forms.newConsent`; under the
-  health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "Use your own form"
+  health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "From your own form"
   offers a read paper as a consent too (`FormImportView(onConsent:)`), and the editor opens with its title and words.
   A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.

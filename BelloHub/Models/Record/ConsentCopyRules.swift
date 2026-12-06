@@ -37,8 +37,8 @@ enum ConsentCopyRules {
                 LocalizedStringResource(
                     "consentCopy.footer",
                     defaultValue: """
-                    Copy made on \(professionalName)'s iPhone from the sealed signature. Bello Hub does not keep or \
-                    see this document.
+                    Made on \(professionalName)'s iPhone from the sealed signature. Bello Hub does not keep this \
+                    document and cannot see it.
                     """
                 ), locale
             )

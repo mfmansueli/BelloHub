@@ -110786,91 +110786,91 @@
       }
     },
     "consentCopy.footer" : {
-      "comment" : "Footer of the signed copy (PDF). %@ the professional's name. The copy is made on her iPhone; Bello Hub keeps none.",
+      "comment" : "Footer of the signed copy (PDF). %@ the professional's name. The copy is made on her iPhone; Bello Hub keeps none and cannot read the sealed signature. A document: no contractions.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Copy made on %@'s iPhone from the sealed signature. Bello Hub does not keep or see this document."
+            "value" : "Made on %@'s iPhone from the sealed signature. Bello Hub does not keep this document and cannot see it."
           }
         }
       }
@@ -110972,85 +110972,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It may have been deleted, with the client or on its own."
+            "value" : "It may have been deleted, on its own or with the client."
           }
         }
       }
@@ -111062,85 +111062,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent is not here any more"
+            "value" : "This consent is no longer here"
           }
         }
       }
@@ -111326,91 +111326,91 @@
       }
     },
     "consentCopy.selfie" : {
-      "comment" : "Label over the selfie taken while signing, on the signed copy.",
+      "comment" : "Label over the selfie taken while signing, on the signed copy (PDF).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Selfie at that moment"
+            "value" : "Selfie taken when signing"
           }
         }
       }
@@ -111692,175 +111692,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The text signed"
+            "value" : "Signed text"
           }
         }
       }
     },
     "consentCopy.textMissing" : {
-      "comment" : "Shown on the signed copy when the words of the signed version are not on this iPhone yet.",
+      "comment" : "Shown on the signed copy (PDF) when the words of the signed version are not on this iPhone yet. A document: no contractions.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The words of this version are not on this iPhone yet. The text code shows which version was signed."
+            "value" : "The text of this version is not on this iPhone yet. The text code shows which version was signed."
           }
         }
       }
@@ -112046,181 +112046,181 @@
       }
     },
     "consentEditor.field.title" : {
-      "comment" : "Label (and VoiceOver name) of the consent name field on the consent editor.",
+      "comment" : "Label (and VoiceOver name) of the consent name field on the consent editor. Like \"Form name\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Name of the consent"
+            "value" : "Consent name"
           }
         }
       }
     },
     "consentEditor.field.title.prompt" : {
-      "comment" : "Placeholder of the consent name field, e.g. her own document title.",
+      "comment" : "Placeholder of the consent name field: an example of her own document title (LANG-51: the name is hers, pt-BR Termo de ...).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "e.g. Microneedling consent"
+            "value" : "e.g. Lash extension consent"
           }
         }
       }
@@ -112316,91 +112316,91 @@
       }
     },
     "consentEditor.new.hint" : {
-      "comment" : "Line under \"New consent\" in the Forms list.",
+      "comment" : "Line under \"New consent\" in the Forms list. Clients in the generic plural (LANG-01).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own text, signed by the client on their phone"
+            "value" : "Your own text, signed by clients on their phone"
           }
         }
       }
@@ -112412,535 +112412,535 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent was already sent, so saving makes a new version. Signed copies keep the words that were signed."
+            "value" : "It was already sent, so saving makes a new version. Signed copies keep their text."
           }
         }
       }
     },
     "consentEditor.selfie" : {
-      "comment" : "Switch on the consent editor: the client takes a selfie at the moment she signs.",
+      "comment" : "Switch on the consent editor: the client takes a selfie at the moment they sign (D191).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask for a selfie at that moment"
+            "value" : "Ask for a selfie"
           }
         }
       }
     },
     "consentEditor.selfie.hint" : {
-      "comment" : "Line under the selfie switch.",
+      "comment" : "Line under the selfie switch: the page opens only the front camera, with no gallery.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only the front camera, right then. No photo from the gallery."
+            "value" : "Taken live as they sign, never from their photos."
           }
         }
       }
     },
     "consentEditor.selfie.locked" : {
-      "comment" : "Footer when the selfie switch is locked on (aesthetic injectables).",
+      "comment" : "Footer when the selfie switch is locked on (aesthetic injectables, ConsentSelfieRule.required). It is Bello Hub's own rule, never a legal requirement: no word may suggest a law asks for it.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For aesthetic injectables the selfie is always asked."
+            "value" : "For injectables, Bello Hub always asks for the selfie."
           }
         }
       }
     },
     "consentEditor.selfie.sealed" : {
-      "comment" : "Footer on the signing section: the signature and selfie are sealed like the rest.",
+      "comment" : "Footer on the signing section: the signature and selfie travel sealed, like form answers.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The signature and the selfie are sealed like the rest: only you can see them."
+            "value" : "The signature and selfie are sealed: only you can see them."
           }
         }
       }
     },
     "consentEditor.signature" : {
-      "comment" : "Row on the consent editor: the client always types her full name and signs with her finger.",
+      "comment" : "Row on the consent editor: the client always types their full name and signs. Never \"finger signature\": the page also lets someone who cannot draw sign with the typed name.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Full name and finger signature"
+            "value" : "Full name and signature"
           }
         }
       }
@@ -113126,91 +113126,91 @@
       }
     },
     "consentEditor.text.hint" : {
-      "comment" : "Footer under the consent text box: the text is hers, kept as she wrote it; the app writes none.",
+      "comment" : "Footer under the consent text box: the text is hers, kept as she wrote it; Bello Hub writes none, and the Terms say the text and its validity are hers (plan G8). Keep \"legal validity\".",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text؛ it's kept word for word. The text and its legal validity are yours."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paste or type your own text. It is kept exactly as you write it. Bello Hub writes no consent text: the text and its validity are yours."
+            "value" : "Paste or type your text; it's kept word for word. The text and its legal validity are yours."
           }
         }
       }
@@ -113486,91 +113486,91 @@
       }
     },
     "consentSend.empty.message" : {
-      "comment" : "Message under the empty notice on \"Ask for a signature\". Bello Hub writes no consent text.",
+      "comment" : "Message under the empty notice on \"Ask for a signature\". Bello Hub writes no consent text: she brings hers.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bring the one you already use: your text stays exactly as yours. Bello Hub writes no consent text."
+            "value" : "Create one with the text you already use."
           }
         }
       }
@@ -113582,85 +113582,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent to sign by link yet"
+            "value" : "No consents yet"
           }
         }
       }
@@ -113756,91 +113756,91 @@
       }
     },
     "consentSend.minor" : {
-      "comment" : "Line on \"Ask for a signature\" when the client is under 18: on the page, the guardian signs.",
+      "comment" : "Line on \"Ask for a signature\" when the client is under 18: on the page the guardian signs (and takes the selfie when asked).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This client is under 18: on the page, a parent or guardian signs and takes the selfie."
+            "value" : "Under 18: a parent or guardian signs on the page."
           }
         }
       }
@@ -144854,271 +144854,271 @@
       }
     },
     "formImport.error.needsPro" : {
-      "comment" : "Notice when saving an imported form needs the Pro plan.",
+      "comment" : "Notice when saving an imported form needs the Pro plan. Same words as formSend.error.needsPro.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saving your own forms needs Bello Hub Pro."
+            "value" : "Saving your own forms is part of Bello Hub Pro."
           }
         }
       }
     },
     "formImport.error.noText" : {
-      "comment" : "Notice when no text was found on the picture or file.",
+      "comment" : "Notice when no text was found on the picture or file (a blank page, a photo of something else).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We found no text on it. Try a sharper photo or a scan."
+            "value" : "We found no text. Try a sharper photo or a scan."
           }
         }
       }
     },
     "formImport.error.save" : {
-      "comment" : "Notice when saving the imported form failed.",
+      "comment" : "Notice when saving the imported form or the health form failed.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be saved. Try again."
+            "value" : "Couldn't save. Try again."
           }
         }
       }
@@ -145130,265 +145130,265 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file is too large. Try a photo of each page."
+            "value" : "This file is too large. Scan the pages instead."
           }
         }
       }
     },
     "formImport.error.unreadable" : {
-      "comment" : "Notice when the picture or file could not be read.",
+      "comment" : "Notice when the picture or file could not be opened.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This couldn't be read. Try a photo or a scan of the page."
+            "value" : "This couldn't be opened. Try another photo or file."
           }
         }
       }
     },
     "formImport.error.unsupported" : {
-      "comment" : "Notice when the file type is not a PDF, Word file or picture.",
+      "comment" : "Notice when the file is not a PDF, a Word file or a picture.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This file can't be read. Use a PDF, a Word file or a photo."
+            "value" : "This kind of file can't be read. Choose a PDF or a Word file."
           }
         }
       }
@@ -145400,85 +145400,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This Word file couldn't be read. Scan the page or take a photo instead."
+            "value" : "This Word file couldn't be read. Scan the pages instead."
           }
         }
       }
@@ -145574,91 +145574,91 @@
       }
     },
     "formImport.health.intro" : {
-      "comment" : "Intro of the health form import review.",
+      "comment" : "Intro of the health form import review. Never \"nothing leaves your iPhone\": her own questions are saved with her health form.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check before saving. Nothing leaves your iPhone."
+            "value" : "Questions already in your health form are turned on. The rest become your own."
           }
         }
       }
@@ -145934,91 +145934,91 @@
       }
     },
     "formImport.health.title" : {
-      "comment" : "Title of the review when importing into the health form.",
+      "comment" : "Navigation title of the review when importing into the health form. Same words as formImport.review.title.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check"
+            "value" : "Check the questions"
           }
         }
       }
@@ -146204,91 +146204,91 @@
       }
     },
     "formImport.kind.consent.detail" : {
-      "comment" : "Line under \"Consent\".",
+      "comment" : "Line under \"Consent\". Clients in the generic plural (LANG-01).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client signs it by link"
+            "value" : "Clients sign it by link"
           }
         }
       }
@@ -146384,91 +146384,91 @@
       }
     },
     "formImport.kind.health.detail" : {
-      "comment" : "Line under \"Health form\".",
+      "comment" : "Line under \"Health form\": its questions join her health form; the health form is free, the other two need Pro (D121).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The questions go into your health form, which is free"
+            "value" : "Adds to your health form, which is free"
           }
         }
       }
@@ -146570,175 +146570,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It becomes one of your forms"
+            "value" : "Becomes one of your forms"
           }
         }
       }
     },
     "formImport.kind.title" : {
-      "comment" : "Header: what the imported form is.",
+      "comment" : "Header over the three choices: what her imported paper or file is. Not \"this form\": it can be a consent (LANG-51).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form؟"
+            "value" : "What is it؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is this form?"
+            "value" : "What is it?"
           }
         }
       }
@@ -146834,91 +146834,91 @@
       }
     },
     "formImport.leftOut.personal" : {
-      "comment" : "Why a line was left out: name, date, signature or contact.",
+      "comment" : "Why a line was left out: name, date, signature or contact, which Bello Hub already has or asks for.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The app already asks for this"
+            "value" : "Already covered by Bello Hub"
           }
         }
       }
@@ -147014,91 +147014,91 @@
       }
     },
     "formImport.privacy" : {
-      "comment" : "Privacy line on the import screens (with a lock icon).",
+      "comment" : "Privacy line on the import screens (with a lock icon). D189: the picture or file is read on the iPhone and never uploaded. Promise only that: the questions she saves go to her forms like any other.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read on your iPhone. Your form never leaves it."
+            "value" : "Read on your iPhone. The photo or file never leaves it."
           }
         }
       }
@@ -147560,85 +147560,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The question"
+            "value" : "Write the question"
           }
         }
       }
@@ -148400,91 +148400,91 @@
       }
     },
     "formImport.read.scan" : {
-      "comment" : "Name on the file card when the form came from a scan or a photo.",
+      "comment" : "Name on the file card when the form came from a scan or a photo (no file name to show); the line under it counts pages and lines.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scanned pages"
+            "value" : "Your paper form"
           }
         }
       }
@@ -148670,91 +148670,91 @@
       }
     },
     "formImport.review.intelligence" : {
-      "comment" : "Line in the review when Apple Intelligence arranged the questions (on the iPhone).",
+      "comment" : "Line in the review when Apple Intelligence suggested the questions on the iPhone (D189). Apple Intelligence is Apple's name, written as Apple writes it, in text only (no logo) and never translated; the same claim as the privacy policy (\"Apple's model on the iPhone suggests the questions\").",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questions arranged with Apple Intelligence, on your iPhone."
+            "value" : "Questions suggested by Apple Intelligence, on your iPhone."
           }
         }
       }
@@ -149678,631 +149678,631 @@
       }
     },
     "formImport.source.file" : {
-      "comment" : "Row: pick a PDF or Word file.",
+      "comment" : "Row: pick a PDF or Word file. Same words as paper.file.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A file"
+            "value" : "File"
           }
         }
       }
     },
     "formImport.source.file.detail" : {
-      "comment" : "Line under \"A file\".",
+      "comment" : "Line under \"File\": the two kinds it reads and where the picker opens. Files is the iOS app name as iOS writes it in each language (LANG-31); the picker opens Files, so no WhatsApp or iCloud here (LANG-51 F4).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or Word, from Files, iCloud or WhatsApp"
+            "value" : "PDF or Word, from Files"
           }
         }
       }
     },
     "formImport.source.intro" : {
-      "comment" : "Intro at the top of the import sheet.",
+      "comment" : "Intro at the top of the import sheet (LANG-51). One line at the default size (SecondaryTextFitTests).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your form, turned into questions."
+            "value" : "Bring the form you already use."
           }
         }
       }
     },
     "formImport.source.photo" : {
-      "comment" : "Row: pick a photo of the form from her library.",
+      "comment" : "Row: pick a photo of the form from her library. Same words as paper.photo.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A photo"
+            "value" : "Photo"
           }
         }
       }
     },
     "formImport.source.photo.detail" : {
-      "comment" : "Line under \"A photo\".",
+      "comment" : "Line under \"Photo\". Same words as paper.photo.detail.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your iPhone photos"
+            "value" : "From your library"
           }
         }
       }
     },
     "formImport.source.scan" : {
-      "comment" : "Row: scan the paper form with the document camera.",
+      "comment" : "Row: scan the paper form with the document camera. Same words as the Add sheet tile (paper.scan, LANG-51 F4).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scan the paper"
+            "value" : "Scan"
           }
         }
       }
     },
     "formImport.source.scan.detail" : {
-      "comment" : "Line under \"Scan the paper\".",
+      "comment" : "Line under \"Scan\". Same words as paper.scan.detail.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The camera reads the page"
+            "value" : "With the camera"
           }
         }
       }
@@ -150398,91 +150398,91 @@
       }
     },
     "formImport.title" : {
-      "comment" : "Title of the import sheet: her own paper, PDF or Word form becomes questions.",
+      "comment" : "Navigation title of the import sheet and its next screen: her own paper, PDF or Word form becomes questions or a consent. Echoes the door \"From your own form\" (formsStart.ownForm, LANG-51); never the client-record word (pt-BR ficha).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From your form"
+            "value" : "Your own form"
           }
         }
       }
@@ -179060,181 +179060,181 @@
       }
     },
     "formSend.visit" : {
-      "comment" : "Row title on the send sheet: which appointment the link is for (the page names it, the client's photos land in it).",
+      "comment" : "Row label on the send sheet, like \"To\" and \"Form\": which appointment the link is for (the page names it, the client's photos land in it).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For the appointment"
+            "value" : "Appointment"
           }
         }
       }
     },
     "formSend.visit.none" : {
-      "comment" : "Choice in the appointment menu of the send sheet: the link is not for any appointment.",
+      "comment" : "Value and menu choice on the send sheet's Appointment row: the link is not for any appointment.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No appointment"
+            "value" : "None"
           }
         }
       }
@@ -180344,91 +180344,91 @@
       }
     },
     "formTemplates.own.add" : {
-      "comment" : "Last row: add her own question to the health form.",
+      "comment" : "Last row of \"Your questions\" on the health form settings: add her own question (canvas 12.2).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add my own question"
+            "value" : "Add a question"
           }
         }
       }
@@ -180794,91 +180794,91 @@
       }
     },
     "formTemplates.own.kind.text" : {
-      "comment" : "How her own health question is answered: text.",
+      "comment" : "How her own health question is answered: text. Same words as formQuestion.kind.text.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Text"
+            "value" : "Free text"
           }
         }
       }
@@ -180974,91 +180974,91 @@
       }
     },
     "formTemplates.own.kindHeader" : {
-      "comment" : "Header and label of how the client answers.",
+      "comment" : "Title of the segmented choice: how the client answers. Same words as formQuestion.field.kind.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client answers"
+            "value" : "Answer type"
           }
         }
       }
@@ -181244,181 +181244,181 @@
       }
     },
     "formTemplates.own.previewHeader" : {
-      "comment" : "Header of the preview of her question as the client sees it.",
+      "comment" : "Header of the preview of her question as the client sees it. Same words as formQuestion.preview.title.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "How the client sees it"
+            "value" : "How your client sees it"
           }
         }
       }
     },
     "formTemplates.own.prompt" : {
-      "comment" : "Placeholder of her own question field.",
+      "comment" : "Placeholder of her own question field. Same words as formImport.question.prompt.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your question"
+            "value" : "Write the question"
           }
         }
       }
@@ -181604,91 +181604,91 @@
       }
     },
     "formTemplates.own.required.hint" : {
-      "comment" : "Footer under the Required switch of her own health question: what the switch does on the booking page. Says 'the form' as the client sees it.",
+      "comment" : "Footer under the Required switch of her own health question: what the switch does on the booking page. The builder's twin is formQuestion.required.hint ('Clients must answer to go on.').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The form can't be sent until this is answered."
+            "value" : "Clients must answer it to send the form."
           }
         }
       }
@@ -181784,91 +181784,91 @@
       }
     },
     "formTemplates.own.title" : {
-      "comment" : "Title of the sheet to write her own health question.",
+      "comment" : "Navigation title of the sheet to write or edit her own health question.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "My question"
+            "value" : "Your question"
           }
         }
       }
