@@ -18,193 +18,193 @@
    "formsStart.title",
    "Forms screen: title of the card at the top that starts a new form (D188).",
    "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form",
-   "New form"
+   "Novo formulário",
+   "Novo formulário",
+   "Nuevo formulario",
+   "Nuevo formulario",
+   "Nuovo modulo",
+   "Nouveau formulaire",
+   "Neues Formular",
+   "Yeni form",
+   "Formulir baru",
+   "नया फ़ॉर्म",
+   "نموذج جديد"
   ],
   [
    "formsStart.message",
    "Forms screen: line under 'New form'.",
    "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client.",
-   "Build it once and send it to any client."
+   "Monte uma vez e envie para qualquer cliente.",
+   "Crie-o uma vez e envie-o a qualquer cliente.",
+   "Créalo una vez y envíalo a cualquier cliente.",
+   "Créalo una vez y envíalo a cualquier cliente.",
+   "Crealo una volta e invialo a qualsiasi cliente.",
+   "Créez-le une fois, envoyez-le à n’importe quel client.",
+   "Einmal erstellen, dann an jede Person aus deiner Kundschaft senden.",
+   "Bir kez hazırlayın, istediğiniz müşteriye gönderin.",
+   "Buat sekali, lalu kirim ke klien mana saja.",
+   "एक बार बनाएँ और किसी भी क्लाइंट को भेजें।",
+   "يُنشأ مرة واحدة ويُرسل إلى أي عميل."
   ],
   [
    "formsStart.first.title",
    "Forms screen with no form yet: title of the invitation card.",
    "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form",
-   "Your first form"
+   "Seu primeiro formulário",
+   "O seu primeiro formulário",
+   "Tu primer formulario",
+   "Tu primer formulario",
+   "Il tuo primo modulo",
+   "Votre premier formulaire",
+   "Dein erstes Formular",
+   "İlk formunuz",
+   "Formulir pertama kamu",
+   "आपका पहला फ़ॉर्म",
+   "النموذج الأول"
   ],
   [
    "formsStart.first.message",
    "Forms screen with no form yet: what a form is for, under the title.",
    "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record.",
-   "Clients answer on their phone. Answers go to their record."
+   "O cliente responde pelo celular. As respostas vão para a ficha dele.",
+   "O cliente responde no telemóvel. As respostas ficam na ficha do cliente.",
+   "El cliente responde desde su celular. Las respuestas van a su ficha.",
+   "El cliente responde desde su móvil. Las respuestas van a su ficha.",
+   "Il cliente risponde dal telefono. Le risposte vanno nella sua scheda.",
+   "Le client répond sur son téléphone. Les réponses vont dans son dossier.",
+   "Deine Kundschaft antwortet auf dem Handy. Die Antworten landen in der Akte.",
+   "Müşteriler telefondan yanıtlar. Yanıtlar müşteri dosyasına eklenir.",
+   "Klien menjawab lewat ponsel. Jawabannya masuk ke berkas klien.",
+   "क्लाइंट अपने फ़ोन पर जवाब देते हैं। जवाब उनके रिकॉर्ड में जाते हैं।",
+   "يجيب العملاء من هواتفهم، وتُحفظ الإجابات في سجل العميل."
   ],
   [
    "formsStart.blank",
    "Forms screen and Send form: button that starts an empty form.",
    "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank",
-   "Blank"
+   "Em branco",
+   "Em branco",
+   "En blanco",
+   "En blanco",
+   "Vuoto",
+   "Vierge",
+   "Leer",
+   "Boş",
+   "Kosong",
+   "खाली",
+   "فارغ"
   ],
   [
    "formsStart.template",
    "Forms screen and Send form: button that opens the ready-made templates.",
    "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template",
-   "From a template"
+   "De um modelo",
+   "A partir de um modelo",
+   "Desde una plantilla",
+   "Desde una plantilla",
+   "Da un modello",
+   "À partir d’un modèle",
+   "Aus einer Vorlage",
+   "Şablondan",
+   "Dari templat",
+   "टेम्पलेट से",
+   "من قالب"
   ],
   [
    "formsStart.ownForm",
    "Forms screen: full-width button to bring the form she already uses (photo, PDF or Word). The copywriter decides the word: in pt-BR 'ficha' already means the client record.",
    "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form",
-   "From your own form"
+   "Do seu próprio formulário",
+   "A partir do seu formulário",
+   "Desde tu propio formulario",
+   "Desde tu propio formulario",
+   "Dal tuo modulo",
+   "À partir de votre formulaire",
+   "Aus deinem eigenen Formular",
+   "Kendi formunuzdan",
+   "Dari formulir kamu sendiri",
+   "अपने फ़ॉर्म से",
+   "من نموذجك الخاص"
   ],
   [
    "forms.row.consent",
    "Forms screen: small tag on a form that is a consent signed by link.",
    "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent",
-   "Consent"
+   "Consentimento",
+   "Consentimento",
+   "Consentimiento",
+   "Consentimiento",
+   "Consenso",
+   "Consentement",
+   "Einwilligung",
+   "Onam",
+   "Persetujuan",
+   "सहमति",
+   "موافقة"
   ],
   [
    "forms.row.send",
    "Forms screen: VoiceOver label of the send icon on each form's row.",
    "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send",
-   "Send"
+   "Enviar",
+   "Enviar",
+   "Enviar",
+   "Enviar",
+   "Invia",
+   "Envoyer",
+   "Senden",
+   "Gönder",
+   "Kirim",
+   "भेजें",
+   "إرسال"
   ],
   [
    "forms.template.seeAndUse",
    "Forms screen: tag at the end of a template card; opens the whole template.",
    "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview",
-   "Preview"
+   "Prévia",
+   "Pré-visualização",
+   "Vista previa",
+   "Vista previa",
+   "Anteprima",
+   "Aperçu",
+   "Vorschau",
+   "Önizleme",
+   "Pratinjau",
+   "पूर्वावलोकन",
+   "معاينة"
   ],
   [
    "formTemplate.list.title",
    "Title of the sheet that lists the templates of her profession.",
    "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates",
-   "Templates"
+   "Modelos",
+   "Modelos",
+   "Plantillas",
+   "Plantillas",
+   "Modelli",
+   "Modèles",
+   "Vorlagen",
+   "Şablonlar",
+   "Templat",
+   "टेम्पलेट",
+   "القوالب"
   ],
   [
    "formTemplate.title",
    "Title of the sheet that shows one template before she uses it.",
    "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template",
-   "Template"
+   "Modelo",
+   "Modelo",
+   "Plantilla",
+   "Plantilla",
+   "Modello",
+   "Modèle",
+   "Vorlage",
+   "Şablon",
+   "Templat",
+   "टेम्पलेट",
+   "القالب"
   ],
   [
    "formTemplate.minutes",
@@ -214,214 +214,228 @@
     "other": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "cerca de %lld minuto para responder",
+    "other": "cerca de %lld minutos para responder"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "cerca de %lld minuto para responder",
+    "other": "cerca de %lld minutos para responder"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "alrededor de %lld minuto para responder",
+    "other": "alrededor de %lld minutos para responder"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "alrededor de %lld minuto para responder",
+    "other": "unos %lld minutos para responder"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "circa %lld minuto per rispondere",
+    "other": "circa %lld minuti per rispondere"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "environ %lld minute pour répondre",
+    "other": "environ %lld minutes pour répondre"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "etwa %lld Minute zum Beantworten",
+    "other": "etwa %lld Minuten zum Beantworten"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "yaklaşık %lld dakikada yanıtlanır",
+    "other": "yaklaşık %lld dakikada yanıtlanır"
    },
    {
-    "*": "about %lld minutes to answer"
+    "other": "sekitar %lld menit untuk menjawab"
    },
    {
-    "*": "about %lld minutes to answer"
+    "one": "जवाब देने में लगभग %lld मिनट",
+    "other": "जवाब देने में लगभग %lld मिनट"
    },
    {
-    "*": "about %lld minutes to answer"
+    "zero": "نحو %lld دقيقة للإجابة",
+    "one": "نحو دقيقة واحدة للإجابة",
+    "two": "نحو دقيقتين للإجابة",
+    "few": "نحو %lld دقائق للإجابة",
+    "many": "نحو %lld دقيقة للإجابة",
+    "other": "نحو %lld دقيقة للإجابة"
    }
   ],
   [
    "formTemplate.copyNote",
    "Template sheet: line under the questions.",
    "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change.",
-   "You edit a copy. The template doesn't change."
+   "Você edita uma cópia. O modelo não muda.",
+   "Edita uma cópia. O modelo não muda.",
+   "Editas una copia. La plantilla no cambia.",
+   "Editas una copia. La plantilla no cambia.",
+   "Modifichi una copia. Il modello non cambia.",
+   "Vous modifiez une copie. Le modèle ne change pas.",
+   "Du bearbeitest eine Kopie. Die Vorlage bleibt unverändert.",
+   "Bir kopyayı düzenlersiniz. Şablon değişmez.",
+   "Yang kamu edit adalah salinannya. Templatnya tidak berubah.",
+   "आप एक कॉपी बदलते हैं। टेम्पलेट वैसा ही रहता है।",
+   "التعديل يكون على نسخة، ولا يتغير القالب."
   ],
   [
    "formTemplate.use",
    "Template sheet: main button that copies the template into the builder.",
    "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template",
-   "Use this template"
+   "Usar este modelo",
+   "Usar este modelo",
+   "Usar esta plantilla",
+   "Usar esta plantilla",
+   "Usa questo modello",
+   "Utiliser ce modèle",
+   "Vorlage verwenden",
+   "Bu şablonu kullan",
+   "Pakai templat ini",
+   "यह टेम्पलेट इस्तेमाल करें",
+   "استخدام هذا القالب"
   ],
   [
    "formBuilder.tile.title",
    "Builder of an empty form: heading over the three things she can ask for.",
    "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask?",
-   "What do you want to ask؟"
+   "O que você quer perguntar?",
+   "O que quer perguntar?",
+   "¿Qué quieres preguntar?",
+   "¿Qué quieres preguntar?",
+   "Cosa vuoi chiedere?",
+   "Que voulez-vous demander ?",
+   "Was möchtest du fragen?",
+   "Ne sormak istersiniz?",
+   "Apa yang ingin kamu tanyakan?",
+   "आप क्या पूछना चाहते हैं?",
+   "عمّ السؤال؟"
   ],
   [
    "formBuilder.tile.footer",
    "Builder of an empty form: line under the three tiles.",
    "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later.",
-   "You can change the order later."
+   "Você pode mudar a ordem depois.",
+   "Pode mudar a ordem mais tarde.",
+   "Puedes cambiar el orden después.",
+   "Puedes cambiar el orden después.",
+   "Puoi cambiare l’ordine in seguito.",
+   "Vous pourrez changer l’ordre plus tard.",
+   "Die Reihenfolge kannst du später ändern.",
+   "Sırayı sonradan değiştirebilirsiniz.",
+   "Urutannya bisa kamu ubah nanti.",
+   "क्रम आप बाद में बदल सकते हैं।",
+   "يمكن تغيير الترتيب لاحقًا."
   ],
   [
    "formBuilder.tile.question",
    "Builder: tile and Add menu item for a question.",
    "Question",
+   "Pergunta",
+   "Pergunta",
+   "Pregunta",
+   "Pregunta",
+   "Domanda",
    "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question",
-   "Question"
+   "Frage",
+   "Soru",
+   "Pertanyaan",
+   "सवाल",
+   "سؤال"
   ],
   [
    "formBuilder.tile.question.detail",
    "Builder: line under the Question tile.",
    "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number",
-   "Text, choice, yes or no, number"
+   "Texto, opções, sim ou não, número",
+   "Texto, opções, sim ou não, número",
+   "Texto, opciones, sí o no, número",
+   "Texto, opciones, sí o no, número",
+   "Testo, scelta, sì o no, numero",
+   "Texte, choix, oui ou non, nombre",
+   "Text, Auswahl, Ja oder Nein, Zahl",
+   "Metin, seçim, evet veya hayır, sayı",
+   "Teks, pilihan, ya atau tidak, angka",
+   "टेक्स्ट, विकल्प, हाँ या नहीं, संख्या",
+   "نص، اختيار، نعم أو لا، رقم"
   ],
   [
    "formBuilder.tile.photos",
    "Builder: tile and Add menu item for a photo request; also the title of the photo request sheet.",
    "Photos",
+   "Fotos",
+   "Fotografias",
+   "Fotos",
+   "Fotos",
+   "Foto",
    "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos",
-   "Photos"
+   "Fotos",
+   "Fotoğraflar",
+   "Foto",
+   "फ़ोटो",
+   "صور"
   ],
   [
    "formBuilder.tile.photos.detail",
    "Builder: line under the Photos tile.",
    "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them",
-   "Your client takes or picks them"
+   "O cliente tira ou escolhe as fotos",
+   "O cliente tira-as ou escolhe-as",
+   "Tu cliente las toma o las elige",
+   "Tu cliente las toma o las elige",
+   "Il cliente le scatta o le sceglie",
+   "Votre client les prend ou les choisit",
+   "Die Person macht oder wählt sie selbst",
+   "Müşteriniz çeker veya seçer",
+   "Klien memotret atau memilihnya sendiri",
+   "क्लाइंट ख़ुद खींचते या चुनते हैं",
+   "يلتقطها العميل أو يختارها"
   ],
   [
    "formBuilder.tile.files",
    "Builder: tile and Add menu item for a file request; also the title of the file request sheet.",
    "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files",
-   "Files"
+   "Arquivos",
+   "Ficheiros",
+   "Archivos",
+   "Archivos",
+   "File",
+   "Fichiers",
+   "Dateien",
+   "Dosyalar",
+   "File",
+   "फ़ाइलें",
+   "ملفات"
   ],
   [
    "formBuilder.tile.files.detail",
    "Builder: line under the Files tile.",
    "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions",
-   "Test results, reports, prescriptions"
+   "Exames, laudos, receitas",
+   "Análises, relatórios, receitas",
+   "Estudios, informes, recetas",
+   "Análisis, informes, recetas",
+   "Analisi, referti, ricette",
+   "Résultats d’analyses, comptes rendus, ordonnances",
+   "Befunde, Arztberichte, Rezepte",
+   "Tahlil sonuçları, raporlar, reçeteler",
+   "Hasil lab, laporan dokter, resep",
+   "टेस्ट रिपोर्ट, डॉक्टर की रिपोर्ट, पर्चे",
+   "نتائج تحاليل، تقارير، وصفات طبية"
   ],
   [
    "formBuilder.add",
    "Builder: button under the list that opens Question, Photos, Files.",
    "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add",
-   "Add"
+   "Adicionar",
+   "Adicionar",
+   "Agregar",
+   "Añadir",
+   "Aggiungi",
+   "Ajouter",
+   "Hinzufügen",
+   "Ekle",
+   "Tambah",
+   "जोड़ें",
+   "إضافة"
   ],
   [
    "formBuilder.items.count",
@@ -431,342 +445,356 @@
     "other": "%lld items"
    },
    {
-    "*": "%lld items"
+    "one": "%lld item",
+    "other": "%lld itens"
    },
    {
-    "*": "%lld items"
+    "one": "%lld item",
+    "other": "%lld itens"
    },
    {
-    "*": "%lld items"
+    "one": "%lld elemento",
+    "other": "%lld elementos"
    },
    {
-    "*": "%lld items"
+    "one": "%lld elemento",
+    "other": "%lld elementos"
    },
    {
-    "*": "%lld items"
+    "one": "%lld elemento",
+    "other": "%lld elementi"
    },
    {
-    "*": "%lld items"
+    "one": "%lld élément",
+    "other": "%lld éléments"
    },
    {
-    "*": "%lld items"
+    "one": "%lld Element",
+    "other": "%lld Elemente"
    },
    {
-    "*": "%lld items"
+    "one": "%lld öğe",
+    "other": "%lld öğe"
    },
    {
-    "*": "%lld items"
+    "other": "%lld item"
    },
    {
-    "*": "%lld items"
+    "one": "%lld आइटम",
+    "other": "%lld आइटम"
    },
    {
-    "*": "%lld items"
+    "zero": "العناصر: %lld",
+    "one": "العناصر: %lld",
+    "two": "العناصر: %lld",
+    "few": "العناصر: %lld",
+    "many": "العناصر: %lld",
+    "other": "العناصر: %lld"
    }
   ],
   [
    "formQuestion.preview.title",
    "Question editor: heading over the small preview of the question as the client sees it.",
    "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it",
-   "How your client sees it"
+   "Como o cliente vê",
+   "Como o cliente a vê",
+   "Cómo la ve tu cliente",
+   "Cómo la ve tu cliente",
+   "Come la vede il cliente",
+   "Ce que voit votre client",
+   "So sieht es deine Kundschaft",
+   "Müşteriniz nasıl görür",
+   "Tampilan untuk klien",
+   "क्लाइंट को यह कैसा दिखता है",
+   "كما يراه العميل"
   ],
   [
    "formQuestion.next",
    "Question editor: button that keeps this question and opens the next one blank.",
    "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question",
-   "Next question"
+   "Próxima pergunta",
+   "Pergunta seguinte",
+   "Siguiente pregunta",
+   "Siguiente pregunta",
+   "Domanda successiva",
+   "Question suivante",
+   "Nächste Frage",
+   "Sonraki soru",
+   "Pertanyaan berikutnya",
+   "अगला सवाल",
+   "السؤال التالي"
   ],
   [
    "formRequest.photos.field",
    "Photo request sheet: VoiceOver name of the title field (what to photograph).",
    "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph"
+   "O que fotografar",
+   "O que fotografar",
+   "Qué fotografiar",
+   "Qué fotografiar",
+   "Cosa fotografare",
+   "Que photographier",
+   "Was fotografiert werden soll",
+   "Neyin fotoğrafı çekilecek",
+   "Apa yang difoto",
+   "किसकी फ़ोटो लेनी है",
+   "ما يجب تصويره"
   ],
   [
    "formRequest.photos.prompt",
    "Photo request sheet: placeholder of the title field.",
    "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph",
-   "What to photograph"
+   "O que fotografar",
+   "O que fotografar",
+   "Qué fotografiar",
+   "Qué fotografiar",
+   "Cosa fotografare",
+   "Que photographier",
+   "Was fotografiert werden soll",
+   "Neyin fotoğrafı çekilecek",
+   "Apa yang difoto",
+   "किसकी फ़ोटो लेनी है",
+   "ما يجب تصويره"
   ],
   [
    "formRequest.files.field",
    "File request sheet: VoiceOver name of the title field.",
    "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for"
+   "Que arquivo pedir",
+   "Que ficheiro pedir",
+   "Qué archivo pedir",
+   "Qué archivo pedir",
+   "Quale file chiedere",
+   "Quel fichier demander",
+   "Welche Datei du anfragst",
+   "Hangi dosya istenecek",
+   "File apa yang diminta",
+   "कौन-सी फ़ाइल माँगनी है",
+   "الملف المطلوب"
   ],
   [
    "formRequest.files.prompt",
    "File request sheet: placeholder of the title field.",
    "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for",
-   "What file to ask for"
+   "Que arquivo pedir",
+   "Que ficheiro pedir",
+   "Qué archivo pedir",
+   "Qué archivo pedir",
+   "Quale file chiedere",
+   "Quel fichier demander",
+   "Welche Datei du anfragst",
+   "Hangi dosya istenecek",
+   "File apa yang diminta",
+   "कौन-सी फ़ाइल माँगनी है",
+   "الملف المطلوب"
   ],
   [
    "formRequest.suggestions",
    "Photo or file request sheet: heading over the suggestion chips of her profession.",
    "Suggestions",
+   "Sugestões",
+   "Sugestões",
+   "Sugerencias",
+   "Sugerencias",
+   "Suggerimenti",
    "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions",
-   "Suggestions"
+   "Vorschläge",
+   "Öneriler",
+   "Saran",
+   "सुझाव",
+   "اقتراحات"
   ],
   [
    "formRequest.purpose",
    "Photo request sheet: heading over Before / Progress / After.",
    "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type",
-   "Photo type"
+   "Tipo de foto",
+   "Tipo de fotografia",
+   "Tipo de foto",
+   "Tipo de foto",
+   "Tipo di foto",
+   "Type de photo",
+   "Fotoart",
+   "Fotoğraf türü",
+   "Jenis foto",
+   "फ़ोटो का प्रकार",
+   "نوع الصورة"
   ],
   [
    "formRequest.photos.count",
    "Photo request sheet: stepper row title.",
    "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos",
-   "How many photos"
+   "Quantas fotos",
+   "Quantas fotografias",
+   "Cuántas fotos",
+   "Cuántas fotos",
+   "Quante foto",
+   "Nombre de photos",
+   "Anzahl Fotos",
+   "Fotoğraf sayısı",
+   "Jumlah foto",
+   "कितनी फ़ोटो",
+   "عدد الصور"
   ],
   [
    "formRequest.files.count",
    "File request sheet: stepper row title.",
    "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files",
-   "How many files"
+   "Quantos arquivos",
+   "Quantos ficheiros",
+   "Cuántos archivos",
+   "Cuántos archivos",
+   "Quanti file",
+   "Nombre de fichiers",
+   "Anzahl Dateien",
+   "Dosya sayısı",
+   "Jumlah file",
+   "कितनी फ़ाइलें",
+   "عدد الملفات"
   ],
   [
    "formRequest.tips",
    "Photo request sheet: switch that shows photo tips to the client.",
    "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips",
-   "Show photo tips"
+   "Mostrar dicas de foto",
+   "Mostrar dicas para fotografar",
+   "Mostrar consejos para la foto",
+   "Mostrar consejos para la foto",
+   "Mostra consigli per le foto",
+   "Afficher les conseils photo",
+   "Foto-Tipps zeigen",
+   "Fotoğraf ipuçlarını göster",
+   "Tampilkan tips foto",
+   "फ़ोटो के सुझाव दिखाएँ",
+   "عرض نصائح التصوير"
   ],
   [
    "formRequest.tips.detail",
    "Photo request sheet: line under 'Show photo tips'.",
    "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area",
-   "Daylight, no filter, the whole area"
+   "Luz do dia, sem filtro, a área inteira",
+   "Luz natural, sem filtro, a zona inteira",
+   "Luz natural, sin filtro, toda la zona",
+   "Luz natural, sin filtro, toda la zona",
+   "Luce naturale, niente filtri, tutta la zona",
+   "Lumière du jour, sans filtre, toute la zone",
+   "Tageslicht, kein Filter, der ganze Bereich",
+   "Gün ışığı, filtresiz, bölgenin tamamı",
+   "Cahaya siang, tanpa filter, seluruh area",
+   "दिन की रोशनी, बिना फ़िल्टर, पूरा हिस्सा",
+   "ضوء النهار، بلا فلتر، المنطقة كاملة"
   ],
   [
    "formRequest.delete",
    "Photo or file request sheet: button that deletes the request.",
    "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request",
-   "Delete request"
+   "Excluir pedido",
+   "Eliminar pedido",
+   "Eliminar solicitud",
+   "Eliminar solicitud",
+   "Elimina richiesta",
+   "Supprimer la demande",
+   "Anfrage löschen",
+   "İsteği sil",
+   "Hapus permintaan",
+   "अनुरोध हटाएँ",
+   "حذف الطلب"
   ],
   [
    "formRequest.delete.confirm",
    "Photo or file request sheet: confirmation of the delete.",
    "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request?",
-   "Delete this request؟"
+   "Excluir este pedido?",
+   "Eliminar este pedido?",
+   "¿Eliminar esta solicitud?",
+   "¿Eliminar esta solicitud?",
+   "Eliminare questa richiesta?",
+   "Supprimer cette demande ?",
+   "Diese Anfrage löschen?",
+   "Bu istek silinsin mi?",
+   "Hapus permintaan ini?",
+   "यह अनुरोध हटाएँ?",
+   "حذف هذا الطلب؟"
   ],
   [
    "formRequest.done",
    "Photo or file request sheet: confirm button in the bar.",
    "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done",
-   "Done"
+   "OK",
+   "OK",
+   "Listo",
+   "Listo",
+   "Fine",
+   "OK",
+   "Fertig",
+   "Bitti",
+   "Selesai",
+   "हो गया",
+   "تم"
   ],
   [
    "formRequest.photos.landing.before",
    "Photo request sheet, footer: where Before photos land.",
    "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one.",
-   "They land in the client's record as Before photos, in the visit if you sent it for one."
+   "Vão para a ficha do cliente como fotos de antes e, se você enviou o formulário para um atendimento, ficam nele também.",
+   "Ficam na ficha do cliente como fotografias de antes e, se enviou o formulário para um atendimento, também nesse atendimento.",
+   "Van a la ficha del cliente como fotos de antes y, si enviaste el formulario para una visita, también a esa visita.",
+   "Van a la ficha del cliente como fotos de antes y, si has enviado el formulario para una visita, también a esa visita.",
+   "Vanno nella scheda del cliente come foto del prima e, se hai inviato il modulo per una visita, anche in quella visita.",
+   "Elles vont dans le dossier du client comme photos « Avant » et, si vous avez envoyé le formulaire pour une visite, aussi dans cette visite.",
+   "Die Fotos kommen als Vorher-Fotos in die Akte und, wenn du das Formular für einen Besuch gesendet hast, auch zu diesem Besuch.",
+   "Müşteri dosyasına “Öncesi” fotoğrafı olarak eklenir; formu bir ziyaret için gönderdiyseniz o ziyarete de eklenir.",
+   "Masuk ke berkas klien sebagai foto Sebelum, juga ke kunjungannya jika formulir dikirim untuk sebuah kunjungan.",
+   "ये क्लाइंट के रिकॉर्ड में “पहले” की फ़ोटो के रूप में जाती हैं, और अगर आपने फ़ॉर्म किसी विज़िट के लिए भेजा था, तो उस विज़िट में भी।",
+   "تُحفظ في سجل العميل كصور «قبل»، وفي الزيارة أيضًا إذا أُرسل النموذج لزيارة."
   ],
   [
    "formRequest.photos.landing.progress",
    "Photo request sheet, footer: where Progress photos land.",
    "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
-   "They land in the client's record as Progress photos, in the visit if you sent it for one."
+   "Vão para a ficha do cliente como fotos de evolução e, se você enviou o formulário para um atendimento, ficam nele também.",
+   "Ficam na ficha do cliente como fotografias de evolução e, se enviou o formulário para um atendimento, também nesse atendimento.",
+   "Van a la ficha del cliente como fotos de progreso y, si enviaste el formulario para una visita, también a esa visita.",
+   "Van a la ficha del cliente como fotos de progreso y, si has enviado el formulario para una visita, también a esa visita.",
+   "Vanno nella scheda del cliente come foto dei progressi e, se hai inviato il modulo per una visita, anche in quella visita.",
+   "Elles vont dans le dossier du client comme photos « Évolution » et, si vous avez envoyé le formulaire pour une visite, aussi dans cette visite.",
+   "Die Fotos kommen als Fortschrittsfotos in die Akte und, wenn du das Formular für einen Besuch gesendet hast, auch zu diesem Besuch.",
+   "Müşteri dosyasına “İlerleme” fotoğrafı olarak eklenir; formu bir ziyaret için gönderdiyseniz o ziyarete de eklenir.",
+   "Masuk ke berkas klien sebagai foto Perkembangan, juga ke kunjungannya jika formulir dikirim untuk sebuah kunjungan.",
+   "ये क्लाइंट के रिकॉर्ड में “प्रगति” की फ़ोटो के रूप में जाती हैं, और अगर आपने फ़ॉर्म किसी विज़िट के लिए भेजा था, तो उस विज़िट में भी।",
+   "تُحفظ في سجل العميل كصور «تقدّم»، وفي الزيارة أيضًا إذا أُرسل النموذج لزيارة."
   ],
   [
    "formRequest.photos.landing.after",
    "Photo request sheet, footer: where After photos land.",
    "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one.",
-   "They land in the client's record as After photos, in the visit if you sent it for one."
+   "Vão para a ficha do cliente como fotos de depois e, se você enviou o formulário para um atendimento, ficam nele também.",
+   "Ficam na ficha do cliente como fotografias de depois e, se enviou o formulário para um atendimento, também nesse atendimento.",
+   "Van a la ficha del cliente como fotos de después y, si enviaste el formulario para una visita, también a esa visita.",
+   "Van a la ficha del cliente como fotos de después y, si has enviado el formulario para una visita, también a esa visita.",
+   "Vanno nella scheda del cliente come foto del dopo e, se hai inviato il modulo per una visita, anche in quella visita.",
+   "Elles vont dans le dossier du client comme photos « Après » et, si vous avez envoyé le formulaire pour une visite, aussi dans cette visite.",
+   "Die Fotos kommen als Nachher-Fotos in die Akte und, wenn du das Formular für einen Besuch gesendet hast, auch zu diesem Besuch.",
+   "Müşteri dosyasına “Sonrası” fotoğrafı olarak eklenir; formu bir ziyaret için gönderdiyseniz o ziyarete de eklenir.",
+   "Masuk ke berkas klien sebagai foto Sesudah, juga ke kunjungannya jika formulir dikirim untuk sebuah kunjungan.",
+   "ये क्लाइंट के रिकॉर्ड में “बाद” की फ़ोटो के रूप में जाती हैं, और अगर आपने फ़ॉर्म किसी विज़िट के लिए भेजा था, तो उस विज़िट में भी।",
+   "تُحفظ في سجل العميل كصور «بعد»، وفي الزيارة أيضًا إذا أُرسل النموذج لزيارة."
   ],
   [
    "formRequest.files.landing",
    "File request sheet, footer: what the page takes and where files land.",
    "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
-   "PDF or photo, up to 10 MB each. They land in the client's Documents."
+   "PDF ou foto, até 10 MB cada. Vão para Documentos, na ficha do cliente.",
+   "PDF ou fotografia, até 10 MB cada. Ficam nos Documentos, na ficha do cliente.",
+   "PDF o foto, de hasta 10 MB cada uno. Van a Documentos, en la ficha del cliente.",
+   "PDF o foto, de hasta 10 MB cada uno. Van a Documentos, en la ficha del cliente.",
+   "PDF o foto, fino a 10 MB ciascuno. Vanno nei Documenti del cliente.",
+   "PDF ou photo, jusqu’à 10 Mo chacun. Ils vont dans les Documents du client.",
+   "PDF oder Foto, je bis 10 MB. Die Dateien kommen in der Akte unter Dokumente.",
+   "PDF veya fotoğraf, her biri en fazla 10 MB. Müşteri dosyasındaki Belgeler bölümüne eklenir.",
+   "PDF atau foto, maksimal 10 MB per file. Masuk ke Dokumen di berkas klien.",
+   "PDF या फ़ोटो, हर एक 10 MB तक। ये क्लाइंट के दस्तावेज़ में जाती हैं।",
+   "PDF أو صورة، حتى 10 ميغابايت لكل ملف. تُحفظ في «المستندات» في سجل العميل."
   ],
   [
    "formRequest.photoCount",
@@ -776,37 +804,51 @@
     "other": "%lld photos"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld foto",
+    "other": "%lld fotos"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld fotografia",
+    "other": "%lld fotografias"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld foto",
+    "other": "%lld fotos"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld foto",
+    "other": "%lld fotos"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld foto",
+    "other": "%lld foto"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld photo",
+    "other": "%lld photos"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld Foto",
+    "other": "%lld Fotos"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld fotoğraf",
+    "other": "%lld fotoğraf"
    },
    {
-    "*": "%lld photos"
+    "other": "%lld foto"
    },
    {
-    "*": "%lld photos"
+    "one": "%lld फ़ोटो",
+    "other": "%lld फ़ोटो"
    },
    {
-    "*": "%lld photos"
+    "zero": "لا صور",
+    "one": "صورة واحدة",
+    "two": "صورتان",
+    "few": "%lld صور",
+    "many": "%lld صورة",
+    "other": "%lld صورة"
    }
   ],
   [
@@ -817,246 +859,260 @@
     "other": "up to %lld files"
    },
    {
-    "*": "up to %lld files"
+    "one": "até %lld arquivo",
+    "other": "até %lld arquivos"
    },
    {
-    "*": "up to %lld files"
+    "one": "até %lld ficheiro",
+    "other": "até %lld ficheiros"
    },
    {
-    "*": "up to %lld files"
+    "one": "hasta %lld archivo",
+    "other": "hasta %lld archivos"
    },
    {
-    "*": "up to %lld files"
+    "one": "hasta %lld archivo",
+    "other": "hasta %lld archivos"
    },
    {
-    "*": "up to %lld files"
+    "one": "fino a %lld file",
+    "other": "fino a %lld file"
    },
    {
-    "*": "up to %lld files"
+    "one": "jusqu’à %lld fichier",
+    "other": "jusqu’à %lld fichiers"
    },
    {
-    "*": "up to %lld files"
+    "one": "bis zu %lld Datei",
+    "other": "bis zu %lld Dateien"
    },
    {
-    "*": "up to %lld files"
+    "one": "en fazla %lld dosya",
+    "other": "en fazla %lld dosya"
    },
    {
-    "*": "up to %lld files"
+    "other": "maksimal %lld file"
    },
    {
-    "*": "up to %lld files"
+    "one": "%lld फ़ाइल तक",
+    "other": "%lld फ़ाइलों तक"
    },
    {
-    "*": "up to %lld files"
+    "zero": "حتى %lld ملف",
+    "one": "حتى ملف واحد",
+    "two": "حتى ملفين",
+    "few": "حتى %lld ملفات",
+    "many": "حتى %lld ملفًا",
+    "other": "حتى %lld ملف"
    }
   ],
   [
    "formSend.recent",
    "Send form: heading over the forms she sent most recently.",
    "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent",
-   "Recently sent"
+   "Enviados recentemente",
+   "Enviados recentemente",
+   "Enviados recientemente",
+   "Enviados recientemente",
+   "Inviati di recente",
+   "Envoyés récemment",
+   "Zuletzt gesendet",
+   "Son gönderilenler",
+   "Baru dikirim",
+   "हाल में भेजे गए",
+   "المرسلة مؤخرًا"
   ],
   [
    "formSend.all",
    "Send form: heading over the rest of her forms.",
    "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms",
-   "Other forms"
+   "Outros formulários",
+   "Outros formulários",
+   "Otros formularios",
+   "Otros formularios",
+   "Altri moduli",
+   "Autres formulaires",
+   "Weitere Formulare",
+   "Diğer formlar",
+   "Formulir lain",
+   "दूसरे फ़ॉर्म",
+   "نماذج أخرى"
   ],
   [
    "formSend.createNow",
    "Send form: heading over Blank and From a template at the end.",
    "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now",
-   "Or create one now"
+   "Ou crie um agora",
+   "Ou crie um agora",
+   "O crea uno ahora",
+   "O crea uno ahora",
+   "Oppure creane uno ora",
+   "Ou créez-en un maintenant",
+   "Oder jetzt eins erstellen",
+   "Ya da şimdi bir tane oluşturun",
+   "Atau buat sekarang",
+   "या अभी एक बनाएँ",
+   "أو إنشاء نموذج الآن"
   ],
   [
    "formTest.strip",
    "Test of a form: lilac strip on top of every step.",
    "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved",
-   "Test · nothing is sent or saved"
+   "Teste · nada é enviado nem salvo",
+   "Teste · nada é enviado nem guardado",
+   "Prueba · no se envía ni se guarda nada",
+   "Prueba · no se envía ni se guarda nada",
+   "Prova · nulla viene inviato o salvato",
+   "Test · rien n’est envoyé ni enregistré",
+   "Test · nichts wird gesendet oder gespeichert",
+   "Test · hiçbir şey gönderilmez veya kaydedilmez",
+   "Tes · tidak ada yang dikirim atau disimpan",
+   "टेस्ट · कुछ भेजा या सहेजा नहीं जाता",
+   "تجربة · لا يُرسل شيء ولا يُحفظ"
   ],
   [
    "formTest.message.title",
    "Test of a form: heading over the message the client receives with the link.",
    "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets",
-   "The message your client gets"
+   "A mensagem que o cliente recebe",
+   "A mensagem que o cliente recebe",
+   "El mensaje que recibe tu cliente",
+   "El mensaje que recibe tu cliente",
+   "Il messaggio che riceve il cliente",
+   "Le message que reçoit votre client",
+   "Die Nachricht an die Person",
+   "Müşterinize giden mesaj",
+   "Pesan yang diterima klien",
+   "क्लाइंट को मिलने वाला संदेश",
+   "الرسالة التي تصل إلى العميل"
   ],
   [
    "formTest.message.client",
    "Test of a form: sample first name of a client in the preview message. A common woman's first name in the market.",
    "Emma",
    "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana",
-   "Ana"
+   "Inês",
+   "Mariana",
+   "Lucía",
+   "Giulia",
+   "Camille",
+   "Anna",
+   "Elif",
+   "Dewi",
+   "प्रिया",
+   "سارة"
   ],
   [
    "formTest.intro.sealed",
    "Test of a form, start page: %@ is the professional's first name.",
    "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them.",
-   "Your answers are sealed on this device before they leave. Only %@ can read them."
+   "Suas respostas são seladas neste aparelho antes de sair. Só %@ consegue lê-las.",
+   "As suas respostas são seladas neste dispositivo antes de saírem. Só %@ as consegue ler.",
+   "Tus respuestas se sellan en este dispositivo antes de salir. Solo %@ puede leerlas.",
+   "Tus respuestas se sellan en este dispositivo antes de salir. Solo %@ puede leerlas.",
+   "Le tue risposte vengono sigillate su questo dispositivo prima dell’invio. Solo %@ può leggerle.",
+   "Vos réponses sont scellées sur cet appareil avant l’envoi. Elles ne sont lisibles que par %@.",
+   "Deine Antworten werden auf diesem Gerät versiegelt, bevor sie es verlassen. Nur %@ kann sie lesen.",
+   "Yanıtlarınız gönderilmeden önce bu cihazda mühürlenir. Yalnızca %@ okuyabilir.",
+   "Jawabanmu disegel di perangkat ini sebelum dikirim. Hanya %@ yang bisa membacanya.",
+   "आपके जवाब भेजे जाने से पहले इसी डिवाइस पर सील होते हैं। सिर्फ़ %@ इन्हें पढ़ सकते हैं।",
+   "تُختم إجاباتك على هذا الجهاز قبل إرسالها. لا يستطيع قراءتها سوى %@."
   ],
   [
    "formTest.request.tips",
    "Test of a form, photo step: tip shown when 'Show photo tips' is on.",
    "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area.",
-   "Tip: use daylight, no filter, and show the whole area."
+   "Dica: use luz do dia, sem filtro, e mostre a área inteira.",
+   "Dica: use luz natural, sem filtro, e mostre a zona inteira.",
+   "Consejo: usa luz natural, sin filtro, y muestra toda la zona.",
+   "Consejo: usa luz natural, sin filtro, y muestra toda la zona.",
+   "Consiglio: usa la luce naturale, niente filtri, e mostra tutta la zona.",
+   "Conseil : lumière du jour, sans filtre, et toute la zone visible.",
+   "Tipp: Tageslicht, kein Filter, der ganze Bereich im Bild.",
+   "İpucu: Gün ışığında, filtresiz çekin ve bölgenin tamamını gösterin.",
+   "Tips: pakai cahaya siang, tanpa filter, dan tunjukkan seluruh area.",
+   "सुझाव: दिन की रोशनी में, बिना फ़िल्टर के, पूरा हिस्सा दिखाएँ।",
+   "نصيحة: التصوير في ضوء النهار، بلا فلتر، مع إظهار المنطقة كاملة."
   ],
   [
    "formTest.request.take",
    "Test of a form, photo step: the place to take or pick one photo.",
    "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose",
-   "Take or choose"
+   "Tirar ou escolher",
+   "Tirar ou escolher",
+   "Tomar o elegir",
+   "Hacer o elegir",
+   "Scatta o scegli",
+   "Prendre ou choisir",
+   "Aufnehmen oder auswählen",
+   "Çek veya seç",
+   "Ambil atau pilih",
+   "खींचें या चुनें",
+   "التقاط أو اختيار"
   ],
   [
    "formTest.request.addFile",
    "Test of a form, file step: button to add a file (does nothing in the test).",
    "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file",
-   "Add a file"
+   "Adicionar arquivo",
+   "Adicionar ficheiro",
+   "Agregar un archivo",
+   "Añadir un archivo",
+   "Aggiungi un file",
+   "Ajouter un fichier",
+   "Datei hinzufügen",
+   "Dosya ekle",
+   "Tambah file",
+   "फ़ाइल जोड़ें",
+   "إضافة ملف"
   ],
   [
    "formTest.request.fileTypes",
    "Test of a form, file step: what the page accepts.",
    "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each.",
-   "PDF or photo, up to 10 MB each."
+   "PDF ou foto, até 10 MB cada.",
+   "PDF ou fotografia, até 10 MB cada.",
+   "PDF o foto, de hasta 10 MB cada uno.",
+   "PDF o foto, de hasta 10 MB cada uno.",
+   "PDF o foto, fino a 10 MB ciascuno.",
+   "PDF ou photo, jusqu’à 10 Mo chacun.",
+   "PDF oder Foto, je bis 10 MB.",
+   "PDF veya fotoğraf, her biri en fazla 10 MB.",
+   "PDF atau foto, maksimal 10 MB per file.",
+   "PDF या फ़ोटो, हर एक 10 MB तक।",
+   "PDF أو صورة، حتى 10 ميغابايت لكل ملف."
   ],
   [
    "formTest.request.nothingSent",
    "Test of a form, photo or file step: line saying the test takes and sends nothing.",
    "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent.",
-   "In a test, nothing is taken or sent."
+   "No teste, nada é capturado nem enviado.",
+   "Num teste, nada é captado nem enviado.",
+   "En una prueba, no se toma ni se envía nada.",
+   "En una prueba, no se hace ninguna foto ni se envía nada.",
+   "In una prova non si scatta né si invia nulla.",
+   "Pendant un test, rien n’est pris ni envoyé.",
+   "Im Test wird nichts aufgenommen oder gesendet.",
+   "Testte hiçbir şey çekilmez veya gönderilmez.",
+   "Dalam tes, tidak ada yang diambil atau dikirim.",
+   "टेस्ट में न कुछ खींचा जाता है, न भेजा जाता है।",
+   "في التجربة لا يُلتقط شيء ولا يُرسل."
   ],
   [
    "formTest.landing.title",
    "End of a form's test: heading over where the photos and files would land.",
    "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go",
-   "Where photos and files would go"
+   "Para onde iriam as fotos e os arquivos",
+   "Para onde iriam as fotografias e os ficheiros",
+   "Adónde irían las fotos y los archivos",
+   "Adónde irían las fotos y los archivos",
+   "Dove andrebbero foto e file",
+   "Où iraient les photos et les fichiers",
+   "Wohin Fotos und Dateien kämen",
+   "Fotoğraflar ve dosyalar nereye giderdi",
+   "Ke mana foto dan file akan masuk",
+   "फ़ोटो और फ़ाइलें कहाँ जातीं",
+   "أين ستُحفظ الصور والملفات"
   ],
   [
    "formTest.landing.photos",
@@ -1066,37 +1122,51 @@
     "other": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld foto iria para a ficha como “%2$@”",
+    "other": "%1$lld fotos iriam para a ficha como “%2$@”"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld fotografia iria para a ficha como “%2$@”",
+    "other": "%1$lld fotografias iriam para a ficha como “%2$@”"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld foto iría a la ficha como “%2$@”",
+    "other": "%1$lld fotos irían a la ficha como “%2$@”"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld foto iría a la ficha como “%2$@”",
+    "other": "%1$lld fotos irían a la ficha como “%2$@”"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld foto andrebbe nella scheda come “%2$@”",
+    "other": "%1$lld foto andrebbero nella scheda come “%2$@”"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld photo « %2$@ » irait dans le dossier",
+    "other": "%1$lld photos « %2$@ » iraient dans le dossier"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld Foto käme als „%2$@“ in die Akte",
+    "other": "%1$lld Fotos kämen als „%2$@“ in die Akte"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld “%2$@” fotoğrafı müşteri dosyasına eklenirdi",
+    "other": "%1$lld “%2$@” fotoğrafı müşteri dosyasına eklenirdi"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "other": "%1$lld foto “%2$@” akan masuk ke berkas klien"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "one": "%1$lld “%2$@” फ़ोटो क्लाइंट के रिकॉर्ड में जाती",
+    "other": "%1$lld “%2$@” फ़ोटो क्लाइंट के रिकॉर्ड में जातीं"
    },
    {
-    "*": "%1$lld %2$@ photos would go into the record"
+    "zero": "صور «%2$@»: %1$lld، في سجل العميل",
+    "one": "صور «%2$@»: %1$lld، في سجل العميل",
+    "two": "صور «%2$@»: %1$lld، في سجل العميل",
+    "few": "صور «%2$@»: %1$lld، في سجل العميل",
+    "many": "صور «%2$@»: %1$lld، في سجل العميل",
+    "other": "صور «%2$@»: %1$lld، في سجل العميل"
    }
   ],
   [
@@ -1107,102 +1177,116 @@
     "other": "Up to %lld files would go into Documents"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Até %lld arquivo iria para Documentos",
+    "other": "Até %lld arquivos iriam para Documentos"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Até %lld ficheiro iria para os Documentos",
+    "other": "Até %lld ficheiros iriam para os Documentos"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Hasta %lld archivo iría a Documentos",
+    "other": "Hasta %lld archivos irían a Documentos"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Hasta %lld archivo iría a Documentos",
+    "other": "Hasta %lld archivos irían a Documentos"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Fino a %lld file andrebbe nei Documenti",
+    "other": "Fino a %lld file andrebbero nei Documenti"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Jusqu’à %lld fichier irait dans Documents",
+    "other": "Jusqu’à %lld fichiers iraient dans Documents"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "Bis zu %lld Datei käme in die Dokumente",
+    "other": "Bis zu %lld Dateien kämen in die Dokumente"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "En fazla %lld dosya Belgeler bölümüne eklenirdi",
+    "other": "En fazla %lld dosya Belgeler bölümüne eklenirdi"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "other": "Maksimal %lld file akan masuk ke Dokumen"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "one": "ज़्यादा से ज़्यादा %lld फ़ाइल दस्तावेज़ में जाती",
+    "other": "ज़्यादा से ज़्यादा %lld फ़ाइलें दस्तावेज़ में जातीं"
    },
    {
-    "*": "Up to %lld files would go into Documents"
+    "zero": "الملفات: حتى %lld، في «المستندات»",
+    "one": "الملفات: حتى %lld، في «المستندات»",
+    "two": "الملفات: حتى %lld، في «المستندات»",
+    "few": "الملفات: حتى %lld، في «المستندات»",
+    "many": "الملفات: حتى %lld، في «المستندات»",
+    "other": "الملفات: حتى %lld، في «المستندات»"
    }
   ],
   [
    "formBuilder.issue.tooManyQuestions",
    "Builder: notice over the form when it has more questions than allowed.",
    "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it.",
-   "A form can have up to 50 questions. Delete some to save it."
+   "Um formulário pode ter até 50 perguntas. Exclua algumas para salvar.",
+   "Um formulário pode ter até 50 perguntas. Elimine algumas para o guardar.",
+   "Un formulario puede tener hasta 50 preguntas. Elimina algunas para guardarlo.",
+   "Un formulario puede tener hasta 50 preguntas. Elimina algunas para guardarlo.",
+   "Un modulo può avere fino a 50 domande. Eliminane alcune per salvarlo.",
+   "Un formulaire peut compter jusqu’à 50 questions. Supprimez-en pour l’enregistrer.",
+   "Ein Formular kann bis zu 50 Fragen haben. Lösche einige, um es zu speichern.",
+   "Bir formda en fazla 50 soru olabilir. Kaydetmek için bazılarını silin.",
+   "Satu formulir bisa berisi maksimal 50 pertanyaan. Hapus beberapa untuk menyimpannya.",
+   "एक फ़ॉर्म में ज़्यादा से ज़्यादा 50 सवाल हो सकते हैं। सहेजने के लिए कुछ सवाल हटाएँ।",
+   "يضم النموذج 50 سؤالًا كحد أقصى. يلزم حذف بعضها للحفظ."
   ],
   [
    "formBuilder.issue.tooManyItems",
    "Builder: notice over the form when its photo and file requests ask for more than 10 items in all.",
    "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
+   "Um formulário pode pedir até 10 fotos e arquivos no total. Diminua uma quantidade ou exclua um pedido para salvar.",
+   "Um formulário pode pedir até 10 fotografias e ficheiros no total. Reduza uma quantidade ou elimine um pedido para o guardar.",
+   "Un formulario puede pedir hasta 10 fotos y archivos en total. Reduce una cantidad o elimina una solicitud para guardarlo.",
+   "Un formulario puede pedir hasta 10 fotos y archivos en total. Reduce una cantidad o elimina una solicitud para guardarlo.",
+   "Un modulo può chiedere fino a 10 foto e file in tutto. Riduci un numero o elimina una richiesta per salvarlo.",
+   "Un formulaire peut demander jusqu’à 10 photos et fichiers au total. Baissez un nombre ou supprimez une demande pour l’enregistrer.",
+   "Ein Formular kann insgesamt bis zu 10 Fotos und Dateien anfragen. Verringere eine Anzahl oder lösche eine Anfrage, um es zu speichern.",
+   "Bir form toplamda en fazla 10 fotoğraf ve dosya isteyebilir. Kaydetmek için bir sayıyı azaltın veya bir isteği silin.",
+   "Satu formulir bisa meminta maksimal 10 foto dan file. Kurangi jumlahnya atau hapus satu permintaan untuk menyimpannya.",
+   "एक फ़ॉर्म कुल मिलाकर ज़्यादा से ज़्यादा 10 फ़ोटो और फ़ाइलें माँग सकता है। सहेजने के लिए कोई संख्या घटाएँ या कोई अनुरोध हटाएँ।",
+   "يطلب النموذج 10 صور وملفات كحد أقصى. يلزم تقليل عدد أو حذف طلب للحفظ."
   ],
   [
    "formBuilder.issue.noConsentText",
    "Builder: notice over a consent with no text yet.",
    "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it.",
-   "Add the consent text to save it."
+   "Adicione o texto do consentimento para salvar.",
+   "Adicione o texto do consentimento para o guardar.",
+   "Agrega el texto del consentimiento para guardarlo.",
+   "Añade el texto del consentimiento para guardarlo.",
+   "Aggiungi il testo del consenso per salvarlo.",
+   "Ajoutez le texte du consentement pour l’enregistrer.",
+   "Füge den Text der Einwilligung hinzu, um sie zu speichern.",
+   "Kaydetmek için onam metnini ekleyin.",
+   "Tambahkan teks persetujuan untuk menyimpannya.",
+   "सहेजने के लिए सहमति का टेक्स्ट जोड़ें।",
+   "يلزم إضافة نص الموافقة للحفظ."
   ],
   [
    "formBuilder.issue.consentTooLong",
    "Builder: notice over a consent whose text is too long.",
    "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it.",
-   "The consent text is too long. Shorten it to save it."
+   "O texto do consentimento está longo demais. Encurte para salvar.",
+   "O texto do consentimento é demasiado longo. Encurte-o para o guardar.",
+   "El texto del consentimiento es demasiado largo. Acórtalo para guardarlo.",
+   "El texto del consentimiento es demasiado largo. Acórtalo para guardarlo.",
+   "Il testo del consenso è troppo lungo. Accorcialo per salvarlo.",
+   "Le texte du consentement est trop long. Raccourcissez-le pour l’enregistrer.",
+   "Der Text der Einwilligung ist zu lang. Kürze ihn, um sie zu speichern.",
+   "Onam metni çok uzun. Kaydetmek için kısaltın.",
+   "Teks persetujuan terlalu panjang. Persingkat untuk menyimpannya.",
+   "सहमति का टेक्स्ट बहुत लंबा है। सहेजने के लिए इसे छोटा करें।",
+   "نص الموافقة طويل جدًا. يلزم اختصاره للحفظ."
   ]
  ]
 }

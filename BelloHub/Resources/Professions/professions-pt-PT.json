@@ -223,15 +223,15 @@
     {
      "key": "esthetician.face",
      "count": 3,
-     "title": "Your face",
-     "details": "From the front and from each side, in daylight, without makeup."
+     "title": "O seu rosto",
+     "details": "De frente e de cada lado, com luz natural, sem maquilhagem."
     }
    ],
    "fileSuggestions": [
     {
      "key": "esthetician.medicalClearance",
-     "title": "Doctor's note",
-     "details": "A note from your doctor, if you had surgery recently."
+     "title": "Declaração médica",
+     "details": "Uma declaração do seu médico, se fez alguma cirurgia recentemente."
     }
    ]
   },
@@ -478,8 +478,8 @@
     {
      "key": "hair.hairToday",
      "count": 4,
-     "title": "Your hair today",
-     "details": "From the front, the back and each side, in daylight."
+     "title": "O seu cabelo hoje",
+     "details": "De frente, de trás e de cada lado, com luz natural."
     }
    ],
    "fileSuggestions": []
@@ -709,14 +709,14 @@
     {
      "key": "lash.eyes",
      "count": 2,
-     "title": "Your eyes",
-     "details": "From the front: one with your eyes open, one with them closed."
+     "title": "Os seus olhos",
+     "details": "De frente: uma com os olhos abertos e outra com os olhos fechados."
     },
     {
      "key": "lash.brows",
      "count": 1,
-     "title": "Your brows",
-     "details": "From the front, without brow makeup."
+     "title": "As suas sobrancelhas",
+     "details": "De frente, sem maquilhagem nas sobrancelhas."
     }
    ],
    "fileSuggestions": []
@@ -921,14 +921,14 @@
     {
      "key": "nail.hands",
      "count": 1,
-     "title": "Your hands",
-     "details": "Both hands from above, in daylight."
+     "title": "As suas mãos",
+     "details": "As duas mãos vistas de cima, com luz natural."
     },
     {
      "key": "nail.nails",
      "count": 2,
-     "title": "Your nails up close",
-     "details": "Each hand up close, in daylight."
+     "title": "As suas unhas de perto",
+     "details": "Cada mão de perto, com luz natural."
     }
    ],
    "fileSuggestions": []
@@ -1134,20 +1134,20 @@
     {
      "key": "makeup.bareFace",
      "count": 1,
-     "title": "Your face, no makeup",
-     "details": "From the front, in daylight, with clean skin."
+     "title": "O seu rosto sem maquilhagem",
+     "details": "De frente, com luz natural e a pele limpa."
     },
     {
      "key": "makeup.looks",
      "count": 3,
-     "title": "Looks you love",
-     "details": "Photos or screenshots of makeup looks you love."
+     "title": "Looks de que gosta",
+     "details": "Fotografias ou capturas de ecrã de maquilhagens de que gosta."
     },
     {
      "key": "makeup.outfit",
      "count": 1,
-     "title": "Your outfit",
-     "details": "The outfit or the colors you will wear."
+     "title": "A sua roupa",
+     "details": "A roupa ou as cores que vai usar."
     }
    ],
    "fileSuggestions": []
@@ -1374,8 +1374,8 @@
     {
      "key": "tattoo.area",
      "count": 2,
-     "title": "The area",
-     "details": "One up close and one from farther away, in good light."
+     "title": "A zona",
+     "details": "Uma de perto e outra mais de longe, com boa luz."
     }
    ],
    "fileSuggestions": []
@@ -1580,8 +1580,8 @@
     {
      "key": "barber.hairToday",
      "count": 4,
-     "title": "Your hair today",
-     "details": "From the front, each side and the back, in daylight."
+     "title": "O seu cabelo hoje",
+     "details": "De frente, de cada lado e de trás, com luz natural."
     }
    ],
    "fileSuggestions": []
@@ -1810,8 +1810,8 @@
    "fileSuggestions": [
     {
      "key": "massage.medicalClearance",
-     "title": "Doctor's note",
-     "details": "A note from your doctor, if you had surgery recently."
+     "title": "Declaração médica",
+     "details": "Uma declaração do seu médico, se fez alguma cirurgia recentemente."
     }
    ]
   },
@@ -2178,8 +2178,8 @@
     {
      "key": "braids.hairToday",
      "count": 2,
-     "title": "Your hair today",
-     "details": "From the front and the back, in daylight."
+     "title": "O seu cabelo hoje",
+     "details": "De frente e de trás, com luz natural."
     }
    ],
    "fileSuggestions": []
@@ -2360,15 +2360,15 @@
     {
      "key": "injectables.face",
      "count": 4,
-     "title": "Your face",
-     "details": "From the front, from each side and one smiling, in daylight, without makeup."
+     "title": "O seu rosto",
+     "details": "De frente, de cada lado e uma a sorrir, com luz natural, sem maquilhagem."
     }
    ],
    "fileSuggestions": [
     {
      "key": "injectables.recentExams",
-     "title": "Recent test results",
-     "details": "Any recent test results you have."
+     "title": "Análises recentes",
+     "details": "As análises recentes que tiver."
     }
    ]
   },
@@ -2532,20 +2532,20 @@
     {
      "key": "footcare.feet",
      "count": 2,
-     "title": "Your feet",
-     "details": "One from above and one of the soles."
+     "title": "Os seus pés",
+     "details": "Uma de cima e outra das plantas dos pés."
     }
    ],
    "fileSuggestions": [
     {
      "key": "footcare.recentExams",
-     "title": "Recent test results",
-     "details": "Any recent test results you have."
+     "title": "Análises recentes",
+     "details": "As análises recentes que tiver."
     },
     {
      "key": "footcare.medicalReport",
-     "title": "Doctor's report",
-     "details": "A report from your doctor about your feet, if you have one."
+     "title": "Relatório médico",
+     "details": "Um relatório do seu médico sobre os seus pés, se o tiver."
     }
    ]
   },

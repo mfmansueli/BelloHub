@@ -1151,7 +1151,7 @@ master first; the translator sets each localization.
   *Doctor's report*. Never *medical clearance* or *cleared*: the app organizes the document, it never says a client may
   have a treatment (organizer, not clinician).
 - **The authorization box** is the client's own sentence and names the professional, never a pronoun: *kept on
-  {name}'s iPhone*. Its words have a version (`AUTHORIZATION_TEXT_VERSION`, now `2026-12-2`); a change of the words in
+  {name}'s iPhone*. Its words have a version (`AUTHORIZATION_TEXT_VERSION`, now `2026-12-3`); a change of the words in
   any language is a new version in the same change.
 - **The consent page quotes the legal texts.** *I have read and agree* (the guardian: *as the parent or guardian*), *Sign
   with your finger*, *I cannot draw: sign with my typed name*, *Mother / Father / Other guardian*: the privacy policy
@@ -1202,6 +1202,68 @@ translator sets the other localizations.
 - **The signed copy** is a document: no contractions (*does not*, *cannot*); *Signed text*, *Selfie taken when signing*,
   *Text code*.
 - **The send sheet** labels its rows like *To* and *Form*: *Appointment*, with *None*.
+
+**LANG-51 in each localization (translator, 2026-12-06).** The words LANG-51 leaves to the translator, as shipped; the
+glossary rows (*consent*, *form*, *health form*, *appointment*, *client record*) are not repeated here.
+
+- **Consent in buttons and titles** is the glossary word alone: pt-BR and pt-PT *Consentimento* (never *Termo*, which is
+  the name she may give her own document), es *Consentimiento*, it *Consenso*, fr *Consentement*, de *Einwilligung*, tr
+  *Onam*, id *Persetujuan*, hi *सहमति*, ar *موافقة*. *Ask for a signature*: pt *Pedir assinatura*, es *Pedir firma*, it
+  *Chiedi la firma*, fr *Demander une signature*, de *Unterschrift anfragen*, tr *İmza iste*, id *Minta tanda tangan*, hi
+  *हस्ताक्षर माँगें*, ar *طلب توقيع*.
+- **The door *From your own form*** keeps the glossary *form*: pt-BR *Do seu próprio formulário* (never *ficha*, the
+  client record), pt-PT *A partir do seu formulário*, es *Desde tu propio formulario*, it *Dal tuo modulo*, fr *À partir
+  de votre formulaire*, de *Aus deinem eigenen Formular*, tr *Kendi formunuzdan*, id *Dari formulir kamu sendiri*, hi
+  *अपने फ़ॉर्म से*, ar *من نموذجك الخاص*; the sheet title is the same noun (*Seu próprio formulário*, *Il tuo modulo*,
+  *نموذجك الخاص*…).
+- **Check later** (the patch test): pt-BR *Ver depois*, pt-PT *Ver mais tarde*, es-MX *Revisar después*, es *Revisar
+  luego*, it *Da controllare*, fr *À vérifier*, de *Später prüfen*, tr *Sonra bakılacak*, id *Cek nanti*, hi *बाद में
+  देखें*, ar *التحقق لاحقًا*; *Ready to check on {date}* keeps the same verb. Never the language's check-in word.
+- **Scan**: pt-BR *Escanear* (what a Brazilian does to a paper; *digitalizar* reads as office work), also in older keys
+  (*Escanear papel*, *papéis escaneados*); pt-PT *Digitalizar*, es *Escanear*, it *Scansiona*, fr *Numériser*, de
+  *Scannen*, tr *Tara*, id *Pindai*, hi *स्कैन करें*, ar *مسح ضوئي*.
+- **Files** is the iOS app as iOS names it: pt-BR *app Arquivos*, pt-PT *app Ficheiros*, es *app Archivos*, it *app File*,
+  fr *app Fichiers*, de *„Dateien“*, tr *Dosyalar*, id *app File*, hi *“फ़ाइलें”*, ar *«الملفات»*. The photo library: pt-BR
+  *galeria*, pt-PT and es *biblioteca*, it *libreria*, fr *photothèque*, de *Mediathek*, tr *kitaplık*, id *pustaka*, hi
+  *लाइब्रेरी*, ar *المكتبة*.
+- **Apple Intelligence** is never translated and takes no article where the language would give it a gender: pt
+  *Perguntas sugeridas no seu iPhone com Apple Intelligence.*, es *Preguntas sugeridas en tu iPhone con Apple
+  Intelligence.*; the others put it as the agent (*suggerite da*, *suggérées par*, *von … vorgeschlagene*).
+- **Appointment** in the send sheet is the glossary row (*Agendamento*, *Marcação*, *Cita*, *Appuntamento*,
+  *Rendez-vous*, *Termin*, *Randevu*, *Janji temu*, *अपॉइंटमेंट*, *الموعد*); *None* agrees with that noun (pt-PT *Nenhuma*,
+  es *Ninguna*, de *Keiner*).
+- **The signed copy** is in the formal register of each language, whatever the app's address: it speaks of the client
+  in the third person, no contractions or colloquial verbs; its tick line quotes the language's consent page
+  (pt-BR *Marcou “Li e concordo”*, ar *تم تحديد «قرأتُ وأوافق»*).
+- **The selfie** is Bello Hub's rule, never a law: pt-BR *Para injetáveis, o Bello Hub sempre pede a selfie.*, de
+  *Bei Injektionen fragt Bello Hub immer nach dem Selfie.*, fr *Pour les injectables …*. The word: pt *a selfie*, es-MX *la selfie*, es *el selfie*, it and fr *il*/*le
+  selfie*, de *das Selfie*, tr *selfie*, id *swafoto*, hi *सेल्फ़ी*, ar *صورة سيلفي*.
+- **The consent page and the legal texts** say the same words: the tick box (pt-BR *Li e concordo*, pt-PT *Li e
+  concordo*, es *He leído y acepto*, it *Ho letto e accetto*, fr *J’ai lu et j’accepte*, de *Ich habe gelesen und bin
+  einverstanden*, tr *Okudum ve kabul ediyorum*, id *Saya sudah membaca dan setuju*, hi *मैंने पढ़ लिया है और मैं सहमत
+  हूँ*, ar *قرأتُ وأوافق*) and the person who signs for a minor: pt-BR *responsável*, pt-PT *encarregado de educação*, es
+  and it *tutor*/*tutore*, fr *tuteur*, de *sorgeberechtigte Person*, tr *veli* (never *vasi* there), id *wali*, hi
+  *अभिभावक*, ar *ولي الأمر* (never *الوصي* there).
+- **Files a client brings**: pt-BR *Exame, Laudo, Receita, Outro*; pt-PT *Análises, Relatório médico, Receita*; es-MX
+  *Estudios, Informe médico, Receta*; es *Análisis, Informe médico, Receta*; it *Analisi, Referto, Ricetta*; fr *Résultats
+  d’analyses, Compte rendu médical, Ordonnance*; de *Befund, Arztbericht, Rezept, Sonstiges*; tr *Tahlil sonucu, Doktor
+  raporu, Reçete*; id *Hasil lab, Laporan dokter, Resep*; hi *टेस्ट रिपोर्ट, डॉक्टर की रिपोर्ट, पर्चा*; ar *نتائج تحاليل، تقرير
+  طبي، وصفة طبية، غير ذلك*. *Doctor's note* is a note, never a clearance: pt-BR *Declaração do médico*, pt-PT *Declaração
+  médica*, es-MX *Nota médica*, es *Nota del médico*, it *Lettera del medico*, fr *Courrier du médecin*, de *Arztbrief*, tr
+  *Doktor yazısı*, id *Surat dokter*, hi *डॉक्टर का नोट*, ar *رسالة من الطبيب*.
+- **Two-week follow-up** (template): pt-BR *Retorno de 15 dias* (the injectors' word), pt-PT *Revisão às 2 semanas*, es-MX
+  *Seguimiento a las 2 semanas*, es *Revisión a las 2 semanas*, it *Controllo dopo 2 settimane*, fr *Suivi à 2 semaines*,
+  de *Kontrolle nach 2 Wochen*, tr *2 hafta sonra kontrol*, id *Kontrol 2 minggu*, hi *2 हफ़्ते बाद फ़ॉलो-अप*, ar *متابعة بعد
+  أسبوعين*.
+- **The sample client** in *formTest.message.client* is a common first name in the market, never a celebrity: en *Emma*,
+  pt-BR *Ana*, pt-PT *Inês*, es-MX (and es-419) *Mariana*, es *Lucía*, it *Giulia*, fr *Camille*, de *Anna*, tr *Elif*, id
+  *Dewi*, hi *प्रिया*, ar *سارة*.
+- **Arabic punctuation** everywhere a client or she reads it (app, web, templates, legal): *؟* *؛* *،*, never *?* *;* or a
+  Latin comma after an Arabic letter (checked by `scripts/check-strings.py` for the app; the templates, catalog and web
+  had none on 2026-12-06).
+- **Form templates and the catalog's photo and file requests** address the client as §4.3 does (pt-BR *você*, pt-PT
+  formal third person, es and it *tú*/*tu*, fr *vous*, de *Sie*, tr *siz*, id *Anda*, hi *आप*, ar neutral); es-419 copies
+  es-MX; fr keeps the no-break spaces of LANG-38 there too.
 
 ## 5. Profession catalog
 

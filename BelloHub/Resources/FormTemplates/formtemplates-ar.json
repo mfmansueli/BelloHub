@@ -76,7 +76,7 @@
           }
         },
         "facePhotos": {
-          "text": "Photos of your face: from the front and from each side, in daylight, without makeup."
+          "text": "صور للوجه: من الأمام ومن كل جانب، في ضوء النهار، ومن دون مكياج."
         },
         "pastProcedure": {
           "text": "هل سبق إجراء علاج تجميلي للوجه؟"
@@ -134,7 +134,7 @@
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: from the front, the back and each side, in daylight."
+          "text": "صور للشعر اليوم: من الأمام والخلف ومن كل جانب، في ضوء النهار."
         },
         "wish": {
           "text": "ما المطلوب هذه المرة؟"
@@ -192,7 +192,7 @@
           }
         },
         "handsToday": {
-          "text": "Photos of your hands and nails today, in daylight."
+          "text": "صور لليدين والأظافر اليوم، في ضوء النهار."
         },
         "notes": {
           "text": "هل هناك أي شيء آخر لإضافته؟"
@@ -226,10 +226,10 @@
           }
         },
         "lookPhotos": {
-          "text": "Photos or screenshots of looks you love."
+          "text": "صور أو لقطات شاشة لإطلالات مفضّلة."
         },
         "outfitPhoto": {
-          "text": "A photo of your outfit, or its colors."
+          "text": "صورة للملابس أو لألوانها."
         },
         "people": {
           "text": "كم شخصًا آخر يحتاج إلى مكياج؟"
@@ -263,7 +263,7 @@
           "text": "هل تعرّضت المنطقة للشمس أو البحر أو المسبح؟"
         },
         "healingPhotos": {
-          "text": "Photos of how it looks now, in daylight: one up close and one from farther away."
+          "text": "صور لما يبدو عليه الآن، في ضوء النهار: واحدة عن قرب وأخرى من مسافة أبعد."
         },
         "notes": {
           "text": "هل هناك أي شيء آخر لإضافته؟"
@@ -292,7 +292,7 @@
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: from the front, each side and the back."
+          "text": "صور للشعر اليوم: من الأمام ومن كل جانب ومن الخلف."
         },
         "keep": {
           "text": "هل هناك ما يُراد الإبقاء عليه أو تغييره؟"
@@ -391,273 +391,273 @@
       }
     },
     "browDesign": {
-      "title": "Brow design",
-      "details": "Before your brow appointment, so I can plan a shape you'll love.",
+      "title": "تصميم الحواجب",
+      "details": "قبل موعد الحواجب، لأخطط لشكل يعجبك.",
       "questions": {
         "shape": {
-          "text": "Which brow shape would you like?",
+          "text": "ما شكل الحواجب المطلوب؟",
           "options": {
-            "natural": "Natural, just tidier",
-            "defined": "Defined",
-            "arched": "Arched",
-            "straight": "Straight",
-            "unsure": "Not sure, I'd like your advice"
+            "natural": "طبيعي مع تهذيب فقط",
+            "defined": "محدّد",
+            "arched": "مقوّس",
+            "straight": "مستقيم",
+            "unsure": "لا أعرف بعد، أرجو نصيحتك"
           }
         },
         "routine": {
-          "text": "How do you do your brows day to day?",
+          "text": "ما الروتين اليومي للحواجب؟",
           "options": {
-            "nothing": "I leave them as they are",
-            "pencil": "Pencil or powder",
-            "gel": "Brow gel",
-            "tint": "Tint or henna"
+            "nothing": "أتركها كما هي",
+            "pencil": "قلم أو بودرة",
+            "gel": "جل الحواجب",
+            "tint": "صبغة أو حناء"
           }
         },
         "pastWork": {
-          "text": "Have you had microblading, permanent makeup or henna on your brows before?"
+          "text": "هل سبق عمل مايكروبليدنغ أو مكياج دائم أو حناء للحواجب؟"
         },
         "pastDetails": {
-          "text": "If so, what and when?"
+          "text": "إن كان كذلك، فما هو ومتى؟"
         },
         "browsToday": {
-          "text": "A photo of your brows today, from the front, in daylight, without brow makeup."
+          "text": "صورة للحواجب اليوم، من الأمام، في ضوء النهار، ومن دون مكياج عليها."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "هل هناك أي شيء آخر لإضافته؟"
         }
       }
     },
     "beforeSession": {
-      "title": "Before your session",
-      "details": "So I can prepare your design and plan the time we need.",
+      "title": "قبل الجلسة",
+      "details": "لأجهّز التصميم وأخطط للوقت اللازم.",
       "questions": {
         "work": {
-          "text": "What would you like?",
+          "text": "ما المطلوب؟",
           "options": {
-            "tattoo": "A tattoo",
-            "brows": "Brows",
-            "lips": "Lips",
-            "eyeliner": "Eyeliner",
-            "touchUp": "A touch-up of earlier work"
+            "tattoo": "وشم",
+            "brows": "الحواجب",
+            "lips": "الشفاه",
+            "eyeliner": "محدد العيون",
+            "touchUp": "رتوش لعمل سابق"
           }
         },
         "placement": {
-          "text": "Where will it go?"
+          "text": "في أي موضع؟"
         },
         "size": {
-          "text": "About how big?",
+          "text": "ما الحجم تقريبًا؟",
           "options": {
-            "small": "Small, like a coin",
-            "medium": "Medium, like a palm",
-            "large": "Large, bigger than a hand",
-            "unsure": "Not sure yet"
+            "small": "صغير، بحجم عملة معدنية",
+            "medium": "متوسط، بحجم راحة اليد",
+            "large": "كبير، أكبر من اليد",
+            "unsure": "لم أحدد بعد"
           }
         },
         "design": {
-          "text": "Tell me about the design or your idea."
+          "text": "يُرجى إخباري عن التصميم أو الفكرة."
         },
         "areaPhotos": {
-          "text": "Photos of the area, in good light: one up close and one from farther away."
+          "text": "صور للمنطقة في إضاءة جيدة: واحدة عن قرب وأخرى من مسافة أبعد."
         },
         "first": {
-          "text": "Is this your first tattoo or permanent makeup?"
+          "text": "هل هذا أول وشم أو مكياج دائم؟"
         },
         "existing": {
-          "text": "Is there already a tattoo or permanent makeup in that area?"
+          "text": "هل يوجد وشم أو مكياج دائم في تلك المنطقة؟"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "هل هناك أي شيء آخر لإضافته؟"
         }
       }
     },
     "firstWaxing": {
-      "title": "Before your first wax",
-      "details": "A few questions so your first wax is as comfortable as possible.",
+      "title": "قبل أول جلسة إزالة شعر بالشمع",
+      "details": "بضعة أسئلة لتكون أول جلسة بالشمع مريحة قدر الإمكان.",
       "questions": {
         "areas": {
-          "text": "Which areas would you like waxed?",
+          "text": "ما المناطق المطلوب إزالة شعرها بالشمع؟",
           "options": {
-            "face": "Face",
-            "underarms": "Underarms",
-            "arms": "Arms",
-            "legs": "Legs",
-            "bikini": "Bikini area",
-            "backChest": "Back or chest",
-            "other": "Somewhere else"
+            "face": "الوجه",
+            "underarms": "الإبطان",
+            "arms": "الذراعان",
+            "legs": "الساقان",
+            "bikini": "منطقة البكيني",
+            "backChest": "الظهر أو الصدر",
+            "other": "منطقة أخرى"
           }
         },
         "sensitive": {
-          "text": "Is your skin sensitive or easily irritated?"
+          "text": "هل البشرة حساسة أو تتهيج بسهولة؟"
         },
         "recentSun": {
-          "text": "In the last 7 days, have you had sunburn, a fresh tan or a peel on those areas?"
+          "text": "خلال آخر 7 أيام، هل تعرضت تلك المناطق لحروق شمس أو اسمرار حديث أو تقشير؟"
         },
         "ingrown": {
-          "text": "Do you get ingrown hairs?",
+          "text": "هل يظهر لديك شعر تحت الجلد؟",
           "options": {
-            "never": "Never",
-            "sometimes": "Sometimes",
-            "often": "Often"
+            "never": "أبدًا",
+            "sometimes": "أحيانًا",
+            "often": "كثيرًا"
           }
         },
         "phototype": {
-          "text": "For laser hair removal: what does your skin do in the sun?",
+          "text": "لإزالة الشعر بالليزر: كيف تتفاعل البشرة مع الشمس؟",
           "options": {
-            "alwaysBurns": "Always burns, never tans",
-            "burnsEasily": "Burns easily, tans a little",
-            "sometimesBurns": "Sometimes burns, tans slowly",
-            "rarelyBurns": "Rarely burns, tans easily",
-            "hardlyBurns": "Hardly ever burns, tans deeply",
-            "neverBurns": "Never burns"
+            "alwaysBurns": "تحترق دائمًا ولا تسمرّ أبدًا",
+            "burnsEasily": "تحترق بسهولة وتسمرّ قليلًا",
+            "sometimesBurns": "تحترق أحيانًا وتسمرّ ببطء",
+            "rarelyBurns": "نادرًا ما تحترق وتسمرّ بسهولة",
+            "hardlyBurns": "لا تكاد تحترق وتسمرّ بعمق",
+            "neverBurns": "لا تحترق أبدًا"
           }
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "هل هناك أي شيء آخر لإضافته؟"
         }
       }
     },
     "yourBraids": {
-      "title": "Your braids",
-      "details": "So I can plan the time and the hair. If the braids are for a child, a parent or guardian answers.",
+      "title": "الضفائر",
+      "details": "لأخطط للوقت والشعر. إن كانت الضفائر لطفل، يجيب أحد الوالدين أو ولي الأمر.",
       "questions": {
         "style": {
-          "text": "Which style would you like?",
+          "text": "ما النمط المطلوب؟",
           "options": {
-            "boxBraids": "Box braids",
-            "knotless": "Knotless braids",
-            "cornrows": "Cornrows",
-            "twists": "Twists",
-            "other": "Something else"
+            "boxBraids": "ضفائر بوكس",
+            "knotless": "ضفائر بلا عُقد",
+            "cornrows": "ضفائر ملتصقة بالرأس",
+            "twists": "ضفائر ملتفّة",
+            "other": "شيء آخر"
           }
         },
         "size": {
-          "text": "What size?",
+          "text": "ما الحجم؟",
           "options": {
-            "small": "Small",
-            "medium": "Medium",
-            "large": "Large"
+            "small": "رفيعة",
+            "medium": "متوسطة",
+            "large": "عريضة"
           }
         },
         "length": {
-          "text": "How long?",
+          "text": "ما الطول؟",
           "options": {
-            "shoulders": "Shoulder length",
-            "midBack": "Mid-back",
-            "waist": "Waist length",
-            "longer": "Longer"
+            "shoulders": "حتى الكتفين",
+            "midBack": "حتى منتصف الظهر",
+            "waist": "حتى الخصر",
+            "longer": "أطول"
           }
         },
         "hairUsed": {
-          "text": "Braiding hair: who brings it?",
+          "text": "شعر الضفائر: من يحضره؟",
           "options": {
-            "iBring": "I'll bring it",
-            "youBring": "I'd like you to bring it",
-            "none": "No added hair"
+            "iBring": "سأحضره",
+            "youBring": "أفضّل أن يكون الشعر منك",
+            "none": "من دون شعر إضافي"
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: one from the front and one from the back."
+          "text": "صور للشعر اليوم: واحدة من الأمام وأخرى من الخلف."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "هل هناك أي شيء آخر لإضافته؟"
         }
       }
     },
     "beforeProcedure": {
-      "title": "Before your treatment",
-      "details": "So I understand what you'd like and can plan your appointment.",
+      "title": "قبل الجلسة",
+      "details": "لأفهم المطلوب وأخطط للموعد.",
       "questions": {
         "goal": {
-          "text": "What would you like to change or improve?"
+          "text": "ما الذي يُراد تغييره أو تحسينه؟"
         },
         "pastProcedure": {
-          "text": "Have you had injectables or other aesthetic treatments before?"
+          "text": "هل سبق إجراء حقن تجميلية أو علاجات تجميلية أخرى؟"
         },
         "pastDetails": {
-          "text": "If so, which ones, and when (month and year)?"
+          "text": "إن كان كذلك، فما هي ومتى (الشهر والسنة)؟"
         },
         "event": {
-          "text": "Do you have an event, a trip or photos coming up in the next 3 weeks?"
+          "text": "هل هناك مناسبة أو سفر أو تصوير خلال الأسابيع الـ3 القادمة؟"
         },
         "eventDetails": {
-          "text": "If so, what and when?"
+          "text": "إن كان كذلك، فما هو ومتى؟"
         },
         "facePhotos": {
-          "text": "Photos of your face: from the front, from each side and one smiling, in daylight, without makeup."
+          "text": "صور للوجه: من الأمام ومن كل جانب وواحدة مع ابتسامة، في ضوء النهار، ومن دون مكياج."
         },
         "recentExams": {
-          "text": "Recent test results, if you have them."
+          "text": "نتائج تحاليل حديثة، إن وُجدت."
         }
       }
     },
     "reviewTwoWeeks": {
-      "title": "Two-week follow-up",
-      "details": "Two weeks after your treatment, so I can see how it has settled.",
+      "title": "متابعة بعد أسبوعين",
+      "details": "بعد أسبوعين من الجلسة، لأرى كيف استقرت النتيجة.",
       "questions": {
         "result": {
-          "text": "How do you feel about the result?",
+          "text": "ما الانطباع عن النتيجة؟",
           "options": {
-            "love": "I love it",
-            "adjust": "I'd like a small adjustment",
-            "worried": "Something worries me"
+            "love": "أعجبتني كثيرًا",
+            "adjust": "أرغب في تعديل بسيط",
+            "worried": "هناك ما يقلقني"
           }
         },
         "area": {
-          "text": "How does the area look now?",
+          "text": "كيف تبدو المنطقة الآن؟",
           "options": {
-            "normal": "Back to normal",
-            "little": "Still a little swollen or bruised",
-            "lot": "Still very swollen or bruised"
+            "normal": "عادت إلى طبيعتها",
+            "little": "لا يزال فيها تورم أو كدمات خفيفة",
+            "lot": "لا يزال فيها تورم أو كدمات واضحة"
           }
         },
         "progressPhotos": {
-          "text": "Photos of your face now, like the first ones: from the front, from each side and one smiling, in daylight."
+          "text": "صور للوجه الآن، مثل الصور الأولى: من الأمام ومن كل جانب وواحدة مع ابتسامة، في ضوء النهار."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "هل هناك أي شيء آخر لإضافته؟"
         }
       }
     },
     "yourFeet": {
-      "title": "Your feet",
-      "details": "Before your visit, so I know what to look at first.",
+      "title": "القدمان",
+      "details": "قبل الزيارة، لأعرف بماذا أبدأ.",
       "questions": {
         "footwear": {
-          "text": "What do you wear on most days?",
+          "text": "ما الحذاء المعتاد في معظم الأيام؟",
           "options": {
-            "sneakers": "Sneakers",
-            "flats": "Flat shoes",
-            "heels": "Heels",
-            "boots": "Work or safety boots",
-            "sandals": "Sandals or flip-flops"
+            "sneakers": "أحذية رياضية",
+            "flats": "أحذية مسطحة",
+            "heels": "كعب عالٍ",
+            "boots": "أحذية عمل أو سلامة",
+            "sandals": "صنادل أو شباشب"
           }
         },
         "discomfort": {
-          "text": "Where do you feel discomfort?",
+          "text": "أين يوجد الانزعاج؟",
           "options": {
-            "toes": "Toes",
-            "nails": "Nails",
-            "heel": "Heel",
-            "sole": "Sole",
-            "nowhere": "Nowhere"
+            "toes": "أصابع القدم",
+            "nails": "الأظافر",
+            "heel": "الكعب",
+            "sole": "باطن القدم",
+            "nowhere": "لا يوجد"
           }
         },
         "visitPlace": {
-          "text": "Where would you like your visit?",
+          "text": "أين يُفضَّل أن تكون الزيارة؟",
           "options": {
-            "yourPlace": "Where you work",
-            "myHome": "At my home",
-            "either": "Either is fine"
+            "yourPlace": "في مكان عملك",
+            "myHome": "في منزلي",
+            "either": "أيٌّ منهما يناسبني"
           }
         },
         "feetPhotos": {
-          "text": "Photos of your feet: one from above and one of the soles."
+          "text": "صور للقدمين: واحدة من الأعلى وأخرى لباطن القدمين."
         },
         "exams": {
-          "text": "Recent test results or a doctor's report, if you have them."
+          "text": "نتائج تحاليل حديثة أو تقرير طبي، إن وُجدت."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "هل هناك أي شيء آخر لإضافته؟"
         }
       }
     }

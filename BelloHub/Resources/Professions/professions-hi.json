@@ -223,15 +223,15 @@
     {
      "key": "esthetician.face",
      "count": 3,
-     "title": "Your face",
-     "details": "From the front and from each side, in daylight, without makeup."
+     "title": "आपका चेहरा",
+     "details": "सामने से और दोनों तरफ़ से, दिन की रोशनी में, बिना मेकअप के।"
     }
    ],
    "fileSuggestions": [
     {
      "key": "esthetician.medicalClearance",
-     "title": "Doctor's note",
-     "details": "A note from your doctor, if you had surgery recently."
+     "title": "डॉक्टर का नोट",
+     "details": "अगर हाल में आपकी कोई सर्जरी हुई है, तो आपके डॉक्टर का नोट।"
     }
    ]
   },
@@ -478,8 +478,8 @@
     {
      "key": "hair.hairToday",
      "count": 4,
-     "title": "Your hair today",
-     "details": "From the front, the back and each side, in daylight."
+     "title": "आज आपके बाल",
+     "details": "सामने, पीछे और दोनों तरफ़ से, दिन की रोशनी में।"
     }
    ],
    "fileSuggestions": []
@@ -709,14 +709,14 @@
     {
      "key": "lash.eyes",
      "count": 2,
-     "title": "Your eyes",
-     "details": "From the front: one with your eyes open, one with them closed."
+     "title": "आपकी आँखें",
+     "details": "सामने से: एक आँखें खोलकर, एक आँखें बंद करके।"
     },
     {
      "key": "lash.brows",
      "count": 1,
-     "title": "Your brows",
-     "details": "From the front, without brow makeup."
+     "title": "आपकी आईब्रो",
+     "details": "सामने से, आईब्रो पर बिना मेकअप के।"
     }
    ],
    "fileSuggestions": []
@@ -921,14 +921,14 @@
     {
      "key": "nail.hands",
      "count": 1,
-     "title": "Your hands",
-     "details": "Both hands from above, in daylight."
+     "title": "आपके हाथ",
+     "details": "दोनों हाथ ऊपर से, दिन की रोशनी में।"
     },
     {
      "key": "nail.nails",
      "count": 2,
-     "title": "Your nails up close",
-     "details": "Each hand up close, in daylight."
+     "title": "आपके नाखून पास से",
+     "details": "हर हाथ पास से, दिन की रोशनी में।"
     }
    ],
    "fileSuggestions": []
@@ -1134,20 +1134,20 @@
     {
      "key": "makeup.bareFace",
      "count": 1,
-     "title": "Your face, no makeup",
-     "details": "From the front, in daylight, with clean skin."
+     "title": "बिना मेकअप आपका चेहरा",
+     "details": "सामने से, दिन की रोशनी में, साफ़ त्वचा के साथ।"
     },
     {
      "key": "makeup.looks",
      "count": 3,
-     "title": "Looks you love",
-     "details": "Photos or screenshots of makeup looks you love."
+     "title": "आपके पसंदीदा लुक",
+     "details": "आपको पसंद आने वाले मेकअप लुक की फ़ोटो या स्क्रीनशॉट।"
     },
     {
      "key": "makeup.outfit",
      "count": 1,
-     "title": "Your outfit",
-     "details": "The outfit or the colors you will wear."
+     "title": "आपकी ड्रेस",
+     "details": "जो ड्रेस या रंग आप पहनेंगे।"
     }
    ],
    "fileSuggestions": []
@@ -1374,8 +1374,8 @@
     {
      "key": "tattoo.area",
      "count": 2,
-     "title": "The area",
-     "details": "One up close and one from farther away, in good light."
+     "title": "वह जगह",
+     "details": "एक पास से और एक थोड़ा दूर से, अच्छी रोशनी में।"
     }
    ],
    "fileSuggestions": []
@@ -1580,8 +1580,8 @@
     {
      "key": "barber.hairToday",
      "count": 4,
-     "title": "Your hair today",
-     "details": "From the front, each side and the back, in daylight."
+     "title": "आज आपके बाल",
+     "details": "सामने, दोनों तरफ़ और पीछे से, दिन की रोशनी में।"
     }
    ],
    "fileSuggestions": []
@@ -1810,8 +1810,8 @@
    "fileSuggestions": [
     {
      "key": "massage.medicalClearance",
-     "title": "Doctor's note",
-     "details": "A note from your doctor, if you had surgery recently."
+     "title": "डॉक्टर का नोट",
+     "details": "अगर हाल में आपकी कोई सर्जरी हुई है, तो आपके डॉक्टर का नोट।"
     }
    ]
   },
@@ -2178,8 +2178,8 @@
     {
      "key": "braids.hairToday",
      "count": 2,
-     "title": "Your hair today",
-     "details": "From the front and the back, in daylight."
+     "title": "आज आपके बाल",
+     "details": "सामने और पीछे से, दिन की रोशनी में।"
     }
    ],
    "fileSuggestions": []
@@ -2360,15 +2360,15 @@
     {
      "key": "injectables.face",
      "count": 4,
-     "title": "Your face",
-     "details": "From the front, from each side and one smiling, in daylight, without makeup."
+     "title": "आपका चेहरा",
+     "details": "सामने से, दोनों तरफ़ से और एक मुस्कुराते हुए, दिन की रोशनी में, बिना मेकअप के।"
     }
    ],
    "fileSuggestions": [
     {
      "key": "injectables.recentExams",
-     "title": "Recent test results",
-     "details": "Any recent test results you have."
+     "title": "हाल की टेस्ट रिपोर्ट",
+     "details": "हाल की कोई भी टेस्ट रिपोर्ट जो आपके पास हो।"
     }
    ]
   },
@@ -2532,20 +2532,20 @@
     {
      "key": "footcare.feet",
      "count": 2,
-     "title": "Your feet",
-     "details": "One from above and one of the soles."
+     "title": "आपके पैर",
+     "details": "एक ऊपर से और एक तलवों की।"
     }
    ],
    "fileSuggestions": [
     {
      "key": "footcare.recentExams",
-     "title": "Recent test results",
-     "details": "Any recent test results you have."
+     "title": "हाल की टेस्ट रिपोर्ट",
+     "details": "हाल की कोई भी टेस्ट रिपोर्ट जो आपके पास हो।"
     },
     {
      "key": "footcare.medicalReport",
-     "title": "Doctor's report",
-     "details": "A report from your doctor about your feet, if you have one."
+     "title": "डॉक्टर की रिपोर्ट",
+     "details": "अगर हो, तो आपके पैरों के बारे में आपके डॉक्टर की रिपोर्ट।"
     }
    ]
   },
