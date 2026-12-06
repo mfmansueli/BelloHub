@@ -31,6 +31,7 @@ import type * as IntakeModule from '../routes/form/IntakePage';
 import type * as CheckInModule from '../routes/checkin/CheckInPage';
 import type * as MyDataModule from '../routes/data/MyDataPage';
 import type * as FormLinkModule from '../routes/form/FormLinkPage';
+import type * as F3HarnessModule from '../routes/form/harness/F3Harness';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { LazyPage } from './LazyPage';
@@ -42,6 +43,9 @@ const loadIntake = (): Promise<typeof IntakeModule> => import('../routes/form/In
 const loadCheckIn = (): Promise<typeof CheckInModule> => import('../routes/checkin/CheckInPage');
 const loadMyData = (): Promise<typeof MyDataModule> => import('../routes/data/MyDataPage');
 const loadFormLink = (): Promise<typeof FormLinkModule> => import('../routes/form/FormLinkPage');
+// F3 phase A: the photo, file and consent steps on their own, for the Playwright tests only. The condition is a constant
+// once built, so a production build drops the branch and its chunk.
+const loadF3Harness = (): Promise<typeof F3HarnessModule> => import('../routes/form/harness/F3Harness');
 
 function SlugStepView({ profile, step }: { profile: PublicProfile; step: SlugStep }): JSX.Element {
   switch (step) {
@@ -190,6 +194,9 @@ class ErrorBoundary extends Component<{ children: ComponentChildren }, { failed:
 export function App(): JSX.Element {
   const route = useRoute();
   const { t } = useI18n();
+  if (import.meta.env.MODE === 'e2e' && window.location.pathname.startsWith('/__f3/')) {
+    return <LazyPage key="f3" load={loadF3Harness}>{({ F3Harness }) => <F3Harness />}</LazyPage>;
+  }
   return (
     <ErrorBoundary>
       <a class="skip" href="#main">{t('common.skip')}</a>

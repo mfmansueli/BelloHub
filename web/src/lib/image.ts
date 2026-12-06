@@ -141,6 +141,72 @@ export async function squarePhoto(file: File): Promise<EncodedPhoto> {
   }
 }
 
+/** F3 (forms plan C4): a photo the client sends with a form, at most 2048 px on its longest side, at most 3 MB. */
+export const REQUEST_PHOTO_SIDE = 2048;
+export const MAX_REQUEST_PHOTO_BYTES = 3 * 1024 * 1024;
+/** A picture that big would not fit in a phone's memory once decoded: refused before it is opened. */
+const MAX_REQUEST_SOURCE_BYTES = 40 * 1024 * 1024;
+
+export interface ShrunkPhoto extends EncodedPhoto {
+  readonly width: number;
+  readonly height: number;
+  /** The JPEG's size in bytes (not its base64). */
+  readonly bytes: number;
+}
+
+/**
+ * A canvas as a JPEG with no metadata at all: the canvas copies none of the camera's, and the encoder's own block (Safari
+ * writes one) is cut out. Tries lower qualities until it is at most `maxBytes`; null when even the lowest is bigger.
+ */
+export function canvasJpeg(canvas: HTMLCanvasElement, maxBytes: number, qualities: readonly number[] = [0.85, 0.75, 0.65, 0.5]): { base64: string; bytes: number } | null {
+  for (const quality of qualities) {
+    const encoded = canvas.toDataURL('image/jpeg', quality);
+    if (!encoded.startsWith('data:image/jpeg;base64,')) throw new PhotoError('unreadable');
+    const bytes = stripJpegMetadata(base64ToBytes(encoded.slice(encoded.indexOf(',') + 1)));
+    if (bytes.length <= maxBytes) return { base64: bytesToBase64(bytes), bytes: bytes.length };
+  }
+  return null;
+}
+
+/**
+ * F3: a photo for her professional (a photo request, or a picture sent as a file): turned upright, made smaller (at
+ * most 2048 px), re-encoded as a JPEG with no location or camera data, at most 3 MB. Throws a PhotoError.
+ */
+export async function shrinkPhoto(file: Blob, longest = REQUEST_PHOTO_SIDE): Promise<ShrunkPhoto> {
+  if (file.size > MAX_REQUEST_SOURCE_BYTES) throw new PhotoError('tooBig');
+  let decoded: Awaited<ReturnType<typeof decode>>;
+  try {
+    decoded = await decode(file as File);
+  } catch {
+    throw new PhotoError('unreadable');
+  }
+  try {
+    let side = longest;
+    for (let attempt = 0; attempt < 4; attempt += 1) {
+      const size = scaledSize(decoded.width, decoded.height, side);
+      const canvas = document.createElement('canvas');
+      canvas.width = size.width;
+      canvas.height = size.height;
+      const context = canvas.getContext('2d');
+      if (context === null) throw new PhotoError('unreadable');
+      context.fillStyle = '#ffffff';
+      context.fillRect(0, 0, size.width, size.height);
+      context.drawImage(decoded.source, 0, 0, size.width, size.height);
+      const jpeg = canvasJpeg(canvas, MAX_REQUEST_PHOTO_BYTES);
+      if (jpeg !== null) return { dataUrl: `data:image/jpeg;base64,${jpeg.base64}`, base64: jpeg.base64, width: size.width, height: size.height, bytes: jpeg.bytes };
+      side = Math.round(side * 0.75);
+    }
+    throw new PhotoError('tooBig');
+  } finally {
+    decoded.close();
+  }
+}
+
+/** The bytes of a file as base64 (a PDF goes as it is: there is no picture in it to re-encode). */
+export async function fileBase64(file: Blob): Promise<string> {
+  return bytesToBase64(new Uint8Array(await file.arrayBuffer()));
+}
+
 /** Throws when the file is not an image the browser can decode or cannot be made small enough. */
 export async function reencodePhoto(file: File): Promise<EncodedPhoto> {
   const decoded = await decode(file);
