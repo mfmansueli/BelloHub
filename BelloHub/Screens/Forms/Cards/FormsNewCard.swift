@@ -18,8 +18,6 @@ struct FormsNewCard: View {
     let onTemplate: () -> Void
     let onOwnForm: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -45,20 +43,19 @@ struct FormsNewCard: View {
         .accessibilityIdentifier("forms.new")
     }
 
-    /// Side by side; one under the other at the accessibility sizes, where two would cut their words.
-    @ViewBuilder
+    /// Side by side while both words fit whole on one line; one under the other when they would not (a long word at a
+    /// large text size broke "temp|late" in the snapshots).
     private var doors: some View {
         let blank = door("formsStart.blank", icon: .plus, identifier: "forms.new.blank", action: onBlank)
         let template = door(
             "formsStart.template", icon: .document, identifier: "forms.new.template", action: onTemplate
         )
-        if dynamicTypeSize.isAccessibilitySize {
-            VStack(spacing: Spacing.sm) {
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.sm) {
                 blank
                 template
             }
-        } else {
-            HStack(spacing: Spacing.sm) {
+            VStack(spacing: Spacing.sm) {
                 blank
                 template
             }

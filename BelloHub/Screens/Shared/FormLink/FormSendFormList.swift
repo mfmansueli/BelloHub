@@ -89,16 +89,21 @@ struct FormSendFormList: View {
     private var createDoors: some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "formSend.createNow")
-            HStack(spacing: Spacing.sm) {
-                createDoor("formsStart.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
-                createDoor(
-                    "formsStart.template", icon: .document, start: .template, identifier: "formSend.create.template"
-                )
+            // Side by side while both fit whole on one line, else one under the other (as on Forms' New form card).
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: Spacing.sm) { createDoorPair }
+                VStack(spacing: Spacing.sm) { createDoorPair }
             }
             if !viewModel.canCreateForms {
                 proBadge.padding(.top, Spacing.sm)
             }
         }
+    }
+
+    @ViewBuilder
+    private var createDoorPair: some View {
+        createDoor("formsStart.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
+        createDoor("formsStart.template", icon: .document, start: .template, identifier: "formSend.create.template")
     }
 
     private func createDoor(
