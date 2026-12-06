@@ -13,7 +13,7 @@ export const SUITE_NAME = 'hpke-x25519-hkdf-sha256-chacha20poly1305' as const;
 export const ENVELOPE_VERSION = 1 as const;
 export const INFO_TEXT = 'bellohub/inbox/v1';
 
-export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar';
+export type PayloadKind = 'intake' | 'checkin' | 'datarequest' | 'form' | 'avatar' | 'formPhoto' | 'formFile' | 'consentSignature';
 
 /** Largest plaintext per kind, after padding (docs/06 section 3.4). */
 export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
@@ -25,6 +25,12 @@ export const PAYLOAD_LIMITS: Readonly<Record<PayloadKind, number>> = {
   // D177: her photo of herself, a 400 px JPEG of at most 120 KB as base64 in 16 KiB blocks: under 200 KB sealed, so
   // the server keeps it in Firestore.
   avatar: 192 * 1024,
+  // D188: one photo of a photo request, at most 2048 px and 3 MiB as a JPEG, as base64 in 16 KiB blocks (Storage).
+  formPhoto: 4 * 1024 * 1024 + 64 * 1024,
+  // D188: one file of a file request, a PDF or a photo of at most 10 MiB, as base64 in 16 KiB blocks (Storage).
+  formFile: 14 * 1024 * 1024,
+  // D191: a consent signature: the drawing (at most 64 KiB) and a selfie (at most 400 KiB) as base64, 16 KiB blocks.
+  consentSignature: 640 * 1024,
 };
 
 export class SealError extends Error {
@@ -74,7 +80,8 @@ export async function verifiedPublicKey(key: InboxKey): Promise<Uint8Array> {
  * always carries one), to blur sizes (docs/06 section 3.1).
  */
 export function paddingUnit(kind: PayloadKind, hasPhoto: boolean): number {
-  return kind === 'avatar' || (kind === 'checkin' && hasPhoto) ? 16 * 1024 : 1024;
+  const carriesPicture = kind === 'avatar' || kind === 'formPhoto' || kind === 'formFile' || kind === 'consentSignature';
+  return carriesPicture || (kind === 'checkin' && hasPhoto) ? 16 * 1024 : 1024;
 }
 
 /**
@@ -162,6 +169,61 @@ export interface FormAnswersPayload {
   readonly version: number;
   readonly localeId: string;
   readonly answers: readonly FormAnswer[];
+  /**
+   * D188: the photos and files sent before this answer, each in its own envelope (`formPhoto` / `formFile`), so the
+   * app knows what to wait for. Absent when the form asks for none.
+   */
+  readonly items?: readonly FormItemRef[];
+  /** D188 (C3): the client ticked the authorization box: which version of its words, and when. */
+  readonly authorization?: { readonly textVersion: string; readonly agreedAt: string };
+  readonly submittedAt: string;
+}
+
+/** One photo or file sent for this answer: its envelope's item id and the request it answers. */
+export interface FormItemRef {
+  readonly itemId: string;
+  readonly questionID: string;
+  readonly kind: 'photo' | 'file';
+}
+
+/**
+ * Kinds `formPhoto` and `formFile` (D188, C4): one photo (a JPEG the page made, no location) or one file (a PDF or a
+ * photo as chosen) for one request; `index` is its place in the request (0, 1, …).
+ */
+export interface FormItemPayload {
+  readonly schema: 1;
+  readonly linkId: string;
+  readonly questionID: string;
+  readonly index: number;
+  /** Photos only: the request's purpose. */
+  readonly purpose?: 'before' | 'progress' | 'after';
+  /** Files only: the name on the client's phone. */
+  readonly fileName?: string;
+  /** "image/jpeg" for a photo; "application/pdf", "image/jpeg", "image/png" or "image/heic" for a file. */
+  readonly contentType: string;
+  /** The bytes as base64 (standard alphabet, no `data:` prefix). */
+  readonly data: string;
+  readonly submittedAt: string;
+}
+
+/**
+ * Kind `consentSignature` (D188 G4, D191): she read the consent (`version`, `textHash` of the words shown), agreed,
+ * typed her full name (a guardian's for a minor) and drew her signature; a selfie when the consent asks for one.
+ */
+export interface ConsentSignaturePayload {
+  readonly schema: 1;
+  readonly linkId: string;
+  readonly consentID: string;
+  readonly version: number;
+  readonly textHash: string;
+  readonly localeId: string;
+  readonly signedName: string;
+  readonly guardian?: { readonly name: string; readonly relation: 'mother' | 'father' | 'otherGuardian' };
+  /** The drawing as a PNG, base64. */
+  readonly signaturePng: string;
+  /** The front-camera photo as a JPEG, base64 (no location). */
+  readonly selfieJpeg?: string;
+  readonly agreedAt: string;
   readonly submittedAt: string;
 }
 
@@ -182,4 +244,7 @@ export type SealablePayload =
   | { readonly kind: 'checkin'; readonly payload: CheckinPayload }
   | { readonly kind: 'datarequest'; readonly payload: DataRequestPayload }
   | { readonly kind: 'form'; readonly payload: FormAnswersPayload }
-  | { readonly kind: 'avatar'; readonly payload: AvatarPayload };
+  | { readonly kind: 'avatar'; readonly payload: AvatarPayload }
+  | { readonly kind: 'formPhoto'; readonly payload: FormItemPayload }
+  | { readonly kind: 'formFile'; readonly payload: FormItemPayload }
+  | { readonly kind: 'consentSignature'; readonly payload: ConsentSignaturePayload };

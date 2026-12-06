@@ -17,14 +17,21 @@ struct CustomFormQuestion: Identifiable, Hashable, Codable, Sendable {
     /// The answers of a choice question, in the order the client sees them. Empty for text and number; the fixed
     /// yes/no pair for `yesNo` (`CustomFormRules.withKind` keeps this true).
     var options: [FormOption]
+    /// Only for `photoRequest`: purpose, how many, tips (`FormRequestRules.normalized` keeps it in step with the kind).
+    /// Absent in every question stored before D188, which decodes as nil.
+    var photo: FormPhotoRequest?
+    /// Only for `fileRequest`: how many files.
+    var file: FormFileRequest?
 
     init(id: UUID = UUID(), text: String, kind: FormQuestionKind, isRequired: Bool = true,
-         options: [FormOption] = []) {
+         options: [FormOption] = [], photo: FormPhotoRequest? = nil, file: FormFileRequest? = nil) {
         self.id = id
         self.text = text
         self.kind = kind
         self.isRequired = isRequired
         self.options = options
+        self.photo = photo
+        self.file = file
     }
 
     func option(_ optionID: UUID) -> FormOption? {

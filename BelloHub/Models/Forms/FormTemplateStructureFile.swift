@@ -19,6 +19,12 @@ struct FormTemplateStructureFile: Decodable {
         let kind: String
         let required: Bool?
         let options: [Option]?
+        /// `photo` questions (D188): "before", "progress" or "after" (Before when absent or unknown).
+        let purpose: String?
+        /// `photo` and `file` questions: how many (1 when absent; kept within `FormRequestRules`).
+        let count: Int?
+        /// `photo` questions: whether the page shows photo tips (on when absent).
+        let showsTips: Bool?
     }
     struct Template: Decodable {
         let key: String

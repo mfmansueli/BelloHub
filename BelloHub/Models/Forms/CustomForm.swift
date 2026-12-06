@@ -43,6 +43,10 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
     /// When she last archived it or brought it back, so a copy that does not know (another iPhone's, or one read
     /// before) never undoes it (`CustomFormRules.takingArchive`).
     var archiveChangedAt: Date?
+    /// Questions, or a consent to sign by link (D188). Every form stored before D188 reads as questions.
+    var kind: CustomFormKind
+    /// Only for a consent: her words, their hash and the selfie choice. A consent has no questions.
+    var consent: FormConsentText?
 
     /// Derived from the form and the version, so two phones that both save version 3 write the same record.
     var id: UUID { Self.id(formID: formID, version: version) }
@@ -54,7 +58,8 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
         formID: UUID = UUID(), version: Int = 1, title: String, details: String = "",
         questions: [CustomFormQuestion] = [], scoresPoints: Bool = false, indicators: [FormIndicator] = [],
         templateKey: String? = nil, firstCreatedAt: Date? = nil, createdAt: Date, updatedAt: Date? = nil,
-        usedAt: Date? = nil, archivedAt: Date? = nil, archiveChangedAt: Date? = nil
+        usedAt: Date? = nil, archivedAt: Date? = nil, archiveChangedAt: Date? = nil,
+        kind: CustomFormKind = .questions, consent: FormConsentText? = nil
     ) {
         self.formID = formID
         self.version = version
@@ -70,6 +75,34 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
         self.usedAt = usedAt
         self.archivedAt = archivedAt
         self.archiveChangedAt = archiveChangedAt
+        self.kind = kind
+        self.consent = consent
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case formID, version, title, details, questions, scoresPoints, indicators, templateKey, firstCreatedAt
+        case createdAt, updatedAt, usedAt, archivedAt, archiveChangedAt, kind, consent
+    }
+
+    /// Reads every version stored before D188 too: no `kind` is a form of questions, no `consent` is none.
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        formID = try container.decode(UUID.self, forKey: .formID)
+        version = try container.decode(Int.self, forKey: .version)
+        title = try container.decode(String.self, forKey: .title)
+        details = try container.decode(String.self, forKey: .details)
+        questions = try container.decode([CustomFormQuestion].self, forKey: .questions)
+        scoresPoints = try container.decode(Bool.self, forKey: .scoresPoints)
+        indicators = try container.decode([FormIndicator].self, forKey: .indicators)
+        templateKey = try container.decodeIfPresent(String.self, forKey: .templateKey)
+        firstCreatedAt = try container.decode(Date.self, forKey: .firstCreatedAt)
+        createdAt = try container.decode(Date.self, forKey: .createdAt)
+        updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        usedAt = try container.decodeIfPresent(Date.self, forKey: .usedAt)
+        archivedAt = try container.decodeIfPresent(Date.self, forKey: .archivedAt)
+        archiveChangedAt = try container.decodeIfPresent(Date.self, forKey: .archiveChangedAt)
+        kind = try container.decodeIfPresent(CustomFormKind.self, forKey: .kind) ?? .questions
+        consent = try container.decodeIfPresent(FormConsentText.self, forKey: .consent)
     }
 
     /// The form's id with the version folded into its last four bytes: stable, and distinct per version.
@@ -94,12 +127,15 @@ struct CustomForm: Identifiable, Hashable, Codable, Sendable {
     /// What a client's answers are read against: everything but the title and the description. Two versions with the
     /// same content score every answer the same way.
     var content: Content {
-        Content(questions: questions, scoresPoints: scoresPoints, indicators: indicators)
+        Content(questions: questions, scoresPoints: scoresPoints, indicators: indicators, kind: kind, consent: consent)
     }
 
+    /// For a consent the content is its words and the selfie choice: changing either on a used version makes a new one.
     struct Content: Hashable, Sendable {
         let questions: [CustomFormQuestion]
         let scoresPoints: Bool
         let indicators: [FormIndicator]
+        let kind: CustomFormKind
+        let consent: FormConsentText?
     }
 }

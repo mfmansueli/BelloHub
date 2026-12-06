@@ -29,5 +29,7 @@ function FormLink({ token, link }: { token: string; link: FormLinkContext }): JS
   if (link.answered) return <LinkAnswered professional={link.professional} />;
   const content = link.content;
   if (content.kind === 'custom') return <CustomFormPage token={token} link={link} form={content.form} />;
+  // D188 (F1): the consent page is F3's (ConsentPage.tsx); until it is wired a consent link shows as not available.
+  if (content.kind === 'consent') return <LinkGone code="notFound" />;
   return <Intake context={healthFormContext(link, content.formVersion, content.questions)} target={{ token, link: 'form', linkId: link.linkId }} />;
 }
