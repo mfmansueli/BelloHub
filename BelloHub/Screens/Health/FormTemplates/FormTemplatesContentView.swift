@@ -9,7 +9,7 @@ import SwiftUI
 /// One primary action, Save changes, sits at the bottom.
 struct FormTemplatesContentView: View {
     @State private var viewModel: FormTemplatesViewModel
-    /// The question open in "My question": a new one has a key the list does not have yet.
+    /// The question open in "Your question": a new one has a key the list does not have yet.
     @State private var editingOwn: HealthOwnQuestion?
     @Environment(\.locale) private var locale
 

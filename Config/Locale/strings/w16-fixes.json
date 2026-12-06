@@ -48,19 +48,19 @@
     ],
     [
       "formTemplates.own.required.hint",
-      "Footer under the Required switch of her own health question: what the switch does on the booking page. Says 'the form' as the client sees it.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered.",
-      "The form can't be sent until this is answered."
+      "Footer under the Required switch of her own health question: what the switch does on the booking page. The builder's twin is formQuestion.required.hint ('Clients must answer to go on.').",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form.",
+      "Clients must answer it to send the form."
     ]
   ]
 }

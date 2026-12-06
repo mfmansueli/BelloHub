@@ -68,8 +68,8 @@ struct IntelligenceButton: View {
 #if DEBUG
 #Preview {
     VStack(spacing: Spacing.md) {
-        IntelligenceButton(title: Text(verbatim: "From your form"), showsIntelligence: true) {}
-        IntelligenceButton(title: Text(verbatim: "From your form"), showsIntelligence: false) {}
+        IntelligenceButton(title: Text(verbatim: "From your own form"), showsIntelligence: true) {}
+        IntelligenceButton(title: Text(verbatim: "From your own form"), showsIntelligence: false) {}
     }
     .padding()
     .background(Palette.bg)

@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "My question" (canvas 12.2): the question, how she wants it answered (yes or no, choices, text), its choices, and
+/// "Your question" (canvas 12.2): the question, how she wants it answered (yes or no, choices, text), its choices, and
 /// how the client sees it. Saving puts it in "Your questions"; saving the health form then makes a new version, and
 /// forms already answered do not change.
 struct HealthOwnQuestionSheet: View {

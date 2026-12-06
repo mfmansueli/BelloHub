@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "For the appointment" on the send sheet (D188, H2.2; canvas documentos-adicionar item 2): the client's next visit
+/// "Appointment" on the send sheet (D188, H2.2; canvas documentos-adicionar item 2): the client's next visit
 /// is chosen, so the page names it and her photos land in it; the system menu offers her other visits and none.
 struct FormSendVisitRow: View {
     @Bindable var viewModel: FormSendViewModel
