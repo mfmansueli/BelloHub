@@ -877,6 +877,222 @@
    "Product, where and the result",
    "Product, where and the result",
    "Product, where and the result"
+  ],
+  [
+   "exportRecord.doc.signedBy",
+   "Record export PDF: label before the full name the client typed when signing a consent by link.",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by",
+   "Signed by"
+  ],
+  [
+   "exportRecord.doc.signature",
+   "Record export PDF: caption under the drawn signature of a consent signed by link.",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature",
+   "Signature"
+  ],
+  [
+   "exportRecord.doc.selfie",
+   "Record export PDF: caption under the photo taken when the client signed a consent by link.",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing",
+   "Photo taken when signing"
+  ],
+  [
+   "exportRecord.doc.files",
+   "Record export PDF: heading of the client's files (exams, reports).",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files",
+   "Files"
+  ],
+  [
+   "preVisit.consent.waiting",
+   "Before you start: the client's consent is waiting for her signature.",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature",
+   "Waiting for signature"
+  ],
+  [
+   "clientRecord.timeline.clientSent",
+   "History line: the client sent photos or files through a form link.",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files",
+   "Sent photos and files"
+  ],
+  [
+   "clientRecord.timeline.consentSigned",
+   "History line under a consent the client signed by link.",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link",
+   "Signed by link"
+  ],
+  [
+   "clientRecord.timeline.clientSent.photos",
+   "History line detail: how many photos the client sent. %lld is the count.",
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   },
+   {
+    "one": "%lld photo",
+    "other": "%lld photos"
+   }
+  ],
+  [
+   "clientRecord.timeline.clientSent.files",
+   "History line detail: how many files the client sent. %lld is the count.",
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   },
+   {
+    "one": "%lld file",
+    "other": "%lld files"
+   }
   ]
  ]
 }

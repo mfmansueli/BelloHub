@@ -1956,8 +1956,28 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
 - **About:** "Good to remember" with only what is filled in: allergies in coral, lists as chips, the note's dated lines,
   her fields, a field she switched off with its chip, "since … from an answer". Add lists what is empty and "New field".
   Then plans (`SegmentedProgress`), past plans folded, Details with Edit, Habits folded.
-- **Documents:** one list: waiting for an answer, to see, kept. One Add (form, consent, patch test). Health review due is
+- **Documents:** one list: Waiting (links not answered, patch tests seen later), To see (answers, health forms, files the
+  client sent, until opened), Kept. Every row leads with its kind's icon (health form `list.clipboard`, form
+  `doc.text`, consent `signature`, file `paperclip`, patch test `drop`; `ClientDocumentKind`). Kept's title carries
+  the History `FilterMenu` (`clientRecord.documents.filter[.<kind>, .all]`) only above five documents of at least two
+  kinds, with only the kinds she has (`KeptFilterRules`). One Add (D188 H2.1) in two parts with a `SectionHeader`
+  each (`AddChoiceGroup`, `clientRecord.documents.add.part.<phone, here>`): on her phone, Send a form (and Ask for a
+  signature once F6 wires it); here, Signed paper (`addConsent`), File (`addFile`), Patch test. Health review due is
   an amber line at the top; otherwise it follows the list. Export ends it.
+- **Signed paper** (`ConsentRecordSheet`, D188 H2.4): the paper first as three tiles (`PaperSourcePicker`: Scan,
+  Photo, File, `<prefix>.<scanButton, addPhotoButton, addFileButton>`); after a scan the name is read from the sheet's
+  title on the iPhone (Vision, `PaperTitleRules`, no AI) with "Read from the paper. Check it." under it; then kind,
+  name, signed, visit; the note and Delete under `MoreOptionsDisclosure` (`consent.more`).
+- **File** (`ClientFileSheet`, `clientFile.*`): the same three tiles, "What is it" chips (exam, report,
+  prescription, her professions' `fileSuggestions`, other), name, date. Kept at once; a file the client sent waits in
+  To see until opened.
+- **Patch test** (D188 H2.6): product chips from her catalog and place chips from her professions
+  (`patch.<product, place>.N`), "See later" first in the result control; a test seen later waits and a generic local
+  reminder rings when the watch ends ("Patch test ready", `patch.reminder` shows when).
+- **From the client** (D188 C5): a photo the client sent carries the `PhotoKindBadge` "From the client" at its bottom
+  corner (`<tile>.fromClient`); History has one "Sent photos and files" line a day and "Signed by link" under
+  Answers. Before you start reads the consent as signed, waiting ("Waiting for signature", `preVisit.line.consentWaiting`)
+  or none (`ConsentStatus`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All
   while anyone has news (footnote under the list when on); the row's word

@@ -30,6 +30,12 @@ struct RecordPhotoTile: View {
         case number(Int)
     }
 
+    /// The kind and what tells it apart, then "From the client" when she sent it.
+    private var spokenLabel: Text {
+        guard photo.fromClient else { return label }
+        return label + Text(verbatim: ", ") + Text("clientRecord.documents.fromClient")
+    }
+
     private var isPicked: Bool {
         if case .number = pick { true } else { false }
     }
@@ -47,6 +53,13 @@ struct RecordPhotoTile: View {
                 .overlay(alignment: .topLeading) {
                     if showsKind { PhotoKindBadge(text: Text(photo.kind.title)) }
                 }
+                // D188 C5: a photo the client sent through a form says so; no new filter, the mark is enough.
+                .overlay(alignment: .bottomLeading) {
+                    if photo.fromClient {
+                        PhotoKindBadge(text: Text("clientRecord.documents.fromClient"))
+                            .accessibilityIdentifier("\(identifier).fromClient")
+                    }
+                }
                 .clipShape(shape)
                 .overlay {
                     if isPicked { shape.strokeBorder(Palette.action, lineWidth: 3) }
@@ -57,7 +70,7 @@ struct RecordPhotoTile: View {
         .buttonStyle(.belloRow)
         .contentShape(.contextMenuPreview, shape)
         .photoKindMenu(photo, onChange: onChangeKind)
-        .accessibilityLabel(label)
+        .accessibilityLabel(spokenLabel)
         .accessibilityAddTraits(isPicked ? .isSelected : [])
         .accessibilityHint(hint ?? Text(verbatim: ""))
         .accessibilityIdentifier(identifier)

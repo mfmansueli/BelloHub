@@ -23,6 +23,8 @@ struct PreVisitChecklist: Equatable, Sendable {
         var marks: [RecordMark] = []
         /// "Ask again every N months", the professional's setting.
         var reviewMonths = HealthFormTemplateRules.defaultReviewMonths
+        /// When each consent link still waiting for the client's signature was sent (consents by link, F6).
+        var consentLinksWaiting: [Date] = []
     }
 
     struct Plan: Equatable, Sendable {
@@ -42,9 +44,10 @@ struct PreVisitChecklist: Equatable, Sendable {
     let healthFormSignedAt: Date?
     /// The form is older than "ask again every N months".
     let healthFormReviewDue: Bool
-    /// When the latest consent record she marked signed is dated; nil when none is signed (D55). Health forms count
-    /// under `healthFormSignedAt`, not here.
-    let consentSignedAt: Date?
+    /// Signed, waiting for a signature or none (D188). Health forms count under `healthFormSignedAt`, not here.
+    let consentStatus: ConsentStatus
+    /// When the latest consent record she marked signed is dated; nil when none is signed (D55).
+    var consentSignedAt: Date? { consentStatus.signedAt }
     /// The plan this visit belongs to, or the client's plan in progress.
     let plan: Plan?
     /// Her latest completed visit before this one.
@@ -65,7 +68,7 @@ struct PreVisitChecklist: Equatable, Sendable {
             patchTest: PatchTestStatus.make(service: input.service, patchTests: input.patchTests, now: now),
             healthFormSignedAt: signed,
             healthFormReviewDue: review?.isDue ?? false,
-            consentSignedAt: input.consents.filter { $0.isSigned && $0.kind != .healthForm }.map(\.effectiveDate).max(),
+            consentStatus: ConsentStatus.make(consents: input.consents, waitingLinks: input.consentLinksWaiting),
             plan: plan(
                 for: input.appointment, plans: input.plans, appointments: own, marks: input.marks, calendar: calendar
             ),

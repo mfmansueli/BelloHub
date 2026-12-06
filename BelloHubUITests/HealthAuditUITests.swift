@@ -84,7 +84,7 @@ final class HealthAuditUITests: XCTestCase {
             try audit(app, "\(tag) patch test")
             app.typeIntoField("Calming serum", identifier: "patch.productField")
             app.dismissKeyboard()
-            app.chooseSegment("patch.resultPicker", index: 0) // no reaction
+            app.chooseSegment("patch.resultPicker", index: 1) // no reaction
             app.tapButton("patch.saveButton")
             let patch = app.element(withPrefix: "clientRecord.documents.patchTest.")
             XCTAssertTrue(patch.waitToExist(timeout: 20) || app.scrollUntilExists(patch), "\(tag) patch row")

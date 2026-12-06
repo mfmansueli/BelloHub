@@ -11,7 +11,8 @@ import Foundation
 /// - the client's copy includes only photos that are shared with the client or in the portfolio;
 /// - the client's copy never includes her important note;
 /// - the photo or file of a signed paper is never included, only the label, the status and the date of each consent
-///   record (D55);
+///   record (D55); a consent signed by link keeps who signed, the drawing and the selfie (D188, D191);
+/// - with the consents, the client's files (D188): their names and dates, and the pictures among them;
 /// - everything else about her is in every copy (D62-3): with the health history, every health form she gave (the
 ///   answers) and her patch-test log; with the treatments, her treatment plans (D62-9; the plan's notes are hers, so
 ///   only where internal notes are allowed); and always what she likes and asks for.
@@ -44,7 +45,8 @@ enum RecordExportSelector {
                 ? source.healthForms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) } : [],
             patchTests: options.includeHealth ? source.patchTests.sorted { $0.testedAt > $1.testedAt } : [],
             plans: options.includeTreatments
-                ? plans(of: source, keepsNotes: keepsNotes, calendar: calendar) : []
+                ? plans(of: source, keepsNotes: keepsNotes, calendar: calendar) : [],
+            files: options.includeConsent ? source.files.sorted { $0.createdAt > $1.createdAt } : []
         )
     }
 

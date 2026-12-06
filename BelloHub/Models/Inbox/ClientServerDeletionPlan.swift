@@ -23,4 +23,16 @@ enum ClientServerDeletionPlan {
             return .deleteClientServerData(phone: index == 0 ? phone : nil, bookingIds: chunk)
         }
     }
+
+    static let maxFormLinkIDsPerCall = 200
+
+    /// D188 (forms-link-contract 7.5): the form links her app made for the client, each once, in groups of at most
+    /// 200. The server deletes them with every photo, file and answer they brought; ids that are not hers are ignored.
+    static func linkActions(formLinkIDs: [String]) -> [OutboundAction.Kind] {
+        var seen = Set<String>()
+        let ids = formLinkIDs.filter { !$0.isEmpty && seen.insert($0).inserted }
+        return stride(from: 0, to: ids.count, by: maxFormLinkIDsPerCall).map { start in
+            .deleteClientFormLinks(linkIds: Array(ids[start..<min(start + maxFormLinkIDsPerCall, ids.count)]))
+        }
+    }
 }

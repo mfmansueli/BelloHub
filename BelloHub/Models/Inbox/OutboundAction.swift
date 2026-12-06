@@ -60,6 +60,10 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         /// D132: she cancelled an individual form link, or deleted the client it was for (`cancelFormLink`). A repeat
         /// is harmless (an absent link is ok).
         case cancelFormLink(linkId: String)
+        /// D188 (forms-link-contract 7.5): she deleted the client the links were for; the server deletes them with
+        /// every photo, file and answer they brought (`deleteClientServerData` `formLinkIds`, at most 200). A case of
+        /// its own, so a queue saved by an older version still reads. A repeat is harmless.
+        case deleteClientFormLinks(linkIds: [String])
 
         /// The link booking whose state this action changes on the server. Until the server took it, a sync must not
         /// put the server's older state back over her change (`BookingImporter`).
@@ -113,6 +117,7 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case .reserveRegistrations: "registrations"
         case .registerManualBooking(let id, _, _): "booking:\(id.uuidString.lowercased())"
         case .cancelFormLink(let linkId): "formLink:\(linkId)"
+        case .deleteClientFormLinks(let linkIds): "formLinks:\(linkIds.first ?? "")"
         }
     }
 }

@@ -145,7 +145,7 @@ struct AppointmentContentView: View {
                 AppointmentMoreSection(
                     clientID: visit.client.id, actions: roundPlaces?.rest ?? [],
                     showsNoShowHistory: viewModel.showsNoShowHistory,
-                    isConsentMissing: viewModel.checklist.map { $0.consentSignedAt == nil },
+                    isConsentMissing: viewModel.checklist.map { $0.consentStatus == .none },
                     isWorking: viewModel.isWorking, onOpenHealth: { opensClientRecord = .documents },
                     onAction: { perform($0, visit: visit) }
                 )

@@ -20,6 +20,9 @@ extension OutboundAction.Kind {
     /// client is deleted nothing else remembers it, and it would stay open for up to 30 days. It names only a random
     /// id, never a client, so it can stay on this iPhone, under her account.
     var survivesSignOut: Bool {
-        if case .cancelFormLink = self { true } else { false }
+        switch self {
+        case .cancelFormLink, .deleteClientFormLinks: true
+        default: false
+        }
     }
 }
