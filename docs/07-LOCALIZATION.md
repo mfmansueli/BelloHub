@@ -1128,6 +1128,38 @@ No native person has reviewed these texts; every one stays `needs_review`.
   - fr, de, tr, ar: *Durée*, *Dauer*, *Süre*, *المدة*.
   - pt, es, it: *Tempo* or *Tiempo* is fine, because a time of day there is *Hora* or *Horário* (*Ora* or *Orario* in Italian).
 
+### 4.20 Forms, photos, files and consents by link (LANG-51, copywriter, decided 2026-12-06)
+
+**LANG-51: the words of the forms wave (D188, D189, D191; plan `docs/plans/forms-documents-2026-12.md` section 6).** English
+master first; the translator sets each localization.
+
+- **Consent, one word in buttons and titles.** en *Consent* (the tag on her list, "Consent signed", "A client signed a
+  consent"); never *consent form*, *waiver*, *release* or *agreement*, because *form* is what a client answers (§4.4) and
+  the others are legal claims the app does not make. The client's verb is *Sign*, the state *Signed*, her action *Ask for a
+  signature*. The name she gives her own document (*Lash extension consent*, pt-BR *Termo de …*) is hers and never a UI
+  word. The other localizations keep the glossary row *consent* (pt-BR *Consentimento*, D188; tr *onam*, LANG-13).
+- **Her own form, the third door of New form.** en ***From your own form***, beside *Blank* and *From a template*. It
+  names what she has (the form she already uses), not the file type, so a scan, a photo, a PDF and a Word file all fit,
+  and it keeps the glossary's *form* (§4.4). pt-BR must not use *ficha*, which is the client record (§4.2); the
+  translator decides the words (for example *Do seu formulário*). The sheet behind it says *Bring the form you already
+  use*. Until the import ships it says it is not available yet and points to Blank and templates: no date, no promise.
+- **How the client sees a request.** A photo request says what to photograph and how in one line (*Photos of your face:
+  from the front and from each side, in daylight, without makeup.*); a file request names the document and that it is
+  optional (*Recent test results, if you have them.*). The purposes are the camera's *photo type* (Before, Progress,
+  After), never *purpose* on screen.
+- **Files a client brings.** US English *test results*, never *exams* (a physical examination in the US); *Doctor's note*,
+  *Doctor's report*. Never *medical clearance* or *cleared*: the app organizes the document, it never says a client may
+  have a treatment (organizer, not clinician).
+- **The authorization box** is the client's own sentence and names the professional, never a pronoun: *kept on
+  {name}'s iPhone*. Its words have a version (`AUTHORIZATION_TEXT_VERSION`, now `2026-12-2`); a change of the words in
+  any language is a new version in the same change.
+- **The consent page quotes the legal texts.** *I have read and agree* (the guardian: *as the parent or guardian*), *Sign
+  with your finger*, *I cannot draw: sign with my typed name*, *Mother / Father / Other guardian*: the privacy policy
+  (section 4 / A4) quotes the same words, so a change to one is a change to both.
+- **en and en-GB.** en *Two-week follow-up*, en-GB *Review after 2 weeks* (LANG-48); en *wax* as a noun (*your first
+  wax*); en-GB *make-up*, *trainers*. The form templates and the profession catalog have their own en-GB files, written
+  by hand.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.

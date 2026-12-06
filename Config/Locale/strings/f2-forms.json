@@ -65,18 +65,18 @@
   [
    "formsStart.first.message",
    "Forms screen with no form yet: what a form is for, under the title.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record.",
-   "Your client answers on their phone before the visit. The answers land in their record."
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record.",
+   "Clients answer on their phone. Answers go to their record."
   ],
   [
    "formsStart.blank",
@@ -161,18 +161,18 @@
   [
    "forms.template.seeAndUse",
    "Forms screen: tag at the end of a template card; opens the whole template.",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use",
-   "See and use"
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview",
+   "Preview"
   ],
   [
    "formImport.soon.title",
@@ -193,18 +193,18 @@
   [
    "formImport.soon.message",
    "Sheet behind 'From your own form' until the import ships: message.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone.",
-   "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template.",
+   "Not available yet. For now, start blank or from a template."
   ],
   [
    "formTemplate.list.title",
@@ -242,41 +242,41 @@
    "formTemplate.minutes",
    "Template sheet: how long the client takes. %lld is minutes.",
    {
-    "one": "about %lld minute for the client",
-    "other": "about %lld minutes for the client"
+    "one": "about %lld minute to answer",
+    "other": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    },
    {
-    "*": "about %lld minutes for the client"
+    "*": "about %lld minutes to answer"
    }
   ],
   [
@@ -330,18 +330,18 @@
   [
    "formBuilder.tile.footer",
    "Builder of an empty form: line under the three tiles.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later.",
-   "Start with the first one. You can change the order later."
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later.",
+   "You can change the order later."
   ],
   [
    "formBuilder.tile.question",
@@ -426,18 +426,18 @@
   [
    "formBuilder.tile.files.detail",
    "Builder: line under the Files tile.",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions",
-   "Exams, reports, prescriptions"
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions",
+   "Test results, reports, prescriptions"
   ],
   [
    "formBuilder.add",
@@ -611,18 +611,18 @@
   [
    "formRequest.purpose",
    "Photo request sheet: heading over Before / Progress / After.",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for",
-   "What they're for"
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type",
+   "Photo type"
   ],
   [
    "formRequest.photos.count",
@@ -739,66 +739,66 @@
   [
    "formRequest.photos.landing.before",
    "Photo request sheet, footer: where Before photos land.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one.",
+   "They land in the client's record as Before photos, in the visit if you sent it for one."
   ],
   [
    "formRequest.photos.landing.progress",
    "Photo request sheet, footer: where Progress photos land.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one.",
+   "They land in the client's record as Progress photos, in the visit if you sent it for one."
   ],
   [
    "formRequest.photos.landing.after",
    "Photo request sheet, footer: where After photos land.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit.",
-   "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one.",
+   "They land in the client's record as After photos, in the visit if you sent it for one."
   ],
   [
    "formRequest.files.landing",
    "File request sheet, footer: what the page takes and where files land.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name.",
-   "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents.",
+   "PDF or photo, up to 10 MB each. They land in the client's Documents."
   ],
   [
    "formRequest.photoCount",
@@ -885,34 +885,34 @@
   [
    "formSend.recent",
    "Send form: heading over the forms she sent most recently.",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last",
-   "Used last"
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent",
+   "Recently sent"
   ],
   [
    "formSend.all",
    "Send form: heading over the rest of her forms.",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All",
-   "All"
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms",
+   "Other forms"
   ],
   [
    "formSend.createNow",
@@ -965,7 +965,7 @@
   [
    "formTest.message.client",
    "Test of a form: sample first name of a client in the preview message. A common woman's first name in the market.",
-   "Ana",
+   "Emma",
    "Ana",
    "Ana",
    "Ana",
@@ -997,18 +997,18 @@
   [
    "formTest.request.tips",
    "Test of a form, photo step: tip shown when 'Show photo tips' is on.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area.",
-   "Tip: near a window, no filter, showing the whole area."
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area.",
+   "Tip: use daylight, no filter, and show the whole area."
   ],
   [
    "formTest.request.take",
@@ -1029,18 +1029,18 @@
   [
    "formTest.request.addFile",
    "Test of a form, file step: button to add a file (does nothing in the test).",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file",
-   "Add file"
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file",
+   "Add a file"
   ],
   [
    "formTest.request.fileTypes",
@@ -1094,41 +1094,41 @@
    "formTest.landing.photos",
    "End of a form's test: %1$lld is how many photos, %2$@ is Before, Progress or After.",
    {
-    "one": "%1$lld photo would go into %2$@",
-    "other": "%1$lld photos would go into %2$@"
+    "one": "%1$lld %2$@ photo would go into the record",
+    "other": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    },
    {
-    "*": "%1$lld photos would go into %2$@"
+    "*": "%1$lld %2$@ photos would go into the record"
    }
   ],
   [
@@ -1191,50 +1191,50 @@
   [
    "formBuilder.issue.tooManyItems",
    "Builder: notice over the form when its photo and file requests ask for more than 10 items in all.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
-   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
   ],
   [
    "formBuilder.issue.noConsentText",
    "Builder: notice over a consent with no text yet.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it.",
-   "Add the consent's text to save it."
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it.",
+   "Add the consent text to save it."
   ],
   [
    "formBuilder.issue.consentTooLong",
    "Builder: notice over a consent whose text is too long.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it.",
-   "This consent's text is too long. Shorten it to save it."
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it.",
+   "The consent text is too long. Shorten it to save it."
   ]
  ]
 }

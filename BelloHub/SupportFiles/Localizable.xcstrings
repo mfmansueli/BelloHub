@@ -105446,85 +105446,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signed by link"
+            "value" : "By link"
           }
         }
       }
@@ -105536,85 +105536,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paper"
+            "value" : "On paper"
           }
         }
       }
@@ -132368,85 +132368,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This consent's text is too long. Shorten it to save it."
+            "value" : "The consent text is too long. Shorten it to save it."
           }
         }
       }
@@ -132458,85 +132458,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add the consent's text to save it."
+            "value" : "Add the consent text to save it."
           }
         }
       }
@@ -132638,85 +132638,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+            "value" : "A form can ask for up to 10 photos and files. Lower a count or delete a request to save it."
           }
         }
       }
@@ -135734,85 +135734,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exams, reports, prescriptions"
+            "value" : "Test results, reports, prescriptions"
           }
         }
       }
@@ -135824,85 +135824,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Start with the first one. You can change the order later."
+            "value" : "You can change the order later."
           }
         }
       }
@@ -136544,85 +136544,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Soon you can turn a photo, a PDF or a Word file of your own form into questions, right on your iPhone."
+            "value" : "Not available yet. For now, start blank or from a template."
           }
         }
       }
@@ -152150,85 +152150,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF or photo (JPG, PNG, HEIC), up to 10 MB each. The files land in Documents, in your client's record, with the form's name."
+            "value" : "PDF or photo, up to 10 MB each. They land in the client's Documents."
           }
         }
       }
@@ -152792,85 +152792,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as After photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as After photos, in the visit if you sent it for one."
           }
         }
       }
@@ -152882,85 +152882,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Before photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Before photos, in the visit if you sent it for one."
           }
         }
       }
@@ -152972,85 +152972,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The photos land in your client's record as Progress photos. If you sent the form for a visit, they go into that visit."
+            "value" : "They land in the client's record as Progress photos, in the visit if you sent it for one."
           }
         }
       }
@@ -153152,85 +153152,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What they're for"
+            "value" : "Photo type"
           }
         }
       }
@@ -161054,85 +161054,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All"
+            "value" : "Other forms"
           }
         }
       }
@@ -164846,85 +164846,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Used last"
+            "value" : "Recently sent"
           }
         }
       }
@@ -165389,37 +165389,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165431,13 +165431,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165449,13 +165449,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "about %lld minute for the client"
+                  "value" : "about %lld minute to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165467,13 +165467,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minute for the client"
+                  "value" : "about %lld minute to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165485,13 +165485,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165503,13 +165503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165521,13 +165521,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165539,13 +165539,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165557,13 +165557,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165575,7 +165575,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165587,13 +165587,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165605,19 +165605,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165629,13 +165629,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -165647,13 +165647,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "about %lld minutes for the client"
+                  "value" : "about %lld minutes to answer"
                 }
               }
             }
@@ -168305,37 +168305,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168347,13 +168347,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168365,13 +168365,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld photo would go into %2$@"
+                  "value" : "%1$lld %2$@ photo would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168383,13 +168383,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photo would go into %2$@"
+                  "value" : "%1$lld %2$@ photo would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168401,13 +168401,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168419,13 +168419,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168437,13 +168437,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168455,13 +168455,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168473,13 +168473,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168491,7 +168491,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168503,13 +168503,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168521,19 +168521,19 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168545,13 +168545,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168563,13 +168563,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%1$lld photos would go into %2$@"
+                  "value" : "%1$lld %2$@ photos would go into the record"
                 }
               }
             }
@@ -168686,13 +168686,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ana"
+            "value" : "Emma"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ana"
+            "value" : "Emma"
           }
         },
         "es" : {
@@ -169406,85 +169406,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add file"
+            "value" : "Add a file"
           }
         }
       }
@@ -169766,85 +169766,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tip: near a window, no filter, showing the whole area."
+            "value" : "Tip: use daylight, no filter, and show the whole area."
           }
         }
       }
@@ -177284,85 +177284,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See and use"
+            "value" : "Preview"
           }
         }
       }
@@ -178184,85 +178184,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your client answers on their phone before the visit. The answers land in their record."
+            "value" : "Clients answer on their phone. Answers go to their record."
           }
         }
       }
@@ -239198,85 +239198,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can change it later in More, Language and region."
+            "value" : "You can change it in More, Language and region."
           }
         }
       }
@@ -239288,85 +239288,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suggested for %@. You can change it later in More, Language and region."
+            "value" : "Suggested for %@. You can change it in More, Language and region."
           }
         }
       }
@@ -239378,85 +239378,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you call the people you see"
+            "value" : "What you call your clients"
           }
         }
       }

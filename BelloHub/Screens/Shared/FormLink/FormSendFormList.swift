@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The forms to choose from (D188, A4; canvas formularios-refino item 5): "Used last" first, the forms she sent most
+/// The forms to choose from (D188, A4; canvas formularios-refino item 5): "Recently sent" first, the forms she sent most
 /// recently, then "All", each a card with a row and its circle (the one she just made first, with "New"); at the end
 /// "Or create one now", Blank or From a template, without another sheet in between. With nothing sent yet it is one
 /// card.

@@ -15,7 +15,7 @@ extension FormSendViewModel {
         return choices.filter { $0.id == selectedID || matches($0) }
     }
 
-    /// "Used last" (D188, A4): only on the whole list, not while she searches or sees the one form she came with.
+    /// "Recently sent" (D188, A4): only on the whole list, not while she searches or sees the one form she came with.
     var recentChoices: [FormSendChoice] {
         guard !showsOnlySelected, !isSearching else { return [] }
         return FormSendChoices.recent(choices)

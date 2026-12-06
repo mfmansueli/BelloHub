@@ -21,7 +21,7 @@ export interface PhotoRequest {
 
 export interface FileRequest {
   readonly id: string;
-  /** What file to send, in her words ("Recent exams"). */
+  /** What file to send, in her words ("Recent test results"). */
   readonly text: string;
   readonly details: string;
   /** At most this many files, 1 to 3. */

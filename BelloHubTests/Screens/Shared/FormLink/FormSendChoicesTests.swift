@@ -52,7 +52,7 @@ struct FormSendChoicesTests {
         #expect(recents.map(\.clientID) == Array(ids.prefix(5)))
     }
 
-    @Test("Used last: the forms sent most recently first, at most three, the health form included; the rest in order")
+    @Test("Recently sent: the forms sent most recently first, at most three, the health form included; the rest in order")
     func recent() {
         let forms = (1...5).map { form($0, title: "F\($0)") }
         let day: TimeInterval = 86_400
@@ -72,7 +72,7 @@ struct FormSendChoicesTests {
         #expect(FormSendChoices.others(choices).map(\.title) == ["F1", "F3"])
     }
 
-    @Test("Nothing sent yet, or a link never confirmed, leaves Used last empty; the form just made stays first")
+    @Test("Nothing sent yet, or a link never confirmed, leaves Recently sent empty; the form just made stays first")
     func noRecent() {
         var pending = makeFormLink(target: .custom(formID: makeID(1), version: 1))
         pending.pendingSince = formsNow
