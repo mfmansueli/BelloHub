@@ -48,7 +48,9 @@ struct OfflineInboxRepository: InboxRepository {
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {
         throw BookingRepositoryError.notPublishedYet
     }
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
+    func createFormLink(
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+    ) async throws -> FormLinkAddress {
         throw BookingRepositoryError.notPublishedYet
     }
     func cancelFormLink(linkId: String) async throws { throw BookingRepositoryError.notPublishedYet }

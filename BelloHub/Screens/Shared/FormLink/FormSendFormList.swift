@@ -22,10 +22,19 @@ struct FormSendFormList: View {
     @ViewBuilder
     private var list: some View {
         if viewModel.choices.isEmpty, !viewModel.formsFailed {
-            InlineNotice(
-                style: .info, title: "formSend.empty.title", message: "formSend.empty.message", icon: .document
-            )
+            if viewModel.purpose == .signature {
+                // H2.3: with no consent yet, the way is to bring the one she uses; her words, never ours.
+                InlineNotice(
+                    style: .info, title: "consentSend.empty.title", message: "consentSend.empty.message",
+                    icon: .signature
+                )
                 .accessibilityIdentifier("formSend.empty")
+            } else {
+                InlineNotice(
+                    style: .info, title: "formSend.empty.title", message: "formSend.empty.message", icon: .document
+                )
+                .accessibilityIdentifier("formSend.empty")
+            }
         }
         // One form chosen is a row of the card above (FormSendTargetCard).
         if !viewModel.showsOnlySelected || viewModel.selected == nil {
@@ -102,8 +111,14 @@ struct FormSendFormList: View {
 
     @ViewBuilder
     private var createDoorPair: some View {
-        createDoor("formsStart.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
-        createDoor("formsStart.template", icon: .document, start: .template, identifier: "formSend.create.template")
+        if viewModel.purpose == .signature {
+            createDoor("consentEditor.new", icon: .signature, start: .consent, identifier: "formSend.create.consent")
+        } else {
+            createDoor("formsStart.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
+            createDoor(
+                "formsStart.template", icon: .document, start: .template, identifier: "formSend.create.template"
+            )
+        }
     }
 
     private func createDoor(

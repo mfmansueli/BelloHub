@@ -10,7 +10,9 @@ struct FormActionItems: View {
     let actions: FormActions
 
     var body: some View {
-        item("forms.action.test", icon: .play, identifier: "forms.action.test", action: actions.test)
+        if let test = actions.test {
+            item("forms.action.test", icon: .play, identifier: "forms.action.test", action: test)
+        }
         item("forms.action.edit", icon: .pencil, identifier: "forms.action.edit", action: actions.edit)
         item("forms.action.duplicate", icon: .copy, identifier: "forms.action.duplicate", action: actions.duplicate)
         Divider()

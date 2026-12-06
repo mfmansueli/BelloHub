@@ -40,6 +40,15 @@ enum FormLinkRules {
         }
     }
 
+    /// Whether a version of hers can go out by link: a form of questions needs a question, a consent its words
+    /// (D188 G). An archived form is still published for a link already made, so this is about content only.
+    static func canPublish(_ form: CustomForm) -> Bool {
+        switch form.kind {
+        case .questions: !form.questions.isEmpty
+        case .consent: PublicConsent(form) != nil
+        }
+    }
+
     /// How long a link whose creation was never confirmed is kept to be retried. After that the server is asked to
     /// forget it: nobody ever had its address.
     static let pendingLifetime: TimeInterval = 86_400

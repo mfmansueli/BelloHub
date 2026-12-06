@@ -7,8 +7,11 @@ import Foundation
 
 /// D132: her individual form links on the server (`docs/plans/forms-link-contract.md`).
 extension RemoteInboxRepository {
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
-        let answer: FormLinkCreated = try await perform("createFormLink", FormLinkRequest(linkId: linkId, form: form))
+    func createFormLink(
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+    ) async throws -> FormLinkAddress {
+        let request = FormLinkRequest(linkId: linkId, content: content, visit: visit)
+        let answer: FormLinkCreated = try await perform("createFormLink", request)
         guard let url = URL(string: answer.url), url.scheme == "https" else { throw BookingRepositoryError.rejected }
         return FormLinkAddress(url: url, expiresAt: answer.expiresAt)
     }
@@ -18,17 +21,29 @@ extension RemoteInboxRepository {
     }
 }
 
-/// No `form` key at all for the health form (the contract's optional field, not a null).
+/// Only the keys that apply: no `form` or `consent` key at all for the health form, and no `visit` without one (the
+/// contract's optional fields, never a null, which the strict schema refuses).
 private struct FormLinkRequest: Encodable {
     let linkId: String
-    let form: PublicForm?
+    let content: FormLinkContent
+    let visit: FormLinkVisit?
 
-    private enum CodingKeys: String, CodingKey { case linkId, form }
+    private enum CodingKeys: String, CodingKey { case linkId, form, consent, visit }
+
+    /// The visit as the server takes it: a start and her time zone, never the appointment's id.
+    private struct Visit: Encodable {
+        let startsAt: Date
+        let timeZone: String
+    }
 
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(linkId, forKey: .linkId)
-        try container.encodeIfPresent(form, forKey: .form)
+        try container.encodeIfPresent(content.form, forKey: .form)
+        try container.encodeIfPresent(content.consent, forKey: .consent)
+        try container.encodeIfPresent(
+            visit.map { Visit(startsAt: $0.startsAt, timeZone: $0.timeZoneID) }, forKey: .visit
+        )
     }
 }
 

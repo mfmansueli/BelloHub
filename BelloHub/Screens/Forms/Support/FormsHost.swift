@@ -23,7 +23,17 @@ final class FormsHost {
         let formID: UUID
         var clientID: UUID?
         var linkID: UUID?
+        /// A consent asks for a signature (D188 G).
+        var purpose = FormSendPurpose.forms
         var id: UUID { linkID ?? formID }
+    }
+
+    /// The consent editor (D188 G): a new consent (`form` nil), one of hers, or words the import read (F5).
+    struct ConsentRoute: Identifiable, Hashable {
+        var form: CustomForm?
+        /// Not stored yet: once saved, its page opens.
+        var isNew: Bool
+        let id: UUID
     }
 
     /// "From a template" (the list) or one template's card (that template), before she uses it.
@@ -39,10 +49,13 @@ final class FormsHost {
     /// "From your own form": the import's door (F5).
     var importsOwnForm = false
     var sending: SendRoute?
+    var consent: ConsentRoute?
     var tested: CustomForm?
     var proReason: FormsProReason?
     /// What she chose on "Form saved": it opens once the builder has gone, so it is not lost.
     private var next: FormBuilderNext?
+    /// A consent she just made: its page opens once the editor has gone.
+    private var madeConsent: UUID?
     /// The template she chose to use: its copy opens once the preview has gone.
     private var chosenTemplate: FormTemplate?
     private let forms: FormsService
@@ -94,7 +107,40 @@ final class FormsHost {
             proReason = .edit
             return
         }
+        if form.kind == .consent {
+            consent = ConsentRoute(form: form, isNew: false, id: form.formID)
+            return
+        }
         builder = BuilderRoute(draft: form, isCopy: false)
+    }
+
+    // MARK: - Consents (D188 G)
+
+    /// A new consent from her own words: Pro, like her forms (Q5).
+    func createConsent() {
+        guard access.canCreate else {
+            proReason = .create
+            return
+        }
+        consent = ConsentRoute(form: nil, isNew: true, id: UUID())
+    }
+
+    /// The words the import read from her paper, PDF or Word (F5), copied as they are, for her to check and save.
+    func makeConsent(from draft: CustomForm) {
+        guard access.canCreate else {
+            proReason = .create
+            return
+        }
+        consent = ConsentRoute(form: draft, isNew: true, id: draft.formID)
+    }
+
+    func consentSaved(_ form: CustomForm, in route: ConsentRoute) {
+        if route.isNew { madeConsent = form.formID }
+    }
+
+    func consentDismissed() {
+        defer { madeConsent = nil }
+        if let madeConsent { route = .page(formID: madeConsent) }
     }
 
     func duplicate(_ form: CustomForm) {
@@ -102,7 +148,12 @@ final class FormsHost {
             proReason = .create
             return
         }
-        builder = BuilderRoute(draft: forms.duplicateDraft(of: form), isCopy: true)
+        let copy = forms.duplicateDraft(of: form)
+        if form.kind == .consent {
+            consent = ConsentRoute(form: copy, isNew: true, id: copy.formID)
+            return
+        }
+        builder = BuilderRoute(draft: copy, isCopy: true)
     }
 
     func send(_ form: CustomForm) {
@@ -110,11 +161,13 @@ final class FormsHost {
             proReason = .send
             return
         }
-        sending = SendRoute(formID: form.formID)
+        sending = SendRoute(formID: form.formID, purpose: FormSendPurpose(form))
     }
 
     func open(_ link: FormLink, formID: UUID) {
-        sending = SendRoute(formID: formID, clientID: link.clientID, linkID: link.id)
+        sending = SendRoute(
+            formID: formID, clientID: link.clientID, linkID: link.id, purpose: link.isConsent ? .signature : .forms
+        )
     }
 
     /// Answering her own form is always open, on any plan.

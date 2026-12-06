@@ -34,10 +34,13 @@ struct FormsHostPresenter: ViewModifier {
             .belloSheet(isPresented: $host.importsOwnForm) { FormImportPlaceholderSheet() }
             .belloSheet(item: $host.sending) { route in
                 FormSendSheet(
-                    clientID: route.clientID, linkID: route.linkID, formID: route.formID
+                    clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose
                 ) { name, start, onSaved in
                     FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
                 }
+            }
+            .belloSheet(item: $host.consent, onDismiss: host.consentDismissed) { route in
+                ConsentEditorSheet(form: route.form) { saved in host.consentSaved(saved, in: route) }
             }
             .belloSheet(item: $host.tested) { form in FormTestView(form: form) }
             .belloSheet(item: $host.proReason) { _ in FormsProSheet() }

@@ -16,6 +16,8 @@ extension FormLinkService {
         var content: CustomForm.Content?
         /// When her own form was last changed.
         var changedAt: Date?
+        /// A consent (D188 G), kept on the link.
+        var kind: CustomFormKind?
     }
 
     func prepare(
@@ -39,12 +41,14 @@ extension FormLinkService {
             } catch {
                 throw .vaultUnavailable
             }
-            guard let stored = forms.version(version, of: formID), !stored.questions.isEmpty else {
+            // A form of questions needs a question; a consent (D188 G) needs its words.
+            guard let stored = forms.version(version, of: formID), FormLinkRules.canPublish(stored) else {
                 throw .formUnavailable
             }
             return Draft(
                 target: target, title: stored.title, details: stored.details, questionCount: stored.questions.count,
-                content: stored.content, changedAt: stored.updatedAt
+                content: stored.content, changedAt: stored.updatedAt,
+                kind: stored.kind == .consent ? .consent : nil
             )
         }
     }
@@ -79,7 +83,7 @@ extension FormLinkService {
     /// have made the link): the open link, the unconfirmed one for the same client and version, or a new one kept
     /// before the server is asked, so a timeout, a retry or a relaunch always uses the same id.
     func startAttempt(
-        _ draft: Draft, clientID: UUID, repository: any ClientRecordRepository
+        _ draft: Draft, clientID: UUID, visit: FormLinkVisit?, repository: any ClientRecordRepository
     ) async throws(FormLinkError) -> Attempt {
         do {
             let stored = try await repository.formLinks()
@@ -100,7 +104,7 @@ extension FormLinkService {
             let attempt = FormLink(
                 clientID: clientID, target: draft.target, title: draft.title, questionCount: draft.questionCount,
                 createdAt: now(), expiresAt: FormLinkRules.expiry(createdAt: now()), publishedDetails: draft.details,
-                pendingSince: now()
+                pendingSince: now(), visit: visit, formKind: draft.kind
             )
             try await repository.save(attempt)
             unconfirmed.append(attempt)
@@ -111,18 +115,22 @@ extension FormLinkService {
     }
 
     /// What the link's page asks, as it was published: the words of a version can be corrected later, the link keeps
-    /// the ones it was made with.
-    func publishedForm(of link: FormLink) throws(FormLinkError) -> PublicForm? {
-        guard case .custom(let formID, let version) = link.target else { return nil }
+    /// the ones it was made with. A consent publishes its words exactly as that version keeps them (D188 G2).
+    func publishedContent(of link: FormLink) throws(FormLinkError) -> FormLinkContent {
+        guard case .custom(let formID, let version) = link.target else { return .health }
         guard var form = forms?.version(version, of: formID) else { throw .formUnavailable }
         form.title = link.title
         form.details = link.publishedDetails ?? form.details
-        return PublicForm(form)
+        if form.kind == .consent {
+            guard let consent = PublicConsent(form) else { throw .formUnavailable }
+            return .consent(consent)
+        }
+        return .form(PublicForm(form))
     }
 
-    func publish(_ link: FormLink, form: PublicForm?) async throws(FormLinkError) -> FormLinkAddress {
+    func publish(_ link: FormLink, content: FormLinkContent) async throws(FormLinkError) -> FormLinkAddress {
         do {
-            return try await inbox.createFormLink(linkId: link.wireID, form: form)
+            return try await inbox.createFormLink(linkId: link.wireID, content: content, visit: link.visit)
         } catch {
             throw .server((error as? BookingRepositoryError) ?? .rejected)
         }

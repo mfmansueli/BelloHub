@@ -27,6 +27,9 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var offers: [WaitlistOffer] = []
     /// What each form link published, by link id (nil for the health form), so a test can check no values left.
     private(set) var publishedForms: [String: PublicForm?] = [:]
+    /// What each link published, and the visit it was sent for (D188).
+    private(set) var publishedContents: [String: FormLinkContent] = [:]
+    private(set) var publishedVisits: [String: FormLinkVisit?] = [:]
     /// The clock a new form link's expiry counts from, so a suite on its own fixed time gets an open link.
     private(set) var formLinkNow = TestClock.now
     /// The sealed mailbox: what `mailboxItems` lists, and the envelopes kept "in Storage" for `mailboxItem(id:)`.
@@ -364,11 +367,19 @@ extension FakeInboxRepository {
     }
 
     /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
-        let target = form.map { "\($0.formID.uuidString.lowercased())v\($0.version)" } ?? "health"
+    func createFormLink(
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+    ) async throws -> FormLinkAddress {
+        let target = switch content {
+        case .health: "health"
+        case .form(let form): "\(form.formID.uuidString.lowercased())v\(form.version)"
+        case .consent(let consent): "consent\(consent.consentID.uuidString.lowercased())v\(consent.version)"
+        }
         try write("createFormLink:\(linkId):\(target)")
         await formLinkGate?.wait()
-        publishedForms[linkId] = form
+        publishedForms[linkId] = content.form
+        publishedContents[linkId] = content
+        publishedVisits[linkId] = visit
         let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
             .prefix(22))
         let url = URL(string: "https://bellohub.app/f/\(token)") ?? URL(filePath: "/")

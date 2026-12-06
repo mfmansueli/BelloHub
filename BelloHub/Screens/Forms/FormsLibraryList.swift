@@ -33,7 +33,7 @@ struct FormsLibraryList: View {
                             if let delete = viewModel.actions(for: form).delete { FormDeleteItem(action: delete) }
                         }
                         .accessibilityIdentifier("forms.form.\(form.formID.uuidString)")
-                        if form.kind == .questions { sendButton(form) }
+                        sendButton(form)
                     }
                     .confirmationRow(form.id)
                 }
@@ -41,6 +41,7 @@ struct FormsLibraryList: View {
                 if viewModel.query.isEmpty, viewModel.archivedCount > 0 {
                     FormsArchivedRow(count: viewModel.archivedCount) { viewModel.host.route = .archived }
                 }
+                if viewModel.query.isEmpty { newConsentRow }
             }
             .environment(\.isOnMist, false)
             .formDeleteDialog(
@@ -81,7 +82,7 @@ struct FormsLibraryList: View {
     }
 
     /// Send on the row itself (D188, A2): the send sheet with this form chosen, asking who it is for. Without Pro it
-    /// opens the Pro sheet. A consent by link gets its own send with F6.
+    /// opens the Pro sheet. On a consent it is "Ask for a signature" (G): the same sheet, for consents.
     private func sendButton(_ form: CustomForm) -> some View {
         Button { viewModel.host.send(form) } label: {
             Image(icon: .send)
@@ -92,8 +93,20 @@ struct FormsLibraryList: View {
         }
         .buttonStyle(.plain)
         .padding(.trailing, Spacing.sm)
-        .accessibilityLabel(Text("forms.row.send"))
+        .accessibilityLabel(Text(form.kind == .consent ? "consentSend.row.send" : "forms.row.send"))
         .accessibilityIdentifier("forms.send.\(form.formID.uuidString)")
+    }
+
+    /// A consent signed by link from her own words (D188 G). The import (F5) brings one from her paper too.
+    private var newConsentRow: some View {
+        Button { viewModel.host.createConsent() } label: {
+            SettingsRow(
+                icon: .signature, area: .forms, title: Text("consentEditor.new"),
+                subtitle: Text("consentEditor.new.hint"), showsChevron: true
+            )
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityIdentifier("forms.newConsent")
     }
 
     private var noMatch: some View {

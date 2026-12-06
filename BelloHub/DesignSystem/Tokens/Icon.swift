@@ -64,6 +64,8 @@ enum Icon: String, CaseIterable {
     case note = "note.text"
     case download = "arrow.down.to.line"
     case share = "square.and.arrow.up"
+    /// A consent signed by link (D188 G): the client signs with her finger.
+    case signature = "signature"
     case qr = "qrcode"
     case search = "magnifyingglass"
     case trash = "trash"

@@ -220,10 +220,12 @@ final class MailboxService {
             await processClientPhoto(plaintext, item: item)
         case .checkin, .datarequest:
             await processMessage(plaintext, kind: kind, item: item)
-        case .formPhoto, .formFile, .consentSignature:
-            // D188: filing these (photos into the visit, files into Documents, the signed consent) belongs to the
-            // record and consent packages (F4, F6). Until they land the item stays on the server, unacknowledged, and
-            // is read again at the next sync: nothing is lost (its 30 days still run).
+        case .consentSignature:
+            await processConsentSignature(plaintext, item: item)
+        case .formPhoto, .formFile:
+            // D188: filing these (photos into the visit, files into Documents) belongs to the record package (F4).
+            // Until it lands the item stays on the server, unacknowledged, and is read again at the next sync:
+            // nothing is lost (its 30 days still run).
             return
         }
     }
