@@ -14,6 +14,8 @@ struct PatchTestDraft: Equatable, Sendable {
     var testedAt: Date
     var observedHours = 24
     var result: PatchTestResult?
+    /// "See later" (D188 H2.6): saved with no result, it waits in Documents → Waiting until she notes one.
+    var seesLater = false
     var notes = ""
 
     init(testedAt: Date) {
@@ -27,6 +29,16 @@ struct PatchTestDraft: Equatable, Sendable {
         testedAt = patchTest.testedAt
         observedHours = patchTest.observedHours
         result = patchTest.result
+        seesLater = patchTest.result == nil
         notes = patchTest.notes ?? ""
+    }
+
+    /// The Result control's value: "See later", a result, or nothing chosen yet.
+    var choice: PatchTestChoice? {
+        get { seesLater ? .later : result.map(PatchTestChoice.init) }
+        set {
+            seesLater = newValue == .later
+            result = newValue?.result
+        }
     }
 }

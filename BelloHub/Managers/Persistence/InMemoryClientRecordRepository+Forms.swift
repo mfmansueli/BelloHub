@@ -28,5 +28,10 @@ extension InMemoryClientRecordRepository {
         patchTestsByID[patchTest.id] = patchTest
         changes.notify()
     }
+
+    func waitingPatchTests() -> [PatchTest] {
+        patchTestsByID.values.filter(\.isWaiting)
+            .sorted { ($0.checkAt, $0.id.uuidString) < ($1.checkAt, $1.id.uuidString) }
+    }
 }
 #endif

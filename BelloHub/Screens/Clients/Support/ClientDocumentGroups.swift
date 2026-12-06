@@ -5,8 +5,9 @@
 
 import Foundation
 
-/// Her documents in the order she needs them: what waits for the client's answer, what came and she has not looked at,
-/// and what is kept, each newest first. Every document is in exactly one group. Pure.
+/// Her documents in the order she needs them: what waits (for the client's answer, or a patch test she will read
+/// later, D188 H2.6), what came and she has not looked at (answers, health forms, files the client sent), and what is
+/// kept, each newest first. Every document is in exactly one group. Pure.
 struct ClientDocumentGroups: Equatable, Sendable {
     let waiting: [ClientDocument]
     let toSee: [ClientDocument]
@@ -16,15 +17,23 @@ struct ClientDocumentGroups: Equatable, Sendable {
 
     init(
         links: [ClientFormLinkStatus], forms: [HealthForm], newFormIDs: Set<UUID>, answers: [ClientFormAnswerLine],
-        papers: [ClientDocument]
+        papers: [ClientDocument], files: [ClientFile] = []
     ) {
         let newForms = forms.filter { newFormIDs.contains($0.id) }
         let keptForms = forms.filter { !newFormIDs.contains($0.id) }
-        waiting = Self.sorted(links.map(ClientDocument.link))
+        let waitingPapers = papers.filter(Self.waits)
+        waiting = Self.sorted(links.map(ClientDocument.link) + waitingPapers)
         toSee = Self.sorted(newForms.map(ClientDocument.healthForm)
-            + answers.filter { !$0.isReviewed }.map(ClientDocument.answer))
+            + answers.filter { !$0.isReviewed }.map(ClientDocument.answer)
+            + files.filter(\.isNew).map(ClientDocument.file))
         kept = Self.sorted(keptForms.map(ClientDocument.healthForm)
-            + answers.filter(\.isReviewed).map(ClientDocument.answer) + papers)
+            + answers.filter(\.isReviewed).map(ClientDocument.answer) + papers.filter { !Self.waits($0) }
+            + files.filter { !$0.isNew }.map(ClientDocument.file))
+    }
+
+    /// A patch test saved with "See later" waits with the links.
+    private static func waits(_ document: ClientDocument) -> Bool {
+        if case .patchTest(let test) = document { test.isWaiting } else { false }
     }
 
     private static func sorted(_ documents: [ClientDocument]) -> [ClientDocument] {

@@ -30,9 +30,10 @@ final class ConsentRecordViewModel: Identifiable {
     let visits: [TreatmentRecord]
     let clientID: UUID
     private let repository: any HealthRepository
-    private let photos: any PhotoProcessing
-    private let files: any ConsentDocumentReading
-    private let combiner: any ScannedPagesCombining
+    private let preparer: PaperDocumentPreparer
+    private let titleReader: any PaperTitleReading
+    /// The name read from the scanned sheet, while it is still the label.
+    private var readTitle: String?
     private let toasts: ToastService?
     /// The draft as the sheet opened, so Close can ask before throwing her changes away (CLI-15).
     private let initialDraft: ConsentRecordDraft
@@ -49,6 +50,7 @@ final class ConsentRecordViewModel: Identifiable {
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
         files: any ConsentDocumentReading = SystemConsentDocumentReader(),
         combiner: any ScannedPagesCombining = PDFScannedPagesCombiner(),
+        titleReader: any PaperTitleReading = VisionPaperTitleReader.make(),
         toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @Sendable () -> UUID = { UUID() }
@@ -57,9 +59,8 @@ final class ConsentRecordViewModel: Identifiable {
         self.existing = existing
         self.repository = repository
         self.visits = visits
-        self.photos = photos
-        self.files = files
-        self.combiner = combiner
+        self.preparer = PaperDocumentPreparer(photos: photos, files: files, combiner: combiner)
+        self.titleReader = titleReader
         self.toasts = toasts
         self.now = now
         self.recordID = existing?.id ?? makeID()
@@ -73,7 +74,7 @@ final class ConsentRecordViewModel: Identifiable {
 
     var isEditing: Bool { existing != nil }
 
-    var allowedFileTypes: [UTType] { files.allowedContentTypes }
+    var allowedFileTypes: [UTType] { preparer.allowedFileTypes }
 
     var canSave: Bool { !isSaving && !isPreparingDocument && ConsentRecordRules.canSave(draft) }
 
@@ -84,71 +85,36 @@ final class ConsentRecordViewModel: Identifiable {
 
     /// A picture she took or picked: prepared like a treatment photo (never more than 2048 px, no metadata).
     func attachPhoto(_ source: Data) async {
-        guard !isPreparingDocument else { return }
-        isPreparingDocument = true
-        errorMessage = nil
-        defer { isPreparingDocument = false }
-        do {
-            let prepared = try await photos.process(source)
-            draft.document = ConsentDocument(
-                kind: .photo, fileName: nil, contentType: UTType.jpeg.identifier, data: prepared.image,
-                thumbnail: prepared.thumbnail
-            )
-        } catch {
-            errorMessage = String(interface: LocalizedStringResource("consent.document.error"))
-        }
+        await attach { try await preparer.photo(source) }
     }
 
     /// The file importer's result. A picture chosen as a file is prepared as a photo; a PDF is kept as it is.
     func attachFile(_ outcome: Result<URL, any Error>) async {
-        guard !isPreparingDocument else { return }
         guard case .success(let url) = outcome else { return documentUnavailable() }
-        isPreparingDocument = true
-        errorMessage = nil
-        defer { isPreparingDocument = false }
-        do {
-            let file = try await files.readFile(at: url)
-            if file.contentType.conforms(to: .image) {
-                let prepared = try await photos.process(file.data)
-                draft.document = ConsentDocument(
-                    kind: .photo, fileName: file.fileName, contentType: UTType.jpeg.identifier,
-                    data: prepared.image, thumbnail: prepared.thumbnail
-                )
-            } else {
-                guard ConsentRecordRules.acceptsDocument(bytes: file.data.count) else {
-                    throw ConsentDocumentError.tooLarge
-                }
-                draft.document = ConsentDocument(
-                    kind: .file, fileName: file.fileName, contentType: file.contentType.identifier,
-                    data: file.data, thumbnail: nil
-                )
-            }
-        } catch ConsentDocumentError.tooLarge {
-            errorMessage = String(interface: LocalizedStringResource("consent.document.tooLarge"))
-        } catch {
-            errorMessage = String(interface: LocalizedStringResource("consent.document.error"))
-        }
+        await attach { try await preparer.file(at: url) }
     }
 
-    /// A scan of the paper (CLI-15): one page is kept as a photo, several as one PDF, each page prepared like a photo
-    /// first (no more than 2048 px, no metadata).
+    /// A scan of the paper (CLI-15): one page is kept as a photo, several as one PDF. The name is read from the top of
+    /// the first page when she has not written one (D188 H2.4, on the iPhone, no AI); she only checks it.
     func attachScan(_ pages: [Data]) async {
-        guard !isPreparingDocument, !pages.isEmpty else { return }
-        if pages.count == 1 {
-            await attachPhoto(pages[0])
-            return
-        }
+        guard let first = pages.first else { return }
+        await attach { try await preparer.scan(pages) }
+        guard draft.document != nil, draft.label.trimmingCharacters(in: .whitespaces).isEmpty,
+              let title = await titleReader.title(ofPage: first) else { return }
+        draft.label = title
+        readTitle = title
+    }
+
+    /// The name came from the paper and she has not changed it: the field says so.
+    var showsReadTitle: Bool { readTitle != nil && readTitle == draft.label }
+
+    private func attach(_ prepare: () async throws -> ConsentDocument) async {
+        guard !isPreparingDocument else { return }
         isPreparingDocument = true
         errorMessage = nil
         defer { isPreparingDocument = false }
         do {
-            var prepared: [Data] = []
-            for page in pages { prepared.append(try await photos.process(page).image) }
-            let pdf = try await combiner.pdf(from: prepared)
-            guard ConsentRecordRules.acceptsDocument(bytes: pdf.count) else { throw ConsentDocumentError.tooLarge }
-            draft.document = ConsentDocument(
-                kind: .file, fileName: "scan.pdf", contentType: UTType.pdf.identifier, data: pdf, thumbnail: nil
-            )
+            draft.document = try await prepare()
         } catch ConsentDocumentError.tooLarge {
             errorMessage = String(interface: LocalizedStringResource("consent.document.tooLarge"))
         } catch {

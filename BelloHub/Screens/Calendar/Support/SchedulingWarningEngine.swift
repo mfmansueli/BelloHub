@@ -153,7 +153,8 @@ enum SchedulingWarningEngine {
         let earlier = input.patchTests.filter { $0.testedAt <= input.interval.start }
             .sorted { $0.testedAt > $1.testedAt }
         guard let latest = earlier.first else { return [.missingPatchTest(hoursBefore: service.patchTestHoursBefore)] }
-        return latest.result.needsAttention ? [.patchTestReaction] : []
+        // A test whose result is not noted yet is not a clean one: it warns like a reaction would, so she looks.
+        return latest.result?.needsAttention ?? true ? [.patchTestReaction] : []
     }
 
     private static func contraindicationWarnings(

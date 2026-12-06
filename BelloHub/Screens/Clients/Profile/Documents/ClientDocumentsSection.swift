@@ -5,9 +5,11 @@
 
 import SwiftUI
 
-/// "Documents" (D161 D1): everything on paper or sent, as one list. What waits for the client's answer comes first,
-/// then what came and she has not looked at, then what is kept; one Add offers the three things she can add; Export
-/// ends it. When the health form should be asked again, that line is at the top; otherwise it follows the list.
+/// "Documents" (D161 D1): everything on paper or sent, as one list. What waits comes first (the client's answer, or a
+/// patch test she will read later), then what came and she has not looked at (answers, health forms, files the client
+/// sent), then what is kept, with the History filter at the end of its title once it is long (D188 H2); "Add document"
+/// at the top opens the Add sheet in two parts (H2.1); Export ends it. When the health form should be asked again, that
+/// line is at the top; otherwise it follows the list. Each row has its kind's icon (H3).
 ///
 /// The sheets and the review rule belong to `ClientHealthViewModel`, which also backs the health form answer page that
 /// a health form row opens (D173). Documents is the one place for her papers: the "Health and consents" folder is gone.
@@ -22,6 +24,8 @@ struct ClientDocumentsSection: View {
 
     @State private var health: ClientHealthViewModel
     @State private var showsAdd = false
+    @State private var keptFilter: ClientDocumentKind?
+    @Environment(NotificationService.self) private var notifications: NotificationService?
     @Environment(\.locale) private var locale
 
     init(
@@ -41,7 +45,8 @@ struct ClientDocumentsSection: View {
     private var groups: ClientDocumentGroups {
         ClientDocumentGroups(
             links: links, forms: forms, newFormIDs: newFormIDs, answers: answers,
-            papers: health.consents.map(ClientDocument.consent) + health.patchTests.map(ClientDocument.patchTest)
+            papers: health.consents.map(ClientDocument.consent) + health.patchTests.map(ClientDocument.patchTest),
+            files: health.clientFiles
         )
     }
 
@@ -53,12 +58,13 @@ struct ClientDocumentsSection: View {
             .task { await health.load() }
             .modifier(AddChoicesPresenter(
                 isPresented: $showsAdd, title: "clientRecord.documents.add.title",
-                identifier: "clientRecord.documents.add", choices: choices
+                identifier: "clientRecord.documents.add", groups: addGroups
             ))
             .belloSheet(item: $model.patchSheet, onDismiss: sheetClosed) { sheet in PatchTestSheet(viewModel: sheet) }
             .belloSheet(item: $model.consentSheet, onDismiss: sheetClosed) { sheet in
                 ConsentRecordSheet(viewModel: sheet)
             }
+            .belloSheet(item: $model.fileSheet, onDismiss: sheetClosed) { sheet in ClientFileSheet(viewModel: sheet) }
     }
 
     @ViewBuilder
@@ -91,20 +97,27 @@ struct ClientDocumentsSection: View {
     @ViewBuilder
     private func list(_ groups: ClientDocumentGroups) -> some View {
         if case .due(let dueAt)? = health.reviewStatus { reviewDue(dueAt) }
+        AddLinkButton(title: "clientRecord.documents.add.title", identifier: "clientRecord.documents.add") {
+            showsAdd = true
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         if !groups.waiting.isEmpty {
-            SectionHeader(title: Text("clientRecord.documents.waiting"), placement: .inline)
+            SectionHeader(title: Text("clientRecord.documents.waitingAll"), placement: .inline)
             card(groups.waiting)
         }
         if !groups.toSee.isEmpty {
             SectionHeader(title: Text("clientRecord.timeline.toSee"), placement: .inline)
             card(groups.toSee)
         }
-        // Always there, so Add keeps its place while nothing is kept yet.
-        SectionHeader(
-            title: Text("clientRecord.documents.kept"),
-            trailing: .add(identifier: "clientRecord.documents.add") { showsAdd = true }, placement: .inline
-        )
-        if !groups.kept.isEmpty { card(groups.kept) }
+        if !groups.kept.isEmpty {
+            SectionHeader(
+                title: Text("clientRecord.documents.kept"),
+                trailing: KeptFilterRules.showsFilter(groups.kept)
+                    ? .control(AnyView(keptFilterMenu(groups.kept))) : .none,
+                placement: .inline
+            )
+            card(KeptFilterRules.filtered(groups.kept, by: keptFilter))
+        }
         if !isReviewDue, health.reviewStatus != nil { reviewLine.padding(.horizontal, Spacing.xs) }
     }
 
@@ -160,23 +173,54 @@ struct ClientDocumentsSection: View {
 
     // MARK: - Actions
 
-    private func choices() -> [AddChoice] {
-        [
+    /// The Kept filter: the same menu as History, with only the kinds she keeps (D188 H2).
+    private func keptFilterMenu(_ kept: [ClientDocument]) -> some View {
+        FilterMenu(
+            selection: $keptFilter, all: nil, options: KeptFilterRules.kinds(in: kept).map(Optional.some),
+            label: { kind in kind.map { Text($0.filterTitle) } ?? Text("clientRecord.timeline.filter.all") },
+            identifier: "clientRecord.documents.filter",
+            optionIdentifier: { "clientRecord.documents.filter.\($0?.rawValue ?? "all")" }
+        )
+    }
+
+    /// The Add sheet in two parts (D188 H2.1): what the client does on her phone, and what she keeps here. "Ask for a
+    /// signature" is there only once consents by link exist (F6 wires `askSignature`).
+    private func addGroups() -> [AddChoiceGroup] {
+        var phone = [
             AddChoice(
                 id: "clientRecord.documents.sendForm", title: Text("clientRecord.documents.sendForm"),
-                detail: Text("clientRecord.documents.add.form.detail"), picture: .init(icon: .send, area: .forms),
-                perform: actions.sendForm
-            ),
-            AddChoice(
-                id: "clientRecord.documents.addConsent", title: Text("health.consent.add"),
-                detail: Text("clientRecord.documents.add.consent.detail"),
-                picture: .init(icon: .checkCircle, area: .forms), perform: { health.startConsent() }
-            ),
-            AddChoice(
-                id: "clientRecord.documents.recordPatchTest", title: Text("health.patch.record"),
-                detail: Text("clientRecord.documents.add.patchTest.detail"),
-                picture: .init(icon: .drop, area: .forms), perform: { health.startPatchTest() }
+                detail: Text("clientRecord.documents.add.form.detailRequests"),
+                picture: .init(icon: .send, area: .forms), perform: actions.sendForm
             )
+        ]
+        if let askSignature = actions.askSignature {
+            phone.append(AddChoice(
+                id: "clientRecord.documents.askSignature", title: Text("clientRecord.documents.askSignature"),
+                detail: Text("clientRecord.documents.add.askSignature.detail"),
+                picture: .init(icon: ClientDocumentKind.consent.icon, area: .forms), perform: askSignature
+            ))
+        }
+        let here = [
+            AddChoice(
+                id: "clientRecord.documents.addConsent", title: Text("clientRecord.documents.signedPaper"),
+                detail: Text("clientRecord.documents.add.signedPaper.detail"),
+                picture: .init(icon: ClientDocumentKind.consent.icon, area: .forms), perform: { health.startConsent() }
+            ),
+            AddChoice(
+                id: "clientRecord.documents.addFile", title: Text("clientRecord.documents.file"),
+                detail: Text("clientRecord.documents.add.file.detail"),
+                picture: .init(icon: ClientDocumentKind.file.icon, area: .forms), perform: { health.startFile() }
+            ),
+            AddChoice(
+                id: "clientRecord.documents.recordPatchTest", title: Text("clientRecord.documents.patchTest"),
+                detail: Text("clientRecord.documents.add.patchTest.detailShort"),
+                picture: .init(icon: ClientDocumentKind.patchTest.icon, area: .forms),
+                perform: { health.startPatchTest() }
+            )
+        ]
+        return [
+            AddChoiceGroup(id: "phone", title: Text("clientRecord.documents.add.part.phone"), choices: phone),
+            AddChoiceGroup(id: "here", title: Text("clientRecord.documents.add.part.here"), choices: here)
         ]
     }
 
@@ -187,6 +231,7 @@ struct ClientDocumentsSection: View {
         case .answer(let answer): actions.openAnswer(answer.id)
         case .consent(let consent): health.open(consent)
         case .patchTest(let test): health.open(test)
+        case .file(let file): health.open(file)
         }
     }
 
@@ -197,5 +242,7 @@ struct ClientDocumentsSection: View {
     private func sheetClosed() {
         health.reload()
         actions.changed()
+        // A patch test saved with "See later" gets its reminder; one she read loses it.
+        if let notifications { Task { await notifications.reschedule() } }
     }
 }

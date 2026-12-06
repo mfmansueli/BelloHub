@@ -92,6 +92,7 @@ struct RecordExportDocumentBuilder {
             case .noReaction: "health.patch.result.none"
             case .mildReaction: "health.patch.result.mild"
             case .reaction: "health.patch.result.reaction"
+            case nil: "health.patch.result.later"
             }
             let parts = [resolve(result), test.area, formatters.duration(minutes: test.observedHours * 60), test.notes]
                 .compactMap { $0 }.filter { !$0.isEmpty }

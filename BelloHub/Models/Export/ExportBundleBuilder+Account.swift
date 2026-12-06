@@ -53,6 +53,7 @@ extension ExportBundleBuilder {
             case .noReaction: "health.patch.result.none"
             case .mildReaction: "health.patch.result.mild"
             case .reaction: "health.patch.result.reaction"
+            case nil: "health.patch.result.later"
             }
             return [
                 names[test.clientID] ?? "", formatters.shortDate(test.testedAt), test.product, test.area ?? "",

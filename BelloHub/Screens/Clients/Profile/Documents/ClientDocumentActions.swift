@@ -15,4 +15,7 @@ struct ClientDocumentActions {
     let openAnswer: (UUID) -> Void
     /// A sheet saved something: the record reads the vault again.
     let changed: () -> Void
+    /// "Ask for a signature" (D188 H2.3): the send sheet listing her consents. Nil until consents by link exist (F6),
+    /// and the Add sheet leaves the choice out.
+    var askSignature: (() -> Void)?
 }

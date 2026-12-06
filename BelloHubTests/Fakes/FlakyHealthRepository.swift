@@ -120,4 +120,9 @@ actor FlakyHealthRepository: HealthRepository {
         if failing.contains(.patchTest) { throw Failure() }
         await vault.save(patchTest)
     }
+
+    func waitingPatchTests() async throws -> [PatchTest] {
+        try readOrFail()
+        return await vault.waitingPatchTests()
+    }
 }
