@@ -617,7 +617,7 @@
   "cl10.backToChat": "Back to the chat with {name}",
   "cl10.visit": "For your appointment on {date}, at {time}",
   "cl10.req.auth.label": "Permission to send",
-  "cl10.req.auth.text": "I allow sending these photos and files to {name}, to follow my care. They go sealed: Bello Hub does not open, see or keep what is in them, and is not responsible for them. {name} keeps them on her iPhone and looks after them.",
+  "cl10.req.auth.text": "I allow sending these photos and files to {name}, to follow my care. They go sealed: Bello Hub does not open, see or keep what is in them, and is not responsible for them. {name} keeps them on their iPhone and looks after them.",
   "cl10.req.auth.err": "Tick the box to send your photos and files.",
   "cl10.req.auth.how": "How your files are protected",
   "cl10.req.photo.add": "Take or choose a photo",
