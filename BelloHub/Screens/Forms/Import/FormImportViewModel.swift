@@ -157,8 +157,13 @@ final class FormImportViewModel {
         health?.own.removeAll { $0.id == id }
     }
 
+    /// A drag in the review: the questions at `source` land before `destination`, as a list's move reports it.
     func move(from source: IndexSet, to destination: Int) {
-        questions.move(fromOffsets: source, toOffset: destination)
+        let moving = source.sorted().map { questions[$0] }
+        var rest = questions.enumerated().filter { !source.contains($0.offset) }.map(\.element)
+        let target = destination - source.filter { $0 < destination }.count
+        rest.insert(contentsOf: moving, at: min(max(target, 0), rest.count))
+        questions = rest
     }
 
     /// A health form question she does not want switched on after all.

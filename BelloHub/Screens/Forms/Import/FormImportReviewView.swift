@@ -16,9 +16,9 @@ struct FormImportReviewView: View {
         List {
             Section {
                 Text(intro)
-                .font(Typography.callout)
-                .foregroundStyle(Palette.ink2)
-                .accessibilityIdentifier("formImport.review.intro")
+                    .font(Typography.callout)
+                    .foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("formImport.review.intro")
                 if viewModel.method == .intelligence {
                     Text("formImport.review.intelligence")
                         .font(Typography.footnote)
