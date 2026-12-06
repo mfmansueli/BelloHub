@@ -213,7 +213,7 @@ export const FILE_TYPES: readonly string[] = ['application/pdf', 'image/jpeg', '
  * The version of the authorization box's words (C3). The proof the answer keeps names it, so a change of the words is
  * a new version here, in the same change as the words.
  */
-export const AUTHORIZATION_TEXT_VERSION = '2026-12';
+export const AUTHORIZATION_TEXT_VERSION = '2026-12-2';
 
 /** How many photos or files a request asks for (1 when the wire says nothing). */
 export function requestCount(question: PublicFormQuestion): number {

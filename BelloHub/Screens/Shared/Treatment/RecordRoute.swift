@@ -30,6 +30,10 @@ enum RecordSheet: Hashable, Identifiable, Sendable {
     /// "Send form" (D132): the health form or one of her own forms, by an individual link; with `linkID`, that
     /// link's status.
     case sendForm(clientID: UUID, linkID: UUID? = nil)
+    /// "Ask for a signature" (D188 H2.3): the same sheet, listing her consents by link.
+    case askSignature(clientID: UUID)
+    /// The signed copy of a consent by link (D188 12.4), as a PDF.
+    case consentCopy(clientID: UUID, consentID: UUID)
 
     var id: Self { self }
 }

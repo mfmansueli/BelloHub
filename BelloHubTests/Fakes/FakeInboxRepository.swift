@@ -309,8 +309,9 @@ actor FakeInboxRepository: InboxRepository {
         mailbox.removeAll { $0.id == id }
     }
 
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
-        try write("deleteClientServerData:\(phone ?? "-"):\(bookingIds.joined(separator: ","))")
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws {
+        let links = formLinkIds.isEmpty ? "" : ":links:\(formLinkIds.joined(separator: ","))"
+        try write("deleteClientServerData:\(phone ?? "-"):\(bookingIds.joined(separator: ","))\(links)")
         bookings.removeAll { bookingIds.contains($0.id) || $0.client.phone == phone }
     }
 
@@ -362,20 +363,13 @@ extension FakeInboxRepository {
 }
 
 extension FakeInboxRepository {
-    func setFormLinkNow(_ now: Date) {
-        formLinkNow = now
-    }
+    func setFormLinkNow(_ now: Date) { formLinkNow = now }
 
     /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
     func createFormLink(
         linkId: String, content: FormLinkContent, visit: FormLinkVisit?
     ) async throws -> FormLinkAddress {
-        let target = switch content {
-        case .health: "health"
-        case .form(let form): "\(form.formID.uuidString.lowercased())v\(form.version)"
-        case .consent(let consent): "consent\(consent.consentID.uuidString.lowercased())v\(consent.version)"
-        }
-        try write("createFormLink:\(linkId):\(target)")
+        try write("createFormLink:\(linkId):\(Self.target(of: content))")
         await formLinkGate?.wait()
         publishedForms[linkId] = content.form
         publishedContents[linkId] = content
@@ -394,11 +388,7 @@ extension FakeInboxRepository {
 // MARK: - Holding an answer
 
 extension FakeInboxRepository {
-    func holdBookingsRead(at gate: Gate?) {
-        bookingsGate = gate
-    }
+    func holdBookingsRead(at gate: Gate?) { bookingsGate = gate }
 
-    func holdFormLinks(at gate: Gate?) {
-        formLinkGate = gate
-    }
+    func holdFormLinks(at gate: Gate?) { formLinkGate = gate }
 }

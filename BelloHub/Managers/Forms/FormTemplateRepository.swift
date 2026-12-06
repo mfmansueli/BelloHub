@@ -20,4 +20,7 @@ protocol FormTemplateRepository: Sendable {
     /// A client's patch tests, newest first.
     func patchTests(for clientID: UUID) async throws -> [PatchTest]
     func save(_ patchTest: PatchTest) async throws
+    /// Every client's tests saved with "See later" and no result yet (D188 H2.6), for the reminder at the end of each
+    /// watch time.
+    func waitingPatchTests() async throws -> [PatchTest]
 }

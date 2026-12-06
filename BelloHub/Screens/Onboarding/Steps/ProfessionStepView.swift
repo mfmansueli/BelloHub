@@ -62,7 +62,7 @@ struct ProfessionStepView: View {
         }
         return Text(LocalizedStringResource(
             "onb.clientTerm.suggested",
-            defaultValue: "Suggested for \(plural). You can change it later in More, Language and region."
+            defaultValue: "Suggested for \(plural). You can change it in More, Language and region."
         ))
     }
 

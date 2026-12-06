@@ -49,6 +49,12 @@ enum FormLinkRules {
         }
     }
 
+    /// When each consent link of this client still waits for its signature was made (Before you start, D188 10.7).
+    static func consentLinksWaiting(for clientID: UUID, among links: [FormLink], now: Date) -> [Date] {
+        links.filter { $0.clientID == clientID && $0.isConsent && !$0.isPending && state(of: $0, now: now).isOpen }
+            .map(\.createdAt)
+    }
+
     /// How long a link whose creation was never confirmed is kept to be retried. After that the server is asked to
     /// forget it: nobody ever had its address.
     static let pendingLifetime: TimeInterval = 86_400

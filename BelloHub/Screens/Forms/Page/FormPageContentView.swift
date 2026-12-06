@@ -94,7 +94,8 @@ struct FormPageContentView: View {
             actions.append(RoundAction(
                 id: "formPage.send", icon: viewModel.isLocked ? .lock : .send,
                 title: Text(form.kind == .consent ? "consentSend.short" : "forms.page.sendShort"),
-                isMain: !viewModel.isLocked, hint: Text(form.kind == .consent ? "consentSend.row.send" : "forms.page.send")
+                isMain: !viewModel.isLocked,
+                hint: Text(form.kind == .consent ? "consentSend.row.send" : "forms.page.send")
             ) { viewModel.host.send(form) })
         }
         // A consent has no questions to try: its editor shows its words (D188 G).

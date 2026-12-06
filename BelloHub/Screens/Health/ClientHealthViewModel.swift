@@ -25,6 +25,10 @@ final class ClientHealthViewModel {
     private(set) var forms: [HealthForm] = []
     private(set) var consents: [ConsentRecord] = []
     private(set) var patchTests: [PatchTest] = []
+    /// Files she keeps for the client, and the ones the client sent (D188 H2.5), newest first.
+    private(set) var clientFiles: [ClientFile] = []
+    /// Her products, for the patch test's one-tap product chips.
+    private(set) var products: [Product] = []
     private(set) var templates: [HealthFormTemplate] = []
     private(set) var catalog: HealthFormCatalog?
     /// Her visits, newest first, so a document can say which visit it belongs to (optional).
@@ -34,9 +38,12 @@ final class ClientHealthViewModel {
     /// The sheets. Setting one to nil closes it; the view reloads when a sheet goes away.
     var patchSheet: PatchTestViewModel?
     var consentSheet: ConsentRecordViewModel?
+    var fileSheet: ClientFileViewModel?
 
     private let repository: (any HealthRepository)?
     private let records: (any TreatmentRepository)?
+    private let fileStore: (any ClientFileRepository)?
+    private let catalogStore: (any CatalogRepository)?
     private let profile: ProfileService
     private let catalogProvider: any HealthFormCatalogProviding
     private let photos: any PhotoProcessing
@@ -53,6 +60,8 @@ final class ClientHealthViewModel {
         formID: UUID? = nil,
         repository: (any HealthRepository)?,
         records: (any TreatmentRepository)? = nil,
+        fileStore: (any ClientFileRepository)? = nil,
+        catalogStore: (any CatalogRepository)? = nil,
         profile: ProfileService,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         photos: any PhotoProcessing = ImageIOPhotoProcessing(),
@@ -66,6 +75,8 @@ final class ClientHealthViewModel {
         self.formID = formID
         self.repository = repository
         self.records = records
+        self.fileStore = fileStore
+        self.catalogStore = catalogStore
         self.profile = profile
         self.catalogProvider = catalogProvider
         self.photos = photos
@@ -105,6 +116,9 @@ final class ClientHealthViewModel {
             consents = try await repository.consents(for: clientID)
             patchTests = try await repository.patchTests(for: clientID)
             templates = try await repository.healthFormTemplates()
+            // Files and products only add to the screen: one that cannot be read never hides the papers.
+            clientFiles = (try? await fileStore?.clientFiles(for: clientID)) ?? []
+            products = (try? await catalogStore?.products()) ?? []
             // A visit list that cannot be read only costs the optional link, never the screen.
             // Finalized visits only: a draft may still be discarded, which would leave the document pointing nowhere.
             visits = ((try? await records?.records(for: clientID)) ?? [])
@@ -188,16 +202,68 @@ final class ClientHealthViewModel {
     func startPatchTest() {
         guard let repository, patchSheet == nil else { return }
         patchSheet = PatchTestViewModel(
-            clientID: clientID, repository: repository, toasts: toasts, now: now, makeID: makeID
+            clientID: clientID, repository: repository,
+            productSuggestions: PatchTestRules.productSuggestions(products),
+            placeSuggestions: PatchTestRules.placeSuggestions(for: professions), toasts: toasts, now: now,
+            makeID: makeID
         )
     }
 
-    /// A saved patch test opened to be changed (CLI-05): the result she read later, the date, a note.
+    /// A saved patch test opened to be changed (CLI-05): the result she read later ("See later"), the date, a note.
     func open(_ patchTest: PatchTest) {
         guard let repository, patchSheet == nil else { return }
         patchSheet = PatchTestViewModel(
-            clientID: clientID, existing: patchTest, repository: repository, toasts: toasts, now: now, makeID: makeID
+            clientID: clientID, existing: patchTest, repository: repository,
+            productSuggestions: PatchTestRules.productSuggestions(products),
+            placeSuggestions: PatchTestRules.placeSuggestions(for: professions), toasts: toasts, now: now,
+            makeID: makeID
         )
+    }
+
+    // MARK: - Files (D188 H2.5)
+
+    /// "File": an exam, a report or a prescription the client brought.
+    func startFile() {
+        guard let fileStore, fileSheet == nil else { return }
+        fileSheet = ClientFileViewModel(
+            clientID: clientID, repository: fileStore, kinds: fileKinds, visits: visits, photos: photos,
+            files: files, toasts: toasts, now: now, makeID: makeID
+        )
+    }
+
+    /// Opens a file. One the client sent is marked seen first, so it leaves To see for Kept.
+    func open(_ file: ClientFile) {
+        guard let fileStore, fileSheet == nil else { return }
+        var opened = file
+        if file.isNew {
+            opened.seenAt = now()
+            clientFiles = clientFiles.map { $0.id == file.id ? opened : $0 }
+            let seen = opened
+            Task { try? await fileStore.save(seen) }
+        }
+        fileSheet = ClientFileViewModel(
+            clientID: clientID, existing: opened, repository: fileStore, kinds: fileKinds, visits: visits,
+            photos: photos, files: files, toasts: toasts, now: now, makeID: makeID
+        )
+    }
+
+    private var professions: [ProfessionID] { profile.profile?.professions ?? [] }
+
+    /// "What is it": the common kinds, then what her professions keep.
+    var fileKinds: [ClientFileKind] {
+        let catalog = try? ProfessionCatalog.loadBundled(localization: localization)
+        let suggestions = professions.flatMap { catalog?.entry(for: $0)?.fileSuggestions ?? [] }
+        return ClientFileRules.kinds(suggestions: suggestions, title: commonKindTitle)
+    }
+
+    private func commonKindTitle(_ id: String) -> String {
+        let key: LocalizedStringResource = switch id {
+        case "exam": "clientFile.kind.exam"
+        case "report": "clientFile.kind.report"
+        case "prescription": "clientFile.kind.prescription"
+        default: "clientFile.kind.other"
+        }
+        return key.resolved(in: locale)
     }
 
     /// A new record of a paper signed in person (D55, D60): a health form or a consent. The sheet starts signed,

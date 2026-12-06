@@ -49,6 +49,28 @@ struct RecordExportSelectorTests {
         RecordExportSelector.content(from: source, options: options, now: TestClock.now, calendar: calendar)
     }
 
+    // MARK: - Files (D188)
+
+    @Test("The client's files go with the consents, newest first, in every copy; off with the consents")
+    func files() {
+        let document = ConsentDocument(kind: .file, fileName: "a.pdf", contentType: "com.adobe.pdf", data: Data([1]))
+        let older = ClientFile(clientID: client.id, createdAt: TestClock.days(-9), document: document)
+        let newer = ClientFile(clientID: client.id, createdAt: TestClock.days(-1), fromClient: true, document: document)
+        var withFiles = source
+        withFiles.files = [older, newer]
+        var options = ExportOptions()
+        options.audience = .client
+        let shown = RecordExportSelector.content(
+            from: withFiles, options: options, now: TestClock.now, calendar: calendar
+        )
+        #expect(shown.files == [newer, older])
+        options.includeConsent = false
+        let hidden = RecordExportSelector.content(
+            from: withFiles, options: options, now: TestClock.now, calendar: calendar
+        )
+        #expect(hidden.files.isEmpty)
+    }
+
     // MARK: - Privacy
 
     @Test("The client's copy never includes internal notes, even if the switch is on")

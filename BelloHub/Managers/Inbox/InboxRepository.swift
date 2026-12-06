@@ -87,9 +87,17 @@ protocol InboxRepository: Sendable {
     func acknowledgeMailboxItem(id: String) async throws
 
     /// `deleteClientServerData` (D30): the server forgets a client she deleted on the phone: her bookings, sealed
-    /// items, requests, waitlist rows, portal and contact row. At most 200 booking ids per call; idempotent.
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws
+    /// items, requests, waitlist rows, portal and contact row, and (D188) the form links her app made for the client
+    /// with everything they brought. At most 200 booking ids and 200 link ids per call; idempotent.
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws
 
     func registerDevice(fcmToken: String, locale: String?) async throws
     func unregisterDevice(fcmToken: String) async throws
+}
+
+extension InboxRepository {
+    /// A client's phone and bookings only, no form links.
+    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
+        try await deleteClientServerData(phone: phone, bookingIds: bookingIds, formLinkIds: [])
+    }
 }

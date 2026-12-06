@@ -160,6 +160,10 @@ enum Icon: String, CaseIterable {
     case drop = "drop"
     /// Appearance: the page's background and light or dark (D174).
     case appearance = "circle.lefthalf.filled"
+    /// A health form in Documents (D188 H3): the clipboard.
+    case clipboard = "list.clipboard"
+    /// A consent in Documents (D188 H3): the pen that signs.
+    case signature = "signature"
 
     var symbolName: String { rawValue }
 }

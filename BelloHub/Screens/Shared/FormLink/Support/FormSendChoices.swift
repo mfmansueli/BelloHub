@@ -9,7 +9,7 @@ import Foundation
 enum FormSendChoices {
     /// The form she just made first, then the health form (when she has one published), then her own forms in the
     /// library's order. A form with no questions cannot be sent and an archived one is not offered.
-    /// `lastSent` (`lastSent(_:)`) marks when each was last sent, for "Used last". "Ask for a signature" lists only
+    /// `lastSent` (`lastSent(_:)`) marks when each was last sent, for "Recently sent". "Ask for a signature" lists only
     /// her consents with words (D188 G), never the health form or a form of questions.
     static func make(
         health: HealthFormTemplate?, forms: [CustomForm], access: FormsAccess, newFormID: UUID? = nil,
@@ -57,9 +57,9 @@ enum FormSendChoices {
         choices.filter(\.isNew) + choices.filter { !$0.isNew }
     }
 
-    // MARK: - Used last (D188, A4)
+    // MARK: - Recently sent (D188, A4)
 
-    /// How many forms "Used last" shows at most.
+    /// How many forms "Recently sent" shows at most.
     static let recentLimit = 3
 
     /// When she last sent each form to anyone: its newest link that the server confirmed, keyed by choice id.
@@ -72,7 +72,7 @@ enum FormSendChoices {
         return latest
     }
 
-    /// "Used last": the forms she sent most recently, the latest first, at most three. The one she just made is not
+    /// "Recently sent": the forms she sent most recently, the latest first, at most three. The one she just made is not
     /// among them: it is already first with "New".
     static func recent(_ choices: [FormSendChoice]) -> [FormSendChoice] {
         let sent = choices.filter { !$0.isNew && $0.lastSentAt != nil }

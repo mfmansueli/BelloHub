@@ -52,7 +52,8 @@ struct ConsentCopyPDFRenderer: Sendable {
     private func drawText(of copy: ConsentCopy, in context: UIGraphicsPDFRendererContext) {
         let body = NSMutableAttributedString(attributedString: attributed(copy.textHeading, style: .headline))
         body.append(NSAttributedString(string: "\n\n"))
-        body.append(attributed(copy.text ?? copy.missingText, style: .body, color: copy.text == nil ? .secondaryLabel : .label))
+        let words = copy.text ?? copy.missingText
+        body.append(attributed(words, style: .body, color: copy.text == nil ? .secondaryLabel : .label))
         let framesetter = CTFramesetterCreateWithAttributedString(body)
         let frameRect = CGRect(x: Self.margin, y: Self.margin, width: width, height: Self.page.height - 2 * Self.margin)
         var start = 0
@@ -79,8 +80,9 @@ struct ConsentCopyPDFRenderer: Sendable {
 
     // MARK: - Drawing
 
-    private func attributed(_ text: String, style: UIFont.TextStyle, bold: Bool = false, color: UIColor = .label)
-        -> NSAttributedString {
+    private func attributed(
+        _ text: String, style: UIFont.TextStyle, bold: Bool = false, color: UIColor = .label
+    ) -> NSAttributedString {
         var font = UIFont.preferredFont(forTextStyle: style)
         if bold, let descriptor = font.fontDescriptor.withSymbolicTraits(.traitBold) {
             font = UIFont(descriptor: descriptor, size: font.pointSize)

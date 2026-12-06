@@ -24,4 +24,11 @@ struct FormLinkVisit: Hashable, Codable, Sendable {
     init(_ appointment: Appointment, timeZoneID: String) {
         self.init(appointmentID: appointment.id, startsAt: appointment.startsAt, timeZoneID: timeZoneID)
     }
+
+    /// The visit's record among the client's, where a photo the client sent for it lands (C5). Nil while the visit
+    /// has no record yet: the photo then waits in "Photos without a visit", which she already organizes.
+    func recordID(among records: [TreatmentRecord]) -> UUID? {
+        guard let appointmentID else { return nil }
+        return records.first { $0.appointmentID == appointmentID }?.id
+    }
 }

@@ -170,11 +170,6 @@ struct RemoteInboxRepository: InboxRepository {
         let _: Acknowledged = try await perform("acknowledgeMailboxItem", ItemIDRequest(itemId: id))
     }
 
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
-        let request = DeleteClientRequest(phone: phone, bookingIds: bookingIds.isEmpty ? nil : bookingIds)
-        let _: DeletedAnswer = try await perform("deleteClientServerData", request)
-    }
-
     func registerDevice(fcmToken: String, locale: String?) async throws {
         let _: Acknowledged = try await perform(
             "registerDevice", RegisterDeviceRequest(fcmToken: fcmToken, platform: "ios", locale: locale)
@@ -325,12 +320,26 @@ struct RemoteInboxRepository: InboxRepository {
     private struct DeleteClientRequest: Encodable {
         let phone: String?
         let bookingIds: [String]?
+        let formLinkIds: [String]?
     }
 
     /// The counts per collection; the app only needs to know the call went through.
     private struct DeletedAnswer: Decodable { let deleted: [String: Int] }
 
     private struct Acknowledged: Decodable { let ok: Bool }
+}
+
+// MARK: - Client deletion
+
+extension RemoteInboxRepository {
+    /// An empty list is left out, so the server reads "none" rather than an empty batch.
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws {
+        let request = DeleteClientRequest(
+            phone: phone, bookingIds: bookingIds.isEmpty ? nil : bookingIds,
+            formLinkIds: formLinkIds.isEmpty ? nil : formLinkIds
+        )
+        let _: DeletedAnswer = try await perform("deleteClientServerData", request)
+    }
 }
 
 // MARK: - Her changes to link visits

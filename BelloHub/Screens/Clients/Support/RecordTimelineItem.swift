@@ -22,6 +22,10 @@ struct RecordTimelineItem: Identifiable, Equatable, Sendable {
         case healthForm(HealthForm)
         case formAnswer(ClientFormAnswerLine)
         case formLink(ClientFormLinkStatus)
+        /// D188 H6: what the client sent through a form link on one day.
+        case clientSent(ClientSentLine)
+        /// D188 H6: a consent the client signed by link (no "To see": a signature is done).
+        case consentSigned(ConsentRecord)
         /// A field of hers that reads differently now (board 7G), with the client's first name for its title.
         case change(RecordChange, firstName: String)
     }
@@ -42,6 +46,8 @@ struct RecordTimelineItem: Identifiable, Equatable, Sendable {
         case .healthForm(let form): "healthForm.\(form.id.uuidString)"
         case .formAnswer(let answer): "formAnswer.\(answer.id.uuidString)"
         case .formLink(let link): "formLink.\(link.id)"
+        case .clientSent(let line): "clientSent.\(line.id)"
+        case .consentSigned(let consent): "consentSigned.\(consent.id.uuidString)"
         case .change(let change, _): "change.\(change.id)"
         }
     }
@@ -51,7 +57,7 @@ struct RecordTimelineItem: Identifiable, Equatable, Sendable {
         switch content {
         case .visit, .pendingRecord, .notHeld, .incident: .visits
         case .checkin, .waitingCheckin: .checkins
-        case .healthForm, .formAnswer, .formLink: .answers
+        case .healthForm, .formAnswer, .formLink, .clientSent, .consentSigned: .answers
         case .change: .all
         }
     }

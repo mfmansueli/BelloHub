@@ -76,7 +76,7 @@ final class FormSendViewModel {
     /// A form to answer, or a consent to sign ("Ask for a signature", D188 G).
     let purpose: FormSendPurpose
     /// The client's visits still to come (D188, H2.2), soonest first.
-    private(set) var visits: [Appointment] = []
+    var visits: [Appointment] = []
     /// The visit the link goes to; nil for none. Starts on the next one.
     var visitID: UUID?
 
@@ -87,7 +87,7 @@ final class FormSendViewModel {
     let links: FormLinkService
     /// Opens the client's chat with the link, or the share sheet (D179); how it left is kept on the link.
     let sender: ClientSendViewModel
-    private let vault: VaultService
+    let vault: VaultService
     private let forms: (any FormVersionProviding)?
     let clipboard: any ClipboardWriting
     private let professions: [ProfessionID]
@@ -97,9 +97,9 @@ final class FormSendViewModel {
     let messageLocalization: AppLocalization
     let now: @Sendable () -> Date
     private let clientReader: @MainActor (VaultService, UUID) async throws -> Client?
-    private let visitsReader: @MainActor (VaultService, UUID) async throws -> [Appointment]
+    let visitsReader: @MainActor (VaultService, UUID) async throws -> [Appointment]
     /// Her time zone: every time in the agenda is hers.
-    private let timeZoneID: String
+    let timeZoneID: String
 
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, links: FormLinkService, vault: VaultService,
@@ -178,17 +178,6 @@ final class FormSendViewModel {
     var isOffline: Bool { links.isOffline }
 
     var currentDate: Date { now() }
-
-    /// The visit the link will name (D188, H2.2): the start and her time zone.
-    var chosenVisit: FormLinkVisit? {
-        FormSendVisits.visit(visits.first { $0.id == visitID }, timeZoneID: timeZoneID)
-    }
-
-    /// The client is under 18 (her birth year is known): the guardian signs a consent (D17, 12.3).
-    var isMinorClient: Bool {
-        guard let client else { return false }
-        return ConsentGuardianRules.isMinor(client.birthday, on: now(), calendar: .current) == true
-    }
 
     /// Whether this client already has an open link of the chosen form (the picker marks them).
     func hasOpenLink(_ clientID: UUID) -> Bool {
@@ -355,16 +344,6 @@ final class FormSendViewModel {
         errorMessage = nil
         phase = .link(link.id)
         if reused { loadAddress() }
-    }
-
-    /// Her visits still to come; the next one is chosen. Unreadable visits leave the link without one.
-    private func loadVisits(of clientID: UUID) async {
-        let all = (try? await visitsReader(vault, clientID)) ?? []
-        guard self.clientID == clientID else { return }
-        visits = FormSendVisits.upcoming(all, now: now())
-        if visitID == nil || !visits.contains(where: { $0.id == visitID }) {
-            visitID = FormSendVisits.preselected(visits)?.id
-        }
     }
 
     private func readForms() async {
