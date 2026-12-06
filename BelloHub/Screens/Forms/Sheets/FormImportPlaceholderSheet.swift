@@ -17,7 +17,7 @@ struct FormImportPlaceholderSheet: View {
                 .accessibilityIdentifier("formImport.soon")
                 .centeredOnScreen()
                 .onClientMist(nil)
-                .navigationTitle(Text("forms.new.ownForm"))
+                .navigationTitle(Text("formsStart.ownForm"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {

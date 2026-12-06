@@ -15,7 +15,7 @@
  ],
  "strings": [
   [
-   "forms.new.title",
+   "formsStart.title",
    "Forms screen: title of the card at the top that starts a new form (D188).",
    "New form",
    "New form",
@@ -31,7 +31,7 @@
    "New form"
   ],
   [
-   "forms.new.message",
+   "formsStart.message",
    "Forms screen: line under 'New form'.",
    "Build it once and send it to any client.",
    "Build it once and send it to any client.",
@@ -47,7 +47,7 @@
    "Build it once and send it to any client."
   ],
   [
-   "forms.new.first.title",
+   "formsStart.first.title",
    "Forms screen with no form yet: title of the invitation card.",
    "Your first form",
    "Your first form",
@@ -63,7 +63,7 @@
    "Your first form"
   ],
   [
-   "forms.new.first.message",
+   "formsStart.first.message",
    "Forms screen with no form yet: what a form is for, under the title.",
    "Your client answers on their phone before the visit. The answers land in their record.",
    "Your client answers on their phone before the visit. The answers land in their record.",
@@ -79,7 +79,7 @@
    "Your client answers on their phone before the visit. The answers land in their record."
   ],
   [
-   "forms.new.blank",
+   "formsStart.blank",
    "Forms screen and Send form: button that starts an empty form.",
    "Blank",
    "Blank",
@@ -95,7 +95,7 @@
    "Blank"
   ],
   [
-   "forms.new.template",
+   "formsStart.template",
    "Forms screen and Send form: button that opens the ready-made templates.",
    "From a template",
    "From a template",
@@ -111,7 +111,7 @@
    "From a template"
   ],
   [
-   "forms.new.ownForm",
+   "formsStart.ownForm",
    "Forms screen: full-width button to bring the form she already uses (photo, PDF or Word). The copywriter decides the word: in pt-BR 'ficha' already means the client record.",
    "From your own form",
    "From your own form",
@@ -312,7 +312,7 @@
    "Use this template"
   ],
   [
-   "formBuilder.add.title",
+   "formBuilder.tile.title",
    "Builder of an empty form: heading over the three things she can ask for.",
    "What do you want to ask?",
    "What do you want to ask?",
@@ -328,7 +328,7 @@
    "What do you want to ask؟"
   ],
   [
-   "formBuilder.add.footer",
+   "formBuilder.tile.footer",
    "Builder of an empty form: line under the three tiles.",
    "Start with the first one. You can change the order later.",
    "Start with the first one. You can change the order later.",
@@ -344,7 +344,7 @@
    "Start with the first one. You can change the order later."
   ],
   [
-   "formBuilder.add.question",
+   "formBuilder.tile.question",
    "Builder: tile and Add menu item for a question.",
    "Question",
    "Question",
@@ -360,7 +360,7 @@
    "Question"
   ],
   [
-   "formBuilder.add.question.detail",
+   "formBuilder.tile.question.detail",
    "Builder: line under the Question tile.",
    "Text, choice, yes or no, number",
    "Text, choice, yes or no, number",
@@ -376,7 +376,7 @@
    "Text, choice, yes or no, number"
   ],
   [
-   "formBuilder.add.photos",
+   "formBuilder.tile.photos",
    "Builder: tile and Add menu item for a photo request; also the title of the photo request sheet.",
    "Photos",
    "Photos",
@@ -392,7 +392,7 @@
    "Photos"
   ],
   [
-   "formBuilder.add.photos.detail",
+   "formBuilder.tile.photos.detail",
    "Builder: line under the Photos tile.",
    "Your client takes or picks them",
    "Your client takes or picks them",
@@ -408,7 +408,7 @@
    "Your client takes or picks them"
   ],
   [
-   "formBuilder.add.files",
+   "formBuilder.tile.files",
    "Builder: tile and Add menu item for a file request; also the title of the file request sheet.",
    "Files",
    "Files",
@@ -424,7 +424,7 @@
    "Files"
   ],
   [
-   "formBuilder.add.files.detail",
+   "formBuilder.tile.files.detail",
    "Builder: line under the Files tile.",
    "Exams, reports, prescriptions",
    "Exams, reports, prescriptions",

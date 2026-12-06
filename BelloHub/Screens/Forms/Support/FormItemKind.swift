@@ -49,18 +49,18 @@ enum FormItemKind: CaseIterable, Sendable {
     /// "Question", "Photos", "Files".
     var title: LocalizedStringResource {
         switch self {
-        case .question: LocalizedStringResource("formBuilder.add.question")
-        case .photos: LocalizedStringResource("formBuilder.add.photos")
-        case .files: LocalizedStringResource("formBuilder.add.files")
+        case .question: LocalizedStringResource("formBuilder.tile.question")
+        case .photos: LocalizedStringResource("formBuilder.tile.photos")
+        case .files: LocalizedStringResource("formBuilder.tile.files")
         }
     }
 
     /// The line under the tile's name.
     var detail: LocalizedStringResource {
         switch self {
-        case .question: LocalizedStringResource("formBuilder.add.question.detail")
-        case .photos: LocalizedStringResource("formBuilder.add.photos.detail")
-        case .files: LocalizedStringResource("formBuilder.add.files.detail")
+        case .question: LocalizedStringResource("formBuilder.tile.question.detail")
+        case .photos: LocalizedStringResource("formBuilder.tile.photos.detail")
+        case .files: LocalizedStringResource("formBuilder.tile.files.detail")
         }
     }
 

@@ -35,7 +35,7 @@ struct NavigationTitleFitTests {
         "newAppointment.serviceList.title", "appointmentEdit.title", "addOns.editor.editTitle",
         "photoPost.title", "photoPost.handle.add", "appearance.title", "more.row.sendQueue",
         "avatarFraming.title", "more.row.forms", "formBuilder.title", "formTemplate.list.title", "formTemplate.title",
-        "forms.new.ownForm", "forms.health.title", "formReview.title",
+        "formsStart.ownForm", "forms.health.title", "formReview.title",
         "forms.page.links", "forms.page.title", "formAnswers.title", "forms.archived.title", "formTest.title",
         "formRemember.title", "formRemember.about", "formReview.points.title", "formReview.compare.sheetTitle",
         "formSend.client.title", "plan.included.title",

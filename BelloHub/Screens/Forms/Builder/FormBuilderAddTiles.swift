@@ -15,7 +15,7 @@ struct FormBuilderAddTiles: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             SectionHeader(
-                title: Text("formBuilder.add.title"), placement: .inline, identifier: "formBuilder.add.title"
+                title: Text("formBuilder.tile.title"), placement: .inline, identifier: "formBuilder.add.title"
             )
             ListCard {
                 ForEach(FormItemKind.allCases, id: \.self) { item in
@@ -31,7 +31,7 @@ struct FormBuilderAddTiles: View {
                 }
             }
             .environment(\.isOnMist, false)
-            Text("formBuilder.add.footer")
+            Text("formBuilder.tile.footer")
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
                 .fixedSize(horizontal: false, vertical: true)

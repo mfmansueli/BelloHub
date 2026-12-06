@@ -90,9 +90,9 @@ struct FormSendFormList: View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "formSend.createNow")
             HStack(spacing: Spacing.sm) {
-                createDoor("forms.new.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
+                createDoor("formsStart.blank", icon: .plus, start: .blank, identifier: "formSend.create.blank")
                 createDoor(
-                    "forms.new.template", icon: .document, start: .template, identifier: "formSend.create.template"
+                    "formsStart.template", icon: .document, start: .template, identifier: "formSend.create.template"
                 )
             }
             if !viewModel.canCreateForms {

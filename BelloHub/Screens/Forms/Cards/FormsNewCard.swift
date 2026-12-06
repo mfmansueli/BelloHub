@@ -23,11 +23,11 @@ struct FormsNewCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(isFirst ? LocalizedStringKey("forms.new.first.title") : "forms.new.title")
+                Text(isFirst ? LocalizedStringKey("formsStart.first.title") : "formsStart.title")
                     .font(Typography.title)
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
-                Text(isFirst ? LocalizedStringKey("forms.new.first.message") : "forms.new.message")
+                Text(isFirst ? LocalizedStringKey("formsStart.first.message") : "formsStart.message")
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                 if needsPro { LabelBadge(text: Text("forms.pro.badge"), isQuiet: true, icon: .lock) }
@@ -35,7 +35,7 @@ struct FormsNewCard: View {
             .fixedSize(horizontal: false, vertical: true)
             doors
             door(
-                "forms.new.ownForm", icon: .sparkle, identifier: "forms.new.ownForm", action: onOwnForm
+                "formsStart.ownForm", icon: .sparkle, identifier: "forms.new.ownForm", action: onOwnForm
             )
         }
         .padding(Spacing.md)
@@ -48,9 +48,9 @@ struct FormsNewCard: View {
     /// Side by side; one under the other at the accessibility sizes, where two would cut their words.
     @ViewBuilder
     private var doors: some View {
-        let blank = door("forms.new.blank", icon: .plus, identifier: "forms.new.blank", action: onBlank)
+        let blank = door("formsStart.blank", icon: .plus, identifier: "forms.new.blank", action: onBlank)
         let template = door(
-            "forms.new.template", icon: .document, identifier: "forms.new.template", action: onTemplate
+            "formsStart.template", icon: .document, identifier: "forms.new.template", action: onTemplate
         )
         if dynamicTypeSize.isAccessibilitySize {
             VStack(spacing: Spacing.sm) {
