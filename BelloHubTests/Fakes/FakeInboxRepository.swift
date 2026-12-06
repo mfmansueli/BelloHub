@@ -27,8 +27,6 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var offers: [WaitlistOffer] = []
     /// What each form link published, by link id (nil for the health form), so a test can check no values left.
     private(set) var publishedForms: [String: PublicForm?] = [:]
-    /// What each link published, and the visit it was sent for (D188).
-    private(set) var publishedContents: [String: FormLinkContent] = [:]
     private(set) var publishedVisits: [String: FormLinkVisit?] = [:]
     /// The clock a new form link's expiry counts from, so a suite on its own fixed time gets an open link.
     private(set) var formLinkNow = TestClock.now
@@ -372,7 +370,6 @@ extension FakeInboxRepository {
         try write("createFormLink:\(linkId):\(Self.target(of: content))")
         await formLinkGate?.wait()
         publishedForms[linkId] = content.form
-        publishedContents[linkId] = content
         publishedVisits[linkId] = visit
         let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
             .prefix(22))

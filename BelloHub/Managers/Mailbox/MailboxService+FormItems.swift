@@ -38,10 +38,7 @@ extension MailboxService {
         let sentAt = payload.submittedAt ?? item.createdAt
         do {
             if isPhoto {
-                let recordID = try await link.visit?.recordID(among: repository.records(for: link.clientID))
-                try await fileClientPhoto(
-                    payload, id: id, clientID: link.clientID, recordID: recordID, sentAt: sentAt, in: repository
-                )
+                try await fileClientPhoto(payload, id: id, link: link, sentAt: sentAt, in: repository)
             } else {
                 try await fileClientFile(payload, id: id, clientID: link.clientID, sentAt: sentAt, in: repository)
             }
@@ -59,9 +56,10 @@ extension MailboxService {
 
     /// Through the same pipeline as a photo she takes (no more than 2048 px, re-encoded, no metadata), sealed.
     private func fileClientPhoto(
-        _ payload: FormItemPayload, id: UUID, clientID: UUID, recordID: UUID?, sentAt: Date,
-        in repository: any ClientRecordRepository
+        _ payload: FormItemPayload, id: UUID, link: FormLink, sentAt: Date, in repository: any ClientRecordRepository
     ) async throws {
+        let clientID = link.clientID
+        let recordID = try await link.visit?.recordID(among: repository.records(for: clientID))
         guard try await !repository.photos(for: clientID).contains(where: { $0.id == id }) else { return }
         let data = try await formItemPhotos.process(payload.data)
         let photo = Photo(

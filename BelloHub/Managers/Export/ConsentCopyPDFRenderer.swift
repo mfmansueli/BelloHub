@@ -65,7 +65,8 @@ struct ConsentCopyPDFRenderer: Sendable {
             cg.translateBy(x: 0, y: Self.page.height)
             cg.scaleBy(x: 1, y: -1)
             let flipped = CGRect(
-                x: frameRect.minX, y: Self.page.height - frameRect.maxY, width: frameRect.width, height: frameRect.height
+                x: frameRect.minX, y: Self.page.height - frameRect.maxY,
+                width: frameRect.width, height: frameRect.height
             )
             let frame = CTFramesetterCreateFrame(
                 framesetter, CFRange(location: start, length: 0), CGPath(rect: flipped, transform: nil), nil

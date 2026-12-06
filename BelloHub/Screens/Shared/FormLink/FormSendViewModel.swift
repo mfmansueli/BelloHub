@@ -144,45 +144,9 @@ final class FormSendViewModel {
         choices.first { $0.id == selectedID }
     }
 
-    /// The link on the status, as the service has it now (shared, answered).
-    var link: FormLink? {
-        guard case .link(let id) = phase else { return nil }
-        return links.link(id: id)
-    }
-
-    var linkState: FormLinkState? {
-        link.map(links.state(of:))
-    }
-    var steps: [FormLinkStep] {
-        link.map { FormLinkStep.steps(for: $0, now: now()) } ?? []
-    }
-
     /// Her plan lets her make new forms and send them (D121).
     var canCreateForms: Bool {
         forms?.currentAccess.canCreate ?? false
-    }
-
-    /// "Create link" does something: a form is chosen and nothing she must fix first is in the way.
-    var canCreateLink: Bool {
-        guard selected != nil, client != nil else { return false }
-        switch problem {
-        case .pageNotOnline, .noHealthForm: return false
-        case .offline, .other, nil: return true
-        }
-    }
-
-    /// Said only when her forms were read: otherwise the form may well be there.
-    var isFormNotOffered: Bool { unofferedID != nil && !formsFailed }
-
-    /// The request to turn it off waits because the iPhone cannot reach the server.
-    var isOffline: Bool { links.isOffline }
-
-    var currentDate: Date { now() }
-
-    /// Whether this client already has an open link of the chosen form (the picker marks them).
-    func hasOpenLink(_ clientID: UUID) -> Bool {
-        guard let target = selected?.target else { return false }
-        return links.openLink(for: clientID, target: target) != nil
     }
 
     // MARK: - Loading
