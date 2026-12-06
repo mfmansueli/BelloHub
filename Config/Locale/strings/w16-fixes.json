@@ -29,6 +29,38 @@
       "No result noted",
       "No result noted",
       "No result noted"
+    ],
+    [
+      "formTemplates.own.required",
+      "Switch on her own health question (12.2): the booking page asks for an answer before the form can be sent. Same word as the form builder's switch (formBuilder.question.required); pt: feminine, agrees with pergunta.",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required",
+      "Required"
+    ],
+    [
+      "formTemplates.own.required.hint",
+      "Footer under the Required switch of her own health question: what the switch does on the booking page. Says 'the form' as the client sees it.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered.",
+      "The form can't be sent until this is answered."
     ]
   ]
 }

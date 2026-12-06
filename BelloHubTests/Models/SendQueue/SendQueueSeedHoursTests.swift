@@ -58,13 +58,17 @@ struct SendQueueSeedHoursTests {
     ])
     func everyHour(appZone: String) {
         let calendar = zone(appZone)
-        let start = calendar.startOfDay(for: TestClock.now)
-        for hour in 0..<24 {
-            let now = start.addingTimeInterval(TimeInterval(hour * 3600 + 26 * 60))
-            #expect(
-                queue(now: now, appCalendar: calendar) == ["Clara Nogueira", "Diana Teixeira", "Elisa Prado"],
-                "at \(hour):26 in \(appZone)"
-            )
+        let first = calendar.startOfDay(for: TestClock.now)
+        // Every day from October to mid-December: the UI test kept "2" on Sunday 2026-12-06 at 15:35 in Madrid.
+        for day in 0..<75 {
+            let start = calendar.date(byAdding: .day, value: day, to: first) ?? first
+            for hour in stride(from: 0, to: 24, by: 3) {
+                let now = start.addingTimeInterval(TimeInterval(hour * 3600 + 26 * 60))
+                #expect(
+                    queue(now: now, appCalendar: calendar) == ["Clara Nogueira", "Diana Teixeira", "Elisa Prado"],
+                    "on \(now) in \(appZone)"
+                )
+            }
         }
     }
 }

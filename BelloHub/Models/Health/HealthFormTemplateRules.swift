@@ -100,7 +100,9 @@ enum HealthFormTemplateRules {
                 return name.isEmpty ? nil : HealthOption(key: option.key, name: name)
             }
             let kind: HealthQuestionKind = question.kind == .choices && options.count < 2 ? .text : question.kind
-            return HealthOwnQuestion(key: question.key, prompt: prompt, kind: kind, options: options)
+            return HealthOwnQuestion(
+                key: question.key, prompt: prompt, kind: kind, options: options, isRequired: question.isRequired
+            )
         }
     }
 

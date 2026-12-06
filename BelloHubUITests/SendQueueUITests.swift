@@ -57,9 +57,9 @@ final class SendQueueUITests: XCTestCase {
 
     func testOneByOneMovesOnWithLaterAndDontSend() throws {
         let app = launch(["-uiSendQueue"])
-        // The run takes the messages as they are at the tap (SendQueueRun). Overnight 2026-12-06 the tap came while
-        // the queue still had two (the follow-ups read after the day), so the run ended a message early: the button
-        // says how many first.
+        // The run takes the messages as they are at the tap (SendQueueRun), so the button must say 3 first. On Sunday
+        // 2026-12-06 it said 2: opened on Alerts, the app planned with the starter Monday-to-Friday week (RootView now
+        // reads her week when the app opens).
         let sendOneByOne = app.buttons["sendQueue.sendOneByOne"]
         XCTAssertTrue(sendOneByOne.waitToExist(timeout: 10), "no Send one by one")
         let three = XCUIElement.poll(timeout: 10) { sendOneByOne.label.hasSuffix("3") }

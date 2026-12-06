@@ -194,6 +194,12 @@ struct RootView: View {
             // publishing only while the app is open and unlocked.
             if stage == .app, let userID = session.user?.id {
                 publishing.start(userID: userID)
+                // Her week, read again after the lock cleared it: Alerts and the send queue's notices plan with it, and
+                // opened straight on Alerts nothing else read it, so the queue used the starter Monday-to-Friday week
+                // (a Saturday no-show waited for Monday; SendQueueUITests, Sunday 2026-12-06).
+                Task {
+                    try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier)
+                }
                 Task { await dependencies.inbox.clearSkippedManualBookings() }
                 // The inbox follows the unlocked session: bookings first (the mailbox matches forms to them).
                 bookingSync.startListening(userId: userID)

@@ -24,6 +24,8 @@ extension PublishProfileRequest {
         /// Locale id to the sentence the client reads.
         var label: [String: String]
         var options: [Option]?
+        /// True for her own question with "Required" on (12.2); absent otherwise, as the page reads a missing value.
+        var required: Bool?
     }
 
     struct Option: Encodable, Equatable, Sendable {

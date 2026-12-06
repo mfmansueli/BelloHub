@@ -21,15 +21,42 @@ struct HealthOwnQuestion: Identifiable, Hashable, Codable, Sendable {
     var kind: HealthQuestionKind
     /// Her choices of a `choices` question, in her order. Empty for the other kinds.
     var options: [HealthOption]
+    /// "Required" (12.2): the booking page does not send the form until the client answers it (the page already reads
+    /// `required` on an intake question). Off unless she turns it on, and not stored while off, so the versions
+    /// stored before the switch keep their shape and read as not required.
+    var isRequired: Bool
 
     var id: String { key }
 
     init(key: String = HealthOwnQuestion.makeKey(), prompt: String, kind: HealthQuestionKind,
-         options: [HealthOption] = []) {
+         options: [HealthOption] = [], isRequired: Bool = false) {
         self.key = key
         self.prompt = prompt
         self.kind = kind
         self.options = kind == .choices ? options : []
+        self.isRequired = isRequired
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case key, prompt, kind, options, isRequired
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        key = try container.decode(String.self, forKey: .key)
+        prompt = try container.decode(String.self, forKey: .prompt)
+        kind = try container.decode(HealthQuestionKind.self, forKey: .kind)
+        options = try container.decode([HealthOption].self, forKey: .options)
+        isRequired = try container.decodeIfPresent(Bool.self, forKey: .isRequired) ?? false
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(key, forKey: .key)
+        try container.encode(prompt, forKey: .prompt)
+        try container.encode(kind, forKey: .kind)
+        try container.encode(options, forKey: .options)
+        if isRequired { try container.encode(true, forKey: .isRequired) }
     }
 
     static func makeKey(_ id: UUID = UUID()) -> String {

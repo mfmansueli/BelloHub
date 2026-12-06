@@ -49,6 +49,7 @@ struct HealthOwnQuestionSheet: View {
                     )
                 }
                 if question.kind == .choices { optionsSection }
+                requiredSection
                 previewSection
                 if !isNew {
                     Section {
@@ -96,6 +97,17 @@ struct HealthOwnQuestionSheet: View {
             .accessibilityIdentifier("formTemplates.own.addOption")
         } header: {
             Text("formTemplates.own.options")
+        }
+    }
+
+    /// "Required" (12.2): the booking page waits for an answer before it sends the form.
+    private var requiredSection: some View {
+        Section {
+            Toggle(isOn: $question.isRequired) { Text("formTemplates.own.required") }
+                .tint(Palette.sage)
+                .accessibilityIdentifier("formTemplates.own.required")
+        } footer: {
+            Text("formTemplates.own.required.hint")
         }
     }
 

@@ -69,6 +69,31 @@ struct HealthOwnQuestionTests {
         #expect(questions[2].kind == "multiChoice" && questions[2].options?.map(\.value) == ["o1", "o2"])
     }
 
+    @Test("Required (12.2) is stored only when on, reads as off in a question stored before it, and survives cleaning")
+    func requiredStored() throws {
+        let plain = try JSONEncoder().encode(keloids)
+        #expect(String(bytes: plain, encoding: .utf8)?.contains("isRequired") == false)
+        #expect(try JSONDecoder().decode(HealthOwnQuestion.self, from: plain).isRequired == false)
+        var required = keloids
+        required.isRequired = true
+        let data = try JSONEncoder().encode(required)
+        #expect(try JSONDecoder().decode(HealthOwnQuestion.self, from: data) == required)
+        #expect(HealthFormTemplateRules.cleaned([required]).first?.isRequired == true)
+    }
+
+    @Test("The booking page gets required only on her questions with Required on")
+    func intakeRequired() throws {
+        var required = HealthOwnQuestion(key: "own.r", prompt: "Pregnant?", kind: .yesNo)
+        required.isRequired = true
+        let publication = HealthFormPublication(
+            template: template(own: [keloids, required]), catalogs: [.en: makeHealthCatalog()], noneLabels: [:]
+        )
+        let questions = try #require(PublishPayloads.intake(publication, locales: [.en])).template.questions
+        #expect(questions.map(\.required) == [nil, nil, true])
+        let json = String(bytes: try JSONEncoder().encode(questions[1]), encoding: .utf8) ?? ""
+        #expect(!json.contains("required"))
+    }
+
     @Test("A client's answer to her question shows with her words")
     func answers() {
         let form = makeHealthForm(answers: ["own.k": .yes])
