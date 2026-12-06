@@ -818,3 +818,13 @@ no elements saved (0):
 ```
 
 Done at 11:51. Free disk: 56Gi
+
+## Triage (first read, 2026-12-06 11:52; to fix in the next round)
+
+- firebase: all passed (1190 unit, 572 rules and use cases, 19 transport).
+- web full: 8 failed, all in test/e2e/form-requests.spec.ts (photos and files sealed one by one; consent by link; guardian), on chromium, webkit and lowend: toHaveText failures, most likely the e2e tests still expect the words before the copy pass (LANG-51, 375645f1). Update the expectations (or read the strings from i18n).
+- unit: 5583 passed, 1 failed: MailboxClientPhotoTests/twoPhotos (took 83 s; it also failed under load for F2 and passed alone: likely a timing-sensitive test, make it wait on a condition).
+- UI full: 384 passed, 4 failed: CreateAndDeleteUITests/testAServiceIsCreatedAndDeletedFromNewAppointment, HealthUITests/testNoteAConsentThenEditItToNotSigned (F4 changed the consent sheet?), SendQueueUITests/testOneByOneMovesOnWithLaterAndDontSend, SetupPreviewUITests/testPreviewSetupWalksToReadyAndLeavesHerWorkspaceAsItWas ("Good evening, Maria" vs "Good morning,": the test depends on the time of day; inject the time).
+- check-warnings: zero warnings (exit 0).
+- audit: 111 passed, 5 failed: SheetSurfaceAuditUITests/testEveryPresentationIsOneSurfaceEdgeToEdge, TreatmentFlowAuditUITests/testFlowAtLargestSize, HealthAuditUITests (default and largest size), BoardsOnboardingUITests/testUnitedStatesLists. Read build/results/test-Audit-20261206-061417.xcresult.
+- captures (testForms, testFormSending, testClientRecord): the app tests passed; the prototype page build stopped on "AD-03: newClient.phoneField.countryMenu goes nowhere and says nothing" (give it a target under links in design/prototype/app/catalog.json). Compare the new captures with the canvases formularios-refino-2026-12, formularios-fotos-2026-12, documentos-adicionar-2026-12.
