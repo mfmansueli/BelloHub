@@ -224,14 +224,14 @@
      "key": "esthetician.face",
      "count": 3,
      "title": "Your face",
-     "details": "From the front and from each side, in daylight, without makeup."
+     "details": "From the front and from each side, in daylight, without make-up."
     }
    ],
    "fileSuggestions": [
     {
      "key": "esthetician.medicalClearance",
-     "title": "Medical clearance",
-     "details": "If you had surgery recently: your doctor's note that you can have this treatment."
+     "title": "Doctor's note",
+     "details": "A note from your doctor, if you had surgery recently."
     }
    ]
   },
@@ -716,7 +716,7 @@
      "key": "lash.brows",
      "count": 1,
      "title": "Your brows",
-     "details": "From the front, without brow makeup."
+     "details": "From the front, without brow make-up."
     }
    ],
    "fileSuggestions": []
@@ -1134,20 +1134,20 @@
     {
      "key": "makeup.bareFace",
      "count": 1,
-     "title": "Your face, no makeup",
+     "title": "Your face, no make-up",
      "details": "From the front, in daylight, with clean skin."
     },
     {
      "key": "makeup.looks",
      "count": 3,
-     "title": "Looks you like",
-     "details": "Pictures of makeup looks you love."
+     "title": "Looks you love",
+     "details": "Photos or screenshots of make-up looks you love."
     },
     {
      "key": "makeup.outfit",
      "count": 1,
      "title": "Your outfit",
-     "details": "The outfit or the colors you will wear."
+     "details": "The outfit or the colours you will wear."
     }
    ],
    "fileSuggestions": []
@@ -1375,7 +1375,7 @@
      "key": "tattoo.area",
      "count": 2,
      "title": "The area",
-     "details": "One photo up close and one from farther away."
+     "details": "One up close and one from farther away, in good light."
     }
    ],
    "fileSuggestions": []
@@ -1581,7 +1581,7 @@
      "key": "barber.hairToday",
      "count": 4,
      "title": "Your hair today",
-     "details": "From the front, each side and the back."
+     "details": "From the front, each side and the back, in daylight."
     }
    ],
    "fileSuggestions": []
@@ -1810,8 +1810,8 @@
    "fileSuggestions": [
     {
      "key": "massage.medicalClearance",
-     "title": "Medical clearance",
-     "details": "If you had surgery recently: your doctor's note that you can have this treatment."
+     "title": "Doctor's note",
+     "details": "A note from your doctor, if you had surgery recently."
     }
    ]
   },
@@ -2179,7 +2179,7 @@
      "key": "braids.hairToday",
      "count": 2,
      "title": "Your hair today",
-     "details": "From the front and the back."
+     "details": "From the front and the back, in daylight."
     }
    ],
    "fileSuggestions": []
@@ -2361,14 +2361,14 @@
      "key": "injectables.face",
      "count": 4,
      "title": "Your face",
-     "details": "From the front, from each side and one smiling, in daylight, without makeup."
+     "details": "From the front, from each side and one smiling, in daylight, without make-up."
     }
    ],
    "fileSuggestions": [
     {
      "key": "injectables.recentExams",
-     "title": "Recent exams",
-     "details": "Recent test results, if you have them."
+     "title": "Recent test results",
+     "details": "Any recent test results you have."
     }
    ]
   },
@@ -2539,12 +2539,12 @@
    "fileSuggestions": [
     {
      "key": "footcare.recentExams",
-     "title": "Recent exams",
-     "details": "Recent test results, if you have them."
+     "title": "Recent test results",
+     "details": "Any recent test results you have."
     },
     {
      "key": "footcare.medicalReport",
-     "title": "Medical report",
+     "title": "Doctor's report",
      "details": "A report from your doctor about your feet, if you have one."
     }
    ]
