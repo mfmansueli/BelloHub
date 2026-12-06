@@ -33,6 +33,8 @@ struct FormSendFormList: View {
             if !recent.isEmpty {
                 SectionHeader(title: "formSend.recent")
                 card(recent)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("formSend.recent")
                 SectionHeader(title: "formSend.all")
             }
             ListCard(dividerInset: FormSendRowMetrics.dividerInset) {

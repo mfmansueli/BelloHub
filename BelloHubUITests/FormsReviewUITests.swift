@@ -38,15 +38,16 @@ final class FormsReviewUITests: XCTestCase {
             for mode in Self.modes {
                 let app = launch(locale, mode, plan: "active")
                 save(app, "library-\(mode)-\(locale)")
-                app.tapButton("forms.createButton")
-                _ = app.buttons["formsNew.blank"].waitToExist(timeout: 5)
+                app.tapButton("forms.new.template")
+                _ = app.element("formTemplate.list").waitToExist(timeout: 5)
                 saveOnePage(app, "new-form-\(mode)-\(locale)")
-                app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)).tap()
-                _ = app.buttons["formsNew.blank"].waitToVanish(timeout: 5)
+                app.tapButton("formTemplate.close")
+                _ = app.element("formTemplate.list").waitToVanish(timeout: 5)
 
                 let template = app.button(withPrefix: "forms.template.")
                 if template.waitToExist(timeout: 5) {
                     template.tap()
+                    app.tapButton("formTemplate.use")
                     _ = app.element("formBuilder.titleField").waitToExist(timeout: 10)
                     save(app, "builder-\(mode)-\(locale)")
                     shootEditors(app, mode, locale)
@@ -61,7 +62,7 @@ final class FormsReviewUITests: XCTestCase {
             for mode in Self.modes {
                 let app = launch(locale, mode, plan: nil)
                 save(app, "library-free-\(mode)-\(locale)")
-                app.tapButton("forms.createButton")
+                app.tapButton("forms.new.blank")
                 _ = app.buttons["paywall.closeButton"].waitToExist(timeout: 5)
                 saveOnePage(app, "pro-sheet-\(mode)-\(locale)")
                 app.terminate()
@@ -153,7 +154,7 @@ final class FormsReviewUITests: XCTestCase {
         if let plan { arguments += ["-uiPlan", plan] }
         let app = XCUIApplication.launchedForUITests(locale: locale, arguments: arguments)
         app.openSettingsRow("more.formsRow")
-        _ = app.buttons["forms.createButton"].waitToExist(timeout: 10)
+        _ = app.buttons["forms.new.blank"].waitToExist(timeout: 10)
         return app
     }
 

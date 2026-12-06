@@ -25,6 +25,11 @@ extension FormBuilderViewModel {
         editedQuestion = QuestionEdit(question: request, original: request, number: nil)
     }
 
+    /// Duplicate, only while the copy still fits: a request's copy counts its photos or files again.
+    func canDuplicate(_ question: CustomFormQuestion) -> Bool {
+        canAddQuestion && FormRequestRules.canAdd(FormRequestRules.itemCount(of: question), to: draft.questions)
+    }
+
     /// Whether the tile or menu item of this kind still adds something.
     func canAdd(_ item: FormItemKind) -> Bool {
         guard let kind = item.requestKind else { return canAddQuestion }

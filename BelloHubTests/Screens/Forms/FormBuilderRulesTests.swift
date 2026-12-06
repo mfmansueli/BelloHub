@@ -17,4 +17,31 @@ struct FormBuilderRulesTests {
         #expect(!created.isEmpty && !saved.isEmpty && created != saved)
         #expect(next.contains("2"))
     }
+
+    @Test("At least one question shows only after she tried to save an empty form")
+    func emptyWarning() {
+        #expect(!FormBuilderRules.showsEmptyWarning(questionCount: 0, triedToFinish: false))
+        #expect(FormBuilderRules.showsEmptyWarning(questionCount: 0, triedToFinish: true))
+        #expect(!FormBuilderRules.showsEmptyWarning(questionCount: 1, triedToFinish: true))
+    }
+
+    @Test("Next question is offered while the form has room for the one written and one more")
+    func nextQuestion() {
+        let most = CustomFormRules.maxQuestions
+        #expect(FormBuilderRules.offersNextQuestion(savedCount: 0, isNew: true))
+        #expect(FormBuilderRules.offersNextQuestion(savedCount: most - 2, isNew: true))
+        #expect(!FormBuilderRules.offersNextQuestion(savedCount: most - 1, isNew: true))
+        #expect(FormBuilderRules.offersNextQuestion(savedCount: most - 1, isNew: false))
+        #expect(!FormBuilderRules.offersNextQuestion(savedCount: most, isNew: false))
+    }
+
+    @Test("Each kind has its own icon and area: questions pink, photos violet, files blue")
+    func itemKinds() {
+        #expect(FormItemKind(.singleChoice) == .question && FormItemKind(.photoRequest) == .photos)
+        #expect(FormItemKind(.fileRequest) == .files)
+        #expect(FormItemKind.question.area == .forms && FormItemKind.photos.area == .clients)
+        #expect(FormItemKind.files.area == .agenda)
+        #expect(Set(FormItemKind.allCases.map(\.identifier)).count == 3)
+        #expect(FormItemKind.question.requestKind == nil && FormItemKind.photos.requestKind == .photoRequest)
+    }
 }

@@ -1171,6 +1171,70 @@
    {
     "*": "Up to %lld files would go into Documents"
    }
+  ],
+  [
+   "formBuilder.issue.tooManyQuestions",
+   "Builder: notice over the form when it has more questions than allowed.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it.",
+   "A form can have up to 50 questions. Delete some to save it."
+  ],
+  [
+   "formBuilder.issue.tooManyItems",
+   "Builder: notice over the form when its photo and file requests ask for more than 10 items in all.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it.",
+   "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+  ],
+  [
+   "formBuilder.issue.noConsentText",
+   "Builder: notice over a consent with no text yet.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it.",
+   "Add the consent's text to save it."
+  ],
+  [
+   "formBuilder.issue.consentTooLong",
+   "Builder: notice over a consent whose text is too long.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it.",
+   "This consent's text is too long. Shorten it to save it."
   ]
  ]
 }

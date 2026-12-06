@@ -85,7 +85,8 @@ extension CustomFormRules {
         var updated = form
         updated.questions.insert(
             CustomFormQuestion(
-                text: source.text, kind: source.kind, isRequired: source.isRequired, options: options
+                text: source.text, kind: source.kind, isRequired: source.isRequired, options: options,
+                photo: source.photo, file: source.file
             ),
             at: index + 1
         )

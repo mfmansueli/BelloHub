@@ -21,7 +21,7 @@ struct FormTestStrip: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.sm)
-        .background(AreaPalette.clientsWash)
+        .background(IconTile.Area.clients.wash)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("formTest.strip")
     }

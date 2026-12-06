@@ -27,6 +27,18 @@ extension FormsWording {
         return parts.joined(separator: " · ")
     }
 
+    /// The issues of the whole form that the builder says in a notice over it (the title and the questions say theirs
+    /// in place): too many questions, too many photos and files, a consent with no words or too many. Nil for the rest.
+    static func formIssue(_ issue: FormIssue) -> LocalizedStringResource? {
+        switch issue {
+        case .tooManyQuestions: LocalizedStringResource("formBuilder.issue.tooManyQuestions")
+        case .tooManyItems: LocalizedStringResource("formBuilder.issue.tooManyItems")
+        case .noConsentText: LocalizedStringResource("formBuilder.issue.noConsentText")
+        case .consentTooLong: LocalizedStringResource("formBuilder.issue.consentTooLong")
+        case .noTitle, .noQuestions, .noIndicator, .question, .indicator: nil
+        }
+    }
+
     /// "3 photos".
     static func photoCount(_ count: Int) -> LocalizedStringResource {
         LocalizedStringResource("formRequest.photoCount", defaultValue: "\(count) photos")

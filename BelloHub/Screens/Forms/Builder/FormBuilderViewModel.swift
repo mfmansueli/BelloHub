@@ -155,6 +155,12 @@ final class FormBuilderViewModel {
 
     var hasTitleIssue: Bool { issues.contains(.noTitle) }
 
+    /// What stops the whole form, said over it at once: a duplicated request can pass the 10 photos and files before
+    /// she saves, so these never wait for Save.
+    var formIssues: [FormIssue] {
+        CustomFormRules.saveIssues(CustomFormRules.cleaned(draft)).filter { FormsWording.formIssue($0) != nil }
+    }
+
     func hasIssue(question id: UUID) -> Bool {
         issues.contains { issue in
             if case .question(let questionID, _) = issue { questionID == id } else { false }

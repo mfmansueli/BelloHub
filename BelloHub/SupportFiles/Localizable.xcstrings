@@ -133081,6 +133081,186 @@
         }
       }
     },
+    "formBuilder.issue.consentTooLong" : {
+      "comment" : "Builder: notice over a consent whose text is too long.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This consent's text is too long. Shorten it to save it."
+          }
+        }
+      }
+    },
+    "formBuilder.issue.noConsentText" : {
+      "comment" : "Builder: notice over a consent with no text yet.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add the consent's text to save it."
+          }
+        }
+      }
+    },
     "formBuilder.issue.noTitle" : {
       "comment" : "Inline error under the title field",
       "extractionState" : "manual",
@@ -133167,6 +133347,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Forma bir başlık verin."
+          }
+        }
+      }
+    },
+    "formBuilder.issue.tooManyItems" : {
+      "comment" : "Builder: notice over the form when its photo and file requests ask for more than 10 items in all.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can ask for up to 10 photos and files in all. Lower a count or delete a request to save it."
+          }
+        }
+      }
+    },
+    "formBuilder.issue.tooManyQuestions" : {
+      "comment" : "Builder: notice over the form when it has more questions than allowed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form can have up to 50 questions. Delete some to save it."
           }
         }
       }

@@ -69,7 +69,7 @@ struct FormBuilderQuestionsSection: View {
             .reorderActions(
                 index: index, count: viewModel.draft.questions.count, move: viewModel.moveQuestions,
                 rowActions: {
-                    if viewModel.canAddQuestion {
+                    if viewModel.canDuplicate(question) {
                         Button { viewModel.duplicateQuestion(question.id) } label: {
                             Label { Text("formQuestion.duplicate") } icon: { Image(icon: .copy) }
                         }
