@@ -1,0 +1,81 @@
+//
+//  HealthOwnQuestionTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+/// Her own health questions (12.2): stored only when she has some, a change makes a new version, the booking page
+/// and the answer list read them like catalog questions.
+@Suite("HealthOwnQuestion")
+struct HealthOwnQuestionTests {
+    private func template(own: [HealthOwnQuestion] = [], version: Int = 1) -> HealthFormTemplate {
+        HealthFormTemplate(version: version, questionKeys: ["allergies"], reviewEveryMonths: 12,
+                           createdAt: TestClock.now, ownQuestions: own)
+    }
+
+    private let keloids = HealthOwnQuestion(key: "own.k", prompt: "Have you had keloids?", kind: .yesNo)
+
+    @Test("A template without her questions keeps its stored shape, and an old one reads with none")
+    func codable() throws {
+        let plain = try JSONEncoder().encode(template())
+        #expect(String(bytes: plain, encoding: .utf8)?.contains("ownQuestions") == false)
+        #expect(try JSONDecoder().decode(HealthFormTemplate.self, from: plain).ownQuestions.isEmpty)
+
+        let withOwn = template(own: [keloids])
+        let data = try JSONEncoder().encode(withOwn)
+        #expect(try JSONDecoder().decode(HealthFormTemplate.self, from: data) == withOwn)
+    }
+
+    @Test("Adding, changing or removing her question makes the next version; a stored version keeps its own")
+    func versions() {
+        let catalog = makeHealthCatalog()
+        let current = template()
+        let added = HealthFormTemplateRules.edited(current, enabling: ["allergies"], reviewEveryMonths: 12,
+                                                   ownQuestions: [keloids], in: catalog, now: TestClock.now)
+        #expect(added.version == 2 && added.ownQuestions == [keloids])
+        let same = HealthFormTemplateRules.edited(added, enabling: ["allergies"], reviewEveryMonths: 12,
+                                                  in: catalog, now: TestClock.now)
+        #expect(same == added)
+        #expect(!HealthFormTemplateRules.accepts(template(own: [keloids], version: 2), over: template(version: 2)))
+    }
+
+    @Test("Cleaning drops an empty question and asks a choices question with one choice as text")
+    func cleaned() {
+        let cleaned = HealthFormTemplateRules.cleaned([
+            HealthOwnQuestion(key: "own.a", prompt: "  ", kind: .yesNo),
+            HealthOwnQuestion(key: "own.b", prompt: " Skin? ", kind: .choices,
+                              options: [HealthOption(key: "o1", name: "dry"), HealthOption(key: "o2", name: " ")])
+        ])
+        #expect(cleaned.map(\.prompt) == ["Skin?"] && cleaned.first?.kind == .text)
+    }
+
+    @Test("The booking page asks her questions after the catalog's, in her words in every language")
+    func intake() throws {
+        let catalog = makeHealthCatalog()
+        let choices = HealthOwnQuestion(key: "own.s", prompt: "Skin type?", kind: .choices, options: [
+            HealthOption(key: "o1", name: "dry"), HealthOption(key: "o2", name: "oily")
+        ])
+        let publication = HealthFormPublication(
+            template: template(own: [keloids, choices]), catalogs: [.en: catalog, .ptBR: catalog],
+            noneLabels: [:]
+        )
+        let intake = try #require(PublishPayloads.intake(publication, locales: [.en, .ptBR]))
+        let questions = intake.template.questions
+        #expect(questions.map(\.key) == ["allergies", "own.k", "own.s"])
+        #expect(questions[1].kind == "yesNo" && questions[1].label == ["en": keloids.prompt, "pt-BR": keloids.prompt])
+        #expect(questions[2].kind == "multiChoice" && questions[2].options?.map(\.value) == ["o1", "o2"])
+    }
+
+    @Test("A client's answer to her question shows with her words")
+    func answers() {
+        let form = makeHealthForm(answers: ["own.k": .yes])
+        let rows = HealthAnswerSummary.rows(
+            form: form, template: template(own: [keloids]), catalog: makeHealthCatalog(),
+            labels: .init(yes: "Yes", no: "No", none: "None", notAnswered: "-"), list: { $0.joined(separator: ", ") }
+        )
+        #expect(rows.contains { $0.key == "own.k" && $0.name == keloids.prompt && $0.value == "Yes" })
+    }
+}

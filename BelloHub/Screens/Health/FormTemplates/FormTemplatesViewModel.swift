@@ -29,6 +29,10 @@ final class FormTemplatesViewModel {
     var reviewMonths = HealthFormTemplateRules.defaultReviewMonths {
         didSet { if reviewMonths != oldValue { didSave = false } }
     }
+    /// "Your questions" (12.2): the ones she wrote, asked after the catalog's. Saving a change makes a new version.
+    private(set) var ownQuestions: [HealthOwnQuestion] = [] {
+        didSet { if ownQuestions != oldValue { didSave = false } }
+    }
     private let repository: (any HealthRepository)?
     private let profile: ProfileService
     private let catalogProvider: any HealthFormCatalogProviding
@@ -81,6 +85,7 @@ final class FormTemplatesViewModel {
             offered = HealthFormTemplateRules.offeredQuestions(in: loadedCatalog, for: professions, template: current)
             enabledKeys = Set(current.questionKeys)
             reviewMonths = current.reviewEveryMonths
+            ownQuestions = current.ownQuestions
             didSave = false
             hasLoaded = true
         } catch {
@@ -98,16 +103,30 @@ final class FormTemplatesViewModel {
         if isOn { enabledKeys.insert(question.key) } else { enabledKeys.remove(question.key) }
     }
 
-    /// The questions that are on, among the ones this version of the app knows.
+    /// Adds her question, or puts the edited one in its place.
+    func saveOwn(_ question: HealthOwnQuestion) {
+        if let index = ownQuestions.firstIndex(where: { $0.key == question.key }) {
+            ownQuestions[index] = question
+        } else {
+            ownQuestions.append(question)
+        }
+    }
+
+    func deleteOwn(_ key: String) {
+        ownQuestions.removeAll { $0.key == key }
+    }
+
+    /// The questions that are on, among the ones this version of the app knows, and hers.
     private var enabledKnownCount: Int {
-        offered.filter { enabledKeys.contains($0.key) }.count
+        offered.filter { enabledKeys.contains($0.key) }.count + ownQuestions.count
     }
 
     /// What saving would store, or nil before the screen has loaded.
     private var edited: HealthFormTemplate? {
         guard let catalog, let template else { return nil }
         return HealthFormTemplateRules.edited(
-            template, enabling: enabledKeys, reviewEveryMonths: reviewMonths, in: catalog, now: now()
+            template, enabling: enabledKeys, reviewEveryMonths: reviewMonths, ownQuestions: ownQuestions,
+            in: catalog, now: now()
         )
     }
 
@@ -141,6 +160,7 @@ final class FormTemplatesViewModel {
             template = edited
             enabledKeys = Set(edited.questionKeys)
             reviewMonths = edited.reviewEveryMonths
+            ownQuestions = edited.ownQuestions
             didSave = true
             // The button turns into "Saved" in place; VoiceOver hears it too (C41).
             toasts?.announce(HealthToast.questionsSaved.text, haptic: true)

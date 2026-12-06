@@ -31,7 +31,7 @@ struct FormsHostPresenter: ViewModifier {
                     templates: route.templates, start: route.start, needsPro: !host.access.canCreate, onUse: host.use
                 )
             }
-            .belloSheet(isPresented: $host.importsOwnForm) { FormImportPlaceholderSheet() }
+            .belloSheet(isPresented: $host.importsOwnForm) { FormImportView(onSaved: host.imported) }
             .belloSheet(item: $host.sending) { route in
                 FormSendSheet(
                     clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose

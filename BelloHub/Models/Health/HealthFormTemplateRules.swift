@@ -58,13 +58,15 @@ enum HealthFormTemplateRules {
 
     // MARK: - Versions
 
-    /// The template after an edit. Changing which questions are on creates the **next version** (the old one stays,
-    /// because forms signed on it refer to it); changing only "ask again every" updates the current version, which
-    /// the clients' answers do not depend on. The same set of questions and the same months returns `current`.
+    /// The template after an edit. Changing which questions are on, or her own questions (12.2), creates the **next
+    /// version** (the old one stays, because forms signed on it refer to it); changing only "ask again every" updates
+    /// the current version, which the clients' answers do not depend on. The same questions and the same months
+    /// return `current`. `ownQuestions` nil keeps hers as they are.
     static func edited(
         _ current: HealthFormTemplate,
         enabling keys: Set<String>,
         reviewEveryMonths: Int,
+        ownQuestions: [HealthOwnQuestion]? = nil,
         in catalog: HealthFormCatalog,
         now: Date
     ) -> HealthFormTemplate {
@@ -73,8 +75,9 @@ enum HealthFormTemplateRules {
         let preserved = current.questionKeys.filter { !known.contains($0) }
         let newKeys = chosen + preserved
         let months = reviewOptions.contains(reviewEveryMonths) ? reviewEveryMonths : current.reviewEveryMonths
+        let own = cleaned(ownQuestions ?? current.ownQuestions)
 
-        if Set(newKeys) == Set(current.questionKeys) {
+        if Set(newKeys) == Set(current.questionKeys), own == current.ownQuestions {
             guard months != current.reviewEveryMonths else { return current }
             var updated = current
             updated.reviewEveryMonths = months
@@ -82,7 +85,23 @@ enum HealthFormTemplateRules {
             return updated
         }
         return HealthFormTemplate(version: current.version + 1, questionKeys: newKeys,
-                                  reviewEveryMonths: months, createdAt: now)
+                                  reviewEveryMonths: months, createdAt: now, ownQuestions: own)
+    }
+
+    /// Her own questions as they are kept: the words trimmed, an empty question dropped, a choices question with
+    /// fewer than two choices asked as text, and the same key only once.
+    static func cleaned(_ own: [HealthOwnQuestion]) -> [HealthOwnQuestion] {
+        var seen = Set<String>()
+        return own.compactMap { question in
+            let prompt = question.prompt.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !prompt.isEmpty, seen.insert(question.key).inserted else { return nil }
+            let options = question.options.compactMap { option -> HealthOption? in
+                let name = option.name.trimmingCharacters(in: .whitespacesAndNewlines)
+                return name.isEmpty ? nil : HealthOption(key: option.key, name: name)
+            }
+            let kind: HealthQuestionKind = question.kind == .choices && options.count < 2 ? .text : question.kind
+            return HealthOwnQuestion(key: question.key, prompt: prompt, kind: kind, options: options)
+        }
     }
 
     /// Whether a repository may store `incoming` when a version with the same number is already stored. A stored
@@ -90,7 +109,7 @@ enum HealthFormTemplateRules {
     /// `FormTemplateRepository` ask this, so the rule has one owner.
     static func accepts(_ incoming: HealthFormTemplate, over existing: HealthFormTemplate?) -> Bool {
         guard let existing else { return true }
-        return existing.questionKeys == incoming.questionKeys
+        return existing.questionKeys == incoming.questionKeys && existing.ownQuestions == incoming.ownQuestions
     }
 
     /// The most recent version.

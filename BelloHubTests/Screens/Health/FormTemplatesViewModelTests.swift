@@ -163,4 +163,27 @@ struct FormTemplatesViewModelTests {
         #expect(rig.model.offered.map(\.key) == ["allergies", "medication", "scalp", "notes"])
         #expect(rig.model.enabledKeys == ["allergies", "medication", "scalp", "notes"])
     }
+
+    // MARK: - Her own questions (12.2)
+
+    @Test("Adding her own question makes the next version; editing it in place and removing it are changes too")
+    func ownQuestion() async throws {
+        let rig = try await makeRig()
+        await rig.model.load()
+        let keloids = HealthOwnQuestion(prompt: "Have you had keloids?", kind: .yesNo)
+
+        rig.model.saveOwn(keloids)
+        #expect(rig.model.hasChanges && rig.model.canSave)
+        await rig.model.saveAsync()
+        #expect(rig.model.currentVersion == 2 && rig.model.ownQuestions == [keloids])
+        let stored = try await rig.repository.healthFormTemplates()
+        #expect(stored.last?.ownQuestions == [keloids] && stored.first?.ownQuestions.isEmpty == true)
+
+        var reworded = keloids
+        reworded.prompt = "Do you get keloids?"
+        rig.model.saveOwn(reworded)
+        #expect(rig.model.ownQuestions.map(\.prompt) == ["Do you get keloids?"] && rig.model.hasChanges)
+        rig.model.deleteOwn(keloids.key)
+        #expect(rig.model.ownQuestions.isEmpty && rig.model.hasChanges)
+    }
 }

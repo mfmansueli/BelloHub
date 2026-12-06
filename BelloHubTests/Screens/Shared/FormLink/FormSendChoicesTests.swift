@@ -52,7 +52,7 @@ struct FormSendChoicesTests {
         #expect(recents.map(\.clientID) == Array(ids.prefix(5)))
     }
 
-    @Test("Recently sent: the forms sent most recently first, at most three, the health form included; the rest after")
+    @Test("Recently sent: the most recent first, at most three, the health form included; the rest in order")
     func recent() {
         let forms = (1...5).map { form($0, title: "F\($0)") }
         let day: TimeInterval = 86_400

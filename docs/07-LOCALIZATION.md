@@ -1160,6 +1160,24 @@ master first; the translator sets each localization.
   wax*); en-GB *make-up*, *trainers*. The form templates and the profession catalog have their own en-GB files, written
   by hand.
 
+**LANG-51, F4 (copywriter, 2026-12-06): Documents, files and the patch test.** English master; the translator sets the
+other localizations.
+
+- **A patch test is checked**, never *read* (a dermatology word): *Check later* (the first choice of the result and the
+  amber chip), *Ready to check on {date}*, the push *Patch test ready to check* / *Open Bello Hub to note what you saw.*
+  (the event only). The line under the result names when the test is ready, never when the reminder rings: quiet hours
+  can move the reminder and notifications can be off. pt-BR may keep the canvas *Ver depois*; no language uses its
+  check-in word for it.
+- **Files the client brings** have the chips *Test results*, *Doctor's report*, *Prescription*, then her professions'
+  suggestions, then *Other* (pt-BR canvas *Exame, Laudo, Receita, Outro*); a chip with the same words as another shows
+  once. The heading is *What it is*, like the consent's *What it is about*.
+- **The three tiles** sit under *The paper or file* (the Signed paper and File sheets share it); *Scan / With the camera*,
+  *Photo / From your library*, *File / From Files*, the app's name as iOS writes it in each language (like *Photos*,
+  §4.11). The picker opens Files, not WhatsApp, so no tile names WhatsApp; the File sheet's line says where the file
+  comes from (*A paper the client brought or a file they sent you.*), and a market may name WhatsApp there.
+- **The Add sheet's two parts** say where each is done: *On the client's phone* / *On your iPhone*.
+- **History** says *Sent by the client* (the words of a health form the client sent), with the count of photos and files.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
