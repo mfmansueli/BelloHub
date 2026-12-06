@@ -57,6 +57,13 @@ struct FormImportHealthReviewView: View {
                         Text("formImport.health.unmatch")
                     }
                 }
+                // The swipe's twin for VoiceOver, Switch Control and anyone who does not swipe.
+                .accessibilityAction(named: Text("formImport.health.unmatch")) { viewModel.unmatch(match.key) }
+                .contextMenu {
+                    Button(role: .destructive) { viewModel.unmatch(match.key) } label: {
+                        Text("formImport.health.unmatch")
+                    }
+                }
             }
         } header: {
             Text("formImport.health.matches")

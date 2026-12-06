@@ -38,6 +38,7 @@ struct FormImportReviewView: View {
                     FormImportQuestionRow(
                         question: item.question, identifier: "formImport.review.question.\(index + 1)"
                     ) { editing = item.question }
+                    .reorderActions(index: index, count: viewModel.questions.count, move: viewModel.move)
                 }
                 .onDelete { offsets in
                     offsets.map { viewModel.questions[$0].id }.forEach(viewModel.delete)
