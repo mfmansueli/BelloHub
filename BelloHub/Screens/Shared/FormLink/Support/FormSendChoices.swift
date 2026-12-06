@@ -9,11 +9,15 @@ import Foundation
 enum FormSendChoices {
     /// The form she just made first, then the health form (when she has one published), then her own forms in the
     /// library's order. A form with no questions cannot be sent and an archived one is not offered.
-    /// `lastSent` (`lastSent(_:)`) marks when each was last sent, for "Recently sent".
+    /// `lastSent` (`lastSent(_:)`) marks when each was last sent, for "Recently sent". "Ask for a signature" lists only
+    /// her consents with words (D188 G), never the health form or a form of questions.
     static func make(
         health: HealthFormTemplate?, forms: [CustomForm], access: FormsAccess, newFormID: UUID? = nil,
-        lastSent: [String: Date] = [:]
+        lastSent: [String: Date] = [:], purpose: FormSendPurpose = .forms
     ) -> [FormSendChoice] {
+        if purpose == .signature {
+            return order(consents(forms, access: access, newFormID: newFormID, lastSent: lastSent))
+        }
         var choices: [FormSendChoice] = []
         if let health {
             let target = FormLinkTarget.health(version: health.version)
@@ -22,7 +26,7 @@ enum FormSendChoices {
                 lastSentAt: lastSent[FormSendChoice.id(of: target)]
             ))
         }
-        for form in forms where !form.questions.isEmpty && !form.isArchived {
+        for form in forms where form.kind == .questions && !form.questions.isEmpty && !form.isArchived {
             let target = FormLinkTarget(form)
             choices.append(FormSendChoice(
                 target: target, title: form.title, questionCount: form.questions.count,
@@ -30,7 +34,27 @@ enum FormSendChoices {
                 lastSentAt: lastSent[FormSendChoice.id(of: target)]
             ))
         }
-        return choices.filter(\.isNew) + choices.filter { !$0.isNew }
+        return order(choices)
+    }
+
+    /// Her consents she can ask a client to sign: with words, not archived.
+    private static func consents(
+        _ forms: [CustomForm], access: FormsAccess, newFormID: UUID?, lastSent: [String: Date]
+    ) -> [FormSendChoice] {
+        forms.filter { $0.kind == .consent && FormLinkRules.canPublish($0) && !$0.isArchived }.map { form in
+            let target = FormLinkTarget(form)
+            return FormSendChoice(
+                target: target, title: form.title, questionCount: 0,
+                needsPro: FormLinkRules.needsPro(target, access: access), isNew: form.formID == newFormID,
+                lastSentAt: lastSent[FormSendChoice.id(of: target)], isConsent: true,
+                asksSelfie: form.consent?.asksSelfie == true
+            )
+        }
+    }
+
+    /// The one she just made first.
+    private static func order(_ choices: [FormSendChoice]) -> [FormSendChoice] {
+        choices.filter(\.isNew) + choices.filter { !$0.isNew }
     }
 
     // MARK: - Recently sent (D188, A4)

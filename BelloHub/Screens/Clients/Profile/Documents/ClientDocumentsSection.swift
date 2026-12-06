@@ -229,7 +229,10 @@ struct ClientDocumentsSection: View {
         case .link(let link): actions.openLink(link.id)
         case .healthForm(let form): actions.openForm(form.id)
         case .answer(let answer): actions.openAnswer(answer.id)
-        case .consent(let consent): health.open(consent)
+        case .consent(let consent):
+            if consent.source == .link, let openCopy = actions.openConsentCopy { openCopy(consent.id) } else {
+                health.open(consent)
+            }
         case .patchTest(let test): health.open(test)
         case .file(let file): health.open(file)
         }

@@ -32,6 +32,9 @@ struct PreVisitReader {
         input.service = visit.appointment.serviceID.flatMap { id in services.first { $0.id == id } }
         input.forms = try await repository.healthForms(for: clientID)
         input.consents = try await repository.consents(for: clientID)
+        input.consentLinksWaiting = FormLinkRules.consentLinksWaiting(
+            for: clientID, among: (try? await repository.formLinks()) ?? [], now: now
+        )
         input.patchTests = try await repository.patchTests(for: clientID)
         input.plans = try await repository.sessionPlans(for: clientID)
         input.appointments = try await repository.appointments(for: clientID)

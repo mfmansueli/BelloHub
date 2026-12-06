@@ -16,25 +16,36 @@ enum FormLinkMessage {
         let formTitle: String
         let isHealth: Bool
         let link: URL
+        /// A consent to sign (D188 G), not a form to answer.
+        var isConsent = false
     }
 
     static func message(_ input: Input, localization: AppLocalization) -> ClientLinkMessage {
         ClientLinkMessage(
             sentence: sentence(
                 clientName: input.clientName, professionalName: input.professionalName, formTitle: input.formTitle,
-                isHealth: input.isHealth, localization: localization
+                isHealth: input.isHealth, isConsent: input.isConsent, localization: localization
             ), url: input.link
         )
     }
 
     /// The words alone, for the preview before the link exists.
     static func sentence(
-        clientName: String, professionalName: String, formTitle: String, isHealth: Bool,
+        clientName: String, professionalName: String, formTitle: String, isHealth: Bool, isConsent: Bool = false,
         localization: AppLocalization
     ) -> String {
         let isolate = { (text: String) in localization.isRightToLeft ? BidiIsolate.wrap(text) : text }
         let client = isolate(first(clientName))
         let sender = isolate(first(professionalName))
+        if isConsent {
+            return LocalizedStringResource(
+                "formLink.message.consent",
+                defaultValue: """
+                Hi \(client)! This is \(sender), with “\(isolate(formTitle))” for you to read and sign. It opens \
+                in your browser, with nothing to install, and only I can see your signature:
+                """
+            ).resolved(in: localization.locale)
+        }
         let sentence = isHealth
             ? LocalizedStringResource(
                 "formLink.message.health",

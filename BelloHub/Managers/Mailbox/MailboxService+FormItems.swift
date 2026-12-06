@@ -8,17 +8,17 @@ import UniformTypeIdentifiers
 
 /// The photos and files a client sent with one of her forms (D188 C5), one sealed envelope each. Each lands where it
 /// belongs, marked "from the client": a photo in the client's photos, with the purpose the request gave (in the visit
-/// the link was sent for, once links carry one; until then in "Photos without a visit", which she already organizes),
+/// the link was sent for when that visit has its record; otherwise in "Photos without a visit", which she organizes),
 /// and a file in Documents → To see. The link names the client, only on this iPhone (SEC-03: the link inside the
 /// envelope must be the one the server bound the item to). Nothing rings: the answer that follows them does, with its
 /// generic text. Filing is idempotent by item (`MailboxItemUUID`), so a lost acknowledgement never keeps one twice.
 extension MailboxService {
-    /// The D188 kinds. The signed consent belongs to the consent package (F6): until it lands the item stays on the
-    /// server, unacknowledged, and is read again at the next sync; nothing is lost (its 30 days still run).
+    /// The D188 kinds: a photo, a file, or a consent signed by link (F6, `MailboxService+Consents`).
     func processRequestItem(_ plaintext: Data, kind: MailboxKind, item: MailboxItem) async {
         switch kind {
         case .formPhoto: await processFormItem(plaintext, item: item, isPhoto: true)
         case .formFile: await processFormItem(plaintext, item: item, isPhoto: false)
+        case .consentSignature: await processConsentSignature(plaintext, item: item)
         default: return
         }
     }
@@ -38,7 +38,7 @@ extension MailboxService {
         let sentAt = payload.submittedAt ?? item.createdAt
         do {
             if isPhoto {
-                try await fileClientPhoto(payload, id: id, clientID: link.clientID, sentAt: sentAt, in: repository)
+                try await fileClientPhoto(payload, id: id, link: link, sentAt: sentAt, in: repository)
             } else {
                 try await fileClientFile(payload, id: id, clientID: link.clientID, sentAt: sentAt, in: repository)
             }
@@ -56,12 +56,14 @@ extension MailboxService {
 
     /// Through the same pipeline as a photo she takes (no more than 2048 px, re-encoded, no metadata), sealed.
     private func fileClientPhoto(
-        _ payload: FormItemPayload, id: UUID, clientID: UUID, sentAt: Date, in repository: any ClientRecordRepository
+        _ payload: FormItemPayload, id: UUID, link: FormLink, sentAt: Date, in repository: any ClientRecordRepository
     ) async throws {
+        let clientID = link.clientID
+        let recordID = try await link.visit?.recordID(among: repository.records(for: clientID))
         guard try await !repository.photos(for: clientID).contains(where: { $0.id == id }) else { return }
         let data = try await formItemPhotos.process(payload.data)
         let photo = Photo(
-            id: id, clientID: clientID, recordID: nil, takenAt: sentAt, kind: payload.purpose ?? .before,
+            id: id, clientID: clientID, recordID: recordID, takenAt: sentAt, kind: payload.purpose ?? .before,
             visibility: .professionalOnly, captureSettings: nil, fromClient: true
         )
         try await repository.save(photo, data: data)

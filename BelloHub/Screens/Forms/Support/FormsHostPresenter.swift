@@ -31,12 +31,19 @@ struct FormsHostPresenter: ViewModifier {
                     templates: route.templates, start: route.start, needsPro: !host.access.canCreate, onUse: host.use
                 )
             }
-            .belloSheet(isPresented: $host.importsOwnForm) { FormImportView(onSaved: host.imported) }
+            .belloSheet(isPresented: $host.importsOwnForm, onDismiss: host.importDismissed) {
+                FormImportView(onSaved: host.imported, onConsent: host.makeConsent)
+            }
             .belloSheet(item: $host.sending) { route in
                 FormSendSheet(
-                    clientID: route.clientID, linkID: route.linkID, formID: route.formID
+                    clientID: route.clientID, linkID: route.linkID, formID: route.formID, purpose: route.purpose
                 ) { name, start, onSaved in
                     FormSendNewFormView(clientName: name, start: start, onSaved: onSaved)
+                }
+            }
+            .belloSheet(item: $host.consent, onDismiss: host.consentDismissed) { route in
+                ConsentEditorSheet(form: route.form, imported: route.imported) { saved in
+                    host.consentSaved(saved, in: route)
                 }
             }
             .belloSheet(item: $host.tested) { form in FormTestView(form: form) }

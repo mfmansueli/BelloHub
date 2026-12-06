@@ -27,7 +27,9 @@ struct FormSendNewFormView: View {
 
     var body: some View {
         // The builder takes the chooser's place, so its X closes back to the send.
-        if let draft {
+        if start == .consent {
+            ConsentEditorSheet(onSaved: onSaved)
+        } else if let draft {
             NavigationStack {
                 FormBuilderView(draft: draft, returnsTo: clientName, onSaved: onSaved)
             }

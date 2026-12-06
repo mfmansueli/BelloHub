@@ -27,6 +27,7 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var offers: [WaitlistOffer] = []
     /// What each form link published, by link id (nil for the health form), so a test can check no values left.
     private(set) var publishedForms: [String: PublicForm?] = [:]
+    private(set) var publishedVisits: [String: FormLinkVisit?] = [:]
     /// The clock a new form link's expiry counts from, so a suite on its own fixed time gets an open link.
     private(set) var formLinkNow = TestClock.now
     /// The sealed mailbox: what `mailboxItems` lists, and the envelopes kept "in Storage" for `mailboxItem(id:)`.
@@ -360,16 +361,16 @@ extension FakeInboxRepository {
 }
 
 extension FakeInboxRepository {
-    func setFormLinkNow(_ now: Date) {
-        formLinkNow = now
-    }
+    func setFormLinkNow(_ now: Date) { formLinkNow = now }
 
     /// `https://bellohub.app/f/Form<linkId>…`, valid 30 days; a write failure makes it fail like the server.
-    func createFormLink(linkId: String, form: PublicForm?) async throws -> FormLinkAddress {
-        let target = form.map { "\($0.formID.uuidString.lowercased())v\($0.version)" } ?? "health"
-        try write("createFormLink:\(linkId):\(target)")
+    func createFormLink(
+        linkId: String, content: FormLinkContent, visit: FormLinkVisit?
+    ) async throws -> FormLinkAddress {
+        try write("createFormLink:\(linkId):\(Self.target(of: content))")
         await formLinkGate?.wait()
-        publishedForms[linkId] = form
+        publishedForms[linkId] = content.form
+        publishedVisits[linkId] = visit
         let token = String(("Form" + linkId.filter { $0.isLetter || $0.isNumber } + String(repeating: "0", count: 22))
             .prefix(22))
         let url = URL(string: "https://bellohub.app/f/\(token)") ?? URL(filePath: "/")
@@ -384,11 +385,7 @@ extension FakeInboxRepository {
 // MARK: - Holding an answer
 
 extension FakeInboxRepository {
-    func holdBookingsRead(at gate: Gate?) {
-        bookingsGate = gate
-    }
+    func holdBookingsRead(at gate: Gate?) { bookingsGate = gate }
 
-    func holdFormLinks(at gate: Gate?) {
-        formLinkGate = gate
-    }
+    func holdFormLinks(at gate: Gate?) { formLinkGate = gate }
 }

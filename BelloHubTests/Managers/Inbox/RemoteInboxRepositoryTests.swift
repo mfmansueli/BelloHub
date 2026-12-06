@@ -234,4 +234,34 @@ struct RemoteInboxRepositoryTests {
         #expect(calls.first?.object["by"] as? String == "client")
         #expect(calls.last?.object["by"] == nil)
     }
+
+    @Test("A consent link with its visit, and a health link with none, match the server's schema (D188 G, H2.2)")
+    func formLinkWithConsentAndVisit() async throws {
+        let rig = Rig()
+        rig.client.answer(
+            "createFormLink",
+            with: #"{"url":"https://bellohub.app/f/Formabcdefghijklmnopqr","expiresAt":"2027-01-09T12:00:00.000Z"}"#
+        )
+        let consent = try #require(PublicConsent(makeConsentForm()))
+        let visit = FormLinkVisit(appointmentID: makeID(9), startsAt: TestClock.now, timeZoneID: "America/Sao_Paulo")
+        let repository = rig.repository
+        _ = try await repository.createFormLink(
+            linkId: makeID(801).uuidString.lowercased(), content: .consent(consent), visit: visit
+        )
+        _ = try await repository.createFormLink(
+            linkId: makeID(802).uuidString.lowercased(), content: .health, visit: nil
+        )
+        let calls = rig.client.calls
+        #expect(calls.count == 2)
+        for call in calls {
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        }
+        let first = try #require(calls.first?.object)
+        let sentVisit = try #require(first["visit"] as? [String: Any])
+        #expect(sentVisit["timeZone"] as? String == "America/Sao_Paulo" && sentVisit["appointmentID"] == nil)
+        let sentConsent = first["consent"] as? [String: Any]
+        #expect(sentConsent?["textHash"] as? String == consent.textHash && first["form"] == nil)
+        let second = try #require(calls.last?.object)
+        #expect(second["visit"] == nil && second["form"] == nil && second["consent"] == nil)
+    }
 }

@@ -118,7 +118,7 @@ struct FormsLibraryContentView: View {
         }
     }
 
-    /// With no form of hers, the health form stands alone under its own name.
+    /// With no form of hers, the health form stands alone under its own name, with New consent under it.
     private var healthForm: some View {
         SettingsSection(title: "forms.section.health") {
             ListCard {
@@ -126,6 +126,7 @@ struct FormsLibraryContentView: View {
                 if viewModel.archivedCount > 0 {
                     FormsArchivedRow(count: viewModel.archivedCount) { viewModel.host.route = .archived }
                 }
+                FormsNewConsentRow(action: viewModel.host.createConsent)
             }
             .environment(\.isOnMist, false)
         }

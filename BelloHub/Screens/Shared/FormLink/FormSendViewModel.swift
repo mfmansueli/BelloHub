@@ -73,6 +73,12 @@ final class FormSendViewModel {
     var answer: FormLinkAnswer?
     /// "Link copied", for the toast and VoiceOver.
     var copiedAt: Date?
+    /// A form to answer, or a consent to sign ("Ask for a signature", D188 G).
+    let purpose: FormSendPurpose
+    /// The client's visits still to come (D188, H2.2), soonest first.
+    var visits: [Appointment] = []
+    /// The visit the link goes to; nil for none. Starts on the next one.
+    var visitID: UUID?
 
     /// The form she tapped that needs Pro: chosen for her when Pro comes back (12E).
     private var wantedID: String?
@@ -81,7 +87,7 @@ final class FormSendViewModel {
     let links: FormLinkService
     /// Opens the client's chat with the link, or the share sheet (D179); how it left is kept on the link.
     let sender: ClientSendViewModel
-    private let vault: VaultService
+    let vault: VaultService
     private let forms: (any FormVersionProviding)?
     let clipboard: any ClipboardWriting
     private let professions: [ProfessionID]
@@ -91,17 +97,28 @@ final class FormSendViewModel {
     let messageLocalization: AppLocalization
     let now: @Sendable () -> Date
     private let clientReader: @MainActor (VaultService, UUID) async throws -> Client?
+    let visitsReader: @MainActor (VaultService, UUID) async throws -> [Appointment]
+    /// Her time zone: every time in the agenda is hers.
+    let timeZoneID: String
 
     init(
         clientID: UUID?, linkID: UUID? = nil, formID: UUID? = nil, links: FormLinkService, vault: VaultService,
         forms: (any FormVersionProviding)?, profile: ProfessionalProfile? = nil,
         locale: Locale = InterfaceLocale.current, clipboard: any ClipboardWriting = SystemClipboard(),
         sender: ClientSendViewModel? = nil, now: @escaping @Sendable () -> Date = { Date() },
+        purpose: FormSendPurpose = .forms,
         clientReader: @escaping @MainActor (VaultService, UUID) async throws -> Client? = { vault, id in
             guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
             return try await repository.client(id: id)
+        },
+        visitsReader: @escaping @MainActor (VaultService, UUID) async throws -> [Appointment] = { vault, id in
+            guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
+            return try await repository.appointments(for: id)
         }
     ) {
+        self.purpose = purpose
+        self.visitsReader = visitsReader
+        timeZoneID = profile?.timeZoneID ?? TimeZone.current.identifier
         self.clientID = clientID
         self.links = links
         self.vault = vault
@@ -127,45 +144,9 @@ final class FormSendViewModel {
         choices.first { $0.id == selectedID }
     }
 
-    /// The link on the status, as the service has it now (shared, answered).
-    var link: FormLink? {
-        guard case .link(let id) = phase else { return nil }
-        return links.link(id: id)
-    }
-
-    var linkState: FormLinkState? {
-        link.map(links.state(of:))
-    }
-    var steps: [FormLinkStep] {
-        link.map { FormLinkStep.steps(for: $0, now: now()) } ?? []
-    }
-
     /// Her plan lets her make new forms and send them (D121).
     var canCreateForms: Bool {
         forms?.currentAccess.canCreate ?? false
-    }
-
-    /// "Create link" does something: a form is chosen and nothing she must fix first is in the way.
-    var canCreateLink: Bool {
-        guard selected != nil, client != nil else { return false }
-        switch problem {
-        case .pageNotOnline, .noHealthForm: return false
-        case .offline, .other, nil: return true
-        }
-    }
-
-    /// Said only when her forms were read: otherwise the form may well be there.
-    var isFormNotOffered: Bool { unofferedID != nil && !formsFailed }
-
-    /// The request to turn it off waits because the iPhone cannot reach the server.
-    var isOffline: Bool { links.isOffline }
-
-    var currentDate: Date { now() }
-
-    /// Whether this client already has an open link of the chosen form (the picker marks them).
-    func hasOpenLink(_ clientID: UUID) -> Bool {
-        guard let target = selected?.target else { return false }
-        return links.openLink(for: clientID, target: target) != nil
     }
 
     // MARK: - Loading
@@ -197,6 +178,7 @@ final class FormSendViewModel {
             phase = .failed
             return
         }
+        await loadVisits(of: clientID)
         if phase == .loading { phase = .choosing }
         if case .link = phase { await loadAddressAsync() }
     }
@@ -241,6 +223,9 @@ final class FormSendViewModel {
         client = picked
         problem = nil
         phase = .choosing
+        visits = []
+        visitID = nil
+        Task { await loadVisits(of: picked.id) }
         guard let target = selected?.target, let open = links.openLink(for: picked.id, target: target) else { return }
         show(open, reused: true)
     }
@@ -296,7 +281,7 @@ final class FormSendViewModel {
         defer { isWorking = false }
         let wasOpen = await links.hasOpenLink(for: clientID, target: choice.target)
         do {
-            let made = try await links.create(for: clientID, target: choice.target)
+            let made = try await links.create(for: clientID, target: choice.target, visit: chosenVisit)
             problem = nil
             show(made, reused: wasOpen)
             await loadAddressAsync()
@@ -340,7 +325,7 @@ final class FormSendViewModel {
         choices = FormSendChoices.make(
             health: health, forms: forms?.forms ?? [],
             access: forms?.currentAccess ?? FormsAccess(hasPro: false), newFormID: newFormID,
-            lastSent: FormSendChoices.lastSent(links.links)
+            lastSent: FormSendChoices.lastSent(links.links), purpose: purpose
         )
         let wanted = preferredID ?? unofferedID
         selectedID = FormSendChoices.preselected(in: choices, preferredID: wanted)?.id

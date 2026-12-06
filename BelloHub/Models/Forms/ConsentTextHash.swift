@@ -26,6 +26,14 @@ enum ConsentTextHash {
         SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
     }
 
+    /// The short "text code" her copy prints (12.4): the hash's first eight digits, upper case, in two groups of four
+    /// ("3F9A 21C7"), enough to tell versions apart at a glance; the full hash is in the record.
+    static func code(of hash: String) -> String {
+        let head = String(hash.prefix(8)).uppercased()
+        guard head.count == 8 else { return head }
+        return head.prefix(4) + " " + head.suffix(4)
+    }
+
     /// A 64-digit lowercase hex string, the only shape a hash takes on the wire.
     static func isWellFormed(_ hash: String) -> Bool {
         hash.count == 64 && hash.allSatisfy { ("0"..."9").contains($0) || ("a"..."f").contains($0) }
