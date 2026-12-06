@@ -47,7 +47,8 @@ struct RecordExportContent: Equatable, Sendable {
     let options: ExportOptions
     let clientName: String
     let health: Health?
-    /// Kind and date only: the signature image and the typed signature never leave the vault in an export.
+    /// Kind and date; the photo of a signed paper never leaves the vault in an export (D55). A consent signed by link
+    /// keeps who signed, the drawn signature and the selfie (D188, D191): they are the client's own proof.
     let consents: [ConsentRecord]
     let treatments: [Treatment]
     let incidents: [Incident]
@@ -60,4 +61,6 @@ struct RecordExportContent: Equatable, Sendable {
     var patchTests: [PatchTest] = []
     /// Her treatment plans, the most recently started first: with the treatments.
     var plans: [Plan] = []
+    /// The client's files (D188 H2.5), newest first: with the consents (her documents).
+    var files: [ClientFile] = []
 }

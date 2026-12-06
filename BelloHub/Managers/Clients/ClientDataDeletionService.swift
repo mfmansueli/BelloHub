@@ -61,6 +61,8 @@ final class ClientDataDeletionService {
         try await repository.deleteClient(id: clientID)
         clientDeleted?()
         for linkID in linkIDs { queue.enqueue(.cancelFormLink(linkId: linkID)) }
+        // D188: and the server deletes the links with the photos, files and answers they brought.
+        for action in ClientServerDeletionPlan.linkActions(formLinkIDs: linkIDs) { queue.enqueue(action) }
         return ClientServerDeletionPlan.actions(phone: client?.phoneE164, bookingIDs: bookingIDs).map { action in
             queue.enqueue(action).id
         }

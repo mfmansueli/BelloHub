@@ -118,6 +118,7 @@ enum NotificationRoute: Equatable, Sendable {
         case .checkInReminder: return checkIn(clientID: id, noteID: noteID)
         case .followUpsDue: return .followUps(.returns)
         case .messagesToSend: return .alerts
+        case .patchTestCheck: return checkIn(clientID: id, noteID: nil)
         }
     }
 

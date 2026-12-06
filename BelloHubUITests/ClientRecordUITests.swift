@@ -86,8 +86,8 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15))
         app.typeIntoField("Calming serum", identifier: "patch.productField")
         app.dismissKeyboard()
-        // The result is the shared segmented choice (SEG-1): option 1 is "Mild reaction" in every language.
-        app.chooseSegment("patch.resultPicker", index: 1)
+        // The result is the shared segmented choice (SEG-1): "See later" first (D188), so option 2 is "Mild reaction".
+        app.chooseSegment("patch.resultPicker", index: 2)
         app.tapButton("patch.saveButton")
         XCTAssertTrue(app.element("patch.saveButton").waitToVanish(timeout: 10))
         let saved = app.element(withPrefix: "clientRecord.documents.patchTest.")

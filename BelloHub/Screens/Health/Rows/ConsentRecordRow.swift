@@ -18,7 +18,8 @@ struct ConsentRecordRow: View {
     var body: some View {
         Button(action: action) {
             ListRowContent(title: Text(verbatim: title), titleWords: title, accessories: [.chevron]) {
-                IconTile(icon: .checkCircle, area: .forms)
+                // D188 H3: a paper health form is a health form (the clipboard); every other paper is a consent.
+                IconTile(icon: record.kind == .healthForm ? .clipboard : .signature, area: .forms)
             } details: {
                 Text(spoken: detail, locale: locale)
                 if !extras.isEmpty {

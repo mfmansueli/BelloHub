@@ -10,10 +10,13 @@ import Foundation
 struct FormLinkMemory: Sendable {
     var linksByID: [UUID: FormLink] = [:]
     var responsesByID: [UUID: FormResponse] = [:]
+    /// The client's files (D188): most arrive through a link, so they live with the links' tables.
+    var filesByID: [UUID: ClientFile] = [:]
 
     mutating func removeClient(_ clientID: UUID) {
         linksByID = linksByID.filter { $0.value.clientID != clientID }
         responsesByID = responsesByID.filter { $0.value.clientID != clientID }
+        filesByID = filesByID.filter { $0.value.clientID != clientID }
     }
 
     mutating func moveClient(from mergedID: UUID, to keptID: UUID) {
@@ -21,6 +24,7 @@ struct FormLinkMemory: Sendable {
         for (id, response) in responsesByID where response.clientID == mergedID {
             responsesByID[id]?.clientID = keptID
         }
+        for (id, file) in filesByID where file.clientID == mergedID { filesByID[id]?.clientID = keptID }
     }
 }
 

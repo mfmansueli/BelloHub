@@ -26,6 +26,10 @@ enum RecordTimelineBuilder {
         var changes: [RecordChange] = []
         /// The client's, for the title of a change.
         var firstName = ""
+        /// D188 H6: what the client sent through form links, one line a day.
+        var clientSent: [ClientSentLine] = []
+        /// D188 H6: consents she signed by link.
+        var signedConsents: [ConsentRecord] = []
     }
 
     static func items(_ input: Input) -> [RecordTimelineItem] {
@@ -55,6 +59,10 @@ enum RecordTimelineBuilder {
             RecordTimelineItem(content: .formAnswer($0), isNew: input.newAnswerIDs.contains($0.id), date: $0.at)
         }
         items += input.links.map { RecordTimelineItem(content: .formLink($0), isNew: false, date: $0.at) }
+        items += input.clientSent.map { RecordTimelineItem(content: .clientSent($0), isNew: false, date: $0.at) }
+        items += input.signedConsents.map {
+            RecordTimelineItem(content: .consentSigned($0), isNew: false, date: $0.effectiveDate)
+        }
         // Her own doing, so a change is never new.
         items += input.changes.map {
             RecordTimelineItem(content: .change($0, firstName: input.firstName), isNew: false, date: $0.to.date)

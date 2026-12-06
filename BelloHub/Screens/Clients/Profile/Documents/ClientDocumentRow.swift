@@ -5,7 +5,8 @@
 
 import SwiftUI
 
-/// One document of the client (D1): what it is, when, and its state as a chip under it (ROW-1).
+/// One document of the client (D1): its kind's icon (D188 H3), what it is, when, and its state as a chip under it
+/// (ROW-1).
 struct ClientDocumentRow: View {
     let document: ClientDocument
     let formatters: Formatters
@@ -24,6 +25,8 @@ struct ClientDocumentRow: View {
         case .patchTest(let test):
             PatchTestRow(patchTest: test, formatters: formatters, identifier: identifier,
                          action: onOpen)
+        case .file(let file):
+            ClientFileRow(file: file, formatters: formatters, identifier: identifier, action: onOpen)
         }
     }
 
@@ -34,7 +37,7 @@ struct ClientDocumentRow: View {
     private func linkRow(_ link: ClientFormLinkStatus) -> some View {
         let state: LocalizedStringResource = link.isShared ? "clientRecord.link.shared" : "clientRecord.link.created"
         let waiting = LocalizedStringResource("clientRecord.timeline.link.noAnswer").resolved(in: locale)
-        return row(icon: .send, title: Text(verbatim: link.formTitle), words: link.formTitle) {
+        return row(icon: document.kind.icon, title: Text(verbatim: link.formTitle), words: link.formTitle) {
             Text(spoken: "\(state.resolved(in: locale)) · \(waiting)", locale: locale)
         } badges: {
             EmptyView()
@@ -42,7 +45,7 @@ struct ClientDocumentRow: View {
     }
 
     private func formRow(_ form: HealthForm) -> some View {
-        row(icon: .document, title: Text("clientRecord.documents.healthForm")) {
+        row(icon: document.kind.icon, title: Text("clientRecord.documents.healthForm")) {
             Text(spoken: formDetail(form), locale: locale)
         } badges: {
             if isNew { StatusChip(label: "clientRecord.timeline.toSee", style: StatusPalette.pending) }
@@ -57,7 +60,7 @@ struct ClientDocumentRow: View {
 
     private func answerRow(_ answer: ClientFormAnswerLine) -> some View {
         let version = FormLinkWords.version(answer.version, locale: locale)
-        return row(icon: .document, title: Text(verbatim: answer.formTitle), words: answer.formTitle) {
+        return row(icon: document.kind.icon, title: Text(verbatim: answer.formTitle), words: answer.formTitle) {
             Text(spoken: "\(formatters.shortDate(answer.at)) · \(version)", locale: locale)
         } badges: {
             if answer.isReviewed {

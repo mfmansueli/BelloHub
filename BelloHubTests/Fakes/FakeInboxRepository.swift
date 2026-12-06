@@ -306,8 +306,9 @@ actor FakeInboxRepository: InboxRepository {
         mailbox.removeAll { $0.id == id }
     }
 
-    func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
-        try write("deleteClientServerData:\(phone ?? "-"):\(bookingIds.joined(separator: ","))")
+    func deleteClientServerData(phone: String?, bookingIds: [String], formLinkIds: [String]) async throws {
+        let links = formLinkIds.isEmpty ? "" : ":links:\(formLinkIds.joined(separator: ","))"
+        try write("deleteClientServerData:\(phone ?? "-"):\(bookingIds.joined(separator: ","))\(links)")
         bookings.removeAll { bookingIds.contains($0.id) || $0.client.phone == phone }
     }
 

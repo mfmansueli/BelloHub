@@ -48,7 +48,20 @@ enum ClientHistoryRotorEntries {
         case .waitingCheckin(_, let feeling, _, let sentAt):
             return [checkinKind(locale), formatters.recentDate(sentAt, now: now), feeling.title.resolved(in: locale),
                     new]
+        case .healthForm, .formAnswer, .formLink, .clientSent, .consentSigned:
+            return answerParts(item, formatters: formatters, now: now)
+        case .change(let change, let firstName):
+            return [RecordChangeWording.title(change, firstName: firstName, locale: locale), change.name,
+                    formatters.recentDate(change.to.date, now: now)]
+        }
+    }
+
+    /// The lines under Answers: forms, answers, links and what the client sent or signed.
+    private static func answerParts(_ item: RecordTimelineItem, formatters: Formatters, now: Date) -> [String?] {
+        let locale = formatters.locale
+        switch item.content {
         case .healthForm:
+            let new = item.isNew ? LocalizedStringResource("clientRecord.timeline.toSee").resolved(in: locale) : nil
             return [
                 LocalizedStringResource("clientRecord.timeline.kind.healthForm").resolved(in: locale),
                 item.date == .distantPast ? nil : formatters.recentDate(item.date, now: now), new
@@ -61,9 +74,14 @@ enum ClientHistoryRotorEntries {
             let state: LocalizedStringResource = link.isShared
                 ? "clientRecord.link.shared" : "clientRecord.link.created"
             return [link.formTitle, state.resolved(in: locale)]
-        case .change(let change, let firstName):
-            return [RecordChangeWording.title(change, firstName: firstName, locale: locale), change.name,
-                    formatters.recentDate(change.to.date, now: now)]
+        case .clientSent(let line):
+            return [LocalizedStringResource("clientRecord.timeline.clientSent").resolved(in: locale),
+                    formatters.recentDate(line.at, now: now)]
+        case .consentSigned(let consent):
+            return [consent.label ?? consent.kind.title.resolved(in: locale),
+                    LocalizedStringResource("health.consent.status.signed").resolved(in: locale)]
+        default:
+            return []
         }
     }
 

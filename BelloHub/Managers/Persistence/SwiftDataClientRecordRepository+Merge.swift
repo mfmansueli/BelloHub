@@ -34,6 +34,7 @@ extension SwiftDataClientRecordRepository {
         let formResponses = try strictValues(FormResponse.self, owner: mergedID)
         let patchTests = try strictValues(PatchTest.self, owner: mergedID)
         let messageLogs = try strictValues(MessageLog.self, owner: mergedID)
+        let files = try strictValues(ClientFile.self, owner: mergedID)
 
         do {
             try upsert(combined)
@@ -51,6 +52,7 @@ extension SwiftDataClientRecordRepository {
             try reassign(formResponses, to: keptID, owner: \.clientID)
             try reassign(patchTests, to: keptID, owner: \.clientID)
             try reassign(messageLogs, to: keptID, owner: \.clientID)
+            try reassign(files, to: keptID, owner: \.clientID)
             try mergeAvatarPhotos(keeping: keptID, merging: mergedID)
             // The registration ledger is deliberately left alone (D42).
             delete([mergedItem])

@@ -41,6 +41,8 @@ struct AppointmentReadyLine: View {
         case photos
         case check(PreVisitLine)
         case consent(Date)
+        /// D188: a consent waits for the client's signature.
+        case consentWaiting
     }
 
     private var rows: [Row] {
@@ -53,7 +55,11 @@ struct AppointmentReadyLine: View {
                 canSendHealthForm: actions.onSendHealthForm != nil, showsHealthForm: showsHealthForm
             )
             rows += lines.all.map(Row.check)
-            if let signed = checklist.consentSignedAt { rows.append(.consent(signed)) }
+            switch checklist.consentStatus {
+            case .signed(let signed): rows.append(.consent(signed))
+            case .waiting: rows.append(.consentWaiting)
+            case .none: break
+            }
         }
         return rows
     }
@@ -80,6 +86,7 @@ struct AppointmentReadyLine: View {
         switch row {
         case .reminder: .area(.messages)
         case .photos, .consent: .area(.clients)
+        case .consentWaiting: .needed
         case .check(let line): line.tone == .warning ? .needed : .quiet
         }
     }
@@ -100,6 +107,7 @@ struct AppointmentReadyLine: View {
             .accessibilityIdentifier("appointment.photoReminder")
         case .check(let line): check(line)
         case .consent(let signed): consent(signed)
+        case .consentWaiting: consentWaiting
         }
     }
 
@@ -150,6 +158,20 @@ struct AppointmentReadyLine: View {
         Button(action: action) { Text(title) }
             .buttonStyle(.belloLink)
             .accessibilityIdentifier(identifier)
+    }
+
+    /// The consent the client has not signed yet: it opens her Documents, where it waits.
+    private var consentWaiting: some View {
+        Button(action: actions.onOpenHealth) {
+            ListRowContent(title: Text("consent.title.edit"), accessories: [.chevron]) {
+                Text("preVisit.consent.waiting")
+            }
+            .frame(minHeight: Spacing.touchTarget, alignment: .top)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.belloRow)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("preVisit.line.consentWaiting")
     }
 
     private func consent(_ signed: Date) -> some View {
