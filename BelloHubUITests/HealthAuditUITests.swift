@@ -87,8 +87,15 @@ final class HealthAuditUITests: XCTestCase {
             app.dismissKeyboard()
             app.chooseSegment("patch.resultPicker", index: 1) // no reaction
             app.tapButton("patch.saveButton")
+            XCTAssertTrue(app.buttons["patch.saveButton"].waitToVanish(timeout: 15), "\(tag) patch sheet did not save")
             let patch = app.element(withPrefix: "clientRecord.documents.patchTest.")
-            XCTAssertTrue(patch.waitToExist(timeout: 20) || app.scrollUntilExists(patch), "\(tag) patch row")
+            // At AX5 the list keeps only the rows near the screen, and the new row can sit above where the consent
+            // left the list (de and hi, 2026-12-06): look down, then from the top.
+            let found = patch.waitToExist(timeout: 10) || app.scrollUntilExists(patch, limit: 12) || {
+                app.scrollToTop(limit: 12)
+                return app.scrollUntilExists(patch)
+            }()
+            XCTAssertTrue(found, "\(tag) patch row")
             try audit(app, "\(tag) patch log")
             app.terminate()
         }
