@@ -1990,8 +1990,8 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   `doc.text`, consent `signature`, file `paperclip`, patch test `drop`; `ClientDocumentKind`). Kept's title carries
   the History `FilterMenu` (`clientRecord.documents.filter[.<kind>, .all]`) only above five documents of at least two
   kinds, with only the kinds she has (`KeptFilterRules`). One Add (D188 H2.1) in two parts with a `SectionHeader`
-  each (`AddChoiceGroup`, `clientRecord.documents.add.part.<phone, here>`): "On the client's phone", Send a form (and
-  Ask for a signature once F6 wires it); "On your iPhone", Signed paper (`addConsent`), File (`addFile`), Patch test. Health review due is
+  each (`AddChoiceGroup`, `clientRecord.documents.add.part.<phone, here>`): "On the client's phone", Send a form and
+  Ask for a signature (`askSignature`, the send sheet with her consents only; one sent waits under Waiting, F6); "On your iPhone", Signed paper (`addConsent`), File (`addFile`), Patch test. Health review due is
   an amber line at the top; otherwise it follows the list. Export ends it.
 - **Signed paper** (`ConsentRecordSheet`, D188 H2.4): the paper first as three tiles under "The paper or file"
   (`PaperSourcePicker`: Scan, Photo, File, `<prefix>.<scanButton, addPhotoButton, addFileButton>`); after a scan the name is read from the sheet's
@@ -2008,6 +2008,10 @@ Rebuilt by D161 (2026-12-03, `design/prototype/ficha-2026-12`); where each eleme
   corner (`<tile>.fromClient`); History has one "Sent by the client" line a day and "Signed by link" under
   Answers. Before you start reads the consent as signed, waiting ("Waiting for signature", `preVisit.line.consentWaiting`)
   or none (`ConsentStatus`).
+- **Consents by link** (D188 G, D191, F6): Forms ends "Your forms" with New consent (`forms.newConsent`; under the
+  health form while she has no form yet), which opens `ConsentEditorSheet` on her own words; "Use your own form"
+  offers a read paper as a consent too (`FormImportView(onConsent:)`), and the editor opens with its title and words.
+  A consent signed by link is a row of Documents marked Signed that opens `ConsentCopyView` (`consentCopy.<pdf, share>`).
 - **Empty parts** sit on the mist with the floating art, also over a photo cover.
 - **Clients list:** the count and one `FilterMenu` in the list's header (D167), "To see N" its first choice after All
   while anyone has news (footnote under the list when on); the row's word
