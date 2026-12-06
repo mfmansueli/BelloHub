@@ -46,6 +46,19 @@ struct ConsentEditorRulesTests {
         #expect(ConsentEditorRules.issues(ConsentEditorRules.blank(now: formsNow, rule: .off)).contains(.noConsentText))
     }
 
+    @Test("What the import read becomes a consent: lines as read, the file's name as the title, the selfie by rule")
+    func importedRead() {
+        let read = FormReadText(lines: ["Eu autorizo.", "Assinatura"], pageCount: 1, fileName: "Termo laser.pdf")
+        let form = ConsentEditorRules.imported(read, now: formsNow, rule: .suggested)
+        #expect(form.title == "Termo laser" && form.consent?.text == "Eu autorizo.\nAssinatura")
+        #expect(form.consent?.asksSelfie == true)
+        let scan = ConsentEditorRules.imported(
+            FormReadText(lines: ["Eu autorizo."], pageCount: 1, fileName: nil), now: formsNow, rule: .off
+        )
+        #expect(scan.title.isEmpty && scan.consent?.asksSelfie == false)
+        #expect(ConsentEditorRules.issues(scan).contains(.noTitle))
+    }
+
     @Test("Changing the words or the selfie of a sent consent makes a new version with a new hash; titles do not")
     func versions() {
         let sent = makeConsentForm(usedAt: formsNow)

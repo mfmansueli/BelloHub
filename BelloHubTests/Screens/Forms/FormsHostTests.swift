@@ -97,6 +97,23 @@ struct FormsHostTests {
         #expect(withPro.builder == nil)
     }
 
+    @Test("A consent from the import opens its editor once the import has gone, once; without Pro, the plan")
+    func consentFromImport() {
+        let read = FormReadText(lines: ["I agree."], pageCount: 1, fileName: "Consent.pdf")
+        let host = makeHost()
+        host.makeConsent(from: read)
+        #expect(host.consent == nil)
+        host.importDismissed()
+        #expect(host.consent?.imported == read && host.consent?.isNew == true && host.consent?.form == nil)
+        host.consent = nil
+        host.importDismissed()
+        #expect(host.consent == nil)
+        let withoutPro = makeHost(hasPro: false)
+        withoutPro.makeConsent(from: read)
+        withoutPro.importDismissed()
+        #expect(withoutPro.consent == nil && withoutPro.proReason == .create)
+    }
+
     @Test("Her own form opens its door on any plan; no templates opens nothing")
     func ownForm() {
         let host = makeHost(hasPro: false)

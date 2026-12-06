@@ -31,6 +31,8 @@ final class FormsHost {
     /// The consent editor (D188 G): a new consent (`form` nil), one of hers, or words the import read (F5).
     struct ConsentRoute: Identifiable, Hashable {
         var form: CustomForm?
+        /// The words the import read (F5), for a new consent.
+        var imported: FormReadText?
         /// Not stored yet: once saved, its page opens.
         var isNew: Bool
         let id: UUID
@@ -54,6 +56,8 @@ final class FormsHost {
     var proReason: FormsProReason?
     /// What she chose on "Form saved": it opens once the builder has gone, so it is not lost.
     private var next: FormBuilderNext?
+    /// The words the import read for a consent: the editor opens once the import has gone.
+    private var importedConsent: FormReadText?
     /// A consent she just made: its page opens once the editor has gone.
     private var madeConsent: UUID?
     /// The template she chose to use: its copy opens once the preview has gone.
@@ -132,12 +136,20 @@ final class FormsHost {
     }
 
     /// The words the import read from her paper, PDF or Word (F5), copied as they are, for her to check and save.
-    func makeConsent(from draft: CustomForm) {
+    /// Remembered while the import closes: two sheets cannot be on screen at once.
+    func makeConsent(from read: FormReadText) {
+        importedConsent = read
+    }
+
+    /// After the import: the consent editor on the words it read, or the plan without Pro (Q5).
+    func importDismissed() {
+        defer { importedConsent = nil }
+        guard let importedConsent else { return }
         guard access.canCreate else {
             proReason = .create
             return
         }
-        consent = ConsentRoute(form: draft, isNew: true, id: draft.formID)
+        consent = ConsentRoute(imported: importedConsent, isNew: true, id: UUID())
     }
 
     func consentSaved(_ form: CustomForm, in route: ConsentRoute) {
