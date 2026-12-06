@@ -76,7 +76,7 @@
           }
         },
         "facePhotos": {
-          "text": "Photos of your face: from the front and from each side, in daylight, without makeup."
+          "text": "Fotos de tu rostro: de frente y de cada lado, con luz natural, sin maquillaje."
         },
         "pastProcedure": {
           "text": "¿Te has hecho algún tratamiento estético en la cara?"
@@ -134,7 +134,7 @@
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: from the front, the back and each side, in daylight."
+          "text": "Fotos de tu cabello hoy: de frente, de espalda y de cada lado, con luz natural."
         },
         "wish": {
           "text": "¿Qué te gustaría hacerte esta vez?"
@@ -192,7 +192,7 @@
           }
         },
         "handsToday": {
-          "text": "Photos of your hands and nails today, in daylight."
+          "text": "Fotos de tus manos y uñas hoy, con luz natural."
         },
         "notes": {
           "text": "¿Hay algo más que quieras contarme?"
@@ -226,10 +226,10 @@
           }
         },
         "lookPhotos": {
-          "text": "Photos or screenshots of looks you love."
+          "text": "Fotos o capturas de pantalla de looks que te encanten."
         },
         "outfitPhoto": {
-          "text": "A photo of your outfit, or its colors."
+          "text": "Una foto de tu outfit o de sus colores."
         },
         "people": {
           "text": "¿Cuántas personas más necesitan maquillaje?"
@@ -263,7 +263,7 @@
           "text": "¿La zona estuvo expuesta al sol, al mar o a una piscina?"
         },
         "healingPhotos": {
-          "text": "Photos of how it looks now, in daylight: one up close and one from farther away."
+          "text": "Fotos de cómo se ve ahora, con luz natural: una de cerca y otra de más lejos."
         },
         "notes": {
           "text": "¿Hay algo más que quieras contarme?"
@@ -292,7 +292,7 @@
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: from the front, each side and the back."
+          "text": "Fotos de tu cabello hoy: de frente, de cada lado y de espalda."
         },
         "keep": {
           "text": "¿Hay algo que quieras mantener o cambiar?"
@@ -391,273 +391,273 @@
       }
     },
     "browDesign": {
-      "title": "Brow design",
-      "details": "Before your brow appointment, so I can plan a shape you'll love.",
+      "title": "Diseño de cejas",
+      "details": "Antes de tu cita de cejas, para planear una forma que te encante.",
       "questions": {
         "shape": {
-          "text": "Which brow shape would you like?",
+          "text": "¿Cómo te gustarían las cejas?",
           "options": {
-            "natural": "Natural, just tidier",
-            "defined": "Defined",
-            "arched": "Arched",
-            "straight": "Straight",
-            "unsure": "Not sure, I'd like your advice"
+            "natural": "Naturales, solo más arregladas",
+            "defined": "Definidas",
+            "arched": "Arqueadas",
+            "straight": "Rectas",
+            "unsure": "No sé, quiero tu consejo"
           }
         },
         "routine": {
-          "text": "How do you do your brows day to day?",
+          "text": "¿Qué haces con tus cejas en el día a día?",
           "options": {
-            "nothing": "I leave them as they are",
-            "pencil": "Pencil or powder",
-            "gel": "Brow gel",
-            "tint": "Tint or henna"
+            "nothing": "Las dejo como están",
+            "pencil": "Lápiz o polvo",
+            "gel": "Gel de cejas",
+            "tint": "Tinte o henna"
           }
         },
         "pastWork": {
-          "text": "Have you had microblading, permanent makeup or henna on your brows before?"
+          "text": "¿Te has hecho antes microblading, maquillaje permanente o henna en las cejas?"
         },
         "pastDetails": {
-          "text": "If so, what and when?"
+          "text": "Si es así, ¿qué y cuándo?"
         },
         "browsToday": {
-          "text": "A photo of your brows today, from the front, in daylight, without brow makeup."
+          "text": "Una foto de tus cejas hoy, de frente, con luz natural, sin maquillaje en las cejas."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "¿Hay algo más que quieras contarme?"
         }
       }
     },
     "beforeSession": {
-      "title": "Before your session",
-      "details": "So I can prepare your design and plan the time we need.",
+      "title": "Antes de tu sesión",
+      "details": "Para preparar tu diseño y calcular el tiempo que necesitaremos.",
       "questions": {
         "work": {
-          "text": "What would you like?",
+          "text": "¿Qué te gustaría hacerte?",
           "options": {
-            "tattoo": "A tattoo",
-            "brows": "Brows",
-            "lips": "Lips",
-            "eyeliner": "Eyeliner",
-            "touchUp": "A touch-up of earlier work"
+            "tattoo": "Un tatuaje",
+            "brows": "Cejas",
+            "lips": "Labios",
+            "eyeliner": "Delineado",
+            "touchUp": "Retoque de un trabajo anterior"
           }
         },
         "placement": {
-          "text": "Where will it go?"
+          "text": "¿En qué parte del cuerpo irá?"
         },
         "size": {
-          "text": "About how big?",
+          "text": "¿Más o menos de qué tamaño?",
           "options": {
-            "small": "Small, like a coin",
-            "medium": "Medium, like a palm",
-            "large": "Large, bigger than a hand",
-            "unsure": "Not sure yet"
+            "small": "Pequeño, como una moneda",
+            "medium": "Mediano, como la palma de la mano",
+            "large": "Grande, más que una mano",
+            "unsure": "Aún no lo sé"
           }
         },
         "design": {
-          "text": "Tell me about the design or your idea."
+          "text": "Cuéntame sobre el diseño o tu idea."
         },
         "areaPhotos": {
-          "text": "Photos of the area, in good light: one up close and one from farther away."
+          "text": "Fotos de la zona, con buena luz: una de cerca y otra de más lejos."
         },
         "first": {
-          "text": "Is this your first tattoo or permanent makeup?"
+          "text": "¿Es tu primer tatuaje o maquillaje permanente?"
         },
         "existing": {
-          "text": "Is there already a tattoo or permanent makeup in that area?"
+          "text": "¿Ya hay un tatuaje o maquillaje permanente en esa zona?"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "¿Hay algo más que quieras contarme?"
         }
       }
     },
     "firstWaxing": {
-      "title": "Before your first wax",
-      "details": "A few questions so your first wax is as comfortable as possible.",
+      "title": "Antes de tu primera depilación",
+      "details": "Unas preguntas para que tu primera depilación sea lo más cómoda posible.",
       "questions": {
         "areas": {
-          "text": "Which areas would you like waxed?",
+          "text": "¿Qué zonas quieres depilarte?",
           "options": {
-            "face": "Face",
-            "underarms": "Underarms",
-            "arms": "Arms",
-            "legs": "Legs",
-            "bikini": "Bikini area",
-            "backChest": "Back or chest",
-            "other": "Somewhere else"
+            "face": "Rostro",
+            "underarms": "Axilas",
+            "arms": "Brazos",
+            "legs": "Piernas",
+            "bikini": "Zona de bikini",
+            "backChest": "Espalda o pecho",
+            "other": "Otra zona"
           }
         },
         "sensitive": {
-          "text": "Is your skin sensitive or easily irritated?"
+          "text": "¿Tu piel es sensible o se irrita con facilidad?"
         },
         "recentSun": {
-          "text": "In the last 7 days, have you had sunburn, a fresh tan or a peel on those areas?"
+          "text": "En los últimos 7 días, ¿tuviste quemaduras de sol, un bronceado reciente o un peeling en esas zonas?"
         },
         "ingrown": {
-          "text": "Do you get ingrown hairs?",
+          "text": "¿Te salen vellos enterrados?",
           "options": {
-            "never": "Never",
-            "sometimes": "Sometimes",
-            "often": "Often"
+            "never": "Nunca",
+            "sometimes": "A veces",
+            "often": "Con frecuencia"
           }
         },
         "phototype": {
-          "text": "For laser hair removal: what does your skin do in the sun?",
+          "text": "Para depilación láser: ¿cómo reacciona tu piel al sol?",
           "options": {
-            "alwaysBurns": "Always burns, never tans",
-            "burnsEasily": "Burns easily, tans a little",
-            "sometimesBurns": "Sometimes burns, tans slowly",
-            "rarelyBurns": "Rarely burns, tans easily",
-            "hardlyBurns": "Hardly ever burns, tans deeply",
-            "neverBurns": "Never burns"
+            "alwaysBurns": "Siempre se quema, nunca se broncea",
+            "burnsEasily": "Se quema fácilmente, se broncea poco",
+            "sometimesBurns": "A veces se quema, se broncea poco a poco",
+            "rarelyBurns": "Rara vez se quema, se broncea fácilmente",
+            "hardlyBurns": "Casi nunca se quema, se broncea mucho",
+            "neverBurns": "Nunca se quema"
           }
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "¿Hay algo más que quieras contarme?"
         }
       }
     },
     "yourBraids": {
-      "title": "Your braids",
-      "details": "So I can plan the time and the hair. If the braids are for a child, a parent or guardian answers.",
+      "title": "Tus trenzas",
+      "details": "Para planear el tiempo y el cabello. Si las trenzas son para un niño o una niña, responde la madre, el padre o el tutor.",
       "questions": {
         "style": {
-          "text": "Which style would you like?",
+          "text": "¿Qué estilo te gustaría?",
           "options": {
             "boxBraids": "Box braids",
-            "knotless": "Knotless braids",
-            "cornrows": "Cornrows",
+            "knotless": "Trenzas knotless",
+            "cornrows": "Trenzas pegadas",
             "twists": "Twists",
-            "other": "Something else"
+            "other": "Otro"
           }
         },
         "size": {
-          "text": "What size?",
+          "text": "¿De qué grosor?",
           "options": {
-            "small": "Small",
-            "medium": "Medium",
-            "large": "Large"
+            "small": "Finas",
+            "medium": "Medianas",
+            "large": "Gruesas"
           }
         },
         "length": {
-          "text": "How long?",
+          "text": "¿De qué largo?",
           "options": {
-            "shoulders": "Shoulder length",
-            "midBack": "Mid-back",
-            "waist": "Waist length",
-            "longer": "Longer"
+            "shoulders": "A los hombros",
+            "midBack": "A media espalda",
+            "waist": "A la cintura",
+            "longer": "Más largas"
           }
         },
         "hairUsed": {
-          "text": "Braiding hair: who brings it?",
+          "text": "Cabello para trenzar: ¿quién lo trae?",
           "options": {
-            "iBring": "I'll bring it",
-            "youBring": "I'd like you to bring it",
-            "none": "No added hair"
+            "iBring": "Lo traigo yo",
+            "youBring": "Prefiero que lo traigas tú",
+            "none": "Sin cabello extra"
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: one from the front and one from the back."
+          "text": "Fotos de tu cabello hoy: una de frente y otra de espalda."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "¿Hay algo más que quieras contarme?"
         }
       }
     },
     "beforeProcedure": {
-      "title": "Before your treatment",
-      "details": "So I understand what you'd like and can plan your appointment.",
+      "title": "Antes de tu tratamiento",
+      "details": "Para entender lo que buscas y planear tu cita.",
       "questions": {
         "goal": {
-          "text": "What would you like to change or improve?"
+          "text": "¿Qué te gustaría cambiar o mejorar?"
         },
         "pastProcedure": {
-          "text": "Have you had injectables or other aesthetic treatments before?"
+          "text": "¿Te has hecho antes inyectables u otros tratamientos estéticos?"
         },
         "pastDetails": {
-          "text": "If so, which ones, and when (month and year)?"
+          "text": "Si es así, ¿cuáles y cuándo (mes y año)?"
         },
         "event": {
-          "text": "Do you have an event, a trip or photos coming up in the next 3 weeks?"
+          "text": "¿Tienes algún evento, viaje o sesión de fotos en las próximas 3 semanas?"
         },
         "eventDetails": {
-          "text": "If so, what and when?"
+          "text": "Si es así, ¿qué y cuándo?"
         },
         "facePhotos": {
-          "text": "Photos of your face: from the front, from each side and one smiling, in daylight, without makeup."
+          "text": "Fotos de tu rostro: de frente, de cada lado y una sonriendo, con luz natural, sin maquillaje."
         },
         "recentExams": {
-          "text": "Recent test results, if you have them."
+          "text": "Estudios recientes, si los tienes."
         }
       }
     },
     "reviewTwoWeeks": {
-      "title": "Two-week follow-up",
-      "details": "Two weeks after your treatment, so I can see how it has settled.",
+      "title": "Seguimiento a las 2 semanas",
+      "details": "Dos semanas después de tu tratamiento, para ver cómo se asentó.",
       "questions": {
         "result": {
-          "text": "How do you feel about the result?",
+          "text": "¿Qué te parece el resultado?",
           "options": {
-            "love": "I love it",
-            "adjust": "I'd like a small adjustment",
-            "worried": "Something worries me"
+            "love": "Me encanta",
+            "adjust": "Me gustaría un pequeño ajuste",
+            "worried": "Algo me preocupa"
           }
         },
         "area": {
-          "text": "How does the area look now?",
+          "text": "¿Cómo se ve la zona ahora?",
           "options": {
-            "normal": "Back to normal",
-            "little": "Still a little swollen or bruised",
-            "lot": "Still very swollen or bruised"
+            "normal": "Volvió a la normalidad",
+            "little": "Todavía un poco inflamada o con moretones",
+            "lot": "Todavía muy inflamada o con moretones"
           }
         },
         "progressPhotos": {
-          "text": "Photos of your face now, like the first ones: from the front, from each side and one smiling, in daylight."
+          "text": "Fotos de tu rostro ahora, como las primeras: de frente, de cada lado y una sonriendo, con luz natural."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "¿Hay algo más que quieras contarme?"
         }
       }
     },
     "yourFeet": {
-      "title": "Your feet",
-      "details": "Before your visit, so I know what to look at first.",
+      "title": "Tus pies",
+      "details": "Antes de tu cita, para saber qué revisar primero.",
       "questions": {
         "footwear": {
-          "text": "What do you wear on most days?",
+          "text": "¿Qué calzado usas casi todos los días?",
           "options": {
-            "sneakers": "Sneakers",
-            "flats": "Flat shoes",
-            "heels": "Heels",
-            "boots": "Work or safety boots",
-            "sandals": "Sandals or flip-flops"
+            "sneakers": "Tenis",
+            "flats": "Zapatos de piso",
+            "heels": "Tacones",
+            "boots": "Botas de trabajo o de seguridad",
+            "sandals": "Sandalias o chanclas"
           }
         },
         "discomfort": {
-          "text": "Where do you feel discomfort?",
+          "text": "¿Dónde sientes molestias?",
           "options": {
-            "toes": "Toes",
-            "nails": "Nails",
-            "heel": "Heel",
-            "sole": "Sole",
-            "nowhere": "Nowhere"
+            "toes": "Dedos",
+            "nails": "Uñas",
+            "heel": "Talón",
+            "sole": "Planta del pie",
+            "nowhere": "En ningún lado"
           }
         },
         "visitPlace": {
-          "text": "Where would you like your visit?",
+          "text": "¿Dónde prefieres que sea tu cita?",
           "options": {
-            "yourPlace": "Where you work",
-            "myHome": "At my home",
-            "either": "Either is fine"
+            "yourPlace": "En tu consultorio",
+            "myHome": "En mi casa",
+            "either": "Cualquiera está bien"
           }
         },
         "feetPhotos": {
-          "text": "Photos of your feet: one from above and one of the soles."
+          "text": "Fotos de tus pies: una desde arriba y otra de las plantas."
         },
         "exams": {
-          "text": "Recent test results or a doctor's report, if you have them."
+          "text": "Estudios recientes o un informe médico, si los tienes."
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "¿Hay algo más que quieras contarme?"
         }
       }
     }

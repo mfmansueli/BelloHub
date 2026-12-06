@@ -76,7 +76,7 @@
           }
         },
         "facePhotos": {
-          "text": "Photos of your face: from the front and from each side, in daylight, without makeup."
+          "text": "आपके चेहरे की फ़ोटो: सामने से और दोनों तरफ़ से, दिन की रोशनी में, बिना मेकअप के।"
         },
         "pastProcedure": {
           "text": "क्या आपने पहले कभी चेहरे पर कोई कॉस्मेटिक ट्रीटमेंट करवाया है?"
@@ -134,7 +134,7 @@
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: from the front, the back and each side, in daylight."
+          "text": "आज आपके बालों की फ़ोटो: सामने, पीछे और दोनों तरफ़ से, दिन की रोशनी में।"
         },
         "wish": {
           "text": "इस बार आप क्या करवाना चाहते हैं?"
@@ -192,7 +192,7 @@
           }
         },
         "handsToday": {
-          "text": "Photos of your hands and nails today, in daylight."
+          "text": "आज आपके हाथों और नाखूनों की फ़ोटो, दिन की रोशनी में।"
         },
         "notes": {
           "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
@@ -226,10 +226,10 @@
           }
         },
         "lookPhotos": {
-          "text": "Photos or screenshots of looks you love."
+          "text": "आपको पसंद आने वाले लुक की फ़ोटो या स्क्रीनशॉट।"
         },
         "outfitPhoto": {
-          "text": "A photo of your outfit, or its colors."
+          "text": "आपकी ड्रेस की एक फ़ोटो, या उसके रंग।"
         },
         "people": {
           "text": "कितने और लोगों का मेकअप होना है?"
@@ -263,7 +263,7 @@
           "text": "क्या उस जगह पर धूप, समुद्र या पूल का पानी लगा?"
         },
         "healingPhotos": {
-          "text": "Photos of how it looks now, in daylight: one up close and one from farther away."
+          "text": "अभी यह कैसा दिखता है, उसकी फ़ोटो, दिन की रोशनी में: एक पास से और एक थोड़ा दूर से।"
         },
         "notes": {
           "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
@@ -292,7 +292,7 @@
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: from the front, each side and the back."
+          "text": "आज आपके बालों की फ़ोटो: सामने, दोनों तरफ़ और पीछे से।"
         },
         "keep": {
           "text": "कुछ ऐसा जो आप रखना या बदलना चाहते हैं?"
@@ -391,273 +391,273 @@
       }
     },
     "browDesign": {
-      "title": "Brow design",
-      "details": "Before your brow appointment, so I can plan a shape you'll love.",
+      "title": "आईब्रो डिज़ाइन",
+      "details": "आपकी आईब्रो अपॉइंटमेंट से पहले, ताकि मैं ऐसा शेप प्लान कर सकूँ जो आपको पसंद आए।",
       "questions": {
         "shape": {
-          "text": "Which brow shape would you like?",
+          "text": "आप आईब्रो किस तरह की चाहते हैं?",
           "options": {
-            "natural": "Natural, just tidier",
-            "defined": "Defined",
-            "arched": "Arched",
-            "straight": "Straight",
-            "unsure": "Not sure, I'd like your advice"
+            "natural": "नेचुरल, बस थोड़ी सँवारी हुई",
+            "defined": "डिफ़ाइंड",
+            "arched": "आर्च वाली",
+            "straight": "सीधी",
+            "unsure": "पता नहीं, आपकी सलाह चाहिए"
           }
         },
         "routine": {
-          "text": "How do you do your brows day to day?",
+          "text": "रोज़ आप अपनी आईब्रो कैसे सँवारते हैं?",
           "options": {
-            "nothing": "I leave them as they are",
-            "pencil": "Pencil or powder",
-            "gel": "Brow gel",
-            "tint": "Tint or henna"
+            "nothing": "कुछ नहीं, जैसी हैं वैसी रहती हैं",
+            "pencil": "पेंसिल या पाउडर",
+            "gel": "आईब्रो जेल",
+            "tint": "टिंट या मेहंदी"
           }
         },
         "pastWork": {
-          "text": "Have you had microblading, permanent makeup or henna on your brows before?"
+          "text": "क्या पहले कभी आपकी आईब्रो पर माइक्रोब्लेडिंग, परमानेंट मेकअप या मेहंदी हुई है?"
         },
         "pastDetails": {
-          "text": "If so, what and when?"
+          "text": "अगर हाँ, तो क्या और कब?"
         },
         "browsToday": {
-          "text": "A photo of your brows today, from the front, in daylight, without brow makeup."
+          "text": "आज आपकी आईब्रो की एक फ़ोटो, सामने से, दिन की रोशनी में, आईब्रो पर बिना मेकअप के।"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
     },
     "beforeSession": {
-      "title": "Before your session",
-      "details": "So I can prepare your design and plan the time we need.",
+      "title": "आपके सेशन से पहले",
+      "details": "ताकि मैं आपका डिज़ाइन तैयार कर सकूँ और ज़रूरी समय प्लान कर सकूँ।",
       "questions": {
         "work": {
-          "text": "What would you like?",
+          "text": "आप क्या करवाना चाहते हैं?",
           "options": {
-            "tattoo": "A tattoo",
-            "brows": "Brows",
-            "lips": "Lips",
-            "eyeliner": "Eyeliner",
-            "touchUp": "A touch-up of earlier work"
+            "tattoo": "टैटू",
+            "brows": "आईब्रो",
+            "lips": "होंठ",
+            "eyeliner": "आईलाइनर",
+            "touchUp": "पहले के काम का टच-अप"
           }
         },
         "placement": {
-          "text": "Where will it go?"
+          "text": "यह कहाँ बनेगा?"
         },
         "size": {
-          "text": "About how big?",
+          "text": "लगभग कितना बड़ा?",
           "options": {
-            "small": "Small, like a coin",
-            "medium": "Medium, like a palm",
-            "large": "Large, bigger than a hand",
-            "unsure": "Not sure yet"
+            "small": "छोटा, सिक्के जितना",
+            "medium": "मध्यम, हथेली जितना",
+            "large": "बड़ा, हाथ से भी बड़ा",
+            "unsure": "अभी पक्का नहीं"
           }
         },
         "design": {
-          "text": "Tell me about the design or your idea."
+          "text": "डिज़ाइन या अपने आइडिया के बारे में बताएँ।"
         },
         "areaPhotos": {
-          "text": "Photos of the area, in good light: one up close and one from farther away."
+          "text": "उस जगह की फ़ोटो, अच्छी रोशनी में: एक पास से और एक थोड़ा दूर से।"
         },
         "first": {
-          "text": "Is this your first tattoo or permanent makeup?"
+          "text": "क्या यह आपका पहला टैटू या परमानेंट मेकअप है?"
         },
         "existing": {
-          "text": "Is there already a tattoo or permanent makeup in that area?"
+          "text": "क्या उस जगह पर पहले से कोई टैटू या परमानेंट मेकअप है?"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
     },
     "firstWaxing": {
-      "title": "Before your first wax",
-      "details": "A few questions so your first wax is as comfortable as possible.",
+      "title": "आपकी पहली वैक्सिंग से पहले",
+      "details": "कुछ सवाल, ताकि आपकी पहली वैक्सिंग जितनी हो सके उतनी आरामदायक हो।",
       "questions": {
         "areas": {
-          "text": "Which areas would you like waxed?",
+          "text": "किन हिस्सों की वैक्सिंग करवानी है?",
           "options": {
-            "face": "Face",
-            "underarms": "Underarms",
-            "arms": "Arms",
-            "legs": "Legs",
-            "bikini": "Bikini area",
-            "backChest": "Back or chest",
-            "other": "Somewhere else"
+            "face": "चेहरा",
+            "underarms": "अंडरआर्म्स",
+            "arms": "बाँहें",
+            "legs": "टाँगें",
+            "bikini": "बिकिनी एरिया",
+            "backChest": "पीठ या छाती",
+            "other": "कहीं और"
           }
         },
         "sensitive": {
-          "text": "Is your skin sensitive or easily irritated?"
+          "text": "क्या आपकी त्वचा संवेदनशील है या जल्दी इरिटेट होती है?"
         },
         "recentSun": {
-          "text": "In the last 7 days, have you had sunburn, a fresh tan or a peel on those areas?"
+          "text": "पिछले 7 दिनों में क्या उन हिस्सों पर सनबर्न, नई टैनिंग या पील हुआ है?"
         },
         "ingrown": {
-          "text": "Do you get ingrown hairs?",
+          "text": "क्या आपके बाल अंदर की ओर उगते हैं (इनग्रोन हेयर)?",
           "options": {
-            "never": "Never",
-            "sometimes": "Sometimes",
-            "often": "Often"
+            "never": "कभी नहीं",
+            "sometimes": "कभी-कभी",
+            "often": "अक्सर"
           }
         },
         "phototype": {
-          "text": "For laser hair removal: what does your skin do in the sun?",
+          "text": "लेज़र हेयर रिमूवल के लिए: धूप में आपकी त्वचा कैसी हो जाती है?",
           "options": {
-            "alwaysBurns": "Always burns, never tans",
-            "burnsEasily": "Burns easily, tans a little",
-            "sometimesBurns": "Sometimes burns, tans slowly",
-            "rarelyBurns": "Rarely burns, tans easily",
-            "hardlyBurns": "Hardly ever burns, tans deeply",
-            "neverBurns": "Never burns"
+            "alwaysBurns": "हमेशा जलती है, कभी टैन नहीं होती",
+            "burnsEasily": "जल्दी जलती है, थोड़ी टैन होती है",
+            "sometimesBurns": "कभी-कभी जलती है, धीरे-धीरे टैन होती है",
+            "rarelyBurns": "कम जलती है, आसानी से टैन होती है",
+            "hardlyBurns": "शायद ही कभी जलती है, गहरी टैन होती है",
+            "neverBurns": "कभी नहीं जलती"
           }
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
     },
     "yourBraids": {
-      "title": "Your braids",
-      "details": "So I can plan the time and the hair. If the braids are for a child, a parent or guardian answers.",
+      "title": "आपकी ब्रेड्स",
+      "details": "ताकि मैं समय और बाल प्लान कर सकूँ। अगर ब्रेड्स किसी बच्चे के लिए हैं, तो माता-पिता या अभिभावक जवाब दें।",
       "questions": {
         "style": {
-          "text": "Which style would you like?",
+          "text": "आप कौन-सा स्टाइल चाहते हैं?",
           "options": {
-            "boxBraids": "Box braids",
-            "knotless": "Knotless braids",
-            "cornrows": "Cornrows",
-            "twists": "Twists",
-            "other": "Something else"
+            "boxBraids": "बॉक्स ब्रेड्स",
+            "knotless": "नॉटलेस ब्रेड्स",
+            "cornrows": "कॉर्नरो",
+            "twists": "ट्विस्ट",
+            "other": "कुछ और"
           }
         },
         "size": {
-          "text": "What size?",
+          "text": "किस साइज़ की?",
           "options": {
-            "small": "Small",
-            "medium": "Medium",
-            "large": "Large"
+            "small": "पतली",
+            "medium": "मीडियम",
+            "large": "मोटी"
           }
         },
         "length": {
-          "text": "How long?",
+          "text": "कितनी लंबी?",
           "options": {
-            "shoulders": "Shoulder length",
-            "midBack": "Mid-back",
-            "waist": "Waist length",
-            "longer": "Longer"
+            "shoulders": "कंधे तक",
+            "midBack": "आधी पीठ तक",
+            "waist": "कमर तक",
+            "longer": "इससे लंबी"
           }
         },
         "hairUsed": {
-          "text": "Braiding hair: who brings it?",
+          "text": "ब्रेडिंग हेयर: कौन लाएगा?",
           "options": {
-            "iBring": "I'll bring it",
-            "youBring": "I'd like you to bring it",
-            "none": "No added hair"
+            "iBring": "मेरी ओर से",
+            "youBring": "आपकी ओर से",
+            "none": "बिना एक्स्ट्रा बालों के"
           }
         },
         "hairToday": {
-          "text": "Photos of your hair today: one from the front and one from the back."
+          "text": "आज आपके बालों की फ़ोटो: एक सामने से और एक पीछे से।"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
     },
     "beforeProcedure": {
-      "title": "Before your treatment",
-      "details": "So I understand what you'd like and can plan your appointment.",
+      "title": "आपके ट्रीटमेंट से पहले",
+      "details": "ताकि मैं समझ सकूँ कि आप क्या चाहते हैं और आपकी अपॉइंटमेंट प्लान कर सकूँ।",
       "questions": {
         "goal": {
-          "text": "What would you like to change or improve?"
+          "text": "आप क्या बदलना या बेहतर करना चाहते हैं?"
         },
         "pastProcedure": {
-          "text": "Have you had injectables or other aesthetic treatments before?"
+          "text": "क्या आपने पहले कभी इंजेक्टेबल्स या कोई और एस्थेटिक ट्रीटमेंट करवाया है?"
         },
         "pastDetails": {
-          "text": "If so, which ones, and when (month and year)?"
+          "text": "अगर हाँ, तो कौन-से और कब (महीना और साल)?"
         },
         "event": {
-          "text": "Do you have an event, a trip or photos coming up in the next 3 weeks?"
+          "text": "क्या अगले 3 हफ़्तों में आपका कोई इवेंट, सफ़र या फ़ोटो शूट है?"
         },
         "eventDetails": {
-          "text": "If so, what and when?"
+          "text": "अगर हाँ, तो क्या और कब?"
         },
         "facePhotos": {
-          "text": "Photos of your face: from the front, from each side and one smiling, in daylight, without makeup."
+          "text": "आपके चेहरे की फ़ोटो: सामने से, दोनों तरफ़ से और एक मुस्कुराते हुए, दिन की रोशनी में, बिना मेकअप के।"
         },
         "recentExams": {
-          "text": "Recent test results, if you have them."
+          "text": "हाल की टेस्ट रिपोर्ट, अगर आपके पास हों।"
         }
       }
     },
     "reviewTwoWeeks": {
-      "title": "Two-week follow-up",
-      "details": "Two weeks after your treatment, so I can see how it has settled.",
+      "title": "2 हफ़्ते बाद फ़ॉलो-अप",
+      "details": "आपके ट्रीटमेंट के दो हफ़्ते बाद, ताकि मैं देख सकूँ कि नतीजा कैसा बैठा है।",
       "questions": {
         "result": {
-          "text": "How do you feel about the result?",
+          "text": "नतीजे के बारे में आपको कैसा लग रहा है?",
           "options": {
-            "love": "I love it",
-            "adjust": "I'd like a small adjustment",
-            "worried": "Something worries me"
+            "love": "बहुत पसंद आया",
+            "adjust": "थोड़ा-सा बदलाव चाहिए",
+            "worried": "किसी बात की चिंता है"
           }
         },
         "area": {
-          "text": "How does the area look now?",
+          "text": "अब वह जगह कैसी दिखती है?",
           "options": {
-            "normal": "Back to normal",
-            "little": "Still a little swollen or bruised",
-            "lot": "Still very swollen or bruised"
+            "normal": "पहले जैसी हो गई",
+            "little": "अब भी थोड़ी सूजन या नील है",
+            "lot": "अब भी काफ़ी सूजन या नील है"
           }
         },
         "progressPhotos": {
-          "text": "Photos of your face now, like the first ones: from the front, from each side and one smiling, in daylight."
+          "text": "अभी आपके चेहरे की फ़ोटो, पहली वाली की तरह: सामने से, दोनों तरफ़ से और एक मुस्कुराते हुए, दिन की रोशनी में।"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
     },
     "yourFeet": {
-      "title": "Your feet",
-      "details": "Before your visit, so I know what to look at first.",
+      "title": "आपके पैर",
+      "details": "आपकी विज़िट से पहले, ताकि मुझे पता रहे कि पहले क्या देखना है।",
       "questions": {
         "footwear": {
-          "text": "What do you wear on most days?",
+          "text": "ज़्यादातर दिनों में आप क्या पहनते हैं?",
           "options": {
-            "sneakers": "Sneakers",
-            "flats": "Flat shoes",
-            "heels": "Heels",
-            "boots": "Work or safety boots",
-            "sandals": "Sandals or flip-flops"
+            "sneakers": "स्नीकर्स",
+            "flats": "फ़्लैट जूते",
+            "heels": "हील्स",
+            "boots": "काम के या सेफ़्टी बूट",
+            "sandals": "सैंडल या चप्पल"
           }
         },
         "discomfort": {
-          "text": "Where do you feel discomfort?",
+          "text": "आपको कहाँ तकलीफ़ होती है?",
           "options": {
-            "toes": "Toes",
-            "nails": "Nails",
-            "heel": "Heel",
-            "sole": "Sole",
-            "nowhere": "Nowhere"
+            "toes": "उँगलियाँ",
+            "nails": "नाखून",
+            "heel": "एड़ी",
+            "sole": "तलवा",
+            "nowhere": "कहीं नहीं"
           }
         },
         "visitPlace": {
-          "text": "Where would you like your visit?",
+          "text": "आप विज़िट कहाँ चाहते हैं?",
           "options": {
-            "yourPlace": "Where you work",
-            "myHome": "At my home",
-            "either": "Either is fine"
+            "yourPlace": "आपकी जगह पर",
+            "myHome": "मेरे घर पर",
+            "either": "दोनों में से कोई भी"
           }
         },
         "feetPhotos": {
-          "text": "Photos of your feet: one from above and one of the soles."
+          "text": "आपके पैरों की फ़ोटो: एक ऊपर से और एक तलवों की।"
         },
         "exams": {
-          "text": "Recent test results or a doctor's report, if you have them."
+          "text": "हाल की टेस्ट रिपोर्ट या डॉक्टर की रिपोर्ट, अगर आपके पास हों।"
         },
         "notes": {
-          "text": "Anything else you'd like to tell me?"
+          "text": "क्या आप मुझे कुछ और बताना चाहते हैं?"
         }
       }
     }

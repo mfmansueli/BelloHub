@@ -223,15 +223,15 @@
     {
      "key": "esthetician.face",
      "count": 3,
-     "title": "Your face",
-     "details": "From the front and from each side, in daylight, without makeup."
+     "title": "Yüzünüz",
+     "details": "Önden ve iki yandan, gün ışığında, makyajsız."
     }
    ],
    "fileSuggestions": [
     {
      "key": "esthetician.medicalClearance",
-     "title": "Doctor's note",
-     "details": "A note from your doctor, if you had surgery recently."
+     "title": "Doktor yazısı",
+     "details": "Yakın zamanda ameliyat olduysanız doktorunuzdan bir yazı."
     }
    ]
   },
@@ -478,8 +478,8 @@
     {
      "key": "hair.hairToday",
      "count": 4,
-     "title": "Your hair today",
-     "details": "From the front, the back and each side, in daylight."
+     "title": "Saçınızın bugünkü hali",
+     "details": "Önden, arkadan ve iki yandan, gün ışığında."
     }
    ],
    "fileSuggestions": []
@@ -709,14 +709,14 @@
     {
      "key": "lash.eyes",
      "count": 2,
-     "title": "Your eyes",
-     "details": "From the front: one with your eyes open, one with them closed."
+     "title": "Gözleriniz",
+     "details": "Önden: biri gözleriniz açıkken, biri kapalıyken."
     },
     {
      "key": "lash.brows",
      "count": 1,
-     "title": "Your brows",
-     "details": "From the front, without brow makeup."
+     "title": "Kaşlarınız",
+     "details": "Önden, kaş makyajı olmadan."
     }
    ],
    "fileSuggestions": []
@@ -921,14 +921,14 @@
     {
      "key": "nail.hands",
      "count": 1,
-     "title": "Your hands",
-     "details": "Both hands from above, in daylight."
+     "title": "Elleriniz",
+     "details": "İki eliniz üstten, gün ışığında."
     },
     {
      "key": "nail.nails",
      "count": 2,
-     "title": "Your nails up close",
-     "details": "Each hand up close, in daylight."
+     "title": "Tırnaklarınız yakından",
+     "details": "Her el yakından, gün ışığında."
     }
    ],
    "fileSuggestions": []
@@ -1134,20 +1134,20 @@
     {
      "key": "makeup.bareFace",
      "count": 1,
-     "title": "Your face, no makeup",
-     "details": "From the front, in daylight, with clean skin."
+     "title": "Makyajsız yüzünüz",
+     "details": "Önden, gün ışığında, temiz bir ciltle."
     },
     {
      "key": "makeup.looks",
      "count": 3,
-     "title": "Looks you love",
-     "details": "Photos or screenshots of makeup looks you love."
+     "title": "Sevdiğiniz görünümler",
+     "details": "Sevdiğiniz makyajların fotoğrafları veya ekran görüntüleri."
     },
     {
      "key": "makeup.outfit",
      "count": 1,
-     "title": "Your outfit",
-     "details": "The outfit or the colors you will wear."
+     "title": "Kıyafetiniz",
+     "details": "Giyeceğiniz kıyafet veya renkler."
     }
    ],
    "fileSuggestions": []
@@ -1374,8 +1374,8 @@
     {
      "key": "tattoo.area",
      "count": 2,
-     "title": "The area",
-     "details": "One up close and one from farther away, in good light."
+     "title": "Bölge",
+     "details": "Biri yakından, biri biraz uzaktan, iyi ışıkta."
     }
    ],
    "fileSuggestions": []
@@ -1580,8 +1580,8 @@
     {
      "key": "barber.hairToday",
      "count": 4,
-     "title": "Your hair today",
-     "details": "From the front, each side and the back, in daylight."
+     "title": "Saçınızın bugünkü hali",
+     "details": "Önden, iki yandan ve arkadan, gün ışığında."
     }
    ],
    "fileSuggestions": []
@@ -1810,8 +1810,8 @@
    "fileSuggestions": [
     {
      "key": "massage.medicalClearance",
-     "title": "Doctor's note",
-     "details": "A note from your doctor, if you had surgery recently."
+     "title": "Doktor yazısı",
+     "details": "Yakın zamanda ameliyat olduysanız doktorunuzdan bir yazı."
     }
    ]
   },
@@ -2178,8 +2178,8 @@
     {
      "key": "braids.hairToday",
      "count": 2,
-     "title": "Your hair today",
-     "details": "From the front and the back, in daylight."
+     "title": "Saçınızın bugünkü hali",
+     "details": "Önden ve arkadan, gün ışığında."
     }
    ],
    "fileSuggestions": []
@@ -2360,15 +2360,15 @@
     {
      "key": "injectables.face",
      "count": 4,
-     "title": "Your face",
-     "details": "From the front, from each side and one smiling, in daylight, without makeup."
+     "title": "Yüzünüz",
+     "details": "Önden, iki yandan ve biri gülümserken, gün ışığında, makyajsız."
     }
    ],
    "fileSuggestions": [
     {
      "key": "injectables.recentExams",
-     "title": "Recent test results",
-     "details": "Any recent test results you have."
+     "title": "Yakın tarihli tahliller",
+     "details": "Elinizdeki yakın tarihli tahlil sonuçları."
     }
    ]
   },
@@ -2532,20 +2532,20 @@
     {
      "key": "footcare.feet",
      "count": 2,
-     "title": "Your feet",
-     "details": "One from above and one of the soles."
+     "title": "Ayaklarınız",
+     "details": "Biri üstten, biri tabanlardan."
     }
    ],
    "fileSuggestions": [
     {
      "key": "footcare.recentExams",
-     "title": "Recent test results",
-     "details": "Any recent test results you have."
+     "title": "Yakın tarihli tahliller",
+     "details": "Elinizdeki yakın tarihli tahlil sonuçları."
     },
     {
      "key": "footcare.medicalReport",
-     "title": "Doctor's report",
-     "details": "A report from your doctor about your feet, if you have one."
+     "title": "Doktor raporu",
+     "details": "Varsa, doktorunuzun ayaklarınızla ilgili raporu."
     }
    ]
   },

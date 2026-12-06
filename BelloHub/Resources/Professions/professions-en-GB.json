@@ -215,7 +215,7 @@
     "Don't pick peeling skin",
     "Gentle cleanser",
     "Hydrating serum",
-    "No makeup for 24 h",
+    "No make-up for 24 h",
     "No sauna or gym for 48 h"
    ],
    "consentSelfie": "off",
@@ -935,8 +935,8 @@
   },
   {
    "id": "makeup",
-   "name": "Makeup artist",
-   "plural": "makeup artists",
+   "name": "Make-up artist",
+   "plural": "make-up artists",
    "categories": [
     {
      "key": "makeup",
@@ -1366,7 +1366,7 @@
     "No sun for 30 days",
     "No pool, sea or sauna",
     "Second skin 3–5 days",
-    "No makeup on the area",
+    "No make-up on the area",
     "Antiviral before lips"
    ],
    "consentSelfie": "suggested",
@@ -1375,7 +1375,7 @@
      "key": "tattoo.area",
      "count": 2,
      "title": "The area",
-     "details": "One up close and one from farther away, in good light."
+     "details": "One up close and one from further away, in good light."
     }
    ],
    "fileSuggestions": []
@@ -2348,7 +2348,7 @@
    "aftercareTags": [
     "No massage for 24 h",
     "No gym for 24 h",
-    "No makeup for 12 h",
+    "No make-up for 12 h",
     "Stay upright for 4 h",
     "Cold compress",
     "No alcohol for 24 h",
