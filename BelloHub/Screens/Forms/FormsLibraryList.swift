@@ -41,7 +41,7 @@ struct FormsLibraryList: View {
                 if viewModel.query.isEmpty, viewModel.archivedCount > 0 {
                     FormsArchivedRow(count: viewModel.archivedCount) { viewModel.host.route = .archived }
                 }
-                if viewModel.query.isEmpty { newConsentRow }
+                if viewModel.query.isEmpty { FormsNewConsentRow(action: viewModel.host.createConsent) }
             }
             .environment(\.isOnMist, false)
             .formDeleteDialog(
@@ -95,18 +95,6 @@ struct FormsLibraryList: View {
         .padding(.trailing, Spacing.sm)
         .accessibilityLabel(Text(form.kind == .consent ? "consentSend.row.send" : "forms.row.send"))
         .accessibilityIdentifier("forms.send.\(form.formID.uuidString)")
-    }
-
-    /// A consent signed by link from her own words (D188 G). The import (F5) brings one from her paper too.
-    private var newConsentRow: some View {
-        Button { viewModel.host.createConsent() } label: {
-            SettingsRow(
-                icon: .signature, area: .forms, title: Text("consentEditor.new"),
-                subtitle: Text("consentEditor.new.hint"), showsChevron: true
-            )
-        }
-        .buttonStyle(.belloRow)
-        .accessibilityIdentifier("forms.newConsent")
     }
 
     private var noMatch: some View {
