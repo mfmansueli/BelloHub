@@ -26,10 +26,10 @@ struct PaperSourcePicker: View {
     private let scanner: any DocumentScanning = VisionDocumentScanning.make()
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: Spacing.sm) { tiles }
-            VStack(spacing: Spacing.sm) { tiles }
-        }
+        // Side by side while every word of every tile fits a third; stacked otherwise. A `ViewThatFits` of an HStack
+        // and a VStack swapped copies of the tiles, which the Dynamic Type audit read as text that does not scale (ar
+        // and hi, 2026-12-06); `FittingRow` keeps each tile and its words in place.
+        FittingRow(spacing: Spacing.sm, fillsWidth: true) { tiles }
         .systemFullScreenCover(isPresented: $isScanning) {
             DocumentScannerSheet { pages in
                 isScanning = false
@@ -66,27 +66,45 @@ struct PaperSourcePicker: View {
         .accessibilityIdentifier("\(identifierPrefix).addFileButton")
     }
 
-    /// One tile: its icon, what it does and where from.
+    /// One tile: its icon, what it does and where from. Its ideal width is its widest word, so a row of tiles stays
+    /// side by side while the words wrap between them and never inside one (ROW-1).
     struct Tile: View {
         let icon: Icon
-        let title: LocalizedStringKey
-        let detail: LocalizedStringKey
+        let title: LocalizedStringResource
+        let detail: LocalizedStringResource
+
+        @Environment(\.locale) private var locale
+        @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+        @Environment(\.legibilityWeight) private var legibilityWeight
 
         var body: some View {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 IconTile(icon: icon, area: .forms)
                     .accessibilityHidden(true)
-                Text(title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(title.localized(in: locale)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(detail.localized(in: locale)).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(.leading)
             .fixedSize(horizontal: false, vertical: true)
+            .frame(idealWidth: widestWord, alignment: .leading)
             .padding(Spacing.md)
             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .topLeading)
             .belloCard(cornerRadius: Radius.tile)
             .environment(\.isOnMist, false)
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)
+        }
+
+        private var widestWord: CGFloat {
+            let title = Typography.bodyStrong.widestWord(
+                of: WordFitLayout.words(of: title.resolved(in: locale)), at: dynamicTypeSize,
+                legibilityWeight: legibilityWeight
+            )
+            let detail = Typography.meta.widestWord(
+                of: WordFitLayout.words(of: detail.resolved(in: locale)), at: dynamicTypeSize,
+                legibilityWeight: legibilityWeight
+            )
+            return max(title, detail, IconTile.side)
         }
     }
 

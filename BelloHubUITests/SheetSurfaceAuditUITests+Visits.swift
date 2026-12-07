@@ -249,8 +249,10 @@ extension SheetSurfaceAuditUITests {
             app.chooseRecordMenuItem("clientRecord.menu.export", expecting: "exportRecord.form")
         },
         SheetSurfaceVisit(
+            // On the client's mist (D164), like the incident sheet: its drifting colors reach the edges, and in dark
+            // the trailing columns read as a strip (audit 2026-12-06), though the mist is the sheet's own surface.
             name: "form-send", kind: .sheet, arguments: ["-uiSeed", "clientWithHealth", "-uiRecords"],
-            ready: "formSend.choose"
+            reachesEdges: true, ready: "formSend.choose"
         ) { app in
             openAna(app)
             app.chooseRecordMenuItem("clientRecord.menu.sendForm", expecting: "formSend.choose")

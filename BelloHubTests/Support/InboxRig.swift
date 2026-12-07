@@ -38,9 +38,10 @@ struct InboxRig {
         )
     }
 
-    /// Starts the session and waits for the first sync. The wait is longer than the default: it is a precondition, and
-    /// under the load of the whole Fast plan the first sync sometimes took more than 3 seconds, so a test went on with
-    /// an empty inbox (the WaitlistViewModel and RescheduleRequestViewModel flakes of 2026-10-10).
+    /// Starts the session and waits for the first sync, as long as `Wait`'s default: it is a precondition, and under
+    /// load the first sync took more than 3 seconds (the WaitlistViewModel and RescheduleRequestViewModel flakes of
+    /// 2026-10-10), then more than the 20 seconds this wait had while other builds shared the Mac (54 sync, policy,
+    /// mailbox and waitlist tests on 2026-12-06, each passing alone). A passing start returns at once.
     ///
     /// It waits for the server read itself, not only for `isLoading`: after a stop the cached snapshot clears
     /// `isLoading` at once, and the sync task has not set `isSyncing` yet, so "not loading, not syncing" was true
@@ -52,11 +53,11 @@ struct InboxRig {
         sync.startListening(userId: Self.userID)
         var read = true
         if restarts {
-            read = await Wait.until(timeout: .seconds(20)) {
+            read = await Wait.until {
                 await repository.reads.filter { $0 == "bookings" }.count > readsBefore
             }
         }
-        let settled = await Wait.untilMain(timeout: .seconds(20)) { !sync.isLoading && !sync.isSyncing }
+        let settled = await Wait.untilMain { !sync.isLoading && !sync.isSyncing }
         if !(read && settled) { Issue.record("InboxRig: the first sync did not finish") }
     }
 

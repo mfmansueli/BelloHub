@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// State gate for the whole app: welcome → sign-in → setup → locked → app (`RootGate`). It creates the app-session
-/// Services once, as `@State`, and distributes them with `.environment(...)`; screens never create their own.
+/// Services once, as `@State`, and distributes them with `.environment(...)`; screens never create their own. It
+/// starts and stops them as the stage changes; `RootStageView` shows the stage's screen.
 struct RootView: View {
     @State private var session: SessionService
     @State private var keyManager: KeyManager
@@ -103,7 +104,10 @@ struct RootView: View {
     var body: some View {
         // S69: a failed publish of her change says so wherever she is (toasts.md, T5). The privacy cover is a window
         // above everything the app shows, sheets, the toast and the Locked window included (SEC-2).
-        content.belloScrollEdge().publishFailureToaster().toastHost()
+        RootStageView(
+            model: model, keepsAppUnderLock: keepsAppUnderLock, regions: regions, dependencies: dependencies
+        )
+        .belloScrollEdge().publishFailureToaster().toastHost()
         .launchOpening(isReady: model.stage != .loading || !vault.isAvailable)
         .privacyCover()
         .environment(toasts)
@@ -260,146 +264,6 @@ struct RootView: View {
         .onChange(of: appLock.isLocked) { wasLocked, isLocked in
             if wasLocked && !isLocked { Task { await model.didUnlock() } }
         }
-    }
-}
-
-// MARK: - Stages
-
-extension RootView {
-    @ViewBuilder
-    private var content: some View {
-        #if DEBUG
-        if LaunchOptions.current.showsDesignCatalog {
-            DesignCatalogView(options: LaunchOptions.current) { ToastCatalogDemo.show($0, on: toasts) }
-        } else {
-            stage
-        }
-        #else
-        stage
-        #endif
-    }
-
-    @ViewBuilder
-    private var stage: some View {
-        if !vault.isAvailable {
-            // Try again (ENTRY-08): once the store opens, the launch path runs again so her profile loads from it.
-            StorageUnavailableView {
-                guard vault.reopen() else { return false }
-                await model.start()
-                return true
-            }
-        } else if showsApp {
-            // A lock while the app is open covers it, sheets included, and keeps it as it was (WCAG 2.2.5): one
-            // branch for both stages, so the app is not built again on unlock. A cold launch has no app to keep and
-            // shows Locked as its own stage below.
-            app.lockCover(isPresented: model.stage == .locked) { lockedOverApp }
-        } else {
-            switch model.stage {
-            case .loading:
-                Palette.bg.ignoresSafeArea()
-            case .welcome:
-                WelcomeView(
-                    session: session, onSignedIn: { await model.didSignIn() }, onUsePhone: { model.choose(.create) }
-                )
-                .belloSheet(isPresented: deletionDonePresented) {
-                    if let outcome = account.completedDeletion {
-                        AccountDeletedSheet(outcome: outcome, onDone: account.acknowledgeDeletion)
-                    }
-                }
-            case .signIn(let mode):
-                SignInView(
-                    mode: mode, session: session, regions: regions, initialRegion: initialRegion, toasts: toasts,
-                    onSignedIn: { await model.didSignIn() }, onBack: model.backToWelcome,
-                    onSwitchMode: { model.choose(mode == .create ? .existing : .create) }
-                )
-            case .setup:
-                SetupView(
-                    profile: profile, regions: regions, suggestedName: session.user?.displayName,
-                    progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
-                    signInMethod: session.user?.method,
-                    accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
-                    slugCheck: { [publishing] in try await publishing.repository.isSlugAvailable($0) },
-                    toasts: toasts, iCloudSync: { [sync = dependencies.sync] in sync.status.syncsWithAccount },
-                    onBookingSetupNotSaved: model.noteBookingSetupNotSaved, onFinished: model.didFinishSetup,
-                    onExit: { model.signOut() }
-                )
-            case .locked:
-                LockedView(onSignOut: { model.signOut() })
-            case .otherWorkspace:
-                OtherWorkspaceView(
-                    account: account, onUseAnotherAppleID: { model.signOut() },
-                    onErased: { await model.didEraseOtherWorkspace() }
-                )
-            case .app:
-                app
-            }
-        }
-    }
-
-    private var showsApp: Bool {
-        RootGate.showsApp(stage: model.stage, appWasOpen: keepsAppUnderLock)
-    }
-
-    /// The Locked screen in the cover's own window: the environment of this tree does not reach it, so it gets what
-    /// it reads, its own toast host and the same language, type and test settings.
-    private var lockedOverApp: some View {
-        LockedView(onSignOut: { model.signOut() })
-            .toastHost()
-            .environment(toasts).environment(appLock).environment(recoveryKey).environment(bookingSync)
-            .environment(session).environment(\.scenePhase, scenePhase)
-            .belloLocaleTypography()
-            .environment(\.locale, language.locale)
-            .environment(\.layoutDirection, language.layoutDirection)
-            .disablesAnimationsForUITests().appAppearance(defaults: dependencies.defaults)
-    }
-
-    @ViewBuilder
-    private var app: some View {
-        #if DEBUG
-        if let route = LaunchOptions.current.route {
-            DebugRouteView(route: route)
-        } else {
-            mainView
-        }
-        #else
-        mainView
-        #endif
-    }
-
-    /// Built again when the interface language changes, so the parts iOS draws from SwiftUI (navigation titles, tab
-    /// names, toolbars) change with the content; `MainNavigation` keeps the tab and the More stack, so she stays where
-    /// she was.
-    private var mainView: some View {
-        MainView(onSignOut: { model.signOut() })
-            .id(language.localization)
-            .belloSheet(isPresented: expiryPromptPresented) {
-                SessionExpiredSheet(session: session, toasts: toasts, onNotNow: session.dismissExpiryPrompt)
-            }
-    }
-
-    /// "Sign in again" over the app when the server ended the session (ENTRY-ACCOUNT-10).
-    private var expiryPromptPresented: Binding<Bool> {
-        Binding(
-            get: { session.showsExpiryPrompt },
-            set: { if !$0 && session.showsExpiryPrompt { session.dismissExpiryPrompt() } }
-        )
-    }
-
-    /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).
-    private var deletionDonePresented: Binding<Bool> {
-        Binding(get: { account.completedDeletion != nil }, set: { if !$0 { account.acknowledgeDeletion() } })
-    }
-
-    /// Her setup resumes where she left it after a relaunch (per user, in the app's defaults).
-    private var setupProgress: OnboardingProgressStore? {
-        session.user.map { OnboardingProgressStore(defaults: dependencies.defaults, userID: $0.id) }
-    }
-
-    private var initialRegion: RegionPreset {
-        let locale = Locale.current
-        return regions.preset(
-            deviceRegion: locale.region?.identifier, languageCode: locale.language.languageCode?.identifier
-        )
     }
 }
 

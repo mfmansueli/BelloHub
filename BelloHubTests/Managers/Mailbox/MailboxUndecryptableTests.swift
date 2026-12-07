@@ -31,7 +31,7 @@ struct MailboxUndecryptableTests {
         rig.mailbox.stopListening()
         rig.mailbox.startListening(userId: InboxRig.userID)
         #expect(rig.mailbox.undecryptable.map(\.id) == [itemID], "restored from storage (ids and times only)")
-        await Wait.untilMain(timeout: .seconds(10)) { !rig.mailbox.isSyncing }
+        await Wait.untilMain { !rig.mailbox.isSyncing }
 
         rig.mailbox.dismissUndecryptable(id: itemID)
         #expect(rig.mailbox.undecryptable.isEmpty)

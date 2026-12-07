@@ -20,6 +20,8 @@ struct FormsNewCard: View {
     /// The own-form door names Apple Intelligence where this iPhone can use it for the import (D189).
     var showsIntelligence = false
 
+    @Environment(\.locale) private var locale
+
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -35,8 +37,8 @@ struct FormsNewCard: View {
             .fixedSize(horizontal: false, vertical: true)
             doors
             IntelligenceButton(
-                title: Text("formsStart.ownForm"), showsIntelligence: showsIntelligence,
-                identifier: "forms.new.ownForm", action: onOwnForm
+                title: LocalizedStringResource("formsStart.ownForm").resolved(in: locale),
+                showsIntelligence: showsIntelligence, identifier: "forms.new.ownForm", action: onOwnForm
             )
         }
         .padding(Spacing.md)
@@ -46,22 +48,14 @@ struct FormsNewCard: View {
         .accessibilityIdentifier("forms.new")
     }
 
-    /// Side by side while both words fit whole on one line; one under the other when they would not (a long word at a
-    /// large text size broke "temp|late" in the snapshots).
+    /// Side by side while both labels fit whole on one line in half the width each; one under the other when they
+    /// would not. A `ViewThatFits` of an HStack measured the two labels' sum, then gave each door half: Turkish
+    /// "Şablondan" broke as "Şablon|dan" at a large text size (FormDoors snapshots). `FittingRow` measures the widest
+    /// door twice, as the doors are drawn.
     private var doors: some View {
-        let blank = door("formsStart.blank", icon: .plus, identifier: "forms.new.blank", action: onBlank)
-        let template = door(
-            "formsStart.template", icon: .document, identifier: "forms.new.template", action: onTemplate
-        )
-        return ViewThatFits(in: .horizontal) {
-            HStack(spacing: Spacing.sm) {
-                blank
-                template
-            }
-            VStack(spacing: Spacing.sm) {
-                blank
-                template
-            }
+        FittingRow(spacing: Spacing.sm, fillsWidth: true) {
+            door("formsStart.blank", icon: .plus, identifier: "forms.new.blank", action: onBlank)
+            door("formsStart.template", icon: .document, identifier: "forms.new.template", action: onTemplate)
         }
     }
 
