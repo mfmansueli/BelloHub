@@ -10,6 +10,12 @@ struct FormImportLeftOut: Identifiable, Hashable, Sendable {
         case personalDetails
         /// A heading, an instruction or a paragraph (a declaration, a note): text, not a question.
         case notAQuestion
+        /// A header, a footer or a page number every page repeats (C2).
+        case pageFurniture
+        /// Only for paper or a PDF reader: "Save the file", "Print", an automatic summary (C2).
+        case pdfInstruction
+        /// Initials or a date beside the signature: the signature records both (C5).
+        case coveredBySignature
     }
 
     let line: Int
