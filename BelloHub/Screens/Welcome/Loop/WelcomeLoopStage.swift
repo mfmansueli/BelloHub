@@ -25,7 +25,7 @@ struct WelcomeLoopStage: View {
             TimelineView(schedule) { context in
                 frame(time: viewModel.time(at: context.date), sample: sample, scale: scale)
             }
-            .frame(width: proxy.size.width, height: proxy.size.height)
+            .frame(width: proxy.size.width, height: proxy.size.height, alignment: .top)
         }
         .mask {
             LinearGradient(

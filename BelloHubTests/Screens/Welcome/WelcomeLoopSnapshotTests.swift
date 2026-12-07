@@ -30,7 +30,10 @@ struct WelcomeLoopSnapshotTests {
         )
         let viewModel = WelcomeLoopViewModel(clock: WelcomeLoopClock(position: beat.keyMoment))
         return VStack(alignment: .leading, spacing: Spacing.md) {
+            // Clipped to the stage, as the screen's fade does: her phone reaches below it.
             WelcomeLoopScene(time: beat.keyMoment, sample: WelcomeLoopSample(locale: context.locale), scale: scale)
+                .frame(height: scale(WelcomeLoopGeometry.height), alignment: .top)
+                .clipped()
             WelcomeLoopCaptionRow(viewModel: viewModel, mode: .stills)
         }
     }

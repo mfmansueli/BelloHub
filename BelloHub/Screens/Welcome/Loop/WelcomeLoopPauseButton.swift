@@ -11,6 +11,9 @@ struct WelcomeLoopPauseButton: View {
     let isPlaying: Bool
     let action: () -> Void
 
+    private static let pause = LocalizedStringResource("onb.welcome.loop.pause")
+    private static let play = LocalizedStringResource("onb.welcome.loop.play")
+
     var body: some View {
         Button(action: action) {
             Image(icon: isPlaying ? .pause : .resume)
@@ -22,7 +25,7 @@ struct WelcomeLoopPauseButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(isPlaying ? "onb.welcome.loop.pause" : "onb.welcome.loop.play"))
+        .accessibilityLabel(Text(isPlaying ? Self.pause : Self.play))
         .accessibilityIdentifier("welcome.loop.pause")
     }
 }
