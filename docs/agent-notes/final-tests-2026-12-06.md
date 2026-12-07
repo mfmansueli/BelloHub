@@ -981,3 +981,31 @@ no elements saved (0):
 ```
 
 Done at 03:40. Free disk: 52Gi
+
+
+## Follow-up 2026-12-07 (one agent, flow/forms)
+
+Commits 6353161bd..HEAD on flow/forms. Nothing pushed or deployed.
+
+- Final-run failures (6353161bd): check-ui-patterns Toggle, Turkish doors snapshot (FittingRow), web focus-obscured, the
+  audits (sheet headers scroll away at AX sizes, D195), RootView split (RootStageView), 20 s waits raised to Wait's default.
+- D196 roundEdge only with Increase Contrast (also the welcome pause button); D197 Pro label on the import choices;
+  consentSend.empty title and message reused for the consent list's empty state (258055820).
+- D198 12.2 "Ask details if yes": switch in the own-question sheet, published flag, the page's text box, sealed details,
+  the answer list ("Yes · Twice").
+- D199 photo request details: FormPhotoRequest.details (preset, editable, 240 characters), server PhotoRequestSchema,
+  page under the step's title, form test card. File suggestions keep their details in the app only.
+- D200 G7: the consent her booking asks for. The app publishes the consent by link she changed last (when the record
+  template asks for a consent form), the server keeps it as signConsent and serves it with getFormContext only while
+  Pro, the page asks for the signature right after the health form and seals consentSignature with bookingId; the app
+  files it into the visit's client (SEC-03). Tests on all three (BookingConsentTests, MailboxConsentTests booking cases,
+  mailbox.test.ts G7, form-requests.spec G7).
+- Item 8: the prototype catalog had 142 tappable parts that went nowhere (58 distinct); 47 catalog answers fixed them;
+  scripts/prototype.sh build and build.py --check are clean.
+- HealthAuditUITests at AX5: Close of the consent sheet sat above the screen after More (D195) and drags on the tall
+  header did not move the content; the test now drags below it (closeConsentFromBelow).
+
+Results: fast 5649 passed, 1 failed (PolicyViewModelTests.cancelControls: model.policy matched, the service's stored
+setup lagged; passes alone, 36/36 with the StoreKit and FormBuilderDraft suites that also failed once under load);
+web quick 3317; firebase all (unit 1192, rules 67 + 508, transport 19); check-warnings zero on simulator, device,
+Release and test targets; HealthAuditUITests 2/2 (AX5 after the fix), SheetSurfaceAuditUITests 1/1.
