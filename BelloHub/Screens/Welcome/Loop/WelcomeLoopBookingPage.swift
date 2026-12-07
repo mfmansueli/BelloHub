@@ -43,18 +43,21 @@ struct WelcomeLoopBookingPage: View {
     private func slot(_ text: String, isBooked: Bool) -> some View {
         let shape = RoundedRectangle(cornerRadius: scale(9), style: .continuous)
         let chosen = isBooked ? WelcomeLoopTracks.frame(.slotChosen, at: time).opacity : 0
-        return Text(text)
-            .font(WelcomeLoopTypography.sans(scale(11.5), weight: .semibold).monospacedDigit())
-            .foregroundStyle(Palette.ink)
-            .lineLimit(1)
-            .minimumScaleFactor(0.6)
-            .frame(maxWidth: .infinity, minHeight: scale(30), maxHeight: scale(30))
-            .background(Palette.surface, in: shape)
-            .overlay(shape.strokeBorder(Palette.fieldBorder, lineWidth: 1))
-            .overlay {
-                if chosen > 0 {
-                    WelcomeLoopChosenChip(text: text, fontSize: 11.5, scale: scale).opacity(chosen)
-                }
+        // The chosen chip takes the time's place rather than covering it, so the time is drawn once.
+        return ZStack {
+            if chosen < 1 {
+                Text(text)
+                    .font(WelcomeLoopTypography.sans(scale(11.5), weight: .semibold).monospacedDigit())
+                    .foregroundStyle(Palette.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .padding(.horizontal, scale(8))
+                    .opacity(1 - chosen)
             }
+            if chosen > 0 { WelcomeLoopChosenChip(text: text, fontSize: 11.5, scale: scale).opacity(chosen) }
+        }
+        .frame(maxWidth: .infinity, minHeight: scale(30), maxHeight: scale(30))
+        .background(Palette.surface, in: shape)
+        .overlay(shape.strokeBorder(Palette.fieldBorder, lineWidth: 1))
     }
 }

@@ -21,6 +21,24 @@ enum WelcomeLoopCaptionMotion {
     private static let wordStagger = 0.04
     private static let leave = 0.2
 
+    /// A caption's tracks, built once: the screen reads them every frame.
+    struct Tracks: Sendable {
+        let caption: WelcomeLoopTrack
+        let tile: WelcomeLoopTrack
+        let words: [WelcomeLoopTrack]
+
+        /// Word `index`'s track; a caption longer than the cache builds its own.
+        func word(_ index: Int, of beat: WelcomeLoopBeat) -> WelcomeLoopTrack {
+            words.indices.contains(index) ? words[index] : WelcomeLoopCaptionMotion.word(index, of: beat)
+        }
+    }
+
+    static let tracks: [WelcomeLoopBeat: Tracks] = Dictionary(
+        uniqueKeysWithValues: WelcomeLoopBeat.allCases.map { beat in
+            (beat, Tracks(caption: caption(beat), tile: tile(beat), words: (0..<16).map { word($0, of: beat) }))
+        }
+    )
+
     /// When `beat`'s caption arrives (the first one is on screen when the loop starts).
     static func arrival(of beat: WelcomeLoopBeat) -> Double {
         beat == .booking ? 0 : beat.start - 0.05
