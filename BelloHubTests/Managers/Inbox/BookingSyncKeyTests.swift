@@ -27,22 +27,27 @@ struct BookingSyncKeyTests {
             return try await here.loadAppointments(in: all).filter { $0.bookingID == bookingID }
         }
 
+        @MainActor
         func cleanUp() {
             sync.stopListening()
             defaults.removePersistentDomain(forName: suite)
         }
     }
 
+    private static func codecWithNewKey() -> VaultFieldCodec {
+        VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256)))
+    }
+
     private func makeRig(bookings: [IncomingBooking]) async throws -> Rig {
         let container = try VaultContainerFactory.make(storage: .inMemory)
         let elsewhere = SwiftDataClientRecordRepository(
-            modelContainer: container, codec: VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256))),
+            modelContainer: container, codec: Self.codecWithNewKey(),
             clock: { TestClock.now }, zoneEraser: FakeZoneEraser()
         )
         try await elsewhere.save(Client(name: "Ana", phoneE164: "+5511900000001", createdAt: TestClock.now))
         let policy = VaultReadPolicy()
         let here = SwiftDataClientRecordRepository(
-            modelContainer: container, codec: VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256))),
+            modelContainer: container, codec: Self.codecWithNewKey(),
             clock: { TestClock.now }, zoneEraser: FakeZoneEraser(), readPolicy: policy
         )
         let vault = VaultService(repository: here)
