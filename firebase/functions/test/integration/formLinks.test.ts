@@ -331,12 +331,12 @@ describe('submitSealed through a form link', () => {
     expect((await refs(env.deps.db).inboxItems(pro.uid).get()).size).toBe(1);
   });
 
-  it('reads a form-link token only with link "form", and caps an answer at 64 KiB', async () => {
+  it('reads a form-link token only with link "form", and caps an answer at 192 KiB', async () => {
     const { token } = await customLink();
 
     await expect(submit(token, envelope('form'))).rejects.toMatchObject({ code: 'NOT_FOUND' });
-    await expect(submit(token, envelope('form', {}, 66 * 1024), 'form')).rejects.toMatchObject({ code: 'PAYLOAD_TOO_LARGE' });
-    expect(await submit(token, envelope('form', {}, 60 * 1024), 'form')).toEqual({ ok: true });
+    await expect(submit(token, envelope('form', {}, 194 * 1024), 'form')).rejects.toMatchObject({ code: 'PAYLOAD_TOO_LARGE' });
+    expect(await submit(token, envelope('form', {}, 188 * 1024), 'form')).toEqual({ ok: true });
   });
 
   it('wakes her app with the generic mailbox alert, the item id only', async () => {
