@@ -23,7 +23,7 @@ struct FormImportChunksTests {
         FormImportDraft(title: "Skin", questions: [
             item("Skin type?", kind: .multipleChoice, options: ["Dry", "Oily"], review: .choiceKind, line: 1),
             item("Do you smoke?", kind: .yesNo, line: 2),
-            item("Please answer in capitals", review: .unclear, line: 3),
+            item("Please answer in capitals.", review: .unclear, line: 3),
             item("Habits", review: .unclear, line: 4),
             item("Name", review: .alreadyKnown, line: 5)
         ], leftOut: [])
@@ -64,7 +64,7 @@ struct FormImportChunksTests {
         #expect(merged.questions.map(\.question.text) == ["Skin type?", "Do you smoke?", "Habits", "Name"])
         #expect(merged.questions.map(\.question.kind) == [.singleChoice, .yesNo, .section, .text])
         #expect(merged.questions.map(\.review) == [nil, nil, nil, .alreadyKnown])
-        #expect(merged.leftOut.map(\.text) == ["Please answer in capitals"])
+        #expect(merged.leftOut.map(\.text) == ["Please answer in capitals."])
         #expect(merged.leftOut.map(\.reason) == [.notAQuestion])
     }
 
@@ -102,5 +102,16 @@ struct FormImportChunksTests {
         let asked = FormImportChunks.checks(in: draft)
         let merged = FormImportChunks.merged([FormDraftVerdict(index: 3, choice: .heading)], into: draft, asked: asked)
         #expect(merged.questions[3].question.kind == .section && merged.questions[3].question.isForProfessional)
+    }
+
+    @Test("A short line with no full stop the model calls an instruction is kept as a heading, never left out")
+    func shortInstructionIsHeading() {
+        let draft = makeDraft()
+        let asked = FormImportChunks.checks(in: draft)
+        let verdicts = [FormDraftVerdict(index: 3, choice: .instruction)]
+        let merged = FormImportChunks.merged(verdicts, into: draft, asked: asked)
+        #expect(merged.questions[3].question.kind == .section && merged.leftOut.isEmpty)
+        #expect(FormImportChunks.readsAsSentence("Please answer in capitals."))
+        #expect(!FormImportChunks.readsAsSentence("Rotina de manhã e à noite"))
     }
 }

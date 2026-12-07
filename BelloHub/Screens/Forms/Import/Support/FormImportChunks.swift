@@ -30,6 +30,13 @@ enum FormImportChunks {
         }
     }
 
+    /// An instruction to the client is a sentence: it ends like one or is long. A short line with no full stop that the
+    /// model calls an instruction ("Rotina de manhã e à noite") is a heading, kept in the form instead of left out.
+    static func readsAsSentence(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        return trimmed.last.map { ".!。۔".contains($0) } == true || FormLayoutText.words(of: trimmed).count > 8
+    }
+
     /// The checks in order, cut into requests of at most `budget` characters; an item bigger than the budget is
     /// cut to half of it (the start of a question says what it is).
     static func chunks(_ checks: [FormDraftCheck], budget: Int = budget) -> [[FormDraftCheck]] {
@@ -71,7 +78,7 @@ enum FormImportChunks {
             case (.oneOrSeveral, .one): item.question.kind = .singleChoice
             case (.oneOrSeveral, .several): item.question.kind = .multipleChoice
             case (.whatIsIt, .question): break
-            case (.whatIsIt, .heading):
+            case (.whatIsIt, .heading), (.whatIsIt, .instruction) where !Self.readsAsSentence(item.question.text):
                 let isForProfessional = item.question.isForProfessional
                 item.question = CustomFormQuestion(
                     id: item.question.id, text: item.question.text, kind: .section, isRequired: false,

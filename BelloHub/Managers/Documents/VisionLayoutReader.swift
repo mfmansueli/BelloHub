@@ -8,14 +8,18 @@ import Foundation
 import Vision
 
 /// A picture of a page as a `FormLayout.Page` (form import fidelity, C8): Vision on the iPhone, in whatever language
-/// the page is written (automatic detection, Arabic and Hindi included). iOS 26's document reader
-/// (`RecognizeDocumentsRequest`, which knows paragraphs, lists and tables) reads first; the line reader
-/// (`RecognizeTextRequest`) then adds what the first one missed, and is the whole read when the first one fails. Each
-/// recognized line is a run with Vision's confidence; runs on the same row make one line, read left to right, or right
-/// to left when the row is in a right-to-left script. Coordinates are scaled to `pageSize` (points, from the top left).
+/// the page is written (automatic detection, Arabic and Hindi included). Each recognized line is a run with Vision's
+/// confidence; runs on the same row make one line, read left to right, or right to left when the row is in a
+/// right-to-left script. Coordinates are scaled to `pageSize` (points, from the top left).
+///
+/// The line reader (`RecognizeTextRequest`) is the app's (D213). iOS 26's document reader (`RecognizeDocumentsRequest`)
+/// was measured against it on the iPhone 15 Pro over the corpus's three pictures (2026-12-07): the same words and the
+/// same scores, in about the same time alone and twice the time together, with far more lines it calls unsure (46
+/// against 13 on the 13-page scan), which would keep the model from checking lines it reads fine. It stays here, behind
+/// `Strategy`, so the corpus can measure it again on a newer iOS.
 nonisolated struct VisionLayoutReader {
-    /// Which of Vision's readers read the page. `combined` is the app's; the others are there to measure each one
-    /// alone (the corpus on the device).
+    /// Which of Vision's readers read the page. `text` is the app's; the others are there to be measured (the corpus
+    /// on the device, `FormImportCorpusAITests`).
     enum Strategy: String, Sendable, CaseIterable {
         /// The line reader alone (the path before iOS 26's document reader).
         case text
@@ -25,7 +29,7 @@ nonisolated struct VisionLayoutReader {
         case combined
     }
 
-    var strategy: Strategy = .combined
+    var strategy: Strategy = .text
 
     func page(from image: Data, pageSize: CGSize) async throws(FormTextReadError) -> FormLayout.Page {
         var runs: [FormLayout.Run] = []
