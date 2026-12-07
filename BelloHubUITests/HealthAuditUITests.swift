@@ -78,6 +78,8 @@ final class HealthAuditUITests: XCTestCase {
             // Delete sits under "More" (D130, F4): opened, so the audit covers it too.
             XCTAssertTrue(app.openConsentMore(), "\(tag) consent edit")
             try audit(app, "\(tag) consent edit")
+            // At AX sizes the sheet's header scrolls away with its content (D195): "More" left Close above the screen.
+            XCTAssertTrue(app.scrollUpUntilVisible(app.buttons["consent.closeButton"]), "\(tag) consent Close")
             app.tapButton("consent.closeButton")
 
             app.addDocument("clientRecord.documents.recordPatchTest")
