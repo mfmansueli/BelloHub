@@ -19,7 +19,8 @@ enum FormOfficeAnswers {
 
     /// What is stored, by question, to fill the fields with.
     static func values(of response: FormResponse) -> [UUID: FormAnswerValue] {
-        Dictionary((response.officeAnswers ?? []).map { ($0.questionID, $0.value) }, uniquingKeysWith: { _, last in last })
+        let stored = (response.officeAnswers ?? []).map { ($0.questionID, $0.value) }
+        return Dictionary(stored, uniquingKeysWith: { _, last in last })
     }
 
     /// The answers to store: one per question of her block that has something, in the form's order; blank text and

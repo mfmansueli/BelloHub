@@ -12,9 +12,9 @@ import Testing
 /// document reader's, how a misread line is carried to the question, and when a recognized line is no heading.
 @Suite("VisionLayoutReader")
 struct VisionLayoutReaderTests {
-    private func run(_ text: String, x: CGFloat = 40, y: CGFloat, width: CGFloat = 300, confidence: Double = 1)
+    private func run(_ text: String, left: CGFloat = 40, top: CGFloat, width: CGFloat = 300, confidence: Double = 1)
         -> FormLayout.Run {
-        FormLayout.Run(text: text, frame: CGRect(x: x, y: y, width: width, height: 12), confidence: confidence)
+        FormLayout.Run(text: text, frame: CGRect(x: left, y: top, width: width, height: 12), confidence: confidence)
     }
 
     private func recognized(_ lines: [FormLayout.Line]) -> FormLayout {
@@ -23,11 +23,11 @@ struct VisionLayoutReaderTests {
 
     @Test("The line reader adds only the lines the document reader did not cover")
     func missing() {
-        let read = [run("1. Do you have allergies?", y: 100), run("2. Do you smoke?", y: 130)]
+        let read = [run("1. Do you have allergies?", top: 100), run("2. Do you smoke?", top: 130)]
         let found = [
-            run("1. Do you have allergies?", x: 44, y: 101, width: 290),
-            run("( ) Yes ( ) No", y: 115),
-            run("3. Any medication?", y: 160)
+            run("1. Do you have allergies?", left: 44, top: 101, width: 290),
+            run("( ) Yes ( ) No", top: 115),
+            run("3. Any medication?", top: 160)
         ]
         #expect(VisionLayoutReader.missing(found, from: read).map(\.text) == ["( ) Yes ( ) No", "3. Any medication?"])
         #expect(VisionLayoutReader.missing(found, from: []).count == 3)
@@ -36,8 +36,8 @@ struct VisionLayoutReaderTests {
     @Test("A line is as sure as its least sure run, and a question as its least sure line")
     func misread() {
         let lines = VisionLayoutReader.lines(from: [
-            run("Name:", y: 60, width: 60), run("Rotina de manhã e à noite", y: 100),
-            run("Como sua pele acorda?", y: 130, confidence: 0.3)
+            run("Name:", top: 60, width: 60), run("Rotina de manhã e à noite", top: 100),
+            run("Como sua pele acorda?", top: 130, confidence: 0.3)
         ])
         #expect(lines.map(\.confidence) == [1, 1, 0.3])
         let draft = FormLayoutParser.draft(from: recognized(lines))
@@ -45,7 +45,7 @@ struct VisionLayoutReaderTests {
         #expect(misread == ["Como sua pele acorda?"])
     }
 
-    @Test("A tall recognized line with a comma inside or more than eight words is no heading; a short one is")
+    @Test("A tall recognized line that goes on after a colon is no heading; a heading with commas still is")
     func recognizedHeadings() {
         func line(_ text: String) -> FormLayout.Line {
             FormLayout.Line(text: text, frame: CGRect(x: 40, y: 100, width: 400, height: 16), fontSize: 16)
@@ -55,6 +55,8 @@ struct VisionLayoutReaderTests {
         )
         #expect(!FormLayoutLines.isHeading(long, body: 12, bodyIsBold: false, isRecognized: true))
         #expect(FormLayoutLines.isHeading(line("Rotina de manhã e à noite"), body: 12, bodyIsBold: false,
+                                          isRecognized: true))
+        #expect(FormLayoutLines.isHeading(line("Maquiagem, protetor, cabelo e atrito"), body: 12, bodyIsBold: false,
                                           isRecognized: true))
     }
 

@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// An answer on one page (D163, F1), in the order she reads it: the score and what changed, every answer on a line with
-/// Filter at the top, her own block of the form when it has one (D214), and her note. "Always remember" stands under an answer. Finishing marks it reviewed and offers
+/// Filter at the top, her own block of the form when it has one (D214),
+/// and her note. "Always remember" stands under an answer. Finishing marks it reviewed and offers
 /// the next one; nothing is sent to the client.
 struct FormResponseReviewContentView: View {
     @State private var viewModel: FormResponseReviewViewModel

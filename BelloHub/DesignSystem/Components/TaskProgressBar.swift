@@ -55,7 +55,7 @@ struct TaskProgressBar: View {
     VStack(spacing: Spacing.lg) {
         TaskProgressBar(label: Text(verbatim: "Reading page 4 of 13"), fraction: 0.31)
         TaskProgressBar(label: Text(verbatim: "Checking with Apple Intelligence"), fraction: 0.8)
-        Button(action: {}) { Text(verbatim: "Stop") }
+        Button {} label: { Text(verbatim: "Stop") }
             .buttonStyle(.belloPrimary)
     }
     .padding()

@@ -121,11 +121,16 @@ enum FormReviewRules {
 
     /// Her block, question by question: what she changed here (against what she opened) is written over what is
     /// stored, and the rest stays as stored, so filling two different lines in two places keeps both.
-    private static func mergedOffice(edited: [FormAnswer]?, base: [FormAnswer]?, stored: [FormAnswer]?) -> [FormAnswer]? {
+    private static func mergedOffice(
+        edited: [FormAnswer]?, base: [FormAnswer]?, stored: [FormAnswer]?
+    ) -> [FormAnswer]? {
         let before = Dictionary((base ?? []).map { ($0.questionID, $0) }, uniquingKeysWith: { first, _ in first })
         let after = Dictionary((edited ?? []).map { ($0.questionID, $0) }, uniquingKeysWith: { first, _ in first })
         var result = stored ?? []
-        for id in Set(before.keys).union(after.keys) where before[id] != after[id] {
+        // In her order (what she has now, then what she cleared), so the stored lines follow the form.
+        var seen: Set<UUID> = []
+        let ids = ((edited ?? []) + (base ?? [])).map(\.questionID).filter { seen.insert($0).inserted }
+        for id in ids where before[id] != after[id] {
             result.removeAll { $0.questionID == id }
             if let changed = after[id] { result.append(changed) }
         }
