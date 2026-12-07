@@ -114,11 +114,11 @@ struct WelcomeLoopSample: Equatable {
         let firstName = client.split(separator: " ").first.map(String.init) ?? client
         return LocalizedStringResource(
             "onb.welcome.loop.sample.followUpMessage",
-            defaultValue: "Hi \(firstName)! It’s been 4 weeks since your facial treatment. Shall we book your next one?"
+            defaultValue: "Hi \(firstName)! It’s been 4 weeks since your facial. Want to book your next one?"
         ).resolved(in: locale)
     }
 
-    /// Two parts of one line, as the app shows them ("Facial treatment · 45 min"). The stage is hidden from VoiceOver,
+    /// Two parts of one line, as the app shows them ("Facial · 45 min"). The stage is hidden from VoiceOver,
     /// so the dot is never read.
     private static func dotted(_ first: String, _ second: String) -> String {
         "\(first) \(SpokenLabel.visualSeparator) \(second)"

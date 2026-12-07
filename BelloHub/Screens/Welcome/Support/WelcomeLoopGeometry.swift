@@ -36,7 +36,7 @@ enum WelcomeLoopGeometry {
     static let photoRow: CGFloat = 116
     static let followUpRow: CGFloat = 44
     static let recordGap: CGFloat = 10
-    /// The record's "To remember" label column, so the allergy flag starts at one place in every language.
+    /// The record's "Remember" label column, so the allergy flag starts at one place in every language.
     static let rememberLabel: CGFloat = 88
 
     /// The card's height as it grows: the agenda, then the record with one more row at each beat.

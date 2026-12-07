@@ -2487,8 +2487,8 @@ use, played at 0.7x (about 21.4 s a round), with its last frame equal to its fir
   (before soft freckles and light brown sun spots, after smooth and even; no face, nothing red; "Illustration" tag;
   Before and After on opaque labels) with the divider drawing itself and sweeping; 10.5 to 13 s the follow-up row's
   send button opens the client's WhatsApp with the message ready, one tap and it is sent; 13 to 15 s the complete
-  record gets the mark and a sheen, and folds back into the agenda. pt-BR captions follow LANG-01 ("O cliente agenda
-  sozinho", "O cliente retorna", the owner's words).
+  record gets the mark and a sheen, and folds back into the agenda. Captions follow LANG-01: en "Clients book on their own", "Clients come
+  back" (the plural, as in the Calendar's link card), pt-BR "O cliente agenda sozinho", "O cliente retorna" (the owner's words).
 - **How it is built:** pure SwiftUI drawing, no video. One clock (`WelcomeLoopViewModel` / `WelcomeLoopClock`) for
   the stage and the caption; one track per piece (`Support/WelcomeLoopTracks`, the canvas's keyframes and curves:
   `ease`, `soft` only on the flag, the check and the mark), places in `Support/WelcomeLoopGeometry` (a 350 x 452

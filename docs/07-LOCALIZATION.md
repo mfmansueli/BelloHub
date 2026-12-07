@@ -1265,6 +1265,31 @@ glossary rows (*consent*, *form*, *health form*, *appointment*, *client record*)
   formal third person, es and it *tú*/*tu*, fr *vous*, de *Sie*, tr *siz*, id *Anda*, hi *आप*, ar neutral); es-419 copies
   es-MX; fr keeps the no-break spaces of LANG-38 there too.
 
+**LANG-51, the welcome loop and the last forms words (copywriter, 2026-12-07).** English master; the translator sets the
+other localizations (pt-BR of the welcome loop is the owner's and final).
+
+- **The six captions** (D194) are a picture's subtitles: two short lines at most, no period, read while they move. en
+  *Clients book on their own*, *The record fills itself in*, *Signed and filed*, *Before and after, in seconds*, *Clients
+  come back*, *All in one record*. The client is the plural or *the client* (LANG-01), as in the Calendar's link card
+  (*Clients book on their own from your link.*). *Filed* says only that it is kept in her record.
+- **The VoiceOver summary names no duration** (the loop plays at 0.7x and as stills with Reduce Motion): en *A short
+  animation: …*. The owner's pt-BR still says *Animação de 15 segundos*; the other languages follow the English.
+- **The loop's sample data** looks like the app in that language: the calendar's *Free*, the record's *Remember* (the
+  word of `calendar.visit.toRemember`), the booking page's *Choose a time* and *Question 1 of 3*, the consent page's
+  *I have read and agree* and *Sign with your finger*. Her consent's title is her own name for the document (en *Treatment
+  consent*, never *Consent form*; pt-BR *Termo de consentimento*). The service is the market's everyday word for a facial
+  (en *Facial*), the same in the client's message and in her follow-up. The names are made up and common in the market,
+  never a celebrity: en *Emma Reed*, *Mia Lopez*, *Chloe Park*; the first client's first name follows the sample names
+  above.
+- **Her own question's details** (D198): her switch *If yes, ask for details* (*A yes opens an optional text box for the
+  client.*); the client reads the label *Details* (the page adds *optional*), never *Tell us more* (*us* is not the
+  professional).
+- **The consent after the health form** (D200): *Your health form was sent. One last step: {name} asks for your
+  signature.* The client's verb is *sign*; a possessive (*{name}'s consent*) would read as the professional
+  consenting.
+- **How to take them** is the photo request's optional field (*Optional: light, distance, angles*), the *how* of LANG-51's
+  one line.
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name (the person, with both forms where the language genders the title, D180), its ready-made service categories (`categories`: key and name), suggested tags, default record fields, default contraindications, and terminology options. Suggested services are in section 5.1. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
