@@ -231,3 +231,63 @@ Zero warnings on simulator, device, Release and the test targets.
 ```
 
 Done at 09:53. Free disk: 105Gi
+
+
+## Follow-up: the six unit failures, causes and fixes (2026-12-07, 09:55 to 11:07)
+
+Commits 2f6e1ff5d and 5ec933dff on flow/forms.
+
+### WelcomeLoopSnapshotTests/sweep (12 overlaps: ar, hi, de)
+
+No word was too long: nothing for the translator. Every finding was a text the stage kept in its tree although it
+did not show, lying under a shown one, which the sweep cannot tell from an overlap:
+
+- the agenda's "Today", other clients' names and 10:00 at opacity 0 once the agenda steps back (ar "ريم خالد" under
+  "موقَّعة · اليوم", hi "आज" under the avatar's "प्रिश", hi "सुबह 10:00" under the consent's "I agree");
+- the follow-up's "Message ready" at opacity 0 under "Message sent" (hi);
+- the booking page under the consent page: only the next page counted as covering it;
+- the record's follow-up row and photo row ("Nachher", "متابعة بعد 4 أسابيع") under the open, opaque WhatsApp chat.
+
+Fix (WelcomeLoopAgenda, Record, ClientPhone, Compare, Scene): each of those is left out while it does not show, keeping
+its place, as the scene's other pieces already were. Nothing visible changes. Everyday sweep 0 findings; full sweep
+(`scripts/test.sh snapshots WelcomeLoopSnapshotTests`, 6 states x 378 cells, 3456 drawings) 0 findings.
+
+### The five tests that failed under load
+
+One root cause: main-actor congestion against wall-clock waits. Swift Testing starts all 5651 tests at once and most
+are `@MainActor`, so every main-actor step of a test waits behind the others' steps (in a clean Fast run the median
+test takes 24 s, p90 47 s). In the ship run about 100 component sweeps also drew side by side, each yielding only
+between cells, so every step of another test waited behind a drawing of each sweep. Tests that needed many steps ran
+out of their 60 s (`Wait`) or 20 s budgets with the work half done (the policy tests had 3 of 7 and 4 of 5 saves
+stored). Measured with the same suites beside all 44 snapshot suites: Form builder draft 30.6 s, Policy ViewModels
+42.9 s, StoreKit 66.1 s with sweeps side by side; 1.5 s, 2.4 s and 5.0 s with one sweep at a time.
+
+- Snapshot sweeps (all five): `SnapshotTurn` lets one sweep draw at a time (first come, first served), and a sweep
+  yields after every drawing. Same main-actor work in all; the unit run went from 370 s to about 240 s.
+- PolicyViewModelTests cancelControls / noShowControls: the controls' saves were unstructured tasks the test could only
+  poll for. `BookingSetupEditor.change(_:toasts:)` now owns that fire-and-forget (the three booking ViewModels each
+  spelled it out) and keeps the last change, which ends after every earlier one; `changesSettled()` awaits them. The
+  tests await it instead of polling (no clock). New `BookingSetupEditorTests/quickChanges`.
+- FormBuilderDraftTests/autosaves (and /copy): the delay was already injected (1 ms); the test now awaits the autosave
+  task itself instead of polling.
+- StoreKitSubscriptionProviderTests/refundWhilePaywallIsOpen: the plan was active but `allTransactions()` did not
+  list the purchase yet; the refund now names the id `buyProduct` returned. The renewal test waits for the store to
+  list its transaction before reading it.
+- StoreKitSubscriptionProviderTests/askToBuyApproved: the pending request never appeared within 20 s because the
+  purchase's main-actor steps were starved; with the sweeps taking turns it appears in about 1 to 6 s (2.6 s in both
+  Fast runs below). The wait on the store stays (an external process; a condition with a limit is the only way).
+
+### Results
+
+- `scripts/test.sh only` WelcomeLoop + the 3 suites: 37 passed.
+- Same 3 suites + all 44 snapshot suites, `--repeat 5`: every repetition of the five tests passed (stopped after
+  the flaky suites' 5 repetitions; the rest only repeated sweeps).
+- The 3 suites + all 24 BookingSettings suites, `--repeat 5`: 167 tests x 5, 0 failed.
+- `scripts/test.sh fast`: 5650 passed + 1 known issue (before the second commit); then twice more after it:
+  5651 passed + 1 known issue each (267 s, 298 s). In the second, the policy tests took 68 to 70 s and the autosave
+  65 s, past the old 60 s limit, and passed because they await the work.
+- `scripts/test.sh snapshots WelcomeLoopSnapshotTests`: passed, 0 findings in 378 cells.
+
+`--parallel 2` spreads classes over clones rather than running them twice, and one xcodebuild runs at a time on the
+Mac, so the load was the whole Fast plan instead. 25 other `Wait.untilMain` calls in the BookingSettings tests wait
+on a single save each and were left as they are.
