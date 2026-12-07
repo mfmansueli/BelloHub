@@ -31,7 +31,9 @@ struct HomePreviewHost<Content: View>: View {
                     .environment(digest)
                     .environment(inbox)
                     .environment(mailbox)
-                    .environment(FollowUpQueueService(defaults: .standard, vault: world.vault))
+                    .environment(
+                        FollowUpQueueService(vault: world.vault, sendQueue: SendQueueService(vault: world.vault))
+                    )
                     .environment(MainNavigation())
                     .environment(PublishingService.preview)
                     .environment(ToastService())

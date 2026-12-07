@@ -80,9 +80,9 @@ struct RootView: View {
         #else
         _navigation = State(initialValue: MainNavigation())
         #endif
-        let defaults = dependencies.defaults
-        _followUpQueue = State(initialValue: FollowUpQueueService(defaults: defaults, vault: dependencies.vault))
-        _sendQueue = State(initialValue: SendQueueService(defaults: dependencies.defaults, vault: dependencies.vault))
+        let sendQueue = SendQueueService(vault: dependencies.vault)
+        _sendQueue = State(initialValue: sendQueue)
+        _followUpQueue = State(initialValue: FollowUpQueueService(vault: dependencies.vault, sendQueue: sendQueue))
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
@@ -164,6 +164,7 @@ struct RootView: View {
             case .background:
                 // Nothing appears minutes later over another screen, and no Undo outlives its moment.
                 toasts.clear()
+                vault.keepPendingWritesAlive()
                 model.sceneDidLeave()
                 // A lock she walks away from lets the screens under it go (SEC-2, docs/06 section 4.4).
                 keepsAppUnderLock = RootGate.appWasOpen(leavingWhile: model.stage, before: keepsAppUnderLock)

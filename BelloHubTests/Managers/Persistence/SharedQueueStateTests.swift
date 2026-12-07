@@ -7,9 +7,9 @@
 import Foundation
 import Testing
 
-/// D210, risks S1 and S2 of docs/plans/multi-device-2026-12.md: what she did with a message on one device is done on
-/// every device, so no client gets the same reminder twice. Two services with their own `UserDefaults` over one vault
-/// stand for two iPhones once iCloud brought the change.
+/// D210 and D216, risks S1 and S2 of docs/plans/multi-device-2026-12.md: what she did with a message on one device is
+/// done on every device, so no client gets the same reminder twice. Two services over one vault stand for two iPhones
+/// once iCloud brought the change; the vault is the only copy.
 @MainActor
 @Suite("Shared queue state", .serialized)
 struct SharedQueueStateTests {
@@ -31,12 +31,10 @@ struct SharedQueueStateTests {
 
     @Test("A message sent from one iPhone's queue is sent on the other, with the chat app she used")
     func sendQueue() async throws {
-        let suites = Suites()
-        defer { suites.clean() }
         let vault = VaultService(repository: InMemoryClientRecordRepository())
         let clock = self.clock
-        let first = SendQueueService(defaults: suites.make(), vault: vault, now: { clock.now })
-        let second = SendQueueService(defaults: suites.make(), vault: vault, now: { clock.now })
+        let first = SendQueueService(vault: vault, now: { clock.now })
+        let second = SendQueueService(vault: vault, now: { clock.now })
         first.start(userID: "u1")
         second.start(userID: "u1")
         let client = UUID()
@@ -52,32 +50,6 @@ struct SharedQueueStateTests {
         second.markNotSent(["reminder.v1"])
         await second.settle()
         #expect(await Wait.untilMain { first.decisions["reminder.v1"]?.openedAt == nil })
-    }
-
-    @Test("What a device kept before goes into the vault once, and starting again adds nothing")
-    func migration() async throws {
-        let suites = Suites()
-        defer { suites.clean() }
-        let repository = InMemoryClientRecordRepository()
-        let vault = VaultService(repository: repository)
-        let clock = self.clock
-        let defaults = suites.make()
-        let old = SendQueueService(defaults: defaults, now: { clock.now })
-        old.start(userID: "u1")
-        old.dismiss(["birthday.c1", "reminder.v2"])
-
-        let upgraded = SendQueueService(defaults: defaults, vault: vault, now: { clock.now })
-        upgraded.start(userID: "u1")
-        #expect(await Wait.until { await repository.sharedEntries(namespace: "sendQueue.decision").count == 2 })
-        upgraded.stop()
-        upgraded.start(userID: "u1")
-        await upgraded.settle()
-
-        #expect(await repository.sharedEntries(namespace: "sendQueue.decision").count == 2)
-        #expect(defaults.data(forKey: DefaultsKey.sendQueueState + ".u1") != nil, "the local copy is never deleted")
-        let other = SendQueueService(defaults: suites.make(), vault: vault, now: { clock.now })
-        other.start(userID: "u1")
-        #expect(await Wait.untilMain { other.decisions.keys.sorted() == ["birthday.c1", "reminder.v2"] })
     }
 
     @Test("The reminder hour set on one iPhone is the hour on the other, which tells the server the same (X3)")
@@ -103,20 +75,24 @@ struct SharedQueueStateTests {
         second.stopSharing()
     }
 
-    @Test("A follow-up marked sent on one iPhone rests on the other")
+    @Test("A follow-up marked sent on one iPhone rests on the other, and Alerts there reads the same decision (D216)")
     func followUps() async throws {
-        let suites = Suites()
-        defer { suites.clean() }
         let vault = VaultService(repository: InMemoryClientRecordRepository())
         let clock = self.clock
-        let first = FollowUpQueueService(defaults: suites.make(), vault: vault, now: { clock.now })
-        let second = FollowUpQueueService(defaults: suites.make(), vault: vault, now: { clock.now })
-        first.start(userID: "u1")
-        second.start(userID: "u1")
+        func device() -> (FollowUpQueueService, SendQueueService) {
+            let sendQueue = SendQueueService(vault: vault, now: { clock.now })
+            let followUps = FollowUpQueueService(vault: vault, sendQueue: sendQueue, now: { clock.now })
+            sendQueue.start(userID: "u1")
+            followUps.start(userID: "u1")
+            return (followUps, sendQueue)
+        }
+        let (first, _) = device()
+        let (second, secondQueue) = device()
 
         first.markSent("return.c1")
         await first.settle()
 
-        #expect(await Wait.untilMain { second.decisions["return.c1"]?.markedSentAt != nil })
+        #expect(await Wait.untilMain { second.decisions["return.c1"]?.openedAt != nil })
+        #expect(secondQueue.decisions["return.c1"]?.openedAt != nil, "one decision, the send queue's")
     }
 }

@@ -29,21 +29,14 @@ final class SharedValueList<Value: Codable & Sendable> {
         self.now = now
     }
 
-    /// Reads the list and watches it. Every key of `local` (this device's copy) that the vault does not know yet is
-    /// written into it, dated so it never replaces a value there (a decision taken here while a write did not reach
-    /// the vault, or before D210): the same key always makes the same item, so doing it again, or on two devices,
-    /// adds nothing; nothing local is deleted.
-    func start(migrating local: [String: Value], onChange: @escaping ([String: Value]) -> Void) {
+    /// Reads the list and watches it: `onChange` gets the whole list now and after every change, her other device's
+    /// included. The vault is the only copy (D216): nothing is kept on the device.
+    func start(onChange: @escaping ([String: Value]) -> Void) {
         stop()
         self.onChange = onChange
         guard let repository = vault.repository else { return }
         let namespace = namespace
         watch = Task { [weak self] in
-            if let stored = try? await repository.sharedEntries(namespace: namespace) {
-                let known = Set(stored.map(\.key))
-                let missing = local.filter { !known.contains($0.key) }
-                if !missing.isEmpty { self?.set(missing.mapValues(Optional.some), carriedOver: true) }
-            }
             for await entries in repository.sharedEntryChanges(namespace: namespace) {
                 guard let self, !Task.isCancelled else { return }
                 self.deliver(entries)
@@ -57,11 +50,10 @@ final class SharedValueList<Value: Codable & Sendable> {
         onChange = nil
     }
 
-    /// Stores these keys; nil removes one (kept as a removal, so her other device learns it went). Carried-over values
-    /// (this device's copy from before D210) never replace one already in the vault.
-    func set(_ values: [String: Value?], carriedOver: Bool = false) {
+    /// Stores these keys; nil removes one (kept as a removal, so her other device learns it went).
+    func set(_ values: [String: Value?]) {
         guard let repository = vault.repository, !values.isEmpty else { return }
-        let moment = carriedOver ? VaultDuplicates.starterDate(at: now()) : now()
+        let moment = now()
         let entries = values.map { key, value in
             SharedEntry(namespace: namespace, key: key,
                         payload: value.flatMap { try? JSONEncoder().encode($0) } ?? Data(), updatedAt: moment)
@@ -90,8 +82,11 @@ final class SharedValueList<Value: Codable & Sendable> {
 
     // MARK: - Private
 
+    /// The write is asked at her tap: the app stays awake until it committed (`VaultWriteActivity`), so leaving the
+    /// app right away never cuts it.
     private func enqueue(_ write: @escaping @Sendable () async throws -> Void) {
         pending += 1
+        VaultWriteActivity.shared.begin()
         let previous = writing
         let namespace = namespace
         writing = Task { [weak self] in
@@ -100,12 +95,13 @@ final class SharedValueList<Value: Codable & Sendable> {
                 try await write()
             } catch {
                 // Never silent (2026-12-07: a decision that did not reach the vault was offered again on the other
-                // iPhone). The next start carries this device's copy in again (`start`). No key or value is logged.
+                // iPhone). No key or value is logged.
                 let kind = String(describing: type(of: error))
                 Self.logger.error("Shared list \(namespace, privacy: .public) not written: \(kind, privacy: .public)")
                 Self.logger.debug("Shared list write error: \(String(describing: error), privacy: .private)")
             }
             await self?.finishWrite()
+            VaultWriteActivity.shared.end()
         }
     }
 

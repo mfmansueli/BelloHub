@@ -173,6 +173,9 @@ actor SwiftDataClientRecordRepository: ModelActor, ClientRecordRepository {
         return existing == nil
     }
 
+    /// An actor call runs after the ones already queued, so returning means they ran.
+    func drainWrites() {}
+
     /// Saves what was changed, all or nothing: a save that failed is undone in memory too, or the next one would store
     /// it later, after she was told it was not kept.
     func commit() throws {

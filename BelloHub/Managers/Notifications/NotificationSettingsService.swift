@@ -79,12 +79,12 @@ final class NotificationSettingsService {
         shared?.set([Self.sharedKey: updated])
     }
 
-    /// Keeps her choices in step with her vault while she is signed in: the first time, this device's choices go in;
-    /// afterwards a change from her other device arrives here as if she made it.
+    /// Keeps her choices in step with her vault while she is signed in: a change from her other device arrives here as
+    /// if she made it.
     func startSharing(vault: VaultService) {
         let list = SharedValueList<NotificationPrefs>(namespace: "account.notificationPrefs", vault: vault) { Date() }
         shared = list
-        list.start(migrating: [Self.sharedKey: prefs]) { [weak self] values in
+        list.start { [weak self] values in
             guard let self, let arrived = values[Self.sharedKey], arrived != self.prefs else { return }
             try? self.apply(arrived)
         }

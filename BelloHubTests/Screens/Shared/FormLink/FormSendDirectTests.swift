@@ -61,7 +61,7 @@ struct FormSendDirectTests {
         let phone = Client(id: makeID(501), name: "Bia Lima", phoneE164: "+5511981234410", createdAt: formsNow)
         _ = try await #require(rig.vault.repository).save(phone)
         let chat = FakeMessageSender()
-        let memory = SendQueueService(defaults: UserDefaults(suiteName: rig.suite) ?? .standard)
+        let memory = SendQueueService(vault: rig.vault)
         let viewModel = makeViewModel(rig, clientID: phone.id, sender: makeSender(chat, memory))
         await viewModel.loadAsync()
         await viewModel.createLinkAsync()
@@ -81,7 +81,7 @@ struct FormSendDirectTests {
         _ = try await #require(rig.vault.repository).save(phone)
         let chat = FakeMessageSender()
         chat.whatsAppInstalled = false
-        let memory = SendQueueService(defaults: UserDefaults(suiteName: rig.suite) ?? .standard)
+        let memory = SendQueueService(vault: rig.vault)
         let viewModel = makeViewModel(rig, clientID: phone.id, sender: makeSender(chat, memory))
         await viewModel.loadAsync()
         await viewModel.createLinkAsync()

@@ -23,7 +23,7 @@ extension SwiftDataClientRecordRepository {
         for entry in entries {
             let stored = try item(kind: .sharedEntry, id: entry.id).flatMap { try? value(SharedEntry.self, from: $0) }
             guard entry.replaces(stored) else { continue }
-            try upsert(entry, starter: entry.isCarriedOver)
+            try upsert(entry)
         }
         try commit()
     }

@@ -8,6 +8,24 @@ why, the options, and a recommendation. **Nothing in sections 3 and 4 is built; 
 Evidence comes from the code at `origin/main` (ed6ee1f3c) and from read-only copies of the app containers of both
 iPhones (`xcrun devicectl device copy from`, Debug builds; no production server data was read).
 
+
+## Resume here (2026-12-07, branch fix/import-save, worktree w32-import)
+
+**Done and committed:** D215 go-online minimums (rule, routing, Home offer, UI test, D215 row; the business country and time zone in the place step are NOT done). Shared decisions carried key by key, then simplified (below). `SendQueueDeviceUITests` (device only, `--writes`; Alerts on the 15 Pro was empty, so nothing was reproduced there). Owner decision: the app has never shipped, so no migrations or carry-ins.
+
+**Half done (WIP commit "D216 WIP"):**
+- `VaultWriteActivity` (Managers/Persistence): one background task for writes in flight. `SharedValueList.enqueue` begins it at the tap. `VaultService.keepPendingWritesAlive()` is called by RootView on `.background` and awaits `ClientRecordRepository.drainWrites()`, which is new and implemented in SwiftData and InMemory.
+- Send queue and follow-ups use only the vault. `SendQueueService(vault:now:)`: no UserDefaults copy, no carry-in, new `markSent`. `FollowUpQueueService(vault:sendQueue:now:)`: its decisions are the send queue's (one owner); closings are vault-only. `FollowUpDecision` is deleted. `MessageOccurrence` (Models/SendQueue) names every message for both queues; the follow-up reminder key is now the send queue's, and post-visit uses `howDidItGo:`. `SharedEntry.isCarriedOver` and the carry-in were removed. The DefaultsKey prefixes for sendQueueState, followUpDecisions and visitClosings were removed.
+- Tests updated: SharedQueueStateTests, SharedQueueStoreTests (+ write survives leaving), FollowUpQueueServiceTests, VaultTwoCopiesTests, Home/List/FollowUpsToast/ClientSend/FormSendDirect. The last targeted run had one failure. `FollowUpQueueTests.reminderGivenUpInAlerts` is disabled: its fixture visit is not reminder-ready in `AgendaDigest`. Fix the fixture, then enable it.
+
+**Next steps, in order:**
+1. Fix `reminderGivenUpInAlerts`'s fixture (copy a reminder-ready visit from the AgendaDigest tests) and enable it. Then run fast and check-warnings. Write the D216 row: the vault is the only copy of shared decisions; one owner (the send queue) for message decisions; the background-task write; no carry-ins (never shipped).
+2. Notification prefs vault-only. They still use `DefaultsNotificationPrefsStore` as a device copy (AppDependencies 162/195, MailboxService default, NotificationSettingsService). Use one shared `InMemoryNotificationPrefsStore` fed by `startSharing`.
+3. AI preferences (`DefaultsKey.aiPreferences`) and check-in reminders (`DefaultsCheckInReminderStore`) into the vault through `SharedValueList`.
+4. One-owner sweep. `NotificationPlanner.remindersReady` still counts `digest.remindersReady` without the send queue's decisions. Also check badges, Today cards, widgets and notification badges. Add map rows for both sweeps, with fix and test.
+5. D215: business country and time zone set explicitly in the place step; screenshots on the simulator (`PublishUITests`).
+6. Install on both iPhones (scripts/run-device.sh) and run clean-worktrees.
+
 ## 1. How it works today
 
 | Part | What each device does | Shared through |

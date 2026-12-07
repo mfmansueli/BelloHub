@@ -27,14 +27,10 @@ struct SharedEntry: Identifiable, Hashable, Codable, Sendable {
 
     var isRemoval: Bool { payload.isEmpty }
 
-    /// A value a device kept before D210, carried into the vault dated a century back (`VaultDuplicates`): it never
-    /// replaces a value already there, from this device or another.
-    var isCarriedOver: Bool { updatedAt < Date(timeIntervalSince1970: 0) }
-
     /// Whether storing `self` over `stored` keeps the later decision: an older write that arrives late never wins.
     func replaces(_ stored: SharedEntry?) -> Bool {
         guard let stored else { return true }
-        return !isCarriedOver && updatedAt >= stored.updatedAt
+        return updatedAt >= stored.updatedAt
     }
 
     static func id(namespace: String, key: String) -> UUID {

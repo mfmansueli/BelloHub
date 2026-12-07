@@ -31,8 +31,9 @@ extension SendQueuePlanner {
             guard let client = clients[followUp.clientID] else { return nil }
             let date = placed(.returnDue, on: day(-returnLeadDays, from: followUp.dueSince, calendar: calendar),
                               input: input)
-            let occurrence = followUp.plan.map { "planSession:\($0.planID.uuidString):\($0.session)" }
-                ?? "returnDue:\(followUp.clientID.uuidString):\(Int(followUp.lastVisit.timeIntervalSince1970))"
+            let occurrence = followUp.plan
+                .map { MessageOccurrence.planSession(planID: $0.planID, session: $0.session) }
+                ?? MessageOccurrence.returnDue(clientID: followUp.clientID, lastVisit: followUp.lastVisit)
             let waited = calendar.dateComponents([.day], from: date, to: input.now).day ?? 0
             let kind: SendQueueKind = followUp.plan == nil && waited >= returnBecomesNotBackDays ? .notBack : .returnDue
             var item = SendQueueItem(kind: kind, client: client, occurrence: occurrence, due: date)
@@ -53,10 +54,10 @@ extension SendQueuePlanner {
             guard let client = clients[candidate.clientID] else { return nil }
             let date = placed(.notBack, on: day(candidate.thresholdDays, from: candidate.lastVisit, calendar: calendar),
                               input: input)
-            let lastVisit = Int(candidate.lastVisit.timeIntervalSince1970)
             return SendQueueItem(
                 kind: .notBack, client: client,
-                occurrence: "notBack:\(candidate.clientID.uuidString):\(lastVisit)", due: date
+                occurrence: MessageOccurrence.notBack(clientID: candidate.clientID, lastVisit: candidate.lastVisit),
+                due: date
             )
         }
     }
@@ -66,7 +67,7 @@ extension SendQueuePlanner {
         input.reactionNotes.filter(\.needsFollowUp).compactMap { note -> SendQueueItem? in
             guard let client = clients[note.clientID], !client.isArchived else { return nil }
             return SendQueueItem(
-                kind: .reactionFollowUp, client: client, occurrence: "reaction:\(note.id.uuidString)",
+                kind: .reactionFollowUp, client: client, occurrence: MessageOccurrence.reaction(noteID: note.id),
                 due: placed(.reactionFollowUp, on: note.occurredAt, input: input), countsChatsSince: note.occurredAt
             )
         }
@@ -83,7 +84,8 @@ extension SendQueuePlanner {
             let date = placed(.birthday, on: birthday.date, input: input)
             let year = calendar.component(.year, from: birthday.date)
             var item = SendQueueItem(
-                kind: .birthday, client: client, occurrence: "birthday:\(client.id.uuidString):\(year)", due: date,
+                kind: .birthday, client: client,
+                occurrence: MessageOccurrence.birthday(clientID: client.id, year: year), due: date,
                 expires: expiry(of: .birthday, due: date, about: birthday.date, calendar: calendar),
                 countsChatsSince: day(-7, from: birthday.date, calendar: calendar)
             )

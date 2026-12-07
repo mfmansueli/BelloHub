@@ -18,7 +18,8 @@ struct HomeViewModelTests {
             timeBlocks: world.timeBlocks, vault: vault ?? world.vault, now: { TestClock.now }
         )
         let queue = FollowUpQueueService(
-            defaults: UserDefaults(suiteName: "home-vm-\(UUID().uuidString)") ?? .standard, vault: vault ?? world.vault,
+            vault: vault ?? world.vault,
+            sendQueue: SendQueueService(vault: vault ?? world.vault, now: { TestClock.now }),
             now: { TestClock.now }
         )
         let model = HomeViewModel(
@@ -131,8 +132,7 @@ struct HomeViewModelTests {
             appointments: world.appointments, timeBlocks: world.timeBlocks, vault: world.vault, now: { TestClock.now }
         )
         let queue = FollowUpQueueService(
-            defaults: UserDefaults(suiteName: "home-offer-\(UUID().uuidString)") ?? .standard, vault: world.vault,
-            now: { TestClock.now }
+            vault: world.vault, sendQueue: SendQueueService(vault: world.vault), now: { TestClock.now }
         )
         let permissions = PermissionService(provider: FakePermissionStatusProvider(status: .notDetermined))
         let model = HomeViewModel(
@@ -154,8 +154,7 @@ struct HomeViewModelTests {
             appointments: world.appointments, timeBlocks: world.timeBlocks, vault: world.vault, now: { TestClock.now }
         )
         let queue = FollowUpQueueService(
-            defaults: UserDefaults(suiteName: "home-nudge-\(UUID().uuidString)") ?? .standard, vault: world.vault,
-            now: { TestClock.now }
+            vault: world.vault, sendQueue: SendQueueService(vault: world.vault), now: { TestClock.now }
         )
         let status = FakeSubscriptionStatus()
         let store = FakeRegistrationNudgeStore()

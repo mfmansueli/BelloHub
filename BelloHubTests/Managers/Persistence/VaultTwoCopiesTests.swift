@@ -163,12 +163,8 @@ struct VaultTwoCopiesTests {
 
         try await first.repository.save([SharedEntry(namespace: "sendQueue.decision", key: "reminder.v1",
                                                      payload: Data("late".utf8), updatedAt: clock.now - 3_600)])
-        try await first.repository.save([SharedEntry(
-            namespace: "sendQueue.decision", key: "reminder.v1", payload: Data("carried".utf8),
-            updatedAt: VaultDuplicates.starterDate(at: clock.now)
-        )])
         #expect(try await first.repository.sharedEntries(namespace: "sendQueue.decision").map(\.payload)
-            == [Data("second".utf8)], "an older write and a carried-over copy never replace the later decision")
+            == [Data("second".utf8)], "an older write never replaces the later decision")
     }
 
     @Test("Deleting a record deletes every copy of it, so an older one never comes back")

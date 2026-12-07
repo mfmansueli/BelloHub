@@ -6,11 +6,12 @@
 import Foundation
 
 /// The one follow-up queue (routine-a item 5): visit reminders, unfinished visits, reaction notes she wants to follow
-/// up (JOURNEY-14), check-ins after a visit, returns
-/// due, clients who did not come back and birthdays, in one list grouped by client. Every reason of a client stays on
-/// her row (nothing is lost by grouping); the row's main action is its most urgent reason. Suggestions she snoozed,
-/// dismissed or marked as sent leave the active list and wait in `setAside`. Booking requests are not here: they need
-/// a decision about the agenda and stay in Alerts. Pure: `now`, the calendar and every input are parameters.
+/// up (JOURNEY-14), check-ins after a visit, returns due, clients who did not come back and birthdays, in one list
+/// grouped by client. Every reason of a client stays on her row (nothing is lost by grouping); the row's main action
+/// is its most urgent reason. Suggestions she snoozed, dismissed or marked as sent leave the active list and wait in
+/// `setAside`. Her decisions are the send queue's (D216): a message is named the same way in both
+/// (`MessageOccurrence`), so one given up in Alerts is gone here too. Booking requests are not here: they need a
+/// decision about the agenda and stay in Alerts. Pure: `now`, the calendar and every input are parameters.
 struct FollowUpQueue: Equatable, Sendable {
     struct Row: Identifiable, Equatable, Sendable {
         let client: Client
@@ -28,7 +29,8 @@ struct FollowUpQueue: Equatable, Sendable {
         var appointments: [Appointment]
         var clients: [Client]
         var messageLogs: [MessageLog]
-        var decisions: [String: FollowUpDecision]
+        /// The send queue's decisions, by `MessageOccurrence`.
+        var decisions: [String: SendQueueDecision]
         var closings: [VisitClosing]
         var now: Date
         var calendar: Calendar
@@ -89,7 +91,7 @@ struct FollowUpQueue: Equatable, Sendable {
         var aside: [FollowUpItem] = []
         for item in delivered {
             let decision = input.decisions[item.occurrence]
-            if item.kind.canBeSetAside, decision?.setsAside(at: input.now) == true {
+            if item.kind != .unfinishedVisit, decision?.setsAside(at: input.now) == true {
                 aside.append(item)
             } else if item.kind == .reminder, item.delivery.isMarkedSent {
                 aside.append(item)
@@ -105,7 +107,9 @@ struct FollowUpQueue: Equatable, Sendable {
     private static func reminders(_ input: Input) -> [FollowUpItem] {
         input.digest.remindersReady.map { ready in
             var item = FollowUpItem(
-                kind: .reminder, clientID: ready.client.id, occurrence: "reminder:\(ready.appointment.id)",
+                kind: .reminder, clientID: ready.client.id, occurrence: MessageOccurrence.reminder(
+                    visitID: ready.appointment.id, startsAt: ready.appointment.startsAt
+                ),
                 due: ready.appointment.startsAt,
                 reason: .reminder(visitStart: ready.appointment.startsAt, serviceName: ready.appointment.serviceName)
             )
@@ -134,7 +138,8 @@ struct FollowUpQueue: Equatable, Sendable {
         input.followUpNotes.filter(\.needsFollowUp).compactMap { note -> FollowUpItem? in
             guard let client = clients[note.clientID], !client.isArchived else { return nil }
             var item = FollowUpItem(
-                kind: .reactionFollowUp, clientID: client.id, occurrence: "reaction:\(note.id)", due: note.occurredAt,
+                kind: .reactionFollowUp, clientID: client.id, occurrence: MessageOccurrence.reaction(noteID: note.id),
+                due: note.occurredAt,
                 reason: .reactionFollowUp(occurredAt: note.occurredAt)
             )
             item.incidentID = note.id
@@ -152,7 +157,8 @@ struct FollowUpQueue: Equatable, Sendable {
                 guard let client = clients[visit.clientID], !client.isArchived, client.remindersEnabled,
                       client.phoneE164?.isEmpty == false else { return nil }
                 var item = FollowUpItem(
-                    kind: .postVisit, clientID: client.id, occurrence: "postVisit:\(visit.id)", due: visit.startsAt,
+                    kind: .postVisit, clientID: client.id, occurrence: MessageOccurrence.checkIn(visitID: visit.id),
+                    due: visit.startsAt,
                     reason: .postVisit(visitStart: visit.startsAt, serviceName: visit.serviceName)
                 )
                 item.appointmentID = visit.id
@@ -166,7 +172,7 @@ struct FollowUpQueue: Equatable, Sendable {
             if let plan = followUp.plan { return planSession(plan, followUp: followUp) }
             var item = FollowUpItem(
                 kind: .returnDue, clientID: followUp.clientID,
-                occurrence: "returnDue:\(followUp.clientID):\(Int(followUp.lastVisit.timeIntervalSince1970))",
+                occurrence: MessageOccurrence.returnDue(clientID: followUp.clientID, lastVisit: followUp.lastVisit),
                 due: followUp.dueSince,
                 reason: .returnDue(
                     serviceName: followUp.serviceName, intervalWeeks: followUp.intervalWeeks,
@@ -183,7 +189,8 @@ struct FollowUpQueue: Equatable, Sendable {
     private static func planSession(_ plan: FollowUp.PlanSession, followUp: FollowUp) -> FollowUpItem {
         var item = FollowUpItem(
             kind: .returnDue, clientID: followUp.clientID,
-            occurrence: "planSession:\(plan.planID):\(plan.session)", due: followUp.dueSince,
+            occurrence: MessageOccurrence.planSession(planID: plan.planID, session: plan.session),
+            due: followUp.dueSince,
             reason: .planSessionDue(planName: plan.planName, session: plan.session, totalSessions: plan.totalSessions)
         )
         item.serviceName = followUp.serviceName
@@ -200,7 +207,7 @@ struct FollowUpQueue: Equatable, Sendable {
                 ?? candidate.lastVisit
             var item = FollowUpItem(
                 kind: .notBack, clientID: candidate.clientID,
-                occurrence: "notBack:\(candidate.clientID):\(Int(candidate.lastVisit.timeIntervalSince1970))",
+                occurrence: MessageOccurrence.notBack(clientID: candidate.clientID, lastVisit: candidate.lastVisit),
                 due: due, reason: .notBack(daysSinceLastVisit: candidate.daysSinceLastVisit)
             )
             item.serviceID = candidate.serviceID
@@ -212,7 +219,8 @@ struct FollowUpQueue: Equatable, Sendable {
         input.digest.birthdays.map { birthday in
             let year = input.calendar.component(.year, from: birthday.date)
             return FollowUpItem(
-                kind: .birthday, clientID: birthday.clientID, occurrence: "birthday:\(birthday.clientID):\(year)",
+                kind: .birthday, clientID: birthday.clientID,
+                occurrence: MessageOccurrence.birthday(clientID: birthday.clientID, year: year),
                 due: birthday.date, reason: .birthday(date: birthday.date, isToday: birthday.isToday)
             )
         }
@@ -238,7 +246,7 @@ struct FollowUpQueue: Equatable, Sendable {
             .filter { $0.openedAt >= since }
             .map(\.openedAt).max()
         updated.delivery = MessageDeliveryState.make(
-            openedAt: opened, markedSentAt: input.decisions[item.occurrence]?.markedSentAt
+            openedAt: opened, markedSentAt: input.decisions[item.occurrence]?.openedAt
         )
         return updated
     }

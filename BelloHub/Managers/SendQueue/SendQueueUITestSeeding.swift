@@ -46,7 +46,7 @@ enum SendQueueUITestSeeding {
         guard !isCalm else { return }
         let opened = await seedBusyDay(into: repository, today: today, calendar: calendar, now: now)
         // Through the vault, as her tap writes it (D210): the seeded "opened" is in the store, not only on this device.
-        let queue = SendQueueService(defaults: dependencies.defaults, vault: dependencies.vault)
+        let queue = SendQueueService(vault: dependencies.vault)
         queue.start(userID: UITestSeeding.userID)
         queue.markOpened([opened], clientID: helena, channel: .whatsapp)
         await queue.settle()

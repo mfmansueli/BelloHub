@@ -64,6 +64,8 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.stream { [self] in await allClients() }
     }
 
+    func drainWrites() {}
+
     func setFailsClientWrites(_ fails: Bool) {
         failsClientWrites = fails
     }
