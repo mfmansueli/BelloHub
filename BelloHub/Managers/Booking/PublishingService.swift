@@ -63,6 +63,8 @@ final class PublishingService {
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
     @ObservationIgnored private var retryTask: Task<Void, Never>?
     @ObservationIgnored private var listenTask: Task<Void, Never>?
+    /// D201: the key here opens none of her records (`AppLockService`): no publish and no form key replacement.
+    @ObservationIgnored var keyOpensNone: @MainActor () -> Bool = { false }
 
     init(
         repository: any BookingRepository,
@@ -247,8 +249,8 @@ final class PublishingService {
 
     private func publishOnce() async {
         retryTask?.cancel()
-        guard !keyMismatch else {
-            state = .error(.keyMismatch, wasOnline: isLive)
+        guard !keyOpensNone(), !keyMismatch else {
+            state = .error(keyMismatch ? .keyMismatch : .locked, wasOnline: isLive)
             return
         }
         state = .publishing(wasOnline: isLive)
@@ -365,13 +367,11 @@ extension PublishingService {
 
 /// In the same file so it reaches the publisher's private state (what was published and verified this session).
 extension PublishingService {
-    /// Replaces her form key when she thinks someone else has it (docs/BREACH-PLAN.md section 4, D51): the next
-    /// generation's key goes to the server marked as a compromise, so the old key stops accepting forms at once, and
-    /// becomes current here only after the server took it. Forms sealed to the old key still open on this iPhone.
-    /// Returns the new key; throws what the server or the vault answered, with nothing changed.
+    /// Replaces her form key when she thinks someone else has it (BREACH-PLAN section 4, D51): the next key goes to
+    /// the server as a compromise and becomes current here once the server took it; old forms still open here.
     @discardableResult
     func replaceInboxKey() async throws -> InboxPublicKey {
-        guard let keys else { throw PublishSourceError.locked }
+        guard let keys, !keyOpensNone() else { throw PublishSourceError.locked }
         let replacement = try keys.replacementInboxKey()
         try await repository.updateInboxKey(replacement.key, compromised: true)
         try keys.adoptInboxGeneration(replacement.generation)

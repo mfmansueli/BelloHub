@@ -77,6 +77,23 @@ struct PublishingInboxKeyRotationTests {
         #expect(try keys.currentInboxPublicKey() == key(keys, 1))
     }
 
+    @Test("D201: with a key that opens none of her records, this iPhone neither publishes nor replaces the form key")
+    func keyThatOpensNoneNeverReachesThePage() async throws {
+        let keys = try makeKeys()
+        let rig = PublishingRig(keys: keys)
+        defer { rig.cleanUp() }
+        rig.service.keyOpensNone = { true }
+        rig.service.start(userID: userID)
+
+        await rig.service.goOnlineAsync()
+        await #expect(throws: PublishSourceError.locked) { try await rig.service.replaceInboxKey() }
+
+        #expect(await rig.repository.profiles.isEmpty)
+        #expect(await rig.repository.inboxKeys.isEmpty)
+        #expect(keys.inboxGeneration == 1)
+        #expect(rig.service.state == .error(.locked, wasOnline: false))
+    }
+
     @Test("Without the keys (previews) there is nothing to replace")
     func noKeysIsLocked() async {
         let rig = PublishingRig()

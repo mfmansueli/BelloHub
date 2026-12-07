@@ -43,6 +43,9 @@ final class MailboxService {
     /// D177: the photo items already applied or answered, so a lost acknowledgement never applies one twice.
     /// Ids only; set only here and by +ClientPhotos.
     @ObservationIgnored var handledPhotoItems: [String] = []
+    /// D201: the items that did not open here and that she set aside, or photos that did not open. Hidden on this
+    /// iPhone only and never acknowledged: her other iPhone may hold the key they were sealed to. Ids only.
+    @ObservationIgnored var setAside: [String] = []
     /// Check-ins and data requests already announced on the lock screen, so a relaunch (the item is opened again) does
     /// not ring twice.
     @ObservationIgnored private var announced: [String] = []
@@ -124,6 +127,7 @@ final class MailboxService {
         dataRequests = stored.dataRequests ?? [:]
         answeredRequests = stored.answeredRequests ?? []
         handledPhotoItems = stored.photoItems ?? []
+        setAside = stored.setAside ?? []
         queueToken = queue.observe { [weak self] action, outcome in self?.didFinish(action, outcome) }
         syncNow()
     }
@@ -144,6 +148,7 @@ final class MailboxService {
         answeredRequests = []
         photoOffers = []
         handledPhotoItems = []
+        setAside = []
         deliveredAlerts = []
         errorMessage = nil
         isSyncing = false
@@ -182,7 +187,7 @@ final class MailboxService {
         for item in items where self.userID == userID {
             if let known = undecryptable.first(where: { $0.id == item.id }), known.reason != .unmatched { continue }
             if messages.contains(where: { $0.id == item.id }) { continue }
-            if isWaitingOrHandledPhoto(item.id) { continue }
+            if isWaitingOrHandledPhoto(item.id) || setAside.contains(item.id) { continue }
             await process(item)
         }
         await matchMessages()
@@ -208,8 +213,9 @@ final class MailboxService {
             guard let data = try opener.plaintext(of: opened) else { return }
             plaintext = data
         } catch {
-            // A photo is never worth asking the client again (D177): it just leaves.
-            if item.kind == .avatar { return closePhotoItem(item.id) }
+            // A photo is never worth asking the client again (D177): it leaves this iPhone's list. Not the server:
+            // a photo sealed to her other iPhone's key opens there (D201).
+            if item.kind == .avatar { return setAsideItem(item.id) }
             return record(item, error.reason)
         }
         guard let kind = opened.envelope?.mailboxKind else { return record(item, .unsupported) }
@@ -326,7 +332,8 @@ final class MailboxService {
             undecryptable: undecryptable, imports: imports, announced: Array(announced.suffix(50)),
             serverAlerts: serverAlerts ? true : nil, dataRequests: dataRequests.isEmpty ? nil : dataRequests,
             answeredRequests: answeredRequests.isEmpty ? nil : Array(answeredRequests.suffix(20)),
-            photoItems: handledPhotoItems.isEmpty ? nil : Array(handledPhotoItems.suffix(50))
+            photoItems: handledPhotoItems.isEmpty ? nil : Array(handledPhotoItems.suffix(50)),
+            setAside: setAside.isEmpty ? nil : Array(setAside.suffix(50))
         )
         defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
     }

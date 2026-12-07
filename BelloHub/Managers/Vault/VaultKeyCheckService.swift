@@ -27,6 +27,18 @@ final class VaultKeyCheckService: VaultKeyChecking {
     }
 
     func keyOpensVault() async -> Bool {
+        let opens = await check()
+        #if DEBUG
+        VaultKeyDiagnostics.write(
+            opens: opens, fingerprint: keys?.vaultKeyFingerprint,
+            accepted: defaults.string(forKey: DefaultsKey.acceptedVaultKey),
+            inboxKeyID: try? keys?.currentInboxPublicKey().keyId
+        )
+        #endif
+        return opens
+    }
+
+    private func check() async -> Bool {
         guard let repository = vault.repository else { return true }
         let policy = (repository as? SwiftDataClientRecordRepository)?.readPolicy
         // Every check starts strict: a key restored from the 12 words is judged on its own.

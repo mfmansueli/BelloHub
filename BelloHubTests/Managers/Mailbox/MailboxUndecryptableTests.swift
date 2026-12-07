@@ -8,8 +8,8 @@ import Foundation
 import Testing
 
 /// What does not open or does not read (docs/06-PRIVACY-SECURITY.md section 3.5, step 5): remembered by id, reason and
-/// time only, never imported, left on the server until its TTL unless she dismisses it, and kept across launches until
-/// she signs out.
+/// time only, never imported, and kept across launches until she signs out. One that did not open is never deleted
+/// from the server by this iPhone, even when she sets it aside (D201): her other iPhone may hold its key.
 @MainActor
 @Suite("MailboxService undecryptable")
 struct MailboxUndecryptableTests {
@@ -35,9 +35,44 @@ struct MailboxUndecryptableTests {
 
         rig.mailbox.dismissUndecryptable(id: itemID)
         #expect(rig.mailbox.undecryptable.isEmpty)
+        await rig.mailbox.syncAsync()
+        #expect(rig.mailbox.undecryptable.isEmpty, "set aside: the next sync does not bring it back")
+        // Proves an absence: the queue would have sent the acknowledgement by now.
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(await rig.repository.writes.isEmpty, "D201: her other iPhone may hold its key, so it stays there")
+    }
+
+    @Test("A form that opened but matched nobody leaves the server when she sets it aside")
+    func openedItemIsAcknowledged() async throws {
+        let rig = try await MailboxRig.make(withVisit: false)
+        defer { rig.cleanUp() }
+        await rig.repository.setMailbox([MailboxRig.item(try rig.sealedIntake())])
+        await rig.start()
+        #expect(rig.mailbox.undecryptable.map(\.reason) == [.unmatched])
+
+        rig.mailbox.dismissUndecryptable(id: itemID)
+
         let repository = rig.repository
         let ack = "acknowledgeMailboxItem:\(itemID)"
         #expect(await Wait.until { await repository.writes.contains(ack) })
+    }
+
+    @Test("A client's photo sealed to another key leaves this iPhone's list but stays on the server (D201)")
+    func photoForAnotherKeyStays() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        let payload: [String: Any] = ["schema": 1, "bookingId": MailboxRig.bookingID, "photoJpeg": "AA=="]
+        let envelope = try FakeInboxKeys().seal(payload, kind: .avatar, itemId: itemID)
+        await rig.repository.setMailbox([MailboxRig.item(envelope, kind: .avatar, id: itemID)])
+
+        await rig.start()
+        await rig.mailbox.syncAsync()
+
+        #expect(rig.mailbox.undecryptable.isEmpty)
+        #expect(rig.mailbox.photoOffers.isEmpty)
+        // Proves an absence: the queue would have sent the acknowledgement by now.
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(await rig.repository.writes.isEmpty)
     }
 
     @Test("A tampered ciphertext does not open")

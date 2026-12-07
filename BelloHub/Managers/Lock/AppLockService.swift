@@ -15,6 +15,10 @@ final class AppLockService {
     private(set) var isLocked = false
     private(set) var isAuthenticating = false
     private(set) var failure: UnlockFailure?
+    /// D201: the last check found that the key on this iPhone opens none of her records. Until an open proves
+    /// otherwise (the right key arrived, or she chose "Continue without them"), nothing publishes or replaces her form
+    /// key from this iPhone, so the booking page keeps the key her records and her other iPhone use.
+    private(set) var keyOpensNone = false
 
     private let keyManager: KeyManager
     /// Asked before the app opens: a key that opens none of her records keeps the Locked screen, with the key options.
@@ -109,6 +113,7 @@ final class AppLockService {
     func verifyKeyOpensVault() async {
         guard let keyCheck, keyManager.status == .unlocked, await !keyCheck.keyOpensVault() else { return }
         keyManager.lock()
+        keyOpensNone = true
         failure = .keyMismatch
         isLocked = true
     }
@@ -195,10 +200,12 @@ final class AppLockService {
         }
         if let keyCheck, await !keyCheck.keyOpensVault() {
             keyManager.lock()
+            keyOpensNone = true
             failure = .keyMismatch
             isLocked = true
             return
         }
+        keyOpensNone = false
         failure = nil
         leftAt = nil
         isLocked = false

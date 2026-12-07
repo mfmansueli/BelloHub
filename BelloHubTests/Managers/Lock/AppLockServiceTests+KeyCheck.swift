@@ -25,6 +25,9 @@ extension AppLockServiceTests {
         #expect(rig.lock.failure?.needsKey == true, "the 12 words are offered, as for a missing key")
         #expect(rig.keys.status == .locked)
         #expect(check.checks == 1)
+        #expect(rig.lock.keyOpensNone, "her booking page is not published from this iPhone")
+        rig.lock.lockNow()
+        #expect(rig.lock.keyOpensNone, "locking again keeps what the check found")
     }
 
     @Test("Once the right key is on the iPhone, Unlock opens the app")
@@ -42,6 +45,7 @@ extension AppLockServiceTests {
         #expect(!rig.lock.isLocked)
         #expect(rig.lock.failure == nil)
         #expect(rig.keys.status == .unlocked)
+        #expect(!rig.lock.keyOpensNone)
     }
 
     @Test("With the lock off, a key that opens none of her records never shows the app")

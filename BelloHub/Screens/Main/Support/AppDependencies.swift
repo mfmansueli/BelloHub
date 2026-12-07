@@ -80,6 +80,8 @@ struct AppDependencies {
         inbox.mailbox.forms = forms
         // D177: a photo a client sends goes through the same pipeline as one she takes.
         inbox.mailbox.avatarPhotos = avatarPhotos
+        // D201: a key that opens none of her records never reaches her booking page.
+        publishing.keyOpensNone = { [weak appLock] in appLock?.keyOpensNone ?? false }
         return self
     }
 
