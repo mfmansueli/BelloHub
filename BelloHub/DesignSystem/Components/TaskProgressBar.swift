@@ -16,7 +16,9 @@ struct TaskProgressBar: View {
     let fraction: Double
     var stopLabel: Text?
     var onStop: (() -> Void)?
-    var stopIdentifier: String?
+    /// The bar's accessibility identifier; Stop's is the same with ".stop". Set here, not on the view from outside,
+    /// where it would cover Stop's own.
+    var identifier: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.locale) private var locale
@@ -35,7 +37,7 @@ struct TaskProgressBar: View {
                 Button(action: onStop) { stopLabel }
                     .buttonStyle(.belloQuietLink)
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .accessibilityIdentifier(stopIdentifier ?? "")
+                    .accessibilityIdentifier(identifier.map { $0 + ".stop" } ?? "")
             }
         }
     }
@@ -60,6 +62,7 @@ struct TaskProgressBar: View {
         .accessibilityLabel(label)
         .accessibilityValue(Text(verbatim: percent))
         .accessibilityAddTraits(.updatesFrequently)
+        .accessibilityIdentifier(identifier ?? "")
     }
 }
 

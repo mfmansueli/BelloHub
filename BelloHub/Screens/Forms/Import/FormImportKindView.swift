@@ -79,9 +79,8 @@ struct FormImportKindView: View {
         return TaskProgressBar(
             label: Text(FormImportWording.progress(progress)), fraction: progress.fraction,
             stopLabel: stops ? Text("formImport.progress.stop") : nil, onStop: stop,
-            stopIdentifier: "formImport.buildProgress.stop"
+            identifier: "formImport.buildProgress"
         )
-        .accessibilityIdentifier("formImport.buildProgress")
     }
 
     private func proceed() {

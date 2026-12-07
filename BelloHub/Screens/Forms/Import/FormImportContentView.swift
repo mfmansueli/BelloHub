@@ -124,9 +124,8 @@ struct FormImportContentView: View {
                     ?? Text("formImport.reading"),
                 fraction: viewModel.readProgress?.fraction ?? 0,
                 stopLabel: Text("formImport.progress.stop"), onStop: viewModel.cancelReading,
-                stopIdentifier: "formImport.reading.stop"
+                identifier: "formImport.reading"
             )
-            .accessibilityIdentifier("formImport.reading")
         }
     }
 
