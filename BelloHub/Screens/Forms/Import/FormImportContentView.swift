@@ -6,9 +6,10 @@
 import PhotosUI
 import SwiftUI
 
-/// The import's first screen, "Where from?": scan the paper, a photo from her library, or a file (PDF or Word). While
-/// it reads, the screen says so; then "What is it?" and the review are pushed in the same stack. A read that fails
-/// says why and stays here, so she can try another way (a Word file that cannot be read offers the scan).
+/// The import's first screen, "Where from?": scan the paper, a photo from her library, or a file (PDF or Word).
+/// While it reads, a bar at the bottom says which page and how far, with Stop (C10); then "What is it?" and the
+/// review are pushed in the same stack. A read that fails says why and stays here, so she can try another way (a Word
+/// file that cannot be read offers the scan).
 struct FormImportContentView: View {
     @State private var viewModel: FormImportViewModel
     @State private var isScanning = false
@@ -51,7 +52,7 @@ struct FormImportContentView: View {
             .navigationTitle(Text("formImport.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { closeButton }
-            .overlay { if viewModel.isReading { readingState } }
+            .safeAreaInset(edge: .bottom, spacing: 0) { if viewModel.isReading { readingState } }
             .navigationDestination(for: FormImportRoute.self) { route in
                 destination(route)
             }
@@ -114,16 +115,18 @@ struct FormImportContentView: View {
             .accessibilityIdentifier("formImport.error")
     }
 
+    /// The read's bar (C10): the page it is on and the share done, with Stop; before the first page is counted it
+    /// says it is reading, at 0%.
     private var readingState: some View {
-        VStack(spacing: Spacing.sm) {
-            ProgressView()
-            Text("formImport.reading").font(Typography.footnote).foregroundStyle(Palette.ink2)
+        FloatingDock {
+            TaskProgressBar(
+                label: viewModel.readProgress.map { Text(FormImportWording.progress($0)) }
+                    ?? Text("formImport.reading"),
+                fraction: viewModel.readProgress?.fraction ?? 0,
+                stopLabel: Text("formImport.progress.stop"), onStop: viewModel.cancelReading
+            )
+            .accessibilityIdentifier("formImport.reading")
         }
-        .padding(Spacing.lg)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.card, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.updatesFrequently)
-        .accessibilityIdentifier("formImport.reading")
     }
 
     @ToolbarContentBuilder

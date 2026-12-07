@@ -69,7 +69,7 @@ struct FormImportViewModelTests {
         #expect(withPro.kinds.filter(withPro.showsPro).isEmpty)
     }
 
-    @Test("Other questions: the review gets the paper's title and questions, and saving makes her form")
+    @Test("Other questions: the review gets the paper's title and every line, marked or not; saving makes her form")
     func questions() async throws {
         let (viewModel, repository) = makeModel()
         await viewModel.readAsync(.images([]))
@@ -77,16 +77,19 @@ struct FormImportViewModelTests {
         await viewModel.proceedAsync()
         #expect(viewModel.path == [.kind, .questions])
         #expect(viewModel.title == "Anamnesis form")
-        #expect(viewModel.questions.map(\.question.kind) == [.yesNo, .yesNo, .singleChoice])
-        #expect(viewModel.leftOut.count == 2)
+        #expect(viewModel.questions.map(\.question.kind) == [.text, .yesNo, .yesNo, .singleChoice, .signature])
+        #expect(viewModel.questions.first?.review == .alreadyKnown)
+        #expect(viewModel.leftOut.isEmpty)
+        #expect(viewModel.documentQuestionCount == 5)
 
+        viewModel.delete(viewModel.questions[0].id)
         viewModel.delete(viewModel.questions[1].id)
         await viewModel.saveQuestionsAsync()
         guard case .form(let form)? = viewModel.saved else {
             Issue.record("not saved")
             return
         }
-        #expect(form.questions.count == 2 && form.title == "Anamnesis form")
+        #expect(form.questions.count == 3 && form.title == "Anamnesis form")
         #expect(await repository.customForms().count == 1)
     }
 
@@ -120,16 +123,53 @@ struct FormImportViewModelTests {
         #expect(current.ownQuestions.map(\.kind) == [.yesNo, .choices])
     }
 
-    @Test("With Apple Intelligence the review says so; without it the rule's questions are the same paper's")
+    @Test("With Apple Intelligence deciding what the parser flagged, the review says so; nothing else changes")
     func method() async {
-        let model = FakeFormDraftModel(.available, answer: [
-            CustomFormQuestion(text: "Do you have any allergies?", kind: .yesNo, options: [.yes, .no])
-        ])
-        let (viewModel, _) = makeModel(model: model)
+        let model = FakeFormDraftModel(.available) { _ in .one }
+        let reader = FakeFormTextReader(lines: lines + ["Treatments: ( ) Peeling ( ) Laser ( ) Microneedling"])
+        let (viewModel, _) = makeModel(reader: reader, model: model)
         #expect(viewModel.availability == .available)
         await viewModel.readAsync(.images([]))
         viewModel.kind = .questions
         await viewModel.proceedAsync()
-        #expect(viewModel.method == .intelligence && viewModel.questions.count == 1)
+        #expect(viewModel.method == .intelligence && model.calls == 1)
+        #expect(viewModel.questions.allSatisfy { $0.review != .choiceKind })
+        #expect(viewModel.buildProgress == nil && !viewModel.isBuilding)
+    }
+
+    @Test("The read's bar follows the reader page by page, and is gone once it is read")
+    func readProgress() async {
+        let reader = FakeFormTextReader(lines: lines)
+        reader.steps = (0...3).map { FormImportProgress(stage: .reading, done: $0, total: 3) }
+        let (viewModel, _) = makeModel(reader: reader)
+        await viewModel.readAsync(.images([]))
+        #expect(viewModel.readProgress == nil && viewModel.path == [.kind])
+    }
+
+    @Test("Stopping the read says nothing and stays on the first screen")
+    func cancelled() async {
+        let (viewModel, _) = makeModel(reader: FakeFormTextReader(failing: .cancelled))
+        await viewModel.readAsync(.images([]))
+        #expect(viewModel.readError == nil && viewModel.path.isEmpty && !viewModel.isReading)
+    }
+
+    @Test("The review keeps the document's words to the client and saves them as the form's description")
+    func details() async throws {
+        let reader = FakeFormTextReader(lines: [
+            "SKIN FORM",
+            "Please answer every question as honestly as you can, so the session is planned around you.",
+            "1. Do you have any allergies? ( ) Yes ( ) No"
+        ])
+        let (viewModel, _) = makeModel(reader: reader)
+        await viewModel.readAsync(.images([]))
+        viewModel.kind = .questions
+        await viewModel.proceedAsync()
+        #expect(viewModel.details.hasPrefix("Please answer every question"))
+        await viewModel.saveQuestionsAsync()
+        guard case .form(let form)? = viewModel.saved else {
+            Issue.record("not saved")
+            return
+        }
+        #expect(form.details == viewModel.details)
     }
 }
