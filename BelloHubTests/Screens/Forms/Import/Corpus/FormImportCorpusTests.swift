@@ -131,6 +131,12 @@ struct FormImportCorpusTests {
 
     /// The lines as read, with their runs, for finding why a rule missed.
     private static func writeLayout(_ layout: FormLayout, name: String) {
+        let url = root.appendingPathComponent("build/form-import-corpus/\(name).layout.txt")
+        try? layoutText(layout).joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+    }
+
+    /// The layout as lines a person can read: each line's place, size and runs, then the page's fields.
+    static func layoutText(_ layout: FormLayout) -> [String] {
         var text: [String] = []
         for (index, page) in layout.pages.enumerated() {
             text.append("=== page \(index + 1)")
@@ -144,8 +150,7 @@ struct FormImportCorpusTests {
                                    widget.frame.minY, widget.frame.minX, widget.frame.height))
             }
         }
-        let url = root.appendingPathComponent("build/form-import-corpus/\(name).layout.txt")
-        try? text.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+        return text
     }
 
     private static func writeReport(_ scores: [FormImportCorpusScore]) {

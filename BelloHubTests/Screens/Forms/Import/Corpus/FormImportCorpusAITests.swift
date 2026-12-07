@@ -70,6 +70,10 @@ struct FormImportCorpusAITests {
             print(Self.row("RULE-DEVICE", fixture, "rule", parsed.score, seconds: 0))
             print(Self.row("AI-CORPUS", fixture, "\(method), asked \(asked)", score, seconds: seconds))
             Self.printChanges(from: parsed.draft, to: draft, fixture: fixture)
+            if parsed.score.total < 0.9 {
+                // Read differently than on the Mac: the device's layout, to compare with build/form-import-corpus.
+                FormImportCorpusTests.layoutText(read.layout).forEach { print("AI-LAYOUT | \(fixture) | \($0)") }
+            }
             // The model only re-decides what the parser flagged: a question it calls a heading or an instruction is the
             // only way the count can fall, and each such change is printed above for a person to judge.
             #expect(score.questions.found + asked >= parsed.score.questions.found, "\(fixture) lost questions")
