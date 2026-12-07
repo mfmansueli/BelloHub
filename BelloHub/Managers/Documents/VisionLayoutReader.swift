@@ -98,7 +98,9 @@ nonisolated struct VisionLayoutReader {
         }
     }
 
-    /// Runs whose middles are within half a line of each other make one line.
+    /// Runs whose middles are within half a line of each other make one line, unless a wide gap parts them: two
+    /// columns side by side stay two lines, so the page's columns can be found (`FormLayoutOrder` joins a table's
+    /// row again inside its column).
     static func lines(from runs: [FormLayout.Run]) -> [FormLayout.Line] {
         var rows: [[FormLayout.Run]] = []
         for run in runs.sorted(by: { $0.frame.midY < $1.frame.midY }) {
@@ -109,7 +111,7 @@ nonisolated struct VisionLayoutReader {
                 rows.append([run])
             }
         }
-        return rows.map { row in
+        return rows.flatMap(segments).map { row in
             let rightToLeft = row.contains { FormLayoutText.isRightToLeft($0.text) }
             let ordered = row.sorted { rightToLeft ? $0.frame.maxX > $1.frame.maxX : $0.frame.minX < $1.frame.minX }
             let frame = ordered.dropFirst().reduce(ordered[0].frame) { $0.union($1.frame) }
@@ -118,5 +120,21 @@ nonisolated struct VisionLayoutReader {
                 text: ordered.map(\.text).joined(separator: " "), frame: frame, runs: ordered, fontSize: size
             )
         }
+    }
+
+    /// A row cut where the gap between two runs is wider than six times the row's height: wider than the gaps between
+    /// a row's options, as wide as the space between two columns.
+    private static func segments(_ row: [FormLayout.Run]) -> [[FormLayout.Run]] {
+        let sorted = row.sorted { $0.frame.minX < $1.frame.minX }
+        let height = sorted.map(\.frame.height).max() ?? 10
+        var parts: [[FormLayout.Run]] = []
+        for run in sorted {
+            if let last = parts.last?.last, run.frame.minX - last.frame.maxX <= height * 6 {
+                parts[parts.count - 1].append(run)
+            } else {
+                parts.append([run])
+            }
+        }
+        return parts
     }
 }

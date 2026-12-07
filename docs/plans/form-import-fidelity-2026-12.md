@@ -4,6 +4,116 @@ Owner: the form-import fidelity line (branch `flow/form-import-fidelity`). Build
 D188 (photo and file requests, consents by link) and forms-link-contract.md. Written before the code; the code is built
 to these rules and proved on the corpus in `BelloHubTests/Resources/FormImport/`.
 
+## Resume here (2026-12-07, budget stop)
+
+Branch `flow/form-import-fidelity`, worktree `.claude/worktrees/w34-form-import`. Last commit is WORK IN PROGRESS (owner's import test kit).
+
+**Done**
+- D212 to D214 follow-ups (committed and reported).
+- Kit committed as fixtures: `BelloHubTests/Resources/FormImport/Kit/` (10 PDFs, 01 DOCX, 02/05/09 JPG, `kit-gabarito.json`).
+- Scorer: `BelloHubTests/Screens/Forms/Import/Kit/` (`FormImportKitCase`, `FormImportKitScore`, `FormImportKitTests`). It scores reading and conversion apart.
+- Run: `scripts/test.sh only BelloHubTests/FormImportKitTests`. Output: `build/form-import-kit/scores.md`, plus `<input>.json/.layout.txt/.ordered.txt/.left.txt` for each input.
+- Held out: case 09 (PDF and JPG). No rule was tuned on it.
+- Generic parser changes, rules only:
+  - written cues (`FormLayoutCues`, `FormImportVocabulary+Cues`): "marque todas", "* obrigatória", "uma resposta por linha";
+  - instructions and continuation notes are never questions;
+  - admin rows are left out as `.personalDetails`, so the parser no longer emits `.alreadyKnown` (the goldens for intake-flat-en, word-it and scan-es were updated);
+  - photo requests split their title from the instructions and keep purpose, count and required;
+  - file requests (`FormLayoutFiles`);
+  - slash options;
+  - a table header row becomes the options of each row (`optionsSource`);
+  - a heading before options becomes their question;
+  - a heading that wraps across two lines;
+  - small headings over bigger questions;
+  - a title on a page of one size (DOCX);
+  - the kicker over a title;
+  - trailing sections are dropped;
+  - step counters and the repeated title are treated as furniture;
+  - column gutter: ignores a table's cells and never splits a table; side-by-side boxes are read in bands;
+  - VisionLayoutReader splits a row at wide gaps;
+  - recognized "O 0" circles are read as boxes.
+- Corpus (FormImportCorpusTests) passes, and acne-fillable still matches its golden exactly.
+
+**Kit, rules on the simulator (reading / conversion)**
+
+| Input | Reading | Conversion (baseline → now) |
+|---|---|---|
+| 01 pdf | 1.00 | 0.77 → 1.00 |
+| 01 docx | 1.00 | 0.75 → 1.00 |
+| 02 pdf | 0.93 | 0.77 → 1.00 |
+| 02 jpg | 0.89 | 0.45 → 0.96 |
+| 03 | 1.00 | 0.76 → 1.00 |
+| 04 | 1.00 | 0.90 → 0.95 |
+| 05 pdf | 0.94 | 0.54 → 1.00 |
+| 05 jpg | 0.94 | 0.46 → 0.68 |
+| 06 | 1.00 | 0.81 → 1.00 |
+| 07 | 1.00 | 0.67 → 1.00 |
+| 08 | 0.86 | 0.63 → 1.00 |
+| 09 pdf (held out) | 1.00 | 0.75 → 0.94 |
+| 09 jpg (held out) | 0.95 | 0.57 → 0.73 |
+| 10 (consent) | 1.00 | 0.45, still scored as questions; needs the consent path |
+
+`FormImportKitTests` still fails its `adminLeaks` expectation on two inputs:
+- 05 jpg: Vision reads the header row "Sim/Não/Não sei" as its own row and reads only one circle on some rows;
+- 10: needs the consent path.
+
+**Half done / not started**
+1. Remove the unused `FormImportReview.alreadyKnown` case. The owner says no compatibility paths. Touch these places:
+   - `FormImportWording`;
+   - `FormImportHealthRules:36`;
+   - the string key `formImport.review.reason.alreadyKnown` (xcstrings and `Config/Locale/strings/w10-form-import.json`);
+   - `FormImportChunksTests`;
+   - `FormImportViewModelTests:81`.
+2. Consent path. Planned design:
+   - A pure type `FormConsentImport` in `Screens/Forms/Import/Support/Layout/`, built from the ordered elements.
+   - It reads paragraphs from vertical gaps and joins a paragraph across a page break, marking the join uncertain.
+   - It sets apart from the text: the kicker and title, personal labels (Nome/Local/Data), signature and initials lines, continuation notes, and the image authorization block from its heading to the end (with its photo request).
+   - It marks words as uncertain when OCR confidence is below 0.6, or below 0.9 for negation or risk words.
+   - The text is the paragraphs joined by a blank line, verbatim.
+   - `FormsHost.makeConsent` and `ConsentEditorRules.imported` use it instead of `read.lines.joined`.
+   - The consent editor shows "Set apart" and "Check these words" sections (new strings in a batch file, English first; flag them for the copywriter and translator).
+   - The kit scores case 10 by its paragraphs in order and its review-separately items.
+3. Suggested kind: `FormImportKindView` preselects Health, Form or Consent from the words, with a "Suggested" badge, and she confirms.
+4. Provenance: `FormImportQuestionSheet` shows the source snippet, the page and `optionsSource`. Add a kit test that every question's text and options appear in the read text.
+5. Unit tests for the new pure types:
+   - `FormLayoutCues`;
+   - `FormLayoutFiles`;
+   - `FormLayoutPhotos.split`, `purpose`, `isRequired`;
+   - `FormLayoutLines.slashOptions`, `isStepCounter`;
+   - `FormLayoutText.withRecognizedBoxes`;
+   - `FormLayoutOrder.bandCuts`, `isCellRow`.
+6. Device AI kit run: add a kit test to `FormImportCorpusAITests` with KIT-RULE/KIT-AI rows, then run `scripts/test.sh device 00008130-001068EE3491001C BelloHubTests/FormImportCorpusAITests`.
+7. End to end against the emulator: PublicForm fixtures, then a Playwright fill with synthetic photo and file, then open the sealed answer in a Swift test, plus the consent signature.
+8. D-rows (next after D214), DESIGN.md, the notes doc, screenshots (review with the source snippet, the consent path), fast tests, FormImportUITests, check-warnings. Then report to the coordinator.
+
+**Next task after the kit: home-visit address.** New branch `flow/home-visit-address` from this branch's tip. The owner approved it; record a D-row.
+- At booking, the client gives the address when the service is at her home.
+  - Required when the professional works only at clients' homes.
+  - "At [name]'s place" / "At my home" choice when both are possible.
+- Fields:
+  - street and number;
+  - complement;
+  - neighborhood if the country uses it;
+  - city;
+  - postal code;
+  - notes.
+- Formats are country-aware: format validation only, no maps or autocomplete on the web.
+- Outside her area: a gentle note, never a block.
+- The address travels only inside the sealed booking envelope, never in clear on the server or in logs.
+- "Remember on this device" (localStorage) is off by default.
+- App:
+  - files the address on the client and the visit;
+  - "Open in Maps" (Apple Maps; Google Maps or Waze if installed);
+  - generic lock-screen text;
+  - a reschedule with a new address updates the visit.
+- Tests:
+  - web unit and e2e;
+  - server contract and emulator: sealed only;
+  - app: filing, Maps, a UI test.
+- Strings go to a batch file, English first.
+- Merge the multi-device agent's branch (go-online minimums) before the app side.
+- Screenshots: the web step and the app visit.
+
 ## Why
 
 On 2026-12-07 the owner imported a 13-page fillable anamnesis (about 114 questions in 9 sections, subsections in one)

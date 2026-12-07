@@ -91,6 +91,23 @@ enum FormLayoutLines {
         return FormLayoutChoice.isScale(pieces) ? pieces : nil
     }
 
+    /// "ETAPA 2 DE 2", "Step 1 of 3", "Parte 1/2": where the paper is, not a part of the form.
+    static func isStepCounter(_ text: String) -> Bool {
+        let folded = FormLayoutText.folded(text)
+        return folded.range(of: #"\b\d+\s*(?:de|of|di|du|von|/)\s*\d+\b"#, options: .regularExpression) != nil
+            && isCapitals(text, words: FormLayoutText.words(of: text))
+    }
+
+    /// "Sim / Não", "Manhã / Tarde / Noite / Não varia" under a question: short answers split by slashes.
+    static func slashOptions(_ text: String) -> [String]? {
+        guard text.contains("/"), !FormLayoutText.asks(text) else { return nil }
+        let parts = text.split(separator: "/").map { $0.trimmingCharacters(in: .whitespaces) }
+        guard parts.count >= 2, parts.allSatisfy({ part in
+            part.contains(where: \.isLetter) && FormLayoutText.words(of: part).count <= 4 && !part.hasSuffix(":")
+        }) else { return nil }
+        return parts
+    }
+
     /// A row of short answers without boxes ("Dry      Oily      Combination"), as runs a wide gap splits.
     static func plainOptions(_ line: FormLayout.Line) -> [String]? {
         let runs = line.runs.map { FormLayoutText.withoutBlanks($0.text) }.filter { !$0.isEmpty }

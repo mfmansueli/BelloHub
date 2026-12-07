@@ -39,8 +39,13 @@ nonisolated enum FormLayoutOrder {
         var setAside: [String] = []
         for (index, page) in layout.pages.enumerated() {
             var lines: [FormLayout.Line] = []
+            let counters = page.lines.filter { isAtEdge($0, page: page) && isPageCounter($0.text) }
             for line in page.lines {
-                if isFurniture(line, on: page, keys: furniture) {
+                // "AMOSTRA SINTÉTICA PARA TESTE      1 / 1": what shares the row of a page counter is the footer too.
+                let besideCounter = isAtEdge(line, page: page) && counters.contains { counter in
+                    abs(counter.frame.midY - line.frame.midY) < max(counter.frame.height, line.frame.height) / 2
+                }
+                if besideCounter || isFurniture(line, on: page, keys: furniture) {
                     setAside.append(line.text)
                 } else {
                     lines.append(line)
@@ -55,44 +60,67 @@ nonisolated enum FormLayoutOrder {
     static func ordered(
         lines: [FormLayout.Line], widgets: [FormLayout.Widget], page: Int, size: CGSize
     ) -> [Element] {
-        let gutter = columnGutter(lines, width: size.width)
-        let columns: [[FormLayout.Line]]
-        let zone: ClosedRange<CGFloat>?
-        if let gutter {
-            let sides = lines.filter { $0.frame.maxX <= gutter || $0.frame.minX >= gutter }
-            let top = sides.map(\.frame.minY).min() ?? 0
-            let bottom = sides.map(\.frame.maxY).max() ?? 0
-            zone = top...bottom
-            columns = [
-                lines.filter { $0.frame.midY < top || ($0.frame.minX < gutter && $0.frame.midY <= bottom) },
-                lines.filter { $0.frame.minX >= gutter && $0.frame.midY >= top && $0.frame.midY <= bottom },
-                lines.filter { $0.frame.midY > bottom && $0.frame.minX < gutter }
-            ]
-        } else {
-            columns = [lines]
-            zone = nil
+        // A table's circles are cells, not a column of their own.
+        let text = lines.filter { !isMarksOnly($0.text) && !isCellRow($0) }
+        guard let gutter = columnGutter(text, width: size.width, blocking: lines) else {
+            return placed(rows(of: lines), widgets: widgets, page: page)
         }
-        var result: [Element] = []
-        for (index, column) in columns.enumerated() {
-            let inColumn = widgets.filter { widget in
-                guard let gutter, let zone else { return true }
-                let inZone = zone.contains(widget.frame.midY)
-                switch index {
-                case 0: return widget.frame.midY < zone.lowerBound || (inZone && widget.frame.midX < gutter)
-                case 1: return inZone && widget.frame.midX >= gutter
-                default: return widget.frame.midY > zone.upperBound
-                }
+        let sides = lines.filter { $0.frame.maxX <= gutter || $0.frame.minX >= gutter }
+        let top = sides.map(\.frame.minY).min() ?? 0
+        let bottom = sides.map(\.frame.maxY).max() ?? 0
+        let inZone = lines.filter { $0.frame.midY >= top && $0.frame.midY <= bottom }
+        let bounds = [top] + bandCuts(inZone, gutter: gutter) + [bottom + 1]
+        // Above the columns, then each band left then right (boxes side by side read row by row), then below.
+        var regions: [(CGRect, Bool) -> Bool] = [{ rect, _ in rect.midY < top }]
+        for (upper, lower) in zip(bounds, bounds.dropFirst()) {
+            let band = { (rect: CGRect) in rect.midY >= upper && rect.midY < lower }
+            regions.append { rect, isField in band(rect) && (isField ? rect.midX : rect.minX) < gutter }
+            regions.append { rect, isField in band(rect) && (isField ? rect.midX : rect.minX) >= gutter }
+        }
+        regions.append { rect, _ in rect.midY >= bottom + 1 }
+        return regions.flatMap { region in
+            placed(
+                rows(of: lines.filter { region($0.frame, false) }), widgets: widgets.filter { region($0.frame, true) },
+                page: page
+            )
+        }
+    }
+
+    /// Where both columns start again at the same height after a wide gap: boxes side by side ("1. Região" beside
+    /// "2. Histórico", then "3." beside "4."), read row by row. A gap of four lines or more in both columns.
+    static func bandCuts(_ lines: [FormLayout.Line], gutter: CGFloat) -> [CGFloat] {
+        func restarts(_ column: [FormLayout.Line]) -> [CGFloat] {
+            let sorted = column.sorted { $0.frame.minY < $1.frame.minY }
+            return zip(sorted, sorted.dropFirst()).compactMap { above, line in
+                line.frame.minY - above.frame.maxY >= line.frame.height * 4 ? line.frame.minY : nil
             }
-            result += placed(rows(of: column), widgets: inColumn, page: page)
         }
-        return result
+        let left = restarts(lines.filter { $0.frame.maxX <= gutter })
+        let right = restarts(lines.filter { $0.frame.minX >= gutter })
+        return left.filter { cut in right.contains { abs($0 - cut) <= 3 } }.map { $0 - 1 }
+    }
+
+    /// A table's header ("Sim | Não | Não sei"): two or more short cells, none asking.
+    static func isCellRow(_ line: FormLayout.Line) -> Bool {
+        line.runs.count >= 2 && line.runs.allSatisfy { run in
+            FormLayoutText.words(of: run.text).count <= 3 && !FormLayoutText.asks(run.text)
+        }
+    }
+
+    /// A line of nothing but boxes or circles (a table row's cells).
+    static func isMarksOnly(_ text: String) -> Bool {
+        let rest = text.filter { !$0.isWhitespace && !FormLayoutText.boxGlyphs.contains($0) && !"()[]Oo0".contains($0) }
+        return rest.isEmpty
     }
 
     // MARK: - Columns
 
     /// The x of a gap down the middle of the page that no line crosses while lines sit on both sides of it at the same
     /// heights: a two-column page. Nil for one column.
-    static func columnGutter(_ lines: [FormLayout.Line], width: CGFloat) -> CGFloat? {
+    /// `blocking`: every line, a table's cells included, which no gutter may cross.
+    static func columnGutter(
+        _ lines: [FormLayout.Line], width: CGFloat, blocking: [FormLayout.Line]? = nil
+    ) -> CGFloat? {
         guard lines.count >= 6 else { return nil }
         var best: (x: CGFloat, score: Int)?
         for step in stride(from: width * 0.35, through: width * 0.65, by: 4) {
@@ -102,9 +130,17 @@ nonisolated enum FormLayoutOrder {
             let top = max(left.map(\.frame.minY).min() ?? 0, right.map(\.frame.minY).min() ?? 0)
             let bottom = min(left.map(\.frame.maxY).max() ?? 0, right.map(\.frame.maxY).max() ?? 0)
             guard bottom > top else { continue }
-            let crossing = lines.contains { $0.frame.minX < step && $0.frame.maxX > step && $0.frame.midY > top
-                && $0.frame.midY < bottom }
+            let crossing = (blocking ?? lines).contains {
+                $0.frame.minX < step && $0.frame.maxX > step && $0.frame.midY > top && $0.frame.midY < bottom
+            }
             guard !crossing else { continue }
+            // A table's circles at the right of its rows: the gutter would split the table, not two columns.
+            let cutRows = (blocking ?? []).filter { marks in
+                marks.frame.minX >= step && isMarksOnly(marks.text) && left.contains {
+                    abs($0.frame.midY - marks.frame.midY) < max($0.frame.height, marks.frame.height) / 2
+                }
+            }
+            guard cutRows.count < 2 else { continue }
             let beside = right.filter { line in
                 left.contains { abs($0.frame.midY - line.frame.midY) < max($0.frame.height, line.frame.height) }
             }.count
@@ -260,8 +296,11 @@ nonisolated enum FormLayoutOrder {
     /// "Page 3 of 13", "Página 3", "3/13", "- 3 -" at a page's top or bottom, or a line every page repeats there.
     static func isFurniture(_ line: FormLayout.Line, on page: FormLayout.Page, keys: Set<String>) -> Bool {
         guard isAtEdge(line, page: page) else { return false }
-        if keys.contains(key(line.text)) { return true }
-        let folded = FormLayoutText.folded(line.text)
+        return keys.contains(key(line.text)) || isPageCounter(line.text)
+    }
+
+    private static func isPageCounter(_ text: String) -> Bool {
+        let folded = FormLayoutText.folded(text)
         let pageNumber = #"(?:^|\s)(?:page|pagina|página|pag\.|pág\.|seite|sayfa|halaman|صفحة|पृष्ठ)\s*\d+"#
         let bare = #"^\s*[-–]?\s*\d{1,3}\s*(?:/\s*\d{1,3})?\s*[-–]?\s*$"#
         return folded.range(of: pageNumber, options: .regularExpression) != nil

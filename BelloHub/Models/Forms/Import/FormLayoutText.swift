@@ -102,6 +102,22 @@ nonisolated enum FormLayoutText {
             .filter { !$0.isEmpty }
     }
 
+    /// A recognized line with the circles Vision read as letters given back as circles: two or more "O" or "0" at the
+    /// end of a table's row ("Tem tatuagem na área? 0 0 O"), and an "O" before a short option ("O Rosto"). An "O" that
+    /// starts a sentence ("O frio provoca …") stays a word.
+    static func withRecognizedBoxes(_ text: String) -> String {
+        var line = text
+        if let trailing = line.range(of: #"(?:\s+[Oo0○◯]){2,}\s*$"#, options: .regularExpression) {
+            let count = line[trailing].split(whereSeparator: \.isWhitespace).count
+            line.replaceSubrange(trailing, with: String(repeating: " ○", count: count))
+        }
+        if let match = line.range(of: #"^\s*[O0]\s+(?=\p{Lu})"#, options: .regularExpression),
+           words(of: String(line[match.upperBound...])).count <= 3, !asks(line) {
+            line.replaceSubrange(match, with: "○ ")
+        }
+        return line
+    }
+
     /// The run without the box before it.
     static func withoutBox(_ text: String) -> String {
         text.replacingOccurrences(of: "^\\s*" + boxPattern + "\\s*", with: "", options: .regularExpression)

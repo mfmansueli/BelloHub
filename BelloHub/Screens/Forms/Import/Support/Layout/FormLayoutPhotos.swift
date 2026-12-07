@@ -18,6 +18,80 @@ enum FormLayoutPhotos {
         var isRequired: Bool
     }
 
+    /// The request a question's lines make (the owner's import test kit): its title, the lines up to the one that
+    /// starts its instructions, and those instructions as the request's details ("Opcional. Envie 1 foto de frente,
+    /// …"); how many photos either says, when they are taken, and whether the words make it optional or required.
+    static func request(lines: [String], language: String) -> Request? {
+        let whole = FormLayoutText.joined(lines)
+        guard var request = request(in: whole, language: language) else { return nil }
+        let parts = split(lines)
+        request.photo.purpose = purpose(title: parts.title, whole: whole)
+        request.isRequired = isRequired(whole) ?? true
+        guard let details = parts.details, details.count <= FormRequestRules.maxPhotoDetailsCharacters else {
+            return request
+        }
+        request.text = parts.title
+        request.photo.details = details
+        if let count = counted(parts.title) ?? counted(details) {
+            let least = request.photo.labels?.count ?? 1
+            request.photo.count = min(max(count, least), FormRequestRules.photoCounts.upperBound)
+        }
+        return request
+    }
+
+    /// A line that asks for photos: never a heading, even in bold over its box.
+    static func isRequestLine(_ text: String) -> Bool {
+        FormLayoutText.sentences(text).contains(where: isInstruction)
+    }
+
+    /// A request's title and its instructions: the instructions start at the first line, after the first, that starts
+    /// with a capital letter or says "optional" or "required"; a title that wraps goes on in lowercase.
+    static func split(_ lines: [String]) -> (title: String, details: String?) {
+        let trimmed = lines.map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+        guard trimmed.count > 1,
+              let cut = trimmed.indices.dropFirst().first(where: { startsInstructions(trimmed[$0]) }) else {
+            return (FormLayoutText.joined(trimmed), nil)
+        }
+        let title = FormLayoutText.joined(Array(trimmed[..<cut]))
+        return (FormLayoutText.unnumbered(title), FormLayoutText.joined(Array(trimmed[cut...])))
+    }
+
+    private static func startsInstructions(_ line: String) -> Bool {
+        let first = FormLayoutText.words(of: line).first ?? ""
+        return line.first?.isUppercase == true || FormImportVocabulary.optionalWords.contains(first)
+            || FormImportVocabulary.requiredWords.contains(first)
+    }
+
+    /// Before the session unless the words say after (the result) or along the way (a follow-up); "before" in the
+    /// title wins.
+    static func purpose(title: String, whole: String) -> PhotoKind {
+        if says(title, FormImportVocabulary.beforeWords) { return .before }
+        if says(whole, FormImportVocabulary.afterWords) { return .after }
+        if says(whole, FormImportVocabulary.progressWords) { return .progress }
+        return .before
+    }
+
+    /// "Opcional": false; "Obrigatório": true; nil when the words say neither.
+    static func isRequired(_ text: String) -> Bool? {
+        if says(text, FormImportVocabulary.optionalWords) { return false }
+        if says(text, FormImportVocabulary.requiredWords) { return true }
+        return nil
+    }
+
+    /// Whole words, or a phrase anywhere ("follow up").
+    static func says(_ text: String, _ list: [String]) -> Bool {
+        let folded = FormLayoutText.folded(text)
+        let words = Set(FormLayoutText.words(of: text))
+        return list.contains { item in
+            item.contains(" ") || item.contains("-") ? folded.contains(item) : words.contains(item)
+        }
+    }
+
+    /// The number of photos any of its sentences names ("Envie 2 fotos").
+    private static func counted(_ text: String) -> Int? {
+        FormLayoutText.sentences(text).lazy.compactMap(number).first
+    }
+
     /// The default number of photos when the words say "photos" and no number.
     static let pluralCount = 3
 
