@@ -124,8 +124,10 @@ form key (F6), and an item a device cannot open must not be acknowledged from th
 
 ## 6. Risk map: one account on several devices (2026-12-07)
 
-Requested by the owner after the "teste" / "mariabonita" incident. Every row was checked in code on `fix/import-save`
-(commit fce417991); "today" means the code as it is now, including D201 to D206. Devices: two iPhones, or an iPhone
+Requested by the owner after the "teste" / "mariabonita" incident. Rows were checked in code on `fix/import-save`
+(commit fce417991); "today" means the code as it is now, including D201 to D206. Two rows are read from the code's
+own documentation and not traced end to end yet, and are confirmed before their fix: S5 (how the server answers a
+stale request answer) and W4 (which calendar source the mirror uses). Devices: two iPhones, or an iPhone
 plus an iPad running the iPhone app. Scenarios: **A** both online; **B** one offline edits and returns later; **C** a
 stale device opened after days; **D** a new device; **E** a device with the wrong key; **F** a device signed out or
 removed; **G** simultaneous edits; **H** both receive the same push or mailbox item; **I** devices in different time
