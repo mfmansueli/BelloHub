@@ -54,6 +54,8 @@ final class FormResponseReviewViewModel {
     /// The last field she kept from this answer: the screen says where it is now.
     private(set) var remembered: RecordFieldEntry?
     var note = "" { didSet { if note != oldValue { noteSaved = false } } }
+    /// What she fills in for the form's block only she fills (D214), by question; kept with the review.
+    var office: [UUID: FormAnswerValue] = [:]
 
     /// The questions whose answers she kept while the screen was open.
     private(set) var keptQuestionIDs: Set<UUID> = []
@@ -126,6 +128,18 @@ final class FormResponseReviewViewModel {
         return response != nil && written != (response?.note ?? "")
     }
 
+    /// The questions of her own block in this answer's form version (D214); empty for most forms.
+    var officeQuestions: [CustomFormQuestion] { form.map(FormOfficeAnswers.questions) ?? [] }
+
+    /// Something she filled in her block and has not saved.
+    var hasUnsavedOffice: Bool {
+        guard let response else { return false }
+        return FormOfficeAnswers.differs(office, from: response, questions: officeQuestions)
+    }
+
+    /// The note or her block changed and is not saved: leaving asks first.
+    var hasUnsavedChanges: Bool { hasUnsavedNote || hasUnsavedOffice }
+
     /// The questions she may keep an answer of, in the form's order.
     var answeredQuestions: [CustomFormQuestion] {
         guard let form, let response else { return [] }
@@ -193,6 +207,7 @@ final class FormResponseReviewViewModel {
             guard let version = forms.version(found.version, of: found.formID),
                   let owner = try await repository.client(id: clientID) else { return fail() }
             let hadUnsavedNote = hasUnsavedNote
+            let hadUnsavedOffice = hasUnsavedOffice
             response = found
             form = version
             client = owner
@@ -202,6 +217,7 @@ final class FormResponseReviewViewModel {
             }
             // What she is writing stays when the answer is read again.
             if !hadUnsavedNote { note = found.note ?? "" }
+            if !hadUnsavedOffice { office = FormOfficeAnswers.values(of: found) }
             errorMessage = nil
             await loadNext()
         } catch {
@@ -221,15 +237,19 @@ final class FormResponseReviewViewModel {
         guard let response, !isSaving else { return }
         let wasNew = response.isNew
         let written = note
+        let filled = office
+        let officeAnswers = FormOfficeAnswers.answers(filled, questions: officeQuestions)
         isSaving = true
         defer { isSaving = false }
         do {
             let stored = try await responses.review(
-                response, note: written, decision: response.decision ?? .historyOnly
+                response, note: written, decision: response.decision ?? .historyOnly,
+                office: officeQuestions.isEmpty ? nil : officeAnswers
             )
             self.response = stored
             // What she went on writing during the save stays, as a note not saved yet.
             if note == written { note = stored.note ?? "" }
+            if office == filled { office = FormOfficeAnswers.values(of: stored) }
         } catch {
             saveFailed = true
             return

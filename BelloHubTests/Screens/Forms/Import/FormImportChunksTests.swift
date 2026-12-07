@@ -80,4 +80,27 @@ struct FormImportChunksTests {
         ], into: draft, asked: checks)
         #expect(merged == draft)
     }
+
+    @Test("A line Vision misread is never asked, and no verdict makes it a heading or leaves it out; it stays to check")
+    func misreadStays() {
+        var draft = makeDraft()
+        draft.questions[3].isMisread = true
+        #expect(FormImportChunks.checks(in: draft).map(\.index) == [0, 2])
+        let asked = [FormDraftCheck(index: 3, question: .whatIsIt, text: "Habits", options: [])]
+        for choice in [FormDraftVerdict.Choice.heading, .instruction, .question] {
+            let verdicts = [FormDraftVerdict(index: 3, choice: choice)]
+            let merged = FormImportChunks.merged(verdicts, into: draft, asked: asked)
+            #expect(merged.questions.count == draft.questions.count && merged.leftOut.isEmpty)
+            #expect(merged.questions[3].question.kind == .text && merged.questions[3].review == .unclear)
+        }
+    }
+
+    @Test("A line of her own block the model calls a heading stays hers (C6)")
+    func headingKeepsProfessional() {
+        var draft = makeDraft()
+        draft.questions[3].question.isForProfessional = true
+        let asked = FormImportChunks.checks(in: draft)
+        let merged = FormImportChunks.merged([FormDraftVerdict(index: 3, choice: .heading)], into: draft, asked: asked)
+        #expect(merged.questions[3].question.kind == .section && merged.questions[3].question.isForProfessional)
+    }
 }

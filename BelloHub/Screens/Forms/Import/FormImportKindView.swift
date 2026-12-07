@@ -60,27 +60,29 @@ struct FormImportKindView: View {
         .accessibilityIdentifier("formImport.file")
     }
 
+    /// The bar above Continue while it builds (C10). While Apple Intelligence checks, the part that takes time,
+    /// Continue becomes Stop: the same button, the screen's one primary action.
     private var continueBar: some View {
         FloatingDock {
             VStack(spacing: Spacing.sm) {
-                if let progress = viewModel.buildProgress { buildBar(progress) }
-                Button(action: proceed) { Text("formImport.continue") }
-                    .buttonStyle(.belloPrimary)
-                    .disabled(viewModel.kind == nil || viewModel.isBuilding)
-                    .accessibilityIdentifier("formImport.continueButton")
+                if let progress = viewModel.buildProgress {
+                    TaskProgressBar(
+                        label: Text(FormImportWording.progress(progress)), fraction: progress.fraction,
+                        identifier: "formImport.buildProgress"
+                    )
+                }
+                if viewModel.buildProgress?.stage == .resolving {
+                    Button(action: viewModel.cancelBuilding) { Text("formImport.progress.stop") }
+                        .buttonStyle(.belloPrimary)
+                        .accessibilityIdentifier("formImport.buildProgress.stop")
+                } else {
+                    Button(action: proceed) { Text("formImport.continue") }
+                        .buttonStyle(.belloPrimary)
+                        .disabled(viewModel.kind == nil || viewModel.isBuilding)
+                        .accessibilityIdentifier("formImport.continueButton")
+                }
             }
         }
-    }
-
-    /// Above Continue while it builds (C10); Stop only while Apple Intelligence checks, the part that takes time.
-    private func buildBar(_ progress: FormImportProgress) -> some View {
-        let stops = progress.stage == .resolving
-        let stop: (() -> Void)? = stops ? { viewModel.cancelBuilding() } : nil
-        return TaskProgressBar(
-            label: Text(FormImportWording.progress(progress)), fraction: progress.fraction,
-            stopLabel: stops ? Text("formImport.progress.stop") : nil, onStop: stop,
-            identifier: "formImport.buildProgress"
-        )
     }
 
     private func proceed() {

@@ -9,6 +9,15 @@ import Foundation
 /// How the parser reads one line: what it is decided in this order, the first that fits wins.
 extension FormLayoutParser {
     mutating func read(_ line: FormLayout.Line, element: FormLayoutOrder.Element, index: Int) {
+        readLine(line, element: element, index: index)
+        // The open question took this line (it starts or ends on it): it is as sure as its least sure line.
+        if var open = pending, open.lastFrame == element.frame || open.firstFrame == element.frame {
+            open.confidence = min(open.confidence, line.confidence)
+            pending = open
+        }
+    }
+
+    private mutating func readLine(_ line: FormLayout.Line, element: FormLayoutOrder.Element, index: Int) {
         let text = FormLayoutText.withoutBlanks(line.text)
         if text.isEmpty || FormLayoutText.isBlankLine(line.text) {
             pending?.blankLines += 1

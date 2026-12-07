@@ -20,6 +20,9 @@ struct FormImportQuestion: Identifiable, Hashable, Sendable {
     /// Not one of the document's questions but added from its words: a photo request offered by "Do you have photos
     /// from before?" or by a drawing. Not counted as one of the document's questions.
     var isAddition: Bool
+    /// Vision was not sure of its words (`FormLayout.lowConfidence`): the model may not make it a heading or leave it
+    /// out; it stays a question to check.
+    var isMisread = false
 
     init(
         question: CustomFormQuestion, line: Int, source: String, page: Int? = nil,

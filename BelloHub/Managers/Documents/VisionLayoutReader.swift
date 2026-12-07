@@ -7,33 +7,91 @@ import CoreGraphics
 import Foundation
 import Vision
 
-/// A picture of a page as a `FormLayout.Page` (form import fidelity, C8): Vision's text recognition, on the iPhone, in
-/// whatever language the page is written (automatic detection, Arabic and Hindi included). Each recognized piece is a
-/// run; pieces on the same row make one line, read left to right, or right to left when the row is in a right-to-left
-/// script. Coordinates are scaled to `pageSize` (points, from the top left).
+/// A picture of a page as a `FormLayout.Page` (form import fidelity, C8): Vision on the iPhone, in whatever language
+/// the page is written (automatic detection, Arabic and Hindi included). iOS 26's document reader
+/// (`RecognizeDocumentsRequest`, which knows paragraphs, lists and tables) reads first; the line reader
+/// (`RecognizeTextRequest`) then adds what the first one missed, and is the whole read when the first one fails. Each
+/// recognized line is a run with Vision's confidence; runs on the same row make one line, read left to right, or right
+/// to left when the row is in a right-to-left script. Coordinates are scaled to `pageSize` (points, from the top left).
 nonisolated struct VisionLayoutReader {
+    /// Which of Vision's readers read the page. `combined` is the app's; the others are there to measure each one
+    /// alone (the corpus on the device).
+    enum Strategy: String, Sendable, CaseIterable {
+        /// The line reader alone (the path before iOS 26's document reader).
+        case text
+        /// The document reader alone.
+        case documents
+        /// The document reader, then what only the line reader found.
+        case combined
+    }
+
+    var strategy: Strategy = .combined
+
     func page(from image: Data, pageSize: CGSize) async throws(FormTextReadError) -> FormLayout.Page {
+        var runs: [FormLayout.Run] = []
+        if strategy != .text {
+            runs = await documentRuns(image, pageSize: pageSize)
+        }
+        if strategy != .documents || runs.isEmpty {
+            do {
+                let lines = try await lineRuns(image, pageSize: pageSize)
+                runs += Self.missing(lines, from: runs)
+            } catch where runs.isEmpty {
+                throw .unreadable
+            } catch {
+                // The document reader read the page: the line reader only ever adds to it.
+            }
+        }
+        return FormLayout.Page(size: pageSize, lines: Self.lines(from: runs))
+    }
+
+    // MARK: - Readers
+
+    /// The document reader's lines, paragraph after paragraph; nothing when it cannot read the picture.
+    private func documentRuns(_ image: Data, pageSize: CGSize) async -> [FormLayout.Run] {
+        var request = RecognizeDocumentsRequest()
+        request.textRecognitionOptions.automaticallyDetectLanguage = true
+        request.textRecognitionOptions.useLanguageCorrection = true
+        request.barcodeDetectionOptions.enabled = false
+        guard let observations = try? await request.perform(on: image) else { return [] }
+        return observations.flatMap { observation in
+            observation.document.text.lines.compactMap { Self.run(of: $0, pageSize: pageSize) }
+        }
+    }
+
+    private func lineRuns(_ image: Data, pageSize: CGSize) async throws -> [FormLayout.Run] {
         var request = RecognizeTextRequest()
         request.recognitionLevel = .accurate
         request.usesLanguageCorrection = true
         request.automaticallyDetectsLanguage = true
-        let observations: [RecognizedTextObservation]
-        do {
-            observations = try await request.perform(on: image)
-        } catch {
-            throw .unreadable
+        return try await request.perform(on: image).compactMap { Self.run(of: $0, pageSize: pageSize) }
+    }
+
+    private static func run(of observation: RecognizedTextObservation, pageSize: CGSize) -> FormLayout.Run? {
+        guard let candidate = observation.topCandidates(1).first else { return nil }
+        let text = candidate.string.trimmingCharacters(in: .whitespaces)
+        guard !text.isEmpty else { return nil }
+        let box = observation.boundingBox.cgRect
+        let frame = CGRect(
+            x: box.minX * pageSize.width, y: (1 - box.maxY) * pageSize.height,
+            width: box.width * pageSize.width, height: box.height * pageSize.height
+        )
+        return FormLayout.Run(text: text, frame: frame, confidence: Double(candidate.confidence))
+    }
+
+    // MARK: - Pure
+
+    /// The runs of `found` that cover no run already `read`: at most half of a run's area may lie under one read,
+    /// so a line both readers saw is kept once and a line only one saw is kept.
+    static func missing(_ found: [FormLayout.Run], from read: [FormLayout.Run]) -> [FormLayout.Run] {
+        found.filter { run in
+            let area = run.frame.width * run.frame.height
+            guard area > 0 else { return false }
+            return !read.contains { kept in
+                let overlap = kept.frame.intersection(run.frame)
+                return !overlap.isNull && overlap.width * overlap.height >= area / 2
+            }
         }
-        let runs: [FormLayout.Run] = observations.compactMap { observation in
-            guard let text = observation.topCandidates(1).first?.string.trimmingCharacters(in: .whitespaces),
-                  !text.isEmpty else { return nil }
-            let box = observation.boundingBox.cgRect
-            let frame = CGRect(
-                x: box.minX * pageSize.width, y: (1 - box.maxY) * pageSize.height,
-                width: box.width * pageSize.width, height: box.height * pageSize.height
-            )
-            return FormLayout.Run(text: text, frame: frame)
-        }
-        return FormLayout.Page(size: pageSize, lines: Self.lines(from: runs))
     }
 
     /// Runs whose middles are within half a line of each other make one line.

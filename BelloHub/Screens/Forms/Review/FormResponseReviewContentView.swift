@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// An answer on one page (D163, F1), in the order she reads it: the score and what changed, every answer on a line with
-/// Filter at the top, and her note. "Always remember" stands under an answer. Finishing marks it reviewed and offers
+/// Filter at the top, her own block of the form when it has one (D214), and her note. "Always remember" stands under an answer. Finishing marks it reviewed and offers
 /// the next one; nothing is sent to the client.
 struct FormResponseReviewContentView: View {
     @State private var viewModel: FormResponseReviewViewModel
@@ -39,11 +39,11 @@ struct FormResponseReviewContentView: View {
             .onClientMist(viewModel.clientID)
             .navigationTitle(Text("formReview.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(viewModel.hasUnsavedNote)
+            .navigationBarBackButtonHidden(viewModel.hasUnsavedChanges)
             // As drawn (6A): one answer and its button, with no tabs.
             .toolbarVisibility(.hidden, for: .tabBar)
             // Also opened inside the send sheet, where a swipe down would drop the note.
-            .interactiveDismissDisabled(viewModel.hasUnsavedNote)
+            .interactiveDismissDisabled(viewModel.hasUnsavedChanges)
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
             .belloSheet(item: $sheet) { sheet in sheetContent(sheet) }
@@ -60,7 +60,7 @@ struct FormResponseReviewContentView: View {
 
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
-        if viewModel.hasUnsavedNote {
+        if viewModel.hasUnsavedChanges {
             ToolbarItem(placement: .cancellationAction) {
                 Button { asksDiscard = true } label: {
                     Label { Text("common.back") } icon: { Image(icon: .back) }
@@ -113,6 +113,9 @@ struct FormResponseReviewContentView: View {
                 ) { sheet = .points }
                 if !viewModel.isNew { note }
                 answers(content)
+                if !viewModel.officeQuestions.isEmpty {
+                    FormOfficeCard(questions: viewModel.officeQuestions, values: $viewModel.office)
+                }
                 if let kept = viewModel.remembered { rememberedNotice(kept).padding(.top, Spacing.lg) }
                 if let comparison = content.comparison { compareRow(comparison) }
                 if viewModel.isNew { note }
@@ -206,10 +209,11 @@ struct FormResponseReviewContentView: View {
     /// Finish, then the note she changed, then the next answer: one step at a time.
     @ViewBuilder
     private var bar: some View {
-        if viewModel.isNew || viewModel.hasUnsavedNote || viewModel.isSaving {
+        if viewModel.isNew || viewModel.hasUnsavedChanges || viewModel.isSaving {
             FloatingDock {
                 Button(action: viewModel.finish) {
-                    Text(viewModel.isNew ? "formReview.finish" : "formReview.saveNote")
+                    Text(viewModel.isNew ? "formReview.finish"
+                         : viewModel.hasUnsavedOffice ? "formReview.save" : "formReview.saveNote")
                 }
                 .buttonStyle(viewModel.isNew ? .belloPrimary : .belloSecondary)
                 .buttonLoading(viewModel.isSaving)

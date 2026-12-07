@@ -236,10 +236,12 @@ extension FormLayoutParser {
         var review = given
         let limit = CustomFormRules.textLimit(of: question.kind)
         if question.text.count > limit || question.options.count > CustomFormRules.maxOptions { review = .tooLong }
-        draft.questions.append(FormImportQuestion(
+        var item = FormImportQuestion(
             question: question, line: open.line, source: open.text, page: open.page + 1, review: review,
             isAddition: isAddition
-        ))
+        )
+        item.isMisread = open.confidence < FormLayout.lowConfidence
+        draft.questions.append(item)
         lastEmitted = .other
     }
 }

@@ -33,6 +33,9 @@ enum FormLayoutLines {
         let words = FormLayoutText.words(of: text)
         guard text.contains(where: \.isLetter), !FormLayoutText.asks(text), words.count <= 14,
               !text.hasSuffix("."), !text.hasSuffix(","), FormLayoutText.boxCount(text) == 0 else { return false }
+        // Vision's taller lines are not always bigger letters: a recognized heading is also short and has no comma
+        // inside ("Preenchimento profissional: Registrar distribuição, simetria, …" is the start of a paragraph).
+        if isRecognized, words.count > 8 || text.dropLast().contains(where: { ",،".contains($0) }) { return false }
         let bigger = line.fontSize >= body * (isRecognized ? recognizedHeadingRatio : headingRatio)
         let bold = line.isBold && !bodyIsBold
         if FormLayoutText.numbered(text) != nil { return bigger || bold }

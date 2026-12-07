@@ -12,7 +12,8 @@ enum FormImportChunks {
     /// Characters per request: the on-device model's context is about 4,000 tokens, instructions and answer included.
     static let budget = 1_800
 
-    /// The items to put to the model: a choice whose one-or-several is unknown, a line the parser could not place.
+    /// The items to put to the model: a choice whose one-or-several is unknown, a line the parser could not place
+    /// (unless Vision misread it: it stays a question to check, whatever the model would say).
     static func checks(in draft: FormImportDraft) -> [FormDraftCheck] {
         draft.questions.enumerated().compactMap { index, item in
             switch item.review {
@@ -21,7 +22,7 @@ enum FormImportChunks {
                     index: index, question: .oneOrSeveral, text: item.question.text,
                     options: item.question.options.map(\.text)
                 )
-            case .unclear where item.question.kind == .text:
+            case .unclear where item.question.kind == .text && !item.isMisread:
                 return FormDraftCheck(index: index, question: .whatIsIt, text: item.question.text, options: [])
             default:
                 return nil
@@ -54,7 +55,9 @@ enum FormImportChunks {
 
     /// The draft with the verdicts applied: only a verdict that answers what was asked, about an item that was
     /// asked; a decided item is no longer flagged. An instruction leaves the questions for the left-out list, never
-    /// silently.
+    /// silently. A misread line (low OCR confidence) is never made a heading or left out: it stays a question, still
+    /// flagged, because a guess about words Vision could not read is not worth a lost question. A heading keeps the
+    /// professional's mark (C6).
     static func merged(_ verdicts: [FormDraftVerdict], into draft: FormImportDraft,
                        asked: [FormDraftCheck]) -> FormImportDraft {
         let questions = Dictionary(asked.map { ($0.index, $0.question) }, uniquingKeysWith: { first, _ in first })
@@ -63,15 +66,18 @@ enum FormImportChunks {
         for verdict in verdicts where draft.questions.indices.contains(verdict.index) {
             guard let question = questions[verdict.index] else { continue }
             var item = result.questions[verdict.index]
+            if item.isMisread, question == .whatIsIt { continue }
             switch (question, verdict.choice) {
             case (.oneOrSeveral, .one): item.question.kind = .singleChoice
             case (.oneOrSeveral, .several): item.question.kind = .multipleChoice
             case (.whatIsIt, .question): break
             case (.whatIsIt, .heading):
+                let isForProfessional = item.question.isForProfessional
                 item.question = CustomFormQuestion(
                     id: item.question.id, text: item.question.text, kind: .section, isRequired: false,
                     section: FormSectionHeading(level: 2)
                 )
+                item.question.isForProfessional = isForProfessional
             case (.whatIsIt, .instruction):
                 removed.insert(verdict.index)
                 result.leftOut.append(

@@ -52,6 +52,37 @@ struct FormImportCorpusAITests {
         }
     }
 
+    /// The items kept for the professional (C6), to trace one the model moved.
+    private static func printProfessional(_ draft: FormImportDraft, marker: String, fixture: String) {
+        for item in draft.questions where item.question.isForProfessional {
+            print("\(marker) | \(fixture) | \(item.question.kind) | \(item.review.map(\.rawValue) ?? "-") | "
+                + "misread \(item.isMisread) | \(item.question.text.prefix(80))")
+        }
+        for left in draft.leftOut where left.reason == .notAQuestion {
+            print("\(marker) | \(fixture) | left out | \(left.text.prefix(80))")
+        }
+    }
+
+    @Test("Each of Vision's readers alone and together, on the documents read from pictures, scored by the parser")
+    func visionReaders() async throws {
+        for fixture in FormImportCorpusTests.fixtures {
+            let golden = try FormImportCorpusTests.golden(fixture)
+            for strategy in VisionLayoutReader.Strategy.allCases {
+                let started = Date()
+                let read = try await FormImportCorpusTests.read(fixture, vision: VisionLayoutReader(strategy: strategy))
+                guard read.layout.source == .recognized else { break }
+                let seconds = Date().timeIntervalSince(started)
+                let draft = FormLayoutParser.draft(from: read.layout)
+                let actual = FormImportGolden(file: fixture, source: read.layout.source, draft: draft)
+                let score = FormImportCorpusScore(
+                    fixture: fixture, golden: golden, actual: actual, draft: draft, progressIsWhole: true
+                )
+                let misread = draft.questions.filter(\.isMisread).count
+                print(Self.row("VISION", fixture, "\(strategy.rawValue), misread \(misread)", score, seconds: seconds))
+            }
+        }
+    }
+
     @Test("Every fixture keeps every question with the model deciding the flagged items, and is scored")
     func everyFixtureIsScored() async throws {
         let model = AppleIntelligenceFormDraftModel()
@@ -70,6 +101,8 @@ struct FormImportCorpusAITests {
             print(Self.row("RULE-DEVICE", fixture, "rule", parsed.score, seconds: 0))
             print(Self.row("AI-CORPUS", fixture, "\(method), asked \(asked)", score, seconds: seconds))
             Self.printChanges(from: parsed.draft, to: draft, fixture: fixture)
+            Self.printProfessional(parsed.draft, marker: "RULE-PRO", fixture: fixture)
+            Self.printProfessional(draft, marker: "AI-PRO", fixture: fixture)
             if parsed.score.total < 0.9 {
                 // Read differently than on the Mac: the device's layout, to compare with build/form-import-corpus.
                 FormImportCorpusTests.layoutText(read.layout).forEach { print("AI-LAYOUT | \(fixture) | \($0)") }
