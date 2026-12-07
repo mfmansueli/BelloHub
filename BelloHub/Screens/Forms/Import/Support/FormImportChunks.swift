@@ -12,7 +12,8 @@ enum FormImportChunks {
     /// Characters per request: the on-device model's context is about 4,000 tokens, instructions and answer included.
     static let budget = 1_800
 
-    /// The items to put to the model: a choice whose one-or-several is unknown, a line the parser could not place.
+    /// The items to put to the model: a choice whose one-or-several is unknown, a line the parser could not place
+    /// (unless Vision misread it: it stays a question to check, whatever the model would say).
     static func checks(in draft: FormImportDraft) -> [FormDraftCheck] {
         draft.questions.enumerated().compactMap { index, item in
             switch item.review {
@@ -21,12 +22,29 @@ enum FormImportChunks {
                     index: index, question: .oneOrSeveral, text: item.question.text,
                     options: item.question.options.map(\.text)
                 )
-            case .unclear where item.question.kind == .text:
+            case .unclear where item.question.kind == .text && !item.isMisread:
                 return FormDraftCheck(index: index, question: .whatIsIt, text: item.question.text, options: [])
             default:
                 return nil
             }
         }
+    }
+
+    /// The line as a heading of level 2, the professional's mark kept (C6).
+    private static func heading(_ question: CustomFormQuestion) -> CustomFormQuestion {
+        var heading = CustomFormQuestion(
+            id: question.id, text: question.text, kind: .section, isRequired: false,
+            section: FormSectionHeading(level: 2)
+        )
+        heading.isForProfessional = question.isForProfessional
+        return heading
+    }
+
+    /// An instruction to the client is a sentence: it ends like one or is long. A short line with no full stop that the
+    /// model calls an instruction ("Rotina de manhã e à noite") is a heading, kept in the form instead of left out.
+    static func readsAsSentence(_ text: String) -> Bool {
+        let trimmed = text.trimmingCharacters(in: .whitespaces)
+        return trimmed.last.map { ".!。۔".contains($0) } == true || FormLayoutText.words(of: trimmed).count > 8
     }
 
     /// The checks in order, cut into requests of at most `budget` characters; an item bigger than the budget is
@@ -54,7 +72,9 @@ enum FormImportChunks {
 
     /// The draft with the verdicts applied: only a verdict that answers what was asked, about an item that was
     /// asked; a decided item is no longer flagged. An instruction leaves the questions for the left-out list, never
-    /// silently.
+    /// silently. A misread line (low OCR confidence) is never made a heading or left out: it stays a question, still
+    /// flagged, because a guess about words Vision could not read is not worth a lost question. A heading keeps the
+    /// professional's mark (C6).
     static func merged(_ verdicts: [FormDraftVerdict], into draft: FormImportDraft,
                        asked: [FormDraftCheck]) -> FormImportDraft {
         let questions = Dictionary(asked.map { ($0.index, $0.question) }, uniquingKeysWith: { first, _ in first })
@@ -63,15 +83,15 @@ enum FormImportChunks {
         for verdict in verdicts where draft.questions.indices.contains(verdict.index) {
             guard let question = questions[verdict.index] else { continue }
             var item = result.questions[verdict.index]
+            if item.isMisread, question == .whatIsIt { continue }
             switch (question, verdict.choice) {
             case (.oneOrSeveral, .one): item.question.kind = .singleChoice
             case (.oneOrSeveral, .several): item.question.kind = .multipleChoice
             case (.whatIsIt, .question): break
             case (.whatIsIt, .heading):
-                item.question = CustomFormQuestion(
-                    id: item.question.id, text: item.question.text, kind: .section, isRequired: false,
-                    section: FormSectionHeading(level: 2)
-                )
+                item.question = Self.heading(item.question)
+            case (.whatIsIt, .instruction) where !Self.readsAsSentence(item.question.text):
+                item.question = Self.heading(item.question)
             case (.whatIsIt, .instruction):
                 removed.insert(verdict.index)
                 result.leftOut.append(

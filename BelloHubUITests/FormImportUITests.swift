@@ -62,15 +62,18 @@ final class FormImportUITests: XCTestCase {
         XCTAssertTrue(app.element("formPage.scroll").waitToExist(timeout: 10), "the new form's page did not open")
     }
 
-    /// Form import fidelity (C10): a long document shows which page and how far, above the button, and Stop ends it
-    /// quietly on the first screen.
+    /// Form import fidelity (C10, D212): a long document shows which page and how far right above the orange button,
+    /// which reads Stop, and Stop ends it quietly on the first screen.
     @MainActor
     func testLongReadShowsItsProgressAndStops() {
         let app = launch(fixture: "slow", extra: ["-uiNoAI"])
         app.tapButton("formImport.source.file")
         let bar = element(app, "formImport.reading")
         XCTAssertTrue(bar.waitToExist(timeout: 5), "no progress bar while reading")
-        XCTAssertTrue(app.buttons["formImport.reading.stop"].waitToExist(timeout: 5), "no Stop")
+        let stop = app.buttons["formImport.reading.stop"]
+        XCTAssertTrue(stop.waitToExist(timeout: 5), "no Stop")
+        XCTAssertLessThanOrEqual(bar.frame.maxY, stop.frame.minY, "the bar is not above the button")
+        XCTAssertLessThan(stop.frame.minY - bar.frame.maxY, 40, "the bar is not right above the button")
         shot("import-reading")
         app.tapButton("formImport.reading.stop")
         XCTAssertTrue(bar.waitToVanish(timeout: 5), "the bar stays after Stop")

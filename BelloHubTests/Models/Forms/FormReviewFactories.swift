@@ -29,6 +29,21 @@ func makeSkinFormV2() -> CustomForm {
     return form
 }
 
+/// Version 3 of the skin form, with her own block ("For office use", D214): a heading, a line, a yes/no and a choice.
+func makeOfficeForm() -> CustomForm {
+    var form = makeSkinForm(version: 3)
+    var heading = makeQuestion(65, .section, text: "For office use")
+    heading.isForProfessional = true
+    var line = makeQuestion(70, .text, text: "Distribution and symmetry", required: false)
+    line.isForProfessional = true
+    var seen = makeQuestion(80, .yesNo, text: "Seen in person", options: [.yes, .no])
+    seen.isForProfessional = true
+    var grade = makeQuestion(90, text: "Grade", options: [makeOption(91, "I"), makeOption(92, "II")])
+    grade.isForProfessional = true
+    form.questions += [heading, line, seen, grade]
+    return form
+}
+
 func makeAnswer(
     _ answers: [FormAnswer], version: Int = 1, clientID: UUID = makeID(500), formID: UUID = makeID(1),
     submittedAt: Date = formsNow, reviewedAt: Date? = nil, id: UUID = UUID()

@@ -85,12 +85,15 @@ final class FormResponseService {
 
     // MARK: - Writing
 
-    /// Finishes (or later edits) the review of an answer she opened as `base`, and returns it as stored now.
-    func review(_ base: FormResponse, note: String, decision: FormReviewDecision) async throws -> FormResponse {
+    /// Finishes (or later edits) the review of an answer she opened as `base`, and returns it as stored now. `office`,
+    /// when given, is what she filled in for the form's block only she fills (D214); nil leaves it as it is.
+    func review(
+        _ base: FormResponse, note: String, decision: FormReviewDecision, office: [FormAnswer]? = nil
+    ) async throws -> FormResponse {
         #if DEBUG
         try FormUITestFailure.review.throwIfAsked()
         #endif
-        let edited = FormReviewRules.reviewed(base, note: note, decision: decision, now: now())
+        let edited = FormReviewRules.reviewed(base, note: note, decision: decision, now: now(), office: office)
         let stored = try await repository().update(edited, basedOn: base)
         noteStored(stored)
         return stored

@@ -43,6 +43,8 @@ struct FormLayoutPending {
     /// Fill-in lines under it ("______").
     var blankLines = 0
     var isForProfessional = false
+    /// The least sure of Vision's confidences over its lines; 1 for text read as text.
+    var confidence = 1.0
 
     init(role: Role, text: String, line: Int, page: Int, frame: CGRect, fontSize: Double) {
         self.role = role

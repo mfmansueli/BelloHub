@@ -115,17 +115,21 @@ struct FormImportContentView: View {
             .accessibilityIdentifier("formImport.error")
     }
 
-    /// The read's bar (C10): the page it is on and the share done, with Stop; before the first page is counted it
-    /// says it is reading, at 0%.
+    /// The read's bottom bar (C10): the page it is on and the share done, right above the screen's one button, Stop;
+    /// before the first page is counted it says it is reading, at 0%.
     private var readingState: some View {
         FloatingDock {
-            TaskProgressBar(
-                label: viewModel.readProgress.map { Text(FormImportWording.progress($0)) }
-                    ?? Text("formImport.reading"),
-                fraction: viewModel.readProgress?.fraction ?? 0,
-                stopLabel: Text("formImport.progress.stop"), onStop: viewModel.cancelReading,
-                identifier: "formImport.reading"
-            )
+            VStack(spacing: Spacing.sm) {
+                TaskProgressBar(
+                    label: viewModel.readProgress.map { Text(FormImportWording.progress($0)) }
+                        ?? Text("formImport.reading"),
+                    fraction: viewModel.readProgress?.fraction ?? 0,
+                    identifier: "formImport.reading"
+                )
+                Button(action: viewModel.cancelReading) { Text("formImport.progress.stop") }
+                    .buttonStyle(.belloPrimary)
+                    .accessibilityIdentifier("formImport.reading.stop")
+            }
         }
     }
 

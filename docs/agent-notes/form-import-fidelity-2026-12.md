@@ -72,6 +72,31 @@ to 0.00 on this fixture; not traced yet (the office block's item matched by its 
   is never asked. On a poor scan it helps headings and hurts fragments; every item it changes stays visible in the
   review as "Check this" or under left out, never silently gone from her view.
 
+## Follow-ups of 2026-12-07 (D212 to D214)
+
+- **Progress (D212):** the bar with step and percent sits right above the orange button, which reads Stop while the
+  file is read and while the model checks the draft. The UI test checks the bar ends above Stop with under 40 pt
+  between them (`build/shots/form-import/import-reading.png`).
+- **Scans (D213):** `VisionLayoutReader.Strategy` measured on the iPhone 15 Pro (corpus pictures):
+
+  | Fixture | text (line reader) | documents | combined | Score (all three) |
+  |---|---|---|---|---|
+  | acne-scanned (13 pages) | 3.3 s, 13 unsure lines | 3.0 s, 46 unsure | 5.7 s, 47 unsure | 0.69, 114/102 |
+  | scan-es | 0.1 s, 2 unsure | 0.1 s, 4 | 0.3 s, 4 | 0.98 |
+  | arabic | 0.1 s, 2 unsure | 0.1 s, 2 | 0.3 s, 2 | 0.61 (the device OCR loses Arabic words) |
+
+  Same words and scores, so the line reader stays the app's. A line under 0.6 confidence is marked misread: never put
+  to the model, never made a heading or left out; it stays a question to check.
+- **C6 on the scan (traced):** OCR made "Preenchimento profissional: Registrar ..." taller, so the parser called it a
+  section and its lowercase continuation became an unclear professional line that the model called an instruction
+  (left out). Now a recognized line with words after a label colon is no heading, a heading keeps the professional
+  mark, and a short line with no full stop that the model calls an instruction becomes a heading. acne-scanned C6:
+  0.00 -> 1.00 (rules and Apple Intelligence).
+- **Device rows after the follow-ups:** acne-fillable RULE 1.00 / AI 1.00; acne-scanned RULE 0.69 / AI 0.69 (asked
+  23; it still leaves out two continuation lines of the medication question, "anticoncepcionais, ..." and
+  "espironolactona, ..."); scan-es 0.98 / 0.98; arabic 0.61 / 0.61.
+- **Her block (D214):** filled in on the client's answer (`FormOfficeCard`), saved sealed in `FormResponse.officeAnswers`.
+
 ## Left for later
 
 - OCR on scans (Vision with a higher recognition level per region, or a second pass on low-confidence lines).

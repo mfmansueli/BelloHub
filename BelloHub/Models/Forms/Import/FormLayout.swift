@@ -24,7 +24,13 @@ struct FormLayout: Hashable, Sendable {
     struct Run: Hashable, Sendable {
         var text: String
         var frame: CGRect
+        /// Vision's confidence in the words, 0...1; 1 for text a PDF or a Word file holds as text.
+        var confidence: Double = 1
     }
+
+    /// Under this, Vision was not sure of a line's words (it says 0.3 or 0.5 for those, 1 for a clear line): the line
+    /// is kept as a question to check, and the model may not call it a heading or leave it out (form import fidelity).
+    static let lowConfidence = 0.6
 
     struct Line: Hashable, Sendable {
         var text: String
@@ -33,6 +39,9 @@ struct FormLayout: Hashable, Sendable {
         /// The text's size in points (the line's height for a recognized line).
         var fontSize: Double
         var isBold: Bool
+
+        /// The least sure of its runs.
+        var confidence: Double { runs.map(\.confidence).min() ?? 1 }
 
         init(text: String, frame: CGRect, runs: [Run]? = nil, fontSize: Double? = nil, isBold: Bool = false) {
             self.text = text

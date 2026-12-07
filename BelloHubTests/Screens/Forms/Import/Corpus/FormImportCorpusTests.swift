@@ -84,12 +84,21 @@ struct FormImportCorpusTests {
         var score: FormImportCorpusScore
     }
 
-    /// The fixture read by the real reader, as the app reads it.
-    static func read(_ fixture: String) async throws -> FormReadText {
+    /// The fixture read by the real reader, as the app reads it (or with one of Vision's readers alone).
+    static func read(
+        _ fixture: String, vision: VisionLayoutReader = VisionLayoutReader()
+    ) async throws -> FormReadText {
         let name = (fixture as NSString).deletingPathExtension
         let bundle = Bundle(for: BundleToken.self)
         let url = try #require(bundle.url(forResource: name, withExtension: (fixture as NSString).pathExtension))
-        return try await FormTextReader().read(.file(url))
+        return try await FormTextReader(vision: vision).read(.file(url))
+    }
+
+    /// The fixture's hand-written golden.
+    static func golden(_ fixture: String) throws -> FormImportGolden {
+        let name = (fixture as NSString).deletingPathExtension
+        let url = try #require(Bundle(for: BundleToken.self).url(forResource: name + ".golden", withExtension: "json"))
+        return try JSONDecoder().decode(FormImportGolden.self, from: Data(contentsOf: url))
     }
 
     static func run(_ fixture: String, writes: Bool = true) async throws -> Run {

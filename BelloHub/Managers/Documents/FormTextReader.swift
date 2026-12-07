@@ -24,9 +24,14 @@ final class FormTextReader: FormTextReading {
     nonisolated static let picturePage = CGSize(width: 595, height: 842)
 
     private let wordRenderer: WordDocumentRenderer
+    private let vision: VisionLayoutReader
 
-    init(wordRenderer: WordDocumentRenderer = WordDocumentRenderer()) {
+    init(
+        wordRenderer: WordDocumentRenderer = WordDocumentRenderer(),
+        vision: VisionLayoutReader = VisionLayoutReader()
+    ) {
         self.wordRenderer = wordRenderer
+        self.vision = vision
     }
 
     var allowedContentTypes: [UTType] {
@@ -48,7 +53,7 @@ final class FormTextReader: FormTextReading {
             progress(FormImportProgress(stage: .reading, done: 0, total: chosen.count))
             for (index, picture) in chosen.enumerated() {
                 try Self.checkCancellation()
-                pages.append(try await VisionLayoutReader().page(from: picture, pageSize: Self.size(of: picture)))
+                pages.append(try await vision.page(from: picture, pageSize: Self.size(of: picture)))
                 progress(FormImportProgress(stage: .reading, done: index + 1, total: chosen.count))
             }
             let layout = FormLayout(pages: pages, source: .recognized)
@@ -57,10 +62,10 @@ final class FormTextReader: FormTextReading {
             let (data, type) = try await Self.load(url)
             var text: FormReadText
             if type.conforms(to: .pdf) {
-                text = try await Self.read(pdf: data, progress: progress)
+                text = try await Self.read(pdf: data, vision: vision, progress: progress)
             } else if type.conforms(to: .image) {
                 progress(FormImportProgress(stage: .reading, done: 0, total: 1))
-                let page = try await VisionLayoutReader().page(from: data, pageSize: Self.size(of: data))
+                let page = try await vision.page(from: data, pageSize: Self.size(of: data))
                 progress(FormImportProgress(stage: .reading, done: 1, total: 1))
                 text = FormReadText(layout: FormLayout(pages: [page], source: .recognized), pageCount: 1)
             } else if Self.wordTypes.contains(where: { type.conforms(to: $0) }) {
@@ -87,7 +92,7 @@ final class FormTextReader: FormTextReading {
             return FormReadText(layout: layout, pageCount: layout.pages.count)
         }
         guard let pdf = await wordRenderer.pdf(from: data, type: type) else { throw .wordUnreadable }
-        return try await Self.read(pdf: pdf, progress: progress)
+        return try await Self.read(pdf: pdf, vision: vision, progress: progress)
     }
 
     // MARK: - Files
@@ -126,7 +131,8 @@ final class FormTextReader: FormTextReading {
     /// Each page's fields and text layer; a page with no text that decodes (a scan saved as PDF, a font with no
     /// Unicode map) is drawn and read by Vision. The PDF is opened off the main actor, one page at a time.
     private static func read(
-        pdf data: Data, progress: @escaping @MainActor @Sendable (FormImportProgress) -> Void
+        pdf data: Data, vision: VisionLayoutReader,
+        progress: @escaping @MainActor @Sendable (FormImportProgress) -> Void
     ) async throws(FormTextReadError) -> FormReadText {
         let opened = await Task.detached(priority: .userInitiated) { () -> (count: Int, fillable: Bool)? in
             guard let document = PDFDocument(data: data) else { return nil }
@@ -151,7 +157,7 @@ final class FormTextReader: FormTextReading {
             case .text(let layout):
                 pages.append(layout)
             case .picture(let picture, let size):
-                pages.append(try await VisionLayoutReader().page(from: picture, pageSize: size))
+                pages.append(try await vision.page(from: picture, pageSize: size))
                 recognized += 1
             case .missing:
                 break

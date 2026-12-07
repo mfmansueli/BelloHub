@@ -33,11 +33,20 @@ enum FormLayoutLines {
         let words = FormLayoutText.words(of: text)
         guard text.contains(where: \.isLetter), !FormLayoutText.asks(text), words.count <= 14,
               !text.hasSuffix("."), !text.hasSuffix(","), FormLayoutText.boxCount(text) == 0 else { return false }
+        // Vision's taller lines are not always bigger letters: a recognized line that goes on after a colon is a label
+        // and its words ("Preenchimento profissional: Registrar distribuição, …"), the start of a paragraph.
+        if isRecognized, goesOnAfterColon(text) { return false }
         let bigger = line.fontSize >= body * (isRecognized ? recognizedHeadingRatio : headingRatio)
         let bold = line.isBold && !bodyIsBold
         if FormLayoutText.numbered(text) != nil { return bigger || bold }
         if bigger || bold || isCapitals(text, words: words) { return true }
         return !isRecognized && line.fontSize >= body * subheadingRatio && words.count <= 8 && !text.hasSuffix(":")
+    }
+
+    /// "Label: words" with words after the colon.
+    static func goesOnAfterColon(_ text: String) -> Bool {
+        guard let colon = text.firstIndex(of: ":") else { return false }
+        return text[text.index(after: colon)...].contains(where: \.isLetter)
     }
 
     /// "FOR OFFICE USE ONLY": four letters or more, all capitals, a few words.

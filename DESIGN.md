@@ -427,7 +427,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ClientSendButton` / `ClientSendControls` + `ClientSendViewModel` (`Screens/Shared/ClientMessage`, rule `ClientSendPlan` in `Models/Messages`, D179) | The one way to send something to ONE client. The primary button opens her own chat with the text and link ready, so she only taps Send: "Open in WhatsApp", or "Send by SMS" when that is the app she used with this client last (remembered in `SendQueueService`) or her region's usual one. Under it, a link-style "Another way" menu: the other chat app and the share sheet (the screen's share words, e.g. "Share link"). With no number, or when neither chat app opened, the primary button is the share sheet; a failed chat is said in place (`StatusLine` "WhatsApp and Messages are not available"), never a surprise popup. Each send reports how it left (WhatsApp, SMS, another app, copied). Ids: the caller's main id, `<screen>.otherWay`, `.otherWay.whatsApp` / `.sms` / `.share`, `<screen>.chatsFailed`. Used by the form send (choose and link status) and the suggested time; "Send one by one" uses the same words and channel rule. |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
-| `TaskProgressBar` (form import fidelity, C10) | How far a long task is: what it is doing (`footnote` `ink2`), the whole percent rounded down in her digits (`footnote` `ink`, monospaced digits), a determinate system `ProgressView` in `accent`, and an optional Stop (`belloQuietLink`). Above the screen's main button in its dock, never instead of it. Slides 0.25 s; jumps under Reduce Motion. The bar is one VoiceOver element (label, then the percent, updates frequently); Stop is its own button. Reading a form and Apple Intelligence's check in the import |
+| `TaskProgressBar` (form import fidelity, C10) | How far a long task is: what it is doing (`footnote` `ink2`), the whole percent rounded down in her digits (`footnote` `ink`, monospaced digits) and a determinate system `ProgressView` in `accent`. Directly above the screen's main button in its normal dock, never in a panel of its own; while the task can be stopped the main button itself reads Stop (same `belloPrimary` shape, one primary action, D212). Slides 0.25 s; jumps under Reduce Motion. One VoiceOver element (label, then the percent, updates frequently). Reading a form and Apple Intelligence's check in the import |
 | `DateFieldRow` | The native compact `DatePicker` with its name beside it while both fit on one line, above it when not; the same name in both, so it grows in place (Dynamic Type audit); the picker keeps it as its VoiceOver name; still too wide, the date holds the largest text size at which it fits (Large Content Viewer, as D136). The compact picker never wraps its date, so a long date at AX5 used to widen the whole sheet past the screen. Every compact date field of a sheet (patch test, consent, day off) |
 | `ToggleRow` | Title, optional line, one native `Toggle` whose label is the words, tinted `sage`; at the accessibility sizes its toggle style puts the same switch under the same words (only the arrangement changes, so the words grow in place). One switch element for VoiceOver, named by the words and framed by the row it draws, at every size. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
 | `EditedTextInput` | One-line UIKit text input whose every change goes through the value's own rules, with caret, undo and composition kept (the gaps of SwiftUI's `TextField` are in the file). Only inside a field's box (`PhoneTextBox`) |
@@ -1249,7 +1249,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   D197), "Check the questions" with "Left out (N)", and for the health form
   "Already in your health form" (turned on) and "Your new questions". Reading a long document and Apple Intelligence's
   check show `TaskProgressBar` (form import fidelity, C10) above the screen's button, never a spinner instead of it:
-  "Reading page 4 of 13", the whole percent and Stop (`formImport.reading`, `formImport.buildProgress`). "Check the
+  "Reading page 4 of 13" and the whole percent (`formImport.reading`, `formImport.buildProgress`), while the orange
+  button under it reads Stop (`formImport.reading.stop`, `formImport.buildProgress.stop`; D212). "Check the
   questions" says how many questions the document asks, then "9 sections · 2 photo requests · signature at the end ·
   5 to check" (`formImport.review.summary`); a row the import kept but was unsure of carries the orange "Check this"
   badge and why under its kind, a block only she fills "Only you", an added photo request "Added"; the form's opening
@@ -2034,6 +2035,12 @@ D163, F1 (canvas `formularios-r2-2026-12`). Pushed, title "Answer", on the clien
 "Finish review" while new, then the next answer to see. The tab bar is hidden.
 
 - **Header:** her photo, her name in serif, "form · day" and, when reviewed, the word. "Version N" only above version 1.
+- **Your part of the form** (D214, `FormOfficeCard`, `formReview.office`): only on a form with a block for the
+  professional ("For office use"), under the answers: a header, one line saying only she sees it and it is never sent,
+  then a card with each line of her block as native controls (a note field, a menu with "Not filled in" for one choice
+  or yes/no, a switch per option for several; `formReview.office.<n>`). Saved with the review in her record; on an
+  answer already reviewed the bar's button reads "Save" while her block has changes. The client's page never has these
+  questions.
 - **Result** (points forms only): `ScoreRing` with the range, the change since the last answer, and her note for the
   range; other scores are a line each. One look whatever the range (no color for good or bad). A tap opens "Where the
   points come from" with the whole sum, then "Added no points".
@@ -2098,6 +2105,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   secondary when it is the only choice). A locked visit's notice says to add a correction instead. Nothing is lost
   until she chooses.
 - **Same service twice / Same tag twice** (D211): while a service or tag is on her list more than once under one name, Services and Client tags show one `ActionLine` (attention dot, action "Merge") above the list, under any problem notice and hidden while she searches. It asks "Merge the copies?" (shared `DuplicateMergeLine`, anchored on the line) with Merge, Keep both and Cancel; Merge shows the toast "Copies merged", Keep both hides the line for those copies on this iPhone.
+- **Go-online minimums** (D215): Booking page's "Before going online" list marks the place and an empty week Required; the link card's Go online opens the first missing item (Account, Share your link, Services, Hours, Where you see clients) instead of publishing; a live page that misses one shows a single `ActionLine` "Complete your page: …" (`bookingSettings.completePage`); Home's page card reads "Your page needs a few things…" with Open (`home.pageOffline.openButton`).
 - **Reaction note** (D163, V2): the form and the saved note are on the client's mist. The form is a line
   (`IncidentLineSection`): what happened, how strong, area, what she did, visit, notes, follow-up. The dot is orange on
   the next thing she must choose (`IncidentRules.next`) and filled once answered; the answers are lists with a check and

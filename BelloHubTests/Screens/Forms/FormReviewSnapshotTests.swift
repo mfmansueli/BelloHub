@@ -150,6 +150,20 @@ struct FormReviewSnapshotTests {
             .sweep()
     }
 
+    @Test("Her part of the form, empty and filled in, fits in every language, theme, text size and width (D214)")
+    func office() async {
+        let questions = FormOfficeAnswers.questions(of: makeOfficeForm())
+        let filled: [UUID: FormAnswerValue] = [
+            makeID(70): .text("Closed comedones on the forehead and cheeks, symmetric; mild inflammation on the chin."),
+            makeID(80): .choices([FormOption.yesID]),
+            makeID(90): .choices([makeID(92)])
+        ]
+        await ComponentSnapshot("FormOfficeCard")
+            .state("empty") { _ in FormOfficeCard(questions: questions, values: .constant([:])) }
+            .state("filled in") { _ in FormOfficeCard(questions: questions, values: .constant(filled)) }
+            .sweep()
+    }
+
     @Test("What a field says now and what it will say fit in every language, theme, text size and width")
     func remember() async {
         let words = ClientFieldRows.Row(

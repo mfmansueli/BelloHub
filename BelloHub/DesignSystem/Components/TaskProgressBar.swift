@@ -6,18 +6,14 @@
 import SwiftUI
 
 /// How far a long task is, as a share of it (form import fidelity, C10): what it is doing ("Reading page 4 of 13"),
-/// the whole percent, a determinate bar, and an optional Stop. Shown above the screen's main button, never instead of
-/// it, so the next step stays where it was. A spinner says nothing about time; this says how much is left. Under
-/// Reduce Motion the bar jumps to each value instead of sliding. The bar is spoken as one element (the step, then the
-/// percent); Stop is its own button.
+/// the whole percent and a determinate bar. Shown directly above the screen's main button in its bottom bar, never in a
+/// panel of its own; while the task can be stopped, that button is the Stop (one primary action per screen), so the
+/// bar has no button. A spinner says nothing about time; this says how much is left. Under Reduce Motion the bar jumps
+/// to each value instead of sliding. Spoken as one element: the step, then the percent.
 struct TaskProgressBar: View {
     let label: Text
     /// 0...1; clamped, and never shown as 100% before it is done.
     let fraction: Double
-    var stopLabel: Text?
-    var onStop: (() -> Void)?
-    /// The bar's accessibility identifier; Stop's is the same with ".stop". Set here, not on the view from outside,
-    /// where it would cover Stop's own.
     var identifier: String?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -31,18 +27,6 @@ struct TaskProgressBar: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xs) {
-            bar
-            if let onStop, let stopLabel {
-                Button(action: onStop) { stopLabel }
-                    .buttonStyle(.belloQuietLink)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    .accessibilityIdentifier(identifier.map { $0 + ".stop" } ?? "")
-            }
-        }
-    }
-
-    private var bar: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
             HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
                 label
@@ -70,8 +54,9 @@ struct TaskProgressBar: View {
 #Preview {
     VStack(spacing: Spacing.lg) {
         TaskProgressBar(label: Text(verbatim: "Reading page 4 of 13"), fraction: 0.31)
-        TaskProgressBar(label: Text(verbatim: "Checking with Apple Intelligence"), fraction: 0.8,
-                        stopLabel: Text(verbatim: "Stop"), onStop: {})
+        TaskProgressBar(label: Text(verbatim: "Checking with Apple Intelligence"), fraction: 0.8)
+        Button {} label: { Text(verbatim: "Stop") }
+            .buttonStyle(.belloPrimary)
     }
     .padding()
 }
